@@ -66,4 +66,4 @@ The lead implemented application wiring, controls, Gradle and CI, integrated the
 
 ## Remaining device work
 
-There was no physical S25, Galaxy Buds or five-player group. On-device Fast readiness and language quality, microphone recognition, voice availability, audio focus and disconnects, acoustic latency, TalkBack and physical keyboard behavior need [hands-on verification](ACCEPTANCE.md). System-provider traffic and optional services on a real network have not been measured. No paid endpoints were invoked. Live GitHub Actions has not run.
+There was no physical S25, Galaxy Buds or five-player group. On-device Fast readiness and language quality, microphone recognition, voice availability, audio focus and disconnects, acoustic latency, TalkBack and physical keyboard behavior need [hands-on verification](ACCEPTANCE.md). System-provider traffic and optional services on a real network have not been measured. No paid endpoints were invoked. See [GitHub Actions](https://github.com/MisterBottom-png/channel4/actions) for hosted build results.
