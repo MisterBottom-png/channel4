@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Channel 4</string>
+    <style name="ReceiverTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0C2024</item>
+        <item name="android:windowSplashScreenBackground">#0C2024</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_channel</item>
+        <item name="android:colorAccent">#FF8658</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>
