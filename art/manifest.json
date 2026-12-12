@@ -1,0 +1,81 @@
+{
+  "game": "Channel 4 | Local Conditions",
+  "version": "1.0",
+  "generator": "ChatGPT image generation",
+  "assets": [
+    {
+      "id": "bellwick_coast",
+      "version": 1,
+      "kind": "location",
+      "path": "masters/bellwick_coast_v01.png",
+      "pixels": [
+        1860,
+        845
+      ],
+      "sha256": "a002197bda172ffd92401b8bf35b0f012aaf952e735554a9eba4a81a2fe1e8d2",
+      "use": "Reveal in the log after a coast event and the first corroborating bulletin.",
+      "alt": {
+        "en": "An empty bench faces a flooded road. The bus is standing in water.",
+        "ru": "Напротив пустой скамейки затопленная дорога. Автобус стоит в воде."
+      },
+      "references": [],
+      "prompt": "Original painted art for a narrative radio game 'Local Conditions', set in Bellwick, a fictitious small northern European town. Quiet supernatural dread, the tenderness of a lived-in place. A striking illustrated mid-century printed nocturne. Hand-painted gouache and crisp, deliberately imperfect linocut shapes on subtly grained paper, limited palette of deep petrol-black, verdigris green, jade mist, warm bone and a few luminous vermilion-orange light sources. Strong silhouettes, restrained fine dry-brush and crosshatched detail, excellent graphic composition with natural, believable perspective. Neither photorealistic nor 3D render. Full bleed to the very edges. Absolutely no text, titles, lettering, digits, logos, signatures, watermarks or frames. Wide horizontal artwork, target 2.2:1, for an illustrated game cover. Scene outdoors. Late night in blue fog. An EMPTY simple wooden slatted bench under an elegant thin utilitarian amber streetlight, on a small raised concrete bus stop on the LEFT in near foreground, facing the new sea. It must be very clearly readable in silhouette. In the midground on the RIGHT an old burnt-orange 1970s town bus, one cream stripe, its headlights still burning, stands impossibly still with water up to the middle of its wheels. A row of modest old Baltic timber houses and a tall spindly radio mast with one intense red warning light at the top emerge from sea mist behind it. The road simply vanishes into a deep, utterly calm newly formed sea, crisp broken reflections, warm windows like little pieces of gold leaf, tiny white seagulls. No people, no ruins, no catastrophe, just this one impossible fact. Use a single cinematic panoramic vista, dark midnight sky. Keep bench, bus, skyline and key subjects in the central horizontal band of the image. Strong value hierarchy. The empty bench and the orange bus are the emotional core."
+    },
+    {
+      "id": "bellwick_dry",
+      "version": 1,
+      "kind": "location",
+      "path": "masters/bellwick_dry_v01.png",
+      "pixels": [
+        1860,
+        845
+      ],
+      "sha256": "5c239f1de941be3b29c566aa8790dce342c2221842c398f78d53ddfa4d7d890c",
+      "use": "Establish the ordinary stop, or restore its log image after an undo.",
+      "alt": {
+        "en": "A lamplit bench overlooks a dry street and an orange bus.",
+        "ru": "Под фонарём стоит скамейка. Напротив на сухой дороге — оранжевый автобус."
+      },
+      "references": [
+        "bellwick_coast"
+      ],
+      "prompt": "Edit this exact game background into its 'before' state, an ordinary inland village bus stop on a chilly dry autumn night. The key task is visual continuity with this reference, for players comparing both images. Same extra wide panoramic frame (2.20:1), same perspective, colour, dark green brushwork, level of detail, mist, mood. Keep the existing bench, shelter, lamp and tree in the left foreground, the same bus facing the same way in the same position, its headlights, and the exact positions of all houses, windows and radio mast. Make just these specific physical changes. Replace all the flood water with a completely DRY ordinary asphalt bus road, quiet gravel verges, dry low kerbs and a discreet pavement towards the row of houses. Reveal the tyres of the bus resting naturally on the dry road and the bases of the houses touching the earth. The road goes from near the lower right past the houses to the misty vanishing point in the centre-left of frame. A little diffuse warm light from the headlights illuminates the dry, matte ground. No water, reflections, puddles, boats, seagulls or road signs. No people, letters, text, brands or interface. The effect should be completely plausible, warm, and matter-of-fact, with no hint yet of the supernatural. Preserve the reference image’s hand-painted gouache, deep petrol ink grain and warm pool of streetlight."
+    },
+    {
+      "id": "vera_desk",
+      "version": 1,
+      "kind": "character",
+      "path": "masters/vera_desk_v01.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "sha256": "75ed211819d7573cc77ba83cfcecca7ce8491a94328afee3656469f055648dcf",
+      "use": "Private log once Vera introduces herself.",
+      "alt": {
+        "en": "Vera, dark bob with a silver streak, listening on studio headphones.",
+        "ru": "Вера в студийных наушниках. В тёмных волосах серебристая прядь."
+      },
+      "references": [],
+      "prompt": "Original painted art for a narrative radio game 'Local Conditions', set in Bellwick, a fictitious small northern European town. Quiet supernatural dread, the tenderness of a lived-in place. A striking illustrated mid-century printed nocturne. Hand-painted gouache and crisp, deliberately imperfect linocut shapes on subtly grained paper, limited palette of deep petrol-black, verdigris green, jade mist, warm bone and a few luminous vermilion-orange light sources. Strong silhouettes, restrained fine dry-brush and crosshatched detail, excellent graphic composition with natural, believable perspective. Neither photorealistic nor 3D render. Full bleed to the very edges. Absolutely no text, titles, lettering, digits, logos, signatures, watermarks or frames. A single iconic square 1:1 head-and-shoulders character portrait of VERA, the municipal night clerk, seen across her radio desk, almost front facing, chin tilted slightly left, mouth closed, eyes looking attentively toward the viewer with an intelligent, restrained, almost amused expression. A fictional adult woman about 43, distinctive soft angular face with a strong bridge to her nose, slight asymmetry to eyebrows, a thoughtful crease between them and fine lines by her eyes, dark chin-length wavy bob with a single narrow silver streak at the temple, dark bottle-green cardigan over a cream point collar, old large charcoal padded radio headphones with a narrow metal headband. Faint warm orange side light striking her cheek and face from a lamp out of frame at the left. At the lower right edge, part of a classic desk microphone slightly in silhouette. Spare dark teal wall with faint vertical acoustic panelling behind her. Isolate Vera visually. Headphones and top of head fully inside frame. No hands, no props in her hair, no caricature, no exaggerated horror effects or monsters. This must be an empathetic, intriguing character performance."
+    },
+    {
+      "id": "radio_enamel",
+      "version": 1,
+      "kind": "material",
+      "path": "masters/radio_enamel_v01.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "sha256": "289985e17c2ba29bfd69fe93c0af7cb9cfd733207880c9d68c60912220ba5d28",
+      "use": "Receiver bezel. Decorative only. Check seams before repeating.",
+      "alt": {
+        "en": "",
+        "ru": ""
+      },
+      "references": [],
+      "prompt": "Generate one useable original game material texture for a vintage 1970s municipal radio for a narrative game. Perfectly SQUARE seamless tileable edge-to-edge orthographic albedo swatch of matte very dark petrol green enamel paint over metal. Nearly black teal (around #183638). Just the painted flat surface viewed straight on, nearly uniform. Exquisitely subtle, hand-painted gouache stipple as in a hand-printed retro adventure game, sparse very fine ink speckle and a few scattered hairline green-grey micro scratches. Skin-like microscopic grain, gentle tooth. Low contrast to sit quietly behind light text. EVEN diffuse flat lighting, equal value at centre and all four edges. No edge damage, no corners, borders or vignette, no bevel, no reflections or specular light, no highlights, no rust, no seams, no obvious repeated shapes. No depiction of an actual radio or object. No labels, dials, graphs, text or markings. The image is entirely the flat, low-contrast mineral green surface."
+    }
+  ]
+}
