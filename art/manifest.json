@@ -1,6 +1,6 @@
 {
   "game": "Channel 4 | Local Conditions",
-  "version": "1.0",
+  "version": "1.1",
   "generator": "ChatGPT image generation",
   "assets": [
     {
@@ -76,6 +76,215 @@
       },
       "references": [],
       "prompt": "Generate one useable original game material texture for a vintage 1970s municipal radio for a narrative game. Perfectly SQUARE seamless tileable edge-to-edge orthographic albedo swatch of matte very dark petrol green enamel paint over metal. Nearly black teal (around #183638). Just the painted flat surface viewed straight on, nearly uniform. Exquisitely subtle, hand-painted gouache stipple as in a hand-printed retro adventure game, sparse very fine ink speckle and a few scattered hairline green-grey micro scratches. Skin-like microscopic grain, gentle tooth. Low contrast to sit quietly behind light text. EVEN diffuse flat lighting, equal value at centre and all four edges. No edge damage, no corners, borders or vignette, no bevel, no reflections or specular light, no highlights, no rust, no seams, no obvious repeated shapes. No depiction of an actual radio or object. No labels, dials, graphs, text or markings. The image is entirely the flat, low-contrast mineral green surface."
+    },
+    {
+      "id": "bellwick_orchard",
+      "version": 1,
+      "kind": "location",
+      "path": "masters/bellwick_orchard_v01.png",
+      "pixels": [
+        1860,
+        845
+      ],
+      "sha256": "dcde5ca56adb924778f4d3de690fdd8839b2991bda0e9906951ad7ea7e59d501",
+      "use": "After the first bulletin confirming the orchard.",
+      "alt": {
+        "en": "Pear trees line the dry road. A pear sits on the bench under the streetlamp.",
+        "ru": "Вдоль сухой дороги растут груши. Под фонарём на скамейке лежит груша."
+      },
+      "references": [
+        "bellwick_dry"
+      ],
+      "prompt": "Original illustrated northern European municipal radio drama, painted gouache and spare relief-print edges, fine paper grain, deep petrol shadows, misty jade, warm bone and small incandescent orange lights. Strong readable silhouettes and plausible working objects. Everyone looks as if they have just finished a shift. Everyday facts make the impossible detail frightening. Full bleed, no lettering or signatures, no horror clichés, no exaggerated faces, no digital glitches. Preserve the viewpoint and palette of the supplied reference. Edit bellwick_dry. Keep the bench, bus, radio tower, houses and camera position. A small mature pear orchard now grows along the verge. One pear rests on the empty seat. No flood. Preserve the extra-wide 2.2:1 frame and exact position of every landmark, including the lamp and bench. No letters, words, route numbers, links, watermarks or UI.",
+      "transparent_background": false
+    },
+    {
+      "id": "bellwick_raised",
+      "version": 1,
+      "kind": "location",
+      "path": "masters/bellwick_raised_v01.png",
+      "pixels": [
+        1860,
+        845
+      ],
+      "sha256": "c95cf26f2cfacd9285cb61bbd987a0c3ed1aff9b94cfef833ebf562da7ef2f91",
+      "use": "After a bulletin confirms the raised street.",
+      "alt": {
+        "en": "The orange bus stands on a stone causeway. The water no longer reaches its wheels.",
+        "ru": "Оранжевый автобус стоит на каменной насыпи. Вода больше не достаёт до колёс."
+      },
+      "references": [
+        "bellwick_coast"
+      ],
+      "prompt": "Original illustrated northern European municipal radio drama, painted gouache and spare relief-print edges, fine paper grain, deep petrol shadows, misty jade, warm bone and small incandescent orange lights. Strong readable silhouettes and plausible working objects. Everyone looks as if they have just finished a shift. Everyday facts make the impossible detail frightening. Full bleed, no lettering or signatures, no horror clichés, no exaggerated faces, no digital glitches. Preserve the viewpoint and palette of the supplied reference. Edit bellwick_coast. Preserve the water and horizon. Raise the road as a stone causeway just above the waterline. The wheels are dry, the pier remains and the driver can finish the route. Preserve the extra-wide 2.2:1 frame and exact position of every landmark, including the lamp and bench. No letters, words, route numbers, links, watermarks or UI.",
+      "transparent_background": false
+    },
+    {
+      "id": "bellwick_boat",
+      "version": 1,
+      "kind": "location",
+      "path": "masters/bellwick_boat_v01.png",
+      "pixels": [
+        1860,
+        845
+      ],
+      "sha256": "a7d5f444e958b468d4c04a136fe751e8a04d1e8b5c6fb73ec67ceeb656024f69",
+      "use": "After a bulletin confirms the boat service.",
+      "alt": {
+        "en": "An orange boat with a cream stripe serves the stop. The bus is still in the water.",
+        "ru": "К остановке подошла оранжевая лодка с кремовой полосой. Автобус по-прежнему стоит в воде."
+      },
+      "references": [
+        "bellwick_coast"
+      ],
+      "prompt": "Original illustrated northern European municipal radio drama, painted gouache and spare relief-print edges, fine paper grain, deep petrol shadows, misty jade, warm bone and small incandescent orange lights. Strong readable silhouettes and plausible working objects. Everyone looks as if they have just finished a shift. Everyday facts make the impossible detail frightening. Full bleed, no lettering or signatures, no horror clichés, no exaggerated faces, no digital glitches. Preserve the viewpoint and palette of the supplied reference. Edit bellwick_coast. A modest orange workboat with the bus’s cream stripe serves the stop. Retain the bus and lamp as landmarks. The water still covers the road. Preserve the extra-wide 2.2:1 frame and exact position of every landmark, including the lamp and bench. No letters, words, route numbers, links, watermarks or UI.",
+      "transparent_background": false
+    },
+    {
+      "id": "vera_warm",
+      "version": 1,
+      "kind": "character",
+      "path": "masters/vera_warm_v01.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "sha256": "950b5ee7e28a9bb4705f9eb75fac0a88eea61d497fe2224f9da27aa5f3c7357a",
+      "use": "Private log after Notices confirms Vera read her own page.",
+      "alt": {
+        "en": "Vera is trying to keep a straight face at the microphone.",
+        "ru": "Вера у микрофона едва сдерживает улыбку."
+      },
+      "references": [
+        "vera_desk"
+      ],
+      "prompt": "Original illustrated northern European municipal radio drama, painted gouache and spare relief-print edges, fine paper grain, deep petrol shadows, misty jade, warm bone and small incandescent orange lights. Strong readable silhouettes and plausible working objects. Everyone looks as if they have just finished a shift. Everyday facts make the impossible detail frightening. Full bleed, no lettering or signatures, no horror clichés, no exaggerated faces, no digital glitches. Preserve the viewpoint and palette of the supplied reference. Edit vera_desk. Same age, face, silver streak, headphones, collar, lens, light and microphone. She is suppressing a private laugh. The change is in her eyes and the corner of her mouth. No letters, words, route numbers, links, watermarks or UI.",
+      "transparent_background": false
+    },
+    {
+      "id": "vera_guarded",
+      "version": 1,
+      "kind": "character",
+      "path": "masters/vera_guarded_v01.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "sha256": "7259b21820f03c214b8ea7eec35c6010fda83677f0cf54a1d46343d3108590e8",
+      "use": "Private log after Vera refuses a threat to erase a street.",
+      "alt": {
+        "en": "Vera glances to the right, her lips pressed together.",
+        "ru": "Вера сжала губы и смотрит вправо."
+      },
+      "references": [
+        "vera_desk"
+      ],
+      "prompt": "Original illustrated northern European municipal radio drama, painted gouache and spare relief-print edges, fine paper grain, deep petrol shadows, misty jade, warm bone and small incandescent orange lights. Strong readable silhouettes and plausible working objects. Everyone looks as if they have just finished a shift. Everyday facts make the impossible detail frightening. Full bleed, no lettering or signatures, no horror clichés, no exaggerated faces, no digital glitches. Preserve the viewpoint and palette of the supplied reference. Edit vera_desk. Same framing and anatomy. Her eyes move off to the right as if someone has just entered the studio. The mouth tightens slightly. Keep her human. No letters, words, route numbers, links, watermarks or UI.",
+      "transparent_background": false
+    },
+    {
+      "id": "ticket_two",
+      "version": 1,
+      "kind": "prop",
+      "path": "masters/ticket_two_v01.png",
+      "pixels": [
+        1860,
+        845
+      ],
+      "sha256": "7ee2ad38bb73da48f7038311d333fd53df41616fd3bc109a8f04aaf407be0a33",
+      "use": "In the log when the ticket for two is discovered after the coast or orchard report.",
+      "alt": {
+        "en": "Two holes punched close together in a faded bus ticket.",
+        "ru": "На выцветшем автобусном билете рядом пробиты две дырочки."
+      },
+      "references": [
+        "bellwick_dry"
+      ],
+      "prompt": "Original illustrated northern European municipal radio drama, painted gouache and spare relief-print edges, fine paper grain, deep petrol shadows, misty jade, warm bone and small incandescent orange lights. Strong readable silhouettes and plausible working objects. Everyone looks as if they have just finished a shift. Everyday facts make the impossible detail frightening. Full bleed, no lettering or signatures, no horror clichés, no exaggerated faces, no digital glitches. Preserve the viewpoint and palette of the supplied reference. New isolated transparent PNG using bellwick_dry for palette. A faded cream bus ticket with two small imperfect round punches close together. Leave its centre blank for a native overlay. No text. Generate actual transparency, inspect over dark and pale backgrounds. No letters, words, route numbers, links, watermarks or UI.",
+      "transparent_background": true
+    },
+    {
+      "id": "driver",
+      "version": 1,
+      "kind": "character",
+      "path": "masters/driver_v01.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "sha256": "491d059903088d5a72de1d41091990a37797864e3bbcd64ef5f37c5c653ab8b7",
+      "use": "When the driver asks about the second passenger.",
+      "alt": {
+        "en": "The grey-haired driver wears a thick moustache and a faded orange scarf.",
+        "ru": "Седой водитель с густыми усами в выцветшем оранжевом шарфе."
+      },
+      "references": [
+        "vera_desk"
+      ],
+      "prompt": "Original illustrated northern European municipal radio drama, painted gouache and spare relief-print edges, fine paper grain, deep petrol shadows, misty jade, warm bone and small incandescent orange lights. Strong readable silhouettes and plausible working objects. Everyone looks as if they have just finished a shift. Everyday facts make the impossible detail frightening. Full bleed, no lettering or signatures, no horror clichés, no exaggerated faces, no digital glitches. Preserve the viewpoint and palette of the supplied reference. Use vera_desk for paint and light only. A different adult, the older bus driver, heavy moustache, faded orange scarf, short greying curls and a navy wool coat. One hand rests out of sight on the wheel. The expression is patient. A square staff portrait. No letters, words, route numbers, links, watermarks or UI. Specifically REMOVE headphones and all studio props from this new character. Both ears and the short curls must be visible. The driver wears no headset and no hat and is seated in his bus.",
+      "transparent_background": false
+    },
+    {
+      "id": "night_desk",
+      "version": 1,
+      "kind": "location",
+      "path": "masters/night_desk_v01.png",
+      "pixels": [
+        1860,
+        845
+      ],
+      "sha256": "f4c4631dbc7db11793f4094a0a8b0aa74adbf94ddc5691c3776f9e08fdd71018",
+      "use": "After the torn page is reported.",
+      "alt": {
+        "en": "An empty chair at the microphone. A pencil rests beside a notebook with a page torn out.",
+        "ru": "У микрофона пустой стул. На столе карандаш и раскрытый блокнот с вырванной страницей."
+      },
+      "references": [
+        "vera_desk",
+        "bellwick_dry"
+      ],
+      "prompt": "Original illustrated northern European municipal radio drama, painted gouache and spare relief-print edges, fine paper grain, deep petrol shadows, misty jade, warm bone and small incandescent orange lights. Strong readable silhouettes and plausible working objects. Everyone looks as if they have just finished a shift. Everyday facts make the impossible detail frightening. Full bleed, no lettering or signatures, no horror clichés, no exaggerated faces, no digital glitches. Preserve the viewpoint and palette of the supplied reference. Use vera_desk and bellwick_dry as style references. Wide quiet room in the same night light. On a desk are the microphone, a rolling pencil and an open notebook with a single page missing. The chair is empty. No readable writing. No letters, words, route numbers, links, watermarks or UI. Main focus on ONE large open book on the desk in the foreground. Both pages must clearly be attached together along a shared single spine in the center! A prominent jagged strip of torn white paper protrudes from the center seam where a page was torn away. Bound book with stitched spine, NO wire rings. One book ONLY. No people.",
+      "transparent_background": false
+    },
+    {
+      "id": "ticket_paper",
+      "version": 1,
+      "kind": "material",
+      "path": "masters/ticket_paper_v01.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "sha256": "74a41adb03a3e8792897d77e9cccd21d1506f76ba694eabf87c0df7b64e60fc6",
+      "use": "Log paper. Decorative only.",
+      "alt": {
+        "en": "",
+        "ru": ""
+      },
+      "references": [],
+      "prompt": "Render ONE completely blank, flat surface texture ONLY. Output a seamless material game asset, with NO people, NO scenery, NO objects, NO room, NO radio or ticket. Ignore narrative context; any style description below ONLY governs the microscopic grain. Original illustrated northern European municipal radio drama, painted gouache and spare relief-print edges, fine paper grain, deep petrol shadows, misty jade, warm bone and small incandescent orange lights. Strong readable silhouettes and plausible working objects. Everyone looks as if they have just finished a shift. Everyday facts make the impossible detail frightening. Full bleed, no lettering or signatures, no horror clichés, no exaggerated faces, no digital glitches. Preserve the viewpoint and palette of the supplied reference. Tileable square, orthographic desaturated cream pulp paper. Low contrast, subtle short fibres, even illumination, no folds, borders, numbers or vignette. No letters, words, route numbers, links, watermarks or UI. The ENTIRE frame MUST be uniformly filled by a single blank cream paper texture. Show only the featureless flat grain. NO PEOPLE OR SCENE. This is a material swatch.",
+      "transparent_background": false
+    },
+    {
+      "id": "radio_rubber",
+      "version": 1,
+      "kind": "material",
+      "path": "masters/radio_rubber_v01.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "sha256": "dbc0f2894d5e7bd29d38daf45f2882c1925b1edcc918c59d64c74e5e9c947d7c",
+      "use": "Push-to-talk key. Decorative only.",
+      "alt": {
+        "en": "",
+        "ru": ""
+      },
+      "references": [
+        "radio_enamel"
+      ],
+      "prompt": "Render ONE completely blank, flat surface texture ONLY. Output a seamless material game asset, with NO people, NO scenery, NO objects, NO room, NO radio or ticket. Ignore narrative context; any style description below ONLY governs the microscopic grain. Original illustrated northern European municipal radio drama, painted gouache and spare relief-print edges, fine paper grain, deep petrol shadows, misty jade, warm bone and small incandescent orange lights. Strong readable silhouettes and plausible working objects. Everyone looks as if they have just finished a shift. Everyday facts make the impossible detail frightening. Full bleed, no lettering or signatures, no horror clichés, no exaggerated faces, no digital glitches. Preserve the viewpoint and palette of the supplied reference. Match radio_enamel in grain scale. A flat square swatch of worn charcoal rubber with faint stippling, uniform lighting, no edging or cast shadows. Suitable for the push-to-talk key. No letters, words, route numbers, links, watermarks or UI. The ENTIRE frame MUST be uniformly filled by a single charcoal-grey fine rubber texture. Show only the featureless flat grain. NO PEOPLE OR SCENE. This is a material swatch.",
+      "transparent_background": false
     }
   ]
 }
