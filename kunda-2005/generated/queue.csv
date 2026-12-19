@@ -115,7 +115,7 @@ order,id,locator,zone,cell,upstream_action,state,decision,model_limit,brief,reco
 114,H0622,Ehitajate tn 5/2,Western edge,G0315,massing,filed,present,volume,briefs/H0622.md,records/H0622/record.json
 115,H0642,Ehitajate tn 5,Western edge,G0315,massing,filed,present,partial_detail,briefs/H0642.md,records/H0642/record.json
 116,H0645,Ehitajate tn 5/3,Western edge,G0315,massing,filed,present,volume,briefs/H0645.md,records/H0645/record.json
-117,G0315,200 m survey square,Boundary sweep,G0315,sweep,open,,,briefs/G0315.md,records/G0315/record.json
+117,G0315,200 m survey square,Boundary sweep,G0315,sweep,filed,limited,,briefs/G0315.md,records/G0315/record.json
 118,H0514,Koidu tn 87,Western edge,G0215,massing,filed,present,volume,briefs/H0514.md,records/H0514/record.json
 119,H0647,Ehitajate tn 3,Western edge,G0215,massing,filed,present,volume,briefs/H0647.md,records/H0647/record.json
 120,G0215,200 m survey square,Boundary sweep,G0215,sweep,open,,,briefs/G0215.md,records/G0215/record.json

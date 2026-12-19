@@ -588,7 +588,9 @@
       "also_seen_from": []
     }
   ],
-  "shared_object_refs": [],
+  "shared_object_refs": [
+    "O-G0315-STREET-MID"
+  ],
   "parts": [
     {
       "id": "P-ROOF",

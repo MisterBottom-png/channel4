@@ -244,6 +244,10 @@ The 2005 roof matches the register polygon and the hipped form seen under the ne
 - **confidence**  medium
 - **also seen from**  []
 
+## Shared object refs
+
+- O-G0315-STREET-MID
+
 ## Validation
 
 - **test**  Register polygon and 2006 map outline against the 2005 roof

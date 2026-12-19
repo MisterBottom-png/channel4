@@ -274,3 +274,10 @@ Last updated 2026-12-19, first research session.
 - Not yet registered as discoveries: a small pale-roofed hut about 4 × 3 m at 641580, 6598597 (object O-H0647-HUT-SW) with a second smaller pale object south of it. Add with `kunda.py add H0647 641580 6598597 ...` if it is to get its own record.
 - Lead from the searches: Ehitajate tn 1a is a care home (Health Board papers) – useful for H0695.
 - Script for this plot: scratchpad w5.py (helper aux() for registered outbuildings).
+
+## Square G0315 (filed, limited)
+
+- Bbox 641600–641800 E, 6598600–6598800 N. All 18 member shapes filed; no unlisted building roof in 2005. Owns O-G0315-STREET-MID (street south between Ehitajate tn 7 and 4; reciprocal refs added to H0601, H0584, H0642, which were refiled).
+- Map symbol S1443 (cellar, 641696 E, 6598651 N) not confirmed: under tree crowns west of Ehitajate tn 8 in all three years. Open lead.
+- Square naming: first two digits step east by 200 m (G03 = 641600 E), last two step south (15 = 6598600–6598800 N). G0314 is north, G0415 east; G0215 (west) and G0316 (south) are not yet read.
+- Scripts edited by hand after their script ran (rerunning the script would drop these): H0584, H0601, H0642 shared_object_refs; H0489 also_seen_from.

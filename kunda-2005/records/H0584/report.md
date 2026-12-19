@@ -237,6 +237,8 @@ The roof shape of 2005 (ridge and four hips) matches the house photographed in M
 
 - O-H0617-WEST-GARDEN
 
+- O-G0315-STREET-MID
+
 ## Validation
 
 - **test**  2006 map outline against the 2005 roof

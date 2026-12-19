@@ -221,6 +221,10 @@ The roof of 2005 with its faint cross line matches the hipped roof with cross ga
 - **confidence**  medium
 - **also seen from**  ["H0597"]
 
+## Shared object refs
+
+- O-G0315-STREET-MID
+
 ## Validation
 
 - **test**  Register polygon and 2006 map outline against the 2005 roof

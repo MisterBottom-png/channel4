@@ -2018,6 +2018,26 @@
     "owner": "H0645"
   },
   {
+    "id": "O-G0315-STREET-MID",
+    "name": "Street running south between Ehitajate tn 7 and Ehitajate tn 4",
+    "position": "Centre line from about 641674 E, 6598695 N to about 641661 E, 6598618 N and on to the south edge of the square",
+    "description": "Pale hard street about 6 m wide leaving the hard area at the south-east corner of Ehitajate tn 9 and running south-south-west between Ehitajate tn 7 on its west and the garden beds of Ehitajate tn 4 on its east, then past the east face of the old polyclinic. Narrow green strips on both sides; no made footpath can be resolved. No vehicle on it in 2005.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [
+      "H0601",
+      "H0584",
+      "H0642"
+    ],
+    "owner": "G0315"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",
