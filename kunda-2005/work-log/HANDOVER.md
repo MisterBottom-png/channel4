@@ -108,3 +108,12 @@ Last updated 2026-12-19, first research session.
 - Objects owned by H0236: O-H0236-PARKING-N, O-H0236-TREE-ROW, O-H0236-YARD-S. When filing H0299 (Koidu tn 71) and H0255 (Koidu tn 73) add O-H0236-YARD-S to their shared refs and to its also_seen_from.
 - Fotoladu 148083 (16 May 2014, nex7, from the south-east) covers the whole west estate; 1663416 (10 May 2018, a7r2, from the north) covers Koidu 69, 69a, 71, 73 and the kindergarten. 1032957 (9 Sep 2016, a7r) is a steep view of the kindergarten and Koidu 69a.
 - The 2006 map draws a ditch 4–6 m wide north of the lane behind Koidu tn 69 (R2182, R3072); describe it in square G0413.
+
+## Mäe tn 14, Mäe tn 33a and square G0413 (filed)
+
+- G0413 filed (limited). Owns O-G0413-DITCH (ditch with tree belt north of the forest lane) and O-G0413-OLD-TRACK.
+- H0447 (Mäe tn 33a) filed: brick box, probably a substation, flat felt roof, door on the east face, vent slot on the north face. Owns O-H0447-LAWN (triangular lawn east of the shop hall). West face never seen in light. Map label "el" lies 21 m south; meaning not settled.
+- H0384 (Mäe tn 14) filed. KEY POINT: the association took a loan in 2006 and did a large, unnamed renovation in 2007. The yellow and dark red paint seen in 2010 and 2014 must NOT be used for 2005. The catalogue lists Mäe 14, 20, 22 and Koidu 69 as type 111-66-6 and Mäe 16 as 111-133-3, so Mäe 20 (photographed January 2005) is the best stand-in for Mäe 14's 2005 walls. Owns O-H0384-NORTH-GROUND and O-H0384-TREES-S.
+- Useful for later records: Mäe tn 12 (H0361) had a near-white new roof in 2005. The shop hall Mäe tn 33 is listed in the catalogue as a shop of 1988, architect I. Jalas; it carried a Konsum sign in 2017 and its roof was near white in 2005 and dark by 2009. Fotoladu crops: frame 148083 x 1950–2650, y 1780–2200 (Mäe 14 south), frame 143293 x 2150–2900, y 2020–2480 (Mäe 14 north), frame 1307784 x 3500–4700, y 1700–2600 (hall yard and 33a).
+- Fotoladu frames in the "own" folder (2009–2013) have no deep-zoom tiles; only the 1920 px copy at data/img/own/<month>/hd/<file> can be fetched.
+- Lead not yet opened: viru-nigula.ee town paper PDF "mai_juuni2010.pdf" turned up in a search for Mäe 14.

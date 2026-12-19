@@ -1,6 +1,6 @@
 # H0447 · Mäe tn 33a
 
-Small single-storey service building, about 7.9 × 7.5 m and 4 m high, standing alone on a triangular lawn between the east wall of the shop hall Mäe tn 33 and the diagonal road, south of the street in front of Mäe tn 14 and 16. It is on the image before 2000, in 2005 and in 2009. Air photos of 2014 and 2017 show a flat dark felt roof with a small overhang, a red brick south wall, a pale east wall with one dark door and a concrete slab before it, and a wooden power pole with stays 10 m to the south. Probably an electricity substation; that use is not documented. No building-register record.
+Small single-storey service building, about 7.9 × 7.5 m and 4 m high, standing alone on a triangular lawn between the east wall of the shop hall Mäe tn 33 and the diagonal road, south of the street in front of Mäe tn 14 and 16. It is on the image before 2000, in 2005 and in 2009. Air photos of 2014 and 2017 show a flat dark felt roof with a small overhang, red brick south and north walls, a pale east wall with one dark door and a concrete slab before it, and a wooden power pole with stays 10 m to the south. Probably an electricity substation; that use is not documented. No building-register record.
 
 ## June 2005
 
@@ -42,7 +42,7 @@ Brick walls; the south wall bare orange-red brick in 2014 and 2017. Flat roof wi
 
 ### Basement plinth raised voids  ·  measured_later
 
-A darker lower band shows on the south wall in 2014, which may be a plinth course about half a metre high. No cellar sign. [F143996]
+A pale concrete footing shows at the foot of the north wall and a darker lower band on the south wall in 2014, so a low plinth course is likely. No cellar sign. [F143293, F143996]
 
 ### Storeys datum floor pitch  ·  measured_later
 
@@ -65,15 +65,15 @@ East face toward the diagonal road: pale wall with one dark door near the south 
 
 ### Opposite face  ·  unknown
 
-West face toward the hall, 6 m away: not seen in any image. [A05]
+West face toward the hall, 6 m away: in shadow in the one photo that faces it; no opening can be made out. [F143293]
 
 ### Left return  ·  measured_later
 
 South face: orange-red brick, no opening seen in either photo. [F1307784, F143996]
 
-### Right return  ·  unknown
+### Right return  ·  measured_later
 
-North face toward the street: not seen in any image; in shadow in 2005. [A05]
+North face toward the street: orange-red brick on a pale concrete footing, one short dark vent slot under the roof near the east corner, no door, as seen in 2014. [F143293]
 
 ### Additional faces and wings  ·  observed
 
@@ -167,9 +167,9 @@ A roof on the same spot before 2000, in 2005, 2009, 2014 and 2017; height from t
 
 - **id**  P-WALLS
 - **position**  All sides
-- **description**  Single storey about 4 m. South wall bare orange-red brick; east wall pale with one door near the south end; north and west unseen.
+- **description**  Single storey about 4 m. South and north walls bare orange-red brick, the north with one vent slot near the east corner; east wall pale with one door near the south end; west wall unseen.
 - **status**  measured_later
-- **refs**  ["F1307784", "F143996", "ALS09"]
+- **refs**  ["F1307784", "F143996", "F143293", "ALS09"]
 - **values**  {}
 - **confidence**  medium
 
@@ -193,10 +193,10 @@ A roof on the same spot before 2000, in 2005, 2009, 2014 and 2017; height from t
 - **limitation**  Overlap with the later layer is 0.60; shadow hides the north and east edges.
 - **refs**  ["MAP", "A05"]
 
-- **test**  Two oblique photos against each other
-- **result**  Both show a flat dark roof, a red brick south wall and one door on the east wall.
-- **limitation**  Taken 9 and 12 years after the target; two faces never seen.
-- **refs**  ["F143996", "F1307784"]
+- **test**  Three oblique photos against each other
+- **result**  All show a flat dark roof; the south and north walls are red brick and the east wall has one door.
+- **limitation**  Taken 9 and 12 years after the target; the west face is never seen in light.
+- **refs**  ["F143996", "F1307784", "F143293"]
 
 ## Conflicts
 
@@ -208,7 +208,7 @@ A roof on the same spot before 2000, in 2005, 2009, 2014 and 2017; height from t
 
 ## Follow up
 
-- North and west faces: no view found; look for a ground photo of the shop forecourt from 2003–2007.
+- West face: only seen in shadow; look for a ground photo of the shop forecourt from 2003–2007.
 
 - Confirm the use from the network operator's substation list.
 
@@ -295,6 +295,14 @@ stations on each outline edge, levels 1 to 6 m outward
 Ground at 1 m from the walls: north 50.40, east 50.60, south 50.66, west 50.62 m.  
   
 Later ground levels.
+
+### F143293 · 2014-05-16
+
+records/H0447/evidence/F143293-north-2014-05-16.jpg  
+Crop x 2760–3000, y 1940–2120 of the 6000 × 4000 frame 2014-05-16-09-46-08  
+North wall orange-red brick on a pale concrete footing, with one short dark slot under the roof near the east corner and no door. Flat dark felt roof with a pale concrete edge. The west wall is in shadow.  
+Oblique from the north, south at the top. The small box on the lawn left of the hall's east wall, with the slab path above it.  
+Third view, giving the north wall; taken as unchanged since 2005.
 
 ## Search log
 

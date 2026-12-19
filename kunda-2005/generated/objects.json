@@ -1195,6 +1195,35 @@
     "owner": "H0447"
   },
   {
+    "id": "O-H0384-NORTH-GROUND",
+    "name": "Hard strip, lawn and open ground north of Mäe tn 14",
+    "position": "About 641790–641875 E, 6598862–6598900 N",
+    "description": "Hard strip about 8 m wide along the north face used for parking; lawn north of it with a sandy bare patch; a pale path or kerb line running east-north-east; a paved pad about 12 × 10 m with a small blue-green object at the north-east, from which a path leads north.",
+    "status": "observed",
+    "refs": [
+      "A05"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0384"
+  },
+  {
+    "id": "O-H0384-TREES-S",
+    "name": "Tree row and lawn strips south of Mäe tn 14",
+    "position": "Between the south face and the street, 641795–641865 E",
+    "description": "Lawn strips divided by short entrance paths, with five dark tree crowns 4–6 m across in 2005 and five or six small trees in 2014.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F148083"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0384"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",
