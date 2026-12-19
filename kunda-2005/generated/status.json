@@ -1,17 +1,20 @@
 {
   "target": "2005-06",
-  "next": "H0354",
+  "next": "H0288",
   "structure_states": {
-    "open": 1197,
-    "filed": 4
+    "open": 1196,
+    "filed": 5
   },
   "area_states": {
     "open": 315
   },
   "structure_decisions": {
-    "present": 4
+    "present": 5
   },
   "area_decisions": {},
   "registered_discoveries": 0,
-  "issues": []
+  "issues": [
+    "H0417 must cross-reference O-H0354-SLAB from H0354.",
+    "H0417 must cross-reference O-H0354-PATH-SE from H0354."
+  ]
 }

@@ -36,3 +36,9 @@ H0304,follow_up,Web searches for the address in Estonian and Russian returned em
 H0304,follow_up,"Record the neighbour H0290 separately: a pale-roofed building 15 m east in 2005 that is gone in the 2014 photograph, where the kindergarten playground covers its site."
 H0304,conflicts,"Roof covering: the register lists asbestos-cement sheet (eterniit), while the 2014 and 2016 photographs show pale profiled metal sheet. The roof is already very pale in 2005 and before 2000, so either the register is out of date or the old sheet was pale; the date of any re-roofing is not established."
 H0304,conflicts,"Size: the map rectangle is 11.8 × 10.4 m (121 m²), the register polygon about 12.7 × 9.8 m with a notch (108.9 m²), and the register footprint 96 m²."
+H0354,follow_up,"Find a ground photograph of the door side. The doors, ventilation grilles and any warning or number plate have not been seen. The north-west and south-west walls face the road and are the likely door sides."
+H0354,follow_up,Confirm the substation use and its number from the network operator's public map or a plate on the building.
+H0354,follow_up,"Check the pale square slab on the lawn about 15 m east-south-east of the building, seen in 2005 and 2014: a chamber cover or a foundation."
+H0354,follow_up,Web searches returned no usable result; repeat with another engine.
+H0354,conflicts,"Height: 2009 laser 3.64 m above 44.07 m ground, 2019 model 4.21 m above 43.51 m. The roof tops agree (47.71 and 47.72 m); the ground references differ."
+H0354,conflicts,"No building register entry is linked, so there is no documented year of construction or owner type."

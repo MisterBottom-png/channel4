@@ -258,5 +258,40 @@
       "H0265"
     ],
     "owner": "H0304"
+  },
+  {
+    "id": "O-H0354-SLAB",
+    "name": "Pale square slab on the lawn",
+    "position": "About 15 m east-south-east of the building",
+    "description": "About 3 m across in the 2005 orthophoto; a pale slab lies in the same area in 2014. Purpose not established.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F148083"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [
+      "H0402",
+      "H0417"
+    ],
+    "owner": "H0354"
+  },
+  {
+    "id": "O-H0354-PATH-SE",
+    "name": "Footpath along the south-east wall",
+    "position": "From the road bend eastward across the lawn",
+    "description": "Narrow pale path in 2005 and on the 2006 map (R3993).",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "MAP"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [
+      "H0417"
+    ],
+    "owner": "H0354"
   }
 ]

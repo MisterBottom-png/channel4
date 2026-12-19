@@ -1,216 +1,628 @@
 {
   "id": "H0354",
   "target": "2005-06",
-  "summary": "",
-  "decision": "",
-  "decision_sources": [],
-  "reason": "",
-  "linked_ids": [],
-  "conflicts": [],
-  "follow_up": [],
+  "summary": "Koidu tn 85a is a small single-storey brick service building with a flat roof, about 9.2 × 7.4 m, standing between the apartment blocks Koidu tn 85 and Koidu tn 87. The 2006 map labels it \"el\", so it is taken to be an electrical substation. It stood in summer 2005 with a dark grey roof. A May 2014 oblique shows orange-red brick on its south-east wall and a black flat roof with a pale edge. No 2003–2007 photograph of its walls has been found; doors, grilles and signs are open.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP"
+  ],
+  "reason": "The 2005 orthophoto shows a dark roof on the mapped outline, a building shows at the same spot before 2000 and in 2009, and the 2006 map draws and labels it.",
+  "linked_ids": [
+    "H0402",
+    "H0330",
+    "H0417",
+    "H0514"
+  ],
+  "conflicts": [
+    "Height: 2009 laser 3.64 m above 44.07 m ground, 2019 model 4.21 m above 43.51 m. The roof tops agree (47.71 and 47.72 m); the ground references differ.",
+    "No building register entry is linked, so there is no documented year of construction or owner type."
+  ],
+  "follow_up": [
+    "Find a ground photograph of the door side. The doors, ventilation grilles and any warning or number plate have not been seen. The north-west and south-west walls face the road and are the likely door sides.",
+    "Confirm the substation use and its number from the network operator's public map or a plate on the building.",
+    "Check the pale square slab on the lawn about 15 m east-south-east of the building, seen in 2005 and 2014: a chamber cover or a foundation.",
+    "Web searches returned no usable result; repeat with another engine."
+  ],
   "searches": {
-    "unmarked_2005": [],
-    "earlier_later_comparison": [],
-    "map_and_neighbour_check": [],
-    "period_images_ET": [],
-    "period_images_RU": [],
-    "archives_press_video": [],
-    "construction_and_changes": [],
-    "height_and_ground": [],
-    "street_and_adjacent_views": []
+    "unmarked_2005": [
+      {
+        "where": "records/H0354/inputs/aerial-2005.png",
+        "query": "Direct inspection at 4× of the roof, road, paths and lawn",
+        "outcome": "Roof, shadow, road on two sides, footpath and the pale slab recorded.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/H0354/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Side-by-side comparison with 2005",
+        "outcome": "Building present in all three, no change of outline.",
+        "refs": [
+          "EARLY",
+          "A05",
+          "LATE"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/H0354/inputs/index.png",
+        "query": "Outline, neighbour labels and map features within 60 m (map_features_60m.json)",
+        "outcome": "Outline fits the roof. The map label \"el\" beside it gives the use. No register code is attached to this outline.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://fotoladu.maaruum.ee/",
+        "query": "research/fotoladu/index.json near the site; the only frame indexed within 110 m shows forest, so the known estate frame 148083 was opened instead",
+        "outcome": "No frame from 2003–2007. Frame 148083 (2014) shows the building.",
+        "refs": [
+          "F148083"
+        ]
+      },
+      {
+        "where": "https://html.duckduckgo.com/html/?q=Kunda%20%22Koidu%2085a%22",
+        "query": "Kunda \"Koidu 85a\"",
+        "outcome": "Engine returned an empty list.",
+        "refs": []
+      },
+      {
+        "where": "https://html.duckduckgo.com/html/?q=Kunda%20%22Koidu%20tn%2085a%22%20alajaam",
+        "query": "Kunda \"Koidu tn 85a\" alajaam",
+        "outcome": "One result, an address page on adre.ee with no photograph of the period. Not opened further.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://html.duckduckgo.com/html/?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%22Koidu%2085a%22",
+        "query": "Кунда \"Koidu 85a\"",
+        "outcome": "Engine returned an empty list.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://livekluster.ehr.ee/ui/ehr/v1/",
+        "query": "Building register link for this outline in the brief",
+        "outcome": "The brief carries no register code for this building, so no register record could be read. Construction year not documented.",
+        "refs": [
+          "MAP"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/H0354/inputs",
+        "query": "brief height record, later_lod2.json and wall_profile_2019.json",
+        "outcome": "Roof top 47.7 m in both surveys. Ground 43.5–44.4 m round the building.",
+        "refs": [
+          "ALS09",
+          "LOD2",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=148083",
+        "query": "Full-resolution tiles of the 16 May 2014 frame",
+        "outcome": "South-east wall and roof seen. The other three walls are hidden.",
+        "refs": [
+          "F148083"
+        ]
+      }
+    ]
   },
-  "sources": {},
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/H0354/inputs/aerial-2005.png",
+      "pinpoint": "0.5 m orthophoto crop viewed at 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. Small roof at the image centre between the dark-roofed block above and the grey-roofed block below.",
+      "observation": "Dark grey rectangular roof about 9 × 7 m with a short shadow on its north-east side. A paved road passes its north-west and south-west sides and a footpath its south-east side. Koidu tn 85 with a dark roof lies to the north-west and the shaded north-east gable of Koidu tn 87 to the south. A pale square about 3 m across lies on the lawn about 15 m east-south-east. Two cars, one red, stand on the paved area to the north-east.",
+      "june_use": "Roof, outline and surroundings in summer 2005. Walls not resolved.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/H0354/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, 1 m composite. Same position between the two shadowed blocks.",
+      "observation": "A small rectangular roof shows at the same spot, at the bend of the road between the two blocks. The lawn east of it carries a round pale mark.",
+      "june_use": "Shows the building existed before 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/H0354/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, 1 m mosaic. Same position.",
+      "observation": "Small dark roof at the same spot with a pale edge. Road and paths as in 2005. A pale round mark on the lawn to the east.",
+      "june_use": "Shows no change between 2005 and 2009.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/H0354/inputs/index.png",
+      "pinpoint": "Teal outline H0354 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "North up. The outline lies on the small dark roof. H0402, H0330 and H0417 are labelled.",
+      "observation": "Mapped rectangle 9.2 × 7.4 m, 67.1 m², long axis 143°. Corners E,N: 641626.2,6598894.2; 641631.9,6598887.0; 641625.9,6598882.6; 641620.4,6598889.9. Building label T0105 with the text \"el\" lies 7 m from the outline. Gap to Koidu tn 85 15.8 m.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "F148083": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0354/evidence/F148083-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=148083",
+      "pinpoint": "Crop x 1060–1400, y 1180–1400 of the 6000 × 4000 frame 2014-05-16-10-53-53. A wider crop is kept in research/fotoladu/img.",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 148083",
+      "visual_check": "Oblique view looking north-west. Identified by its position at the road bend between Koidu tn 87 (lower left), Koidu tn 85 (centre) and behind Mäe 22 with its patched roof.",
+      "observation": "Single-storey box with a flat black roof and a pale roof edge. The sunlit south-east wall is orange-red brick with a pale band under the roof edge and no opening that can be made out. A lamp post stands at its south corner. A boulder lies on the lawn to the west and a pale rectangular slab on the lawn to the south-east. A footpath passes the south-east wall.",
+      "june_use": "Form and wall material nine years after the target. A brick wall of this kind is not a later cladding, so the material is carried back to 2005; the roof covering is that of 2014.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/H0354/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 44.07 m, upper returns p95 47.71 m from 13 returns, height 3.64 m.",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    },
+    "LOD2": {
+      "kind": "other",
+      "date": "2019 survey, model updated 2021",
+      "basis": "Dates stated in the file.",
+      "location": "records/H0354/inputs/later_lod2.json",
+      "pinpoint": "ETAK 296547 faces",
+      "credit": "Maa- ja Ruumiamet, 3D building model from 2019 low-altitude laser scanning",
+      "observation": "Model ground 43.51 m, top 47.72 m, model height 4.21 m, roof pitch 2.3°, one roof patch.",
+      "june_use": "Later measurement of the shell.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/H0354/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Median ground 1 m out: north-east side 44.13 m, south-east side 44.37 m, north-west side 43.68 m. South-west side 43.92 m at 2 m (the 1 m value of 47.81 m is the roof edge). Ground rises to 44.69 m at 6 m south-east.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    }
+  },
   "findings": {
     "identity_and_use": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "Service building at Koidu tn 85a, ETAK 296547, mapped as an ancillary or production building. The 2006 map label \"el\" beside it points to an electrical substation. No register entry. Confidence high for existence, medium for use.",
+      "refs": [
+        "MAP",
+        "A05"
+      ],
       "values": {}
     },
     "june_existence_and_condition": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Standing and roofed in the 2005 summer orthophoto, as before 2000 and in 2009.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
       "values": {}
     },
     "renovation_timeline": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "No dated work found. The roof is dark grey in 2005 and black in 2014, which may be a re-covering or only lighting.",
+      "refs": [
+        "A05",
+        "F148083"
+      ],
       "values": {}
     },
     "plan_parts_dimensions_orientation": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
+      "state": "measured_later",
+      "detail": "Plain rectangle 9.2 × 7.4 m on the 2006 map, long axis 143° (north-west to south-east). The 2005 roof fits it.",
+      "refs": [
+        "MAP",
+        "A05"
+      ],
+      "values": {
+        "length_m": 9.2,
+        "width_m": 7.4,
+        "axis_bearing_deg": 143.0,
+        "polygon_area_m2": 67.1
+      }
     },
     "construction_and_materials": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "Orange-red facing brick on the south-east wall in 2014 with a pale band at the roof edge. Brick walls are taken as original and so as the 2005 material. The other walls are assumed to match but are unseen.",
+      "refs": [
+        "F148083"
+      ],
       "values": {}
     },
     "basement_plinth_raised_voids": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "Plinth hidden by grass in the one wall view. The ground rises to the south-east, so the plinth should show most on the north-west side.",
+      "refs": [
+        "F148083",
+        "WALL19"
+      ],
       "values": {}
     },
     "storeys_datum_floor_pitch": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
+      "state": "measured_later",
+      "detail": "One storey. Roof top 47.7 m, about 3.6–4.2 m above ground depending on the side.",
+      "refs": [
+        "ALS09",
+        "LOD2"
+      ],
+      "values": {
+        "storeys": 1
+      }
     },
     "roof_heights_form_and_equipment": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
+      "state": "measured_later",
+      "detail": "Flat roof with a pale raised edge, top at 47.71 m in 2009 and 47.72 m in 2019, modelled pitch 2.3°. Dark grey in 2005. No equipment seen on it.",
+      "refs": [
+        "ALS09",
+        "LOD2",
+        "A05",
+        "F148083"
+      ],
+      "values": {
+        "top_elevation_2009_p95_m": 47.71,
+        "top_elevation_2019_m": 47.72,
+        "height_above_site_2009_m": 3.64
+      }
     },
     "street_or_primary_face": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "North-west side, 7.4 m, toward the road and Koidu tn 85. Not seen in any view. Likely to carry doors, as the road passes here.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
       "values": {}
     },
     "opposite_face": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "South-east side, 7.4 m, toward the lawn and footpath. Plain orange-red brick with a pale top band in 2014 and no opening made out.",
+      "refs": [
+        "F148083"
+      ],
       "values": {}
     },
     "left_return": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "South-west side, 9.2 m, toward the road bend and the gable of Koidu tn 87. Seen only as a dark shaded strip in 2014.",
+      "refs": [
+        "F148083",
+        "A05"
+      ],
       "values": {}
     },
     "right_return": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "North-east side, 9.2 m, toward the parking area. Hidden behind the roof in the 2014 view and in shadow in 2005.",
+      "refs": [
+        "A05",
+        "F148083"
+      ],
       "values": {}
     },
     "additional_faces_and_wings": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "not_applicable",
+      "detail": "Single box without additions in the aerials and the 2014 view.",
+      "refs": [
+        "A05",
+        "F148083"
+      ],
       "values": {}
     },
     "window_and_door_schedule": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "No window on the south-east wall. Doors and grilles on the other walls have not been seen.",
+      "refs": [
+        "F148083"
+      ],
       "values": {}
     },
     "balconies_galleries_canopies": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "not_applicable",
+      "detail": "Service box without balconies or canopies in the views available.",
+      "refs": [
+        "F148083",
+        "A05"
+      ],
       "values": {}
     },
     "entrances_thresholds_steps_rails": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "Door side not identified.",
+      "refs": [
+        "A05",
+        "F148083"
+      ],
       "values": {}
     },
     "finish_colours_seams_wear": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "Unrendered orange-red brick with a pale band at the top in 2014. Weathering and any paint or graffiti in 2005 are open.",
+      "refs": [
+        "F148083"
+      ],
       "values": {}
     },
     "businesses_text_ads_signs": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "A substation normally carries a number plate and warning signs by its doors. None has been seen because the door side is unseen.",
+      "refs": [
+        "MAP",
+        "F148083"
+      ],
       "values": {}
     },
     "technical_features_utilities": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "Use as a substation implies buried cables to the surrounding blocks; no overhead line is seen leaving the roof in 2014.",
+      "refs": [
+        "MAP",
+        "F148083"
+      ],
       "values": {}
     },
     "ground_slope_drains_retaining_edges": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
+      "state": "measured_later",
+      "detail": "Ground about 43.7 m on the north-west side and 44.4 m on the south-east side in 2019, a rise of about 0.7 m across the building.",
+      "refs": [
+        "WALL19",
+        "ALS09"
+      ],
+      "values": {
+        "northwest_ground_2019_m": 43.68,
+        "southeast_ground_2019_m": 44.37,
+        "northeast_ground_2019_m": 44.13
+      }
     },
     "route_to_street_and_next_junction": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "In 2005 the estate road from the west loop passes the south-west and north-west sides and continues north-east along the front of Koidu tn 85 to its parking area.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
       "values": {}
     },
     "surfaces_paths_kerbs_parking": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "2005: pale paved road on two sides, a footpath along the south-east side leading east across the lawn, and a paved parking area to the north-east with two cars. Kerbs not resolved.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "lighting_wires_road_furniture": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "A lamp post stands at the south corner in 2014. It cannot be picked out in 2005.",
+      "refs": [
+        "F148083",
+        "A05"
+      ],
       "values": {}
     },
     "fences_gates_boundaries": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "No fence round the building in 2005 or 2014.",
+      "refs": [
+        "A05",
+        "F148083"
+      ],
       "values": {}
     },
     "yards_sheds_garages_service_spaces": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "No yard of its own. A pale square slab about 3 m across lies on the lawn about 15 m east-south-east in 2005 and a pale slab is in the same area in 2014.",
+      "refs": [
+        "A05",
+        "F148083"
+      ],
       "values": {}
     },
     "play_sport_rug_frames_benches_bins": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "not_applicable",
+      "detail": "Service building. Play equipment of the neighbouring blocks is recorded with those blocks.",
+      "refs": [
+        "A05",
+        "F148083"
+      ],
       "values": {}
     },
     "trees_hedges_lawns_worn_paths": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Mown lawn on the south-east and east sides in 2005, with a worn curved path across it. No tree beside the building.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "neighbours_sightlines_shared_objects": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Koidu tn 85 at 15.8 m to the north-west, Koidu tn 83 at 19.8 m, the gable of Koidu tn 87 to the south and Mäe 22 at 43 m to the south-east. It is in view from the entrance side of Koidu tn 85.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
       "values": {}
     },
     "vehicles_activity_season": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
+      "state": "observed",
+      "detail": "Two cars on the parking area north-east of the building in the 2005 orthophoto. Grass green, full leaf.",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "vehicles_nearby_2005": 2
+      }
     },
     "type_specific_details": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "Estate transformer substation of the brick box type, serving the Koidu and Mäe blocks. Transformer count and door layout not established.",
+      "refs": [
+        "MAP",
+        "F148083"
+      ],
       "values": {}
     },
     "visual_validation": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "Position, size and flat roof agree between the 2005 orthophoto, the 2006 map and the 2014 oblique. Three of four walls are untested.",
+      "refs": [
+        "A05",
+        "MAP",
+        "F148083"
+      ],
       "values": {}
     }
   },
-  "objects": [],
+  "objects": [
+    {
+      "id": "O-H0354-SLAB",
+      "name": "Pale square slab on the lawn",
+      "position": "About 15 m east-south-east of the building",
+      "description": "About 3 m across in the 2005 orthophoto; a pale slab lies in the same area in 2014. Purpose not established.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F148083"
+      ],
+      "values": {},
+      "confidence": "low",
+      "also_seen_from": [
+        "H0402",
+        "H0417"
+      ]
+    },
+    {
+      "id": "O-H0354-PATH-SE",
+      "name": "Footpath along the south-east wall",
+      "position": "From the road bend eastward across the lawn",
+      "description": "Narrow pale path in 2005 and on the 2006 map (R3993).",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": [
+        "H0417"
+      ]
+    }
+  ],
   "shared_object_refs": [],
-  "parts": [],
-  "validation": [],
-  "model_limit": ""
+  "parts": [
+    {
+      "id": "P-ROOF",
+      "name": "Flat roof",
+      "position": "Whole plan",
+      "description": "Dark grey in 2005, black with a pale edge in 2014.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F148083"
+      ],
+      "values": {
+        "top_elevation_m": 47.71
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "P-SE",
+      "name": "South-east wall",
+      "position": "Bearing 143°, 7.4 m",
+      "description": "Orange-red brick with a pale top band, no opening made out in 2014.",
+      "status": "inferred",
+      "refs": [
+        "F148083"
+      ],
+      "values": {
+        "length_m": 7.4
+      },
+      "confidence": "medium"
+    }
+  ],
+  "validation": [
+    {
+      "test": "Outline against the 2005 roof",
+      "result": "The 9.2 × 7.4 m map rectangle sits on the dark roof in the 2005 orthophoto.",
+      "limitation": "The map dates from 2006.",
+      "refs": [
+        "MAP",
+        "A05"
+      ]
+    },
+    {
+      "test": "Roof top from two surveys",
+      "result": "47.71 m in 2009 and 47.72 m in 2019.",
+      "limitation": "Neither dates from 2005.",
+      "refs": [
+        "ALS09",
+        "LOD2"
+      ]
+    },
+    {
+      "test": "Use of the building",
+      "result": "Map label \"el\" and the windowless brick box form agree.",
+      "limitation": "No plate or operator record has been seen.",
+      "refs": [
+        "MAP",
+        "F148083"
+      ]
+    }
+  ],
+  "model_limit": "volume"
 }
