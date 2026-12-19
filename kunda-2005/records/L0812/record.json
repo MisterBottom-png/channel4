@@ -1,0 +1,531 @@
+{
+  "id": "L0812",
+  "target": "2005-06",
+  "summary": "This later map shape, 9.6 × 3.4 m, is the west half of the narrow shed row filed as H0457 on the south side of the yard road of Tähe tn 2. The register lists it as a timber-framed shed of Tähe tn 2 with board cladding and a fibre-cement roof, 8.6 × 3.1 m. In summer 2005 the place is the west end of one continuous pale roof strip, so there is no separate building to add. The association of Tähe tn 2 reports building a new woodshed in 2020; the present register shed may be that rebuild on the old place. It is not modelled twice.",
+  "decision": "duplicate",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP",
+    "EHR"
+  ],
+  "reason": "The shape lies on the west half of the roof strip already filed as H0457 and shows no second roof in 2005.",
+  "linked_ids": [
+    "H0457"
+  ],
+  "conflicts": [
+    "The association report for 2020 speaks of a new woodshed; whether it replaced this part of the old row or stands elsewhere is not settled. The 2005 roof strip is the old row in either case."
+  ],
+  "follow_up": [
+    "Where the 2020 woodshed of Tähe tn 2 stands; a view after 2020 would settle it."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/L0812/inputs/aerial-2005.png",
+        "query": "Direct inspection at 4× of the shape position",
+        "outcome": "The west 9–10 m of the continuous pale roof strip of H0457, with a shadow line on its north side. No second roof.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/L0812/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Side-by-side with 2005",
+        "outcome": "Earlier and 2009: the same narrow pale strip.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/L0812/inputs/index.png",
+        "query": "Later shape against the outline of H0457",
+        "outcome": "The later shape lies inside the west half of the teal 2006 outline of H0457 (gap 0 m) and touches the corner of the woodshed H0472.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=Kunda%20%22T%C3%A4he%204%22%20elamu%201931%20vana%20maja%20Kunda%20linn%20T%C3%A4he%20t%C3%A4nav%20ajalugu",
+        "query": "Kunda \"Tähe 4\" elamu 1931 vana maja Kunda linn Tähe tänav ajalugu (run with the session search tool; one search serves the whole plot of Tähe tn 4 and the sheds at its edge, here the later shape L0812)",
+        "outcome": "No result on these sheds; only archive catalogue entries for Kunda borough.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%22T%C3%A4he%204%22%20%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B9%20%D0%B4%D0%BE%D0%BC%201931%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%A2%D1%8F%D1%85%D0%B5%20%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8F",
+        "query": "Кунда \"Tähe 4\" старый дом 1931 улица Тяхе Кунда история (run with the session search tool; one search serves the whole plot of Tähe tn 4 and the sheds at its edge, here the later shape L0812)",
+        "outcome": "No result on this place.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://ariregister.rik.ee/est/company/80337050",
+        "query": "Annual reports of the housing association of Tähe tn 2, 2012–2025, and register record 120865245",
+        "outcome": "Register: shed of Tähe tn 2, 8.6 × 3.1 m, no first-use date. Reports: new roof on the house 2012; house renovated 2019–2020; in 2020 a new woodshed was built at the association's own cost.",
+        "refs": [
+          "EHR",
+          "AR20"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/L0812/inputs",
+        "query": "brief height record, later_lod2.json, wall_profile_2019.json",
+        "outcome": "2009: ground 52.84 m, six returns, no top value. 2019 model: ground 52.62 m, top 55.36 m (2.7 m). Ground 52.5–52.9 m round the shape.",
+        "refs": [
+          "ALS09",
+          "LOD2",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=1307784",
+        "query": "Oblique frame 1307784 (2017) enlarged at full resolution",
+        "outcome": "A low row of sheds with patched roofs along the yard road at the place of the shape.",
+        "refs": [
+          "F1307784"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/L0812/inputs/aerial-2005.png",
+      "pinpoint": "Whole crop at 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The left half of the narrow pale strip above the garden square, in the middle of the crop.",
+      "observation": "At the shape position the west 9–10 m of a narrow bright pale roof strip about 3 m wide that runs on eastward without a break, with a thin shadow line along its north side. The pale roof of the woodshed H0472 touches its south-west corner. Pale gravel of the yard road to the north; garden bushes to the south.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/L0812/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "The same narrow pale strip.",
+      "june_use": "Older than 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/L0812/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "The same narrow pale strip.",
+      "june_use": "Four years after the target.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "The shape is a later survey shape drawn on the 2005 image; the brief gives no plan year for it.",
+      "location": "records/L0812/inputs/index.png",
+      "pinpoint": "Teal outline L0812 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "The pink shape lies on the west half of the long teal strip.",
+      "observation": "Later shape 9.6 × 3.4 m, 32 m², long axis 86° east of north, drawn in pink inside the west half of the teal 2006 outline of H0457.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "EHR": {
+      "kind": "register",
+      "date": "retrieved 2026-12-19",
+      "basis": "Live building register record. Field dates are later than 2005 except first use.",
+      "location": "records/L0812/evidence/ehr.json",
+      "original_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120865245",
+      "pinpoint": "EHR code 120865245, API https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=120865245",
+      "credit": "Ehitisregister, Maa- ja Ruumiamet",
+      "observation": "Name \"kuur\" (shed), address Tähe tn 2, existing, no first-use date, one storey, length 8.6 m, width 3.1 m, footprint 27 m². No foundation, timber frame with infill, timber cladding, timber roof frame, no services. Corners E,N: 641969.06,6598798.09; 641968.73,6598801.43; 641959.23,6598800.68; 641959.56,6598797.35.",
+      "june_use": "Identity, first use and construction type. Technical fields describe the later register state.",
+      "target_supported": false
+    },
+    "AR20": {
+      "kind": "document",
+      "date": "2020 financial year",
+      "basis": "Reporting year printed on the report.",
+      "location": "records/L0812/evidence/ar-80337050-9008025163.pdf",
+      "original_url": "https://ariregister.rik.ee/est/company/80337050",
+      "pinpoint": "Activity report",
+      "credit": "Housing association of Tähe tn 2, annual report filed in the e-Äriregister",
+      "observation": "The house was renovated in 2020 with state aid (insulation, ventilation, pipes). \"Lisaks oma kuludega sai ehitatud uus puukuur\" (in addition a new woodshed was built at our own cost).",
+      "june_use": "Warns that the present shed of Tähe tn 2 may be a 2020 rebuild; no use for 2005 detail.",
+      "target_supported": false
+    },
+    "F1307784": {
+      "kind": "photo",
+      "date": "2017-06-15",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/L0812/evidence/F1307784-west-2017-06-15.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1307784",
+      "pinpoint": "Crop x 5450–6050, y 2900–3300 of the 7952 × 5304 frame 2017-06-15-12-40-38, enlarged 2×",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1307784",
+      "visual_check": "Oblique looking north-west. The low narrow row right of the grey woodshed roof, along the gravel road.",
+      "observation": "A low row of sheds about 3 m deep with roofs patched in grey and pale sheets, along the south edge of the yard road; a blue car stands at its east end.",
+      "june_use": "Shows the old row still standing in 2017, before the 2020 woodshed.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/L0812/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 52.84 m; six returns, no top value.",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    },
+    "LOD2": {
+      "kind": "other",
+      "date": "2019 survey, model updated 2021",
+      "basis": "Dates stated in the file.",
+      "location": "records/L0812/inputs/later_lod2.json",
+      "pinpoint": "ETAK 7025671 faces",
+      "credit": "Maa- ja Ruumiamet, 3D building model from 2019 low-altitude laser scanning",
+      "observation": "Ground 52.62 m, top 55.36 m.",
+      "june_use": "Later measurement of the shell.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/L0812/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Median ground at 1 m: north side 52.47 m, west end 52.82 m, east end 52.57 m, south side 52.95 m.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "construction_and_materials": {
+      "state": "not_applicable",
+      "detail": "Covered in the record of the shed row H0457; nothing separate to record here for materials.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "basement_plinth_raised_voids": {
+      "state": "not_applicable",
+      "detail": "Covered in the record of the shed row H0457; nothing separate to record here for plinth.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "not_applicable",
+      "detail": "Covered in the record of the shed row H0457; nothing separate to record here for main face.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "not_applicable",
+      "detail": "Covered in the record of the shed row H0457; nothing separate to record here for rear face.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "left_return": {
+      "state": "not_applicable",
+      "detail": "Covered in the record of the shed row H0457; nothing separate to record here for west end.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "right_return": {
+      "state": "not_applicable",
+      "detail": "Covered in the record of the shed row H0457; nothing separate to record here for east end.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "not_applicable",
+      "detail": "Covered in the record of the shed row H0457; nothing separate to record here for wings.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "window_and_door_schedule": {
+      "state": "not_applicable",
+      "detail": "Covered in the record of the shed row H0457; nothing separate to record here for openings.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "balconies_galleries_canopies": {
+      "state": "not_applicable",
+      "detail": "Covered in the record of the shed row H0457; nothing separate to record here for canopies.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "not_applicable",
+      "detail": "Covered in the record of the shed row H0457; nothing separate to record here for entrances.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "not_applicable",
+      "detail": "Covered in the record of the shed row H0457; nothing separate to record here for finishes.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "not_applicable",
+      "detail": "Covered in the record of the shed row H0457; nothing separate to record here for signs.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "not_applicable",
+      "detail": "Covered in the record of the shed row H0457; nothing separate to record here for utilities.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "not_applicable",
+      "detail": "Covered in the record of the shed row H0457; nothing separate to record here for lighting.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "not_applicable",
+      "detail": "Covered in the record of the shed row H0457; nothing separate to record here for fences.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "not_applicable",
+      "detail": "Covered in the record of the shed row H0457; nothing separate to record here for yard spaces.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "not_applicable",
+      "detail": "Covered in the record of the shed row H0457; nothing separate to record here for yard furniture.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "not_applicable",
+      "detail": "Covered in the record of the shed row H0457; nothing separate to record here for type details.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "route_to_street_and_next_junction": {
+      "state": "not_applicable",
+      "detail": "Covered in the record of the shed row H0457; nothing separate to record here for access.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "not_applicable",
+      "detail": "Covered in the record of the shed row H0457; nothing separate to record here for surfaces.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "not_applicable",
+      "detail": "Covered in the record of the shed row H0457; nothing separate to record here for planting.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "identity_and_use": {
+      "state": "observed",
+      "detail": "Later survey shape of the west half of the shed row H0457; register shed 120865245 of Tähe tn 2.",
+      "refs": [
+        "A05",
+        "MAP",
+        "EHR"
+      ],
+      "values": {}
+    },
+    "june_existence_and_condition": {
+      "state": "observed",
+      "detail": "No separate structure in summer 2005; the shape lies on the west end of the roof strip of H0457.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "inferred",
+      "detail": "Old row standing from before 2000 to 2017. A new woodshed was built for Tähe tn 2 in 2020; the present register shed may be that one.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "F1307784",
+        "AR20"
+      ],
+      "values": {}
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "measured_later",
+      "detail": "Later shape 9.6 × 3.4 m, long axis 86° east of north; 8.6 × 3.1 m in the register.",
+      "refs": [
+        "MAP",
+        "EHR"
+      ],
+      "values": {
+        "length_m": 9.6,
+        "width_m": 3.4,
+        "axis_deg": 85.5
+      }
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "measured_later",
+      "detail": "Top 2.7 m above ground in the 2019 model.",
+      "refs": [
+        "LOD2"
+      ],
+      "values": {
+        "top_m": 55.36,
+        "ground_m": 52.62
+      }
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "observed",
+      "detail": "In 2005 only the pale roof strip of H0457 shows inside the shape.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "measured_later",
+      "detail": "Ground about 0.5 m higher on the south side of the shape than on the north.",
+      "refs": [
+        "WALL19"
+      ],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "observed",
+      "detail": "Woodshed H0472 at the south-west corner; Tähe tn 2 4 m north across the yard road; house Tähe tn 4 9 m south-east.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "observed",
+      "detail": "Summer; no vehicle at this end of the row.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "inferred",
+      "detail": "Shape compared with the 2005 roof strip and the 2017 view: it is part of the row already filed.",
+      "refs": [
+        "A05",
+        "MAP",
+        "F1307784"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [],
+  "shared_object_refs": [],
+  "parts": [],
+  "validation": [
+    {
+      "test": "Later shape against the 2005 image and the 2006 outline",
+      "result": "It lies inside the west half of the roof strip of H0457; no second roof.",
+      "limitation": "A joint between two sheds under one roof line would not show at 0.5 m.",
+      "refs": [
+        "MAP",
+        "A05"
+      ]
+    },
+    {
+      "test": "Shape against the 2017 oblique and the 2020 report",
+      "result": "An old row stood here in 2017; a new woodshed is reported for 2020.",
+      "limitation": "The report does not say where the new shed stands.",
+      "refs": [
+        "F1307784",
+        "AR20"
+      ]
+    }
+  ],
+  "model_limit": "omit"
+}

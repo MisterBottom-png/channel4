@@ -187,3 +187,12 @@ Last updated 2026-12-19, first research session.
 - Unmapped in 2005: a pale mound with red-brown middle about 10 m south-east of H0596 (about 641957 E, 6598658 N); a white object at the south-west corner of H0592. Record with the square.
 - Lead not yet opened: college thesis "Kunda linnas Pargi, Pargi põik ja Tähe tänavate teekatete rekonstrueerimise projekt", dspace.tktk.ee/handle/20.500.12863/2406 — may hold street photos and the pre-reconstruction state of these streets.
 - Method note: positions in the 2017 oblique 1307784 for small sheds were matched by an affine fit through three known roofs, then by pattern; not measured.
+
+## Tähe tn 4 plot (filed)
+
+- H0483 house Tähe tn 4 (present, partial detail): register 108003940, first use 1931, log house with boards and a brick part. Pale asbestos-cement roof in 2005 and still in May 2014; black roof by June 2017 (do not use for 2005). Objects recorded here once: O-H0483-GARDEN (hedged garden), O-H0483-PATH-S (orange-brown path to Pargi street), O-H0483-TREE-ROW (hedge and tree row along Pargi street).
+- H0472 woodshed (present, volume): register 120798349, 1931, boards and natural stone; L-shaped roof in 2005; black-roofed east part of 2017 is later.
+- H0474 large shed and H0464 small shed (present, volume), address Tähe tn 4d. Open conflict: the only register shed there (121440952, 12.0 × 4.4 m, east–west) fits neither roof seen 2005–2017.
+- L0812 (duplicate of H0457): west half of the shed row. Tähe tn 2 association built a new woodshed in 2020; place not stated.
+- Web searches in Estonian and Russian found nothing on this address. Lead not yet followed: National Archives (ra.ee) plot plans of Kunda borough, 1930s.
+- Next in queue: square G0415 (carry the leads listed above for it: demolished block east of H0538, pale mound, do not record the Pargi street tree row twice, it is O-H0483-TREE-ROW).

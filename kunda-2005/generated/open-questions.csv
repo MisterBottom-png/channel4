@@ -451,6 +451,14 @@ H0569,follow_up,What the pale band at the foot of the north gable in the 2014 vi
 H0569,conflicts,Height 8.7 m above ground in the 2009 laser data against 9.15 m in the 2019 model; the ground levels used differ by 0.6 m.
 H0569,conflicts,Footprint 255 m² in the register against 288–290 m² in the polygon and on the 2006 map (roof overhang).
 H0569,conflicts,"No housing association was found for this house, so there is no written record of works."
+H0472,follow_up,A ground view from the side road before 2010.
+H0472,follow_up,Which walls are stone.
+H0472,follow_up,Whether the south extension is an open lean-to.
+H0472,conflicts,"The register polygon covers only the north part (8.5 × 6.4 m, 55 m²); the 2006 map adds the south extension (92 m² in all)."
+H0472,conflicts,The 2019 model top (58.58 m) is not trusted for a shed 2.9 m high; it likely takes in a tree.
+H0472,conflicts,The black-roofed east part of 2017 is not seen as a separate roof in 2005 and is taken as later.
+L0812,follow_up,Where the 2020 woodshed of Tähe tn 2 stands; a view after 2020 would settle it.
+L0812,conflicts,The association report for 2020 speaks of a new woodshed; whether it replaced this part of the old row or stands elsewhere is not settled. The 2005 roof strip is the old row in either case.
 H0588,follow_up,A ground photo of the shed from the yard of Pargi tn 5 before 2010.
 H0588,follow_up,Number of door bays (eight flats would suggest eight compartments).
 H0588,follow_up,When the roof fell in (between 2009 and 2017).
@@ -463,12 +471,24 @@ H0562,follow_up,"A ground photo from Pargi street, 2003–2007."
 H0562,conflicts,"The 2009 report says the whole house is insulated but gives no year; whether wall insulation was on in June 2005 is not known. The association dates from 2002, so it falls between 2002 and 2009."
 H0562,conflicts,Height 8.45 m above ground in the 2009 laser data against 9.6 m in the 2019 model; the model's ground level is 1.2 m lower.
 H0562,conflicts,Footprint 255 m² in the register against 269–286 m² in the map and polygon.
+H0483,follow_up,"A ground photo of the house from the side road or Pargi street, 2003–2007."
+H0483,follow_up,National Archives (ra.ee) plot plans of Kunda borough from the 1930s could confirm the building year and first plan.
+H0483,follow_up,Door position; a porch at the north block is likely but not seen.
+H0483,follow_up,Which part is brick: the register lists log walls with boards and a brick part with ceramic brick facing.
+H0483,conflicts,"Height: 7.2 m in the register, 6.7 m in the 2009 laser data, 5.7 m in the 2019 model."
+H0483,conflicts,The register calls the house two-storey with three rooms; the views show one full floor with an attic floor under a steep roof.
+H0483,conflicts,"The 2006 map shape (14.4 × 12 m, 136 m²) is simpler than the register polygon (127 m², eight corners)."
+H0483,conflicts,"Wall colour: grey in the 2014 view from the north, white on the south gable in 2017; either repainting or light. The 2005 colour is open."
 H0609,follow_up,Any ground photo of the shed row south of Pargi tn 3 and 5 before 2009.
 H0609,follow_up,Whose sheds these were (most likely wood sheds and cellars of the stove-heated houses Pargi tn 3 and 5).
 H0609,conflicts,"The 2009 image shows only a pale mark here, so the shed seen in 2005 was gone or roofless four years later; no later view of it standing exists."
 L0660,follow_up,An oblique or ground view before 2009 would show whether the shed already had its later size.
 L0660,conflicts,"The west third of the shape is under tree crowns in 2005, so a low part of the shed there cannot be ruled out."
 L0660,conflicts,The 2009 height value (14.3 m) is tree crowns; the 2019 model gives 3.6 m.
+H0464,follow_up,A ground view before 2010.
+H0464,follow_up,"Whether a 12 m shed was built here after 2017, as the register shape suggests."
+H0464,conflicts,The register shape 121440952 (12.0 × 4.4 m) covers this spot but is more than twice as long as the roof seen in 2005 and 2017.
+H0464,conflicts,The visible roof (about 3 × 4 m) is smaller than the mapped 5.4 × 3.3 m.
 H0603,follow_up,A ground photo of the shed pair before 2009.
 H0603,follow_up,Which of the two sheds survived to 2017.
 H0603,conflicts,In the 2017 view one of the pair H0603/H0602 stands and the other is rubble; the match of each to its map shape is not certain.
@@ -494,3 +514,9 @@ H0514,follow_up,Separate the 2005 car park from the parking area paid for in 201
 H0514,follow_up,kv.ee and kinnisvara24.ee listings for this address refuse this session; try them elsewhere for exterior views.
 H0514,conflicts,Height: 2009 laser 16.0 m above 44.89 m; 2019 model 17.87 m above 43.39 m. Roof tops 60.89 and 61.26 m.
 H0514,conflicts,"An earlier note in this project placed this block in the October 2005 photographs taken behind Mäe 20. Bearings show it is hidden there; those photographs show Koidu tn 85, 83 and 81."
+H0474,follow_up,Who used the shed and for what.
+H0474,follow_up,A ground view from the path east of Tähe tn 4a before 2010.
+H0474,follow_up,Whether the register record 121440952 is a newer building put up after 2017.
+H0474,conflicts,"The register shed of Tähe tn 4d (121440952) is 12.0 × 4.4 m and drawn east–west across the north end, at the place of H0464; the roof seen from 2005 to 2017 is about 15 × 8 m and runs north–south. The register shape may be a later or misdrawn record."
+H0474,conflicts,"No 2019 model exists for this shape, although the shed stands in 2017."
+H0474,conflicts,"Use is not known: store shed, workshop or animal shed."

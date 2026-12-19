@@ -1652,6 +1652,51 @@
     "owner": "H0562"
   },
   {
+    "id": "O-H0483-GARDEN",
+    "name": "Hedged garden of Tähe tn 4",
+    "position": "About 641958–641997 E, 6598761–6598801 N",
+    "description": "Garden square about 40 × 40 m round the house with a hedge on the east and south sides, rows of beds, bushes, a small white hut or greenhouse about 2 × 3 m and a pale round object in the south part.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F1307784"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0483"
+  },
+  {
+    "id": "O-H0483-PATH-S",
+    "name": "Orange-brown path south of the garden",
+    "position": "From about 641942 E, 6598758 N to 642011 E, 6598743 N",
+    "description": "Straight orange-brown surfaced footpath about 70 m long from the side road east-south-east to the pavement of Pargi street, outside the south hedge. It is a pale red-brown strip between hedges in 2017.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F1307784"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0483"
+  },
+  {
+    "id": "O-H0483-TREE-ROW",
+    "name": "Tree row and hedge along Pargi street",
+    "position": "About 641953–642037 E, 6598728–6598743 N",
+    "description": "A dark hedge line along the north side of Pargi street and, east of the path end, a row of about seven small round dark tree crowns at even spacing. Clipped round trees stand there in 2017.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F1307784"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0483"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",

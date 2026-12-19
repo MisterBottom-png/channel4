@@ -1,0 +1,646 @@
+{
+  "id": "H0483",
+  "target": "2005-06",
+  "summary": "Tähe tn 4 is an old detached house, first used in 1931 by the register, standing in its own hedged garden between the timber blocks of Tähe street and Pargi street. It is a log house with board cladding and a brick part, 14.1 × 10.3 m overall, with a steep double-pitched roof over a main body of about 8.3 × 15 m, a small wing on the west and a lower block at the north end. In summer 2005 the roof was pale grey asbestos-cement sheet with a north–south ridge and the west wing had a buff roof. The old pale roof was still on in 2014; by 2017 the house had a new black roof, so the black roof is not right for 2005. Later views show grey to white board walls and a south gable with two ground-floor windows and one attic window. Doors and the 2005 wall colour were not seen.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "EHR",
+    "MAP"
+  ],
+  "reason": "The 2005 orthophoto shows the pale ridged roof on the mapped outline inside a hedged garden; the same roof is there before 2000 and in 2009, and the register gives first use 1931.",
+  "linked_ids": [
+    "H0472",
+    "H0474",
+    "H0464",
+    "H0457",
+    "L0812",
+    "H0434",
+    "H0445"
+  ],
+  "conflicts": [
+    "Height: 7.2 m in the register, 6.7 m in the 2009 laser data, 5.7 m in the 2019 model.",
+    "The register calls the house two-storey with three rooms; the views show one full floor with an attic floor under a steep roof.",
+    "The 2006 map shape (14.4 × 12 m, 136 m²) is simpler than the register polygon (127 m², eight corners).",
+    "Wall colour: grey in the 2014 view from the north, white on the south gable in 2017; either repainting or light. The 2005 colour is open."
+  ],
+  "follow_up": [
+    "A ground photo of the house from the side road or Pargi street, 2003–2007.",
+    "National Archives (ra.ee) plot plans of Kunda borough from the 1930s could confirm the building year and first plan.",
+    "Door position; a porch at the north block is likely but not seen.",
+    "Which part is brick: the register lists log walls with boards and a brick part with ceramic brick facing."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/H0483/inputs/aerial-2005.png",
+        "query": "Direct inspection at 4×",
+        "outcome": "Pale grey ridged roof about 8 × 15 m, ridge north–south, west slope bright, east slope blue-grey. Small buff roof on the west side; lower block at the north end. Hedged garden about 40 × 40 m round the house with beds, a small white hut and a pale round object in its south part.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/H0483/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Side-by-side with 2005",
+        "outcome": "Earlier: same pale roof inside the same garden square. 2009: same roof and garden.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/H0483/inputs/index.png",
+        "query": "Outline and neighbours",
+        "outcome": "Outline covers the roof (overlap with the register polygon 0.71). Shed row H0457 6.5 m north; woodshed H0472 10 m west; large shed H0474 12 m east.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://livekluster.ehr.ee/api/geoinfo/v1/getgeoobjectsbyaddress?address=Kunda%20T%C3%A4he%20tn%204",
+        "query": "Register lookup by the address Tähe tn 4, then the house record 108003940",
+        "outcome": "House 108003940 (first use 1931) and woodshed 120798349 (first use 1931). No permits or notices listed for the house. No association; it is a private house, so there are no annual reports.",
+        "refs": [
+          "EHR"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/H0483/inputs",
+        "query": "brief height record, later_lod2.json, wall_profile_2019.json",
+        "outcome": "2009: ground 53.17 m, 95th percentile of 35 returns 59.84 m (6.66 m). 2019 model: ground 52.76 m, top 58.50 m. Ground by the walls: north 52.8–52.9 m, east 53.04 m, south 53.2–53.4 m, west 53.2–53.4 m.",
+        "refs": [
+          "ALS09",
+          "LOD2",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=1307784",
+        "query": "Oblique frames 1307784 (2017, from south-east) and 143293 (2014, from north) enlarged at full resolution",
+        "outcome": "2014: old pale roof still on. 2017: new black roof, white south gable. No street-level photo and nothing older than 2009 found.",
+        "refs": [
+          "F1307784",
+          "F143293"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=Kunda%20%22T%C3%A4he%204%22%20elamu%201931%20vana%20maja%20Kunda%20linn%20T%C3%A4he%20t%C3%A4nav%20ajalugu",
+        "query": "Kunda \"Tähe 4\" elamu 1931 vana maja Kunda linn Tähe tänav ajalugu (run with the session search tool; one search serves the whole plot of Tähe tn 4, here the house)",
+        "outcome": "No result on this house or its sheds. The only Kunda hits are National Archives catalogue entries for borough maps and photos that do not name this address.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%22T%C3%A4he%204%22%20%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B9%20%D0%B4%D0%BE%D0%BC%201931%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%A2%D1%8F%D1%85%D0%B5%20%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8F",
+        "query": "Кунда \"Tähe 4\" старый дом 1931 улица Тяхе Кунда история (run with the session search tool; one search serves the whole plot of Tähe tn 4, here the house)",
+        "outcome": "No result on this address; general pages on Kunda only.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/H0483/inputs/aerial-2005.png",
+      "pinpoint": "Whole crop at 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The ridged pale roof in the middle of the crop, inside the dark-edged garden square.",
+      "observation": "Ridged roof about 8 m wide and 15 m long, ridge north–south; the west slope is bright pale grey and the east slope blue-grey, so the pitch is steep. A small buff-coloured roof about 4 × 4 m joins the west side near the middle, and the north 4 m of the house is a narrower, lower block. The house stands in the north-east corner of a garden square about 40 × 40 m edged by a dark hedge line on the east and south; inside are green beds in rows, bushes, a small white hut or greenhouse about 2 × 3 m and a pale round object near the south edge. South of the garden an orange-brown path runs straight from the side road east-south-east to the corner of Pargi street.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/H0483/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Same pale roof in the same garden square.",
+      "june_use": "Older than 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/H0483/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Same pale roof; garden and hedge unchanged.",
+      "june_use": "Old roof still on in 2009.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/H0483/inputs/index.png",
+      "pinpoint": "Teal outline H0483 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Teal outline sits on the ridged roof and its west wing.",
+      "observation": "Outline 14.4 × 12 m, 136 m², long axis 4° west of north.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "EHR": {
+      "kind": "register",
+      "date": "retrieved 2026-12-19",
+      "basis": "Live building register record. Field dates are later than 2005 except first use.",
+      "location": "records/H0483/evidence/ehr.json",
+      "original_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003940",
+      "pinpoint": "EHR code 108003940, API https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108003940",
+      "credit": "Ehitisregister, Maa- ja Ruumiamet",
+      "observation": "Name \"elamu\", first use 1931, detached house, existing, 2 storeys, 3 rooms, length 14.1 m, width 10.3 m, height 7.2 m, footprint 129 m², net area 94 m², gross volume 545 m³. Shallow foundation; structure timber and brick; outer walls listed twice, log with timber cladding and brick with ceramic brick facing; timber floors; asbestos-cement roofing; stoves on solid fuel; mains water and electricity; no gas. Corners E,N: 641982.41,6598793.51; 641976.25,6598793.11; 641976.49,6598789.45; 641971.85,6598789.15; 641972.12,6598784.89; 641974.61,6598785.05; 641975.06,6598778.14; 641983.37,6598778.67.",
+      "june_use": "Identity, first use and construction type. Technical fields describe the later register state.",
+      "target_supported": false
+    },
+    "F1307784": {
+      "kind": "photo",
+      "date": "2017-06-15",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0483/evidence/F1307784-2017-06-15.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1307784",
+      "pinpoint": "Crop x 5650–6750, y 3050–3750 of the 7952 × 5304 frame 2017-06-15-12-40-38",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1307784",
+      "visual_check": "Oblique looking north-west. The black-roofed house at upper left, in a garden with a hedge.",
+      "observation": "New black steep double-pitched roof, ridge north–south, with a lower black-roofed wing on the west side. South gable white: two windows on the ground floor and one in the attic. East wall low under the eaves, white, with one window seen. A clipped hedge runs along the east and south sides of the garden; a tall spruce stands at the north-east corner; a dark low tunnel or covered heap lies in the south-west of the garden.",
+      "june_use": "Form, gable windows and hedge; the roof skin is later than 2014.",
+      "target_supported": false
+    },
+    "F143293": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0483/evidence/F143293-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=143293",
+      "pinpoint": "Crop x 1350–1850, y 1220–1520 of the 6000 × 4000 frame 2014-05-16-09-46-08, enlarged 3×",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 143293",
+      "visual_check": "Oblique from the north, south at the top. The steep pale-roofed house in the middle, behind the low shed row.",
+      "observation": "Old pale grey sheet roof, steep double pitch, ridge running away from the camera. A lower block with its own roof on the north end and a lean-to on the west side. Walls grey. A clipped hedge on the east and north-east.",
+      "june_use": "Shows the old roof still on nine years after the target, so the 2005 roof was this one.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/H0483/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 53.17 m, upper returns p95 59.84 m from 35 returns, height 6.66 m.",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    },
+    "LOD2": {
+      "kind": "other",
+      "date": "2019 survey, model updated 2021",
+      "basis": "Dates stated in the file.",
+      "location": "records/H0483/inputs/later_lod2.json",
+      "pinpoint": "ETAK 312562 faces",
+      "credit": "Maa- ja Ruumiamet, 3D building model from 2019 low-altitude laser scanning",
+      "observation": "Ground 52.76 m, top 58.50 m.",
+      "june_use": "Later measurement of the shell.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/H0483/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Median ground at 1 m: north end 52.81–52.87 m, east side 53.04 m, south end 53.17–53.38 m, west side 53.18–53.38 m.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "identity_and_use": {
+      "state": "observed",
+      "detail": "Detached dwelling house Tähe tn 4, register code 108003940.",
+      "refs": [
+        "A05",
+        "MAP",
+        "EHR"
+      ],
+      "values": {}
+    },
+    "june_existence_and_condition": {
+      "state": "observed",
+      "detail": "Standing in summer 2005 with a whole pale roof in a tended garden.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "inferred",
+      "detail": "First use 1931 by the register. Old asbestos-cement roof on until at least May 2014; new black roof by June 2017. No other dated works.",
+      "refs": [
+        "EHR",
+        "F143293",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "measured_later",
+      "detail": "Main body about 8.3 × 15 m with the ridge 4° west of north; west wing about 4.6 × 4.3 m; the north 4 m is a narrower block about 6.2 m wide. Overall 14.1 × 10.3 m.",
+      "refs": [
+        "EHR",
+        "MAP",
+        "A05"
+      ],
+      "values": {
+        "length_m": 14.1,
+        "width_m": 10.3,
+        "axis_deg": 176.0
+      }
+    },
+    "construction_and_materials": {
+      "state": "measured_later",
+      "detail": "Log walls with board cladding and a part in brick with ceramic brick facing; timber floors; shallow foundation; asbestos-cement roofing as registered.",
+      "refs": [
+        "EHR"
+      ],
+      "values": {}
+    },
+    "basement_plinth_raised_voids": {
+      "state": "unknown",
+      "detail": "The foot of the walls is hidden by hedge and garden plants in every view.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "measured_later",
+      "detail": "One full floor and an attic floor under a steep roof; top about 6.7 m above the 2009 ground.",
+      "refs": [
+        "EHR",
+        "ALS09",
+        "LOD2",
+        "F1307784"
+      ],
+      "values": {
+        "top95_m": 59.84,
+        "ground_m": 53.17
+      }
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "observed",
+      "detail": "Steep double-pitched roof, ridge north–south, pale grey sheet in 2005; separate buff roof on the west wing and a lower roof on the north block. Chimneys cannot be picked out in 2005.",
+      "refs": [
+        "A05",
+        "F143293"
+      ],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "inferred",
+      "detail": "South gable toward Pargi street: two ground-floor windows and one attic window, as in 2017.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "unknown",
+      "detail": "North end: a lower block, probably a porch or kitchen, half hidden behind the shed row in 2014; openings not seen.",
+      "refs": [
+        "F143293"
+      ],
+      "values": {}
+    },
+    "left_return": {
+      "state": "inferred",
+      "detail": "East wall low under the eaves with at least one window in 2017; the rest is behind the hedge.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "right_return": {
+      "state": "unknown",
+      "detail": "West side with the wing: hidden by trees in 2017 and seen only as roofs in 2014.",
+      "refs": [
+        "F143293"
+      ],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "observed",
+      "detail": "West wing about 4.6 × 4.3 m with its own buff roof in 2005; narrower block at the north end.",
+      "refs": [
+        "A05",
+        "EHR"
+      ],
+      "values": {}
+    },
+    "window_and_door_schedule": {
+      "state": "unknown",
+      "detail": "Three windows on the south gable and one on the east wall are seen in 2017; other windows and all doors are not seen.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "balconies_galleries_canopies": {
+      "state": "inferred",
+      "detail": "No balcony on the south gable or east wall in 2017.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "unknown",
+      "detail": "No door is seen in any source; the garden layout suggests an entrance from the north or west.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "unknown",
+      "detail": "Walls grey in 2014 and white in 2017; the colour in 2005 is not known.",
+      "refs": [
+        "F143293",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "not_applicable",
+      "detail": "Private dwelling.",
+      "refs": [
+        "EHR"
+      ],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "measured_later",
+      "detail": "Stoves on solid fuel; mains water and electricity; no gas.",
+      "refs": [
+        "EHR"
+      ],
+      "values": {}
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "measured_later",
+      "detail": "Nearly level; ground about 0.4 m higher at the south end (53.2–53.4 m) than at the north end (52.8–52.9 m).",
+      "refs": [
+        "WALL19"
+      ],
+      "values": {}
+    },
+    "route_to_street_and_next_junction": {
+      "state": "observed",
+      "detail": "The plot lies east of the side road between Tähe and Pargi streets, about 20 m from it; Pargi street is 45 m south across the garden and a grass strip.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "observed",
+      "detail": "Garden beds and grass round the house; an orange-brown path runs outside the south hedge. No paved yard.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "unknown",
+      "detail": "No pole or lamp can be made out at the house in 2005.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "observed",
+      "detail": "A dark hedge line edges the garden on the east and south in 2005; a clipped hedge stands on the same lines in 2014 and 2017. Gates not seen.",
+      "refs": [
+        "A05",
+        "F1307784",
+        "F143293"
+      ],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "observed",
+      "detail": "Woodshed H0472 10 m west across the garden; a small white hut or greenhouse in the south part of the garden; shed row H0457 along the north edge.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "unknown",
+      "detail": "A pale round object about 3 m across near the south edge of the garden is not identified (pool, tank or bed cover).",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "observed",
+      "detail": "Rows of beds and bushes fill the garden west and south of the house; larger crowns at its north-west.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "observed",
+      "detail": "Timber blocks Tähe tn 4a 18 m north-east and Tähe tn 2 20 m north-west; open grass and the path to Pargi street on the south.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "observed",
+      "detail": "Summer, full leaf, garden beds in growth; no vehicle on the plot.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "measured_later",
+      "detail": "Three rooms, net area 94 m²; the only pre-war private house among the 1960s timber blocks of this quarter.",
+      "refs": [
+        "EHR"
+      ],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "inferred",
+      "detail": "Roof form and ridge of 2005 match the old roof seen in 2014; plan parts match the register polygon.",
+      "refs": [
+        "A05",
+        "F143293",
+        "EHR"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [
+    {
+      "id": "O-H0483-GARDEN",
+      "name": "Hedged garden of Tähe tn 4",
+      "position": "About 641958–641997 E, 6598761–6598801 N",
+      "description": "Garden square about 40 × 40 m round the house with a hedge on the east and south sides, rows of beds, bushes, a small white hut or greenhouse about 2 × 3 m and a pale round object in the south part.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    },
+    {
+      "id": "O-H0483-PATH-S",
+      "name": "Orange-brown path south of the garden",
+      "position": "From about 641942 E, 6598758 N to 642011 E, 6598743 N",
+      "description": "Straight orange-brown surfaced footpath about 70 m long from the side road east-south-east to the pavement of Pargi street, outside the south hedge. It is a pale red-brown strip between hedges in 2017.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    },
+    {
+      "id": "O-H0483-TREE-ROW",
+      "name": "Tree row and hedge along Pargi street",
+      "position": "About 641953–642037 E, 6598728–6598743 N",
+      "description": "A dark hedge line along the north side of Pargi street and, east of the path end, a row of about seven small round dark tree crowns at even spacing. Clipped round trees stand there in 2017.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    }
+  ],
+  "shared_object_refs": [],
+  "parts": [
+    {
+      "id": "P-ROOF",
+      "name": "Main roof",
+      "position": "Main body",
+      "description": "Steep double pitch, ridge north–south, pale grey asbestos-cement sheet in 2005 (black only from 2014–2017).",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F143293"
+      ],
+      "values": {
+        "model_colour": "pale grey sheet"
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-WING",
+      "name": "West wing",
+      "position": "West side near the middle",
+      "description": "About 4.6 × 4.3 m with a buff roof in 2005.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "EHR"
+      ],
+      "values": {
+        "length_m": 4.6,
+        "width_m": 4.3
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-S",
+      "name": "South gable",
+      "position": "End toward Pargi street",
+      "description": "Two ground-floor windows and one attic window; from 2017.",
+      "status": "inferred",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {
+        "windows": 3
+      },
+      "confidence": "medium"
+    }
+  ],
+  "validation": [
+    {
+      "test": "Register polygon and 2006 map outline against the 2005 roof",
+      "result": "Main body, west wing and north block all show as separate roofs at the registered places.",
+      "limitation": "Roof overhang; 0.5 m pixels.",
+      "refs": [
+        "EHR",
+        "MAP",
+        "A05"
+      ]
+    },
+    {
+      "test": "2005 roof against the 2014 and 2017 views",
+      "result": "Pale roof of 2005 is the old sheet roof still on in 2014; the black roof of 2017 is later.",
+      "limitation": "No view between 2009 and 2014.",
+      "refs": [
+        "A05",
+        "F143293",
+        "F1307784"
+      ]
+    }
+  ],
+  "model_limit": "partial_detail"
+}
