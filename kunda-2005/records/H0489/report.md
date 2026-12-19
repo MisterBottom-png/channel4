@@ -8,7 +8,7 @@ present · partial_detail
 
 The 2005 orthophoto shows the near-white roof on the mapped outline; the same roof is there before 2000 and in 2009, and the register gives first use 1961. [A05, EARLY, LATE, EHR, MAP]
 
-Related IDs  H0479, H0491, H0409, H0503, H0475
+Related IDs  H0479, H0491, H0409, H0503, H0475, H0549
 
 ## Findings
 
@@ -204,7 +204,7 @@ Roof outline, ridge and five chimney marks of 2005 match the five chimneys of th
 - **refs**  ["A05", "LATE", "F148083"]
 - **values**  {}
 - **confidence**  low
-- **also seen from**  []
+- **also seen from**  ["H0549"]
 
 ### Footpaths on the lawn west and south of Pioneeri tn 4
 

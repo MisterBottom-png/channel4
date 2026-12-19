@@ -229,3 +229,10 @@ Last updated 2026-12-19, first research session.
 - L0750 filed as present / partial_detail (it stood in 2005; it is not a duplicate of H0491 although the 2006 map joins the two). Register 108033285; catalogue card photobuildings.com/object/193756 saved: project 1980 (Eesti Maaehitusprojekt, architect E. Hein), finished 1986, cellar rooms.
 - 2005: blue-grey flat roof with about ten dark dots, hard strip before the street front, road round the south-west end to a low rear yard (object O-L0750-SERVICE-ROAD). Ground falls about 2.3 m front to rear.
 - Front details (shop bay, arched porch, red-brown door, small windows) come only from 2014/2017 obliques. Open: 2005 sign and firm, frames, whether the porch is original; the 1980 project drawings. Searches in Estonian and Russian found nothing.
+
+## Ehitajate tn 9 (filed)
+
+- H0549 filed as present / partial_detail. Register 108004239, first use 1959, one-storey plastered brick works building of five parts (hall, south lean-to, east wing, west wing with chimney, north-west annex). Catalogue card photobuildings.com/object/196606 files it as a boiler plant used as car workshops, with no dates; the use in 2005 is open.
+- 2005 roofs: hall and east wing blue-grey, west wing and lean-to dark, annex near white; dark grey felt by 2014. Wall colour (pale yellow-cream) known only from 2014.
+- The playground patch north-east of it is the object O-H0489-PLAY-PATCH (owned by H0489; H0549 added to its also_seen_from). New objects: O-H0549-POST-ROW (fence posts), O-H0549-YARD-SW.
+- Leads: what the building was built as in 1959; ground photo of the east face.

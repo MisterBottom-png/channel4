@@ -1727,7 +1727,9 @@
     ],
     "values": {},
     "confidence": "low",
-    "also_seen_from": [],
+    "also_seen_from": [
+      "H0549"
+    ],
     "owner": "H0489"
   },
   {
@@ -1824,6 +1826,36 @@
     "confidence": "medium",
     "also_seen_from": [],
     "owner": "L0750"
+  },
+  {
+    "id": "O-H0549-POST-ROW",
+    "name": "Row of concrete posts north of Ehitajate tn 9",
+    "position": "From about 641660 E, 6598745 N to 641690 E, 6598738 N",
+    "description": "Thin dark line along the north side of the plot in 2005; about twelve short concrete fence posts without panels in 2014 and 2017.",
+    "status": "inferred",
+    "refs": [
+      "A05",
+      "F1307784",
+      "F148083"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [],
+    "owner": "H0549"
+  },
+  {
+    "id": "O-H0549-YARD-SW",
+    "name": "Bare yard south-west of Ehitajate tn 9",
+    "position": "About 641630–641648 E, 6598697–6598712 N",
+    "description": "Bare sand-coloured working yard in 2005 between the west wing and the south lean-to, reached by a track from the south.",
+    "status": "observed",
+    "refs": [
+      "A05"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0549"
   },
   {
     "id": "O-H0514-ROAD-NW",
