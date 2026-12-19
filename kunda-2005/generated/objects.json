@@ -1938,6 +1938,21 @@
     "owner": "H0601"
   },
   {
+    "id": "O-H0597-YARD-W",
+    "name": "Working yard west of Ehitajate tn 7a",
+    "position": "About 641598–641610 E, 6598645–6598685 N",
+    "description": "Pale bare strip along the west wall with heaps and many small pale objects in 2005, and a line of pale debris reaching about 20 m west; boats and scrap lie there in 2014.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F143293"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0597"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",

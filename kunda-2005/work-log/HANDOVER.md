@@ -255,3 +255,9 @@ Last updated 2026-12-19, first research session.
 - Object O-H0601-LOOP-TRACK lists H0597 in also_seen_from: when H0597 is filed, put 'O-H0601-LOOP-TRACK' in its shared_object_refs.
 - Catalogue card photobuildings.com/object/195882 ("Ehitajate, 7", fire depot, type project TD-3, now car workshops) most likely describes H0597 (Ehitajate tn 7a), which has a tower in the 2014 view.
 - Leads: use in 2005; photo before 2014; building year.
+
+## Ehitajate tn 7a (filed)
+
+- H0597 filed as present / partial_detail. Register 108004367 "pesumaja" (laundry), no year; catalogue card 195882 files a fire depot of type project TD-3 (now car workshops). Hall 38.8 × 17.7 m with a tower about 13.7 m high and a flat annex at the north end; the tower and its shadow are clear in 2005.
+- Run-down grey render and black felt roof in 2014/2017. Use in 2005, building year and hall eaves height are open. Object O-H0597-YARD-W; shared ref O-H0601-LOOP-TRACK (reciprocal done).
+- Lead: municipal paper "Meie Kodu" November 2014 (viru-nigula.ee) has a piece on 100 years of the Kunda fire brigade that may name the old depot.

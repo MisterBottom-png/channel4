@@ -1,0 +1,681 @@
+{
+  "id": "H0597",
+  "target": "2005-06",
+  "summary": "Ehitajate tn 7a is a one-storey hall about 39 × 18 m with a square tower about 14 m high and a low flat-roofed annex at its north end. A volunteer catalogue files a fire depot of type project TD-3 on this street, which fits the tower; the building register calls the building a laundry (pesumaja). In summer 2005 the hall had a dark roof with pale patches, the tower top and annex roof were pale, and a bare yard with pale heaps lay along the west side. Photos of 2014 and 2017 show grey plastered walls and a worn black felt roof with plants growing on it. What the building was used for in 2005 and its building year are not established.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "EHR",
+    "MAP"
+  ],
+  "reason": "The 2005 orthophoto shows the dark hall roof, the pale tower top with its long shadow and the annex on the registered outline; the same shapes are there before 2000 and in 2009.",
+  "linked_ids": [
+    "H0601",
+    "H0622",
+    "H0642",
+    "H0549"
+  ],
+  "conflicts": [
+    "Use: laundry in the register, fire depot (now car workshops) in the catalogue, whose card carries the address Ehitajate 7 and not 7a. The tower fits a fire depot's hose-drying tower; the two uses may follow one another, but no dated document says so.",
+    "The register gives no first-use date and lists wall and roof materials as \"other\".",
+    "Height: 13.7 m (95th percentile, 2009) and 15.5 m in the 2019 model refer to the tower; the hall is far lower and its eaves height is not measured.",
+    "The 2006 map outline (39.1 × 18.6 m, 672 m²) is larger than the register polygon (618 m²)."
+  ],
+  "follow_up": [
+    "What the building was in 2005 (laundry, workshop, store or empty) and who owned it.",
+    "Building year and the original fire-depot layout; type project TD-3 drawings would give the tower and door dimensions.",
+    "A ground photo of the north end with the doors, from any year.",
+    "Height of the hall eaves from the 2009 point cloud by part, separating hall, annex and tower."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/H0597/inputs/aerial-2005.png",
+        "query": "Direct inspection at 4×",
+        "outcome": "Dark grey roof about 39 × 18 m with paler rectangular patches, long axis north-north-east. At the north end two pale roofs side by side, about 6 × 6 m each, and from them a black shadow about 12 m long falling north-north-west. A small pale lean-to on the east side near the south end. Along the west side a pale bare strip with heaps and small pale objects, inside a pale gravel track that loops round the building.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/H0597/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Side-by-side with 2005",
+        "outcome": "Earlier: same outline, roof pale with dark streaks, the tower shadow present. 2009: same outline, roof darker with pale patches; heaps on the west yard.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/H0597/inputs/index.png",
+        "query": "Outline and neighbours",
+        "outcome": "The 2006 map outline fits the roofs (overlap with the register polygon 0.88). Ehitajate tn 7 11 m east, a shed of Ehitajate tn 5 9 m south, Ehitajate tn 9 22 m north.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=Kunda%20vana%20tulet%C3%B5rjedepoo%20Ehitajate%20t%C3%A4nav%20pesumaja%20%22Ehitajate%207a%22%20torn%20hoone%20ajalugu",
+        "query": "Kunda vana tuletõrjedepoo Ehitajate tänav pesumaja \"Ehitajate 7a\" torn hoone ajalugu (run with the session search tool)",
+        "outcome": "Twelve results: old plot plans of Kunda, the oldest fire station in Tallinn, heritage course papers. Nothing on this building.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%D1%81%D1%82%D0%B0%D1%80%D0%BE%D0%B5%20%D0%BF%D0%BE%D0%B6%D0%B0%D1%80%D0%BD%D0%BE%D0%B5%20%D0%B4%D0%B5%D0%BF%D0%BE%20%D1%81%20%D0%B1%D0%B0%D1%88%D0%BD%D0%B5%D0%B9%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20Ehitajate%20%D0%BF%D1%80%D0%B0%D1%87%D0%B5%D1%87%D0%BD%D0%B0%D1%8F%20%22Ehitajate%207a%22%20%D1%82%D0%B8%D0%BF%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%A2%D0%94-3",
+        "query": "Кунда старое пожарное депо с башней улица Ehitajate прачечная \"Ehitajate 7a\" типовой проект ТД-3 (run with the session search tool)",
+        "outcome": "Ten results: the municipal paper of November 2014 on the centenary of the Kunda volunteer fire brigade (no building or address named in the excerpt), a hose tower in Kuressaare, general pages on Kunda. Nothing on this building.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://photobuildings.com/object/195882/",
+        "query": "Catalogue card; register record 108004367",
+        "outcome": "Catalogue: fire depot of type project TD-3, now car workshops, no dates. Register: pesumaja, other service building, one storey, footprint 618 m², net area 516.1 m², volume 3,008 m³, roll roofing, local water and sewer, solid-fuel boiler; no first-use date and no permits listed.",
+        "refs": [
+          "PB",
+          "EHR"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/H0597/inputs",
+        "query": "brief height record, later_lod2.json, wall_profile_2019.json",
+        "outcome": "2009: ground 53.34 m, 95th percentile of 204 returns 67.06 m (13.7 m, the tower). 2019 model: ground 52.2 m, top 67.65 m. Ground by the walls: east 53.4–53.5 m, south and west 53.1 m, north end 52.8 m.",
+        "refs": [
+          "ALS09",
+          "LOD2",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=143293",
+        "query": "Oblique frames 143293 and 148083 (May 2014) and 1307784 (June 2017) enlarged at full resolution",
+        "outcome": "Tower, annex, roof and the east and west sides seen in 2014 and 2017. No street-level photo and nothing older than 2009 found.",
+        "refs": [
+          "F143293",
+          "F148083",
+          "F1307784"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/H0597/inputs/aerial-2005.png",
+      "pinpoint": "Centre of the crop at 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The dark roof with pale pieces at its top end, left of the near-white roof of Ehitajate tn 7.",
+      "observation": "Dark grey roof about 39 m long and 18 m wide with several paler rectangular patches, long axis north-north-east. At the north end, where the plan narrows to about 12 m, two pale roofs lie side by side, each about 6 m square; a black shadow about 12 m long falls from them to the north-north-west, far longer than the shadows of the one-storey houses nearby. A small pale lean-to roof on the east side near the south end, and a step in the east wall near the north end with a black shadow. Along the west side a pale bare strip about 8 m wide with heaps and many small pale objects, and a line of pale debris running west from it. A pale gravel track loops round the north, west and south sides.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/H0597/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Same outline; roof pale with dark streaks; long shadow from the north end.",
+      "june_use": "Older than 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/H0597/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Same outline; darker roof with pale patches; heaps on the west yard.",
+      "june_use": "No change of outline by 2009.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/H0597/inputs/index.png",
+      "pinpoint": "Teal outline H0597 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Teal outline fits the dark roof and the pale north end.",
+      "observation": "Outline 39.1 × 18.6 m, 672.1 m², axis 13.9°, recorded 2006.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "EHR": {
+      "kind": "register",
+      "date": "retrieved 2026-12-19",
+      "basis": "Live building register record. Field dates are later than 2005 except first use.",
+      "location": "records/H0597/evidence/ehr.json",
+      "original_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004367",
+      "pinpoint": "EHR code 108004367, API https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108004367",
+      "credit": "Ehitisregister, Maa- ja Ruumiamet",
+      "observation": "Name \"pesumaja\" (laundry), use other service building, existing, no first-use date, 1 storey, footprint 618 m², closed net area 516.1 m², gross volume 3,008 m³. Shallow foundation; walls, floors and roof structure listed as \"other\"; roll roofing; local water supply and sewer, mains electricity, local heating with a solid-fuel boiler. Corners E,N: 641631.93,6598668.42; 641626.91,6598669.72; 641630.21,6598682.47; 641618.15,6598685.6; 641608.39,6598648; 641625.48,6598643.56.",
+      "june_use": "Identity, first use and construction type. Technical fields describe the later register state.",
+      "target_supported": false
+    },
+    "PB": {
+      "kind": "document",
+      "date": "read 2026-12-19",
+      "basis": "Date the catalogue page was opened.",
+      "location": "records/H0597/evidence/photobuildings-195882.html",
+      "original_url": "https://photobuildings.com/object/195882/",
+      "pinpoint": "Object card \"Кунда, Ehitajate, 7\"",
+      "credit": "PhotoBuildings, volunteer building catalogue, CC-BY-SA",
+      "observation": "Filed under the series \"fire depots, watch posts and towers\", type project TD-3, in use, purpose given as car workshops (Автомастерские). The card gives the address as Ehitajate 7; no year, text or photograph.",
+      "june_use": "Names the building type (fire depot with tower); the match to this building rests on the tower seen in the photos, not on the address.",
+      "target_supported": false
+    },
+    "F143293": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0597/evidence/F143293-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=143293",
+      "pinpoint": "Crop x 4430–4780, y 1620–1960 of the 6000 × 4000 frame 2014-05-16-09-46-08, enlarged 3×",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 143293",
+      "visual_check": "Oblique from the north, south at the top. The building with the black roof and the square tower in the lower middle.",
+      "observation": "Square tower of pale grey render at the north end, about three storeys high, with a flat top and a small louvred opening near the top of its north side. Beside it on the east a low flat-roofed annex with a roof hatch or box, a window and a red-brown garage door in its north wall. The hall roof behind is black felt with many pale patches, torn strips and a plant growing on it; a red-brown patch near the tower. The west side has dark openings low down and boats and debris lying beside it; a concrete slab lies on the east side by the annex.",
+      "june_use": "Shows the tower and annex in a run-down state nine years after the target.",
+      "target_supported": false
+    },
+    "F148083": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0597/evidence/F148083-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=148083",
+      "pinpoint": "Crop x 0–300, y 2020–2380 of the 6000 × 4000 frame 2014-05-16-10-53-53, enlarged 3×",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 148083",
+      "visual_check": "Oblique looking north-west. The black roof with the pale tower at its far end, left of the house Ehitajate tn 7.",
+      "observation": "East side: grey plastered wall with a small porch or shed against it near the south end and a pale double door further north; the black felt roof slopes gently and carries pale strips near the south end. The tower rises about two storeys above the roof. A concrete forecourt lies before the annex with stored things on it.",
+      "june_use": "East side nine years after the target.",
+      "target_supported": false
+    },
+    "F1307784": {
+      "kind": "photo",
+      "date": "2017-06-15",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0597/evidence/F1307784-2017-06-15.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1307784",
+      "pinpoint": "Crop x 1250–2000, y 1850–2350 of the 7952 × 5304 frame 2017-06-15-12-40-38",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1307784",
+      "visual_check": "Oblique looking north-west. The dark roof with the tower at the top of the crop.",
+      "observation": "Same state in 2017: grey walls, black felt roof with plants on it, the small porch on the east side with a bush beside it, two cars before the annex. The south end wall is blank with one small window.",
+      "june_use": "Twelve years after the target; the building is unchanged since 2014.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/H0597/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 53.34 m, upper returns p95 67.06 m from 204 returns, height 13.72 m; the top value belongs to the tower.",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    },
+    "LOD2": {
+      "kind": "other",
+      "date": "2019 survey, model updated 2021",
+      "basis": "Dates stated in the file.",
+      "location": "records/H0597/inputs/later_lod2.json",
+      "pinpoint": "ETAK 471041 faces",
+      "credit": "Maa- ja Ruumiamet, 3D building model from 2019 low-altitude laser scanning",
+      "observation": "Ground 52.2 m, top 67.65 m.",
+      "june_use": "Later measurement of the shell.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/H0597/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Median ground at 1 m: east side 53.48 m, south end 53.14 m, west side 53.13 m, north end 52.81 m, east side of the annex 53.37 m.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "identity_and_use": {
+      "state": "measured_later",
+      "detail": "Building Ehitajate tn 7a, register code 108004367, registered as a laundry; by its tower most likely the former fire depot of the catalogue. Use in 2005 not established.",
+      "refs": [
+        "EHR",
+        "PB",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "june_existence_and_condition": {
+      "state": "observed",
+      "detail": "Standing in summer 2005 with a whole patched roof; the bare yard with heaps on the west shows some working use.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "inferred",
+      "detail": "Standing before 2000 with the tower. Roof patched by 2005; worn and overgrown by 2014; no rebuilding seen up to 2017.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "F143293",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "measured_later",
+      "detail": "Hall 38.8 m long on the west side and 17.7 m wide; the north end narrows to 12.5 m for the last 13.2 m, holding the tower and the annex; long axis 13.9° east of north.",
+      "refs": [
+        "EHR",
+        "A05"
+      ],
+      "values": {
+        "length_m": 38.8,
+        "width_m": 17.7,
+        "north_part_m": [
+          12.5,
+          13.2
+        ],
+        "axis_deg": 13.9
+      }
+    },
+    "construction_and_materials": {
+      "state": "inferred",
+      "detail": "Rendered masonry walls and a felt roll roof by the photos; the register lists the materials only as \"other\".",
+      "refs": [
+        "F143293",
+        "F148083",
+        "EHR"
+      ],
+      "values": {}
+    },
+    "basement_plinth_raised_voids": {
+      "state": "unknown",
+      "detail": "No plinth or cellar can be made out; none is registered.",
+      "refs": [
+        "EHR",
+        "F148083"
+      ],
+      "values": {}
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "measured_later",
+      "detail": "One-storey hall; the tower top lies about 13.7 m above the ground (2009). Hall eaves height not measured.",
+      "refs": [
+        "ALS09",
+        "EHR"
+      ],
+      "values": {
+        "tower_top95_m": 67.06,
+        "ground_m": 53.34
+      }
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "observed",
+      "detail": "Low-pitched hall roof, dark grey with pale patches in 2005; pale flat tops on the tower and annex. Black felt with torn strips in 2014.",
+      "refs": [
+        "A05",
+        "F143293"
+      ],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "inferred",
+      "detail": "North end: the square tower with a small louvred opening near the top and, east of it, the low annex with a window and a red-brown garage door; from May 2014.",
+      "refs": [
+        "F143293"
+      ],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "inferred",
+      "detail": "South end: blank grey wall with one small window; from June 2017.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "left_return": {
+      "state": "inferred",
+      "detail": "East side: grey plastered wall with a small porch near the south end and a pale double door further north; from 2014 and 2017.",
+      "refs": [
+        "F148083",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "right_return": {
+      "state": "inferred",
+      "detail": "West side: wall with dark openings low down, facing the bare yard; seen only at a steep angle in 2014.",
+      "refs": [
+        "F143293"
+      ],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "inferred",
+      "detail": "Tower about 5–6 m square at the north end and a flat-roofed annex of like size beside it on the east.",
+      "refs": [
+        "A05",
+        "F143293"
+      ],
+      "values": {
+        "tower_side_m": 6.0
+      }
+    },
+    "window_and_door_schedule": {
+      "state": "unknown",
+      "detail": "One garage door and one window in the annex, a double door and a porch door on the east, one small south window; no full count, and the 2005 state of the openings is not known.",
+      "refs": [
+        "F143293",
+        "F148083",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "balconies_galleries_canopies": {
+      "state": "not_applicable",
+      "detail": "None on a building of this kind and none seen.",
+      "refs": [
+        "F148083"
+      ],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "inferred",
+      "detail": "Vehicle door in the north wall of the annex; a double door and a small porch on the east side.",
+      "refs": [
+        "F143293",
+        "F148083"
+      ],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "unknown",
+      "detail": "Pale grey render, stained, in 2014–2017; the finish of 2005 is not known but nothing suggests a repaint.",
+      "refs": [
+        "F143293",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "unknown",
+      "detail": "No sign can be seen in any view.",
+      "refs": [
+        "F148083"
+      ],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "measured_later",
+      "detail": "Local water and sewer, mains electricity, solid-fuel boiler by the register; a box or hatch on the annex roof in 2014.",
+      "refs": [
+        "EHR",
+        "F143293"
+      ],
+      "values": {}
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "measured_later",
+      "detail": "Nearly level: 53.5 m on the east, 53.1 m on the west and south, 52.8 m at the north end.",
+      "refs": [
+        "WALL19"
+      ],
+      "values": {
+        "east_m": 53.48,
+        "west_m": 53.13,
+        "north_m": 52.81
+      }
+    },
+    "route_to_street_and_next_junction": {
+      "state": "observed",
+      "detail": "Reached by the gravel track that leaves the street north of Ehitajate tn 7 and loops round the building.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "observed",
+      "detail": "Gravel track on all sides; a pale bare strip along the west side with heaps; a pale hard patch before the annex.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "unknown",
+      "detail": "No pole can be made out by the building in 2005.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "inferred",
+      "detail": "No fence in 2005; a red-brown board fence runs south-west of the building in 2014, along the next plot.",
+      "refs": [
+        "A05",
+        "F148083"
+      ],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "observed",
+      "detail": "Bare working yard about 8 m wide along the west side with heaps and small pale objects, and a line of pale debris running west from it.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "not_applicable",
+      "detail": "Works building; nothing of the kind seen.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "observed",
+      "detail": "Rough grass with bushes west and north of the track; a small green patch between the building and Ehitajate tn 7 near the north end.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "observed",
+      "detail": "Ehitajate tn 7 across the track to the east, the sheds of Ehitajate tn 5 to the south, open rough ground to the west.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "observed",
+      "detail": "Summer, full leaf; no vehicle at the building; stored material on the west yard.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "inferred",
+      "detail": "Fire-depot form: a vehicle hall with a square hose-drying tower beside the vehicle doors at one end; the catalogue names type project TD-3.",
+      "refs": [
+        "PB",
+        "F143293",
+        "A05"
+      ],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "inferred",
+      "detail": "The pale tower top, its long shadow and the annex of 2005 match the tower and annex photographed in 2014.",
+      "refs": [
+        "A05",
+        "F143293",
+        "ALS09"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [
+    {
+      "id": "O-H0597-YARD-W",
+      "name": "Working yard west of Ehitajate tn 7a",
+      "position": "About 641598–641610 E, 6598645–6598685 N",
+      "description": "Pale bare strip along the west wall with heaps and many small pale objects in 2005, and a line of pale debris reaching about 20 m west; boats and scrap lie there in 2014.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F143293"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    }
+  ],
+  "shared_object_refs": [
+    "O-H0601-LOOP-TRACK"
+  ],
+  "parts": [
+    {
+      "id": "P-HALL",
+      "name": "Hall",
+      "position": "South three quarters of the plan",
+      "description": "One-storey hall with a low-pitched dark patched roof in 2005; grey rendered walls in 2014.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "EHR",
+        "F148083"
+      ],
+      "values": {
+        "length_m": 25.7,
+        "width_m": 17.7,
+        "roof_2005": "dark grey with pale patches"
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-TOWER",
+      "name": "Tower",
+      "position": "North end, west part",
+      "description": "Square rendered tower with a flat pale top, about 13.7 m high, with a small louvred opening near the top.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "ALS09",
+        "F143293"
+      ],
+      "values": {
+        "height_m": 13.7,
+        "side_m": 6.0
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-ANNEX",
+      "name": "Annex",
+      "position": "North end, east of the tower",
+      "description": "Low flat-roofed part with a pale roof in 2005; a window and a red-brown garage door in its north wall in 2014.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F143293"
+      ],
+      "values": {
+        "garage_doors": 1,
+        "roof_2005": "pale"
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-PORCH-E",
+      "name": "East porch",
+      "position": "East side near the south end",
+      "description": "Small lean-to porch with a pale roof in 2005, still there in 2017.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
+      "values": {
+        "count": 1
+      },
+      "confidence": "medium"
+    }
+  ],
+  "validation": [
+    {
+      "test": "Register polygon and 2006 map outline against the 2005 roofs",
+      "result": "Both fit, with the narrower north end.",
+      "limitation": "The polygon does not separate tower and annex.",
+      "refs": [
+        "EHR",
+        "MAP",
+        "A05"
+      ]
+    },
+    {
+      "test": "2005 shadow length against the 2009 height and the 2014 photos",
+      "result": "The long shadow at the north end agrees with a tower about 14 m high, which the 2014 photos show.",
+      "limitation": "Hall eaves height is not measured.",
+      "refs": [
+        "A05",
+        "ALS09",
+        "F143293"
+      ]
+    }
+  ],
+  "model_limit": "partial_detail"
+}
