@@ -647,7 +647,10 @@
       ]
     }
   ],
-  "shared_object_refs": [],
+  "shared_object_refs": [
+    "O-G0313-LANE",
+    "O-G0313-TRAFO"
+  ],
   "parts": [
     {
       "id": "P-ROOF",

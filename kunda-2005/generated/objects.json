@@ -636,6 +636,72 @@
     "owner": "H0211"
   },
   {
+    "id": "O-G0313-LANE",
+    "name": "Lane from the Koidu street junction east past the water works",
+    "position": "From about 641686 E, 6599050 N east to 641800 E, 6599060 N and on to the kindergarten",
+    "description": "Pale hard-surfaced lane about 4 m wide. Works track joins it at about 641752 E.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [
+      "H0211"
+    ],
+    "owner": "G0313"
+  },
+  {
+    "id": "O-G0313-FOOTPATH-S",
+    "name": "Footpath parallel to the lane",
+    "position": "About 20 m south of the lane, from the main pedestrian road east to the kindergarten",
+    "description": "Narrow pale path about 1.5 m wide through grass and under the spruce.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "G0313"
+  },
+  {
+    "id": "O-G0313-SPRUCE-BELT",
+    "name": "Spruce belt south of the lane",
+    "position": "Between lane and footpath, about 641700–641800 E",
+    "description": "About fifteen tall spruce in a loose double row; shadows 15–20 m long in the 2005 image, so trees of roughly 15–20 m.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "G0313"
+  },
+  {
+    "id": "O-G0313-TRAFO",
+    "name": "Transformer by the works track (map symbol S1397)",
+    "position": "641741.9 E, 6599092.4 N by the 2006 map; white box seen about 3 m east of that in 2019",
+    "description": "Small kiosk-type transformer or switch box. Not visible in 2005 (under crowns). Mapped 2006; pale spot 2009; white box about 1.5 × 1.5 m in 2019.",
+    "status": "inferred",
+    "refs": [
+      "MAP",
+      "LATE",
+      "F2146780"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [
+      "H0211"
+    ],
+    "owner": "G0313"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",

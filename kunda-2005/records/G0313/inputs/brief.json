@@ -1,0 +1,84 @@
+{
+  "id": "G0313",
+  "target": "2005-06",
+  "automatic_placement": false,
+  "survey_square": {
+    "id": "G0313",
+    "bbox": [
+      641600,
+      6599000,
+      641800,
+      6599200
+    ],
+    "area_m2": 39519.6312,
+    "clip": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641601.5785000394,
+            6599150.0341990115
+          ],
+          [
+            641617.2995908556,
+            6599200.0
+          ],
+          [
+            641800.0,
+            6599200.0
+          ],
+          [
+            641800.0,
+            6599000.0
+          ],
+          [
+            641600.0,
+            6599000.0
+          ],
+          [
+            641600.0,
+            6599138.961299945
+          ],
+          [
+            641601.5785000394,
+            6599150.0341990115
+          ]
+        ]
+      ]
+    },
+    "members": [
+      "H0211",
+      "H0201"
+    ],
+    "touching": [
+      "H0201",
+      "H0211",
+      "H0257"
+    ],
+    "point_leads": [
+      "S1397"
+    ]
+  },
+  "map_symbol_leads": [
+    {
+      "kirjeldus": "trafo",
+      "tekst": "TRAFO1",
+      "igds_color": 0,
+      "id": "S1397",
+      "year_hint": 2006,
+      "geometry_3301": {
+        "type": "Point",
+        "coordinates": [
+          641741.9,
+          6599092.4
+        ]
+      },
+      "layer": "symbols"
+    }
+  ],
+  "touching_shapes": "touching_shapes.json",
+  "discoveries_nearby": [],
+  "suggested_queries_only": [
+    "Find roof shapes first. Compare with the plan in a second pass. Inspect each quadrant, including partially covered edges."
+  ]
+}

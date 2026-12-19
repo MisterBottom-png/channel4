@@ -248,6 +248,12 @@ Roof form agrees between the 2005 and 2009 orthophotos, the 2019 photo and the 2
 - **confidence**  low
 - **also seen from**  ["H0201"]
 
+## Shared object refs
+
+- O-G0313-LANE
+
+- O-G0313-TRAFO
+
 ## Validation
 
 - **test**  Register polygon against the 2005 roof

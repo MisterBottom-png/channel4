@@ -1,0 +1,252 @@
+[
+  {
+    "id": "H0201",
+    "zone": "Western edge",
+    "epk_year": 2006,
+    "kind": "Ancillary or industrial",
+    "e": 641765.44,
+    "n": 6599106.42,
+    "long_m": 14.4,
+    "short_m": 13.4,
+    "area_m2": 190.7,
+    "axis_deg": 3.2,
+    "match_iou": 0.711,
+    "parcel_now": "Koidu tn 44",
+    "addr_now": "Koidu tn 44",
+    "etak": 302755,
+    "ehr": "108004255",
+    "name_now": "linna pumbamaja nr.12",
+    "first_use": null,
+    "levels_now": 1,
+    "etak_h": 5,
+    "etak_kind": "Kõrval- või tootmishoone",
+    "ehr_h": null,
+    "use_now": "Kaevumaja",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004255",
+    "locator": "Koidu tn 44",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.503839,
+    "lat": 59.505795,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 23.3,
+    "aerial_rgb": "#57535e",
+    "pixel_count": 613,
+    "luma_iqr": 33.9,
+    "near_axis_m": 29.7,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 4.86,
+    "ground_model_m": 40.37,
+    "top_model_m": 45.23,
+    "pitch_model_deg": 2.8,
+    "roof_patches_model": 1,
+    "reg_technical": 1,
+    "roof_now": "bitumen or PVC sheet or roll",
+    "wall_now": "brick or small block",
+    "finish_now": "render",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641758.5,
+            6599099.6
+          ],
+          [
+            641759.1,
+            6599114
+          ],
+          [
+            641772.5,
+            6599113.1
+          ],
+          [
+            641771.7,
+            6599098.9
+          ],
+          [
+            641758.5,
+            6599099.6
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H0211",
+    "zone": "Western edge",
+    "epk_year": 2006,
+    "kind": "Ancillary or industrial",
+    "e": 641767.63,
+    "n": 6599082.71,
+    "long_m": 24,
+    "short_m": 18.7,
+    "area_m2": 448.4,
+    "axis_deg": 2.5,
+    "match_iou": 0.894,
+    "parcel_now": "Koidu tn 44a",
+    "addr_now": "Koidu tn 44a",
+    "etak": 500852,
+    "ehr": "108004254",
+    "name_now": "veepuhastusjaam nr.13",
+    "first_use": 2000,
+    "levels_now": 1,
+    "etak_h": 8,
+    "etak_kind": "Kõrval- või tootmishoone",
+    "ehr_h": null,
+    "use_now": "Kaevumaja",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004254",
+    "locator": "Koidu tn 44a",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.503862,
+    "lat": 59.505581,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 38.2,
+    "aerial_rgb": "#625a65",
+    "pixel_count": 1532,
+    "luma_iqr": 42.2,
+    "near_axis_m": 8.3,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 8.49,
+    "ground_model_m": 40.44,
+    "top_model_m": 48.93,
+    "pitch_model_deg": 16.4,
+    "roof_patches_model": 5,
+    "reg_technical": 1,
+    "roof_now": "sheet metal",
+    "wall_now": "brick or small block",
+    "finish_now": "ceramic brick",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641758.8,
+            6599095.1
+          ],
+          [
+            641777.5,
+            6599094.3
+          ],
+          [
+            641776.4,
+            6599070.3
+          ],
+          [
+            641757.8,
+            6599071.1
+          ],
+          [
+            641758.8,
+            6599095.1
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H0257",
+    "zone": "Western edge",
+    "epk_year": 2006,
+    "kind": "Residential or public",
+    "e": 641638.17,
+    "n": 6598997.73,
+    "long_m": 75.8,
+    "short_m": 12.1,
+    "area_m2": 909.5,
+    "axis_deg": 48.2,
+    "match_iou": 0.994,
+    "parcel_now": "Koidu tn 81",
+    "addr_now": "Koidu tn 81",
+    "etak": 301541,
+    "ehr": "108004506",
+    "name_now": "elamu 60-korteriline",
+    "first_use": 1990,
+    "levels_now": 5,
+    "etak_h": 17,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": null,
+    "use_now": "Muu kolme või enama korteriga elamu",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004506",
+    "locator": "Koidu tn 81",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.501522,
+    "lat": 59.504862,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 99.2,
+    "aerial_rgb": "#94a0a0",
+    "pixel_count": 3139,
+    "luma_iqr": 12.4,
+    "near_axis_m": 5.4,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 18.11,
+    "ground_model_m": 40.11,
+    "top_model_m": 58.22,
+    "pitch_model_deg": 0.5,
+    "roof_patches_model": 12,
+    "reg_technical": 1,
+    "roof_now": "bitumen or PVC sheet or roll",
+    "wall_now": "layered reinforced concrete panel",
+    "finish_now": "render",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641662.3,
+            6599027.4
+          ],
+          [
+            641670.3,
+            6599018.3
+          ],
+          [
+            641665.5,
+            6599014
+          ],
+          [
+            641613.8,
+            6598968
+          ],
+          [
+            641605.9,
+            6598976.9
+          ],
+          [
+            641662.3,
+            6599027.4
+          ]
+        ]
+      ]
+    }
+  }
+]
