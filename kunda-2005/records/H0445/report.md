@@ -214,7 +214,7 @@ Roof outline, ridge and six stacks in 2005 match the 2014 view; the covering cha
 - **refs**  ["A05", "F148083", "F1307784"]
 - **values**  {}
 - **confidence**  medium
-- **also seen from**  []
+- **also seen from**  ["H0457"]
 
 ### Trees beside Tähe tn 2
 

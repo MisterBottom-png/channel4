@@ -1,0 +1,416 @@
+{
+  "ehitis": {
+    "ehitiseKujud": {
+      "ruumikuju": [
+        {
+          "oper": "A",
+          "adobId": "10669391",
+          "adsOid": "ME03703132",
+          "nahtus": "HOONE",
+          "adsLiik": "ME",
+          "ehit_id": "30275025",
+          "ehrKood": "120865250",
+          "kujuJnr": "1",
+          "nimetus": "kuur",
+          "pindala": "20.0",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  641974.52,
+                  6598802
+                ],
+                [
+                  641974.73,
+                  6598798.91
+                ],
+                [
+                  641981.06,
+                  6598799.33
+                ],
+                [
+                  641980.86,
+                  6598802.42
+                ],
+                [
+                  641974.52,
+                  6598802
+                ]
+              ]
+            ]
+          },
+          "gis_kood": null,
+          "kuju_liik": null,
+          "nahtusTxt": "hoone",
+          "mkm_joonis": null,
+          "nliik_kood": null,
+          "geometryTxt": "Geomeetria punktid on geomeetria objektis",
+          "lahiaadress": "Tähe tn 4a",
+          "taisaadress": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Tähe tn 4a",
+          "viitepunktX": "6598800.67",
+          "viitepunktY": "641977.79",
+          "date_updated": "2024-02-10T11:05:02.681",
+          "geom_updated": "2023-03-31T05:33:51.084",
+          "geometryType": "Geomeetria tüüp on geomeetria objektis",
+          "ads_esitamine": null,
+          "hoone_kuju_id": "29008887",
+          "tyhistatud_kp": null,
+          "geometryTypeTxt": "Geomeetria tüüp on geomeetria objektis",
+          "sissepaasu_punkt": null,
+          "kujuMoodustusviis": "A",
+          "sissepaasupunktid": {
+            "sissepaasupunkt": []
+          },
+          "ehitiseKujuAadressid": {
+            "aadress": [
+              {
+                "id": "35686077",
+                "olek": "K",
+                "oper": "A",
+                "adrId": "2812794",
+                "tekst": null,
+                "aadr_id": "5135047",
+                "kuju_id": "29008887",
+                "olekTxt": "kehtiv",
+                "tase1_id": "7430896",
+                "tase2_id": "7430920",
+                "tase3_id": "9829143",
+                "tase4_id": null,
+                "tase5_id": "9832808",
+                "tase6_id": null,
+                "tase7_id": "10247853",
+                "tase8_id": null,
+                "tase1_kood": "60",
+                "tase2_kood": "903",
+                "koodaadress": "60903361200000S1V0000B08400000000",
+                "lahiaadress": "Tähe tn 4a",
+                "taisaadress": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Tähe tn 4a",
+                "tase1_nimetus": "Lääne-Viru maakond",
+                "tase2_nimetus": "Viru-Nigula vald",
+                "tase3_nimetus": "Kunda linn",
+                "tase4_nimetus": null,
+                "tase5_nimetus": "Tähe tn",
+                "tase6_nimetus": null,
+                "tase7_nimetus": "4a",
+                "tase8_nimetus": null,
+                "aadressTekstina": null
+              }
+            ]
+          },
+          "kujuMoodustusviisTxt": "arvutatud"
+        }
+      ]
+    },
+    "ehitiseAndmed": {
+      "url": "URL pole kasutusel",
+      "oper": "A",
+      "adsOid": "ME03703132",
+      "ehitId": "30275025",
+      "ehrKood": "120865250",
+      "nimetus": "kuur",
+      "seisund": "EHITIS_SEISUND_OLEMA",
+      "kaosKood": "12744",
+      "markused": null,
+      "kaosIdTxt": "Elamu, kooli vms abihoone",
+      "seisundTxt": "Olemas",
+      "verTekkAeg": "2025-05-31T04:52:45.081",
+      "taisaadress": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Tähe tn 4a",
+      "rajatisHoone": "H",
+      "esmaneKasutus": null,
+      "kaosIdPeamine": "30015",
+      "katastriyksused": "katastriuksused on eraldi plokis",
+      "rajatishoonetxt": "hoone"
+    },
+    "ehitiseKehand": {
+      "kehand": [
+        {
+          "tekkeviis": "P",
+          "kehandOper": "A",
+          "ehitiseOsad": {
+            "ehitiseOsa": [
+              {
+                "id": "25356892",
+                "liik": "M",
+                "tahis": null,
+                "adsOid": null,
+                "kaosId": "30015",
+                "adob_id": null,
+                "ehrKood": "120865250-3704118",
+                "liikTxt": "Mitteeluruum",
+                "nimetus": "kuur",
+                "osaOper": "I",
+                "spun_id": null,
+                "kaosKood": "12744",
+                "markused": null,
+                "osa_kood": "3704118",
+                "dokumendil": "J",
+                "osaUpdated": "2024-05-30T19:50:44.856",
+                "kaosNimetus": "Elamu, kooli vms abihoone",
+                "ads_esitamine": null
+              }
+            ]
+          },
+          "hoone_kuju_id": "29008887",
+          "kehandUpdated": "2024-02-10T11:05:02.686",
+          "esmane_kasutus": null,
+          "do_ehitis_kehand_id": "11942515"
+        }
+      ]
+    },
+    "ehitiseAadressid": {
+      "aadress": [
+        {
+          "oper": "A",
+          "adrId": "2812794",
+          "olekviit": {
+            "olek": "K",
+            "olekTxt": "kehtiv"
+          },
+          "koodaadress": "60903361200000S1V0000B08400000000",
+          "lahiaadress": "Tähe tn 4a",
+          "taisaadress": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Tähe tn 4a",
+          "aadressTekstina": null
+        }
+      ]
+    },
+    "ehitisePohiandmed": {
+      "laius": "3.1",
+      "pikkus": "9.7",
+      "maakond": "60",
+      "kinavald": null,
+      "ehAlustKp": null,
+      "oletuslik": "0",
+      "omandiLiik": "EHITIS_OMANDI_LIIK_KINNIS",
+      "omavalitsus": "903",
+      "kavKasutusKp": null,
+      "omandiLiikTxt": "kinnisasi",
+      "vetteEhitatud": null,
+      "ajehKasutalgKp": null,
+      "maxKorrusteArv": "1",
+      "ajehKasutloppKp": null,
+      "ehitisalunePind": "29.0",
+      "soltumatuVallasAsi": null,
+      "ehitisaluneMaapealnePind": "29.0"
+    },
+    "ehitiseEnergiamargised": {
+      "energiamargis": []
+    },
+    "ehitiseKatastriyksused": {
+      "ehitiseKatastriyksus": [
+        {
+          "id": "31708651",
+          "olek": "K",
+          "oper": "A",
+          "adob_id": 8128351,
+          "ads_oid": "CU00179558",
+          "kayk_id": "3393528",
+          "kontrKp": null,
+          "lahiaadress": "Tähe tn 4a",
+          "taisaadress": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Tähe tn 4a",
+          "katastritunnus": "34501:005:0034",
+          "seostamiseViis": "K"
+        }
+      ]
+    },
+    "ehitiseKasutusotstarbed": {
+      "kasutusotstarve": [
+        {
+          "oper": "A",
+          "kaosId": "30015",
+          "ehos_id": null,
+          "kaosKood": "12744",
+          "kaosIdTxt": "Elamu, kooli vms abihoone",
+          "eluruumidePind": null,
+          "mitteeluruumidePind": "21.0"
+        },
+        {
+          "oper": "I",
+          "kaosId": "30015",
+          "ehos_id": "25356892",
+          "kaosKood": "12744",
+          "kaosIdTxt": "Elamu, kooli vms abihoone",
+          "eluruumidePind": null,
+          "mitteeluruumidePind": null
+        }
+      ]
+    },
+    "ehitiseEnergiamargisedV3": {
+      "energiamargis": []
+    },
+    "ehitiseTehnilisedNaitajad": {
+      "tehnilineNaitaja": [
+        {
+          "oper": "A",
+          "jrkNr": "10",
+          "klKood": "TEHNO_ELEKLIIK",
+          "tenaId": "2302",
+          "nimetus": "puudub",
+          "klNimetus": "Elektrisüsteemi liik",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "20",
+          "klKood": "TEHNO_VESI",
+          "tenaId": "1102",
+          "nimetus": "puudub",
+          "klNimetus": "Veevarustuse liik",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "30",
+          "klKood": "TEHNO_KANAL",
+          "tenaId": "1402",
+          "nimetus": "puudub",
+          "klNimetus": "Kanalisatsiooni liik",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "40",
+          "klKood": "TEHNO_SOOJAVLIIK",
+          "tenaId": "2402",
+          "nimetus": "puudub",
+          "klNimetus": "Soojusvarustuse liik",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "50",
+          "klKood": "TEHNO_SOOJUSA",
+          "tenaId": "2502",
+          "nimetus": "puudub",
+          "klNimetus": "Soojusallikas",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "60",
+          "klKood": "TEHNO_ENERGIA",
+          "tenaId": "2602",
+          "nimetus": "puudub",
+          "klNimetus": "Energiakandja",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "70",
+          "klKood": "TEHNO_VENT",
+          "tenaId": "2701",
+          "nimetus": "puudub",
+          "klNimetus": "Ventilatsiooni liik",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "80",
+          "klKood": "TEHNO_JAHUTUS",
+          "tenaId": "2801",
+          "nimetus": "puudub",
+          "klNimetus": "Jahutussüsteemi liik",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "90",
+          "klKood": "TEHNO_GAAS",
+          "tenaId": "1702",
+          "nimetus": "puudub",
+          "klNimetus": "Võrgu- või mahutigaasi olemasolu",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "0",
+          "klKood": "KONS_VUND",
+          "tenaId": "102",
+          "nimetus": "puudub",
+          "klNimetus": "Vundamendi liik",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "1",
+          "klKood": "KONS_KKONSTR",
+          "tenaId": "215",
+          "nimetus": "puit",
+          "klNimetus": "Kande- ja jäigastavate konstruktsioonide materjal",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "3",
+          "klKood": "KONS_VALISV",
+          "tenaId": "709",
+          "nimetus": "puit (vooder)",
+          "klNimetus": "Välisseina välisviimistluse materjal",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "3",
+          "klKood": "KONS_VALISV",
+          "tenaId": "712",
+          "nimetus": "fassaadiplaat (seal hulgas tsementkiudplaat)",
+          "klNimetus": "Välisseina välisviimistluse materjal",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "4",
+          "klKood": "KONS_VSEIN",
+          "tenaId": "509",
+          "nimetus": "vahetäitega sõrestik",
+          "klNimetus": "Välisseina liik",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "5",
+          "klKood": "KONS_SARIKAD",
+          "tenaId": "907",
+          "nimetus": "puit",
+          "klNimetus": "Katuste ja katuselagede kandva osa materjal",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "6",
+          "klKood": "KONS_VLAED",
+          "tenaId": "402",
+          "nimetus": "puudub",
+          "klNimetus": "Vahelagede kandva osa materjal",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "7",
+          "klKood": "KONS_KATUS",
+          "tenaId": "615",
+          "nimetus": "plaatmaterjal (seal hulgas tsementkiudplaat)",
+          "klNimetus": "Katusekatte materjal",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        }
+      ]
+    }
+  }
+}

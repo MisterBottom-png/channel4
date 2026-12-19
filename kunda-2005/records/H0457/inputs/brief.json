@@ -1,0 +1,874 @@
+{
+  "id": "H0457",
+  "target": "2005-06",
+  "status": "unreviewed",
+  "upstream_action": "massing",
+  "automatic_placement": false,
+  "checks": [
+    "Review footprint identity and splits before using later data.",
+    "No preview height. Investigate instead of assigning the height of a nearby structure."
+  ],
+  "town_frame": "EPSG:3301 in metres. X=E-643000, Y=absolute elevation, Z=6598500-N. Check winding after conversion.",
+  "town_xz_closed_rings": [
+    [
+      [
+        -1038.3,
+        -301.6
+      ],
+      [
+        -1020.9,
+        -303
+      ],
+      [
+        -1020.7,
+        -299.7
+      ],
+      [
+        -1038,
+        -298.2
+      ],
+      [
+        -1038.3,
+        -301.6
+      ]
+    ]
+  ],
+  "building_record": {
+    "id": "H0457",
+    "zone": "School and western housing",
+    "epk_year": 2006,
+    "kind": "Ancillary or industrial",
+    "e": 641970.48,
+    "n": 6598800.62,
+    "long_m": 17.5,
+    "short_m": 3.4,
+    "area_m2": 58.5,
+    "axis_deg": 85.4,
+    "match_iou": 0.26,
+    "parcel_now": "Tähe tn 4a",
+    "addr_now": null,
+    "etak": null,
+    "ehr": null,
+    "name_now": null,
+    "first_use": null,
+    "levels_now": null,
+    "etak_h": null,
+    "etak_kind": null,
+    "ehr_h": null,
+    "use_now": null,
+    "ehr_url": null,
+    "locator": "Tähe tn 4a",
+    "locator_source": "Parcel",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.507255,
+    "lat": 59.502983,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 27.1,
+    "aerial_rgb": "#b8c1b4",
+    "pixel_count": 107,
+    "luma_iqr": 76,
+    "near_axis_m": 1.8,
+    "near_axis_type": "kohalik tee",
+    "als": null,
+    "lod_update": null,
+    "lod_h": null,
+    "ground_model_m": null,
+    "top_model_m": null,
+    "pitch_model_deg": null,
+    "roof_patches_model": null,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641961.7,
+            6598801.6
+          ],
+          [
+            641979.1,
+            6598803
+          ],
+          [
+            641979.3,
+            6598799.7
+          ],
+          [
+            641962,
+            6598798.2
+          ],
+          [
+            641961.7,
+            6598801.6
+          ]
+        ]
+      ]
+    }
+  },
+  "height_record": {
+    "id": "H0457",
+    "locator": "Tähe tn 4a",
+    "zone": "School and western housing",
+    "E": 641970.48,
+    "N": 6598800.62,
+    "kind": "Ancillary or industrial",
+    "action": "massing",
+    "aerial05": "form",
+    "match_iou": 0.26,
+    "status": "review",
+    "ground_2009_m": 52.66,
+    "edge_p10_m": 52.62,
+    "edge_p90_m": 52.89,
+    "edge_relief_m": 0.27,
+    "edge_support_p90_m": 2.32,
+    "centroid_ground_m": 52.7,
+    "ground_check_late_m": 52.61,
+    "returns_2009": 7,
+    "hull_fraction": null,
+    "object_z50_m": null,
+    "object_z95_m": null,
+    "object_h95_m": null,
+    "lod_height_m": null,
+    "lod_ground_m": null,
+    "lod_top_m": null,
+    "lod_scan": null,
+    "etak_height_m": null,
+    "ehr_height_m": null,
+    "levels_later": null,
+    "height_for_preview_m": null,
+    "height_confirmed_2005_m": null,
+    "first_floor_z_2005_m": null,
+    "entrance_step_count_2005": null,
+    "scene_flags": [
+      "no_later_link"
+    ],
+    "review_flags": [
+      "few_returns"
+    ],
+    "near_edge_2019_p10_m": 52.42,
+    "near_edge_2019_p90_m": 53.07,
+    "profile_stations_2019": 40,
+    "stations_with_near_far_2019": 39,
+    "offsets_to_check_2019": 0
+  },
+  "timeline": [],
+  "evidence": "evidence.json",
+  "research_needed": {
+    "presence_in_june": null,
+    "physical_system": null,
+    "roof_and_parapet": null,
+    "floor_spacing": null,
+    "floor_datum": null,
+    "front": null,
+    "rear": null,
+    "end_1": null,
+    "end_2": null,
+    "entrances": null,
+    "raised_parts": null,
+    "window_joinery": null,
+    "balconies": null,
+    "finish": null,
+    "yard_objects": null,
+    "access": null,
+    "landscape": null,
+    "known_changes": null,
+    "validation_views": null
+  },
+  "observations": [],
+  "inferred_model_choices": [],
+  "conflicts": [],
+  "unresolved": [],
+  "later_technical": null,
+  "later_lod2": null,
+  "wall_profile_2019": "wall_profile_2019.json",
+  "context_index": {
+    "id": "H0457",
+    "cell": "G0414",
+    "where": "Tähe tn 4a",
+    "zone": "School and western housing",
+    "kind": "Ancillary or industrial",
+    "action": "massing",
+    "bbox": [
+      641961.7,
+      6598798.2,
+      641979.3,
+      6598803.0
+    ],
+    "same_locator": [
+      "H0434"
+    ],
+    "neighbours": [
+      [
+        "L0812",
+        0.0
+      ],
+      [
+        "H0472",
+        0.78
+      ],
+      [
+        "H0445",
+        4.83
+      ],
+      [
+        "H0483",
+        6.51
+      ],
+      [
+        "H0434",
+        8.14
+      ],
+      [
+        "H0464",
+        9.03
+      ],
+      [
+        "H0474",
+        16.12
+      ],
+      [
+        "H0415",
+        25.39
+      ],
+      [
+        "L0881",
+        25.5
+      ],
+      [
+        "H0404",
+        32.76
+      ],
+      [
+        "H0408",
+        35.99
+      ],
+      [
+        "H0400",
+        41.51
+      ],
+      [
+        "H0494",
+        41.86
+      ],
+      [
+        "H0387",
+        45.34
+      ],
+      [
+        "H0499",
+        55.88
+      ],
+      [
+        "H0378",
+        57.21
+      ]
+    ],
+    "context": [
+      [
+        "A0747",
+        0.0
+      ],
+      [
+        "A0748",
+        1.8
+      ],
+      [
+        "R2335",
+        1.8
+      ],
+      [
+        "A0463",
+        10.57
+      ],
+      [
+        "A0743",
+        10.57
+      ],
+      [
+        "R3442",
+        10.57
+      ],
+      [
+        "R3448",
+        10.57
+      ],
+      [
+        "R2347",
+        12.08
+      ],
+      [
+        "R3443",
+        12.08
+      ],
+      [
+        "R2339",
+        12.91
+      ],
+      [
+        "R3441",
+        18.81
+      ],
+      [
+        "R3445",
+        25.51
+      ],
+      [
+        "R3453",
+        25.51
+      ],
+      [
+        "R3386",
+        26.92
+      ],
+      [
+        "R3414",
+        26.92
+      ],
+      [
+        "A0746",
+        28.39
+      ],
+      [
+        "R3392",
+        28.39
+      ],
+      [
+        "R3417",
+        28.39
+      ],
+      [
+        "R3474",
+        29.38
+      ],
+      [
+        "R3437",
+        29.46
+      ],
+      [
+        "R3468",
+        29.46
+      ],
+      [
+        "R3477",
+        29.46
+      ],
+      [
+        "R3401",
+        31.96
+      ],
+      [
+        "R2340",
+        32.65
+      ],
+      [
+        "A0848",
+        34.02
+      ],
+      [
+        "R3449",
+        34.02
+      ],
+      [
+        "A0849",
+        35.15
+      ],
+      [
+        "R3089",
+        35.15
+      ],
+      [
+        "R3461",
+        35.72
+      ],
+      [
+        "R3463",
+        35.72
+      ],
+      [
+        "R3481",
+        36.08
+      ],
+      [
+        "A0756",
+        36.18
+      ],
+      [
+        "R3367",
+        36.18
+      ],
+      [
+        "R3377",
+        37.71
+      ],
+      [
+        "R2346",
+        38.82
+      ],
+      [
+        "R3400",
+        38.84
+      ],
+      [
+        "R3444",
+        38.92
+      ],
+      [
+        "A0744",
+        41.51
+      ],
+      [
+        "R2338",
+        41.51
+      ],
+      [
+        "S1374",
+        41.86
+      ],
+      [
+        "S1373",
+        42.01
+      ],
+      [
+        "A0852",
+        43.12
+      ],
+      [
+        "R3092",
+        43.12
+      ],
+      [
+        "R2345",
+        43.13
+      ],
+      [
+        "R2351",
+        45.63
+      ],
+      [
+        "R3470",
+        46.6
+      ],
+      [
+        "R3460",
+        47.01
+      ],
+      [
+        "R3464",
+        47.01
+      ],
+      [
+        "S1369",
+        47.16
+      ],
+      [
+        "R3393",
+        47.17
+      ],
+      [
+        "R3452",
+        47.97
+      ],
+      [
+        "R2337",
+        48.1
+      ],
+      [
+        "R3388",
+        48.73
+      ],
+      [
+        "S1372",
+        48.89
+      ],
+      [
+        "R3389",
+        49.97
+      ],
+      [
+        "A0745",
+        50.13
+      ],
+      [
+        "R3394",
+        50.13
+      ],
+      [
+        "R3385",
+        51.2
+      ],
+      [
+        "R3391",
+        52.56
+      ],
+      [
+        "A0853",
+        53.17
+      ],
+      [
+        "R3471",
+        53.17
+      ],
+      [
+        "R3378",
+        53.63
+      ],
+      [
+        "R3340",
+        54.96
+      ],
+      [
+        "R3413",
+        54.96
+      ],
+      [
+        "R3363",
+        55.57
+      ],
+      [
+        "A0728",
+        55.95
+      ],
+      [
+        "R3454",
+        55.95
+      ],
+      [
+        "R2343",
+        56.51
+      ],
+      [
+        "S1371",
+        56.99
+      ]
+    ],
+    "checks": [
+      "shared locator",
+      "height unresolved",
+      "check identity"
+    ]
+  },
+  "map_features_60m": "map_features_60m.json",
+  "nearby_candidates": [
+    {
+      "id": "L0812",
+      "locator": "Tähe tn 2",
+      "bearing_from_bbox_centres_deg": 259.4,
+      "distance_m": 0.0,
+      "action": "comparison"
+    },
+    {
+      "id": "H0472",
+      "locator": "Tähe tn 4",
+      "bearing_from_bbox_centres_deg": 239.3,
+      "distance_m": 0.78,
+      "action": "massing"
+    },
+    {
+      "id": "H0445",
+      "locator": "Tähe tn 2",
+      "bearing_from_bbox_centres_deg": 294.0,
+      "distance_m": 4.83,
+      "action": "massing"
+    },
+    {
+      "id": "H0483",
+      "locator": "Tähe tn 4",
+      "bearing_from_bbox_centres_deg": 151.3,
+      "distance_m": 6.51,
+      "action": "massing"
+    },
+    {
+      "id": "H0434",
+      "locator": "Tähe tn 4a",
+      "bearing_from_bbox_centres_deg": 31.5,
+      "distance_m": 8.14,
+      "action": "massing"
+    },
+    {
+      "id": "H0464",
+      "locator": "Tähe tn 4d",
+      "bearing_from_bbox_centres_deg": 99.9,
+      "distance_m": 9.03,
+      "action": "check"
+    },
+    {
+      "id": "H0474",
+      "locator": "Tähe tn 4d",
+      "bearing_from_bbox_centres_deg": 108.6,
+      "distance_m": 16.12,
+      "action": "massing"
+    },
+    {
+      "id": "H0415",
+      "locator": "Tähe tn 2a",
+      "bearing_from_bbox_centres_deg": 338.8,
+      "distance_m": 25.39,
+      "action": "massing"
+    },
+    {
+      "id": "L0881",
+      "locator": "Tähe tn 2a",
+      "bearing_from_bbox_centres_deg": 334.8,
+      "distance_m": 25.5,
+      "action": "comparison"
+    },
+    {
+      "id": "H0404",
+      "locator": "Tähe tn 2a",
+      "bearing_from_bbox_centres_deg": 2.0,
+      "distance_m": 32.76,
+      "action": "massing"
+    },
+    {
+      "id": "H0408",
+      "locator": "Mäe tn 25a",
+      "bearing_from_bbox_centres_deg": 53.4,
+      "distance_m": 35.99,
+      "action": "massing"
+    },
+    {
+      "id": "H0400",
+      "locator": "Mäe tn 29",
+      "bearing_from_bbox_centres_deg": 323.8,
+      "distance_m": 41.51,
+      "action": "massing"
+    },
+    {
+      "id": "H0494",
+      "locator": "Tähe tn 1",
+      "bearing_from_bbox_centres_deg": 256.7,
+      "distance_m": 41.86,
+      "action": "massing"
+    },
+    {
+      "id": "H0387",
+      "locator": "Tähe tn 2a",
+      "bearing_from_bbox_centres_deg": 1.2,
+      "distance_m": 45.34,
+      "action": "massing"
+    },
+    {
+      "id": "H0499",
+      "locator": "Pargi tn 18",
+      "bearing_from_bbox_centres_deg": 108.6,
+      "distance_m": 55.88,
+      "action": "massing"
+    },
+    {
+      "id": "H0378",
+      "locator": "Mäe tn 25",
+      "bearing_from_bbox_centres_deg": 31.3,
+      "distance_m": 57.21,
+      "action": "massing"
+    }
+  ],
+  "framing": "60 m from outline is an index only. Inspect the complete yard, adjoining streets and every connected approach.",
+  "discoveries_nearby": [
+    {
+      "id": "N0003",
+      "parent": "H0265",
+      "cell": "G0414",
+      "where": "Play shelter in the kindergarten east yard",
+      "why": "Pale roofed structure about 6 x 14 m with a shadow on its north and east sides on the 2005 orthophoto, 15 m east of the kindergarten's east wing beside the fence line. Seen as a pale rectangle before 2000; gone by 2009. No outline on the 2006 map index.",
+      "zone": "Western edge",
+      "kind": "Unresolved lead",
+      "action": "check",
+      "bbox": [
+        641877.0,
+        6598976.0,
+        641877.0,
+        6598976.0
+      ],
+      "same_locator": [],
+      "neighbours": [
+        [
+          "H0265",
+          23.82
+        ],
+        [
+          "H0245",
+          38.17
+        ],
+        [
+          "H0299",
+          38.82
+        ],
+        [
+          "H0236",
+          56.03
+        ]
+      ],
+      "context": [
+        [
+          "A0906",
+          0.0
+        ],
+        [
+          "A0463",
+          6.33
+        ],
+        [
+          "R3104",
+          6.33
+        ],
+        [
+          "A0905",
+          6.65
+        ],
+        [
+          "R3103",
+          6.65
+        ],
+        [
+          "R3492",
+          6.65
+        ],
+        [
+          "S1402",
+          18.25
+        ],
+        [
+          "R3099",
+          23.39
+        ],
+        [
+          "R3404",
+          26.94
+        ],
+        [
+          "R3403",
+          28.19
+        ],
+        [
+          "R3456",
+          28.19
+        ],
+        [
+          "A0854",
+          30.0
+        ],
+        [
+          "R3409",
+          30.0
+        ],
+        [
+          "R3096",
+          32.05
+        ],
+        [
+          "A0829",
+          35.51
+        ],
+        [
+          "R3101",
+          35.51
+        ],
+        [
+          "R3410",
+          37.05
+        ],
+        [
+          "R3458",
+          38.72
+        ],
+        [
+          "R3100",
+          41.32
+        ],
+        [
+          "R3405",
+          42.14
+        ],
+        [
+          "R3090",
+          42.71
+        ],
+        [
+          "R3406",
+          42.71
+        ],
+        [
+          "A0855",
+          42.88
+        ],
+        [
+          "R3402",
+          42.88
+        ],
+        [
+          "R3411",
+          46.32
+        ],
+        [
+          "S1191",
+          46.96
+        ],
+        [
+          "R3063",
+          47.69
+        ],
+        [
+          "R3064",
+          47.69
+        ],
+        [
+          "R3066",
+          49.46
+        ],
+        [
+          "R4070",
+          51.74
+        ],
+        [
+          "S1403",
+          53.9
+        ],
+        [
+          "A0835",
+          58.35
+        ],
+        [
+          "R3102",
+          58.35
+        ]
+      ],
+      "checks": [
+        "New discovery. Resolve against existing IDs. Trace its actual 2005 extent. Distances are from a point."
+      ]
+    }
+  ],
+  "suggested_queries_only": [
+    "\"Kunda\" \"Tähe 4a\" 2005 foto",
+    "\"Kunda\" \"Tähe tn 4a\" remont renoveerimine ühistu",
+    "Kunda Tähe 4a õu hoov mänguväljak 2003 2004 2006 2007",
+    "Кунда \"Tähe 4a\" старые фотографии 2005 двор",
+    "Кунда Tähe 4a улица ремонт дома фото видео",
+    "Kunda \"Tähe tn 2\" vaade 2005"
+  ],
+  "nearby_classes": {
+    "eraõu": 2,
+    "kohalik tee": 2,
+    "teedeala": 1,
+    "haljasala": 14,
+    "tänava/platsi serv": 24,
+    "kõlvikupiir": 5,
+    "tänava telg": 14,
+    "jalgrada": 3,
+    "puittaimede rida": 3,
+    "lehtpuuharvik": 1
+  },
+  "notes": [],
+  "part_notes": [],
+  "additional_review": [],
+  "raised_edge_leads": []
+}
