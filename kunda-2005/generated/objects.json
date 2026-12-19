@@ -895,6 +895,38 @@
     "owner": "G0508"
   },
   {
+    "id": "O-G0509-LINE",
+    "name": "Straight north–south line east of the lagoon (ditch or track)",
+    "position": "About 642197 E at 6599800 N to about 642214 E at 6600200 N, continuing both ways",
+    "description": "Thin straight line about 1 m wide. Pale before 2000, reddish-brown to dark in 2005, faint double line in 2009. Type not identified.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [],
+    "owner": "G0509"
+  },
+  {
+    "id": "O-G0510-POND",
+    "name": "Pond in the wetland with its east channel",
+    "position": "Pond centre about 642075 E, 6599698 N; channel east along about 6599695 N",
+    "description": "Dark pond about 60 × 40 m in the 2005 image with a grey flat on its east side; winding channel 1–3 m wide running east along the wood edge with small pools. Larger before 2000, smaller in 2009.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "G0510"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",

@@ -1,0 +1,226 @@
+{
+  "id": "G0510",
+  "target": "2005-06",
+  "summary": "A full square (4 ha). In 2005 the north three quarters are open wet ground (pale straw in the middle, violet-brown in the north and east) and the south quarter is closed deciduous wood whose edge runs east–west near 6599655 N. A dark pond about 60 × 40 m lies near 642075 E, 6599698 N with a grey shallow or mud flat on its east side. Narrow dark channels link the small pool on the west edge to the pond and run from the pond east along the wood edge. The straight north–south line of the squares to the north ends at this east channel near 642193 E, 6599700 N, which makes a drainage ditch the likely reading. Nothing built in any year.",
+  "decision": "limited",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP"
+  ],
+  "reason": "Read at 2× and 4× in four quadrants and compared with both other years and the map. No roof, fence or track. Filed as limited because the south quarter is under canopy and the ditch reading of the straight line is an inference.",
+  "linked_ids": [],
+  "conflicts": [
+    "Pond size: about 60 × 40 m plus a grey flat in 2005; a larger pond with dark channels running east before 2000; a smaller green pond about 50 × 25 m in 2009. The 2005 outline is taken from the 2005 image.",
+    "The earlier composite shows a second, slanting line west of the straight one, from about 642172 E, 6599790 N to 642155 E, 6599690 N. In 2005 only a faint trace is visible. It may be an older ditch already grown over.",
+    "A pale object about 4 m across at the wood edge near 642089 E, 6599665 N in 2005 is not found in the other years. Boulder, bare patch or drift; not identified."
+  ],
+  "follow_up": [
+    "Confirm the ditch reading of O-G0509-LINE from a base map with ditch symbols.",
+    "Ground under the wood in the south quarter is hidden; check the 2009 height data for the foot of the terrace slope.",
+    "A grassy opening in the wood about 10 m south of the square near 642040–642090 E, 6599590 N should be looked at with the square to the south."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/G0510/inputs/aerial-2005.png",
+        "query": "Whole crop at 2× and 4×, swept NW, NE, SW, SE",
+        "outcome": "Open wet ground, pond, channels, straight line, wood. No roof, fence, hide, boardwalk or track.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/G0510/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Pond, channels, straight lines and wood edge in both years",
+        "outcome": "Pond and channels in all years, sizes differ. Straight line present before 2000, ending at the east channel. Wood edge unchanged. Nothing built.",
+        "refs": [
+          "EARLY",
+          "LATE"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/G0510/inputs/index.png",
+        "query": "Outlines and symbols in and around the square",
+        "outcome": "Plain square. No outline or symbol.",
+        "refs": [
+          "MAP"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/G0510/inputs/aerial-2005.png",
+      "pinpoint": "Whole crop at 2× and 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. Whole square inside the frame.",
+      "observation": "North: violet-brown ground with a pale straw area about 120 m across in the middle. Centre-left: near-black pond with a lobed north shore and a grey smooth flat on the east. Thin dark channels north-west and east of it, with bright green tufts along them. A small dark pool near 642193 E, 6599698 N where the straight line from the north meets the east channel. South: bright green low growth, then tall deciduous crowns with long shadows on the open side.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/G0510/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Grey open ground; dark pond with channels; small pool on the west; a straight pale line and a slanting darker line in the east; textured wood in the south.",
+      "june_use": "Shows pond, channels and straight line are older than 2005.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/G0510/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Straw open ground; smaller green pond; dark winding channel along the wood edge to the east; bright green wood.",
+      "june_use": "Confirms layout after 2005.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/G0510/inputs/index.png",
+      "pinpoint": "Teal outline G0510 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Nothing to compare but the square outline.",
+      "observation": "Teal square only.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "NW_quadrant": {
+      "state": "observed",
+      "detail": "Pale straw and violet-brown open ground; a channel runs from the west edge near 6599745 N south-east to the pond; the north part of the pond lies in the south of this quadrant.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "NE_quadrant": {
+      "state": "observed",
+      "detail": "Pale straw ground grading east into violet-brown; the straight line near 642192 E runs the height of the quadrant; bright green tufts near 642150 E, 6599715 N.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "SW_quadrant": {
+      "state": "observed",
+      "detail": "South part of the pond, a strip of pale wet ground, a belt of bright green low growth near 6599660 N, then closed wood.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "SE_quadrant": {
+      "state": "observed",
+      "detail": "The east channel with small dark pools near 6599695 N, pale ground south of it, then closed wood from about 6599660 N.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "boundary_and_neighbours": {
+      "state": "observed",
+      "detail": "West edge joins G0410 (the small pool O-G0410-POOL-E straddles it); north edge joins G0509. Wood continues south. No building in the frame.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "canopy_shadows_occlusions": {
+      "state": "observed",
+      "detail": "The south quarter is under closed canopy. Tree shadows reach about 10–15 m north onto the open ground along the wood edge.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "disappeared_or_unlisted": {
+      "state": "observed",
+      "detail": "No structure in any of the three years.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "paths_water_ground_and_open_space": {
+      "state": "observed",
+      "detail": "No path or track. Water: the pond (about 642042–642106 E, 6599674–6599718 N including the grey flat), the north-west channel, and the east channel from about 642126 E, 6599695 N to beyond the east edge.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "shared_objects_and_landscape": {
+      "state": "inferred",
+      "detail": "The pond with its channels is recorded here. The straight line O-G0509-LINE ends at the east channel, so it is taken to be a drainage ditch. The wetland is the same as O-G0410-WETLAND.",
+      "refs": [
+        "A05",
+        "EARLY"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [
+    {
+      "id": "O-G0510-POND",
+      "name": "Pond in the wetland with its east channel",
+      "position": "Pond centre about 642075 E, 6599698 N; channel east along about 6599695 N",
+      "description": "Dark pond about 60 × 40 m in the 2005 image with a grey flat on its east side; winding channel 1–3 m wide running east along the wood edge with small pools. Larger before 2000, smaller in 2009.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    }
+  ],
+  "shared_object_refs": [],
+  "parts": [],
+  "validation": [
+    {
+      "test": "Three image years compared",
+      "result": "Pond, channels, line and wood edge persist; nothing built.",
+      "limitation": "Water extent differs between years; wood floor hidden.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ]
+    },
+    {
+      "test": "Map against image",
+      "result": "No outline and no roof.",
+      "limitation": "Map index shows no water or ditch detail.",
+      "refs": [
+        "A05",
+        "MAP"
+      ]
+    }
+  ],
+  "symbol_review": {}
+}
