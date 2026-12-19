@@ -865,6 +865,36 @@
     "owner": "G0206"
   },
   {
+    "id": "O-G0507-BOULDERS",
+    "name": "Two white objects on the low ground, probably boulders",
+    "position": "About 642104 E, 6600211 N and 642016 E, 6600204 N",
+    "description": "White oblongs about 1.5 × 3 m in the 2005 image; bright spots at both places before 2000. Height unknown.",
+    "status": "inferred",
+    "refs": [
+      "A05",
+      "EARLY"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [],
+    "owner": "G0507"
+  },
+  {
+    "id": "O-G0508-CHANNEL",
+    "name": "Channel into the east corner of the lagoon",
+    "position": "From about 642191 E, 6600101 N west to about 642145 E, 6600096 N",
+    "description": "Dark narrow line 1–2 m wide ending at the lagoon corner; dark green clumps along its south side. A damp dark patch lies here in 2009. Natural creek or old ditch; not identified.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "G0508"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",

@@ -32,9 +32,9 @@ order,id,locator,zone,cell,upstream_action,state,decision,model_limit,brief,reco
 31,G0206,200 m survey square,Boundary sweep,G0206,sweep,filed,limited,,briefs/G0206.md,records/G0206/record.json
 32,G0205,200 m survey square,Boundary sweep,G0205,sweep,filed,limited,,briefs/G0205.md,records/G0205/record.json
 33,G0406,200 m survey square,Boundary sweep,G0406,sweep,filed,limited,,briefs/G0406.md,records/G0406/record.json
-34,G0506,200 m survey square,Boundary sweep,G0506,sweep,open,,,briefs/G0506.md,records/G0506/record.json
-35,G0507,200 m survey square,Boundary sweep,G0507,sweep,open,,,briefs/G0507.md,records/G0507/record.json
-36,G0508,200 m survey square,Boundary sweep,G0508,sweep,open,,,briefs/G0508.md,records/G0508/record.json
+34,G0506,200 m survey square,Boundary sweep,G0506,sweep,filed,limited,,briefs/G0506.md,records/G0506/record.json
+35,G0507,200 m survey square,Boundary sweep,G0507,sweep,filed,limited,,briefs/G0507.md,records/G0507/record.json
+36,G0508,200 m survey square,Boundary sweep,G0508,sweep,filed,limited,,briefs/G0508.md,records/G0508/record.json
 37,G0509,200 m survey square,Boundary sweep,G0509,sweep,open,,,briefs/G0509.md,records/G0509/record.json
 38,G0510,200 m survey square,Boundary sweep,G0510,sweep,open,,,briefs/G0510.md,records/G0510/record.json
 39,H0134,Toolse tee 15,Northern terraces,G0511,massing,open,,,briefs/H0134.md,records/H0134/record.json
