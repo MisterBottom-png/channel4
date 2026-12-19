@@ -2423,5 +2423,21 @@
     "confidence": "low",
     "also_seen_from": [],
     "owner": "G0318"
+  },
+  {
+    "id": "O-H0845-WHITE",
+    "name": "White object beside the hut",
+    "position": "About 641628.5 E, 6598290 N, 7 m west-north-west of the hut",
+    "description": "Bright white object about 2.5 × 1.5 m in 2005 and 2009; a small white box in 2014. Not identified.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE",
+      "F142189"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [],
+    "owner": "H0845"
   }
 ]

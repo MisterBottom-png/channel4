@@ -323,3 +323,9 @@ Last updated 2026-12-19, first research session.
 - G0218: forest triangle, nothing built; the wood was open and crossed by a pale line before 2000.
 - G0318 (641600–641800 E, 6598000–6598200 N): forest, meadow and the south end of a farm garden; no roof inside. Owns O-G0318-PATCH, O-G0318-WHITE-ROW (beehives or stones), O-G0318-GREY-MASS (unidentified, 641698 E, 6598174 N).
 - For the square to the north (G0317): the farmstead buildings near 641715–641750 E, 6598205–6598220 N, and a violet-blue flowering shrub at about 641770 E, 6598200 N (second lilac hint for the flight date).
+
+## H0845 (Kalmistu tee 2c garden hut) — filed
+
+- Present, model limit volume. Pale roof 5.6 × 4.4 m in 2005 on the 2006 outline; white shapes before 2000, same roof 2009, hut with pale sheet roof and dark red board wall in oblique 142189 (16 May 2014). No register record, no height.
+- Tool note: `research/tools/frames.py E N RADIUS out.jpg` lists oblique frames near a point. Frame 142189 (`2014-05-16-09-29-34`, nex7) covers the whole allotment field, cemetery and old hospital: north is up-right, about 7 px/m at full size.
+- Leads: unlisted hut 27 m north-west at about 641619.7 E, 6598309 N (2005, 2009, 2014) — register with G0316/G0317. White object at about 641628.5, 6598290 not identified. Web searches (ET, RU) on the allotments found nothing.
