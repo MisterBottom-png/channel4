@@ -313,6 +313,8 @@ The roof outline and four entrance aprons of 2005 agree with the four stair bays
 
 ## Shared object refs
 
+- O-G0214-KOIDU-STREET
+
 - O-G0314-MAIN-ROAD
 
 - O-H0257-PLAYYARD

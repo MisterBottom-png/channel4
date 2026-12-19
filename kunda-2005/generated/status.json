@@ -1,20 +1,20 @@
 {
   "target": "2005-06",
-  "next": "G0214",
+  "next": "H0211",
   "structure_states": {
     "open": 1189,
     "filed": 14
   },
   "area_states": {
-    "filed": 1,
-    "open": 314
+    "filed": 3,
+    "open": 312
   },
   "structure_decisions": {
     "present": 13,
     "uncertain": 1
   },
   "area_decisions": {
-    "limited": 1
+    "limited": 3
   },
   "registered_discoveries": 2,
   "issues": []

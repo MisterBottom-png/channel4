@@ -273,6 +273,8 @@ Roof outline, entrance aprons and lane of 2005 agree with the 2014 oblique; the 
 
 ## Shared object refs
 
+- O-G0214-KOIDU-STREET
+
 - O-H0417-LANE-NW
 
 ## Validation

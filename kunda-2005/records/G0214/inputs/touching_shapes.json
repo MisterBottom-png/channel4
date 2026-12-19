@@ -1,0 +1,166 @@
+[
+  {
+    "id": "H0330",
+    "zone": "Western edge",
+    "epk_year": 2006,
+    "kind": "Residential or public",
+    "e": 641614.47,
+    "n": 6598919.05,
+    "long_m": 75.8,
+    "short_m": 11.9,
+    "area_m2": 899.5,
+    "axis_deg": 48.6,
+    "match_iou": 0.887,
+    "parcel_now": "Koidu tn 83",
+    "addr_now": "Koidu tn 83",
+    "etak": 294720,
+    "ehr": "108004504",
+    "name_now": "elamu 60-korteriline",
+    "first_use": 1987,
+    "levels_now": 5,
+    "etak_h": 17,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": null,
+    "use_now": "Muu kolme või enama korteriga elamu",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004504",
+    "locator": "Koidu tn 83",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.501052,
+    "lat": 59.504164,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 99.5,
+    "aerial_rgb": "#3a3a4d",
+    "pixel_count": 3003,
+    "luma_iqr": 9.8,
+    "near_axis_m": 5.8,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 17.87,
+    "ground_model_m": 41.19,
+    "top_model_m": 59.06,
+    "pitch_model_deg": 0.2,
+    "roof_patches_model": 6,
+    "reg_technical": 1,
+    "roof_now": "bitumen or PVC sheet or roll",
+    "wall_now": "layered reinforced concrete panel",
+    "finish_now": "render",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641639,
+            6598948.6
+          ],
+          [
+            641646.8,
+            6598939.7
+          ],
+          [
+            641590,
+            6598889.5
+          ],
+          [
+            641582.2,
+            6598898.5
+          ],
+          [
+            641639,
+            6598948.6
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H0402",
+    "zone": "Western edge",
+    "epk_year": 2006,
+    "kind": "Residential or public",
+    "e": 641590.74,
+    "n": 6598841.5,
+    "long_m": 75.6,
+    "short_m": 12.5,
+    "area_m2": 936.3,
+    "axis_deg": 48.1,
+    "match_iou": 0.943,
+    "parcel_now": "Koidu tn 85",
+    "addr_now": "Koidu tn 85",
+    "etak": 301633,
+    "ehr": "108004505",
+    "name_now": "elamu 60-korteriline",
+    "first_use": 1987,
+    "levels_now": 5,
+    "etak_h": 17,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": 16.7,
+    "use_now": "11222 Muu kolme või enama korteriga elamu",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004505",
+    "locator": "Koidu tn 85",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.500582,
+    "lat": 59.503477,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 99.5,
+    "aerial_rgb": "#97a49f",
+    "pixel_count": 3195,
+    "luma_iqr": 11.1,
+    "near_axis_m": 5.8,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 18.04,
+    "ground_model_m": 42.63,
+    "top_model_m": 60.67,
+    "pitch_model_deg": 0.5,
+    "roof_patches_model": 12,
+    "reg_technical": 1,
+    "roof_now": "bitumen or PVC sheet or roll / sheet metal",
+    "wall_now": "layered reinforced concrete panel",
+    "finish_now": "render / cladding board incl. fibre cement",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641558.5,
+            6598821
+          ],
+          [
+            641614.8,
+            6598871.3
+          ],
+          [
+            641623.1,
+            6598862.2
+          ],
+          [
+            641566.8,
+            6598811.7
+          ],
+          [
+            641558.5,
+            6598821
+          ]
+        ]
+      ]
+    }
+  }
+]

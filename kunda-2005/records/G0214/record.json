@@ -1,0 +1,242 @@
+{
+  "id": "G0214",
+  "target": "2005-06",
+  "summary": "Survey square at the west edge of the town. Only a wedge east of the curved Koidu street is inside the survey area (about 20 m wide at the north, 75 m at the south). It holds the street itself, the lawns north-west of Koidu tn 83 and Koidu tn 85 with two sand patches and a small framed plot, the south-west gable of Koidu tn 83, most of Koidu tn 85 and the turning area of the loop road, where a red lorry about 9 m long is parked. West of the street, outside the survey area, lie a hard court, a strip of young trees and a forest clearing. No unlisted roof was found.",
+  "decision": "limited",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP"
+  ],
+  "reason": "The wedge was read on the clean 2005 image at 4× and 10× and compared with both other years and the map. Both listed blocks are present and nothing unlisted with a roof shows. Filed as limited because the small framed plot and the objects on the lawns cannot be identified from above and the shadow of Koidu tn 85 hides part of the south-east edge.",
+  "linked_ids": [
+    "H0330",
+    "H0402"
+  ],
+  "conflicts": [
+    "The earlier composite shows the hard court west of the street as a bright fresh surface and the forest west of it unbroken; in 2005 the court is grey and weathered and a large strip of the forest has been felled. Both lie outside the survey wedge but will be visible from it."
+  ],
+  "follow_up": [
+    "The framed plot at about 641571 E, 6598871 N (about 8 × 12 m, pale strips on two sides, a pale 2 × 3 m patch at its north corner): drying yard, garden bed or play frame. A ground photo of the lawn north-west of Koidu tn 85 from 2003–2007 would settle it.",
+    "Red vehicle about 9 m long with a dark cab on the pale apron at about 641537 E, 6598826 N: taken as a parked lorry; a temporary object, not to be modelled as fixed.",
+    "The hard court (about 20 × 37 m, centre about 641561 E, 6598990 N), the felled strip and the forest edge west of Koidu street are outside every survey wedge seen so far; check which square or zone covers them and whether the court had posts or goals in 2005.",
+    "Three dark single trees stand on the east verge of the street at about 6598900, 6598880 and 6598850 N; species not known."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/G0214/inputs/aerial-2005.png",
+        "query": "Sweep of the wedge at 4×, north to south, plus 10× crops of the framed plot and the turning area",
+        "outcome": "Street, lawns, two sand patches, framed plot, three verge trees, red lorry, six cars on the turning area and forecourt. No unlisted roof.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/G0214/inputs/aerial-1993-2000.png",
+        "query": "Same sweep on the earlier composite",
+        "outcome": "Same street, blocks, loop road and verge trees. Sand patches present. Lawns look bare and newly made.",
+        "refs": [
+          "EARLY"
+        ]
+      },
+      {
+        "where": "records/G0214/inputs/aerial-2009.png",
+        "query": "Same sweep on the 2009 mosaic",
+        "outcome": "Unchanged layout. Sand patches present. Cars on the turning area.",
+        "refs": [
+          "LATE"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/G0214/inputs/index.png",
+        "query": "Clip outline, building outlines and symbol leads",
+        "outcome": "Wedge follows the east side of Koidu street. Outlines H0330 and H0402 match roofs. No symbol leads.",
+        "refs": [
+          "MAP"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/G0214/inputs/aerial-2005.png",
+      "pinpoint": "Whole crop at 4×; 10× crops of px 360–440 × 270–350 and 290–370 × 370–450",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. Survey wedge is the part east of the street within the central 400 px.",
+      "observation": "Curved pale street about 5 m wide; mown lawns with two round sand patches; a framed plot; dark roof gable of Koidu tn 83 and grey roof of Koidu tn 85; paved loop road with turning area; red long vehicle. West of the street: grey hard court, bright green young trees, brown felled strip with single seed trees, dark spruce forest.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/G0214/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, same frame at half scale.",
+      "observation": "Black-and-white. Street, both blocks and loop road as in 2005. Bright rectangle of the hard court west of the street. Unbroken forest further west with a straight track or ditch along its east edge.",
+      "june_use": "Shows the estate layout was complete before 2000 and the forest was felled later.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/G0214/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, same frame at half scale.",
+      "observation": "Colour mosaic, long shadows. Same layout. Felled strip now grassed over with scattered trees.",
+      "june_use": "Shows nothing was added or removed in the wedge by 2009.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/G0214/inputs/index.png",
+      "pinpoint": "Teal outline G0214 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Wedge edges and yellow outlines compared with the image.",
+      "observation": "Teal wedge east of the street. Outlines for H0330 and H0402 only.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "NW_quadrant": {
+      "state": "observed",
+      "detail": "Almost wholly outside the survey wedge: spruce forest and a brown felled strip with single standing trees throwing long shadows. Nothing built.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "NE_quadrant": {
+      "state": "observed",
+      "detail": "Koidu street curving from north-north-east to south-south-west, with the branch to the Koidu tn 81 forecourt leaving eastward at about 6598955 N. East of the street a mown lawn with a round sand patch about 6 m across and a small dark red object beside it. West of the street, outside the wedge, a grey hard court about 20 × 37 m and a pale sandy patch between court and street.",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "street_width_m_est": 5
+      }
+    },
+    "SW_quadrant": {
+      "state": "observed",
+      "detail": "Outside the wedge except its east edge: forest, felled strip, then a 30 m belt of young bright green trees and a worn footpath that leaves the street westward at about 6598835 N.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "SE_quadrant": {
+      "state": "observed",
+      "detail": "Lawn north-west of Koidu tn 85 with a framed plot and a round sand patch; the loop road joining the street at about 6598895 N; the grey-roofed block Koidu tn 85 with its forecourt on the south-east side; the turning area at the south-west end of the lane with a red lorry and five or six cars.",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "vehicles_seen": 7
+      }
+    },
+    "boundary_and_neighbours": {
+      "state": "observed",
+      "detail": "The wedge's west edge is the east side of Koidu street. Koidu tn 83 is cut by the east edge and Koidu tn 85 lies mostly inside. The south edge cuts the turning area; Koidu tn 87 and its lawn continue south.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "canopy_shadows_occlusions": {
+      "state": "observed",
+      "detail": "Little is hidden inside the wedge: the shadows of the three verge trees fall across the street, and the shadow of Koidu tn 85 covers a 12 m strip north of its north-east gable. West of the street the tree belt hides its own ground.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "disappeared_or_unlisted": {
+      "state": "observed",
+      "detail": "No roof without an outline. Nothing present in the earlier year is missing in 2005 inside the wedge, and nothing new appears by 2009.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "paths_water_ground_and_open_space": {
+      "state": "observed",
+      "detail": "Street surface pale grey, about 5 m wide, no marked footway. Loop road and turning area pale concrete or asphalt. A straight narrow footpath runs along the north-west face of Koidu tn 85 with short spurs to the wall. Lawns mown. No water seen.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "shared_objects_and_landscape": {
+      "state": "observed",
+      "detail": "Seen again here and owned by the block records: the sand patch and the hard court of Koidu tn 83, the framed plot and sand patch of Koidu tn 85. Koidu street along the wedge is owned by this square.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [
+    {
+      "id": "O-G0214-KOIDU-STREET",
+      "name": "Koidu street, west edge section",
+      "position": "From about 641580 E, 6599000 N curving to about 641526 E, 6598800 N",
+      "description": "Pale grey carriageway about 5 m wide with grass verges and no separate footway visible; three single dark trees on the east verge; junctions with the Koidu tn 81 forecourt branch and the loop road. Surface material not determined from above.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": [
+        "H0330",
+        "H0402"
+      ]
+    }
+  ],
+  "shared_object_refs": [],
+  "parts": [],
+  "validation": [
+    {
+      "test": "Roofs against map outlines inside the wedge",
+      "result": "Two outlines, two roofs.",
+      "limitation": "Small objects under 2 m are not resolved.",
+      "refs": [
+        "A05",
+        "MAP"
+      ]
+    },
+    {
+      "test": "Layout across the three image years",
+      "result": "Street, loop road, blocks and sand patches agree in all three.",
+      "limitation": "Earlier and later crops are at 1 m.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ]
+    }
+  ],
+  "symbol_review": {}
+}

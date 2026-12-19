@@ -1,0 +1,595 @@
+{
+  "id": "H0211",
+  "target": "2005-06",
+  "status": "unreviewed",
+  "upstream_action": "massing",
+  "automatic_placement": false,
+  "checks": [],
+  "town_frame": "EPSG:3301 in metres. X=E-643000, Y=absolute elevation, Z=6598500-N. Check winding after conversion.",
+  "town_xz_closed_rings": [
+    [
+      [
+        -1241.2,
+        -595.1
+      ],
+      [
+        -1222.5,
+        -594.3
+      ],
+      [
+        -1223.6,
+        -570.3
+      ],
+      [
+        -1242.2,
+        -571.1
+      ],
+      [
+        -1241.2,
+        -595.1
+      ]
+    ]
+  ],
+  "building_record": {
+    "id": "H0211",
+    "zone": "Western edge",
+    "epk_year": 2006,
+    "kind": "Ancillary or industrial",
+    "e": 641767.63,
+    "n": 6599082.71,
+    "long_m": 24,
+    "short_m": 18.7,
+    "area_m2": 448.4,
+    "axis_deg": 2.5,
+    "match_iou": 0.894,
+    "parcel_now": "Koidu tn 44a",
+    "addr_now": "Koidu tn 44a",
+    "etak": 500852,
+    "ehr": "108004254",
+    "name_now": "veepuhastusjaam nr.13",
+    "first_use": 2000,
+    "levels_now": 1,
+    "etak_h": 8,
+    "etak_kind": "Kõrval- või tootmishoone",
+    "ehr_h": null,
+    "use_now": "Kaevumaja",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004254",
+    "locator": "Koidu tn 44a",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.503862,
+    "lat": 59.505581,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 38.2,
+    "aerial_rgb": "#625a65",
+    "pixel_count": 1532,
+    "luma_iqr": 42.2,
+    "near_axis_m": 8.3,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 8.49,
+    "ground_model_m": 40.44,
+    "top_model_m": 48.93,
+    "pitch_model_deg": 16.4,
+    "roof_patches_model": 5,
+    "reg_technical": 1,
+    "roof_now": "sheet metal",
+    "wall_now": "brick or small block",
+    "finish_now": "ceramic brick",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641758.8,
+            6599095.1
+          ],
+          [
+            641777.5,
+            6599094.3
+          ],
+          [
+            641776.4,
+            6599070.3
+          ],
+          [
+            641757.8,
+            6599071.1
+          ],
+          [
+            641758.8,
+            6599095.1
+          ]
+        ]
+      ]
+    }
+  },
+  "height_record": {
+    "id": "H0211",
+    "locator": "Koidu tn 44a",
+    "zone": "Western edge",
+    "E": 641767.63,
+    "N": 6599082.71,
+    "kind": "Ancillary or industrial",
+    "action": "massing",
+    "aerial05": "form",
+    "match_iou": 0.894,
+    "status": "paired",
+    "ground_2009_m": 40.79,
+    "edge_p10_m": 40.76,
+    "edge_p90_m": 40.86,
+    "edge_relief_m": 0.1,
+    "edge_support_p90_m": 1.9,
+    "centroid_ground_m": 40.84,
+    "ground_check_late_m": 40.67,
+    "returns_2009": 92,
+    "hull_fraction": 0.85,
+    "object_z50_m": 46.8,
+    "object_z95_m": 48.02,
+    "object_h95_m": 7.23,
+    "lod_height_m": 8.49,
+    "lod_ground_m": 40.44,
+    "lod_top_m": 48.93,
+    "lod_scan": "2019 madal",
+    "etak_height_m": 8,
+    "ehr_height_m": null,
+    "levels_later": 1,
+    "height_for_preview_m": 7.23,
+    "height_confirmed_2005_m": null,
+    "first_floor_z_2005_m": null,
+    "entrance_step_count_2005": null,
+    "scene_flags": [],
+    "review_flags": [],
+    "near_edge_2019_p10_m": 40.52,
+    "near_edge_2019_p90_m": 40.8,
+    "profile_stations_2019": 84,
+    "stations_with_near_far_2019": 69,
+    "offsets_to_check_2019": 0
+  },
+  "timeline": [],
+  "evidence": "evidence.json",
+  "research_needed": {
+    "presence_in_june": null,
+    "physical_system": null,
+    "roof_and_parapet": null,
+    "floor_spacing": null,
+    "floor_datum": null,
+    "front": null,
+    "rear": null,
+    "end_1": null,
+    "end_2": null,
+    "entrances": null,
+    "raised_parts": null,
+    "window_joinery": null,
+    "balconies": null,
+    "finish": null,
+    "yard_objects": null,
+    "access": null,
+    "landscape": null,
+    "known_changes": null,
+    "validation_views": null
+  },
+  "observations": [],
+  "inferred_model_choices": [],
+  "conflicts": [],
+  "unresolved": [],
+  "later_technical": {
+    "KONS_VUND": [
+      "madalvundament"
+    ],
+    "KONS_KKONSTR": [
+      "tellis"
+    ],
+    "KONS_VLAED": [
+      "monteeritav raudbetoon"
+    ],
+    "KONS_VSEIN": [
+      "tellis, väikeplokk"
+    ],
+    "KONS_KATUS": [
+      "plekk"
+    ],
+    "KONS_VALISV": [
+      "keraamiline tellis"
+    ],
+    "KONS_SARIKAD": [
+      "monteeritav raudbetoon"
+    ]
+  },
+  "later_lod2": "later_lod2.json",
+  "wall_profile_2019": "wall_profile_2019.json",
+  "context_index": {
+    "id": "H0211",
+    "cell": "G0313",
+    "where": "Koidu tn 44a",
+    "zone": "Western edge",
+    "kind": "Ancillary or industrial",
+    "action": "massing",
+    "bbox": [
+      641757.8,
+      6599070.3,
+      641777.5,
+      6599095.1
+    ],
+    "same_locator": [],
+    "neighbours": [
+      [
+        "H0201",
+        4.35
+      ]
+    ],
+    "context": [
+      [
+        "A0836",
+        0.0
+      ],
+      [
+        "A0843",
+        0.0
+      ],
+      [
+        "R3537",
+        0.0
+      ],
+      [
+        "R3541",
+        0.0
+      ],
+      [
+        "A0463",
+        6.6
+      ],
+      [
+        "R3519",
+        6.6
+      ],
+      [
+        "R3538",
+        6.6
+      ],
+      [
+        "A0842",
+        7.88
+      ],
+      [
+        "R3536",
+        7.88
+      ],
+      [
+        "R3543",
+        8.11
+      ],
+      [
+        "R3539",
+        8.3
+      ],
+      [
+        "R4069",
+        8.3
+      ],
+      [
+        "A0839",
+        10.1
+      ],
+      [
+        "R3540",
+        10.1
+      ],
+      [
+        "R3545",
+        10.1
+      ],
+      [
+        "R3520",
+        13.26
+      ],
+      [
+        "R4077",
+        14.43
+      ],
+      [
+        "S1397",
+        16.77
+      ],
+      [
+        "A0834",
+        17.4
+      ],
+      [
+        "R3544",
+        17.4
+      ],
+      [
+        "R4060",
+        19.28
+      ],
+      [
+        "S1399",
+        28.6
+      ],
+      [
+        "A0832",
+        30.77
+      ],
+      [
+        "R4063",
+        30.77
+      ],
+      [
+        "A0828",
+        32.32
+      ],
+      [
+        "R3535",
+        32.32
+      ],
+      [
+        "R3546",
+        32.5
+      ],
+      [
+        "R4071",
+        33.65
+      ],
+      [
+        "R4065",
+        34.1
+      ],
+      [
+        "S1477",
+        34.25
+      ],
+      [
+        "A0826",
+        36.34
+      ],
+      [
+        "R4062",
+        36.6
+      ],
+      [
+        "S1188",
+        38.23
+      ],
+      [
+        "R3072",
+        38.81
+      ],
+      [
+        "A0835",
+        42.08
+      ],
+      [
+        "R4064",
+        42.08
+      ],
+      [
+        "A0824",
+        42.29
+      ],
+      [
+        "R2179",
+        42.29
+      ],
+      [
+        "S1189",
+        49.09
+      ],
+      [
+        "A0837",
+        52.42
+      ],
+      [
+        "R2191",
+        52.42
+      ],
+      [
+        "R3542",
+        52.42
+      ],
+      [
+        "S1451",
+        53.19
+      ],
+      [
+        "A0844",
+        54.0
+      ],
+      [
+        "R3534",
+        54.0
+      ],
+      [
+        "S1452",
+        56.77
+      ],
+      [
+        "R3491",
+        57.16
+      ],
+      [
+        "R2400",
+        57.6
+      ],
+      [
+        "S1400",
+        57.9
+      ]
+    ],
+    "checks": []
+  },
+  "map_features_60m": "map_features_60m.json",
+  "nearby_candidates": [
+    {
+      "id": "H0201",
+      "locator": "Koidu tn 44",
+      "bearing_from_bbox_centres_deg": 354.7,
+      "distance_m": 4.35,
+      "action": "massing"
+    }
+  ],
+  "framing": "60 m from outline is an index only. Inspect the complete yard, adjoining streets and every connected approach.",
+  "discoveries_nearby": [
+    {
+      "id": "N0002",
+      "parent": "G0314",
+      "cell": "G0314",
+      "where": "Grey roof north of kindergarten shed H0290",
+      "why": "Grey roof about 5 x 5 m with a shadow to the north-east on the 2005 orthophoto, touching or just north of the pale shed roof H0290. Not outlined on the 2006 map index. May be a second shed or a play pavilion.",
+      "zone": "Western edge",
+      "kind": "Unresolved lead",
+      "action": "check",
+      "bbox": [
+        641787.0,
+        6598976.0,
+        641787.0,
+        6598976.0
+      ],
+      "same_locator": [],
+      "neighbours": [
+        [
+          "H0290",
+          5.45
+        ],
+        [
+          "H0265",
+          19.87
+        ],
+        [
+          "H0304",
+          24.98
+        ],
+        [
+          "H0268",
+          57.57
+        ],
+        [
+          "N0001",
+          52.01
+        ]
+      ],
+      "context": [
+        [
+          "A0907",
+          0.0
+        ],
+        [
+          "A0906",
+          2.46
+        ],
+        [
+          "R3485",
+          2.46
+        ],
+        [
+          "A0835",
+          18.95
+        ],
+        [
+          "R3513",
+          18.95
+        ],
+        [
+          "R3486",
+          19.0
+        ],
+        [
+          "R3487",
+          20.06
+        ],
+        [
+          "S1472",
+          36.63
+        ],
+        [
+          "S1401",
+          37.19
+        ],
+        [
+          "S1400",
+          48.99
+        ],
+        [
+          "R3514",
+          49.55
+        ],
+        [
+          "A0905",
+          52.4
+        ],
+        [
+          "R3512",
+          52.4
+        ],
+        [
+          "R3943",
+          52.4
+        ],
+        [
+          "A0834",
+          52.5
+        ],
+        [
+          "R4064",
+          52.5
+        ],
+        [
+          "R3515",
+          52.54
+        ],
+        [
+          "T0106",
+          57.63
+        ],
+        [
+          "R2138",
+          59.55
+        ]
+      ],
+      "checks": [
+        "New discovery. Resolve against existing IDs. Trace its actual 2005 extent. Distances are from a point."
+      ]
+    }
+  ],
+  "suggested_queries_only": [
+    "\"Kunda\" \"Koidu 44a\" 2005 foto",
+    "\"Kunda\" \"Koidu tn 44a\" remont renoveerimine ühistu",
+    "Kunda Koidu 44a õu hoov mänguväljak 2003 2004 2006 2007",
+    "Кунда \"Koidu 44a\" старые фотографии 2005 двор",
+    "Кунда Koidu 44a улица ремонт дома фото видео",
+    "Kunda \"Koidu tn 44\" vaade 2005",
+    "Kunda \"veepuhastusjaam nr.13\" ajalugu",
+    "\"108004254\" Kunda ehitusprojekt energiaaudit"
+  ],
+  "nearby_classes": {
+    "haljasala": 7,
+    "tootmisõu": 1,
+    "kapitaalne piirdeaed": 6,
+    "teedeala": 1,
+    "tänava/platsi serv": 6,
+    "mets": 5,
+    "kõlvikupiir": 3,
+    "tänava telg": 4,
+    "trafo": 1,
+    "okaspuuharvik": 2,
+    "jalgrada": 2,
+    "veejuhe 4-6m": 6,
+    "truup": 1,
+    "õu": 1,
+    "muu lage": 1,
+    "segamets": 1,
+    "lehtpuuharvik": 1
+  },
+  "notes": [],
+  "part_notes": [],
+  "additional_review": [],
+  "raised_edge_leads": []
+}

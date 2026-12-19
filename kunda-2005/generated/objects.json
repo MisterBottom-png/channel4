@@ -552,6 +552,41 @@
     "owner": "H0402"
   },
   {
+    "id": "O-G0214-KOIDU-STREET",
+    "name": "Koidu street, west edge section",
+    "position": "From about 641580 E, 6599000 N curving to about 641526 E, 6598800 N",
+    "description": "Pale grey carriageway about 5 m wide with grass verges and no separate footway visible; three single dark trees on the east verge; junctions with the Koidu tn 81 forecourt branch and the loop road. Surface material not determined from above.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [
+      "H0330",
+      "H0402"
+    ],
+    "owner": "G0214"
+  },
+  {
+    "id": "O-G0213-DITCH",
+    "name": "Ditch line north of the hard court",
+    "position": "East–west at about 6599030 N from about 641520 E to 641600 E, with a branch south along the west side of the court",
+    "description": "Narrow dark line with a paler edge, bright and fresh in the earlier composite, partly overgrown in 2005. Width about 2 m. Depth and water not known.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "G0213"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",
