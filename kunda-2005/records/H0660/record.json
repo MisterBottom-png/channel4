@@ -1,0 +1,777 @@
+{
+  "id": "H0660",
+  "target": "2005-06",
+  "summary": "Ehitajate tn 2 is a two-storey rendered brick apartment house of 1958 with sixteen flats, 41 m long, with two short wings projecting west at its ends and a hipped roof of diamond-laid asbestos-cement tiles. It stands in summer 2005 with a whole near-white roof and three brick chimneys showing on the ridge line, as before 2000 and in 2009. Photos of 2014–2017 show it empty, with boarded windows, ochre-yellow render and the old roof; its twin to the north, Ehitajate tn 1, had by then been renovated. Whether people still lived here in June 2005 is not established.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP",
+    "EHR",
+    "F1032956"
+  ],
+  "reason": "The 2005 orthophoto shows the whole hipped roof with both wings on the register outline; the building is registered with first use in 1958 and was photographed unchanged in 2014–2017.",
+  "linked_ids": [
+    "H0683",
+    "H0695",
+    "H0617",
+    "H0633"
+  ],
+  "conflicts": [
+    "Occupancy in June 2005: the register still lists sixteen flats and district heating, a photo catalogue calls the house abandoned (undated), and it is boarded up by 2014. No source says when it emptied.",
+    "The brief classes the outline as ancillary or industrial; the register and the photos show a dwelling.",
+    "Wall colour: ochre-yellow and stained in 2014–2017; the 2005 colour is taken to be the same old render but is not seen."
+  ],
+  "follow_up": [
+    "When the house was emptied; council papers or the town newspaper of 2005–2013 may say.",
+    "A ground photo from 2003–2007 showing windows with frames and the doors.",
+    "Whether the door in the north end wall is a flat entrance or a cellar or boiler-room door.",
+    "Window count on the east side behind the trees (about eleven axes by the 2017 view)."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/H0660/inputs/aerial-2005.png",
+        "query": "Direct inspection at 4×",
+        "outcome": "Near-white hipped roof about 41 m long with hipped wing roofs at both ends on the west side, a thin dark ridge line, three red-brown chimney marks on the ridge and two dark marks on the north hip. Black shadow along the north end and east side. Clipped hedge lines at the north and south ends, a tree-grown lawn in the recess on the west, a dense garden strip with trees on the east.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/H0660/evidence/three-years-70m.png",
+        "query": "Side-by-side of the three years, 70 m window",
+        "outcome": "Before 2000: same roof outline with both wings. 2009: same roof, greyer, with the same chimney marks; trees on the west larger.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/H0660/inputs/index.png",
+        "query": "Outline and neighbours",
+        "outcome": "Map outline 41 × 21.2 m fits the roof; the register outline gives the two west wings. The twin house Ehitajate tn 1 stands 16 m north, Ehitajate tn 8 11 m to the south-west and a small outbuilding 13 m east.",
+        "refs": [
+          "MAP",
+          "A05",
+          "EHR"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=Kunda%20%22Ehitajate%202%22%20OR%20%22Ehitajate%20tn%202%22%20korterelamu%20t%C3%BChi%20maja%20m%C3%BC%C3%BCk%20enampakkumine%20Kunda%20linn",
+        "query": "Kunda \"Ehitajate 2\" OR \"Ehitajate tn 2\" korterelamu tühi maja müük enampakkumine Kunda linn (run with the session search tool)",
+        "outcome": "Sixteen results: register pages of the housing associations of Ehitajate tn 1 and 8, auction rules and listings elsewhere. Nothing on this house.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%22Ehitajate%202%22%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D1%88%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%B2%D1%83%D1%85%D1%8D%D1%82%D0%B0%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%B6%D0%B8%D0%BB%D0%BE%D0%B9%20%D0%B4%D0%BE%D0%BC%20%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B9%20%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%B0%D0%BB%20%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20%D0%B4%D0%BE%D0%BC",
+        "query": "Кунда \"Ehitajate 2\" заброшенный двухэтажный жилой дом старый квартал Кунда продажа дом (run with the session search tool)",
+        "outcome": "Sixteen results, all property listings elsewhere. Nothing on this house.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://photobuildings.com/object/195883/",
+        "query": "Photo catalogue entry for Kunda, Ehitajate 2, and the register record 108004240",
+        "outcome": "Catalogue: two-storey dwelling of a standard design, state 'not in use (abandoned)', no photo and no date. Register: dwelling of 1958, sixteen flats of 30–75 m², no permit or change listed.",
+        "refs": [
+          "PB",
+          "EHR"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/H0660/inputs",
+        "query": "brief height record, later_lod2.json and wall_profile_2019.json",
+        "outcome": "2009: ground 55.63 m, p95 67.02 m from 233 returns. 2019 model: ground 54.55 m, eaves about 63.0–64.0 m, ridge 67.07 m. Ground 1 m out in 2019: east side 55.81 m, south end 55.95 m, west recess 54.80–54.95 m, north end 55.51 m.",
+        "refs": [
+          "ALS09",
+          "LOD19",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=1032956",
+        "query": "Oblique frames 143293 (May 2014), 1032956 and 1033182 (September 2016) and 1307784 (June 2017) enlarged at full resolution",
+        "outcome": "All four sides seen between them: west side and wings (2016), north end (2014, 2016), east side and south end (2017). No street-level photo and nothing older than 2014 found.",
+        "refs": [
+          "F143293",
+          "F1032956",
+          "F1033182",
+          "F1307784"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/H0660/inputs/aerial-2005.png",
+      "pinpoint": "Centre of the crop at 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The bracket-shaped roof at the centre; its twin with the same plan lies just north.",
+      "observation": "A near-white hipped roof about 41 m long, long axis a little east of north, with two short hipped wings at its north and south ends on the west side, so that the plan is a shallow bracket open to the west. A thin dark line marks the ridge; three red-brown marks sit on it and two dark marks on the north hip. A black shadow about 5 m wide lies along the north end and the east side. In the west recess a lawn with large tree crowns; along the east side a dense strip of trees and bushes down to the curving street; clipped dark hedge lines at the north and south ends; pale hard ground at the south end joining the street.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/H0660/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Same roof outline with both wings and the same shadow.",
+      "june_use": "Older than 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/H0660/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Same roof, greyer, with the chimney marks; larger trees in the west recess.",
+      "june_use": "Still standing unchanged in 2009.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/H0660/inputs/index.png",
+      "pinpoint": "Teal outline H0660 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Outline fits the roof.",
+      "observation": "Outline 41 × 21.2 m, 753.6 m², axis 13.9°, recorded 2006; register polygon 752.7 m² with the two west wings.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "EHR": {
+      "kind": "register",
+      "date": "retrieved 2026-12-19",
+      "basis": "Live building register record. Field dates are later than 2005 except first use.",
+      "location": "records/H0660/evidence/ehr.json",
+      "original_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004240",
+      "pinpoint": "EHR code 108004240, API https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108004240",
+      "credit": "Ehitisregister, Maa- ja Ruumiamet",
+      "observation": "Dwelling with three or more flats (elamu), first use 1958, existing. Two storeys, footprint 713 m², net area 1,107.6 m², volume 4,885 m³, 38 rooms in sixteen flats of 30–75 m², eight on each floor. Shallow foundation, brick walls and frame, timber floors and roof structure, rendered outside, asbestos-cement roofing. Mains water and sewer, district heating, gas listed.",
+      "june_use": "Identity, first use and construction type. Technical fields describe the later register state.",
+      "target_supported": false
+    },
+    "PB": {
+      "kind": "document",
+      "date": "read 2026-12-19",
+      "basis": "Catalogue page as served on the retrieval date; the entry itself is undated.",
+      "location": "records/H0660/evidence/photobuildings-195883.html",
+      "original_url": "https://photobuildings.com/object/195883/",
+      "pinpoint": "Object 195883, fields 'Series', 'Storeys', 'Current state'",
+      "credit": "PhotoBuildings, CC BY-SA",
+      "observation": "Kunda, Ehitajate 2: dwelling, two storeys, series 'designs of two- and three-storey houses (standard and reused)', current state 'not in use (abandoned)'. No photograph attached.",
+      "june_use": "Says the house was later abandoned; gives no date and nothing for 2005.",
+      "target_supported": false
+    },
+    "F1032956": {
+      "kind": "photo",
+      "date": "2016-09-09",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0660/evidence/F1032956-2016-09-09.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1032956",
+      "pinpoint": "Crop x 2080–2820, y 700–1240 of the 7360 × 4912 frame 2016-09-09-10-54-15",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1032956",
+      "visual_check": "Oblique from the west and above; north is to the left. The grey-roofed bracket-shaped house fills the crop.",
+      "observation": "Hipped roof of grey asbestos-cement tiles laid in diamond pattern with purple-grey ridge and hip caps; hipped roofs over both wings. Six brick chimneys with broken caps, two at each wing junction and two on the main ridge; small gabled roof hatches on the east slope and one over the middle of the west recess; a sapling grows in the valley gutter at the north wing. Walls ochre-yellow render, stained grey. Each wing end wall has two boarded windows on each floor and a doorway at the inner corner. The recess wall has two floors of boarded windows under a small pediment-like dormer. The north end wall (left) has five window axes on two floors. Trees fill the west recess.",
+      "june_use": "Roof form, chimneys and the west side eleven years after the target, in decay.",
+      "target_supported": false
+    },
+    "F1033182": {
+      "kind": "photo",
+      "date": "2016-09-09",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0660/evidence/F1033182-2016-09-09.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1033182",
+      "pinpoint": "Crop x 2520–3000, y 1160–1720 of the 7360 × 4912 frame 2016-09-09-10-58-32",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1033182",
+      "visual_check": "Oblique from the north; south is at the top. The north end wall faces the camera.",
+      "observation": "North end wall: ochre render, five openings on the upper floor and four windows with one doorway under a small canopy on the ground floor, the doorway second from the west; all windows boarded dark red-brown. A step and some objects stand at the door. The wing roofs and four chimneys show above.",
+      "june_use": "North end eleven years after the target.",
+      "target_supported": false
+    },
+    "F143293": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0660/evidence/F143293-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=143293",
+      "pinpoint": "Crop x 3600–4600, y 900–1650 of the 6000 × 4000 frame 2014-05-16-09-46-08; the yellow house with the grey roof at the centre",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 143293",
+      "visual_check": "Oblique from the north-west; south is at the top. The pink house with the white roof at lower left is the renovated twin, Ehitajate tn 1.",
+      "observation": "Yellow rendered walls, grey tiled roof with chimneys, windows dark; trees in the west recess in fresh leaf; asphalt drive round the north end.",
+      "june_use": "Shows the house already unused in May 2014 beside its renovated twin.",
+      "target_supported": false
+    },
+    "F1307784": {
+      "kind": "photo",
+      "date": "2017-06-15",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0660/evidence/F1307784-2017-06-15.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1307784",
+      "pinpoint": "Crop x 1500–2900, y 2300–3300 of the 7952 × 5304 frame 2017-06-15-12-40-38; this house at the lower left",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1307784",
+      "visual_check": "Oblique looking north-west. The grey-roofed house at lower left; the renovated twin with the bright metal roof at the centre.",
+      "observation": "East long side: two floors of windows boarded with pale boards, partly hidden by trees; south end wall: about four window axes on two floors, dark. Pale grey tiled roof with chimneys and two small gabled hatches on the east slope. A lilac in flower at the south-east corner.",
+      "june_use": "East side and south end twelve years after the target.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/H0660/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 55.63 m, upper returns p95 67.02 m from 233 returns, height 11.39 m.",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    },
+    "LOD19": {
+      "kind": "other",
+      "date": "2019 survey, model updated 2021",
+      "basis": "Dates stated in the file.",
+      "location": "records/H0660/inputs/later_lod2.json",
+      "pinpoint": "ETAK 469173 faces",
+      "credit": "Maa- ja Ruumiamet, 3D building model from 2019 low-altitude laser scanning",
+      "observation": "Hipped shell with wings: ground 54.55 m, eaves about 63.0–64.0 m, ridge 67.07 m.",
+      "june_use": "Later measurement of the shell.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/H0660/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Median ground 1 m out: east side 55.81 m, south end 55.95 m, west recess 54.80–54.95 m, north end 55.51 m.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "identity_and_use": {
+      "state": "measured_later",
+      "detail": "Apartment house Ehitajate tn 2, register 108004240, first use 1958, sixteen flats.",
+      "refs": [
+        "EHR",
+        "MAP"
+      ],
+      "values": {
+        "ehr_code": "108004240",
+        "first_use": 1958,
+        "flats": 16
+      }
+    },
+    "june_existence_and_condition": {
+      "state": "observed",
+      "detail": "Standing in summer 2005 with a whole roof and kept hedges at both ends; whether it was still lived in is not known.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "inferred",
+      "detail": "Built 1958 and never renovated: the same roof in every image, the house empty and boarded by May 2014 and decaying in 2016–2017.",
+      "refs": [
+        "EHR",
+        "A05",
+        "LATE",
+        "F143293",
+        "F1032956"
+      ],
+      "values": {}
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "measured_later",
+      "detail": "Main block about 41 × 15 m with the long axis 14° east of north; two wings project about 5–6 m west at the ends, the north one about 11.7 m wide and the south one about 10.3 m, leaving a recess about 19 m long.",
+      "refs": [
+        "EHR",
+        "MAP"
+      ],
+      "values": {
+        "length_m": 41.0,
+        "width_with_wings_m": 21.2,
+        "main_width_m": 15.3,
+        "axis_deg": 13.9,
+        "recess_length_m": 19.0
+      }
+    },
+    "construction_and_materials": {
+      "state": "measured_later",
+      "detail": "Brick walls rendered outside, timber floors and roof structure, asbestos-cement tile roofing.",
+      "refs": [
+        "EHR",
+        "F1032956"
+      ],
+      "values": {
+        "walls": "brick, rendered",
+        "roof": "asbestos-cement tiles, diamond-laid"
+      }
+    },
+    "basement_plinth_raised_voids": {
+      "state": "inferred",
+      "detail": "A low plinth band shows under the render in 2016; a cellar is not recorded.",
+      "refs": [
+        "F1033182",
+        "EHR"
+      ],
+      "values": {}
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "measured_later",
+      "detail": "Two storeys under a tall hipped roof: eaves about 8.5–9.5 m and ridge about 12.5 m above the 2019 ground of the west side.",
+      "refs": [
+        "LOD19",
+        "EHR"
+      ],
+      "values": {
+        "ground_m": 54.55,
+        "eaves_m": 63.0,
+        "ridge_m": 67.07,
+        "storeys": 2
+      }
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "observed",
+      "detail": "Hipped roof with hipped wing roofs, near white in 2005 with three red-brown chimney marks on the ridge; in 2016 grey diamond-laid tiles, six brick chimneys and small gabled hatches.",
+      "refs": [
+        "A05",
+        "F1032956"
+      ],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "inferred",
+      "detail": "East long side toward the street: two floors with about eleven window axes, hidden by a tree strip in 2005; boarded with pale boards in 2017.",
+      "refs": [
+        "F1307784",
+        "A05"
+      ],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "inferred",
+      "detail": "West side: two wing end walls, each with two windows on each floor and a doorway at the inner corner, and a recessed middle wall with two floors of windows under a small pediment-like dormer.",
+      "refs": [
+        "F1032956"
+      ],
+      "values": {}
+    },
+    "left_return": {
+      "state": "inferred",
+      "detail": "South end wall: about four window axes on two floors.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "right_return": {
+      "state": "inferred",
+      "detail": "North end wall: five openings on the upper floor, four windows and a doorway with a small canopy on the ground floor.",
+      "refs": [
+        "F1033182",
+        "F1032956"
+      ],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "measured_later",
+      "detail": "Two west wings with their own hipped roofs.",
+      "refs": [
+        "EHR",
+        "A05"
+      ],
+      "values": {
+        "wings": 2
+      }
+    },
+    "window_and_door_schedule": {
+      "state": "inferred",
+      "detail": "Seen in 2016–2017: north end 9 windows and 1 door; each wing end 4 windows and 1 door; east side about 22 windows; south end about 8 windows; recess wall not fully counted. Frames and glazing of 2005 are not seen.",
+      "refs": [
+        "F1033182",
+        "F1032956",
+        "F1307784"
+      ],
+      "values": {
+        "north_end_windows": 9,
+        "north_end_doors": 1,
+        "wing_end_windows_each": 4,
+        "wing_doors": 2
+      }
+    },
+    "balconies_galleries_canopies": {
+      "state": "inferred",
+      "detail": "No balconies; a small canopy over the north end door.",
+      "refs": [
+        "F1033182",
+        "F1032956"
+      ],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "inferred",
+      "detail": "Doorways at the inner corners of both wing end walls, facing west, and one in the north end wall with a step; sixteen flats on two floors suggest two stairwells, one in each wing.",
+      "refs": [
+        "F1032956",
+        "F1033182",
+        "EHR"
+      ],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "inferred",
+      "detail": "Ochre-yellow smooth render with grey staining and a darker plinth in 2014–2017; taken as the old finish that was there in 2005, in better state.",
+      "refs": [
+        "F143293",
+        "F1032956"
+      ],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "unknown",
+      "detail": "No sign can be seen in any view.",
+      "refs": [
+        "F1033182"
+      ],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "measured_later",
+      "detail": "District heating, mains water and sewer by the register; six brick chimneys show the flats first had stoves.",
+      "refs": [
+        "EHR",
+        "F1032956"
+      ],
+      "values": {
+        "chimneys": 6
+      }
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "measured_later",
+      "detail": "Ground about 1 m higher on the east and south (55.8–56.0 m) than in the west recess (54.8–54.9 m).",
+      "refs": [
+        "WALL19"
+      ],
+      "values": {
+        "east_m": 55.81,
+        "west_recess_m": 54.8
+      }
+    },
+    "route_to_street_and_next_junction": {
+      "state": "observed",
+      "detail": "Pale hard drives pass both ends of the house and join the street that curves round the east side to the junction about 40 m to the south-east.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "observed",
+      "detail": "Pale hard surface at the north and south ends; lawn in the west recess; no marked parking.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "unknown",
+      "detail": "No lamp or pole can be made out at the house in 2005.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "observed",
+      "detail": "Clipped dark hedge lines along the north end, toward the twin house, and along the south end and south-west corner.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "observed",
+      "detail": "A small pale roof of about 4 × 8 m stands 13 m east of the north end at the garden edge (candidate H0695).",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "unknown",
+      "detail": "Nothing of the kind can be made out under the trees.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "observed",
+      "detail": "Large tree crowns on the lawn in the west recess and a dense strip of trees and bushes about 15 m wide along the whole east side; a worn footpath crosses the lawn north-east of the house.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "observed",
+      "detail": "The twin house Ehitajate tn 1 16 m to the north, Ehitajate tn 8 across the drive to the south-west, a hedged lawn and a bare yard to the west.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "observed",
+      "detail": "Summer, full leaf; no vehicle at the house.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "inferred",
+      "detail": "A standard two-storey brick house of the 1950s with end wings, hipped tile roof and stove chimneys, one of a pair built for the town's builders' quarter.",
+      "refs": [
+        "EHR",
+        "PB",
+        "F1032956"
+      ],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "inferred",
+      "detail": "Roof plan, wings and chimney positions of 2005 match the house photographed in 2014–2017 and the 2019 model.",
+      "refs": [
+        "A05",
+        "F1032956",
+        "LOD19"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [
+    {
+      "id": "O-H0660-RECESS-LAWN",
+      "name": "Lawn with trees in the west recess",
+      "position": "About 641690–641702 E, 6598584–6598604 N",
+      "description": "Lawn with large tree crowns between the wings in 2005; trees fill the recess by 2016.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F1032956"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    },
+    {
+      "id": "O-H0660-EAST-STRIP",
+      "name": "Tree and garden strip east of the house",
+      "position": "About 641718–641745 E, 6598570–6598612 N, between the east wall and the curving street",
+      "description": "Dense trees and bushes in 2005; mown lawn with single trees and a lilac in 2017.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    },
+    {
+      "id": "O-H0660-HEDGES",
+      "name": "Clipped hedges at the north and south ends",
+      "position": "North: about 641700–641722 E, 6598617 N; south: about 641692–641714 E, 6598566 N",
+      "description": "Dark straight hedge lines about 1.5 m wide in 2005.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    }
+  ],
+  "shared_object_refs": [],
+  "parts": [
+    {
+      "id": "P-ROOF",
+      "name": "Hipped roof with wing roofs",
+      "position": "Whole plan",
+      "description": "Near white in 2005; grey diamond-laid asbestos-cement tiles with ridge caps in 2016; six brick chimneys, small gabled hatches.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F1032956",
+        "LOD19"
+      ],
+      "values": {
+        "model_colour": "pale grey asbestos-cement tiles",
+        "ridge_m": 67.07,
+        "eaves_m": 63.0,
+        "chimneys": 6
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-E",
+      "name": "East long side",
+      "position": "Toward the street",
+      "description": "Two floors, about eleven window axes, ochre render; hidden by trees in 2005.",
+      "status": "inferred",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {
+        "axes_est": 11,
+        "floors": 2
+      },
+      "confidence": "low"
+    },
+    {
+      "id": "P-N",
+      "name": "North end wall",
+      "position": "Toward Ehitajate tn 1",
+      "description": "Five axes on two floors with a doorway and small canopy on the ground floor, second from the west.",
+      "status": "inferred",
+      "refs": [
+        "F1033182"
+      ],
+      "values": {
+        "axes": 5,
+        "doors": 1
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-S",
+      "name": "South end wall",
+      "position": "Toward the drive and Ehitajate tn 8",
+      "description": "About four window axes on two floors.",
+      "status": "inferred",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {
+        "axes_est": 4
+      },
+      "confidence": "low"
+    },
+    {
+      "id": "P-WN",
+      "name": "North wing end wall",
+      "position": "West face of the north wing",
+      "description": "Two windows on each floor and a doorway at the inner (south) corner.",
+      "status": "inferred",
+      "refs": [
+        "F1032956"
+      ],
+      "values": {
+        "windows": 4,
+        "doors": 1
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-WS",
+      "name": "South wing end wall",
+      "position": "West face of the south wing",
+      "description": "Two windows on each floor and a doorway at the inner (north) corner.",
+      "status": "inferred",
+      "refs": [
+        "F1032956"
+      ],
+      "values": {
+        "windows": 4,
+        "doors": 1
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-WR",
+      "name": "Recess wall",
+      "position": "West face of the main block between the wings",
+      "description": "Two floors of windows under a small pediment-like dormer; hidden by trees.",
+      "status": "inferred",
+      "refs": [
+        "F1032956"
+      ],
+      "values": {
+        "floors": 2
+      },
+      "confidence": "low"
+    }
+  ],
+  "validation": [
+    {
+      "test": "Register outline against the 2005 roof",
+      "result": "The bracket plan with both wings fits the roof.",
+      "limitation": "None of note.",
+      "refs": [
+        "EHR",
+        "A05"
+      ]
+    },
+    {
+      "test": "2005 roof against the 2014–2017 photos and the 2019 model",
+      "result": "Same roof and chimneys; no rebuilding in between.",
+      "limitation": "Façade details come from the empty, boarded state nine to twelve years later.",
+      "refs": [
+        "A05",
+        "F143293",
+        "F1032956",
+        "LOD19"
+      ]
+    }
+  ],
+  "model_limit": "partial_detail"
+}

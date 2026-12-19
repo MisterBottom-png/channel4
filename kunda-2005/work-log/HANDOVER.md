@@ -344,3 +344,9 @@ Last updated 2026-12-19, first research session.
 - H0863 record.json was patched directly after its script ran (conflict text and link to N0015); rerunning `w863.py` would drop that.
 - Single huts cannot be followed between 1990s, 2005, 2009 and 2014 at this scale; say so rather than guess.
 - Open: allotment blocks continue in G0316 (north), G0417 and G0416 (east) — roofs east of 641800 E were not listed. Two pale patches south of the road bend unidentified (O-G0317-PATCHES). Field road surface in 2005 (gravel or earth).
+
+## H0660 (Ehitajate tn 2) — filed
+
+- Present, partial_detail. Register 108004240: 1958, brick, 16 flats, asbestos-cement tile roof. Bracket plan with two west wings. Same roof 1990s, 2005, 2009; empty and boarded by May 2014 (obliques 143293, 1032956, 1033182, 1307784 — all four sides seen between them). Occupancy in June 2005 not established; photobuildings 195883 says abandoned, undated, no photo.
+- Useful frames for the old quarter: 1033182 (2016-09-09-10-58-32, a7r) looks south over the whole quarter (top = south, left = east); 1032956 (2016-09-09-10-54-15) looks from the west-north-west. In both, the twin house Ehitajate tn 1 (H0683) is pink with a new white metal roof; in 2005 its roof is near white tiles like H0660's, so the renovation is later — date it when H0683 comes up (association 80170472 exists).
+- Open: when the house emptied; door in north end wall (flat or cellar); east side window count.

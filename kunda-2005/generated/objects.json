@@ -2605,5 +2605,49 @@
     "confidence": "low",
     "also_seen_from": [],
     "owner": "G0317"
+  },
+  {
+    "id": "O-H0660-RECESS-LAWN",
+    "name": "Lawn with trees in the west recess",
+    "position": "About 641690–641702 E, 6598584–6598604 N",
+    "description": "Lawn with large tree crowns between the wings in 2005; trees fill the recess by 2016.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F1032956"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0660"
+  },
+  {
+    "id": "O-H0660-EAST-STRIP",
+    "name": "Tree and garden strip east of the house",
+    "position": "About 641718–641745 E, 6598570–6598612 N, between the east wall and the curving street",
+    "description": "Dense trees and bushes in 2005; mown lawn with single trees and a lilac in 2017.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F1307784"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0660"
+  },
+  {
+    "id": "O-H0660-HEDGES",
+    "name": "Clipped hedges at the north and south ends",
+    "position": "North: about 641700–641722 E, 6598617 N; south: about 641692–641714 E, 6598566 N",
+    "description": "Dark straight hedge lines about 1.5 m wide in 2005.",
+    "status": "observed",
+    "refs": [
+      "A05"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0660"
   }
 ]

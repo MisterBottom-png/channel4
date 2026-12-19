@@ -140,7 +140,7 @@ order,id,locator,zone,cell,upstream_action,state,decision,model_limit,brief,reco
 139,N0011,Garden hut on the bushy strip north-west of Kalmistu tee 2c,Western edge,G0317,check,filed,present,volume,briefs/N0011.md,records/N0011/record.json
 140,N0010,"Allotment huts and greenhouses, block west of the field road, south part",Western edge,G0317,check,filed,present,trace,briefs/N0010.md,records/N0010/record.json
 141,N0009,"Allotment huts and greenhouses, block west of the field road, north part",New lead,G0317,check,filed,present,trace,briefs/N0009.md,records/N0009/record.json
-142,H0660,Ehitajate tn 2,Western edge,G0316,massing,open,,,briefs/H0660.md,records/H0660/record.json
+142,H0660,Ehitajate tn 2,Western edge,G0316,massing,filed,present,partial_detail,briefs/H0660.md,records/H0660/record.json
 143,H0669,Pargi põik 1,Western edge,G0316,massing,open,,,briefs/H0669.md,records/H0669/record.json
 144,H0683,Ehitajate tn 1,Western edge,G0316,massing,open,,,briefs/H0683.md,records/H0683/record.json
 145,H0695,Ehitajate tn 1a,Western edge,G0316,massing,open,,,briefs/H0695.md,records/H0695/record.json

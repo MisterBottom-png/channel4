@@ -786,6 +786,13 @@ N0009,follow_up,Dark-roofed or tree-covered huts not caught by the pale-roof sea
 N0009,conflicts,"Sizes come from 0.5 m pixels and are good to about 1 m; roofs under about 2 m across may be tables, tanks or covered heaps, not structures."
 N0009,conflicts,Hut or greenhouse: told only by tone (even white or grey against translucent blue-grey); not certain for any single item.
 N0009,conflicts,The list was started from an automatic search for pale blobs and then checked by eye; dark-roofed huts under trees would be missed.
+H0660,follow_up,When the house was emptied; council papers or the town newspaper of 2005–2013 may say.
+H0660,follow_up,A ground photo from 2003–2007 showing windows with frames and the doors.
+H0660,follow_up,Whether the door in the north end wall is a flat entrance or a cellar or boiler-room door.
+H0660,follow_up,Window count on the east side behind the trees (about eleven axes by the 2017 view).
+H0660,conflicts,"Occupancy in June 2005: the register still lists sixteen flats and district heating, a photo catalogue calls the house abandoned (undated), and it is boarded up by 2014. No source says when it emptied."
+H0660,conflicts,The brief classes the outline as ancillary or industrial; the register and the photos show a dwelling.
+H0660,conflicts,Wall colour: ochre-yellow and stained in 2014–2017; the 2005 colour is taken to be the same old render but is not seen.
 H0474,follow_up,Who used the shed and for what.
 H0474,follow_up,A ground view from the path east of Tähe tn 4a before 2010.
 H0474,follow_up,Whether the register record 121440952 is a newer building put up after 2017.
