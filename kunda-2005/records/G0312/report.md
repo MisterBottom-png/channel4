@@ -65,7 +65,7 @@ The ride is one object with the track seen east of the water works in G0313; it 
 - **refs**  ["A05", "EARLY", "LATE"]
 - **values**  {}
 - **confidence**  medium
-- **also seen from**  ["L0760"]
+- **also seen from**  ["L0760", "L0875"]
 
 ## Validation
 

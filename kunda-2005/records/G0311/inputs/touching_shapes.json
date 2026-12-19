@@ -1,0 +1,100 @@
+[
+  {
+    "id": "L0875",
+    "zone": "Northern terraces",
+    "epk_year": null,
+    "kind": "Residential or public",
+    "e": 641760.61,
+    "n": 6599449.88,
+    "long_m": 18.5,
+    "short_m": 12.5,
+    "area_m2": 207,
+    "axis_deg": 173.8,
+    "match_iou": 0,
+    "parcel_now": "Astangu tn 27",
+    "addr_now": "Astangu tn 27",
+    "etak": 8275703,
+    "ehr": "121324241",
+    "name_now": "Elamu",
+    "first_use": 2020,
+    "levels_now": 1,
+    "etak_h": null,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": 5,
+    "use_now": "Üksikelamu",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/121324241",
+    "locator": "Astangu tn 27",
+    "locator_source": "ETAK",
+    "source": "REG",
+    "sheet": null,
+    "boundary_inside_pct": 100,
+    "lon": 26.50398,
+    "lat": 59.508877,
+    "aerial05": "unresolved",
+    "action": "exclude_later",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 29.9,
+    "aerial_rgb": "#3b5246",
+    "pixel_count": 645,
+    "luma_iqr": 48.9,
+    "near_axis_m": 87.9,
+    "near_axis_type": "pinnastee",
+    "als": "2022 kevad",
+    "lod_update": "2023-06-01",
+    "lod_h": 5.66,
+    "ground_model_m": 38.24,
+    "top_model_m": 43.9,
+    "pitch_model_deg": 17.7,
+    "roof_patches_model": 5,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641764.59,
+            6599453.61
+          ],
+          [
+            641767.05,
+            6599453.87
+          ],
+          [
+            641768,
+            6599445.09
+          ],
+          [
+            641765.54,
+            6599444.82
+          ],
+          [
+            641765.92,
+            6599441.32
+          ],
+          [
+            641755.94,
+            6599440.24
+          ],
+          [
+            641753.96,
+            6599458.58
+          ],
+          [
+            641763.94,
+            6599459.66
+          ],
+          [
+            641764.59,
+            6599453.61
+          ]
+        ]
+      ]
+    }
+  }
+]

@@ -1,0 +1,225 @@
+{
+  "id": "G0311",
+  "target": "2005-06",
+  "summary": "Forest square north of G0312; only its east part (about 1.8 ha) is inside the survey area. In 2005 it is closed mixed forest with one grass ride running north from the south edge at about 641725 E to a T-junction at about 641717 E, 6599531 N, where a second ride leads east through two small grassy gaps. Nothing built. The one mapped outline, the house Astangu tn 27 (L0875), dates from 2020 and lies on forest in 2005.",
+  "decision": "limited",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP"
+  ],
+  "reason": "Read at 4× and compared with both other years and the map: forest and rides only, no roof in any year. Filed as limited because the canopy hides the ground outside the rides.",
+  "linked_ids": [
+    "L0875"
+  ],
+  "conflicts": [
+    "The east-going ride is clear in the 2009 mosaic and faint in the earlier composite; in 2005 it shows only as two bright grass gaps and a line of lower crowns. It is taken as existing in 2005 but partly grown over."
+  ],
+  "follow_up": [
+    "Exact line and width of the east-going ride from the T-junction in 2005: a leaf-off image would show it.",
+    "Dark deep-shadow patches near the north edge (about 641750–641800 E, 6599560–6599590 N) suggest taller trees or a drop in the ground toward the terrace edge; check the 2009 ground grid when the terrain is built."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/G0311/inputs/aerial-2005.png",
+        "query": "Sweep at 4×, quadrant by quadrant",
+        "outcome": "Closed canopy, one north–south ride, a T-junction with two grassy gaps to the east. No roof or hard edge.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/G0311/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Same sweep in both years",
+        "outcome": "Earlier: forest with the north–south track pale and wider, ending near the same junction. 2009: both rides mown and clear; a new sandy street enters the south-east corner.",
+        "refs": [
+          "EARLY",
+          "LATE"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/G0311/inputs/index.png",
+        "query": "Clip, outlines and symbol leads",
+        "outcome": "One later outline, L0875, on forest; L0816 just outside the east edge, also on forest. No symbol leads.",
+        "refs": [
+          "MAP"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/G0311/inputs/aerial-2005.png",
+      "pinpoint": "Whole crop at 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. Survey area is the part east of the slanted clip line; the ride is the landmark and continues from the square to the south.",
+      "observation": "Closed mixed forest. Bright green ride 5–7 m wide from the bottom edge north to a junction a little above the middle, with a shadow band along its west side. Two bright grass gaps east of the junction, each about 8 × 12 m. Very dark shadow patches in the north-east.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/G0311/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Forest; pale track on the ride line reaching the junction; faint line eastward.",
+      "june_use": "Shows the ride is older than 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/G0311/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Forest; both rides bright green and regular; sandy new street in the south-east corner; lighter young growth east of the north–south ride.",
+      "june_use": "Shows the rides clearly and that building reached this square only after 2005.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/G0311/inputs/index.png",
+      "pinpoint": "Teal outline G0311 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Clip and outline compared with the canopy.",
+      "observation": "Teal clip with slanted west side; later outline L0875 in the south-east part.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "NW_quadrant": {
+      "state": "observed",
+      "detail": "Outside the clip. Closed forest.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "NE_quadrant": {
+      "state": "observed",
+      "detail": "Forest with deep shadow patches. The T-junction of the rides lies at the quadrant's south-west corner, and the east-going ride crosses its south part as two grass gaps and a line of lower crowns.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "SW_quadrant": {
+      "state": "observed",
+      "detail": "Mostly outside the clip. Closed forest with slightly greyer crowns in the south.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "SE_quadrant": {
+      "state": "observed",
+      "detail": "Forest. The north–south ride runs up its west side. The later outline L0875 lies on crowns about 30 m east of the ride.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "boundary_and_neighbours": {
+      "state": "observed",
+      "detail": "South edge meets G0312, where the ride continues. The east edge passes through forest; the later outline L0816 lies just beyond it.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "canopy_shadows_occlusions": {
+      "state": "observed",
+      "detail": "Canopy covers everything except the ride and the two gaps, over 90 per cent of the survey area.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "disappeared_or_unlisted": {
+      "state": "observed",
+      "detail": "No structure in any year. Nothing listed existed in 2005.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "paths_water_ground_and_open_space": {
+      "state": "observed",
+      "detail": "North–south grass ride 5–7 m wide, about 130 m long in the square; east-going ride from the junction, partly overgrown; two grassy gaps. No water seen.",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "ride_width_m_est": 6
+      }
+    },
+    "shared_objects_and_landscape": {
+      "state": "observed",
+      "detail": "The north–south ride is the object O-G0312-RIDE owned by the square to the south. The junction and east ride are owned here.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [
+    {
+      "id": "O-G0311-RIDE-E",
+      "name": "East-going forest ride and junction",
+      "position": "T-junction at about 641717 E, 6599531 N; ride runs east toward 641800 E",
+      "description": "Grass ride partly closed by crowns in 2005, with two open grassy gaps of about 8 × 12 m in its first 40 m.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "LATE"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    }
+  ],
+  "shared_object_refs": [],
+  "parts": [],
+  "validation": [
+    {
+      "test": "Three image years compared",
+      "result": "Forest and rides in all three; no roof.",
+      "limitation": "Canopy hides the ground.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ]
+    },
+    {
+      "test": "Later outline against 2005 canopy",
+      "result": "L0875 lies on crowns.",
+      "limitation": "Outline is a later register shape.",
+      "refs": [
+        "A05",
+        "MAP"
+      ]
+    }
+  ],
+  "symbol_review": {}
+}

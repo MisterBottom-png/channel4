@@ -20,8 +20,8 @@ order,id,locator,zone,cell,upstream_action,state,decision,model_limit,brief,reco
 19,G0313,200 m survey square,Boundary sweep,G0313,sweep,filed,limited,,briefs/G0313.md,records/G0313/record.json
 20,L0760,Astangu tn 25,Northern terraces,G0312,exclude_later,filed,excluded,omit,briefs/L0760.md,records/L0760/record.json
 21,G0312,200 m survey square,Boundary sweep,G0312,sweep,filed,limited,,briefs/G0312.md,records/G0312/record.json
-22,L0875,Astangu tn 27,Northern terraces,G0311,exclude_later,open,,,briefs/L0875.md,records/L0875/record.json
-23,G0311,200 m survey square,Boundary sweep,G0311,sweep,open,,,briefs/G0311.md,records/G0311/record.json
+22,L0875,Astangu tn 27,Northern terraces,G0311,exclude_later,filed,excluded,omit,briefs/L0875.md,records/L0875/record.json
+23,G0311,200 m survey square,Boundary sweep,G0311,sweep,filed,limited,,briefs/G0311.md,records/G0311/record.json
 24,G0310,200 m survey square,Boundary sweep,G0310,sweep,open,,,briefs/G0310.md,records/G0310/record.json
 25,G0410,200 m survey square,Boundary sweep,G0410,sweep,open,,,briefs/G0410.md,records/G0410/record.json
 26,G0409,200 m survey square,Boundary sweep,G0409,sweep,open,,,briefs/G0409.md,records/G0409/record.json

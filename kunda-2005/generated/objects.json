@@ -715,9 +715,25 @@
     "values": {},
     "confidence": "medium",
     "also_seen_from": [
-      "L0760"
+      "L0760",
+      "L0875"
     ],
     "owner": "G0312"
+  },
+  {
+    "id": "O-G0311-RIDE-E",
+    "name": "East-going forest ride and junction",
+    "position": "T-junction at about 641717 E, 6599531 N; ride runs east toward 641800 E",
+    "description": "Grass ride partly closed by crowns in 2005, with two open grassy gaps of about 8 × 12 m in its first 40 m.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "G0311"
   },
   {
     "id": "O-H0514-ROAD-NW",
