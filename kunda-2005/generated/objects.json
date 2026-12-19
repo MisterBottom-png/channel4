@@ -1810,6 +1810,22 @@
     "owner": "H0565"
   },
   {
+    "id": "O-L0750-SERVICE-ROAD",
+    "name": "Service road and rear yard of the pharmacy",
+    "position": "From the street at about 641612 E, 6598740 N round the south-west end to about 641612 E, 6598768 N",
+    "description": "Pale hard road curving round the south-west end of the pharmacy down to a low hard yard on its north-west side; waste containers stand there in 2014.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F143293",
+      "F148083"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "L0750"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",

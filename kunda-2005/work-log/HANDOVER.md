@@ -223,3 +223,9 @@ Last updated 2026-12-19, first research session.
 - Still unrecorded small things on the court in 2005: a white roof about 3 × 4 m near 641748.5 E, 6598706 N and a cream object about 2 × 3 m just south of it (described inside O-H0565-COURT only).
 - Discoveries are added with `python3 kunda.py add PARENT_ID E N "label" "why"` (the first argument is the parent record, not the new ID), then `open N000x`.
 - Next in queue: L0750 (pharmacy Mäe tn 18a).
+
+## Pharmacy Mäe tn 18a (filed)
+
+- L0750 filed as present / partial_detail (it stood in 2005; it is not a duplicate of H0491 although the 2006 map joins the two). Register 108033285; catalogue card photobuildings.com/object/193756 saved: project 1980 (Eesti Maaehitusprojekt, architect E. Hein), finished 1986, cellar rooms.
+- 2005: blue-grey flat roof with about ten dark dots, hard strip before the street front, road round the south-west end to a low rear yard (object O-L0750-SERVICE-ROAD). Ground falls about 2.3 m front to rear.
+- Front details (shop bay, arched porch, red-brown door, small windows) come only from 2014/2017 obliques. Open: 2005 sign and firm, frames, whether the porch is original; the 1980 project drawings. Searches in Estonian and Russian found nothing.
