@@ -55,7 +55,7 @@ order,id,locator,zone,cell,upstream_action,state,decision,model_limit,brief,reco
 54,H0245,Koidu tn 69a,School and western housing,G0413,massing,filed,present,partial_detail,briefs/H0245.md,records/H0245/record.json
 55,H0236,Koidu tn 69,School and western housing,G0413,massing,filed,present,partial_detail,briefs/H0236.md,records/H0236/record.json
 56,G0413,200 m survey square,Boundary sweep,G0413,sweep,filed,limited,,briefs/G0413.md,records/G0413/record.json
-57,H0447,Mäe tn 33a,Western edge,G0414,massing,open,,,briefs/H0447.md,records/H0447/record.json
+57,H0447,Mäe tn 33a,Western edge,G0414,massing,filed,present,partial_detail,briefs/H0447.md,records/H0447/record.json
 58,H0384,Mäe tn 14,Western edge,G0414,massing,open,,,briefs/H0384.md,records/H0384/record.json
 59,H0426,Mäe tn 31,School and western housing,G0414,massing,open,,,briefs/H0426.md,records/H0426/record.json
 60,H0265,Koidu tn 75,Western edge,G0414,massing,open,,,briefs/H0265.md,records/H0265/record.json

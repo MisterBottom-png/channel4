@@ -1179,6 +1179,22 @@
     "owner": "G0413"
   },
   {
+    "id": "O-H0447-LAWN",
+    "name": "Triangular lawn east of the shop hall",
+    "position": "About 641790–641835 E, 6598780–6598822 N, between the hall, the street and the diagonal road",
+    "description": "Mown lawn of about 815 m² with the service building on it, a narrow slab path from the hall's east side to the diagonal road, a short path across the north-east tip and, in 2005, a sandy-brown bare patch about 6 × 5 m south of the building. A stayed wooden pole and a manhole ring are seen on it in 2014–2017.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "MAP",
+      "F1307784"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0447"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",

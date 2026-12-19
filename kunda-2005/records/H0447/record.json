@@ -1,216 +1,604 @@
 {
   "id": "H0447",
   "target": "2005-06",
-  "summary": "",
-  "decision": "",
-  "decision_sources": [],
-  "reason": "",
-  "linked_ids": [],
-  "conflicts": [],
-  "follow_up": [],
+  "summary": "Small single-storey service building, about 7.9 × 7.5 m and 4 m high, standing alone on a triangular lawn between the east wall of the shop hall Mäe tn 33 and the diagonal road, south of the street in front of Mäe tn 14 and 16. It is on the image before 2000, in 2005 and in 2009. Air photos of 2014 and 2017 show a flat dark felt roof with a small overhang, a red brick south wall, a pale east wall with one dark door and a concrete slab before it, and a wooden power pole with stays 10 m to the south. Probably an electricity substation; that use is not documented. No building-register record.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP",
+    "ALS09",
+    "F1307784",
+    "F143996"
+  ],
+  "reason": "The roof lies on the mapped outline in 2005 and 2009 and a pale roof of the same size stands there before 2000; the 2009 laser returns are 4.0 m above ground. Wall material and the door come from photos nine and twelve years later, and the north and west faces are unseen.",
+  "linked_ids": [
+    "H0479",
+    "H0475",
+    "H0384",
+    "H0409"
+  ],
+  "conflicts": [
+    "Use: a blank brick box with one door and a stayed power pole beside it suggests a transformer substation. The 2006 map has a label 'el' 21 m to the south at the hall's east wall; whether it means this building is not settled. A heating or pump node is not excluded.",
+    "East wall: pale grey-white in 2014 and grey in 2017, while the south wall is red brick. It may be render, paint or silicate brick; its state in 2005 is unknown.",
+    "In 2005 a pale strip about 1 m wide shows along the west and south sides of the roof. It may be the sunlit walls seen at a slant or a paved margin."
+  ],
+  "follow_up": [
+    "North and west faces: no view found; look for a ground photo of the shop forecourt from 2003–2007.",
+    "Confirm the use from the network operator's substation list.",
+    "Bare patch south of the building in 2005: find out whether it was a dug trench, a sand heap or worn ground."
+  ],
   "searches": {
-    "unmarked_2005": [],
-    "earlier_later_comparison": [],
-    "map_and_neighbour_check": [],
-    "period_images_ET": [],
-    "period_images_RU": [],
-    "archives_press_video": [],
-    "construction_and_changes": [],
-    "height_and_ground": [],
-    "street_and_adjacent_views": []
+    "unmarked_2005": [
+      {
+        "where": "records/H0447/inputs/aerial-2005.png",
+        "query": "Direct inspection at 6×",
+        "outcome": "Grey roof about 7 × 8 m with a faint grid texture; shadow about 2 m wide on its north and east sides; pale strip along the west and south sides. A sandy-brown bare patch about 6 × 5 m lies 5–10 m south of it. A narrow pale diagonal path crosses the lawn south of the patch.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/H0447/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Side-by-side with 2005",
+        "outcome": "Earlier: a pale rectangle on the same spot with a second pale patch joined to its south end, and the same diagonal path. 2009: dark roof on the same outline with a strong shadow to the north; the bare patch is grass.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/H0447/inputs/index.png and map_features_60m.json",
+        "query": "Outline, neighbours and 2006 map features",
+        "outcome": "Outline fits the grey roof (overlap 0.60 with the 2006 plan shape). The hall H0479 is 6 m west. The map draws the lawn as a green area of 815 m² and has the label 'el' 21 m south and 'kpl' (shop) on the hall.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=Kunda%20%22M%C3%A4e%20tn%2033a%22%20OR%20%22M%C3%A4e%2033a%22%20alajaam",
+        "query": "Kunda \"Mäe tn 33a\" OR \"Mäe 33a\" alajaam (run with the session search tool)",
+        "outcome": "Sixteen results: flat adverts on Mäe street, the Mäe tn 22 housing association, archive plans of 1939. Nothing on number 33a.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%22%D0%9C%D1%8F%D1%8D%2033%22%20%D0%BF%D0%BE%D0%B4%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20OR%20%D0%BC%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD%20Konsum%20Kunda%20M%C3%A4e%2033%20kauplus%202005",
+        "query": "Кунда \"Мяэ 33\" подстанция OR магазин Konsum Kunda Mäe 33 kauplus 2005 (run with the session search tool)",
+        "outcome": "Fifteen results: general pages on Kunda, flat adverts and archive plans. No photo or text on the shop yard or this building.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://inaadress.maaamet.ee/inaadress/gazetteer?address=Kunda+M%C3%A4e+tn+33a",
+        "query": "Address register lookup",
+        "outcome": "Mäe tn 33a is a current building address at 641803.68 E, 6598809.30 N (object ME02666255, a base-map building without a building-register record). No year or use.",
+        "refs": [
+          "ADS"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/H0447/inputs",
+        "query": "brief height record, later_lod2.json, wall_profile_2019.json",
+        "outcome": "Ground 50.74 m and 95th percentile of 13 returns 54.74 m in 2009 (4.0 m). The 2019 model has a flat top at 54.62 m over ground 50.28 m. Ground by the walls: north 50.40, east 50.60, south 50.66–50.79, west 50.62 m.",
+        "refs": [
+          "ALS09",
+          "LOD",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=1307784",
+        "query": "List of oblique frames indexed within 300 m; frames 1307784 (2017) and 143996 (2014) enlarged at full resolution; three others opened and found to show other places or to miss the building",
+        "outcome": "Both enlarged frames show the building from the south-east. No frame older than 2009 and no street-level image was found.",
+        "refs": [
+          "F1307784",
+          "F143996"
+        ]
+      }
+    ]
   },
-  "sources": {},
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/H0447/inputs/aerial-2005.png",
+      "pinpoint": "Centre crop at 6×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The small grey square east of the large white hall roof and south of the block Mäe tn 14.",
+      "observation": "Grey roof about 7 × 8 m with a faint grid texture, shadow on the north and east sides, pale strip on the west and south sides. Around it a mown triangular lawn bounded by the hall wall on the west, the street on the north and the diagonal road on the east. A sandy-brown bare patch south of the building; a narrow pale path from the hall's east side north-east to the diagonal road; a short path across the lawn's north-east tip; two small white dots on the lawn east of the building.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/H0447/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Pale rectangle on the same spot, with a second pale patch at its south end; diagonal path as in 2005.",
+      "june_use": "Shows a building here before 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/H0447/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Dark roof on the same outline with a shadow to the north; lawn whole, paths as before.",
+      "june_use": "Shows no change of outline by 2009.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/H0447/inputs/index.png",
+      "pinpoint": "Teal outline H0447 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Teal outline sits on the grey roof.",
+      "observation": "Outline 7.9 × 7.5 m; lawn area A0880; label 'el' at 641798.4 E, 6598785.2 N.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "ADS": {
+      "kind": "register",
+      "date": "retrieved 2026-12-19",
+      "basis": "Live national address register.",
+      "location": "records/H0447/evidence/ads.json",
+      "original_url": "https://inaadress.maaamet.ee/inaadress/gazetteer?address=Kunda+M%C3%A4e+tn+33a",
+      "pinpoint": "ads_oid ME02666255, reference point 641803.68 E, 6598809.30 N",
+      "credit": "Maa- ja Ruumiamet, aadressiandmete süsteem",
+      "observation": "Mäe tn 33a is a current building address at this point; the object code marks a base-map building without a building-register record.",
+      "june_use": "Confirms the address. Says nothing about 2005.",
+      "target_supported": false
+    },
+    "F1307784": {
+      "kind": "photo",
+      "date": "2017-06-15",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0447/evidence/F1307784-2017-06-15.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1307784",
+      "pinpoint": "Full-resolution crop x 3500–4700, y 1700–2600; the building is right of centre",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1307784",
+      "visual_check": "Oblique looking north-west. The dark hall roof with the Konsum sign is on the left, the street and the blocks Mäe tn 14 and 16 at the top, the red garage roofs at the bottom.",
+      "observation": "Small box with a flat dark grey felt roof that overhangs the walls a little. South wall orange-red brick, no opening seen. East wall grey with one dark door opening near its south end and a pale concrete slab on the ground before it. A wooden pole with two stays stands about 10 m south of the building and a street lamp post beside it. A round concrete manhole ring lies on the lawn about 15 m east. Concrete slab paths cross the lawn. A paling fence closes the hall's service yard.",
+      "june_use": "Roof form, south wall brick and door position, taken as unchanged since 2005; the pole and lamp may be later.",
+      "target_supported": false
+    },
+    "F143996": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0447/evidence/F143996-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=143996",
+      "pinpoint": "Full-resolution crop x 2750–3350, y 1200–1650; the building is at the bottom centre",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 143996",
+      "visual_check": "Oblique looking north-west from higher up. The same box below the street, right of the hall's yellow and white east gable.",
+      "observation": "Flat dark roof with a thin pale edge. South wall red-brown brick with a darker lower band. East wall near white with one dark door near the south end and a slab before it. The stayed pole stands south of it.",
+      "june_use": "Second view, three years earlier, agreeing on roof, brick and door.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/H0447/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 50.74 m; 95th percentile of 13 returns 54.74 m (4.0 m above ground).",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    },
+    "LOD": {
+      "kind": "other",
+      "date": "2019 survey, model updated 2021",
+      "basis": "Dates stated in the file.",
+      "location": "records/H0447/inputs/later_lod2.json",
+      "pinpoint": "ETAK 300879 faces",
+      "credit": "Maa- ja Ruumiamet, 3D building model from 2019 low-altitude laser scanning",
+      "observation": "Flat roof, top 54.61–54.62 m; ground 50.28 m.",
+      "june_use": "Later measurement of the shell.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/H0447/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Ground at 1 m from the walls: north 50.40, east 50.60, south 50.66, west 50.62 m.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    }
+  },
   "findings": {
     "identity_and_use": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "Service building addressed Mäe tn 33a, most likely an electricity substation. The use rests on its form and the stayed pole beside it, not on a document.",
+      "refs": [
+        "F1307784",
+        "ADS",
+        "MAP"
+      ],
       "values": {}
     },
     "june_existence_and_condition": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Standing in summer 2005 with a whole grey roof.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "renovation_timeline": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Pale roof before 2000, grey in 2005, dark in 2009, 2014 and 2017. No change of outline.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "LATE",
+        "F143996",
+        "F1307784"
+      ],
       "values": {}
     },
     "plan_parts_dimensions_orientation": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
+      "state": "measured_later",
+      "detail": "Plain near-square 7.9 × 7.5 m, walls set north–south and east–west.",
+      "refs": [
+        "MAP",
+        "A05"
+      ],
+      "values": {
+        "length_m": 7.9,
+        "width_m": 7.5,
+        "axis_deg": 0
+      }
     },
     "construction_and_materials": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "measured_later",
+      "detail": "Brick walls; the south wall bare orange-red brick in 2014 and 2017. Flat roof with dark felt.",
+      "refs": [
+        "F1307784",
+        "F143996"
+      ],
       "values": {}
     },
     "basement_plinth_raised_voids": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "measured_later",
+      "detail": "A darker lower band shows on the south wall in 2014, which may be a plinth course about half a metre high. No cellar sign.",
+      "refs": [
+        "F143996"
+      ],
       "values": {}
     },
     "storeys_datum_floor_pitch": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
+      "state": "measured_later",
+      "detail": "One storey. Roof top 4.0–4.3 m above ground; floor level unknown.",
+      "refs": [
+        "ALS09",
+        "LOD"
+      ],
+      "values": {
+        "top95_m": 54.74,
+        "ground_m": 50.74
+      }
     },
     "roof_heights_form_and_equipment": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "measured_later",
+      "detail": "Flat roof at about 54.6 m with a small overhang on the seen sides; no chimney, vent or mast seen in 2014 or 2017.",
+      "refs": [
+        "LOD",
+        "F1307784",
+        "F143996"
+      ],
       "values": {}
     },
     "street_or_primary_face": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "measured_later",
+      "detail": "East face toward the diagonal road: pale wall with one dark door near the south end and a concrete slab on the ground before it, in 2014 and 2017.",
+      "refs": [
+        "F1307784",
+        "F143996"
+      ],
       "values": {}
     },
     "opposite_face": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "West face toward the hall, 6 m away: not seen in any image.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "left_return": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "measured_later",
+      "detail": "South face: orange-red brick, no opening seen in either photo.",
+      "refs": [
+        "F1307784",
+        "F143996"
+      ],
       "values": {}
     },
     "right_return": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "North face toward the street: not seen in any image; in shadow in 2005.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "additional_faces_and_wings": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "No wing or lean-to on the 2005 roof outline.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "window_and_door_schedule": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "measured_later",
+      "detail": "One door on the east face seen later. No window seen. Openings on the north and west faces unknown.",
+      "refs": [
+        "F1307784"
+      ],
       "values": {}
     },
     "balconies_galleries_canopies": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "not_applicable",
+      "detail": "Service building.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "entrances_thresholds_steps_rails": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "measured_later",
+      "detail": "Door at ground level with a slab about 2 × 1.5 m before it in 2014–2017; no step or rail seen.",
+      "refs": [
+        "F1307784",
+        "F143996"
+      ],
       "values": {}
     },
     "finish_colours_seams_wear": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "Bare orange-red brick on the south side, taken to be the same in 2005. The pale finish of the east side in 2005 is not known.",
+      "refs": [
+        "F1307784",
+        "F143996"
+      ],
       "values": {}
     },
     "businesses_text_ads_signs": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "No sign or number plate can be read on any wall.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "technical_features_utilities": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "measured_later",
+      "detail": "A wooden pole with two stays stands about 10 m south in 2014 and 2017; a round concrete manhole ring lies about 15 m east. Neither is resolved for certain in 2005, though two white dots lie on the lawn east of the building.",
+      "refs": [
+        "F1307784",
+        "F143996",
+        "A05"
+      ],
       "values": {}
     },
     "ground_slope_drains_retaining_edges": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "measured_later",
+      "detail": "Ground rises about 0.3–0.4 m from the north wall (50.40 m) to the south wall (50.66–50.79 m).",
+      "refs": [
+        "WALL19"
+      ],
       "values": {}
     },
     "route_to_street_and_next_junction": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "The street in front of Mäe tn 14 and 16 passes 12 m north; the diagonal road to the garages passes 15 m east and meets that street 30 m north-east.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
       "values": {}
     },
     "surfaces_paths_kerbs_parking": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Mown lawn all round. A narrow pale slab path runs from the hall's east side north-east to the diagonal road, 15 m south of the building, and a short one crosses the lawn's north-east tip.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "lighting_wires_road_furniture": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "Lamp posts and wires are not resolved in the 2005 image; a lamp post and the stayed pole are present by 2014.",
+      "refs": [
+        "F143996"
+      ],
       "values": {}
     },
     "fences_gates_boundaries": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "No fence round the building. The hall's east wall and a dark fence line at its service yard close the lawn on the west and south-west.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
       "values": {}
     },
     "yards_sheds_garages_service_spaces": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "No yard of its own. A sandy-brown bare patch about 6 × 5 m lies on the lawn 5–10 m south.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "play_sport_rug_frames_benches_bins": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "None seen on the lawn at 6× enlargement.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "trees_hedges_lawns_worn_paths": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "No tree or bush on the triangle in 2005; a single dark tree crown stands across the diagonal road to the south-east.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "neighbours_sightlines_shared_objects": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Shop hall Mäe tn 33 (H0479, H0475) 6 m west; block Mäe tn 14 (H0384) 30 m north across the street; garages of Tähe tn 1 to the south-east. The lawn with its paths is recorded here as one object.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
       "values": {}
     },
     "vehicles_activity_season": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Summer, full leaf, afternoon light with shadows to the north-east. No vehicle at the building; two cars stand in the hall's service yard to the south-west.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "type_specific_details": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "Number of transformer cells and any ventilation grilles unknown.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "visual_validation": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "A roof on the same spot before 2000, in 2005, 2009, 2014 and 2017; height from two laser surveys agrees within 0.4 m.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "LATE",
+        "F1307784",
+        "ALS09",
+        "LOD"
+      ],
       "values": {}
     }
   },
-  "objects": [],
+  "objects": [
+    {
+      "id": "O-H0447-LAWN",
+      "name": "Triangular lawn east of the shop hall",
+      "position": "About 641790–641835 E, 6598780–6598822 N, between the hall, the street and the diagonal road",
+      "description": "Mown lawn of about 815 m² with the service building on it, a narrow slab path from the hall's east side to the diagonal road, a short path across the north-east tip and, in 2005, a sandy-brown bare patch about 6 × 5 m south of the building. A stayed wooden pole and a manhole ring are seen on it in 2014–2017.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "MAP",
+        "F1307784"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    }
+  ],
   "shared_object_refs": [],
-  "parts": [],
-  "validation": [],
-  "model_limit": ""
+  "parts": [
+    {
+      "id": "P-ROOF",
+      "name": "Flat roof",
+      "position": "Whole plan",
+      "description": "Flat with a small overhang; grey in 2005, dark felt later.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "LOD",
+        "F1307784"
+      ],
+      "values": {
+        "model_colour": "mid grey felt"
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-WALLS",
+      "name": "Brick walls",
+      "position": "All sides",
+      "description": "Single storey about 4 m. South wall bare orange-red brick; east wall pale with one door near the south end; north and west unseen.",
+      "status": "measured_later",
+      "refs": [
+        "F1307784",
+        "F143996",
+        "ALS09"
+      ],
+      "values": {},
+      "confidence": "medium"
+    }
+  ],
+  "validation": [
+    {
+      "test": "2006 map outline against the 2005 roof",
+      "result": "7.9 × 7.5 m outline covers the grey roof.",
+      "limitation": "Overlap with the later layer is 0.60; shadow hides the north and east edges.",
+      "refs": [
+        "MAP",
+        "A05"
+      ]
+    },
+    {
+      "test": "Two oblique photos against each other",
+      "result": "Both show a flat dark roof, a red brick south wall and one door on the east wall.",
+      "limitation": "Taken 9 and 12 years after the target; two faces never seen.",
+      "refs": [
+        "F143996",
+        "F1307784"
+      ]
+    }
+  ],
+  "model_limit": "partial_detail"
 }
