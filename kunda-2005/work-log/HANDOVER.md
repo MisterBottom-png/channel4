@@ -376,3 +376,7 @@ Last updated 2026-12-19, first research session.
 - Register 108004518 "ladu" found by address lookup (brief had no match). 37.0 × 12.4 m, one storey, brick, low gable roof, covered loading platform about 1 m high along the WEST side. Whole roof in 2005 and 2009; derelict with sheets missing in 2014–2017. No 2019 model.
 - Shares O-H0669-YARD (garage yard) and O-H0695-ISLAND (junction island); both source records were rerun from their scripts with H0701 added.
 - OPEN: user in 2005, door count on the platform, eaves height.
+
+## H0702 shed of Ehitajate tn 1 — filed (present, partial_detail)
+
+- Unregistered shed row 22.8 × 6.8 m on the house plot, on a 1 m bank south of the house; pale gable roof in 2005, mossy diamond tiles in 2016; one door seen in the east gable (2017). Long sides never seen. Shares O-H0683-SOUTH-BUSHES.

@@ -1,0 +1,614 @@
+{
+  "id": "H0702",
+  "target": "2005-06",
+  "summary": "A long low shed stands 5 m south of the apartment house Ehitajate tn 1, on the bank behind it and on the same plot. It is about 23 × 6.5 m with a gable roof, pale in 2005 and half hidden by tree crowns on its south side. Photos of 2016–2017 show the same shed with a mossy roof of diamond-laid asbestos-cement tiles, pale walls and a door in the east gable end. It is taken to be the row of fuel and store sheds of the sixteen flats; it has no register entry.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP",
+    "F1032956"
+  ],
+  "reason": "The 2005 orthophoto shows the pale roof on the map outline, as before 2000 and in 2009; the same shed is photographed in 2016–2017.",
+  "linked_ids": [
+    "H0683"
+  ],
+  "conflicts": [
+    "No register entry; the use as flat sheds is inferred from the place on the house plot and the form.",
+    "The 2009 height record has only two returns; height comes from the 2019 model alone."
+  ],
+  "follow_up": [
+    "A ground view of the north side to count the shed doors.",
+    "Whether the south side has openings; it is hidden by trees in every image."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/H0702/inputs/aerial-2005.png",
+        "query": "Direct inspection, 40 m window enlarged",
+        "outcome": "A narrow pale roof about 21 × 6 m lying parallel to the house, 5 m south of it; the north slope light grey, the south slope near white; tree crowns and their shadows cover the south-west third. A dark strip of bushes lies between the shed and the house.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/H0702/evidence/three-years-40m.png",
+        "query": "Side-by-side of the three years, 40 m window",
+        "outcome": "Before 2000: the same narrow pale roof with trees south. 2009: roof still there, duller and more overgrown on the south.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/H0702/inputs/index.png",
+        "query": "Outline, plot and neighbours",
+        "outcome": "Map outline 22.8 × 6.8 m with a small step at the east end. The cadastral plot of Ehitajate tn 1 reaches about 20 m south of the house and holds the shed. No register building at this place.",
+        "refs": [
+          "MAP",
+          "A05",
+          "CAD"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=Kunda%20%22Ehitajate%201%22%20korteri%C3%BChistu%20katus%20renoveerimine%20korterelamu%20Kunda%20linn%20foto",
+        "query": "Kunda \"Ehitajate 1\" korteriühistu katus renoveerimine korterelamu Kunda linn foto (run with the session search tool for the parent house H0683)",
+        "outcome": "Nineteen results; nothing on the house or its shed.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%22Ehitajate%201%22%20%D0%B4%D0%B2%D1%83%D1%85%D1%8D%D1%82%D0%B0%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%BE%D0%BC%20%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%B8%D1%80%D0%B0%20%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B9%20%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%B0%D0%BB%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D0%B5%D0%B9%20%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%D1%84%D0%BE%D1%82%D0%BE",
+        "query": "Кунда \"Ehitajate 1\" двухэтажный дом квартира старый квартал строителей Кунда фото (run with the session search tool for the parent house H0683)",
+        "outcome": "Sixteen results; nothing on the house or its shed.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://livekluster.ehr.ee/api/geoinfo/v1/getgeoobjectsbyaddress?address=Kunda%20Ehitajate%20tn%201",
+        "query": "Register address lookup for Ehitajate tn 1",
+        "outcome": "Only the apartment house 108004241 and the plot 34501:005:0023 are returned; the shed is not registered.",
+        "refs": [
+          "CAD"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/H0702/inputs",
+        "query": "brief height record, later_lod2.json and wall_profile_2019.json",
+        "outcome": "2019 model: ground 55.75 m, eaves about 57.6–58.0 m, ridge 58.6 m. Ground 1 m out: north side 56.36 m, south side 56.8 m, west end 57.34 m, falling to about 55.5–55.7 m at 6 m: the shed sits on a low bank.",
+        "refs": [
+          "LOD19",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=1032956",
+        "query": "Oblique frames 1032956 (September 2016) and 1307784 (June 2017) enlarged at full resolution",
+        "outcome": "Roof seen from the west and above; east gable end and part of the north side seen from the south-east. The north doors stay hidden by bushes.",
+        "refs": [
+          "F1032956",
+          "F1307784"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/H0702/inputs/aerial-2005.png",
+      "pinpoint": "Centre of the crop",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The narrow roof below the bracket-shaped house roof at the centre.",
+      "observation": "A narrow pale roof about 21 × 6 m lying parallel to the apartment house and 5 m south of it. The north slope is light grey and the south slope near white, with the ridge between them. Dark tree crowns and their shadows cover the south-west third of the roof and the ground south of it. A dark strip of bushes fills the gap toward the house. A small white object lies on the grass about 4 m south-east of the east end.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/H0702/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up.",
+      "observation": "Narrow pale roof at the same place with trees to the south.",
+      "june_use": "Older than 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/H0702/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up.",
+      "observation": "Roof at the same place, duller, with more growth over the south side.",
+      "june_use": "Still standing in 2009.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/H0702/inputs/index.png",
+      "pinpoint": "Teal outline H0702 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Outline fits the roof, a little wider than what shows between the trees.",
+      "observation": "Outline 22.8 × 6.8 m, 144.5 m², axis 101.9°, recorded 2006.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "CAD": {
+      "kind": "register",
+      "date": "read 2026-12-19",
+      "basis": "Address lookup as served on the retrieval date.",
+      "location": "https://livekluster.ehr.ee/api/geoinfo/v1/getgeoobjectsbyaddress?address=Kunda%20Ehitajate%20tn%201",
+      "pinpoint": "Objects 108004241 and cadastral unit 34501:005:0023",
+      "credit": "Estonian Building Register and Land Board",
+      "observation": "The address holds one building, the sixteen-flat house, and the plot 34501:005:0023, whose south edge runs from about 641628.7 E, 6598539.6 N to 641680.7 E, 6598527.2 N, so the shed lies inside the plot.",
+      "june_use": "Places the shed on the house plot; says nothing about 2005 by itself.",
+      "target_supported": false
+    },
+    "F1032956": {
+      "kind": "photo",
+      "date": "2016-09-09",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0702/evidence/F1032956-2016-09-09.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1032956",
+      "pinpoint": "Crop x 3300–3760, y 900–1360 of the 7360 × 4912 frame 2016-09-09-10-54-15",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1032956",
+      "visual_check": "Oblique from the west and above; north is to the left. The white metal roof at lower left is the apartment house; the grey shed roof runs from upper left to lower right.",
+      "observation": "Gable roof of grey asbestos-cement tiles laid in diamond pattern, mossy and patched, with a plain ridge; a slightly lower and narrower end section at the west (upper left). Bushes on both sides and big trees to the south.",
+      "june_use": "Roof material and form eleven years after the target.",
+      "target_supported": false
+    },
+    "F1307784": {
+      "kind": "photo",
+      "date": "2017-06-15",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0702/evidence/F1307784-2017-06-15.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1307784",
+      "pinpoint": "Crop x 760–1240, y 2980–3320 of the 7952 × 5304 frame 2017-06-15-12-40-38",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1307784",
+      "visual_check": "Oblique looking north-west. The shed lies at the left behind bushes, its east gable end toward the lower right; the apartment house fills the upper right.",
+      "observation": "East gable end: pale rendered or limewashed wall with one dark doorway and a low concrete sill; the north eave is low, about 2 m. Mossy grey roof. Lawn and a parked red car east of it.",
+      "june_use": "East end twelve years after the target.",
+      "target_supported": false
+    },
+    "LOD19": {
+      "kind": "other",
+      "date": "2019 survey, model updated 2021",
+      "basis": "Dates stated in the file.",
+      "location": "records/H0702/inputs/later_lod2.json",
+      "pinpoint": "ETAK 308957 faces",
+      "credit": "Maa- ja Ruumiamet, 3D building model from 2019 low-altitude laser scanning",
+      "observation": "Gable shell: ground 55.75 m, eaves about 57.6–58.0 m, ridge 58.6 m.",
+      "june_use": "Later measurement of the shell.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/H0702/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Median ground 1 m out: north 56.36 m, south 56.8 m, west end 57.34 m; about 55.5–55.7 m at 6 m.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "identity_and_use": {
+      "state": "inferred",
+      "detail": "Shed row on the plot of Ehitajate tn 1, most likely the fuel and store sheds of its flats; not registered.",
+      "refs": [
+        "CAD",
+        "MAP",
+        "A05"
+      ],
+      "values": {}
+    },
+    "june_existence_and_condition": {
+      "state": "observed",
+      "detail": "Standing in summer 2005 with a whole pale roof, partly under tree crowns.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "inferred",
+      "detail": "Older than 2000 and unchanged through 2017; the roof tiles are the old ones.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "LATE",
+        "F1032956"
+      ],
+      "values": {}
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "measured_later",
+      "detail": "Rectangle about 22.8 × 6.8 m, long axis 12° south of east, parallel to the house.",
+      "refs": [
+        "MAP"
+      ],
+      "values": {
+        "length_m": 22.8,
+        "width_m": 6.8,
+        "axis_deg": 101.9
+      }
+    },
+    "construction_and_materials": {
+      "state": "inferred",
+      "detail": "Pale rendered or limewashed masonry walls and a timber gable roof with asbestos-cement tiles, by the 2016–2017 photos.",
+      "refs": [
+        "F1307784",
+        "F1032956"
+      ],
+      "values": {}
+    },
+    "basement_plinth_raised_voids": {
+      "state": "not_applicable",
+      "detail": "A ground-level shed.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "measured_later",
+      "detail": "One low storey: eaves about 2 m and ridge about 2.9 m above the 2019 model ground.",
+      "refs": [
+        "LOD19"
+      ],
+      "values": {
+        "ground_m": 55.75,
+        "eaves_m": 57.6,
+        "ridge_m": 58.6
+      }
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "observed",
+      "detail": "Gable roof, pale in 2005 with the ridge along the long axis; grey diamond-laid tiles with moss in 2016.",
+      "refs": [
+        "A05",
+        "F1032956"
+      ],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "unknown",
+      "detail": "The north side toward the house, where the shed doors should be, is hidden by bushes in every image.",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "unknown",
+      "detail": "The south side is hidden by trees in every image.",
+      "refs": [
+        "A05",
+        "F1032956"
+      ],
+      "values": {}
+    },
+    "left_return": {
+      "state": "inferred",
+      "detail": "East gable end: pale wall with one doorway.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "right_return": {
+      "state": "unknown",
+      "detail": "The west end is not seen; the roof there is a little lower and narrower.",
+      "refs": [
+        "F1032956"
+      ],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "inferred",
+      "detail": "A slightly lower end section at the west end of the roof.",
+      "refs": [
+        "F1032956"
+      ],
+      "values": {}
+    },
+    "window_and_door_schedule": {
+      "state": "unknown",
+      "detail": "One doorway in the east end is seen in 2017; the doors of the long sides cannot be counted.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "balconies_galleries_canopies": {
+      "state": "not_applicable",
+      "detail": "A shed without such parts.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "inferred",
+      "detail": "A doorway with a low concrete sill in the east end.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "inferred",
+      "detail": "Pale cream-white walls in 2017; grey mossy roof. The pale 2005 roof suggests cleaner tiles then.",
+      "refs": [
+        "F1307784",
+        "A05"
+      ],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "not_applicable",
+      "detail": "A private shed row.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "unknown",
+      "detail": "Nothing can be seen.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "measured_later",
+      "detail": "The shed stands on a bank about 1 m above the ground of the house: 56.4–57.3 m at its walls against about 55.5–55.7 m six metres away.",
+      "refs": [
+        "WALL19"
+      ],
+      "values": {
+        "north_1m_m": 56.36,
+        "south_1m_m": 56.8,
+        "west_1m_m": 57.34
+      }
+    },
+    "route_to_street_and_next_junction": {
+      "state": "observed",
+      "detail": "Reached from the lane at the east end of the house, about 10 m from the east gable.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "observed",
+      "detail": "Grass and bushes all round; no hard surface seen.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "unknown",
+      "detail": "Nothing can be made out.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "unknown",
+      "detail": "No fence can be made out.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "observed",
+      "detail": "The shed is itself the service building of the house; rough grass with single bushes lies south of it.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "unknown",
+      "detail": "A small white object lies on the grass south-east of the shed; what it is cannot be told.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "observed",
+      "detail": "Large tree crowns over the south-west part and a bush strip along the north side.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "observed",
+      "detail": "The apartment house 5 m north; open rough ground to the south.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "observed",
+      "detail": "Summer, full leaf; no vehicle.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "inferred",
+      "detail": "A 1950s shed row of the kind built with each house of the quarter, one compartment per flat.",
+      "refs": [
+        "MAP",
+        "F1032956",
+        "CAD"
+      ],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "inferred",
+      "detail": "Place, length and roof form of 2005 match the shed photographed in 2016–2017 and the 2019 model.",
+      "refs": [
+        "A05",
+        "F1032956",
+        "LOD19"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [
+    {
+      "id": "O-H0702-TREES-S",
+      "name": "Trees over the south side",
+      "position": "About 641645–641662 E, 6598528–6598540 N",
+      "description": "Large dark crowns covering the south-west third of the roof in 2005; bigger by 2016.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F1032956"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    },
+    {
+      "id": "O-H0702-WHITE",
+      "name": "Small white object on the grass",
+      "position": "About 641673 E, 6598533 N",
+      "description": "White mark about 2 m long south-east of the east end in the 2005 image; not identified.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {},
+      "confidence": "low",
+      "also_seen_from": []
+    }
+  ],
+  "shared_object_refs": [
+    "O-H0683-SOUTH-BUSHES"
+  ],
+  "parts": [
+    {
+      "id": "P-ROOF",
+      "name": "Gable roof",
+      "position": "Whole shed",
+      "description": "Pale in 2005; grey diamond-laid asbestos-cement tiles, mossy, in 2016.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F1032956",
+        "LOD19"
+      ],
+      "values": {
+        "model_colour": "pale grey asbestos-cement tiles",
+        "ridge_m": 58.6,
+        "eaves_m": 57.6
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-E",
+      "name": "East gable end",
+      "position": "Toward the lane",
+      "description": "Pale wall with one doorway and a low concrete sill.",
+      "status": "inferred",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {
+        "doors": 1
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-LONG",
+      "name": "Long walls",
+      "position": "North and south sides",
+      "description": "Low pale walls, hidden by bushes; doors not counted.",
+      "status": "inferred",
+      "refs": [
+        "F1307784",
+        "LOD19"
+      ],
+      "values": {
+        "wall_height_m": 2.0
+      },
+      "confidence": "low"
+    }
+  ],
+  "validation": [
+    {
+      "test": "Map outline against the 2005 roof",
+      "result": "Fits in place and length.",
+      "limitation": "Trees hide the south edge.",
+      "refs": [
+        "MAP",
+        "A05"
+      ]
+    },
+    {
+      "test": "2005 roof against the 2016–2017 photos",
+      "result": "Same shed.",
+      "limitation": "Long walls are not seen in any image.",
+      "refs": [
+        "A05",
+        "F1032956",
+        "F1307784"
+      ]
+    }
+  ],
+  "model_limit": "partial_detail"
+}

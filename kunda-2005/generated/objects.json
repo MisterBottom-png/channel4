@@ -2738,7 +2738,9 @@
     ],
     "values": {},
     "confidence": "medium",
-    "also_seen_from": [],
+    "also_seen_from": [
+      "H0702"
+    ],
     "owner": "H0683"
   },
   {
@@ -2843,5 +2845,34 @@
     "confidence": "medium",
     "also_seen_from": [],
     "owner": "H0701"
+  },
+  {
+    "id": "O-H0702-TREES-S",
+    "name": "Trees over the south side",
+    "position": "About 641645–641662 E, 6598528–6598540 N",
+    "description": "Large dark crowns covering the south-west third of the roof in 2005; bigger by 2016.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F1032956"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0702"
+  },
+  {
+    "id": "O-H0702-WHITE",
+    "name": "Small white object on the grass",
+    "position": "About 641673 E, 6598533 N",
+    "description": "White mark about 2 m long south-east of the east end in the 2005 image; not identified.",
+    "status": "observed",
+    "refs": [
+      "A05"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [],
+    "owner": "H0702"
   }
 ]

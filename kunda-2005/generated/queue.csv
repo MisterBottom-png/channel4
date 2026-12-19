@@ -145,7 +145,7 @@ order,id,locator,zone,cell,upstream_action,state,decision,model_limit,brief,reco
 144,H0683,Ehitajate tn 1,Western edge,G0316,massing,filed,present,partial_detail,briefs/H0683.md,records/H0683/record.json
 145,H0695,Ehitajate tn 1a,Western edge,G0316,massing,filed,present,volume,briefs/H0695.md,records/H0695/record.json
 146,H0701,Pargi põik 3,Western edge,G0316,massing,filed,present,partial_detail,briefs/H0701.md,records/H0701/record.json
-147,H0702,Ehitajate tn 1,Western edge,G0316,massing,open,,,briefs/H0702.md,records/H0702/record.json
+147,H0702,Ehitajate tn 1,Western edge,G0316,massing,filed,present,partial_detail,briefs/H0702.md,records/H0702/record.json
 148,H0710,Ehitajate tn 1b,Western edge,G0316,massing,open,,,briefs/H0710.md,records/H0710/record.json
 149,H0716,Maakoha tee,Western edge,G0316,massing,open,,,briefs/H0716.md,records/H0716/record.json
 150,G0316,200 m survey square,Boundary sweep,G0316,sweep,open,,,briefs/G0316.md,records/G0316/record.json

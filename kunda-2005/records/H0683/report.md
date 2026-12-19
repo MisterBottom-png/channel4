@@ -317,7 +317,7 @@ The roof plan and wings of 2005 match the register polygon, the 2019 model and t
 - **refs**  ["A05", "WALL19"]
 - **values**  {}
 - **confidence**  medium
-- **also seen from**  []
+- **also seen from**  ["H0702"]
 
 ## Validation
 
