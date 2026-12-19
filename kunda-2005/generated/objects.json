@@ -1224,6 +1224,37 @@
     "owner": "H0384"
   },
   {
+    "id": "O-H0426-DRIVE",
+    "name": "Loop drive and grass island south of Mäe tn 31",
+    "position": "About 641835–641925 E, 6598795–6598825 N",
+    "description": "Pale hard drive leaving the diagonal road, passing the south wall and returning in a curve to the side road, enclosing an island of rough grass about 65 × 15 m, dry and yellow-brown in 2005, green in 2009. Present before 2000.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0426"
+  },
+  {
+    "id": "O-H0426-TREES",
+    "name": "Large trees round Mäe tn 31",
+    "position": "North side west half near 641845–641873 E, 6598833–6598850 N; west end near 641833–641852 E; north-east corner near 641905–641922 E",
+    "description": "Deciduous crowns 8–12 m across in full leaf in 2005, close to the eaves. Three tall trees on the north side and one at the west end remain in 2017.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F1307784"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0426"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",

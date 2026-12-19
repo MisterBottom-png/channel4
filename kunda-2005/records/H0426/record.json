@@ -1,0 +1,666 @@
+{
+  "id": "H0426",
+  "target": "2005-06",
+  "summary": "Mäe tn 31 is a long single-storey brick building of 1959, 54.6 × 17 m, with a large hipped roof of pale asbestos-cement sheets rising to about 10 m. It lies along the south side of the street opposite Mäe tn 14 and 12. The register divides it into seven flats and four non-residential rooms along a common corridor, so in form it is an old service or hostel building now used mainly for living; its use in 2005 is not documented. It stood in summer 2005 with the same roof, with large trees along its north and west sides and a looped drive round a rough grass island on its south side. Air photos of 2014 and 2017 show pale cream rendered walls, a long row of small windows on both long faces, a porch with a dark flat roof on the south face and a second small door canopy further east.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "EHR",
+    "MAP"
+  ],
+  "reason": "The 2005 orthophoto shows the hipped roof on the mapped outline; the same roof is there before 2000 and in 2009, and the register gives first use 1959. Wall details come from photos nine and twelve years later.",
+  "linked_ids": [
+    "H0384",
+    "H0361",
+    "H0447",
+    "H0494",
+    "H0400",
+    "H0445"
+  ],
+  "conflicts": [
+    "Use in 2005: the register calls the building a dwelling but lists unit uses as shop, office and communications rooms beside flats. Which rooms were shops or offices in 2005, and whether any sign hung outside, is unknown.",
+    "The register gives one storey while the roof top stands about 10 m above ground. The eaves lie near 5.3–5.8 m in the 2019 model, so the single storey is tall or stands on a high plinth; an attic floor is not recorded.",
+    "A red-brown rail fence runs round the plot in 2014 and 2017. No such line can be made out for certain in 2005, where tree crowns cover the street side."
+  ],
+  "follow_up": [
+    "Find what the building was in 1959–2005 (hostel, service house, post or telephone office) from the town history or old address lists.",
+    "Ground photo of the south face from 2003–2007 for the porch, doors, wall colour and any signs.",
+    "Fence: check a second image from 2003–2007 for the rail fence along the street.",
+    "East end: a white lean-to and a wood stack show in 2014; check whether they stood in 2005."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/H0426/inputs/aerial-2005.png",
+        "query": "Direct inspection at 4×",
+        "outcome": "Hipped roof, south slope near white and north slope pale grey, with clean ridge and hip lines. Large tree crowns close along the north side and at the west and north-east corners. Pale paved strip along the south wall with two narrow dark hedge strips, then a looped drive round an island of dry rough grass about 65 × 15 m.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/H0426/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Side-by-side with 2005",
+        "outcome": "Earlier: same roof, same loop drive and island, trees smaller. 2009: same roof and drive, the island green, trees on the north and west as in 2005.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/H0426/inputs/index.png",
+        "query": "Outline and neighbours",
+        "outcome": "Outline fits the roof (overlap 0.94). Mäe tn 14 and 12 lie 26–28 m north across the street, the garage row of Tähe tn 1 25 m south, Mäe tn 29 27 m east across the side road.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=Kunda%20%22M%C3%A4e%20tn%2031%22%20OR%20%22M%C3%A4e%2031%22%20hoone",
+        "query": "Kunda \"Mäe tn 31\" OR \"Mäe 31\" hoone (run with the session search tool)",
+        "outcome": "Fifteen results: housing associations of other Mäe street numbers, flat adverts and archive plans. Nothing on number 31.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%22M%C3%A4e%2031%22%20OR%20%22%D0%9C%D1%8F%D1%8D%2031%22%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5",
+        "query": "Кунда \"Mäe 31\" OR \"Мяэ 31\" здание (run with the session search tool)",
+        "outcome": "Thirteen results of the same kind. Nothing on number 31 and no photo.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108004381",
+        "query": "Building register record read in full, with its list of parts",
+        "outcome": "First use 1959; brick and small-block walls with plaster, timber floors and roof frame, asbestos-cement sheet roofing. Parts: flats 1, 2, 4, 5, 6, 7 and 9 (28–78 m²), non-residential rooms 3, 10, 11 and 12 (42–98 m²) and a common area of 148 m². No building notice or permit is listed.",
+        "refs": [
+          "EHR"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/H0426/inputs",
+        "query": "brief height record, later_lod2.json, wall_profile_2019.json",
+        "outcome": "2009: ground 50.94 m, 95th percentile of 285 returns 60.79 m (9.85 m). 2019 model: ground 50.2 m, eaves 56.0–56.8 m, ridge 60.9–61.0 m. Ground by the walls: north 50.56 m, west 50.56 m, east 51.05 m, south 51.28–51.33 m.",
+        "refs": [
+          "ALS09",
+          "LOD2",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=148083",
+        "query": "Oblique frames 148083 and 143293 (2014) and 1307784 (2017) enlarged at full resolution",
+        "outcome": "South face and west end seen in 148083 and 1307784, north face and east end in 143293. No street-level photo and nothing older than 2009 found.",
+        "refs": [
+          "F148083",
+          "F143293",
+          "F1307784"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/H0426/inputs/aerial-2005.png",
+      "pinpoint": "Centre of the crop at 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The hipped roof south of the street, between the triangular lawn with the small brick building and the two near-white flat roofs of Mäe tn 29 and Tähe tn 2.",
+      "observation": "Long hipped roof, near white on the south slope and pale grey on the north, with straight ridge and hips and no dormer. Dense dark tree crowns touch the north eaves over the west half and stand at the west end and the north-east corner. South of the wall a pale paved strip with two narrow dark hedge strips; then a looped drive of pale hard surface enclosing a yellow-brown rough grass island; the drive joins the diagonal road in the west and the side road in the east, where one dark car stands.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/H0426/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Same hipped roof, loop drive and island; smaller trees.",
+      "june_use": "Shows the building and its drive are older than 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/H0426/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Same roof and drive; green island; trees on the north and west sides.",
+      "june_use": "No change of outline by 2009.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/H0426/inputs/index.png",
+      "pinpoint": "Teal outline H0426 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Teal outline sits on the roof.",
+      "observation": "Outline 54.6 × 17 m, long axis 75° east of north.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "EHR": {
+      "kind": "register",
+      "date": "retrieved 2026-12-19",
+      "basis": "Live building register record. Field dates are later than 2005 except first use.",
+      "location": "records/H0426/evidence/ehr.json",
+      "original_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004381",
+      "pinpoint": "EHR code 108004381, API https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108004381",
+      "credit": "Ehitisregister, Maa- ja Ruumiamet",
+      "observation": "Name \"elamu\", first use 1959, existing, 1 storey, 12 rooms, gross volume 3,656 m³, net area 750.1 m², footprint 921 m², polygon 943 m². Brick and small-block walls with plaster, timber floors and roof frame, asbestos-cement sheet roof, shallow foundation, district heating. Parts: seven flats, four non-residential rooms and a common area of 148.3 m². Corners E,N: 641905.46,6598826.34; 641901.02,6598842.67; 641847.23,6598828.06; 641851.67,6598811.73.",
+      "june_use": "Identity, first use and construction type. Technical fields describe the later register state.",
+      "target_supported": false
+    },
+    "F148083": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0426/evidence/F148083-south-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=148083",
+      "pinpoint": "Crop x 2150–2850, y 2150–2600 of the 6000 × 4000 frame 2014-05-16-10-53-53",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 148083",
+      "visual_check": "Oblique looking north-west. The long hipped roof between the street with the white block above and the garage row below.",
+      "observation": "South face in sun: pale cream render, one storey, a row of about twenty small upright windows. A projecting porch with a dark flat roof and yellow side walls about a third of the way from the west end, with a paved apron; a red-brown door with a small step about two thirds along. Pale grey sheet roof with hips at both ends. At the east end a white lean-to and a grey heap. Paved strip along the wall, lawn, two lamp posts, a red-brown rail along the south-east edge.",
+      "june_use": "Layout of the south face, taken as unchanged since 2005 for want of any recorded rebuilding.",
+      "target_supported": false
+    },
+    "F143293": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0426/evidence/F143293-north-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=143293",
+      "pinpoint": "Crop x 1900–2700, y 1700–2200 of the 6000 × 4000 frame 2014-05-16-09-46-08",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 143293",
+      "visual_check": "Oblique from the north, south at the top. The hipped roof behind the street, with the garage row at the top and the flat roof of Mäe tn 14 at the bottom.",
+      "observation": "North face in shade: buff rendered wall with a row of about sixteen small windows and one dark door about a quarter of the way from the east end. The roof is laid in rectangular grey sheets with patched areas near the west hip; two small roof hatches near the ridge on the south slope. Four or five trees stand between the wall and the street toward the west; a red-brown rail fence curves round the west end.",
+      "june_use": "Layout of the north face and roof covering.",
+      "target_supported": false
+    },
+    "F1307784": {
+      "kind": "photo",
+      "date": "2017-06-15",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0426/evidence/F1307784-2017-06-15.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1307784",
+      "pinpoint": "Crop x 4500–5500, y 1750–2500 of the 7952 × 5304 frame 2017-06-15-12-40-38",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1307784",
+      "visual_check": "Oblique looking north-west. The hipped roof at the bottom right, below the street and the white block with yellow and red balconies.",
+      "observation": "Pale cream south wall with windows, the dark-roofed porch and a second small dark canopy further east; a thin pipe or chimney on the ridge near the west hip; three tall trees in leaf between the north wall and the street and one at the west end; a red-brown rail fence along the street side and round the lawn south of the drive.",
+      "june_use": "Third view agreeing on walls, porch and trees.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/H0426/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 50.94 m, upper returns p95 60.79 m from 285 returns, height 9.85 m.",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    },
+    "LOD2": {
+      "kind": "other",
+      "date": "2019 survey, model updated 2021",
+      "basis": "Dates stated in the file.",
+      "location": "records/H0426/inputs/later_lod2.json",
+      "pinpoint": "ETAK 466394 faces",
+      "credit": "Maa- ja Ruumiamet, 3D building model from 2019 low-altitude laser scanning",
+      "observation": "Ground 50.2 m, eaves 56.0–56.8 m, ridge 60.9–61.0 m.",
+      "june_use": "Later measurement of the shell.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/H0426/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Median ground: north side 50.56 m at 1 m, west end 50.56 m at 2 m, east end 51.05 m at 1 m, south side 51.28 m at 2 m and 51.33 m at 6 m.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "identity_and_use": {
+      "state": "measured_later",
+      "detail": "Mäe tn 31, register code 108004381. Today a mixed building of seven flats and four non-residential rooms on a common corridor. Use in June 2005 is not documented.",
+      "refs": [
+        "EHR",
+        "MAP",
+        "A05"
+      ],
+      "values": {}
+    },
+    "june_existence_and_condition": {
+      "state": "observed",
+      "detail": "Standing in summer 2005 with a whole pale roof.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "inferred",
+      "detail": "Built 1959. No rebuilding is recorded in the register, and the roof has the same form and pale colour before 2000, in 2005, 2009, 2014 and 2017. The porch and render seen later are taken as older than 2005, with low confidence.",
+      "refs": [
+        "EHR",
+        "EARLY",
+        "A05",
+        "LATE",
+        "F148083"
+      ],
+      "values": {}
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "measured_later",
+      "detail": "Plain rectangle 54.6 × 17 m (register polygon 55.7 × 16.9 m), long axis 75° east of north.",
+      "refs": [
+        "MAP",
+        "EHR",
+        "A05"
+      ],
+      "values": {
+        "length_m": 54.6,
+        "width_m": 17,
+        "axis_deg": 74.9
+      }
+    },
+    "construction_and_materials": {
+      "state": "measured_later",
+      "detail": "Brick and small-block walls with plaster, timber floors and roof frame, asbestos-cement sheet roof, per the register.",
+      "refs": [
+        "EHR",
+        "F143293"
+      ],
+      "values": {}
+    },
+    "basement_plinth_raised_voids": {
+      "state": "unknown",
+      "detail": "Plinth not resolved. The ground is 0.7 m higher on the south side than on the north, so the north wall shows more base.",
+      "refs": [
+        "WALL19"
+      ],
+      "values": {}
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "measured_later",
+      "detail": "One storey in the register. Eaves about 5.3–5.8 m and ridge about 10 m above ground in the laser data.",
+      "refs": [
+        "EHR",
+        "LOD2",
+        "ALS09"
+      ],
+      "values": {
+        "top95_m": 60.79,
+        "ground_m": 50.94
+      }
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "measured_later",
+      "detail": "Hipped roof, ridge near 60.9 m, eaves 56.0–56.8 m, slopes about 30°. Pale sheets in 2005. Two small hatches on the south slope in 2014 and a thin pipe on the ridge near the west hip in 2017.",
+      "refs": [
+        "LOD2",
+        "A05",
+        "F143293",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "inferred",
+      "detail": "South face toward the drive: pale render, a row of about twenty small windows, a projecting porch with a flat roof about a third of the way from the west end and a second door about two thirds along, as seen in 2014 and 2017.",
+      "refs": [
+        "F148083",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "inferred",
+      "detail": "North face toward the street: rendered wall with about sixteen small windows and one door about a quarter of the way from the east end, as seen in 2014. Hidden by tree crowns in 2005.",
+      "refs": [
+        "F143293",
+        "A05"
+      ],
+      "values": {}
+    },
+    "left_return": {
+      "state": "inferred",
+      "detail": "West end: rendered wall under the hip; openings not resolved in 2017.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "right_return": {
+      "state": "inferred",
+      "detail": "East end: rendered wall under the hip with a white lean-to and a heap beside it in 2014.",
+      "refs": [
+        "F148083"
+      ],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "observed",
+      "detail": "No wing on the 2005 roof outline; the porch is too small to show.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "window_and_door_schedule": {
+      "state": "unknown",
+      "detail": "About twenty windows south and sixteen north in 2014, three outer doors seen. Frame types and exact count in 2005 unknown.",
+      "refs": [
+        "F148083",
+        "F143293"
+      ],
+      "values": {}
+    },
+    "balconies_galleries_canopies": {
+      "state": "inferred",
+      "detail": "No balconies. One porch with a dark flat roof and one small canopy on the south face in 2014–2017.",
+      "refs": [
+        "F148083",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "unknown",
+      "detail": "Porch with a paved apron and a second door with a small step on the south; one door on the north. Step counts and rails not resolved.",
+      "refs": [
+        "F148083"
+      ],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "unknown",
+      "detail": "Pale cream to buff render in 2014 and 2017. Colour and state of the render in 2005 are not seen; only the pale roof is.",
+      "refs": [
+        "F148083",
+        "F143293"
+      ],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "unknown",
+      "detail": "The register lists shop, office and communications rooms, but no sign can be read in any photo and none is known for 2005.",
+      "refs": [
+        "EHR",
+        "F148083"
+      ],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "unknown",
+      "detail": "District heating in the register. Lamp posts stand south of the building in 2014; not resolved in 2005.",
+      "refs": [
+        "EHR",
+        "F148083"
+      ],
+      "values": {}
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "measured_later",
+      "detail": "Ground rises about 0.7 m from the north wall (50.56 m) to the south side (51.3 m).",
+      "refs": [
+        "WALL19"
+      ],
+      "values": {}
+    },
+    "route_to_street_and_next_junction": {
+      "state": "observed",
+      "detail": "The street passes 8 m north of the wall. The loop drive on the south joins the diagonal road 15 m west of the building and the side road 20 m east.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "observed",
+      "detail": "Pale paved strip about 5 m wide along the south wall; looped hard drive round a rough grass island; a paved path round the west end to the street.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "unknown",
+      "detail": "Not resolved in 2005.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "unknown",
+      "detail": "A red-brown rail fence runs along the street side and round the south lawn in 2014 and 2017. In 2005 no fence line can be told from tree shadow.",
+      "refs": [
+        "F1307784",
+        "F143293"
+      ],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "observed",
+      "detail": "No shed on the plot in 2005. The garage row to the south belongs to Tähe tn 1.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "observed",
+      "detail": "None seen at 4× enlargement.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "observed",
+      "detail": "Large deciduous crowns 8–12 m across: a group along the west half of the north side, a group at the west end and two at the north-east corner. Two narrow hedge strips on the paved strip before the south wall. The island inside the drive is dry rough grass, yellow-brown.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "observed",
+      "detail": "Mäe tn 14 and 12 across the street to the north; the lawn with Mäe tn 33a across the diagonal road to the west; garages to the south; Mäe tn 29 and Tähe tn 2 across the side road to the east. The drive and the trees are recorded here as objects.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "observed",
+      "detail": "Summer, full leaf. One dark car on the side road at the east end of the drive; none before the building.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "measured_later",
+      "detail": "Corridor plan: the register lists a common area of 148.3 m² serving eleven units.",
+      "refs": [
+        "EHR"
+      ],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "inferred",
+      "detail": "Roof form and drive agree in all three orthophotos and the three later obliques. Walls are only seen from 2014 on.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE",
+        "F148083",
+        "F143293",
+        "F1307784"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [
+    {
+      "id": "O-H0426-DRIVE",
+      "name": "Loop drive and grass island south of Mäe tn 31",
+      "position": "About 641835–641925 E, 6598795–6598825 N",
+      "description": "Pale hard drive leaving the diagonal road, passing the south wall and returning in a curve to the side road, enclosing an island of rough grass about 65 × 15 m, dry and yellow-brown in 2005, green in 2009. Present before 2000.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    },
+    {
+      "id": "O-H0426-TREES",
+      "name": "Large trees round Mäe tn 31",
+      "position": "North side west half near 641845–641873 E, 6598833–6598850 N; west end near 641833–641852 E; north-east corner near 641905–641922 E",
+      "description": "Deciduous crowns 8–12 m across in full leaf in 2005, close to the eaves. Three tall trees on the north side and one at the west end remain in 2017.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    }
+  ],
+  "shared_object_refs": [],
+  "parts": [
+    {
+      "id": "P-ROOF",
+      "name": "Hipped roof",
+      "position": "Whole plan",
+      "description": "Hipped, about 30°, pale asbestos-cement sheets; ridge 10 m above ground.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "LOD2",
+        "EHR"
+      ],
+      "values": {
+        "model_colour": "pale grey sheet"
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-S",
+      "name": "South face",
+      "position": "Long side toward the drive",
+      "description": "Rendered, about twenty small windows, porch a third from the west, second door two thirds along; from 2014.",
+      "status": "inferred",
+      "refs": [
+        "F148083",
+        "F1307784"
+      ],
+      "values": {},
+      "confidence": "medium"
+    },
+    {
+      "id": "P-N",
+      "name": "North face",
+      "position": "Long side toward the street",
+      "description": "Rendered, about sixteen small windows, one door a quarter from the east; from 2014.",
+      "status": "inferred",
+      "refs": [
+        "F143293"
+      ],
+      "values": {},
+      "confidence": "medium"
+    },
+    {
+      "id": "P-PORCH",
+      "name": "South porch",
+      "position": "South face, about 18 m from the west end",
+      "description": "Projecting porch with a dark flat roof and side walls, seen 2014 and 2017; 2005 state unknown.",
+      "status": "inferred",
+      "refs": [
+        "F148083",
+        "F1307784"
+      ],
+      "values": {},
+      "confidence": "low"
+    }
+  ],
+  "validation": [
+    {
+      "test": "Register polygon and 2006 map outline against the 2005 roof",
+      "result": "Both cover the hipped roof; overlap 0.94.",
+      "limitation": "Tree crowns hide part of the north eaves.",
+      "refs": [
+        "EHR",
+        "MAP",
+        "A05"
+      ]
+    },
+    {
+      "test": "Three oblique photos against each other",
+      "result": "All show the same hipped sheet roof, pale render and south porch.",
+      "limitation": "Taken 9 and 12 years after the target.",
+      "refs": [
+        "F148083",
+        "F143293",
+        "F1307784"
+      ]
+    }
+  ],
+  "model_limit": "partial_detail"
+}
