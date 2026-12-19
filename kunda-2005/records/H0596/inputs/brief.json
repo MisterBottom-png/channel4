@@ -1,0 +1,501 @@
+{
+  "id": "H0596",
+  "target": "2005-06",
+  "status": "unreviewed",
+  "upstream_action": "massing",
+  "automatic_placement": false,
+  "checks": [
+    "Review footprint identity and splits before using later data.",
+    "No preview height. Investigate instead of assigning the height of a nearby structure."
+  ],
+  "town_frame": "EPSG:3301 in metres. X=E-643000, Y=absolute elevation, Z=6598500-N. Check winding after conversion.",
+  "town_xz_closed_rings": [
+    [
+      [
+        -1052.4,
+        -166.4
+      ],
+      [
+        -1048.4,
+        -168.6
+      ],
+      [
+        -1046.9,
+        -166.1
+      ],
+      [
+        -1051,
+        -163.9
+      ],
+      [
+        -1052.4,
+        -166.4
+      ]
+    ]
+  ],
+  "building_record": {
+    "id": "H0596",
+    "zone": "School and western housing",
+    "epk_year": 2006,
+    "kind": "Ancillary or industrial",
+    "e": 641950.33,
+    "n": 6598666.25,
+    "long_m": 4.7,
+    "short_m": 2.9,
+    "area_m2": 13.3,
+    "axis_deg": 61.2,
+    "match_iou": 0,
+    "parcel_now": "Haljasala",
+    "addr_now": null,
+    "etak": null,
+    "ehr": null,
+    "name_now": null,
+    "first_use": null,
+    "levels_now": null,
+    "etak_h": null,
+    "etak_kind": null,
+    "ehr_h": null,
+    "use_now": null,
+    "ehr_url": null,
+    "locator": "Haljasala",
+    "locator_source": "Parcel",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.506811,
+    "lat": 59.501784,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 18.5,
+    "aerial_rgb": "#dee7e0",
+    "pixel_count": 18,
+    "luma_iqr": 6.7,
+    "near_axis_m": 58.4,
+    "near_axis_type": "tänava telg",
+    "als": null,
+    "lod_update": null,
+    "lod_h": null,
+    "ground_model_m": null,
+    "top_model_m": null,
+    "pitch_model_deg": null,
+    "roof_patches_model": null,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641947.6,
+            6598666.4
+          ],
+          [
+            641951.6,
+            6598668.6
+          ],
+          [
+            641953.1,
+            6598666.1
+          ],
+          [
+            641949,
+            6598663.9
+          ],
+          [
+            641947.6,
+            6598666.4
+          ]
+        ]
+      ]
+    }
+  },
+  "height_record": {
+    "id": "H0596",
+    "locator": "Haljasala",
+    "zone": "School and western housing",
+    "E": 641950.33,
+    "N": 6598666.25,
+    "kind": "Ancillary or industrial",
+    "action": "massing",
+    "aerial05": "form",
+    "match_iou": 0,
+    "status": "review",
+    "ground_2009_m": 55.6,
+    "edge_p10_m": 55.43,
+    "edge_p90_m": 55.69,
+    "edge_relief_m": 0.26,
+    "edge_support_p90_m": 2.26,
+    "centroid_ground_m": 55.63,
+    "ground_check_late_m": 55.39,
+    "returns_2009": 2,
+    "hull_fraction": null,
+    "object_z50_m": null,
+    "object_z95_m": null,
+    "object_h95_m": null,
+    "lod_height_m": null,
+    "lod_ground_m": null,
+    "lod_top_m": null,
+    "lod_scan": null,
+    "etak_height_m": null,
+    "ehr_height_m": null,
+    "levels_later": null,
+    "height_for_preview_m": null,
+    "height_confirmed_2005_m": null,
+    "first_floor_z_2005_m": null,
+    "entrance_step_count_2005": null,
+    "scene_flags": [
+      "no_later_link"
+    ],
+    "review_flags": [
+      "few_returns"
+    ],
+    "near_edge_2019_p10_m": 55.18,
+    "near_edge_2019_p90_m": 55.57,
+    "profile_stations_2019": 12,
+    "stations_with_near_far_2019": 12,
+    "offsets_to_check_2019": 0
+  },
+  "timeline": [],
+  "evidence": "evidence.json",
+  "research_needed": {
+    "presence_in_june": null,
+    "physical_system": null,
+    "roof_and_parapet": null,
+    "floor_spacing": null,
+    "floor_datum": null,
+    "front": null,
+    "rear": null,
+    "end_1": null,
+    "end_2": null,
+    "entrances": null,
+    "raised_parts": null,
+    "window_joinery": null,
+    "balconies": null,
+    "finish": null,
+    "yard_objects": null,
+    "access": null,
+    "landscape": null,
+    "known_changes": null,
+    "validation_views": null
+  },
+  "observations": [],
+  "inferred_model_choices": [],
+  "conflicts": [],
+  "unresolved": [],
+  "later_technical": null,
+  "later_lod2": null,
+  "wall_profile_2019": "wall_profile_2019.json",
+  "context_index": {
+    "id": "H0596",
+    "cell": "G0415",
+    "where": "Haljasala",
+    "zone": "School and western housing",
+    "kind": "Ancillary or industrial",
+    "action": "massing",
+    "bbox": [
+      641947.6,
+      6598663.9,
+      641953.1,
+      6598668.6
+    ],
+    "same_locator": [
+      "H0592",
+      "H0602",
+      "H0603",
+      "H0609"
+    ],
+    "neighbours": [
+      [
+        "H0582",
+        8.6
+      ],
+      [
+        "L0660",
+        11.34
+      ],
+      [
+        "H0585",
+        12.85
+      ],
+      [
+        "H0602",
+        19.45
+      ],
+      [
+        "H0603",
+        27.61
+      ],
+      [
+        "H0562",
+        32.88
+      ],
+      [
+        "H0588",
+        38.17
+      ],
+      [
+        "H0609",
+        39.66
+      ],
+      [
+        "H0569",
+        40.63
+      ]
+    ],
+    "context": [
+      [
+        "A0851",
+        0.0
+      ],
+      [
+        "A0850",
+        5.41
+      ],
+      [
+        "R2341",
+        5.41
+      ],
+      [
+        "A0847",
+        14.44
+      ],
+      [
+        "R2336",
+        14.44
+      ],
+      [
+        "R2342",
+        14.46
+      ],
+      [
+        "S1491",
+        21.98
+      ],
+      [
+        "A0741",
+        29.81
+      ],
+      [
+        "R3821",
+        29.81
+      ],
+      [
+        "S1298",
+        31.79
+      ],
+      [
+        "S1295",
+        32.3
+      ],
+      [
+        "A0758",
+        40.16
+      ],
+      [
+        "R3366",
+        40.16
+      ],
+      [
+        "A0757",
+        42.66
+      ],
+      [
+        "R3339",
+        42.66
+      ],
+      [
+        "R3365",
+        42.66
+      ],
+      [
+        "A0846",
+        43.41
+      ],
+      [
+        "R3399",
+        43.41
+      ],
+      [
+        "R3438",
+        43.56
+      ],
+      [
+        "A0463",
+        43.7
+      ],
+      [
+        "R3440",
+        43.7
+      ],
+      [
+        "R3482",
+        43.7
+      ],
+      [
+        "A0894",
+        49.24
+      ],
+      [
+        "R3420",
+        49.24
+      ],
+      [
+        "R3419",
+        49.39
+      ],
+      [
+        "A0755",
+        49.63
+      ],
+      [
+        "R3309",
+        49.63
+      ],
+      [
+        "R3330",
+        49.63
+      ],
+      [
+        "R2350",
+        49.98
+      ],
+      [
+        "S1293",
+        52.32
+      ],
+      [
+        "S1297",
+        52.77
+      ],
+      [
+        "S1294",
+        54.52
+      ],
+      [
+        "R3439",
+        55.5
+      ],
+      [
+        "R3479",
+        58.43
+      ],
+      [
+        "R3476",
+        58.45
+      ],
+      [
+        "R2168",
+        58.82
+      ],
+      [
+        "R3381",
+        58.99
+      ]
+    ],
+    "checks": [
+      "shared locator",
+      "height unresolved",
+      "check identity"
+    ]
+  },
+  "map_features_60m": "map_features_60m.json",
+  "nearby_candidates": [
+    {
+      "id": "H0582",
+      "locator": "Pargi tn 3",
+      "bearing_from_bbox_centres_deg": 10.6,
+      "distance_m": 8.6,
+      "action": "massing"
+    },
+    {
+      "id": "L0660",
+      "locator": "Pargi tn 3",
+      "bearing_from_bbox_centres_deg": 305.5,
+      "distance_m": 11.34,
+      "action": "comparison"
+    },
+    {
+      "id": "H0585",
+      "locator": "Pargi tn 3",
+      "bearing_from_bbox_centres_deg": 328.1,
+      "distance_m": 12.85,
+      "action": "check"
+    },
+    {
+      "id": "H0602",
+      "locator": "Haljasala",
+      "bearing_from_bbox_centres_deg": 253.8,
+      "distance_m": 19.45,
+      "action": "massing"
+    },
+    {
+      "id": "H0603",
+      "locator": "Haljasala",
+      "bearing_from_bbox_centres_deg": 253.3,
+      "distance_m": 27.61,
+      "action": "massing"
+    },
+    {
+      "id": "H0562",
+      "locator": "Pargi tn 3",
+      "bearing_from_bbox_centres_deg": 341.6,
+      "distance_m": 32.88,
+      "action": "massing"
+    },
+    {
+      "id": "H0588",
+      "locator": "Pargi tn 5",
+      "bearing_from_bbox_centres_deg": 284.2,
+      "distance_m": 38.17,
+      "action": "check"
+    },
+    {
+      "id": "H0609",
+      "locator": "Haljasala",
+      "bearing_from_bbox_centres_deg": 250.1,
+      "distance_m": 39.66,
+      "action": "massing"
+    },
+    {
+      "id": "H0569",
+      "locator": "Pargi tn 5",
+      "bearing_from_bbox_centres_deg": 305.2,
+      "distance_m": 40.63,
+      "action": "massing"
+    }
+  ],
+  "framing": "60 m from outline is an index only. Inspect the complete yard, adjoining streets and every connected approach.",
+  "discoveries_nearby": [],
+  "suggested_queries_only": [
+    "\"Kunda\" \"Haljasala\" 2005 foto",
+    "\"Kunda\" \"Haljasala\" remont renoveerimine ühistu",
+    "Kunda Haljasala õu hoov mänguväljak 2003 2004 2006 2007",
+    "Кунда \"Haljasala\" старые фотографии 2005 двор",
+    "Кунда Haljasala улица ремонт дома фото видео",
+    "Kunda \"Pargi tn 3\" vaade 2005"
+  ],
+  "nearby_classes": {
+    "eraõu": 1,
+    "looduslik rohumaa": 4,
+    "kõlvikupiir": 6,
+    "haljasala": 5,
+    "õu": 1,
+    "jalgrada": 8,
+    "okaspuuharvik": 2,
+    "kivihunnik": 2,
+    "teedeala": 1,
+    "tänava/platsi serv": 4,
+    "tänava telg": 2,
+    "veejuhe 2-4m": 1
+  },
+  "notes": [],
+  "part_notes": [],
+  "additional_review": [],
+  "raised_edge_leads": []
+}

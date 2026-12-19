@@ -1,0 +1,522 @@
+{
+  "id": "H0602",
+  "target": "2005-06",
+  "summary": "A small shed of about 4.1 × 3.9 m, the eastern one of a pair standing 4 m apart at the field edge south of Pargi tn 5 and 3. In summer 2005 it shows as a small pale square roof with a dark shadow on its north and east sides and a second, fainter pale square just north of it. Before 2000 it was part of a longer row of sheds. In 2017 a small white-roofed shed and a rubble heap stand at the place of the pair; which is which is not certain. Walls, door and height are not known.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP"
+  ],
+  "reason": "The 2005 orthophoto shows a small pale roof with a shadow on the 2006 map outline.",
+  "linked_ids": [
+    "H0603",
+    "H0609",
+    "H0596",
+    "L0660",
+    "H0585"
+  ],
+  "conflicts": [
+    "In the 2017 view one of the pair H0603/H0602 stands and the other is rubble; the match of each to its map shape is not certain.",
+    "A faint pale square 3 m north of the roof in 2005 is not mapped; it may be a slab, a lower lean-to or a cellar top."
+  ],
+  "follow_up": [
+    "A ground photo of the shed pair before 2009.",
+    "The faint pale square just north of it."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/H0602/inputs/aerial-2005.png",
+        "query": "Direct inspection at 4×",
+        "outcome": "Small pale square roof about 4 × 4 m with a dark shadow on its north and east sides; a fainter pale square 3 m north of it. A like roof 4 m to the west-south-west.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/H0602/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Side-by-side with 2005",
+        "outcome": "Earlier composite: a row of a dozen or so small pale roofs along a curved track at the edge of the field south of the houses. This shed is in the middle of that row. 2009 mosaic: two small pale spots at the place of the pair, less clear than in 2005.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/H0602/inputs/index.png",
+        "query": "Outline and neighbours",
+        "outcome": "Outline 4.1 × 3.9 m on the small roof. H0603 is 4 m west-south-west; the later shape L0660 is 10 m north-east.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=Kunda%20Pargi%20t%C3%A4nav%20haljasala%20vanad%20kuurid%20vundamendid%20lammutamine%20Pargi%20tn%203%20Pargi%20tn%205",
+        "query": "Kunda Pargi tänav haljasala vanad kuurid vundamendid lammutamine Pargi tn 3 Pargi tn 5 (run with the session search tool; one search serves the foundations and sheds of this green area, here the small shed H0602)",
+        "outcome": "Demolition news from other towns and a college thesis on the road surfaces of Pargi, Pargi põik and Tähe streets. Nothing on these sheds.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9F%D0%B0%D1%80%D0%B3%D0%B8%20%D1%81%D0%B0%D1%80%D0%B0%D0%B8%20%D1%81%D0%BD%D0%BE%D1%81%20%D1%84%D1%83%D0%BD%D0%B4%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%B7%D0%B5%D0%BB%D1%91%D0%BD%D0%B0%D1%8F%20%D0%B7%D0%BE%D0%BD%D0%B0%20Pargi%203%20Pargi%205%20Kunda",
+        "query": "Кунда улица Парги сараи снос фундамент зелёная зона Pargi 3 Pargi 5 Kunda (run with the session search tool; one search serves the foundations and sheds of this green area, here the small shed H0602)",
+        "outcome": "Results from Russian and Kyrgyz towns only.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://livekluster.ehr.ee/api/geoinfo/v1/getgeoobjectsbyaddress?address=Kunda%20Haljasala",
+        "query": "Register lookup by the address 'Kunda Haljasala', and the same for Pargi tn 3 and Pargi tn 5",
+        "outcome": "The green area is a land parcel (34501:001:0054) with no registered building. Pargi tn 5 has one registered shed (108004420) given as a point 20 m north of these sheds; Pargi tn 3 has none. So the small shed H0602 has no register record.",
+        "refs": [
+          "MAP"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/H0602/inputs",
+        "query": "brief height record and wall_profile_2019.json",
+        "outcome": "2009: ground 55.84 m, three returns, no top. No 2019 model.",
+        "refs": [
+          "ALS09",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=1307784",
+        "query": "Oblique frame 1307784 (2017) enlarged at full resolution; positions matched by the pattern of sheds south of Pargi tn 3 and 5",
+        "outcome": "At the place of the pair: one white-roofed shed about 3 × 3 m and, 6 m east of it, a low heap of grey-white rubble.",
+        "refs": [
+          "F1307784"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/H0602/inputs/aerial-2005.png",
+      "pinpoint": "Whole crop at 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The right one of the two small pale squares in the middle of the shed group.",
+      "observation": "Small pale square roof about 4 m across with a dark shadow 1–2 m wide on its north and east sides. A fainter pale square about 3 m across lies 3 m north of it at the edge of the trees. The twin roof stands 4 m west-south-west. Mown field to the south and east.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/H0602/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Earlier composite: a row of a dozen or so small pale roofs along a curved track at the edge of the field south of the houses. This shed is in the middle of that row.",
+      "june_use": "Older than 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/H0602/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "2009 mosaic: two small pale spots at the place of the pair, less clear than in 2005.",
+      "june_use": "Four years after the target.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/H0602/inputs/index.png",
+      "pinpoint": "Teal outline H0602 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Teal outline sits on the small pale roof.",
+      "observation": "2006 map shape 4.1 × 3.9 m, 16 m², long axis 69° east of north.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "F1307784": {
+      "kind": "photo",
+      "date": "2017-06-15",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0602/evidence/F1307784-2017-06-15.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1307784",
+      "pinpoint": "Crop x 3900–5100, y 3650–4350 of the 7952 × 5304 frame 2017-06-15-12-40-38",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1307784",
+      "visual_check": "Oblique looking north-west. The group of small sheds and rubble heaps in the upper half, below the grey house wall at top right.",
+      "observation": "At the place of the pair: one white-roofed shed about 3 × 3 m and, 6 m east of it, a low heap of grey-white rubble. Stones and sticks lie round the heap.",
+      "june_use": "Shows what was left of the pair twelve years after the target.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/H0602/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 55.84 m; three returns only, no top value.",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/H0602/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Median ground at 1 m: north side 55.78 m, south side 55.41 m, ends 55.6 m.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "basement_plinth_raised_voids": {
+      "state": "not_applicable",
+      "detail": "A small shed on open green land; there is nothing to record for a plinth.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "not_applicable",
+      "detail": "A small shed on open green land; there is nothing to record for wings.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "balconies_galleries_canopies": {
+      "state": "not_applicable",
+      "detail": "A small shed on open green land; there is nothing to record for canopies.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "not_applicable",
+      "detail": "A small shed on open green land; there is nothing to record for signs.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "not_applicable",
+      "detail": "A small shed on open green land; there is nothing to record for yard furniture.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "identity_and_use": {
+      "state": "observed",
+      "detail": "Small shed, eastern one of a pair, on the green land south of Pargi tn 5 and 3.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "june_existence_and_condition": {
+      "state": "observed",
+      "detail": "Roofed and casting a shadow in summer 2005.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "inferred",
+      "detail": "Part of a longer shed row before 2000; standing in 2005; a pale spot in 2009; shed or rubble in 2017.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "LATE",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "measured_later",
+      "detail": "Near-square 4.1 × 3.9 m, long axis 69° east of north.",
+      "refs": [
+        "MAP",
+        "A05"
+      ],
+      "values": {
+        "length_m": 4.1,
+        "width_m": 3.9,
+        "axis_deg": 68.5
+      }
+    },
+    "construction_and_materials": {
+      "state": "unknown",
+      "detail": "Wall material is not known; the rubble of 2017 is grey-white, which hints at masonry but proves nothing for 2005.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "unknown",
+      "detail": "One low storey by its size and short shadow; no height was measured in 2009 or 2019.",
+      "refs": [
+        "A05",
+        "ALS09"
+      ],
+      "values": {}
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "observed",
+      "detail": "Even pale roof about 4 m square; pitch not readable.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "unknown",
+      "detail": "Door side not known.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "unknown",
+      "detail": "The far side of the small shed H0602 cannot be seen in a vertical image.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "left_return": {
+      "state": "unknown",
+      "detail": "End walls of the small shed H0602 are not seen in any source.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "right_return": {
+      "state": "unknown",
+      "detail": "No view shows the other end of the small shed H0602.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "window_and_door_schedule": {
+      "state": "unknown",
+      "detail": "Openings of the small shed H0602 cannot be seen from above.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "unknown",
+      "detail": "The door side of the small shed H0602 is not known.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "observed",
+      "detail": "Roof pale grey-white.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "unknown",
+      "detail": "No wire or pipe to the small shed H0602 can be made out.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "measured_later",
+      "detail": "Ground falls about 0.4 m from the north side (55.8 m) to the south (55.4 m).",
+      "refs": [
+        "WALL19"
+      ],
+      "values": {
+        "ground_m": 55.84
+      }
+    },
+    "route_to_street_and_next_junction": {
+      "state": "observed",
+      "detail": "Across the grass from the yard between Pargi tn 5 and 3, about 35 m to the north; no made path.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "observed",
+      "detail": "Rough grass round it; mown field to the south and east.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "unknown",
+      "detail": "Nothing of this kind is visible near the small shed H0602 in 2005.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "unknown",
+      "detail": "No fence can be made out round it in 2005.",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "observed",
+      "detail": "Middle of the group of small sheds behind Pargi tn 3 and 5.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "observed",
+      "detail": "Tree crowns 4–8 m to the north; open field to the south.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "observed",
+      "detail": "Shed H0603 4 m west-south-west; shed H0585 17 m north-east.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "observed",
+      "detail": "Summer; no vehicle or person near it.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "inferred",
+      "detail": "One compartment of the old shed row, left standing alone.",
+      "refs": [
+        "A05",
+        "EARLY"
+      ],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "inferred",
+      "detail": "Roof at the mapped place in 2005; the place still holds a shed or its rubble in 2017.",
+      "refs": [
+        "A05",
+        "MAP",
+        "F1307784"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [],
+  "shared_object_refs": [],
+  "parts": [
+    {
+      "id": "P-BODY",
+      "name": "Shed body",
+      "position": "Whole outline",
+      "description": "Small near-square shed under a pale roof; walls unseen.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {
+        "length_m": 4.1,
+        "width_m": 3.9,
+        "axis_deg": 68.5
+      },
+      "confidence": "medium"
+    }
+  ],
+  "validation": [
+    {
+      "test": "2006 map shape against the 2005 image",
+      "result": "The shape lies on the small pale roof.",
+      "limitation": "At 0.5 m a roof of this size is only a few pixels across.",
+      "refs": [
+        "MAP",
+        "A05"
+      ]
+    },
+    {
+      "test": "2005 roof against the 2009 image and the 2017 oblique",
+      "result": "Pale spot in 2009; shed or rubble in 2017 at the place of the pair.",
+      "limitation": "Positions in the oblique were matched by pattern, not measured.",
+      "refs": [
+        "A05",
+        "LATE",
+        "F1307784"
+      ]
+    }
+  ],
+  "model_limit": "volume"
+}

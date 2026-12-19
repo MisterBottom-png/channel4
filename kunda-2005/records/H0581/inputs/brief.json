@@ -1,0 +1,586 @@
+{
+  "id": "H0581",
+  "target": "2005-06",
+  "status": "unreviewed",
+  "upstream_action": "trace_only",
+  "automatic_placement": false,
+  "checks": [
+    "Resolve the original action before authoring geometry. Preserve exclusions, construction stages and review flags.",
+    "Review footprint identity and splits before using later data.",
+    "No preview height. Investigate instead of assigning the height of a nearby structure."
+  ],
+  "town_frame": "EPSG:3301 in metres. X=E-643000, Y=absolute elevation, Z=6598500-N. Check winding after conversion.",
+  "town_xz_closed_rings": [
+    [
+      [
+        -1123.9,
+        -184.6
+      ],
+      [
+        -1117.2,
+        -186.8
+      ],
+      [
+        -1115.1,
+        -179.8
+      ],
+      [
+        -1121.7,
+        -177.7
+      ],
+      [
+        -1123.9,
+        -184.6
+      ]
+    ]
+  ],
+  "building_record": {
+    "id": "H0581",
+    "zone": "School and western housing",
+    "epk_year": 2006,
+    "kind": "Foundation",
+    "e": 641880.53,
+    "n": 6598682.24,
+    "long_m": 7.3,
+    "short_m": 7.1,
+    "area_m2": 50.8,
+    "axis_deg": 162.3,
+    "match_iou": 0,
+    "parcel_now": "Pargi tn 5",
+    "addr_now": null,
+    "etak": null,
+    "ehr": null,
+    "name_now": null,
+    "first_use": null,
+    "levels_now": null,
+    "etak_h": null,
+    "etak_kind": null,
+    "ehr_h": null,
+    "use_now": null,
+    "ehr_url": null,
+    "locator": "Pargi tn 5",
+    "locator_source": "Parcel",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.50559,
+    "lat": 59.501951,
+    "aerial05": "unclear",
+    "action": "trace_only",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 18.5,
+    "aerial_rgb": "#919176",
+    "pixel_count": 119,
+    "luma_iqr": 74,
+    "near_axis_m": 18.3,
+    "near_axis_type": "tänava telg",
+    "als": null,
+    "lod_update": null,
+    "lod_h": null,
+    "ground_model_m": null,
+    "top_model_m": null,
+    "pitch_model_deg": null,
+    "roof_patches_model": null,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641876.1,
+            6598684.6
+          ],
+          [
+            641882.8,
+            6598686.8
+          ],
+          [
+            641884.9,
+            6598679.8
+          ],
+          [
+            641878.3,
+            6598677.7
+          ],
+          [
+            641876.1,
+            6598684.6
+          ]
+        ]
+      ]
+    }
+  },
+  "height_record": {
+    "id": "H0581",
+    "locator": "Pargi tn 5",
+    "zone": "School and western housing",
+    "E": 641880.53,
+    "N": 6598682.24,
+    "kind": "Foundation",
+    "action": "trace_only",
+    "aerial05": "unclear",
+    "match_iou": 0,
+    "status": "hold",
+    "ground_2009_m": 54.64,
+    "edge_p10_m": 54.48,
+    "edge_p90_m": 54.95,
+    "edge_relief_m": 0.47,
+    "edge_support_p90_m": 1.25,
+    "centroid_ground_m": 54.79,
+    "ground_check_late_m": 54.57,
+    "returns_2009": 0,
+    "hull_fraction": null,
+    "object_z50_m": null,
+    "object_z95_m": null,
+    "object_h95_m": null,
+    "lod_height_m": null,
+    "lod_ground_m": null,
+    "lod_top_m": null,
+    "lod_scan": null,
+    "etak_height_m": null,
+    "ehr_height_m": null,
+    "levels_later": null,
+    "height_for_preview_m": null,
+    "height_confirmed_2005_m": null,
+    "first_floor_z_2005_m": null,
+    "entrance_step_count_2005": null,
+    "scene_flags": [
+      "image_inconclusive",
+      "no_later_link",
+      "special_structure"
+    ],
+    "review_flags": [
+      "few_returns"
+    ],
+    "near_edge_2019_p10_m": 54.22,
+    "near_edge_2019_p90_m": 54.69,
+    "profile_stations_2019": 27,
+    "stations_with_near_far_2019": 27,
+    "offsets_to_check_2019": 0
+  },
+  "timeline": [],
+  "evidence": "evidence.json",
+  "research_needed": {
+    "presence_in_june": null,
+    "physical_system": null,
+    "roof_and_parapet": null,
+    "floor_spacing": null,
+    "floor_datum": null,
+    "front": null,
+    "rear": null,
+    "end_1": null,
+    "end_2": null,
+    "entrances": null,
+    "raised_parts": null,
+    "window_joinery": null,
+    "balconies": null,
+    "finish": null,
+    "yard_objects": null,
+    "access": null,
+    "landscape": null,
+    "known_changes": null,
+    "validation_views": null
+  },
+  "observations": [],
+  "inferred_model_choices": [],
+  "conflicts": [],
+  "unresolved": [],
+  "later_technical": null,
+  "later_lod2": null,
+  "wall_profile_2019": "wall_profile_2019.json",
+  "context_index": {
+    "id": "H0581",
+    "cell": "G0415",
+    "where": "Pargi tn 5",
+    "zone": "School and western housing",
+    "kind": "Foundation",
+    "action": "trace_only",
+    "bbox": [
+      641876.1,
+      6598677.7,
+      641884.9,
+      6598686.8
+    ],
+    "same_locator": [
+      "H0569",
+      "H0588"
+    ],
+    "neighbours": [
+      [
+        "H0588",
+        10.8
+      ],
+      [
+        "H0569",
+        17.21
+      ],
+      [
+        "H0592",
+        24.1
+      ],
+      [
+        "H0609",
+        33.87
+      ],
+      [
+        "H0603",
+        38.97
+      ],
+      [
+        "H0538",
+        39.11
+      ],
+      [
+        "L0660",
+        43.48
+      ],
+      [
+        "H0602",
+        44.1
+      ],
+      [
+        "L0752",
+        49.37
+      ],
+      [
+        "H0562",
+        49.54
+      ],
+      [
+        "H0561",
+        51.12
+      ],
+      [
+        "H0585",
+        51.2
+      ]
+    ],
+    "context": [
+      [
+        "A0894",
+        0.0
+      ],
+      [
+        "A0851",
+        5.85
+      ],
+      [
+        "R3419",
+        5.85
+      ],
+      [
+        "A0463",
+        13.99
+      ],
+      [
+        "R3087",
+        13.99
+      ],
+      [
+        "R3088",
+        13.99
+      ],
+      [
+        "R3475",
+        18.33
+      ],
+      [
+        "S1377",
+        18.52
+      ],
+      [
+        "S1389",
+        19.54
+      ],
+      [
+        "R3398",
+        21.98
+      ],
+      [
+        "R3790",
+        21.98
+      ],
+      [
+        "A0849",
+        24.63
+      ],
+      [
+        "R3086",
+        24.63
+      ],
+      [
+        "A0899",
+        26.22
+      ],
+      [
+        "R3080",
+        26.22
+      ],
+      [
+        "A0886",
+        29.34
+      ],
+      [
+        "R3421",
+        29.34
+      ],
+      [
+        "R3422",
+        32.67
+      ],
+      [
+        "R3427",
+        33.77
+      ],
+      [
+        "R3482",
+        35.25
+      ],
+      [
+        "R3915",
+        35.33
+      ],
+      [
+        "R3918",
+        35.33
+      ],
+      [
+        "R3396",
+        37.41
+      ],
+      [
+        "R3420",
+        37.8
+      ],
+      [
+        "A0898",
+        40.48
+      ],
+      [
+        "R3085",
+        40.48
+      ],
+      [
+        "R3425",
+        40.48
+      ],
+      [
+        "A0850",
+        41.56
+      ],
+      [
+        "R2350",
+        41.56
+      ],
+      [
+        "S1491",
+        42.25
+      ],
+      [
+        "R2348",
+        42.39
+      ],
+      [
+        "S1382",
+        42.68
+      ],
+      [
+        "R3916",
+        43.05
+      ],
+      [
+        "R3941",
+        43.05
+      ],
+      [
+        "R2341",
+        44.63
+      ],
+      [
+        "R3937",
+        45.15
+      ],
+      [
+        "A0896",
+        45.42
+      ],
+      [
+        "R3084",
+        45.42
+      ],
+      [
+        "R3440",
+        45.5
+      ],
+      [
+        "A0900",
+        47.4
+      ],
+      [
+        "R2360",
+        47.4
+      ],
+      [
+        "R2361",
+        49.01
+      ],
+      [
+        "S1387",
+        49.64
+      ],
+      [
+        "R3437",
+        50.87
+      ],
+      [
+        "R3479",
+        50.87
+      ],
+      [
+        "A0848",
+        54.3
+      ],
+      [
+        "R3480",
+        54.3
+      ],
+      [
+        "R2359",
+        54.82
+      ],
+      [
+        "S1388",
+        56.33
+      ]
+    ],
+    "checks": [
+      "shared locator",
+      "ambiguous aerial",
+      "height unresolved",
+      "check identity"
+    ]
+  },
+  "map_features_60m": "map_features_60m.json",
+  "nearby_candidates": [
+    {
+      "id": "H0588",
+      "locator": "Pargi tn 5",
+      "bearing_from_bbox_centres_deg": 100.2,
+      "distance_m": 10.8,
+      "action": "check"
+    },
+    {
+      "id": "H0569",
+      "locator": "Pargi tn 5",
+      "bearing_from_bbox_centres_deg": 57.8,
+      "distance_m": 17.21,
+      "action": "massing"
+    },
+    {
+      "id": "H0592",
+      "locator": "Haljasala",
+      "bearing_from_bbox_centres_deg": 253.2,
+      "distance_m": 24.1,
+      "action": "trace_only"
+    },
+    {
+      "id": "H0609",
+      "locator": "Haljasala",
+      "bearing_from_bbox_centres_deg": 141.2,
+      "distance_m": 33.87,
+      "action": "massing"
+    },
+    {
+      "id": "H0603",
+      "locator": "Haljasala",
+      "bearing_from_bbox_centres_deg": 122.8,
+      "distance_m": 38.97,
+      "action": "massing"
+    },
+    {
+      "id": "H0538",
+      "locator": "Pargi tn 30",
+      "bearing_from_bbox_centres_deg": 320.1,
+      "distance_m": 39.11,
+      "action": "massing"
+    },
+    {
+      "id": "L0660",
+      "locator": "Pargi tn 3",
+      "bearing_from_bbox_centres_deg": 95.5,
+      "distance_m": 43.48,
+      "action": "comparison"
+    },
+    {
+      "id": "H0602",
+      "locator": "Haljasala",
+      "bearing_from_bbox_centres_deg": 115.9,
+      "distance_m": 44.1,
+      "action": "massing"
+    },
+    {
+      "id": "L0752",
+      "locator": "Pargi tn 26",
+      "bearing_from_bbox_centres_deg": 19.3,
+      "distance_m": 49.37,
+      "action": "exclude_later"
+    },
+    {
+      "id": "H0562",
+      "locator": "Pargi tn 3",
+      "bearing_from_bbox_centres_deg": 65.5,
+      "distance_m": 49.54,
+      "action": "massing"
+    },
+    {
+      "id": "H0561",
+      "locator": "Pargi tn 30",
+      "bearing_from_bbox_centres_deg": 295.8,
+      "distance_m": 51.12,
+      "action": "check"
+    },
+    {
+      "id": "H0585",
+      "locator": "Pargi tn 3",
+      "bearing_from_bbox_centres_deg": 91.6,
+      "distance_m": 51.2,
+      "action": "check"
+    }
+  ],
+  "framing": "60 m from outline is an index only. Inspect the complete yard, adjoining streets and every connected approach.",
+  "discoveries_nearby": [],
+  "suggested_queries_only": [
+    "\"Kunda\" \"Pargi 5\" 2005 foto",
+    "\"Kunda\" \"Pargi tn 5\" remont renoveerimine ühistu",
+    "Kunda Pargi 5 õu hoov mänguväljak 2003 2004 2006 2007",
+    "Кунда \"Pargi 5\" старые фотографии 2005 двор",
+    "Кунда Pargi 5 улица ремонт дома фото видео",
+    "Kunda \"Pargi tn 5\" vaade 2005"
+  ],
+  "nearby_classes": {
+    "haljasala": 9,
+    "eraõu": 1,
+    "kõlvikupiir": 7,
+    "teedeala": 1,
+    "tänava/platsi serv": 12,
+    "tänava telg": 6,
+    "lehtpuuharvik": 2,
+    "jalgrada": 3,
+    "mets": 1,
+    "looduslik rohumaa": 1,
+    "õu": 1,
+    "puittaimede rida": 1,
+    "tootmisõu": 1,
+    "kapitaalne piirdeaed": 3
+  },
+  "notes": [],
+  "part_notes": [],
+  "additional_review": [],
+  "raised_edge_leads": []
+}
