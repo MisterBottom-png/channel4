@@ -120,7 +120,7 @@ order,id,locator,zone,cell,upstream_action,state,decision,model_limit,brief,reco
 119,H0647,Ehitajate tn 3,Western edge,G0215,massing,filed,present,volume,briefs/H0647.md,records/H0647/record.json
 120,G0215,200 m survey square,Boundary sweep,G0215,sweep,filed,limited,,briefs/G0215.md,records/G0215/record.json
 121,N0006,Small pale roof among garden beds west of Ehitajate tn 5,New lead,G0215,check,filed,present,trace,briefs/N0006.md,records/N0006/record.json
-122,H0698,Ehitajate tn 3,Western edge,G0216,massing,open,,,briefs/H0698.md,records/H0698/record.json
+122,H0698,Ehitajate tn 3,Western edge,G0216,massing,filed,present,partial_detail,briefs/H0698.md,records/H0698/record.json
 123,G0216,200 m survey square,Boundary sweep,G0216,sweep,open,,,briefs/G0216.md,records/G0216/record.json
 124,G0116,200 m survey square,Boundary sweep,G0116,sweep,open,,,briefs/G0116.md,records/G0116/record.json
 125,G0117,200 m survey square,Boundary sweep,G0117,sweep,open,,,briefs/G0117.md,records/G0117/record.json

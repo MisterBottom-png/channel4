@@ -289,3 +289,12 @@ Last updated 2026-12-19, first research session.
 - N0006: greenhouse-like structure about 4 × 5.5 m at 641516 E, 6598608 N among dug beds; present 2005, gone 2009; filed present/trace. Owns O-N0006-BEDS.
 - Open: a second such structure at 641513.6 E, 6598593.3 N (south of the square; still there 2009) for the square to the south; turquoise object at the road end (641507.5, 6598735); white rectangle at 641519, 6598705; white object at 641570, 6598637; map fence line west of the polyclinic yard not seen in 2005.
 - `kunda.py add` and `refresh` need the venv Python (shapely): `.venv/bin/python kunda.py add ...`.
+
+## Ehitajate tn 3, old hospital (H0698, filed present/partial_detail)
+
+- Register 108004368, first use 1959, now general care home. 2006 map labels it "hgl" (hospital) and the house north of it "amb" (H0642). Use in June 2005 most likely hospital; not confirmed by a dated text.
+- 2005: near-white hipped roof, stepped east side (two wings), paved strip west and south, fenced garden with bush rows, pale forecourt at the north-east. New blue-grey seamed metal roof by May 2014 (frame 143293, crop x4650–5450, y950–1550); east and south faces in June 2017 (frame 1307784, crop x0–1000, y2350–3150).
+- Blue-grey shrubs at the south wall in 2005 stand where lilac-blue flowering shrubs stand on 15 June 2017: a hint that the 2005 flight was in late May to mid-June. Worth testing at other sites with lilacs.
+- House numbers in the quarter have changed (association of Ehitajate tn 8 was first "Ehitajate 3"); treat old addresses with care.
+- Objects: O-H0698-GARDEN, O-H0698-FORECOURT (H0683 should reference it when filed), O-H0698-SHRUBS-S.
+- Searches ET ×2 and RU ×1 found no history or photo. Leads: Virumaa Teataja on the hospital's closing; register documents for the roof works.

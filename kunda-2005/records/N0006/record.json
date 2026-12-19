@@ -90,7 +90,7 @@
       {
         "where": "https://fotoladu.maaruum.ee/?foto=143293",
         "query": "May 2014 oblique, read for what stands on the spot nine years later",
-        "outcome": "Rough grass on the spot. Dug beds with small huts remain 20–40 m to the north-east and 30–60 m to the south.",
+        "outcome": "Dug beds with a small white hut lie close to the spot. From the slanted view it cannot be told whether that hut stands here or on the place of the second structure 15 m south, which the 2009 image shows still standing while this one is gone.",
         "refs": [
           "F143293"
         ]
@@ -174,9 +174,9 @@
       "original_url": "https://fotoladu.maaruum.ee/?foto=143293",
       "pinpoint": "Crop x 4800–6000, y 900–1900 of the 6000 × 4000 frame",
       "credit": "Maa- ja Ruumiamet, kaldaerofoto 143293",
-      "visual_check": "Oblique from the north, south at the top, west to the right. The two-storey building with the pale hipped roof at left is the old polyclinic; the grey shed roofs below it are Ehitajate tn 3 and 5/3.",
-      "observation": "Rough grass and scrub on the slope right of the sheds; dug beds with small pale huts and film frames at lower right and upper right; worn footpaths across the slope.",
-      "june_use": "Shows the kind of garden structure used on this slope; the 2005 structure itself is gone.",
+      "visual_check": "Oblique from the north, south at the top, west to the right. The two-storey building with the pale hipped roof at left is the old hospital Ehitajate tn 3; the grey shed roofs below it are its shed and the cellar Ehitajate tn 5/3.",
+      "observation": "Rough grass and scrub on the slope right of the sheds; dug beds with a small white hut at lower right, about where this structure stood, and more beds with huts and film frames at upper right; worn footpaths across the slope.",
+      "june_use": "Shows the kind of garden structure used on this slope; cannot be placed exactly enough to say what stood on the 2005 spot.",
       "target_supported": false
     },
     "GRID09": {
@@ -442,7 +442,7 @@
     },
     "visual_validation": {
       "state": "inferred",
-      "detail": "Seen in the 2005 image only; its absence in 2009 and 2014 and the mapped field round it fit a short-lived garden structure.",
+      "detail": "Seen in the 2005 image only; its absence in 2009 and the mapped field round it fit a short-lived garden structure. The 2014 oblique shows plots still in use nearby.",
       "refs": [
         "A05",
         "LATE",

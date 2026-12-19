@@ -141,7 +141,7 @@ If a greenhouse: frame, cover and door are not known. [A05]
 
 ### Visual validation  ·  inferred
 
-Seen in the 2005 image only; its absence in 2009 and 2014 and the mapped field round it fit a short-lived garden structure. [A05, LATE, F143293, MAP]
+Seen in the 2005 image only; its absence in 2009 and the mapped field round it fit a short-lived garden structure. The 2014 oblique shows plots still in use nearby. [A05, LATE, F143293, MAP]
 
 ## Parts
 
@@ -234,9 +234,9 @@ Independent outline from a map dated one year after the target.
 
 records/N0006/evidence/F143293-gardens-2014-05-16.jpg  
 Crop x 4800–6000, y 900–1900 of the 6000 × 4000 frame  
-Rough grass and scrub on the slope right of the sheds; dug beds with small pale huts and film frames at lower right and upper right; worn footpaths across the slope.  
-Oblique from the north, south at the top, west to the right. The two-storey building with the pale hipped roof at left is the old polyclinic; the grey shed roofs below it are Ehitajate tn 3 and 5/3.  
-Shows the kind of garden structure used on this slope; the 2005 structure itself is gone.
+Rough grass and scrub on the slope right of the sheds; dug beds with a small white hut at lower right, about where this structure stood, and more beds with huts and film frames at upper right; worn footpaths across the slope.  
+Oblique from the north, south at the top, west to the right. The two-storey building with the pale hipped roof at left is the old hospital Ehitajate tn 3; the grey shed roofs below it are its shed and the cellar Ehitajate tn 5/3.  
+Shows the kind of garden structure used on this slope; cannot be placed exactly enough to say what stood on the 2005 spot.
 
 ### GRID09 · 2009
 
@@ -292,7 +292,7 @@ HTTP 403 from this session. Newspaper search not carried out.
 
 https://fotoladu.maaruum.ee/?foto=143293  
 May 2014 oblique, read for what stands on the spot nine years later  
-Rough grass on the spot. Dug beds with small huts remain 20–40 m to the north-east and 30–60 m to the south.
+Dug beds with a small white hut lie close to the spot. From the slanted view it cannot be told whether that hut stands here or on the place of the second structure 15 m south, which the 2009 image shows still standing while this one is gone.
 
 ### height and ground
 

@@ -8,7 +8,7 @@ present · partial_detail
 
 The 2005 orthophoto shows the whole near-white hipped roof on the registered outline; the same roof is there before 2000 and in 2009, and the register gives first use 1959. [A05, EARLY, LATE, EHR, MAP]
 
-Related IDs  H0622, H0645, H0647, H0601, H0597, H0683
+Related IDs  H0622, H0645, H0647, H0601, H0597, H0683, H0698
 
 ## Findings
 

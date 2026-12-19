@@ -2175,5 +2175,55 @@
     "confidence": "medium",
     "also_seen_from": [],
     "owner": "N0006"
+  },
+  {
+    "id": "O-H0698-GARDEN",
+    "name": "Fenced garden west and south of Ehitajate tn 3",
+    "position": "About 641568–641623 E, 6598507–6598590 N, round the west side and south end of the building",
+    "description": "Open garden bounded by straight fence lines in 2005, ground brownish, with five or six rows of small bushes in its north-west part (near 641577 E, 6598577 N) and a pale-brown rectangle about 3 × 6 m near the west fence (641571 E, 6598547 N). Green lawn in 2009; lawn, bush rows and a small dug bed in 2014.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "MAP",
+      "LATE",
+      "F143293"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0698"
+  },
+  {
+    "id": "O-H0698-FORECOURT",
+    "name": "Forecourt at the north-east corner of Ehitajate tn 3",
+    "position": "About 641610–641637 E, 6598552–6598590 N, between the hospital's north wing, the south end of Ehitajate tn 5 and the drive to the street",
+    "description": "Pale hard fan-shaped court, empty in 2005, the same before 2000 and in 2009; cracked pale concrete or asphalt with parked cars in 2014 and 2017.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "LATE",
+      "F143293",
+      "F1307784"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0698"
+  },
+  {
+    "id": "O-H0698-SHRUBS-S",
+    "name": "Flowering shrubs at the south end and east side",
+    "position": "Near 641593 E and 641603 E at 6598515 N, and near 641617 E, 6598531 N",
+    "description": "Blue-grey round shrubs about 4 m across in 2005; shrubs with lilac-blue flower heads at the same places on 15 June 2017. Read as lilacs.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F1307784"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0698"
   }
 ]
