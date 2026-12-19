@@ -1068,6 +1068,22 @@
     "owner": "G0411"
   },
   {
+    "id": "O-G0412-OLD-RIDE",
+    "name": "Overgrown old ride in the terrace wood",
+    "position": "From a junction with the grass forest ride near 641790 E, 6599230 N east-north-east to the east edge of the square near 6599285 N",
+    "description": "An open track line 8–10 m wide before 2000. In 2005 a band of young bright green deciduous growth 15–25 m wide among dark conifers, with one short open grass strip near 641827 E, 6599236 N. Still a band of young wood in 2009.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "G0412"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",

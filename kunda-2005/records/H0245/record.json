@@ -1,0 +1,216 @@
+{
+  "id": "H0245",
+  "target": "2005-06",
+  "summary": "",
+  "decision": "",
+  "decision_sources": [],
+  "reason": "",
+  "linked_ids": [],
+  "conflicts": [],
+  "follow_up": [],
+  "searches": {
+    "unmarked_2005": [],
+    "earlier_later_comparison": [],
+    "map_and_neighbour_check": [],
+    "period_images_ET": [],
+    "period_images_RU": [],
+    "archives_press_video": [],
+    "construction_and_changes": [],
+    "height_and_ground": [],
+    "street_and_adjacent_views": []
+  },
+  "sources": {},
+  "findings": {
+    "identity_and_use": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "june_existence_and_condition": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "construction_and_materials": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "basement_plinth_raised_voids": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "left_return": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "right_return": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "window_and_door_schedule": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "balconies_galleries_canopies": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "route_to_street_and_next_junction": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    }
+  },
+  "objects": [],
+  "shared_object_refs": [],
+  "parts": [],
+  "validation": [],
+  "model_limit": ""
+}

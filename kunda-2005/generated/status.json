@@ -1,13 +1,13 @@
 {
   "target": "2005-06",
-  "next": "G0412",
+  "next": "H0245",
   "structure_states": {
     "open": 1173,
     "filed": 30
   },
   "area_states": {
-    "filed": 23,
-    "open": 292
+    "filed": 24,
+    "open": 291
   },
   "structure_decisions": {
     "present": 18,
@@ -15,7 +15,7 @@
     "excluded": 11
   },
   "area_decisions": {
-    "limited": 23
+    "limited": 24
   },
   "registered_discoveries": 2,
   "issues": []

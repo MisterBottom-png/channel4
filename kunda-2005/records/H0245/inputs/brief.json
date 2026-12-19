@@ -1,0 +1,482 @@
+{
+  "id": "H0245",
+  "target": "2005-06",
+  "status": "unreviewed",
+  "upstream_action": "massing",
+  "automatic_placement": false,
+  "checks": [],
+  "town_frame": "EPSG:3301 in metres. X=E-643000, Y=absolute elevation, Z=6598500-N. Check winding after conversion.",
+  "town_xz_closed_rings": [
+    [
+      [
+        -1105,
+        -521.4
+      ],
+      [
+        -1104.2,
+        -512.8
+      ],
+      [
+        -1110.9,
+        -512.2
+      ],
+      [
+        -1111.6,
+        -520.8
+      ],
+      [
+        -1105,
+        -521.4
+      ]
+    ]
+  ],
+  "building_record": {
+    "id": "H0245",
+    "zone": "School and western housing",
+    "epk_year": 2006,
+    "kind": "Ancillary or industrial",
+    "e": 641892.08,
+    "n": 6599016.79,
+    "long_m": 8.6,
+    "short_m": 6.7,
+    "area_m2": 57.6,
+    "axis_deg": 174.9,
+    "match_iou": 0.63,
+    "parcel_now": "Koidu tn 69a",
+    "addr_now": "Koidu tn 69a",
+    "etak": 293236,
+    "ehr": null,
+    "name_now": null,
+    "first_use": null,
+    "levels_now": null,
+    "etak_h": 4,
+    "etak_kind": "Kõrval- või tootmishoone",
+    "ehr_h": null,
+    "use_now": null,
+    "ehr_url": null,
+    "locator": "Koidu tn 69a",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.506014,
+    "lat": 59.504948,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 18.5,
+    "aerial_rgb": "#585668",
+    "pixel_count": 145,
+    "luma_iqr": 12.1,
+    "near_axis_m": 3.3,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 4.34,
+    "ground_model_m": 40.63,
+    "top_model_m": 44.97,
+    "pitch_model_deg": 2.8,
+    "roof_patches_model": 1,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641895,
+            6599021.4
+          ],
+          [
+            641895.8,
+            6599012.8
+          ],
+          [
+            641889.1,
+            6599012.2
+          ],
+          [
+            641888.4,
+            6599020.8
+          ],
+          [
+            641895,
+            6599021.4
+          ]
+        ]
+      ]
+    }
+  },
+  "height_record": {
+    "id": "H0245",
+    "locator": "Koidu tn 69a",
+    "zone": "School and western housing",
+    "E": 641892.08,
+    "N": 6599016.79,
+    "kind": "Ancillary or industrial",
+    "action": "massing",
+    "aerial05": "form",
+    "match_iou": 0.63,
+    "status": "paired",
+    "ground_2009_m": 41.01,
+    "edge_p10_m": 40.87,
+    "edge_p90_m": 41.33,
+    "edge_relief_m": 0.46,
+    "edge_support_p90_m": 1.91,
+    "centroid_ground_m": 40.94,
+    "ground_check_late_m": 40.98,
+    "returns_2009": 11,
+    "hull_fraction": 0.52,
+    "object_z50_m": 44.81,
+    "object_z95_m": 44.92,
+    "object_h95_m": 3.92,
+    "lod_height_m": 4.34,
+    "lod_ground_m": 40.63,
+    "lod_top_m": 44.97,
+    "lod_scan": "2019 madal",
+    "etak_height_m": 4,
+    "ehr_height_m": null,
+    "levels_later": null,
+    "height_for_preview_m": 3.92,
+    "height_confirmed_2005_m": null,
+    "first_floor_z_2005_m": null,
+    "entrance_step_count_2005": null,
+    "scene_flags": [],
+    "review_flags": [],
+    "near_edge_2019_p10_m": 40.64,
+    "near_edge_2019_p90_m": 41.15,
+    "profile_stations_2019": 28,
+    "stations_with_near_far_2019": 28,
+    "offsets_to_check_2019": 0
+  },
+  "timeline": [],
+  "evidence": "evidence.json",
+  "research_needed": {
+    "presence_in_june": null,
+    "physical_system": null,
+    "roof_and_parapet": null,
+    "floor_spacing": null,
+    "floor_datum": null,
+    "front": null,
+    "rear": null,
+    "end_1": null,
+    "end_2": null,
+    "entrances": null,
+    "raised_parts": null,
+    "window_joinery": null,
+    "balconies": null,
+    "finish": null,
+    "yard_objects": null,
+    "access": null,
+    "landscape": null,
+    "known_changes": null,
+    "validation_views": null
+  },
+  "observations": [],
+  "inferred_model_choices": [],
+  "conflicts": [],
+  "unresolved": [],
+  "later_technical": null,
+  "later_lod2": "later_lod2.json",
+  "wall_profile_2019": "wall_profile_2019.json",
+  "context_index": {
+    "id": "H0245",
+    "cell": "G0413",
+    "where": "Koidu tn 69a",
+    "zone": "School and western housing",
+    "kind": "Ancillary or industrial",
+    "action": "massing",
+    "bbox": [
+      641888.4,
+      6599012.2,
+      641895.8,
+      6599021.4
+    ],
+    "same_locator": [],
+    "neighbours": [
+      [
+        "H0236",
+        13.44
+      ],
+      [
+        "H0265",
+        34.85
+      ],
+      [
+        "H0299",
+        53.29
+      ]
+    ],
+    "context": [
+      [
+        "A0463",
+        0.0
+      ],
+      [
+        "A0829",
+        0.0
+      ],
+      [
+        "R3100",
+        0.0
+      ],
+      [
+        "R3101",
+        0.0
+      ],
+      [
+        "R3096",
+        3.32
+      ],
+      [
+        "A0905",
+        5.91
+      ],
+      [
+        "R3103",
+        5.91
+      ],
+      [
+        "R3405",
+        6.59
+      ],
+      [
+        "R3099",
+        6.86
+      ],
+      [
+        "R3064",
+        6.99
+      ],
+      [
+        "R3063",
+        7.0
+      ],
+      [
+        "R3404",
+        7.2
+      ],
+      [
+        "A0854",
+        8.86
+      ],
+      [
+        "R3409",
+        8.86
+      ],
+      [
+        "R3066",
+        12.12
+      ],
+      [
+        "S1191",
+        13.86
+      ],
+      [
+        "A0827",
+        15.09
+      ],
+      [
+        "R3077",
+        15.09
+      ],
+      [
+        "A0831",
+        17.07
+      ],
+      [
+        "R3095",
+        17.07
+      ],
+      [
+        "R3078",
+        17.9
+      ],
+      [
+        "R3058",
+        18.86
+      ],
+      [
+        "R3065",
+        18.86
+      ],
+      [
+        "A0830",
+        19.72
+      ],
+      [
+        "R3070",
+        19.72
+      ],
+      [
+        "S1402",
+        22.2
+      ],
+      [
+        "S1190",
+        23.6
+      ],
+      [
+        "A0906",
+        29.85
+      ],
+      [
+        "R3492",
+        29.85
+      ],
+      [
+        "R3104",
+        31.53
+      ],
+      [
+        "S1396",
+        36.32
+      ],
+      [
+        "R3071",
+        36.94
+      ],
+      [
+        "R3074",
+        40.92
+      ],
+      [
+        "R3073",
+        41.48
+      ],
+      [
+        "R3403",
+        41.8
+      ],
+      [
+        "R3456",
+        41.8
+      ],
+      [
+        "R3411",
+        42.64
+      ],
+      [
+        "A0832",
+        44.8
+      ],
+      [
+        "R3076",
+        44.8
+      ],
+      [
+        "R4070",
+        44.92
+      ],
+      [
+        "R3075",
+        45.44
+      ],
+      [
+        "R3098",
+        45.56
+      ],
+      [
+        "R4064",
+        47.43
+      ],
+      [
+        "R4068",
+        47.43
+      ],
+      [
+        "A0835",
+        48.25
+      ],
+      [
+        "R3102",
+        48.25
+      ],
+      [
+        "A0834",
+        49.34
+      ],
+      [
+        "R3097",
+        49.34
+      ],
+      [
+        "S1187",
+        50.59
+      ],
+      [
+        "S1290",
+        50.82
+      ],
+      [
+        "R2180",
+        52.13
+      ],
+      [
+        "A0833",
+        56.39
+      ],
+      [
+        "R2177",
+        56.39
+      ]
+    ],
+    "checks": []
+  },
+  "map_features_60m": "map_features_60m.json",
+  "nearby_candidates": [
+    {
+      "id": "H0236",
+      "locator": "Koidu tn 69",
+      "bearing_from_bbox_centres_deg": 74.4,
+      "distance_m": 13.44,
+      "action": "massing"
+    },
+    {
+      "id": "H0265",
+      "locator": "Koidu tn 75",
+      "bearing_from_bbox_centres_deg": 241.7,
+      "distance_m": 34.85,
+      "action": "massing"
+    },
+    {
+      "id": "H0299",
+      "locator": "Koidu tn 71",
+      "bearing_from_bbox_centres_deg": 133.7,
+      "distance_m": 53.29,
+      "action": "massing"
+    }
+  ],
+  "framing": "60 m from outline is an index only. Inspect the complete yard, adjoining streets and every connected approach.",
+  "discoveries_nearby": [],
+  "suggested_queries_only": [
+    "\"Kunda\" \"Koidu 69a\" 2005 foto",
+    "\"Kunda\" \"Koidu tn 69a\" remont renoveerimine ühistu",
+    "Kunda Koidu 69a õu hoov mänguväljak 2003 2004 2006 2007",
+    "Кунда \"Koidu 69a\" старые фотографии 2005 двор",
+    "Кунда Koidu 69a улица ремонт дома фото видео",
+    "Kunda \"Koidu tn 69\" vaade 2005"
+  ],
+  "nearby_classes": {
+    "teedeala": 1,
+    "haljasala": 14,
+    "tänava/platsi serv": 17,
+    "tänava telg": 12,
+    "jalgrada": 3,
+    "eraõu": 1,
+    "kapitaalne piirdeaed": 1,
+    "lehtpuuharvik": 1,
+    "veejuhe 2-4m": 1,
+    "mets": 1,
+    "kõlvikupiir": 1
+  },
+  "notes": [],
+  "part_notes": [],
+  "additional_review": [],
+  "raised_edge_leads": []
+}
