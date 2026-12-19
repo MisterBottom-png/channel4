@@ -311,3 +311,9 @@ Last updated 2026-12-19, first research session.
 
 - Triangle of valley forest west of G0216; no building. Owns O-G0116-BRIDGE (pale plank footbridge about 4.5 × 1 m at 641382 E, 6598475 N) and O-G0116-STREAM (watercourse, 2006 map 4–6 m wide). The small white object noted in G0216 as lying west of its edge is this bridge.
 - Lead outside the survey: pale ruin or rubble with wall lines near 641211–641227 E, 6598385–6598395 N.
+
+## Squares G0117 and G0217 (filed, limited)
+
+- G0117: only an 800 m² sliver inside the survey; trees and grass, nothing built.
+- G0217 (641400–641600 E, 6598200–6598400 N): meadow, forest and the southernmost garden plots; no roof in 2005. Owns O-G0217-PLOT (fenced plot; a white hut stands there by 2009, not in 2005) and O-G0217-LINES (two straight ditch-like lines).
+- For the square to the east: small pale-roofed hut near 641620 E, 6598296 N, pale heap near 641610 E, 6598309 N, pale-brown strip near 641608 E, 6598340–6598360 N.

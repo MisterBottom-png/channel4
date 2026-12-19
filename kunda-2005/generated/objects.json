@@ -2348,5 +2348,35 @@
     "confidence": "medium",
     "also_seen_from": [],
     "owner": "G0116"
+  },
+  {
+    "id": "O-G0217-PLOT",
+    "name": "Fenced garden plot at the north edge",
+    "position": "About 641546–641565 E, 6598369–6598388 N",
+    "description": "Plot about 18 × 17 m inside a dark outline (fence or hedge) in 2005, with a red-brown dug bed of about 13 × 12 m, a white dot about 1.5 m across in its north-east corner and a pale object about 1 × 2 m near its south side. In 2009 a white hut about 3 m square stands in the north-east corner.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "G0217"
+  },
+  {
+    "id": "O-G0217-LINES",
+    "name": "Two straight lines across the meadow",
+    "position": "Northern line from about 641413 E, 6598343 N east-north-east to 641535 E, 6598390 N, bending south-east to about 641558 E, 6598353 N; southern line from about 641452 E, 6598296 N to 641545 E, 6598338 N",
+    "description": "Thin straight dark-edged lines about 2 m wide in rough grass in 2005, clearer in 2009. Read as overgrown drainage ditches, possibly with a trodden path beside them.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [],
+    "owner": "G0217"
   }
 ]

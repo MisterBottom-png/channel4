@@ -1,0 +1,249 @@
+{
+  "id": "G0217",
+  "target": "2005-06",
+  "summary": "Open and wooded ground south-west of the old quarter, cut diagonally by the survey edge. The north half is rough meadow crossed by two straight overgrown ditch or track lines running east-north-east; the south and south-west are closed mixed forest; the east is a meadow slope rising toward the town. At the north edge lie the southernmost household garden plots: a dug bed and a fenced plot about 18 × 17 m with a red-brown bed and two small white objects. No roofed structure stands in the square in 2005; a white hut about 3 m square stands on the fenced plot by 2009.",
+  "decision": "limited",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP"
+  ],
+  "reason": "The square was read at 4× quadrant by quadrant and the garden plot at 16× in all three years. Filed as limited: the forest canopy hides the southern half, and garden objects under about 2 m are not resolved.",
+  "linked_ids": [
+    "N0008"
+  ],
+  "conflicts": [
+    "A white dot about 1.5 m across lies in the north-east corner of the fenced plot in 2005 (641556.6 E, 6598384 N), where a white hut about 3 m square stands in 2009. Too small in 2005 to be that hut; a barrel, a table or building material.",
+    "The two straight lines across the meadow may be ditches or old tracks; the 2006 map was not available at feature level for this square."
+  ],
+  "follow_up": [
+    "A small pale-roofed hut, a pale heap and a pale-brown strip lie just east of the square edge (near 641620 E, 6598296 N; 641610 E, 6598309 N; 641608 E, 6598340–6598360 N); take them up with the square to the east.",
+    "Ground photo of the southern garden plots."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/G0217/inputs/aerial-2005.png and evidence/plot-three-years-50m.png",
+        "query": "Whole crop at 4×, read by quadrant; the garden plot at 16×",
+        "outcome": "No roof. A dug bed about 15 × 9 m at the north edge, a fenced plot with a bed of about 13 × 12 m and two small white objects, a third white object outside its west side, two straight lines across the meadow, forest and meadow slope.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/G0217/evidence/plot-three-years-50m.png and inputs/aerial-2009.png",
+        "query": "Same ground before 2000 and in 2009",
+        "outcome": "Earlier: meadow and forest; the garden plot is not readable. 2009: meadow pale, the two straight lines clear, forest unchanged; on the fenced plot a white hut about 3 m square with a shadow and a pale strip south of it.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/G0217/inputs/index.png",
+        "query": "Outlines and symbols in and round the square",
+        "outcome": "No building outline in or touching the square and no point symbol.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/G0217/inputs/aerial-2005.png",
+      "pinpoint": "0.5 m orthophoto crop viewed at 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The beds at the north edge continue the garden plots of the square to the north.",
+      "observation": "North half: rough green meadow with pale dry patches, crossed by two straight thin lines running east-north-east, the northern one bending south at its east end. North edge, right of the middle: red-brown beds, one inside a dark square outline with two small white marks. South and south-west: dense dark tree crowns. East: smooth green slope with scattered small bushes.",
+      "june_use": "Direct view of the square in summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/G0217/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, same square at 1 m.",
+      "observation": "Greyscale. Meadow and forest; nothing readable on the garden plot.",
+      "june_use": "Nothing built before 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/G0217/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, same square at 1 m.",
+      "observation": "Meadow pale with the two straight lines; forest; a white hut about 3 m square on the fenced plot.",
+      "june_use": "Shows the hut came after 2005.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/G0217/inputs/index.png",
+      "pinpoint": "Teal outline G0217 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Index image checked over the whole square.",
+      "observation": "No outline or symbol in the square.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "GRID09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Sample year column in the file.",
+      "location": "records/G0217/inputs/context-ground.csv",
+      "pinpoint": "Nearest 5 m samples to the points named in the finding",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning ground grid at 5 m",
+      "observation": "Ground from 43.7 m in the north-west to 53.2 m at the north-east corner.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "NW_quadrant": {
+      "state": "observed",
+      "detail": "Rough meadow with pale dry patches; the two straight lines cross it; a north–south line of the valley watercourse and a lone tree lie at its west edge. The survey edge cuts off the south-west part.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "NE_quadrant": {
+      "state": "observed",
+      "detail": "The southern garden plots at the north edge: a dug bed about 15 × 9 m near 641552 E, 6598397 N and, south of it, a plot about 18 × 17 m inside a dark outline with a red-brown bed of about 13 × 12 m. East of the plots a belt of bushes and the meadow slope.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "SW_quadrant": {
+      "state": "observed",
+      "detail": "Closed mixed forest inside the survey edge; nothing else can be seen.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "SE_quadrant": {
+      "state": "observed",
+      "detail": "Forest in the west part and a smooth meadow slope with scattered small bushes in the east part.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "boundary_and_neighbours": {
+      "state": "observed",
+      "detail": "North: the garden plots and meadow of G0216. East: the meadow slope continues up toward the old quarter. South and west: forest and the valley.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "canopy_shadows_occlusions": {
+      "state": "observed",
+      "detail": "Forest canopy hides about two fifths of the surveyed ground; its edge throws shadows 10–15 m long to the north-north-east onto the meadow.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "disappeared_or_unlisted": {
+      "state": "observed",
+      "detail": "Nothing built in 2005. A white hut about 3 m square stands at about 641558 E, 6598384 N in 2009.",
+      "refs": [
+        "A05",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "paths_water_ground_and_open_space": {
+      "state": "measured_later",
+      "detail": "Ground rises from about 43.7 m in the north-west to 45.6–47.4 m at the forest edge and garden plot, 48.4–48.7 m on the east slope and 53.2 m at the north-east corner (2009 levels). No open water seen.",
+      "refs": [
+        "GRID09"
+      ],
+      "values": {}
+    },
+    "shared_objects_and_landscape": {
+      "state": "observed",
+      "detail": "Two objects are owned here: the fenced garden plot and the pair of straight lines across the meadow.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [
+    {
+      "id": "O-G0217-PLOT",
+      "name": "Fenced garden plot at the north edge",
+      "position": "About 641546–641565 E, 6598369–6598388 N",
+      "description": "Plot about 18 × 17 m inside a dark outline (fence or hedge) in 2005, with a red-brown dug bed of about 13 × 12 m, a white dot about 1.5 m across in its north-east corner and a pale object about 1 × 2 m near its south side. In 2009 a white hut about 3 m square stands in the north-east corner.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "LATE"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    },
+    {
+      "id": "O-G0217-LINES",
+      "name": "Two straight lines across the meadow",
+      "position": "Northern line from about 641413 E, 6598343 N east-north-east to 641535 E, 6598390 N, bending south-east to about 641558 E, 6598353 N; southern line from about 641452 E, 6598296 N to 641545 E, 6598338 N",
+      "description": "Thin straight dark-edged lines about 2 m wide in rough grass in 2005, clearer in 2009. Read as overgrown drainage ditches, possibly with a trodden path beside them.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "LATE"
+      ],
+      "values": {},
+      "confidence": "low",
+      "also_seen_from": []
+    }
+  ],
+  "shared_object_refs": [],
+  "parts": [],
+  "validation": [
+    {
+      "test": "Three image years compared",
+      "result": "Meadow and forest the same; the only change is the hut on the garden plot by 2009.",
+      "limitation": "The older composite has no exact year and half the resolution.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ]
+    },
+    {
+      "test": "Map check",
+      "result": "No outline or symbol.",
+      "limitation": "The map is one year later than the target.",
+      "refs": [
+        "MAP",
+        "A05"
+      ]
+    }
+  ],
+  "symbol_review": {}
+}
