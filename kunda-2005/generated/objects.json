@@ -587,6 +587,39 @@
     "owner": "G0213"
   },
   {
+    "id": "O-H0211-TRACK",
+    "name": "Gravel service track",
+    "position": "From the lane at about 641752 E, 6599055 N north along the west side to H0201",
+    "description": "Pale gravel track about 3 m wide, about 45 m long, with a wider bare patch at its north end.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [
+      "H0201"
+    ],
+    "owner": "H0211"
+  },
+  {
+    "id": "O-H0211-GATE",
+    "name": "Gate posts on the track",
+    "position": "On the track west of the building",
+    "description": "Two posts with a rail in the 2019 photo. Not visible in 2005.",
+    "status": "measured_later",
+    "refs": [
+      "F2146780"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [
+      "H0201"
+    ],
+    "owner": "H0211"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",

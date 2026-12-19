@@ -15,7 +15,7 @@ order,id,locator,zone,cell,upstream_action,state,decision,model_limit,brief,reco
 14,H0402,Koidu tn 85,Western edge,G0214,massing,filed,present,volume,briefs/H0402.md,records/H0402/record.json
 15,G0214,200 m survey square,Boundary sweep,G0214,sweep,filed,limited,,briefs/G0214.md,records/G0214/record.json
 16,G0213,200 m survey square,Boundary sweep,G0213,sweep,filed,limited,,briefs/G0213.md,records/G0213/record.json
-17,H0211,Koidu tn 44a,Western edge,G0313,massing,open,,,briefs/H0211.md,records/H0211/record.json
+17,H0211,Koidu tn 44a,Western edge,G0313,massing,filed,present,volume,briefs/H0211.md,records/H0211/record.json
 18,H0201,Koidu tn 44,Western edge,G0313,massing,open,,,briefs/H0201.md,records/H0201/record.json
 19,G0313,200 m survey square,Boundary sweep,G0313,sweep,open,,,briefs/G0313.md,records/G0313/record.json
 20,L0760,Astangu tn 25,Northern terraces,G0312,exclude_later,open,,,briefs/L0760.md,records/L0760/record.json

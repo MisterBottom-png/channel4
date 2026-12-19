@@ -1,0 +1,463 @@
+{
+  "id": "H0201",
+  "target": "2005-06",
+  "status": "unreviewed",
+  "upstream_action": "massing",
+  "automatic_placement": false,
+  "checks": [],
+  "town_frame": "EPSG:3301 in metres. X=E-643000, Y=absolute elevation, Z=6598500-N. Check winding after conversion.",
+  "town_xz_closed_rings": [
+    [
+      [
+        -1241.5,
+        -599.6
+      ],
+      [
+        -1240.9,
+        -614
+      ],
+      [
+        -1227.5,
+        -613.1
+      ],
+      [
+        -1228.3,
+        -598.9
+      ],
+      [
+        -1241.5,
+        -599.6
+      ]
+    ]
+  ],
+  "building_record": {
+    "id": "H0201",
+    "zone": "Western edge",
+    "epk_year": 2006,
+    "kind": "Ancillary or industrial",
+    "e": 641765.44,
+    "n": 6599106.42,
+    "long_m": 14.4,
+    "short_m": 13.4,
+    "area_m2": 190.7,
+    "axis_deg": 3.2,
+    "match_iou": 0.711,
+    "parcel_now": "Koidu tn 44",
+    "addr_now": "Koidu tn 44",
+    "etak": 302755,
+    "ehr": "108004255",
+    "name_now": "linna pumbamaja nr.12",
+    "first_use": null,
+    "levels_now": 1,
+    "etak_h": 5,
+    "etak_kind": "Kõrval- või tootmishoone",
+    "ehr_h": null,
+    "use_now": "Kaevumaja",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004255",
+    "locator": "Koidu tn 44",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.503839,
+    "lat": 59.505795,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 23.3,
+    "aerial_rgb": "#57535e",
+    "pixel_count": 613,
+    "luma_iqr": 33.9,
+    "near_axis_m": 29.7,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 4.86,
+    "ground_model_m": 40.37,
+    "top_model_m": 45.23,
+    "pitch_model_deg": 2.8,
+    "roof_patches_model": 1,
+    "reg_technical": 1,
+    "roof_now": "bitumen or PVC sheet or roll",
+    "wall_now": "brick or small block",
+    "finish_now": "render",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641758.5,
+            6599099.6
+          ],
+          [
+            641759.1,
+            6599114
+          ],
+          [
+            641772.5,
+            6599113.1
+          ],
+          [
+            641771.7,
+            6599098.9
+          ],
+          [
+            641758.5,
+            6599099.6
+          ]
+        ]
+      ]
+    }
+  },
+  "height_record": {
+    "id": "H0201",
+    "locator": "Koidu tn 44",
+    "zone": "Western edge",
+    "E": 641765.44,
+    "N": 6599106.42,
+    "kind": "Ancillary or industrial",
+    "action": "massing",
+    "aerial05": "form",
+    "match_iou": 0.711,
+    "status": "paired",
+    "ground_2009_m": 40.93,
+    "edge_p10_m": 40.66,
+    "edge_p90_m": 41.01,
+    "edge_relief_m": 0.36,
+    "edge_support_p90_m": 1.98,
+    "centroid_ground_m": 40.89,
+    "ground_check_late_m": 40.82,
+    "returns_2009": 48,
+    "hull_fraction": 0.76,
+    "object_z50_m": 44.97,
+    "object_z95_m": 45.51,
+    "object_h95_m": 4.58,
+    "lod_height_m": 4.86,
+    "lod_ground_m": 40.37,
+    "lod_top_m": 45.23,
+    "lod_scan": "2019 madal",
+    "etak_height_m": 5,
+    "ehr_height_m": null,
+    "levels_later": 1,
+    "height_for_preview_m": 4.58,
+    "height_confirmed_2005_m": null,
+    "first_floor_z_2005_m": null,
+    "entrance_step_count_2005": null,
+    "scene_flags": [],
+    "review_flags": [],
+    "near_edge_2019_p10_m": 40.45,
+    "near_edge_2019_p90_m": 40.87,
+    "profile_stations_2019": 54,
+    "stations_with_near_far_2019": 34,
+    "offsets_to_check_2019": 1
+  },
+  "timeline": [],
+  "evidence": "evidence.json",
+  "research_needed": {
+    "presence_in_june": null,
+    "physical_system": null,
+    "roof_and_parapet": null,
+    "floor_spacing": null,
+    "floor_datum": null,
+    "front": null,
+    "rear": null,
+    "end_1": null,
+    "end_2": null,
+    "entrances": null,
+    "raised_parts": null,
+    "window_joinery": null,
+    "balconies": null,
+    "finish": null,
+    "yard_objects": null,
+    "access": null,
+    "landscape": null,
+    "known_changes": null,
+    "validation_views": null
+  },
+  "observations": [],
+  "inferred_model_choices": [],
+  "conflicts": [],
+  "unresolved": [],
+  "later_technical": {
+    "KONS_VUND": [
+      "madalvundament"
+    ],
+    "KONS_KKONSTR": [
+      "tellis"
+    ],
+    "KONS_VLAED": [
+      "monteeritav raudbetoon"
+    ],
+    "KONS_VSEIN": [
+      "tellis, väikeplokk"
+    ],
+    "KONS_KATUS": [
+      "bituumen või  PVC  plaat või rullmaterjal"
+    ],
+    "KONS_VALISV": [
+      "krohv"
+    ],
+    "KONS_SARIKAD": [
+      "monteeritav raudbetoon"
+    ]
+  },
+  "later_lod2": "later_lod2.json",
+  "wall_profile_2019": "wall_profile_2019.json",
+  "context_index": {
+    "id": "H0201",
+    "cell": "G0313",
+    "where": "Koidu tn 44",
+    "zone": "Western edge",
+    "kind": "Ancillary or industrial",
+    "action": "massing",
+    "bbox": [
+      641758.5,
+      6599098.9,
+      641772.5,
+      6599114.0
+    ],
+    "same_locator": [],
+    "neighbours": [
+      [
+        "H0211",
+        4.35
+      ]
+    ],
+    "context": [
+      [
+        "A0843",
+        0.0
+      ],
+      [
+        "A0842",
+        13.56
+      ],
+      [
+        "R3536",
+        13.56
+      ],
+      [
+        "S1397",
+        18.09
+      ],
+      [
+        "S1477",
+        18.85
+      ],
+      [
+        "A0836",
+        28.37
+      ],
+      [
+        "R3537",
+        28.5
+      ],
+      [
+        "R3541",
+        28.98
+      ],
+      [
+        "A0463",
+        29.42
+      ],
+      [
+        "R3519",
+        29.42
+      ],
+      [
+        "R3538",
+        29.42
+      ],
+      [
+        "R3539",
+        29.7
+      ],
+      [
+        "R4069",
+        29.7
+      ],
+      [
+        "A0839",
+        30.29
+      ],
+      [
+        "R3540",
+        30.29
+      ],
+      [
+        "R3545",
+        30.29
+      ],
+      [
+        "R3543",
+        31.7
+      ],
+      [
+        "A0828",
+        33.7
+      ],
+      [
+        "R3535",
+        33.7
+      ],
+      [
+        "A0844",
+        35.24
+      ],
+      [
+        "R3534",
+        35.24
+      ],
+      [
+        "A0837",
+        40.17
+      ],
+      [
+        "R2191",
+        40.17
+      ],
+      [
+        "R3542",
+        40.17
+      ],
+      [
+        "R4065",
+        40.89
+      ],
+      [
+        "R3520",
+        41.31
+      ],
+      [
+        "A0832",
+        41.68
+      ],
+      [
+        "R4063",
+        41.68
+      ],
+      [
+        "R4077",
+        43.31
+      ],
+      [
+        "R2400",
+        44.0
+      ],
+      [
+        "A0826",
+        44.35
+      ],
+      [
+        "A0824",
+        44.48
+      ],
+      [
+        "A0834",
+        46.28
+      ],
+      [
+        "R3544",
+        46.28
+      ],
+      [
+        "R4062",
+        46.64
+      ],
+      [
+        "R4060",
+        46.77
+      ],
+      [
+        "R2179",
+        48.58
+      ],
+      [
+        "R3072",
+        48.66
+      ],
+      [
+        "R3546",
+        52.06
+      ],
+      [
+        "S1451",
+        52.4
+      ],
+      [
+        "R4071",
+        54.4
+      ],
+      [
+        "S1399",
+        57.13
+      ]
+    ],
+    "checks": [
+      "raised edge to inspect"
+    ]
+  },
+  "map_features_60m": "map_features_60m.json",
+  "nearby_candidates": [
+    {
+      "id": "H0211",
+      "locator": "Koidu tn 44a",
+      "bearing_from_bbox_centres_deg": 174.7,
+      "distance_m": 4.35,
+      "action": "massing"
+    }
+  ],
+  "framing": "60 m from outline is an index only. Inspect the complete yard, adjoining streets and every connected approach.",
+  "discoveries_nearby": [],
+  "suggested_queries_only": [
+    "\"Kunda\" \"Koidu 44\" 2005 foto",
+    "\"Kunda\" \"Koidu tn 44\" remont renoveerimine ühistu",
+    "Kunda Koidu 44 õu hoov mänguväljak 2003 2004 2006 2007",
+    "Кунда \"Koidu 44\" старые фотографии 2005 двор",
+    "Кунда Koidu 44 улица ремонт дома фото видео",
+    "Kunda \"Koidu tn 44a\" vaade 2005",
+    "Kunda \"linna pumbamaja nr.12\" ajalugu",
+    "\"108004255\" Kunda ehitusprojekt energiaaudit"
+  ],
+  "nearby_classes": {
+    "tootmisõu": 1,
+    "mets": 5,
+    "kapitaalne piirdeaed": 6,
+    "trafo": 1,
+    "õu": 1,
+    "haljasala": 4,
+    "teedeala": 1,
+    "tänava/platsi serv": 5,
+    "tänava telg": 4,
+    "kõlvikupiir": 3,
+    "veejuhe 4-6m": 6,
+    "truup": 1,
+    "jalgrada": 1,
+    "muu lage": 1,
+    "segamets": 1,
+    "okaspuuharvik": 1
+  },
+  "notes": [],
+  "part_notes": [],
+  "additional_review": [],
+  "raised_edge_leads": [
+    {
+      "id": "H0201",
+      "edge": "2",
+      "first_station_m": "0.61",
+      "last_station_m": "2.61",
+      "n_stations": "3",
+      "edge_offset_m": "1.75",
+      "drop_m": "0.4",
+      "start_E": "641774.21",
+      "start_N": "6599112.39",
+      "end_E": "641774.6",
+      "end_N": "6599110.37",
+      "source": "2019 ALS",
+      "use": "review_only"
+    }
+  ]
+}
