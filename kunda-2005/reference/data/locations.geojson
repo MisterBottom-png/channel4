@@ -1,0 +1,329 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              26.50241146,
+              59.50372702
+            ],
+            [
+              26.50373522,
+              59.50386801
+            ],
+            [
+              26.50378012,
+              59.50375907
+            ],
+            [
+              26.50245636,
+              59.50361808
+            ],
+            [
+              26.50241146,
+              59.50372702
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "H0364",
+        "name": "Mäe tn 20",
+        "type": "model envelope",
+        "source": "fitted building model"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.50336835,
+            59.50403771
+          ],
+          [
+            26.50337428,
+            59.5040128
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Swing_frame",
+        "source": "Rear473, 476, 477 and later laser",
+        "estimated": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.50268933,
+            59.50353362
+          ],
+          [
+            26.50275967,
+            59.50354112
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Rug_frame_W",
+        "x": -25.28,
+        "z": 18.115,
+        "length_m": 4.07,
+        "height_m": 2.185,
+        "source": [
+          "Memory",
+          "West",
+          "2014/2019/2021 ALS"
+        ],
+        "status": "likely, 2005 position inferred from later evidence"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.50366095,
+            59.50366301
+          ],
+          [
+            26.50373077,
+            59.50367045
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Rug_frame_E",
+        "x": 31.52,
+        "z": 15.29,
+        "length_m": 4.04,
+        "height_m": 1.94,
+        "source": [
+          "JanA",
+          "JanB",
+          "East",
+          "Memory"
+        ],
+        "status": "visible January 2005, placement and dimensions inferred"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.50265348,
+          59.50361864
+        ]
+      },
+      "properties": {
+        "name": "south 1",
+        "side": "south",
+        "number_west_to_east": 1,
+        "bay_centre_x_m": -27.36,
+        "stair_centre_x_m": -27.36,
+        "top_edge_z_m": 7.79,
+        "bottom_edge_z_m": 8.428,
+        "landing_elevation_m": 50.299,
+        "foot_elevation_m": 49.746,
+        "model_risers": 3,
+        "model_rise_m": 0.1843,
+        "tread_depth_m": 0.319,
+        "stair_width_m": 2.314,
+        "status": "reconstruction, exact 2005 geometry unknown"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.50302123,
+          59.50365781
+        ]
+      },
+      "properties": {
+        "name": "south 2",
+        "side": "south",
+        "number_west_to_east": 2,
+        "bay_centre_x_m": -6.08,
+        "stair_centre_x_m": -6.08,
+        "top_edge_z_m": 7.79,
+        "bottom_edge_z_m": 8.428,
+        "landing_elevation_m": 50.299,
+        "foot_elevation_m": 49.761,
+        "model_risers": 3,
+        "model_rise_m": 0.1793,
+        "tread_depth_m": 0.319,
+        "stair_width_m": 2.314,
+        "status": "reconstruction, exact 2005 geometry unknown"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.50323137,
+          59.50368019
+        ]
+      },
+      "properties": {
+        "name": "south 3",
+        "side": "south",
+        "number_west_to_east": 3,
+        "bay_centre_x_m": 6.08,
+        "stair_centre_x_m": 6.08,
+        "top_edge_z_m": 7.79,
+        "bottom_edge_z_m": 8.428,
+        "landing_elevation_m": 50.299,
+        "foot_elevation_m": 49.797,
+        "model_risers": 3,
+        "model_rise_m": 0.1673,
+        "tread_depth_m": 0.319,
+        "stair_width_m": 2.314,
+        "status": "reconstruction, exact 2005 geometry unknown"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.50359912,
+          59.50371936
+        ]
+      },
+      "properties": {
+        "name": "south 4",
+        "side": "south",
+        "number_west_to_east": 4,
+        "bay_centre_x_m": 27.36,
+        "stair_centre_x_m": 27.36,
+        "top_edge_z_m": 7.79,
+        "bottom_edge_z_m": 8.428,
+        "landing_elevation_m": 50.299,
+        "foot_elevation_m": 49.718,
+        "model_risers": 3,
+        "model_rise_m": 0.1937,
+        "tread_depth_m": 0.319,
+        "stair_width_m": 2.314,
+        "status": "reconstruction, exact 2005 geometry unknown"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.5026007,
+          59.5037746
+        ]
+      },
+      "properties": {
+        "name": "north 1",
+        "side": "north",
+        "number_west_to_east": 1,
+        "bay_centre_x_m": -27.36,
+        "stair_centre_x_m": -26.723,
+        "top_edge_z_m": -7.39,
+        "bottom_edge_z_m": -9.19,
+        "landing_elevation_m": 50.286,
+        "foot_elevation_m": 49.188,
+        "model_risers": 7,
+        "model_rise_m": 0.1569,
+        "tread_depth_m": 0.3,
+        "stair_width_m": 1.415,
+        "status": "reconstruction, exact 2005 geometry unknown"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.50296845,
+          59.50381376
+        ]
+      },
+      "properties": {
+        "name": "north 2",
+        "side": "north",
+        "number_west_to_east": 2,
+        "bay_centre_x_m": -6.08,
+        "stair_centre_x_m": -5.443,
+        "top_edge_z_m": -7.39,
+        "bottom_edge_z_m": -9.19,
+        "landing_elevation_m": 50.286,
+        "foot_elevation_m": 49.18,
+        "model_risers": 7,
+        "model_rise_m": 0.158,
+        "tread_depth_m": 0.3,
+        "stair_width_m": 1.415,
+        "status": "reconstruction, exact 2005 geometry unknown"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.50315658,
+          59.5038338
+        ]
+      },
+      "properties": {
+        "name": "north 3",
+        "side": "north",
+        "number_west_to_east": 3,
+        "bay_centre_x_m": 6.08,
+        "stair_centre_x_m": 5.443,
+        "top_edge_z_m": -7.39,
+        "bottom_edge_z_m": -9.19,
+        "landing_elevation_m": 50.286,
+        "foot_elevation_m": 49.185,
+        "model_risers": 7,
+        "model_rise_m": 0.1573,
+        "tread_depth_m": 0.3,
+        "stair_width_m": 1.415,
+        "status": "reconstruction, exact 2005 geometry unknown"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.50352433,
+          59.50387297
+        ]
+      },
+      "properties": {
+        "name": "north 4",
+        "side": "north",
+        "number_west_to_east": 4,
+        "bay_centre_x_m": 27.36,
+        "stair_centre_x_m": 26.723,
+        "top_edge_z_m": -7.39,
+        "bottom_edge_z_m": -9.19,
+        "landing_elevation_m": 50.286,
+        "foot_elevation_m": 49.154,
+        "model_risers": 7,
+        "model_rise_m": 0.1617,
+        "tread_depth_m": 0.3,
+        "stair_width_m": 1.415,
+        "status": "reconstruction, exact 2005 geometry unknown"
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "target": "2005-06",
+  "next": "H0409",
+  "structure_states": {
+    "open": 1200,
+    "started": 1
+  },
+  "area_states": {
+    "open": 315
+  },
+  "structure_decisions": {},
+  "area_decisions": {},
+  "registered_discoveries": 0,
+  "issues": []
+}

@@ -1,0 +1,1430 @@
+{
+  "id": "H0364",
+  "target": "2005-06",
+  "status": "reviewed_exterior_with_provisional_details",
+  "upstream_action": "massing",
+  "automatic_placement": false,
+  "checks": [],
+  "town_frame": "EPSG:3301 in metres. X=E-643000, Y=absolute elevation, Z=6598500-N. Check winding after conversion.",
+  "town_xz_closed_rings": [
+    [
+      [
+        -1231.4,
+        -392.3
+      ],
+      [
+        -1228.6,
+        -381.1
+      ],
+      [
+        -1238.9,
+        -378.6
+      ],
+      [
+        -1258.6,
+        -373.5
+      ],
+      [
+        -1271.5,
+        -370.3
+      ],
+      [
+        -1292.3,
+        -365
+      ],
+      [
+        -1302.6,
+        -362.4
+      ],
+      [
+        -1305.4,
+        -373.6
+      ],
+      [
+        -1231.4,
+        -392.3
+      ]
+    ]
+  ],
+  "building_record": {
+    "id": "H0364",
+    "zone": "Western edge",
+    "epk_year": 2006,
+    "kind": "Residential or public",
+    "e": 641732.96,
+    "n": 6598877.35,
+    "long_m": 76.4,
+    "short_m": 11.6,
+    "area_m2": 879.3,
+    "axis_deg": 75.8,
+    "match_iou": 0.943,
+    "parcel_now": "Mäe tn 20",
+    "addr_now": "Mäe tn 20",
+    "etak": 301545,
+    "ehr": "108004494",
+    "name_now": "elamu",
+    "first_use": 1983,
+    "levels_now": 5,
+    "etak_h": 17,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": null,
+    "use_now": "Muu kolme või enama korteriga elamu",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004494",
+    "locator": "Mäe tn 20",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.503115,
+    "lat": 59.503751,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 118.3,
+    "aerial_rgb": "#9ba9a6",
+    "pixel_count": 2961,
+    "luma_iqr": 26.2,
+    "near_axis_m": 6.7,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 16.87,
+    "ground_model_m": 49.12,
+    "top_model_m": 65.99,
+    "pitch_model_deg": 0.4,
+    "roof_patches_model": 2,
+    "reg_technical": 1,
+    "roof_now": "bitumen or PVC sheet or roll",
+    "wall_now": "layered reinforced concrete panel",
+    "finish_now": "render",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641768.6,
+            6598892.3
+          ],
+          [
+            641771.4,
+            6598881.1
+          ],
+          [
+            641761.1,
+            6598878.6
+          ],
+          [
+            641741.4,
+            6598873.5
+          ],
+          [
+            641728.5,
+            6598870.3
+          ],
+          [
+            641707.7,
+            6598865
+          ],
+          [
+            641697.4,
+            6598862.4
+          ],
+          [
+            641694.6,
+            6598873.6
+          ],
+          [
+            641768.6,
+            6598892.3
+          ]
+        ]
+      ]
+    }
+  },
+  "height_record": {
+    "id": "H0364",
+    "locator": "Mäe tn 20",
+    "zone": "Western edge",
+    "E": 641732.96,
+    "N": 6598877.35,
+    "kind": "Residential or public",
+    "action": "massing",
+    "aerial05": "form",
+    "match_iou": 0.943,
+    "status": "paired",
+    "ground_2009_m": 49.73,
+    "edge_p10_m": 49.47,
+    "edge_p90_m": 49.97,
+    "edge_relief_m": 0.51,
+    "edge_support_p90_m": 4.27,
+    "centroid_ground_m": 49.51,
+    "ground_check_late_m": 49.67,
+    "returns_2009": 245,
+    "hull_fraction": 0.96,
+    "object_z50_m": 65.8,
+    "object_z95_m": 66.28,
+    "object_h95_m": 16.55,
+    "lod_height_m": 16.87,
+    "lod_ground_m": 49.12,
+    "lod_top_m": 65.99,
+    "lod_scan": "2019 madal",
+    "etak_height_m": 17,
+    "ehr_height_m": null,
+    "levels_later": 5,
+    "height_for_preview_m": 16.55,
+    "height_confirmed_2005_m": null,
+    "first_floor_z_2005_m": null,
+    "entrance_step_count_2005": null,
+    "scene_flags": [],
+    "review_flags": [],
+    "near_edge_2019_p10_m": 49.31,
+    "near_edge_2019_p90_m": 49.68,
+    "profile_stations_2019": 172,
+    "stations_with_near_far_2019": 100,
+    "offsets_to_check_2019": 3
+  },
+  "timeline": [],
+  "evidence": {
+    "overlap_candidates": [
+      {
+        "id": "H0364",
+        "etak": 301545,
+        "iou": 0.9431,
+        "epk_fraction": 0.9721,
+        "modern_fraction": 0.9694,
+        "modern_shape_on": "H0364"
+      }
+    ],
+    "notes": [],
+    "additional_review": [],
+    "ground_edge_support": [
+      {
+        "id": "H0364",
+        "ring_E_N_2009_z_distance": [
+          [
+            641768.6,
+            6598892.3,
+            49.46,
+            0.91
+          ],
+          [
+            641769.09,
+            6598890.36,
+            49.56,
+            0.81
+          ],
+          [
+            641769.57,
+            6598888.42,
+            49.61,
+            1.09
+          ],
+          [
+            641770.06,
+            6598886.48,
+            49.65,
+            1.03
+          ],
+          [
+            641770.54,
+            6598884.54,
+            49.72,
+            1.15
+          ],
+          [
+            641771.03,
+            6598882.6,
+            49.79,
+            0.87
+          ],
+          [
+            641770.96,
+            6598880.99,
+            49.85,
+            0.1
+          ],
+          [
+            641769.01,
+            6598880.52,
+            49.86,
+            2.05
+          ],
+          [
+            641767.07,
+            6598880.05,
+            49.87,
+            3.83
+          ],
+          [
+            641765.13,
+            6598879.58,
+            49.87,
+            4.05
+          ],
+          [
+            641763.18,
+            6598879.11,
+            49.83,
+            4.74
+          ],
+          [
+            641761.24,
+            6598878.63,
+            49.83,
+            4.67
+          ],
+          [
+            641759.3,
+            6598878.13,
+            49.86,
+            3.99
+          ],
+          [
+            641757.37,
+            6598877.63,
+            49.89,
+            4.24
+          ],
+          [
+            641755.43,
+            6598877.13,
+            49.96,
+            4.33
+          ],
+          [
+            641753.49,
+            6598876.63,
+            49.98,
+            3.94
+          ],
+          [
+            641751.56,
+            6598876.13,
+            50.01,
+            3.69
+          ],
+          [
+            641749.62,
+            6598875.63,
+            50.02,
+            3.61
+          ],
+          [
+            641747.69,
+            6598875.13,
+            50.02,
+            4.32
+          ],
+          [
+            641745.75,
+            6598874.63,
+            50.0,
+            4.19
+          ],
+          [
+            641743.81,
+            6598874.12,
+            50.0,
+            4.95
+          ],
+          [
+            641741.88,
+            6598873.62,
+            49.96,
+            4.43
+          ],
+          [
+            641739.94,
+            6598873.14,
+            49.95,
+            3.46
+          ],
+          [
+            641738.0,
+            6598872.66,
+            49.97,
+            3.51
+          ],
+          [
+            641736.06,
+            6598872.17,
+            49.98,
+            4.54
+          ],
+          [
+            641734.11,
+            6598871.69,
+            50.0,
+            4.08
+          ],
+          [
+            641732.17,
+            6598871.21,
+            49.97,
+            3.87
+          ],
+          [
+            641730.23,
+            6598870.73,
+            49.94,
+            3.49
+          ],
+          [
+            641728.29,
+            6598870.25,
+            49.89,
+            3.98
+          ],
+          [
+            641726.35,
+            6598869.75,
+            49.89,
+            3.55
+          ],
+          [
+            641724.41,
+            6598869.26,
+            49.91,
+            3.92
+          ],
+          [
+            641722.48,
+            6598868.77,
+            49.93,
+            4.24
+          ],
+          [
+            641720.54,
+            6598868.27,
+            49.94,
+            3.87
+          ],
+          [
+            641718.6,
+            6598867.78,
+            49.94,
+            3.54
+          ],
+          [
+            641716.66,
+            6598867.28,
+            49.93,
+            3.86
+          ],
+          [
+            641714.72,
+            6598866.79,
+            49.91,
+            3.86
+          ],
+          [
+            641712.79,
+            6598866.3,
+            49.89,
+            3.51
+          ],
+          [
+            641710.85,
+            6598865.8,
+            49.88,
+            3.6
+          ],
+          [
+            641708.91,
+            6598865.31,
+            49.85,
+            4.47
+          ],
+          [
+            641706.97,
+            6598864.82,
+            49.85,
+            4.03
+          ],
+          [
+            641705.03,
+            6598864.33,
+            49.86,
+            3.65
+          ],
+          [
+            641703.09,
+            6598863.84,
+            49.87,
+            4.22
+          ],
+          [
+            641701.15,
+            6598863.35,
+            49.92,
+            4.34
+          ],
+          [
+            641699.21,
+            6598862.86,
+            49.96,
+            3.07
+          ],
+          [
+            641697.37,
+            6598862.52,
+            49.96,
+            1.39
+          ],
+          [
+            641696.88,
+            6598864.46,
+            49.98,
+            0.73
+          ],
+          [
+            641696.4,
+            6598866.4,
+            49.86,
+            1.15
+          ],
+          [
+            641695.91,
+            6598868.35,
+            49.82,
+            0.57
+          ],
+          [
+            641695.43,
+            6598870.29,
+            49.74,
+            1.96
+          ],
+          [
+            641694.94,
+            6598872.23,
+            49.65,
+            1.32
+          ],
+          [
+            641695.17,
+            6598873.74,
+            49.54,
+            1.35
+          ],
+          [
+            641697.1,
+            6598874.23,
+            49.51,
+            1.61
+          ],
+          [
+            641699.04,
+            6598874.72,
+            49.56,
+            0.87
+          ],
+          [
+            641700.98,
+            6598875.21,
+            49.59,
+            0.17
+          ],
+          [
+            641702.92,
+            6598875.7,
+            49.52,
+            0.42
+          ],
+          [
+            641704.86,
+            6598876.19,
+            49.45,
+            1.79
+          ],
+          [
+            641706.8,
+            6598876.68,
+            49.46,
+            1.02
+          ],
+          [
+            641708.74,
+            6598877.17,
+            49.49,
+            0.33
+          ],
+          [
+            641710.68,
+            6598877.66,
+            49.49,
+            0.61
+          ],
+          [
+            641712.62,
+            6598878.15,
+            49.5,
+            1.56
+          ],
+          [
+            641714.56,
+            6598878.64,
+            49.52,
+            1.04
+          ],
+          [
+            641716.5,
+            6598879.13,
+            49.54,
+            0.12
+          ],
+          [
+            641718.43,
+            6598879.62,
+            49.54,
+            0.74
+          ],
+          [
+            641720.37,
+            6598880.11,
+            49.53,
+            0.31
+          ],
+          [
+            641722.31,
+            6598880.6,
+            49.47,
+            0.93
+          ],
+          [
+            641724.25,
+            6598881.09,
+            49.41,
+            1.11
+          ],
+          [
+            641726.19,
+            6598881.58,
+            49.43,
+            1.44
+          ],
+          [
+            641728.13,
+            6598882.07,
+            49.48,
+            0.42
+          ],
+          [
+            641730.07,
+            6598882.56,
+            49.49,
+            0.64
+          ],
+          [
+            641732.01,
+            6598883.05,
+            49.49,
+            1.26
+          ],
+          [
+            641733.95,
+            6598883.54,
+            49.48,
+            0.88
+          ],
+          [
+            641735.89,
+            6598884.03,
+            49.45,
+            1.29
+          ],
+          [
+            641737.82,
+            6598884.52,
+            49.5,
+            0.89
+          ],
+          [
+            641739.76,
+            6598885.01,
+            49.56,
+            1.11
+          ],
+          [
+            641741.7,
+            6598885.5,
+            49.61,
+            0.39
+          ],
+          [
+            641743.64,
+            6598885.99,
+            49.61,
+            1.37
+          ],
+          [
+            641745.58,
+            6598886.48,
+            49.6,
+            1.12
+          ],
+          [
+            641747.52,
+            6598886.97,
+            49.56,
+            0.46
+          ],
+          [
+            641749.46,
+            6598887.46,
+            49.55,
+            0.57
+          ],
+          [
+            641751.4,
+            6598887.95,
+            49.52,
+            1.07
+          ],
+          [
+            641753.34,
+            6598888.44,
+            49.5,
+            1.08
+          ],
+          [
+            641755.28,
+            6598888.93,
+            49.47,
+            0.64
+          ],
+          [
+            641757.22,
+            6598889.42,
+            49.46,
+            1.51
+          ],
+          [
+            641759.15,
+            6598889.91,
+            49.54,
+            0.63
+          ],
+          [
+            641761.09,
+            6598890.4,
+            49.55,
+            0.67
+          ],
+          [
+            641763.03,
+            6598890.89,
+            49.53,
+            0.54
+          ],
+          [
+            641764.97,
+            6598891.38,
+            49.49,
+            0.72
+          ],
+          [
+            641766.91,
+            6598891.87,
+            49.44,
+            0.76
+          ]
+        ]
+      }
+    ],
+    "raised_edge_leads": [
+      {
+        "id": "H0364",
+        "edge": "7",
+        "first_station_m": "4.66",
+        "last_station_m": "6.66",
+        "n_stations": "3",
+        "edge_offset_m": "4.25",
+        "drop_m": "0.28",
+        "start_E": "641698.08",
+        "start_N": "6598878.86",
+        "end_E": "641700.14",
+        "end_N": "6598878.87",
+        "source": "2019 ALS",
+        "use": "review_only"
+      },
+      {
+        "id": "H0364",
+        "edge": "7",
+        "first_station_m": "20.66",
+        "last_station_m": "27.66",
+        "n_stations": "8",
+        "edge_offset_m": "4.25",
+        "drop_m": "0.32",
+        "start_E": "641713.59",
+        "start_N": "6598882.78",
+        "end_E": "641720.38",
+        "end_N": "6598884.5",
+        "source": "2019 ALS",
+        "use": "review_only"
+      },
+      {
+        "id": "H0364",
+        "edge": "7",
+        "first_station_m": "45.66",
+        "last_station_m": "51.66",
+        "n_stations": "7",
+        "edge_offset_m": "4.25",
+        "drop_m": "0.3",
+        "start_E": "641738.08",
+        "start_N": "6598887.94",
+        "end_E": "641743.65",
+        "end_N": "6598890.38",
+        "source": "2019 ALS",
+        "use": "review_only"
+      }
+    ],
+    "later_roof_faces": [
+      {
+        "id": "H0364",
+        "face": 10,
+        "scan": "2019 madal",
+        "plan_area_m2": 5.1,
+        "z_min_m": 49.64,
+        "z_max_m": 49.74,
+        "above_model_min_m": 0.62,
+        "below_model_top_m": 16.25,
+        "span_m": 0.1,
+        "status": "later_check",
+        "rings_east_north_up_local_xy_absolute_z": [
+          [
+            [
+              -1230.05,
+              386.61,
+              49.64
+            ],
+            [
+              -1230.05,
+              386.61,
+              49.64
+            ],
+            [
+              -1230.93,
+              386.38,
+              49.74
+            ],
+            [
+              -1229.53,
+              380.91,
+              49.74
+            ],
+            [
+              -1228.66,
+              381.13,
+              49.64
+            ],
+            [
+              -1230.05,
+              386.61,
+              49.64
+            ],
+            [
+              -1230.05,
+              386.61,
+              49.64
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "H0364",
+        "face": 11,
+        "scan": "2019 madal",
+        "plan_area_m2": 876.6,
+        "z_min_m": 65.91,
+        "z_max_m": 65.99,
+        "above_model_min_m": 16.87,
+        "below_model_top_m": 0.0,
+        "span_m": 0.08,
+        "status": "later_check",
+        "rings_east_north_up_local_xy_absolute_z": [
+          [
+            [
+              -1230.05,
+              386.61,
+              65.95
+            ],
+            [
+              -1230.05,
+              386.61,
+              65.95
+            ],
+            [
+              -1231.5,
+              392.33,
+              65.99
+            ],
+            [
+              -1305.47,
+              373.58,
+              65.99
+            ],
+            [
+              -1302.63,
+              362.38,
+              65.91
+            ],
+            [
+              -1292.33,
+              364.99,
+              65.91
+            ],
+            [
+              -1271.45,
+              370.28,
+              65.91
+            ],
+            [
+              -1258.54,
+              373.56,
+              65.91
+            ],
+            [
+              -1238.88,
+              378.54,
+              65.91
+            ],
+            [
+              -1229.53,
+              380.91,
+              65.91
+            ],
+            [
+              -1230.93,
+              386.38,
+              65.95
+            ],
+            [
+              -1230.05,
+              386.61,
+              65.95
+            ],
+            [
+              -1230.05,
+              386.61,
+              65.95
+            ]
+          ]
+        ]
+      }
+    ],
+    "part_notes": []
+  },
+  "research_needed": {
+    "floor_spacing": null,
+    "floor_datum": null,
+    "entrances": null,
+    "raised_parts": null,
+    "window_joinery": null,
+    "finish": null,
+    "yard_objects": null
+  },
+  "observations": [
+    {
+      "element": "identity",
+      "side_or_station": "site",
+      "attribute": "shape",
+      "source_id": "A05",
+      "source_date": "2005",
+      "observation": "Long roof in tile K01 aligned with adjoining estate."
+    },
+    {
+      "element": "structure",
+      "side_or_station": "all",
+      "attribute": "first use and form",
+      "source_id": "Audit",
+      "source_date": "2012-03-20",
+      "observation": "Page 9 reports 1983, five storeys, four stairwells, 60 flats."
+    },
+    {
+      "element": "structure",
+      "side_or_station": "end and long walls",
+      "attribute": "panel thickness",
+      "source_id": "Audit",
+      "source_date": "2012-03-20",
+      "observation": "Page 18 identifies 30 cm lightweight concrete panels."
+    },
+    {
+      "element": "structure",
+      "side_or_station": "interior",
+      "attribute": "clear room height",
+      "source_id": "Audit",
+      "source_date": "2012-03-20",
+      "observation": "Page 9 gives 2.5 m net height in living spaces."
+    },
+    {
+      "element": "mass",
+      "side_or_station": "outline",
+      "attribute": "plan length",
+      "source_id": "MAP",
+      "source_date": "2006",
+      "observation": "Mapped long side 76.4 m."
+    },
+    {
+      "element": "mass",
+      "side_or_station": "roof",
+      "attribute": "height estimate",
+      "source_id": "ALS2009",
+      "source_date": "2009",
+      "observation": "Upper p95 66.28 m and ground 49.73 m."
+    },
+    {
+      "element": "windows",
+      "side_or_station": "long façades",
+      "attribute": "sill pitch",
+      "source_id": "JanA",
+      "source_date": "2005-01-31",
+      "observation": "Five repeating bands."
+    },
+    {
+      "element": "balconies",
+      "side_or_station": "courtyard",
+      "attribute": "front",
+      "source_id": "JanA",
+      "source_date": "2005-01-31",
+      "observation": "Heterogeneous timber, gaps and glazing."
+    },
+    {
+      "element": "balconies",
+      "side_or_station": "courtyard",
+      "attribute": "later alteration",
+      "source_id": "New",
+      "source_date": "2007-04-30",
+      "observation": "Balcony fronts changed by April."
+    },
+    {
+      "element": "plinth",
+      "side_or_station": "rear west",
+      "attribute": "window run",
+      "source_id": "Rear478",
+      "source_date": "2005-10-03",
+      "observation": "Band of low glazing."
+    },
+    {
+      "element": "end wall",
+      "side_or_station": "gable",
+      "attribute": "finish",
+      "source_id": "OctA",
+      "source_date": "2005-10-03",
+      "observation": "Exposed older wall face and plinth."
+    },
+    {
+      "element": "elements",
+      "side_or_station": "eight approaches",
+      "attribute": "handrails",
+      "source_id": "Log",
+      "source_date": "2003",
+      "observation": "Item 4 records eight rails outside."
+    },
+    {
+      "element": "stairs",
+      "side_or_station": "courtyard",
+      "attribute": "riser count",
+      "source_id": "JanB",
+      "source_date": "2005-01-31",
+      "observation": "Snow obscures base of flight."
+    },
+    {
+      "element": "stairs",
+      "side_or_station": "rear",
+      "attribute": "riser count",
+      "source_id": "ALS2019",
+      "source_date": "2019",
+      "observation": "Height profiles include the surface of an approach."
+    },
+    {
+      "element": "parking",
+      "side_or_station": "rear",
+      "attribute": "surface",
+      "source_id": "Rear477",
+      "source_date": "2005-10-03",
+      "observation": "Granular material beside older lane in paving album."
+    },
+    {
+      "element": "rug frame W",
+      "side_or_station": "courtyard",
+      "attribute": "presence",
+      "source_id": "West",
+      "source_date": "2007-02-15",
+      "observation": "A frame is visible at western side."
+    },
+    {
+      "element": "rug frame E",
+      "side_or_station": "courtyard",
+      "attribute": "presence",
+      "source_id": "JanA",
+      "source_date": "2005-01-31",
+      "observation": "Metal frame seen on eastern side."
+    },
+    {
+      "element": "swing",
+      "side_or_station": "rear",
+      "attribute": "presence",
+      "source_id": "Rear473",
+      "source_date": "2005-10-03",
+      "observation": "Metal swing structure visible near left edge of image."
+    },
+    {
+      "element": "swing",
+      "side_or_station": "rear",
+      "attribute": "presence",
+      "source_id": "Rear476",
+      "source_date": "2005-10-03",
+      "observation": "Metal swing structure visible near right edge of image."
+    },
+    {
+      "element": "swing",
+      "side_or_station": "rear",
+      "attribute": "presence",
+      "source_id": "Rear477",
+      "source_date": "2005-10-03",
+      "observation": "Metal swing structure visible near right of centre of image."
+    },
+    {
+      "element": "swing",
+      "side_or_station": "rear",
+      "attribute": "seat",
+      "source_id": "Rear477",
+      "source_date": "2005-10-03",
+      "observation": "No seat or chains clearly resolved."
+    },
+    {
+      "element": "swing",
+      "side_or_station": "rear",
+      "attribute": "beam height",
+      "source_id": "ALS2019",
+      "source_date": "2019",
+      "observation": "16 selected elevated points and 10 above 50.93 m."
+    },
+    {
+      "element": "swing",
+      "side_or_station": "rear",
+      "attribute": "beam span",
+      "source_id": "ALS2021",
+      "source_date": "2021",
+      "observation": "11 selected elevated points and 10 above 50.93 m."
+    },
+    {
+      "element": "access",
+      "side_or_station": "courtyard",
+      "attribute": "ramps",
+      "source_id": "2018",
+      "source_date": "2018",
+      "observation": "August ramp works recorded in accounts."
+    }
+  ],
+  "inferred_model_choices": [
+    {
+      "element": "identity",
+      "side_or_station": "site",
+      "attribute": "shape",
+      "source_id": "A05",
+      "inference": "Link to EHR 108004494 and later polygon ETAK 301545.",
+      "model_value": "present",
+      "unit": "status",
+      "confidence": "high",
+      "meaning_for_June_2005": "Present in target year."
+    },
+    {
+      "element": "structure",
+      "side_or_station": "all",
+      "attribute": "first use and form",
+      "source_id": "Audit",
+      "inference": "Use five residential levels.",
+      "model_value": "5",
+      "unit": "storeys",
+      "confidence": "high",
+      "meaning_for_June_2005": "Main form considered stable."
+    },
+    {
+      "element": "structure",
+      "side_or_station": "end and long walls",
+      "attribute": "panel thickness",
+      "source_id": "Audit",
+      "inference": "Use the survey description for the wall.",
+      "model_value": "300",
+      "unit": "mm",
+      "confidence": "medium",
+      "meaning_for_June_2005": "Likely original structural fabric."
+    },
+    {
+      "element": "structure",
+      "side_or_station": "interior",
+      "attribute": "clear room height",
+      "source_id": "Audit",
+      "inference": "Separate the observed clear height from provisional sill pitch.",
+      "model_value": "2.50",
+      "unit": "m",
+      "confidence": "high for 2012",
+      "meaning_for_June_2005": "No direct 2005 measurement."
+    },
+    {
+      "element": "mass",
+      "side_or_station": "outline",
+      "attribute": "plan length",
+      "source_id": "MAP",
+      "inference": "Fitted wall envelope using map plus photos and later surveys.",
+      "model_value": "76.6",
+      "unit": "m",
+      "confidence": "medium",
+      "meaning_for_June_2005": "Fit only."
+    },
+    {
+      "element": "mass",
+      "side_or_station": "roof",
+      "attribute": "height estimate",
+      "source_id": "ALS2009",
+      "inference": "Use representative difference for early preview.",
+      "model_value": "16.55",
+      "unit": "m",
+      "confidence": "medium",
+      "meaning_for_June_2005": "Proxy for massing only."
+    },
+    {
+      "element": "windows",
+      "side_or_station": "long façades",
+      "attribute": "sill pitch",
+      "source_id": "JanA",
+      "inference": "Regular pitch fitted with survey controls.",
+      "model_value": "2.84",
+      "unit": "m",
+      "confidence": "medium",
+      "meaning_for_June_2005": "Model spacing."
+    },
+    {
+      "element": "balconies",
+      "side_or_station": "courtyard",
+      "attribute": "front",
+      "source_id": "JanA",
+      "inference": "Use individual treatments in data/balconies.csv.",
+      "model_value": "30",
+      "unit": "fronts",
+      "confidence": "medium",
+      "meaning_for_June_2005": "Use older visual state."
+    },
+    {
+      "element": "balconies",
+      "side_or_station": "courtyard",
+      "attribute": "later alteration",
+      "source_id": "New",
+      "inference": "Exclude later renewal.",
+      "model_value": "omit",
+      "unit": "state",
+      "confidence": "high",
+      "meaning_for_June_2005": "Evidence of later work."
+    },
+    {
+      "element": "plinth",
+      "side_or_station": "rear west",
+      "attribute": "window run",
+      "source_id": "Rear478",
+      "inference": "Represent as a continuous run with estimated mullions.",
+      "model_value": "3",
+      "unit": "model bays",
+      "confidence": "medium",
+      "meaning_for_June_2005": "Presume same glazing in June."
+    },
+    {
+      "element": "end wall",
+      "side_or_station": "gable",
+      "attribute": "finish",
+      "source_id": "OctA",
+      "inference": "Render joints and stains.",
+      "model_value": "unclad",
+      "unit": "treatment",
+      "confidence": "high",
+      "meaning_for_June_2005": "Pre-insulation treatment."
+    },
+    {
+      "element": "elements",
+      "side_or_station": "eight approaches",
+      "attribute": "handrails",
+      "source_id": "Log",
+      "inference": "Give each side four railed flights.",
+      "model_value": "8",
+      "unit": "handrails",
+      "confidence": "high",
+      "meaning_for_June_2005": "Installed before target."
+    },
+    {
+      "element": "stairs",
+      "side_or_station": "courtyard",
+      "attribute": "riser count",
+      "source_id": "JanB",
+      "inference": "Three risers and separate four-riser version.",
+      "model_value": "3",
+      "unit": "risers",
+      "confidence": "low",
+      "meaning_for_June_2005": "Historical value unknown."
+    },
+    {
+      "element": "stairs",
+      "side_or_station": "rear",
+      "attribute": "riser count",
+      "source_id": "ALS2019",
+      "inference": "Compare with 2021 using check.py.",
+      "model_value": "7",
+      "unit": "risers",
+      "confidence": "low",
+      "meaning_for_June_2005": "Model default only."
+    },
+    {
+      "element": "parking",
+      "side_or_station": "rear",
+      "attribute": "surface",
+      "source_id": "Rear477",
+      "inference": "Use crushed stone in June in line with work log.",
+      "model_value": "gravel",
+      "unit": "surface",
+      "confidence": "medium",
+      "meaning_for_June_2005": "Assume before documented paving."
+    },
+    {
+      "element": "rug frame W",
+      "side_or_station": "courtyard",
+      "attribute": "presence",
+      "source_id": "West",
+      "inference": "Memory and scan location support a frame in June.",
+      "model_value": "true",
+      "unit": "visible",
+      "confidence": "medium",
+      "meaning_for_June_2005": "June and position inferred."
+    },
+    {
+      "element": "rug frame E",
+      "side_or_station": "courtyard",
+      "attribute": "presence",
+      "source_id": "JanA",
+      "inference": "Use before and after winter views for placement.",
+      "model_value": "true",
+      "unit": "visible",
+      "confidence": "high for existence",
+      "meaning_for_June_2005": "Assume unchanged to June."
+    },
+    {
+      "element": "swing",
+      "side_or_station": "rear",
+      "attribute": "presence",
+      "source_id": "Rear473",
+      "inference": "Same frame identified by kerb and adjacent vegetation.",
+      "model_value": "true",
+      "unit": "visible",
+      "confidence": "high for October",
+      "meaning_for_June_2005": "June presence inferred."
+    },
+    {
+      "element": "swing",
+      "side_or_station": "rear",
+      "attribute": "presence",
+      "source_id": "Rear476",
+      "inference": "Same frame identified by kerb and adjacent vegetation.",
+      "model_value": "true",
+      "unit": "visible",
+      "confidence": "high for October",
+      "meaning_for_June_2005": "June presence inferred."
+    },
+    {
+      "element": "swing",
+      "side_or_station": "rear",
+      "attribute": "presence",
+      "source_id": "Rear477",
+      "inference": "Same frame identified by kerb and adjacent vegetation.",
+      "model_value": "true",
+      "unit": "visible",
+      "confidence": "high for October",
+      "meaning_for_June_2005": "June presence inferred."
+    },
+    {
+      "element": "swing",
+      "side_or_station": "rear",
+      "attribute": "seat",
+      "source_id": "Rear477",
+      "inference": "Omit from default view.",
+      "model_value": "false",
+      "unit": "shown",
+      "confidence": "low",
+      "meaning_for_June_2005": "June seat unknown."
+    },
+    {
+      "element": "swing",
+      "side_or_station": "rear",
+      "attribute": "beam height",
+      "source_id": "ALS2019",
+      "inference": "Fit both surveys and the terrain under four feet.",
+      "model_value": "2.377",
+      "unit": "m",
+      "confidence": "medium",
+      "meaning_for_June_2005": "Approximate reconstruction."
+    },
+    {
+      "element": "swing",
+      "side_or_station": "rear",
+      "attribute": "beam span",
+      "source_id": "ALS2021",
+      "inference": "Use later points and image orientation.",
+      "model_value": "2.795",
+      "unit": "m",
+      "confidence": "medium",
+      "meaning_for_June_2005": "Approximate reconstruction."
+    },
+    {
+      "element": "access",
+      "side_or_station": "courtyard",
+      "attribute": "ramps",
+      "source_id": "2018",
+      "inference": "Exclude 2018 additions.",
+      "model_value": "omit",
+      "unit": "state",
+      "confidence": "high",
+      "meaning_for_June_2005": "Later intervention."
+    }
+  ],
+  "conflicts": [
+    "2012 audit wall specification and later register description differ.",
+    "Survey ground and roof definitions vary by source."
+  ],
+  "unresolved": [
+    "Summer condition and colour estimated from winter photographs and adjacent years.",
+    "Both rug frame locations are approximate. Western placement relies on later observations.",
+    "Front step count and dimensions are estimates. Snow hides the foot of the stairs. The rear flights were fitted to later points.",
+    "Exact stairwell window and lighting replacement dates in 2005 unknown.",
+    "Rear facade, individual openings, material colours, cars, planting and furniture have lower confidence.",
+    "No interiors or neighbouring buildings. Comparison renders add paving outside the surveyed rectangle.",
+    "Swing visible in October. June presence inferred. Pipe section, leg spread, paint and hangers approximate.",
+    "Background blocks are low-detail context in the matched October render only."
+  ],
+  "aerial_crop": {
+    "year": 2005,
+    "credit": "Maa- ja Ruumiamet, 2005 orthophotography, of2005",
+    "tiles": [
+      "K01"
+    ],
+    "bbox_EPSG3301_W_S_E_N": [
+      641662,
+      6598830,
+      641804,
+      6598925
+    ],
+    "pixel_m": 0.5,
+    "uncovered": "grey"
+  },
+  "site_context": {
+    "grid_valid_samples": 551,
+    "spacing_m": 5,
+    "date": 2009,
+    "use": "Slope and setting only. Missing cells omitted. No tread or threshold measurements."
+  },
+  "see_also": [
+    "evidence.csv",
+    "../../model.json",
+    "../../Kunda-2005-Codex.md"
+  ]
+}

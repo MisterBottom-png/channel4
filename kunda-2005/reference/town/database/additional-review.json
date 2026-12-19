@@ -1,0 +1,242 @@
+[
+  {
+    "id": "L0719",
+    "locator": "Sadama tee 19",
+    "action": "comparison",
+    "note": "Small pale rectangular roof in a narrow garden, directly beside a larger long roof. Check for a separate shed.",
+    "source": "A05, REG",
+    "tile": "K12"
+  },
+  {
+    "id": "L0720",
+    "locator": "Sadama tee 4",
+    "action": "comparison",
+    "note": "Compact red roof on a pale open yard, displaced a little to the north-east of the comparison polygon. Check the outbuilding shadow and its access.",
+    "source": "A05, REG",
+    "tile": "K12"
+  },
+  {
+    "id": "L0721",
+    "locator": "Sadama tee 25",
+    "action": "comparison",
+    "note": "Light rectangular form between two nearby small roofs at the edge of a strip garden. Compare L0728 and L0763 on the same plot.",
+    "source": "A05, REG",
+    "tile": "K12"
+  },
+  {
+    "id": "L0722",
+    "locator": "Uus-Sadama tee 8",
+    "action": "port_add",
+    "note": "Bright wide low-gabled terminal hall. Parallel line of small roof interruptions near the ridge. The north side faces timber stacks.",
+    "source": "A05, REG",
+    "tile": "K12"
+  },
+  {
+    "id": "L0723",
+    "locator": "Sadama tee 9",
+    "action": "comparison",
+    "note": "A small patch of mixed light and dark pixels near a narrow path and foliage. A separate shed is possible. Weak identification.",
+    "source": "A05, REG",
+    "tile": "K11"
+  },
+  {
+    "id": "L0724",
+    "locator": "Uus-Sadama tee 10",
+    "action": "comparison",
+    "note": "Light small rectangular form within the apron at the southern edge of the tanks. Low contrast with adjoining hardstanding.",
+    "source": "A05, REG",
+    "tile": "K12"
+  },
+  {
+    "id": "L0725",
+    "locator": "Uus-Sadama tee 2",
+    "action": "port_add",
+    "note": "Long light grey irregular roof with two offsets and dark strips along the eastern edge. North–south axis beside the port road.",
+    "source": "A05, REG",
+    "tile": "K12"
+  },
+  {
+    "id": "L0726",
+    "locator": "Uus-Sadama tee 10",
+    "action": "comparison",
+    "note": "Pale elongated north–south part along the west side of the circular tanks. Roof edge is hard to separate from the apron. Check L0729 together.",
+    "source": "A05, REG",
+    "tile": "K12"
+  },
+  {
+    "id": "L0727",
+    "locator": "Ranna tee 1",
+    "action": "comparison",
+    "note": "Warm, two-tone small roof enclosed by trees. Later record identifies a beach building. No direct confirmation of the use in 2005.",
+    "source": "A05, REG",
+    "tile": "K12"
+  },
+  {
+    "id": "L0728",
+    "locator": "Sadama tee 25",
+    "action": "comparison",
+    "note": "Narrow bright rectangle with a shadow to the right beside a wider pale element. Check the yard as a group with L0721 and L0763.",
+    "source": "A05, REG",
+    "tile": "K12"
+  },
+  {
+    "id": "L0729",
+    "locator": "Uus-Sadama tee 10",
+    "action": "comparison",
+    "note": "Bright rectangular part alongside a narrower blue-grey strip. Inspect with L0726 before splitting into distinct service buildings.",
+    "source": "A05, REG",
+    "tile": "K12"
+  },
+  {
+    "id": "L0730",
+    "locator": "Uus-Sadama tee 2",
+    "action": "comparison",
+    "note": "Small angled bluish-grey rectangle with a strong dark shadow. An object is evident. A permanent structure rather than movable equipment is uncertain.",
+    "source": "A05, REG",
+    "tile": "K12"
+  },
+  {
+    "id": "L0731",
+    "locator": "Sadama tee 14",
+    "action": "comparison",
+    "note": "Compact orange-red roof on a light yard. The roof appears offset to the north-east, as at L0720. Later record gives two levels.",
+    "source": "A05, REG",
+    "tile": "K12"
+  },
+  {
+    "id": "L0738",
+    "locator": "Raudteetranspordi",
+    "action": "comparison",
+    "note": "Small, slightly rotated square roof with a cast shadow next to an access strip. A second small form lies nearby.",
+    "source": "A05, REG",
+    "tile": "K10"
+  },
+  {
+    "id": "L0739",
+    "locator": "Raudteetranspordi",
+    "action": "comparison",
+    "note": "Small light square top in the railway strip between a road and a track. A much stronger dark shadow is visible to one side.",
+    "source": "A05, REG",
+    "tile": "K10"
+  },
+  {
+    "id": "L0763",
+    "locator": "Sadama tee 25",
+    "action": "comparison",
+    "note": "Pale narrow strip at the end of a garden. Compare adjacent L0721 and L0728 before separating individual structures.",
+    "source": "A05, REG",
+    "tile": "K12"
+  },
+  {
+    "id": "L0774",
+    "locator": "Toolse tee 8 juurdelõige",
+    "action": "comparison",
+    "note": "A small light bar aligned with other short rectangles in a grassy yard. Check whether each is a building or a stored object.",
+    "source": "A05, REG",
+    "tile": "K01"
+  },
+  {
+    "id": "L0775",
+    "locator": "Toolse tee 12",
+    "action": "comparison",
+    "note": "Small dark square with a lighter rim against rough grass. Later name indicates a grill house. This use is unconfirmed in 2005.",
+    "source": "A05, REG",
+    "tile": "K01"
+  },
+  {
+    "id": "L0781",
+    "locator": "Rakvere mnt 1",
+    "action": "comparison",
+    "note": "Part of a patchy dark and pale strip along a much larger light surface. Attachment and permanence are unresolved.",
+    "source": "A05, REG",
+    "tile": "K10"
+  },
+  {
+    "id": "L0785",
+    "locator": "Jaama tn 2",
+    "action": "comparison",
+    "note": "Pale diagonal bar at the end of a broader built form, with a sharp dark strip. First-use record 1960. Check as an attached receiving line.",
+    "source": "A05, REG",
+    "tile": "K10"
+  },
+  {
+    "id": "L0802",
+    "locator": "Linna mets 1",
+    "action": "comparison",
+    "note": "Small pale top emerging through foliage. Shadow and partial cover weaken the match.",
+    "source": "A05, REG",
+    "tile": "K11"
+  },
+  {
+    "id": "L0805",
+    "locator": "Rahvamaja tn 4",
+    "action": "comparison",
+    "note": "A short diagonal light strip beside a larger pale roof. A narrow edge or shelter may account for the shape.",
+    "source": "A05, REG",
+    "tile": "K11"
+  },
+  {
+    "id": "L0808",
+    "locator": "Sauna tn 4",
+    "action": "comparison",
+    "note": "Elongated industrial strip, dark roof and a parallel pale band with repeated breaks. A rectangular comparison polygon includes open gaps. Check enclosure and survival.",
+    "source": "A05, REG",
+    "tile": "K11"
+  },
+  {
+    "id": "L0827",
+    "locator": "Jaama tn 2",
+    "action": "comparison",
+    "note": "Dark projecting element at the edge of a large industrial roof. First use 1960. A separate volume is plausible, although three height fields disagree.",
+    "source": "A05, REG",
+    "tile": "K10"
+  },
+  {
+    "id": "L0828",
+    "locator": "Jaama tn 2",
+    "action": "comparison",
+    "note": "L-shaped contrast between light hardstanding and darker roof or shadow. An industrial fragment is visible. Check its relation to adjoining plant.",
+    "source": "A05, REG",
+    "tile": "K10"
+  },
+  {
+    "id": "L0840",
+    "locator": "Selja tee 10",
+    "action": "comparison",
+    "note": "Small pale oblong in trees at the edge of a plot. Check possible displacement from neighbouring roofs.",
+    "source": "A05, REG",
+    "tile": "K00"
+  },
+  {
+    "id": "L0842",
+    "locator": "Sadama tn 5",
+    "action": "comparison",
+    "note": "Light square portion with a dark elongated area and surrounding trees. Later name indicates a beacon. The height data and level count disagree, so hold the vertical model.",
+    "source": "A05, REG",
+    "tile": "K12"
+  },
+  {
+    "id": "L0844",
+    "locator": "Sadama tee 23",
+    "action": "comparison",
+    "note": "A narrow bright top at the end of an elongated garden, aligned with nearby structures. The far end is indistinct.",
+    "source": "A05, REG",
+    "tile": "K12"
+  },
+  {
+    "id": "L0856",
+    "locator": "Jõe tn 15",
+    "action": "comparison",
+    "note": "Thin pale diagonal trace in dense greenery. Very weak evidence for a separate roof. Retain the option of a path or other feature.",
+    "source": "A05, REG",
+    "tile": "K11"
+  },
+  {
+    "id": "L0857",
+    "locator": "Klubi tn 2",
+    "action": "comparison",
+    "note": "Pale rectilinear end adjoining larger light roofs. The evidence supports a junction. Separate enclosure needs verification.",
+    "source": "A05, REG",
+    "tile": "K11"
+  }
+]

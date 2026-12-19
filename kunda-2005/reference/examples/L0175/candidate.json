@@ -1,0 +1,480 @@
+{
+  "id": "L0175",
+  "target": "2005-06",
+  "status": "unreviewed",
+  "upstream_action": "exclude_later",
+  "automatic_placement": false,
+  "checks": [
+    "Later candidate. Check independent evidence of presence before placing anything in June 2005.",
+    "Resolve the original action before authoring geometry. Preserve exclusions, construction stages and review flags.",
+    "Review footprint identity and splits before using later data.",
+    "Later first-use year. Check for replacement, rebuilding or registration lag.",
+    "No preview height. Investigate instead of assigning the height of a nearby structure."
+  ],
+  "town_frame": "EPSG:3301 in metres. X=E-643000, Y=absolute elevation, Z=6598500-N. Check winding after conversion.",
+  "town_xz_closed_rings": [
+    [
+      [
+        -596.52,
+        -530.45
+      ],
+      [
+        -585.86,
+        -523.12
+      ],
+      [
+        -590.37,
+        -516.55
+      ],
+      [
+        -601.04,
+        -523.88
+      ],
+      [
+        -596.52,
+        -530.45
+      ]
+    ]
+  ],
+  "building_record": {
+    "id": "L0175",
+    "zone": "Kasemäe and central housing",
+    "epk_year": null,
+    "kind": "Ancillary or industrial",
+    "e": 642406.55,
+    "n": 6599023.5,
+    "long_m": 12.9,
+    "short_m": 8,
+    "area_m2": 103.2,
+    "axis_deg": 124.5,
+    "match_iou": 0,
+    "parcel_now": "Koidu tn 32",
+    "addr_now": "Koidu tn 32",
+    "etak": 299599,
+    "ehr": "120771539",
+    "name_now": "Individuaalgaraaž",
+    "first_use": 2018,
+    "levels_now": 1,
+    "etak_h": 4,
+    "etak_kind": "Kõrval- või tootmishoone",
+    "ehr_h": 4.2,
+    "use_now": "Elamu, kooli vms abihoone",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120771539",
+    "locator": "Koidu tn 32",
+    "locator_source": "ETAK",
+    "source": "REG",
+    "sheet": null,
+    "boundary_inside_pct": 100,
+    "lon": 26.515097,
+    "lat": 59.504835,
+    "aerial05": "unresolved",
+    "action": "exclude_later",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 23.4,
+    "aerial_rgb": "#545f4b",
+    "pixel_count": 292,
+    "luma_iqr": 7.7,
+    "near_axis_m": 11.3,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 4.19,
+    "ground_model_m": 40.36,
+    "top_model_m": 44.55,
+    "pitch_model_deg": 9.9,
+    "roof_patches_model": 2,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            642403.48,
+            6599030.45
+          ],
+          [
+            642414.14,
+            6599023.12
+          ],
+          [
+            642409.63,
+            6599016.55
+          ],
+          [
+            642398.96,
+            6599023.88
+          ],
+          [
+            642403.48,
+            6599030.45
+          ]
+        ]
+      ]
+    }
+  },
+  "height_record": {
+    "id": "L0175",
+    "locator": "Koidu tn 32",
+    "zone": "Kasemäe and central housing",
+    "E": 642406.55,
+    "N": 6599023.5,
+    "kind": "Ancillary or industrial",
+    "action": "exclude_later",
+    "aerial05": "unresolved",
+    "match_iou": 0,
+    "status": "hold",
+    "ground_2009_m": 40.7,
+    "edge_p10_m": 40.61,
+    "edge_p90_m": 40.78,
+    "edge_relief_m": 0.16,
+    "edge_support_p90_m": 1.43,
+    "centroid_ground_m": 40.78,
+    "ground_check_late_m": 40.66,
+    "returns_2009": 0,
+    "hull_fraction": null,
+    "object_z50_m": null,
+    "object_z95_m": null,
+    "object_h95_m": null,
+    "lod_height_m": 4.19,
+    "lod_ground_m": 40.36,
+    "lod_top_m": 44.55,
+    "lod_scan": "2019 madal",
+    "etak_height_m": 4,
+    "ehr_height_m": 4.2,
+    "levels_later": 1,
+    "height_for_preview_m": null,
+    "height_confirmed_2005_m": null,
+    "first_floor_z_2005_m": null,
+    "entrance_step_count_2005": null,
+    "scene_flags": [
+      "image_inconclusive",
+      "comparison_layer",
+      "opening_date_check"
+    ],
+    "review_flags": [
+      "few_returns"
+    ],
+    "near_edge_2019_p10_m": 40.47,
+    "near_edge_2019_p90_m": 40.84,
+    "profile_stations_2019": 38,
+    "stations_with_near_far_2019": 38,
+    "offsets_to_check_2019": 0
+  },
+  "timeline": [],
+  "evidence": {
+    "overlap_candidates": [],
+    "notes": [],
+    "additional_review": [],
+    "ground_edge_support": [
+      {
+        "id": "L0175",
+        "ring_E_N_2009_z_distance": [
+          [
+            642403.48,
+            6599030.45,
+            40.67,
+            0.53
+          ],
+          [
+            642405.13,
+            6599029.32,
+            40.7,
+            1.92
+          ],
+          [
+            642406.78,
+            6599028.18,
+            40.7,
+            2.46
+          ],
+          [
+            642408.42,
+            6599027.05,
+            40.65,
+            1.33
+          ],
+          [
+            642410.07,
+            6599025.92,
+            40.61,
+            0.83
+          ],
+          [
+            642411.72,
+            6599024.78,
+            40.56,
+            0.82
+          ],
+          [
+            642413.37,
+            6599023.65,
+            40.58,
+            0.58
+          ],
+          [
+            642413.54,
+            6599022.24,
+            40.64,
+            0.45
+          ],
+          [
+            642412.41,
+            6599020.59,
+            40.63,
+            0.28
+          ],
+          [
+            642411.27,
+            6599018.95,
+            40.66,
+            1.07
+          ],
+          [
+            642410.14,
+            6599017.3,
+            40.74,
+            0.85
+          ],
+          [
+            642408.73,
+            6599017.17,
+            40.76,
+            0.55
+          ],
+          [
+            642407.08,
+            6599018.3,
+            40.76,
+            0.85
+          ],
+          [
+            642405.43,
+            6599019.43,
+            40.78,
+            1.31
+          ],
+          [
+            642403.78,
+            6599020.57,
+            40.79,
+            0.69
+          ],
+          [
+            642402.13,
+            6599021.7,
+            40.78,
+            1.43
+          ],
+          [
+            642400.49,
+            6599022.83,
+            40.76,
+            0.17
+          ],
+          [
+            642399.04,
+            6599024.0,
+            40.75,
+            0.33
+          ],
+          [
+            642400.18,
+            6599025.65,
+            40.71,
+            0.33
+          ],
+          [
+            642401.31,
+            6599027.3,
+            40.69,
+            0.74
+          ],
+          [
+            642402.45,
+            6599028.95,
+            40.65,
+            0.68
+          ]
+        ]
+      }
+    ],
+    "raised_edge_leads": [],
+    "later_roof_faces": [
+      {
+        "id": "L0175",
+        "face": 8,
+        "scan": "2019 madal",
+        "plan_area_m2": 63.67,
+        "z_min_m": 42.73,
+        "z_max_m": 44.55,
+        "above_model_min_m": 4.19,
+        "below_model_top_m": 0.0,
+        "span_m": 1.82,
+        "status": "later_check",
+        "rings_east_north_up_local_xy_absolute_z": [
+          [
+            [
+              -595.47,
+              519.78,
+              44.55
+            ],
+            [
+              -595.47,
+              519.78,
+              44.55
+            ],
+            [
+              -590.66,
+              516.54,
+              43.53
+            ],
+            [
+              -589.79,
+              517.83,
+              43.53
+            ],
+            [
+              -585.98,
+              515.26,
+              42.73
+            ],
+            [
+              -584.0,
+              518.21,
+              42.73
+            ],
+            [
+              -587.37,
+              520.48,
+              43.44
+            ],
+            [
+              -585.8,
+              522.81,
+              43.44
+            ],
+            [
+              -591.04,
+              526.34,
+              44.55
+            ],
+            [
+              -595.47,
+              519.78,
+              44.55
+            ],
+            [
+              -595.47,
+              519.78,
+              44.55
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "L0175",
+        "face": 9,
+        "scan": "2019 madal",
+        "plan_area_m2": 53.79,
+        "z_min_m": 43.56,
+        "z_max_m": 44.55,
+        "above_model_min_m": 4.19,
+        "below_model_top_m": 0.0,
+        "span_m": 0.99,
+        "status": "later_check",
+        "rings_east_north_up_local_xy_absolute_z": [
+          [
+            [
+              -595.47,
+              519.78,
+              44.55
+            ],
+            [
+              -595.47,
+              519.78,
+              44.55
+            ],
+            [
+              -591.04,
+              526.34,
+              44.55
+            ],
+            [
+              -596.68,
+              530.14,
+              43.56
+            ],
+            [
+              -601.1,
+              523.57,
+              43.56
+            ],
+            [
+              -595.47,
+              519.78,
+              44.55
+            ],
+            [
+              -595.47,
+              519.78,
+              44.55
+            ]
+          ]
+        ]
+      }
+    ],
+    "part_notes": []
+  },
+  "research_needed": {
+    "presence_in_june": null,
+    "physical_system": null,
+    "roof_and_parapet": null,
+    "floor_spacing": null,
+    "floor_datum": null,
+    "front": null,
+    "rear": null,
+    "end_1": null,
+    "end_2": null,
+    "entrances": null,
+    "raised_parts": null,
+    "window_joinery": null,
+    "balconies": null,
+    "finish": null,
+    "yard_objects": null,
+    "access": null,
+    "landscape": null,
+    "known_changes": null,
+    "validation_views": null
+  },
+  "observations": [],
+  "inferred_model_choices": [],
+  "conflicts": [],
+  "unresolved": [],
+  "aerial_crop": {
+    "year": 2005,
+    "credit": "Maa- ja Ruumiamet, 2005 orthophotography, of2005",
+    "tiles": [
+      "K01"
+    ],
+    "bbox_EPSG3301_W_S_E_N": [
+      642366,
+      6598984,
+      642447,
+      6599063
+    ],
+    "pixel_m": 0.5,
+    "uncovered": "grey"
+  },
+  "site_context": {
+    "grid_valid_samples": 256,
+    "spacing_m": 5,
+    "date": 2009,
+    "use": "Slope and setting only. Missing cells omitted. No tread or threshold measurements."
+  }
+}

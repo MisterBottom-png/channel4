@@ -1,0 +1,1023 @@
+{
+  "id": "H0763",
+  "target": "2005-06",
+  "status": "unreviewed",
+  "upstream_action": "massing",
+  "automatic_placement": false,
+  "checks": [
+    "No preview height. Investigate instead of assigning the height of a nearby structure."
+  ],
+  "town_frame": "EPSG:3301 in metres. X=E-643000, Y=absolute elevation, Z=6598500-N. Check winding after conversion.",
+  "town_xz_closed_rings": [
+    [
+      [
+        -521.7,
+        61
+      ],
+      [
+        -531.8,
+        67.3
+      ],
+      [
+        -564.6,
+        15.5
+      ],
+      [
+        -554.5,
+        9.2
+      ],
+      [
+        -521.7,
+        61
+      ]
+    ]
+  ],
+  "building_record": {
+    "id": "H0763",
+    "zone": "Kasemäe and central housing",
+    "epk_year": 2006,
+    "kind": "Residential or public",
+    "e": 642456.85,
+    "n": 6598461.75,
+    "long_m": 61.4,
+    "short_m": 11.9,
+    "area_m2": 729.8,
+    "axis_deg": 147.7,
+    "match_iou": 0.841,
+    "parcel_now": "Kasemäe tn 13",
+    "addr_now": "Kasemäe tn 13",
+    "etak": 296876,
+    "ehr": "108004396",
+    "name_now": "elamu 50-korteriline",
+    "first_use": 1968,
+    "levels_now": 5,
+    "etak_h": 19,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": null,
+    "use_now": "Muu kolme või enama korteriga elamu",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004396",
+    "locator": "Kasemäe tn 13",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.515612,
+    "lat": 59.49978,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": "HUM, HUMI, P22366",
+    "note": "Humana traded here from 7 February until October 2005. Five-level block. Later views show panel seams, glazed stair strips, a shop canopy, recessed frontage and a sloping approach. Exclude the later shop sign.",
+    "tile": "K01",
+    "view_m": 89.5,
+    "aerial_rgb": "#cad7d4",
+    "pixel_count": 2466,
+    "luma_iqr": 73.2,
+    "near_axis_m": 2,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 18.89,
+    "ground_model_m": 56.82,
+    "top_model_m": 75.71,
+    "pitch_model_deg": 18.3,
+    "roof_patches_model": 2,
+    "reg_technical": 1,
+    "roof_now": "fibre-cement sheet",
+    "wall_now": "brick or small block",
+    "finish_now": "render",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            642478.3,
+            6598439
+          ],
+          [
+            642468.2,
+            6598432.7
+          ],
+          [
+            642435.4,
+            6598484.5
+          ],
+          [
+            642445.5,
+            6598490.8
+          ],
+          [
+            642478.3,
+            6598439
+          ]
+        ]
+      ]
+    }
+  },
+  "height_record": {
+    "id": "H0763",
+    "locator": "Kasemäe tn 13",
+    "zone": "Kasemäe and central housing",
+    "E": 642456.85,
+    "N": 6598461.75,
+    "kind": "Residential or public",
+    "action": "massing",
+    "aerial05": "form",
+    "match_iou": 0.841,
+    "status": "review",
+    "ground_2009_m": 57.63,
+    "edge_p10_m": 57.38,
+    "edge_p90_m": 58.34,
+    "edge_relief_m": 0.96,
+    "edge_support_p90_m": 3.64,
+    "centroid_ground_m": 58.15,
+    "ground_check_late_m": 57.34,
+    "returns_2009": 281,
+    "hull_fraction": 0.95,
+    "object_z50_m": 74.92,
+    "object_z95_m": 75.82,
+    "object_h95_m": 18.19,
+    "lod_height_m": 18.89,
+    "lod_ground_m": 56.82,
+    "lod_top_m": 75.71,
+    "lod_scan": "2019 madal",
+    "etak_height_m": 19,
+    "ehr_height_m": null,
+    "levels_later": 5,
+    "height_for_preview_m": null,
+    "height_confirmed_2005_m": null,
+    "first_floor_z_2005_m": null,
+    "entrance_step_count_2005": null,
+    "scene_flags": [],
+    "review_flags": [
+      "variable_lower"
+    ],
+    "near_edge_2019_p10_m": 57.3,
+    "near_edge_2019_p90_m": 58.49,
+    "profile_stations_2019": 144,
+    "stations_with_near_far_2019": 134,
+    "offsets_to_check_2019": 5
+  },
+  "timeline": [
+    {
+      "anchors": [
+        "H0763"
+      ],
+      "feature": "Humana",
+      "event_from": "2005-02-07",
+      "event_to": "2005-10-15",
+      "june_action": "active",
+      "evidence": "HUM",
+      "detail": "Keep business. Exact sign and display unknown."
+    }
+  ],
+  "evidence": {
+    "overlap_candidates": [
+      {
+        "id": "H0763",
+        "etak": 296876,
+        "iou": 0.8411,
+        "epk_fraction": 0.9236,
+        "modern_fraction": 0.904,
+        "modern_shape_on": "H0763"
+      }
+    ],
+    "notes": [
+      {
+        "id": "H0763",
+        "note": "Humana traded here from 7 February until October 2005. Five-level block. Later views show panel seams, glazed stair strips, a shop canopy, recessed frontage and a sloping approach. Exclude the later shop sign.",
+        "refs": "HUM, HUMI, P22366"
+      }
+    ],
+    "additional_review": [],
+    "ground_edge_support": [
+      {
+        "id": "H0763",
+        "ring_E_N_2009_z_distance": [
+          [
+            642478.3,
+            6598439.0,
+            57.49,
+            0.91
+          ],
+          [
+            642476.6,
+            6598437.94,
+            57.49,
+            1.17
+          ],
+          [
+            642474.91,
+            6598436.88,
+            57.49,
+            2.51
+          ],
+          [
+            642473.21,
+            6598435.82,
+            57.45,
+            4.29
+          ],
+          [
+            642471.51,
+            6598434.77,
+            57.45,
+            5.49
+          ],
+          [
+            642469.82,
+            6598433.71,
+            57.5,
+            4.82
+          ],
+          [
+            642468.15,
+            6598432.78,
+            57.56,
+            2.92
+          ],
+          [
+            642467.08,
+            6598434.47,
+            57.6,
+            3.25
+          ],
+          [
+            642466.01,
+            6598436.16,
+            57.57,
+            3.64
+          ],
+          [
+            642464.94,
+            6598437.85,
+            57.53,
+            4.0
+          ],
+          [
+            642463.87,
+            6598439.54,
+            57.5,
+            3.39
+          ],
+          [
+            642462.8,
+            6598441.23,
+            57.47,
+            3.69
+          ],
+          [
+            642461.73,
+            6598442.92,
+            57.49,
+            3.34
+          ],
+          [
+            642460.66,
+            6598444.61,
+            57.51,
+            3.09
+          ],
+          [
+            642459.59,
+            6598446.3,
+            57.53,
+            3.65
+          ],
+          [
+            642458.52,
+            6598447.99,
+            57.56,
+            3.53
+          ],
+          [
+            642457.45,
+            6598449.68,
+            57.58,
+            3.63
+          ],
+          [
+            642456.38,
+            6598451.37,
+            57.59,
+            3.23
+          ],
+          [
+            642455.31,
+            6598453.06,
+            57.62,
+            3.57
+          ],
+          [
+            642454.24,
+            6598454.75,
+            57.63,
+            3.5
+          ],
+          [
+            642453.17,
+            6598456.44,
+            57.63,
+            3.39
+          ],
+          [
+            642452.1,
+            6598458.13,
+            57.62,
+            3.02
+          ],
+          [
+            642451.03,
+            6598459.82,
+            57.63,
+            2.88
+          ],
+          [
+            642449.96,
+            6598461.51,
+            57.65,
+            3.37
+          ],
+          [
+            642448.89,
+            6598463.2,
+            57.65,
+            3.05
+          ],
+          [
+            642447.82,
+            6598464.89,
+            57.65,
+            3.16
+          ],
+          [
+            642446.75,
+            6598466.58,
+            57.64,
+            3.86
+          ],
+          [
+            642445.68,
+            6598468.27,
+            57.6,
+            3.97
+          ],
+          [
+            642444.61,
+            6598469.96,
+            57.6,
+            3.48
+          ],
+          [
+            642443.54,
+            6598471.65,
+            57.61,
+            3.0
+          ],
+          [
+            642442.47,
+            6598473.33,
+            57.63,
+            3.43
+          ],
+          [
+            642441.4,
+            6598475.02,
+            57.64,
+            3.13
+          ],
+          [
+            642440.33,
+            6598476.71,
+            57.63,
+            3.22
+          ],
+          [
+            642439.26,
+            6598478.4,
+            57.6,
+            2.98
+          ],
+          [
+            642438.19,
+            6598480.09,
+            57.57,
+            2.65
+          ],
+          [
+            642437.12,
+            6598481.78,
+            57.52,
+            1.66
+          ],
+          [
+            642436.05,
+            6598483.47,
+            57.45,
+            1.25
+          ],
+          [
+            642436.07,
+            6598484.92,
+            57.35,
+            1.75
+          ],
+          [
+            642437.76,
+            6598485.97,
+            57.27,
+            2.3
+          ],
+          [
+            642439.46,
+            6598487.03,
+            57.17,
+            2.39
+          ],
+          [
+            642441.16,
+            6598488.09,
+            57.16,
+            2.78
+          ],
+          [
+            642442.85,
+            6598489.15,
+            57.2,
+            1.37
+          ],
+          [
+            642444.55,
+            6598490.21,
+            57.17,
+            0.91
+          ],
+          [
+            642445.97,
+            6598490.06,
+            57.13,
+            0.06
+          ],
+          [
+            642447.04,
+            6598488.37,
+            57.27,
+            0.33
+          ],
+          [
+            642448.11,
+            6598486.68,
+            57.69,
+            0.56
+          ],
+          [
+            642449.18,
+            6598484.99,
+            58.15,
+            0.29
+          ],
+          [
+            642450.25,
+            6598483.3,
+            58.27,
+            0.93
+          ],
+          [
+            642451.32,
+            6598481.61,
+            58.31,
+            1.96
+          ],
+          [
+            642452.39,
+            6598479.92,
+            58.34,
+            2.18
+          ],
+          [
+            642453.46,
+            6598478.23,
+            58.32,
+            2.02
+          ],
+          [
+            642454.53,
+            6598476.54,
+            58.37,
+            1.73
+          ],
+          [
+            642455.6,
+            6598474.85,
+            58.36,
+            2.32
+          ],
+          [
+            642456.67,
+            6598473.16,
+            58.34,
+            1.54
+          ],
+          [
+            642457.74,
+            6598471.47,
+            58.34,
+            1.2
+          ],
+          [
+            642458.81,
+            6598469.78,
+            58.28,
+            1.39
+          ],
+          [
+            642459.88,
+            6598468.09,
+            58.27,
+            2.19
+          ],
+          [
+            642460.95,
+            6598466.4,
+            58.29,
+            1.57
+          ],
+          [
+            642462.02,
+            6598464.71,
+            58.29,
+            1.55
+          ],
+          [
+            642463.09,
+            6598463.02,
+            58.25,
+            1.89
+          ],
+          [
+            642464.16,
+            6598461.33,
+            58.2,
+            2.44
+          ],
+          [
+            642465.23,
+            6598459.64,
+            58.22,
+            2.31
+          ],
+          [
+            642466.3,
+            6598457.95,
+            58.22,
+            2.1
+          ],
+          [
+            642467.37,
+            6598456.26,
+            58.33,
+            2.18
+          ],
+          [
+            642468.44,
+            6598454.57,
+            58.34,
+            1.89
+          ],
+          [
+            642469.51,
+            6598452.88,
+            58.35,
+            2.38
+          ],
+          [
+            642470.58,
+            6598451.19,
+            58.34,
+            1.45
+          ],
+          [
+            642471.65,
+            6598449.5,
+            58.25,
+            1.39
+          ],
+          [
+            642472.72,
+            6598447.81,
+            58.23,
+            2.63
+          ],
+          [
+            642473.79,
+            6598446.12,
+            58.16,
+            0.67
+          ],
+          [
+            642474.86,
+            6598444.43,
+            58.15,
+            1.01
+          ],
+          [
+            642475.93,
+            6598442.74,
+            58.01,
+            1.08
+          ],
+          [
+            642477.0,
+            6598441.05,
+            57.72,
+            0.51
+          ],
+          [
+            642478.07,
+            6598439.36,
+            57.52,
+            0.68
+          ]
+        ]
+      }
+    ],
+    "raised_edge_leads": [
+      {
+        "id": "H0763",
+        "edge": "1",
+        "first_station_m": "32.66",
+        "last_station_m": "37.66",
+        "n_stations": "6",
+        "edge_offset_m": "2.25",
+        "drop_m": "2.09",
+        "start_E": "642448.83",
+        "start_N": "6598459.09",
+        "end_E": "642446.58",
+        "end_N": "6598463.58",
+        "source": "2019 ALS",
+        "use": "review_only"
+      },
+      {
+        "id": "H0763",
+        "edge": "1",
+        "first_station_m": "45.66",
+        "last_station_m": "53.66",
+        "n_stations": "9",
+        "edge_offset_m": "2.25",
+        "drop_m": "1.02",
+        "start_E": "642441.87",
+        "start_N": "6598470.07",
+        "end_E": "642437.59",
+        "end_N": "6598476.83",
+        "source": "2019 ALS",
+        "use": "review_only"
+      },
+      {
+        "id": "H0763",
+        "edge": "3",
+        "first_station_m": "13.66",
+        "last_station_m": "15.66",
+        "n_stations": "3",
+        "edge_offset_m": "4.25",
+        "drop_m": "1.05",
+        "start_E": "642456.4",
+        "start_N": "6598481.54",
+        "end_E": "642457.47",
+        "end_N": "6598479.85",
+        "source": "2019 ALS",
+        "use": "review_only"
+      },
+      {
+        "id": "H0763",
+        "edge": "3",
+        "first_station_m": "25.66",
+        "last_station_m": "27.66",
+        "n_stations": "3",
+        "edge_offset_m": "4.25",
+        "drop_m": "1.0",
+        "start_E": "642462.82",
+        "start_N": "6598471.4",
+        "end_E": "642463.89",
+        "end_N": "6598469.71",
+        "source": "2019 ALS",
+        "use": "review_only"
+      },
+      {
+        "id": "H0763",
+        "edge": "3",
+        "first_station_m": "34.66",
+        "last_station_m": "39.66",
+        "n_stations": "6",
+        "edge_offset_m": "4.25",
+        "drop_m": "1.09",
+        "start_E": "642467.63",
+        "start_N": "6598463.79",
+        "end_E": "642470.31",
+        "end_N": "6598459.57",
+        "source": "2019 ALS",
+        "use": "review_only"
+      }
+    ],
+    "later_roof_faces": [
+      {
+        "id": "H0763",
+        "face": 4,
+        "scan": "2019 madal",
+        "plan_area_m2": 358.54,
+        "z_min_m": 73.79,
+        "z_max_m": 75.71,
+        "above_model_min_m": 18.89,
+        "below_model_top_m": 0.0,
+        "span_m": 1.92,
+        "status": "later_check",
+        "rings_east_north_up_local_xy_absolute_z": [
+          [
+            [
+              -527.8,
+              -64.55,
+              75.71
+            ],
+            [
+              -527.8,
+              -64.55,
+              75.71
+            ],
+            [
+              -561.03,
+              -12.35,
+              75.71
+            ],
+            [
+              -566.02,
+              -15.57,
+              73.79
+            ],
+            [
+              -532.55,
+              -67.61,
+              73.88
+            ],
+            [
+              -527.8,
+              -64.55,
+              75.71
+            ],
+            [
+              -527.8,
+              -64.55,
+              75.71
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "H0763",
+        "face": 5,
+        "scan": "2019 madal",
+        "plan_area_m2": 386.87,
+        "z_min_m": 73.6,
+        "z_max_m": 75.71,
+        "above_model_min_m": 18.89,
+        "below_model_top_m": 0.0,
+        "span_m": 2.11,
+        "status": "later_check",
+        "rings_east_north_up_local_xy_absolute_z": [
+          [
+            [
+              -527.8,
+              -64.55,
+              75.71
+            ],
+            [
+              -527.8,
+              -64.55,
+              75.71
+            ],
+            [
+              -522.42,
+              -61.09,
+              73.6
+            ],
+            [
+              -555.89,
+              -9.05,
+              73.69
+            ],
+            [
+              -561.03,
+              -12.35,
+              75.71
+            ],
+            [
+              -527.8,
+              -64.55,
+              75.71
+            ],
+            [
+              -527.8,
+              -64.55,
+              75.71
+            ]
+          ]
+        ]
+      }
+    ],
+    "part_notes": [
+      {
+        "id": "H0763",
+        "part_id": "K13-front",
+        "part": "Raised shopping frontage",
+        "sources": [
+          "A05",
+          "HUM",
+          "HUMI",
+          "P22366",
+          "ALS09",
+          "ALS14",
+          "ALS19"
+        ],
+        "treatment": "probable_geometry",
+        "explanation": "Keep a separate raised surface, canopy and retaining edge. At the northeast wall the longitudinal plateau runs roughly from 5 to 55 m. The outer lip varies. All measurements use the later surveys. The terrace itself is in deep shadow in 2005.",
+        "approx_E_N_m": [
+          [
+            642448.17,
+            6598486.58
+          ],
+          [
+            642474.92,
+            6598444.33
+          ],
+          [
+            642478.47,
+            6598446.58
+          ],
+          [
+            642451.72,
+            6598488.82
+          ],
+          [
+            642448.17,
+            6598486.58
+          ]
+        ],
+        "comparison_measurements": {
+          "scan_years": [
+            2009,
+            2014,
+            2019
+          ],
+          "surface_z_m": [
+            58.34,
+            58.11,
+            58.14
+          ],
+          "outer_ground_z_m": [
+            57.25,
+            57.03,
+            57.06
+          ],
+          "approx_local_rise_m": [
+            1.09,
+            1.08,
+            1.08
+          ],
+          "approx_canopy_top_above_walk_m": 3.25,
+          "approx_frontage_length_m": 50
+        },
+        "verified_2005_risers": null,
+        "verified_2005_rise_m": null,
+        "verified_2005_clearance_m": null
+      },
+      {
+        "id": "H0763",
+        "part_id": "K13-access-northwest",
+        "part": "Steep rise at northwest end",
+        "sources": [
+          "ALS19",
+          "HUMI"
+        ],
+        "treatment": "locate_only",
+        "explanation": "2019 transition centreline. Inspect handrails and routes independently. No 2005 stair count or exact grade is established.",
+        "approx_E_N_m": [
+          [
+            642449.39,
+            6598489.71
+          ],
+          [
+            642450.72,
+            6598487.6
+          ]
+        ],
+        "comparison_measurements": {
+          "scan_year": 2019,
+          "approx_immediate_difference_m": 1.2
+        },
+        "verified_2005_risers": null,
+        "verified_2005_rise_m": null,
+        "verified_2005_clearance_m": null
+      },
+      {
+        "id": "H0763",
+        "part_id": "K13-access-middle",
+        "part": "Break in retaining edge and descent toward lawn",
+        "sources": [
+          "ALS19",
+          "HUMI"
+        ],
+        "treatment": "locate_only",
+        "explanation": "2019 transition centreline. Inspect handrails and routes independently. No 2005 stair count or exact grade is established.",
+        "approx_E_N_m": [
+          [
+            642465.04,
+            6598467.42
+          ],
+          [
+            642466.64,
+            6598468.44
+          ]
+        ],
+        "comparison_measurements": {
+          "scan_year": 2019,
+          "approx_immediate_difference_m": 1.1
+        },
+        "verified_2005_risers": null,
+        "verified_2005_rise_m": null,
+        "verified_2005_clearance_m": null
+      },
+      {
+        "id": "H0763",
+        "part_id": "K13-access-southeast",
+        "part": "Short drop followed by a gentler slope",
+        "sources": [
+          "ALS19",
+          "HUMI"
+        ],
+        "treatment": "locate_only",
+        "explanation": "2019 transition centreline. Inspect handrails and routes independently. No 2005 stair count or exact grade is established.",
+        "approx_E_N_m": [
+          [
+            642477.47,
+            6598445.35
+          ],
+          [
+            642478.27,
+            6598444.09
+          ]
+        ],
+        "comparison_measurements": {
+          "scan_year": 2019,
+          "approx_immediate_difference_m": 0.5
+        },
+        "verified_2005_risers": null,
+        "verified_2005_rise_m": null,
+        "verified_2005_clearance_m": null
+      }
+    ]
+  },
+  "research_needed": {
+    "presence_in_june": null,
+    "physical_system": null,
+    "roof_and_parapet": null,
+    "floor_spacing": null,
+    "floor_datum": null,
+    "front": null,
+    "rear": null,
+    "end_1": null,
+    "end_2": null,
+    "entrances": null,
+    "raised_parts": null,
+    "window_joinery": null,
+    "balconies": null,
+    "finish": null,
+    "yard_objects": null,
+    "access": null,
+    "landscape": null,
+    "known_changes": null,
+    "validation_views": null
+  },
+  "observations": [],
+  "inferred_model_choices": [],
+  "conflicts": [],
+  "unresolved": [],
+  "aerial_crop": {
+    "year": 2005,
+    "credit": "Maa- ja Ruumiamet, 2005 orthophotography, of2005",
+    "tiles": [
+      "K01"
+    ],
+    "bbox_EPSG3301_W_S_E_N": [
+      642403,
+      6598400,
+      642511,
+      6598523
+    ],
+    "pixel_m": 0.5,
+    "uncovered": "grey"
+  },
+  "site_context": {
+    "grid_valid_samples": 525,
+    "spacing_m": 5,
+    "date": 2009,
+    "use": "Slope and setting only. Missing cells omitted. No tread or threshold measurements."
+  }
+}

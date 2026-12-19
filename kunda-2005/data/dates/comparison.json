@@ -1,0 +1,24 @@
+[
+  {
+    "file": "Earlier.jpg",
+    "layer": "of1993-2000_10k",
+    "source": "Maa- ja Ruumiamet, historical orthophoto service",
+    "urls": [
+      "https://kaart.maaamet.ee/wms/ajalooline?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=of1993-2000_10k&STYLES=&SRS=EPSG:3301&BBOX=641000,6596400,643700,6599100&WIDTH=2700&HEIGHT=2700&FORMAT=image/jpeg",
+      "https://kaart.maaamet.ee/wms/ajalooline?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=of1993-2000_10k&STYLES=&SRS=EPSG:3301&BBOX=641000,6599100,643700,6601800&WIDTH=2700&HEIGHT=2700&FORMAT=image/jpeg",
+      "https://kaart.maaamet.ee/wms/ajalooline?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=of1993-2000_10k&STYLES=&SRS=EPSG:3301&BBOX=643700,6596400,646400,6599100&WIDTH=2700&HEIGHT=2700&FORMAT=image/jpeg",
+      "https://kaart.maaamet.ee/wms/ajalooline?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=of1993-2000_10k&STYLES=&SRS=EPSG:3301&BBOX=643700,6599100,646400,6601800&WIDTH=2700&HEIGHT=2700&FORMAT=image/jpeg"
+    ]
+  },
+  {
+    "file": "Later.jpg",
+    "layer": "of2009aero",
+    "source": "Maa- ja Ruumiamet, historical orthophoto service",
+    "urls": [
+      "https://kaart.maaamet.ee/wms/ajalooline?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=of2009aero&STYLES=&SRS=EPSG:3301&BBOX=641000,6596400,643700,6599100&WIDTH=2700&HEIGHT=2700&FORMAT=image/jpeg",
+      "https://kaart.maaamet.ee/wms/ajalooline?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=of2009aero&STYLES=&SRS=EPSG:3301&BBOX=641000,6599100,643700,6601800&WIDTH=2700&HEIGHT=2700&FORMAT=image/jpeg",
+      "https://kaart.maaamet.ee/wms/ajalooline?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=of2009aero&STYLES=&SRS=EPSG:3301&BBOX=643700,6596400,646400,6599100&WIDTH=2700&HEIGHT=2700&FORMAT=image/jpeg",
+      "https://kaart.maaamet.ee/wms/ajalooline?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=of2009aero&STYLES=&SRS=EPSG:3301&BBOX=643700,6599100,646400,6601800&WIDTH=2700&HEIGHT=2700&FORMAT=image/jpeg"
+    ]
+  }
+]

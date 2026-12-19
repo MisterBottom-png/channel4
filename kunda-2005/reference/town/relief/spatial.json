@@ -1,0 +1,74 @@
+{
+  "target": "2005-06",
+  "horizontal": "EPSG:3301",
+  "grid_axis_order": [
+    "E",
+    "N"
+  ],
+  "origin_ENU_m": [
+    643000,
+    6598500,
+    0
+  ],
+  "world_axes": [
+    "east",
+    "up",
+    "south"
+  ],
+  "als_vertical": "EPSG:5621",
+  "unit": "metre",
+  "grid": {
+    "path": "terrain/terrain-2009.f32",
+    "source_year": 2009,
+    "width": 1080,
+    "height": 1080,
+    "cell_m": 5,
+    "extent_W_S_E_N": [
+      641000,
+      6596400,
+      646400,
+      6601800
+    ],
+    "first_center_E_N": [
+      641002.5,
+      6601797.5
+    ],
+    "east_per_column_m": 5,
+    "north_per_row_m": -5,
+    "nodata": -9999,
+    "encoding": "float32 little endian row major",
+    "valid_cells": 401586
+  },
+  "mesh": {
+    "path": "Kunda-Terrain.glb",
+    "image_year": 2005,
+    "terrain_year": 2009,
+    "vertices": 401586,
+    "triangles": 798931
+  },
+  "wall_profile_fields": [
+    "edge_index0",
+    "distance_along_m",
+    "E",
+    "N",
+    "outward_E",
+    "outward_N",
+    "z_at_1.0m",
+    "z_at_1.5m",
+    "z_at_2.0m",
+    "z_at_2.5m",
+    "z_at_3.0m",
+    "z_at_3.5m",
+    "z_at_4.0m",
+    "z_at_4.5m",
+    "z_at_5.0m",
+    "z_at_5.5m",
+    "z_at_6.0m"
+  ],
+  "coverage": {
+    "historical_outlines": 977,
+    "later_comparison": 224,
+    "verified_2005_step_counts": 0,
+    "unverified_height_breaks_H": 288
+  }
+}

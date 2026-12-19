@@ -1,0 +1,119 @@
+[
+  {
+    "id": "K00",
+    "bbox_3301": [
+      641000,
+      6596400,
+      642800,
+      6598200
+    ],
+    "pixel_m": 0.5,
+    "layer": "of2005",
+    "credit": "Maa- ja Ruumiamet, orthophoto 2005",
+    "url": "https://kaart.maaamet.ee/wms/ajalooline?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=of2005&STYLES=&SRS=EPSG:3301&BBOX=641000,6596400,642800,6598200&WIDTH=3600&HEIGHT=3600&FORMAT=image/jpeg"
+  },
+  {
+    "id": "K01",
+    "bbox_3301": [
+      641000,
+      6598200,
+      642800,
+      6600000
+    ],
+    "pixel_m": 0.5,
+    "layer": "of2005",
+    "credit": "Maa- ja Ruumiamet, orthophoto 2005",
+    "url": "https://kaart.maaamet.ee/wms/ajalooline?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=of2005&STYLES=&SRS=EPSG:3301&BBOX=641000,6598200,642800,6600000&WIDTH=3600&HEIGHT=3600&FORMAT=image/jpeg"
+  },
+  {
+    "id": "K02",
+    "bbox_3301": [
+      641000,
+      6600000,
+      642800,
+      6601800
+    ],
+    "pixel_m": 0.5,
+    "layer": "of2005",
+    "credit": "Maa- ja Ruumiamet, orthophoto 2005",
+    "url": "https://kaart.maaamet.ee/wms/ajalooline?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=of2005&STYLES=&SRS=EPSG:3301&BBOX=641000,6600000,642800,6601800&WIDTH=3600&HEIGHT=3600&FORMAT=image/jpeg"
+  },
+  {
+    "id": "K10",
+    "bbox_3301": [
+      642800,
+      6596400,
+      644600,
+      6598200
+    ],
+    "pixel_m": 0.5,
+    "layer": "of2005",
+    "credit": "Maa- ja Ruumiamet, orthophoto 2005",
+    "url": "https://kaart.maaamet.ee/wms/ajalooline?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=of2005&STYLES=&SRS=EPSG:3301&BBOX=642800,6596400,644600,6598200&WIDTH=3600&HEIGHT=3600&FORMAT=image/jpeg"
+  },
+  {
+    "id": "K11",
+    "bbox_3301": [
+      642800,
+      6598200,
+      644600,
+      6600000
+    ],
+    "pixel_m": 0.5,
+    "layer": "of2005",
+    "credit": "Maa- ja Ruumiamet, orthophoto 2005",
+    "url": "https://kaart.maaamet.ee/wms/ajalooline?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=of2005&STYLES=&SRS=EPSG:3301&BBOX=642800,6598200,644600,6600000&WIDTH=3600&HEIGHT=3600&FORMAT=image/jpeg"
+  },
+  {
+    "id": "K12",
+    "bbox_3301": [
+      642800,
+      6600000,
+      644600,
+      6601800
+    ],
+    "pixel_m": 0.5,
+    "layer": "of2005",
+    "credit": "Maa- ja Ruumiamet, orthophoto 2005",
+    "url": "https://kaart.maaamet.ee/wms/ajalooline?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=of2005&STYLES=&SRS=EPSG:3301&BBOX=642800,6600000,644600,6601800&WIDTH=3600&HEIGHT=3600&FORMAT=image/jpeg"
+  },
+  {
+    "id": "K20",
+    "bbox_3301": [
+      644600,
+      6596400,
+      646400,
+      6598200
+    ],
+    "pixel_m": 0.5,
+    "layer": "of2005",
+    "credit": "Maa- ja Ruumiamet, orthophoto 2005",
+    "url": "https://kaart.maaamet.ee/wms/ajalooline?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=of2005&STYLES=&SRS=EPSG:3301&BBOX=644600,6596400,646400,6598200&WIDTH=3600&HEIGHT=3600&FORMAT=image/jpeg"
+  },
+  {
+    "id": "K21",
+    "bbox_3301": [
+      644600,
+      6598200,
+      646400,
+      6600000
+    ],
+    "pixel_m": 0.5,
+    "layer": "of2005",
+    "credit": "Maa- ja Ruumiamet, orthophoto 2005",
+    "url": "https://kaart.maaamet.ee/wms/ajalooline?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=of2005&STYLES=&SRS=EPSG:3301&BBOX=644600,6598200,646400,6600000&WIDTH=3600&HEIGHT=3600&FORMAT=image/jpeg"
+  },
+  {
+    "id": "K22",
+    "bbox_3301": [
+      644600,
+      6600000,
+      646400,
+      6601800
+    ],
+    "pixel_m": 0.5,
+    "layer": "of2005",
+    "credit": "Maa- ja Ruumiamet, orthophoto 2005",
+    "url": "https://kaart.maaamet.ee/wms/ajalooline?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=of2005&STYLES=&SRS=EPSG:3301&BBOX=644600,6600000,646400,6601800&WIDTH=3600&HEIGHT=3600&FORMAT=image/jpeg"
+  }
+]

@@ -1,0 +1,515 @@
+{
+  "land": {
+    "aed": {
+      "n": 29,
+      "m2": 231449,
+      "m": null
+    },
+    "eraõu": {
+      "n": 69,
+      "m2": 482695,
+      "m": null
+    },
+    "haljasala": {
+      "n": 373,
+      "m2": 574750,
+      "m": null
+    },
+    "jäätmaa": {
+      "n": 5,
+      "m2": 67661,
+      "m": null
+    },
+    "kalmistu": {
+      "n": 7,
+      "m2": 28173,
+      "m": null
+    },
+    "looduslik rohumaa": {
+      "n": 133,
+      "m2": 1026087,
+      "m": null
+    },
+    "madalsoo": {
+      "n": 3,
+      "m2": 53725,
+      "m": null
+    },
+    "meri": {
+      "n": 3,
+      "m2": 50465,
+      "m": null
+    },
+    "mets": {
+      "n": 177,
+      "m2": 2877320,
+      "m": null
+    },
+    "muu lage": {
+      "n": 160,
+      "m2": 2619379,
+      "m": null
+    },
+    "muu veekogu": {
+      "n": 20,
+      "m2": 28081,
+      "m": null
+    },
+    "noor mets": {
+      "n": 3,
+      "m2": 5526,
+      "m": null
+    },
+    "põld": {
+      "n": 15,
+      "m2": 187791,
+      "m": null
+    },
+    "põõsastik": {
+      "n": 30,
+      "m2": 91794,
+      "m": null
+    },
+    "teedeala": {
+      "n": 45,
+      "m2": 468361,
+      "m": null
+    },
+    "tootmisõu": {
+      "n": 27,
+      "m2": 921143,
+      "m": null
+    },
+    "vooluveekogu": {
+      "n": 7,
+      "m2": 95924,
+      "m": null
+    }
+  },
+  "lines": {
+    "Tehissein": {
+      "n": 26,
+      "m2": 0,
+      "m": 1137
+    },
+    "jalgrada": {
+      "n": 390,
+      "m2": 0,
+      "m": 28578
+    },
+    "kallas": {
+      "n": 111,
+      "m2": 0,
+      "m": 15832
+    },
+    "kapitaalne piirdeaed": {
+      "n": 187,
+      "m2": 0,
+      "m": 12607
+    },
+    "kitsas nõlv": {
+      "n": 113,
+      "m2": 0,
+      "m": 16973
+    },
+    "kiviaed": {
+      "n": 4,
+      "m2": 0,
+      "m": 368
+    },
+    "kohalik tee": {
+      "n": 72,
+      "m2": 0,
+      "m": 6511
+    },
+    "kohaliku tee telg": {
+      "n": 3,
+      "m2": 0,
+      "m": 108
+    },
+    "kõlvikupiir": {
+      "n": 730,
+      "m2": 0,
+      "m": 68248
+    },
+    "kõrvalmaantee telg": {
+      "n": 9,
+      "m2": 0,
+      "m": 1500
+    },
+    "lai raudtee": {
+      "n": 59,
+      "m2": 0,
+      "m": 10203
+    },
+    "loodusjärsak": {
+      "n": 8,
+      "m2": 0,
+      "m": 1123
+    },
+    "maantee serv": {
+      "n": 4,
+      "m2": 0,
+      "m": 41
+    },
+    "metsasiht": {
+      "n": 3,
+      "m2": 0,
+      "m": 575
+    },
+    "pinnastee": {
+      "n": 106,
+      "m2": 0,
+      "m": 11367
+    },
+    "puittaimede rida": {
+      "n": 150,
+      "m2": 0,
+      "m": 8185
+    },
+    "purre": {
+      "n": 12,
+      "m2": 0,
+      "m": 89
+    },
+    "silla serv": {
+      "n": 6,
+      "m2": 0,
+      "m": 255
+    },
+    "tehisjärsak": {
+      "n": 23,
+      "m2": 0,
+      "m": 4336
+    },
+    "truubi/torustiku suue": {
+      "n": 1,
+      "m2": 0,
+      "m": 4
+    },
+    "truup": {
+      "n": 62,
+      "m2": 0,
+      "m": 606
+    },
+    "tugimaantee telg": {
+      "n": 47,
+      "m2": 0,
+      "m": 3694
+    },
+    "tänava telg": {
+      "n": 663,
+      "m2": 0,
+      "m": 37155
+    },
+    "tänava/platsi serv": {
+      "n": 1321,
+      "m2": 0,
+      "m": 71155
+    },
+    "tõkkepuu": {
+      "n": 3,
+      "m2": 0,
+      "m": 28
+    },
+    "veejuhe 2-4m": {
+      "n": 59,
+      "m2": 0,
+      "m": 7975
+    },
+    "veejuhe 4-6m": {
+      "n": 28,
+      "m2": 0,
+      "m": 5188
+    },
+    "veejuhe 6-8m": {
+      "n": 5,
+      "m2": 0,
+      "m": 1005
+    },
+    "veejuhe <=2m": {
+      "n": 74,
+      "m2": 0,
+      "m": 7698
+    },
+    "veejuhtme telg": {
+      "n": 8,
+      "m2": 0,
+      "m": 4126
+    },
+    "voolusuund": {
+      "n": 7,
+      "m2": 0,
+      "m": 350
+    }
+  },
+  "symbols": {
+    "aed": {
+      "n": 22,
+      "m2": 0,
+      "m": null
+    },
+    "ebatasane maa": {
+      "n": 14,
+      "m2": 0,
+      "m": null
+    },
+    "haljasala": {
+      "n": 209,
+      "m2": 0,
+      "m": null
+    },
+    "hukkunud puistu": {
+      "n": 1,
+      "m2": 0,
+      "m": null
+    },
+    "ilmajaam": {
+      "n": 1,
+      "m2": 0,
+      "m": null
+    },
+    "jäätmaa": {
+      "n": 7,
+      "m2": 0,
+      "m": null
+    },
+    "kalmistu": {
+      "n": 8,
+      "m2": 0,
+      "m": null
+    },
+    "kapitaalne torn": {
+      "n": 2,
+      "m2": 0,
+      "m": null
+    },
+    "kelder": {
+      "n": 6,
+      "m2": 0,
+      "m": null
+    },
+    "kerge torn": {
+      "n": 1,
+      "m2": 0,
+      "m": null
+    },
+    "kivi": {
+      "n": 11,
+      "m2": 0,
+      "m": null
+    },
+    "kivihunnik": {
+      "n": 8,
+      "m2": 0,
+      "m": null
+    },
+    "kivine ala": {
+      "n": 14,
+      "m2": 0,
+      "m": null
+    },
+    "korsten": {
+      "n": 15,
+      "m2": 0,
+      "m": null
+    },
+    "küngas": {
+      "n": 2,
+      "m2": 0,
+      "m": null
+    },
+    "lehtmets": {
+      "n": 267,
+      "m2": 0,
+      "m": null
+    },
+    "lehtpuu": {
+      "n": 22,
+      "m2": 0,
+      "m": null
+    },
+    "lehtpuuharvik": {
+      "n": 188,
+      "m2": 0,
+      "m": null
+    },
+    "lehtsalu": {
+      "n": 13,
+      "m2": 0,
+      "m": null
+    },
+    "looduslik rohumaa": {
+      "n": 124,
+      "m2": 0,
+      "m": null
+    },
+    "madalsoo": {
+      "n": 3,
+      "m2": 0,
+      "m": null
+    },
+    "muu lage": {
+      "n": 170,
+      "m2": 0,
+      "m": null
+    },
+    "muu pisiobjekt": {
+      "n": 1,
+      "m2": 0,
+      "m": null
+    },
+    "mälestusmärk": {
+      "n": 4,
+      "m2": 0,
+      "m": null
+    },
+    "noor harvik": {
+      "n": 7,
+      "m2": 0,
+      "m": null
+    },
+    "noor mets": {
+      "n": 1,
+      "m2": 0,
+      "m": null
+    },
+    "okasmets": {
+      "n": 35,
+      "m2": 0,
+      "m": null
+    },
+    "okaspuu": {
+      "n": 3,
+      "m2": 0,
+      "m": null
+    },
+    "okaspuuharvik": {
+      "n": 36,
+      "m2": 0,
+      "m": null
+    },
+    "okassalu": {
+      "n": 3,
+      "m2": 0,
+      "m": null
+    },
+    "põld": {
+      "n": 10,
+      "m2": 0,
+      "m": null
+    },
+    "põõsaharvik": {
+      "n": 96,
+      "m2": 0,
+      "m": null
+    },
+    "põõsas": {
+      "n": 18,
+      "m2": 0,
+      "m": null
+    },
+    "põõsasalu": {
+      "n": 10,
+      "m2": 0,
+      "m": null
+    },
+    "põõsastik": {
+      "n": 37,
+      "m2": 0,
+      "m": null
+    },
+    "raadiomast": {
+      "n": 3,
+      "m2": 0,
+      "m": null
+    },
+    "roostik": {
+      "n": 50,
+      "m2": 0,
+      "m": null
+    },
+    "segamets": {
+      "n": 22,
+      "m2": 0,
+      "m": null
+    },
+    "torn hoonel": {
+      "n": 2,
+      "m2": 0,
+      "m": null
+    },
+    "trafo": {
+      "n": 8,
+      "m2": 0,
+      "m": null
+    },
+    "tsistern": {
+      "n": 1,
+      "m2": 0,
+      "m": null
+    },
+    "tuletõrje vesi": {
+      "n": 1,
+      "m2": 0,
+      "m": null
+    },
+    "õu": {
+      "n": 70,
+      "m2": 0,
+      "m": null
+    }
+  },
+  "labels": {
+    "Linna nimi": {
+      "n": 2,
+      "m2": 0,
+      "m": null
+    },
+    "ehitise selgitav kiri": {
+      "n": 38,
+      "m2": 0,
+      "m": null
+    },
+    "loodusobjekt": {
+      "n": 2,
+      "m2": 0,
+      "m": null
+    },
+    "muud selgitavad kirjad": {
+      "n": 24,
+      "m2": 0,
+      "m": null
+    },
+    "pingearv": {
+      "n": 1,
+      "m2": 0,
+      "m": null
+    },
+    "tee tiitel": {
+      "n": 2,
+      "m2": 0,
+      "m": null
+    },
+    "teekate, -laius": {
+      "n": 27,
+      "m2": 0,
+      "m": null
+    },
+    "torujuhtme liik": {
+      "n": 1,
+      "m2": 0,
+      "m": null
+    },
+    "vee selgitav kiri": {
+      "n": 15,
+      "m2": 0,
+      "m": null
+    },
+    "veekogu nimi": {
+      "n": 1,
+      "m2": 0,
+      "m": null
+    }
+  }
+}

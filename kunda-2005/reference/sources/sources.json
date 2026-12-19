@@ -1,0 +1,264 @@
+[
+  {
+    "id": "A05",
+    "title": "Historical orthophoto service • of2005",
+    "url": "https://kaart.maaamet.ee/wms/ajalooline?request=GetCapabilities&service=WMS&version=1.1.1",
+    "scope": "2005 orthophoto service. work/ortho.jpg is a rotated local extract of K01, 116 m by 56 m. Resampled from 0.5 m imagery."
+  },
+  {
+    "id": "FLY",
+    "title": "Orthophotography by year and project",
+    "url": "https://geoportaal.maaruum.ee/est/Ruumiandmed/Ortofotod/Ortofotod-aastate-ja-objektide-kaupa-p27.html",
+    "scope": "National 2005 acquisition window and ground sampling. The local day is unresolved."
+  },
+  {
+    "id": "MAP",
+    "title": "Eesti põhikaart • MapInfo archive, 1996–2007",
+    "url": "https://geoportaal.maaruum.ee/index.php?andmetyyp=ajaloolised&dl=1&f=EPK_Mapinfo_1996-2007.zip&kaardiruut=0&lang_id=1&page_id=612&plugin_act=otsing",
+    "scope": "Large ZIP. Sheet dates come from the kartogramm table. Areas, lines, symbols and labels."
+  },
+  {
+    "id": "HIST",
+    "title": "History of Estonian basic mapping",
+    "url": "https://geoportaal.maaruum.ee/est/ruumiandmed/topokaardid-ja-aluskaardid/eesti-pohikaart-1-10000/pohikaardistuse-ajalugu-p113.html",
+    "scope": "Production background for the 1:10,000 series."
+  },
+  {
+    "title": "Maa- ja Ruumiamet, 598641_2009_tava.laz",
+    "url": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598641&andmetyyp=lidar_laz_tava&dl=1&f=598641_2009_tava.laz&page_id=614",
+    "sha256": "5ca1ce27dedd689791927d7c22e46dc1344872aeac468f6621926cb44eee8c49",
+    "id": "ALS2009"
+  },
+  {
+    "title": "Maa- ja Ruumiamet, 598641_2014_madal.laz",
+    "url": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598641&andmetyyp=lidar_laz_madal&dl=1&f=598641_2014_madal.laz&page_id=614",
+    "sha256": "94820472ca20dbe71465b397a214a83733a243beb4ca244c22ae9fc5a5697f96",
+    "id": "ALS2014"
+  },
+  {
+    "title": "Maa- ja Ruumiamet, 598641_2019_madal.laz",
+    "url": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598641&andmetyyp=lidar_laz_madal&dl=1&f=598641_2019_madal.laz&page_id=614",
+    "sha256": "4775828aaa15cd8c88b60b507526ec4e0e8b3cb54a38dc27f6812f40ad29d01c",
+    "id": "ALS2019"
+  },
+  {
+    "title": "Maa- ja Ruumiamet, 598641_2021_madal.laz",
+    "url": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598641&andmetyyp=lidar_laz_madal&dl=1&f=598641_2021_madal.laz&page_id=614",
+    "sha256": "1f339c490d9804ba650f9e5fb5d469461b09e10eff9940fa38554d8450a99e1d",
+    "id": "ALS2021"
+  },
+  {
+    "id": "P314",
+    "date": "2009-05-02",
+    "local_file": "P314.jpg",
+    "subject": "Industrial skyline and town",
+    "role": "Later comparison only",
+    "credit": "Maa- ja Ruumiamet, kaldaerofoto 314 2009-05-02",
+    "url": "https://fotoladu.maaruum.ee/data/img/own/2009-05/hd/2009-05-02-16-31-44.jpg",
+    "viewer": "https://fotoladu.maaruum.ee/foto=314"
+  },
+  {
+    "id": "P2573",
+    "date": "2010-06-07",
+    "local_file": null,
+    "subject": null,
+    "role": "Later comparison only",
+    "credit": "Maa- ja Ruumiamet, kaldaerofoto 2573 2010-06-07",
+    "url": "https://fotoladu.maaruum.ee/data/img/own/2010-06/hd/2010-06-07-11-43-01.jpg",
+    "viewer": "https://fotoladu.maaruum.ee/foto=2573"
+  },
+  {
+    "id": "P16662",
+    "date": "2013-05-14",
+    "local_file": null,
+    "subject": null,
+    "role": "Later comparison only",
+    "credit": "Maa- ja Ruumiamet, kaldaerofoto 16662 2013-05-14",
+    "url": "https://fotoladu.maaruum.ee/data/img/own/2013-05/hd/2013-05-14-17-11-13.jpg",
+    "viewer": "https://fotoladu.maaruum.ee/foto=16662"
+  },
+  {
+    "title": "Mäe tn 20 listing comparison, later imagery",
+    "url": "https://kinnisvara24.ee/en/korter-muuk-viru-nigula-vald/240759841",
+    "detail": "Front landing and ramp, rear landing, wall finish"
+  },
+  {
+    "title": "Mäe tn 20 listing comparison, later imagery",
+    "url": "https://kinnisvara24.ee/korter-muuk-viru-nigula-vald/240357188",
+    "detail": "North and south window spacing"
+  },
+  {
+    "title": "Mäe tn 20 listing comparison, later imagery",
+    "url": "https://kinnisvara24.ee/korter-muuk-viru-nigula-vald/240787230",
+    "detail": "End wall, entry detail and planting"
+  },
+  {
+    "id": "Rear473",
+    "source": "KÜ Kunda Mäe 20",
+    "date": "2005-10-03",
+    "archive_item": "204_0473.jpg",
+    "url": "https://web.archive.org/web/20160419013232id_/http://kundamae20.ee/wp-content/gallery/parkla-asfalteerimine/204_0473.jpg",
+    "role": "Rear swing at left edge",
+    "sha256": "1de26754339ed3917fc2c3e0b0eda345cecb3428a640507607cbbf20d0162c8b"
+  },
+  {
+    "id": "Rear476",
+    "source": "KÜ Kunda Mäe 20",
+    "date": "2005-10-03",
+    "archive_item": "204_0476.jpg",
+    "url": "https://web.archive.org/web/20160417175929id_/http://kundamae20.ee/wp-content/gallery/parkla-asfalteerimine/204_0476.jpg",
+    "role": "Rear swing at right edge",
+    "sha256": "62aae6a659b21d7906cbe85ff6a3859f3854e28fd60e070944ed358b76b87d7b"
+  },
+  {
+    "id": "Rear477",
+    "source": "KÜ Kunda Mäe 20",
+    "date": "2005-10-03",
+    "archive_item": "204_0477.jpg",
+    "url": "https://web.archive.org/web/20160417164414id_/http://kundamae20.ee/wp-content/gallery/parkla-asfalteerimine/204_0477.jpg",
+    "role": "Full swing, trees and rear road",
+    "sha256": "d66cd993bb3904c15ff454c66c2c9d74b5cdc36642187f20f079e91256de6402"
+  },
+  {
+    "id": "Rear478",
+    "source": "KÜ Kunda Mäe 20",
+    "date": "2005-10-03",
+    "archive_item": "204_0478.jpg",
+    "url": "https://web.archive.org/web/20160315035141id_/http://kundamae20.ee/wp-content/gallery/parkla-asfalteerimine/204_0478.jpg",
+    "role": "Rear basement and windows",
+    "sha256": "eb3beb2ae46adacca2d0429579549d5759c7e670f75e504a4b7e0dfd7bc98105"
+  },
+  {
+    "id": "Audit",
+    "source": "KÜ Kunda Mäe 20",
+    "date": "2012-03-20",
+    "archive_item": "Mäe-20-Energiaauditi-aruanne.pdf",
+    "url": "https://web.archive.org/web/20161025140539id_/http://kundamae20.ee/wp-content/uploads/2012/03/M%C3%A4e-20-Energiaauditi-aruanne.pdf",
+    "role": "Termoproff OÜ energy audit, pp. 9, 16, 18. Physical structure and quantities as inspected in 2012.",
+    "sha256": "3762087564e87338030f34127b0ab7acd36cc2be96700bd8511a3317d48342cf"
+  },
+  {
+    "id": "Index",
+    "source": "KÜ Kunda Mäe 20",
+    "date": null,
+    "archive_item": "2013fotod",
+    "url": "https://web.archive.org/web/20131106014521id_/http://kundamae20.ee/fotod/",
+    "role": "Archived album titles and dates",
+    "sha256": "81739318002b4830296bee2b15a01e2d6b66a940a79b1fdd24eebf52820fc160"
+  },
+  {
+    "id": "JanA",
+    "source": "KÜ Kunda Mäe 20",
+    "date": "2005-01-31",
+    "archive_item": "161_6119.JPG",
+    "url": "https://web.archive.org/web/20160420050725id_/http://kundamae20.ee/wp-content/gallery/elamu-eestvaade-31-01-05/161_6119.JPG",
+    "role": "Balcony boards, glazing, rug frame, covered entrances and planters",
+    "sha256": "2966621e4ecb29f6bcee1ea5dc2c605a0d9d179db18a4c361f8cea23ae92dfef"
+  },
+  {
+    "id": "JanB",
+    "source": "KÜ Kunda Mäe 20",
+    "date": "2005-01-31",
+    "archive_item": "161_6121.JPG",
+    "url": "https://web.archive.org/web/20160420012130id_/http://kundamae20.ee/wp-content/gallery/elamu-eestvaade-31-01-05/161_6121.JPG",
+    "role": "Door, rail, concrete hood, steps, eastern rug frame",
+    "sha256": "ae25d5fd0cfe324d4d907416d18300e75565eca87594042ec8baa45ad53aaa07"
+  },
+  {
+    "id": "OctA",
+    "source": "KÜ Kunda Mäe 20",
+    "date": "2005-10-03",
+    "archive_item": "204_0479.jpg",
+    "url": "https://web.archive.org/web/20160420130110id_/http://kundamae20.ee/wp-content/gallery/parkla-asfalteerimine/204_0479.jpg",
+    "role": "End panels and exposed plinth before later insulation",
+    "sha256": "92a98cd896268be68af2fe857e1712efff31e1b633aadc16334f15093fff57f3"
+  },
+  {
+    "id": "OctB",
+    "source": "KÜ Kunda Mäe 20",
+    "date": "2005-10-03",
+    "archive_item": "204_0475.jpg",
+    "url": "https://web.archive.org/web/20160418170122id_/http://kundamae20.ee/wp-content/gallery/parkla-asfalteerimine/204_0475.jpg",
+    "role": "Rear parking work and bins",
+    "sha256": "f474534679ddc8a23496b2742289782a79cb39c21a19db9564f38ca49614157b"
+  },
+  {
+    "id": "West",
+    "source": "KÜ Kunda Mäe 20",
+    "date": "2007-02-15",
+    "archive_item": "289_8979.JPG",
+    "url": "https://web.archive.org/web/20160418172038id_/http://kundamae20.ee/wp-content/gallery/elamu-rodud-15-02-07/289_8979.JPG",
+    "role": "Older west end, first entrance and second rug frame",
+    "sha256": "d9d699bab7308ba6e669af7c4f5c82d02fcc2d9b275ddc1279cf6e61e355c77d"
+  },
+  {
+    "id": "East",
+    "source": "KÜ Kunda Mäe 20",
+    "date": "2007-02-15",
+    "archive_item": "289_8995.JPG",
+    "url": "https://web.archive.org/web/20160420005916id_/http://kundamae20.ee/wp-content/gallery/elamu-rodud-15-02-07/289_8995.JPG",
+    "role": "Eastern frame from another angle",
+    "sha256": "ed60972c3f129e558985ba6352d0e4d9c11264e5cdec4080fee16e18b6cfd59b"
+  },
+  {
+    "id": "289_8988",
+    "source": "KÜ Kunda Mäe 20",
+    "date": "2007-02-15",
+    "archive_item": "289_8988.JPG",
+    "url": "https://web.archive.org/web/20160418111315id_/http://kundamae20.ee/wp-content/gallery/elamu-rodud-15-02-07/289_8988.JPG",
+    "role": "Old timber balcony fronts and railing details",
+    "sha256": "9a997dadb36be730d5b92b6ae11e52dc07fd90a858638daab402b5431ba28a67"
+  },
+  {
+    "id": "289_8989",
+    "source": "KÜ Kunda Mäe 20",
+    "date": "2007-02-15",
+    "archive_item": "289_8989.JPG",
+    "url": "https://web.archive.org/web/20160419214603id_/http://kundamae20.ee/wp-content/gallery/elamu-rodud-15-02-07/289_8989.JPG",
+    "role": "Old timber balcony fronts and railing details",
+    "sha256": "07e50792e01f4a90f5042d7d5364850c099110a888e167ece3dec7f0a23102f7"
+  },
+  {
+    "id": "New",
+    "source": "KÜ Kunda Mäe 20",
+    "date": "2007-04-30",
+    "archive_item": "302_0284.JPG",
+    "url": "https://web.archive.org/web/20160419191918id_/http://kundamae20.ee/wp-content/gallery/uued-rodud-30-04-07/302_0284.JPG",
+    "role": "Post-renovation balcony materials excluded from 2005",
+    "sha256": "91aa2d08b309c71ed06db2989e02b763e698599cfbea8029da31e6057508e442"
+  },
+  {
+    "id": "Log",
+    "source": "KÜ Kunda Mäe 20",
+    "date": "2000–2011",
+    "archive_item": "Tehtud-tööd-2000-2011.doc",
+    "url": "https://web.archive.org/web/20160315103952id_/http://kundamae20.ee/wp-content/uploads/2012/01/Tehtud-t%C3%B6%C3%B6d-2000-2011.doc",
+    "role": "Association work history, especially 4–11, 23, 30, 33–34, 38 and 42–43",
+    "sha256": "71a92a8059135339742122fb0b71096d0b0fe35e073a4378beb21e6686313b5e"
+  },
+  {
+    "id": "2012",
+    "source": "KÜ Kunda Mäe 20, annual report",
+    "date": "2012",
+    "role": "End wall insulation, page 3",
+    "url": "https://ariregister.rik.ee/est/company/80121539/file/9001087105"
+  },
+  {
+    "id": "2018",
+    "source": "KÜ Kunda Mäe 20, annual report",
+    "date": "2018",
+    "role": "Front stair ramps in August, page 3",
+    "url": "https://ariregister.rik.ee/est/company/80121539/file/9006270351"
+  },
+  {
+    "id": "EHR",
+    "title": "Estonian building register 108004494",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004494",
+    "role": "Building identity and present records"
+  },
+  {
+    "id": "Memory",
+    "source": "Local recollection supplied for this project",
+    "role": "Metal rug-beating frames likely at both ends of the lawn facing Mäe 16. The finished end walls were remembered as a later change. Rear swing frame recalled."
+  }
+]

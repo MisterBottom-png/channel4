@@ -1,0 +1,15 @@
+{
+  "source": "TR05",
+  "year": 2005,
+  "measure": "annual average vehicles per day on road segment",
+  "vehicles": ["passenger cars and vans", "lorries and buses", "vehicle combinations"],
+  "limits": "Keep missing town data null. The first share vector sums to 98 in the source. These are calibration references on outer roads only.",
+  "segments": [
+    {"road":20,"km":[0,13.380],"aadt":1850,"shares_pct":[62,12,24]},
+    {"road":20,"km":[13.380,16.887],"aadt":null,"shares_pct":null,"town_section":true},
+    {"road":20,"km":[16.887,26.467],"aadt":920,"shares_pct":[56,14,30]},
+    {"road":17172,"km":[0,6.236],"aadt":323,"shares_pct":null},
+    {"road":17158,"km":[1.554,9.393],"aadt":188,"shares_pct":null}
+  ],
+  "later_bus_reference":{"source":"M07 p2","route":15,"dates":["2007-06-01","2007-08-31"],"condition":"sunny weather","stops_local_time":{"Pargi":["10:40","15:40"],"Võidu":["10:45","15:45"]},"verified_for_2005":false}
+}

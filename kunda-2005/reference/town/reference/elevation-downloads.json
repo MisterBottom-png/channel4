@@ -1,0 +1,284 @@
+[
+  {
+    "source": "596642_2019_madal.laz",
+    "bytes": 69843607,
+    "sha256": "faf7f2061701ae5b94cb4e6cf7b7818bf949a9cbea3889cd96690b45a221c623",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=596642&andmetyyp=lidar_laz_madal&dl=1&f=596642_2019_madal.laz&page_id=614"
+  },
+  {
+    "source": "596642_2009_tava.laz",
+    "bytes": 958993,
+    "sha256": "95a4bdf60ecee71d90234565ddf6439592af7ef34b425de2ca65152e17bfb6b9",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=596642&andmetyyp=lidar_laz_tava&dl=1&f=596642_2009_tava.laz&page_id=614"
+  },
+  {
+    "source": "596643_2009_tava.laz",
+    "bytes": 1380829,
+    "sha256": "2c0b0495794e660624281eb20eac283317034db5c0ad4beeb42a297d012719c6",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=596643&andmetyyp=lidar_laz_tava&dl=1&f=596643_2009_tava.laz&page_id=614"
+  },
+  {
+    "source": "597641_2009_tava.laz",
+    "bytes": 1448585,
+    "sha256": "da78d4f6e04ef75f44765c7a67a14fcd5d2447e3204725a37beb61814a435f12",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597641&andmetyyp=lidar_laz_tava&dl=1&f=597641_2009_tava.laz&page_id=614"
+  },
+  {
+    "source": "597642_2019_madal.laz",
+    "bytes": 178198407,
+    "sha256": "ec4ba96e5f0f8e98e41d0ade0877897bcc5f3a5ce9fdd7c371ef0b1d5735cbf6",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597642&andmetyyp=lidar_laz_madal&dl=1&f=597642_2019_madal.laz&page_id=614"
+  },
+  {
+    "source": "597642_2009_tava.laz",
+    "bytes": 920848,
+    "sha256": "34e6b55bb75a346640111e683b4a65127d0cdc87bd80a092525af4e5633134f9",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597642&andmetyyp=lidar_laz_tava&dl=1&f=597642_2009_tava.laz&page_id=614"
+  },
+  {
+    "source": "597643_2019_madal.laz",
+    "bytes": 250884400,
+    "sha256": "23e8cec6f42e85b638cca89e48829f4446bcaba8ce93e7ae5c38721731f36427",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597643&andmetyyp=lidar_laz_madal&dl=1&f=597643_2019_madal.laz&page_id=614"
+  },
+  {
+    "source": "597643_2009_tava.laz",
+    "bytes": 1315082,
+    "sha256": "1aaea35729f0b2e72432fe00b829559570feb57235724bbc01a7e301eff3db52",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597643&andmetyyp=lidar_laz_tava&dl=1&f=597643_2009_tava.laz&page_id=614"
+  },
+  {
+    "source": "597644_2009_tava.laz",
+    "bytes": 917621,
+    "sha256": "b9834a8bd560b8e9abcb3f379ca5d29844933d429bd71a5d1d2146530de29d4f",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597644&andmetyyp=lidar_laz_tava&dl=1&f=597644_2009_tava.laz&page_id=614"
+  },
+  {
+    "source": "598641_2019_madal.laz",
+    "bytes": 299488987,
+    "sha256": "4775828aaa15cd8c88b60b507526ec4e0e8b3cb54a38dc27f6812f40ad29d01c",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598641&andmetyyp=lidar_laz_madal&dl=1&f=598641_2019_madal.laz&page_id=614"
+  },
+  {
+    "source": "598641_2009_tava.laz",
+    "bytes": 1803556,
+    "sha256": "5ca1ce27dedd689791927d7c22e46dc1344872aeac468f6621926cb44eee8c49",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598641&andmetyyp=lidar_laz_tava&dl=1&f=598641_2009_tava.laz&page_id=614"
+  },
+  {
+    "source": "598642_2019_madal.laz",
+    "bytes": 205218375,
+    "sha256": "e8d0b1cbcb7b3b3b183c276ab633e9e68aca51eeef2eed67804c17de8ceecc27",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598642&andmetyyp=lidar_laz_madal&dl=1&f=598642_2019_madal.laz&page_id=614"
+  },
+  {
+    "source": "598642_2014_madal.laz",
+    "bytes": 7361953,
+    "sha256": "2ca32602a962d2d2cc0e4c6e88fb4f2b6b99fb46ab7554091650b25cf3e1f1fe",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598642&andmetyyp=lidar_laz_madal&dl=1&f=598642_2014_madal.laz&page_id=614"
+  },
+  {
+    "source": "598642_2009_tava.laz",
+    "bytes": 1334606,
+    "sha256": "fb1794c5a1359ab5cc6cf9ec7de5b6631a68dbc6625b8a0426f81f55a40c7b1b",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598642&andmetyyp=lidar_laz_tava&dl=1&f=598642_2009_tava.laz&page_id=614"
+  },
+  {
+    "source": "598643_2019_madal.laz",
+    "bytes": 278347064,
+    "sha256": "54081ae26430f43c90439b881670e4db4d6b42b74adb43a3fa711fdc87f8205f",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598643&andmetyyp=lidar_laz_madal&dl=1&f=598643_2019_madal.laz&page_id=614"
+  },
+  {
+    "source": "598643_2009_tava.laz",
+    "bytes": 1555271,
+    "sha256": "7b617457086bf481aa76b5441402ab57e81836db3a3ee5a8bec861d1ff7fac16",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598643&andmetyyp=lidar_laz_tava&dl=1&f=598643_2009_tava.laz&page_id=614"
+  },
+  {
+    "source": "598644_2019_madal.laz",
+    "bytes": 187893862,
+    "sha256": "60f5bc34651bd31616291ea40ec92af1ec14005f860273f76d8a591612c3c481",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598644&andmetyyp=lidar_laz_madal&dl=1&f=598644_2019_madal.laz&page_id=614"
+  },
+  {
+    "source": "598644_2009_tava.laz",
+    "bytes": 1160672,
+    "sha256": "50c25260a61d5a5e855a100fb062318da3cdd94fe762a3ac70bff2f664f97f55",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598644&andmetyyp=lidar_laz_tava&dl=1&f=598644_2009_tava.laz&page_id=614"
+  },
+  {
+    "source": "598645_2009_tava.laz",
+    "bytes": 1121239,
+    "sha256": "e4e346a6b437f5d721f7c1329d7fbd6edccd9dfe6a4b9db075c50038da17a4ba",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598645&andmetyyp=lidar_laz_tava&dl=1&f=598645_2009_tava.laz&page_id=614"
+  },
+  {
+    "source": "599641_2019_madal.laz",
+    "bytes": 488071887,
+    "sha256": "2c9f5c3dcff988f034e0b8057cb844a5ad2a99e0de3d0fa637426c07629f968a",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=599641&andmetyyp=lidar_laz_madal&dl=1&f=599641_2019_madal.laz&page_id=614"
+  },
+  {
+    "source": "599641_2009_tava.laz",
+    "bytes": 2147861,
+    "sha256": "9a933ca67794f12706232b445d19373aff22edb2eb69b961bdc8d825df8b2f1f",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=599641&andmetyyp=lidar_laz_tava&dl=1&f=599641_2009_tava.laz&page_id=614"
+  },
+  {
+    "source": "599642_2019_madal.laz",
+    "bytes": 339174943,
+    "sha256": "bbba1c2febe1f40d20de22f3c93ba1837b2eca0f4ad066fcd7df07c4c4ae1bcd",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=599642&andmetyyp=lidar_laz_madal&dl=1&f=599642_2019_madal.laz&page_id=614"
+  },
+  {
+    "source": "599642_2009_tava.laz",
+    "bytes": 1729027,
+    "sha256": "d93b2f3096da96919508b9809b2a9f5b8aa6cc8f312b9b410ef322afbab8feda",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=599642&andmetyyp=lidar_laz_tava&dl=1&f=599642_2009_tava.laz&page_id=614"
+  },
+  {
+    "source": "599643_2019_madal.laz",
+    "bytes": 372753589,
+    "sha256": "4704113d55775def4016335f4dcea1d17bf116e95b020582901b9b036892d72b",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=599643&andmetyyp=lidar_laz_madal&dl=1&f=599643_2019_madal.laz&page_id=614"
+  },
+  {
+    "source": "599643_2009_tava.laz",
+    "bytes": 2136795,
+    "sha256": "8416928f6e3e3f309cb9306d00c029b3412ed421438de456ebaefaa78a11a8e1",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=599643&andmetyyp=lidar_laz_tava&dl=1&f=599643_2009_tava.laz&page_id=614"
+  },
+  {
+    "source": "599644_2019_madal.laz",
+    "bytes": 497906581,
+    "sha256": "e8717622482e25193af5578cd566887582237f02606859748c79017d15beb7a1",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=599644&andmetyyp=lidar_laz_madal&dl=1&f=599644_2019_madal.laz&page_id=614"
+  },
+  {
+    "source": "599644_2009_tava.laz",
+    "bytes": 2616335,
+    "sha256": "cf43fa5b657bbe1ffdd9d525631cccc3032cf64aac49abf7ce2cf19181286448",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=599644&andmetyyp=lidar_laz_tava&dl=1&f=599644_2009_tava.laz&page_id=614"
+  },
+  {
+    "source": "599645_2009_tava.laz",
+    "bytes": 2628981,
+    "sha256": "913ee9817cafed23932492d075683e041ada1a1967f0fe50751031f57327195d",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=599645&andmetyyp=lidar_laz_tava&dl=1&f=599645_2009_tava.laz&page_id=614"
+  },
+  {
+    "source": "600641_2009_tava.laz",
+    "bytes": 587461,
+    "sha256": "b0855dc7daf6a91207060661bc74f2c49eff3670909a3a50a5de670927bdff4e",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=600641&andmetyyp=lidar_laz_tava&dl=1&f=600641_2009_tava.laz&page_id=614"
+  },
+  {
+    "source": "600642_2019_madal.laz",
+    "bytes": 114212395,
+    "sha256": "6e17bb1672b02f57a0a785edd49f9f028c409b4022c3f2c03b79c27c9515cd58",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=600642&andmetyyp=lidar_laz_madal&dl=1&f=600642_2019_madal.laz&page_id=614"
+  },
+  {
+    "source": "600642_2009_tava.laz",
+    "bytes": 1123034,
+    "sha256": "de63e73d1f518d13ea1e48a88ca9be88bf8695ead5834c18018ba45b17a75a8d",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=600642&andmetyyp=lidar_laz_tava&dl=1&f=600642_2009_tava.laz&page_id=614"
+  },
+  {
+    "source": "600643_2019_madal.laz",
+    "bytes": 237775328,
+    "sha256": "0168a801a476c6a6bd016005d4f10d325b0df742c42ce2330ff9061dee03b1ce",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=600643&andmetyyp=lidar_laz_madal&dl=1&f=600643_2019_madal.laz&page_id=614"
+  },
+  {
+    "source": "600643_2009_tava.laz",
+    "bytes": 1779971,
+    "sha256": "e1a65243cfb6ab71c565e496276acffe5d576f5a61338a2cb32bcf9d265e4653",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=600643&andmetyyp=lidar_laz_tava&dl=1&f=600643_2009_tava.laz&page_id=614"
+  },
+  {
+    "source": "600644_2019_madal.laz",
+    "bytes": 222396584,
+    "sha256": "1d469aff11678af5d01afdd737c4e9c4c5a8cac693780f789d885b6dbdf84bf8",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=600644&andmetyyp=lidar_laz_madal&dl=1&f=600644_2019_madal.laz&page_id=614"
+  },
+  {
+    "source": "600644_2009_tava.laz",
+    "bytes": 1798936,
+    "sha256": "b18d20835aa7cd355f7ba89f2310397425a28fcbf5bdcedc6ab3349351f06459",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=600644&andmetyyp=lidar_laz_tava&dl=1&f=600644_2009_tava.laz&page_id=614"
+  },
+  {
+    "source": "600645_2009_tava.laz",
+    "bytes": 2831210,
+    "sha256": "35e869aa0ad8470a1d19c6f490dbf74ea05066b7a64c14eba3898d9ff5e44b10",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=600645&andmetyyp=lidar_laz_tava&dl=1&f=600645_2009_tava.laz&page_id=614"
+  },
+  {
+    "source": "601643_2019_madal.laz",
+    "bytes": 51586356,
+    "sha256": "2da9fbd56e2a1ebae461e9f864bc3158d41956377fd373004784e26f737d5a2a",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=601643&andmetyyp=lidar_laz_madal&dl=1&f=601643_2019_madal.laz&page_id=614"
+  },
+  {
+    "source": "601643_2009_tava.laz",
+    "bytes": 483178,
+    "sha256": "e74fd4b381795effcbccf4e744373caae857e9ca830ac381e72fd1c4c984a169",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=601643&andmetyyp=lidar_laz_tava&dl=1&f=601643_2009_tava.laz&page_id=614"
+  },
+  {
+    "source": "601644_2019_madal.laz",
+    "bytes": 51315885,
+    "sha256": "b84fe784c33b6f355d055b36eaa1827fa1e99815960111398753e4b26060848e",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=601644&andmetyyp=lidar_laz_madal&dl=1&f=601644_2019_madal.laz&page_id=614"
+  },
+  {
+    "source": "601644_2009_tava.laz",
+    "bytes": 482842,
+    "sha256": "2acddc0794f8297f60169a309282cc650e226cae0198af58238690a17002dbd4",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=601644&andmetyyp=lidar_laz_tava&dl=1&f=601644_2009_tava.laz&page_id=614"
+  },
+  {
+    "source": "601645_2009_tava.laz",
+    "bytes": 569478,
+    "sha256": "50a5288e4f6773200db34c5e2d6846cdf0cd45cd02d73d4c06cc763c418fa42f",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=601645&andmetyyp=lidar_laz_tava&dl=1&f=601645_2009_tava.laz&page_id=614"
+  },
+  {
+    "source": "64943_dem_1m_2017-2020.tif",
+    "bytes": 64536106,
+    "sha256": "f8d2f8f8ca04952efb1f7547ec1e31d5eb03521595b87bca25cb1f3983dd670b",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&dl=1&f=64943_dem_1m_2017-2020.tif&page_id=614"
+  },
+  {
+    "source": "64944_dem_1m_2017-2020.tif",
+    "bytes": 64288567,
+    "sha256": "77276803e6f6b427ba79dca82f83e0e2e1a3050b6443e0412bfb432b37831474",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64944&andmetyyp=dem_1m_geotiff&dl=1&f=64944_dem_1m_2017-2020.tif&page_id=614"
+  },
+  {
+    "source": "74041_dem_1m_2017-2020.tif",
+    "bytes": 9938452,
+    "sha256": "a95738a2885dc9870ce0a8891d1b7781308b57dca65d0e8a93d51a79b36b9a3c",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=74041&andmetyyp=dem_1m_geotiff&dl=1&f=74041_dem_1m_2017-2020.tif&page_id=614"
+  },
+  {
+    "source": "74042_dem_1m_2017-2020.tif",
+    "bytes": 46877346,
+    "sha256": "4712ec49ecb2a9a05a3e9abf9cbfea6834bd5fc3a6c290f35d119ce21e767202",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=74042&andmetyyp=dem_1m_geotiff&dl=1&f=74042_dem_1m_2017-2020.tif&page_id=614"
+  },
+  {
+    "source": "6494_chm_2008-2011.tif",
+    "bytes": 2423928,
+    "sha256": "0de15d78ff35f84747acba934cdae27f3c12153f5a3e3c55c89c7698bdb93be3",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=6494&andmetyyp=chm_geotiff&dl=1&f=6494_chm_2008-2011.tif&page_id=614"
+  },
+  {
+    "source": "7404_chm_2008-2011.tif",
+    "bytes": 723520,
+    "sha256": "3d1b4c375cb42197000640bcdeaea74aad45714d2ac56277b0a1d11e5c4e84c9",
+    "download": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=7404&andmetyyp=chm_geotiff&dl=1&f=7404_chm_2008-2011.tif&page_id=614"
+  }
+]

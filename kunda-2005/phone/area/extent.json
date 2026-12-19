@@ -1,0 +1,29 @@
+{
+  "bbox_EPSG3301_W_S_E_N": [
+    641488,
+    6598732,
+    641863,
+    6599098
+  ],
+  "pixel_m": 1,
+  "original_sources": [
+    "data/dates/Earlier.jpg",
+    "data/dates/Later.jpg"
+  ],
+  "credit": "Maa- ja Ruumiamet",
+  "method": "Unresampled windows extracted by the original Kunda case generator.",
+  "default_tasks": [
+    "H0409",
+    "H0364",
+    "H0417",
+    "H0304",
+    "H0354",
+    "H0288",
+    "H0290",
+    "H0268",
+    "H0330",
+    "H0257",
+    "G0314",
+    "H0402"
+  ]
+}

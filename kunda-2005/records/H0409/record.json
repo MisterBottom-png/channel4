@@ -1,0 +1,273 @@
+{
+  "id": "H0409",
+  "target": "2005-06",
+  "summary": "",
+  "decision": "",
+  "decision_sources": [],
+  "reason": "",
+  "linked_ids": [],
+  "conflicts": [],
+  "follow_up": [],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "Local orthophoto K01",
+        "query": "Direct image inspection of the central roof and neighbouring lawn",
+        "outcome": "Broad layout visible. Separate thin lawn structures cannot be resolved.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "Local comparison mosaics",
+        "query": "Inspect roof alignment and neighbouring access across the three periods",
+        "outcome": "The positions are compatible. Investigate renovation history separately.",
+        "refs": [
+          "EARLY",
+          "A05",
+          "LATE"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [],
+    "period_images_ET": [],
+    "period_images_RU": [],
+    "archives_press_video": [],
+    "construction_and_changes": [],
+    "height_and_ground": [],
+    "street_and_adjacent_views": []
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "location": "records/H0409/inputs/aerial-2005.png",
+      "pinpoint": "K01. 430 × 338 px. H0409 near (215,169). H0364 near (196,87).",
+      "observation": "Two elongated roofs frame a shared open strip. Light paths cross the strip and there are small vehicle-like shapes on the hard surface. A dark roof shadow obscures part of the gap.",
+      "visual_check": "The lower of two aligned roofs, with an east neighbour across the path and an angled block to the west.",
+      "june_use": "Supports the layout in 2005. Fine yard fittings and exact ground levels are unresolved.",
+      "target_supported": false,
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "basis": "Source layer year or date range. Local capture day unresolved."
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "location": "records/H0409/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite, 215 × 169 px. Middle long building centred near (108,84).",
+      "observation": "A long roof already occupies this part of the block. The monochrome image shows the west approach.",
+      "visual_check": "Aligned roofs and the western route allow comparison with A05.",
+      "june_use": "Earlier continuity clue only. Recheck changes from this undated local exposure.",
+      "target_supported": false,
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "basis": "Source layer year or date range. Local capture day unresolved."
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "location": "records/H0409/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic, 215 × 169 px. Middle of frame near (108,84).",
+      "observation": "A similar long roof and the open space to the north can still be distinguished. The shadow changes in breadth and tone.",
+      "visual_check": "The same approximate orientation and the southern large roof locate the central block.",
+      "june_use": "Later outline comparison only. Surface and colour changes require dated evidence.",
+      "target_supported": false,
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "basis": "Source layer year or date range. Local capture day unresolved."
+    }
+  },
+  "findings": {
+    "identity_and_use": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "june_existence_and_condition": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "construction_and_materials": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "basement_plinth_raised_voids": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "left_return": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "right_return": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "window_and_door_schedule": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "balconies_galleries_canopies": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "route_to_street_and_next_junction": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    }
+  },
+  "objects": [],
+  "shared_object_refs": [],
+  "parts": [],
+  "validation": [],
+  "model_limit": ""
+}

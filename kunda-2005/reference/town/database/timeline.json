@@ -1,0 +1,180 @@
+[
+  {
+    "anchors": [
+      "H0763"
+    ],
+    "feature": "Humana",
+    "event_from": "2005-02-07",
+    "event_to": "2005-10-15",
+    "june_action": "active",
+    "evidence": "HUM",
+    "detail": "Keep business. Exact sign and display unknown."
+  },
+  {
+    "anchors": [
+      "H0696"
+    ],
+    "feature": "Kasemäe 12 shop",
+    "event_from": null,
+    "event_to": null,
+    "june_action": "phase_uncertain",
+    "evidence": "G05, A05, REG, W09",
+    "detail": "Construction variant. Do not assume open in June."
+  },
+  {
+    "anchors": [
+      "L0722"
+    ],
+    "feature": "Dry-bulk terminal",
+    "event_from": "2005-04",
+    "event_to": null,
+    "june_action": "include",
+    "evidence": "W09, T04, REG, A05",
+    "detail": "Use approximate later envelope only."
+  },
+  {
+    "anchors": [
+      "L0725"
+    ],
+    "feature": "Technical centre",
+    "event_from": "2002",
+    "event_to": null,
+    "june_action": "include",
+    "evidence": "REG, A05",
+    "detail": "Match the stepped plan."
+  },
+  {
+    "anchors": [
+      "V001",
+      "V002",
+      "V003",
+      "V004",
+      "V005",
+      "V006",
+      "V007"
+    ],
+    "feature": "Liquid terminal",
+    "event_from": "2005-03",
+    "event_to": null,
+    "june_action": "include_group",
+    "evidence": "W09, T04, A05",
+    "detail": "Seven largest visible roof signatures, not a census. See circular-tops.jsonl."
+  },
+  {
+    "anchors": [
+      "L0821",
+      "L0876",
+      "L0914"
+    ],
+    "feature": "Later storage halls",
+    "event_from": null,
+    "event_to": null,
+    "june_action": "omit",
+    "evidence": "A05, REG",
+    "detail": "2015, 2020 and 2022 first-use dates."
+  },
+  {
+    "anchors": [
+      "H0517"
+    ],
+    "feature": "Mill site",
+    "event_from": "2004",
+    "event_to": "2006",
+    "june_action": "construction",
+    "evidence": "CELL, C04, C05, A05",
+    "detail": "Apply to all historical Jaama 21 records."
+  },
+  {
+    "anchors": [
+      "H0297"
+    ],
+    "feature": "Church bell support",
+    "event_from": "2006-03-06",
+    "event_to": "2006-05",
+    "june_action": "keep_earlier",
+    "evidence": "BEL, B06, B07",
+    "detail": "Use the exposed bell and earlier support in June 2005."
+  },
+  {
+    "anchors": [
+      "H0518"
+    ],
+    "feature": "Club entrance",
+    "event_from": "2006",
+    "event_to": null,
+    "june_action": "keep_earlier",
+    "evidence": "S07",
+    "detail": "Earlier balcony state. Exact repair history by window unknown."
+  },
+  {
+    "anchors": [
+      "H0745",
+      "L0745"
+    ],
+    "feature": "School and sports campus",
+    "event_from": null,
+    "event_to": null,
+    "june_action": "split",
+    "evidence": "SPO, SCH",
+    "detail": "One connected site with incomplete pool."
+  },
+  {
+    "anchors": [
+      "H0749"
+    ],
+    "feature": "School junction",
+    "event_from": null,
+    "event_to": null,
+    "june_action": "keep_earlier",
+    "evidence": "J07, A05",
+    "detail": "Use open junction in 2005. Anchor is the nearby tower."
+  },
+  {
+    "anchors": [
+      "H0889"
+    ],
+    "feature": "Cement approach",
+    "event_from": null,
+    "event_to": null,
+    "june_action": "include",
+    "evidence": "A05",
+    "detail": "Small roundabout north of works is already present. ID is plant anchor."
+  },
+  {
+    "anchors": [
+      "H0007",
+      "L0727"
+    ],
+    "feature": "Beach play equipment",
+    "event_from": "2006-08",
+    "event_to": "2007-07",
+    "june_action": "omit",
+    "evidence": "J07",
+    "detail": "Beach area anchors. New play kit and booths belong to later project."
+  },
+  {
+    "anchors": [
+      "H0207",
+      "H0660",
+      "H0873"
+    ],
+    "feature": "Deterioration",
+    "event_from": null,
+    "event_to": "2007-08",
+    "june_action": "do_not_backdate",
+    "evidence": "J07",
+    "detail": "Photography dates publication, not onset of damage."
+  },
+  {
+    "anchors": [
+      "H0033",
+      "H0034"
+    ],
+    "feature": "Sheet join",
+    "event_from": null,
+    "event_to": null,
+    "june_action": "check_union",
+    "evidence": "MAP",
+    "detail": "Shared edge at N 6600000. Do not duplicate."
+  }
+]

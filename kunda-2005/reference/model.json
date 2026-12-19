@@ -1,0 +1,490 @@
+{
+  "address": "Mäe tn 20, Kunda, Estonia",
+  "reference_month": "2005-06",
+  "status": "historical reconstruction of exterior and terrain, revised with association archive",
+  "feature": "H0364",
+  "year_first_use": 1983,
+  "floors": 5,
+  "GLB": {
+    "units": "metre",
+    "up": "Y",
+    "origin_L_EST97_E_N_height_m": [
+      641731.9065829408,
+      6598876.458968295,
+      49.0
+    ],
+    "horizontal_epsg": 3301,
+    "EN_matrix_for_local_XZ_columns": [
+      [
+        0.9704190570580429,
+        0.2414267046094502
+      ],
+      [
+        0.2414267046094502,
+        -0.9704190570580429
+      ]
+    ],
+    "equation": "[E, N] = [E0,N0] + M @ [X,Z]. Absolute survey elevation = 49 + Y.",
+    "site_X_bounds_m": [
+      -58,
+      58
+    ],
+    "site_Z_bounds_m": [
+      -33,
+      23
+    ],
+    "north_side": "negative Z, toward road",
+    "scale": 1
+  },
+  "building": {
+    "footprint_EPK_m": [
+      76.4,
+      11.6
+    ],
+    "main_envelope_model_m": [
+      76.6,
+      12.4
+    ],
+    "balcony_stacks_courtyard": 6,
+    "landing_stacks_road": 4,
+    "window_module_m": 3.04,
+    "floor_spacing_model_m": 2.84,
+    "top_coping_elevation_m": 66.265,
+    "model_roof_features": 22,
+    "roof_feature_columns": [
+      "x_m",
+      "z_m",
+      "width_m",
+      "depth_m"
+    ],
+    "roof_features": [
+      [
+        -36.62,
+        -0.82,
+        1.64,
+        0.81
+      ],
+      [
+        -30,
+        -2.8,
+        1.72,
+        0.87
+      ],
+      [
+        -30,
+        2,
+        1.72,
+        0.85
+      ],
+      [
+        -30,
+        3.94,
+        1.72,
+        0.86
+      ],
+      [
+        -26.6,
+        -2.38,
+        1.13,
+        1.07
+      ],
+      [
+        -21,
+        -2.34,
+        1.63,
+        1.67
+      ],
+      [
+        -18.34,
+        -0.87,
+        1.65,
+        0.84
+      ],
+      [
+        -15.25,
+        1.52,
+        1.59,
+        0.78
+      ],
+      [
+        -8.62,
+        2.75,
+        1.62,
+        0.8
+      ],
+      [
+        -8.62,
+        -2.75,
+        1.62,
+        0.8
+      ],
+      [
+        36.62,
+        -0.82,
+        1.64,
+        0.81
+      ],
+      [
+        30,
+        -2.8,
+        1.72,
+        0.87
+      ],
+      [
+        30,
+        2,
+        1.72,
+        0.85
+      ],
+      [
+        30,
+        3.94,
+        1.72,
+        0.86
+      ],
+      [
+        26.6,
+        -2.38,
+        1.13,
+        1.07
+      ],
+      [
+        21,
+        -2.34,
+        1.63,
+        1.67
+      ],
+      [
+        18.34,
+        -0.87,
+        1.65,
+        0.84
+      ],
+      [
+        15.25,
+        1.52,
+        1.59,
+        0.78
+      ],
+      [
+        8.62,
+        2.75,
+        1.62,
+        0.8
+      ],
+      [
+        8.62,
+        -2.75,
+        1.62,
+        0.8
+      ],
+      [
+        -3.3,
+        2.3,
+        1.62,
+        1.66
+      ],
+      [
+        -0.32,
+        -2.3,
+        1.64,
+        1.66
+      ]
+    ],
+    "EHR": "108004494",
+    "ETAK": 301545,
+    "survey_2009_ground_m": 49.73,
+    "survey_2009_upper_p95_m": 66.28,
+    "survey_2009_difference_m": 16.55,
+    "height_in_2005_m": null
+  },
+  "entrances": [
+    {
+      "side": "south",
+      "number_west_to_east": 1,
+      "bay_centre_x_m": -27.36,
+      "stair_centre_x_m": -27.36,
+      "top_edge_z_m": 7.79,
+      "bottom_edge_z_m": 8.428,
+      "landing_elevation_m": 50.299,
+      "foot_elevation_m": 49.746,
+      "model_risers": 3,
+      "model_rise_m": 0.1843,
+      "tread_depth_m": 0.319,
+      "stair_width_m": 2.314,
+      "status": "reconstruction, exact 2005 geometry unknown"
+    },
+    {
+      "side": "south",
+      "number_west_to_east": 2,
+      "bay_centre_x_m": -6.08,
+      "stair_centre_x_m": -6.08,
+      "top_edge_z_m": 7.79,
+      "bottom_edge_z_m": 8.428,
+      "landing_elevation_m": 50.299,
+      "foot_elevation_m": 49.761,
+      "model_risers": 3,
+      "model_rise_m": 0.1793,
+      "tread_depth_m": 0.319,
+      "stair_width_m": 2.314,
+      "status": "reconstruction, exact 2005 geometry unknown"
+    },
+    {
+      "side": "south",
+      "number_west_to_east": 3,
+      "bay_centre_x_m": 6.08,
+      "stair_centre_x_m": 6.08,
+      "top_edge_z_m": 7.79,
+      "bottom_edge_z_m": 8.428,
+      "landing_elevation_m": 50.299,
+      "foot_elevation_m": 49.797,
+      "model_risers": 3,
+      "model_rise_m": 0.1673,
+      "tread_depth_m": 0.319,
+      "stair_width_m": 2.314,
+      "status": "reconstruction, exact 2005 geometry unknown"
+    },
+    {
+      "side": "south",
+      "number_west_to_east": 4,
+      "bay_centre_x_m": 27.36,
+      "stair_centre_x_m": 27.36,
+      "top_edge_z_m": 7.79,
+      "bottom_edge_z_m": 8.428,
+      "landing_elevation_m": 50.299,
+      "foot_elevation_m": 49.718,
+      "model_risers": 3,
+      "model_rise_m": 0.1937,
+      "tread_depth_m": 0.319,
+      "stair_width_m": 2.314,
+      "status": "reconstruction, exact 2005 geometry unknown"
+    },
+    {
+      "side": "north",
+      "number_west_to_east": 1,
+      "bay_centre_x_m": -27.36,
+      "stair_centre_x_m": -26.723,
+      "top_edge_z_m": -7.39,
+      "bottom_edge_z_m": -9.19,
+      "landing_elevation_m": 50.286,
+      "foot_elevation_m": 49.188,
+      "model_risers": 7,
+      "model_rise_m": 0.1569,
+      "tread_depth_m": 0.3,
+      "stair_width_m": 1.415,
+      "status": "reconstruction, exact 2005 geometry unknown"
+    },
+    {
+      "side": "north",
+      "number_west_to_east": 2,
+      "bay_centre_x_m": -6.08,
+      "stair_centre_x_m": -5.443,
+      "top_edge_z_m": -7.39,
+      "bottom_edge_z_m": -9.19,
+      "landing_elevation_m": 50.286,
+      "foot_elevation_m": 49.18,
+      "model_risers": 7,
+      "model_rise_m": 0.158,
+      "tread_depth_m": 0.3,
+      "stair_width_m": 1.415,
+      "status": "reconstruction, exact 2005 geometry unknown"
+    },
+    {
+      "side": "north",
+      "number_west_to_east": 3,
+      "bay_centre_x_m": 6.08,
+      "stair_centre_x_m": 5.443,
+      "top_edge_z_m": -7.39,
+      "bottom_edge_z_m": -9.19,
+      "landing_elevation_m": 50.286,
+      "foot_elevation_m": 49.185,
+      "model_risers": 7,
+      "model_rise_m": 0.1573,
+      "tread_depth_m": 0.3,
+      "stair_width_m": 1.415,
+      "status": "reconstruction, exact 2005 geometry unknown"
+    },
+    {
+      "side": "north",
+      "number_west_to_east": 4,
+      "bay_centre_x_m": 27.36,
+      "stair_centre_x_m": 26.723,
+      "top_edge_z_m": -7.39,
+      "bottom_edge_z_m": -9.19,
+      "landing_elevation_m": 50.286,
+      "foot_elevation_m": 49.154,
+      "model_risers": 7,
+      "model_rise_m": 0.1617,
+      "tread_depth_m": 0.3,
+      "stair_width_m": 1.415,
+      "status": "reconstruction, exact 2005 geometry unknown"
+    }
+  ],
+  "uncertainties": [
+    "Summer condition and colour estimated from winter photographs and adjacent years.",
+    "Both rug frame locations are approximate. Western placement relies on later observations.",
+    "Front step count and dimensions are estimates. Snow hides the foot of the stairs. The rear flights were fitted to later points.",
+    "Exact stairwell window and lighting replacement dates in 2005 unknown.",
+    "Rear facade, individual openings, material colours, cars, planting and furniture have lower confidence.",
+    "No interiors or neighbouring buildings. Comparison renders add paving outside the surveyed rectangle.",
+    "Swing visible in October. June presence inferred. Pipe section, leg spread, paint and hangers approximate.",
+    "Background blocks are low-detail context in the matched October render only."
+  ],
+  "alternate_courtyard_risers": 4,
+  "default_exclusions": [
+    "Drying_lines",
+    "Four_1",
+    "Four_2",
+    "Four_3",
+    "Four_4"
+  ],
+  "rug_frames": [
+    {
+      "name": "Rug_frame_W",
+      "x": -25.28,
+      "z": 18.115,
+      "length_m": 4.07,
+      "height_m": 2.185,
+      "source": [
+        "Memory",
+        "West",
+        "2014/2019/2021 ALS"
+      ],
+      "status": "likely, 2005 position inferred from later evidence"
+    },
+    {
+      "name": "Rug_frame_E",
+      "x": 31.52,
+      "z": 15.29,
+      "length_m": 4.04,
+      "height_m": 1.94,
+      "source": [
+        "JanA",
+        "JanB",
+        "East",
+        "Memory"
+      ],
+      "status": "visible January 2005, placement and dimensions inferred"
+    }
+  ],
+  "omitted_later_changes": {
+    "2007": "Replaced balcony fronts and parking markings",
+    "2008–2011": "Later plinth insulation, repairs, rear basement windows, intercoms and loggia upgrades",
+    "2012": "End wall insulation",
+    "2018-08": "Front stair ramps"
+  },
+  "source_map": {
+    "court": [
+      "JanA",
+      "JanB",
+      "West",
+      "East"
+    ],
+    "gable": [
+      "OctA",
+      "West",
+      "2012"
+    ],
+    "rear_parking": [
+      "OctB",
+      "Log",
+      "A05",
+      "Rear477",
+      "Rear478"
+    ],
+    "roof_and_site": [
+      "A05",
+      "MAP",
+      "2009–2021 ALS"
+    ],
+    "steps": [
+      "JanB",
+      "Log",
+      "2018",
+      "2019/2021 ALS"
+    ],
+    "balconies": [
+      "JanA",
+      "JanB",
+      "West",
+      "East",
+      "New",
+      "Log"
+    ],
+    "swing": [
+      "Memory",
+      "Rear473",
+      "Rear476",
+      "Rear477",
+      "2019/2021 ALS"
+    ],
+    "assembly": [
+      "Audit",
+      "EHR",
+      "Log"
+    ]
+  },
+  "swing": {
+    "name": "Swing_frame",
+    "local_xz_midpoint_m": [
+      21.72,
+      -27.572499999999998
+    ],
+    "beam_endpoints_x_absoluteY_z_m": [
+      [
+        21.84,
+        51.069,
+        -28.965
+      ],
+      [
+        21.6,
+        51.069,
+        -26.18
+      ]
+    ],
+    "span_between_legs_m": 2.7953219850314204,
+    "average_beam_height_above_ground_m": 2.3772850886141423,
+    "feet_x_absoluteY_z_m": [
+      [
+        21.031994692527483,
+        48.63186703145256,
+        -29.03463061895634
+      ],
+      [
+        22.648005307472516,
+        48.60842987123153,
+        -28.89536938104366
+      ],
+      [
+        20.791994692527485,
+        48.77051139538933,
+        -26.24963061895634
+      ],
+      [
+        22.408005307472518,
+        48.75605134747003,
+        -26.11036938104366
+      ]
+    ],
+    "foot_spread_m": 1.622,
+    "top_radius_m": 0.041,
+    "leg_radius_m": 0.033,
+    "seat_in_mesh": false,
+    "status": "Bare steel A-frame visible in three 3 October 2005 photos. June presence inferred. Placement and size fitted to 2019 and 2021 returns. Foot spread, colours and fittings interpreted."
+  },
+  "assembly": {
+    "as_inspected": "2012-02",
+    "source": "Audit",
+    "year": 1983,
+    "apartments": 60,
+    "stairs": 4,
+    "clear_height_m": 2.5,
+    "external_panel": "lightweight concrete, 300 mm per audit. Registry label differs.",
+    "basement": "full unheated, block walls",
+    "horizontal_structure": "reinforced concrete panels",
+    "roof": "roll covering, internal drainage",
+    "foundation_detail": null,
+    "panel_series": null
+  },
+  "sha256_glb": "e6b759150358b1c7118383681d7c95c14583db3e34847b93038e7668e875648a"
+}

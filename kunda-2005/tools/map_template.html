@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kunda · June 2005 | Research map</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163d38;background:#f8f6ee;font:14px/1.5 system-ui,sans-serif;--line:#d7dfd7;--green:#14594d;--sub:#4c655e}
+button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);border-radius:8px;background:#fffefa;padding:8px 11px;font-weight:600;line-height:1.28}button:hover{background:#e8f0ea}button.active{background:var(--green);color:white;border-color:var(--green)}
+main{display:grid;grid-template-columns:365px 1fr;grid-template-rows:minmax(0,1fr);height:100dvh}aside{min-height:0;min-width:0;background:#faf9f3;display:flex;flex-direction:column;border-right:1px solid #b1bdb1;z-index:2}header{padding:21px 23px 15px;border-bottom:1px solid var(--line)}.eyebrow{letter-spacing:1.65px;font-size:10px;font-weight:750;color:#a1492d;text-transform:uppercase}.brand{display:flex;align-items:baseline;gap:12px}.brand strong{font:normal 37px/1.3 Georgia,serif}.sub{color:var(--sub);font-size:12px}#query{min-width:0;width:100%;border:1px solid #b3c2b9;border-radius:8px;padding:10px 12px;background:white;margin:14px 0 7px}select{background:#faf9f3;border:1px solid var(--line);border-radius:7px;min-width:0;font-size:12px;max-width:100%;padding:7px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.content{overflow:auto;flex:1;padding:18px 22px 50px;min-height:0}#detail h1{font:normal 28px/1.22 Georgia,serif;margin:6px 0}#detail h3{font-size:13px;font-weight:750;margin:18px 0 6px}#detail p{margin:7px 0 10px;color:#405c55;font-size:13px}#detail code{display:block;color:white;background:#193c37;padding:10px;font-size:12px;border-radius:6px;user-select:all;white-space:pre-wrap;overflow-wrap:anywhere}
+.badge{font-size:11px;background:#e6eee6;color:#184d43;padding:4px 8px;border-radius:5px;font-weight:650;letter-spacing:.2px}.item{margin-top:5px;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;width:100%;display:flex;align-items:baseline;gap:10px;background:transparent;padding:9px 0;font-size:13px}.item b{font:12px monospace;color:#00725e}.item small{font-weight:400}.item span{min-width:0;word-break:break-word}.box{padding:10px 12px;background:#f0ede1;border-radius:8px;margin:12px 0;font-size:12px}.section{border-top:1px solid var(--line);margin:14px 0;padding-top:12px}.arrows{display:flex;gap:7px;align-items:center;margin-top:12px}.nums{display:flex;justify-content:space-between;margin-top:4px}.nums span{font-size:12px}.nums b{font-weight:700;color:var(--green)}#map{min-width:0;min-height:0;position:relative;overflow:hidden;background:#dce4da}canvas{width:100%;height:100%;touch-action:none;display:block;cursor:grab}canvas:active{cursor:grabbing}.controls{position:absolute;left:15px;top:15px;display:flex;gap:4px;background:#faf9f3;padding:4px;border-radius:11px;box-shadow:0 2px 10px #0e302938;max-width:calc(100% - 30px);flex-wrap:wrap}.controls button{font-size:13px;background:transparent;border-color:transparent}.controls button.active{background:#12574c}.mini{position:absolute;right:15px;top:16px;display:grid;gap:6px}.mini button{font-size:19px;width:40px;height:40px;padding:1px;box-shadow:0 2px 12px #11231533}
+.readout{position:absolute;bottom:0;left:0;right:0;color:white;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:#122e2ce8;padding:10px 16px;font-size:11px}.key{display:flex;gap:12px;flex-wrap:wrap}.key span{display:inline-flex;align-items:center;gap:5px}.key i{width:10px;height:10px;border:1.6px solid currentColor}.key span:nth-child(1){color:#ffe49e}.key span:nth-child(2){color:#ffb1e3}.key span:nth-child(3){color:#64ffdd}.key span:nth-child(4){color:#b0d1ff}
+#scale{border:solid white;border-width:0px 1.5px 2px;text-align:center;line-height:15px;font-size:10px;font-weight:bold;position:absolute;left:16px;bottom:57px;color:white;text-shadow:0 1px 5px #000;background:#14332bc2}.smallbtn{font-size:12px;padding:7px 9px}.note{font-size:12px}#close{float:right}summary{cursor:pointer;font-size:13px;font-weight:650;padding:9px 0}details{border-top:1px solid var(--line);margin-top:8px}#list{overflow-wrap:anywhere}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #ce7748;outline-offset:1px}#info{font-size:12px}
+@media(min-width:851px) and (max-width:945px){.controls button{font-size:11px;padding:7px}}
+@media(max-width:850px){main{grid-template-columns:1fr;grid-template-rows:45dvh 55dvh}#map{grid-row:1}aside{grid-row:2;border-right:0}header{padding:9px 14px}.brand strong{font-size:22px}.eyebrow{font-size:9px}.nums{margin:0}.nums span{font-size:11px}.content{padding:12px 14px 44px}#query{font-size:16px;padding:6px 10px;margin:6px 0 4px}select{padding:4px}.controls{left:6px;top:7px;gap:1px;padding:3px;max-width:calc(100% - 12px)}.controls button{font-size:11px;padding:7px 8px}.mini{top:53px;right:8px}.mini button{width:33px;height:33px}.readout{padding:6px 9px;font-size:9px;gap:4px}.key{gap:9px}#scale{bottom:42px;left:10px}.brand{justify-content:space-between}#detail h1{font-size:23px;margin:4px 0}}@media(max-width:850px) and (max-height:510px){main{grid-template-columns:285px 1fr;grid-template-rows:100dvh}aside{grid-column:1;grid-row:1}#map{grid-column:2}.content{padding-bottom:30px}}
+</style></head>
+<body><main><aside><header><div class="brand"><strong>Kunda</strong><span class="eyebrow">June 2005 &nbsp; / &nbsp; Research</span></div>
+<div class="nums" id="totals"></div>
+<input id="query" type="search" aria-label="Find a building or area" placeholder="Find an address, district or ID" autocomplete="off">
+<div class="grid"><select id="type" aria-label="Filter by task type"><option value="">All tasks</option><option value="H">Historical shapes</option><option value="L">Later candidates</option><option value="N">New discoveries</option><option value="G">Survey squares</option></select>
+<select id="status" aria-label="Filter by status"><option value="">All stages</option><option>open</option><option>started</option><option>parked</option><option>recheck</option><option>filed</option></select></div>
+</header><div class="content" id="scroll"><div id="list" hidden></div><div id="detail"></div></div></aside>
+<div id="map"><canvas id="canvas" aria-label="North-up map of Kunda with selectable buildings"></canvas>
+<div class="controls"><button data-mode="both" class="active">Both</button><button data-mode="aerial">2005 aerial</button><button data-mode="plan">Plan</button><button id="squares">Grid</button><button id="all">Town</button><button id="focus">Focus</button></div>
+<div class="mini"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button></div><div id="scale"></div>
+<div class="readout"><div class="key"><span><i></i>Historical</span><span><i></i>Later</span><span><i></i>Selected</span><span><i></i>Filed</span></div><span>↑ N &nbsp; · &nbsp; Maa- ja Ruumiamet, 2005 &nbsp; · &nbsp; 1 m preview</span></div>
+</div></main>
+<script>
+'use strict';
+const $=q=>document.getElementById(q), D=@@DATA@@,tiles=@@TILES@@,rows=D.rows, ids=Object.keys(rows),cv=$('canvas'),ct=cv.getContext('2d'),imgs={};
+const esc=s=>String(s??'').replace(/[<>"&']/g,c=>'&#'+c.charCodeAt(0)+';'),fmt=v=>v.toLocaleString('en-GB');
+let sel='H0409',x=0,y=0,z=1,W=0,H=0,mode='both',grid=false,started=false,town=false,ticket=false,first=0;
+const clamp=t=>Math.max(0.026,Math.min(17,t)),X=e=>W/2+(e-x)*z,Y=n=>H/2+(y-n)*z,U=u=>x+(u-W/2)/z,V=v=>y-(v-H/2)/z;
+const boxes=ids.filter(k=>k[0]!=='G'),areas=ids.filter(k=>k[0]==='G');
+$('totals').innerHTML=[['candidates',boxes],['areas',areas]].map(([t,q])=>'<span><b>'+q.filter(k=>rows[k].status==='filed').length+' / '+fmt(q.length)+'</b> '+t+' filed</span>').join('');
+function reset(){let [l,b,r,t]=town?[641220,6596590,645730,6601700]:rows[sel].box;x=(l+r)/2;y=(b+t)/2;let d=town?120:sel[0]==='G'?50:122;z=clamp(Math.min(W/(r-l+d),H/(t-b+d))*.90);draw()}
+function resize(){W=cv.clientWidth;H=cv.clientHeight;let s=Math.min(devicePixelRatio||1,2);cv.width=W*s;cv.height=H*s;ct.setTransform(s,0,0,s,0,0);if(!started){started=true;reset()}else draw()}
+function draw(){if(ticket)return;ticket=true;requestAnimationFrame(paint)}
+function rect(b){return [X(b[0]),Y(b[3]),(b[2]-b[0])*z,(b[3]-b[1])*z]}
+function shown(b,v=0){return X(b[2])>=-v&&X(b[0])<W+v&&Y(b[1])>=-v&&Y(b[3])<=H+v}
+function rings(a){for(let loop of a){for(let j=0;j<loop.length;j++){let p=loop[j];if(j)ct.lineTo(X(p[0]),Y(p[1]));else ct.moveTo(X(p[0]),Y(p[1]))}ct.closePath()}}
+function mark(k){let r=rows[k];ct.beginPath();if(r.geo)rings(r.geo);else if(k[0]==='G')ct.rect(...rect(r.box));else ct.arc(X(r.box[0]),Y(r.box[1]),5,0,Math.PI*2)}
+function paint(){ticket=false;let dark=mode!=='plan';ct.fillStyle=dark?'#34483e':'#f1efe6';ct.fillRect(0,0,W,H);
+if(dark)for(let [i,[u,v,sw,data]] of tiles.entries()){
+ let l=X(641000+u),t=Y(6601800-v),s=z*sw;
+ if(i&&(z<.38||l>W||l+s<0||t>H||t+s<0))continue;
+ if(!imgs[i]){let im=imgs[i]=new Image;im.onload=draw;im.src='data:image/webp;base64,'+data}
+ if(imgs[i].naturalWidth)ct.drawImage(imgs[i],l,t,s+.28,s+.28)
+}
+if(mode!=='aerial'){
+ct.beginPath();ct.rect(0,0,W,H);for(let poly of D.boundary)rings(poly);
+ct.fillStyle=dark?'#0c201f85':'#75998a41';ct.fill('evenodd');ct.strokeStyle=dark?'#f1f3df':'#257563';ct.lineWidth=1.6;ct.stroke();
+if(grid)for(let k of areas){let b=rows[k].box;if(!shown(b))continue;ct.fillStyle=rows[k].status==='filed'?'#86acff40':'#edfff40c';ct.fillRect(...rect(b));ct.strokeStyle=dark?'#efffed7f':'#9ab5ad';ct.lineWidth=.85;ct.strokeRect(...rect(b));if(z>.48){ct.fillStyle=dark?'#193331ee':'#d5e0dc';ct.fillRect(X(b[0])+4,Y(b[3])+4,45,18);ct.fillStyle=dark?'white':'#163d38';ct.font='bold 11px system-ui';ct.fillText(k,X(b[0])+7,Y(b[3])+17)}}
+for(let k of boxes){let r=rows[k];if(!shown(r.box)||k===sel)continue;let c=r.status==='filed'?(dark?'#b0d1ff':'#4667a3'):k[0]==='L'?(dark?'#fcb7e1':'#9a4680'):k[0]==='N'?'#ff8b38':(dark?'#ffe49e':'#986124');mark(k);ct.strokeStyle=c;ct.lineWidth=z>.5?1.2:.62;ct.fillStyle=c+(z>.6?'35':'92');ct.fill('evenodd');ct.stroke()}
+mark(sel);ct.lineWidth=4.8;ct.strokeStyle='#143932ae';ct.stroke();ct.lineWidth=2.9;ct.strokeStyle=dark?'#64ffdd':'#00654c';ct.fillStyle='#23dfb21d';ct.stroke();ct.fill('evenodd');
+let b=rows[sel].box,u=X((b[0]+b[2])/2),v=Y(b[3])-8;
+if(shown(b)&&v>37){let title=sel+'  ·  '+(sel[0]==='G'?'Area':rows[sel].title);ct.font='bold 12px system-ui';if(ct.measureText(title).width>W-45)title=sel;let w=ct.measureText(title).width+18;u=Math.max(w/2+5,Math.min(W-w/2-5,u));v=Math.min(H-60,Math.max(80,v));ct.fillStyle='#103a32';ct.fillRect(u-w/2,v-22,w,24);ct.fillStyle='white';ct.fillText(title,u-w/2+9,v-6)}
+}
+let dist=[1,2,5,10,20,50,100,200,500,1000,2000].filter(c=>c*z<=95).pop()||1;$('scale').style.width=(dist*z)+'px';$('scale').textContent=dist+' m'}
+function btn(k){return '<button class="item" data-id="'+k+'"><b>'+k+'</b><span>'+esc(rows[k].title)+'<br><small>'+esc(rows[k].kind)+' · '+esc(rows[k].status)+'</small></span></button>'}
+function details(){let o=rows[sel],n=ids.indexOf(sel);$('detail').innerHTML='<div class="eyebrow">'+sel+' &nbsp; / &nbsp; '+esc(o.zone)+'</div><h1>'+esc(o.title)+'</h1><span class="badge">'+esc(o.status)+(o.outcome?' · '+esc(o.outcome):'')+'</span> &nbsp; <span class="sub">'+esc(o.kind)+'</span>'+
+'<div class="arrows"><button class="smallbtn" data-id="'+ids[(n+ids.length-1)%ids.length]+'">← Previous</button><button class="smallbtn" data-id="'+ids[(n+1)%ids.length]+'">Next →</button><span class="sub">'+fmt(n+1)+' of '+fmt(ids.length)+'</span></div>'+
+(sel[0]==='G'?'<div class="box">'+fmt(o.a)+' m² within the historic boundary. Check all four quadrants and any unmarked roofs. '+o.points.length+' point leads.</div>':
+'<div class="box">'+(o.size[0]!=null?'<b>'+o.size.join(' × ')+' m</b> mapped extent<br>':'')+(o.year?'Map sheet '+o.year:'Later or new shape')+' · '+esc(o.ev||'review')+'<br>Initial action · '+esc(o.act.replaceAll('_',' '))+'</div><p>'+esc(o.note||'Check the building and every shared approach. The locator can be newer than the building.')+'</p>'+
+(o.hints.length?'<p>'+o.hints.map(esc).join(' · ')+'</p>':'')+'<h3>Mapped surroundings · 60 m</h3><div id="info">'+(Object.entries(o.context).map(([a,b])=>esc(a)+' × '+b).join(' &nbsp; · &nbsp; ')||'Widen the search to the next visible landmark.')+'</div><p>Map features are leads. Inspect the original imagery before interpreting them.</p>')+
+'<div class="section"><span class="eyebrow">Codex project</span><code>python kunda.py open '+sel+'</code><p>Open briefs/'+sel+'.md in the kit. The research record is stored separately from this map.</p></div>'+
+(o.cell?btn(o.cell):'')+(o.same&&o.same.length?'<details><summary>Same locator · '+o.same.length+'</summary>'+o.same.map(btn).join('')+'</details>':'')+
+'<details open><summary>'+(sel[0]==='G'?'Touching this square':'Nearby outlines')+' · '+o.near.length+'</summary>'+o.near.map(btn).join('')+'</details><div class="sub">A filed record can contain uncertainties. Historical and later outlines may represent the same site. Use the original 0.5 m imagery in the project for research.</div>'}
+function pick(k){if(!(k in rows))return;sel=k;town=false;$('query').value=$('type').value=$('status').value='';$('list').hidden=true;$('detail').hidden=false;$('scroll').scrollTop=0;details();if(k[0]==='G'){grid=true;$('squares').classList.add('active');if(mode==='aerial')setmode('both')}reset()}
+function clean(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+(tn|tee|tänav)\s+/g,' ').replace(/\s+/g,' ').trim()}
+function search(){let q=clean($('query').value),t=$('type').value,s=$('status').value,match=ids.filter(k=>(!t||k[0]===t)&&(!s||s===rows[k].status)&&clean(k+' '+rows[k].title+' '+rows[k].zone+' '+rows[k].kind).includes(q));$('list').hidden=false;$('detail').hidden=true;$('list').innerHTML='<button id="close" class="smallbtn">Back</button><b>'+fmt(match.length)+' matches</b><div class="sub">Choose a location to focus the map</div>'+match.map(btn).join('');$('close').onclick=()=>pick(sel);$('scroll').scrollTop=0}
+$('scroll').onclick=e=>{let b=e.target.closest('[data-id]');if(b)pick(b.dataset.id)};
+$('query').oninput=search;$('type').onchange=search;$('status').onchange=search;$('query').onkeydown=e=>{if(e.key==='Enter'&&$('list').querySelector('[data-id]'))$('list').querySelector('[data-id]').click();if(e.key==='Escape')pick(sel)};
+function setmode(k){mode=k;for(let b of document.querySelectorAll('[data-mode]'))b.classList.toggle('active',b.dataset.mode===k);draw()}
+for(let b of document.querySelectorAll('[data-mode]'))b.onclick=()=>setmode(b.dataset.mode);
+$('squares').onclick=()=>{grid=!grid;if(grid&&mode==='aerial')setmode('both');$('squares').classList.toggle('active',grid);draw()};
+$('all').onclick=()=>{town=true;reset()};$('focus').onclick=()=>{town=false;reset()};
+function zoom(a,u,v){let E=U(u),N=V(v);z=clamp(z*a);x=E-(u-W/2)/z;y=N+(v-H/2)/z;draw()}
+$('plus').onclick=()=>zoom(1.6,W/2,H/2);$('minus').onclick=()=>zoom(.625,W/2,H/2);
+cv.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0016),e.offsetX,e.offsetY)};
+let ptr=new Map,dragged=false,down=null;
+function uv(e){let b=cv.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,uv(e));down=uv(e);dragged=ptr.size>1};
+cv.onpointermove=e=>{let id=e.pointerId;if(!ptr.has(id))return;let p=ptr.get(id),q=uv(e);ptr.set(id,q);if(Math.hypot(q[0]-down[0],q[1]-down[1])>4)dragged=true;if(ptr.size===1){x+=(p[0]-q[0])/z;y-=(p[1]-q[1])/z;draw()}else{let a=Array.from(ptr.entries()).find(([j])=>j!==id)[1];let d=p=>Math.max(2,Math.hypot(p[0]-a[0],p[1]-a[1]));zoom(d(q)/d(p),a[0],a[1])}};
+cv.onpointercancel=e=>ptr.delete(e.pointerId);
+cv.onpointerup=e=>{ptr.delete(e.pointerId);if(dragged||ptr.size||mode==='aerial')return;let [u,v]=uv(e),a=U(u),b=V(v),hit=boxes.filter(k=>{let q=rows[k].box;if(a<q[0]-2/z||a>q[2]+2/z||b<q[1]-2/z||b>q[3]+2/z)return false;mark(k);return ct.isPointInPath(u*ct.getTransform().a,v*ct.getTransform().d,'evenodd')||!rows[k].geo});if(!hit.length&&grid)hit=areas.filter(k=>{let q=rows[k].box;return a>=q[0]&&a<q[2]&&b>=q[1]&&b<q[3]});if(hit.length)pick(hit[(hit.indexOf(sel)+1)%hit.length])};
+details();resize();new ResizeObserver(resize).observe(cv);
+</script></body></html>

@@ -1,0 +1,224 @@
+[
+  {
+    "id": "BND",
+    "title": "Maa- ja Ruumiamet • Municipal boundaries, 2005",
+    "url": "https://geoportaal.maaruum.ee/docs/haldus_asustus/ajaloolised/omavalitsus_2005.zip",
+    "scope": "2 December edition. Kunda linn, code 0345. All polygon parts retained."
+  },
+  {
+    "id": "B04",
+    "title": "Municipal boundaries, 2004",
+    "url": "https://geoportaal.maaruum.ee/docs/haldus_asustus/ajaloolised/omavalitsus_2004.zip",
+    "scope": "27 April edition. Used to check sensitivity of the 2005 limit."
+  },
+  {
+    "id": "A05",
+    "title": "Historical orthophoto service • of2005",
+    "url": "https://kaart.maaamet.ee/wms/ajalooline?request=GetCapabilities&service=WMS&version=1.1.1",
+    "scope": "GetCapabilities. Exact GetMap requests in maps/tiles.json. See also earlier and 2009 comparison layers."
+  },
+  {
+    "id": "FLY",
+    "title": "Orthophotography by year and project",
+    "url": "https://geoportaal.maaruum.ee/est/Ruumiandmed/Ortofotod/Ortofotod-aastate-ja-objektide-kaupa-p27.html",
+    "scope": "National 2005 acquisition window and ground sampling. The local day is unresolved."
+  },
+  {
+    "id": "MAP",
+    "title": "Eesti põhikaart • MapInfo archive, 1996–2007",
+    "url": "https://geoportaal.maaruum.ee/index.php?andmetyyp=ajaloolised&dl=1&f=EPK_Mapinfo_1996-2007.zip&kaardiruut=0&lang_id=1&page_id=612&plugin_act=otsing",
+    "scope": "Large ZIP. Sheet dates come from the kartogramm table. Areas, lines, symbols and labels."
+  },
+  {
+    "id": "HIST",
+    "title": "History of Estonian basic mapping",
+    "url": "https://geoportaal.maaruum.ee/est/ruumiandmed/topokaardid-ja-aluskaardid/eesti-pohikaart-1-10000/pohikaardistuse-ajalugu-p113.html",
+    "scope": "Production background for the 1:10,000 series."
+  },
+  {
+    "id": "REG",
+    "title": "ETAK • Buildings joined to the national building register",
+    "url": "https://geoportaal.maaruum.ee/est/ruumiandmed/eesti-topograafia-andmekogu/laadi-etak-andmed-alla-p609.html",
+    "scope": "Current extract. Spatial matches, first use, levels, locators, height fields and EHR links."
+  },
+  {
+    "id": "CAD",
+    "title": "Viru-Nigula cadastral units • GeoPackage",
+    "url": "https://s3.pilw.io/rp-kemit-kataster/ANDMED/Viru-Nigula_vald_KATASTER_GPKG.zip",
+    "scope": "Modern parcel labels only. No land ownership data included."
+  },
+  {
+    "id": "EHR",
+    "title": "Ehitisregister • Technical record example, Kasemäe 13",
+    "url": "https://livekluster.ehr.ee/api/building/v3/buildingData?ehr_code=108004396&json=true",
+    "scope": "Replace the numeric code for another building. Recorded construction and finishes may postdate 2005."
+  },
+  {
+    "id": "3D",
+    "title": "Maa- ja Ruumiamet • Viru-Nigula LoD2 CityGML",
+    "url": "https://geoportaal.maaruum.ee/index.php?andmetyyp=hooned_lod2&dl=1&f=hooned_lod2-Viru-Nigula_vald-citygml.zip&lang_id=1&page_id=833&plugin_act=otsing",
+    "scope": "Later laser survey geometry, 2019 and 2022 acquisition tags. See also the model guide."
+  },
+  {
+    "id": "PH",
+    "title": "Fotoladu • Oblique photographic archive",
+    "url": "https://fotoladu.maaruum.ee/",
+    "scope": "Individual credit, date, archive address and subject index in photos/catalogue.json."
+  },
+  {
+    "id": "LIC",
+    "title": "Maa- ja Ruumiamet • Open data terms",
+    "url": "https://geoportaal.maaruum.ee/docs/Avaandmed/ETAK_ruumiandmete_litsentsileping.pdf",
+    "scope": "Attribution and downstream conditions. The included English copy is dated 1 January 2025."
+  },
+  {
+    "id": "PLN",
+    "title": "Kunda linna üldplaneering • adopted 21 June 2001",
+    "url": "https://viru-nigula.ee/sites/default/files/documents/2025-12/KUNDA%20LINNA%20%C3%9CLDPLANEERING%20%28kehtestatud%20Kunda%20linnavolikogu%2021.06.2001%20m%C3%A4%C3%A4rusega%20nr%2020%29.pdf",
+    "scope": "PDF pp. 5–7, §§3.2.2–3 and 3.2.10. Housing, garage districts, business areas and road hierarchy."
+  },
+  {
+    "id": "SCH",
+    "title": "Kunda Ühisgümnaasium • Development plan, 2005–15",
+    "url": "https://www.riigiteataja.ee/aktilisa/4111/0201/2051/KYG_arengukava.pdf",
+    "scope": "PDF pp. 19 and 26. Repair programme and school merger."
+  },
+  {
+    "id": "SPO",
+    "title": "Kunda sports complex • Development plan, 2006–15",
+    "url": "https://www.riigiteataja.ee/aktilisa/4111/0201/2053/09.05.2006_10.pdf",
+    "scope": "PDF pp. 6, 10 and 12. Works completed, deficiencies, poplars, stadium and pool."
+  },
+  {
+    "id": "W09",
+    "title": "GeoBaltica • Kunda linna jäätmekava 2009–2013",
+    "url": "https://www.riigiteataja.ee/aktilisa/4070/5201/3067/KLVK_m10_lisa.pdf",
+    "scope": "PDF pp. 7 and 14. 2005 terminal commissioning and later retail locations."
+  },
+  {
+    "id": "RIV",
+    "title": "Kunda River • Environmental assessment of fish passages",
+    "url": "https://kliimaministeerium.ee/sites/default/files/documents/2021-06/Kunda%20j%C3%B5e%20KMH%20aruanne.pdf",
+    "scope": "PDF p. 31. Process-water dam construction year. Site work within the June window is undated."
+  },
+  {
+    "id": "L12",
+    "title": "Kunda health profile and plan, 2012–15",
+    "url": "https://www.riigiteataja.ee/aktilisa/4281/1201/2057/KLVK_m11_lisa.pdf",
+    "scope": "PDF p. 45. Retrospective context on older street lighting and traffic."
+  },
+  {
+    "id": "HUM",
+    "title": "Humana Estonia • Ajaloolised Humana poed",
+    "url": "https://humanae.ee/uudised/ajaloolised-humana-poed/",
+    "scope": "Entry for Kunda, Kasemäe 13. Opening on 7 February and closure from 15 October 2005."
+  },
+  {
+    "id": "HUMI",
+    "title": "Kasemäe 13 • Later street view in Humana’s account",
+    "url": "https://humanae.ee/wp-content/uploads/2025/12/Ajaloolised-poed-Kunda.jpg",
+    "scope": "Undated later exterior. Checked for frontage geometry only. Current business graphics excluded."
+  },
+  {
+    "id": "G05",
+    "title": "Äripäev • Gross expansion plans, 25 January 2005",
+    "url": "https://www.aripaev.ee/uudised/2005/01/25/Gross_tahab_tanavu_avada_kolm_poodi",
+    "scope": "Projected store opening. A plan alone cannot date the first day of trading."
+  },
+  {
+    "id": "BEL",
+    "title": "Eesti Kirik • Viljavihkudest Kunda kirikuelus",
+    "url": "https://eestikirik.ee/viljavihkudest-kunda-kirikuelus",
+    "scope": "21 September 2005. Exterior bell, 1938 dedication and concern about the supports."
+  },
+  {
+    "id": "B06",
+    "title": "Eesti Kirik • Kunda kirik ajutiselt kellata",
+    "url": "https://eestikirik.ee/kunda-kirik-ajutiselt-kellata",
+    "scope": "15 March 2006. Reports removal for repair on 6 March."
+  },
+  {
+    "id": "B07",
+    "title": "Eesti Kirik • Kunda kogudus tänab",
+    "url": "https://eestikirik.ee/kunda-kogudus-tanab",
+    "scope": "Issue of 31 May 2006. Bell back in use. B07 is a reference code, not a year."
+  },
+  {
+    "id": "MUS",
+    "title": "Viru-Nigula museums • Kunda tsemendimuuseum",
+    "url": "https://virunigulamuuseumid.ee/kunda-tsemendimuuseum/",
+    "scope": "History of the former office, museum use from 1967 and management changes."
+  },
+  {
+    "id": "MUN",
+    "title": "Viru-Nigula local government • Museums",
+    "url": "https://www.viru-nigula.ee/muuseumid",
+    "scope": "Jaama 11 address and 28 December 2004 milestone. Read alongside the museum’s own chronology."
+  },
+  {
+    "id": "T04",
+    "title": "Logistika • Baltic Tank project notice, November 2004",
+    "url": "https://static-pdf.aripaev.ee/NWY3i9e42INzQ1M6mTM3VhfiPLA.pdf",
+    "scope": "PDF p. 11, commercial notice. Construction photograph, projected tank count and gabled bulk hall."
+  },
+  {
+    "id": "C04",
+    "title": "Äripäev • Pulp mill site, 21 September 2004",
+    "url": "https://static-pdf.aripaev.ee/4_TKjNhf71Lxb1GiLbwHQjrJqLk.pdf",
+    "scope": "PDF p. 2. Caption identifies an earlier May site view."
+  },
+  {
+    "id": "C05",
+    "title": "Äripäev • Pulp mill construction, 31 August 2005",
+    "url": "https://static-pdf.aripaev.ee/jPQ7F98rIwLIB32Taiqd_9IcscA.pdf",
+    "scope": "PDF pp. 14–15. Photographs by Raul Mee. Evidence for the build phase, after June."
+  },
+  {
+    "id": "CELL",
+    "title": "AS Estonian Cell • Company history",
+    "url": "https://www.estoniancell.ee/en/about-us/history/",
+    "scope": "Construction start in 2004 and start-up in 2006."
+  },
+  {
+    "id": "CEM",
+    "title": "Oma Maja • Cement production, October 2005",
+    "url": "https://static-pdf.aripaev.ee/MEq3d9bX8oKMbhfICteFGrf8Bcg.pdf",
+    "scope": "PDF pp. 26–28. Julia-Maria Linna photographs of plant equipment, quarry transport and ruins."
+  },
+  {
+    "id": "DUST",
+    "title": "Äripäev • Tööstuslinna müüdid, August 2005",
+    "url": "https://www.aripaev.ee/uudised/2005/08/30/toostuslinna-muudid",
+    "scope": "Contemporary account of changes to dust and greenery in the town."
+  },
+  {
+    "id": "M07",
+    "title": "Meie Kodu • May–June 2007, nos. 255–258",
+    "url": "https://dea.digar.ee/?a=is&oid=meiekodukunda20070501&type=staticpdf",
+    "scope": "PDF pp. 2 and 10. Seasonal route 15, road race, uneven road edge and flowering verge."
+  },
+  {
+    "id": "J07",
+    "title": "Meie Kodu • July–August 2007, nos. 259–262",
+    "url": "https://dea.digar.ee/?a=is&oid=meiekodukunda20070701&type=staticpdf",
+    "scope": "PDF pp. 1–2, 5 and 8. Buildings in disrepair, beach project, greenery, school junction and street details."
+  },
+  {
+    "id": "S07",
+    "title": "Meie Kodu • September 2007, nos. 263–264",
+    "url": "https://dea.digar.ee/?a=is&oid=meiekodukunda20070901&type=staticpdf",
+    "scope": "PDF p. 8. Club front and account of changes to windows, entry and balcony."
+  },
+  {
+    "id": "OBL",
+    "title": "Maa- ja Ruumiamet • Kaldaerofotod",
+    "url": "https://geoportaal.maaruum.ee/est/ruumiandmed/kaldaerofotod-p633.html",
+    "scope": "Photography, access and source attribution. Photographs have individually recorded dates."
+  },
+  {
+    "id": "TR05",
+    "title": "AS Teede Tehnokeskus • 2005. aasta liiklusloenduse tulemused",
+    "url": "https://transpordiamet.ee/sites/default/files/documents/2022-12/2005%20liiklusloendus_0.pdf",
+    "scope": "PDF pp. 8, 36–37, 71 and 72. Route segments outside town, annual daily averages. Town section missing."
+  }
+]

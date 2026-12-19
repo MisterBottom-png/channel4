@@ -1,0 +1,1517 @@
+order,id,locator,zone,cell,upstream_action,state,decision,model_limit,brief,record
+1,H0409,Mäe tn 16,Western edge,G0314,massing,started,,,briefs/H0409.md,records/H0409/record.json
+2,H0364,Mäe tn 20,Western edge,G0314,massing,open,,,briefs/H0364.md,records/H0364/record.json
+3,H0417,Mäe tn 22,Western edge,G0314,massing,open,,,briefs/H0417.md,records/H0417/record.json
+4,H0304,Koidu tn 77,Western edge,G0314,massing,open,,,briefs/H0304.md,records/H0304/record.json
+5,H0354,Koidu tn 85a,Western edge,G0314,massing,open,,,briefs/H0354.md,records/H0354/record.json
+6,H0288,Koidu tn 79,Western edge,G0314,massing,open,,,briefs/H0288.md,records/H0288/record.json
+7,H0290,Koidu tn 75,Western edge,G0314,massing,open,,,briefs/H0290.md,records/H0290/record.json
+8,H0268,Koidu tn 79,Western edge,G0314,massing,open,,,briefs/H0268.md,records/H0268/record.json
+9,H0330,Koidu tn 83,Western edge,G0314,massing,open,,,briefs/H0330.md,records/H0330/record.json
+10,H0257,Koidu tn 81,Western edge,G0314,massing,open,,,briefs/H0257.md,records/H0257/record.json
+11,G0314,200 m survey square,Boundary sweep,G0314,sweep,open,,,briefs/G0314.md,records/G0314/record.json
+12,H0402,Koidu tn 85,Western edge,G0214,massing,open,,,briefs/H0402.md,records/H0402/record.json
+13,G0214,200 m survey square,Boundary sweep,G0214,sweep,open,,,briefs/G0214.md,records/G0214/record.json
+14,G0213,200 m survey square,Boundary sweep,G0213,sweep,open,,,briefs/G0213.md,records/G0213/record.json
+15,H0211,Koidu tn 44a,Western edge,G0313,massing,open,,,briefs/H0211.md,records/H0211/record.json
+16,H0201,Koidu tn 44,Western edge,G0313,massing,open,,,briefs/H0201.md,records/H0201/record.json
+17,G0313,200 m survey square,Boundary sweep,G0313,sweep,open,,,briefs/G0313.md,records/G0313/record.json
+18,L0760,Astangu tn 25,Northern terraces,G0312,exclude_later,open,,,briefs/L0760.md,records/L0760/record.json
+19,G0312,200 m survey square,Boundary sweep,G0312,sweep,open,,,briefs/G0312.md,records/G0312/record.json
+20,L0875,Astangu tn 27,Northern terraces,G0311,exclude_later,open,,,briefs/L0875.md,records/L0875/record.json
+21,G0311,200 m survey square,Boundary sweep,G0311,sweep,open,,,briefs/G0311.md,records/G0311/record.json
+22,G0310,200 m survey square,Boundary sweep,G0310,sweep,open,,,briefs/G0310.md,records/G0310/record.json
+23,G0410,200 m survey square,Boundary sweep,G0410,sweep,open,,,briefs/G0410.md,records/G0410/record.json
+24,G0409,200 m survey square,Boundary sweep,G0409,sweep,open,,,briefs/G0409.md,records/G0409/record.json
+25,G0408,200 m survey square,Boundary sweep,G0408,sweep,open,,,briefs/G0408.md,records/G0408/record.json
+26,G0407,200 m survey square,Boundary sweep,G0407,sweep,open,,,briefs/G0407.md,records/G0407/record.json
+27,G0307,200 m survey square,Boundary sweep,G0307,sweep,open,,,briefs/G0307.md,records/G0307/record.json
+28,G0306,200 m survey square,Boundary sweep,G0306,sweep,open,,,briefs/G0306.md,records/G0306/record.json
+29,G0206,200 m survey square,Boundary sweep,G0206,sweep,open,,,briefs/G0206.md,records/G0206/record.json
+30,G0205,200 m survey square,Boundary sweep,G0205,sweep,open,,,briefs/G0205.md,records/G0205/record.json
+31,G0406,200 m survey square,Boundary sweep,G0406,sweep,open,,,briefs/G0406.md,records/G0406/record.json
+32,G0506,200 m survey square,Boundary sweep,G0506,sweep,open,,,briefs/G0506.md,records/G0506/record.json
+33,G0507,200 m survey square,Boundary sweep,G0507,sweep,open,,,briefs/G0507.md,records/G0507/record.json
+34,G0508,200 m survey square,Boundary sweep,G0508,sweep,open,,,briefs/G0508.md,records/G0508/record.json
+35,G0509,200 m survey square,Boundary sweep,G0509,sweep,open,,,briefs/G0509.md,records/G0509/record.json
+36,G0510,200 m survey square,Boundary sweep,G0510,sweep,open,,,briefs/G0510.md,records/G0510/record.json
+37,H0134,Toolse tee 15,Northern terraces,G0511,massing,open,,,briefs/H0134.md,records/H0134/record.json
+38,H0125,Toolse tee 15,Northern terraces,G0511,massing,open,,,briefs/H0125.md,records/H0125/record.json
+39,H0131,Toolse tee 15,Northern terraces,G0511,massing,open,,,briefs/H0131.md,records/H0131/record.json
+40,G0511,200 m survey square,Boundary sweep,G0511,sweep,open,,,briefs/G0511.md,records/G0511/record.json
+41,L0816,Astangu tn 26,Northern terraces,G0411,exclude_later,open,,,briefs/L0816.md,records/L0816/record.json
+42,L0753,Astangu tn 16,Northern terraces,G0411,exclude_later,open,,,briefs/L0753.md,records/L0753/record.json
+43,L0815,Toolse tee 19,Northern terraces,G0411,exclude_later,open,,,briefs/L0815.md,records/L0815/record.json
+44,L0886,Toolse tee 19,Northern terraces,G0411,comparison,open,,,briefs/L0886.md,records/L0886/record.json
+45,G0411,200 m survey square,Boundary sweep,G0411,sweep,open,,,briefs/G0411.md,records/G0411/record.json
+46,L0742,Astangu tn 22,Northern terraces,G0412,exclude_later,open,,,briefs/L0742.md,records/L0742/record.json
+47,L0754,Astangu tn 20,Northern terraces,G0412,exclude_later,open,,,briefs/L0754.md,records/L0754/record.json
+48,L0755,Astangu tn 24,Northern terraces,G0412,exclude_later,open,,,briefs/L0755.md,records/L0755/record.json
+49,L0743,Astangu tn 18,Northern terraces,G0412,exclude_later,open,,,briefs/L0743.md,records/L0743/record.json
+50,L0830,Astangu tn 16,Northern terraces,G0412,comparison,open,,,briefs/L0830.md,records/L0830/record.json
+51,G0412,200 m survey square,Boundary sweep,G0412,sweep,open,,,briefs/G0412.md,records/G0412/record.json
+52,H0245,Koidu tn 69a,School and western housing,G0413,massing,open,,,briefs/H0245.md,records/H0245/record.json
+53,H0236,Koidu tn 69,School and western housing,G0413,massing,open,,,briefs/H0236.md,records/H0236/record.json
+54,G0413,200 m survey square,Boundary sweep,G0413,sweep,open,,,briefs/G0413.md,records/G0413/record.json
+55,H0447,Mäe tn 33a,Western edge,G0414,massing,open,,,briefs/H0447.md,records/H0447/record.json
+56,H0384,Mäe tn 14,Western edge,G0414,massing,open,,,briefs/H0384.md,records/H0384/record.json
+57,H0426,Mäe tn 31,School and western housing,G0414,massing,open,,,briefs/H0426.md,records/H0426/record.json
+58,H0265,Koidu tn 75,Western edge,G0414,massing,open,,,briefs/H0265.md,records/H0265/record.json
+59,H0361,Mäe tn 12,School and western housing,G0414,massing,open,,,briefs/H0361.md,records/H0361/record.json
+60,H0400,Mäe tn 29,School and western housing,G0414,massing,open,,,briefs/H0400.md,records/H0400/record.json
+61,H0445,Tähe tn 2,School and western housing,G0414,massing,open,,,briefs/H0445.md,records/H0445/record.json
+62,L0881,Tähe tn 2a,School and western housing,G0414,comparison,open,,,briefs/L0881.md,records/L0881/record.json
+63,H0415,Tähe tn 2a,School and western housing,G0414,massing,open,,,briefs/H0415.md,records/H0415/record.json
+64,H0404,Tähe tn 2a,School and western housing,G0414,massing,open,,,briefs/H0404.md,records/H0404/record.json
+65,H0387,Tähe tn 2a,School and western housing,G0414,massing,open,,,briefs/H0387.md,records/H0387/record.json
+66,H0457,Tähe tn 4a,School and western housing,G0414,massing,open,,,briefs/H0457.md,records/H0457/record.json
+67,H0434,Tähe tn 4a,School and western housing,G0414,massing,open,,,briefs/H0434.md,records/H0434/record.json
+68,H0299,Koidu tn 71,School and western housing,G0414,massing,open,,,briefs/H0299.md,records/H0299/record.json
+69,G0414,200 m survey square,Boundary sweep,G0414,sweep,open,,,briefs/G0414.md,records/G0414/record.json
+70,L0694,Pargi tn 30,Western edge,G0415,comparison,open,,,briefs/L0694.md,records/L0694/record.json
+71,H0541,Pargi tn 30,Western edge,G0415,massing,open,,,briefs/H0541.md,records/H0541/record.json
+72,H0494,Tähe tn 1,School and western housing,G0415,massing,open,,,briefs/H0494.md,records/H0494/record.json
+73,H0524,Pargi tn 30,School and western housing,G0415,massing,open,,,briefs/H0524.md,records/H0524/record.json
+74,H0538,Pargi tn 30,School and western housing,G0415,massing,open,,,briefs/H0538.md,records/H0538/record.json
+75,H0561,Pargi tn 30,Western edge,G0415,check,open,,,briefs/H0561.md,records/H0561/record.json
+76,L0752,Pargi tn 26,School and western housing,G0415,exclude_later,open,,,briefs/L0752.md,records/L0752/record.json
+77,H0592,Haljasala,School and western housing,G0415,trace_only,open,,,briefs/H0592.md,records/H0592/record.json
+78,H0581,Pargi tn 5,School and western housing,G0415,trace_only,open,,,briefs/H0581.md,records/H0581/record.json
+79,H0569,Pargi tn 5,School and western housing,G0415,massing,open,,,briefs/H0569.md,records/H0569/record.json
+80,H0472,Tähe tn 4,School and western housing,G0415,massing,open,,,briefs/H0472.md,records/H0472/record.json
+81,L0812,Tähe tn 2,School and western housing,G0415,comparison,open,,,briefs/L0812.md,records/L0812/record.json
+82,H0588,Pargi tn 5,School and western housing,G0415,check,open,,,briefs/H0588.md,records/H0588/record.json
+83,H0562,Pargi tn 3,School and western housing,G0415,massing,open,,,briefs/H0562.md,records/H0562/record.json
+84,H0483,Tähe tn 4,School and western housing,G0415,massing,open,,,briefs/H0483.md,records/H0483/record.json
+85,H0609,Haljasala,School and western housing,G0415,massing,open,,,briefs/H0609.md,records/H0609/record.json
+86,L0660,Pargi tn 3,School and western housing,G0415,comparison,open,,,briefs/L0660.md,records/L0660/record.json
+87,H0464,Tähe tn 4d,School and western housing,G0415,check,open,,,briefs/H0464.md,records/H0464/record.json
+88,H0603,Haljasala,School and western housing,G0415,massing,open,,,briefs/H0603.md,records/H0603/record.json
+89,H0585,Pargi tn 3,School and western housing,G0415,check,open,,,briefs/H0585.md,records/H0585/record.json
+90,H0602,Haljasala,School and western housing,G0415,massing,open,,,briefs/H0602.md,records/H0602/record.json
+91,H0582,Pargi tn 3,School and western housing,G0415,massing,open,,,briefs/H0582.md,records/H0582/record.json
+92,H0596,Haljasala,School and western housing,G0415,massing,open,,,briefs/H0596.md,records/H0596/record.json
+93,G0415,200 m survey square,Boundary sweep,G0415,sweep,open,,,briefs/G0415.md,records/G0415/record.json
+94,H0489,Pioneeri tn 4,Western edge,G0315,massing,open,,,briefs/H0489.md,records/H0489/record.json
+95,H0479,Mäe tn 33,Western edge,G0315,massing,open,,,briefs/H0479.md,records/H0479/record.json
+96,H0475,Mäe tn 33,Western edge,G0315,check,open,,,briefs/H0475.md,records/H0475/record.json
+97,H0503,Mäe tn 33,Western edge,G0315,check,open,,,briefs/H0503.md,records/H0503/record.json
+98,H0491,Mäe tn 18,Western edge,G0315,massing,open,,,briefs/H0491.md,records/H0491/record.json
+99,H0558,Pioneeri tn 1a,Western edge,G0315,massing,open,,,briefs/H0558.md,records/H0558/record.json
+100,H0565,Pioneeri tn 1,Western edge,G0315,check,open,,,briefs/H0565.md,records/H0565/record.json
+101,H0566,Pioneeri tn 1,Western edge,G0315,check,open,,,briefs/H0566.md,records/H0566/record.json
+102,L0750,Mäe tn 18a,Western edge,G0315,comparison,open,,,briefs/L0750.md,records/L0750/record.json
+103,H0549,Ehitajate tn 9,Western edge,G0315,massing,open,,,briefs/H0549.md,records/H0549/record.json
+104,H0584,Ehitajate tn 4,Western edge,G0315,massing,open,,,briefs/H0584.md,records/H0584/record.json
+105,H0617,Ehitajate tn 8,Western edge,G0315,massing,open,,,briefs/H0617.md,records/H0617/record.json
+106,H0601,Ehitajate tn 7,Western edge,G0315,massing,open,,,briefs/H0601.md,records/H0601/record.json
+107,H0597,Ehitajate tn 7a,Western edge,G0315,massing,open,,,briefs/H0597.md,records/H0597/record.json
+108,H0633,Ehitajate tn 8,Western edge,G0315,trace_only,open,,,briefs/H0633.md,records/H0633/record.json
+109,H0622,Ehitajate tn 5/2,Western edge,G0315,massing,open,,,briefs/H0622.md,records/H0622/record.json
+110,H0642,Ehitajate tn 5,Western edge,G0315,massing,open,,,briefs/H0642.md,records/H0642/record.json
+111,H0645,Ehitajate tn 5/3,Western edge,G0315,massing,open,,,briefs/H0645.md,records/H0645/record.json
+112,G0315,200 m survey square,Boundary sweep,G0315,sweep,open,,,briefs/G0315.md,records/G0315/record.json
+113,H0514,Koidu tn 87,Western edge,G0215,massing,open,,,briefs/H0514.md,records/H0514/record.json
+114,H0647,Ehitajate tn 3,Western edge,G0215,massing,open,,,briefs/H0647.md,records/H0647/record.json
+115,G0215,200 m survey square,Boundary sweep,G0215,sweep,open,,,briefs/G0215.md,records/G0215/record.json
+116,H0698,Ehitajate tn 3,Western edge,G0216,massing,open,,,briefs/H0698.md,records/H0698/record.json
+117,G0216,200 m survey square,Boundary sweep,G0216,sweep,open,,,briefs/G0216.md,records/G0216/record.json
+118,G0116,200 m survey square,Boundary sweep,G0116,sweep,open,,,briefs/G0116.md,records/G0116/record.json
+119,G0117,200 m survey square,Boundary sweep,G0117,sweep,open,,,briefs/G0117.md,records/G0117/record.json
+120,G0217,200 m survey square,Boundary sweep,G0217,sweep,open,,,briefs/G0217.md,records/G0217/record.json
+121,G0218,200 m survey square,Boundary sweep,G0218,sweep,open,,,briefs/G0218.md,records/G0218/record.json
+122,G0318,200 m survey square,Boundary sweep,G0318,sweep,open,,,briefs/G0318.md,records/G0318/record.json
+123,H0845,Kalmistu tee 2c,Western edge,G0317,massing,open,,,briefs/H0845.md,records/H0845/record.json
+124,H0863,Maakoha tee 8,Western edge,G0317,massing,open,,,briefs/H0863.md,records/H0863/record.json
+125,H0867,Maakoha tee 8,Western edge,G0317,massing,open,,,briefs/H0867.md,records/H0867/record.json
+126,G0317,200 m survey square,Boundary sweep,G0317,sweep,open,,,briefs/G0317.md,records/G0317/record.json
+127,H0660,Ehitajate tn 2,Western edge,G0316,massing,open,,,briefs/H0660.md,records/H0660/record.json
+128,H0669,Pargi põik 1,Western edge,G0316,massing,open,,,briefs/H0669.md,records/H0669/record.json
+129,H0683,Ehitajate tn 1,Western edge,G0316,massing,open,,,briefs/H0683.md,records/H0683/record.json
+130,H0695,Ehitajate tn 1a,Western edge,G0316,massing,open,,,briefs/H0695.md,records/H0695/record.json
+131,H0701,Pargi põik 3,Western edge,G0316,massing,open,,,briefs/H0701.md,records/H0701/record.json
+132,H0702,Ehitajate tn 1,Western edge,G0316,massing,open,,,briefs/H0702.md,records/H0702/record.json
+133,H0710,Ehitajate tn 1b,Western edge,G0316,massing,open,,,briefs/H0710.md,records/H0710/record.json
+134,H0716,Maakoha tee,Western edge,G0316,massing,open,,,briefs/H0716.md,records/H0716/record.json
+135,G0316,200 m survey square,Boundary sweep,G0316,sweep,open,,,briefs/G0316.md,records/G0316/record.json
+136,H0780,Vana kalmistu,School and western housing,G0416,check,open,,,briefs/H0780.md,records/H0780/record.json
+137,G0416,200 m survey square,Boundary sweep,G0416,sweep,open,,,briefs/G0416.md,records/G0416/record.json
+138,H0828,Kalmistu põik 1,School and western housing,G0417,massing,open,,,briefs/H0828.md,records/H0828/record.json
+139,H0840,Kalmistu põik 1,School and western housing,G0417,massing,open,,,briefs/H0840.md,records/H0840/record.json
+140,H0844,Kalmistu põik 1,School and western housing,G0417,check,open,,,briefs/H0844.md,records/H0844/record.json
+141,G0417,200 m survey square,Boundary sweep,G0417,sweep,open,,,briefs/G0417.md,records/G0417/record.json
+142,G0418,200 m survey square,Boundary sweep,G0418,sweep,open,,,briefs/G0418.md,records/G0418/record.json
+143,G0419,200 m survey square,Boundary sweep,G0419,sweep,open,,,briefs/G0419.md,records/G0419/record.json
+144,G0319,200 m survey square,Boundary sweep,G0319,sweep,open,,,briefs/G0319.md,records/G0319/record.json
+145,G0320,200 m survey square,Boundary sweep,G0320,sweep,open,,,briefs/G0320.md,records/G0320/record.json
+146,G0420,200 m survey square,Boundary sweep,G0420,sweep,open,,,briefs/G0420.md,records/G0420/record.json
+147,G0520,200 m survey square,Boundary sweep,G0520,sweep,open,,,briefs/G0520.md,records/G0520/record.json
+148,H0944,Selja tee 15,School and western housing,G0519,massing,open,,,briefs/H0944.md,records/H0944/record.json
+149,H0949,Selja tee 15,School and western housing,G0519,massing,open,,,briefs/H0949.md,records/H0949/record.json
+150,G0519,200 m survey square,Boundary sweep,G0519,sweep,open,,,briefs/G0519.md,records/G0519/record.json
+151,G0518,200 m survey square,Boundary sweep,G0518,sweep,open,,,briefs/G0518.md,records/G0518/record.json
+152,H0797,Kasemäe tn 19,School and western housing,G0517,trace_only,open,,,briefs/H0797.md,records/H0797/record.json
+153,H0820,Kasemäe tn 19,School and western housing,G0517,check,open,,,briefs/H0820.md,records/H0820/record.json
+154,H0839,Kasemäe tn 19,School and western housing,G0517,check,open,,,briefs/H0839.md,records/H0839/record.json
+155,G0517,200 m survey square,Boundary sweep,G0517,sweep,open,,,briefs/G0517.md,records/G0517/record.json
+156,H0755,Kasemäe tn 19,School and western housing,G0516,check,open,,,briefs/H0755.md,records/H0755/record.json
+157,H0679,Kasemäe tn 22,School and western housing,G0516,trace_only,open,,,briefs/H0679.md,records/H0679/record.json
+158,G0516,200 m survey square,Boundary sweep,G0516,sweep,open,,,briefs/G0516.md,records/G0516/record.json
+159,H0474,Tähe tn 4d,School and western housing,G0515,massing,open,,,briefs/H0474.md,records/H0474/record.json
+160,H0499,Pargi tn 18,School and western housing,G0515,massing,open,,,briefs/H0499.md,records/H0499/record.json
+161,H0486,Pargi tn 10,School and western housing,G0515,massing,open,,,briefs/H0486.md,records/H0486/record.json
+162,G0515,200 m survey square,Boundary sweep,G0515,sweep,open,,,briefs/G0515.md,records/G0515/record.json
+163,H0378,Mäe tn 25,School and western housing,G0514,massing,open,,,briefs/H0378.md,records/H0378/record.json
+164,H0408,Mäe tn 25a,School and western housing,G0514,massing,open,,,briefs/H0408.md,records/H0408/record.json
+165,H0373,Mäe tn 23,School and western housing,G0514,massing,open,,,briefs/H0373.md,records/H0373/record.json
+166,H0285,Mäe haljasala 6,School and western housing,G0514,trace_only,open,,,briefs/H0285.md,records/H0285/record.json
+167,H0368,Mäe tn 21,School and western housing,G0514,massing,open,,,briefs/H0368.md,records/H0368/record.json
+168,H0385,Pargi tn 12,School and western housing,G0514,massing,open,,,briefs/H0385.md,records/H0385/record.json
+169,H0326,Loode tn 5,School and western housing,G0514,massing,open,,,briefs/H0326.md,records/H0326/record.json
+170,H0390,Pargi tn 12,School and western housing,G0514,massing,open,,,briefs/H0390.md,records/H0390/record.json
+171,H0366,Loode tn 3,School and western housing,G0514,massing,open,,,briefs/H0366.md,records/H0366/record.json
+172,L0465,Loode tn 8,School and western housing,G0514,comparison,open,,,briefs/L0465.md,records/L0465/record.json
+173,H0303,Loode tn 8,School and western housing,G0514,check,open,,,briefs/H0303.md,records/H0303/record.json
+174,H0388,Loode tn 6,School and western housing,G0514,massing,open,,,briefs/H0388.md,records/H0388/record.json
+175,L0867,Loode tn 8,School and western housing,G0514,comparison,open,,,briefs/L0867.md,records/L0867/record.json
+176,H0286,Loode tn 10,School and western housing,G0514,massing,open,,,briefs/H0286.md,records/H0286/record.json
+177,H0416,Loode tn 4,School and western housing,G0514,massing,open,,,briefs/H0416.md,records/H0416/record.json
+178,H0273,Loode tn 10,School and western housing,G0514,massing,open,,,briefs/H0273.md,records/H0273/record.json
+179,H0295,Loode tn 8,School and western housing,G0514,check,open,,,briefs/H0295.md,records/H0295/record.json
+180,H0293,Loode tn 8,School and western housing,G0514,massing,open,,,briefs/H0293.md,records/H0293/record.json
+181,H0266,Loode tn 10,School and western housing,G0514,massing,open,,,briefs/H0266.md,records/H0266/record.json
+182,L0443,Videviku tn 2,School and western housing,G0514,comparison,open,,,briefs/L0443.md,records/L0443/record.json
+183,H0270,Videviku tn 2,School and western housing,G0514,check,open,,,briefs/H0270.md,records/H0270/record.json
+184,G0514,200 m survey square,Boundary sweep,G0514,sweep,open,,,briefs/G0514.md,records/G0514/record.json
+185,H0255,Koidu tn 73,School and western housing,G0513,massing,open,,,briefs/H0255.md,records/H0255/record.json
+186,H0203,Koidu tn 42,School and western housing,G0513,massing,open,,,briefs/H0203.md,records/H0203/record.json
+187,H0243,Loode tn 9,School and western housing,G0513,check,open,,,briefs/H0243.md,records/H0243/record.json
+188,H0237,Loode tn 9,School and western housing,G0513,massing,open,,,briefs/H0237.md,records/H0237/record.json
+189,H0202,Koidu tn 40,School and western housing,G0513,massing,open,,,briefs/H0202.md,records/H0202/record.json
+190,H0254,Koidu tn 51,School and western housing,G0513,massing,open,,,briefs/H0254.md,records/H0254/record.json
+191,H0206,Koidu tn 38,School and western housing,G0513,massing,open,,,briefs/H0206.md,records/H0206/record.json
+192,G0513,200 m survey square,Boundary sweep,G0513,sweep,open,,,briefs/G0513.md,records/G0513/record.json
+193,L0744,Astangu tn 12,Northern terraces,G0512,exclude_later,open,,,briefs/L0744.md,records/L0744/record.json
+194,H0141,Toolse tee 15,Northern terraces,G0512,massing,open,,,briefs/H0141.md,records/H0141/record.json
+195,H0140,Toolse tee 15,Northern terraces,G0512,massing,open,,,briefs/H0140.md,records/H0140/record.json
+196,G0512,200 m survey square,Boundary sweep,G0512,sweep,open,,,briefs/G0512.md,records/G0512/record.json
+197,L0756,Astangu tn 4,Northern terraces,G0612,exclude_later,open,,,briefs/L0756.md,records/L0756/record.json
+198,L0757,Astangu tn 2,School and western housing,G0612,exclude_later,open,,,briefs/L0757.md,records/L0757/record.json
+199,L0777,Toolse tee 5,Northern terraces,G0612,comparison,open,,,briefs/L0777.md,records/L0777/record.json
+200,H0176,Toolse tee 7,Northern terraces,G0612,identity_check,open,,,briefs/H0176.md,records/H0176/record.json
+201,H0175,Toolse tee 7,Northern terraces,G0612,check,open,,,briefs/H0175.md,records/H0175/record.json
+202,L0880,Toolse tee 9,Northern terraces,G0612,exclude_later,open,,,briefs/L0880.md,records/L0880/record.json
+203,G0612,200 m survey square,Boundary sweep,G0612,sweep,open,,,briefs/G0612.md,records/G0612/record.json
+204,H0121,Toolse tee 15,Northern terraces,G0611,massing,open,,,briefs/H0121.md,records/H0121/record.json
+205,H0123,Toolse tee 15,Northern terraces,G0611,massing,open,,,briefs/H0123.md,records/H0123/record.json
+206,G0611,200 m survey square,Boundary sweep,G0611,sweep,open,,,briefs/G0611.md,records/G0611/record.json
+207,G0610,200 m survey square,Boundary sweep,G0610,sweep,open,,,briefs/G0610.md,records/G0610/record.json
+208,G0609,200 m survey square,Boundary sweep,G0609,sweep,open,,,briefs/G0609.md,records/G0609/record.json
+209,G0608,200 m survey square,Boundary sweep,G0608,sweep,open,,,briefs/G0608.md,records/G0608/record.json
+210,G0607,200 m survey square,Boundary sweep,G0607,sweep,open,,,briefs/G0607.md,records/G0607/record.json
+211,G0606,200 m survey square,Boundary sweep,G0606,sweep,open,,,briefs/G0606.md,records/G0606/record.json
+212,G0706,200 m survey square,Boundary sweep,G0706,sweep,open,,,briefs/G0706.md,records/G0706/record.json
+213,G0707,200 m survey square,Boundary sweep,G0707,sweep,open,,,briefs/G0707.md,records/G0707/record.json
+214,G0708,200 m survey square,Boundary sweep,G0708,sweep,open,,,briefs/G0708.md,records/G0708/record.json
+215,G0709,200 m survey square,Boundary sweep,G0709,sweep,open,,,briefs/G0709.md,records/G0709/record.json
+216,G0710,200 m survey square,Boundary sweep,G0710,sweep,open,,,briefs/G0710.md,records/G0710/record.json
+217,H0122,Laane tn 12,Northern terraces,G0711,massing,open,,,briefs/H0122.md,records/H0122/record.json
+218,H0117,Laane tn 12,Northern terraces,G0711,massing,open,,,briefs/H0117.md,records/H0117/record.json
+219,H0132,Laane tn 10,Northern terraces,G0711,massing,open,,,briefs/H0132.md,records/H0132/record.json
+220,H0118,Laane tn 12,Northern terraces,G0711,check,open,,,briefs/H0118.md,records/H0118/record.json
+221,L0761,Laane tn 10,Northern terraces,G0711,comparison,open,,,briefs/L0761.md,records/L0761/record.json
+222,L0871,Laane tn 10,Northern terraces,G0711,comparison,open,,,briefs/L0871.md,records/L0871/record.json
+223,H0119,Laane tn 10,Northern terraces,G0711,massing,open,,,briefs/H0119.md,records/H0119/record.json
+224,H0120,Laane tn 10,Northern terraces,G0711,massing,open,,,briefs/H0120.md,records/H0120/record.json
+225,L0340,Laane tn 10,Northern terraces,G0711,comparison,open,,,briefs/L0340.md,records/L0340/record.json
+226,H0137,Laane tn 8,Northern terraces,G0711,check,open,,,briefs/H0137.md,records/H0137/record.json
+227,L0762,Laane tn 8,Northern terraces,G0711,comparison,open,,,briefs/L0762.md,records/L0762/record.json
+228,H0127,Laane tn 8,Northern terraces,G0711,massing,open,,,briefs/H0127.md,records/H0127/record.json
+229,H0124,Laane tn 8,Northern terraces,G0711,massing,open,,,briefs/H0124.md,records/H0124/record.json
+230,H0130,Laane tn 8,Northern terraces,G0711,massing,open,,,briefs/H0130.md,records/H0130/record.json
+231,L0444,Laane tn 6,Northern terraces,G0711,comparison,open,,,briefs/L0444.md,records/L0444/record.json
+232,H0126,Laane tn 6,Northern terraces,G0711,check,open,,,briefs/H0126.md,records/H0126/record.json
+233,H0133,Laane tn 6,Northern terraces,G0711,massing,open,,,briefs/H0133.md,records/H0133/record.json
+234,H0135,Laane tn 4,Northern terraces,G0711,massing,open,,,briefs/H0135.md,records/H0135/record.json
+235,H0128,Laane tn 6a,Northern terraces,G0711,massing,open,,,briefs/H0128.md,records/H0128/record.json
+236,H0129,Laane tn 4a,Northern terraces,G0711,massing,open,,,briefs/H0129.md,records/H0129/record.json
+237,G0711,200 m survey square,Boundary sweep,G0711,sweep,open,,,briefs/G0711.md,records/G0711/record.json
+238,H0182,Lepiku tee 4,Kasemäe and central housing,G0712,massing,open,,,briefs/H0182.md,records/H0182/record.json
+239,H0184,Lepiku tee 4,Kasemäe and central housing,G0712,check,open,,,briefs/H0184.md,records/H0184/record.json
+240,H0180,Lepiku tee 6,Kasemäe and central housing,G0712,massing,open,,,briefs/H0180.md,records/H0180/record.json
+241,H0181,Lepiku tee 6,Kasemäe and central housing,G0712,massing,open,,,briefs/H0181.md,records/H0181/record.json
+242,H0177,Lepiku tee 8,Kasemäe and central housing,G0712,massing,open,,,briefs/H0177.md,records/H0177/record.json
+243,L0884,Lepiku tee 8 juurdelõige,Kasemäe and central housing,G0712,comparison,open,,,briefs/L0884.md,records/L0884/record.json
+244,L0833,Lepiku tee 8,Kasemäe and central housing,G0712,comparison,open,,,briefs/L0833.md,records/L0833/record.json
+245,H0178,Lepiku tee 8,Kasemäe and central housing,G0712,massing,open,,,briefs/H0178.md,records/H0178/record.json
+246,L0885,Lepiku tee 1,Northern terraces,G0712,comparison,open,,,briefs/L0885.md,records/L0885/record.json
+247,L0831,Lepiku tee 1,Northern terraces,G0712,comparison,open,,,briefs/L0831.md,records/L0831/record.json
+248,H0166,Toolse tee 16,Northern terraces,G0712,check,open,,,briefs/H0166.md,records/H0166/record.json
+249,L0758,Lepiku tee 10,Kasemäe and central housing,G0712,exclude_later,open,,,briefs/L0758.md,records/L0758/record.json
+250,H0156,Toolse tee 16,Northern terraces,G0712,check,open,,,briefs/H0156.md,records/H0156/record.json
+251,L0759,Lepiku tee 1,Northern terraces,G0712,comparison,open,,,briefs/L0759.md,records/L0759/record.json
+252,L0733,Lepiku tee 10,Kasemäe and central housing,G0712,comparison,open,,,briefs/L0733.md,records/L0733/record.json
+253,H0169,Lepiku tee 3a,Northern terraces,G0712,massing,open,,,briefs/H0169.md,records/H0169/record.json
+254,H0138,Toolse tee 16,Northern terraces,G0712,check,open,,,briefs/H0138.md,records/H0138/record.json
+255,H0174,Lepiku tee 3,Northern terraces,G0712,check,open,,,briefs/H0174.md,records/H0174/record.json
+256,H0152,Laane tn 5,Northern terraces,G0712,massing,open,,,briefs/H0152.md,records/H0152/record.json
+257,H0173,Lepiku tee 3,Northern terraces,G0712,check,open,,,briefs/H0173.md,records/H0173/record.json
+258,H0142,Laane tn 5,Northern terraces,G0712,check,open,,,briefs/H0142.md,records/H0142/record.json
+259,H0172,Lepiku tee 3,Northern terraces,G0712,massing,open,,,briefs/H0172.md,records/H0172/record.json
+260,H0164,Laane tn 3,Northern terraces,G0712,massing,open,,,briefs/H0164.md,records/H0164/record.json
+261,H0151,Laane tn 3,Northern terraces,G0712,massing,open,,,briefs/H0151.md,records/H0151/record.json
+262,L0779,Laane tn 1a,Northern terraces,G0712,comparison,open,,,briefs/L0779.md,records/L0779/record.json
+263,H0163,Laane tn 1a,Northern terraces,G0712,massing,open,,,briefs/H0163.md,records/H0163/record.json
+264,L0778,Laane tn 1,Northern terraces,G0712,comparison,open,,,briefs/L0778.md,records/L0778/record.json
+265,H0159,Laane tn 3,Northern terraces,G0712,massing,open,,,briefs/H0159.md,records/H0159/record.json
+266,H0155,Laane tn 1a,Northern terraces,G0712,massing,open,,,briefs/H0155.md,records/H0155/record.json
+267,H0160,Laane tn 1,Northern terraces,G0712,check,open,,,briefs/H0160.md,records/H0160/record.json
+268,H0144,Laane tn 4,Northern terraces,G0712,massing,open,,,briefs/H0144.md,records/H0144/record.json
+269,G0712,200 m survey square,Boundary sweep,G0712,sweep,open,,,briefs/G0712.md,records/G0712/record.json
+270,L0175,Koidu tn 32,Kasemäe and central housing,G0713,exclude_later,open,,,briefs/L0175.md,records/L0175/record.json
+271,H0242,Koidu tn 32,Kasemäe and central housing,G0713,check,open,,,briefs/H0242.md,records/H0242/record.json
+272,H0250,Koidu tn 30,Kasemäe and central housing,G0713,massing,open,,,briefs/H0250.md,records/H0250/record.json
+273,H0214,Eha tn 12,Kasemäe and central housing,G0713,massing,open,,,briefs/H0214.md,records/H0214/record.json
+274,H0212,Toolse tee 10,Kasemäe and central housing,G0713,massing,open,,,briefs/H0212.md,records/H0212/record.json
+275,H0244,Toolse tee 6,Kasemäe and central housing,G0713,massing,open,,,briefs/H0244.md,records/H0244/record.json
+276,H0199,Toolse tee 10a,Kasemäe and central housing,G0713,identity_check,open,,,briefs/H0199.md,records/H0199/record.json
+277,H0228,Toolse tee 8,Kasemäe and central housing,G0713,check,open,,,briefs/H0228.md,records/H0228/record.json
+278,H0209,Toolse tee 10,Kasemäe and central housing,G0713,check,open,,,briefs/H0209.md,records/H0209/record.json
+279,H0195,Toolse tee 12,Kasemäe and central housing,G0713,massing,open,,,briefs/H0195.md,records/H0195/record.json
+280,H0194,Toolse tee 12,Kasemäe and central housing,G0713,check,open,,,briefs/H0194.md,records/H0194/record.json
+281,H0186,Lepiku tee 2,Kasemäe and central housing,G0713,massing,open,,,briefs/H0186.md,records/H0186/record.json
+282,L0701,Toolse tee 10,Kasemäe and central housing,G0713,comparison,open,,,briefs/L0701.md,records/L0701/record.json
+283,H0185,Lepiku tee 2,Kasemäe and central housing,G0713,check,open,,,briefs/H0185.md,records/H0185/record.json
+284,H0218,Toolse tee 10,Kasemäe and central housing,G0713,massing,open,,,briefs/H0218.md,records/H0218/record.json
+285,L0870,Toolse tee 6,Kasemäe and central housing,G0713,exclude_later,open,,,briefs/L0870.md,records/L0870/record.json
+286,H0234,Toolse tee 6,Kasemäe and central housing,G0713,massing,open,,,briefs/H0234.md,records/H0234/record.json
+287,H0252,Toolse tee 4,Kasemäe and central housing,G0713,massing,open,,,briefs/H0252.md,records/H0252/record.json
+288,L0775,Toolse tee 12,Kasemäe and central housing,G0713,comparison,open,,,briefs/L0775.md,records/L0775/record.json
+289,L0774,Toolse tee 8 juurdelõige,Kasemäe and central housing,G0713,comparison,open,,,briefs/L0774.md,records/L0774/record.json
+290,H0216,Toolse tee 10 juurdelõige,Kasemäe and central housing,G0713,massing,open,,,briefs/H0216.md,records/H0216/record.json
+291,H0200,Toolse tee 10a juurdelõige,Kasemäe and central housing,G0713,massing,open,,,briefs/H0200.md,records/H0200/record.json
+292,H0193,Toolse tee 12a,Kasemäe and central housing,G0713,identity_check,open,,,briefs/H0193.md,records/H0193/record.json
+293,L0776,Lepiku tee 4,Kasemäe and central housing,G0713,comparison,open,,,briefs/L0776.md,records/L0776/record.json
+294,H0191,Toolse tee J1,Kasemäe and central housing,G0713,check,open,,,briefs/H0191.md,records/H0191/record.json
+295,H0189,Lepiku tee 6 juurdelõige,Kasemäe and central housing,G0713,check,open,,,briefs/H0189.md,records/H0189/record.json
+296,L0655,Lepiku tee 6 juurdelõige,Kasemäe and central housing,G0713,comparison,open,,,briefs/L0655.md,records/L0655/record.json
+297,G0713,200 m survey square,Boundary sweep,G0713,sweep,open,,,briefs/G0713.md,records/G0713/record.json
+298,H0239,Koidu tn 51,School and western housing,G0613,massing,open,,,briefs/H0239.md,records/H0239/record.json
+299,H0238,Koidu tn 49,School and western housing,G0613,check,open,,,briefs/H0238.md,records/H0238/record.json
+300,L0386,Koidu tn 49,School and western housing,G0613,comparison,open,,,briefs/L0386.md,records/L0386/record.json
+301,H0240,Koidu tn 49,School and western housing,G0613,massing,open,,,briefs/H0240.md,records/H0240/record.json
+302,H0246,Koidu tn 47,School and western housing,G0613,massing,open,,,briefs/H0246.md,records/H0246/record.json
+303,H0249,Koidu tn 45,School and western housing,G0613,massing,open,,,briefs/H0249.md,records/H0249/record.json
+304,H0210,Koidu tn 36,School and western housing,G0613,massing,open,,,briefs/H0210.md,records/H0210/record.json
+305,H0253,Koidu tn 43,School and western housing,G0613,massing,open,,,briefs/H0253.md,records/H0253/record.json
+306,H0226,Koidu tn 34,School and western housing,G0613,massing,open,,,briefs/H0226.md,records/H0226/record.json
+307,H0235,Koidu tn 34a,School and western housing,G0613,massing,open,,,briefs/H0235.md,records/H0235/record.json
+308,H0251,Koidu tn 32,Kasemäe and central housing,G0613,massing,open,,,briefs/H0251.md,records/H0251/record.json
+309,H0207,Eha tn 11,School and western housing,G0613,massing,open,,,briefs/H0207.md,records/H0207/record.json
+310,G0613,200 m survey square,Boundary sweep,G0613,sweep,open,,,briefs/G0613.md,records/G0613/record.json
+311,H0367,Mäe tn 15,School and western housing,G0614,massing,open,,,briefs/H0367.md,records/H0367/record.json
+312,H0300,Videviku tn 4,School and western housing,G0614,massing,open,,,briefs/H0300.md,records/H0300/record.json
+313,L0839,Koidu tn 51,School and western housing,G0614,comparison,open,,,briefs/L0839.md,records/L0839/record.json
+314,H0307,Videviku tn 4,School and western housing,G0614,massing,open,,,briefs/H0307.md,records/H0307/record.json
+315,H0277,Videviku tn 2,School and western housing,G0614,massing,open,,,briefs/H0277.md,records/H0277/record.json
+316,H0429,Eha tn 3,School and western housing,G0614,massing,open,,,briefs/H0429.md,records/H0429/record.json
+317,H0271,Koidu tn 49,School and western housing,G0614,massing,open,,,briefs/H0271.md,records/H0271/record.json
+318,H0309,Videviku tn 3,School and western housing,G0614,massing,open,,,briefs/H0309.md,records/H0309/record.json
+319,H0401,Eha tn 5,School and western housing,G0614,massing,open,,,briefs/H0401.md,records/H0401/record.json
+320,H0272,Koidu tn 47,School and western housing,G0614,check,open,,,briefs/H0272.md,records/H0272/record.json
+321,H0284,Videviku tn 1,School and western housing,G0614,massing,open,,,briefs/H0284.md,records/H0284/record.json
+322,L0481,Videviku tn 3,School and western housing,G0614,comparison,open,,,briefs/L0481.md,records/L0481/record.json
+323,L0838,Videviku tn 1,School and western housing,G0614,comparison,open,,,briefs/L0838.md,records/L0838/record.json
+324,H0306,Videviku tn 3,School and western housing,G0614,check,open,,,briefs/H0306.md,records/H0306/record.json
+325,H0281,Videviku tn 1,School and western housing,G0614,massing,open,,,briefs/H0281.md,records/H0281/record.json
+326,H0258,Koidu tn 45,School and western housing,G0614,massing,open,,,briefs/H0258.md,records/H0258/record.json
+327,L0174,Videviku tn 1,School and western housing,G0614,comparison,open,,,briefs/L0174.md,records/L0174/record.json
+328,H0282,Videviku tn 1,School and western housing,G0614,check,open,,,briefs/H0282.md,records/H0282/record.json
+329,H0315,Eha tn 7,School and western housing,G0614,massing,open,,,briefs/H0315.md,records/H0315/record.json
+330,H0439,Eha tn 4 // Mäe tn 13,School and western housing,G0614,massing,open,,,briefs/H0439.md,records/H0439/record.json
+331,H0289,Eha tn 9,School and western housing,G0614,massing,open,,,briefs/H0289.md,records/H0289/record.json
+332,H0325,Eha tn 7,School and western housing,G0614,massing,open,,,briefs/H0325.md,records/H0325/record.json
+333,H0411,Mäe tn 13,School and western housing,G0614,massing,open,,,briefs/H0411.md,records/H0411/record.json
+334,L0882,Koidu tn 43,School and western housing,G0614,comparison,open,,,briefs/L0882.md,records/L0882/record.json
+335,L0837,Koidu tn 43,School and western housing,G0614,comparison,open,,,briefs/L0837.md,records/L0837/record.json
+336,H0305,Eha tn 9,School and western housing,G0614,massing,open,,,briefs/H0305.md,records/H0305/record.json
+337,L0426,Koidu tn 41,School and western housing,G0614,comparison,open,,,briefs/L0426.md,records/L0426/record.json
+338,H0274,Koidu tn 41,School and western housing,G0614,check,open,,,briefs/H0274.md,records/H0274/record.json
+339,H0329,Eha tn 8,School and western housing,G0614,massing,open,,,briefs/H0329.md,records/H0329/record.json
+340,H0356,Eha tn 8,School and western housing,G0614,massing,open,,,briefs/H0356.md,records/H0356/record.json
+341,H0452,Mäe tn 11,School and western housing,G0614,massing,open,,,briefs/H0452.md,records/H0452/record.json
+342,H0261,Koidu tn 41,School and western housing,G0614,massing,open,,,briefs/H0261.md,records/H0261/record.json
+343,H0311,Eha tn 10,School and western housing,G0614,massing,open,,,briefs/H0311.md,records/H0311/record.json
+344,H0335,Eha tn 8,School and western housing,G0614,massing,open,,,briefs/H0335.md,records/H0335/record.json
+345,H0292,Koidu tn 39,School and western housing,G0614,massing,open,,,briefs/H0292.md,records/H0292/record.json
+346,L0500,Koidu tn 39,School and western housing,G0614,comparison,open,,,briefs/L0500.md,records/L0500/record.json
+347,H0321,Eha tn 10,School and western housing,G0614,massing,open,,,briefs/H0321.md,records/H0321/record.json
+348,H0279,Koidu tn 39,School and western housing,G0614,massing,open,,,briefs/H0279.md,records/H0279/record.json
+349,H0310,Koidu tn 37,School and western housing,G0614,massing,open,,,briefs/H0310.md,records/H0310/record.json
+350,H0319,Koidu tn 37,Kasemäe and central housing,G0614,check,open,,,briefs/H0319.md,records/H0319/record.json
+351,H0280,Koidu tn 39,School and western housing,G0614,massing,open,,,briefs/H0280.md,records/H0280/record.json
+352,L0772,Koidu tn 37,Kasemäe and central housing,G0614,comparison,open,,,briefs/L0772.md,records/L0772/record.json
+353,H0301,Koidu tn 37,Kasemäe and central housing,G0614,check,open,,,briefs/H0301.md,records/H0301/record.json
+354,G0614,200 m survey square,Boundary sweep,G0614,sweep,open,,,briefs/G0614.md,records/G0614/record.json
+355,H0495,Pargi tn 8,School and western housing,G0615,massing,open,,,briefs/H0495.md,records/H0495/record.json
+356,L0749,Kasemäe tn 24a,School and western housing,G0615,comparison,open,,,briefs/L0749.md,records/L0749/record.json
+357,L0748,Kasemäe tn 24,School and western housing,G0615,comparison,open,,,briefs/L0748.md,records/L0748/record.json
+358,H0511,Pargi tn 6,School and western housing,G0615,massing,open,,,briefs/H0511.md,records/H0511/record.json
+359,H0655,Kasemäe tn 22,School and western housing,G0615,massing,open,,,briefs/H0655.md,records/H0655/record.json
+360,H0496,Pargi tn 6,School and western housing,G0615,massing,open,,,briefs/H0496.md,records/H0496/record.json
+361,H0465,Eha tn 4,School and western housing,G0615,massing,open,,,briefs/H0465.md,records/H0465/record.json
+362,H0497,Eha tn 4a,School and western housing,G0615,check,open,,,briefs/H0497.md,records/H0497/record.json
+363,H0539,Pargi tn 4,School and western housing,G0615,massing,open,,,briefs/H0539.md,records/H0539/record.json
+364,H0478,Mäe tn 11,School and western housing,G0615,massing,open,,,briefs/H0478.md,records/H0478/record.json
+365,H0570,Pargi tn 2,Kasemäe and central housing,G0615,massing,open,,,briefs/H0570.md,records/H0570/record.json
+366,G0615,200 m survey square,Boundary sweep,G0615,sweep,open,,,briefs/G0615.md,records/G0615/record.json
+367,H0659,Kasemäe tn 22,School and western housing,G0616,check,open,,,briefs/H0659.md,records/H0659/record.json
+368,L0745,Kasemäe tn 22,School and western housing,G0616,comparison,open,,,briefs/L0745.md,records/L0745/record.json
+369,H0745,Kasemäe tn 19,School and western housing,G0616,composite,open,,,briefs/H0745.md,records/H0745/record.json
+370,H0749,Kasemäe tn 17,School and western housing,G0616,massing,open,,,briefs/H0749.md,records/H0749/record.json
+371,G0616,200 m survey square,Boundary sweep,G0616,sweep,open,,,briefs/G0616.md,records/G0616/record.json
+372,H0803,Kasemäe tn 19,School and western housing,G0617,massing,open,,,briefs/H0803.md,records/H0803/record.json
+373,H0794,Kasemäe tn 19,School and western housing,G0617,massing,open,,,briefs/H0794.md,records/H0794/record.json
+374,H0824,Kasemäe tn 19,School and western housing,G0617,massing,open,,,briefs/H0824.md,records/H0824/record.json
+375,G0617,200 m survey square,Boundary sweep,G0617,sweep,open,,,briefs/G0617.md,records/G0617/record.json
+376,H0870,Selja tee 12,School and western housing,G0618,check,open,,,briefs/H0870.md,records/H0870/record.json
+377,H0875,Selja tee 12,School and western housing,G0618,check,open,,,briefs/H0875.md,records/H0875/record.json
+378,H0877,Selja tee 12,School and western housing,G0618,massing,open,,,briefs/H0877.md,records/H0877/record.json
+379,H0907,Selja tee 10,Kasemäe and central housing,G0618,massing,open,,,briefs/H0907.md,records/H0907/record.json
+380,L0840,Selja tee 10,Kasemäe and central housing,G0618,comparison,open,,,briefs/L0840.md,records/L0840/record.json
+381,L0771,Selja tee 10,School and western housing,G0618,comparison,open,,,briefs/L0771.md,records/L0771/record.json
+382,G0618,200 m survey square,Boundary sweep,G0618,sweep,open,,,briefs/G0618.md,records/G0618/record.json
+383,H0943,Selja tee 15,School and western housing,G0619,massing,open,,,briefs/H0943.md,records/H0943/record.json
+384,L0732,Selja tee 11,School and western housing,G0619,exclude_later,open,,,briefs/L0732.md,records/L0732/record.json
+385,H0948,Selja tee 15,School and western housing,G0619,massing,open,,,briefs/H0948.md,records/H0948/record.json
+386,G0619,200 m survey square,Boundary sweep,G0619,sweep,open,,,briefs/G0619.md,records/G0619/record.json
+387,L0751,Selja tee 17,School and western housing,G0620,exclude_later,open,,,briefs/L0751.md,records/L0751/record.json
+388,G0620,200 m survey square,Boundary sweep,G0620,sweep,open,,,briefs/G0620.md,records/G0620/record.json
+389,G0720,200 m survey square,Boundary sweep,G0720,sweep,open,,,briefs/G0720.md,records/G0720/record.json
+390,G0719,200 m survey square,Boundary sweep,G0719,sweep,open,,,briefs/G0719.md,records/G0719/record.json
+391,H0902,Selja tee 10,Kasemäe and central housing,G0718,massing,open,,,briefs/H0902.md,records/H0902/record.json
+392,H0908,Selja tee 10,Kasemäe and central housing,G0718,massing,open,,,briefs/H0908.md,records/H0908/record.json
+393,H0912,Selja tee 7,Kasemäe and central housing,G0718,check,open,,,briefs/H0912.md,records/H0912/record.json
+394,H0915,Selja tee 7/1,Kasemäe and central housing,G0718,massing,open,,,briefs/H0915.md,records/H0915/record.json
+395,L0841,Selja tee 7/2,Kasemäe and central housing,G0718,exclude_later,open,,,briefs/L0841.md,records/L0841/record.json
+396,G0718,200 m survey square,Boundary sweep,G0718,sweep,open,,,briefs/G0718.md,records/G0718/record.json
+397,H0804,Kasemäe põik 2,Kasemäe garage district,G0717,massing,open,,,briefs/H0804.md,records/H0804/record.json
+398,H0812,Kasemäe põik 6,Kasemäe garage district,G0717,massing,open,,,briefs/H0812.md,records/H0812/record.json
+399,H0805,Kasemäe põik 4,Kasemäe garage district,G0717,massing,open,,,briefs/H0805.md,records/H0805/record.json
+400,H0827,Kasemäe põik 10,Kasemäe garage district,G0717,massing,open,,,briefs/H0827.md,records/H0827/record.json
+401,L0813,Kasemäe põik 8,Kasemäe garage district,G0717,comparison,open,,,briefs/L0813.md,records/L0813/record.json
+402,H0811,Kasemäe põik 8a,Kasemäe garage district,G0717,massing,open,,,briefs/H0811.md,records/H0811/record.json
+403,H0838,Kasemäe põik 14,Kasemäe garage district,G0717,massing,open,,,briefs/H0838.md,records/H0838/record.json
+404,L0814,Kasemäe põik 12a,Kasemäe garage district,G0717,comparison,open,,,briefs/L0814.md,records/L0814/record.json
+405,H0826,Kasemäe põik 12,Kasemäe garage district,G0717,massing,open,,,briefs/H0826.md,records/H0826/record.json
+406,H0847,Kasemäe põik 18,Kasemäe garage district,G0717,massing,open,,,briefs/H0847.md,records/H0847/record.json
+407,H0836,Kasemäe põik 12,Kasemäe garage district,G0717,massing,open,,,briefs/H0836.md,records/H0836/record.json
+408,L0087,Kasemäe põik 16a,Kasemäe garage district,G0717,comparison,open,,,briefs/L0087.md,records/L0087/record.json
+409,H0850,Kasemäe põik 22,Kasemäe garage district,G0717,massing,open,,,briefs/H0850.md,records/H0850/record.json
+410,L0747,Kasemäe põik 20,Kasemäe garage district,G0717,comparison,open,,,briefs/L0747.md,records/L0747/record.json
+411,H0846,Kasemäe põik 20a,Kasemäe garage district,G0717,massing,open,,,briefs/H0846.md,records/H0846/record.json
+412,H0858,Kasemäe põik 26,Kasemäe garage district,G0717,massing,open,,,briefs/H0858.md,records/H0858/record.json
+413,H0849,Kasemäe põik 24,Kasemäe garage district,G0717,massing,open,,,briefs/H0849.md,records/H0849/record.json
+414,H0857,Kasemäe põik 28,Kasemäe garage district,G0717,massing,open,,,briefs/H0857.md,records/H0857/record.json
+415,G0717,200 m survey square,Boundary sweep,G0717,sweep,open,,,briefs/G0717.md,records/G0717/record.json
+416,H0760,Kasemäe tn 15,Kasemäe and central housing,G0716,massing,open,,,briefs/H0760.md,records/H0760/record.json
+417,H0684,Kasemäe tn 18,Kasemäe and central housing,G0716,massing,open,,,briefs/H0684.md,records/H0684/record.json
+418,H0688,Kasemäe tn 16,Kasemäe and central housing,G0716,massing,open,,,briefs/H0688.md,records/H0688/record.json
+419,H0763,Kasemäe tn 13,Kasemäe and central housing,G0716,massing,open,,,briefs/H0763.md,records/H0763/record.json
+420,H0782,Kasemäe tn 15a,Kasemäe and central housing,G0716,massing,open,,,briefs/H0782.md,records/H0782/record.json
+421,H0693,Kasemäe tn 14,Kasemäe and central housing,G0716,massing,open,,,briefs/H0693.md,records/H0693/record.json
+422,H0668,Kalda tn 16,Kasemäe and central housing,G0716,massing,open,,,briefs/H0668.md,records/H0668/record.json
+423,H0697,Kalda tn 18,Kasemäe and central housing,G0716,massing,open,,,briefs/H0697.md,records/H0697/record.json
+424,H0765,Kasemäe tn 11,Kasemäe and central housing,G0716,massing,open,,,briefs/H0765.md,records/H0765/record.json
+425,G0716,200 m survey square,Boundary sweep,G0716,sweep,open,,,briefs/G0716.md,records/G0716/record.json
+426,H0555,Aia tn 3,Kasemäe and central housing,G0715,massing,open,,,briefs/H0555.md,records/H0555/record.json
+427,H0545,Aia tn 3,Kasemäe and central housing,G0715,massing,open,,,briefs/H0545.md,records/H0545/record.json
+428,H0516,Mäe tn 7,Kasemäe and central housing,G0715,massing,open,,,briefs/H0516.md,records/H0516/record.json
+429,H0605,Aia tn 2,Kasemäe and central housing,G0715,massing,open,,,briefs/H0605.md,records/H0605/record.json
+430,H0576,Aia tn 4,Kasemäe and central housing,G0715,massing,open,,,briefs/H0576.md,records/H0576/record.json
+431,H0648,Aia tn 2a,Kasemäe and central housing,G0715,check,open,,,briefs/H0648.md,records/H0648/record.json
+432,H0552,Mäe tn 5,Kasemäe and central housing,G0715,massing,open,,,briefs/H0552.md,records/H0552/record.json
+433,H0619,Mäe tn 3b,Kasemäe and central housing,G0715,check,open,,,briefs/H0619.md,records/H0619/record.json
+434,H0463,Aia tn 6,Kasemäe and central housing,G0715,massing,open,,,briefs/H0463.md,records/H0463/record.json
+435,H0627,Mäe tn 3a,Kasemäe and central housing,G0715,massing,open,,,briefs/H0627.md,records/H0627/record.json
+436,H0578,Mäe tn 3,Kasemäe and central housing,G0715,massing,open,,,briefs/H0578.md,records/H0578/record.json
+437,H0470,Aia tn 6,Kasemäe and central housing,G0715,massing,open,,,briefs/H0470.md,records/H0470/record.json
+438,H0468,Koidu põik 4,Kasemäe and central housing,G0715,massing,open,,,briefs/H0468.md,records/H0468/record.json
+439,H0508,Koidu põik 6,Kasemäe and central housing,G0715,massing,open,,,briefs/H0508.md,records/H0508/record.json
+440,H0533,Koidu põik 7,Kasemäe and central housing,G0715,massing,open,,,briefs/H0533.md,records/H0533/record.json
+441,H0551,Koidu põik 7,Kasemäe and central housing,G0715,massing,open,,,briefs/H0551.md,records/H0551/record.json
+442,H0500,Koidu põik 4,Kasemäe and central housing,G0715,massing,open,,,briefs/H0500.md,records/H0500/record.json
+443,H0607,Mäe tn 1,Kasemäe and central housing,G0715,massing,open,,,briefs/H0607.md,records/H0607/record.json
+444,H0466,Koidu põik 4,Kasemäe and central housing,G0715,massing,open,,,briefs/H0466.md,records/H0466/record.json
+445,H0530,Koidu põik 5,Kasemäe and central housing,G0715,massing,open,,,briefs/H0530.md,records/H0530/record.json
+446,L0170,Koidu põik 5,Kasemäe and central housing,G0715,comparison,open,,,briefs/L0170.md,records/L0170/record.json
+447,H0523,Koidu põik 5,Kasemäe and central housing,G0715,check,open,,,briefs/H0523.md,records/H0523/record.json
+448,H0535,Koidu põik 5,Kasemäe and central housing,G0715,massing,open,,,briefs/H0535.md,records/H0535/record.json
+449,H0636,Kalda tn 14,Kasemäe and central housing,G0715,massing,open,,,briefs/H0636.md,records/H0636/record.json
+450,H0589,Kalda tn 12,Kasemäe and central housing,G0715,massing,open,,,briefs/H0589.md,records/H0589/record.json
+451,G0715,200 m survey square,Boundary sweep,G0715,sweep,open,,,briefs/G0715.md,records/G0715/record.json
+452,H0320,Koidu tn 35,Kasemäe and central housing,G0714,massing,open,,,briefs/H0320.md,records/H0320/record.json
+453,L0773,Koidu tn 33,Kasemäe and central housing,G0714,comparison,open,,,briefs/L0773.md,records/L0773/record.json
+454,H0333,Koidu tn 31,Kasemäe and central housing,G0714,massing,open,,,briefs/H0333.md,records/H0333/record.json
+455,H0351,Koidu tn 31,Kasemäe and central housing,G0714,massing,open,,,briefs/H0351.md,records/H0351/record.json
+456,H0312,Koidu tn 33,Kasemäe and central housing,G0714,massing,open,,,briefs/H0312.md,records/H0312/record.json
+457,H0264,Koidu tn 30,Kasemäe and central housing,G0714,massing,open,,,briefs/H0264.md,records/H0264/record.json
+458,L0887,Koidu tn 29a,Kasemäe and central housing,G0714,comparison,open,,,briefs/L0887.md,records/L0887/record.json
+459,H0323,Koidu tn 31,Kasemäe and central housing,G0714,massing,open,,,briefs/H0323.md,records/H0323/record.json
+460,H0278,Koidu tn 28,Kasemäe and central housing,G0714,massing,open,,,briefs/H0278.md,records/H0278/record.json
+461,H0338,Koidu tn 29,Kasemäe and central housing,G0714,massing,open,,,briefs/H0338.md,records/H0338/record.json
+462,H0294,Koidu tn 26,Kasemäe and central housing,G0714,massing,open,,,briefs/H0294.md,records/H0294/record.json
+463,H0259,Koidu tn 28,Kasemäe and central housing,G0714,massing,open,,,briefs/H0259.md,records/H0259/record.json
+464,H0341,Koidu tn 29,Kasemäe and central housing,G0714,check,open,,,briefs/H0341.md,records/H0341/record.json
+465,H0357,Koidu tn 27,Kasemäe and central housing,G0714,massing,open,,,briefs/H0357.md,records/H0357/record.json
+466,H0352,Koidu tn 27,Kasemäe and central housing,G0714,massing,open,,,briefs/H0352.md,records/H0352/record.json
+467,H0431,Aia tn 5,Kasemäe and central housing,G0714,massing,open,,,briefs/H0431.md,records/H0431/record.json
+468,H0275,Koidu tn 26,Kasemäe and central housing,G0714,check,open,,,briefs/H0275.md,records/H0275/record.json
+469,H0348,Koidu tn 27,Kasemäe and central housing,G0714,massing,open,,,briefs/H0348.md,records/H0348/record.json
+470,L0737,Koidu tn 25,Kasemäe and central housing,G0714,comparison,open,,,briefs/L0737.md,records/L0737/record.json
+471,H0377,Koidu tn 25,Kasemäe and central housing,G0714,massing,open,,,briefs/H0377.md,records/H0377/record.json
+472,H0370,Koidu tn 25,Kasemäe and central housing,G0714,massing,open,,,briefs/H0370.md,records/H0370/record.json
+473,H0296,Toolse tee 2,Kasemäe and central housing,G0714,massing,open,,,briefs/H0296.md,records/H0296/record.json
+474,H0263,Toolse tee 4,Kasemäe and central housing,G0714,identity_check,open,,,briefs/H0263.md,records/H0263/record.json
+475,H0256,Toolse tee 4,Kasemäe and central housing,G0714,check,open,,,briefs/H0256.md,records/H0256/record.json
+476,H0436,Aia tn 8,Kasemäe and central housing,G0714,massing,open,,,briefs/H0436.md,records/H0436/record.json
+477,H0334,Koidu tn 24,Kasemäe and central housing,G0714,massing,open,,,briefs/H0334.md,records/H0334/record.json
+478,H0283,Toolse tee 2,Kasemäe and central housing,G0714,massing,open,,,briefs/H0283.md,records/H0283/record.json
+479,H0410,Koidu tn 23,Kasemäe and central housing,G0714,massing,open,,,briefs/H0410.md,records/H0410/record.json
+480,H0427,Koidu tn 23,Kasemäe and central housing,G0714,massing,open,,,briefs/H0427.md,records/H0427/record.json
+481,L0883,Koidu tn 24,Kasemäe and central housing,G0714,comparison,open,,,briefs/L0883.md,records/L0883/record.json
+482,L0834,Aia tn 8,Kasemäe and central housing,G0714,comparison,open,,,briefs/L0834.md,records/L0834/record.json
+483,H0339,Koidu tn 22,Kasemäe and central housing,G0714,massing,open,,,briefs/H0339.md,records/H0339/record.json
+484,H0345,Koidu tn 22,Kasemäe and central housing,G0714,massing,open,,,briefs/H0345.md,records/H0345/record.json
+485,H0437,Koidu tn 23,Kasemäe and central housing,G0714,massing,open,,,briefs/H0437.md,records/H0437/record.json
+486,H0396,Koidu tn 23,Kasemäe and central housing,G0714,massing,open,,,briefs/H0396.md,records/H0396/record.json
+487,H0302,Toolse tee 2 juurdelõige,Kasemäe and central housing,G0714,massing,open,,,briefs/H0302.md,records/H0302/record.json
+488,H0403,Koidu tn 23,Kasemäe and central housing,G0714,check,open,,,briefs/H0403.md,records/H0403/record.json
+489,H0430,Koidu tn 21,Kasemäe and central housing,G0714,massing,open,,,briefs/H0430.md,records/H0430/record.json
+490,H0419,Koidu tn 21,Kasemäe and central housing,G0714,massing,open,,,briefs/H0419.md,records/H0419/record.json
+491,G0714,200 m survey square,Boundary sweep,G0714,sweep,open,,,briefs/G0714.md,records/G0714/record.json
+492,H0380,Koidu tn 20,Kasemäe and central housing,G0814,check,open,,,briefs/H0380.md,records/H0380/record.json
+493,H0358,Koidu tn 20,Kasemäe and central housing,G0814,check,open,,,briefs/H0358.md,records/H0358/record.json
+494,H0371,Koidu tn 20,Kasemäe and central housing,G0814,check,open,,,briefs/H0371.md,records/H0371/record.json
+495,H0349,Spordi tn 9,Kasemäe and central housing,G0814,massing,open,,,briefs/H0349.md,records/H0349/record.json
+496,H0342,Spordi tn 9,Kasemäe and central housing,G0814,massing,open,,,briefs/H0342.md,records/H0342/record.json
+497,H0328,Spordi tn 9,Kasemäe and central housing,G0814,massing,open,,,briefs/H0328.md,records/H0328/record.json
+498,H0418,Koidu tn 18,Kasemäe and central housing,G0814,massing,open,,,briefs/H0418.md,records/H0418/record.json
+499,H0340,Spordi tn 7,Kasemäe and central housing,G0814,massing,open,,,briefs/H0340.md,records/H0340/record.json
+500,H0395,Koidu tn 18,Kasemäe and central housing,G0814,massing,open,,,briefs/H0395.md,records/H0395/record.json
+501,H0435,Koidu tn 16a,Kasemäe and central housing,G0814,massing,open,,,briefs/H0435.md,records/H0435/record.json
+502,H0414,Koidu tn 16a,Kasemäe and central housing,G0814,massing,open,,,briefs/H0414.md,records/H0414/record.json
+503,H0374,Spordi tn 7,Kasemäe and central housing,G0814,check,open,,,briefs/H0374.md,records/H0374/record.json
+504,H0353,Spordi tn 7,Kasemäe and central housing,G0814,check,open,,,briefs/H0353.md,records/H0353/record.json
+505,H0433,Koidu tn 16,Kasemäe and central housing,G0814,massing,open,,,briefs/H0433.md,records/H0433/record.json
+506,H0381,Spordi tn 5,Kasemäe and central housing,G0814,massing,open,,,briefs/H0381.md,records/H0381/record.json
+507,H0393,Spordi tn 5,Kasemäe and central housing,G0814,massing,open,,,briefs/H0393.md,records/H0393/record.json
+508,H0440,Koidu tn 16,Kasemäe and central housing,G0814,massing,open,,,briefs/H0440.md,records/H0440/record.json
+509,H0365,Spordi tn 5,Kasemäe and central housing,G0814,massing,open,,,briefs/H0365.md,records/H0365/record.json
+510,H0405,Spordi tn 3,Kasemäe and central housing,G0814,massing,open,,,briefs/H0405.md,records/H0405/record.json
+511,H0398,Spordi tn 3,Kasemäe and central housing,G0814,massing,open,,,briefs/H0398.md,records/H0398/record.json
+512,H0420,Spordi tn 3,Kasemäe and central housing,G0814,massing,open,,,briefs/H0420.md,records/H0420/record.json
+513,H0386,Spordi tn 3,Kasemäe and central housing,G0814,massing,open,,,briefs/H0386.md,records/H0386/record.json
+514,H0458,Koidu tn 14,Kasemäe and central housing,G0814,massing,open,,,briefs/H0458.md,records/H0458/record.json
+515,H0441,Staadioni tn 9,Kasemäe and central housing,G0814,massing,open,,,briefs/H0441.md,records/H0441/record.json
+516,L0865,Staadioni tn 9,Kasemäe and central housing,G0814,comparison,open,,,briefs/L0865.md,records/L0865/record.json
+517,H0442,Staadioni tn 9,Kasemäe and central housing,G0814,massing,open,,,briefs/H0442.md,records/H0442/record.json
+518,H0443,Staadioni tn 9,Kasemäe and central housing,G0814,massing,open,,,briefs/H0443.md,records/H0443/record.json
+519,H0451,Staadioni tn 9,Kasemäe and central housing,G0814,massing,open,,,briefs/H0451.md,records/H0451/record.json
+520,G0814,200 m survey square,Boundary sweep,G0814,sweep,open,,,briefs/G0814.md,records/G0814/record.json
+521,G0813,200 m survey square,Boundary sweep,G0813,sweep,open,,,briefs/G0813.md,records/G0813/record.json
+522,H0162,Laane tn 1,Northern terraces,G0812,massing,open,,,briefs/H0162.md,records/H0162/record.json
+523,H0168,Lepiku tee 16,Northern terraces,G0812,massing,open,,,briefs/H0168.md,records/H0168/record.json
+524,H0150,Laane tn 2,Northern terraces,G0812,check,open,,,briefs/H0150.md,records/H0150/record.json
+525,H0145,Laane tn 2,Northern terraces,G0812,massing,open,,,briefs/H0145.md,records/H0145/record.json
+526,H0146,Lepiku tee 22,Northern terraces,G0812,massing,open,,,briefs/H0146.md,records/H0146/record.json
+527,H0154,Lepiku tee,Northern terraces,G0812,massing,open,,,briefs/H0154.md,records/H0154/record.json
+528,H0149,Lepiku tee,Northern terraces,G0812,massing,open,,,briefs/H0149.md,records/H0149/record.json
+529,H0139,Lepiku tee 22,Northern terraces,G0812,check,open,,,briefs/H0139.md,records/H0139/record.json
+530,L0734,Lepiku tee 20,Northern terraces,G0812,comparison,open,,,briefs/L0734.md,records/L0734/record.json
+531,H0167,Lepiku tee 20,Northern terraces,G0812,check,open,,,briefs/H0167.md,records/H0167/record.json
+532,H0148,Lepiku tee 20,Northern terraces,G0812,massing,open,,,briefs/H0148.md,records/H0148/record.json
+533,L0832,Lepiku tee 20,Northern terraces,G0812,comparison,open,,,briefs/L0832.md,records/L0832/record.json
+534,H0170,Lepiku tee 20,Northern terraces,G0812,massing,open,,,briefs/H0170.md,records/H0170/record.json
+535,H0147,Lepiku tee 20,Northern terraces,G0812,massing,open,,,briefs/H0147.md,records/H0147/record.json
+536,G0812,200 m survey square,Boundary sweep,G0812,sweep,open,,,briefs/G0812.md,records/G0812/record.json
+537,H0136,Lepiku tee 20,Northern terraces,G0811,trace_only,open,,,briefs/H0136.md,records/H0136/record.json
+538,G0811,200 m survey square,Boundary sweep,G0811,sweep,open,,,briefs/G0811.md,records/G0811/record.json
+539,G0810,200 m survey square,Boundary sweep,G0810,sweep,open,,,briefs/G0810.md,records/G0810/record.json
+540,G0809,200 m survey square,Boundary sweep,G0809,sweep,open,,,briefs/G0809.md,records/G0809/record.json
+541,G0808,200 m survey square,Boundary sweep,G0808,sweep,open,,,briefs/G0808.md,records/G0808/record.json
+542,G0807,200 m survey square,Boundary sweep,G0807,sweep,open,,,briefs/G0807.md,records/G0807/record.json
+543,G0806,200 m survey square,Boundary sweep,G0806,sweep,open,,,briefs/G0806.md,records/G0806/record.json
+544,G0805,200 m survey square,Boundary sweep,G0805,sweep,open,,,briefs/G0805.md,records/G0805/record.json
+545,G0905,200 m survey square,Boundary sweep,G0905,sweep,open,,,briefs/G0905.md,records/G0905/record.json
+546,G0906,200 m survey square,Boundary sweep,G0906,sweep,open,,,briefs/G0906.md,records/G0906/record.json
+547,G0907,200 m survey square,Boundary sweep,G0907,sweep,open,,,briefs/G0907.md,records/G0907/record.json
+548,H0031,Mereäärne savikarjäär,Harbour and coast,G0908,check,open,,,briefs/H0031.md,records/H0031/record.json
+549,G0908,200 m survey square,Boundary sweep,G0908,sweep,open,,,briefs/G0908.md,records/G0908/record.json
+550,G0909,200 m survey square,Boundary sweep,G0909,sweep,open,,,briefs/G0909.md,records/G0909/record.json
+551,G0910,200 m survey square,Boundary sweep,G0910,sweep,open,,,briefs/G0910.md,records/G0910/record.json
+552,L0674,Kunda metskond 222,Northern terraces,G0911,comparison,open,,,briefs/L0674.md,records/L0674/record.json
+553,H0116,Kunda metskond 222,Northern terraces,G0911,trace_only,open,,,briefs/H0116.md,records/H0116/record.json
+554,G0911,200 m survey square,Boundary sweep,G0911,sweep,open,,,briefs/G0911.md,records/G0911/record.json
+555,H0161,Lepiku tee 20,Northern terraces,G0912,massing,open,,,briefs/H0161.md,records/H0161/record.json
+556,H0158,Lepiku tee 20,Northern terraces,G0912,trace_only,open,,,briefs/H0158.md,records/H0158/record.json
+557,H0143,Lepiku tee 20,Northern terraces,G0912,massing,open,,,briefs/H0143.md,records/H0143/record.json
+558,G0912,200 m survey square,Boundary sweep,G0912,sweep,open,,,briefs/G0912.md,records/G0912/record.json
+559,H0247,Lähta tee 17,Lähta garages,G0913,massing,open,,,briefs/H0247.md,records/H0247/record.json
+560,H0232,Lähta tee 21,Lähta garages,G0913,massing,open,,,briefs/H0232.md,records/H0232/record.json
+561,H0248,Lähta tee 15,Lähta garages,G0913,massing,open,,,briefs/H0248.md,records/H0248/record.json
+562,H0233,Lähta tee 19,Lähta garages,G0913,massing,open,,,briefs/H0233.md,records/H0233/record.json
+563,L0864,Mageranna tee 7,Võidu and old centre,G0913,comparison,open,,,briefs/L0864.md,records/L0864/record.json
+564,G0913,200 m survey square,Boundary sweep,G0913,sweep,open,,,briefs/G0913.md,records/G0913/record.json
+565,L0780,Staadioni tn 9,Võidu and old centre,G0914,comparison,open,,,briefs/L0780.md,records/L0780/record.json
+566,H0446,Staadioni tn 9,Võidu and old centre,G0914,massing,open,,,briefs/H0446.md,records/H0446/record.json
+567,H0406,Staadioni tn 7,Võidu and old centre,G0914,massing,open,,,briefs/H0406.md,records/H0406/record.json
+568,H0407,Staadioni tn 5,Võidu and old centre,G0914,massing,open,,,briefs/H0407.md,records/H0407/record.json
+569,H0399,Staadioni tn 4,Võidu and old centre,G0914,massing,open,,,briefs/H0399.md,records/H0399/record.json
+570,H0369,Lähta tee 1,Lähta garages,G0914,massing,open,,,briefs/H0369.md,records/H0369/record.json
+571,H0432,Staadioni tn 4,Võidu and old centre,G0914,massing,open,,,briefs/H0432.md,records/H0432/record.json
+572,H0267,Lähta tee 13,Lähta garages,G0914,massing,open,,,briefs/H0267.md,records/H0267/record.json
+573,H0392,Staadioni tn 4,Võidu and old centre,G0914,shelter,open,,,briefs/H0392.md,records/H0392/record.json
+574,H0362,Lähta tee 3,Lähta garages,G0914,massing,open,,,briefs/H0362.md,records/H0362/record.json
+575,H0343,Lähta tee 5,Lähta garages,G0914,massing,open,,,briefs/H0343.md,records/H0343/record.json
+576,H0318,Lähta tee 7,Lähta garages,G0914,massing,open,,,briefs/H0318.md,records/H0318/record.json
+577,H0298,Lähta tee 9,Lähta garages,G0914,massing,open,,,briefs/H0298.md,records/H0298/record.json
+578,H0269,Lähta tee 11,Lähta garages,G0914,massing,open,,,briefs/H0269.md,records/H0269/record.json
+579,H0412,Staadioni tn 4,Võidu and old centre,G0914,massing,open,,,briefs/H0412.md,records/H0412/record.json
+580,H0363,Lähta tee 2,Lähta garages,G0914,massing,open,,,briefs/H0363.md,records/H0363/record.json
+581,H0314,Mageranna tee 3,Võidu and old centre,G0914,massing,open,,,briefs/H0314.md,records/H0314/record.json
+582,G0914,200 m survey square,Boundary sweep,G0914,sweep,open,,,briefs/G0914.md,records/G0914/record.json
+583,H0586,Koidu tn 9a,Kasemäe and central housing,G0915,massing,open,,,briefs/H0586.md,records/H0586/record.json
+584,H0493,Staadioni tn 3,Võidu and old centre,G0915,check,open,,,briefs/H0493.md,records/H0493/record.json
+585,H0624,Koidu tn 9,Võidu and old centre,G0915,massing,open,,,briefs/H0624.md,records/H0624/record.json
+586,H0643,Võidu tn 2,Võidu and old centre,G0915,massing,open,,,briefs/H0643.md,records/H0643/record.json
+587,H0553,Koidu tn 8,Võidu and old centre,G0915,massing,open,,,briefs/H0553.md,records/H0553/record.json
+588,H0610,Koidu tn 9,Võidu and old centre,G0915,massing,open,,,briefs/H0610.md,records/H0610/record.json
+589,H0536,Staadioni tn 1,Võidu and old centre,G0915,massing,open,,,briefs/H0536.md,records/H0536/record.json
+590,H0473,Staadioni tn 4,Võidu and old centre,G0915,check,open,,,briefs/H0473.md,records/H0473/record.json
+591,L0819,Lembitu tn 2,Võidu and old centre,G0915,comparison,open,,,briefs/L0819.md,records/L0819/record.json
+592,H0534,Lembitu tn 2,Võidu and old centre,G0915,check,open,,,briefs/H0534.md,records/H0534/record.json
+593,H0498,Lembitu tn 2,Võidu and old centre,G0915,massing,open,,,briefs/H0498.md,records/H0498/record.json
+594,H0477,Lembitu tn 2,Võidu and old centre,G0915,massing,open,,,briefs/H0477.md,records/H0477/record.json
+595,H0462,Staadioni tn 4,Võidu and old centre,G0915,massing,open,,,briefs/H0462.md,records/H0462/record.json
+596,H0492,Lembitu tn 4,Võidu and old centre,G0915,massing,open,,,briefs/H0492.md,records/H0492/record.json
+597,H0543,Kalevi tn 1,Võidu and old centre,G0915,check,open,,,briefs/H0543.md,records/H0543/record.json
+598,L0793,Koidu tn 6,Võidu and old centre,G0915,comparison,open,,,briefs/L0793.md,records/L0793/record.json
+599,H0554,Kalevi tn 1,Võidu and old centre,G0915,massing,open,,,briefs/H0554.md,records/H0554/record.json
+600,L0800,Kalevi tn 1,Võidu and old centre,G0915,comparison,open,,,briefs/L0800.md,records/L0800/record.json
+601,H0637,Koidu tn 6,Võidu and old centre,G0915,massing,open,,,briefs/H0637.md,records/H0637/record.json
+602,H0579,Kalevi tn 2a,Võidu and old centre,G0915,massing,open,,,briefs/H0579.md,records/H0579/record.json
+603,G0915,200 m survey square,Boundary sweep,G0915,sweep,open,,,briefs/G0915.md,records/G0915/record.json
+604,H0484,Koidu põik 3,Kasemäe and central housing,G0815,massing,open,,,briefs/H0484.md,records/H0484/record.json
+605,H0481,Koidu põik 3,Kasemäe and central housing,G0815,massing,open,,,briefs/H0481.md,records/H0481/record.json
+606,H0577,Kalda tn 12,Kasemäe and central housing,G0815,check,open,,,briefs/H0577.md,records/H0577/record.json
+607,L0879,Kalda tn 12,Kasemäe and central housing,G0815,comparison,open,,,briefs/L0879.md,records/L0879/record.json
+608,H0488,Koidu tn 19,Kasemäe and central housing,G0815,massing,open,,,briefs/H0488.md,records/H0488/record.json
+609,H0591,Kalda tn 12,Kasemäe and central housing,G0815,massing,open,,,briefs/H0591.md,records/H0591/record.json
+610,H0512,Koidu tn 17,Kasemäe and central housing,G0815,massing,open,,,briefs/H0512.md,records/H0512/record.json
+611,H0546,Kalda tn 10,Kasemäe and central housing,G0815,massing,open,,,briefs/H0546.md,records/H0546/record.json
+612,L0836,Kalda tn 12,Kasemäe and central housing,G0815,exclude_later,open,,,briefs/L0836.md,records/L0836/record.json
+613,H0485,Koidu tn 19,Kasemäe and central housing,G0815,massing,open,,,briefs/H0485.md,records/H0485/record.json
+614,H0467,Koidu tn 19,Kasemäe and central housing,G0815,massing,open,,,briefs/H0467.md,records/H0467/record.json
+615,H0501,Koidu tn 17,Kasemäe and central housing,G0815,massing,open,,,briefs/H0501.md,records/H0501/record.json
+616,H0528,Kalda tn 8,Kasemäe and central housing,G0815,massing,open,,,briefs/H0528.md,records/H0528/record.json
+617,H0559,Kalda tn 10,Kasemäe and central housing,G0815,massing,open,,,briefs/H0559.md,records/H0559/record.json
+618,H0572,Kalda tn 10,Kasemäe and central housing,G0815,check,open,,,briefs/H0572.md,records/H0572/record.json
+619,H0542,Kalda tn 8,Kasemäe and central housing,G0815,massing,open,,,briefs/H0542.md,records/H0542/record.json
+620,H0487,Koidu tn 17,Kasemäe and central housing,G0815,massing,open,,,briefs/H0487.md,records/H0487/record.json
+621,H0506,Koidu tn 15,Kasemäe and central housing,G0815,check,open,,,briefs/H0506.md,records/H0506/record.json
+622,H0525,Kalda tn 6,Kasemäe and central housing,G0815,massing,open,,,briefs/H0525.md,records/H0525/record.json
+623,H0521,Kalda tn 6,Kasemäe and central housing,G0815,massing,open,,,briefs/H0521.md,records/H0521/record.json
+624,H0504,Koidu tn 15,Kasemäe and central housing,G0815,massing,open,,,briefs/H0504.md,records/H0504/record.json
+625,H0571,Kalda tn 5,Kasemäe and central housing,G0815,massing,open,,,briefs/H0571.md,records/H0571/record.json
+626,H0613,Kalda tn 11,Kasemäe and central housing,G0815,massing,open,,,briefs/H0613.md,records/H0613/record.json
+627,H0574,Kalda tn 5,Kasemäe and central housing,G0815,massing,open,,,briefs/H0574.md,records/H0574/record.json
+628,H0598,Kalda tn 7,Kasemäe and central housing,G0815,check,open,,,briefs/H0598.md,records/H0598/record.json
+629,H0550,Koidu tn 13,Kasemäe and central housing,G0815,massing,open,,,briefs/H0550.md,records/H0550/record.json
+630,H0583,Koidu tn 13,Kasemäe and central housing,G0815,massing,open,,,briefs/H0583.md,records/H0583/record.json
+631,H0490,Koidu tn 14,Kasemäe and central housing,G0815,massing,open,,,briefs/H0490.md,records/H0490/record.json
+632,H0635,Kalda tn 9,Kasemäe and central housing,G0815,massing,open,,,briefs/H0635.md,records/H0635/record.json
+633,L0740,Koidu tn 11a,Kasemäe and central housing,G0815,comparison,open,,,briefs/L0740.md,records/L0740/record.json
+634,H0616,Kalda tn 7,Kasemäe and central housing,G0815,massing,open,,,briefs/H0616.md,records/H0616/record.json
+635,H0590,Koidu tn 11a,Kasemäe and central housing,G0815,massing,open,,,briefs/H0590.md,records/H0590/record.json
+636,H0513,Koidu tn 12,Kasemäe and central housing,G0815,massing,open,,,briefs/H0513.md,records/H0513/record.json
+637,H0568,Koidu tn 11,Kasemäe and central housing,G0815,massing,open,,,briefs/H0568.md,records/H0568/record.json
+638,H0505,Koidu tn 12,Kasemäe and central housing,G0815,massing,open,,,briefs/H0505.md,records/H0505/record.json
+639,H0654,Mäe tn 2,Kasemäe and central housing,G0815,massing,open,,,briefs/H0654.md,records/H0654/record.json
+640,H0460,Koidu tn 12,Kasemäe and central housing,G0815,massing,open,,,briefs/H0460.md,records/H0460/record.json
+641,L0888,Koidu tn 12,Kasemäe and central housing,G0815,comparison,open,,,briefs/L0888.md,records/L0888/record.json
+642,H0480,Koidu tn 12,Kasemäe and central housing,G0815,massing,open,,,briefs/H0480.md,records/H0480/record.json
+643,H0595,Koidu tn 9a,Kasemäe and central housing,G0815,massing,open,,,briefs/H0595.md,records/H0595/record.json
+644,H0649,Võidu tn 2,Kasemäe and central housing,G0815,trace_only,open,,,briefs/H0649.md,records/H0649/record.json
+645,G0815,200 m survey square,Boundary sweep,G0815,sweep,open,,,briefs/G0815.md,records/G0815/record.json
+646,H0696,Kasemäe tn 12,Kasemäe and central housing,G0816,construction,open,,,briefs/H0696.md,records/H0696/record.json
+647,L0822,Kalda tn 15,Kasemäe and central housing,G0816,comparison,open,,,briefs/L0822.md,records/L0822/record.json
+648,H0665,Kalda tn 15,Kasemäe and central housing,G0816,massing,open,,,briefs/H0665.md,records/H0665/record.json
+649,H0664,Mäe tn 2,Kasemäe and central housing,G0816,massing,open,,,briefs/H0664.md,records/H0664/record.json
+650,H0689,Kasemäe tn 10a,Kasemäe and central housing,G0816,massing,open,,,briefs/H0689.md,records/H0689/record.json
+651,H0690,Kasemäe tn 10b,Kasemäe and central housing,G0816,check,open,,,briefs/H0690.md,records/H0690/record.json
+652,H0717,Kasemäe tn 10,Kasemäe and central housing,G0816,massing,open,,,briefs/H0717.md,records/H0717/record.json
+653,L0371,Kasemäe tn 10b,Kasemäe and central housing,G0816,comparison,open,,,briefs/L0371.md,records/L0371/record.json
+654,G0816,200 m survey square,Boundary sweep,G0816,sweep,open,,,briefs/G0816.md,records/G0816/record.json
+655,G0817,200 m survey square,Boundary sweep,G0817,sweep,open,,,briefs/G0817.md,records/G0817/record.json
+656,H0881,Kasemäe põik 30,Kasemäe garage district,G0818,check,open,,,briefs/H0881.md,records/H0881/record.json
+657,H0885,Kasemäe põik 32,Kasemäe garage district,G0818,massing,open,,,briefs/H0885.md,records/H0885/record.json
+658,H0893,Selja tee 5,Cement works and railway,G0818,massing,open,,,briefs/H0893.md,records/H0893/record.json
+659,H0910,Selja tee 5a,Cement works and railway,G0818,massing,open,,,briefs/H0910.md,records/H0910/record.json
+660,L0736,Selja tee 5,Cement works and railway,G0818,comparison,open,,,briefs/L0736.md,records/L0736/record.json
+661,H0916,Tööstuse tn 1,Cement works and railway,G0818,massing,open,,,briefs/H0916.md,records/H0916/record.json
+662,G0818,200 m survey square,Boundary sweep,G0818,sweep,open,,,briefs/G0818.md,records/G0818/record.json
+663,H0918,Tööstuse tn 4,Cement works and railway,G0819,massing,open,,,briefs/H0918.md,records/H0918/record.json
+664,H0931,Tööstuse tn 6,Cement works and railway,G0819,shelter,open,,,briefs/H0931.md,records/H0931/record.json
+665,H0932,Tööstuse tn 6,Cement works and railway,G0819,massing,open,,,briefs/H0932.md,records/H0932/record.json
+666,H0941,Tööstuse tn 6,Cement works and railway,G0819,massing,open,,,briefs/H0941.md,records/H0941/record.json
+667,H0946,Tööstuse tn 6,Cement works and railway,G0819,massing,open,,,briefs/H0946.md,records/H0946/record.json
+668,G0819,200 m survey square,Boundary sweep,G0819,sweep,open,,,briefs/G0819.md,records/G0819/record.json
+669,H0952,Tööstuse tn 6,Cement works and railway,G0820,massing,open,,,briefs/H0952.md,records/H0952/record.json
+670,H0956,Tööstuse tn 6,Cement works and railway,G0820,massing,open,,,briefs/H0956.md,records/H0956/record.json
+671,H0957,Tööstuse tn 6,Cement works and railway,G0820,massing,open,,,briefs/H0957.md,records/H0957/record.json
+672,H0959,Tööstuse tn 8,Cement works and railway,G0820,massing,open,,,briefs/H0959.md,records/H0959/record.json
+673,H0958,Tööstuse tn 6,Cement works and railway,G0820,massing,open,,,briefs/H0958.md,records/H0958/record.json
+674,L0852,Tööstuse tn 8,Cement works and railway,G0820,comparison,open,,,briefs/L0852.md,records/L0852/record.json
+675,G0820,200 m survey square,Boundary sweep,G0820,sweep,open,,,briefs/G0820.md,records/G0820/record.json
+676,L0582,Tööstuse tn 8,Cement works and railway,G0821,comparison,open,,,briefs/L0582.md,records/L0582/record.json
+677,H0963,Tööstuse tn 8 // 10,Cement works and railway,G0821,massing,open,,,briefs/H0963.md,records/H0963/record.json
+678,H0964,Tööstuse tn 8 // 10,Cement works and railway,G0821,check,open,,,briefs/H0964.md,records/H0964/record.json
+679,G0821,200 m survey square,Boundary sweep,G0821,sweep,open,,,briefs/G0821.md,records/G0821/record.json
+680,G0721,200 m survey square,Boundary sweep,G0721,sweep,open,,,briefs/G0721.md,records/G0721/record.json
+681,G0722,200 m survey square,Boundary sweep,G0722,sweep,open,,,briefs/G0722.md,records/G0722/record.json
+682,H0972,Tööstuse tn 10,Kasemäe and central housing,G0723,massing,open,,,briefs/H0972.md,records/H0972/record.json
+683,G0723,200 m survey square,Boundary sweep,G0723,sweep,open,,,briefs/G0723.md,records/G0723/record.json
+684,H0975,Tööstuse tn 10,Kasemäe and central housing,G0724,massing,open,,,briefs/H0975.md,records/H0975/record.json
+685,H0977,Tööstuse tn 8 // 10,Kasemäe and central housing,G0724,check,open,,,briefs/H0977.md,records/H0977/record.json
+686,G0724,200 m survey square,Boundary sweep,G0724,sweep,open,,,briefs/G0724.md,records/G0724/record.json
+687,G0725,200 m survey square,Boundary sweep,G0725,sweep,open,,,briefs/G0725.md,records/G0725/record.json
+688,G0625,200 m survey square,Boundary sweep,G0625,sweep,open,,,briefs/G0625.md,records/G0625/record.json
+689,G0825,200 m survey square,Boundary sweep,G0825,sweep,open,,,briefs/G0825.md,records/G0825/record.json
+690,H0976,Tööstuse tn 8 // 10,Kasemäe and central housing,G0824,check,open,,,briefs/H0976.md,records/H0976/record.json
+691,G0824,200 m survey square,Boundary sweep,G0824,sweep,open,,,briefs/G0824.md,records/G0824/record.json
+692,H0966,Tööstuse tn 8 // 10,Kasemäe and central housing,G0823,massing,open,,,briefs/H0966.md,records/H0966/record.json
+693,H0968,Tööstuse tn 8 // 10,Kasemäe and central housing,G0823,massing,open,,,briefs/H0968.md,records/H0968/record.json
+694,H0967,Tööstuse tn 10,Cement works and railway,G0823,massing,open,,,briefs/H0967.md,records/H0967/record.json
+695,H0969,Tööstuse tn 8 // 10,Cement works and railway,G0823,massing,open,,,briefs/H0969.md,records/H0969/record.json
+696,H0971,Tööstuse tn 8 // 10,Cement works and railway,G0823,massing,open,,,briefs/H0971.md,records/H0971/record.json
+697,H0970,Tööstuse tn 10,Cement works and railway,G0823,massing,open,,,briefs/H0970.md,records/H0970/record.json
+698,H0973,Tööstuse tn 10,Kasemäe and central housing,G0823,massing,open,,,briefs/H0973.md,records/H0973/record.json
+699,H0974,Tööstuse tn 10,Cement works and railway,G0823,massing,open,,,briefs/H0974.md,records/H0974/record.json
+700,G0823,200 m survey square,Boundary sweep,G0823,sweep,open,,,briefs/G0823.md,records/G0823/record.json
+701,G0822,200 m survey square,Boundary sweep,G0822,sweep,open,,,briefs/G0822.md,records/G0822/record.json
+702,G0922,200 m survey square,Boundary sweep,G0922,sweep,open,,,briefs/G0922.md,records/G0922/record.json
+703,H0962,Raudteetranspordi,Cement works and railway,G0921,massing,open,,,briefs/H0962.md,records/H0962/record.json
+704,L0739,Raudteetranspordi,Cement works and railway,G0921,comparison,open,,,briefs/L0739.md,records/L0739/record.json
+705,H0965,Raudteetranspordi,Cement works and railway,G0921,massing,open,,,briefs/H0965.md,records/H0965/record.json
+706,G0921,200 m survey square,Boundary sweep,G0921,sweep,open,,,briefs/G0921.md,records/G0921/record.json
+707,H0954,Tööstuse tn 6,Cement works and railway,G0920,massing,open,,,briefs/H0954.md,records/H0954/record.json
+708,H0955,Tööstuse tn 6,Cement works and railway,G0920,massing,open,,,briefs/H0955.md,records/H0955/record.json
+709,H0950,Jaama tn 2,Cement works and railway,G0920,massing,open,,,briefs/H0950.md,records/H0950/record.json
+710,H0953,Jaama tn 2,Cement works and railway,G0920,massing,open,,,briefs/H0953.md,records/H0953/record.json
+711,H0951,Raudteetranspordi,Cement works and railway,G0920,massing,open,,,briefs/H0951.md,records/H0951/record.json
+712,L0738,Raudteetranspordi,Cement works and railway,G0920,comparison,open,,,briefs/L0738.md,records/L0738/record.json
+713,H0960,Raudteetranspordi,Cement works and railway,G0920,massing,open,,,briefs/H0960.md,records/H0960/record.json
+714,G0920,200 m survey square,Boundary sweep,G0920,sweep,open,,,briefs/G0920.md,records/G0920/record.json
+715,H0917,Tööstuse tn 4,Cement works and railway,G0919,massing,open,,,briefs/H0917.md,records/H0917/record.json
+716,H0926,Tööstuse tn 4,Cement works and railway,G0919,massing,open,,,briefs/H0926.md,records/H0926/record.json
+717,H0919,Jaama tn 2,Cement works and railway,G0919,massing,open,,,briefs/H0919.md,records/H0919/record.json
+718,H0923,Rakvere mnt 1,Cement works and railway,G0919,massing,open,,,briefs/H0923.md,records/H0923/record.json
+719,H0934,Rakvere mnt 1,Cement works and railway,G0919,massing,open,,,briefs/H0934.md,records/H0934/record.json
+720,L0854,Rakvere mnt 1,Cement works and railway,G0919,comparison,open,,,briefs/L0854.md,records/L0854/record.json
+721,H0947,Tööstuse tn 6,Cement works and railway,G0919,massing,open,,,briefs/H0947.md,records/H0947/record.json
+722,L0853,Rakvere mnt 1,Cement works and railway,G0919,comparison,open,,,briefs/L0853.md,records/L0853/record.json
+723,L0782,Rakvere mnt 1,Cement works and railway,G0919,comparison,open,,,briefs/L0782.md,records/L0782/record.json
+724,L0781,Rakvere mnt 1,Cement works and railway,G0919,comparison,open,,,briefs/L0781.md,records/L0781/record.json
+725,H0942,Jaama tn 2,Cement works and railway,G0919,check,open,,,briefs/H0942.md,records/H0942/record.json
+726,H0939,Jaama tn 2,Cement works and railway,G0919,massing,open,,,briefs/H0939.md,records/H0939/record.json
+727,G0919,200 m survey square,Boundary sweep,G0919,sweep,open,,,briefs/G0919.md,records/G0919/record.json
+728,H0873,Võidu tn 12,Võidu and old centre,G0918,massing,open,,,briefs/H0873.md,records/H0873/record.json
+729,H0891,Selja tee 3,Cement works and railway,G0918,massing,open,,,briefs/H0891.md,records/H0891/record.json
+730,H0887,Selja tee 3,Cement works and railway,G0918,massing,open,,,briefs/H0887.md,records/H0887/record.json
+731,H0896,Tööstuse tn 2,Cement works and railway,G0918,massing,open,,,briefs/H0896.md,records/H0896/record.json
+732,H0901,Tööstuse tn 2,Cement works and railway,G0918,check,open,,,briefs/H0901.md,records/H0901/record.json
+733,H0900,Tööstuse tn 2,Cement works and railway,G0918,check,open,,,briefs/H0900.md,records/H0900/record.json
+734,H0883,Selja tee 6,Cement works and railway,G0918,massing,open,,,briefs/H0883.md,records/H0883/record.json
+735,H0909,Tööstuse tn 4,Cement works and railway,G0918,massing,open,,,briefs/H0909.md,records/H0909/record.json
+736,H0879,Selja tee 6,Võidu and old centre,G0918,massing,open,,,briefs/H0879.md,records/H0879/record.json
+737,H0882,Selja tee 4,Cement works and railway,G0918,massing,open,,,briefs/H0882.md,records/H0882/record.json
+738,H0871,Rakvere mnt 9,Võidu and old centre,G0918,massing,open,,,briefs/H0871.md,records/H0871/record.json
+739,H0880,Selja tee 4,Võidu and old centre,G0918,massing,open,,,briefs/H0880.md,records/H0880/record.json
+740,H0874,Rakvere mnt 9,Võidu and old centre,G0918,massing,open,,,briefs/H0874.md,records/H0874/record.json
+741,H0894,Rakvere mnt 5,Cement works and railway,G0918,massing,open,,,briefs/H0894.md,records/H0894/record.json
+742,H0892,Rakvere mnt 5,Cement works and railway,G0918,check,open,,,briefs/H0892.md,records/H0892/record.json
+743,H0895,Rakvere mnt 5,Cement works and railway,G0918,check,open,,,briefs/H0895.md,records/H0895/record.json
+744,H0911,Jaama tn 2,Cement works and railway,G0918,massing,open,,,briefs/H0911.md,records/H0911/record.json
+745,H0904,Jaama tn 2,Cement works and railway,G0918,massing,open,,,briefs/H0904.md,records/H0904/record.json
+746,G0918,200 m survey square,Boundary sweep,G0918,sweep,open,,,briefs/G0918.md,records/G0918/record.json
+747,H0816,Võidu tn 8,Võidu and old centre,G0917,massing,open,,,briefs/H0816.md,records/H0816/record.json
+748,H0802,Võidu tn 9,Võidu and old centre,G0917,massing,open,,,briefs/H0802.md,records/H0802/record.json
+749,L0866,Võidu tn 10,Võidu and old centre,G0917,exclude_later,open,,,briefs/L0866.md,records/L0866/record.json
+750,H0798,Võidu tn 9,Võidu and old centre,G0917,massing,open,,,briefs/H0798.md,records/H0798/record.json
+751,H0822,Võidu tn 11,Võidu and old centre,G0917,massing,open,,,briefs/H0822.md,records/H0822/record.json
+752,H0821,Võidu tn 11,Võidu and old centre,G0917,massing,open,,,briefs/H0821.md,records/H0821/record.json
+753,H0854,Võidu tn 15,Võidu and old centre,G0917,massing,open,,,briefs/H0854.md,records/H0854/record.json
+754,H0852,Võidu tn 15,Võidu and old centre,G0917,check,open,,,briefs/H0852.md,records/H0852/record.json
+755,H0853,Võidu tn 15,Võidu and old centre,G0917,massing,open,,,briefs/H0853.md,records/H0853/record.json
+756,H0835,Rakvere mnt 15,Võidu and old centre,G0917,massing,open,,,briefs/H0835.md,records/H0835/record.json
+757,L0788,Rakvere mnt 15,Võidu and old centre,G0917,comparison,open,,,briefs/L0788.md,records/L0788/record.json
+758,H0848,Rakvere mnt 13,Võidu and old centre,G0917,massing,open,,,briefs/H0848.md,records/H0848/record.json
+759,H0865,Rakvere mnt 11,Võidu and old centre,G0917,check,open,,,briefs/H0865.md,records/H0865/record.json
+760,H0861,Rakvere mnt 11,Võidu and old centre,G0917,massing,open,,,briefs/H0861.md,records/H0861/record.json
+761,G0917,200 m survey square,Boundary sweep,G0917,sweep,open,,,briefs/G0917.md,records/G0917/record.json
+762,H0719,Kasemäe tn 8,Võidu and old centre,G0916,massing,open,,,briefs/H0719.md,records/H0719/record.json
+763,H0767,Kasemäe tn 7,Võidu and old centre,G0916,massing,open,,,briefs/H0767.md,records/H0767/record.json
+764,H0788,Võidu tn 6,Võidu and old centre,G0916,massing,open,,,briefs/H0788.md,records/H0788/record.json
+765,H0661,Võidu tn 1,Võidu and old centre,G0916,massing,open,,,briefs/H0661.md,records/H0661/record.json
+766,H0712,Võidu tn 3,Võidu and old centre,G0916,massing,open,,,briefs/H0712.md,records/H0712/record.json
+767,H0673,Võidu tn 1,Võidu and old centre,G0916,check,open,,,briefs/H0673.md,records/H0673/record.json
+768,H0743,Kasemäe tn 6,Võidu and old centre,G0916,massing,open,,,briefs/H0743.md,records/H0743/record.json
+769,L0869,Võidu tn 3,Võidu and old centre,G0916,comparison,open,,,briefs/L0869.md,records/L0869/record.json
+770,H0732,Kasemäe tn 6/1,Võidu and old centre,G0916,massing,open,,,briefs/H0732.md,records/H0732/record.json
+771,H0706,Võidu tn 3,Võidu and old centre,G0916,massing,open,,,briefs/H0706.md,records/H0706/record.json
+772,L0868,Võidu tn 3,Võidu and old centre,G0916,comparison,open,,,briefs/L0868.md,records/L0868/record.json
+773,H0736,Kasemäe tn 4,Võidu and old centre,G0916,massing,open,,,briefs/H0736.md,records/H0736/record.json
+774,L0792,Kasemäe tn 4,Võidu and old centre,G0916,comparison,open,,,briefs/L0792.md,records/L0792/record.json
+775,H0699,Koidu tn 5,Võidu and old centre,G0916,massing,open,,,briefs/H0699.md,records/H0699/record.json
+776,H0685,Koidu tn 5,Võidu and old centre,G0916,massing,open,,,briefs/H0685.md,records/H0685/record.json
+777,H0769,Kasemäe tn 5,Võidu and old centre,G0916,massing,open,,,briefs/H0769.md,records/H0769/record.json
+778,H0747,Kasemäe tn 4,Võidu and old centre,G0916,massing,open,,,briefs/H0747.md,records/H0747/record.json
+779,H0738,Kasemäe tn 4,Võidu and old centre,G0916,massing,open,,,briefs/H0738.md,records/H0738/record.json
+780,H0656,Koidu tn 6,Võidu and old centre,G0916,massing,open,,,briefs/H0656.md,records/H0656/record.json
+781,H0778,Kasemäe tn 5,Võidu and old centre,G0916,massing,open,,,briefs/H0778.md,records/H0778/record.json
+782,H0711,Koidu tn 3,Võidu and old centre,G0916,massing,open,,,briefs/H0711.md,records/H0711/record.json
+783,H0772,Kasemäe tn 3,Võidu and old centre,G0916,massing,open,,,briefs/H0772.md,records/H0772/record.json
+784,H0734,Kasemäe tn 2,Võidu and old centre,G0916,massing,open,,,briefs/H0734.md,records/H0734/record.json
+785,H0713,Koidu tn 3,Võidu and old centre,G0916,massing,open,,,briefs/H0713.md,records/H0713/record.json
+786,H0750,Kasemäe tn 2,Võidu and old centre,G0916,massing,open,,,briefs/H0750.md,records/H0750/record.json
+787,H0740,Kasemäe tn 2,Võidu and old centre,G0916,massing,open,,,briefs/H0740.md,records/H0740/record.json
+788,L0902,Kasemäe tn 3,Võidu and old centre,G0916,comparison,open,,,briefs/L0902.md,records/L0902/record.json
+789,L0903,Kasemäe tn 3,Võidu and old centre,G0916,comparison,open,,,briefs/L0903.md,records/L0903/record.json
+790,L0546,Kasemäe tn 3a,Võidu and old centre,G0916,comparison,open,,,briefs/L0546.md,records/L0546/record.json
+791,H0779,Kasemäe tn 3a,Võidu and old centre,G0916,check,open,,,briefs/H0779.md,records/H0779/record.json
+792,L0789,Kasemäe tn 3a,Võidu and old centre,G0916,comparison,open,,,briefs/L0789.md,records/L0789/record.json
+793,L0790,Kasemäe tn 3a,Võidu and old centre,G0916,comparison,open,,,briefs/L0790.md,records/L0790/record.json
+794,L0791,Kasemäe tn 1a,Võidu and old centre,G0916,comparison,open,,,briefs/L0791.md,records/L0791/record.json
+795,G0916,200 m survey square,Boundary sweep,G0916,sweep,open,,,briefs/G0916.md,records/G0916/record.json
+796,H0704,Rakvere mnt 23,Võidu and old centre,G1016,check,open,,,briefs/H0704.md,records/H0704/record.json
+797,H0709,Rakvere mnt 23,Võidu and old centre,G1016,check,open,,,briefs/H0709.md,records/H0709/record.json
+798,H0705,Rakvere mnt 23,Võidu and old centre,G1016,massing,open,,,briefs/H0705.md,records/H0705/record.json
+799,H0724,Rakvere mnt 23,Võidu and old centre,G1016,massing,open,,,briefs/H0724.md,records/H0724/record.json
+800,H0694,Rakvere mnt 23a,Võidu and old centre,G1016,massing,open,,,briefs/H0694.md,records/H0694/record.json
+801,H0657,Rakvere mnt 25,Võidu and old centre,G1016,massing,open,,,briefs/H0657.md,records/H0657/record.json
+802,H0680,Rakvere mnt 23a,Võidu and old centre,G1016,massing,open,,,briefs/H0680.md,records/H0680/record.json
+803,H0681,Jaama tn 1,Võidu and old centre,G1016,massing,open,,,briefs/H0681.md,records/H0681/record.json
+804,H0729,Jaama tn 1,Võidu and old centre,G1016,check,open,,,briefs/H0729.md,records/H0729/record.json
+805,H0703,Jaama tn 1,Võidu and old centre,G1016,massing,open,,,briefs/H0703.md,records/H0703/record.json
+806,H0748,Jaama tn 1,Võidu and old centre,G1016,massing,open,,,briefs/H0748.md,records/H0748/record.json
+807,G1016,200 m survey square,Boundary sweep,G1016,sweep,open,,,briefs/G1016.md,records/G1016/record.json
+808,H0526,Kalevi tn 3,Võidu and old centre,G1015,massing,open,,,briefs/H0526.md,records/H0526/record.json
+809,H0604,Turu tn 1,Võidu and old centre,G1015,massing,open,,,briefs/H0604.md,records/H0604/record.json
+810,L0799,Kalevi tn 3,Võidu and old centre,G1015,comparison,open,,,briefs/L0799.md,records/L0799/record.json
+811,H0507,Lembitu tn 1,Võidu and old centre,G1015,massing,open,,,briefs/H0507.md,records/H0507/record.json
+812,H0612,Turu tn 1,Võidu and old centre,G1015,massing,open,,,briefs/H0612.md,records/H0612/record.json
+813,H0531,Kalevi tn 3,Võidu and old centre,G1015,massing,open,,,briefs/H0531.md,records/H0531/record.json
+814,H0482,Lembitu tn 1,Võidu and old centre,G1015,massing,open,,,briefs/H0482.md,records/H0482/record.json
+815,H0544,Kalevi tn 3,Võidu and old centre,G1015,massing,open,,,briefs/H0544.md,records/H0544/record.json
+816,H0587,Turu tn 3,Võidu and old centre,G1015,massing,open,,,briefs/H0587.md,records/H0587/record.json
+817,H0461,Lembitu tn 1,Võidu and old centre,G1015,check,open,,,briefs/H0461.md,records/H0461/record.json
+818,H0618,Turu tn 1,Võidu and old centre,G1015,massing,open,,,briefs/H0618.md,records/H0618/record.json
+819,L0860,Kungla tn 3,Võidu and old centre,G1015,comparison,open,,,briefs/L0860.md,records/L0860/record.json
+820,H0594,Turu tn 3,Võidu and old centre,G1015,massing,open,,,briefs/H0594.md,records/H0594/record.json
+821,H0509,Kalevi tn 5,Võidu and old centre,G1015,massing,open,,,briefs/H0509.md,records/H0509/record.json
+822,H0522,Kalevi tn 5,Võidu and old centre,G1015,massing,open,,,briefs/H0522.md,records/H0522/record.json
+823,H0634,Turu tn 4,Võidu and old centre,G1015,massing,open,,,briefs/H0634.md,records/H0634/record.json
+824,H0537,Kalevi tn 5,Võidu and old centre,G1015,check,open,,,briefs/H0537.md,records/H0537/record.json
+825,L0795,Kalevi tn 4,Võidu and old centre,G1015,comparison,open,,,briefs/L0795.md,records/L0795/record.json
+826,H0625,Turu tn 4,Võidu and old centre,G1015,massing,open,,,briefs/H0625.md,records/H0625/record.json
+827,H0629,Turu tn 4,Võidu and old centre,G1015,massing,open,,,briefs/H0629.md,records/H0629/record.json
+828,L0894,Turu tn 4,Võidu and old centre,G1015,comparison,open,,,briefs/L0894.md,records/L0894/record.json
+829,H0519,Kalevi tn 7,Võidu and old centre,G1015,massing,open,,,briefs/H0519.md,records/H0519/record.json
+830,L0896,Rakvere mnt 25a,Võidu and old centre,G1015,comparison,open,,,briefs/L0896.md,records/L0896/record.json
+831,H0652,Rakvere mnt 25a,Võidu and old centre,G1015,massing,open,,,briefs/H0652.md,records/H0652/record.json
+832,L0794,Kalevi tn 4,Võidu and old centre,G1015,comparison,open,,,briefs/L0794.md,records/L0794/record.json
+833,L0820,Rakvere mnt 25,Võidu and old centre,G1015,comparison,open,,,briefs/L0820.md,records/L0820/record.json
+834,H0638,Rakvere mnt 25,Võidu and old centre,G1015,massing,open,,,briefs/H0638.md,records/H0638/record.json
+835,H0527,Kalevi tn 7,Võidu and old centre,G1015,massing,open,,,briefs/H0527.md,records/H0527/record.json
+836,H0564,Kalevi tn 4,Võidu and old centre,G1015,massing,open,,,briefs/H0564.md,records/H0564/record.json
+837,H0476,Kungla tn 2,Võidu and old centre,G1015,massing,open,,,briefs/H0476.md,records/H0476/record.json
+838,H0573,Kalevi tn 4,Võidu and old centre,G1015,massing,open,,,briefs/H0573.md,records/H0573/record.json
+839,L0893,Rakvere mnt 27,Võidu and old centre,G1015,comparison,open,,,briefs/L0893.md,records/L0893/record.json
+840,H0471,Kalevi tn 9,Võidu and old centre,G1015,massing,open,,,briefs/H0471.md,records/H0471/record.json
+841,H0593,Rakvere mnt 27,Võidu and old centre,G1015,check,open,,,briefs/H0593.md,records/H0593/record.json
+842,H0520,Kalevi tn 9,Võidu and old centre,G1015,massing,open,,,briefs/H0520.md,records/H0520/record.json
+843,L0796,Jaama tn 1,Võidu and old centre,G1015,comparison,open,,,briefs/L0796.md,records/L0796/record.json
+844,G1015,200 m survey square,Boundary sweep,G1015,sweep,open,,,briefs/G1015.md,records/G1015/record.json
+845,H0291,Mageranna tee 2,Võidu and old centre,G1014,check,open,,,briefs/H0291.md,records/H0291/record.json
+846,L0590,Mageranna tee 3,Võidu and old centre,G1014,comparison,open,,,briefs/L0590.md,records/L0590/record.json
+847,H0324,Mageranna tee 3,Võidu and old centre,G1014,check,open,,,briefs/H0324.md,records/H0324/record.json
+848,H0262,Mageranna tee 2,Võidu and old centre,G1014,massing,open,,,briefs/H0262.md,records/H0262/record.json
+849,H0276,Mageranna tee 2,Võidu and old centre,G1014,massing,open,,,briefs/H0276.md,records/H0276/record.json
+850,H0260,Mageranna tee 2,Võidu and old centre,G1014,check,open,,,briefs/H0260.md,records/H0260/record.json
+851,L0801,Kungla tn 3,Võidu and old centre,G1014,comparison,open,,,briefs/L0801.md,records/L0801/record.json
+852,H0449,Kungla tn 3,Võidu and old centre,G1014,check,open,,,briefs/H0449.md,records/H0449/record.json
+853,H0453,Kungla tn 3,Võidu and old centre,G1014,massing,open,,,briefs/H0453.md,records/H0453/record.json
+854,H0391,Kungla tn 4,Võidu and old centre,G1014,massing,open,,,briefs/H0391.md,records/H0391/record.json
+855,H0413,Kungla tn 4,Võidu and old centre,G1014,massing,open,,,briefs/H0413.md,records/H0413/record.json
+856,H0389,Kungla tn 4,Võidu and old centre,G1014,massing,open,,,briefs/H0389.md,records/H0389/record.json
+857,H0397,Kungla tn 4,Võidu and old centre,G1014,massing,open,,,briefs/H0397.md,records/H0397/record.json
+858,H0394,Rahvamaja tn 3,Võidu and old centre,G1014,massing,open,,,briefs/H0394.md,records/H0394/record.json
+859,H0448,Kungla tn 2,Võidu and old centre,G1014,massing,open,,,briefs/H0448.md,records/H0448/record.json
+860,L0892,Rahvamaja tn 3,Võidu and old centre,G1014,comparison,open,,,briefs/L0892.md,records/L0892/record.json
+861,H0379,Rahvamaja tn 3,Võidu and old centre,G1014,massing,open,,,briefs/H0379.md,records/H0379/record.json
+862,H0455,Kungla tn 2,Võidu and old centre,G1014,massing,open,,,briefs/H0455.md,records/H0455/record.json
+863,L0897,Linna mets 1,Võidu and old centre,G1014,comparison,open,,,briefs/L0897.md,records/L0897/record.json
+864,H0450,Kalevi tn 11a,Võidu and old centre,G1014,check,open,,,briefs/H0450.md,records/H0450/record.json
+865,H0313,Rahvamaja tn 4,Võidu and old centre,G1014,massing,open,,,briefs/H0313.md,records/H0313/record.json
+866,H0308,Rahvamaja tn 4,Võidu and old centre,G1014,massing,open,,,briefs/H0308.md,records/H0308/record.json
+867,H0423,Kalevi tn 11,Võidu and old centre,G1014,massing,open,,,briefs/H0423.md,records/H0423/record.json
+868,H0456,Kalevi tn 11,Võidu and old centre,G1014,check,open,,,briefs/H0456.md,records/H0456/record.json
+869,L0805,Rahvamaja tn 4,Võidu and old centre,G1014,comparison,open,,,briefs/L0805.md,records/L0805/record.json
+870,L0804,Rahvamaja tn 4,Võidu and old centre,G1014,comparison,open,,,briefs/L0804.md,records/L0804/record.json
+871,G1014,200 m survey square,Boundary sweep,G1014,sweep,open,,,briefs/G1014.md,records/G1014/record.json
+872,L0863,Mageranna tee 7,Võidu and old centre,G1013,comparison,open,,,briefs/L0863.md,records/L0863/record.json
+873,H0192,Mageranna tee 5,Võidu and old centre,G1013,massing,open,,,briefs/H0192.md,records/H0192/record.json
+874,H0221,Rahvamaja tn 9,Võidu and old centre,G1013,check,open,,,briefs/H0221.md,records/H0221/record.json
+875,L0889,Mageranna tee 7,Võidu and old centre,G1013,comparison,open,,,briefs/L0889.md,records/L0889/record.json
+876,H0190,Mageranna tee 7,Võidu and old centre,G1013,massing,open,,,briefs/H0190.md,records/H0190/record.json
+877,L0712,Rahvamaja tn 7,Võidu and old centre,G1013,comparison,open,,,briefs/L0712.md,records/L0712/record.json
+878,H0230,Rahvamaja tn 7,Võidu and old centre,G1013,check,open,,,briefs/H0230.md,records/H0230/record.json
+879,H0188,Mageranna tee 7,Võidu and old centre,G1013,massing,open,,,briefs/H0188.md,records/H0188/record.json
+880,H0187,Mageranna tee 7,Võidu and old centre,G1013,massing,open,,,briefs/H0187.md,records/H0187/record.json
+881,H0227,Rahvamaja tn 7,Võidu and old centre,G1013,massing,open,,,briefs/H0227.md,records/H0227/record.json
+882,H0241,Rahvamaja tn 7,Võidu and old centre,G1013,massing,open,,,briefs/H0241.md,records/H0241/record.json
+883,L0862,Rahvamaja tn 9,Võidu and old centre,G1013,comparison,open,,,briefs/L0862.md,records/L0862/record.json
+884,H0217,Rahvamaja tn 9,Võidu and old centre,G1013,massing,open,,,briefs/H0217.md,records/H0217/record.json
+885,L0806,Rahvamaja tn 9,Võidu and old centre,G1013,comparison,open,,,briefs/L0806.md,records/L0806/record.json
+886,H0224,Rahvamaja tn 9,Võidu and old centre,G1013,massing,open,,,briefs/H0224.md,records/H0224/record.json
+887,H0222,Rahvamaja tn 6,Võidu and old centre,G1013,check,open,,,briefs/H0222.md,records/H0222/record.json
+888,L0891,Rahvamaja tn 8,Võidu and old centre,G1013,comparison,open,,,briefs/L0891.md,records/L0891/record.json
+889,H0208,Rahvamaja tn 8,Võidu and old centre,G1013,check,open,,,briefs/H0208.md,records/H0208/record.json
+890,L0890,Rahvamaja tn 6,Võidu and old centre,G1013,comparison,open,,,briefs/L0890.md,records/L0890/record.json
+891,L0086,Rahvamaja tn 8,Võidu and old centre,G1013,comparison,open,,,briefs/L0086.md,records/L0086/record.json
+892,H0204,Rahvamaja tn 8,Võidu and old centre,G1013,check,open,,,briefs/H0204.md,records/H0204/record.json
+893,H0215,Rahvamaja tn 6,Võidu and old centre,G1013,massing,open,,,briefs/H0215.md,records/H0215/record.json
+894,H0205,Rahvamaja tn 8,Võidu and old centre,G1013,check,open,,,briefs/H0205.md,records/H0205/record.json
+895,L0861,Rahvamaja tn 8,Võidu and old centre,G1013,comparison,open,,,briefs/L0861.md,records/L0861/record.json
+896,H0220,Rahvamaja tn 6,Võidu and old centre,G1013,check,open,,,briefs/H0220.md,records/H0220/record.json
+897,H0197,Linna mets 1,Võidu and old centre,G1013,check,open,,,briefs/H0197.md,records/H0197/record.json
+898,H0213,Rahvamaja tn 6,Võidu and old centre,G1013,massing,open,,,briefs/H0213.md,records/H0213/record.json
+899,G1013,200 m survey square,Boundary sweep,G1013,sweep,open,,,briefs/G1013.md,records/G1013/record.json
+900,H0179,Mageranna tee 5,Võidu and old centre,G1012,check,open,,,briefs/H0179.md,records/H0179/record.json
+901,H0183,Mageranna tee 7,Võidu and old centre,G1012,massing,open,,,briefs/H0183.md,records/H0183/record.json
+902,H0171,Mageranna tee 6,Northern terraces,G1012,massing,open,,,briefs/H0171.md,records/H0171/record.json
+903,H0165,Mageranna tee 6,Northern terraces,G1012,massing,open,,,briefs/H0165.md,records/H0165/record.json
+904,H0153,Mageranna tee 6,Northern terraces,G1012,massing,open,,,briefs/H0153.md,records/H0153/record.json
+905,H0157,Mageranna tee 6,Northern terraces,G1012,check,open,,,briefs/H0157.md,records/H0157/record.json
+906,G1012,200 m survey square,Boundary sweep,G1012,sweep,open,,,briefs/G1012.md,records/G1012/record.json
+907,G1011,200 m survey square,Boundary sweep,G1011,sweep,open,,,briefs/G1011.md,records/G1011/record.json
+908,G1010,200 m survey square,Boundary sweep,G1010,sweep,open,,,briefs/G1010.md,records/G1010/record.json
+909,G1009,200 m survey square,Boundary sweep,G1009,sweep,open,,,briefs/G1009.md,records/G1009/record.json
+910,G1008,200 m survey square,Boundary sweep,G1008,sweep,open,,,briefs/G1008.md,records/G1008/record.json
+911,G1007,200 m survey square,Boundary sweep,G1007,sweep,open,,,briefs/G1007.md,records/G1007/record.json
+912,G1006,200 m survey square,Boundary sweep,G1006,sweep,open,,,briefs/G1006.md,records/G1006/record.json
+913,G1005,200 m survey square,Boundary sweep,G1005,sweep,open,,,briefs/G1005.md,records/G1005/record.json
+914,G1105,200 m survey square,Boundary sweep,G1105,sweep,open,,,briefs/G1105.md,records/G1105/record.json
+915,G1106,200 m survey square,Boundary sweep,G1106,sweep,open,,,briefs/G1106.md,records/G1106/record.json
+916,G1107,200 m survey square,Boundary sweep,G1107,sweep,open,,,briefs/G1107.md,records/G1107/record.json
+917,G1108,200 m survey square,Boundary sweep,G1108,sweep,open,,,briefs/G1108.md,records/G1108/record.json
+918,H0043,Mereäärne savikarjäär,Northern terraces,G1109,massing,open,,,briefs/H0043.md,records/H0043/record.json
+919,G1109,200 m survey square,Boundary sweep,G1109,sweep,open,,,briefs/G1109.md,records/G1109/record.json
+920,G1110,200 m survey square,Boundary sweep,G1110,sweep,open,,,briefs/G1110.md,records/G1110/record.json
+921,G1111,200 m survey square,Boundary sweep,G1111,sweep,open,,,briefs/G1111.md,records/G1111/record.json
+922,G1112,200 m survey square,Boundary sweep,G1112,sweep,open,,,briefs/G1112.md,records/G1112/record.json
+923,H0231,Linna mets 1,Võidu and old centre,G1113,check,open,,,briefs/H0231.md,records/H0231/record.json
+924,G1113,200 m survey square,Boundary sweep,G1113,sweep,open,,,briefs/G1113.md,records/G1113/record.json
+925,H0428,Rakvere mnt 31,Võidu and old centre,G1114,massing,open,,,briefs/H0428.md,records/H0428/record.json
+926,H0444,Rakvere mnt 31,Võidu and old centre,G1114,massing,open,,,briefs/H0444.md,records/H0444/record.json
+927,H0459,Rakvere mnt 31,Võidu and old centre,G1114,massing,open,,,briefs/H0459.md,records/H0459/record.json
+928,L0603,Linna mets 1,Võidu and old centre,G1114,comparison,open,,,briefs/L0603.md,records/L0603/record.json
+929,H0327,Linna mets 1,Võidu and old centre,G1114,trace_only,open,,,briefs/H0327.md,records/H0327/record.json
+930,G1114,200 m survey square,Boundary sweep,G1114,sweep,open,,,briefs/G1114.md,records/G1114/record.json
+931,H0502,Kalevi tn 11,Võidu and old centre,G1115,massing,open,,,briefs/H0502.md,records/H0502/record.json
+932,H0575,Rakvere mnt 4,Võidu and old centre,G1115,massing,open,,,briefs/H0575.md,records/H0575/record.json
+933,H0532,Rakvere maantee L1,Võidu and old centre,G1115,check,open,,,briefs/H0532.md,records/H0532/record.json
+934,L0803,Rakvere mnt 31,Võidu and old centre,G1115,comparison,open,,,briefs/L0803.md,records/L0803/record.json
+935,H0641,Posti tn 2,Võidu and old centre,G1115,massing,open,,,briefs/H0641.md,records/H0641/record.json
+936,H0630,Posti tn 2,Võidu and old centre,G1115,check,open,,,briefs/H0630.md,records/H0630/record.json
+937,L0798,Posti tn 2,Võidu and old centre,G1115,comparison,open,,,briefs/L0798.md,records/L0798/record.json
+938,G1115,200 m survey square,Boundary sweep,G1115,sweep,open,,,briefs/G1115.md,records/G1115/record.json
+939,H0770,Jaama tn 4,Võidu and old centre,G1116,massing,open,,,briefs/H0770.md,records/H0770/record.json
+940,H0715,Jaama tn 1,Võidu and old centre,G1116,massing,open,,,briefs/H0715.md,records/H0715/record.json
+941,H0672,Posti tn 1,Võidu and old centre,G1116,massing,open,,,briefs/H0672.md,records/H0672/record.json
+942,L0818,Jaama tn 1,Võidu and old centre,G1116,comparison,open,,,briefs/L0818.md,records/L0818/record.json
+943,L0901,Jaama tn 1,Võidu and old centre,G1116,comparison,open,,,briefs/L0901.md,records/L0901/record.json
+944,H0670,Posti tn 1,Võidu and old centre,G1116,massing,open,,,briefs/H0670.md,records/H0670/record.json
+945,H0727,Jaama tn 6,Võidu and old centre,G1116,massing,open,,,briefs/H0727.md,records/H0727/record.json
+946,G1116,200 m survey square,Boundary sweep,G1116,sweep,open,,,briefs/G1116.md,records/G1116/record.json
+947,H0851,Jaama tn 2,Cement works and railway,G1117,check,open,,,briefs/H0851.md,records/H0851/record.json
+948,L0855,Jaama tn 2,Cement works and railway,G1117,comparison,open,,,briefs/L0855.md,records/L0855/record.json
+949,H0843,Jaama tn 2,Cement works and railway,G1117,massing,open,,,briefs/H0843.md,records/H0843/record.json
+950,H0831,Jaama tn 2,Cement works and railway,G1117,massing,open,,,briefs/H0831.md,records/H0831/record.json
+951,H0825,Jaama tn 2,Cement works and railway,G1117,massing,open,,,briefs/H0825.md,records/H0825/record.json
+952,H0855,Jaama tn 2/1,Võidu and old centre,G1117,check,open,,,briefs/H0855.md,records/H0855/record.json
+953,G1117,200 m survey square,Boundary sweep,G1117,sweep,open,,,briefs/G1117.md,records/G1117/record.json
+954,H0807,Rakvere mnt 19,Võidu and old centre,G1017,massing,open,,,briefs/H0807.md,records/H0807/record.json
+955,H0815,Rakvere mnt 19,Võidu and old centre,G1017,massing,open,,,briefs/H0815.md,records/H0815/record.json
+956,H0841,Rakvere mnt 15,Võidu and old centre,G1017,massing,open,,,briefs/H0841.md,records/H0841/record.json
+957,H0864,Jaama tn 2,Cement works and railway,G1017,check,open,,,briefs/H0864.md,records/H0864/record.json
+958,H0795,Jaama tn 2,Cement works and railway,G1017,massing,open,,,briefs/H0795.md,records/H0795/record.json
+959,H0842,Jaama tn 2,Cement works and railway,G1017,massing,open,,,briefs/H0842.md,records/H0842/record.json
+960,G1017,200 m survey square,Boundary sweep,G1017,sweep,open,,,briefs/G1017.md,records/G1017/record.json
+961,H0890,Jaama tn 2,Cement works and railway,G1018,massing,open,,,briefs/H0890.md,records/H0890/record.json
+962,L0787,Jaama tn 2,Cement works and railway,G1018,comparison,open,,,briefs/L0787.md,records/L0787/record.json
+963,L0786,Jaama tn 2,Cement works and railway,G1018,comparison,open,,,briefs/L0786.md,records/L0786/record.json
+964,H0886,Jaama tn 2,Cement works and railway,G1018,massing,open,,,briefs/H0886.md,records/H0886/record.json
+965,L0827,Jaama tn 2,Cement works and railway,G1018,comparison,open,,,briefs/L0827.md,records/L0827/record.json
+966,H0878,Jaama tn 2,Cement works and railway,G1018,massing,open,,,briefs/H0878.md,records/H0878/record.json
+967,H0869,Jaama tn 2,Cement works and railway,G1018,massing,open,,,briefs/H0869.md,records/H0869/record.json
+968,H0889,Jaama tn 2,Cement works and railway,G1018,massing,open,,,briefs/H0889.md,records/H0889/record.json
+969,L0828,Jaama tn 2,Cement works and railway,G1018,comparison,open,,,briefs/L0828.md,records/L0828/record.json
+970,L0825,Jaama tn 2,Cement works and railway,G1018,comparison,open,,,briefs/L0825.md,records/L0825/record.json
+971,G1018,200 m survey square,Boundary sweep,G1018,sweep,open,,,briefs/G1018.md,records/G1018/record.json
+972,H0925,Jaama tn 2,Cement works and railway,G1019,massing,open,,,briefs/H0925.md,records/H0925/record.json
+973,H0937,Jaama tn 2,Cement works and railway,G1019,massing,open,,,briefs/H0937.md,records/H0937/record.json
+974,L0785,Jaama tn 2,Cement works and railway,G1019,comparison,open,,,briefs/L0785.md,records/L0785/record.json
+975,L0783,Jaama tn 2,Cement works and railway,G1019,comparison,open,,,briefs/L0783.md,records/L0783/record.json
+976,H0940,Jaama tn 2,Cement works and railway,G1019,check,open,,,briefs/H0940.md,records/H0940/record.json
+977,H0928,Jaama tn 2,Cement works and railway,G1019,massing,open,,,briefs/H0928.md,records/H0928/record.json
+978,H0938,Jaama tn 2,Cement works and railway,G1019,massing,open,,,briefs/H0938.md,records/H0938/record.json
+979,H0929,Jaama tn 2,Cement works and railway,G1019,massing,open,,,briefs/H0929.md,records/H0929/record.json
+980,H0945,Jaama tn 2,Cement works and railway,G1019,massing,open,,,briefs/H0945.md,records/H0945/record.json
+981,H0935,Jaama tn 2,Cement works and railway,G1019,massing,open,,,briefs/H0935.md,records/H0935/record.json
+982,G1019,200 m survey square,Boundary sweep,G1019,sweep,open,,,briefs/G1019.md,records/G1019/record.json
+983,H0961,Raudteetranspordi,Cement works and railway,G1020,massing,open,,,briefs/H0961.md,records/H0961/record.json
+984,G1020,200 m survey square,Boundary sweep,G1020,sweep,open,,,briefs/G1020.md,records/G1020/record.json
+985,G1021,200 m survey square,Boundary sweep,G1021,sweep,open,,,briefs/G1021.md,records/G1021/record.json
+986,G1120,200 m survey square,Boundary sweep,G1120,sweep,open,,,briefs/G1120.md,records/G1120/record.json
+987,H0924,Jaama tn 2,Cement works and railway,G1119,check,open,,,briefs/H0924.md,records/H0924/record.json
+988,H0920,Jaama tn 2,Cement works and railway,G1119,check,open,,,briefs/H0920.md,records/H0920/record.json
+989,H0936,Jaama tn 2,Cement works and railway,G1119,massing,open,,,briefs/H0936.md,records/H0936/record.json
+990,L0826,Jaama tn 2,Cement works and railway,G1119,comparison,open,,,briefs/L0826.md,records/L0826/record.json
+991,H0933,Jaama tn 2,Cement works and railway,G1119,check,open,,,briefs/H0933.md,records/H0933/record.json
+992,H0930,Jaama tn 2,Cement works and railway,G1119,check,open,,,briefs/H0930.md,records/H0930/record.json
+993,H0927,Jaama tn 2,Cement works and railway,G1119,massing,open,,,briefs/H0927.md,records/H0927/record.json
+994,G1119,200 m survey square,Boundary sweep,G1119,sweep,open,,,briefs/G1119.md,records/G1119/record.json
+995,H0897,Jaama tn 2,Cement works and railway,G1118,massing,open,,,briefs/H0897.md,records/H0897/record.json
+996,L0829,Jaama tn 2,Cement works and railway,G1118,comparison,open,,,briefs/L0829.md,records/L0829/record.json
+997,L0824,Jaama tn 2,Cement works and railway,G1118,comparison,open,,,briefs/L0824.md,records/L0824/record.json
+998,H0884,Jaama tn 2/2,Cement works and railway,G1118,massing,open,,,briefs/H0884.md,records/H0884/record.json
+999,H0906,Jaama tn 2,Cement works and railway,G1118,massing,open,,,briefs/H0906.md,records/H0906/record.json
+1000,H0903,Jaama tn 2,Cement works and railway,G1118,massing,open,,,briefs/H0903.md,records/H0903/record.json
+1001,H0898,Jaama tn 2,Cement works and railway,G1118,massing,open,,,briefs/H0898.md,records/H0898/record.json
+1002,H0914,Jaama tn 2,Cement works and railway,G1118,massing,open,,,briefs/H0914.md,records/H0914/record.json
+1003,G1118,200 m survey square,Boundary sweep,G1118,sweep,open,,,briefs/G1118.md,records/G1118/record.json
+1004,H0899,Jaama tn 2,Cement works and railway,G1218,massing,open,,,briefs/H0899.md,records/H0899/record.json
+1005,H0913,Jaama tn 2,Cement works and railway,G1218,massing,open,,,briefs/H0913.md,records/H0913/record.json
+1006,H0888,Jaama tn 2,Cement works and railway,G1218,massing,open,,,briefs/H0888.md,records/H0888/record.json
+1007,H0905,Jaama tn 2,Cement works and railway,G1218,massing,open,,,briefs/H0905.md,records/H0905/record.json
+1008,G1218,200 m survey square,Boundary sweep,G1218,sweep,open,,,briefs/G1218.md,records/G1218/record.json
+1009,H0818,Jaama tn 2,Cement works and railway,G1217,massing,open,,,briefs/H0818.md,records/H0818/record.json
+1010,H0791,Jaama tn 2,Cement works and railway,G1217,massing,open,,,briefs/H0791.md,records/H0791/record.json
+1011,H0801,Jaama tn 2,Cement works and railway,G1217,trace_only,open,,,briefs/H0801.md,records/H0801/record.json
+1012,H0792,Jaama tn 12e,Võidu and old centre,G1217,massing,open,,,briefs/H0792.md,records/H0792/record.json
+1013,G1217,200 m survey square,Boundary sweep,G1217,sweep,open,,,briefs/G1217.md,records/G1217/record.json
+1014,H0663,Jaama tn 3,Võidu and old centre,G1216,check,open,,,briefs/H0663.md,records/H0663/record.json
+1015,H0676,Jaama tn 3,Võidu and old centre,G1216,massing,open,,,briefs/H0676.md,records/H0676/record.json
+1016,H0722,Jaama tn 2,Cement works and railway,G1216,shelter,open,,,briefs/H0722.md,records/H0722/record.json
+1017,H0666,Jaama tn 5,Võidu and old centre,G1216,massing,open,,,briefs/H0666.md,records/H0666/record.json
+1018,H0728,Jaama tn 2,Cement works and railway,G1216,check,open,,,briefs/H0728.md,records/H0728/record.json
+1019,H0721,Jaama tn 2,Cement works and railway,G1216,trace_only,open,,,briefs/H0721.md,records/H0721/record.json
+1020,H0735,Jaama tn 2,Cement works and railway,G1216,massing,open,,,briefs/H0735.md,records/H0735/record.json
+1021,H0741,Jaama tn 2,Cement works and railway,G1216,massing,open,,,briefs/H0741.md,records/H0741/record.json
+1022,H0787,Jaama tn 12a,Võidu and old centre,G1216,massing,open,,,briefs/H0787.md,records/H0787/record.json
+1023,H0783,Jaama tn 12a,Võidu and old centre,G1216,massing,open,,,briefs/H0783.md,records/H0783/record.json
+1024,H0707,Jaama tn 8,Võidu and old centre,G1216,massing,open,,,briefs/H0707.md,records/H0707/record.json
+1025,H0731,Jaama tn 12b,Võidu and old centre,G1216,massing,open,,,briefs/H0731.md,records/H0731/record.json
+1026,G1216,200 m survey square,Boundary sweep,G1216,sweep,open,,,briefs/G1216.md,records/G1216/record.json
+1027,L0557,Tammiku põik 2a,Võidu and old centre,G1215,comparison,open,,,briefs/L0557.md,records/L0557/record.json
+1028,H0620,Tammiku põik 2c,Võidu and old centre,G1215,massing,open,,,briefs/H0620.md,records/H0620/record.json
+1029,H0540,Tammiku põik 2b,Võidu and old centre,G1215,massing,open,,,briefs/H0540.md,records/H0540/record.json
+1030,H0651,Jaama tn 5,Võidu and old centre,G1215,massing,open,,,briefs/H0651.md,records/H0651/record.json
+1031,H0608,Tammiku põik 1,Võidu and old centre,G1215,check,open,,,briefs/H0608.md,records/H0608/record.json
+1032,H0548,Tammiku põik 2,Võidu and old centre,G1215,massing,open,,,briefs/H0548.md,records/H0548/record.json
+1033,H0615,Tammiku põik 1,Võidu and old centre,G1215,massing,open,,,briefs/H0615.md,records/H0615/record.json
+1034,H0556,Mere tn 1,Võidu and old centre,G1215,check,open,,,briefs/H0556.md,records/H0556/record.json
+1035,G1215,200 m survey square,Boundary sweep,G1215,sweep,open,,,briefs/G1215.md,records/G1215/record.json
+1036,L0858,Mere tn 5a,Old works and river,G1214,comparison,open,,,briefs/L0858.md,records/L0858/record.json
+1037,H0316,Mere tn 5b,Old works and river,G1214,massing,open,,,briefs/H0316.md,records/H0316/record.json
+1038,H0317,Mere tn 5b,Old works and river,G1214,check,open,,,briefs/H0317.md,records/H0317/record.json
+1039,H0347,Mere tn 5a,Old works and river,G1214,massing,open,,,briefs/H0347.md,records/H0347/record.json
+1040,H0297,Mere tn 7,Old works and river,G1214,massing,open,,,briefs/H0297.md,records/H0297/record.json
+1041,L0679,Mere tn 3,Old works and river,G1214,comparison,open,,,briefs/L0679.md,records/L0679/record.json
+1042,H0421,Mere tn 3,Old works and river,G1214,massing,open,,,briefs/H0421.md,records/H0421/record.json
+1043,H0454,Mere tn 3,Old works and river,G1214,check,open,,,briefs/H0454.md,records/H0454/record.json
+1044,G1214,200 m survey square,Boundary sweep,G1214,sweep,open,,,briefs/G1214.md,records/G1214/record.json
+1045,L0898,Rakvere mnt 33,Võidu and old centre,G1213,comparison,open,,,briefs/L0898.md,records/L0898/record.json
+1046,L0802,Linna mets 1,Võidu and old centre,G1213,comparison,open,,,briefs/L0802.md,records/L0802/record.json
+1047,H0219,Rakvere mnt 33,Võidu and old centre,G1213,massing,open,,,briefs/H0219.md,records/H0219/record.json
+1048,H0229,Rakvere mnt 33,Võidu and old centre,G1213,massing,open,,,briefs/H0229.md,records/H0229/record.json
+1049,H0223,Rakvere mnt 33,Võidu and old centre,G1213,massing,open,,,briefs/H0223.md,records/H0223/record.json
+1050,H0225,Rakvere mnt 33,Võidu and old centre,G1213,massing,open,,,briefs/H0225.md,records/H0225/record.json
+1051,H0196,Rakvere mnt 35,Võidu and old centre,G1213,check,open,,,briefs/H0196.md,records/H0196/record.json
+1052,H0198,Rakvere mnt 35,Old works and river,G1213,massing,open,,,briefs/H0198.md,records/H0198/record.json
+1053,G1213,200 m survey square,Boundary sweep,G1213,sweep,open,,,briefs/G1213.md,records/G1213/record.json
+1054,G1212,200 m survey square,Boundary sweep,G1212,sweep,open,,,briefs/G1212.md,records/G1212/record.json
+1055,H0115,Teevahe,Old works and river,G1211,check,open,,,briefs/H0115.md,records/H0115/record.json
+1056,H0089,Prügila laienduse,Old works and river,G1211,massing,open,,,briefs/H0089.md,records/H0089/record.json
+1057,G1211,200 m survey square,Boundary sweep,G1211,sweep,open,,,briefs/G1211.md,records/G1211/record.json
+1058,G1210,200 m survey square,Boundary sweep,G1210,sweep,open,,,briefs/G1210.md,records/G1210/record.json
+1059,G1209,200 m survey square,Boundary sweep,G1209,sweep,open,,,briefs/G1209.md,records/G1209/record.json
+1060,G1208,200 m survey square,Boundary sweep,G1208,sweep,open,,,briefs/G1208.md,records/G1208/record.json
+1061,G1207,200 m survey square,Boundary sweep,G1207,sweep,open,,,briefs/G1207.md,records/G1207/record.json
+1062,G1206,200 m survey square,Boundary sweep,G1206,sweep,open,,,briefs/G1206.md,records/G1206/record.json
+1063,H0017,Ranna tee 5,Harbour and coast,G1205,massing,open,,,briefs/H0017.md,records/H0017/record.json
+1064,G1205,200 m survey square,Boundary sweep,G1205,sweep,open,,,briefs/G1205.md,records/G1205/record.json
+1065,G1204,200 m survey square,Boundary sweep,G1204,sweep,open,,,briefs/G1204.md,records/G1204/record.json
+1066,L0873,Ranna tee 2,Harbour and coast,G1304,comparison,open,,,briefs/L0873.md,records/L0873/record.json
+1067,G1304,200 m survey square,Boundary sweep,G1304,sweep,open,,,briefs/G1304.md,records/G1304/record.json
+1068,H0010,Sadama tn 7 // 8,Harbour and coast,G1305,check,open,,,briefs/H0010.md,records/H0010/record.json
+1069,H0007,Ranna tee 3,Harbour and coast,G1305,massing,open,,,briefs/H0007.md,records/H0007/record.json
+1070,L0727,Ranna tee 1,Harbour and coast,G1305,comparison,open,,,briefs/L0727.md,records/L0727/record.json
+1071,G1305,200 m survey square,Boundary sweep,G1305,sweep,open,,,briefs/G1305.md,records/G1305/record.json
+1072,H0019,Sadama tn 7 // 8,Harbour and coast,G1306,check,open,,,briefs/H0019.md,records/H0019/record.json
+1073,H0018,Sadama tn 6,Harbour and coast,G1306,massing,open,,,briefs/H0018.md,records/H0018/record.json
+1074,G1306,200 m survey square,Boundary sweep,G1306,sweep,open,,,briefs/G1306.md,records/G1306/record.json
+1075,G1307,200 m survey square,Boundary sweep,G1307,sweep,open,,,briefs/G1307.md,records/G1307/record.json
+1076,L0913,Linna mets 4,Harbour and coast,G1308,comparison,open,,,briefs/L0913.md,records/L0913/record.json
+1077,L0250,Sadama tee 15,Harbour and coast,G1308,comparison,open,,,briefs/L0250.md,records/L0250/record.json
+1078,H0032,Sadama tee 15,Harbour and coast,G1308,check,open,,,briefs/H0032.md,records/H0032/record.json
+1079,L0433,Sadama tee 17,Harbour and coast,G1308,comparison,open,,,briefs/L0433.md,records/L0433/record.json
+1080,H0029,Sadama tee 17,Harbour and coast,G1308,check,open,,,briefs/H0029.md,records/H0029/record.json
+1081,L0719,Sadama tee 19,Harbour and coast,G1308,comparison,open,,,briefs/L0719.md,records/L0719/record.json
+1082,H0027,Sadama tee 19,Harbour and coast,G1308,massing,open,,,briefs/H0027.md,records/H0027/record.json
+1083,L0764,Sadama tee 21,Harbour and coast,G1308,comparison,open,,,briefs/L0764.md,records/L0764/record.json
+1084,L0721,Sadama tee 25,Harbour and coast,G1308,comparison,open,,,briefs/L0721.md,records/L0721/record.json
+1085,G1308,200 m survey square,Boundary sweep,G1308,sweep,open,,,briefs/G1308.md,records/G1308/record.json
+1086,H0051,Sadama tee 5,Old works and river,G1309,massing,open,,,briefs/H0051.md,records/H0051/record.json
+1087,H0052,Sadama tee 5,Old works and river,G1309,massing,open,,,briefs/H0052.md,records/H0052/record.json
+1088,H0054,Sadama tee 3,Old works and river,G1309,massing,open,,,briefs/H0054.md,records/H0054/record.json
+1089,L0845,Sadama tee 5,Old works and river,G1309,comparison,open,,,briefs/L0845.md,records/L0845/record.json
+1090,H0049,Sadama tee 5,Old works and river,G1309,massing,open,,,briefs/H0049.md,records/H0049/record.json
+1091,H0053,Sadama tee 3,Old works and river,G1309,massing,open,,,briefs/H0053.md,records/H0053/record.json
+1092,H0047,Sadama tee 5,Old works and river,G1309,massing,open,,,briefs/H0047.md,records/H0047/record.json
+1093,H0055,Sadama tee 3,Old works and river,G1309,massing,open,,,briefs/H0055.md,records/H0055/record.json
+1094,L0765,Sadama tee 5,Old works and river,G1309,comparison,open,,,briefs/L0765.md,records/L0765/record.json
+1095,H0044,Sadama tee 7,Old works and river,G1309,check,open,,,briefs/H0044.md,records/H0044/record.json
+1096,H0048,Sadama tee 5,Old works and river,G1309,massing,open,,,briefs/H0048.md,records/H0048/record.json
+1097,H0050,Sadama tee 5,Old works and river,G1309,massing,open,,,briefs/H0050.md,records/H0050/record.json
+1098,H0045,Sadama tee 7,Old works and river,G1309,massing,open,,,briefs/H0045.md,records/H0045/record.json
+1099,H0046,Sadama tee 7,Old works and river,G1309,massing,open,,,briefs/H0046.md,records/H0046/record.json
+1100,L0723,Sadama tee 9,Old works and river,G1309,comparison,open,,,briefs/L0723.md,records/L0723/record.json
+1101,H0040,Sadama tee 11,Old works and river,G1309,massing,open,,,briefs/H0040.md,records/H0040/record.json
+1102,H0038,Sadama tee 11,Old works and river,G1309,massing,open,,,briefs/H0038.md,records/H0038/record.json
+1103,H0042,Sadama tee 9,Old works and river,G1309,massing,open,,,briefs/H0042.md,records/H0042/record.json
+1104,H0039,Sadama tee 11,Old works and river,G1309,massing,open,,,briefs/H0039.md,records/H0039/record.json
+1105,H0036,Sadama tee 13,Old works and river,G1309,massing,open,,,briefs/H0036.md,records/H0036/record.json
+1106,H0041,Sadama tee 11,Old works and river,G1309,massing,open,,,briefs/H0041.md,records/H0041/record.json
+1107,H0035,Sadama tee 13,Old works and river,G1309,massing,open,,,briefs/H0035.md,records/H0035/record.json
+1108,L0912,Sadama tee 15,Old works and river,G1309,comparison,open,,,briefs/L0912.md,records/L0912/record.json
+1109,H0037,Sadama tee 13,Old works and river,G1309,massing,open,,,briefs/H0037.md,records/H0037/record.json
+1110,G1309,200 m survey square,Boundary sweep,G1309,sweep,open,,,briefs/G1309.md,records/G1309/record.json
+1111,L0767,Lontova tee 2,Old works and river,G1310,exclude_later,open,,,briefs/L0767.md,records/L0767/record.json
+1112,H0057,Sadama tee 1,Old works and river,G1310,massing,open,,,briefs/H0057.md,records/H0057/record.json
+1113,H0056,Sadama tee 1,Old works and river,G1310,massing,open,,,briefs/H0056.md,records/H0056/record.json
+1114,G1310,200 m survey square,Boundary sweep,G1310,sweep,open,,,briefs/G1310.md,records/G1310/record.json
+1115,H0094,Lontova tee 2/1,Old works and river,G1311,check,open,,,briefs/H0094.md,records/H0094/record.json
+1116,H0098,Lontova tee 2,Old works and river,G1311,massing,open,,,briefs/H0098.md,records/H0098/record.json
+1117,G1311,200 m survey square,Boundary sweep,G1311,sweep,open,,,briefs/G1311.md,records/G1311/record.json
+1118,G1312,200 m survey square,Boundary sweep,G1312,sweep,open,,,briefs/G1312.md,records/G1312/record.json
+1119,G1313,200 m survey square,Boundary sweep,G1313,sweep,open,,,briefs/G1313.md,records/G1313/record.json
+1120,L0859,Mere tänav 5 juurdelõige,Old works and river,G1314,comparison,open,,,briefs/L0859.md,records/L0859/record.json
+1121,H0346,Mere tn 5,Old works and river,G1314,massing,open,,,briefs/H0346.md,records/H0346/record.json
+1122,H0425,Mere tn 3,Old works and river,G1314,massing,open,,,briefs/H0425.md,records/H0425/record.json
+1123,L0741,Lasteaia tn 1,Old works and river,G1314,comparison,open,,,briefs/L0741.md,records/L0741/record.json
+1124,G1314,200 m survey square,Boundary sweep,G1314,sweep,open,,,briefs/G1314.md,records/G1314/record.json
+1125,H0600,Mere tn 1,Võidu and old centre,G1315,massing,open,,,briefs/H0600.md,records/H0600/record.json
+1126,H0580,Mere tn 1,Võidu and old centre,G1315,massing,open,,,briefs/H0580.md,records/H0580/record.json
+1127,H0639,Jaama tn 11,Võidu and old centre,G1315,massing,open,,,briefs/H0639.md,records/H0639/record.json
+1128,H0469,Mere tn 2,Old works and river,G1315,massing,open,,,briefs/H0469.md,records/H0469/record.json
+1129,H0557,Lasteaia tn 1,Võidu and old centre,G1315,massing,open,,,briefs/H0557.md,records/H0557/record.json
+1130,H0632,Jaama tn 13,Võidu and old centre,G1315,massing,open,,,briefs/H0632.md,records/H0632/record.json
+1131,H0626,Jaama tn 13,Võidu and old centre,G1315,check,open,,,briefs/H0626.md,records/H0626/record.json
+1132,H0560,Lasteaia tn 2,Võidu and old centre,G1315,massing,open,,,briefs/H0560.md,records/H0560/record.json
+1133,G1315,200 m survey square,Boundary sweep,G1315,sweep,open,,,briefs/G1315.md,records/G1315/record.json
+1134,H0674,Jaama tn 8,Võidu and old centre,G1316,massing,open,,,briefs/H0674.md,records/H0674/record.json
+1135,L0899,Jaama tn 8,Võidu and old centre,G1316,comparison,open,,,briefs/L0899.md,records/L0899/record.json
+1136,H0766,Jaama tn 12,Võidu and old centre,G1316,check,open,,,briefs/H0766.md,records/H0766/record.json
+1137,H0687,Jaama tn 16a,Võidu and old centre,G1316,check,open,,,briefs/H0687.md,records/H0687/record.json
+1138,H0744,Jaama tn 14,Võidu and old centre,G1316,check,open,,,briefs/H0744.md,records/H0744/record.json
+1139,H0774,Jaama tn 14,Võidu and old centre,G1316,massing,open,,,briefs/H0774.md,records/H0774/record.json
+1140,L0811,Jaama tn 18a,Võidu and old centre,G1316,comparison,open,,,briefs/L0811.md,records/L0811/record.json
+1141,L0900,Jaama tn 18a,Võidu and old centre,G1316,comparison,open,,,briefs/L0900.md,records/L0900/record.json
+1142,H0771,Sauna tn 2,Võidu and old centre,G1316,check,open,,,briefs/H0771.md,records/H0771/record.json
+1143,H0691,Jaama tn 16,Võidu and old centre,G1316,massing,open,,,briefs/H0691.md,records/H0691/record.json
+1144,H0753,Jaama tn 20,Võidu and old centre,G1316,massing,open,,,briefs/H0753.md,records/H0753/record.json
+1145,H0752,Jaama tn 18,Võidu and old centre,G1316,massing,open,,,briefs/H0752.md,records/H0752/record.json
+1146,G1316,200 m survey square,Boundary sweep,G1316,sweep,open,,,briefs/G1316.md,records/G1316/record.json
+1147,L0808,Sauna tn 4,Võidu and old centre,G1317,comparison,open,,,briefs/L0808.md,records/L0808/record.json
+1148,H0790,Jaama tn 12d,Võidu and old centre,G1317,massing,open,,,briefs/H0790.md,records/H0790/record.json
+1149,H0837,Jaama tn 2,Cement works and railway,G1317,massing,open,,,briefs/H0837.md,records/H0837/record.json
+1150,G1317,200 m survey square,Boundary sweep,G1317,sweep,open,,,briefs/G1317.md,records/G1317/record.json
+1151,G1318,200 m survey square,Boundary sweep,G1318,sweep,open,,,briefs/G1318.md,records/G1318/record.json
+1152,G1319,200 m survey square,Boundary sweep,G1319,sweep,open,,,briefs/G1319.md,records/G1319/record.json
+1153,H0921,Jaama tn 2,Cement works and railway,G1219,massing,open,,,briefs/H0921.md,records/H0921/record.json
+1154,H0922,Jaama tn 2,Cement works and railway,G1219,check,open,,,briefs/H0922.md,records/H0922/record.json
+1155,L0784,Jaama tn 2,Cement works and railway,G1219,comparison,open,,,briefs/L0784.md,records/L0784/record.json
+1156,G1219,200 m survey square,Boundary sweep,G1219,sweep,open,,,briefs/G1219.md,records/G1219/record.json
+1157,G1220,200 m survey square,Boundary sweep,G1220,sweep,open,,,briefs/G1220.md,records/G1220/record.json
+1158,G1320,200 m survey square,Boundary sweep,G1320,sweep,open,,,briefs/G1320.md,records/G1320/record.json
+1159,G1420,200 m survey square,Boundary sweep,G1420,sweep,open,,,briefs/G1420.md,records/G1420/record.json
+1160,G1419,200 m survey square,Boundary sweep,G1419,sweep,open,,,briefs/G1419.md,records/G1419/record.json
+1161,H0876,Hiiemäe,Võidu and old centre,G1418,massing,open,,,briefs/H0876.md,records/H0876/record.json
+1162,H0872,Hiiemäe,Võidu and old centre,G1418,massing,open,,,briefs/H0872.md,records/H0872/record.json
+1163,G1418,200 m survey square,Boundary sweep,G1418,sweep,open,,,briefs/G1418.md,records/G1418/record.json
+1164,H0810,Jaama tn 22,Võidu and old centre,G1417,check,open,,,briefs/H0810.md,records/H0810/record.json
+1165,H0832,Jaama tn 22,Võidu and old centre,G1417,trace_only,open,,,briefs/H0832.md,records/H0832/record.json
+1166,H0799,Jaama tn 17,Võidu and old centre,G1417,trace_only,open,,,briefs/H0799.md,records/H0799/record.json
+1167,H0813,Jõe tn 3,Võidu and old centre,G1417,check,open,,,briefs/H0813.md,records/H0813/record.json
+1168,H0809,Jõe tn 5,Võidu and old centre,G1417,check,open,,,briefs/H0809.md,records/H0809/record.json
+1169,H0823,Jõe tn 3,Võidu and old centre,G1417,check,open,,,briefs/H0823.md,records/H0823/record.json
+1170,H0808,Jõe tn 5,Võidu and old centre,G1417,massing,open,,,briefs/H0808.md,records/H0808/record.json
+1171,H0860,Hiiemäe,Võidu and old centre,G1417,massing,open,,,briefs/H0860.md,records/H0860/record.json
+1172,H0866,Hiiemäe,Võidu and old centre,G1417,massing,open,,,briefs/H0866.md,records/H0866/record.json
+1173,H0834,Jõe tn 2,Võidu and old centre,G1417,massing,open,,,briefs/H0834.md,records/H0834/record.json
+1174,H0793,Jõe tn 5,Võidu and old centre,G1417,massing,open,,,briefs/H0793.md,records/H0793/record.json
+1175,H0868,Hiiemäe,Võidu and old centre,G1417,massing,open,,,briefs/H0868.md,records/H0868/record.json
+1176,H0859,Hiiemäe,Võidu and old centre,G1417,massing,open,,,briefs/H0859.md,records/H0859/record.json
+1177,H0829,Jõe tn 4,Võidu and old centre,G1417,massing,open,,,briefs/H0829.md,records/H0829/record.json
+1178,H0856,Hiiemäe,Võidu and old centre,G1417,massing,open,,,briefs/H0856.md,records/H0856/record.json
+1179,L0908,Hiiemäe,Võidu and old centre,G1417,comparison,open,,,briefs/L0908.md,records/L0908/record.json
+1180,H0862,Hiiemäe,Võidu and old centre,G1417,massing,open,,,briefs/H0862.md,records/H0862/record.json
+1181,H0796,Jõe tn 6,Võidu and old centre,G1417,massing,open,,,briefs/H0796.md,records/H0796/record.json
+1182,H0819,Jõe tn 4,Võidu and old centre,G1417,massing,open,,,briefs/H0819.md,records/H0819/record.json
+1183,H0806,Jõe tn 6a,Võidu and old centre,G1417,massing,open,,,briefs/H0806.md,records/H0806/record.json
+1184,H0814,Jõe tn 6a,Võidu and old centre,G1417,massing,open,,,briefs/H0814.md,records/H0814/record.json
+1185,G1417,200 m survey square,Boundary sweep,G1417,sweep,open,,,briefs/G1417.md,records/G1417/record.json
+1186,H0667,Klubi tn 2,Võidu and old centre,G1416,massing,open,,,briefs/H0667.md,records/H0667/record.json
+1187,L0857,Klubi tn 2,Võidu and old centre,G1416,comparison,open,,,briefs/L0857.md,records/L0857/record.json
+1188,H0677,Jaama tn 15,Võidu and old centre,G1416,massing,open,,,briefs/H0677.md,records/H0677/record.json
+1189,H0761,Jaama tn 15,Võidu and old centre,G1416,trace_only,open,,,briefs/H0761.md,records/H0761/record.json
+1190,H0723,Jaama tn 15,Võidu and old centre,G1416,trace_only,open,,,briefs/H0723.md,records/H0723/record.json
+1191,H0751,Jaama tn 15,Võidu and old centre,G1416,trace_only,open,,,briefs/H0751.md,records/H0751/record.json
+1192,L0905,Jaama tn 15,Võidu and old centre,G1416,comparison,open,,,briefs/L0905.md,records/L0905/record.json
+1193,H0730,Jõe tn 5a,Võidu and old centre,G1416,trace_only,open,,,briefs/H0730.md,records/H0730/record.json
+1194,H0720,Jõe tn 11,Võidu and old centre,G1416,massing,open,,,briefs/H0720.md,records/H0720/record.json
+1195,H0758,Jõe tn 9,Võidu and old centre,G1416,massing,open,,,briefs/H0758.md,records/H0758/record.json
+1196,H0762,Jõe tn 7,Võidu and old centre,G1416,massing,open,,,briefs/H0762.md,records/H0762/record.json
+1197,L0907,Jõe tn 7,Võidu and old centre,G1416,comparison,open,,,briefs/L0907.md,records/L0907/record.json
+1198,L0906,Jõe tn 13,Võidu and old centre,G1416,comparison,open,,,briefs/L0906.md,records/L0906/record.json
+1199,H0733,Jõe tn 9,Võidu and old centre,G1416,check,open,,,briefs/H0733.md,records/H0733/record.json
+1200,H0692,Jõe tn 11,Võidu and old centre,G1416,check,open,,,briefs/H0692.md,records/H0692/record.json
+1201,H0658,Jõe tn 13,Võidu and old centre,G1416,massing,open,,,briefs/H0658.md,records/H0658/record.json
+1202,L0298,Jõe tn 11,Võidu and old centre,G1416,comparison,open,,,briefs/L0298.md,records/L0298/record.json
+1203,H0773,Jõe tn 7,Võidu and old centre,G1416,massing,open,,,briefs/H0773.md,records/H0773/record.json
+1204,H0746,Jõe tn 9,Võidu and old centre,G1416,massing,open,,,briefs/H0746.md,records/H0746/record.json
+1205,H0714,Jõe tn 11,Võidu and old centre,G1416,massing,open,,,briefs/H0714.md,records/H0714/record.json
+1206,H0671,Jõe tn 13,Võidu and old centre,G1416,massing,open,,,briefs/H0671.md,records/H0671/record.json
+1207,H0776,Jõe tn 8,Võidu and old centre,G1416,massing,open,,,briefs/H0776.md,records/H0776/record.json
+1208,L0809,Jõe tn 8,Võidu and old centre,G1416,comparison,open,,,briefs/L0809.md,records/L0809/record.json
+1209,L0169,Jõe tn 8,Võidu and old centre,G1416,comparison,open,,,briefs/L0169.md,records/L0169/record.json
+1210,H0785,Jõe tn 8,Võidu and old centre,G1416,massing,open,,,briefs/H0785.md,records/H0785/record.json
+1211,H0786,Jõe tn 8,Võidu and old centre,G1416,massing,open,,,briefs/H0786.md,records/H0786/record.json
+1212,G1416,200 m survey square,Boundary sweep,G1416,sweep,open,,,briefs/G1416.md,records/G1416/record.json
+1213,H0563,Lasteaia tn 2,Võidu and old centre,G1415,check,open,,,briefs/H0563.md,records/H0563/record.json
+1214,H0621,Klubi tn 2,Võidu and old centre,G1415,massing,open,,,briefs/H0621.md,records/H0621/record.json
+1215,H0646,Klubi tn 2,Võidu and old centre,G1415,massing,open,,,briefs/H0646.md,records/H0646/record.json
+1216,H0567,Klubi tn 8,Võidu and old centre,G1415,check,open,,,briefs/H0567.md,records/H0567/record.json
+1217,L0823,Lasteaia tn 4,Võidu and old centre,G1415,exclude_later,open,,,briefs/L0823.md,records/L0823/record.json
+1218,H0623,Klubi tn 6,Võidu and old centre,G1415,massing,open,,,briefs/H0623.md,records/H0623/record.json
+1219,H0547,Lasteaia tn 4,Võidu and old centre,G1415,massing,open,,,briefs/H0547.md,records/H0547/record.json
+1220,H0614,Klubi tn 6,Võidu and old centre,G1415,massing,open,,,briefs/H0614.md,records/H0614/record.json
+1221,H0518,Lasteaia tn 4,Old works and river,G1415,massing,open,,,briefs/H0518.md,records/H0518/record.json
+1222,H0599,Klubi tn 6,Võidu and old centre,G1415,massing,open,,,briefs/H0599.md,records/H0599/record.json
+1223,H0529,Lasteaia tn 4,Võidu and old centre,G1415,check,open,,,briefs/H0529.md,records/H0529/record.json
+1224,L0856,Jõe tn 15,Võidu and old centre,G1415,comparison,open,,,briefs/L0856.md,records/L0856/record.json
+1225,L0810,Jõe tn 15,Võidu and old centre,G1415,comparison,open,,,briefs/L0810.md,records/L0810/record.json
+1226,H0606,Jõe tn 15,Võidu and old centre,G1415,massing,open,,,briefs/H0606.md,records/H0606/record.json
+1227,H0628,Jõe tn 15,Võidu and old centre,G1415,massing,open,,,briefs/H0628.md,records/H0628/record.json
+1228,H0640,Jõe tn 13,Võidu and old centre,G1415,check,open,,,briefs/H0640.md,records/H0640/record.json
+1229,G1415,200 m survey square,Boundary sweep,G1415,sweep,open,,,briefs/G1415.md,records/G1415/record.json
+1230,H0383,Jõe tn 21,Old works and river,G1414,check,open,,,briefs/H0383.md,records/H0383/record.json
+1231,G1414,200 m survey square,Boundary sweep,G1414,sweep,open,,,briefs/G1414.md,records/G1414/record.json
+1232,G1413,200 m survey square,Boundary sweep,G1413,sweep,open,,,briefs/G1413.md,records/G1413/record.json
+1233,G1412,200 m survey square,Boundary sweep,G1412,sweep,open,,,briefs/G1412.md,records/G1412/record.json
+1234,H0104,Metsa tn 2a,Old works and river,G1411,massing,open,,,briefs/H0104.md,records/H0104/record.json
+1235,H0092,Lontova tee 2/3,Old works and river,G1411,massing,open,,,briefs/H0092.md,records/H0092/record.json
+1236,H0114,Metsa tn 2a,Old works and river,G1411,massing,open,,,briefs/H0114.md,records/H0114/record.json
+1237,H0102,Metsa tn 2a,Old works and river,G1411,massing,open,,,briefs/H0102.md,records/H0102/record.json
+1238,L0877,Metsa tn 2a/1,Old works and river,G1411,exclude_later,open,,,briefs/L0877.md,records/L0877/record.json
+1239,H0109,Metsa tn 2a,Old works and river,G1411,massing,open,,,briefs/H0109.md,records/H0109/record.json
+1240,H0110,Metsa tn 2,Old works and river,G1411,check,open,,,briefs/H0110.md,records/H0110/record.json
+1241,L0768,Metsa tn 2,Old works and river,G1411,comparison,open,,,briefs/L0768.md,records/L0768/record.json
+1242,H0113,Metsa tn 4,Old works and river,G1411,check,open,,,briefs/H0113.md,records/H0113/record.json
+1243,H0101,Metsa tn 1,Old works and river,G1411,massing,open,,,briefs/H0101.md,records/H0101/record.json
+1244,H0108,Metsa tn 4,Old works and river,G1411,massing,open,,,briefs/H0108.md,records/H0108/record.json
+1245,H0100,Metsa tn 3,Old works and river,G1411,massing,open,,,briefs/H0100.md,records/H0100/record.json
+1246,H0086,Metsa tn 3,Old works and river,G1411,massing,open,,,briefs/H0086.md,records/H0086/record.json
+1247,H0111,Metsa tn 4,Old works and river,G1411,check,open,,,briefs/H0111.md,records/H0111/record.json
+1248,H0107,Metsa tn 6,Old works and river,G1411,massing,open,,,briefs/H0107.md,records/H0107/record.json
+1249,H0112,Metsa tn 6,Old works and river,G1411,massing,open,,,briefs/H0112.md,records/H0112/record.json
+1250,H0097,Metsa tn 5,Old works and river,G1411,check,open,,,briefs/H0097.md,records/H0097/record.json
+1251,G1411,200 m survey square,Boundary sweep,G1411,sweep,open,,,briefs/G1411.md,records/G1411/record.json
+1252,L0769,Metsa tn 1,Old works and river,G1410,comparison,open,,,briefs/L0769.md,records/L0769/record.json
+1253,H0084,Metsa tn 1,Old works and river,G1410,massing,open,,,briefs/H0084.md,records/H0084/record.json
+1254,L0115,Metsa tn 5,Old works and river,G1410,comparison,open,,,briefs/L0115.md,records/L0115/record.json
+1255,H0081,Metsa tn 5,Old works and river,G1410,check,open,,,briefs/H0081.md,records/H0081/record.json
+1256,L0770,Metsa tn 5,Old works and river,G1410,comparison,open,,,briefs/L0770.md,records/L0770/record.json
+1257,G1410,200 m survey square,Boundary sweep,G1410,sweep,open,,,briefs/G1410.md,records/G1410/record.json
+1258,H0034,Sadama tee 15,Old works and river,G1409,join_check,open,,,briefs/H0034.md,records/H0034/record.json
+1259,G1409,200 m survey square,Boundary sweep,G1409,sweep,open,,,briefs/G1409.md,records/G1409/record.json
+1260,L0419,Sadama tee 15,Harbour and coast,G1408,comparison,open,,,briefs/L0419.md,records/L0419/record.json
+1261,H0033,Sadama tee 15,Harbour and coast,G1408,join_check,open,,,briefs/H0033.md,records/H0033/record.json
+1262,H0030,Sadama tee 17,Harbour and coast,G1408,massing,open,,,briefs/H0030.md,records/H0030/record.json
+1263,H0028,Sadama tee 19,Harbour and coast,G1408,massing,open,,,briefs/H0028.md,records/H0028/record.json
+1264,H0025,Sadama tee 21,Harbour and coast,G1408,check,open,,,briefs/H0025.md,records/H0025/record.json
+1265,H0026,Sadama tee 21,Harbour and coast,G1408,massing,open,,,briefs/H0026.md,records/H0026/record.json
+1266,L0844,Sadama tee 23,Harbour and coast,G1408,comparison,open,,,briefs/L0844.md,records/L0844/record.json
+1267,H0024,Sadama tee 23,Harbour and coast,G1408,massing,open,,,briefs/H0024.md,records/H0024/record.json
+1268,L0763,Sadama tee 25,Harbour and coast,G1408,comparison,open,,,briefs/L0763.md,records/L0763/record.json
+1269,L0728,Sadama tee 25,Harbour and coast,G1408,comparison,open,,,briefs/L0728.md,records/L0728/record.json
+1270,H0023,Sadama tee 25,Harbour and coast,G1408,massing,open,,,briefs/H0023.md,records/H0023/record.json
+1271,G1408,200 m survey square,Boundary sweep,G1408,sweep,open,,,briefs/G1408.md,records/G1408/record.json
+1272,L0720,Sadama tee 4,Harbour and coast,G1407,comparison,open,,,briefs/L0720.md,records/L0720/record.json
+1273,G1407,200 m survey square,Boundary sweep,G1407,sweep,open,,,briefs/G1407.md,records/G1407/record.json
+1274,L0731,Sadama tee 14,Harbour and coast,G1406,comparison,open,,,briefs/L0731.md,records/L0731/record.json
+1275,L0843,Roostiku,Harbour and coast,G1406,comparison,open,,,briefs/L0843.md,records/L0843/record.json
+1276,H0021,Sadama tn 4,Harbour and coast,G1406,massing,open,,,briefs/H0021.md,records/H0021/record.json
+1277,G1406,200 m survey square,Boundary sweep,G1406,sweep,open,,,briefs/G1406.md,records/G1406/record.json
+1278,H0009,Sadama tn 7 // 8,Harbour and coast,G1405,trace_only,open,,,briefs/H0009.md,records/H0009/record.json
+1279,H0015,Sadama tee 27,Harbour and coast,G1405,check,open,,,briefs/H0015.md,records/H0015/record.json
+1280,H0012,Sadama tn 1,Harbour and coast,G1405,massing,open,,,briefs/H0012.md,records/H0012/record.json
+1281,H0013,Sadama tn 1,Harbour and coast,G1405,massing,open,,,briefs/H0013.md,records/H0013/record.json
+1282,H0008,Sadama tee 16b,Harbour and coast,G1405,check,open,,,briefs/H0008.md,records/H0008/record.json
+1283,H0016,Sadama tn 2,Harbour and coast,G1405,check,open,,,briefs/H0016.md,records/H0016/record.json
+1284,H0011,Sadama tn 3,Harbour and coast,G1405,check,open,,,briefs/H0011.md,records/H0011/record.json
+1285,H0014,Sadama tn 3,Harbour and coast,G1405,massing,open,,,briefs/H0014.md,records/H0014/record.json
+1286,L0842,Sadama tn 5,Harbour and coast,G1405,comparison,open,,,briefs/L0842.md,records/L0842/record.json
+1287,H0006,Sadama tee 16b,Harbour and coast,G1405,check,open,,,briefs/H0006.md,records/H0006/record.json
+1288,L0730,Uus-Sadama tee 2,Harbour and coast,G1405,comparison,open,,,briefs/L0730.md,records/L0730/record.json
+1289,L0726,Uus-Sadama tee 10,Harbour and coast,G1405,comparison,open,,,briefs/L0726.md,records/L0726/record.json
+1290,L0724,Uus-Sadama tee 10,Harbour and coast,G1405,comparison,open,,,briefs/L0724.md,records/L0724/record.json
+1291,G1405,200 m survey square,Boundary sweep,G1405,sweep,open,,,briefs/G1405.md,records/G1405/record.json
+1292,H0005,Ranna tee 1 // 2 // 3 // 4 // 5 // 6,Harbour and coast,G1404,check,open,,,briefs/H0005.md,records/H0005/record.json
+1293,H0004,Uus-Sadama tee 2,Harbour and coast,G1404,massing,open,,,briefs/H0004.md,records/H0004/record.json
+1294,L0725,Uus-Sadama tee 2,Harbour and coast,G1404,port_add,open,,,briefs/L0725.md,records/L0725/record.json
+1295,H0003,Uus-Sadama tee 2,Harbour and coast,G1404,check,open,,,briefs/H0003.md,records/H0003/record.json
+1296,L0729,Uus-Sadama tee 10,Harbour and coast,G1404,comparison,open,,,briefs/L0729.md,records/L0729/record.json
+1297,L0874,Uus-Sadama tee 10,Harbour and coast,G1404,exclude_later,open,,,briefs/L0874.md,records/L0874/record.json
+1298,L0821,Uus-Sadama tee 6,Harbour and coast,G1404,exclude_later,open,,,briefs/L0821.md,records/L0821/record.json
+1299,G1404,200 m survey square,Boundary sweep,G1404,sweep,open,,,briefs/G1404.md,records/G1404/record.json
+1300,H0002,Uus-Sadama tee 2,Harbour and coast,G1403,check,open,,,briefs/H0002.md,records/H0002/record.json
+1301,L0876,Uus-Sadama tee 2,Harbour and coast,G1403,exclude_later,open,,,briefs/L0876.md,records/L0876/record.json
+1302,L0914,Uus-Sadama tee 2,Harbour and coast,G1403,exclude_later,open,,,briefs/L0914.md,records/L0914/record.json
+1303,G1403,200 m survey square,Boundary sweep,G1403,sweep,open,,,briefs/G1403.md,records/G1403/record.json
+1304,G1402,200 m survey square,Boundary sweep,G1402,sweep,open,,,briefs/G1402.md,records/G1402/record.json
+1305,G1302,200 m survey square,Boundary sweep,G1302,sweep,open,,,briefs/G1302.md,records/G1302/record.json
+1306,H0001,Uus-Sadama tee 2,Harbour and coast,G1401,check,open,,,briefs/H0001.md,records/H0001/record.json
+1307,G1401,200 m survey square,Boundary sweep,G1401,sweep,open,,,briefs/G1401.md,records/G1401/record.json
+1308,G1400,200 m survey square,Boundary sweep,G1400,sweep,open,,,briefs/G1400.md,records/G1400/record.json
+1309,G1500,200 m survey square,Boundary sweep,G1500,sweep,open,,,briefs/G1500.md,records/G1500/record.json
+1310,G1501,200 m survey square,Boundary sweep,G1501,sweep,open,,,briefs/G1501.md,records/G1501/record.json
+1311,G1503,200 m survey square,Boundary sweep,G1503,sweep,open,,,briefs/G1503.md,records/G1503/record.json
+1312,L0722,Uus-Sadama tee 8,Harbour and coast,G1504,port_add,open,,,briefs/L0722.md,records/L0722/record.json
+1313,G1504,200 m survey square,Boundary sweep,G1504,sweep,open,,,briefs/G1504.md,records/G1504/record.json
+1314,G1505,200 m survey square,Boundary sweep,G1505,sweep,open,,,briefs/G1505.md,records/G1505/record.json
+1315,H0020,Sadama tn 4,Harbour and coast,G1506,massing,open,,,briefs/H0020.md,records/H0020/record.json
+1316,H0022,Roostiku,Harbour and coast,G1506,trace_only,open,,,briefs/H0022.md,records/H0022/record.json
+1317,G1506,200 m survey square,Boundary sweep,G1506,sweep,open,,,briefs/G1506.md,records/G1506/record.json
+1318,G1507,200 m survey square,Boundary sweep,G1507,sweep,open,,,briefs/G1507.md,records/G1507/record.json
+1319,G1508,200 m survey square,Boundary sweep,G1508,sweep,open,,,briefs/G1508.md,records/G1508/record.json
+1320,G1509,200 m survey square,Boundary sweep,G1509,sweep,open,,,briefs/G1509.md,records/G1509/record.json
+1321,H0076,Lontova tee 8 // 10,Lontova and river valley,G1510,massing,open,,,briefs/H0076.md,records/H0076/record.json
+1322,H0071,Lontova,Lontova and river valley,G1510,check,open,,,briefs/H0071.md,records/H0071/record.json
+1323,H0075,Lontova tee 8 // 10,Lontova and river valley,G1510,check,open,,,briefs/H0075.md,records/H0075/record.json
+1324,H0070,Lontova,Lontova and river valley,G1510,check,open,,,briefs/H0070.md,records/H0070/record.json
+1325,H0074,Lontova tee 8,Lontova and river valley,G1510,massing,open,,,briefs/H0074.md,records/H0074/record.json
+1326,H0077,Lontova tee 8,Lontova and river valley,G1510,check,open,,,briefs/H0077.md,records/H0077/record.json
+1327,H0082,Lontova tee 10,Lontova and river valley,G1510,massing,open,,,briefs/H0082.md,records/H0082/record.json
+1328,H0073,Lontova tee 8,Lontova and river valley,G1510,massing,open,,,briefs/H0073.md,records/H0073/record.json
+1329,H0085,Lontova tee 8 // 10,Lontova and river valley,G1510,check,open,,,briefs/H0085.md,records/H0085/record.json
+1330,H0078,Lontova tee 10,Lontova and river valley,G1510,massing,open,,,briefs/H0078.md,records/H0078/record.json
+1331,H0067,Lontova tee 3,Lontova and river valley,G1510,massing,open,,,briefs/H0067.md,records/H0067/record.json
+1332,H0060,Lontova tee 3,Lontova and river valley,G1510,massing,open,,,briefs/H0060.md,records/H0060/record.json
+1333,H0058,Lontova,Lontova and river valley,G1510,check,open,,,briefs/H0058.md,records/H0058/record.json
+1334,H0068,Lontova tee 5,Lontova and river valley,G1510,massing,open,,,briefs/H0068.md,records/H0068/record.json
+1335,L0484,Lontova tee 5,Lontova and river valley,G1510,comparison,open,,,briefs/L0484.md,records/L0484/record.json
+1336,H0065,Lontova tee 5,Lontova and river valley,G1510,check,open,,,briefs/H0065.md,records/H0065/record.json
+1337,G1510,200 m survey square,Boundary sweep,G1510,sweep,open,,,briefs/G1510.md,records/G1510/record.json
+1338,H0105,Lontova tee 8 // 10,Lontova and river valley,G1511,check,open,,,briefs/H0105.md,records/H0105/record.json
+1339,H0106,Lontova tee 8 // 10,Lontova and river valley,G1511,trace_only,open,,,briefs/H0106.md,records/H0106/record.json
+1340,H0091,Lontova tee 8,Lontova and river valley,G1511,massing,open,,,briefs/H0091.md,records/H0091/record.json
+1341,H0095,Lontova tee 8 // 10,Lontova and river valley,G1511,massing,open,,,briefs/H0095.md,records/H0095/record.json
+1342,H0090,Lontova tee 8 // 10,Lontova and river valley,G1511,check,open,,,briefs/H0090.md,records/H0090/record.json
+1343,H0103,Lontova tee 8 // 10,Lontova and river valley,G1511,check,open,,,briefs/H0103.md,records/H0103/record.json
+1344,H0099,Lontova tee 10,Lontova and river valley,G1511,massing,open,,,briefs/H0099.md,records/H0099/record.json
+1345,H0088,Lontova tee 10,Lontova and river valley,G1511,check,open,,,briefs/H0088.md,records/H0088/record.json
+1346,G1511,200 m survey square,Boundary sweep,G1511,sweep,open,,,briefs/G1511.md,records/G1511/record.json
+1347,G1512,200 m survey square,Boundary sweep,G1512,sweep,open,,,briefs/G1512.md,records/G1512/record.json
+1348,G1513,200 m survey square,Boundary sweep,G1513,sweep,open,,,briefs/G1513.md,records/G1513/record.json
+1349,H0422,Jõe tn 17,Eastern works,G1514,massing,open,,,briefs/H0422.md,records/H0422/record.json
+1350,H0331,Jõe tn 19,Eastern works,G1514,massing,open,,,briefs/H0331.md,records/H0331/record.json
+1351,H0360,Jõe tn 19,Eastern works,G1514,massing,open,,,briefs/H0360.md,records/H0360/record.json
+1352,H0322,Jaama tn 21,Pulp mill site,G1514,construction,open,,,briefs/H0322.md,records/H0322/record.json
+1353,H0336,Jõe tn 19,Eastern works,G1514,massing,open,,,briefs/H0336.md,records/H0336/record.json
+1354,H0344,Jõe tn 19,Eastern works,G1514,massing,open,,,briefs/H0344.md,records/H0344/record.json
+1355,H0332,Jaama tn 21,Pulp mill site,G1514,construction,open,,,briefs/H0332.md,records/H0332/record.json
+1356,H0355,Jõe tn 20,Eastern works,G1514,massing,open,,,briefs/H0355.md,records/H0355/record.json
+1357,G1514,200 m survey square,Boundary sweep,G1514,sweep,open,,,briefs/G1514.md,records/G1514/record.json
+1358,H0644,Jõe tn 13b,Võidu and old centre,G1515,check,open,,,briefs/H0644.md,records/H0644/record.json
+1359,G1515,200 m survey square,Boundary sweep,G1515,sweep,open,,,briefs/G1515.md,records/G1515/record.json
+1360,H0757,Jõe tn 10,Võidu and old centre,G1516,massing,open,,,briefs/H0757.md,records/H0757/record.json
+1361,H0725,Jõe tn 12,Võidu and old centre,G1516,massing,open,,,briefs/H0725.md,records/H0725/record.json
+1362,H0764,Jõe tn 10,Võidu and old centre,G1516,massing,open,,,briefs/H0764.md,records/H0764/record.json
+1363,H0754,Jõe tn 10a,Võidu and old centre,G1516,massing,open,,,briefs/H0754.md,records/H0754/record.json
+1364,H0742,Jõe tn 10b,Võidu and old centre,G1516,massing,open,,,briefs/H0742.md,records/H0742/record.json
+1365,H0737,Jõe tn 12,Võidu and old centre,G1516,massing,open,,,briefs/H0737.md,records/H0737/record.json
+1366,H0784,Jõe tn 8a,Võidu and old centre,G1516,massing,open,,,briefs/H0784.md,records/H0784/record.json
+1367,H0759,Jõe tn 10a,Võidu and old centre,G1516,massing,open,,,briefs/H0759.md,records/H0759/record.json
+1368,L0851,Jaamajõe,Eastern works,G1516,comparison,open,,,briefs/L0851.md,records/L0851/record.json
+1369,H0726,Jõe tn 14,Eastern works,G1516,massing,open,,,briefs/H0726.md,records/H0726/record.json
+1370,H0718,Jõe tn 14,Eastern works,G1516,massing,open,,,briefs/H0718.md,records/H0718/record.json
+1371,H0775,Jõe tn 10a,Eastern works,G1516,massing,open,,,briefs/H0775.md,records/H0775/record.json
+1372,L0878,Jõe tn 10a,Eastern works,G1516,comparison,open,,,briefs/L0878.md,records/L0878/record.json
+1373,H0768,Jõe tn 10a,Eastern works,G1516,massing,open,,,briefs/H0768.md,records/H0768/record.json
+1374,H0781,Jõe tn 8b,Eastern works,G1516,massing,open,,,briefs/H0781.md,records/H0781/record.json
+1375,H0756,Jõe tn 10b,Eastern works,G1516,massing,open,,,briefs/H0756.md,records/H0756/record.json
+1376,H0739,Jõe tn 14,Eastern works,G1516,massing,open,,,briefs/H0739.md,records/H0739/record.json
+1377,H0777,Jõe tn 10a,Eastern works,G1516,check,open,,,briefs/H0777.md,records/H0777/record.json
+1378,H0678,Jaama tn 21,Pulp mill site,G1516,construction,open,,,briefs/H0678.md,records/H0678/record.json
+1379,G1516,200 m survey square,Boundary sweep,G1516,sweep,open,,,briefs/G1516.md,records/G1516/record.json
+1380,H0800,Jõe tn 8a,Võidu and old centre,G1517,massing,open,,,briefs/H0800.md,records/H0800/record.json
+1381,H0833,Jaama tn 19a,Võidu and old centre,G1517,massing,open,,,briefs/H0833.md,records/H0833/record.json
+1382,H0817,Jaama tn 19,Võidu and old centre,G1517,massing,open,,,briefs/H0817.md,records/H0817/record.json
+1383,H0830,Jaama tn 19,Eastern works,G1517,massing,open,,,briefs/H0830.md,records/H0830/record.json
+1384,G1517,200 m survey square,Boundary sweep,G1517,sweep,open,,,briefs/G1517.md,records/G1517/record.json
+1385,G1518,200 m survey square,Boundary sweep,G1518,sweep,open,,,briefs/G1518.md,records/G1518/record.json
+1386,G1519,200 m survey square,Boundary sweep,G1519,sweep,open,,,briefs/G1519.md,records/G1519/record.json
+1387,G1520,200 m survey square,Boundary sweep,G1520,sweep,open,,,briefs/G1520.md,records/G1520/record.json
+1388,G1620,200 m survey square,Boundary sweep,G1620,sweep,open,,,briefs/G1620.md,records/G1620/record.json
+1389,G1619,200 m survey square,Boundary sweep,G1619,sweep,open,,,briefs/G1619.md,records/G1619/record.json
+1390,G1618,200 m survey square,Boundary sweep,G1618,sweep,open,,,briefs/G1618.md,records/G1618/record.json
+1391,G1617,200 m survey square,Boundary sweep,G1617,sweep,open,,,briefs/G1617.md,records/G1617/record.json
+1392,H0662,Jaama tn 21,Pulp mill site,G1616,construction,open,,,briefs/H0662.md,records/H0662/record.json
+1393,G1616,200 m survey square,Boundary sweep,G1616,sweep,open,,,briefs/G1616.md,records/G1616/record.json
+1394,L0735,Jaama tn 21,Pulp mill site,G1615,comparison,open,,,briefs/L0735.md,records/L0735/record.json
+1395,H0611,Jaama tn 21,Pulp mill site,G1615,construction,open,,,briefs/H0611.md,records/H0611/record.json
+1396,H0517,Jaama tn 21,Pulp mill site,G1615,construction,open,,,briefs/H0517.md,records/H0517/record.json
+1397,H0510,Jaama tn 21,Pulp mill site,G1615,construction,open,,,briefs/H0510.md,records/H0510/record.json
+1398,G1615,200 m survey square,Boundary sweep,G1615,sweep,open,,,briefs/G1615.md,records/G1615/record.json
+1399,H0376,Jaama tn 21,Pulp mill site,G1614,construction,open,,,briefs/H0376.md,records/H0376/record.json
+1400,H0359,Jaama tn 21,Pulp mill site,G1614,construction,open,,,briefs/H0359.md,records/H0359/record.json
+1401,H0350,Jaama tn 21,Pulp mill site,G1614,construction,open,,,briefs/H0350.md,records/H0350/record.json
+1402,H0375,Jaama tn 21,Pulp mill site,G1614,construction,open,,,briefs/H0375.md,records/H0375/record.json
+1403,G1614,200 m survey square,Boundary sweep,G1614,sweep,open,,,briefs/G1614.md,records/G1614/record.json
+1404,G1613,200 m survey square,Boundary sweep,G1613,sweep,open,,,briefs/G1613.md,records/G1613/record.json
+1405,G1612,200 m survey square,Boundary sweep,G1612,sweep,open,,,briefs/G1612.md,records/G1612/record.json
+1406,H0087,Lontova tee 12,Lontova and river valley,G1611,check,open,,,briefs/H0087.md,records/H0087/record.json
+1407,H0096,Lontova tee 16,Lontova and river valley,G1611,massing,open,,,briefs/H0096.md,records/H0096/record.json
+1408,H0093,Lontova tee 16,Lontova and river valley,G1611,massing,open,,,briefs/H0093.md,records/H0093/record.json
+1409,G1611,200 m survey square,Boundary sweep,G1611,sweep,open,,,briefs/G1611.md,records/G1611/record.json
+1410,H0080,Lontova tee 12,Lontova and river valley,G1610,check,open,,,briefs/H0080.md,records/H0080/record.json
+1411,H0066,Lontova tee 11,Lontova and river valley,G1610,massing,open,,,briefs/H0066.md,records/H0066/record.json
+1412,H0064,Lontova tee 11,Lontova and river valley,G1610,check,open,,,briefs/H0064.md,records/H0064/record.json
+1413,L0846,Lontova tee 11,Lontova and river valley,G1610,comparison,open,,,briefs/L0846.md,records/L0846/record.json
+1414,H0079,Lontova tee 14,Lontova and river valley,G1610,check,open,,,briefs/H0079.md,records/H0079/record.json
+1415,L0817,Lontova tee 11,Lontova and river valley,G1610,exclude_later,open,,,briefs/L0817.md,records/L0817/record.json
+1416,L0909,Lontova tee 11,Lontova and river valley,G1610,comparison,open,,,briefs/L0909.md,records/L0909/record.json
+1417,H0059,Lontova tee 15,Lontova and river valley,G1610,check,open,,,briefs/H0059.md,records/H0059/record.json
+1418,H0083,Lontova tee 16,Lontova and river valley,G1610,massing,open,,,briefs/H0083.md,records/H0083/record.json
+1419,H0063,Lontova tee 15,Lontova and river valley,G1610,massing,open,,,briefs/H0063.md,records/H0063/record.json
+1420,H0069,Lontova tee 15,Lontova and river valley,G1610,massing,open,,,briefs/H0069.md,records/H0069/record.json
+1421,H0062,Lontova tee 15,Lontova and river valley,G1610,massing,open,,,briefs/H0062.md,records/H0062/record.json
+1422,L0622,Lontova tee 16,Lontova and river valley,G1610,comparison,open,,,briefs/L0622.md,records/L0622/record.json
+1423,H0072,Lontova tee,Lontova and river valley,G1610,check,open,,,briefs/H0072.md,records/H0072/record.json
+1424,L0911,Lontova tee 17,Lontova and river valley,G1610,comparison,open,,,briefs/L0911.md,records/L0911/record.json
+1425,L0910,Lontova tee 17,Lontova and river valley,G1610,comparison,open,,,briefs/L0910.md,records/L0910/record.json
+1426,G1610,200 m survey square,Boundary sweep,G1610,sweep,open,,,briefs/G1610.md,records/G1610/record.json
+1427,G1609,200 m survey square,Boundary sweep,G1609,sweep,open,,,briefs/G1609.md,records/G1609/record.json
+1428,G1608,200 m survey square,Boundary sweep,G1608,sweep,open,,,briefs/G1608.md,records/G1608/record.json
+1429,G1607,200 m survey square,Boundary sweep,G1607,sweep,open,,,briefs/G1607.md,records/G1607/record.json
+1430,G1606,200 m survey square,Boundary sweep,G1606,sweep,open,,,briefs/G1606.md,records/G1606/record.json
+1431,G1605,200 m survey square,Boundary sweep,G1605,sweep,open,,,briefs/G1605.md,records/G1605/record.json
+1432,G1705,200 m survey square,Boundary sweep,G1705,sweep,open,,,briefs/G1705.md,records/G1705/record.json
+1433,G1706,200 m survey square,Boundary sweep,G1706,sweep,open,,,briefs/G1706.md,records/G1706/record.json
+1434,G1707,200 m survey square,Boundary sweep,G1707,sweep,open,,,briefs/G1707.md,records/G1707/record.json
+1435,G1708,200 m survey square,Boundary sweep,G1708,sweep,open,,,briefs/G1708.md,records/G1708/record.json
+1436,G1709,200 m survey square,Boundary sweep,G1709,sweep,open,,,briefs/G1709.md,records/G1709/record.json
+1437,H0061,Lontova tee J1,Lontova and river valley,G1710,check,open,,,briefs/H0061.md,records/H0061/record.json
+1438,G1710,200 m survey square,Boundary sweep,G1710,sweep,open,,,briefs/G1710.md,records/G1710/record.json
+1439,G1711,200 m survey square,Boundary sweep,G1711,sweep,open,,,briefs/G1711.md,records/G1711/record.json
+1440,G1712,200 m survey square,Boundary sweep,G1712,sweep,open,,,briefs/G1712.md,records/G1712/record.json
+1441,G1713,200 m survey square,Boundary sweep,G1713,sweep,open,,,briefs/G1713.md,records/G1713/record.json
+1442,H0382,Jaama tn 21,Pulp mill site,G1714,construction,open,,,briefs/H0382.md,records/H0382/record.json
+1443,H0337,Jaama tn 21,Pulp mill site,G1714,construction,open,,,briefs/H0337.md,records/H0337/record.json
+1444,H0438,Jaama tn 21,Pulp mill site,G1714,construction,open,,,briefs/H0438.md,records/H0438/record.json
+1445,L0695,Jaama tn 21,Pulp mill site,G1714,comparison,open,,,briefs/L0695.md,records/L0695/record.json
+1446,L0849,Jaama tn 21,Pulp mill site,G1714,exclude_later,open,,,briefs/L0849.md,records/L0849/record.json
+1447,H0287,Jaama tn 21,Pulp mill site,G1714,construction,open,,,briefs/H0287.md,records/H0287/record.json
+1448,G1714,200 m survey square,Boundary sweep,G1714,sweep,open,,,briefs/G1714.md,records/G1714/record.json
+1449,H0515,Raudkatku tn 3,Eastern works,G1715,massing,open,,,briefs/H0515.md,records/H0515/record.json
+1450,L0850,Jaama tn 21,Pulp mill site,G1715,comparison,open,,,briefs/L0850.md,records/L0850/record.json
+1451,G1715,200 m survey square,Boundary sweep,G1715,sweep,open,,,briefs/G1715.md,records/G1715/record.json
+1452,G1716,200 m survey square,Boundary sweep,G1716,sweep,open,,,briefs/G1716.md,records/G1716/record.json
+1453,G1717,200 m survey square,Boundary sweep,G1717,sweep,open,,,briefs/G1717.md,records/G1717/record.json
+1454,G1718,200 m survey square,Boundary sweep,G1718,sweep,open,,,briefs/G1718.md,records/G1718/record.json
+1455,G1719,200 m survey square,Boundary sweep,G1719,sweep,open,,,briefs/G1719.md,records/G1719/record.json
+1456,G1817,200 m survey square,Boundary sweep,G1817,sweep,open,,,briefs/G1817.md,records/G1817/record.json
+1457,L0636,Raudkatku tn 2,Eastern works,G1816,comparison,open,,,briefs/L0636.md,records/L0636/record.json
+1458,H0700,Raudkatku tn 2,Eastern works,G1816,trace_only,open,,,briefs/H0700.md,records/H0700/record.json
+1459,H0686,Raudkatku tn 4,Eastern works,G1816,massing,open,,,briefs/H0686.md,records/H0686/record.json
+1460,H0682,Raudkatku tn 4,Eastern works,G1816,check,open,,,briefs/H0682.md,records/H0682/record.json
+1461,H0708,Raudkatku tn 2,Eastern works,G1816,massing,open,,,briefs/H0708.md,records/H0708/record.json
+1462,H0675,Raudkatku tn 2,Eastern works,G1816,trace_only,open,,,briefs/H0675.md,records/H0675/record.json
+1463,G1816,200 m survey square,Boundary sweep,G1816,sweep,open,,,briefs/G1816.md,records/G1816/record.json
+1464,H0631,Raudkatku tn 1,Eastern works,G1815,check,open,,,briefs/H0631.md,records/H0631/record.json
+1465,H0650,Raudkatku tn 1,Eastern works,G1815,massing,open,,,briefs/H0650.md,records/H0650/record.json
+1466,H0653,Raudkatku tn 1,Eastern works,G1815,massing,open,,,briefs/H0653.md,records/H0653/record.json
+1467,G1815,200 m survey square,Boundary sweep,G1815,sweep,open,,,briefs/G1815.md,records/G1815/record.json
+1468,L0848,Jaama tn 21,Pulp mill site,G1814,comparison,open,,,briefs/L0848.md,records/L0848/record.json
+1469,H0424,Jaama tn 21,Pulp mill site,G1814,construction,open,,,briefs/H0424.md,records/H0424/record.json
+1470,H0372,Jaama tn 21,Pulp mill site,G1814,construction,open,,,briefs/H0372.md,records/H0372/record.json
+1471,L0847,Jaama tn 21,Pulp mill site,G1814,comparison,open,,,briefs/L0847.md,records/L0847/record.json
+1472,G1814,200 m survey square,Boundary sweep,G1814,sweep,open,,,briefs/G1814.md,records/G1814/record.json
+1473,G1813,200 m survey square,Boundary sweep,G1813,sweep,open,,,briefs/G1813.md,records/G1813/record.json
+1474,G1812,200 m survey square,Boundary sweep,G1812,sweep,open,,,briefs/G1812.md,records/G1812/record.json
+1475,G1811,200 m survey square,Boundary sweep,G1811,sweep,open,,,briefs/G1811.md,records/G1811/record.json
+1476,G1810,200 m survey square,Boundary sweep,G1810,sweep,open,,,briefs/G1810.md,records/G1810/record.json
+1477,G1809,200 m survey square,Boundary sweep,G1809,sweep,open,,,briefs/G1809.md,records/G1809/record.json
+1478,G1808,200 m survey square,Boundary sweep,G1808,sweep,open,,,briefs/G1808.md,records/G1808/record.json
+1479,G1807,200 m survey square,Boundary sweep,G1807,sweep,open,,,briefs/G1807.md,records/G1807/record.json
+1480,G1806,200 m survey square,Boundary sweep,G1806,sweep,open,,,briefs/G1806.md,records/G1806/record.json
+1481,G1805,200 m survey square,Boundary sweep,G1805,sweep,open,,,briefs/G1805.md,records/G1805/record.json
+1482,G1905,200 m survey square,Boundary sweep,G1905,sweep,open,,,briefs/G1905.md,records/G1905/record.json
+1483,G1904,200 m survey square,Boundary sweep,G1904,sweep,open,,,briefs/G1904.md,records/G1904/record.json
+1484,G2004,200 m survey square,Boundary sweep,G2004,sweep,open,,,briefs/G2004.md,records/G2004/record.json
+1485,G2005,200 m survey square,Boundary sweep,G2005,sweep,open,,,briefs/G2005.md,records/G2005/record.json
+1486,G2006,200 m survey square,Boundary sweep,G2006,sweep,open,,,briefs/G2006.md,records/G2006/record.json
+1487,G1906,200 m survey square,Boundary sweep,G1906,sweep,open,,,briefs/G1906.md,records/G1906/record.json
+1488,G1907,200 m survey square,Boundary sweep,G1907,sweep,open,,,briefs/G1907.md,records/G1907/record.json
+1489,G1908,200 m survey square,Boundary sweep,G1908,sweep,open,,,briefs/G1908.md,records/G1908/record.json
+1490,G1909,200 m survey square,Boundary sweep,G1909,sweep,open,,,briefs/G1909.md,records/G1909/record.json
+1491,G1910,200 m survey square,Boundary sweep,G1910,sweep,open,,,briefs/G1910.md,records/G1910/record.json
+1492,G1911,200 m survey square,Boundary sweep,G1911,sweep,open,,,briefs/G1911.md,records/G1911/record.json
+1493,G1912,200 m survey square,Boundary sweep,G1912,sweep,open,,,briefs/G1912.md,records/G1912/record.json
+1494,G1913,200 m survey square,Boundary sweep,G1913,sweep,open,,,briefs/G1913.md,records/G1913/record.json
+1495,G1915,200 m survey square,Boundary sweep,G1915,sweep,open,,,briefs/G1915.md,records/G1915/record.json
+1496,H0789,Hiiemäe,Eastern works,G1916,trace_only,open,,,briefs/H0789.md,records/H0789/record.json
+1497,G1916,200 m survey square,Boundary sweep,G1916,sweep,open,,,briefs/G1916.md,records/G1916/record.json
+1498,G1917,200 m survey square,Boundary sweep,G1917,sweep,open,,,briefs/G1917.md,records/G1917/record.json
+1499,G2010,200 m survey square,Boundary sweep,G2010,sweep,open,,,briefs/G2010.md,records/G2010/record.json
+1500,G2009,200 m survey square,Boundary sweep,G2009,sweep,open,,,briefs/G2009.md,records/G2009/record.json
+1501,G2008,200 m survey square,Boundary sweep,G2008,sweep,open,,,briefs/G2008.md,records/G2008/record.json
+1502,G2007,200 m survey square,Boundary sweep,G2007,sweep,open,,,briefs/G2007.md,records/G2007/record.json
+1503,G2107,200 m survey square,Boundary sweep,G2107,sweep,open,,,briefs/G2107.md,records/G2107/record.json
+1504,G2106,200 m survey square,Boundary sweep,G2106,sweep,open,,,briefs/G2106.md,records/G2106/record.json
+1505,G2105,200 m survey square,Boundary sweep,G2105,sweep,open,,,briefs/G2105.md,records/G2105/record.json
+1506,G2104,200 m survey square,Boundary sweep,G2104,sweep,open,,,briefs/G2104.md,records/G2104/record.json
+1507,G2103,200 m survey square,Boundary sweep,G2103,sweep,open,,,briefs/G2103.md,records/G2103/record.json
+1508,G2203,200 m survey square,Boundary sweep,G2203,sweep,open,,,briefs/G2203.md,records/G2203/record.json
+1509,G2204,200 m survey square,Boundary sweep,G2204,sweep,open,,,briefs/G2204.md,records/G2204/record.json
+1510,G2205,200 m survey square,Boundary sweep,G2205,sweep,open,,,briefs/G2205.md,records/G2205/record.json
+1511,G2206,200 m survey square,Boundary sweep,G2206,sweep,open,,,briefs/G2206.md,records/G2206/record.json
+1512,G2305,200 m survey square,Boundary sweep,G2305,sweep,open,,,briefs/G2305.md,records/G2305/record.json
+1513,G2304,200 m survey square,Boundary sweep,G2304,sweep,open,,,briefs/G2304.md,records/G2304/record.json
+1514,G2108,200 m survey square,Boundary sweep,G2108,sweep,open,,,briefs/G2108.md,records/G2108/record.json
+1515,G2109,200 m survey square,Boundary sweep,G2109,sweep,open,,,briefs/G2109.md,records/G2109/record.json
+1516,G2110,200 m survey square,Boundary sweep,G2110,sweep,open,,,briefs/G2110.md,records/G2110/record.json
