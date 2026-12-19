@@ -1332,6 +1332,36 @@
     "owner": "H0265"
   },
   {
+    "id": "O-H0361-NORTH-LAWN",
+    "name": "Lawn with tree row and worn paths north of Mäe tn 12",
+    "position": "About 641880–642000 E, 6598885–6598935 N",
+    "description": "Open lawn crossed by worn diagonal paths, with a slanting row of about eight small dark trees in 2005; birches 8–10 m tall there in 2014.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F148083"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0361"
+  },
+  {
+    "id": "O-H0361-PATHS-S",
+    "name": "Footpath and entrance paths south of Mäe tn 12",
+    "position": "Along the south face, 641886–641950 E",
+    "description": "Footpath along the wall, four short paths across lawn strips to the street edge, matching the four doors.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0361"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",
