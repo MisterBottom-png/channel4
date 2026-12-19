@@ -1,0 +1,604 @@
+{
+  "id": "H0402",
+  "target": "2005-06",
+  "status": "unreviewed",
+  "upstream_action": "massing",
+  "automatic_placement": false,
+  "checks": [],
+  "town_frame": "EPSG:3301 in metres. X=E-643000, Y=absolute elevation, Z=6598500-N. Check winding after conversion.",
+  "town_xz_closed_rings": [
+    [
+      [
+        -1441.5,
+        -321
+      ],
+      [
+        -1385.2,
+        -371.3
+      ],
+      [
+        -1376.9,
+        -362.2
+      ],
+      [
+        -1433.2,
+        -311.7
+      ],
+      [
+        -1441.5,
+        -321
+      ]
+    ]
+  ],
+  "building_record": {
+    "id": "H0402",
+    "zone": "Western edge",
+    "epk_year": 2006,
+    "kind": "Residential or public",
+    "e": 641590.74,
+    "n": 6598841.5,
+    "long_m": 75.6,
+    "short_m": 12.5,
+    "area_m2": 936.3,
+    "axis_deg": 48.1,
+    "match_iou": 0.943,
+    "parcel_now": "Koidu tn 85",
+    "addr_now": "Koidu tn 85",
+    "etak": 301633,
+    "ehr": "108004505",
+    "name_now": "elamu 60-korteriline",
+    "first_use": 1987,
+    "levels_now": 5,
+    "etak_h": 17,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": 16.7,
+    "use_now": "11222 Muu kolme või enama korteriga elamu",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004505",
+    "locator": "Koidu tn 85",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.500582,
+    "lat": 59.503477,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 99.5,
+    "aerial_rgb": "#97a49f",
+    "pixel_count": 3195,
+    "luma_iqr": 11.1,
+    "near_axis_m": 5.8,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 18.04,
+    "ground_model_m": 42.63,
+    "top_model_m": 60.67,
+    "pitch_model_deg": 0.5,
+    "roof_patches_model": 12,
+    "reg_technical": 1,
+    "roof_now": "bitumen or PVC sheet or roll / sheet metal",
+    "wall_now": "layered reinforced concrete panel",
+    "finish_now": "render / cladding board incl. fibre cement",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641558.5,
+            6598821
+          ],
+          [
+            641614.8,
+            6598871.3
+          ],
+          [
+            641623.1,
+            6598862.2
+          ],
+          [
+            641566.8,
+            6598811.7
+          ],
+          [
+            641558.5,
+            6598821
+          ]
+        ]
+      ]
+    }
+  },
+  "height_record": {
+    "id": "H0402",
+    "locator": "Koidu tn 85",
+    "zone": "Western edge",
+    "E": 641590.74,
+    "N": 6598841.5,
+    "kind": "Residential or public",
+    "action": "massing",
+    "aerial05": "form",
+    "match_iou": 0.943,
+    "status": "paired",
+    "ground_2009_m": 44.01,
+    "edge_p10_m": 43.8,
+    "edge_p90_m": 44.12,
+    "edge_relief_m": 0.32,
+    "edge_support_p90_m": 3.13,
+    "centroid_ground_m": 43.82,
+    "ground_check_late_m": 43.74,
+    "returns_2009": 278,
+    "hull_fraction": 0.95,
+    "object_z50_m": 59.77,
+    "object_z95_m": 60.14,
+    "object_h95_m": 16.13,
+    "lod_height_m": 18.04,
+    "lod_ground_m": 42.63,
+    "lod_top_m": 60.67,
+    "lod_scan": "2019 madal",
+    "etak_height_m": 17,
+    "ehr_height_m": 16.7,
+    "levels_later": 5,
+    "height_for_preview_m": 16.13,
+    "height_confirmed_2005_m": null,
+    "first_floor_z_2005_m": null,
+    "entrance_step_count_2005": null,
+    "scene_flags": [],
+    "review_flags": [],
+    "near_edge_2019_p10_m": 43.67,
+    "near_edge_2019_p90_m": 45.05,
+    "profile_stations_2019": 174,
+    "stations_with_near_far_2019": 146,
+    "offsets_to_check_2019": 0
+  },
+  "timeline": [],
+  "evidence": "evidence.json",
+  "research_needed": {
+    "presence_in_june": null,
+    "physical_system": null,
+    "roof_and_parapet": null,
+    "floor_spacing": null,
+    "floor_datum": null,
+    "front": null,
+    "rear": null,
+    "end_1": null,
+    "end_2": null,
+    "entrances": null,
+    "raised_parts": null,
+    "window_joinery": null,
+    "balconies": null,
+    "finish": null,
+    "yard_objects": null,
+    "access": null,
+    "landscape": null,
+    "known_changes": null,
+    "validation_views": null
+  },
+  "observations": [],
+  "inferred_model_choices": [],
+  "conflicts": [],
+  "unresolved": [],
+  "later_technical": {
+    "KONS_VUND": [
+      "madalvundament"
+    ],
+    "KONS_KKONSTR": [
+      "monteeritav raudbetoon"
+    ],
+    "KONS_VLAED": [
+      "monteeritav raudbetoon"
+    ],
+    "KONS_VSEIN": [
+      "mitmekihiline raudbetoonpaneel"
+    ],
+    "KONS_KATUS": [
+      "bituumen või  PVC  plaat või rullmaterjal",
+      "plekk"
+    ],
+    "KONS_VALISV": [
+      "krohv",
+      "fassaadiplaat (seal hulgas tsementkiudplaat)"
+    ],
+    "KONS_SARIKAD": [
+      "monteeritav raudbetoon"
+    ]
+  },
+  "later_lod2": "later_lod2.json",
+  "wall_profile_2019": "wall_profile_2019.json",
+  "context_index": {
+    "id": "H0402",
+    "cell": "G0214",
+    "where": "Koidu tn 85",
+    "zone": "Western edge",
+    "kind": "Residential or public",
+    "action": "massing",
+    "bbox": [
+      641558.5,
+      6598811.7,
+      641623.1,
+      6598871.3
+    ],
+    "same_locator": [],
+    "neighbours": [
+      [
+        "H0354",
+        15.84
+      ],
+      [
+        "H0417",
+        29.18
+      ],
+      [
+        "H0514",
+        29.47
+      ],
+      [
+        "H0330",
+        30.06
+      ]
+    ],
+    "context": [
+      [
+        "A0463",
+        0.0
+      ],
+      [
+        "A0951",
+        0.0
+      ],
+      [
+        "R3572",
+        0.0
+      ],
+      [
+        "R3610",
+        0.0
+      ],
+      [
+        "R4033",
+        5.85
+      ],
+      [
+        "A0950",
+        8.38
+      ],
+      [
+        "R3557",
+        8.38
+      ],
+      [
+        "R3991",
+        8.41
+      ],
+      [
+        "R4034",
+        8.41
+      ],
+      [
+        "R4027",
+        9.5
+      ],
+      [
+        "R4028",
+        10.56
+      ],
+      [
+        "A0946",
+        11.91
+      ],
+      [
+        "R3584",
+        11.91
+      ],
+      [
+        "R4031",
+        12.07
+      ],
+      [
+        "R3993",
+        13.38
+      ],
+      [
+        "R4021",
+        13.38
+      ],
+      [
+        "A0991",
+        15.23
+      ],
+      [
+        "R3585",
+        15.23
+      ],
+      [
+        "A0988",
+        15.25
+      ],
+      [
+        "R3580",
+        15.25
+      ],
+      [
+        "A0955",
+        16.49
+      ],
+      [
+        "R3611",
+        16.49
+      ],
+      [
+        "S1476",
+        17.09
+      ],
+      [
+        "R4022",
+        17.1
+      ],
+      [
+        "R4015",
+        17.99
+      ],
+      [
+        "T0105",
+        18.31
+      ],
+      [
+        "R3533",
+        19.56
+      ],
+      [
+        "R3628",
+        19.89
+      ],
+      [
+        "R4009",
+        21.47
+      ],
+      [
+        "R4014",
+        22.74
+      ],
+      [
+        "R4030",
+        22.74
+      ],
+      [
+        "R3630",
+        25.09
+      ],
+      [
+        "R3607",
+        25.58
+      ],
+      [
+        "A0992",
+        25.77
+      ],
+      [
+        "R3575",
+        25.77
+      ],
+      [
+        "R4029",
+        26.89
+      ],
+      [
+        "R3629",
+        28.74
+      ],
+      [
+        "A0943",
+        28.89
+      ],
+      [
+        "R3552",
+        28.89
+      ],
+      [
+        "R3956",
+        31.02
+      ],
+      [
+        "S1475",
+        36.57
+      ],
+      [
+        "R3605",
+        36.69
+      ],
+      [
+        "R3955",
+        38.55
+      ],
+      [
+        "R3959",
+        38.55
+      ],
+      [
+        "R3606",
+        43.84
+      ],
+      [
+        "A0945",
+        43.86
+      ],
+      [
+        "R3507",
+        43.86
+      ],
+      [
+        "R3554",
+        45.46
+      ],
+      [
+        "A0953",
+        45.96
+      ],
+      [
+        "R3563",
+        45.96
+      ],
+      [
+        "R4024",
+        45.96
+      ],
+      [
+        "R4026",
+        46.07
+      ],
+      [
+        "A0944",
+        46.26
+      ],
+      [
+        "R3980",
+        46.26
+      ],
+      [
+        "R3990",
+        46.26
+      ],
+      [
+        "A0947",
+        46.48
+      ],
+      [
+        "R3989",
+        46.48
+      ],
+      [
+        "R3992",
+        46.48
+      ],
+      [
+        "A0949",
+        46.52
+      ],
+      [
+        "R3951",
+        46.52
+      ],
+      [
+        "R3953",
+        46.52
+      ],
+      [
+        "S1453",
+        50.7
+      ],
+      [
+        "A0948",
+        51.08
+      ],
+      [
+        "R3952",
+        51.08
+      ],
+      [
+        "R3954",
+        51.08
+      ],
+      [
+        "S1473",
+        54.73
+      ],
+      [
+        "R3612",
+        54.74
+      ],
+      [
+        "R4013",
+        55.54
+      ],
+      [
+        "R3960",
+        57.29
+      ],
+      [
+        "R3531",
+        58.23
+      ],
+      [
+        "R3562",
+        58.3
+      ],
+      [
+        "R3561",
+        58.56
+      ],
+      [
+        "R3560",
+        58.69
+      ],
+      [
+        "R3574",
+        59.27
+      ],
+      [
+        "R3582",
+        59.41
+      ]
+    ],
+    "checks": []
+  },
+  "map_features_60m": "map_features_60m.json",
+  "nearby_candidates": [
+    {
+      "id": "H0354",
+      "locator": "Koidu tn 85a",
+      "bearing_from_bbox_centres_deg": 37.0,
+      "distance_m": 15.84,
+      "action": "massing"
+    },
+    {
+      "id": "H0417",
+      "locator": "Mäe tn 22",
+      "bearing_from_bbox_centres_deg": 101.2,
+      "distance_m": 29.18,
+      "action": "massing"
+    },
+    {
+      "id": "H0514",
+      "locator": "Koidu tn 87",
+      "bearing_from_bbox_centres_deg": 197.9,
+      "distance_m": 29.47,
+      "action": "massing"
+    },
+    {
+      "id": "H0330",
+      "locator": "Koidu tn 83",
+      "bearing_from_bbox_centres_deg": 17.0,
+      "distance_m": 30.06,
+      "action": "massing"
+    }
+  ],
+  "framing": "60 m from outline is an index only. Inspect the complete yard, adjoining streets and every connected approach.",
+  "discoveries_nearby": [],
+  "suggested_queries_only": [
+    "\"Kunda\" \"Koidu 85\" 2005 foto",
+    "\"Kunda\" \"Koidu tn 85\" remont renoveerimine ühistu",
+    "Kunda Koidu 85 õu hoov mänguväljak 2003 2004 2006 2007",
+    "Кунда \"Koidu 85\" старые фотографии 2005 двор",
+    "Кунда Koidu 85 улица ремонт дома фото видео",
+    "Kunda \"Koidu tn 85a\" vaade 2005",
+    "Kunda \"elamu 60-korteriline\" ajalugu",
+    "\"108004505\" Kunda ehitusprojekt energiaaudit"
+  ],
+  "nearby_classes": {
+    "teedeala": 1,
+    "haljasala": 17,
+    "tänava/platsi serv": 26,
+    "tänava telg": 15,
+    "jalgrada": 13,
+    "kitsas nõlv": 1,
+    "ehitise selgitav kiri": 1,
+    "lehtpuuharvik": 1
+  },
+  "notes": [],
+  "part_notes": [],
+  "additional_review": [],
+  "raised_edge_leads": []
+}

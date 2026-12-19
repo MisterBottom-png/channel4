@@ -1,17 +1,19 @@
 {
   "target": "2005-06",
-  "next": "H0330",
+  "next": "H0257",
   "structure_states": {
-    "open": 1193,
-    "filed": 8
+    "open": 1190,
+    "filed": 11
   },
   "area_states": {
     "open": 315
   },
   "structure_decisions": {
-    "present": 8
+    "present": 11
   },
   "area_decisions": {},
   "registered_discoveries": 0,
-  "issues": []
+  "issues": [
+    "H0354 must cross-reference O-H0330-FORECOURT from H0330."
+  ]
 }

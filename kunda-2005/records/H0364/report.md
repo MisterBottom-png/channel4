@@ -8,7 +8,7 @@ present · partial_detail
 
 The 2005 orthophoto shows the roof at the mapped position, and dated ground photographs of the same building exist from January and October 2005. Register first use is 1983. [A05, EARLY, LATE, EHR, JAN05A, OCT477]
 
-Related IDs  H0409, H0417, H0384
+Related IDs  H0409, H0417, H0384, H0402, H0330, H0257
 
 ## Findings
 
@@ -177,7 +177,7 @@ October 2005: a rowan with berries and several young broadleaf and conifer trees
 
 ### Neighbours sightlines shared objects  ·  observed
 
-Faces Mäe 16 across the courtyard. The 3 October 2005 frames looking west show, by bearing, the Koidu street blocks H0514 and H0402 (blank north-east gables, south-east faces with orange-red window infill); Mäe 22 is hidden behind Mäe 20 from there. The frame looking east shows a white five-storey block with a blank west gable beyond the east end of the strip, a block of the northern row east of Mäe 20, and a low white building to its left. These identifications rest on bearings and need checking in those records. [OCT473, OCT476, A05]
+Faces Mäe 16 across the courtyard. The 3 October 2005 frames looking west show, by bearing, the Koidu street blocks H0402 (Koidu tn 85, left) and H0330 (Koidu tn 83, right), with H0257 (Koidu tn 81) at the right edge (blank north-east gables, south-east faces with orange-red window infill); Mäe 22 is hidden behind Mäe 20 from there. The frame looking east shows a white five-storey block with a blank west gable beyond the east end of the strip, a block of the northern row east of Mäe 20, and a low white building to its left. These identifications rest on bearings and need checking in those records. [OCT473, OCT476, A05]
 
 ### Vehicles activity season  ·  observed
 
@@ -535,7 +535,7 @@ Four months after June. The swing frame, kerb and trees are taken to have stood 
 
 reference/analysis/204_0477.jpg  
 921 × 614 px, whole frame  
-View west from the east end of the rear strip. Asphalt with patches, the crushed stone band, and a kerb line turning at the east end. The swing frame stands on the grass right of centre, with no seat or chains visible. The north-east corner of Mäe 20 with a dark recessed stack and a handrail is at the left. In the distance stand white five-storey blocks with blank gables, orange-red window infill and vertical recessed slots. From the camera position of the earlier fit the nearest of them lies on a bearing of about 258°, which matches the north-east gable of H0514 on Koidu street; Mäe 22 lies about 11° further left and is hidden behind Mäe 20.  
+View west from the east end of the rear strip. Asphalt with patches, the crushed stone band, and a kerb line turning at the east end. The swing frame stands on the grass right of centre, with no seat or chains visible. The north-east corner of Mäe 20 with a dark recessed stack and a handrail is at the left. In the distance stand white five-storey blocks with blank gables, orange-red window infill and vertical recessed slots. From the camera position of the earlier fit the nearest of them lies on a bearing of about 258°, which matches the north-east gable of H0402 (Koidu tn 85); the larger sunlit block to its right lies on 271–290° and is H0330 (Koidu tn 83); Mäe 22 lies about 11° further left and is hidden behind Mäe 20.  
 Rear side of Mäe 20. The earlier camera fit places this camera near the east end looking west, which agrees with the building lying on the left.  
 Four months after June. The swing frame, kerb and trees are taken to have stood in June. The crushed stone is recorded for 2004, so it was present in June; the paving that followed was not.
 

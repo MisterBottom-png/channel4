@@ -158,9 +158,9 @@
   },
   {
     "id": "O-H0417-LANE-NW",
-    "name": "Parking lane along the north-west side of Mäe 22",
-    "position": "Between Mäe 22 and the Koidu blocks, with a lawn island",
-    "description": "Pale paved lane with about seven parked vehicles in 2005. Present before 2000 and in 2009. Kerbs and material not resolved.",
+    "name": "Paved lane between Mäe 22 and Koidu tn 85",
+    "position": "Along the north-west side of Mäe 22, which is the entrance side of Koidu tn 85",
+    "description": "Pale paved lane with about seven parked vehicles in 2005. It is the access and parking road in front of the south-east entrances of Koidu tn 85. Present before 2000 and in 2009. Kerbs and material not resolved.",
     "status": "observed",
     "refs": [
       "A05",
@@ -170,7 +170,6 @@
     "values": {},
     "confidence": "medium",
     "also_seen_from": [
-      "H0514",
       "H0402"
     ],
     "owner": "H0417"
@@ -272,7 +271,7 @@
     "values": {},
     "confidence": "low",
     "also_seen_from": [
-      "H0402",
+      "H0330",
       "H0417"
     ],
     "owner": "H0354"
@@ -379,5 +378,148 @@
       "H0288"
     ],
     "owner": "H0268"
+  },
+  {
+    "id": "O-H0330-FORECOURT",
+    "name": "Forecourt and parking along the south-east face of Koidu tn 83",
+    "position": "Whole south-east side, wider at the north-east end",
+    "description": "Paved strip with entrance aprons and parked cars in 2005 and 2009.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [
+      "H0354"
+    ],
+    "owner": "H0330"
+  },
+  {
+    "id": "O-H0330-SANDPIT",
+    "name": "Round sand patch on the north-west lawn",
+    "position": "About 25 m north-west of the block centre",
+    "description": "About 8 m across with a reddish object beside it in the 2005 orthophoto; a pale round mark is there before 2000 and in 2009.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0330"
+  },
+  {
+    "id": "O-H0330-COURT",
+    "name": "Hard court north-west of the loop road",
+    "position": "About 60 m north-west of the block",
+    "description": "Pale rectangle about 25 × 40 m in 2005 and before 2000; a hoop stands on it in 2014.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "F148083"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [
+      "H0257"
+    ],
+    "owner": "H0330"
+  },
+  {
+    "id": "O-H0402-PLOT-NW",
+    "name": "Rectangular plot on the north-west lawn",
+    "position": "About 20 m north-west of the block, toward its south-west half",
+    "description": "Pale-edged rectangle about 12 × 15 m in the 2005 orthophoto; a fenced rectangle with posts stands there in 2014. Drying yard or garden plot.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F148083"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0402"
+  },
+  {
+    "id": "O-H0402-SANDPATCH",
+    "name": "Sand patch on the north-west lawn",
+    "position": "South-west of the rectangular plot",
+    "description": "Sand-coloured patch about 6 m across in 2005; a round pale patch in 2009.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [],
+    "owner": "H0402"
+  },
+  {
+    "id": "O-H0514-ROAD-NW",
+    "name": "Access road and entrance paths north-west of Koidu tn 87",
+    "position": "Along the whole north-west face",
+    "description": "Paved road with four short paths to the entrances and a few parked cars in 2005 and 2009.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0514"
+  },
+  {
+    "id": "O-H0514-CARPARK-S",
+    "name": "Car park at the south corner",
+    "position": "South-east of the south-west end of the block",
+    "description": "Paved area with about eight cars in 2005; nine in 2014. Enlarged or resurfaced in 2010.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F148083",
+      "AR2010"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0514"
+  },
+  {
+    "id": "O-H0514-RED-OBJECT",
+    "name": "Red-orange elongated object at the roadside",
+    "position": "North of the block at the road junction",
+    "description": "About 12 × 3 m in the 2005 orthophoto. Not identified: a lorry, a row of containers or a stack of material.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [],
+    "owner": "H0514"
+  },
+  {
+    "id": "O-H0514-SANDPATCH",
+    "name": "Sand patch on the triangular lawn",
+    "position": "North-west of the access road, about 35 m from the block",
+    "description": "Sand-coloured patch about 6 m across in the 2005 orthophoto and in 2009; a sandpit shows on this lawn in 2014.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE",
+      "F148083"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0514"
   }
 ]

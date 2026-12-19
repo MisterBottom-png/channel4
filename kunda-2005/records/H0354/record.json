@@ -1,7 +1,7 @@
 {
   "id": "H0354",
   "target": "2005-06",
-  "summary": "Koidu tn 85a is a small single-storey brick service building with a flat roof, about 9.2 × 7.4 m, standing between the apartment blocks Koidu tn 85 and Koidu tn 87. The 2006 map labels it \"el\", so it is taken to be an electrical substation. It stood in summer 2005 with a dark grey roof. A May 2014 oblique shows orange-red brick on its south-east wall and a black flat roof with a pale edge. No 2003–2007 photograph of its walls has been found; doors, grilles and signs are open.",
+  "summary": "Koidu tn 85a is a small single-storey brick service building with a flat roof, about 9.2 × 7.4 m, standing between the apartment blocks Koidu tn 83 and Koidu tn 85. The 2006 map labels it \"el\", so it is taken to be an electrical substation. It stood in summer 2005 with a dark grey roof. A May 2014 oblique shows orange-red brick on its south-east wall and a black flat roof with a pale edge. No 2003–2007 photograph of its walls has been found; doors, grilles and signs are open.",
   "decision": "present",
   "decision_sources": [
     "A05",
@@ -11,10 +11,10 @@
   ],
   "reason": "The 2005 orthophoto shows a dark roof on the mapped outline, a building shows at the same spot before 2000 and in 2009, and the 2006 map draws and labels it.",
   "linked_ids": [
-    "H0402",
     "H0330",
+    "H0402",
     "H0417",
-    "H0514"
+    "H0257"
   ],
   "conflicts": [
     "Height: 2009 laser 3.64 m above 44.07 m ground, 2019 model 4.21 m above 43.51 m. The roof tops agree (47.71 and 47.72 m); the ground references differ.",
@@ -146,7 +146,7 @@
       "pinpoint": "0.5 m orthophoto crop viewed at 4×",
       "credit": "Maa- ja Ruumiamet, historical orthophotography",
       "visual_check": "North up. Small roof at the image centre between the dark-roofed block above and the grey-roofed block below.",
-      "observation": "Dark grey rectangular roof about 9 × 7 m with a short shadow on its north-east side. A paved road passes its north-west and south-west sides and a footpath its south-east side. Koidu tn 85 with a dark roof lies to the north-west and the shaded north-east gable of Koidu tn 87 to the south. A pale square about 3 m across lies on the lawn about 15 m east-south-east. Two cars, one red, stand on the paved area to the north-east.",
+      "observation": "Dark grey rectangular roof about 9 × 7 m with a short shadow on its north-east side. A paved road passes its north-west and south-west sides and a footpath its south-east side. Koidu tn 83 with a dark roof lies to the north-west and the shaded north-east gable of Koidu tn 85 to the south-west. A pale square about 3 m across lies on the lawn about 15 m east-south-east. Two cars, one red, stand on the paved area to the north-east.",
       "june_use": "Roof, outline and surroundings in summer 2005. Walls not resolved.",
       "target_supported": true
     },
@@ -182,7 +182,7 @@
       "pinpoint": "Teal outline H0354 in the centre of the index image",
       "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
       "visual_check": "North up. The outline lies on the small dark roof. H0402, H0330 and H0417 are labelled.",
-      "observation": "Mapped rectangle 9.2 × 7.4 m, 67.1 m², long axis 143°. Corners E,N: 641626.2,6598894.2; 641631.9,6598887.0; 641625.9,6598882.6; 641620.4,6598889.9. Building label T0105 with the text \"el\" lies 7 m from the outline. Gap to Koidu tn 85 15.8 m.",
+      "observation": "Mapped rectangle 9.2 × 7.4 m, 67.1 m², long axis 143°. Corners E,N: 641626.2,6598894.2; 641631.9,6598887.0; 641625.9,6598882.6; 641620.4,6598889.9. Building label T0105 with the text \"el\" lies 7 m from the outline. Gap to Koidu tn 85 15.8 m and to Koidu tn 83 19.8 m.",
       "june_use": "Independent outline from a map dated one year after the target.",
       "target_supported": false
     },
@@ -194,7 +194,7 @@
       "original_url": "https://fotoladu.maaruum.ee/?foto=148083",
       "pinpoint": "Crop x 1060–1400, y 1180–1400 of the 6000 × 4000 frame 2014-05-16-10-53-53. A wider crop is kept in research/fotoladu/img.",
       "credit": "Maa- ja Ruumiamet, kaldaerofoto 148083",
-      "visual_check": "Oblique view looking north-west. Identified by its position at the road bend between Koidu tn 87 (lower left), Koidu tn 85 (centre) and behind Mäe 22 with its patched roof.",
+      "visual_check": "Oblique view looking north-west. Identified by its position at the road bend between Koidu tn 85 (lower left, grey roof), Koidu tn 83 (centre, black roof) and behind Mäe 22 with its patched roof.",
       "observation": "Single-storey box with a flat black roof and a pale roof edge. The sunlit south-east wall is orange-red brick with a pale band under the roof edge and no opening that can be made out. A lamp post stands at its south corner. A boulder lies on the lawn to the west and a pale rectangular slab on the lawn to the south-east. A footpath passes the south-east wall.",
       "june_use": "Form and wall material nine years after the target. A brick wall of this kind is not a later cladding, so the material is carried back to 2005; the roof covering is that of 2014.",
       "target_supported": false
@@ -321,7 +321,7 @@
     },
     "street_or_primary_face": {
       "state": "unknown",
-      "detail": "North-west side, 7.4 m, toward the road and Koidu tn 85. Not seen in any view. Likely to carry doors, as the road passes here.",
+      "detail": "North-west side, 7.4 m, toward the road and Koidu tn 83. Not seen in any view. Likely to carry doors, as the road passes here.",
       "refs": [
         "A05",
         "MAP"
@@ -338,7 +338,7 @@
     },
     "left_return": {
       "state": "unknown",
-      "detail": "South-west side, 9.2 m, toward the road bend and the gable of Koidu tn 87. Seen only as a dark shaded strip in 2014.",
+      "detail": "South-west side, 9.2 m, toward the road bend and the gable of Koidu tn 85. Seen only as a dark shaded strip in 2014.",
       "refs": [
         "F148083",
         "A05"
@@ -430,7 +430,7 @@
     },
     "route_to_street_and_next_junction": {
       "state": "observed",
-      "detail": "In 2005 the estate road from the west loop passes the south-west and north-west sides and continues north-east along the front of Koidu tn 85 to its parking area.",
+      "detail": "In 2005 the estate road from the west loop passes the south-west and north-west sides and continues north-east along the front of Koidu tn 83 to its parking area.",
       "refs": [
         "A05",
         "MAP"
@@ -491,7 +491,7 @@
     },
     "neighbours_sightlines_shared_objects": {
       "state": "observed",
-      "detail": "Koidu tn 85 at 15.8 m to the north-west, Koidu tn 83 at 19.8 m, the gable of Koidu tn 87 to the south and Mäe 22 at 43 m to the south-east. It is in view from the entrance side of Koidu tn 85.",
+      "detail": "The gable of Koidu tn 85 at 15.8 m to the south-west, Koidu tn 83 at 19.8 m to the north-west and Mäe 22 at 43 m to the south-east. It is in view from the entrance side of Koidu tn 83.",
       "refs": [
         "A05",
         "MAP"
@@ -510,7 +510,7 @@
     },
     "type_specific_details": {
       "state": "inferred",
-      "detail": "Estate transformer substation of the brick box type, serving the Koidu and Mäe blocks. Transformer count and door layout not established.",
+      "detail": "Estate transformer substation of the brick box type, standing among the Koidu and Mäe blocks. Transformer count and door layout not established.",
       "refs": [
         "MAP",
         "F148083"
@@ -542,7 +542,7 @@
       "values": {},
       "confidence": "low",
       "also_seen_from": [
-        "H0402",
+        "H0330",
         "H0417"
       ]
     },

@@ -7,10 +7,10 @@ order,id,locator,zone,cell,upstream_action,state,decision,model_limit,brief,reco
 6,H0288,Koidu tn 79,Western edge,G0314,massing,filed,present,volume,briefs/H0288.md,records/H0288/record.json
 7,H0290,Koidu tn 75,Western edge,G0314,massing,filed,present,trace,briefs/H0290.md,records/H0290/record.json
 8,H0268,Koidu tn 79,Western edge,G0314,massing,filed,present,volume,briefs/H0268.md,records/H0268/record.json
-9,H0330,Koidu tn 83,Western edge,G0314,massing,open,,,briefs/H0330.md,records/H0330/record.json
+9,H0330,Koidu tn 83,Western edge,G0314,massing,filed,present,partial_detail,briefs/H0330.md,records/H0330/record.json
 10,H0257,Koidu tn 81,Western edge,G0314,massing,open,,,briefs/H0257.md,records/H0257/record.json
 11,G0314,200 m survey square,Boundary sweep,G0314,sweep,open,,,briefs/G0314.md,records/G0314/record.json
-12,H0402,Koidu tn 85,Western edge,G0214,massing,open,,,briefs/H0402.md,records/H0402/record.json
+12,H0402,Koidu tn 85,Western edge,G0214,massing,filed,present,volume,briefs/H0402.md,records/H0402/record.json
 13,G0214,200 m survey square,Boundary sweep,G0214,sweep,open,,,briefs/G0214.md,records/G0214/record.json
 14,G0213,200 m survey square,Boundary sweep,G0213,sweep,open,,,briefs/G0213.md,records/G0213/record.json
 15,H0211,Koidu tn 44a,Western edge,G0313,massing,open,,,briefs/H0211.md,records/H0211/record.json
@@ -111,7 +111,7 @@ order,id,locator,zone,cell,upstream_action,state,decision,model_limit,brief,reco
 110,H0642,Ehitajate tn 5,Western edge,G0315,massing,open,,,briefs/H0642.md,records/H0642/record.json
 111,H0645,Ehitajate tn 5/3,Western edge,G0315,massing,open,,,briefs/H0645.md,records/H0645/record.json
 112,G0315,200 m survey square,Boundary sweep,G0315,sweep,open,,,briefs/G0315.md,records/G0315/record.json
-113,H0514,Koidu tn 87,Western edge,G0215,massing,open,,,briefs/H0514.md,records/H0514/record.json
+113,H0514,Koidu tn 87,Western edge,G0215,massing,filed,present,volume,briefs/H0514.md,records/H0514/record.json
 114,H0647,Ehitajate tn 3,Western edge,G0215,massing,open,,,briefs/H0647.md,records/H0647/record.json
 115,G0215,200 m survey square,Boundary sweep,G0215,sweep,open,,,briefs/G0215.md,records/G0215/record.json
 116,H0698,Ehitajate tn 3,Western edge,G0216,massing,open,,,briefs/H0698.md,records/H0698/record.json

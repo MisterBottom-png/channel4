@@ -1,6 +1,6 @@
 # H0354 · Koidu tn 85a
 
-Koidu tn 85a is a small single-storey brick service building with a flat roof, about 9.2 × 7.4 m, standing between the apartment blocks Koidu tn 85 and Koidu tn 87. The 2006 map labels it "el", so it is taken to be an electrical substation. It stood in summer 2005 with a dark grey roof. A May 2014 oblique shows orange-red brick on its south-east wall and a black flat roof with a pale edge. No 2003–2007 photograph of its walls has been found; doors, grilles and signs are open.
+Koidu tn 85a is a small single-storey brick service building with a flat roof, about 9.2 × 7.4 m, standing between the apartment blocks Koidu tn 83 and Koidu tn 85. The 2006 map labels it "el", so it is taken to be an electrical substation. It stood in summer 2005 with a dark grey roof. A May 2014 oblique shows orange-red brick on its south-east wall and a black flat roof with a pale edge. No 2003–2007 photograph of its walls has been found; doors, grilles and signs are open.
 
 ## June 2005
 
@@ -8,7 +8,7 @@ present · volume
 
 The 2005 orthophoto shows a dark roof on the mapped outline, a building shows at the same spot before 2000 and in 2009, and the 2006 map draws and labels it. [A05, EARLY, LATE, MAP]
 
-Related IDs  H0402, H0330, H0417, H0514
+Related IDs  H0330, H0402, H0417, H0257
 
 ## Findings
 
@@ -69,7 +69,7 @@ Flat roof with a pale raised edge, top at 47.71 m in 2009 and 47.72 m in 2019, m
 
 ### Street or primary face  ·  unknown
 
-North-west side, 7.4 m, toward the road and Koidu tn 85. Not seen in any view. Likely to carry doors, as the road passes here. [A05, MAP]
+North-west side, 7.4 m, toward the road and Koidu tn 83. Not seen in any view. Likely to carry doors, as the road passes here. [A05, MAP]
 
 ### Opposite face  ·  inferred
 
@@ -77,7 +77,7 @@ South-east side, 7.4 m, toward the lawn and footpath. Plain orange-red brick wit
 
 ### Left return  ·  unknown
 
-South-west side, 9.2 m, toward the road bend and the gable of Koidu tn 87. Seen only as a dark shaded strip in 2014. [F148083, A05]
+South-west side, 9.2 m, toward the road bend and the gable of Koidu tn 85. Seen only as a dark shaded strip in 2014. [F148083, A05]
 
 ### Right return  ·  unknown
 
@@ -125,7 +125,7 @@ Ground about 43.7 m on the north-west side and 44.4 m on the south-east side in 
 
 ### Route to street and next junction  ·  observed
 
-In 2005 the estate road from the west loop passes the south-west and north-west sides and continues north-east along the front of Koidu tn 85 to its parking area. [A05, MAP]
+In 2005 the estate road from the west loop passes the south-west and north-west sides and continues north-east along the front of Koidu tn 83 to its parking area. [A05, MAP]
 
 ### Surfaces paths kerbs parking  ·  observed
 
@@ -153,7 +153,7 @@ Mown lawn on the south-east and east sides in 2005, with a worn curved path acro
 
 ### Neighbours sightlines shared objects  ·  observed
 
-Koidu tn 85 at 15.8 m to the north-west, Koidu tn 83 at 19.8 m, the gable of Koidu tn 87 to the south and Mäe 22 at 43 m to the south-east. It is in view from the entrance side of Koidu tn 85. [A05, MAP]
+The gable of Koidu tn 85 at 15.8 m to the south-west, Koidu tn 83 at 19.8 m to the north-west and Mäe 22 at 43 m to the south-east. It is in view from the entrance side of Koidu tn 83. [A05, MAP]
 
 ### Vehicles activity season  ·  observed
 
@@ -167,7 +167,7 @@ Two cars on the parking area north-east of the building in the 2005 orthophoto. 
 
 ### Type specific details  ·  inferred
 
-Estate transformer substation of the brick box type, serving the Koidu and Mäe blocks. Transformer count and door layout not established. [MAP, F148083]
+Estate transformer substation of the brick box type, standing among the Koidu and Mäe blocks. Transformer count and door layout not established. [MAP, F148083]
 
 ### Visual validation  ·  inferred
 
@@ -206,7 +206,7 @@ Position, size and flat roof agree between the 2005 orthophoto, the 2006 map and
 - **refs**  ["A05", "F148083"]
 - **values**  {}
 - **confidence**  low
-- **also seen from**  ["H0402", "H0417"]
+- **also seen from**  ["H0330", "H0417"]
 
 ### Footpath along the south-east wall
 
@@ -258,7 +258,7 @@ Position, size and flat roof agree between the 2005 orthophoto, the 2006 map and
 
 records/H0354/inputs/aerial-2005.png  
 0.5 m orthophoto crop viewed at 4×  
-Dark grey rectangular roof about 9 × 7 m with a short shadow on its north-east side. A paved road passes its north-west and south-west sides and a footpath its south-east side. Koidu tn 85 with a dark roof lies to the north-west and the shaded north-east gable of Koidu tn 87 to the south. A pale square about 3 m across lies on the lawn about 15 m east-south-east. Two cars, one red, stand on the paved area to the north-east.  
+Dark grey rectangular roof about 9 × 7 m with a short shadow on its north-east side. A paved road passes its north-west and south-west sides and a footpath its south-east side. Koidu tn 83 with a dark roof lies to the north-west and the shaded north-east gable of Koidu tn 85 to the south-west. A pale square about 3 m across lies on the lawn about 15 m east-south-east. Two cars, one red, stand on the paved area to the north-east.  
 North up. Small roof at the image centre between the dark-roofed block above and the grey-roofed block below.  
 Roof, outline and surroundings in summer 2005. Walls not resolved.
 
@@ -282,7 +282,7 @@ Shows no change between 2005 and 2009.
 
 records/H0354/inputs/index.png  
 Teal outline H0354 in the centre of the index image  
-Mapped rectangle 9.2 × 7.4 m, 67.1 m², long axis 143°. Corners E,N: 641626.2,6598894.2; 641631.9,6598887.0; 641625.9,6598882.6; 641620.4,6598889.9. Building label T0105 with the text "el" lies 7 m from the outline. Gap to Koidu tn 85 15.8 m.  
+Mapped rectangle 9.2 × 7.4 m, 67.1 m², long axis 143°. Corners E,N: 641626.2,6598894.2; 641631.9,6598887.0; 641625.9,6598882.6; 641620.4,6598889.9. Building label T0105 with the text "el" lies 7 m from the outline. Gap to Koidu tn 85 15.8 m and to Koidu tn 83 19.8 m.  
 North up. The outline lies on the small dark roof. H0402, H0330 and H0417 are labelled.  
 Independent outline from a map dated one year after the target.
 
@@ -291,7 +291,7 @@ Independent outline from a map dated one year after the target.
 records/H0354/evidence/F148083-2014-05-16.jpg  
 Crop x 1060–1400, y 1180–1400 of the 6000 × 4000 frame 2014-05-16-10-53-53. A wider crop is kept in research/fotoladu/img.  
 Single-storey box with a flat black roof and a pale roof edge. The sunlit south-east wall is orange-red brick with a pale band under the roof edge and no opening that can be made out. A lamp post stands at its south corner. A boulder lies on the lawn to the west and a pale rectangular slab on the lawn to the south-east. A footpath passes the south-east wall.  
-Oblique view looking north-west. Identified by its position at the road bend between Koidu tn 87 (lower left), Koidu tn 85 (centre) and behind Mäe 22 with its patched roof.  
+Oblique view looking north-west. Identified by its position at the road bend between Koidu tn 85 (lower left, grey roof), Koidu tn 83 (centre, black roof) and behind Mäe 22 with its patched roof.  
 Form and wall material nine years after the target. A brick wall of this kind is not a later cladding, so the material is carried back to 2005; the roof covering is that of 2014.
 
 ### ALS09 · 2009

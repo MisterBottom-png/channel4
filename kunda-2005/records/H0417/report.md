@@ -186,7 +186,7 @@ The 2005 aerial shows a round sand-coloured patch about 7 m across in the courty
 
 ### Neighbours sightlines shared objects  ·  observed
 
-South-east: Mäe 18 across about 30 m of courtyard. North-west: Koidu tn 87 and 85 across the lane. North-east: Mäe 20, 25 m from the gable. The courtyard and its round patch are shared with Mäe 18. Photographs taken from Mäe 18 or from the Koidu blocks are the likeliest source for the two long faces. [A05, MAP]
+South-east: Mäe 18 across about 30 m of courtyard. North-west: Koidu tn 85 across the lane, with Koidu tn 87 beyond the south-west gable. North-east: Mäe 20, 25 m from the gable. The courtyard and its round patch are shared with Mäe 18. Photographs taken from Mäe 18 or from the Koidu blocks are the likeliest source for the two long faces. [A05, MAP]
 
 ### Vehicles activity season  ·  observed
 
@@ -297,16 +297,16 @@ Roof outline, four south-east paths and courtyard in the 2005 aerial agree with 
 
 ## Objects
 
-### Parking lane along the north-west side of Mäe 22
+### Paved lane between Mäe 22 and Koidu tn 85
 
 - **id**  O-H0417-LANE-NW
-- **position**  Between Mäe 22 and the Koidu blocks, with a lawn island
-- **description**  Pale paved lane with about seven parked vehicles in 2005. Present before 2000 and in 2009. Kerbs and material not resolved.
+- **position**  Along the north-west side of Mäe 22, which is the entrance side of Koidu tn 85
+- **description**  Pale paved lane with about seven parked vehicles in 2005. It is the access and parking road in front of the south-east entrances of Koidu tn 85. Present before 2000 and in 2009. Kerbs and material not resolved.
 - **status**  observed
 - **refs**  ["A05", "EARLY", "LATE"]
 - **values**  {}
 - **confidence**  medium
-- **also seen from**  ["H0514", "H0402"]
+- **also seen from**  ["H0402"]
 
 ### Courtyard path grid and lawn panels between Mäe 22 and Mäe 18
 

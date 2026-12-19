@@ -15,7 +15,10 @@
   "linked_ids": [
     "H0409",
     "H0417",
-    "H0384"
+    "H0384",
+    "H0402",
+    "H0330",
+    "H0257"
   ],
   "conflicts": [
     "Wall description: the 2012 energy audit, as summarised in the earlier study, describes 300 mm lightweight concrete panels, while the register says multilayer reinforced concrete panel. Both kept.",
@@ -297,7 +300,7 @@
       "pinpoint": "921 × 614 px, whole frame",
       "credit": "Korteriühistu Kunda Mäe 20",
       "visual_check": "Rear side of Mäe 20. The earlier camera fit places this camera near the east end looking west, which agrees with the building lying on the left.",
-      "observation": "View west from the east end of the rear strip. Asphalt with patches, the crushed stone band, and a kerb line turning at the east end. The swing frame stands on the grass right of centre, with no seat or chains visible. The north-east corner of Mäe 20 with a dark recessed stack and a handrail is at the left. In the distance stand white five-storey blocks with blank gables, orange-red window infill and vertical recessed slots. From the camera position of the earlier fit the nearest of them lies on a bearing of about 258°, which matches the north-east gable of H0514 on Koidu street; Mäe 22 lies about 11° further left and is hidden behind Mäe 20.",
+      "observation": "View west from the east end of the rear strip. Asphalt with patches, the crushed stone band, and a kerb line turning at the east end. The swing frame stands on the grass right of centre, with no seat or chains visible. The north-east corner of Mäe 20 with a dark recessed stack and a handrail is at the left. In the distance stand white five-storey blocks with blank gables, orange-red window infill and vertical recessed slots. From the camera position of the earlier fit the nearest of them lies on a bearing of about 258°, which matches the north-east gable of H0402 (Koidu tn 85); the larger sunlit block to its right lies on 271–290° and is H0330 (Koidu tn 83); Mäe 22 lies about 11° further left and is hidden behind Mäe 20.",
       "june_use": "Four months after June. The swing frame, kerb and trees are taken to have stood in June. The crushed stone is recorded for 2004, so it was present in June; the paving that followed was not.",
       "target_supported": false
     },
@@ -674,7 +677,7 @@
     },
     "neighbours_sightlines_shared_objects": {
       "state": "observed",
-      "detail": "Faces Mäe 16 across the courtyard. The 3 October 2005 frames looking west show, by bearing, the Koidu street blocks H0514 and H0402 (blank north-east gables, south-east faces with orange-red window infill); Mäe 22 is hidden behind Mäe 20 from there. The frame looking east shows a white five-storey block with a blank west gable beyond the east end of the strip, a block of the northern row east of Mäe 20, and a low white building to its left. These identifications rest on bearings and need checking in those records.",
+      "detail": "Faces Mäe 16 across the courtyard. The 3 October 2005 frames looking west show, by bearing, the Koidu street blocks H0402 (Koidu tn 85, left) and H0330 (Koidu tn 83, right), with H0257 (Koidu tn 81) at the right edge (blank north-east gables, south-east faces with orange-red window infill); Mäe 22 is hidden behind Mäe 20 from there. The frame looking east shows a white five-storey block with a blank west gable beyond the east end of the strip, a block of the northern row east of Mäe 20, and a low white building to its left. These identifications rest on bearings and need checking in those records.",
       "refs": [
         "OCT473",
         "OCT476",
