@@ -1533,6 +1533,21 @@
     "owner": "G0414"
   },
   {
+    "id": "O-L0694-YARD",
+    "name": "Service yard of Pargi tn 30",
+    "position": "East of the west wing and south of the east arm, about 641822–641850 E, 6598715–6598770 N",
+    "description": "Pale hard yard, concrete slabs in later views, with parked cars in 2005; shared by the garage wings, the long shed and the small yard building.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F148083"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "L0694"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",

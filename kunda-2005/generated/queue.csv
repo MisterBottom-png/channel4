@@ -71,8 +71,8 @@ order,id,locator,zone,cell,upstream_action,state,decision,model_limit,brief,reco
 70,H0434,Tähe tn 4a,School and western housing,G0414,massing,filed,present,partial_detail,briefs/H0434.md,records/H0434/record.json
 71,H0299,Koidu tn 71,School and western housing,G0414,massing,filed,present,partial_detail,briefs/H0299.md,records/H0299/record.json
 72,G0414,200 m survey square,Boundary sweep,G0414,sweep,filed,limited,,briefs/G0414.md,records/G0414/record.json
-73,L0694,Pargi tn 30,Western edge,G0415,comparison,open,,,briefs/L0694.md,records/L0694/record.json
-74,H0541,Pargi tn 30,Western edge,G0415,massing,open,,,briefs/H0541.md,records/H0541/record.json
+73,L0694,Pargi tn 30,Western edge,G0415,comparison,filed,present,partial_detail,briefs/L0694.md,records/L0694/record.json
+74,H0541,Pargi tn 30,Western edge,G0415,massing,filed,duplicate,omit,briefs/H0541.md,records/H0541/record.json
 75,H0494,Tähe tn 1,School and western housing,G0415,massing,open,,,briefs/H0494.md,records/H0494/record.json
 76,H0524,Pargi tn 30,School and western housing,G0415,massing,open,,,briefs/H0524.md,records/H0524/record.json
 77,H0538,Pargi tn 30,School and western housing,G0415,massing,open,,,briefs/H0538.md,records/H0538/record.json

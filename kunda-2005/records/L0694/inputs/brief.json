@@ -1,0 +1,965 @@
+{
+  "id": "L0694",
+  "target": "2005-06",
+  "status": "unreviewed",
+  "upstream_action": "comparison",
+  "automatic_placement": false,
+  "checks": [
+    "Later candidate. Check independent evidence of presence before placing anything in June 2005.",
+    "Resolve the original action before authoring geometry. Preserve exclusions, construction stages and review flags.",
+    "Review footprint identity and splits before using later data.",
+    "No preview height. Investigate instead of assigning the height of a nearby structure."
+  ],
+  "town_frame": "EPSG:3301 in metres. X=E-643000, Y=absolute elevation, Z=6598500-N. Check winding after conversion.",
+  "town_xz_closed_rings": [
+    [
+      [
+        -1186.14,
+        -217.11
+      ],
+      [
+        -1188.08,
+        -217.59
+      ],
+      [
+        -1189.38,
+        -212.31
+      ],
+      [
+        -1199.58,
+        -214.83
+      ],
+      [
+        -1191.3,
+        -249.89
+      ],
+      [
+        -1184.91,
+        -275.59
+      ],
+      [
+        -1152.32,
+        -284.59
+      ],
+      [
+        -1149.24,
+        -272.91
+      ],
+      [
+        -1177.42,
+        -264.73
+      ],
+      [
+        -1178.44,
+        -263.65
+      ],
+      [
+        -1181.84,
+        -247.55
+      ],
+      [
+        -1187.41,
+        -224.99
+      ],
+      [
+        -1184.38,
+        -224.24
+      ],
+      [
+        -1186.14,
+        -217.11
+      ]
+    ]
+  ],
+  "building_record": {
+    "id": "L0694",
+    "zone": "Western edge",
+    "epk_year": null,
+    "kind": "Residential or public",
+    "e": 641820.58,
+    "n": 6598754.39,
+    "long_m": 84.3,
+    "short_m": 31.2,
+    "area_m2": 972,
+    "axis_deg": 33.5,
+    "match_iou": 0.33,
+    "parcel_now": "Pargi tn 30",
+    "addr_now": "Pargi tn 30",
+    "etak": 4300154,
+    "ehr": "108004482",
+    "name_now": "garaaž-kontor",
+    "first_use": null,
+    "levels_now": 2,
+    "etak_h": 9,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": null,
+    "use_now": "Muu tööstushoone",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004482",
+    "locator": "Pargi tn 30",
+    "locator_source": "ETAK",
+    "source": "REG",
+    "sheet": null,
+    "boundary_inside_pct": 100,
+    "lon": 26.50458,
+    "lat": 59.502618,
+    "aerial05": "unclear",
+    "action": "comparison",
+    "refs": "MAP, REG",
+    "note": "Check the Tähe garage plan for subdivisions. Preserve long continuous ranges. A later name mentions 46 bays for H0494. Avoid duplicating the modern subdivisions.",
+    "tile": "K01",
+    "view_m": 111.3,
+    "aerial_rgb": "#9f565d",
+    "pixel_count": 3305,
+    "luma_iqr": 25.7,
+    "near_axis_m": 3.2,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 8.6,
+    "ground_model_m": 51.82,
+    "top_model_m": 60.42,
+    "pitch_model_deg": 0.6,
+    "roof_patches_model": 4,
+    "reg_technical": 1,
+    "roof_now": "bitumen or PVC sheet or roll",
+    "wall_now": "blockwork",
+    "finish_now": "render",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641813.86,
+            6598717.11
+          ],
+          [
+            641811.92,
+            6598717.59
+          ],
+          [
+            641810.62,
+            6598712.31
+          ],
+          [
+            641800.42,
+            6598714.83
+          ],
+          [
+            641808.7,
+            6598749.89
+          ],
+          [
+            641815.09,
+            6598775.59
+          ],
+          [
+            641847.68,
+            6598784.59
+          ],
+          [
+            641850.76,
+            6598772.91
+          ],
+          [
+            641822.58,
+            6598764.73
+          ],
+          [
+            641821.56,
+            6598763.65
+          ],
+          [
+            641818.16,
+            6598747.55
+          ],
+          [
+            641812.59,
+            6598724.99
+          ],
+          [
+            641815.62,
+            6598724.24
+          ],
+          [
+            641813.86,
+            6598717.11
+          ]
+        ]
+      ]
+    }
+  },
+  "height_record": {
+    "id": "L0694",
+    "locator": "Pargi tn 30",
+    "zone": "Western edge",
+    "E": 641820.58,
+    "N": 6598754.39,
+    "kind": "Residential or public",
+    "action": "comparison",
+    "aerial05": "unclear",
+    "match_iou": 0.33,
+    "status": "hold",
+    "ground_2009_m": 52.85,
+    "edge_p10_m": 52.61,
+    "edge_p90_m": 53.52,
+    "edge_relief_m": 0.92,
+    "edge_support_p90_m": 2.42,
+    "centroid_ground_m": 52.93,
+    "ground_check_late_m": 52.74,
+    "returns_2009": 283,
+    "hull_fraction": 1.73,
+    "object_z50_m": 57.63,
+    "object_z95_m": 60.55,
+    "object_h95_m": 7.7,
+    "lod_height_m": 8.6,
+    "lod_ground_m": 51.82,
+    "lod_top_m": 60.42,
+    "lod_scan": "2019 madal",
+    "etak_height_m": 9,
+    "ehr_height_m": null,
+    "levels_later": 2,
+    "height_for_preview_m": null,
+    "height_confirmed_2005_m": null,
+    "first_floor_z_2005_m": null,
+    "entrance_step_count_2005": null,
+    "scene_flags": [
+      "image_inconclusive",
+      "comparison_layer"
+    ],
+    "review_flags": [],
+    "near_edge_2019_p10_m": 52.45,
+    "near_edge_2019_p90_m": 53.47,
+    "profile_stations_2019": 201,
+    "stations_with_near_far_2019": 190,
+    "offsets_to_check_2019": 2
+  },
+  "timeline": [],
+  "evidence": "evidence.json",
+  "research_needed": {
+    "presence_in_june": null,
+    "physical_system": null,
+    "roof_and_parapet": null,
+    "floor_spacing": null,
+    "floor_datum": null,
+    "front": null,
+    "rear": null,
+    "end_1": null,
+    "end_2": null,
+    "entrances": null,
+    "raised_parts": null,
+    "window_joinery": null,
+    "balconies": null,
+    "finish": null,
+    "yard_objects": null,
+    "access": null,
+    "landscape": null,
+    "known_changes": null,
+    "validation_views": null
+  },
+  "observations": [],
+  "inferred_model_choices": [],
+  "conflicts": [],
+  "unresolved": [],
+  "later_technical": {
+    "KONS_SARIKAD": [
+      "monteeritav raudbetoon"
+    ],
+    "KONS_VSEIN": [
+      "väike- või suurplokk (vaht, mull, kergkruus, kärg, betoon jms)"
+    ],
+    "KONS_VUND": [
+      "madalvundament"
+    ],
+    "KONS_KKONSTR": [
+      "monteeritav raudbetoon"
+    ],
+    "KONS_VLAED": [
+      "monteeritav raudbetoon"
+    ],
+    "KONS_KATUS": [
+      "bituumen või  PVC  plaat või rullmaterjal"
+    ],
+    "KONS_VALISV": [
+      "krohv"
+    ]
+  },
+  "later_lod2": "later_lod2.json",
+  "wall_profile_2019": "wall_profile_2019.json",
+  "context_index": {
+    "id": "L0694",
+    "cell": "G0415",
+    "where": "Pargi tn 30",
+    "zone": "Western edge",
+    "kind": "Residential or public",
+    "action": "comparison",
+    "bbox": [
+      641800.42,
+      6598712.31,
+      641850.76,
+      6598784.59
+    ],
+    "same_locator": [
+      "H0524",
+      "H0538",
+      "H0541",
+      "H0561"
+    ],
+    "neighbours": [
+      [
+        "H0494",
+        0.0
+      ],
+      [
+        "H0541",
+        0.0
+      ],
+      [
+        "H0538",
+        9.46
+      ],
+      [
+        "H0561",
+        13.69
+      ],
+      [
+        "H0524",
+        17.55
+      ],
+      [
+        "H0475",
+        22.37
+      ],
+      [
+        "H0479",
+        26.56
+      ],
+      [
+        "H0426",
+        28.37
+      ],
+      [
+        "H0503",
+        30.17
+      ],
+      [
+        "H0447",
+        31.36
+      ],
+      [
+        "H0566",
+        39.45
+      ],
+      [
+        "H0565",
+        44.66
+      ],
+      [
+        "L0752",
+        44.87
+      ],
+      [
+        "H0592",
+        52.2
+      ],
+      [
+        "H0558",
+        59.04
+      ]
+    ],
+    "context": [
+      [
+        "A0463",
+        0.0
+      ],
+      [
+        "A0879",
+        0.0
+      ],
+      [
+        "A0900",
+        0.0
+      ],
+      [
+        "R3426",
+        0.0
+      ],
+      [
+        "R3483",
+        0.0
+      ],
+      [
+        "R3093",
+        1.89
+      ],
+      [
+        "A0896",
+        2.68
+      ],
+      [
+        "R2359",
+        2.68
+      ],
+      [
+        "R3505",
+        2.68
+      ],
+      [
+        "R3891",
+        3.24
+      ],
+      [
+        "R2352",
+        4.38
+      ],
+      [
+        "R2353",
+        5.43
+      ],
+      [
+        "R3478",
+        5.43
+      ],
+      [
+        "A0898",
+        6.39
+      ],
+      [
+        "R3941",
+        6.39
+      ],
+      [
+        "R3888",
+        7.11
+      ],
+      [
+        "R3896",
+        7.11
+      ],
+      [
+        "A0877",
+        7.13
+      ],
+      [
+        "R3501",
+        7.13
+      ],
+      [
+        "R3506",
+        7.53
+      ],
+      [
+        "A0899",
+        8.31
+      ],
+      [
+        "R2354",
+        8.31
+      ],
+      [
+        "R3495",
+        8.31
+      ],
+      [
+        "S1367",
+        8.77
+      ],
+      [
+        "R3884",
+        10.09
+      ],
+      [
+        "R3921",
+        10.09
+      ],
+      [
+        "A0897",
+        11.6
+      ],
+      [
+        "R3504",
+        11.6
+      ],
+      [
+        "A0895",
+        12.56
+      ],
+      [
+        "R3500",
+        12.56
+      ],
+      [
+        "A0880",
+        12.61
+      ],
+      [
+        "R3493",
+        12.61
+      ],
+      [
+        "A0878",
+        12.89
+      ],
+      [
+        "R2357",
+        12.89
+      ],
+      [
+        "R2356",
+        14.71
+      ],
+      [
+        "R2355",
+        17.83
+      ],
+      [
+        "R2361",
+        19.14
+      ],
+      [
+        "R3084",
+        19.14
+      ],
+      [
+        "T0103",
+        19.27
+      ],
+      [
+        "R3881",
+        20.4
+      ],
+      [
+        "R3461",
+        21.21
+      ],
+      [
+        "R2360",
+        21.34
+      ],
+      [
+        "R3916",
+        21.34
+      ],
+      [
+        "S1381",
+        21.88
+      ],
+      [
+        "S1386",
+        22.71
+      ],
+      [
+        "A0849",
+        23.27
+      ],
+      [
+        "R3398",
+        23.27
+      ],
+      [
+        "A0852",
+        23.49
+      ],
+      [
+        "R3396",
+        23.49
+      ],
+      [
+        "R3470",
+        23.49
+      ],
+      [
+        "R3092",
+        23.72
+      ],
+      [
+        "R3089",
+        23.92
+      ],
+      [
+        "R3460",
+        24.72
+      ],
+      [
+        "R3892",
+        24.72
+      ],
+      [
+        "R3085",
+        25.46
+      ],
+      [
+        "R3425",
+        26.1
+      ],
+      [
+        "R3397",
+        26.12
+      ],
+      [
+        "R3477",
+        26.51
+      ],
+      [
+        "R3915",
+        27.62
+      ],
+      [
+        "A0853",
+        28.18
+      ],
+      [
+        "R3471",
+        28.18
+      ],
+      [
+        "R3917",
+        28.35
+      ],
+      [
+        "R3920",
+        28.35
+      ],
+      [
+        "R3499",
+        29.7
+      ],
+      [
+        "R3527",
+        29.7
+      ],
+      [
+        "R3918",
+        32.67
+      ],
+      [
+        "R3080",
+        33.82
+      ],
+      [
+        "T0104",
+        33.86
+      ],
+      [
+        "R3893",
+        34.24
+      ],
+      [
+        "A0894",
+        35.67
+      ],
+      [
+        "R3427",
+        35.67
+      ],
+      [
+        "R3919",
+        36.46
+      ],
+      [
+        "R3494",
+        37.7
+      ],
+      [
+        "R3498",
+        37.81
+      ],
+      [
+        "R3790",
+        38.13
+      ],
+      [
+        "S1387",
+        38.15
+      ],
+      [
+        "R3937",
+        38.24
+      ],
+      [
+        "R3088",
+        40.75
+      ],
+      [
+        "R3503",
+        41.73
+      ],
+      [
+        "R3528",
+        41.73
+      ],
+      [
+        "R3911",
+        43.64
+      ],
+      [
+        "R3912",
+        43.64
+      ],
+      [
+        "R3940",
+        43.64
+      ],
+      [
+        "R3086",
+        46.73
+      ],
+      [
+        "R3475",
+        48.57
+      ],
+      [
+        "S1388",
+        49.98
+      ],
+      [
+        "A0892",
+        50.46
+      ],
+      [
+        "R3529",
+        50.46
+      ],
+      [
+        "S1382",
+        50.75
+      ],
+      [
+        "A0901",
+        52.03
+      ],
+      [
+        "R3496",
+        52.03
+      ],
+      [
+        "A0893",
+        52.93
+      ],
+      [
+        "R3497",
+        52.93
+      ],
+      [
+        "S1377",
+        53.97
+      ],
+      [
+        "R3894",
+        54.38
+      ],
+      [
+        "R3890",
+        54.66
+      ],
+      [
+        "R3907",
+        54.66
+      ],
+      [
+        "R3462",
+        54.82
+      ],
+      [
+        "R3880",
+        55.36
+      ],
+      [
+        "S1380",
+        56.9
+      ],
+      [
+        "R3895",
+        58.44
+      ],
+      [
+        "T0107",
+        58.63
+      ]
+    ],
+    "checks": [
+      "later comparison",
+      "shared locator",
+      "ambiguous aerial",
+      "raised edge to inspect",
+      "height unresolved",
+      "check identity"
+    ]
+  },
+  "map_features_60m": "map_features_60m.json",
+  "nearby_candidates": [
+    {
+      "id": "H0494",
+      "locator": "Tähe tn 1",
+      "bearing_from_bbox_centres_deg": 55.4,
+      "distance_m": 0.0,
+      "action": "massing"
+    },
+    {
+      "id": "H0541",
+      "locator": "Pargi tn 30",
+      "bearing_from_bbox_centres_deg": 221.2,
+      "distance_m": 0.0,
+      "action": "massing"
+    },
+    {
+      "id": "H0538",
+      "locator": "Pargi tn 30",
+      "bearing_from_bbox_centres_deg": 141.0,
+      "distance_m": 9.46,
+      "action": "massing"
+    },
+    {
+      "id": "H0561",
+      "locator": "Pargi tn 30",
+      "bearing_from_bbox_centres_deg": 177.5,
+      "distance_m": 13.69,
+      "action": "check"
+    },
+    {
+      "id": "H0524",
+      "locator": "Pargi tn 30",
+      "bearing_from_bbox_centres_deg": 87.7,
+      "distance_m": 17.55,
+      "action": "massing"
+    },
+    {
+      "id": "H0475",
+      "locator": "Mäe tn 33",
+      "bearing_from_bbox_centres_deg": 316.0,
+      "distance_m": 22.37,
+      "action": "check"
+    },
+    {
+      "id": "H0479",
+      "locator": "Mäe tn 33",
+      "bearing_from_bbox_centres_deg": 302.3,
+      "distance_m": 26.56,
+      "action": "massing"
+    },
+    {
+      "id": "H0426",
+      "locator": "Mäe tn 31",
+      "bearing_from_bbox_centres_deg": 33.2,
+      "distance_m": 28.37,
+      "action": "massing"
+    },
+    {
+      "id": "H0503",
+      "locator": "Mäe tn 33",
+      "bearing_from_bbox_centres_deg": 293.9,
+      "distance_m": 30.17,
+      "action": "check"
+    },
+    {
+      "id": "H0447",
+      "locator": "Mäe tn 33a",
+      "bearing_from_bbox_centres_deg": 341.4,
+      "distance_m": 31.36,
+      "action": "massing"
+    },
+    {
+      "id": "H0566",
+      "locator": "Pioneeri tn 1",
+      "bearing_from_bbox_centres_deg": 232.5,
+      "distance_m": 39.45,
+      "action": "check"
+    },
+    {
+      "id": "H0565",
+      "locator": "Pioneeri tn 1",
+      "bearing_from_bbox_centres_deg": 235.7,
+      "distance_m": 44.66,
+      "action": "check"
+    },
+    {
+      "id": "L0752",
+      "locator": "Pargi tn 26",
+      "bearing_from_bbox_centres_deg": 91.1,
+      "distance_m": 44.87,
+      "action": "exclude_later"
+    },
+    {
+      "id": "H0592",
+      "locator": "Haljasala",
+      "bearing_from_bbox_centres_deg": 160.9,
+      "distance_m": 52.2,
+      "action": "trace_only"
+    },
+    {
+      "id": "H0558",
+      "locator": "Pioneeri tn 1a",
+      "bearing_from_bbox_centres_deg": 246.7,
+      "distance_m": 59.04,
+      "action": "massing"
+    }
+  ],
+  "framing": "60 m from outline is an index only. Inspect the complete yard, adjoining streets and every connected approach.",
+  "discoveries_nearby": [],
+  "suggested_queries_only": [
+    "\"Kunda\" \"Pargi 30\" 2005 foto",
+    "\"Kunda\" \"Pargi tn 30\" remont renoveerimine ühistu",
+    "Kunda Pargi 30 õu hoov mänguväljak 2003 2004 2006 2007",
+    "Кунда \"Pargi 30\" старые фотографии 2005 двор",
+    "Кунда Pargi 30 улица ремонт дома фото видео",
+    "Kunda \"Tähe tn 1\" vaade 2005",
+    "Kunda \"garaaž-kontor\" ajalugu",
+    "\"108004482\" Kunda ehitusprojekt energiaaudit"
+  ],
+  "nearby_classes": {
+    "teedeala": 1,
+    "haljasala": 19,
+    "tootmisõu": 1,
+    "tänava/platsi serv": 31,
+    "kapitaalne piirdeaed": 9,
+    "tänava telg": 25,
+    "jalgrada": 4,
+    "eraõu": 1,
+    "ehitise selgitav kiri": 3,
+    "puittaimede rida": 3,
+    "lehtpuuharvik": 3,
+    "kõlvikupiir": 1,
+    "lehtsalu": 1
+  },
+  "notes": [
+    {
+      "id": "L0694",
+      "note": "Check the Tähe garage plan for subdivisions. Preserve long continuous ranges. A later name mentions 46 bays for H0494. Avoid duplicating the modern subdivisions.",
+      "refs": "MAP, REG"
+    }
+  ],
+  "part_notes": [],
+  "additional_review": [],
+  "raised_edge_leads": [
+    {
+      "id": "L0694",
+      "edge": "3",
+      "first_station_m": "27.51",
+      "last_station_m": "29.51",
+      "n_stations": "3",
+      "edge_offset_m": "2.75",
+      "drop_m": "0.46",
+      "start_E": "641803.58",
+      "start_N": "6598742.35",
+      "end_E": "641804.53",
+      "end_N": "6598744.18",
+      "source": "2019 ALS",
+      "use": "review_only"
+    },
+    {
+      "id": "L0694",
+      "edge": "5",
+      "first_station_m": "0.9",
+      "last_station_m": "3.9",
+      "n_stations": "4",
+      "edge_offset_m": "4.5",
+      "drop_m": "0.34",
+      "start_E": "641814.96",
+      "start_N": "6598779.45",
+      "end_E": "641817.46",
+      "end_N": "6598781.69",
+      "source": "2019 ALS",
+      "use": "review_only"
+    }
+  ]
+}
