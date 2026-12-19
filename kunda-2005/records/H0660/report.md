@@ -1,6 +1,6 @@
 # H0660 · Ehitajate tn 2
 
-Ehitajate tn 2 is a two-storey rendered brick apartment house of 1958 with sixteen flats, 41 m long, with two short wings projecting west at its ends and a hipped roof of diamond-laid asbestos-cement tiles. It stands in summer 2005 with a whole near-white roof and three brick chimneys showing on the ridge line, as before 2000 and in 2009. Photos of 2014–2017 show it empty, with boarded windows, ochre-yellow render and the old roof; its twin to the north, Ehitajate tn 1, had by then been renovated. Whether people still lived here in June 2005 is not established.
+Ehitajate tn 2 is a two-storey rendered brick apartment house of 1958 with sixteen flats, 41 m long, with two short wings projecting west at its ends and a hipped roof of diamond-laid asbestos-cement tiles. It stands in summer 2005 with a whole near-white roof and three brick chimneys showing on the ridge line, as before 2000 and in 2009. Photos of 2014–2017 show it empty, with boarded windows, ochre-yellow render and the old roof; its twin to the north, Ehitajate tn 8, had by then been rebuilt. Whether people still lived here in June 2005 is not established.
 
 ## June 2005
 
@@ -168,7 +168,7 @@ No lamp or pole can be made out at the house in 2005. [A05]
 
 ### Fences gates boundaries  ·  observed
 
-Clipped dark hedge lines along the north end, toward the twin house, and along the south end and south-west corner. [A05]
+Clipped dark hedge lines along the north end, toward the twin house Ehitajate tn 8, and along the south end and south-west corner. [A05]
 
 ### Yards sheds garages service spaces  ·  observed
 
@@ -184,7 +184,7 @@ Large tree crowns on the lawn in the west recess and a dense strip of trees and 
 
 ### Neighbours sightlines shared objects  ·  observed
 
-The twin house Ehitajate tn 1 16 m to the north, Ehitajate tn 8 across the drive to the south-west, a hedged lawn and a bare yard to the west. [A05, MAP]
+The twin house Ehitajate tn 8 11 m to the north, Ehitajate tn 1 across the drive to the south-west, a hedged lawn and a bare yard to the west. [A05, MAP]
 
 ### Vehicles activity season  ·  observed
 
@@ -223,7 +223,7 @@ Roof plan, wings and chimney positions of 2005 match the house photographed in 2
 ### North end wall
 
 - **id**  P-N
-- **position**  Toward Ehitajate tn 1
+- **position**  Toward Ehitajate tn 8
 - **description**  Five axes on two floors with a doorway and small canopy on the ground floor, second from the west.
 - **status**  inferred
 - **refs**  ["F1033182"]
@@ -233,7 +233,7 @@ Roof plan, wings and chimney positions of 2005 match the house photographed in 2
 ### South end wall
 
 - **id**  P-S
-- **position**  Toward the drive and Ehitajate tn 8
+- **position**  Toward the drive and Ehitajate tn 1
 - **description**  About four window axes on two floors.
 - **status**  inferred
 - **refs**  ["F1307784"]
@@ -406,7 +406,7 @@ North end eleven years after the target.
 records/H0660/evidence/F143293-2014-05-16.jpg  
 Crop x 3600–4600, y 900–1650 of the 6000 × 4000 frame 2014-05-16-09-46-08; the yellow house with the grey roof at the centre  
 Yellow rendered walls, grey tiled roof with chimneys, windows dark; trees in the west recess in fresh leaf; asphalt drive round the north end.  
-Oblique from the north-west; south is at the top. The pink house with the white roof at lower left is the renovated twin, Ehitajate tn 1.  
+Oblique from the north-west; south is at the top. The pink house with the white roof at lower left is the rebuilt twin, Ehitajate tn 8.  
 Shows the house already unused in May 2014 beside its renovated twin.
 
 ### F1307784 · 2017-06-15
@@ -414,7 +414,7 @@ Shows the house already unused in May 2014 beside its renovated twin.
 records/H0660/evidence/F1307784-2017-06-15.jpg  
 Crop x 1500–2900, y 2300–3300 of the 7952 × 5304 frame 2017-06-15-12-40-38; this house at the lower left  
 East long side: two floors of windows boarded with pale boards, partly hidden by trees; south end wall: about four window axes on two floors, dark. Pale grey tiled roof with chimneys and two small gabled hatches on the east slope. A lilac in flower at the south-east corner.  
-Oblique looking north-west. The grey-roofed house at lower left; the renovated twin with the bright metal roof at the centre.  
+Oblique looking north-west. The grey-roofed house at lower left; the rebuilt twin Ehitajate tn 8 with the bright metal roof at the centre.  
 East side and south end twelve years after the target.
 
 ### ALS09 · 2009
@@ -459,7 +459,7 @@ Before 2000: same roof outline with both wings. 2009: same roof, greyer, with th
 
 records/H0660/inputs/index.png  
 Outline and neighbours  
-Map outline 41 × 21.2 m fits the roof; the register outline gives the two west wings. The twin house Ehitajate tn 1 stands 16 m north, Ehitajate tn 8 11 m to the south-west and a small outbuilding 13 m east.
+Map outline 41 × 21.2 m fits the roof; the register outline gives the two west wings. The twin house Ehitajate tn 8 (H0617) stands 11 m north, the bracket-shaped house Ehitajate tn 1 (H0683) 16 m to the south-west and a small outbuilding 13 m east.
 
 ### period images ET
 

@@ -1,0 +1,584 @@
+{
+  "id": "H0683",
+  "target": "2005-06",
+  "status": "unreviewed",
+  "upstream_action": "massing",
+  "automatic_placement": false,
+  "checks": [],
+  "town_frame": "EPSG:3301 in metres. X=E-643000, Y=absolute elevation, Z=6598500-N. Check winding after conversion.",
+  "town_xz_closed_rings": [
+    [
+      [
+        -1356.7,
+        -74.2
+      ],
+      [
+        -1345.6,
+        -71.6
+      ],
+      [
+        -1346.8,
+        -66.8
+      ],
+      [
+        -1329.2,
+        -62.8
+      ],
+      [
+        -1328.2,
+        -67
+      ],
+      [
+        -1317.3,
+        -64.3
+      ],
+      [
+        -1322.1,
+        -44.1
+      ],
+      [
+        -1361.5,
+        -53.4
+      ],
+      [
+        -1356.7,
+        -74.2
+      ]
+    ]
+  ],
+  "building_record": {
+    "id": "H0683",
+    "zone": "Western edge",
+    "epk_year": 2006,
+    "kind": "Residential or public",
+    "e": 641660.29,
+    "n": 6598558.19,
+    "long_m": 40.6,
+    "short_m": 21.4,
+    "area_m2": 772.4,
+    "axis_deg": 103.3,
+    "match_iou": 0.91,
+    "parcel_now": "Ehitajate tn 1",
+    "addr_now": "Ehitajate tn 1",
+    "etak": 304932,
+    "ehr": "108004241",
+    "name_now": "elamu 16-korteriline",
+    "first_use": 1958,
+    "levels_now": 2,
+    "etak_h": 12,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": null,
+    "use_now": "11222 Muu kolme või enama korteriga elamu",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004241",
+    "locator": "Ehitajate tn 1",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.501623,
+    "lat": 59.500912,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 68.1,
+    "aerial_rgb": "#e4ece9",
+    "pixel_count": 2711,
+    "luma_iqr": 52.7,
+    "near_axis_m": 8.3,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 12.58,
+    "ground_model_m": 54.82,
+    "top_model_m": 67.4,
+    "pitch_model_deg": 25.7,
+    "roof_patches_model": 8,
+    "reg_technical": 1,
+    "roof_now": "fibre-cement sheet",
+    "wall_now": "brick or small block",
+    "finish_now": "render",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641643.3,
+            6598574.2
+          ],
+          [
+            641654.4,
+            6598571.6
+          ],
+          [
+            641653.2,
+            6598566.8
+          ],
+          [
+            641670.8,
+            6598562.8
+          ],
+          [
+            641671.8,
+            6598567
+          ],
+          [
+            641682.7,
+            6598564.3
+          ],
+          [
+            641677.9,
+            6598544.1
+          ],
+          [
+            641638.5,
+            6598553.4
+          ],
+          [
+            641643.3,
+            6598574.2
+          ]
+        ]
+      ]
+    }
+  },
+  "height_record": {
+    "id": "H0683",
+    "locator": "Ehitajate tn 1",
+    "zone": "Western edge",
+    "E": 641660.29,
+    "N": 6598558.19,
+    "kind": "Residential or public",
+    "action": "massing",
+    "aerial05": "form",
+    "match_iou": 0.91,
+    "status": "paired",
+    "ground_2009_m": 55.69,
+    "edge_p10_m": 55.4,
+    "edge_p90_m": 56.22,
+    "edge_relief_m": 0.83,
+    "edge_support_p90_m": 2.83,
+    "centroid_ground_m": 55.55,
+    "ground_check_late_m": 55.5,
+    "returns_2009": 139,
+    "hull_fraction": 0.99,
+    "object_z50_m": 64.86,
+    "object_z95_m": 66.84,
+    "object_h95_m": 11.15,
+    "lod_height_m": 12.58,
+    "lod_ground_m": 54.82,
+    "lod_top_m": 67.4,
+    "lod_scan": "2019 madal",
+    "etak_height_m": 12,
+    "ehr_height_m": null,
+    "levels_later": 2,
+    "height_for_preview_m": 11.15,
+    "height_confirmed_2005_m": null,
+    "first_floor_z_2005_m": null,
+    "entrance_step_count_2005": null,
+    "scene_flags": [],
+    "review_flags": [],
+    "near_edge_2019_p10_m": 55.19,
+    "near_edge_2019_p90_m": 55.93,
+    "profile_stations_2019": 129,
+    "stations_with_near_far_2019": 129,
+    "offsets_to_check_2019": 1
+  },
+  "timeline": [],
+  "evidence": "evidence.json",
+  "research_needed": {
+    "presence_in_june": null,
+    "physical_system": null,
+    "roof_and_parapet": null,
+    "floor_spacing": null,
+    "floor_datum": null,
+    "front": null,
+    "rear": null,
+    "end_1": null,
+    "end_2": null,
+    "entrances": null,
+    "raised_parts": null,
+    "window_joinery": null,
+    "balconies": null,
+    "finish": null,
+    "yard_objects": null,
+    "access": null,
+    "landscape": null,
+    "known_changes": null,
+    "validation_views": null
+  },
+  "observations": [],
+  "inferred_model_choices": [],
+  "conflicts": [],
+  "unresolved": [],
+  "later_technical": {
+    "KONS_VUND": [
+      "madalvundament"
+    ],
+    "KONS_KKONSTR": [
+      "tellis"
+    ],
+    "KONS_VLAED": [
+      "puit"
+    ],
+    "KONS_VSEIN": [
+      "tellis, väikeplokk"
+    ],
+    "KONS_KATUS": [
+      "eterniit"
+    ],
+    "KONS_VALISV": [
+      "krohv"
+    ],
+    "KONS_SARIKAD": [
+      "puit"
+    ]
+  },
+  "later_lod2": "later_lod2.json",
+  "wall_profile_2019": "wall_profile_2019.json",
+  "context_index": {
+    "id": "H0683",
+    "cell": "G0316",
+    "where": "Ehitajate tn 1",
+    "zone": "Western edge",
+    "kind": "Residential or public",
+    "action": "massing",
+    "bbox": [
+      641638.5,
+      6598544.1,
+      641682.7,
+      6598574.2
+    ],
+    "same_locator": [
+      "H0702"
+    ],
+    "neighbours": [
+      [
+        "H0702",
+        4.98
+      ],
+      [
+        "H0695",
+        9.18
+      ],
+      [
+        "H0642",
+        14.88
+      ],
+      [
+        "H0660",
+        15.92
+      ],
+      [
+        "H0698",
+        28.55
+      ],
+      [
+        "H0710",
+        30.21
+      ],
+      [
+        "H0645",
+        46.29
+      ],
+      [
+        "H0716",
+        49.16
+      ]
+    ],
+    "context": [
+      [
+        "A0463",
+        0.0
+      ],
+      [
+        "A0926",
+        0.0
+      ],
+      [
+        "A1001",
+        0.0
+      ],
+      [
+        "R3791",
+        0.0
+      ],
+      [
+        "R3801",
+        0.0
+      ],
+      [
+        "R3802",
+        0.0
+      ],
+      [
+        "A1002",
+        4.4
+      ],
+      [
+        "R3840",
+        4.4
+      ],
+      [
+        "R3841",
+        4.75
+      ],
+      [
+        "R3934",
+        8.26
+      ],
+      [
+        "R3942",
+        8.45
+      ],
+      [
+        "R4004",
+        8.45
+      ],
+      [
+        "A0924",
+        10.97
+      ],
+      [
+        "R3792",
+        10.97
+      ],
+      [
+        "T0112",
+        12.51
+      ],
+      [
+        "R4008",
+        12.96
+      ],
+      [
+        "A0996",
+        14.07
+      ],
+      [
+        "R3602",
+        14.07
+      ],
+      [
+        "R3600",
+        15.51
+      ],
+      [
+        "A0925",
+        25.16
+      ],
+      [
+        "R3793",
+        25.16
+      ],
+      [
+        "R3848",
+        26.84
+      ],
+      [
+        "R3842",
+        29.4
+      ],
+      [
+        "A0893",
+        30.64
+      ],
+      [
+        "R3811",
+        30.64
+      ],
+      [
+        "A0938",
+        32.09
+      ],
+      [
+        "R3850",
+        32.09
+      ],
+      [
+        "R3851",
+        32.09
+      ],
+      [
+        "R3927",
+        34.71
+      ],
+      [
+        "A0941",
+        36.86
+      ],
+      [
+        "R3812",
+        36.86
+      ],
+      [
+        "R3839",
+        36.86
+      ],
+      [
+        "R3849",
+        40.61
+      ],
+      [
+        "S1490",
+        42.34
+      ],
+      [
+        "T0110",
+        48.53
+      ],
+      [
+        "R4005",
+        49.14
+      ],
+      [
+        "R3601",
+        51.71
+      ],
+      [
+        "R3877",
+        51.96
+      ],
+      [
+        "R3933",
+        51.96
+      ],
+      [
+        "T0111",
+        54.0
+      ],
+      [
+        "A0881",
+        54.85
+      ],
+      [
+        "R3845",
+        54.85
+      ],
+      [
+        "A0927",
+        55.99
+      ],
+      [
+        "R3843",
+        55.99
+      ],
+      [
+        "S1415",
+        56.84
+      ]
+    ],
+    "checks": [
+      "shared locator",
+      "raised edge to inspect"
+    ]
+  },
+  "map_features_60m": "map_features_60m.json",
+  "nearby_candidates": [
+    {
+      "id": "H0702",
+      "locator": "Ehitajate tn 1",
+      "bearing_from_bbox_centres_deg": 185.1,
+      "distance_m": 4.98,
+      "action": "massing"
+    },
+    {
+      "id": "H0695",
+      "locator": "Ehitajate tn 1a",
+      "bearing_from_bbox_centres_deg": 104.3,
+      "distance_m": 9.18,
+      "action": "massing"
+    },
+    {
+      "id": "H0642",
+      "locator": "Ehitajate tn 5",
+      "bearing_from_bbox_centres_deg": 334.3,
+      "distance_m": 14.88,
+      "action": "massing"
+    },
+    {
+      "id": "H0660",
+      "locator": "Ehitajate tn 2",
+      "bearing_from_bbox_centres_deg": 55.4,
+      "distance_m": 15.92,
+      "action": "massing"
+    },
+    {
+      "id": "H0698",
+      "locator": "Ehitajate tn 3",
+      "bearing_from_bbox_centres_deg": 259.0,
+      "distance_m": 28.55,
+      "action": "massing"
+    },
+    {
+      "id": "H0710",
+      "locator": "Ehitajate tn 1b",
+      "bearing_from_bbox_centres_deg": 120.4,
+      "distance_m": 30.21,
+      "action": "massing"
+    },
+    {
+      "id": "H0645",
+      "locator": "Ehitajate tn 5/3",
+      "bearing_from_bbox_centres_deg": 309.8,
+      "distance_m": 46.29,
+      "action": "massing"
+    },
+    {
+      "id": "H0716",
+      "locator": "Maakoha tee",
+      "bearing_from_bbox_centres_deg": 116.9,
+      "distance_m": 49.16,
+      "action": "massing"
+    }
+  ],
+  "framing": "60 m from outline is an index only. Inspect the complete yard, adjoining streets and every connected approach.",
+  "discoveries_nearby": [],
+  "suggested_queries_only": [
+    "\"Kunda\" \"Ehitajate 1\" 2005 foto",
+    "\"Kunda\" \"Ehitajate tn 1\" remont renoveerimine ühistu",
+    "Kunda Ehitajate 1 õu hoov mänguväljak 2003 2004 2006 2007",
+    "Кунда \"Ehitajate 1\" старые фотографии 2005 двор",
+    "Кунда Ehitajate 1 улица ремонт дома фото видео",
+    "Kunda \"Ehitajate tn 1\" vaade 2005",
+    "Kunda \"elamu 16-korteriline\" ajalugu",
+    "\"108004241\" Kunda ehitusprojekt energiaaudit"
+  ],
+  "nearby_classes": {
+    "teedeala": 1,
+    "haljasala": 7,
+    "tänava/platsi serv": 9,
+    "eraõu": 2,
+    "kapitaalne piirdeaed": 10,
+    "tänava telg": 5,
+    "ehitise selgitav kiri": 3,
+    "puittaimede rida": 3,
+    "looduslik rohumaa": 1,
+    "kõlvikupiir": 1,
+    "aed": 1,
+    "õu": 1,
+    "lehtpuuharvik": 1
+  },
+  "notes": [],
+  "part_notes": [],
+  "additional_review": [],
+  "raised_edge_leads": [
+    {
+      "id": "H0683",
+      "edge": "6",
+      "first_station_m": "36.74",
+      "last_station_m": "38.74",
+      "n_stations": "3",
+      "edge_offset_m": "4.75",
+      "drop_m": "0.73",
+      "start_E": "641641.16",
+      "start_N": "6598548.4",
+      "end_E": "641639.1",
+      "end_N": "6598548.38",
+      "source": "2019 ALS",
+      "use": "review_only"
+    }
+  ]
+}

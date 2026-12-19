@@ -348,7 +348,7 @@ Last updated 2026-12-19, first research session.
 ## H0660 (Ehitajate tn 2) — filed
 
 - Present, partial_detail. Register 108004240: 1958, brick, 16 flats, asbestos-cement tile roof. Bracket plan with two west wings. Same roof 1990s, 2005, 2009; empty and boarded by May 2014 (obliques 143293, 1032956, 1033182, 1307784 — all four sides seen between them). Occupancy in June 2005 not established; photobuildings 195883 says abandoned, undated, no photo.
-- Useful frames for the old quarter: 1033182 (2016-09-09-10-58-32, a7r) looks south over the whole quarter (top = south, left = east); 1032956 (2016-09-09-10-54-15) looks from the west-north-west. In both, the twin house Ehitajate tn 1 (H0683) is pink with a new white metal roof; in 2005 its roof is near white tiles like H0660's, so the renovation is later — date it when H0683 comes up (association 80170472 exists).
+- Useful frames for the old quarter: 1033182 (2016-09-09-10-58-32, a7r) looks south over the whole quarter (top = south, left = east); 1032956 (2016-09-09-10-54-15) looks from the west-north-west. In both, the pink house with the new white metal roof north of H0660 is its twin Ehitajate tn 8 (H0617, rebuilt 2011–2012). Correction: an earlier version of this note and of the H0660 record called that twin Ehitajate tn 1; Ehitajate tn 1 (H0683) is the bracket-shaped house south-west of H0660 with wings to the north.
 - Open: when the house emptied; door in north end wall (flat or cellar); east side window count.
 
 ## H0669 (Pargi põik 1 garage) — filed
