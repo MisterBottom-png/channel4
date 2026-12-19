@@ -286,5 +286,177 @@
     "checks": [
       "New discovery. Resolve against existing IDs. Trace its actual 2005 extent. Distances are from a point."
     ]
+  },
+  "N0003": {
+    "id": "N0003",
+    "parent": "H0265",
+    "cell": "G0414",
+    "where": "Play shelter in the kindergarten east yard",
+    "why": "Pale roofed structure about 6 x 14 m with a shadow on its north and east sides on the 2005 orthophoto, 15 m east of the kindergarten's east wing beside the fence line. Seen as a pale rectangle before 2000; gone by 2009. No outline on the 2006 map index.",
+    "zone": "Western edge",
+    "kind": "Unresolved lead",
+    "action": "check",
+    "bbox": [
+      641877.0,
+      6598976.0,
+      641877.0,
+      6598976.0
+    ],
+    "same_locator": [],
+    "neighbours": [
+      [
+        "H0265",
+        23.82
+      ],
+      [
+        "H0245",
+        38.17
+      ],
+      [
+        "H0299",
+        38.82
+      ],
+      [
+        "H0236",
+        56.03
+      ]
+    ],
+    "context": [
+      [
+        "A0906",
+        0.0
+      ],
+      [
+        "A0463",
+        6.33
+      ],
+      [
+        "R3104",
+        6.33
+      ],
+      [
+        "A0905",
+        6.65
+      ],
+      [
+        "R3103",
+        6.65
+      ],
+      [
+        "R3492",
+        6.65
+      ],
+      [
+        "S1402",
+        18.25
+      ],
+      [
+        "R3099",
+        23.39
+      ],
+      [
+        "R3404",
+        26.94
+      ],
+      [
+        "R3403",
+        28.19
+      ],
+      [
+        "R3456",
+        28.19
+      ],
+      [
+        "A0854",
+        30.0
+      ],
+      [
+        "R3409",
+        30.0
+      ],
+      [
+        "R3096",
+        32.05
+      ],
+      [
+        "A0829",
+        35.51
+      ],
+      [
+        "R3101",
+        35.51
+      ],
+      [
+        "R3410",
+        37.05
+      ],
+      [
+        "R3458",
+        38.72
+      ],
+      [
+        "R3100",
+        41.32
+      ],
+      [
+        "R3405",
+        42.14
+      ],
+      [
+        "R3090",
+        42.71
+      ],
+      [
+        "R3406",
+        42.71
+      ],
+      [
+        "A0855",
+        42.88
+      ],
+      [
+        "R3402",
+        42.88
+      ],
+      [
+        "R3411",
+        46.32
+      ],
+      [
+        "S1191",
+        46.96
+      ],
+      [
+        "R3063",
+        47.69
+      ],
+      [
+        "R3064",
+        47.69
+      ],
+      [
+        "R3066",
+        49.46
+      ],
+      [
+        "R4070",
+        51.74
+      ],
+      [
+        "S1403",
+        53.9
+      ],
+      [
+        "A0835",
+        58.35
+      ],
+      [
+        "R3102",
+        58.35
+      ]
+    ],
+    "checks": [
+      "New discovery. Resolve against existing IDs. Trace its actual 2005 extent. Distances are from a point."
+    ]
   }
 }

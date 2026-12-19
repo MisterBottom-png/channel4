@@ -538,7 +538,9 @@
       "also_seen_from": []
     }
   ],
-  "shared_object_refs": [],
+  "shared_object_refs": [
+    "O-H0265-EAST-YARD"
+  ],
   "parts": [
     {
       "id": "P-ROOF",

@@ -186,6 +186,10 @@ Roof on the same outline before 2000, in 2005, 2009, 2016 and 2018; height from 
 - **confidence**  medium
 - **also seen from**  []
 
+## Shared object refs
+
+- O-H0265-EAST-YARD
+
 ## Validation
 
 - **test**  2006 map outline against the 2005 roof

@@ -1255,6 +1255,82 @@
     "owner": "H0426"
   },
   {
+    "id": "O-H0265-FORECOURT",
+    "name": "North forecourt and path",
+    "position": "Pad about 641839–641859 E, 6599019–6599030 N; path north along 641842 E to the lane",
+    "description": "Paved pad about 20 × 10 m before the north wing with a small white object at its north-east corner, and a path 3 m wide north to the footpath and the forest lane.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0265"
+  },
+  {
+    "id": "O-H0265-SOUTH-STRIP",
+    "name": "Paved strip and paths south of the wings",
+    "position": "Strip about 641804–641862 E, 6598941–6598949 N; path east along 6598949 N to 641903 E; path south along 641861–641865 E to 6598896 N",
+    "description": "Grey paved strip across both wing ends with a path east to the block road and a path south to a paved pad by Koidu tn 71.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0265"
+  },
+  {
+    "id": "O-H0265-COURT",
+    "name": "Courtyard lawn with two sandpits",
+    "position": "Between the wings, 641824–641840 E, 6598950–6599000 N",
+    "description": "Lawn with sandy patches near 641828 E, 6598972 N and 641829 E, 6598960 N, each about 6 m across, and a paved strip along the north wing.",
+    "status": "observed",
+    "refs": [
+      "A05"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0265"
+  },
+  {
+    "id": "O-H0265-EAST-YARD",
+    "name": "East play yard and boundary line",
+    "position": "641860–641886 E, 6598950–6599030 N",
+    "description": "Lawn with sandy patches near 641864 E, 6598981 N and 641867 E, 6598962 N, the shelter N0003, and a straight dark boundary line along about 641883–641886 E from 6599032 N to 6598907 N. Replaced in part by a paved pad by 2009.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [
+      "H0245"
+    ],
+    "owner": "H0265"
+  },
+  {
+    "id": "O-H0265-SOUTH-LAWN",
+    "name": "South lawn",
+    "position": "About 641797–641862 E, 6598892–6598940 N",
+    "description": "Rough lawn about 65 × 50 m with bare spots and two white round objects about 1.5 m across near 641848 and 641858 E, 6598914 N. An oval path loop lay here before 2000 and has faded by 2005.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0265"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",

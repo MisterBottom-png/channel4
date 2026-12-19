@@ -117,3 +117,10 @@ Last updated 2026-12-19, first research session.
 - Useful for later records: Mäe tn 12 (H0361) had a near-white new roof in 2005. The shop hall Mäe tn 33 is listed in the catalogue as a shop of 1988, architect I. Jalas; it carried a Konsum sign in 2017 and its roof was near white in 2005 and dark by 2009. Fotoladu crops: frame 148083 x 1950–2650, y 1780–2200 (Mäe 14 south), frame 143293 x 2150–2900, y 2020–2480 (Mäe 14 north), frame 1307784 x 3500–4700, y 1700–2600 (hall yard and 33a).
 - Fotoladu frames in the "own" folder (2009–2013) have no deep-zoom tiles; only the 1920 px copy at data/img/own/<month>/hd/<file> can be fetched.
 - Lead not yet opened: viru-nigula.ee town paper PDF "mai_juuni2010.pdf" turned up in a search for Mäe 14.
+
+## Mäe tn 31 and the kindergarten Koidu tn 75 (filed)
+
+- H0426 (Mäe tn 31) filed: 1959 brick building with hipped sheet roof, seven flats and four service rooms on a corridor. Use in 2005 unknown. Owns O-H0426-DRIVE and O-H0426-TREES.
+- H0265 (kindergarten Kelluke) filed. Renovated 2006, playgrounds 2008: the 2014 white walls, canopy, fire stairs and car park are NOT 2005. Roof near black in 2005 (roof repair was planned for 2005). Owns O-H0265-FORECOURT, -SOUTH-STRIP, -COURT, -EAST-YARD (H0245 carries the ref), -SOUTH-LAWN. Carries O-H0290-SANDPITS and O-H0304-BOUNDARY-E.
+- New discovery N0003: play shelter in the kindergarten east yard, about 6 × 14 m, near 641877 E, 6598976 N, there before 2000, gone by 2009. Needs its own record (pattern: scratchpad wn2.py for N0002).
+- H0384 south face settled from frame 1307784 (2017): single corner balcony stacks, double inner stacks, four doors with canopies.
