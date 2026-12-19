@@ -220,7 +220,7 @@ The C-shaped roof of 2005 matches the register polygon and the house seen in 201
 - **refs**  ["A05", "F148083"]
 - **values**  {}
 - **confidence**  medium
-- **also seen from**  []
+- **also seen from**  ["H0633"]
 
 ### Trees and garden beds west of Ehitajate tn 8
 

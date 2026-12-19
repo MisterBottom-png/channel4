@@ -1,0 +1,542 @@
+{
+  "id": "H0633",
+  "target": "2005-06",
+  "summary": "A long narrow shed row, about 25 × 7 m, stood 12 m south-east of the house Ehitajate tn 8 and is drawn on the 2006 map as a ruin. In summer 2005 its northern 10 m still had a pale grey roof, while the southern 15 m was roofless: wall lines, debris and bushes under tree crowns. It was most likely the woodshed row of the house. By May 2014 the whole thing was gone and the place was bare cleared earth. No register record exists and no photo of it standing has been found.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP"
+  ],
+  "reason": "The 2005 orthophoto shows a roofed northern part and a roofless southern part on the map outline; the earlier image shows the whole row roofed and the 2009 image the same half-ruin.",
+  "linked_ids": [
+    "H0617",
+    "H0660"
+  ],
+  "conflicts": [
+    "The 2006 map calls the whole outline a ruin, but in 2005 about two fifths of it still carried a roof.",
+    "Height 3.1 m from only 25 laser returns in 2009, which may be the roofed part or tree branches.",
+    "No register record, so the purpose (woodsheds of the 16 flats) is inferred from form and place only."
+  ],
+  "follow_up": [
+    "When the row was cleared (between 2009 and May 2014; the house was rebuilt in 2011–2012, a likely moment).",
+    "Wall material and door side; a pre-2011 ground photo of Ehitajate tn 8 might show it.",
+    "Whether the roofless part burned or simply fell in."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/H0633/inputs/aerial-2005.png",
+        "query": "Direct inspection at 4×",
+        "outcome": "Narrow strip 25 m long in line with the house. North 10 m: pale grey roof about 6 m wide with a darker stripe. South 15 m: no roof; thin pale wall lines, pale and brown debris, dark tree crowns over it. A worn path runs from the house door area past its north end.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/H0633/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Side-by-side with 2005",
+        "outcome": "Earlier: a whole pale roof about 25 × 6 m. 2009: the northern part still roofed, the southern part an open frame with debris.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/H0633/inputs/index.png",
+        "query": "Outline and neighbours",
+        "outcome": "The 2006 map outline, classed as a ruin, covers both the roofed and the roofless part. Ehitajate tn 8 12 m north-west, Ehitajate tn 2 12 m south-west, the street 15 m east.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=Kunda%20%22Ehitajate%208%22%20OR%20%22Ehitajate%203%22%20korterelamu%201959%20rekonstrueerimine%202011%20KredEx%20Kunda%20korteri%C3%BChistu%20foto",
+        "query": "Kunda \"Ehitajate 8\" OR \"Ehitajate 3\" korterelamu 1959 rekonstrueerimine 2011 KredEx Kunda korteriühistu foto (run with the session search tool; one search serves the house Ehitajate tn 8 and this shed row)",
+        "outcome": "Register pages of other housing associations and a flat advert on Mäe street; no word of the house or its sheds.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%22Ehitajate%208%22%20%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%B8%D1%80%D0%B0%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20%D0%B4%D0%B2%D1%83%D1%85%D1%8D%D1%82%D0%B0%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%BE%D0%BC%201959%20%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%D0%AD%D1%85%D0%B8%D1%82%D0%B0%D1%8F%D1%82%D0%B5%20%D1%84%D0%BE%D1%82%D0%BE",
+        "query": "Кунда \"Ehitajate 8\" квартира продажа двухэтажный дом 1959 Кунда Эхитаяте фото (run with the session search tool; one search serves the house Ehitajate tn 8 and this shed row)",
+        "outcome": "Flat adverts from other towns; no word of this address.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://ariregister.rik.ee/est/company/80204490",
+        "query": "Annual reports of the housing association of Ehitajate tn 8, 2011–2025, read for any word on sheds",
+        "outcome": "The reports with a text layer describe the rebuilding of the house in 2011–2012 and do not mention a shed. The brief gives no register code for the row.",
+        "refs": [
+          "F143293"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/H0633/inputs",
+        "query": "brief height record and wall_profile_2019.json",
+        "outcome": "2009: ground 55.74 m, 95th percentile of 25 returns 58.87 m (3.1 m). Ground along the outline in 2019, after clearance: 55.3–55.6 m on the long sides and south end, 54.7–55.0 m at the north end.",
+        "refs": [
+          "ALS09",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=143293",
+        "query": "Oblique frames 143293 and 148083 (May 2014) enlarged at full resolution",
+        "outcome": "Both show bare brown cleared earth among young trees where the row stood; no structure left. Nothing older than 2009 found.",
+        "refs": [
+          "F143293"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/H0633/inputs/aerial-2005.png",
+      "pinpoint": "Centre of the crop at 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The narrow pale roof and the debris south of it, right of the lower half of the C-shaped roof.",
+      "observation": "A narrow strip about 25 m long and 6–7 m wide, in line with the long axis of the house to its north-west. The northern 10 m is a pale grey roof with a darker stripe along it and a small black shadow at its north end. The southern 15 m has no roof: thin pale lines like wall tops or rails, a pale and brown patch of debris just south of the roofed part, and dark tree crowns growing over the rest. A thin worn path leads from the east side of the house to the north end of the strip.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/H0633/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "A whole pale roof about 25 m long and 6 m wide on the same place.",
+      "june_use": "Shows the row was complete before 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/H0633/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Northern part still roofed and pale; southern part an open frame with debris among trees.",
+      "june_use": "Same half-ruin four years after the target.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/H0633/inputs/index.png",
+      "pinpoint": "Teal outline H0633 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Teal outline covers the roofed part and the roofless strip south of it.",
+      "observation": "Outline 25.2 × 6.9 m, 162.8 m², axis 14.1°, classed as a ruin, recorded 2006.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "F143293": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0633/evidence/F143293-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=143293",
+      "pinpoint": "Crop x 3650–4150, y 1050–1450 of the 6000 × 4000 frame 2014-05-16-09-46-08, enlarged 2×",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 143293",
+      "visual_check": "Oblique from the north, south at the top. The bare brown patch in the middle, between the pink house at the bottom and the street.",
+      "observation": "No shed: an irregular patch of bare brown earth about 25 m long with a few pale stones lies among young trees between the house and the street; grass has not yet grown over it.",
+      "june_use": "Shows the row was cleared before May 2014, and not long before.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/H0633/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 55.74 m, upper returns p95 58.87 m from 25 returns, height 3.13 m.",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/H0633/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Median ground at 1 m along the old outline: east side 55.36 m, south end 55.57 m, west side 55.33 m, north end 54.72–54.97 m.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "identity_and_use": {
+      "state": "inferred",
+      "detail": "Shed row beside the house Ehitajate tn 8, most likely its woodsheds; no register record.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "june_existence_and_condition": {
+      "state": "observed",
+      "detail": "Half-ruined in summer 2005: the northern 10 m roofed, the southern 15 m roofless with debris and trees.",
+      "refs": [
+        "A05",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "inferred",
+      "detail": "Whole before 2000; southern part roofless by 2005 and still so in 2009; all cleared by May 2014.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "LATE",
+        "F143293"
+      ],
+      "values": {}
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "measured_later",
+      "detail": "Strip 25.2 × 6.9 m by the 2006 map, long axis 14.1° east of north; roofed part about 10 × 6 m at the north end.",
+      "refs": [
+        "MAP",
+        "A05"
+      ],
+      "values": {
+        "length_m": 25.2,
+        "width_m": 6.9,
+        "axis_deg": 14.1,
+        "roofed_length_m": 10.0
+      }
+    },
+    "construction_and_materials": {
+      "state": "unknown",
+      "detail": "Wall and roof materials are not seen in any source; the pale grey roof suggests sheet or felt.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "basement_plinth_raised_voids": {
+      "state": "not_applicable",
+      "detail": "A shed row; nothing to record for a plinth.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "measured_later",
+      "detail": "One low storey; about 3.1 m by the 2009 laser data from few returns.",
+      "refs": [
+        "ALS09"
+      ],
+      "values": {
+        "top95_m": 58.87,
+        "ground_m": 55.74
+      }
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "observed",
+      "detail": "Roofed part pale grey with a darker stripe along it, most likely a low double pitch; the rest open.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "unknown",
+      "detail": "Which long side held the doors cannot be seen from above.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "unknown",
+      "detail": "The other long side is hidden by tree crowns.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "left_return": {
+      "state": "unknown",
+      "detail": "End walls are not seen in any source.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "right_return": {
+      "state": "unknown",
+      "detail": "No view shows the south end, which lay under trees.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "not_applicable",
+      "detail": "A single straight row.",
+      "refs": [
+        "MAP"
+      ],
+      "values": {}
+    },
+    "window_and_door_schedule": {
+      "state": "unknown",
+      "detail": "Doors of the sheds cannot be counted from above.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "balconies_galleries_canopies": {
+      "state": "not_applicable",
+      "detail": "A shed row has no balcony or canopy.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "unknown",
+      "detail": "Door side not known; the worn path from the house reaches the north end.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "observed",
+      "detail": "Pale grey roof on the north part; pale and brown debris and thin pale wall lines on the south part.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "not_applicable",
+      "detail": "No business or sign belongs to a woodshed row.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "unknown",
+      "detail": "No wire or pipe to the row can be made out.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "measured_later",
+      "detail": "Ground about 55.3–55.6 m, falling to 54.7 m at the north end; about 1 m higher than at the house.",
+      "refs": [
+        "WALL19"
+      ],
+      "values": {
+        "south_m": 55.57,
+        "north_m": 54.72
+      }
+    },
+    "route_to_street_and_next_junction": {
+      "state": "observed",
+      "detail": "A worn path from the east side of the house leads to the north end; the street passes 15 m to the east.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "observed",
+      "detail": "Grass and the worn path; no hard surface.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "unknown",
+      "detail": "Nothing of this kind is visible near the row in 2005.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "unknown",
+      "detail": "No fence can be made out under the trees.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "observed",
+      "detail": "The row itself is the service building of the house; it stands in the green strip between the house and the street.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "not_applicable",
+      "detail": "None seen by the shed row.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "observed",
+      "detail": "Dense tree crowns over the southern part and along its east side; lawn to the north.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "observed",
+      "detail": "Ehitajate tn 8 to the north-west and Ehitajate tn 2 to the south-west, each 12 m away.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "observed",
+      "detail": "Summer, full leaf; no sign of use at the roofless part.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "inferred",
+      "detail": "A row of small sheds under one roof, as built beside two-storey houses of the 1950s for firewood; by 2005 mostly out of use.",
+      "refs": [
+        "EARLY",
+        "A05"
+      ],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "inferred",
+      "detail": "The roofed and roofless parts of 2005 lie inside the 2006 outline, and the 2014 bare patch has the same length and place.",
+      "refs": [
+        "A05",
+        "MAP",
+        "F143293"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [],
+  "shared_object_refs": [
+    "O-H0617-EAST-LAWN"
+  ],
+  "parts": [
+    {
+      "id": "P-N",
+      "name": "Roofed part",
+      "position": "Northern 10 m",
+      "description": "Shed part still under a pale grey roof in 2005.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "LATE"
+      ],
+      "values": {
+        "length_m": 10.0,
+        "width_m": 6.0
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-S",
+      "name": "Roofless part",
+      "position": "Southern 15 m",
+      "description": "Open wall remains with debris, overgrown by trees, in 2005.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "LATE"
+      ],
+      "values": {
+        "length_m": 15.0,
+        "width_m": 6.9
+      },
+      "confidence": "low"
+    }
+  ],
+  "validation": [
+    {
+      "test": "2006 map outline against the 2005 image",
+      "result": "The outline covers the roofed part and the roofless strip.",
+      "limitation": "The map class 'ruin' does not say which part still stood.",
+      "refs": [
+        "MAP",
+        "A05"
+      ]
+    },
+    {
+      "test": "2005 state against the earlier image, 2009 and the 2014 oblique",
+      "result": "Whole before 2000, half-ruined in 2005 and 2009, cleared by 2014.",
+      "limitation": "No view shows the walls from the side.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "LATE",
+        "F143293"
+      ]
+    }
+  ],
+  "model_limit": "volume"
+}

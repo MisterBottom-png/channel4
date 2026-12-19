@@ -261,3 +261,8 @@ Last updated 2026-12-19, first research session.
 - H0597 filed as present / partial_detail. Register 108004367 "pesumaja" (laundry), no year; catalogue card 195882 files a fire depot of type project TD-3 (now car workshops). Hall 38.8 × 17.7 m with a tower about 13.7 m high and a flat annex at the north end; the tower and its shadow are clear in 2005.
 - Run-down grey render and black felt roof in 2014/2017. Use in 2005, building year and hall eaves height are open. Object O-H0597-YARD-W; shared ref O-H0601-LOOP-TRACK (reciprocal done).
 - Lead: municipal paper "Meie Kodu" November 2014 (viru-nigula.ee) has a piece on 100 years of the Kunda fire brigade that may name the old depot.
+
+## Shed row at Ehitajate tn 8 (filed)
+
+- H0633 filed as present / volume: shed row 25 × 7 m, whole before 2000, half-ruined in 2005 (north 10 m roofed, south 15 m roofless), same in 2009, cleared to bare earth by May 2014 (Fotoladu 143293). No register record. Shares O-H0617-EAST-LAWN.
+- The 2014 frame 143293 (crop x 3300–4300, y 700–1500) also shows Ehitajate tn 2 (H0660) still unrenovated: beige walls, grey sheet roof with many chimneys; and the long garage row with red doors east of the street.
