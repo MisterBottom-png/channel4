@@ -266,3 +266,11 @@ Last updated 2026-12-19, first research session.
 
 - H0633 filed as present / volume: shed row 25 × 7 m, whole before 2000, half-ruined in 2005 (north 10 m roofed, south 15 m roofless), same in 2009, cleared to bare earth by May 2014 (Fotoladu 143293). No register record. Shares O-H0617-EAST-LAWN.
 - The 2014 frame 143293 (crop x 3300–4300, y 700–1500) also shows Ehitajate tn 2 (H0660) still unrenovated: beige walls, grey sheet roof with many chimneys; and the long garage row with red doors east of the street.
+
+## Old polyclinic plot, Ehitajate tn 5 (filed)
+
+- H0642 main house (present / partial_detail): register 108004369, 1959, outline labelled "end. polikliinik"; now social and health centre. 2005 and 2009 near-white hipped roof with a small east cross gable; green metal roof by May 2014. Use in June 2005 not confirmed. Objects O-H0642-TREE-ROW-E, O-H0642-YARD-W (also H0622, H0645), O-H0642-SQUARE-E.
+- H0622 garage-workshop 5/2 (108004373, 1959), H0645 cellar 5/3 (121266656, no year), H0647 shed registered at Ehitajate tn 3 (108004370, 1959): all present / volume.
+- Not yet registered as discoveries: a small pale-roofed hut about 4 × 3 m at 641580, 6598597 (object O-H0647-HUT-SW) with a second smaller pale object south of it. Add with `kunda.py add H0647 641580 6598597 ...` if it is to get its own record.
+- Lead from the searches: Ehitajate tn 1a is a care home (Health Board papers) – useful for H0695.
+- Script for this plot: scratchpad w5.py (helper aux() for registered outbuildings).

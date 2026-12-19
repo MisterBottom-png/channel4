@@ -1955,6 +1955,69 @@
     "owner": "H0597"
   },
   {
+    "id": "O-H0642-TREE-ROW-E",
+    "name": "Tree row east of Ehitajate tn 5",
+    "position": "Along the street side from about 641648 E, 6598595 N to 641656 E, 6598625 N",
+    "description": "Row of five or six dark round tree crowns between the east face and the street in 2005; gone by 2014, when clipped bushes and low hedges stand there.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F143293"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0642"
+  },
+  {
+    "id": "O-H0642-YARD-W",
+    "name": "Service yard and drive west of Ehitajate tn 5",
+    "position": "About 641605–641632 E, 6598598–6598640 N",
+    "description": "Pale drive from the lane down the west side of the house, widening to a pale yard before the garage-workshop, with a red and white vehicle standing there in 2005; cracked concrete slabs in 2017.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F1307784"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [
+      "H0622",
+      "H0645"
+    ],
+    "owner": "H0642"
+  },
+  {
+    "id": "O-H0642-SQUARE-E",
+    "name": "Gravel square east of Ehitajate tn 5",
+    "position": "About 641668–641700 E, 6598585–6598625 N",
+    "description": "Large pale gravel or hard-core square across the street from the house, about 30 × 40 m, with a hedge strip on its west and south sides; in 2005 empty.",
+    "status": "observed",
+    "refs": [
+      "A05"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0642"
+  },
+  {
+    "id": "O-H0645-SLAB-N",
+    "name": "Slab or ramp north of the cellar",
+    "position": "About 641601–641609 E, 6598616–6598619 N",
+    "description": "Pale bar about 5 × 2 m lying 4 m north of the cellar in 2005; a concrete slab or ramp at the same place in 2014 and 2017.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F1307784",
+      "F143293"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [],
+    "owner": "H0645"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",
@@ -2015,5 +2078,20 @@
     "confidence": "medium",
     "also_seen_from": [],
     "owner": "H0514"
+  },
+  {
+    "id": "O-H0647-HUT-SW",
+    "name": "Small pale-roofed hut by the shed",
+    "position": "About 641580 E, 6598597 N",
+    "description": "Pale roof about 4 × 3 m standing 3 m south of the west end of the shed in 2005 and 2009; no map or register record.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [],
+    "owner": "H0647"
   }
 ]

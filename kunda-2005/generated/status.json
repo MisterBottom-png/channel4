@@ -1,16 +1,16 @@
 {
   "target": "2005-06",
-  "next": "H0622",
+  "next": "G0315",
   "structure_states": {
-    "open": 1118,
-    "filed": 88
+    "open": 1114,
+    "filed": 92
   },
   "area_states": {
     "filed": 27,
     "open": 288
   },
   "structure_decisions": {
-    "present": 67,
+    "present": 71,
     "uncertain": 1,
     "excluded": 12,
     "duplicate": 6,

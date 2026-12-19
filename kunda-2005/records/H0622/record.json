@@ -1,0 +1,601 @@
+{
+  "id": "H0622",
+  "target": "2005-06",
+  "summary": "Ehitajate tn 5/2 is the garage-workshop of the old polyclinic plot, a low brick building of 1959 with an L-shaped plan about 13 × 12 m. In summer 2005 it had a near-white roof and a red and white vehicle stood on the pale yard at its east side. Photos of 2017 show grey-white brick walls, a low grey sheet roof with a small flat annex at the north-west and three red-brown garage doors facing the yard.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "EHR",
+    "MAP"
+  ],
+  "reason": "The 2005 orthophoto shows the near-white L-shaped roof on the registered outline with a vehicle beside it; the same roof is there before 2000 and in 2009.",
+  "linked_ids": [
+    "H0642",
+    "H0645",
+    "H0647",
+    "H0597"
+  ],
+  "conflicts": [
+    "Register size 17.7 × 12.1 m and footprint 181 m² against a polygon of 125 m² (13.4 × 12.4 m on the 2006 map); the register figures may include a part no longer standing or the annex counted twice.",
+    "The register lists ceramic brick finish; the 2017 photo shows grey-white brick.",
+    "Which side the doors faced in 2005: the vehicle stands on the east side, and the 2017 doors face south-east."
+  ],
+  "follow_up": [
+    "A ground photo of the door side.",
+    "Whether the vehicle of 2005 was an ambulance or a service van of the polyclinic.",
+    "The reason for the larger register dimensions."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/H0622/inputs/aerial-2005.png",
+        "query": "Direct inspection at 4×",
+        "outcome": "Near-white roof in an L shape, about 12 × 13 m with a small arm at the north-west corner. A red and white vehicle about 6 m long stands against its east side on a pale yard. Dense tree crowns on the west; the gravel lane passes its north side.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/H0622/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Side-by-side with 2005",
+        "outcome": "Earlier composite: same pale roof with a pale yard on its east side. 2009 mosaic: same pale grey roof; yard unchanged.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/H0622/inputs/index.png",
+        "query": "Outline and neighbours",
+        "outcome": "The 2006 map outline fits the roof (overlap with the register polygon 0.75). The depot building Ehitajate tn 7a 9 m north across the lane, the cellar 14 m south, the main house 29 m south-east.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=Kunda%20%22Ehitajate%205%22%20sotsiaal-%20ja%20tervisekeskus%20hoone%20ajalugu%20ambulatoorium%20perearstikeskus%20remont%20avati",
+        "query": "Kunda \"Ehitajate 5\" sotsiaal- ja tervisekeskus hoone ajalugu ambulatoorium perearstikeskus remont avati (run with the session search tool; one search serves the whole plot of the old polyclinic, here the garage-workshop)",
+        "outcome": "Eleven results on health buildings abroad and one on a health centre at another Ehitajate street in Tallinn. Nothing on the Kunda building.",
+        "refs": []
+      },
+      {
+        "where": "https://www.google.com/search?q=Kunda%20sotsiaalkeskus%20tervisekeskus%20Ehitajate%20t%C3%A4nav%20endine%20haigla%20polikliinik%20renoveeriti%20roheline%20katus%20Kunda%20linna%20sotsiaalmaja",
+        "query": "Kunda sotsiaalkeskus tervisekeskus Ehitajate tänav endine haigla polikliinik renoveeriti roheline katus Kunda linna sotsiaalmaja (run with the session search tool, second try in Estonian, serving the garage-workshop too)",
+        "outcome": "Eighteen results on health centres in other towns and two Health Board papers on a care home at Ehitajate tn 1a in Kunda. Nothing on Ehitajate tn 5 and no photo.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%22Ehitajate%205%22%20%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%86%D0%B5%D0%BD%D1%82%D1%80%20%D0%BF%D0%BE%D0%BB%D0%B8%D0%BA%D0%BB%D0%B8%D0%BD%D0%B8%D0%BA%D0%B0%20%D1%81%D0%B5%D0%BC%D0%B5%D0%B9%D0%BD%D1%8B%D0%B5%20%D0%B2%D1%80%D0%B0%D1%87%D0%B8%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%20%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8F",
+        "query": "Кунда \"Ehitajate 5\" социальный центр поликлиника семейные врачи здание ремонт история (run with the session search tool; one search serves the whole plot of the old polyclinic, here the garage-workshop)",
+        "outcome": "Twelve results on health centres in Tallinn, Kohila and Rapla. Nothing on Kunda.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108004373",
+        "query": "Register record 108004373 read in full",
+        "outcome": "Name garaaž-töökoda, first use 1959, one storey, parts garage 68.6 m² and auxiliary 88.3 m², brick walls, cement-fibre sheet roofing, district heating. No permits or notices listed.",
+        "refs": [
+          "EHR"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/H0622/inputs",
+        "query": "brief height record, later_lod2.json, wall_profile_2019.json",
+        "outcome": "2009: ground 53.19 m, 95th percentile of 33 returns 56.82 m (3.6 m). 2019 model: ground 52.62 m, top 56.68 m. Ground by the walls 52.9–53.1 m, 53.5 m on the south.",
+        "refs": [
+          "ALS09",
+          "LOD2",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=1307784",
+        "query": "Oblique frames 1307784 (June 2017) and 143293 (May 2014) enlarged at full resolution",
+        "outcome": "2017: three red-brown doors toward the yard, grey-white brick walls, grey sheet roof with a flat annex. 2014: the same roof seen from the north. Nothing older than 2009 found.",
+        "refs": [
+          "F1307784",
+          "F143293"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/H0622/inputs/aerial-2005.png",
+      "pinpoint": "Centre of the crop at 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The near-white L-shaped roof in the middle, below the lane, with the red and white vehicle at its right side.",
+      "observation": "Near-white roof in an L shape: a main part about 12 m (north–south) by 9 m with a small arm about 4 × 4 m reaching west at the north end. A black shadow line on the north side. Against the east side a red and white vehicle about 6 m long, standing on a pale yard that joins the drive of the main house. Dense green tree crowns touch the west side. The gravel lane runs past the north side.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/H0622/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Earlier composite: same pale roof with a pale yard on its east side.",
+      "june_use": "Older than 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/H0622/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "2009 mosaic: same pale grey roof; yard unchanged.",
+      "june_use": "Four years after the target.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/H0622/inputs/index.png",
+      "pinpoint": "Teal outline H0622 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Outline sits on the roof.",
+      "observation": "Outline 13.4 × 12.4 m, 127.7 m², axis 13°, recorded 2006.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "EHR": {
+      "kind": "register",
+      "date": "retrieved 2026-12-19",
+      "basis": "Live building register record. Field dates are later than 2005 except first use.",
+      "location": "records/H0622/evidence/ehr.json",
+      "original_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004373",
+      "pinpoint": "EHR code 108004373, API https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108004373",
+      "credit": "Ehitisregister, Maa- ja Ruumiamet",
+      "observation": "Name \"garaaž-töökoda\", first use 1959, existing, 1 storey, length 17.7 m, width 12.1 m, height 3.8 m, footprint 181 m², closed net area 156.9 m² (garage 68.6 m², auxiliary rooms 88.3 m²), gross volume 687 m³. Shallow foundation, brick walls with ceramic brick finish, roofing of sheet material (cement-fibre board), mains water, sewer and electricity, district heating, natural ventilation. Corners E,N: 641604.16,6598626.09; 641607.1,6598638.85; 641595.01,6598641.66; 641594.12,6598638.13; 641597.99,6598637.24; 641595.95,6598628.08.",
+      "june_use": "Identity, first use and construction type. Technical fields describe the later register state.",
+      "target_supported": false
+    },
+    "F1307784": {
+      "kind": "photo",
+      "date": "2017-06-15",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0622/evidence/F1307784-2017-06-15.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1307784",
+      "pinpoint": "Crop x 800–1700, y 2000–2700 of the 7952 × 5304 frame 2017-06-15-12-40-38",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1307784",
+      "visual_check": "Oblique looking north-west. The long house with the green roof in the lower middle is Ehitajate tn 5; the low grey-roofed garage with red-brown doors at upper left is 5/2; the low ridged shed at left is the cellar 5/3.",
+      "observation": "Low one-storey building of grey-white brick with a gently sloping grey sheet roof, two small roof vents and a small flat-roofed annex at the north-west corner. Three red-brown garage doors in the face toward the concrete yard and a white object beside the left door. A timber pole with stays stands in the yard before it.",
+      "june_use": "Form and openings twelve years after the target.",
+      "target_supported": false
+    },
+    "F143293": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0622/evidence/F143293-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=143293",
+      "pinpoint": "Crop x 4550–5150, y 1250–1750 of the 6000 × 4000 frame 2014-05-16-09-46-08",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 143293",
+      "visual_check": "Oblique from the north, south at the top. The green-roofed long house at left; the low grey roofs right of centre and at bottom are the cellar, the shed and the garage.",
+      "observation": "The garage roof at the bottom of the crop: grey sheets in two planes with the flat annex at one corner; grass and a pile of earth around it.",
+      "june_use": "Roof and setting nine years after the target.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/H0622/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 53.19 m, upper returns p95 56.82 m from 33 returns, height 3.63 m.",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    },
+    "LOD2": {
+      "kind": "other",
+      "date": "2019 survey, model updated 2021",
+      "basis": "Dates stated in the file.",
+      "location": "records/H0622/inputs/later_lod2.json",
+      "pinpoint": "ETAK 302422 faces",
+      "credit": "Maa- ja Ruumiamet, 3D building model from 2019 low-altitude laser scanning",
+      "observation": "Ground 52.62 m, top 56.68 m.",
+      "june_use": "Later measurement of the shell.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/H0622/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Median ground at 1 m: north 52.98 m, east 53.06 m, south 53.5 m, west 52.86–52.93 m.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "identity_and_use": {
+      "state": "measured_later",
+      "detail": "Garage-workshop of the polyclinic plot, Ehitajate tn 5/2, register code 108004373.",
+      "refs": [
+        "EHR",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "june_existence_and_condition": {
+      "state": "observed",
+      "detail": "Standing and in use in summer 2005: whole near-white roof and a vehicle parked against it.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "inferred",
+      "detail": "First used 1959. Pale roof before 2000, in 2005 and 2009; grey sheet roof and red-brown doors in 2017.",
+      "refs": [
+        "EHR",
+        "EARLY",
+        "A05",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "measured_later",
+      "detail": "L-shaped plan about 13.4 × 12.4 m overall: main part about 13.1 × 8.4 m with an arm about 4 × 3.6 m at the north-west; long axis 13° east of north.",
+      "refs": [
+        "EHR",
+        "MAP",
+        "A05"
+      ],
+      "values": {
+        "length_m": 13.4,
+        "width_m": 12.4,
+        "axis_deg": 13.0
+      }
+    },
+    "construction_and_materials": {
+      "state": "measured_later",
+      "detail": "Brick walls, sheet roofing of cement-fibre board; grey-white brick in the 2017 photo.",
+      "refs": [
+        "EHR",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "basement_plinth_raised_voids": {
+      "state": "not_applicable",
+      "detail": "A garage at ground level; no plinth or cellar.",
+      "refs": [
+        "EHR"
+      ],
+      "values": {}
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "measured_later",
+      "detail": "One storey, 3.8 m high by the register and 3.6 m by the 2009 laser data.",
+      "refs": [
+        "EHR",
+        "ALS09"
+      ],
+      "values": {
+        "top95_m": 56.82,
+        "ground_m": 53.19,
+        "register_height_m": 3.8
+      }
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "observed",
+      "detail": "Near-white low roof in 2005; a gently sloping grey sheet roof with two small vents in 2017, with a flat annex roof at the north-west.",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "inferred",
+      "detail": "Yard face with three red-brown garage doors in 2017; in 2005 a vehicle stands before the east side, so the doors most likely faced the yard then as well.",
+      "refs": [
+        "F1307784",
+        "A05"
+      ],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "unknown",
+      "detail": "The far side of the garage-workshop is not seen in any source.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "left_return": {
+      "state": "unknown",
+      "detail": "One end of the garage-workshop shows only as a plain wall in 2017; openings there are not resolved.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "right_return": {
+      "state": "unknown",
+      "detail": "No view shows the other end of the garage-workshop.",
+      "refs": [
+        "F143293"
+      ],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "inferred",
+      "detail": "Small flat-roofed annex about 4 × 3.6 m at the north-west corner.",
+      "refs": [
+        "EHR",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "window_and_door_schedule": {
+      "state": "inferred",
+      "detail": "Three garage doors on the yard side in 2017; windows not resolved.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {
+        "garage_doors": 3
+      }
+    },
+    "balconies_galleries_canopies": {
+      "state": "not_applicable",
+      "detail": "Not a feature of the garage-workshop.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "inferred",
+      "detail": "Vehicle doors at yard level without steps.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "unknown",
+      "detail": "Grey-white brick and red-brown doors in 2017; the 2005 colours are not known.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "not_applicable",
+      "detail": "A service building of the polyclinic plot; no sign belongs to the garage-workshop.",
+      "refs": [
+        "EHR"
+      ],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "measured_later",
+      "detail": "Mains water, sewer and electricity; district heating; natural ventilation.",
+      "refs": [
+        "EHR"
+      ],
+      "values": {}
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "measured_later",
+      "detail": "Level yard: 52.9–53.1 m on the north, east and west, 53.5 m on the south.",
+      "refs": [
+        "WALL19"
+      ],
+      "values": {
+        "north_m": 52.98,
+        "east_m": 53.06,
+        "south_m": 53.5
+      }
+    },
+    "route_to_street_and_next_junction": {
+      "state": "observed",
+      "detail": "Reached from the lane on the north and by the drive along the west side of the main house.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "observed",
+      "detail": "Pale yard on the east side, joined to the drive; gravel lane on the north.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "inferred",
+      "detail": "A timber pole with stays stands in the yard in 2017; it cannot be made out in 2005.",
+      "refs": [
+        "F1307784",
+        "A05"
+      ],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "unknown",
+      "detail": "No fence can be made out round the garage-workshop in 2005.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "observed",
+      "detail": "It is the service building of the plot, with its yard on the east; the cellar building stands 14 m south.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "not_applicable",
+      "detail": "Nothing of the kind belongs to the garage-workshop.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "observed",
+      "detail": "Dense tree crowns against the west side and rough grass to the south.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "observed",
+      "detail": "The depot building Ehitajate tn 7a across the lane to the north, the main house to the south-east, open rough ground to the west.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "observed",
+      "detail": "Summer, full leaf; one red and white vehicle about 6 m long against the east side.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "inferred",
+      "detail": "A small garage-workshop for the vehicles of the polyclinic, with heated rooms beside the garage bays.",
+      "refs": [
+        "EHR",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "inferred",
+      "detail": "The L-shaped roof of 2005 matches the register polygon and the building with its annex seen in 2017.",
+      "refs": [
+        "A05",
+        "EHR",
+        "F1307784"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [],
+  "shared_object_refs": [
+    "O-H0642-YARD-W"
+  ],
+  "parts": [
+    {
+      "id": "P-BODY",
+      "name": "Garage body",
+      "position": "Main part",
+      "description": "Low brick garage with a near-white roof in 2005; three doors to the yard in 2017.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "EHR",
+        "F1307784"
+      ],
+      "values": {
+        "length_m": 13.1,
+        "width_m": 8.4,
+        "garage_doors": 3
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-ANNEX",
+      "name": "Annex",
+      "position": "North-west corner",
+      "description": "Small flat-roofed annex.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
+      "values": {
+        "length_m": 4.0,
+        "width_m": 3.6
+      },
+      "confidence": "medium"
+    }
+  ],
+  "validation": [
+    {
+      "test": "Register polygon and 2006 map outline against the 2005 roof",
+      "result": "Both fit the L-shaped roof.",
+      "limitation": "A roof of this size is only some twenty pixels across at 0.5 m.",
+      "refs": [
+        "EHR",
+        "MAP",
+        "A05"
+      ]
+    },
+    {
+      "test": "2005 roof against the 2014 and 2017 obliques",
+      "result": "Same plan with the annex; the roof is grey rather than near white by 2014.",
+      "limitation": "The obliques are nine and twelve years later.",
+      "refs": [
+        "A05",
+        "F143293",
+        "F1307784"
+      ]
+    }
+  ],
+  "model_limit": "volume"
+}
