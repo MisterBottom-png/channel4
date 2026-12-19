@@ -2662,7 +2662,9 @@
     ],
     "values": {},
     "confidence": "medium",
-    "also_seen_from": [],
+    "also_seen_from": [
+      "H0701"
+    ],
     "owner": "H0669"
   },
   {
@@ -2794,7 +2796,52 @@
     ],
     "values": {},
     "confidence": "medium",
-    "also_seen_from": [],
+    "also_seen_from": [
+      "H0701"
+    ],
     "owner": "H0695"
+  },
+  {
+    "id": "O-H0701-TREE-NE",
+    "name": "Large tree at the north-east corner",
+    "position": "About 641787 E, 6598563 N",
+    "description": "Dark crown about 10 m across in 2005, at the start of the earth track; still there in 2017.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F1307784"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0701"
+  },
+  {
+    "id": "O-H0701-GRASS-W",
+    "name": "Grass strip on the west side",
+    "position": "About 641757–641765 E, 6598523–6598545 N",
+    "description": "Grass between the south half of the platform and the street in 2005.",
+    "status": "observed",
+    "refs": [
+      "A05"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0701"
+  },
+  {
+    "id": "O-H0701-ROAD-SE",
+    "name": "Road curving south-east",
+    "position": "From the south end at about 641765 E, 6598520 N to about 641830 E, 6598460 N",
+    "description": "Pale road about 5 m wide leaving the junction past the south end and curving south-east between the field and the allotments in 2005.",
+    "status": "observed",
+    "refs": [
+      "A05"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0701"
   }
 ]

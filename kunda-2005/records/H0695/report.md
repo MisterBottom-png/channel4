@@ -258,7 +258,7 @@ Outline and roof layout of 2005 match the building photographed in 2014–2017 a
 - **refs**  ["A05"]
 - **values**  {}
 - **confidence**  medium
-- **also seen from**  []
+- **also seen from**  ["H0701"]
 
 ## Validation
 

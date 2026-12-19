@@ -244,7 +244,7 @@ Roof size, off-centre ridge and the two tones of 2005 match the building photogr
 - **refs**  ["A05", "F1307784"]
 - **values**  {}
 - **confidence**  medium
-- **also seen from**  []
+- **also seen from**  ["H0701"]
 
 ### Earth track leaving east
 

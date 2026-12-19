@@ -370,3 +370,9 @@ Last updated 2026-12-19, first research session.
 - OPEN: what the building was in 2005 (searches ET, RU and plain address found nothing). Council permits or the town paper would say.
 - Objects: O-H0695-YARD-E, O-H0695-PLOT-S, O-H0695-VEHICLE, O-H0695-ISLAND (junction island; H0716/H0669/H0701 may share it).
 - Next neighbours confirmed on the index: H0710 = small hipped roof 3 m south; H0716 = red and pale garage row along the lane; H0702 = shed south of Ehitajate tn 1.
+
+## H0701 Pargi põik 3 warehouse — filed (present, partial_detail)
+
+- Register 108004518 "ladu" found by address lookup (brief had no match). 37.0 × 12.4 m, one storey, brick, low gable roof, covered loading platform about 1 m high along the WEST side. Whole roof in 2005 and 2009; derelict with sheets missing in 2014–2017. No 2019 model.
+- Shares O-H0669-YARD (garage yard) and O-H0695-ISLAND (junction island); both source records were rerun from their scripts with H0701 added.
+- OPEN: user in 2005, door count on the platform, eaves height.

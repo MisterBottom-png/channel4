@@ -1,0 +1,666 @@
+{
+  "id": "H0701",
+  "target": "2005-06",
+  "status": "unreviewed",
+  "upstream_action": "massing",
+  "automatic_placement": false,
+  "checks": [
+    "Review footprint identity and splits before using later data.",
+    "No preview height. Investigate instead of assigning the height of a nearby structure."
+  ],
+  "town_frame": "EPSG:3301 in metres. X=E-643000, Y=absolute elevation, Z=6598500-N. Check winding after conversion.",
+  "town_xz_closed_rings": [
+    [
+      [
+        -1227.8,
+        -58.9
+      ],
+      [
+        -1215.2,
+        -55.5
+      ],
+      [
+        -1224.3,
+        -21.3
+      ],
+      [
+        -1236.9,
+        -24.6
+      ],
+      [
+        -1234.4,
+        -34
+      ],
+      [
+        -1227.8,
+        -58.9
+      ]
+    ]
+  ],
+  "building_record": {
+    "id": "H0701",
+    "zone": "Western edge",
+    "epk_year": 2006,
+    "kind": "Ancillary or industrial",
+    "e": 641773.95,
+    "n": 6598540.08,
+    "long_m": 35.5,
+    "short_m": 13.1,
+    "area_m2": 461.9,
+    "axis_deg": 14.9,
+    "match_iou": 0,
+    "parcel_now": "Pargi põik 3",
+    "addr_now": null,
+    "etak": null,
+    "ehr": null,
+    "name_now": null,
+    "first_use": null,
+    "levels_now": null,
+    "etak_h": null,
+    "etak_kind": null,
+    "ehr_h": null,
+    "use_now": null,
+    "ehr_url": null,
+    "locator": "Pargi põik 3",
+    "locator_source": "Parcel",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.503616,
+    "lat": 59.500712,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 57.9,
+    "aerial_rgb": "#e6edea",
+    "pixel_count": 1545,
+    "luma_iqr": 8.4,
+    "near_axis_m": 3.9,
+    "near_axis_type": "tänava telg",
+    "als": null,
+    "lod_update": null,
+    "lod_h": null,
+    "ground_model_m": null,
+    "top_model_m": null,
+    "pitch_model_deg": null,
+    "roof_patches_model": null,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641772.2,
+            6598558.9
+          ],
+          [
+            641784.8,
+            6598555.5
+          ],
+          [
+            641775.7,
+            6598521.3
+          ],
+          [
+            641763.1,
+            6598524.6
+          ],
+          [
+            641765.6,
+            6598534
+          ],
+          [
+            641772.2,
+            6598558.9
+          ]
+        ]
+      ]
+    }
+  },
+  "height_record": {
+    "id": "H0701",
+    "locator": "Pargi põik 3",
+    "zone": "Western edge",
+    "E": 641773.95,
+    "N": 6598540.08,
+    "kind": "Ancillary or industrial",
+    "action": "massing",
+    "aerial05": "form",
+    "match_iou": 0,
+    "status": "single_scan",
+    "ground_2009_m": 58.78,
+    "edge_p10_m": 58.39,
+    "edge_p90_m": 58.91,
+    "edge_relief_m": 0.51,
+    "edge_support_p90_m": 3.39,
+    "centroid_ground_m": 58.84,
+    "ground_check_late_m": 58.73,
+    "returns_2009": 143,
+    "hull_fraction": 0.92,
+    "object_z50_m": 63.24,
+    "object_z95_m": 63.59,
+    "object_h95_m": 4.81,
+    "lod_height_m": null,
+    "lod_ground_m": null,
+    "lod_top_m": null,
+    "lod_scan": null,
+    "etak_height_m": null,
+    "ehr_height_m": null,
+    "levels_later": null,
+    "height_for_preview_m": null,
+    "height_confirmed_2005_m": null,
+    "first_floor_z_2005_m": null,
+    "entrance_step_count_2005": null,
+    "scene_flags": [
+      "no_later_link"
+    ],
+    "review_flags": [],
+    "near_edge_2019_p10_m": 58.39,
+    "near_edge_2019_p90_m": 59.45,
+    "profile_stations_2019": 95,
+    "stations_with_near_far_2019": 95,
+    "offsets_to_check_2019": 2
+  },
+  "timeline": [],
+  "evidence": "evidence.json",
+  "research_needed": {
+    "presence_in_june": null,
+    "physical_system": null,
+    "roof_and_parapet": null,
+    "floor_spacing": null,
+    "floor_datum": null,
+    "front": null,
+    "rear": null,
+    "end_1": null,
+    "end_2": null,
+    "entrances": null,
+    "raised_parts": null,
+    "window_joinery": null,
+    "balconies": null,
+    "finish": null,
+    "yard_objects": null,
+    "access": null,
+    "landscape": null,
+    "known_changes": null,
+    "validation_views": null
+  },
+  "observations": [],
+  "inferred_model_choices": [],
+  "conflicts": [],
+  "unresolved": [],
+  "later_technical": null,
+  "later_lod2": null,
+  "wall_profile_2019": "wall_profile_2019.json",
+  "context_index": {
+    "id": "H0701",
+    "cell": "G0316",
+    "where": "Pargi põik 3",
+    "zone": "Western edge",
+    "kind": "Ancillary or industrial",
+    "action": "massing",
+    "bbox": [
+      641763.1,
+      6598521.3,
+      641784.8,
+      6598558.9
+    ],
+    "same_locator": [],
+    "neighbours": [
+      [
+        "H0669",
+        13.05
+      ],
+      [
+        "H0716",
+        31.89
+      ],
+      [
+        "H0710",
+        46.85
+      ],
+      [
+        "H0633",
+        54.92
+      ],
+      [
+        "H0695",
+        55.3
+      ],
+      [
+        "H0660",
+        58.89
+      ]
+    ],
+    "context": [
+      [
+        "A0463",
+        0.0
+      ],
+      [
+        "A0884",
+        0.0
+      ],
+      [
+        "R3788",
+        0.0
+      ],
+      [
+        "R3810",
+        0.0
+      ],
+      [
+        "R3808",
+        1.95
+      ],
+      [
+        "R3879",
+        3.93
+      ],
+      [
+        "R3875",
+        4.22
+      ],
+      [
+        "A0883",
+        6.54
+      ],
+      [
+        "R3428",
+        6.54
+      ],
+      [
+        "A0887",
+        6.8
+      ],
+      [
+        "R3809",
+        6.8
+      ],
+      [
+        "R3844",
+        6.98
+      ],
+      [
+        "A0890",
+        8.56
+      ],
+      [
+        "R3789",
+        8.56
+      ],
+      [
+        "R3928",
+        8.56
+      ],
+      [
+        "S1416",
+        15.94
+      ],
+      [
+        "R3876",
+        18.2
+      ],
+      [
+        "R3932",
+        19.81
+      ],
+      [
+        "R3878",
+        21.22
+      ],
+      [
+        "A0881",
+        21.39
+      ],
+      [
+        "R3845",
+        21.39
+      ],
+      [
+        "R3530",
+        25.25
+      ],
+      [
+        "R3911",
+        25.93
+      ],
+      [
+        "R3933",
+        25.93
+      ],
+      [
+        "R3923",
+        26.12
+      ],
+      [
+        "A0892",
+        26.54
+      ],
+      [
+        "R3847",
+        27.01
+      ],
+      [
+        "R3877",
+        27.05
+      ],
+      [
+        "S1417",
+        28.31
+      ],
+      [
+        "S1419",
+        28.43
+      ],
+      [
+        "A0875",
+        30.4
+      ],
+      [
+        "R3813",
+        30.4
+      ],
+      [
+        "A0882",
+        31.39
+      ],
+      [
+        "A0888",
+        31.39
+      ],
+      [
+        "R3929",
+        31.39
+      ],
+      [
+        "R3930",
+        31.39
+      ],
+      [
+        "R3931",
+        31.39
+      ],
+      [
+        "R3846",
+        31.53
+      ],
+      [
+        "A0893",
+        32.1
+      ],
+      [
+        "R3811",
+        32.1
+      ],
+      [
+        "R3803",
+        32.75
+      ],
+      [
+        "R3529",
+        33.9
+      ],
+      [
+        "S1391",
+        34.67
+      ],
+      [
+        "A0889",
+        36.05
+      ],
+      [
+        "R3936",
+        36.05
+      ],
+      [
+        "R4006",
+        36.05
+      ],
+      [
+        "R4004",
+        36.09
+      ],
+      [
+        "A0941",
+        37.09
+      ],
+      [
+        "R3819",
+        37.09
+      ],
+      [
+        "R3927",
+        37.88
+      ],
+      [
+        "A0938",
+        38.21
+      ],
+      [
+        "R3849",
+        38.21
+      ],
+      [
+        "A0891",
+        43.14
+      ],
+      [
+        "R3081",
+        43.14
+      ],
+      [
+        "A0857",
+        43.15
+      ],
+      [
+        "R3786",
+        43.15
+      ],
+      [
+        "R3873",
+        43.15
+      ],
+      [
+        "R3812",
+        44.97
+      ],
+      [
+        "A0885",
+        45.14
+      ],
+      [
+        "R4007",
+        45.14
+      ],
+      [
+        "R3739",
+        45.8
+      ],
+      [
+        "R4005",
+        51.51
+      ],
+      [
+        "A0868",
+        54.84
+      ],
+      [
+        "R3796",
+        54.84
+      ],
+      [
+        "R3922",
+        55.44
+      ],
+      [
+        "S1379",
+        56.0
+      ],
+      [
+        "R3807",
+        56.14
+      ],
+      [
+        "R3874",
+        56.14
+      ],
+      [
+        "A0886",
+        56.38
+      ],
+      [
+        "R3787",
+        56.38
+      ],
+      [
+        "R3940",
+        57.24
+      ],
+      [
+        "A1001",
+        57.25
+      ],
+      [
+        "R3848",
+        57.25
+      ],
+      [
+        "A0872",
+        58.11
+      ],
+      [
+        "R3860",
+        58.11
+      ],
+      [
+        "R3851",
+        58.61
+      ],
+      [
+        "R3938",
+        59.36
+      ]
+    ],
+    "checks": [
+      "raised edge to inspect",
+      "height unresolved",
+      "check identity"
+    ]
+  },
+  "map_features_60m": "map_features_60m.json",
+  "nearby_candidates": [
+    {
+      "id": "H0669",
+      "locator": "Pargi põik 1",
+      "bearing_from_bbox_centres_deg": 1.5,
+      "distance_m": 13.05,
+      "action": "massing"
+    },
+    {
+      "id": "H0716",
+      "locator": "Maakoha tee",
+      "bearing_from_bbox_centres_deg": 252.5,
+      "distance_m": 31.89,
+      "action": "massing"
+    },
+    {
+      "id": "H0710",
+      "locator": "Ehitajate tn 1b",
+      "bearing_from_bbox_centres_deg": 260.6,
+      "distance_m": 46.85,
+      "action": "massing"
+    },
+    {
+      "id": "H0633",
+      "locator": "Ehitajate tn 8",
+      "bearing_from_bbox_centres_deg": 337.3,
+      "distance_m": 54.92,
+      "action": "trace_only"
+    },
+    {
+      "id": "H0695",
+      "locator": "Ehitajate tn 1a",
+      "bearing_from_bbox_centres_deg": 277.0,
+      "distance_m": 55.3,
+      "action": "massing"
+    },
+    {
+      "id": "H0660",
+      "locator": "Ehitajate tn 2",
+      "bearing_from_bbox_centres_deg": 309.1,
+      "distance_m": 58.89,
+      "action": "massing"
+    }
+  ],
+  "framing": "60 m from outline is an index only. Inspect the complete yard, adjoining streets and every connected approach.",
+  "discoveries_nearby": [],
+  "suggested_queries_only": [
+    "\"Kunda\" \"Pargi põik 3\" 2005 foto",
+    "\"Kunda\" \"Pargi põik 3\" remont renoveerimine ühistu",
+    "Kunda Pargi põik 3 õu hoov mänguväljak 2003 2004 2006 2007",
+    "Кунда \"Pargi põik 3\" старые фотографии 2005 двор",
+    "Кунда Pargi põik 3 улица ремонт дома фото видео",
+    "Kunda \"Pargi põik 1\" vaade 2005"
+  ],
+  "nearby_classes": {
+    "teedeala": 2,
+    "muu lage": 4,
+    "tänava/platsi serv": 17,
+    "tänava telg": 10,
+    "looduslik rohumaa": 5,
+    "pinnastee": 4,
+    "põõsaharvik": 1,
+    "haljasala": 5,
+    "kohalik tee": 1,
+    "kõlvikupiir": 7,
+    "aed": 2,
+    "jalgrada": 5,
+    "mets": 4,
+    "puittaimede rida": 4,
+    "eraõu": 1,
+    "kapitaalne piirdeaed": 3,
+    "kalmistu": 1,
+    "lehtpuu": 1
+  },
+  "notes": [],
+  "part_notes": [],
+  "additional_review": [],
+  "raised_edge_leads": [
+    {
+      "id": "H0701",
+      "edge": "3",
+      "first_station_m": "0.86",
+      "last_station_m": "8.86",
+      "n_stations": "9",
+      "edge_offset_m": "2.75",
+      "drop_m": "1.0",
+      "start_E": "641760.66",
+      "start_N": "6598526.14",
+      "end_E": "641762.72",
+      "end_N": "6598533.87",
+      "source": "2019 ALS",
+      "use": "review_only"
+    },
+    {
+      "id": "H0701",
+      "edge": "4",
+      "first_station_m": "1.88",
+      "last_station_m": "24.88",
+      "n_stations": "24",
+      "edge_offset_m": "3.25",
+      "drop_m": "0.88",
+      "start_E": "641762.94",
+      "start_N": "6598536.65",
+      "end_E": "641768.83",
+      "end_N": "6598558.88",
+      "source": "2019 ALS",
+      "use": "review_only"
+    }
+  ]
+}
