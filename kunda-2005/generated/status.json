@@ -1,9 +1,9 @@
 {
   "target": "2005-06",
-  "next": "L0753",
+  "next": "G0411",
   "structure_states": {
-    "open": 1181,
-    "filed": 22
+    "open": 1178,
+    "filed": 25
   },
   "area_states": {
     "filed": 22,
@@ -12,7 +12,7 @@
   "structure_decisions": {
     "present": 18,
     "uncertain": 1,
-    "excluded": 3
+    "excluded": 6
   },
   "area_decisions": {
     "limited": 22
