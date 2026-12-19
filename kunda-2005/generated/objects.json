@@ -2755,7 +2755,9 @@
     ],
     "values": {},
     "confidence": "medium",
-    "also_seen_from": [],
+    "also_seen_from": [
+      "H0710"
+    ],
     "owner": "H0695"
   },
   {
@@ -2874,5 +2876,34 @@
     "confidence": "low",
     "also_seen_from": [],
     "owner": "H0702"
+  },
+  {
+    "id": "O-H0710-PLOT-W",
+    "name": "Small plot west of the building",
+    "position": "About 641696–641703 E, 6598526–6598536 N",
+    "description": "Pale lines round dark squares in 2005, like paths between beds; a terrace and garden of the care home by 2014.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F143293"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [],
+    "owner": "H0710"
+  },
+  {
+    "id": "O-H0710-LINE-N",
+    "name": "Thin dark line north of the building",
+    "position": "From about 641705.5 E, 6598538.5 N to 641707 E, 6598543.5 N",
+    "description": "A straight dark line about 5 m long and under 1 m wide on the pale concrete in the 2005 image; possibly the shadow of a pole or mast standing at its south end.",
+    "status": "observed",
+    "refs": [
+      "A05"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [],
+    "owner": "H0710"
   }
 ]

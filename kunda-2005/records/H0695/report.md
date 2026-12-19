@@ -225,7 +225,7 @@ Outline and roof layout of 2005 match the building photographed in 2014–2017 a
 - **refs**  ["A05", "F1033182"]
 - **values**  {}
 - **confidence**  medium
-- **also seen from**  []
+- **also seen from**  ["H0710"]
 
 ### Small plot south of the west wing
 

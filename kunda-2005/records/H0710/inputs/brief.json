@@ -1,0 +1,542 @@
+{
+  "id": "H0710",
+  "target": "2005-06",
+  "status": "unreviewed",
+  "upstream_action": "massing",
+  "automatic_placement": false,
+  "checks": [
+    "Review footprint identity and splits before using later data.",
+    "No preview height. Investigate instead of assigning the height of a nearby structure."
+  ],
+  "town_frame": "EPSG:3301 in metres. X=E-643000, Y=absolute elevation, Z=6598500-N. Check winding after conversion.",
+  "town_xz_closed_rings": [
+    [
+      [
+        -1293,
+        -36
+      ],
+      [
+        -1282.9,
+        -33.5
+      ],
+      [
+        -1285.5,
+        -23.3
+      ],
+      [
+        -1295.5,
+        -25.8
+      ],
+      [
+        -1293,
+        -36
+      ]
+    ]
+  ],
+  "building_record": {
+    "id": "H0710",
+    "zone": "Western edge",
+    "epk_year": 2006,
+    "kind": "Ancillary or industrial",
+    "e": 641710.78,
+    "n": 6598529.66,
+    "long_m": 10.5,
+    "short_m": 10.4,
+    "area_m2": 108.9,
+    "axis_deg": 13.9,
+    "match_iou": 0,
+    "parcel_now": "Ehitajate tn 1b",
+    "addr_now": null,
+    "etak": null,
+    "ehr": null,
+    "name_now": null,
+    "first_use": null,
+    "levels_now": null,
+    "etak_h": null,
+    "etak_kind": null,
+    "ehr_h": null,
+    "use_now": null,
+    "ehr_url": null,
+    "locator": "Ehitajate tn 1b",
+    "locator_source": "Parcel",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.502495,
+    "lat": 59.500639,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 19.6,
+    "aerial_rgb": "#bcc1b4",
+    "pixel_count": 340,
+    "luma_iqr": 75.4,
+    "near_axis_m": 20.3,
+    "near_axis_type": "kohalik tee",
+    "als": null,
+    "lod_update": null,
+    "lod_h": null,
+    "ground_model_m": null,
+    "top_model_m": null,
+    "pitch_model_deg": null,
+    "roof_patches_model": null,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641707,
+            6598536
+          ],
+          [
+            641717.1,
+            6598533.5
+          ],
+          [
+            641714.5,
+            6598523.3
+          ],
+          [
+            641704.5,
+            6598525.8
+          ],
+          [
+            641707,
+            6598536
+          ]
+        ]
+      ]
+    }
+  },
+  "height_record": {
+    "id": "H0710",
+    "locator": "Ehitajate tn 1b",
+    "zone": "Western edge",
+    "E": 641710.78,
+    "N": 6598529.66,
+    "kind": "Ancillary or industrial",
+    "action": "massing",
+    "aerial05": "form",
+    "match_iou": 0,
+    "status": "single_scan",
+    "ground_2009_m": 57.23,
+    "edge_p10_m": 57.09,
+    "edge_p90_m": 57.72,
+    "edge_relief_m": 0.62,
+    "edge_support_p90_m": 1.91,
+    "centroid_ground_m": 57.34,
+    "ground_check_late_m": 57.29,
+    "returns_2009": 30,
+    "hull_fraction": 0.79,
+    "object_z50_m": 62.01,
+    "object_z95_m": 63.27,
+    "object_h95_m": 6.04,
+    "lod_height_m": null,
+    "lod_ground_m": null,
+    "lod_top_m": null,
+    "lod_scan": null,
+    "etak_height_m": null,
+    "ehr_height_m": null,
+    "levels_later": null,
+    "height_for_preview_m": null,
+    "height_confirmed_2005_m": null,
+    "first_floor_z_2005_m": null,
+    "entrance_step_count_2005": null,
+    "scene_flags": [
+      "no_later_link"
+    ],
+    "review_flags": [],
+    "near_edge_2019_p10_m": 56.85,
+    "near_edge_2019_p90_m": 57.58,
+    "profile_stations_2019": 40,
+    "stations_with_near_far_2019": 40,
+    "offsets_to_check_2019": 0
+  },
+  "timeline": [],
+  "evidence": "evidence.json",
+  "research_needed": {
+    "presence_in_june": null,
+    "physical_system": null,
+    "roof_and_parapet": null,
+    "floor_spacing": null,
+    "floor_datum": null,
+    "front": null,
+    "rear": null,
+    "end_1": null,
+    "end_2": null,
+    "entrances": null,
+    "raised_parts": null,
+    "window_joinery": null,
+    "balconies": null,
+    "finish": null,
+    "yard_objects": null,
+    "access": null,
+    "landscape": null,
+    "known_changes": null,
+    "validation_views": null
+  },
+  "observations": [],
+  "inferred_model_choices": [],
+  "conflicts": [],
+  "unresolved": [],
+  "later_technical": null,
+  "later_lod2": null,
+  "wall_profile_2019": "wall_profile_2019.json",
+  "context_index": {
+    "id": "H0710",
+    "cell": "G0316",
+    "where": "Ehitajate tn 1b",
+    "zone": "Western edge",
+    "kind": "Ancillary or industrial",
+    "action": "massing",
+    "bbox": [
+      641704.5,
+      6598523.3,
+      641717.1,
+      6598536.0
+    ],
+    "same_locator": [],
+    "neighbours": [
+      [
+        "H0695",
+        3.37
+      ],
+      [
+        "H0716",
+        8.66
+      ],
+      [
+        "H0683",
+        30.21
+      ],
+      [
+        "H0660",
+        35.07
+      ],
+      [
+        "H0702",
+        35.96
+      ],
+      [
+        "H0701",
+        46.85
+      ],
+      [
+        "H0669",
+        59.05
+      ]
+    ],
+    "context": [
+      [
+        "A0463",
+        0.0
+      ],
+      [
+        "A0938",
+        0.0
+      ],
+      [
+        "A1001",
+        0.0
+      ],
+      [
+        "R3848",
+        0.0
+      ],
+      [
+        "R3849",
+        0.0
+      ],
+      [
+        "R3851",
+        0.0
+      ],
+      [
+        "A0996",
+        2.27
+      ],
+      [
+        "R3602",
+        2.27
+      ],
+      [
+        "R3850",
+        2.27
+      ],
+      [
+        "A0941",
+        11.08
+      ],
+      [
+        "R3812",
+        11.08
+      ],
+      [
+        "R3839",
+        11.1
+      ],
+      [
+        "T0112",
+        17.99
+      ],
+      [
+        "R3819",
+        19.18
+      ],
+      [
+        "R3923",
+        20.31
+      ],
+      [
+        "A0883",
+        20.79
+      ],
+      [
+        "R3844",
+        20.79
+      ],
+      [
+        "R3791",
+        21.03
+      ],
+      [
+        "R3877",
+        22.02
+      ],
+      [
+        "R3878",
+        24.55
+      ],
+      [
+        "A0881",
+        25.1
+      ],
+      [
+        "R3845",
+        25.1
+      ],
+      [
+        "R4004",
+        25.73
+      ],
+      [
+        "R3933",
+        27.14
+      ],
+      [
+        "R3875",
+        30.17
+      ],
+      [
+        "R3876",
+        30.17
+      ],
+      [
+        "A0893",
+        30.44
+      ],
+      [
+        "R3811",
+        30.44
+      ],
+      [
+        "A0875",
+        30.61
+      ],
+      [
+        "R3813",
+        30.61
+      ],
+      [
+        "R3927",
+        32.66
+      ],
+      [
+        "A0884",
+        38.76
+      ],
+      [
+        "R3810",
+        38.76
+      ],
+      [
+        "R3934",
+        41.2
+      ],
+      [
+        "R3942",
+        41.2
+      ],
+      [
+        "R3428",
+        42.51
+      ],
+      [
+        "R3808",
+        43.62
+      ],
+      [
+        "A0926",
+        45.04
+      ],
+      [
+        "R3879",
+        45.06
+      ],
+      [
+        "R3932",
+        45.06
+      ],
+      [
+        "R3911",
+        45.38
+      ],
+      [
+        "S1416",
+        46.68
+      ],
+      [
+        "R3802",
+        46.9
+      ],
+      [
+        "A0924",
+        47.24
+      ],
+      [
+        "R3792",
+        47.24
+      ],
+      [
+        "R4008",
+        47.93
+      ],
+      [
+        "A0925",
+        48.29
+      ],
+      [
+        "S1415",
+        49.78
+      ],
+      [
+        "R3793",
+        50.27
+      ],
+      [
+        "A0887",
+        51.57
+      ],
+      [
+        "R3809",
+        51.57
+      ],
+      [
+        "R4005",
+        52.0
+      ],
+      [
+        "R3530",
+        56.59
+      ],
+      [
+        "R3803",
+        58.74
+      ]
+    ],
+    "checks": [
+      "height unresolved",
+      "check identity"
+    ]
+  },
+  "map_features_60m": "map_features_60m.json",
+  "nearby_candidates": [
+    {
+      "id": "H0695",
+      "locator": "Ehitajate tn 1a",
+      "bearing_from_bbox_centres_deg": 329.6,
+      "distance_m": 3.37,
+      "action": "massing"
+    },
+    {
+      "id": "H0716",
+      "locator": "Maakoha tee",
+      "bearing_from_bbox_centres_deg": 104.6,
+      "distance_m": 8.66,
+      "action": "massing"
+    },
+    {
+      "id": "H0683",
+      "locator": "Ehitajate tn 1",
+      "bearing_from_bbox_centres_deg": 300.4,
+      "distance_m": 30.21,
+      "action": "massing"
+    },
+    {
+      "id": "H0660",
+      "locator": "Ehitajate tn 2",
+      "bearing_from_bbox_centres_deg": 358.5,
+      "distance_m": 35.07,
+      "action": "massing"
+    },
+    {
+      "id": "H0702",
+      "locator": "Ehitajate tn 1",
+      "bearing_from_bbox_centres_deg": 281.3,
+      "distance_m": 35.96,
+      "action": "massing"
+    },
+    {
+      "id": "H0701",
+      "locator": "Pargi põik 3",
+      "bearing_from_bbox_centres_deg": 80.6,
+      "distance_m": 46.85,
+      "action": "massing"
+    },
+    {
+      "id": "H0669",
+      "locator": "Pargi põik 1",
+      "bearing_from_bbox_centres_deg": 52.7,
+      "distance_m": 59.05,
+      "action": "massing"
+    }
+  ],
+  "framing": "60 m from outline is an index only. Inspect the complete yard, adjoining streets and every connected approach.",
+  "discoveries_nearby": [],
+  "suggested_queries_only": [
+    "\"Kunda\" \"Ehitajate 1b\" 2005 foto",
+    "\"Kunda\" \"Ehitajate tn 1b\" remont renoveerimine ühistu",
+    "Kunda Ehitajate 1b õu hoov mänguväljak 2003 2004 2006 2007",
+    "Кунда \"Ehitajate 1b\" старые фотографии 2005 двор",
+    "Кунда Ehitajate 1b улица ремонт дома фото видео",
+    "Kunda \"Ehitajate tn 1a\" vaade 2005"
+  ],
+  "nearby_classes": {
+    "teedeala": 1,
+    "eraõu": 1,
+    "haljasala": 6,
+    "kapitaalne piirdeaed": 6,
+    "kõlvikupiir": 2,
+    "looduslik rohumaa": 1,
+    "aed": 2,
+    "ehitise selgitav kiri": 1,
+    "tänava/platsi serv": 14,
+    "kohalik tee": 1,
+    "muu lage": 3,
+    "tänava telg": 11,
+    "puittaimede rida": 3,
+    "põõsaharvik": 1,
+    "lehtpuuharvik": 1
+  },
+  "notes": [],
+  "part_notes": [],
+  "additional_review": [],
+  "raised_edge_leads": []
+}

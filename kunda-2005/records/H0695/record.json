@@ -564,7 +564,9 @@
       ],
       "values": {},
       "confidence": "medium",
-      "also_seen_from": []
+      "also_seen_from": [
+        "H0710"
+      ]
     },
     {
       "id": "O-H0695-PLOT-S",

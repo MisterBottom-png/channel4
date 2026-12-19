@@ -380,3 +380,9 @@ Last updated 2026-12-19, first research session.
 ## H0702 shed of Ehitajate tn 1 — filed (present, partial_detail)
 
 - Unregistered shed row 22.8 × 6.8 m on the house plot, on a 1 m bank south of the house; pale gable roof in 2005, mossy diamond tiles in 2016; one door seen in the east gable (2017). Long sides never seen. Shares O-H0683-SOUTH-BUSHES.
+
+## H0710 Ehitajate tn 1b — filed (present, partial_detail)
+
+- Register 108004244 found by address lookup: "ladu /end raadioamatöör.klubi/" (warehouse, former radio amateurs' club). Square 9.5 × 10 m, one storey, steep hipped roof (top 6 m), white render in 2014; decaying by 2016.
+- OPEN: when the club used it; a thin dark line north of it in 2005 (O-H0710-LINE-N) may be a mast shadow. Searches ET and RU for a Kunda radio club found nothing; try erau.ee history pages directly.
+- Shares O-H0695-YARD-E.
