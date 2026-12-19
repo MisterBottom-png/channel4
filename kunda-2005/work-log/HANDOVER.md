@@ -215,3 +215,11 @@ Last updated 2026-12-19, first research session.
 
 - H0491 (present, partial detail): panel block of 1981, register 108004493, association 80113362. KEY POINT: fully renovated May–December 2018; end walls, plinth and stairwells were still unrepaired in 2010–2013. So the May 2014 and June 2017 obliques show the old walls: pale panels, six balcony stacks (1, 2, 2, 1) with dark red-brown fronts and four canopied doors on the south-east, four recessed stair bays with rear steps on the north-west. Near-black patched felt roof in 2005. Owns O-H0491-PARKING-SE; carries O-H0417-COURT-SE and O-H0417-ROUND-PATCH.
 - The pharmacy Mäe tn 18a (L0750) joins its south-west end: blue-grey flat roof about 22 × 18 m in 2005; one storey, shop front with blue sign and arched porch in 2017. Not yet filed. Fotoladu crops: 1307784 x 2100–3450, y 1150–1600; 143293 x 3560–4500, y 2180–2560.
+
+## Market place Pioneeri tn 1 / 1a (filed)
+
+- In 2005 a small market stood south of the shop hall: a paved court with three red-roofed stalls in a row (H0565 west, H0566 middle, new find N0004 east), a box cabin on the grass strip (H0558, plot Pioneeri tn 1a, still there 2014–2017) and a white kiosk further north (new find N0005, gone by 2017). The stalls were there before 2000 and gone by May 2014. O-H0565-COURT is owned by H0565.
+- No register records (both plots hold no buildings) and no web source on the Kunda market. Leads: town council street-trading rules of 2008 and 2016 on riigiteataja.ee; town paper viru-nigula.ee "mai_juuni2010.pdf".
+- Still unrecorded small things on the court in 2005: a white roof about 3 × 4 m near 641748.5 E, 6598706 N and a cream object about 2 × 3 m just south of it (described inside O-H0565-COURT only).
+- Discoveries are added with `python3 kunda.py add PARENT_ID E N "label" "why"` (the first argument is the parent record, not the new ID), then `open N000x`.
+- Next in queue: L0750 (pharmacy Mäe tn 18a).

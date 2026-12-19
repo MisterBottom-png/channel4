@@ -1790,6 +1790,26 @@
     "owner": "H0491"
   },
   {
+    "id": "O-H0565-COURT",
+    "name": "Market court at Pioneeri tn 1",
+    "position": "About 641750–641776 E, 6598692–6598712 N",
+    "description": "Pale paved court about 24 × 20 m east of the street south of the shop hall, with a row of three red-roofed stalls along its south side, a small white-roofed hut about 3 × 4 m and a cream object about 2 × 3 m at its west edge, dense tree crowns on its north and south sides and a hedge strip on the west. The paved court and its outline are the same before 2000. By 2014 it is empty.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "F143293"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [
+      "H0566",
+      "N0004",
+      "H0558"
+    ],
+    "owner": "H0565"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",

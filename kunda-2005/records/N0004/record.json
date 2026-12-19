@@ -1,0 +1,526 @@
+{
+  "id": "N0004",
+  "target": "2005-06",
+  "summary": "The east one of three roofed market stalls that stood in a row on the paved market court at Pioneeri tn 1, south of the shop hall Mäe tn 33. In summer 2005 it shows as a dark red roof about 3.5 × 6.0 m, long axis north–south, with a black shadow about 2 m deep at its north end, so it was a roofed stand of roughly 2.5 m height and not a table. Three marks stand in the same row before 2000. The court is empty in 2014 and 2017, so the stall was removed between 2009 and 2014. Walls, counter side and what was sold are not known; no photo or written record of the Kunda market place was found.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP"
+  ],
+  "reason": "The 2005 orthophoto shows a dark red roof with a shadow at the place, one of three alike in a row on a paved court.",
+  "linked_ids": [
+    "H0566",
+    "H0565",
+    "H0558"
+  ],
+  "conflicts": [
+    "Height is only estimated from the shadow (about 2 m deep where two-storey houses throw 4–5 m).",
+    "It has no outline on the 2006 map although its two neighbours have; size and axis are read from the 0.5 m image and are rough."
+  ],
+  "follow_up": [
+    "A ground photo of the Kunda market place from 2003–2007.",
+    "Who ran the market and when the stalls were removed (2009–2014); town council trading rules of 2008 may name the place."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/N0004/inputs/aerial-2005.png",
+        "query": "Direct inspection at 4× and of the centre at 8×",
+        "outcome": "Dark red roof about 3.5 × 6.0 m, long axis north–south, black shadow at its north end; the east one of three in a row on a pale paved court.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/N0004/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Side-by-side with 2005",
+        "outcome": "Earlier composite: a pale paved court with three short dark marks in a row, the three stalls or their shadows. 2009 mosaic: red and white marks at the stall row, fewer and less regular than in 2005; trees larger.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/N0004/inputs/index.png",
+        "query": "Outline and neighbours",
+        "outcome": "No outline at the point. The stalls H0566 and H0565 are 6 and 12 m west; the road to Pargi street 20 m east.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=Kunda%20turg%20Pioneeri%20t%C3%A4nav%20turuplats%20m%C3%BC%C3%BCgikioskid%20Kunda%20linna%20turg%202005",
+        "query": "Kunda turg Pioneeri tänav turuplats müügikioskid Kunda linna turg 2005 (run with the session search tool; one search serves the whole market place, here the east stall)",
+        "outcome": "Eighteen results: a Kunda street-trading regulation of 2016 (which replaced one of 2008), a town paper issue of 2010 without market content, and market news from Tallinn. No photo or description of the Kunda market place.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%D1%80%D1%8B%D0%BD%D0%BE%D0%BA%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9F%D0%B8%D0%BE%D0%BD%D0%B5%D1%8D%D1%80%D0%B8%20%D1%82%D0%BE%D1%80%D0%B3%D0%BE%D0%B2%D1%8B%D0%B5%20%D0%BB%D0%B0%D1%80%D1%8C%D0%BA%D0%B8%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%BE%D0%B9%20%D1%80%D1%8B%D0%BD%D0%BE%D0%BA%20%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%202005",
+        "query": "Кунда рынок улица Пионеэри торговые ларьки городской рынок Кунда 2005 (run with the session search tool; one search serves the whole market place, here the east stall)",
+        "outcome": "Eleven results on markets in Russian towns; the only Kunda hits are a railway station photo and the same trading regulation.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://livekluster.ehr.ee/api/geoinfo/v1/getgeoobjectsbyaddress?address=Kunda%20Pioneeri%20tn%201",
+        "query": "Register lookup by the addresses Pioneeri tn 1 and Pioneeri tn 1a",
+        "outcome": "Pioneeri tn 1 is a municipal land parcel (34501:001:0083) and Pioneeri tn 1a a private one (34501:005:0090). Neither has a registered building; only pipes, street lighting and road surfaces are listed. So the east stall has no register record and no date.",
+        "refs": [
+          "MAP"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/N0004/inputs",
+        "query": "context-ground.csv",
+        "outcome": "Ground 53.75 m. No height return; height estimated from the shadow only.",
+        "refs": [
+          "GRND"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=1307784",
+        "query": "Oblique frames 1307784 (2017, from south-east) and 143293 (2014, from north) enlarged at full resolution",
+        "outcome": "Court empty of stalls in 2014 and 2017.",
+        "refs": [
+          "F1307784",
+          "F143293"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/N0004/inputs/aerial-2005.png",
+      "pinpoint": "Whole crop at 4×; centre at 8×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The three red oblongs in a row in the middle of the crop; this is the right one.",
+      "observation": "On a pale paved court a row of three small roofs side by side, each about 3.5 m wide and 6 m long with the long axis north–south and a black shadow about 2 m deep at the north end. The west one is pale pink-red, the middle and east ones darker red. This record is the east one, dark red. West of the row stand a small white roof about 3 × 4 m and a cream object about 2 × 3 m; dense dark tree crowns close the court on the north and south.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/N0004/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Earlier composite: a pale paved court with three short dark marks in a row, the three stalls or their shadows.",
+      "june_use": "Older than 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/N0004/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "2009 mosaic: red and white marks at the stall row, fewer and less regular than in 2005; trees larger.",
+      "june_use": "Four years after the target.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/N0004/inputs/index.png",
+      "pinpoint": "Teal outline N0004 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Yellow outlines of the two neighbouring stalls left of the centre of the index.",
+      "observation": "No outline at the point; the outlines of H0565 and H0566 lie 6 and 12 m west of it.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "F1307784": {
+      "kind": "photo",
+      "date": "2017-06-15",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/N0004/evidence/F1307784-2017-06-15.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1307784",
+      "pinpoint": "Crop x 2980–3500, y 2200–2640 of the 7952 × 5304 frame 2017-06-15-12-40-38, enlarged 3×",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1307784",
+      "visual_check": "Oblique looking north-west. The paved court with a white tent at lower left is the old stall court; the small grey-white box on the grass at left is the cabin H0558; flag poles of the shop hall at upper right.",
+      "observation": "The stall court is an empty paved square about 20 × 20 m with a white tent and a few traders at its west edge; no fixed stall stands on it. On the paved front to the north a green tent stall, a blue car and goods laid on the ground, where the white kiosk stood in 2005. On the grass strip west of the court a small grey-white box cabin with a flat rust-streaked roof and ribbed walls, about 5 × 3 m and a little over 2 m high, beside a clipped hedge. Three large round tree crowns between the court and the paved front.",
+      "june_use": "Shows the court after the stalls were removed.",
+      "target_supported": false
+    },
+    "F143293": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/N0004/evidence/F143293-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=143293",
+      "pinpoint": "Crop x 3380–3760, y 1460–1840 of the 6000 × 4000 frame 2014-05-16-09-46-08, enlarged 4×",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 143293",
+      "visual_check": "Oblique from the north, south at the top. The paved court at upper middle; the white box on the grass strip at right of centre.",
+      "observation": "The stall court is an empty paved square with a row of four small planters along its east edge and no stalls. The box cabin stands on the grass strip: white-grey ribbed walls without windows on the two sides in view, flat roof with rust stains, a pole beside it.",
+      "june_use": "Shows the court empty nine years after the target.",
+      "target_supported": false
+    },
+    "GRND": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Sample year column in the file.",
+      "location": "records/N0004/inputs/context-ground.csv",
+      "pinpoint": "Rows within 6 m of 641767.5 E, 6598698 N",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning ground grid at 5 m",
+      "observation": "Six grid points round the place: 53.69–53.81 m.",
+      "june_use": "Ground level only.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "basement_plinth_raised_voids": {
+      "state": "not_applicable",
+      "detail": "A small single-cell market structure; there is nothing to record for a plinth.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "not_applicable",
+      "detail": "A small single-cell market structure; there is nothing to record for wings.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "balconies_galleries_canopies": {
+      "state": "not_applicable",
+      "detail": "A small single-cell market structure; there is nothing to record for balconies.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "identity_and_use": {
+      "state": "observed",
+      "detail": "Roofed market stall, the east of three, on the municipal market court Pioneeri tn 1.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "june_existence_and_condition": {
+      "state": "observed",
+      "detail": "Standing in summer 2005 with a whole roof.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "inferred",
+      "detail": "One of three stalls on the court before 2000; standing in 2005; marks still at the row in 2009; court empty by May 2014.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "LATE",
+        "F143293",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "inferred",
+      "detail": "About 6.0 × 3.5 m, long axis 13.0° east of north.",
+      "refs": [
+        "MAP",
+        "A05"
+      ],
+      "values": {
+        "length_m": 6.0,
+        "width_m": 3.5,
+        "axis_deg": 13.0
+      }
+    },
+    "construction_and_materials": {
+      "state": "unknown",
+      "detail": "Frame and wall material of the east stall are not known; the red roof may be painted sheet metal or red tarpaulin.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "inferred",
+      "detail": "One low level; about 2.5 m high by the 2 m shadow, set against 4–5 m shadows of the two-storey houses near by.",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "height_estimate_m": 2.5
+      }
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "observed",
+      "detail": "Dark red roof, single plane or low pitch; not readable beyond colour and outline.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "unknown",
+      "detail": "Counter side of the east stall unknown; the open court lies on its north.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "unknown",
+      "detail": "The rear of the east stall cannot be seen in a vertical image.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "left_return": {
+      "state": "unknown",
+      "detail": "The sides of the east stall are not seen in any 2005 source.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "right_return": {
+      "state": "unknown",
+      "detail": "No view from 2005 shows the other side of the east stall.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "window_and_door_schedule": {
+      "state": "unknown",
+      "detail": "Openings of the east stall cannot be seen from above.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "unknown",
+      "detail": "The serving or door side of the east stall is not known.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "observed",
+      "detail": "Roof dark red.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "unknown",
+      "detail": "What was sold from the east stall and what signs it carried are not known.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "unknown",
+      "detail": "No wire or pipe to the east stall can be made out.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "measured_later",
+      "detail": "Level paved court at about 53.75 m.",
+      "refs": [
+        "GRND"
+      ],
+      "values": {
+        "ground_m": 53.75
+      }
+    },
+    "route_to_street_and_next_junction": {
+      "state": "observed",
+      "detail": "On the paved court 15 m east of the street that runs south from the shop hall; the cross street lies 20 m south.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "observed",
+      "detail": "Pale paving of the court on all sides.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "unknown",
+      "detail": "Nothing of this kind can be resolved beside the east stall in 2005.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "observed",
+      "detail": "No fence; the court is open to the street on the west and closed by trees on the north and south.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "observed",
+      "detail": "One of a row of three stalls on the market court.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "unknown",
+      "detail": "Tables, benches or bins near the east stall cannot be told apart at this scale.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "observed",
+      "detail": "Dense dark tree crowns directly south of the stall row and north of the court.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "observed",
+      "detail": "The other two stalls beside it; shop hall Mäe tn 33 50 m north; the office building of Pargi tn 30 40 m east across the road.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "observed",
+      "detail": "Summer, full leaf; no vehicle or crowd can be made out on the court.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "inferred",
+      "detail": "A fixed covered stand of a small-town market, in use since before 2000.",
+      "refs": [
+        "A05",
+        "EARLY"
+      ],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "inferred",
+      "detail": "Roof and shadow at the place in 2005; three marks in the row before 2000; nothing there in 2014.",
+      "refs": [
+        "A05",
+        "LATE",
+        "F143293"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [],
+  "shared_object_refs": [
+    "O-H0565-COURT"
+  ],
+  "parts": [
+    {
+      "id": "P-BODY",
+      "name": "Body",
+      "position": "Whole outline",
+      "description": "Roofed stall with a dark red roof.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {
+        "length_m": 6.0,
+        "width_m": 3.5,
+        "axis_deg": 13.0
+      },
+      "confidence": "medium"
+    }
+  ],
+  "validation": [
+    {
+      "test": "Map index against the 2005 image",
+      "result": "No outline at the point; the outlines of H0565 and H0566 sit on the two roofs west of it.",
+      "limitation": "At 0.5 m a roof of this size is only a few pixels across.",
+      "refs": [
+        "MAP",
+        "A05"
+      ]
+    },
+    {
+      "test": "2005 roof against the 2009 image and the 2014 and 2017 obliques",
+      "result": "Marks at the row in 2009; empty court in 2014 and 2017.",
+      "limitation": "The obliques are nine and twelve years later.",
+      "refs": [
+        "A05",
+        "LATE",
+        "F143293",
+        "F1307784"
+      ]
+    }
+  ],
+  "model_limit": "volume"
+}

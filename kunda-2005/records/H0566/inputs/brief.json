@@ -1,0 +1,637 @@
+{
+  "id": "H0566",
+  "target": "2005-06",
+  "status": "unreviewed",
+  "upstream_action": "check",
+  "automatic_placement": false,
+  "checks": [
+    "Resolve the original action before authoring geometry. Preserve exclusions, construction stages and review flags.",
+    "Review footprint identity and splits before using later data.",
+    "No preview height. Investigate instead of assigning the height of a nearby structure."
+  ],
+  "town_frame": "EPSG:3301 in metres. X=E-643000, Y=absolute elevation, Z=6598500-N. Check winding after conversion.",
+  "town_xz_closed_rings": [
+    [
+      [
+        -1240.9,
+        -196.9
+      ],
+      [
+        -1239.7,
+        -202
+      ],
+      [
+        -1236.6,
+        -201.2
+      ],
+      [
+        -1237.7,
+        -196.1
+      ],
+      [
+        -1240.9,
+        -196.9
+      ]
+    ]
+  ],
+  "building_record": {
+    "id": "H0566",
+    "zone": "Western edge",
+    "epk_year": 2006,
+    "kind": "Ancillary or industrial",
+    "e": 641761.27,
+    "n": 6598699.04,
+    "long_m": 5.3,
+    "short_m": 3.3,
+    "area_m2": 17,
+    "axis_deg": 13.2,
+    "match_iou": 0,
+    "parcel_now": "Pioneeri tn 1",
+    "addr_now": null,
+    "etak": null,
+    "ehr": null,
+    "name_now": null,
+    "first_use": null,
+    "levels_now": null,
+    "etak_h": null,
+    "etak_kind": null,
+    "ehr_h": null,
+    "use_now": null,
+    "ehr_url": null,
+    "locator": "Pioneeri tn 1",
+    "locator_source": "Parcel",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.503497,
+    "lat": 59.502142,
+    "aerial05": "unclear",
+    "action": "check",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 18.5,
+    "aerial_rgb": "#a67e7c",
+    "pixel_count": 23,
+    "luma_iqr": 85.6,
+    "near_axis_m": 18,
+    "near_axis_type": "tänava telg",
+    "als": null,
+    "lod_update": null,
+    "lod_h": null,
+    "ground_model_m": null,
+    "top_model_m": null,
+    "pitch_model_deg": null,
+    "roof_patches_model": null,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641759.1,
+            6598696.9
+          ],
+          [
+            641760.3,
+            6598702
+          ],
+          [
+            641763.4,
+            6598701.2
+          ],
+          [
+            641762.3,
+            6598696.1
+          ],
+          [
+            641759.1,
+            6598696.9
+          ]
+        ]
+      ]
+    }
+  },
+  "height_record": {
+    "id": "H0566",
+    "locator": "Pioneeri tn 1",
+    "zone": "Western edge",
+    "E": 641761.27,
+    "N": 6598699.04,
+    "kind": "Ancillary or industrial",
+    "action": "check",
+    "aerial05": "unclear",
+    "match_iou": 0,
+    "status": "hold",
+    "ground_2009_m": 53.77,
+    "edge_p10_m": 53.71,
+    "edge_p90_m": 53.81,
+    "edge_relief_m": 0.1,
+    "edge_support_p90_m": 0.99,
+    "centroid_ground_m": 53.76,
+    "ground_check_late_m": 53.58,
+    "returns_2009": 0,
+    "hull_fraction": null,
+    "object_z50_m": null,
+    "object_z95_m": null,
+    "object_h95_m": null,
+    "lod_height_m": null,
+    "lod_ground_m": null,
+    "lod_top_m": null,
+    "lod_scan": null,
+    "etak_height_m": null,
+    "ehr_height_m": null,
+    "levels_later": null,
+    "height_for_preview_m": null,
+    "height_confirmed_2005_m": null,
+    "first_floor_z_2005_m": null,
+    "entrance_step_count_2005": null,
+    "scene_flags": [
+      "image_inconclusive",
+      "no_later_link"
+    ],
+    "review_flags": [
+      "few_returns"
+    ],
+    "near_edge_2019_p10_m": 53.49,
+    "near_edge_2019_p90_m": 53.69,
+    "profile_stations_2019": 16,
+    "stations_with_near_far_2019": 16,
+    "offsets_to_check_2019": 0
+  },
+  "timeline": [],
+  "evidence": "evidence.json",
+  "research_needed": {
+    "presence_in_june": null,
+    "physical_system": null,
+    "roof_and_parapet": null,
+    "floor_spacing": null,
+    "floor_datum": null,
+    "front": null,
+    "rear": null,
+    "end_1": null,
+    "end_2": null,
+    "entrances": null,
+    "raised_parts": null,
+    "window_joinery": null,
+    "balconies": null,
+    "finish": null,
+    "yard_objects": null,
+    "access": null,
+    "landscape": null,
+    "known_changes": null,
+    "validation_views": null
+  },
+  "observations": [],
+  "inferred_model_choices": [],
+  "conflicts": [],
+  "unresolved": [],
+  "later_technical": null,
+  "later_lod2": null,
+  "wall_profile_2019": "wall_profile_2019.json",
+  "context_index": {
+    "id": "H0566",
+    "cell": "G0315",
+    "where": "Pioneeri tn 1",
+    "zone": "Western edge",
+    "kind": "Ancillary or industrial",
+    "action": "check",
+    "bbox": [
+      641759.1,
+      6598696.1,
+      641763.4,
+      6598702.0
+    ],
+    "same_locator": [
+      "H0565"
+    ],
+    "neighbours": [
+      [
+        "H0565",
+        2.84
+      ],
+      [
+        "H0558",
+        21.03
+      ],
+      [
+        "L0694",
+        39.45
+      ],
+      [
+        "H0541",
+        40.16
+      ],
+      [
+        "H0617",
+        42.79
+      ],
+      [
+        "H0479",
+        52.16
+      ],
+      [
+        "H0584",
+        52.32
+      ],
+      [
+        "H0503",
+        58.23
+      ]
+    ],
+    "context": [
+      [
+        "A0463",
+        0.0
+      ],
+      [
+        "A0895",
+        7.12
+      ],
+      [
+        "R3499",
+        7.12
+      ],
+      [
+        "R3527",
+        9.15
+      ],
+      [
+        "R3881",
+        12.51
+      ],
+      [
+        "R3500",
+        13.61
+      ],
+      [
+        "A0901",
+        13.9
+      ],
+      [
+        "R3496",
+        13.9
+      ],
+      [
+        "R3880",
+        17.29
+      ],
+      [
+        "R3528",
+        17.49
+      ],
+      [
+        "R3912",
+        18.01
+      ],
+      [
+        "R3503",
+        18.74
+      ],
+      [
+        "A0893",
+        21.76
+      ],
+      [
+        "R3497",
+        21.76
+      ],
+      [
+        "R3920",
+        25.09
+      ],
+      [
+        "R3921",
+        25.56
+      ],
+      [
+        "R3917",
+        25.59
+      ],
+      [
+        "A0897",
+        26.2
+      ],
+      [
+        "R3884",
+        26.2
+      ],
+      [
+        "R3911",
+        27.12
+      ],
+      [
+        "R3919",
+        27.12
+      ],
+      [
+        "R3940",
+        27.12
+      ],
+      [
+        "R3504",
+        27.55
+      ],
+      [
+        "R3887",
+        27.87
+      ],
+      [
+        "A0898",
+        28.82
+      ],
+      [
+        "R3506",
+        28.82
+      ],
+      [
+        "R3888",
+        29.44
+      ],
+      [
+        "R3941",
+        29.44
+      ],
+      [
+        "S1380",
+        29.62
+      ],
+      [
+        "A0932",
+        31.67
+      ],
+      [
+        "R3521",
+        31.67
+      ],
+      [
+        "R3914",
+        32.61
+      ],
+      [
+        "A0896",
+        32.77
+      ],
+      [
+        "R3505",
+        32.77
+      ],
+      [
+        "S1386",
+        32.89
+      ],
+      [
+        "R3883",
+        33.63
+      ],
+      [
+        "R3885",
+        33.63
+      ],
+      [
+        "S1384",
+        34.36
+      ],
+      [
+        "A0892",
+        36.31
+      ],
+      [
+        "R3529",
+        36.31
+      ],
+      [
+        "A0933",
+        36.79
+      ],
+      [
+        "R3566",
+        36.79
+      ],
+      [
+        "R3803",
+        37.06
+      ],
+      [
+        "A0894",
+        37.59
+      ],
+      [
+        "R3498",
+        37.59
+      ],
+      [
+        "T0109",
+        38.09
+      ],
+      [
+        "A0900",
+        38.48
+      ],
+      [
+        "R2359",
+        38.48
+      ],
+      [
+        "R3426",
+        38.48
+      ],
+      [
+        "S1381",
+        38.87
+      ],
+      [
+        "R3425",
+        42.59
+      ],
+      [
+        "R3913",
+        43.6
+      ],
+      [
+        "R3942",
+        43.6
+      ],
+      [
+        "R3984",
+        43.6
+      ],
+      [
+        "R3918",
+        46.39
+      ],
+      [
+        "S1447",
+        46.83
+      ],
+      [
+        "R3896",
+        48.37
+      ],
+      [
+        "R3938",
+        48.48
+      ],
+      [
+        "A0930",
+        49.41
+      ],
+      [
+        "R3526",
+        49.41
+      ],
+      [
+        "A0877",
+        50.73
+      ],
+      [
+        "R3501",
+        50.73
+      ],
+      [
+        "R3937",
+        51.46
+      ],
+      [
+        "R3895",
+        52.62
+      ],
+      [
+        "R3427",
+        52.64
+      ],
+      [
+        "R3891",
+        55.14
+      ],
+      [
+        "R3882",
+        55.62
+      ],
+      [
+        "R3886",
+        55.62
+      ],
+      [
+        "S1446",
+        55.86
+      ],
+      [
+        "A0914",
+        57.18
+      ],
+      [
+        "R3502",
+        57.18
+      ],
+      [
+        "S1392",
+        58.96
+      ],
+      [
+        "A0929",
+        59.43
+      ],
+      [
+        "S1390",
+        60.0
+      ]
+    ],
+    "checks": [
+      "shared locator",
+      "ambiguous aerial",
+      "height unresolved",
+      "check identity"
+    ]
+  },
+  "map_features_60m": "map_features_60m.json",
+  "nearby_candidates": [
+    {
+      "id": "H0565",
+      "locator": "Pioneeri tn 1",
+      "bearing_from_bbox_centres_deg": 283.1,
+      "distance_m": 2.84,
+      "action": "check"
+    },
+    {
+      "id": "H0558",
+      "locator": "Pioneeri tn 1a",
+      "bearing_from_bbox_centres_deg": 299.5,
+      "distance_m": 21.03,
+      "action": "massing"
+    },
+    {
+      "id": "L0694",
+      "locator": "Pargi tn 30",
+      "bearing_from_bbox_centres_deg": 52.5,
+      "distance_m": 39.45,
+      "action": "comparison"
+    },
+    {
+      "id": "H0541",
+      "locator": "Pargi tn 30",
+      "bearing_from_bbox_centres_deg": 57.0,
+      "distance_m": 40.16,
+      "action": "massing"
+    },
+    {
+      "id": "H0617",
+      "locator": "Ehitajate tn 8",
+      "bearing_from_bbox_centres_deg": 215.7,
+      "distance_m": 42.79,
+      "action": "massing"
+    },
+    {
+      "id": "H0479",
+      "locator": "Mäe tn 33",
+      "bearing_from_bbox_centres_deg": 5.4,
+      "distance_m": 52.16,
+      "action": "massing"
+    },
+    {
+      "id": "H0584",
+      "locator": "Ehitajate tn 4",
+      "bearing_from_bbox_centres_deg": 255.4,
+      "distance_m": 52.32,
+      "action": "massing"
+    },
+    {
+      "id": "H0503",
+      "locator": "Mäe tn 33",
+      "bearing_from_bbox_centres_deg": 10.0,
+      "distance_m": 58.23,
+      "action": "check"
+    }
+  ],
+  "framing": "60 m from outline is an index only. Inspect the complete yard, adjoining streets and every connected approach.",
+  "discoveries_nearby": [],
+  "suggested_queries_only": [
+    "\"Kunda\" \"Pioneeri 1\" 2005 foto",
+    "\"Kunda\" \"Pioneeri tn 1\" remont renoveerimine ühistu",
+    "Kunda Pioneeri 1 õu hoov mänguväljak 2003 2004 2006 2007",
+    "Кунда \"Pioneeri 1\" старые фотографии 2005 двор",
+    "Кунда Pioneeri 1 улица ремонт дома фото видео",
+    "Kunda \"Pioneeri tn 1\" vaade 2005"
+  ],
+  "nearby_classes": {
+    "teedeala": 1,
+    "haljasala": 19,
+    "tänava/platsi serv": 21,
+    "puittaimede rida": 4,
+    "tänava telg": 17,
+    "jalgrada": 6,
+    "lehtsalu": 1,
+    "lehtpuuharvik": 2,
+    "ehitise selgitav kiri": 1,
+    "tootmisõu": 1,
+    "kapitaalne piirdeaed": 1
+  },
+  "notes": [],
+  "part_notes": [],
+  "additional_review": [],
+  "raised_edge_leads": []
+}
