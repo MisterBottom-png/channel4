@@ -22,13 +22,14 @@
   "conflicts": [
     "What the 2007 renovation covered is not stated in any report. The yellow and dark red paint seen in 2010 and 2014 fits it, but roof, windows, pipes or wall repair may equally have been part of it. So each of these is uncertain for 2005.",
     "Register footprint field 921 m² against a polygon of 847 m² and a mapped rectangle of 841 m². The larger figure may count porches and balcony slabs.",
+    "The 2014 south view shows coloured balcony stacks at the two corners and at one quarter and three quarters of the length. On Koidu tn 69, listed as the same type, the two inner positions are pairs of stacks; whether they are pairs here is not settled at this image size.",
     "The white marks on the roof near the east end in 2005 may be repair material, fresh patches or loose sheets."
   ],
   "follow_up": [
     "Find a ground or balcony photo of Mäe tn 14 from 2003–2006, for example in the background of photos taken from Mäe tn 20 or at the shop.",
     "Find what the 2007 renovation was: association minutes, the town paper of 2006–2007, or a building permit notice.",
-    "Car park behind the house was laid out in 2019 and rear steps built in 2020; work out the 2005 extent of the hard strip on the north side from a second image.",
-    "Count windows bay by bay from a closer view."
+    "Count balcony stacks and windows bay by bay from a closer view.",
+    "Car park behind the house was laid out in 2019 and rear steps built in 2020; work out the 2005 extent of the hard strip on the north side from a second image."
   ],
   "searches": {
     "unmarked_2005": [
@@ -363,19 +364,6 @@
       "observation": "Lists the house as a five-storey dwelling of type project 111-66-6, the same type as Mäe tn 20, Mäe tn 22 and Koidu tn 69; Mäe tn 16 is listed as a different type, 111-133-3. No photograph attached.",
       "june_use": "Unconfirmed attribution of the type; it points to Mäe tn 20, photographed in January 2005, as the closest sister block.",
       "target_supported": false
-    },
-    "F1307784": {
-      "kind": "photo",
-      "date": "2017-06-15",
-      "basis": "Capture date in the Fotoladu file name and index.",
-      "location": "records/H0384/evidence/F1307784-2017-06-15.jpg",
-      "original_url": "https://fotoladu.maaruum.ee/?foto=1307784",
-      "pinpoint": "Crop x 4500–5500, y 1750–2500 of the 7952 × 5304 frame 2017-06-15-12-40-38; the block fills the top",
-      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1307784",
-      "visual_check": "Oblique looking north-west. The white block north of the street, above the hipped roof of Mäe tn 31.",
-      "observation": "South face at closer range: balcony stacks two bays wide in dark red at about one quarter and three quarters of the length and single yellow stacks at the corners; four door canopies, yellow at the two outer doors and dark red at the two inner ones, each with steps to the footpath. East gable grey-blue and plain.",
-      "june_use": "Settles the south layout: four doors, corner stacks single, inner stacks double. Colours are post-2007.",
-      "target_supported": false
     }
   },
   "findings": {
@@ -473,10 +461,9 @@
     },
     "street_or_primary_face": {
       "state": "inferred",
-      "detail": "South face toward the street. Layout from 2014 and 2017: five floors of windows, a single balcony stack at each corner, a stack two bays wide at about one quarter and three quarters of the length, and four doors with small canopies and steps. The 2005 image shows the footpath and lawn strips before this face but not the wall.",
+      "detail": "South face toward the street. Layout from 2014: five floors of windows, balcony stacks at both corners and at about one quarter and three quarters of the length, doors with small canopies between them. The 2005 image shows the footpath and lawn strips before this face but not the wall.",
       "refs": [
         "F148083",
-        "F1307784",
         "A05"
       ],
       "values": {}
@@ -527,10 +514,9 @@
     },
     "balconies_galleries_canopies": {
       "state": "inferred",
-      "detail": "Two single corner stacks and two double stacks of five fronts each on the south face, and a small canopy over each of the four south doors, in 2014–2017. Fronts, glazing and colours in 2005 unknown.",
+      "detail": "At least four balcony stacks of five fronts on the south face and small canopies over the south doors in 2014. Fronts, glazing and colours in 2005 unknown.",
       "refs": [
-        "F148083",
-        "F1307784"
+        "F148083"
       ],
       "values": {}
     },
@@ -708,7 +694,9 @@
       "also_seen_from": []
     }
   ],
-  "shared_object_refs": [],
+  "shared_object_refs": [
+    "O-G0414-MAE-STREET"
+  ],
   "parts": [
     {
       "id": "P-ROOF",

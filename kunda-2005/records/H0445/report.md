@@ -227,6 +227,10 @@ Roof outline, ridge and six stacks in 2005 match the 2014 view; the covering cha
 - **confidence**  medium
 - **also seen from**  []
 
+## Shared object refs
+
+- O-G0414-SIDE-ROAD
+
 ## Validation
 
 - **test**  Register polygon and 2006 map outline against the 2005 roof

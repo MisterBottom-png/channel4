@@ -603,7 +603,10 @@
       ]
     }
   ],
-  "shared_object_refs": [],
+  "shared_object_refs": [
+    "O-G0414-MAE-STREET",
+    "O-G0414-SIDE-ROAD"
+  ],
   "parts": [
     {
       "id": "P-ROOF",

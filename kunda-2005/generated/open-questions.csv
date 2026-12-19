@@ -305,10 +305,11 @@ H0447,conflicts,"East wall: pale grey-white in 2014 and grey in 2017, while the 
 H0447,conflicts,In 2005 a pale strip about 1 m wide shows along the west and south sides of the roof. It may be the sunlit walls seen at a slant or a paved margin.
 H0384,follow_up,"Find a ground or balcony photo of Mäe tn 14 from 2003–2006, for example in the background of photos taken from Mäe tn 20 or at the shop."
 H0384,follow_up,"Find what the 2007 renovation was: association minutes, the town paper of 2006–2007, or a building permit notice."
+H0384,follow_up,Count balcony stacks and windows bay by bay from a closer view.
 H0384,follow_up,Car park behind the house was laid out in 2019 and rear steps built in 2020; work out the 2005 extent of the hard strip on the north side from a second image.
-H0384,follow_up,Count windows bay by bay from a closer view.
 H0384,conflicts,"What the 2007 renovation covered is not stated in any report. The yellow and dark red paint seen in 2010 and 2014 fits it, but roof, windows, pipes or wall repair may equally have been part of it. So each of these is uncertain for 2005."
 H0384,conflicts,Register footprint field 921 m² against a polygon of 847 m² and a mapped rectangle of 841 m². The larger figure may count porches and balcony slabs.
+H0384,conflicts,"The 2014 south view shows coloured balcony stacks at the two corners and at one quarter and three quarters of the length. On Koidu tn 69, listed as the same type, the two inner positions are pairs of stacks; whether they are pairs here is not settled at this image size."
 H0384,conflicts,"The white marks on the roof near the east end in 2005 may be repair material, fresh patches or loose sheets."
 H0426,follow_up,"Find what the building was in 1959–2005 (hostel, service house, post or telephone office) from the town history or old address lists."
 H0426,follow_up,"Ground photo of the south face from 2003–2007 for the porch, doors, wall colour and any signs."
@@ -390,6 +391,13 @@ H0299,follow_up,What stood at the play area north of the parking strip in 2005: 
 H0299,conflicts,"Height: 16.0 m above ground in the 2009 laser data against 17.4 m in the 2019 model; the roof was insulated and fitted with ventilation ducts in the renovation between the two, so the 2009 figure is used."
 H0299,conflicts,"The reports do not say in words what the 2014–2015 works were; the sums (85,568 and 101,163 euros) and the 2018 photo point to full insulation and ventilation."
 H0299,conflicts,"Yellow door canopies in 2014: the outer doors were renovated in 2011, so the colour may date from then and not from 2005."
+G0414,follow_up,Lamp posts along Mäe street: several stand there in 2014 and 2017; none can be resolved in 2005. Look for a street lighting plan or ground photo.
+G0414,follow_up,"Kerbs, road markings and surface state of Mäe street in 2005: the image shows pale patched asphalt only."
+G0414,follow_up,The white round objects: check on the 2009 ground grid or a later oblique.
+G0414,follow_up,Doors of the four timber houses were not seen in any source.
+G0414,conflicts,"A white round object about 1.5 m across lies on the lawn north of Mäe tn 12 near 641961 E, 6598918 N, and two like ones on the lawn south of the kindergarten. They may be well covers, concrete rings or satellite dishes; not settled."
+G0414,conflicts,"A bare sandy patch about 8 m across lies near 641878 E, 6598899 N north-west of Mäe tn 12, beside the paved waste pad; dug ground, a play patch or a burn site."
+G0414,conflicts,"The lawn south of the kindergarten shows straight-edged panels of different green (mown against unmown, or old plot bounds); their meaning in 2005 is open."
 H0514,follow_up,"Find any photograph of the north-west entrance face. Try the Facebook group ""Koidu 87 Kunda"" found in a search (not opened; do not request access to a closed group)."
 H0514,follow_up,Find a 2003–2007 view of the walls.
 H0514,follow_up,Identify the red-orange elongated object at the roadside north of the block in 2005.

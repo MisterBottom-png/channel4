@@ -161,3 +161,8 @@ Last updated 2026-12-19, first research session.
 - H0299 filed as present: 60-flat panel block of 1986. Fully renovated under a 2014 loan (green facade by 2018). The May 2014 obliques (148083 south, 143293 north) still show the old state: white bands, red-brown window strips, four south doors with yellow canopies, six balcony stacks south, four stair bays with rear doors north. Outer doors renewed 2011, rear steps 2010.
 - Shared: O-H0236-YARD-S (H0236, H0299), O-H0361-NORTH-LAWN (H0361, H0299). New objects O-H0299-PARKING-N, O-H0299-PATHS-S, O-H0299-LOOP-W.
 - Next: H0255 Koidu tn 73 (catalogue type 111-66-0); carry O-H0236-YARD-S and add H0255 to its also_seen_from.
+
+## Square G0414 (filed, limited)
+
+- Owns O-G0414-MAE-STREET (refs carried by H0361, H0384, H0400, H0387) and O-G0414-SIDE-ROAD (H0400, H0445). When filing H0378 (Mäe tn 25), H0426-like neighbours or the shop hall, add them to these objects' also_seen_from and carry the ref.
+- Open small items: white round objects on lawns (641961 E, 6598918 N and two south of the kindergarten), sandy patch near 641878 E, 6598899 N.

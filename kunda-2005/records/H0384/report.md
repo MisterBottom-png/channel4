@@ -61,7 +61,7 @@ Flat roof with a low edge, 16.2 m above ground in 2009. In 2005 a blue-grey cove
 
 ### Street or primary face  ·  inferred
 
-South face toward the street. Layout from 2014 and 2017: five floors of windows, a single balcony stack at each corner, a stack two bays wide at about one quarter and three quarters of the length, and four doors with small canopies and steps. The 2005 image shows the footpath and lawn strips before this face but not the wall. [F148083, F1307784, A05]
+South face toward the street. Layout from 2014: five floors of windows, balcony stacks at both corners and at about one quarter and three quarters of the length, doors with small canopies between them. The 2005 image shows the footpath and lawn strips before this face but not the wall. [F148083, A05]
 
 ### Opposite face  ·  inferred
 
@@ -85,7 +85,7 @@ Windows not counted bay by bay. Eight outer doors are implied, four on each long
 
 ### Balconies galleries canopies  ·  inferred
 
-Two single corner stacks and two double stacks of five fronts each on the south face, and a small canopy over each of the four south doors, in 2014–2017. Fronts, glazing and colours in 2005 unknown. [F148083, F1307784]
+At least four balcony stacks of five fronts on the south face and small canopies over the south doors in 2014. Fronts, glazing and colours in 2005 unknown. [F148083]
 
 ### Entrances thresholds steps rails  ·  unknown
 
@@ -227,6 +227,10 @@ Roof outline and south paths in 2005 agree with the 2014 views. No view from 200
 - **confidence**  medium
 - **also seen from**  []
 
+## Shared object refs
+
+- O-G0414-MAE-STREET
+
 ## Validation
 
 - **test**  Register polygon and 2006 map outline against the 2005 roof
@@ -245,6 +249,8 @@ Roof outline and south paths in 2005 agree with the 2014 views. No view from 200
 
 - Register footprint field 921 m² against a polygon of 847 m² and a mapped rectangle of 841 m². The larger figure may count porches and balcony slabs.
 
+- The 2014 south view shows coloured balcony stacks at the two corners and at one quarter and three quarters of the length. On Koidu tn 69, listed as the same type, the two inner positions are pairs of stacks; whether they are pairs here is not settled at this image size.
+
 - The white marks on the roof near the east end in 2005 may be repair material, fresh patches or loose sheets.
 
 ## Follow up
@@ -253,9 +259,9 @@ Roof outline and south paths in 2005 agree with the 2014 views. No view from 200
 
 - Find what the 2007 renovation was: association minutes, the town paper of 2006–2007, or a building permit notice.
 
-- Car park behind the house was laid out in 2019 and rear steps built in 2020; work out the 2005 extent of the hard strip on the north side from a second image.
+- Count balcony stacks and windows bay by bay from a closer view.
 
-- Count windows bay by bay from a closer view.
+- Car park behind the house was laid out in 2019 and rear steps built in 2020; work out the 2005 extent of the hard strip on the north side from a second image.
 
 ## Sources
 
@@ -410,14 +416,6 @@ Row "Mäe, 14"
 Lists the house as a five-storey dwelling of type project 111-66-6, the same type as Mäe tn 20, Mäe tn 22 and Koidu tn 69; Mäe tn 16 is listed as a different type, 111-133-3. No photograph attached.  
   
 Unconfirmed attribution of the type; it points to Mäe tn 20, photographed in January 2005, as the closest sister block.
-
-### F1307784 · 2017-06-15
-
-records/H0384/evidence/F1307784-2017-06-15.jpg  
-Crop x 4500–5500, y 1750–2500 of the 7952 × 5304 frame 2017-06-15-12-40-38; the block fills the top  
-South face at closer range: balcony stacks two bays wide in dark red at about one quarter and three quarters of the length and single yellow stacks at the corners; four door canopies, yellow at the two outer doors and dark red at the two inner ones, each with steps to the footpath. East gable grey-blue and plain.  
-Oblique looking north-west. The white block north of the street, above the hipped roof of Mäe tn 31.  
-Settles the south layout: four doors, corner stacks single, inner stacks double. Colours are post-2007.
 
 ## Search log
 

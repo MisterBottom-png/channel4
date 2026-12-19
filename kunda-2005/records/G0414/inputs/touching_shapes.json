@@ -1,0 +1,1622 @@
+[
+  {
+    "id": "H0265",
+    "zone": "Western edge",
+    "epk_year": 2006,
+    "kind": "Residential or public",
+    "e": 641829.26,
+    "n": 6598987.88,
+    "long_m": 63.2,
+    "short_m": 49.9,
+    "area_m2": 1608.7,
+    "axis_deg": 175.8,
+    "match_iou": 0.783,
+    "parcel_now": "Koidu tn 75",
+    "addr_now": "Koidu tn 75",
+    "etak": 308955,
+    "ehr": "108004507",
+    "name_now": "lasteaed",
+    "first_use": 1985,
+    "levels_now": 2,
+    "etak_h": 8,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": 7.7,
+    "use_now": "Koolieelne lasteasutus (lastesõim, -aed, päevakodu, lasteaed-algkool)",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004507",
+    "locator": "Koidu tn 75",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.504887,
+    "lat": 59.50471,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": "MAP, A05",
+    "note": "Low, spreading preschool with a sheltered court. Check the wings separately. The later register gives two levels. Preserve the open space between this site and the housing arc.",
+    "tile": "K01",
+    "view_m": 102.3,
+    "aerial_rgb": "#454253",
+    "pixel_count": 5409,
+    "luma_iqr": 43.6,
+    "near_axis_m": 0,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 8.35,
+    "ground_model_m": 41.97,
+    "top_model_m": 50.32,
+    "pitch_model_deg": 0.7,
+    "roof_patches_model": 13,
+    "reg_technical": 1,
+    "roof_now": "bitumen or PVC sheet or roll",
+    "wall_now": "layered reinforced concrete panel",
+    "finish_now": "blockwork",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641818.6,
+            6599011.8
+          ],
+          [
+            641818.6,
+            6599014
+          ],
+          [
+            641833.6,
+            6599015
+          ],
+          [
+            641843.7,
+            6599015.6
+          ],
+          [
+            641853.8,
+            6599016.3
+          ],
+          [
+            641854.3,
+            6599009.5
+          ],
+          [
+            641851,
+            6599009.4
+          ],
+          [
+            641851.2,
+            6599006.5
+          ],
+          [
+            641852.8,
+            6598981.4
+          ],
+          [
+            641854.3,
+            6598956.9
+          ],
+          [
+            641850.5,
+            6598956.7
+          ],
+          [
+            641850.7,
+            6598953.1
+          ],
+          [
+            641844.7,
+            6598952.6
+          ],
+          [
+            641841.2,
+            6599006.9
+          ],
+          [
+            641837.1,
+            6599006.5
+          ],
+          [
+            641837.4,
+            6599001.9
+          ],
+          [
+            641820.2,
+            6599000.9
+          ],
+          [
+            641819.9,
+            6599004.9
+          ],
+          [
+            641816.9,
+            6599004.7
+          ],
+          [
+            641820.2,
+            6598954.2
+          ],
+          [
+            641815.7,
+            6598953.9
+          ],
+          [
+            641816.1,
+            6598950.4
+          ],
+          [
+            641809,
+            6598949.9
+          ],
+          [
+            641804.8,
+            6599002.9
+          ],
+          [
+            641807.3,
+            6599003.1
+          ],
+          [
+            641806.8,
+            6599011
+          ],
+          [
+            641818.6,
+            6599011.8
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H0299",
+    "zone": "School and western housing",
+    "epk_year": 2006,
+    "kind": "Residential or public",
+    "e": 641951.78,
+    "n": 6598959.85,
+    "long_m": 76,
+    "short_m": 12.2,
+    "area_m2": 923.2,
+    "axis_deg": 84.9,
+    "match_iou": 0.995,
+    "parcel_now": "Koidu tn 71",
+    "addr_now": "Koidu tn 71",
+    "etak": 301634,
+    "ehr": "108004502",
+    "name_now": "elamu 60-korteriline",
+    "first_use": 1986,
+    "levels_now": 5,
+    "etak_h": 17,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": null,
+    "use_now": "11222 Muu kolme või enama korteriga elamu",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004502",
+    "locator": "Koidu tn 71",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.50703,
+    "lat": 59.504417,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 118.3,
+    "aerial_rgb": "#51566d",
+    "pixel_count": 3134,
+    "luma_iqr": 20.9,
+    "near_axis_m": 5.8,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 17.39,
+    "ground_model_m": 42.19,
+    "top_model_m": 59.58,
+    "pitch_model_deg": 3.7,
+    "roof_patches_model": 7,
+    "reg_technical": 1,
+    "roof_now": "bitumen or PVC sheet or roll",
+    "wall_now": "layered reinforced concrete panel",
+    "finish_now": "render",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641913.4,
+            6598962.5
+          ],
+          [
+            641989,
+            6598969.3
+          ],
+          [
+            641990.2,
+            6598957.2
+          ],
+          [
+            641914.5,
+            6598950.4
+          ],
+          [
+            641913.4,
+            6598962.5
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H0361",
+    "zone": "School and western housing",
+    "epk_year": 2006,
+    "kind": "Residential or public",
+    "e": 641916.54,
+    "n": 6598879.42,
+    "long_m": 65.5,
+    "short_m": 11.7,
+    "area_m2": 761.8,
+    "axis_deg": 76,
+    "match_iou": 0.993,
+    "parcel_now": "Mäe tn 12",
+    "addr_now": "Mäe tn 12",
+    "etak": 304933,
+    "ehr": "108004307",
+    "name_now": "elamu 55-korteriline",
+    "first_use": 1973,
+    "levels_now": 5,
+    "etak_h": 19,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": null,
+    "use_now": "11222 Muu kolme või enama korteriga elamu",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004307",
+    "locator": "Mäe tn 12",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.506355,
+    "lat": 59.503708,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 102.1,
+    "aerial_rgb": "#e8eeeb",
+    "pixel_count": 2635,
+    "luma_iqr": 20.2,
+    "near_axis_m": 5.3,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 19.58,
+    "ground_model_m": 48.89,
+    "top_model_m": 68.47,
+    "pitch_model_deg": 18.6,
+    "roof_patches_model": 14,
+    "reg_technical": 1,
+    "roof_now": "fibre-cement sheet",
+    "wall_now": "blockwork",
+    "finish_now": "render",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641883.3,
+            6598877.1
+          ],
+          [
+            641946.8,
+            6598893
+          ],
+          [
+            641949.6,
+            6598881.6
+          ],
+          [
+            641886.1,
+            6598865.9
+          ],
+          [
+            641883.3,
+            6598877.1
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H0378",
+    "zone": "School and western housing",
+    "epk_year": 2006,
+    "kind": "Residential or public",
+    "e": 642009.55,
+    "n": 6598864.81,
+    "long_m": 18.9,
+    "short_m": 15.3,
+    "area_m2": 287.7,
+    "axis_deg": 79.9,
+    "match_iou": 0.815,
+    "parcel_now": "Mäe tn 25",
+    "addr_now": "Mäe tn 25",
+    "etak": 424246,
+    "ehr": "108004421",
+    "name_now": "elamu 8-korteriline",
+    "first_use": 1960,
+    "levels_now": 2,
+    "etak_h": 10,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": 10,
+    "use_now": "Muu kolme või enama korteriga elamu",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004421",
+    "locator": "Mäe tn 25",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.507987,
+    "lat": 59.503545,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 32.5,
+    "aerial_rgb": "#eaf1ec",
+    "pixel_count": 957,
+    "luma_iqr": 29.3,
+    "near_axis_m": 9.3,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 9.58,
+    "ground_model_m": 50.21,
+    "top_model_m": 59.79,
+    "pitch_model_deg": 14.1,
+    "roof_patches_model": 2,
+    "reg_technical": 1,
+    "roof_now": "fibre-cement sheet",
+    "wall_now": "timber",
+    "finish_now": "render",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641999,
+            6598870.7
+          ],
+          [
+            642017.5,
+            6598874
+          ],
+          [
+            642020.1,
+            6598858.9
+          ],
+          [
+            642011,
+            6598857.3
+          ],
+          [
+            642001.6,
+            6598855.6
+          ],
+          [
+            641999,
+            6598870.7
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H0384",
+    "zone": "Western edge",
+    "epk_year": 2006,
+    "kind": "Residential or public",
+    "e": 641829.86,
+    "n": 6598858.81,
+    "long_m": 74.5,
+    "short_m": 11.4,
+    "area_m2": 840.8,
+    "axis_deg": 76,
+    "match_iou": 0.919,
+    "parcel_now": "Mäe tn 14",
+    "addr_now": "Mäe tn 14",
+    "etak": 294723,
+    "ehr": "108004489",
+    "name_now": "elamu 60-korteriline",
+    "first_use": 1978,
+    "levels_now": 5,
+    "etak_h": 16,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": null,
+    "use_now": "Muu kolme või enama korteriga elamu",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004489",
+    "locator": "Mäe tn 14",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.504812,
+    "lat": 59.503552,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 115.5,
+    "aerial_rgb": "#93a2a0",
+    "pixel_count": 2864,
+    "luma_iqr": 17.8,
+    "near_axis_m": 4,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 16.89,
+    "ground_model_m": 49.13,
+    "top_model_m": 66.02,
+    "pitch_model_deg": 0.1,
+    "roof_patches_model": 10,
+    "reg_technical": 1,
+    "roof_now": "bitumen or PVC sheet or roll",
+    "wall_now": "layered reinforced concrete panel",
+    "finish_now": "render",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641864.7,
+            6598873.3
+          ],
+          [
+            641867.4,
+            6598862.4
+          ],
+          [
+            641795.2,
+            6598844.3
+          ],
+          [
+            641792.4,
+            6598855.3
+          ],
+          [
+            641864.7,
+            6598873.3
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H0387",
+    "zone": "School and western housing",
+    "epk_year": 2006,
+    "kind": "Residential or public",
+    "e": 641971.71,
+    "n": 6598856.78,
+    "long_m": 18.3,
+    "short_m": 15.6,
+    "area_m2": 283.7,
+    "axis_deg": 78.3,
+    "match_iou": 0,
+    "parcel_now": "Tähe tn 2a",
+    "addr_now": null,
+    "etak": null,
+    "ehr": null,
+    "name_now": null,
+    "first_use": null,
+    "levels_now": null,
+    "etak_h": null,
+    "etak_kind": null,
+    "ehr_h": null,
+    "use_now": null,
+    "ehr_url": null,
+    "locator": "Tähe tn 2a",
+    "locator_source": "Parcel",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.507314,
+    "lat": 59.503486,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 32.3,
+    "aerial_rgb": "#eaf1eb",
+    "pixel_count": 939,
+    "luma_iqr": 23,
+    "near_axis_m": 9.1,
+    "near_axis_type": "tänava telg",
+    "als": null,
+    "lod_update": null,
+    "lod_h": null,
+    "ground_model_m": null,
+    "top_model_m": null,
+    "pitch_model_deg": null,
+    "roof_patches_model": null,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641961.2,
+            6598862.6
+          ],
+          [
+            641979.1,
+            6598866.2
+          ],
+          [
+            641982.2,
+            6598851
+          ],
+          [
+            641964.4,
+            6598847.3
+          ],
+          [
+            641961.2,
+            6598862.6
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H0400",
+    "zone": "School and western housing",
+    "epk_year": 2006,
+    "kind": "Residential or public",
+    "e": 641936.9,
+    "n": 6598846.5,
+    "long_m": 17.4,
+    "short_m": 16.3,
+    "area_m2": 282,
+    "axis_deg": 163.2,
+    "match_iou": 0.916,
+    "parcel_now": "Mäe tn 29",
+    "addr_now": "Mäe tn 29",
+    "etak": 470060,
+    "ehr": "108004431",
+    "name_now": "elamu 8-korteriline",
+    "first_use": 1960,
+    "levels_now": 2,
+    "etak_h": 9,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": null,
+    "use_now": "11222 Muu kolme või enama korteriga elamu",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004431",
+    "locator": "Mäe tn 29",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.506693,
+    "lat": 59.503406,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 32.6,
+    "aerial_rgb": "#e2e8e3",
+    "pixel_count": 940,
+    "luma_iqr": 33.2,
+    "near_axis_m": 9.7,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 9.25,
+    "ground_model_m": 50.44,
+    "top_model_m": 59.69,
+    "pitch_model_deg": 14.3,
+    "roof_patches_model": 2,
+    "reg_technical": 1,
+    "roof_now": "fibre-cement sheet",
+    "wall_now": "timber",
+    "finish_now": "render",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641926.6,
+            6598852.5
+          ],
+          [
+            641942.2,
+            6598857.1
+          ],
+          [
+            641947.2,
+            6598840.5
+          ],
+          [
+            641931.6,
+            6598835.9
+          ],
+          [
+            641926.6,
+            6598852.5
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H0404",
+    "zone": "School and western housing",
+    "epk_year": 2006,
+    "kind": "Ancillary or industrial",
+    "e": 641971.73,
+    "n": 6598838.59,
+    "long_m": 6,
+    "short_m": 3.6,
+    "area_m2": 21.7,
+    "axis_deg": 163.7,
+    "match_iou": 0,
+    "parcel_now": "Tähe tn 2a",
+    "addr_now": null,
+    "etak": null,
+    "ehr": null,
+    "name_now": null,
+    "first_use": null,
+    "levels_now": null,
+    "etak_h": null,
+    "etak_kind": null,
+    "ehr_h": null,
+    "use_now": null,
+    "ehr_url": null,
+    "locator": "Tähe tn 2a",
+    "locator_source": "Parcel",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.507302,
+    "lat": 59.503323,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 18.5,
+    "aerial_rgb": "#c5cac2",
+    "pixel_count": 38,
+    "luma_iqr": 19.5,
+    "near_axis_m": 20.4,
+    "near_axis_type": "tänava telg",
+    "als": null,
+    "lod_update": null,
+    "lod_h": null,
+    "ground_model_m": null,
+    "top_model_m": null,
+    "pitch_model_deg": null,
+    "roof_patches_model": null,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641969.2,
+            6598841
+          ],
+          [
+            641972.6,
+            6598842
+          ],
+          [
+            641974.3,
+            6598836.2
+          ],
+          [
+            641970.8,
+            6598835.2
+          ],
+          [
+            641969.2,
+            6598841
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H0408",
+    "zone": "School and western housing",
+    "epk_year": 2006,
+    "kind": "Ancillary or industrial",
+    "e": 642020.02,
+    "n": 6598836.66,
+    "long_m": 38.4,
+    "short_m": 9.9,
+    "area_m2": 355.7,
+    "axis_deg": 79.5,
+    "match_iou": 0.704,
+    "parcel_now": "Mäe tn 25a",
+    "addr_now": "Mäe tn 25a",
+    "etak": 508546,
+    "ehr": "108004422",
+    "name_now": "kuur",
+    "first_use": null,
+    "levels_now": 1,
+    "etak_h": 4,
+    "etak_kind": "Kõrval- või tootmishoone",
+    "ehr_h": null,
+    "use_now": "Elamu, kooli vms abihoone",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004422",
+    "locator": "Mäe tn 25a",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.508153,
+    "lat": 59.503289,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 60.8,
+    "aerial_rgb": "#e2e7e1",
+    "pixel_count": 1120,
+    "luma_iqr": 43.1,
+    "near_axis_m": 2.8,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 3.99,
+    "ground_model_m": 51.45,
+    "top_model_m": 55.44,
+    "pitch_model_deg": 5,
+    "roof_patches_model": 2,
+    "reg_technical": 1,
+    "roof_now": "fibre-cement sheet",
+    "wall_now": "brick or small block",
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641999.3,
+            6598837.7
+          ],
+          [
+            642037,
+            6598844.7
+          ],
+          [
+            642038.8,
+            6598835.1
+          ],
+          [
+            642004.4,
+            6598828.6
+          ],
+          [
+            642003.3,
+            6598834.7
+          ],
+          [
+            641999.9,
+            6598834.3
+          ],
+          [
+            641999.3,
+            6598837.7
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H0415",
+    "zone": "School and western housing",
+    "epk_year": 2006,
+    "kind": "Ancillary or industrial",
+    "e": 641957.64,
+    "n": 6598832.79,
+    "long_m": 15.2,
+    "short_m": 12.2,
+    "area_m2": 141.4,
+    "axis_deg": 73.8,
+    "match_iou": 0.181,
+    "parcel_now": "Tähe tn 2a",
+    "addr_now": null,
+    "etak": null,
+    "ehr": null,
+    "name_now": null,
+    "first_use": null,
+    "levels_now": null,
+    "etak_h": null,
+    "etak_kind": null,
+    "ehr_h": null,
+    "use_now": null,
+    "ehr_url": null,
+    "locator": "Tähe tn 2a",
+    "locator_source": "Parcel",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.50705,
+    "lat": 59.503276,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 26.8,
+    "aerial_rgb": "#d1d6cc",
+    "pixel_count": 400,
+    "luma_iqr": 21.1,
+    "near_axis_m": 22.6,
+    "near_axis_type": "kohalik tee",
+    "als": null,
+    "lod_update": null,
+    "lod_h": null,
+    "ground_model_m": null,
+    "top_model_m": null,
+    "pitch_model_deg": null,
+    "roof_patches_model": null,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641954.8,
+            6598838.7
+          ],
+          [
+            641955.8,
+            6598835.2
+          ],
+          [
+            641962.4,
+            6598837.2
+          ],
+          [
+            641961.7,
+            6598839.4
+          ],
+          [
+            641964.2,
+            6598840
+          ],
+          [
+            641966.7,
+            6598831.8
+          ],
+          [
+            641960.4,
+            6598829.8
+          ],
+          [
+            641961.1,
+            6598827.8
+          ],
+          [
+            641952.9,
+            6598825.5
+          ],
+          [
+            641949.3,
+            6598837.1
+          ],
+          [
+            641954.8,
+            6598838.7
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H0426",
+    "zone": "School and western housing",
+    "epk_year": 2006,
+    "kind": "Residential or public",
+    "e": 641877.37,
+    "n": 6598827.7,
+    "long_m": 54.6,
+    "short_m": 17,
+    "area_m2": 926.6,
+    "axis_deg": 74.9,
+    "match_iou": 0.937,
+    "parcel_now": "Mäe tn 31",
+    "addr_now": "Mäe tn 31",
+    "etak": 466394,
+    "ehr": "108004381",
+    "name_now": "elamu",
+    "first_use": 1959,
+    "levels_now": 1,
+    "etak_h": 10,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": null,
+    "use_now": "Üksikelamu",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004381",
+    "locator": "Mäe tn 31",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.50563,
+    "lat": 59.503257,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 87.9,
+    "aerial_rgb": "#e7ede5",
+    "pixel_count": 3285,
+    "luma_iqr": 65.9,
+    "near_axis_m": 3,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 10.8,
+    "ground_model_m": 50.16,
+    "top_model_m": 60.96,
+    "pitch_model_deg": 28.8,
+    "roof_patches_model": 4,
+    "reg_technical": 1,
+    "roof_now": "fibre-cement sheet",
+    "wall_now": "brick or small block",
+    "finish_now": "render",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641901.5,
+            6598843
+          ],
+          [
+            641905.9,
+            6598826.6
+          ],
+          [
+            641853.3,
+            6598812.4
+          ],
+          [
+            641848.8,
+            6598828.8
+          ],
+          [
+            641901.5,
+            6598843
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H0434",
+    "zone": "School and western housing",
+    "epk_year": 2006,
+    "kind": "Residential or public",
+    "e": 641983,
+    "n": 6598821.05,
+    "long_m": 18.8,
+    "short_m": 16.3,
+    "area_m2": 304.8,
+    "axis_deg": 76.6,
+    "match_iou": 0.881,
+    "parcel_now": "Tähe tn 4a",
+    "addr_now": "Tähe tn 4a",
+    "etak": 463950,
+    "ehr": "108004429",
+    "name_now": "elamu",
+    "first_use": 1968,
+    "levels_now": 2,
+    "etak_h": 9,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": null,
+    "use_now": "11101 Üksikelamu",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004429",
+    "locator": "Tähe tn 4a",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.50749,
+    "lat": 59.503162,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 33.9,
+    "aerial_rgb": "#e4eae7",
+    "pixel_count": 1042,
+    "luma_iqr": 31.2,
+    "near_axis_m": 2.6,
+    "near_axis_type": "kohalik tee",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 9.15,
+    "ground_model_m": 51.72,
+    "top_model_m": 60.87,
+    "pitch_model_deg": 14.3,
+    "roof_patches_model": 2,
+    "reg_technical": 1,
+    "roof_now": "fibre-cement sheet",
+    "wall_now": "timber",
+    "finish_now": "render",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641972,
+            6598826.8
+          ],
+          [
+            641990.3,
+            6598831.1
+          ],
+          [
+            641994,
+            6598815.4
+          ],
+          [
+            641975.8,
+            6598810.9
+          ],
+          [
+            641972,
+            6598826.8
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H0445",
+    "zone": "School and western housing",
+    "epk_year": 2006,
+    "kind": "Residential or public",
+    "e": 641947.47,
+    "n": 6598810.9,
+    "long_m": 18.5,
+    "short_m": 16,
+    "area_m2": 295.1,
+    "axis_deg": 163.7,
+    "match_iou": 0.888,
+    "parcel_now": "Tähe tn 2",
+    "addr_now": "Tähe tn 2",
+    "etak": 462138,
+    "ehr": "108004427",
+    "name_now": "elamu 8-korteriline",
+    "first_use": 1964,
+    "levels_now": 2,
+    "etak_h": 9,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": null,
+    "use_now": "11222 Muu kolme või enama korteriga elamu",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004427",
+    "locator": "Tähe tn 2",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.506856,
+    "lat": 59.503083,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 34.2,
+    "aerial_rgb": "#e6eee7",
+    "pixel_count": 1000,
+    "luma_iqr": 20.7,
+    "near_axis_m": 2.1,
+    "near_axis_type": "kohalik tee",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 9.34,
+    "ground_model_m": 51.84,
+    "top_model_m": 61.18,
+    "pitch_model_deg": 14.1,
+    "roof_patches_model": 2,
+    "reg_technical": 1,
+    "roof_now": "fibre-cement sheet",
+    "wall_now": "timber",
+    "finish_now": "render",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641952.6,
+            6598822
+          ],
+          [
+            641957.7,
+            6598804.3
+          ],
+          [
+            641948.6,
+            6598801.6
+          ],
+          [
+            641942.4,
+            6598799.8
+          ],
+          [
+            641937.2,
+            6598817.5
+          ],
+          [
+            641952.6,
+            6598822
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H0447",
+    "zone": "Western edge",
+    "epk_year": 2006,
+    "kind": "Ancillary or industrial",
+    "e": 641804.8,
+    "n": 6598810.23,
+    "long_m": 7.9,
+    "short_m": 7.5,
+    "area_m2": 58.5,
+    "axis_deg": 0,
+    "match_iou": 0.597,
+    "parcel_now": "Mäe tn 33a",
+    "addr_now": "Mäe tn 33a",
+    "etak": 300879,
+    "ehr": null,
+    "name_now": null,
+    "first_use": null,
+    "levels_now": null,
+    "etak_h": 4,
+    "etak_kind": "Kõrval- või tootmishoone",
+    "ehr_h": null,
+    "use_now": null,
+    "ehr_url": null,
+    "locator": "Mäe tn 33a",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.504338,
+    "lat": 59.503125,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 18.5,
+    "aerial_rgb": "#676b7b",
+    "pixel_count": 144,
+    "luma_iqr": 11.6,
+    "near_axis_m": 13.4,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 4.34,
+    "ground_model_m": 50.28,
+    "top_model_m": 54.62,
+    "pitch_model_deg": 1.8,
+    "roof_patches_model": 1,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641801.2,
+            6598814.2
+          ],
+          [
+            641808.5,
+            6598814.2
+          ],
+          [
+            641808.5,
+            6598806.3
+          ],
+          [
+            641801,
+            6598806.3
+          ],
+          [
+            641801.2,
+            6598814.2
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H0457",
+    "zone": "School and western housing",
+    "epk_year": 2006,
+    "kind": "Ancillary or industrial",
+    "e": 641970.48,
+    "n": 6598800.62,
+    "long_m": 17.5,
+    "short_m": 3.4,
+    "area_m2": 58.5,
+    "axis_deg": 85.4,
+    "match_iou": 0.26,
+    "parcel_now": "Tähe tn 4a",
+    "addr_now": null,
+    "etak": null,
+    "ehr": null,
+    "name_now": null,
+    "first_use": null,
+    "levels_now": null,
+    "etak_h": null,
+    "etak_kind": null,
+    "ehr_h": null,
+    "use_now": null,
+    "ehr_url": null,
+    "locator": "Tähe tn 4a",
+    "locator_source": "Parcel",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.507255,
+    "lat": 59.502983,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 27.1,
+    "aerial_rgb": "#b8c1b4",
+    "pixel_count": 107,
+    "luma_iqr": 76,
+    "near_axis_m": 1.8,
+    "near_axis_type": "kohalik tee",
+    "als": null,
+    "lod_update": null,
+    "lod_h": null,
+    "ground_model_m": null,
+    "top_model_m": null,
+    "pitch_model_deg": null,
+    "roof_patches_model": null,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641961.7,
+            6598801.6
+          ],
+          [
+            641979.1,
+            6598803
+          ],
+          [
+            641979.3,
+            6598799.7
+          ],
+          [
+            641962,
+            6598798.2
+          ],
+          [
+            641961.7,
+            6598801.6
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H0494",
+    "zone": "School and western housing",
+    "epk_year": 2006,
+    "kind": "Ancillary or industrial",
+    "e": 641862.25,
+    "n": 6598780.71,
+    "long_m": 120.6,
+    "short_m": 27.8,
+    "area_m2": 1517.4,
+    "axis_deg": 66.2,
+    "match_iou": 0.571,
+    "parcel_now": "Tähe tn 1",
+    "addr_now": "Tähe tn 1",
+    "etak": 295693,
+    "ehr": "108004220",
+    "name_now": "garaažid 46 boksi",
+    "first_use": null,
+    "levels_now": 1,
+    "etak_h": 5,
+    "etak_kind": "Kõrval- või tootmishoone",
+    "ehr_h": null,
+    "use_now": "Muu terminalihoone",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004220",
+    "locator": "Tähe tn 1",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.505332,
+    "lat": 59.502841,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": "MAP, REG",
+    "note": "Check the Tähe garage plan for subdivisions. Preserve long continuous ranges. A later name mentions 46 bays for H0494. Avoid duplicating the modern subdivisions.",
+    "tile": "K01",
+    "view_m": 171.1,
+    "aerial_rgb": "#d3d9cf",
+    "pixel_count": 5188,
+    "luma_iqr": 118.2,
+    "near_axis_m": 2.7,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 3.4,
+    "ground_model_m": 52.24,
+    "top_model_m": 55.64,
+    "pitch_model_deg": 3.9,
+    "roof_patches_model": 2,
+    "reg_technical": 1,
+    "roof_now": "fibre-cement sheet",
+    "wall_now": "brick or small block",
+    "finish_now": "ceramic brick",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641816.2,
+            6598775.7
+          ],
+          [
+            641849.5,
+            6598785.1
+          ],
+          [
+            641917.2,
+            6598804.3
+          ],
+          [
+            641920.7,
+            6598791.4
+          ],
+          [
+            641855,
+            6598774
+          ],
+          [
+            641824.3,
+            6598765.9
+          ],
+          [
+            641819.7,
+            6598746.9
+          ],
+          [
+            641809.6,
+            6598749.3
+          ],
+          [
+            641816.2,
+            6598775.7
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "L0812",
+    "zone": "School and western housing",
+    "epk_year": null,
+    "kind": "Ancillary or industrial",
+    "e": 641964.14,
+    "n": 6598799.39,
+    "long_m": 9.6,
+    "short_m": 3.4,
+    "area_m2": 32,
+    "axis_deg": 85.5,
+    "match_iou": 0.26,
+    "parcel_now": "Tähe tn 2",
+    "addr_now": "Tähe tn 2",
+    "etak": 7025671,
+    "ehr": "120865245",
+    "name_now": "kuur",
+    "first_use": null,
+    "levels_now": 1,
+    "etak_h": 3,
+    "etak_kind": "Kõrval- või tootmishoone",
+    "ehr_h": null,
+    "use_now": "12744 Elamu, kooli vms abihoone",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120865245",
+    "locator": "Tähe tn 2",
+    "locator_source": "ETAK",
+    "source": "REG",
+    "sheet": null,
+    "boundary_inside_pct": 100,
+    "lon": 26.507143,
+    "lat": 59.502974,
+    "aerial05": "form",
+    "action": "comparison",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 18.5,
+    "aerial_rgb": "#5e6c5c",
+    "pixel_count": 64,
+    "luma_iqr": 92.4,
+    "near_axis_m": 1.8,
+    "near_axis_type": "kohalik tee",
+    "als": "2022 kevad",
+    "lod_update": "2023-06-01",
+    "lod_h": 2.74,
+    "ground_model_m": 52.62,
+    "top_model_m": 55.36,
+    "pitch_model_deg": 4.6,
+    "roof_patches_model": 1,
+    "reg_technical": 1,
+    "roof_now": "sheet or board incl. fibre cement",
+    "wall_now": "infilled frame",
+    "finish_now": "timber cladding",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641959.56,
+            6598797.35
+          ],
+          [
+            641959.23,
+            6598800.68
+          ],
+          [
+            641968.73,
+            6598801.43
+          ],
+          [
+            641969.06,
+            6598798.09
+          ],
+          [
+            641959.56,
+            6598797.35
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "L0881",
+    "zone": "School and western housing",
+    "epk_year": null,
+    "kind": "Ancillary or industrial",
+    "e": 641957.32,
+    "n": 6598828.57,
+    "long_m": 16.6,
+    "short_m": 3.5,
+    "area_m2": 57.9,
+    "axis_deg": 85.3,
+    "match_iou": 0.181,
+    "parcel_now": "Tähe tn 2a",
+    "addr_now": "Tähe tn 2a",
+    "etak": 8889005,
+    "ehr": null,
+    "name_now": null,
+    "first_use": null,
+    "levels_now": null,
+    "etak_h": null,
+    "etak_kind": "Kõrval- või tootmishoone",
+    "ehr_h": null,
+    "use_now": null,
+    "ehr_url": null,
+    "locator": "Tähe tn 2a",
+    "locator_source": "ETAK",
+    "source": "REG",
+    "sheet": null,
+    "boundary_inside_pct": 100,
+    "lon": 26.507041,
+    "lat": 59.503238,
+    "aerial05": "form",
+    "action": "comparison",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 25.9,
+    "aerial_rgb": "#b9c0b2",
+    "pixel_count": 120,
+    "luma_iqr": 155.1,
+    "near_axis_m": 21.1,
+    "near_axis_type": "kohalik tee",
+    "als": "2022 kevad",
+    "lod_update": "2023-06-01",
+    "lod_h": 3.02,
+    "ground_model_m": 51.76,
+    "top_model_m": 54.78,
+    "pitch_model_deg": 5.1,
+    "roof_patches_model": 1,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641948.91,
+            6598829.63
+          ],
+          [
+            641965.44,
+            6598831
+          ],
+          [
+            641965.73,
+            6598827.52
+          ],
+          [
+            641949.2,
+            6598826.15
+          ],
+          [
+            641948.91,
+            6598829.63
+          ]
+        ]
+      ]
+    }
+  }
+]

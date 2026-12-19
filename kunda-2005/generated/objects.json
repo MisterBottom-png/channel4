@@ -1494,6 +1494,45 @@
     "owner": "H0299"
   },
   {
+    "id": "O-G0414-MAE-STREET",
+    "name": "Mäe street between Mäe tn 16 and Mäe tn 25",
+    "position": "Centre line from about 641776 E, 6598822 N to about 642025 E, 6598882 N, bearing about 76°",
+    "description": "Pale grey patched asphalt carriageway about 7 m wide, with a footpath and lawn strips along its north side before Mäe tn 14 and Mäe tn 12 and a narrower path on the south side east of the side road. A widened apron lies before Mäe tn 31 near 641880 E. Two or three dark cars on it in 2005.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [
+      "H0361",
+      "H0384",
+      "H0400",
+      "H0387"
+    ],
+    "owner": "G0414"
+  },
+  {
+    "id": "O-G0414-SIDE-ROAD",
+    "name": "Side road from Mäe street to Tähe street",
+    "position": "From the street at about 641918 E, 6598856 N south to about 641941 E, 6598771 N",
+    "description": "Pale hard-surfaced road 6–7 m wide between Mäe tn 31 and the timber houses, widening near the shop hall; the loop drive of Mäe tn 31 and the yard road of Tähe tn 2 branch from it. One dark car on its east verge in 2005.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [
+      "H0400",
+      "H0445"
+    ],
+    "owner": "G0414"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",

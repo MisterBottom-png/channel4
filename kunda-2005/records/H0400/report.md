@@ -227,6 +227,12 @@ Roof outline, ridge direction and chimney positions in 2005 match the 2014 view;
 - **confidence**  medium
 - **also seen from**  ["H0415", "H0404", "H0387"]
 
+## Shared object refs
+
+- O-G0414-MAE-STREET
+
+- O-G0414-SIDE-ROAD
+
 ## Validation
 
 - **test**  Register polygon and 2006 map outline against the 2005 roof

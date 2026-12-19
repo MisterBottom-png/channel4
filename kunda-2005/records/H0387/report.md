@@ -167,6 +167,8 @@ Roof on the register polygon in 2005; lawn there in 2009 and 2017, matching the 
 
 - O-H0400-TRACK-SE
 
+- O-G0414-MAE-STREET
+
 ## Validation
 
 - **test**  Register polygon and 2006 outline against the 2005 roof

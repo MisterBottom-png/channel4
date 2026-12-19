@@ -227,6 +227,10 @@ Roof form, vent positions and south paths in 2005 agree with the 2014 views; the
 - **confidence**  medium
 - **also seen from**  []
 
+## Shared object refs
+
+- O-G0414-MAE-STREET
+
 ## Validation
 
 - **test**  Register polygon and 2006 map outline against the 2005 roof

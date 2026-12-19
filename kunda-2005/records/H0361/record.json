@@ -639,7 +639,9 @@
       "also_seen_from": []
     }
   ],
-  "shared_object_refs": [],
+  "shared_object_refs": [
+    "O-G0414-MAE-STREET"
+  ],
   "parts": [
     {
       "id": "P-ROOF",
