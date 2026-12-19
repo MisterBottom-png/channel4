@@ -124,7 +124,7 @@ order,id,locator,zone,cell,upstream_action,state,decision,model_limit,brief,reco
 123,G0216,200 m survey square,Boundary sweep,G0216,sweep,filed,limited,,briefs/G0216.md,records/G0216/record.json
 124,N0008,Garden plot structures south-west of Ehitajate tn 3,New lead,G0216,check,filed,present,trace,briefs/N0008.md,records/N0008/record.json
 125,N0007,Small pale roof on a garden plot west of Ehitajate tn 3,New lead,G0216,check,filed,present,trace,briefs/N0007.md,records/N0007/record.json
-126,G0116,200 m survey square,Boundary sweep,G0116,sweep,open,,,briefs/G0116.md,records/G0116/record.json
+126,G0116,200 m survey square,Boundary sweep,G0116,sweep,filed,limited,,briefs/G0116.md,records/G0116/record.json
 127,G0117,200 m survey square,Boundary sweep,G0117,sweep,open,,,briefs/G0117.md,records/G0117/record.json
 128,G0217,200 m survey square,Boundary sweep,G0217,sweep,open,,,briefs/G0217.md,records/G0217/record.json
 129,G0218,200 m survey square,Boundary sweep,G0218,sweep,open,,,briefs/G0218.md,records/G0218/record.json

@@ -1,0 +1,251 @@
+{
+  "id": "G0116",
+  "target": "2005-06",
+  "summary": "A triangle of wooded valley floor at the west edge of the survey, about 1.4 ha. Dense mixed forest covers nearly all of it. Along the east side a watercourse runs between the forest and the meadow, and where a footpath from the garden plots reaches it a narrow pale plank bridge about 4.5 m long crosses it. No building, roof or yard lies in the square in any of the three image years.",
+  "decision": "limited",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP"
+  ],
+  "reason": "The square was read at 4× and the bridge at 16×, and compared with both other years. Filed as limited because the forest canopy hides the ground over most of the square.",
+  "linked_ids": [],
+  "conflicts": [
+    "The pale bar at 641382 E, 6598475 N is read as a plank footbridge because it lies across the mapped watercourse exactly where the footpath meets it; a fallen pale trunk or a pipe is less likely but not ruled out.",
+    "The watercourse is drawn 4–6 m wide on the 2006 map; in the 2005 image only a narrow dark line with pale edges shows, so open water is not seen."
+  ],
+  "follow_up": [
+    "A ground photo of the valley path and bridge.",
+    "A pale ruin or rubble patch with wall lines lies south-west of this square near 641211–641227 E, 6598385–6598395 N, outside the survey edge; note it if the edge is moved."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/G0116/inputs/aerial-2005.png",
+        "query": "Whole crop at 4×, read by quadrant; the path end at 16×",
+        "outcome": "Forest canopy, a watercourse line along the east side, a footpath and one pale bar about 4.5 × 1 m across the watercourse. No roof.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/G0116/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Same square in both years",
+        "outcome": "Earlier: the same forest and a pale track coming from the north-east to the same crossing point. 2009: forest unchanged; a pale track runs along the east side and a pale mark lies at the crossing.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/G0116/inputs/index.png; records/N0008/inputs/map_features_60m.json",
+        "query": "Outlines in and round the square; mapped lines at its east side",
+        "outcome": "No building outline in or touching the square and no point symbol. The 2006 map draws forest, a watercourse 4–6 m wide (R3622) bending at 641381 E, 6598477 N, and a ditch 2–4 m wide (R3590) leaving it eastward at 641392 E, 6598459 N.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/G0116/inputs/aerial-2005.png",
+      "pinpoint": "0.5 m orthophoto crop viewed at 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The square lies west of the meadow below the garden plots.",
+      "observation": "Dense dark and mid-green tree crowns over nearly the whole triangle. Along its east side a thin dark line with pale edges runs from the south-south-east to a bend and on to the north-east; at the bend a pale bar about 4.5 × 1 m lies across it, with a thin worn line leading to it from the north-east.",
+      "june_use": "Direct view of the square in summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/G0116/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, same square at 1 m.",
+      "observation": "Greyscale. Forest; a pale track from the north-east to the crossing point.",
+      "june_use": "Shows the crossing is older than 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/G0116/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, same square at 1 m.",
+      "observation": "Forest; a pale track along the east side; a pale mark at the crossing.",
+      "june_use": "Shows the crossing still used in 2009.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/G0116/inputs/index.png",
+      "pinpoint": "Teal outline G0116 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Watercourse line compared with the dark line in the image; the bend falls at the pale bar.",
+      "observation": "No building outline; forest, a watercourse and a ditch.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "GRID09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Sample year column in the file.",
+      "location": "records/G0116/inputs/context-ground.csv",
+      "pinpoint": "Nearest 5 m samples to the points named in the finding",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning ground grid at 5 m",
+      "observation": "Ground 41.6–43.3 m inside the triangle.",
+      "june_use": "Later ground levels of a valley floor not known to have changed.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "NW_quadrant": {
+      "state": "observed",
+      "detail": "Only the tip of the triangle reaches this quadrant: closed forest canopy.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "NE_quadrant": {
+      "state": "observed",
+      "detail": "Closed forest canopy of mixed conifers and broadleaved trees, with the watercourse line and the footpath entering from the north-east corner.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "SW_quadrant": {
+      "state": "not_applicable",
+      "detail": "Outside the survey edge.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "SE_quadrant": {
+      "state": "observed",
+      "detail": "Forest in the west part; along the east edge the watercourse line with the pale plank bridge at its bend and a strip of rough meadow beyond.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "boundary_and_neighbours": {
+      "state": "observed",
+      "detail": "East: the meadow and garden plots of square G0216. North: forest with a cleared strip. South and west: forest and valley meadows outside the survey.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "canopy_shadows_occlusions": {
+      "state": "observed",
+      "detail": "The canopy hides the ground over about nine tenths of the triangle; tree shadows fall north-north-east.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "disappeared_or_unlisted": {
+      "state": "observed",
+      "detail": "Nothing built appears or disappears between the three image years; the bridge is not on the map.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "paths_water_ground_and_open_space": {
+      "state": "measured_later",
+      "detail": "Valley floor at 41.6–43.3 m (2009), nearly level, about 12 m below the old quarter. One watercourse, mapped 4–6 m wide, along the east side; one footpath reaching it from the north-east.",
+      "refs": [
+        "GRID09",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "shared_objects_and_landscape": {
+      "state": "observed",
+      "detail": "Two objects are owned here: the plank bridge and the watercourse.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [
+    {
+      "id": "O-G0116-BRIDGE",
+      "name": "Plank footbridge over the watercourse",
+      "position": "About 641382 E, 6598475 N",
+      "description": "Pale bar about 4.5 m long and 1 m wide lying north-east to south-west across the watercourse at its bend, at the end of the footpath from the garden plots, in 2005. A pale mark at the same point in 2009. Read as a plank or concrete-slab footbridge; no rail can be resolved.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "LATE",
+        "MAP"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    },
+    {
+      "id": "O-G0116-STREAM",
+      "name": "Watercourse along the east side of the valley forest",
+      "position": "From about 641392 E, 6598459 N north-west to the bend at 641381 E, 6598477 N, then north-east by 641410 E, 6598516 N and 641436 E, 6598554 N",
+      "description": "Drawn 4–6 m wide on the 2006 map. In 2005 a thin dark line with pale grassy edges between forest and meadow; water surface not seen. A ditch leaves it eastward across the meadow near its south end.",
+      "status": "observed",
+      "refs": [
+        "MAP",
+        "A05"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    }
+  ],
+  "shared_object_refs": [],
+  "parts": [],
+  "validation": [
+    {
+      "test": "Three image years compared",
+      "result": "Forest and crossing point the same in all three.",
+      "limitation": "The older composite has no exact year and half the resolution.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ]
+    },
+    {
+      "test": "Pale bar against the mapped watercourse",
+      "result": "The bar lies on the bend of the mapped line, where the path meets it.",
+      "limitation": "The map is one year later and shows no bridge.",
+      "refs": [
+        "A05",
+        "MAP"
+      ]
+    }
+  ],
+  "symbol_review": {}
+}

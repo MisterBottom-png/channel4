@@ -306,3 +306,8 @@ Last updated 2026-12-19, first research session.
 - N0008: four light garden structures near 641521 E, 6598510 N (long narrow row 3 × 19 m, white hut, two covers) as parts of one record; structures there before 2000 and in 2009 too. Owns O-N0008-BEDS.
 - Correction made: in this image tile shadows fall north-north-east (sun in the south-south-west, early afternoon). G0215, G0315 and H0597 said north-north-west and were corrected and refiled.
 - Open: white rings at 641562/641566 E, 6598449/6598444 N; U-shaped frame at 641494 E, 6598515 N; tilled strip at the south-east edge continues east; square to the south unread.
+
+## Square G0116 (filed, limited)
+
+- Triangle of valley forest west of G0216; no building. Owns O-G0116-BRIDGE (pale plank footbridge about 4.5 × 1 m at 641382 E, 6598475 N) and O-G0116-STREAM (watercourse, 2006 map 4–6 m wide). The small white object noted in G0216 as lying west of its edge is this bridge.
+- Lead outside the survey: pale ruin or rubble with wall lines near 641211–641227 E, 6598385–6598395 N.

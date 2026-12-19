@@ -2247,7 +2247,7 @@
     "id": "O-G0216-DITCH",
     "name": "Ditch across the meadow",
     "position": "From about 641392 E, 6598459 N east-north-east to 641513 E, 6598500 N, then south to about 641520 E, 6598461 N",
-    "description": "Drawn 2–4 m wide on the 2006 map. In 2005 a faint straight overgrown line across the meadow and a curved dark and pale band at the bend by the middle plots; no water seen.",
+    "description": "Drawn 2–4 m wide on the 2006 map. In 2005 a faint straight overgrown line across the meadow and a curved dark and pale band at the bend by the middle plots; no water seen. It leaves the valley watercourse recorded under G0116.",
     "status": "observed",
     "refs": [
       "MAP",
@@ -2317,5 +2317,36 @@
     "confidence": "medium",
     "also_seen_from": [],
     "owner": "N0008"
+  },
+  {
+    "id": "O-G0116-BRIDGE",
+    "name": "Plank footbridge over the watercourse",
+    "position": "About 641382 E, 6598475 N",
+    "description": "Pale bar about 4.5 m long and 1 m wide lying north-east to south-west across the watercourse at its bend, at the end of the footpath from the garden plots, in 2005. A pale mark at the same point in 2009. Read as a plank or concrete-slab footbridge; no rail can be resolved.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE",
+      "MAP"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "G0116"
+  },
+  {
+    "id": "O-G0116-STREAM",
+    "name": "Watercourse along the east side of the valley forest",
+    "position": "From about 641392 E, 6598459 N north-west to the bend at 641381 E, 6598477 N, then north-east by 641410 E, 6598516 N and 641436 E, 6598554 N",
+    "description": "Drawn 4–6 m wide on the 2006 map. In 2005 a thin dark line with pale grassy edges between forest and meadow; water surface not seen. A ditch leaves it eastward across the meadow near its south end.",
+    "status": "observed",
+    "refs": [
+      "MAP",
+      "A05"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "G0116"
   }
 ]
