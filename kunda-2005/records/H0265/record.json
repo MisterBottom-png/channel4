@@ -517,10 +517,11 @@
     },
     "fences_gates_boundaries": {
       "state": "observed",
-      "detail": "Straight dark boundary lines: one about 25 m east of the east wing running 125 m north–south, one about 28 m west of the west wing, and one across the south about 30 m beyond the paved strip on the east part. The plan of January 2005 states a wire-mesh fence round the yard.",
+      "detail": "Straight dark boundary lines: one about 25 m east of the east wing running 125 m north–south, drawn as a permanent fence on the 2006 map; one about 28 m west of the west wing; and one across the south about 30 m beyond the paved strip on the east part. The plan of January 2005 states a wire-mesh fence round the yard.",
       "refs": [
         "A05",
-        "AK05"
+        "AK05",
+        "MAP"
       ],
       "values": {}
     },
@@ -642,7 +643,8 @@
       "values": {},
       "confidence": "medium",
       "also_seen_from": [
-        "H0245"
+        "H0245",
+        "N0003"
       ]
     },
     {

@@ -1,0 +1,348 @@
+{
+  "id": "N0003",
+  "target": "2005-06",
+  "automatic_placement": false,
+  "context_index": {
+    "id": "N0003",
+    "parent": "H0265",
+    "cell": "G0414",
+    "where": "Play shelter in the kindergarten east yard",
+    "why": "Pale roofed structure about 6 x 14 m with a shadow on its north and east sides on the 2005 orthophoto, 15 m east of the kindergarten's east wing beside the fence line. Seen as a pale rectangle before 2000; gone by 2009. No outline on the 2006 map index.",
+    "zone": "Western edge",
+    "kind": "Unresolved lead",
+    "action": "check",
+    "bbox": [
+      641877.0,
+      6598976.0,
+      641877.0,
+      6598976.0
+    ],
+    "same_locator": [],
+    "neighbours": [
+      [
+        "H0265",
+        23.82
+      ],
+      [
+        "H0245",
+        38.17
+      ],
+      [
+        "H0299",
+        38.82
+      ],
+      [
+        "H0236",
+        56.03
+      ]
+    ],
+    "context": [
+      [
+        "A0906",
+        0.0
+      ],
+      [
+        "A0463",
+        6.33
+      ],
+      [
+        "R3104",
+        6.33
+      ],
+      [
+        "A0905",
+        6.65
+      ],
+      [
+        "R3103",
+        6.65
+      ],
+      [
+        "R3492",
+        6.65
+      ],
+      [
+        "S1402",
+        18.25
+      ],
+      [
+        "R3099",
+        23.39
+      ],
+      [
+        "R3404",
+        26.94
+      ],
+      [
+        "R3403",
+        28.19
+      ],
+      [
+        "R3456",
+        28.19
+      ],
+      [
+        "A0854",
+        30.0
+      ],
+      [
+        "R3409",
+        30.0
+      ],
+      [
+        "R3096",
+        32.05
+      ],
+      [
+        "A0829",
+        35.51
+      ],
+      [
+        "R3101",
+        35.51
+      ],
+      [
+        "R3410",
+        37.05
+      ],
+      [
+        "R3458",
+        38.72
+      ],
+      [
+        "R3100",
+        41.32
+      ],
+      [
+        "R3405",
+        42.14
+      ],
+      [
+        "R3090",
+        42.71
+      ],
+      [
+        "R3406",
+        42.71
+      ],
+      [
+        "A0855",
+        42.88
+      ],
+      [
+        "R3402",
+        42.88
+      ],
+      [
+        "R3411",
+        46.32
+      ],
+      [
+        "S1191",
+        46.96
+      ],
+      [
+        "R3063",
+        47.69
+      ],
+      [
+        "R3064",
+        47.69
+      ],
+      [
+        "R3066",
+        49.46
+      ],
+      [
+        "R4070",
+        51.74
+      ],
+      [
+        "S1403",
+        53.9
+      ],
+      [
+        "A0835",
+        58.35
+      ],
+      [
+        "R3102",
+        58.35
+      ]
+    ],
+    "checks": [
+      "New discovery. Resolve against existing IDs. Trace its actual 2005 extent. Distances are from a point."
+    ]
+  },
+  "map_features_60m": "map_features_60m.json",
+  "nearby_candidates": [
+    {
+      "id": "H0265",
+      "locator": "Koidu tn 75",
+      "bearing_from_bbox_centres_deg": 278.5,
+      "distance_m": 23.82,
+      "action": "massing"
+    },
+    {
+      "id": "H0245",
+      "locator": "Koidu tn 69a",
+      "bearing_from_bbox_centres_deg": 20.3,
+      "distance_m": 38.17,
+      "action": "massing"
+    },
+    {
+      "id": "H0299",
+      "locator": "Koidu tn 71",
+      "bearing_from_bbox_centres_deg": 102.2,
+      "distance_m": 38.82,
+      "action": "massing"
+    },
+    {
+      "id": "H0236",
+      "locator": "Koidu tn 69",
+      "bearing_from_bbox_centres_deg": 51.0,
+      "distance_m": 56.03,
+      "action": "massing"
+    }
+  ],
+  "framing": "60 m from outline is an index only. Inspect the complete yard, adjoining streets and every connected approach.",
+  "discoveries_nearby": [
+    {
+      "id": "N0002",
+      "parent": "G0314",
+      "cell": "G0314",
+      "where": "Grey roof north of kindergarten shed H0290",
+      "why": "Grey roof about 5 x 5 m with a shadow to the north-east on the 2005 orthophoto, touching or just north of the pale shed roof H0290. Not outlined on the 2006 map index. May be a second shed or a play pavilion.",
+      "zone": "Western edge",
+      "kind": "Unresolved lead",
+      "action": "check",
+      "bbox": [
+        641787.0,
+        6598976.0,
+        641787.0,
+        6598976.0
+      ],
+      "same_locator": [],
+      "neighbours": [
+        [
+          "H0290",
+          5.45
+        ],
+        [
+          "H0265",
+          19.87
+        ],
+        [
+          "H0304",
+          24.98
+        ],
+        [
+          "H0268",
+          57.57
+        ],
+        [
+          "N0001",
+          52.01
+        ]
+      ],
+      "context": [
+        [
+          "A0907",
+          0.0
+        ],
+        [
+          "A0906",
+          2.46
+        ],
+        [
+          "R3485",
+          2.46
+        ],
+        [
+          "A0835",
+          18.95
+        ],
+        [
+          "R3513",
+          18.95
+        ],
+        [
+          "R3486",
+          19.0
+        ],
+        [
+          "R3487",
+          20.06
+        ],
+        [
+          "S1472",
+          36.63
+        ],
+        [
+          "S1401",
+          37.19
+        ],
+        [
+          "S1400",
+          48.99
+        ],
+        [
+          "R3514",
+          49.55
+        ],
+        [
+          "A0905",
+          52.4
+        ],
+        [
+          "R3512",
+          52.4
+        ],
+        [
+          "R3943",
+          52.4
+        ],
+        [
+          "A0834",
+          52.5
+        ],
+        [
+          "R4064",
+          52.5
+        ],
+        [
+          "R3515",
+          52.54
+        ],
+        [
+          "T0106",
+          57.63
+        ],
+        [
+          "R2138",
+          59.55
+        ]
+      ],
+      "checks": [
+        "New discovery. Resolve against existing IDs. Trace its actual 2005 extent. Distances are from a point."
+      ]
+    }
+  ],
+  "suggested_queries_only": [
+    "\"Kunda\" \"Play shelter in the kindergarten east yard\" 2005 foto",
+    "\"Kunda\" \"Play shelter in the kindergarten east yard\" remont renoveerimine ühistu",
+    "Kunda Play shelter in the kindergarten east yard õu hoov mänguväljak 2003 2004 2006 2007",
+    "Кунда \"Play shelter in the kindergarten east yard\" старые фотографии 2005 двор",
+    "Кунда Play shelter in the kindergarten east yard улица ремонт дома фото видео",
+    "Kunda \"Koidu tn 75\" vaade 2005"
+  ],
+  "nearby_classes": {
+    "eraõu": 1,
+    "teedeala": 1,
+    "tänava/platsi serv": 11,
+    "haljasala": 8,
+    "kapitaalne piirdeaed": 1,
+    "tänava telg": 10,
+    "jalgrada": 1
+  }
+}

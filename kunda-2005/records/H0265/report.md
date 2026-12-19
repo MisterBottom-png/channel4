@@ -121,7 +121,7 @@ Not resolved in 2005. [A05]
 
 ### Fences gates boundaries  ·  observed
 
-Straight dark boundary lines: one about 25 m east of the east wing running 125 m north–south, one about 28 m west of the west wing, and one across the south about 30 m beyond the paved strip on the east part. The plan of January 2005 states a wire-mesh fence round the yard. [A05, AK05]
+Straight dark boundary lines: one about 25 m east of the east wing running 125 m north–south, drawn as a permanent fence on the 2006 map; one about 28 m west of the west wing; and one across the south about 30 m beyond the paved strip on the east part. The plan of January 2005 states a wire-mesh fence round the yard. [A05, AK05, MAP]
 
 ### Yards sheds garages service spaces  ·  observed
 
@@ -237,7 +237,7 @@ Roof outline, rooflight rows, forecourt and paths in 2005 agree with the 2014 vi
 - **refs**  ["A05", "LATE"]
 - **values**  {}
 - **confidence**  medium
-- **also seen from**  ["H0245"]
+- **also seen from**  ["H0245", "N0003"]
 
 ### South lawn
 
