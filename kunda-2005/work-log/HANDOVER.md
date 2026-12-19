@@ -94,3 +94,17 @@ Last updated 2026-12-19, first research session.
 - In the 2005 image the red and white mast by H0121 shows as a long orange-and-white streak leaning north-east. Two red oblongs and two dark vehicles stand on the paved yard.
 - Coast squares G0306–G0510 filed limited; straight ditch-like line O-G0509-LINE ends at the creek of O-G0510-POND. A second line from the lagoon shore to it is later than 2005 (seen 2009 only).
 - frames.py lists frames by map point, which is NOT the scene centre for obliques; always view the contact sheet.
+
+## Astangu tn / Toolse tee 19 new houses and squares G0411, G0412 — filed 2026-12-19
+- All later outlines here are forest in the 2005 image and filed `excluded`: L0816, L0753, L0830, L0815, L0886, L0742, L0754, L0755, L0743 (earlier: L0760, L0875). The 2009 image shows the first buildings; L0755 is roofed in 2009 although the register says 2022.
+- Written source: research/astangu/README.md. A 2026 Viru-Nigula planning paper says the "Toolse tee elamupiirkonna II osa" detailed plan was adopted in 2005 (month unknown). Still to find: the plan itself.
+- later.py now accepts `ehr=None` for outbuildings with no register record; give the house's register record as `extra_sources` (copy its ehr.json into the evidence folder) because an exclusion needs one source besides the aerials.
+- Address searches for "Astangu tn N" return only Tallinn. Not worth more than one ET and one RU query per house.
+- G0411 object O-G0411-STRIP (open grass strip, later the sandy road); G0412 object O-G0412-OLD-RIDE (ride open before 2000, overgrown by 2005). Open points: grey-pink oval near 641815 E, 6599419 N; canopy hole near 641989 E, 6599373 N.
+
+## Koidu tn 69 and 69a — filed 2026-12-19
+- H0245 Koidu tn 69a: brick box 8.6 × 6.7 m with flat roof, probably a substation (wires from the north wall in 2018); no register record; address object ME02630930. Object O-H0245-PLOT (dug plot south of it in 2005; kindergarten car park there by 2009).
+- H0236 Koidu tn 69: 60 flats, 1984, type 111-66-6 by PhotoBuildings. Entrance aprons on the south, stair bays on the north; six balcony stacks on the south. Annual reports 2009–2025 show no facade insulation (still waiting for the renovation loan in 2025), so the 2014/2018 obliques (Fotoladu 148083 and 1663416) stand in for the faces. Roof paler in 2005 than later; repair loans 2007/2008 unnamed.
+- Objects owned by H0236: O-H0236-PARKING-N, O-H0236-TREE-ROW, O-H0236-YARD-S. When filing H0299 (Koidu tn 71) and H0255 (Koidu tn 73) add O-H0236-YARD-S to their shared refs and to its also_seen_from.
+- Fotoladu 148083 (16 May 2014, nex7, from the south-east) covers the whole west estate; 1663416 (10 May 2018, a7r2, from the north) covers Koidu 69, 69a, 71, 73 and the kindergarten. 1032957 (9 Sep 2016, a7r) is a steep view of the kindergarten and Koidu 69a.
+- The 2006 map draws a ditch 4–6 m wide north of the lane behind Koidu tn 69 (R2182, R3072); describe it in square G0413.

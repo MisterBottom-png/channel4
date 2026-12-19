@@ -1099,6 +1099,54 @@
     "owner": "H0245"
   },
   {
+    "id": "O-H0236-PARKING-N",
+    "name": "Parking strip north of Koidu tn 69",
+    "position": "Along the south side of the forest lane, about 641925–641975 E, 6599056–6599062 N",
+    "description": "Widened hard strip beside the lane behind a row of seven trees, with five or six cars in 2005 and two paths to the block. Gravel parking for a dozen cars in 2014.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE",
+      "F148083"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0236"
+  },
+  {
+    "id": "O-H0236-TREE-ROW",
+    "name": "Tree row north of Koidu tn 69",
+    "position": "Between the north wall and the parking strip, about 641915–641975 E, 6599048–6599055 N",
+    "description": "Seven broad-crowned trees in a row, tall before 2000 and in 2005; three or four remain in 2018.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "F1663416"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0236"
+  },
+  {
+    "id": "O-H0236-YARD-S",
+    "name": "Play yard between Koidu tn 69 and Koidu tn 71",
+    "position": "South of the footpath, about 641905–641985 E, 6598985–6599015 N",
+    "description": "Lawn with three or four sandy patches, pale kerb lines forming rectangles, a small white round object and diagonal worn paths in 2005; sandpits, benches and goal frames in 2018.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE",
+      "F1663416"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0236"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",
