@@ -1,0 +1,898 @@
+{
+  "id": "H0491",
+  "target": "2005-06",
+  "status": "unreviewed",
+  "upstream_action": "massing",
+  "automatic_placement": false,
+  "checks": [
+    "No preview height. Investigate instead of assigning the height of a nearby structure."
+  ],
+  "town_frame": "EPSG:3301 in metres. X=E-643000, Y=absolute elevation, Z=6598500-N. Check winding after conversion.",
+  "town_xz_closed_rings": [
+    [
+      [
+        -1357.2,
+        -259.8
+      ],
+      [
+        -1376.4,
+        -243.2
+      ],
+      [
+        -1387,
+        -255.5
+      ],
+      [
+        -1382.9,
+        -259.1
+      ],
+      [
+        -1384.7,
+        -261.1
+      ],
+      [
+        -1313.2,
+        -323.3
+      ],
+      [
+        -1305.1,
+        -313.7
+      ],
+      [
+        -1361.5,
+        -264.7
+      ],
+      [
+        -1357.2,
+        -259.8
+      ]
+    ]
+  ],
+  "building_record": {
+    "id": "H0491",
+    "zone": "Western edge",
+    "epk_year": 2006,
+    "kind": "Residential or public",
+    "e": 641650.94,
+    "n": 6598782.26,
+    "long_m": 100.3,
+    "short_m": 19,
+    "area_m2": 1403.8,
+    "axis_deg": 49,
+    "match_iou": 0.613,
+    "parcel_now": "Mäe tn 18",
+    "addr_now": "Mäe tn 18",
+    "etak": 298351,
+    "ehr": "108004493",
+    "name_now": "elamu",
+    "first_use": 1981,
+    "levels_now": 5,
+    "etak_h": 17,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": 16.2,
+    "use_now": "Muu kolme või enama korteriga elamu",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004493",
+    "locator": "Mäe tn 18",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.501605,
+    "lat": 59.502925,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 126.1,
+    "aerial_rgb": "#767879",
+    "pixel_count": 4908,
+    "luma_iqr": 72.7,
+    "near_axis_m": 5.6,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 18.11,
+    "ground_model_m": 49.89,
+    "top_model_m": 68,
+    "pitch_model_deg": 0.3,
+    "roof_patches_model": 9,
+    "reg_technical": 1,
+    "roof_now": "bitumen or PVC sheet or roll",
+    "wall_now": "layered reinforced concrete panel",
+    "finish_now": "cladding board incl. fibre cement",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641642.8,
+            6598759.8
+          ],
+          [
+            641623.6,
+            6598743.2
+          ],
+          [
+            641613,
+            6598755.5
+          ],
+          [
+            641617.1,
+            6598759.1
+          ],
+          [
+            641615.3,
+            6598761.1
+          ],
+          [
+            641686.8,
+            6598823.3
+          ],
+          [
+            641694.9,
+            6598813.7
+          ],
+          [
+            641638.5,
+            6598764.7
+          ],
+          [
+            641642.8,
+            6598759.8
+          ]
+        ]
+      ]
+    }
+  },
+  "height_record": {
+    "id": "H0491",
+    "locator": "Mäe tn 18",
+    "zone": "Western edge",
+    "E": 641650.94,
+    "N": 6598782.26,
+    "kind": "Residential or public",
+    "action": "massing",
+    "aerial05": "form",
+    "match_iou": 0.613,
+    "status": "review",
+    "ground_2009_m": 50.28,
+    "edge_p10_m": 49.42,
+    "edge_p90_m": 50.61,
+    "edge_relief_m": 1.19,
+    "edge_support_p90_m": 4.3,
+    "centroid_ground_m": 50.15,
+    "ground_check_late_m": 50.22,
+    "returns_2009": 432,
+    "hull_fraction": 1.12,
+    "object_z50_m": 66.1,
+    "object_z95_m": 66.57,
+    "object_h95_m": 16.29,
+    "lod_height_m": 18.11,
+    "lod_ground_m": 49.89,
+    "lod_top_m": 68,
+    "lod_scan": "2019 madal",
+    "etak_height_m": 17,
+    "ehr_height_m": 16.2,
+    "levels_later": 5,
+    "height_for_preview_m": null,
+    "height_confirmed_2005_m": null,
+    "first_floor_z_2005_m": null,
+    "entrance_step_count_2005": null,
+    "scene_flags": [],
+    "review_flags": [
+      "variable_lower"
+    ],
+    "near_edge_2019_p10_m": 49.5,
+    "near_edge_2019_p90_m": 50.58,
+    "profile_stations_2019": 234,
+    "stations_with_near_far_2019": 233,
+    "offsets_to_check_2019": 1
+  },
+  "timeline": [],
+  "evidence": "evidence.json",
+  "research_needed": {
+    "presence_in_june": null,
+    "physical_system": null,
+    "roof_and_parapet": null,
+    "floor_spacing": null,
+    "floor_datum": null,
+    "front": null,
+    "rear": null,
+    "end_1": null,
+    "end_2": null,
+    "entrances": null,
+    "raised_parts": null,
+    "window_joinery": null,
+    "balconies": null,
+    "finish": null,
+    "yard_objects": null,
+    "access": null,
+    "landscape": null,
+    "known_changes": null,
+    "validation_views": null
+  },
+  "observations": [],
+  "inferred_model_choices": [],
+  "conflicts": [],
+  "unresolved": [],
+  "later_technical": {
+    "KONS_VUND": [
+      "madalvundament"
+    ],
+    "KONS_KKONSTR": [
+      "monteeritav raudbetoon",
+      "väike- või suurplokk, näiteks vaht, mull, kergkruus, kärg, betoon"
+    ],
+    "KONS_VLAED": [
+      "monteeritav raudbetoon"
+    ],
+    "KONS_VSEIN": [
+      "mitmekihiline raudbetoonpaneel"
+    ],
+    "KONS_KATUS": [
+      "bituumen või  PVC  plaat või rullmaterjal"
+    ],
+    "KONS_SARIKAD": [
+      "monteeritav raudbetoon"
+    ],
+    "KONS_VALISV": [
+      "fassaadiplaat (seal hulgas tsementkiudplaat)"
+    ]
+  },
+  "later_lod2": "later_lod2.json",
+  "wall_profile_2019": "wall_profile_2019.json",
+  "context_index": {
+    "id": "H0491",
+    "cell": "G0315",
+    "where": "Mäe tn 18",
+    "zone": "Western edge",
+    "kind": "Residential or public",
+    "action": "massing",
+    "bbox": [
+      641613.0,
+      6598743.2,
+      641694.9,
+      6598823.3
+    ],
+    "same_locator": [],
+    "neighbours": [
+      [
+        "L0750",
+        0.0
+      ],
+      [
+        "H0549",
+        12.72
+      ],
+      [
+        "H0409",
+        15.87
+      ],
+      [
+        "H0514",
+        27.75
+      ],
+      [
+        "H0489",
+        28.57
+      ],
+      [
+        "H0417",
+        29.74
+      ],
+      [
+        "H0364",
+        40.51
+      ],
+      [
+        "H0479",
+        47.91
+      ],
+      [
+        "H0597",
+        56.97
+      ]
+    ],
+    "context": [
+      [
+        "A0463",
+        0.0
+      ],
+      [
+        "R4025",
+        5.57
+      ],
+      [
+        "R3982",
+        5.6
+      ],
+      [
+        "R3986",
+        5.6
+      ],
+      [
+        "R4032",
+        6.28
+      ],
+      [
+        "R3957",
+        6.45
+      ],
+      [
+        "R3977",
+        6.45
+      ],
+      [
+        "R3997",
+        7.29
+      ],
+      [
+        "R3999",
+        7.29
+      ],
+      [
+        "R3976",
+        8.77
+      ],
+      [
+        "A0936",
+        8.81
+      ],
+      [
+        "R3621",
+        8.81
+      ],
+      [
+        "A0935",
+        8.92
+      ],
+      [
+        "R3532",
+        8.92
+      ],
+      [
+        "A0930",
+        9.16
+      ],
+      [
+        "A0934",
+        9.16
+      ],
+      [
+        "R3564",
+        9.16
+      ],
+      [
+        "R3565",
+        9.16
+      ],
+      [
+        "R3954",
+        9.19
+      ],
+      [
+        "R3975",
+        9.19
+      ],
+      [
+        "R3569",
+        9.25
+      ],
+      [
+        "R3949",
+        9.36
+      ],
+      [
+        "R3568",
+        9.38
+      ],
+      [
+        "R4035",
+        9.42
+      ],
+      [
+        "R3951",
+        9.43
+      ],
+      [
+        "R3988",
+        9.45
+      ],
+      [
+        "R3992",
+        9.45
+      ],
+      [
+        "R3980",
+        9.47
+      ],
+      [
+        "R4057",
+        9.67
+      ],
+      [
+        "R4026",
+        10.06
+      ],
+      [
+        "A0931",
+        10.32
+      ],
+      [
+        "R3558",
+        10.32
+      ],
+      [
+        "A0950",
+        11.18
+      ],
+      [
+        "R3554",
+        11.18
+      ],
+      [
+        "A0953",
+        12.23
+      ],
+      [
+        "R3563",
+        12.23
+      ],
+      [
+        "A0948",
+        12.3
+      ],
+      [
+        "A0949",
+        12.3
+      ],
+      [
+        "R3559",
+        12.3
+      ],
+      [
+        "R3560",
+        12.3
+      ],
+      [
+        "A0944",
+        12.36
+      ],
+      [
+        "R3562",
+        12.36
+      ],
+      [
+        "A0947",
+        12.41
+      ],
+      [
+        "R3561",
+        12.41
+      ],
+      [
+        "R3981",
+        12.65
+      ],
+      [
+        "R3987",
+        12.65
+      ],
+      [
+        "R3983",
+        13.39
+      ],
+      [
+        "R3985",
+        13.39
+      ],
+      [
+        "R4022",
+        13.51
+      ],
+      [
+        "R3889",
+        13.58
+      ],
+      [
+        "A0912",
+        16.07
+      ],
+      [
+        "R3556",
+        16.07
+      ],
+      [
+        "R3908",
+        16.35
+      ],
+      [
+        "R3958",
+        16.35
+      ],
+      [
+        "A0937",
+        17.23
+      ],
+      [
+        "R4054",
+        17.23
+      ],
+      [
+        "R3553",
+        18.25
+      ],
+      [
+        "A0914",
+        18.81
+      ],
+      [
+        "R3555",
+        18.81
+      ],
+      [
+        "R3978",
+        19.75
+      ],
+      [
+        "A0913",
+        21.39
+      ],
+      [
+        "R3517",
+        21.39
+      ],
+      [
+        "R4009",
+        24.27
+      ],
+      [
+        "R4024",
+        24.27
+      ],
+      [
+        "A0943",
+        24.4
+      ],
+      [
+        "R3990",
+        24.4
+      ],
+      [
+        "R3552",
+        24.42
+      ],
+      [
+        "R3989",
+        24.5
+      ],
+      [
+        "R3953",
+        24.64
+      ],
+      [
+        "R3533",
+        24.85
+      ],
+      [
+        "R3952",
+        24.89
+      ],
+      [
+        "A0945",
+        29.34
+      ],
+      [
+        "R3531",
+        29.34
+      ],
+      [
+        "R3950",
+        29.34
+      ],
+      [
+        "R3955",
+        29.34
+      ],
+      [
+        "R3604",
+        29.98
+      ],
+      [
+        "R3905",
+        30.6
+      ],
+      [
+        "R3961",
+        30.6
+      ],
+      [
+        "R4023",
+        30.98
+      ],
+      [
+        "A0911",
+        32.31
+      ],
+      [
+        "R3518",
+        32.31
+      ],
+      [
+        "R3612",
+        36.33
+      ],
+      [
+        "R3613",
+        36.33
+      ],
+      [
+        "S1444",
+        36.88
+      ],
+      [
+        "S1442",
+        37.27
+      ],
+      [
+        "R3886",
+        37.4
+      ],
+      [
+        "R3890",
+        37.4
+      ],
+      [
+        "R3608",
+        38.42
+      ],
+      [
+        "R3557",
+        40.57
+      ],
+      [
+        "A0933",
+        40.9
+      ],
+      [
+        "R3882",
+        40.9
+      ],
+      [
+        "R3979",
+        40.9
+      ],
+      [
+        "A0910",
+        41.91
+      ],
+      [
+        "R3900",
+        41.91
+      ],
+      [
+        "R3902",
+        41.91
+      ],
+      [
+        "R3606",
+        42.27
+      ],
+      [
+        "R3507",
+        46.38
+      ],
+      [
+        "R3502",
+        47.52
+      ],
+      [
+        "R4028",
+        48.88
+      ],
+      [
+        "R3959",
+        50.93
+      ],
+      [
+        "R3956",
+        50.94
+      ],
+      [
+        "R3620",
+        51.3
+      ],
+      [
+        "A0955",
+        51.96
+      ],
+      [
+        "R3611",
+        51.96
+      ],
+      [
+        "R3628",
+        51.96
+      ],
+      [
+        "A0991",
+        52.62
+      ],
+      [
+        "R3605",
+        52.62
+      ],
+      [
+        "R4051",
+        53.3
+      ],
+      [
+        "R3960",
+        55.27
+      ],
+      [
+        "R3567",
+        55.36
+      ],
+      [
+        "R3947",
+        57.12
+      ],
+      [
+        "R3948",
+        57.12
+      ],
+      [
+        "A0946",
+        58.36
+      ],
+      [
+        "R3991",
+        58.36
+      ],
+      [
+        "R3993",
+        58.36
+      ],
+      [
+        "A0908",
+        59.38
+      ],
+      [
+        "R3897",
+        59.38
+      ],
+      [
+        "R3899",
+        59.38
+      ],
+      [
+        "R4027",
+        59.54
+      ],
+      [
+        "R4033",
+        59.54
+      ]
+    ],
+    "checks": [
+      "raised edge to inspect",
+      "height unresolved"
+    ]
+  },
+  "map_features_60m": "map_features_60m.json",
+  "nearby_candidates": [
+    {
+      "id": "L0750",
+      "locator": "Mäe tn 18a",
+      "bearing_from_bbox_centres_deg": 227.1,
+      "distance_m": 0.0,
+      "action": "comparison"
+    },
+    {
+      "id": "H0549",
+      "locator": "Ehitajate tn 9",
+      "bearing_from_bbox_centres_deg": 177.6,
+      "distance_m": 12.72,
+      "action": "massing"
+    },
+    {
+      "id": "H0409",
+      "locator": "Mäe tn 16",
+      "bearing_from_bbox_centres_deg": 59.0,
+      "distance_m": 15.87,
+      "action": "massing"
+    },
+    {
+      "id": "H0514",
+      "locator": "Koidu tn 87",
+      "bearing_from_bbox_centres_deg": 256.7,
+      "distance_m": 27.75,
+      "action": "massing"
+    },
+    {
+      "id": "H0489",
+      "locator": "Pioneeri tn 4",
+      "bearing_from_bbox_centres_deg": 90.2,
+      "distance_m": 28.57,
+      "action": "massing"
+    },
+    {
+      "id": "H0417",
+      "locator": "Mäe tn 22",
+      "bearing_from_bbox_centres_deg": 346.2,
+      "distance_m": 29.74,
+      "action": "massing"
+    },
+    {
+      "id": "H0364",
+      "locator": "Mäe tn 20",
+      "bearing_from_bbox_centres_deg": 40.1,
+      "distance_m": 40.51,
+      "action": "massing"
+    },
+    {
+      "id": "H0479",
+      "locator": "Mäe tn 33",
+      "bearing_from_bbox_centres_deg": 89.6,
+      "distance_m": 47.91,
+      "action": "massing"
+    },
+    {
+      "id": "H0597",
+      "locator": "Ehitajate tn 7a",
+      "bearing_from_bbox_centres_deg": 195.7,
+      "distance_m": 56.97,
+      "action": "massing"
+    }
+  ],
+  "framing": "60 m from outline is an index only. Inspect the complete yard, adjoining streets and every connected approach.",
+  "discoveries_nearby": [],
+  "suggested_queries_only": [
+    "\"Kunda\" \"Mäe 18\" 2005 foto",
+    "\"Kunda\" \"Mäe tn 18\" remont renoveerimine ühistu",
+    "Kunda Mäe 18 õu hoov mänguväljak 2003 2004 2006 2007",
+    "Кунда \"Mäe 18\" старые фотографии 2005 двор",
+    "Кунда Mäe 18 улица ремонт дома фото видео",
+    "Kunda \"Mäe tn 18a\" vaade 2005",
+    "Kunda \"elamu\" ajalugu",
+    "\"108004493\" Kunda ehitusprojekt energiaaudit"
+  ],
+  "nearby_classes": {
+    "teedeala": 1,
+    "tänava telg": 29,
+    "jalgrada": 26,
+    "muu lage": 2,
+    "tänava/platsi serv": 29,
+    "tootmisõu": 1,
+    "kapitaalne piirdeaed": 4,
+    "haljasala": 21,
+    "kitsas nõlv": 3,
+    "looduslik rohumaa": 1,
+    "puittaimede rida": 1,
+    "põõsaharvik": 1,
+    "veejuhe <=2m": 1
+  },
+  "notes": [],
+  "part_notes": [],
+  "additional_review": [],
+  "raised_edge_leads": [
+    {
+      "id": "H0491",
+      "edge": "4",
+      "first_station_m": "9.88",
+      "last_station_m": "12.88",
+      "n_stations": "4",
+      "edge_offset_m": "5.25",
+      "drop_m": "0.28",
+      "start_E": "641619.31",
+      "start_N": "6598771.55",
+      "end_E": "641621.58",
+      "end_N": "6598773.52",
+      "source": "2019 ALS",
+      "use": "review_only"
+    }
+  ]
+}

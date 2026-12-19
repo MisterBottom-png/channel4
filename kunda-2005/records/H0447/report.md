@@ -184,7 +184,7 @@ A roof on the same spot before 2000, in 2005, 2009, 2014 and 2017; height from t
 - **refs**  ["A05", "MAP", "F1307784"]
 - **values**  {}
 - **confidence**  medium
-- **also seen from**  []
+- **also seen from**  ["H0479"]
 
 ## Validation
 
