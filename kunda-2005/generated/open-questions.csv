@@ -220,6 +220,13 @@ H0134,conflicts,"Register main dimensions (19.1 × 12.1 m, footprint 205.9 m²) 
 H0134,conflicts,Register roof covering is 'eterniit' but the 2013 photo shows blue profiled metal. The register was not updated; for June 2005 the pale grey roof of the 2005 image is used.
 H0134,conflicts,Register use 'Reoveepuhasti hoone' (sewage plant building) does not fit: the town sewage plant is on Lepiku tee. Taken as a wrong class label.
 H0134,conflicts,No height data: the 2009 laser record has no returns on the roof and the 2019 model has no faces for this building.
+H0125,follow_up,"Find the register record (search EHR by address Toolse tee 15 for a 600 m² building) for year, name and materials."
+H0125,follow_up,East face and both ends: no view. An oblique from the east (Fotoladu 2014–2018 frames over the terrace) should be searched.
+H0125,follow_up,Who used the building in June 2005 and whether signs or a flag stood at the porch.
+H0125,follow_up,Eaves and ridge heights from the 2009 point cloud if the raw points become available.
+H0125,conflicts,"No building-register record is attached (the brief has no EHR code and marks identity to be checked). Name, building year and construction are therefore not documented; the form (long single-storey block with a central porch) and the site name suggest a barracks or station building of the Soviet border guard, which is an interpretation."
+H0125,conflicts,The 2009 laser height (7.6 m above ground at the 95th percentile) may include the three chimneys or nearby tree crowns; eaves and ridge are not separated.
+H0125,conflicts,"The 2013 photo shows flaking roof sheet and a neglected look; in 2005 the roof is clean and bright and the forecourt swept, so the building was probably in use in 2005. Not documented."
 H0514,follow_up,"Find any photograph of the north-west entrance face. Try the Facebook group ""Koidu 87 Kunda"" found in a search (not opened; do not request access to a closed group)."
 H0514,follow_up,Find a 2003–2007 view of the walls.
 H0514,follow_up,Identify the red-orange elongated object at the roadside north of the block in 2005.

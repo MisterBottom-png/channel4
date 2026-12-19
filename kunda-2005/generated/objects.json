@@ -939,8 +939,42 @@
     ],
     "values": {},
     "confidence": "medium",
-    "also_seen_from": [],
+    "also_seen_from": [
+      "H0125"
+    ],
     "owner": "H0134"
+  },
+  {
+    "id": "O-H0125-FORECOURT",
+    "name": "Paved forecourt west of the main building",
+    "position": "Along the west side, from the south end north to the road",
+    "description": "Pale hard surface about 12 m wide in 2005, broader before 2000, mostly grassed over by 2013.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "LATE",
+      "F16680"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0125"
+  },
+  {
+    "id": "O-H0125-LAWN",
+    "name": "Lawn east of the main building with a diagonal path",
+    "position": "Between H0125 and H0131",
+    "description": "Grass about 35 × 60 m with a thin straight path from the south-east corner of H0125 north-east to H0131, present before 2000 and in 2005.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0125"
   },
   {
     "id": "O-H0514-ROAD-NW",

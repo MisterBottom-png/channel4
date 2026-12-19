@@ -184,7 +184,7 @@ Roof on the same outline before 2000, in 2005, 2009 and 2013. [EARLY, A05, LATE,
 - **refs**  ["A05", "LATE", "F16680"]
 - **values**  {}
 - **confidence**  medium
-- **also seen from**  []
+- **also seen from**  ["H0125"]
 
 ## Validation
 
