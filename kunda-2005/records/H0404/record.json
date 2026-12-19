@@ -167,6 +167,7 @@
       "original_url": "https://xgis.maaamet.ee/",
       "pinpoint": "Centre of each 50 m panel: earlier, 2005, 2009",
       "credit": "Maa- ja Ruumiamet; crops made from the supplied input images",
+      "visual_check": "North up in each panel. The two pale square house roofs above and below the centre and the grey stepped shed roof to the left fix the spot.",
       "observation": "The small roof is clear in the middle (2005) panel and absent as a distinct roof in the right (2009) panel.",
       "june_use": "Close-up of the direct 2005 evidence beside the comparison years.",
       "target_supported": true
