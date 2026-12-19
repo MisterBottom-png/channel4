@@ -721,6 +721,21 @@ H0845,follow_up,Which side the door is on; no view shows it.
 H0845,follow_up,"The small white object 7 m west-north-west (about 641628.5 E, 6598290 N), seen in 2005, 2009 and 2014, is not identified; it may be a box, tank or cold frame."
 H0845,conflicts,"The roof in 2005 looks turned about 35–50° from north, the map outline gives 54°; the difference is within what a 5 m roof at 0.5 m spacing allows."
 H0845,conflicts,"No register record and only one laser return in 2009, so there is no measured height."
+H0863,follow_up,Where the cowshed part ends and the shed part begins; no roof joint shows in 2005.
+H0863,follow_up,Wall material: the register says 'other' for the cowshed and wood for the shed; no close view found.
+H0863,follow_up,Doors on the south-east side toward the house; hidden under the eaves in every view.
+H0863,follow_up,"The white rounded object about 4 × 3 m at 641717 E, 6598220.5 N on the north-west side in 2005 is not identified."
+H0863,follow_up,A ground photo from 2003–2007.
+H0863,conflicts,"The register has two outbuildings at the address, a cowshed of 74 m² and a shed of 54 m², both placed only by one shared point at the house; that they are the two halves of this 143 m² roof is an inference from the sum of the areas."
+H0863,conflicts,The 2009 laser height (5.5 m) and the 2019 model (ridge 6.2 m above a lower ground level) differ by the ground datum used.
+H0867,follow_up,Windows and door: all walls are hidden by trees or the eaves in the views found.
+H0867,follow_up,Wall colour in 2005; the walls look pale grey-white in 2016.
+H0867,follow_up,"Chimney position; none shows on the north-east slope, so it should be on the south-west slope or at the ridge."
+H0867,follow_up,"The pale curved strip west of the house at about 641725–641731 E, 6598200–6598212 N in 2005 (stacked wood or stones?)."
+H0867,follow_up,A ground photo from 2003–2007.
+H0867,conflicts,"The 2006 map outline is a plain 13 × 9 m rectangle; the register outline adds a 2.5 × 4.6 m annex at the south corner, which the 2016 photos confirm."
+H0867,conflicts,The register counts two storeys; the photos show one full floor and an attic under the steep roof.
+H0867,conflicts,The register lists gas as present although the house has no water or sewer; this is most likely bottled gas.
 H0474,follow_up,Who used the shed and for what.
 H0474,follow_up,A ground view from the path east of Tähe tn 4a before 2010.
 H0474,follow_up,Whether the register record 121440952 is a newer building put up after 2017.

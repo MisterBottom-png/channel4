@@ -2439,5 +2439,111 @@
     "confidence": "low",
     "also_seen_from": [],
     "owner": "H0845"
+  },
+  {
+    "id": "O-H0863-GREENHOUSE",
+    "name": "Small greenhouse north-west of the barn",
+    "position": "About 641711.5 E, 6598224.5 N",
+    "description": "Pale blue translucent roof about 4 × 3 m in 2005; a pale blue greenhouse in 2014 and a white plastic one in 2016 near the same place.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F143619",
+      "F1021248"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0863"
+  },
+  {
+    "id": "O-H0863-WHITE",
+    "name": "White rounded object beside the barn",
+    "position": "About 641717 E, 6598220.5 N, against the north-west side",
+    "description": "White rounded shape about 4 × 3 m in 2005; not there in 2016. Not identified.",
+    "status": "observed",
+    "refs": [
+      "A05"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [],
+    "owner": "H0863"
+  },
+  {
+    "id": "O-H0863-PLOT-NW",
+    "name": "Ploughed plot north-west of the barn",
+    "position": "About 641680–641712 E, 6598205–6598232 N",
+    "description": "Red-brown ploughed strip about 40 × 17 m in 2005 with narrow beds along its north-east edge; still worked in 2014.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F143619"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0863"
+  },
+  {
+    "id": "O-H0863-PLOT-NE",
+    "name": "Ploughed plot north-east of the barn",
+    "position": "About 641722–641742 E, 6598222–6598240 N",
+    "description": "Red-brown ploughed patch about 18 × 14 m between the barn, the track and the tree group in 2005.",
+    "status": "observed",
+    "refs": [
+      "A05"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0863"
+  },
+  {
+    "id": "O-H0867-TRACK",
+    "name": "Farm track of Maakoha tee 8",
+    "position": "From the road junction at about 641785 E, 6598262 N south-west to the barn end and the house, about 60 m",
+    "description": "Pale two-rut earth track in 2005, the same line before 2000 and in 2016.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "F1021248"
+    ],
+    "values": {},
+    "confidence": "high",
+    "also_seen_from": [
+      "H0863"
+    ],
+    "owner": "H0867"
+  },
+  {
+    "id": "O-H0867-GARDEN",
+    "name": "Garden with trees and flowering shrubs",
+    "position": "East, south and west of the house, about 641735–641780 E, 6598175–6598215 N",
+    "description": "Large trees, smaller fruit trees and a clump of blue-violet flowering shrubs in 2005; rows of fruit trees inside a hedge in 2014.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F143619"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0867"
+  },
+  {
+    "id": "O-H0867-PALE-STRIP",
+    "name": "Pale curved strip west of the house",
+    "position": "About 641725–641731 E, 6598200–6598212 N, with a pale line running on south to about 6598185 N",
+    "description": "Pale curved strip about 12 m long and 2–3 m wide in the grass in 2005; not identified (stacked wood, stones or a path).",
+    "status": "observed",
+    "refs": [
+      "A05"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [],
+    "owner": "H0867"
   }
 ]

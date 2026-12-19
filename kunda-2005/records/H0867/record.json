@@ -1,0 +1,698 @@
+{
+  "id": "H0867",
+  "target": "2005-06",
+  "summary": "The farm house at Maakoha tee 8: a timber dwelling of 1948, about 12.7 × 8.3 m with a small annex at the south corner, under a steep gabled roof of corrugated asbestos-cement sheet. It stands in summer 2005 in a garden with large trees, as before 2000 and in 2009. Photos of 2014 and 2016 show the grey sheet roof, pale board walls and a low lean-to at the north-west end. Windows, the door and the 2005 wall colour are not established.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP",
+    "EHR",
+    "F1021248"
+  ],
+  "reason": "The 2005 orthophoto shows the gabled roof on the register outline; the house is registered with first use in 1948 and shows in every year compared.",
+  "linked_ids": [
+    "H0863"
+  ],
+  "conflicts": [
+    "The 2006 map outline is a plain 13 × 9 m rectangle; the register outline adds a 2.5 × 4.6 m annex at the south corner, which the 2016 photos confirm.",
+    "The register counts two storeys; the photos show one full floor and an attic under the steep roof.",
+    "The register lists gas as present although the house has no water or sewer; this is most likely bottled gas."
+  ],
+  "follow_up": [
+    "Windows and door: all walls are hidden by trees or the eaves in the views found.",
+    "Wall colour in 2005; the walls look pale grey-white in 2016.",
+    "Chimney position; none shows on the north-east slope, so it should be on the south-west slope or at the ridge.",
+    "The pale curved strip west of the house at about 641725–641731 E, 6598200–6598212 N in 2005 (stacked wood or stones?).",
+    "A ground photo from 2003–2007."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/H0867/inputs/aerial-2005.png",
+        "query": "Direct inspection at 5×",
+        "outcome": "Gabled roof with a bright white south-west slope and a dark north-east slope, ridge running north-west to south-east; a small pale patch at the north-west end; large dark tree crowns east and south; blue-violet flowering shrubs about 15 m south-east; a pale curved strip to the west.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/H0867/evidence/three-years-60m.png",
+        "query": "Side-by-side of the three years, 60 m window",
+        "outcome": "Before 2000: the same bright roof among trees. 2009: the same roof, pale grey, with the garden trees a little larger.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/H0867/inputs/index.png",
+        "query": "Outline, neighbours and map features",
+        "outcome": "Map outline 13 × 9 m on the roof; the barn (H0863) 17 m west-north-west; both in one mapped private yard of about 4,190 m².",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=Kunda%20%22Maakoha%20tee%22%20talu%20elamu%20laut%20Kunda%20linn%20Maakoha%20tee%208",
+        "query": "Kunda \"Maakoha tee\" talu elamu laut Kunda linn Maakoha tee 8 (run with the session search tool)",
+        "outcome": "Seventeen results: housing associations elsewhere in Kunda and archive maps of farm plots. Nothing on this house.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%22Maakoha%20tee%22%20%D1%85%D1%83%D1%82%D0%BE%D1%80%20%D0%B4%D0%BE%D0%BC%20%D1%81%D0%B0%D1%80%D0%B0%D0%B9%20%D1%85%D0%BB%D0%B5%D0%B2%20%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%D0%BE%D0%BA%D1%80%D0%B0%D0%B8%D0%BD%D0%B0%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B0",
+        "query": "Кунда \"Maakoha tee\" хутор дом сарай хлев Кунда окраина города (run with the session search tool)",
+        "outcome": "Nineteen results: archive maps of plots cut from Kunda manor land in the 1930s and manor pages. Nothing on this house.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108003943",
+        "query": "Building register record 108003943, 19 December 2026",
+        "outcome": "Single dwelling, first use 1948, existing; footprint 105 m², net area 92.2 m², five rooms, volume 310 m³, two storeys counted; timber frame, walls and board cladding, asbestos-cement roof, stove heating, no water supply or sewer, mains electricity. No permit or change is listed.",
+        "refs": [
+          "EHR"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/H0867/inputs",
+        "query": "brief height record, later_lod2.json and wall_profile_2019.json",
+        "outcome": "2009: ground 51.99 m, p95 58.57 m from 40 returns. 2019 model: ground 51.08 m, eaves 54.26–54.89 m, ridge 58.60 m. Ground 1 m out in 2019: north-west 51.84 m, north-east 52.01 m, south-east 51.64 m, south-west 51.46 m.",
+        "refs": [
+          "ALS09",
+          "LOD19",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=1021248",
+        "query": "Oblique frames 143619 (May 2014), 1021248 (August 2016) and 1033171 (September 2016) enlarged at full resolution",
+        "outcome": "The house seen from the north-east and above: north-east roof slope, south-east gable edge, south annex and north-west lean-to. No street-level photo and nothing older than 2014 found.",
+        "refs": [
+          "F143619",
+          "F1021248",
+          "F1033171"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/H0867/inputs/aerial-2005.png",
+      "pinpoint": "Centre of the crop at 5×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The white-and-dark roof right of centre in the tree group.",
+      "observation": "A gabled roof about 13 m by 8 m with the ridge running north-west to south-east: the south-west slope is bright white, the north-east slope dark, and a black shadow lies along the north-east side. A small pale patch about 3 × 3 m sits at the north-west end. Large dark tree crowns stand east and south of the house and smaller ones to the west. About 15 m to the south-east is a clump of blue-violet flowering shrubs about 8 m across. West of the house a pale curved strip about 12 m long lies in the grass, and a pale line runs on south from it. The farm track ends at the north-west end of the house.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/H0867/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Same bright roof among trees, with the track leading to it.",
+      "june_use": "Older than 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/H0867/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Same roof, pale grey; trees a little larger.",
+      "june_use": "Still standing in 2009.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/H0867/inputs/index.png",
+      "pinpoint": "Teal outline H0867 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Outline lies on the gabled roof.",
+      "observation": "Outline 13 × 9 m, 116.8 m², axis 135.6°, recorded 2006; register outline 117.2 m² with a small annex at the south corner.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "EHR": {
+      "kind": "register",
+      "date": "retrieved 2026-12-19",
+      "basis": "Live building register record. Field dates are later than 2005 except first use.",
+      "location": "records/H0867/evidence/ehr.json",
+      "original_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003943",
+      "pinpoint": "EHR code 108003943, API https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108003943",
+      "credit": "Ehitisregister, Maa- ja Ruumiamet",
+      "observation": "Single dwelling (elamu), first use 1948, existing. Footprint 105 m², net area 92.2 m², five rooms, volume 310 m³, two storeys counted. Shallow foundation, timber frame and walls with timber cladding, timber floors and roof structure, asbestos-cement roofing. Stove heating with solid fuel, no water supply, no sewer, mains electricity, gas listed. Outline: main body about 12.7 × 8.3 m with an annex of about 2.5 × 4.6 m at the south corner.",
+      "june_use": "Identity, first use and construction type. Technical fields describe the later register state.",
+      "target_supported": false
+    },
+    "F1021248": {
+      "kind": "photo",
+      "date": "2016-08-28",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0867/evidence/F1021248-2016-08-28.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1021248",
+      "pinpoint": "Crop x 1500–2400, y 100–750 of the 7360 × 4912 frame 2016-08-28-10-03-26; the house is at the lower left of the crop",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1021248",
+      "visual_check": "Oblique looking south-west; the house at the lower left, the barn at the upper right.",
+      "observation": "Steep gabled roof of grey corrugated asbestos-cement sheets with moss and lichen, pale green edge strips at the ridge and verge. Pale grey-white walls below the eaves, mostly hidden by bushes. A small annex with its own low roof, part grey sheet and part dark, at the far left corner. A low dark-roofed lean-to at the right-hand (north-west) end, and a white van parked beyond it. A power pole with wires stands beside the two-rut track. Old sheets and boards lie in the grass in front.",
+      "june_use": "Roof, annex and lean-to eleven years after the target.",
+      "target_supported": false
+    },
+    "F1033171": {
+      "kind": "photo",
+      "date": "2016-09-09",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0867/evidence/F1033171-2016-09-09.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1033171",
+      "pinpoint": "Crop x 300–1200, y 1600–2300 of the 7360 × 4912 frame 2016-09-09-10-58-20; the house is at the lower left",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1033171",
+      "visual_check": "Oblique looking south-west from higher up; the house at the lower left.",
+      "observation": "Same house: grey sheet roof, a dark small window or opening in the pale wall under the eaves, the square annex at the far corner, the white van, dense garden trees behind and to the right.",
+      "june_use": "Setting in the garden.",
+      "target_supported": false
+    },
+    "F143619": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0867/evidence/F143619-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=143619",
+      "pinpoint": "Crop x 1900–2700, y 850–1400 of the 6000 × 4000 frame 2014-05-16-09-50-29; the house is below the middle",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 143619",
+      "visual_check": "Oblique looking south-west in spring before full leaf; the house below the middle.",
+      "observation": "Pale grey roof, a dark annex roof at the far corner, fruit trees in rows in a hedged garden to the left (south-east), a white van at the right-hand end, sheets lying in front.",
+      "june_use": "Garden layout visible through bare trees.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/H0867/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 51.99 m, upper returns p95 58.57 m from 40 returns, height 6.58 m.",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    },
+    "LOD19": {
+      "kind": "other",
+      "date": "2019 survey, model updated 2021",
+      "basis": "Dates stated in the file.",
+      "location": "records/H0867/inputs/later_lod2.json",
+      "pinpoint": "ETAK 299498 faces",
+      "credit": "Maa- ja Ruumiamet, 3D building model from 2019 low-altitude laser scanning",
+      "observation": "Gabled shell: ground 51.08 m, eaves 54.26–54.89 m, ridge 58.60 m.",
+      "june_use": "Later measurement of the shell.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/H0867/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Median ground 1 m out: north-west end 51.84 m, north-east side 52.01 m, south-east end 51.64 m, south-west side 51.46 m.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "identity_and_use": {
+      "state": "measured_later",
+      "detail": "Single dwelling of the farm at Maakoha tee 8, register 108003943, first use 1948.",
+      "refs": [
+        "EHR",
+        "MAP"
+      ],
+      "values": {
+        "ehr_code": "108003943",
+        "first_use": 1948
+      }
+    },
+    "june_existence_and_condition": {
+      "state": "observed",
+      "detail": "Standing in summer 2005 with a whole roof in a kept garden; the worked plots and track show the farm was lived in.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "inferred",
+      "detail": "Built 1948; no change of outline or roof seen between the pre-2000 image, 2005, 2009, 2014 and 2016.",
+      "refs": [
+        "EHR",
+        "EARLY",
+        "A05",
+        "LATE",
+        "F1021248"
+      ],
+      "values": {}
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "measured_later",
+      "detail": "Main body about 12.7 × 8.3 m with the long axis north-west to south-east (136°) and an annex of about 2.5 × 4.6 m at the south corner.",
+      "refs": [
+        "EHR",
+        "MAP"
+      ],
+      "values": {
+        "length_m": 12.7,
+        "width_m": 8.3,
+        "axis_deg": 135.6,
+        "annex_m": "2.5 x 4.6"
+      }
+    },
+    "construction_and_materials": {
+      "state": "measured_later",
+      "detail": "Timber frame and walls with board cladding on a shallow foundation; timber roof structure with asbestos-cement sheeting.",
+      "refs": [
+        "EHR",
+        "F1021248"
+      ],
+      "values": {
+        "walls": "timber, board cladding",
+        "roof": "asbestos-cement sheet"
+      }
+    },
+    "basement_plinth_raised_voids": {
+      "state": "unknown",
+      "detail": "Shallow foundation by the register; the plinth is hidden by plants in every view.",
+      "refs": [
+        "EHR"
+      ],
+      "values": {}
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "measured_later",
+      "detail": "One full floor and an attic floor under a steep roof: eaves about 3.2–3.8 m and ridge about 7.5 m above the 2019 ground.",
+      "refs": [
+        "LOD19",
+        "EHR"
+      ],
+      "values": {
+        "ground_m": 51.08,
+        "eaves_low_m": 54.26,
+        "eaves_high_m": 54.89,
+        "ridge_m": 58.6,
+        "storeys_register": 2
+      }
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "observed",
+      "detail": "Gabled roof with the ridge north-west to south-east; bright sunlit south-west slope and dark north-east slope in 2005; grey mossy corrugated sheet in 2016. No chimney shows on the north-east slope.",
+      "refs": [
+        "A05",
+        "F1021248"
+      ],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "inferred",
+      "detail": "North-east long side, toward the track: pale grey-white wall under the eaves with at least one small dark opening, the rest hidden by bushes in 2016.",
+      "refs": [
+        "F1021248",
+        "F1033171"
+      ],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "unknown",
+      "detail": "South-west long side toward the garden: not seen in any view.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "left_return": {
+      "state": "inferred",
+      "detail": "South-east gable end: a pale verge board and pale wall edge show in 2016; openings not seen.",
+      "refs": [
+        "F1021248"
+      ],
+      "values": {}
+    },
+    "right_return": {
+      "state": "inferred",
+      "detail": "North-west gable end: covered below by a low lean-to with a dark roof in 2016; a pale patch about 3 × 3 m lies here in 2005.",
+      "refs": [
+        "F1021248",
+        "A05"
+      ],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "measured_later",
+      "detail": "Annex of about 2.5 × 4.6 m at the south corner with its own low roof.",
+      "refs": [
+        "EHR",
+        "F1021248"
+      ],
+      "values": {
+        "annex_area_m2": 11.5
+      }
+    },
+    "window_and_door_schedule": {
+      "state": "unknown",
+      "detail": "Windows and doors cannot be counted; the register gives five rooms.",
+      "refs": [
+        "EHR"
+      ],
+      "values": {}
+    },
+    "balconies_galleries_canopies": {
+      "state": "inferred",
+      "detail": "No balcony; a low lean-to or porch roof at the north-west end.",
+      "refs": [
+        "F1021248"
+      ],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "inferred",
+      "detail": "The track and the lean-to point to the entrance being at the north-west end; the door itself is not seen.",
+      "refs": [
+        "A05",
+        "F1021248"
+      ],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "unknown",
+      "detail": "Pale grey-white walls and a lichen-grey roof in 2016; the 2005 wall colour is not known. The south-west slope looks clean white in 2005.",
+      "refs": [
+        "F1021248",
+        "A05"
+      ],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "not_applicable",
+      "detail": "Private dwelling, no sign seen.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "measured_later",
+      "detail": "Stove heating with solid fuel, mains electricity, no water supply or sewer by the register; a power pole with wires beside the track in 2016.",
+      "refs": [
+        "EHR",
+        "F1021248"
+      ],
+      "values": {
+        "heating": "stoves",
+        "water": "none",
+        "sewer": "none"
+      }
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "measured_later",
+      "detail": "Nearly level at 51.5–52.0 m, a little higher on the north-east side; the land falls to the south-west.",
+      "refs": [
+        "WALL19"
+      ],
+      "values": {
+        "north_east_m": 52.01,
+        "south_west_m": 51.46
+      }
+    },
+    "route_to_street_and_next_junction": {
+      "state": "observed",
+      "detail": "The farm track from the gravel road junction about 60 m to the north-east ends at the north-west end of the house.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "observed",
+      "detail": "Grass and garden ground; bare earth track only.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "inferred",
+      "detail": "No pole can be made out in 2005; a power pole with wires stands by the track north of the house in 2016.",
+      "refs": [
+        "A05",
+        "F1021248"
+      ],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "inferred",
+      "detail": "A clipped hedge or shrub row encloses the garden south-east of the house in 2014; in 2005 the same edge reads as a dark tree and shrub line.",
+      "refs": [
+        "F143619",
+        "A05"
+      ],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "observed",
+      "detail": "A pale curved strip about 12 m long lies in the grass west of the house in 2005, with a pale line running on south; old sheets and boards lie north of the house in 2016.",
+      "refs": [
+        "A05",
+        "F1021248"
+      ],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "unknown",
+      "detail": "Nothing of the kind can be made out under the trees.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "observed",
+      "detail": "Large dark tree crowns east and south of the house, smaller garden trees to the west, and a clump of blue-violet flowering shrubs, most likely lilac, about 15 m to the south-east.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "observed",
+      "detail": "The barn 17 m to the west-north-west across the track; open meadow to the east and south; the forest edge about 80 m to the south-west.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "observed",
+      "detail": "Summer with shrubs in flower; no vehicle seen at the house in 2005.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "inferred",
+      "detail": "A post-war small-holding house of timber with a steep sheet roof and attic rooms; fruit trees in rows in the garden to the south-east.",
+      "refs": [
+        "EHR",
+        "F143619"
+      ],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "inferred",
+      "detail": "Roof axis and size in 2005 agree with the register outline, the 2019 model and the 2016 photos; the south annex is too small to separate in 2005.",
+      "refs": [
+        "A05",
+        "EHR",
+        "LOD19",
+        "F1021248"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [
+    {
+      "id": "O-H0867-TRACK",
+      "name": "Farm track of Maakoha tee 8",
+      "position": "From the road junction at about 641785 E, 6598262 N south-west to the barn end and the house, about 60 m",
+      "description": "Pale two-rut earth track in 2005, the same line before 2000 and in 2016.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "EARLY",
+        "F1021248"
+      ],
+      "values": {},
+      "confidence": "high",
+      "also_seen_from": [
+        "H0863"
+      ]
+    },
+    {
+      "id": "O-H0867-GARDEN",
+      "name": "Garden with trees and flowering shrubs",
+      "position": "East, south and west of the house, about 641735–641780 E, 6598175–6598215 N",
+      "description": "Large trees, smaller fruit trees and a clump of blue-violet flowering shrubs in 2005; rows of fruit trees inside a hedge in 2014.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F143619"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    },
+    {
+      "id": "O-H0867-PALE-STRIP",
+      "name": "Pale curved strip west of the house",
+      "position": "About 641725–641731 E, 6598200–6598212 N, with a pale line running on south to about 6598185 N",
+      "description": "Pale curved strip about 12 m long and 2–3 m wide in the grass in 2005; not identified (stacked wood, stones or a path).",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {},
+      "confidence": "low",
+      "also_seen_from": []
+    }
+  ],
+  "shared_object_refs": [],
+  "parts": [
+    {
+      "id": "P-ROOF",
+      "name": "Gabled roof",
+      "position": "Main body",
+      "description": "Ridge north-west to south-east; bright in 2005, grey mossy corrugated asbestos-cement sheet with pale green edge strips in 2016.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F1021248",
+        "LOD19"
+      ],
+      "values": {
+        "model_colour": "pale grey asbestos-cement sheet",
+        "ridge_m": 58.6,
+        "eaves_m": 54.26
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-ANNEX",
+      "name": "South annex",
+      "position": "South corner",
+      "description": "About 2.5 × 4.6 m with its own low roof, part grey sheet and part dark in 2016.",
+      "status": "measured_later",
+      "refs": [
+        "EHR",
+        "F1021248"
+      ],
+      "values": {
+        "length_m": 4.6,
+        "width_m": 2.5
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-NW",
+      "name": "North-west lean-to",
+      "position": "Against the north-west gable end",
+      "description": "Pale patch about 3 × 3 m in 2005; a low dark-roofed lean-to in 2016.",
+      "status": "inferred",
+      "refs": [
+        "A05",
+        "F1021248"
+      ],
+      "values": {
+        "size_m": "about 3 x 3"
+      },
+      "confidence": "low"
+    },
+    {
+      "id": "P-NE",
+      "name": "North-east wall",
+      "position": "Long side toward the track",
+      "description": "Pale grey-white board wall under the eaves in 2016, mostly hidden.",
+      "status": "inferred",
+      "refs": [
+        "F1021248"
+      ],
+      "values": {
+        "colour_2016": "pale grey-white"
+      },
+      "confidence": "low"
+    }
+  ],
+  "validation": [
+    {
+      "test": "Register outline against the 2005 roof",
+      "result": "The main body fits the roof; ridge direction agrees.",
+      "limitation": "The annex is below what the 2005 image can separate.",
+      "refs": [
+        "EHR",
+        "A05"
+      ]
+    },
+    {
+      "test": "2005 roof against the 2016 photos and the 2019 model",
+      "result": "Same gabled house with south annex.",
+      "limitation": "Wall details come from far-off views eleven years later, hidden by plants.",
+      "refs": [
+        "A05",
+        "F1021248",
+        "LOD19"
+      ]
+    }
+  ],
+  "model_limit": "partial_detail"
+}

@@ -1,0 +1,676 @@
+{
+  "id": "H0863",
+  "target": "2005-06",
+  "summary": "The long barn of the farm at Maakoha tee 8, about 20 × 7.2 m, with a gabled roof of pale grey corrugated asbestos-cement sheet. It stands in summer 2005 with a whole pale roof, as before 2000 and in 2009, and is unchanged in photos of 2014 and 2016. The register lists a cowshed (74 m²) and a shed (54 m²) at the address without outlines; the two together most likely are this one building. Walls, doors and the 2005 wall finish are known only in part, from far-off later views.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP",
+    "F1021248"
+  ],
+  "reason": "The 2005 orthophoto shows the whole pale gabled roof on the map outline; the same roof is there before 2000, in 2009, 2014 and 2016.",
+  "linked_ids": [
+    "H0867"
+  ],
+  "conflicts": [
+    "The register has two outbuildings at the address, a cowshed of 74 m² and a shed of 54 m², both placed only by one shared point at the house; that they are the two halves of this 143 m² roof is an inference from the sum of the areas.",
+    "The 2009 laser height (5.5 m) and the 2019 model (ridge 6.2 m above a lower ground level) differ by the ground datum used."
+  ],
+  "follow_up": [
+    "Where the cowshed part ends and the shed part begins; no roof joint shows in 2005.",
+    "Wall material: the register says 'other' for the cowshed and wood for the shed; no close view found.",
+    "Doors on the south-east side toward the house; hidden under the eaves in every view.",
+    "The white rounded object about 4 × 3 m at 641717 E, 6598220.5 N on the north-west side in 2005 is not identified.",
+    "A ground photo from 2003–2007."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/H0863/inputs/aerial-2005.png",
+        "query": "Direct inspection at 5×",
+        "outcome": "Pale grey-white gabled roof about 20 × 7 m with a ridge line, long axis north-east; black shadow at the north-east gable. A white rounded object and a small pale blue greenhouse on the north-west side, a pale strip at the south corner, ploughed plots to the north-west and north-east, the farm track passing the north-east end.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/H0863/evidence/three-years-60m.png",
+        "query": "Side-by-side of the three years, 60 m window",
+        "outcome": "Before 2000: same pale long roof with the track at its end. 2009: same roof, the north-west slope darker grey; ploughed plots in the same places.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/H0863/inputs/index.png",
+        "query": "Outline, neighbours and map features",
+        "outcome": "Outline 20 × 7.2 m fits the roof. The house of the farm (H0867) 17 m east-south-east. Both lie in one mapped private yard of about 4,190 m².",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=Kunda%20%22Maakoha%20tee%22%20talu%20elamu%20laut%20Kunda%20linn%20Maakoha%20tee%208",
+        "query": "Kunda \"Maakoha tee\" talu elamu laut Kunda linn Maakoha tee 8 (run with the session search tool)",
+        "outcome": "Seventeen results: housing associations elsewhere in Kunda and archive maps of farm plots. Nothing on this farm.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%22Maakoha%20tee%22%20%D1%85%D1%83%D1%82%D0%BE%D1%80%20%D0%B4%D0%BE%D0%BC%20%D1%81%D0%B0%D1%80%D0%B0%D0%B9%20%D1%85%D0%BB%D0%B5%D0%B2%20%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%D0%BE%D0%BA%D1%80%D0%B0%D0%B8%D0%BD%D0%B0%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B0",
+        "query": "Кунда \"Maakoha tee\" хутор дом сарай хлев Кунда окраина города (run with the session search tool)",
+        "outcome": "Nineteen results: archive maps of plots cut from Kunda manor land in the 1930s and manor pages. Nothing on this farm.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://livekluster.ehr.ee/api/geoinfo/v1/getgeoobjectsbyaddress?address=Kunda%20Maakoha%20tee%208",
+        "query": "Building register address query for Kunda Maakoha tee 8 and the records 108003944 and 108003945, 19 December 2026",
+        "outcome": "Three buildings at the address: dwelling 108003943 (1948), cowshed 108003944 (footprint 74 m², one storey, asbestos-cement roof, walls 'other') and shed 108003945 (footprint 54 m², one storey, timber, asbestos-cement roof). The two outbuildings have no outline and no year.",
+        "refs": [
+          "EHR"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/H0863/inputs",
+        "query": "brief height record, later_lod2.json and wall_profile_2019.json",
+        "outcome": "2009: ground 51.31 m, p95 56.82 m from 46 returns. 2019 model: ground 50.51 m, eaves 53.03–53.47 m, ridge 56.74 m. Ground 1 m out in 2019: north-west 51.02 m, north-east 51.72 m, south-east 51.21 m, south-west 50.64 m.",
+        "refs": [
+          "ALS09",
+          "LOD19",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=1021248",
+        "query": "Oblique frames 143619 (May 2014), 1021248 (August 2016) and 1033171 (September 2016) enlarged at full resolution",
+        "outcome": "The barn seen from the north-east and above: roof, north-east gable and the lean-to stacks on the south-east side. No street-level photo and nothing older than 2014 found.",
+        "refs": [
+          "F143619",
+          "F1021248",
+          "F1033171"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/H0863/inputs/aerial-2005.png",
+      "pinpoint": "Centre of the crop at 5×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The long pale roof left of centre.",
+      "observation": "A long pale grey-white roof about 20 m by 7 m with a faint ridge line down the middle, long axis running north-east. A black shadow about 4 m deep lies at the north-east gable end. On the north-west side near the north-east end lies a white rounded object about 4 × 3 m, and a few metres further north-west a small pale blue greenhouse about 4 × 3 m. A pale strip about 2 m wide runs some 6 m south from the south corner. A ploughed red-brown plot about 40 × 17 m lies to the north-west and another about 18 × 14 m to the north-east. A pale two-rut track comes from the road junction in the north-east, passes the north-east end and turns to the house.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/H0863/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Same long pale roof with the track running to its north-east end; the house to the east-south-east.",
+      "june_use": "Older than 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/H0863/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Same roof; the north-west slope reads darker grey than the south-east slope. Plots in the same places.",
+      "june_use": "Still standing in 2009.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/H0863/inputs/index.png",
+      "pinpoint": "Teal outline H0863 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Teal outline fits the pale roof.",
+      "observation": "Outline 20 × 7.2 m, 142.6 m², axis 40.9°, recorded 2006; later map object 291804 matches it. It lies in a mapped private yard of about 4,190 m².",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "EHR": {
+      "kind": "register",
+      "date": "retrieved 2026-12-19",
+      "basis": "Live building register record. Field dates are later than 2005 except first use.",
+      "location": "records/H0863/evidence/ehr-108003944.json",
+      "original_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003944",
+      "pinpoint": "EHR code 108003944, API https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108003944; second file ehr-108003945.json for the shed",
+      "credit": "Ehitisregister, Maa- ja Ruumiamet",
+      "observation": "Cowshed (laut) 108003944 at Maakoha tee 8: existing, one storey, footprint 74 m², volume 184 m³, shallow foundation, walls and frame 'other', timber roof structure, asbestos-cement roofing, mains electricity. Shed (kuur) 108003945: existing, one storey, footprint 54 m², volume 124 m³, timber walls, asbestos-cement roofing. Neither has an outline or a year; both are placed by one point at the house.",
+      "june_use": "Identity, first use and construction type. Technical fields describe the later register state.",
+      "target_supported": false
+    },
+    "F1021248": {
+      "kind": "photo",
+      "date": "2016-08-28",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0863/evidence/F1021248-2016-08-28.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1021248",
+      "pinpoint": "Crop x 1500–2400, y 100–750 of the 7360 × 4912 frame 2016-08-28-10-03-26; the barn is at the upper right of the crop",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1021248",
+      "visual_check": "Oblique looking south-west; the long barn at the upper right, the house at the lower left.",
+      "observation": "Gabled roof of pale grey corrugated asbestos-cement sheets, weathered, with a plain ridge. The north-east gable wall is pale grey and plain, with a power pole standing in front of it. The north-west side is in shadow. On the south-east side, near the south-west half, boards and sheets lean against the wall and a low stack stands beside it. A small white plastic greenhouse stands about 10 m north-west of the barn. Mown grass all round.",
+      "june_use": "Roof material and form eleven years after the target.",
+      "target_supported": false
+    },
+    "F1033171": {
+      "kind": "photo",
+      "date": "2016-09-09",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0863/evidence/F1033171-2016-09-09.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1033171",
+      "pinpoint": "Crop x 300–1200, y 1600–2300 of the 7360 × 4912 frame 2016-09-09-10-58-20; the barn is right of the middle",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1033171",
+      "visual_check": "Oblique looking south-west from higher up; the barn right of the middle.",
+      "observation": "Same barn: pale grey sheet roof, grey gable end, small lean-to stacks on the south-east side, a two-rut track passing between barn and house, a ploughed patch south-east of the north-east end.",
+      "june_use": "Setting of the barn in the yard.",
+      "target_supported": false
+    },
+    "F143619": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0863/evidence/F143619-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=143619",
+      "pinpoint": "Crop x 1900–2700, y 850–1400 of the 6000 × 4000 frame 2014-05-16-09-50-29; the barn is at the upper right",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 143619",
+      "visual_check": "Oblique looking south-west; the barn at the upper right with dark ploughed plots on both sides.",
+      "observation": "Same pale roof; ploughed plots north-west and south-east of the barn; a small pale blue greenhouse north-west of it.",
+      "june_use": "Shows the plots still worked in spring 2014.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/H0863/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 51.31 m, upper returns p95 56.82 m from 46 returns, height 5.51 m.",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    },
+    "LOD19": {
+      "kind": "other",
+      "date": "2019 survey, model updated 2021",
+      "basis": "Dates stated in the file.",
+      "location": "records/H0863/inputs/later_lod2.json",
+      "pinpoint": "ETAK 291804 faces",
+      "credit": "Maa- ja Ruumiamet, 3D building model from 2019 low-altitude laser scanning",
+      "observation": "Gabled shell: ground 50.51 m, eaves 53.03–53.47 m, ridge 56.74 m.",
+      "june_use": "Later measurement of the shell.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/H0863/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Median ground 1 m out: north-west side 51.02 m, north-east end 51.72 m, south-east side 51.21 m, south-west end 50.64 m.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "identity_and_use": {
+      "state": "inferred",
+      "detail": "Barn of the farm at Maakoha tee 8, most likely the registered cowshed and shed under one roof.",
+      "refs": [
+        "MAP",
+        "EHR",
+        "A05"
+      ],
+      "values": {}
+    },
+    "june_existence_and_condition": {
+      "state": "observed",
+      "detail": "Standing in summer 2005 with a whole pale roof; the yard and plots round it are in use.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "inferred",
+      "detail": "Standing before 2000 and unchanged in 2005, 2009, 2014 and 2016; no building year recorded. The house of the farm dates from 1948.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "LATE",
+        "F143619",
+        "F1021248"
+      ],
+      "values": {}
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "measured_later",
+      "detail": "Plain rectangle 20 × 7.2 m by the 2006 map, long axis 41° (north-east).",
+      "refs": [
+        "MAP",
+        "A05"
+      ],
+      "values": {
+        "length_m": 20.0,
+        "width_m": 7.2,
+        "axis_deg": 40.9
+      }
+    },
+    "construction_and_materials": {
+      "state": "inferred",
+      "detail": "Timber roof structure with asbestos-cement sheeting; timber walls for the shed part and another, unnamed wall material for the cowshed part, by the register.",
+      "refs": [
+        "EHR",
+        "F1021248"
+      ],
+      "values": {}
+    },
+    "basement_plinth_raised_voids": {
+      "state": "inferred",
+      "detail": "Shallow foundation by the register; no cellar recorded.",
+      "refs": [
+        "EHR"
+      ],
+      "values": {}
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "measured_later",
+      "detail": "One storey with a loft under the gable: eaves about 2.5–3.0 m and ridge about 6.2 m above the 2019 ground.",
+      "refs": [
+        "LOD19",
+        "EHR"
+      ],
+      "values": {
+        "ground_m": 50.51,
+        "eaves_low_m": 53.03,
+        "eaves_high_m": 53.47,
+        "ridge_m": 56.74,
+        "storeys": 1
+      }
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "observed",
+      "detail": "Gabled roof with the ridge along the long axis, pale grey-white in 2005; corrugated asbestos-cement sheet in 2016. No chimney or vent seen.",
+      "refs": [
+        "A05",
+        "F1021248"
+      ],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "unknown",
+      "detail": "South-east long side, toward the house and the track: hidden under the eaves in all views; boards lean against it in 2016.",
+      "refs": [
+        "F1021248"
+      ],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "unknown",
+      "detail": "North-west long side: in shadow in the later photos, not readable in 2005.",
+      "refs": [
+        "F1021248"
+      ],
+      "values": {}
+    },
+    "left_return": {
+      "state": "inferred",
+      "detail": "North-east gable end: a plain pale grey wall in 2016, with no opening that can be made out.",
+      "refs": [
+        "F1021248",
+        "F1033171"
+      ],
+      "values": {}
+    },
+    "right_return": {
+      "state": "unknown",
+      "detail": "South-west gable end: not seen in any view.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "observed",
+      "detail": "A pale strip about 2 × 6 m runs south from the south corner in 2005; it may be a low lean-to or stacked material.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "window_and_door_schedule": {
+      "state": "unknown",
+      "detail": "No door or window can be counted in any view.",
+      "refs": [
+        "F1021248"
+      ],
+      "values": {}
+    },
+    "balconies_galleries_canopies": {
+      "state": "not_applicable",
+      "detail": "Farm outbuilding.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "unknown",
+      "detail": "Entrances not seen; the track reaches the north-east end and the south-east side.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "inferred",
+      "detail": "Weathered pale grey sheet roof with darker streaks and a grey gable in 2016; the 2005 wall colour is not known.",
+      "refs": [
+        "F1021248"
+      ],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "not_applicable",
+      "detail": "Private farm building, no sign seen.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "inferred",
+      "detail": "Mains electricity by the register; a pole stands at the north-east gable in 2016.",
+      "refs": [
+        "EHR",
+        "F1021248"
+      ],
+      "values": {}
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "measured_later",
+      "detail": "Ground falls about 1 m along the barn, from about 51.7 m at the north-east end to about 50.6 m at the south-west end.",
+      "refs": [
+        "WALL19"
+      ],
+      "values": {
+        "north_east_m": 51.72,
+        "south_west_m": 50.64
+      }
+    },
+    "route_to_street_and_next_junction": {
+      "state": "observed",
+      "detail": "A pale two-rut track about 55 m long runs from the gravel road junction north-east of the farm to the north-east end of the barn and on to the house.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "observed",
+      "detail": "Grass round the barn; bare track at the north-east end; no hard surface.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "inferred",
+      "detail": "No pole can be made out at the barn in 2005; power poles stand at its north-east gable and along the track in 2016.",
+      "refs": [
+        "A05",
+        "F1021248"
+      ],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "unknown",
+      "detail": "No fence line can be made out round the barn in 2005.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "observed",
+      "detail": "A small pale blue greenhouse about 4 × 3 m stands about 10 m north-west of the north-east end in 2005, and a white rounded object about 4 × 3 m lies between it and the barn.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "not_applicable",
+      "detail": "Farm yard.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "observed",
+      "detail": "Ploughed plots of about 40 × 17 m to the north-west and 18 × 14 m to the north-east, rough meadow to the south-west, the tree group of the farm garden to the east.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "observed",
+      "detail": "The farm house 17 m to the east-south-east across the track; a separate group of garden huts about 40 m to the north-west; the allotment field beyond the road to the north-east.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "observed",
+      "detail": "Summer; freshly ploughed plots, no vehicle or animal seen at the barn.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "inferred",
+      "detail": "A long farm barn combining byre and store, of the kind built on small holdings laid out on former manor land; the loft under the gable would hold hay.",
+      "refs": [
+        "EHR",
+        "F1021248"
+      ],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "inferred",
+      "detail": "Roof size, axis and ridge of 2005 agree with the map outline, the 2019 model and the 2016 photos.",
+      "refs": [
+        "A05",
+        "MAP",
+        "LOD19",
+        "F1021248"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [
+    {
+      "id": "O-H0863-GREENHOUSE",
+      "name": "Small greenhouse north-west of the barn",
+      "position": "About 641711.5 E, 6598224.5 N",
+      "description": "Pale blue translucent roof about 4 × 3 m in 2005; a pale blue greenhouse in 2014 and a white plastic one in 2016 near the same place.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F143619",
+        "F1021248"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    },
+    {
+      "id": "O-H0863-WHITE",
+      "name": "White rounded object beside the barn",
+      "position": "About 641717 E, 6598220.5 N, against the north-west side",
+      "description": "White rounded shape about 4 × 3 m in 2005; not there in 2016. Not identified.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {},
+      "confidence": "low",
+      "also_seen_from": []
+    },
+    {
+      "id": "O-H0863-PLOT-NW",
+      "name": "Ploughed plot north-west of the barn",
+      "position": "About 641680–641712 E, 6598205–6598232 N",
+      "description": "Red-brown ploughed strip about 40 × 17 m in 2005 with narrow beds along its north-east edge; still worked in 2014.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F143619"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    },
+    {
+      "id": "O-H0863-PLOT-NE",
+      "name": "Ploughed plot north-east of the barn",
+      "position": "About 641722–641742 E, 6598222–6598240 N",
+      "description": "Red-brown ploughed patch about 18 × 14 m between the barn, the track and the tree group in 2005.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    }
+  ],
+  "shared_object_refs": [
+    "O-H0867-TRACK"
+  ],
+  "parts": [
+    {
+      "id": "P-ROOF",
+      "name": "Gabled roof",
+      "position": "Whole plan",
+      "description": "Ridge along the long axis; pale grey-white in 2005, corrugated asbestos-cement sheet in 2016.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F1021248",
+        "LOD19"
+      ],
+      "values": {
+        "model_colour": "pale grey asbestos-cement sheet",
+        "ridge_m": 56.74,
+        "eaves_m": 53.03
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-NE",
+      "name": "North-east gable end",
+      "position": "Short end toward the track",
+      "description": "Plain pale grey gable wall in 2016; black shadow at this end in 2005.",
+      "status": "inferred",
+      "refs": [
+        "F1021248",
+        "A05"
+      ],
+      "values": {
+        "colour_2016": "pale grey"
+      },
+      "confidence": "low"
+    },
+    {
+      "id": "P-S-STRIP",
+      "name": "Pale strip at the south corner",
+      "position": "From the south corner about 6 m to the south",
+      "description": "Pale strip about 2 m wide in 2005; a lean-to or stacked material.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "length_m": 6,
+        "width_m": 2
+      },
+      "confidence": "low"
+    }
+  ],
+  "validation": [
+    {
+      "test": "2006 map outline against the 2005 roof",
+      "result": "The outline fits the pale roof.",
+      "limitation": "The register gives no outline for the outbuildings.",
+      "refs": [
+        "MAP",
+        "A05"
+      ]
+    },
+    {
+      "test": "2005 roof against the 2016 photos and the 2019 model",
+      "result": "Same long gabled roof.",
+      "limitation": "Wall details come from far-off views eleven years later.",
+      "refs": [
+        "A05",
+        "F1021248",
+        "LOD19"
+      ]
+    }
+  ],
+  "model_limit": "partial_detail"
+}

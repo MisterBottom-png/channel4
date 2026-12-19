@@ -329,3 +329,10 @@ Last updated 2026-12-19, first research session.
 - Present, model limit volume. Pale roof 5.6 × 4.4 m in 2005 on the 2006 outline; white shapes before 2000, same roof 2009, hut with pale sheet roof and dark red board wall in oblique 142189 (16 May 2014). No register record, no height.
 - Tool note: `research/tools/frames.py E N RADIUS out.jpg` lists oblique frames near a point. Frame 142189 (`2014-05-16-09-29-34`, nex7) covers the whole allotment field, cemetery and old hospital: north is up-right, about 7 px/m at full size.
 - Leads: unlisted hut 27 m north-west at about 641619.7 E, 6598309 N (2005, 2009, 2014) — register with G0316/G0317. White object at about 641628.5, 6598290 not identified. Web searches (ET, RU) on the allotments found nothing.
+
+## H0863 + H0867 (farm at Maakoha tee 8) — filed
+
+- H0867 house: register 108003943, 1948, timber, asbestos-cement roof, 12.7 × 8.3 m plus south annex; present, partial_detail. H0863 barn 20 × 7.2 m: present, partial_detail; register cowshed 108003944 (74 m²) and shed 108003945 (54 m²) have no outline and most likely are this one roof (inference).
+- Obliques used: 143619 (2014-05-16), 1021248 (2016-08-28), 1033171 (2016-09-09), all looking south-west. Nothing older than 2014; ET and RU searches found nothing.
+- Shared: O-H0867-TRACK (H0863 refers to it). Objects at the barn: greenhouse, white rounded object (unidentified), two ploughed plots. Open: windows/doors of both, wall colours 2005, pale curved strip west of the house.
+- Lead for G0317: separate hut group about 40 m north-west of the barn (about 641670–641700 E, 6598230–6598250 N) with a long white structure, no outlines.
