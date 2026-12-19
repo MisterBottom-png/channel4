@@ -1,78 +1,206 @@
 {
   "id": "G0310",
   "target": "2005-06",
-  "summary": "",
-  "decision": "",
-  "decision_sources": [],
-  "reason": "",
+  "summary": "Only a triangle of about 0.37 ha in the south-east corner of this square is inside the survey area (55 m wide at 6599600 N, tapering to a point at 6599733 N on the east edge). In 2005 it is wholly under deciduous and mixed tree crowns. Nothing built. Outside the triangle the wood ends about 60 m further north at the edge of open brown and pale ground (reed or rough meadow below the terrace).",
+  "decision": "limited",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP"
+  ],
+  "reason": "The triangle was read at 4× and compared with both other years and the map: tree cover in all three, no roof, track or clearing. Filed as limited because the ground is hidden by canopy throughout.",
   "linked_ids": [],
-  "conflicts": [],
-  "follow_up": [],
+  "conflicts": [
+    "The earlier composite shows two pale patches (bare ground or low growth) 40–80 m west of the triangle that are grass-green openings in 2005 and 2009. They are outside the survey area and are not structures."
+  ],
+  "follow_up": [
+    "Ground under the canopy cannot be seen. The triangle probably lies on or near the slope of the terrace edge; read the 2009 ground grid when the terrain is built.",
+    "The open ground north of the wood (brown and pale in 2005) is outside the survey area; identify it (reed bed, mire or cut meadow) from a period map if a backdrop is needed."
+  ],
   "searches": {
-    "unmarked_2005": [],
-    "earlier_later_comparison": [],
-    "map_and_neighbour_check": []
+    "unmarked_2005": [
+      {
+        "where": "records/G0310/inputs/aerial-2005.png",
+        "query": "Whole crop at 4×, triangle read south to north",
+        "outcome": "Closed tree crowns over the whole triangle. No roof, hard edge or path.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/G0310/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Same triangle in both years",
+        "outcome": "Tree cover in both; wood edge to the north in the same place in all three years.",
+        "refs": [
+          "EARLY",
+          "LATE"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/G0310/inputs/index.png",
+        "query": "Clip and any outlines or symbols",
+        "outcome": "No outline or symbol in the frame.",
+        "refs": [
+          "MAP"
+        ]
+      }
+    ]
   },
-  "sources": {},
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/G0310/inputs/aerial-2005.png",
+      "pinpoint": "Whole crop at 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. Triangle lies against the right edge of the central 400 px, base at the bottom.",
+      "observation": "Rounded deciduous crowns 5–10 m wide with darker conifers in the south; two grassy openings west of the triangle; at the top of the frame open ground in brown, violet-brown and pale straw tones with a small dark pool at the top left.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/G0310/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Wood with the same north edge; pale patches in the middle of the frame; smooth grey open ground to the north.",
+      "june_use": "Shows the wood edge is stable.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/G0310/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Bright green deciduous wood; straw-coloured open ground to the north; grassy openings in the middle.",
+      "june_use": "No change by 2009.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/G0310/inputs/index.png",
+      "pinpoint": "Teal outline G0310 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Triangle edges compared with the canopy.",
+      "observation": "Teal triangle only; no outlines.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    }
+  },
   "findings": {
     "NW_quadrant": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Outside the survey triangle. Wood edge and open brown ground with a small dark pool near the north-west corner of the frame.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "NE_quadrant": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Outside the triangle except its tip at 6599733 N. Deciduous wood, ending northward at open brown ground.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "SW_quadrant": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Outside the triangle. Mixed wood with two grassy openings near the middle of the square.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "SE_quadrant": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Holds the triangle. Closed crowns throughout, more deciduous in the north and darker conifers along the south edge.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "boundary_and_neighbours": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "South edge 55 m long shared with G0311; east edge shared with the square to the east. Nothing built near either.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
       "values": {}
     },
     "canopy_shadows_occlusions": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "The whole triangle is under canopy; no ground is visible in 2005.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "disappeared_or_unlisted": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "No structure in any of the three years.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
       "values": {}
     },
     "paths_water_ground_and_open_space": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "No path or water inside the triangle. The east-going ride of G0311 passes about 70 m south of its base.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "shared_objects_and_landscape": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Nothing but continuous woodland, shared with the squares south and east. No object is owned here.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     }
   },
   "objects": [],
   "shared_object_refs": [],
   "parts": [],
-  "validation": [],
+  "validation": [
+    {
+      "test": "Three image years compared",
+      "result": "Tree cover in all three.",
+      "limitation": "Ground hidden.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ]
+    },
+    {
+      "test": "Map against image",
+      "result": "No outline and no roof.",
+      "limitation": "Map index shows no vegetation detail.",
+      "refs": [
+        "A05",
+        "MAP"
+      ]
+    }
+  ],
   "symbol_review": {}
 }

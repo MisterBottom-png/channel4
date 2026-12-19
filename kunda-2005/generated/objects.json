@@ -736,6 +736,54 @@
     "owner": "G0311"
   },
   {
+    "id": "O-G0410-WETLAND",
+    "name": "Open wet ground north-east of the wood",
+    "position": "North-east of a line from about 641800 E, 6599770 N to 641970 E, 6599650 N, up to the shore",
+    "description": "Treeless ground with low vegetation, straw to violet-brown in the 2005 image. Vegetation type not identified. The big water body north of it is outside the survey area.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "G0410"
+  },
+  {
+    "id": "O-G0410-CHANNELS",
+    "name": "Narrow channels across the wet ground",
+    "position": "Meeting at the bay tip near 641915 E, 6599754 N; a third from 641949 E, 6599694 N to the east edge",
+    "description": "Dark winding lines 1–2 m wide, the same in all three years. Natural creeks or old ditches; depth and water state unknown.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "G0410"
+  },
+  {
+    "id": "O-G0410-POOL-E",
+    "name": "Small pool on the east edge",
+    "position": "Centre about 641995 E, 6599734 N",
+    "description": "Dark pool about 20 × 25 m in 2005, extends past the east edge of the square. Larger before 2000; green surface in 2009.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "G0410"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",
