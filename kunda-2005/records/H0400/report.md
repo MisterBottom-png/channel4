@@ -225,7 +225,7 @@ Roof outline, ridge direction and chimney positions in 2005 match the 2014 view;
 - **refs**  ["A05", "F143293"]
 - **values**  {}
 - **confidence**  medium
-- **also seen from**  ["H0415"]
+- **also seen from**  ["H0415", "H0404"]
 
 ## Validation
 

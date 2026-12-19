@@ -1,0 +1,544 @@
+{
+  "id": "H0404",
+  "target": "2005-06",
+  "summary": "A small detached shed, about 6 × 3.6 m on the 2006 map, stood 5 m north-east of the yard shed range and 7 m south of the house H0387. In summer 2005 it shows as a pale grey roof about 4–5 m across with its own shadow. A pale patch is there in the earlier composite too. The 2009 laser survey has no raised returns at the spot, and photos of 2014 and 2017 show lawn and a two-pole power-line frame there, so the shed was removed after 2005. Its height, walls and use are not known.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "MAP"
+  ],
+  "reason": "The 2005 orthophoto shows a separate small roof with a shadow on the outline drawn on the 2006 map.",
+  "linked_ids": [
+    "H0415",
+    "H0387",
+    "H0434"
+  ],
+  "conflicts": [
+    "2009: no raised laser returns and no clear roof on the mosaic, yet the 2006 map draws it. It was probably pulled down between 2006 and 2009.",
+    "Use: a yard shed is the plain reading; a small utility kiosk is possible because a two-pole power-line frame stands at this spot in 2014."
+  ],
+  "follow_up": [
+    "Height and wall material: no source. Look for a ground photo of the yard from before 2009.",
+    "Check an electricity network plan or the 2006 map symbols for a substation or kiosk at 641972 E, 6598839 N.",
+    "Exact year of removal: compare any 2006–2008 image if one becomes available."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/H0404/inputs/aerial-2005.png",
+        "query": "Direct inspection at 4× and a 10× close-up",
+        "outcome": "Pale grey roof about 4–5 m across, a little longer north–south, with a dark shadow on its north and east sides about 1.5–2 m wide. The earth track passes 3 m north. Dark tree crowns 3 m east.",
+        "refs": [
+          "A05",
+          "X3"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/H0404/evidence/three-years-50m.png",
+        "query": "Close-up of the same 50 m square in the three image years",
+        "outcome": "Earlier: a pale blur at the spot. 2005: clear small roof. 2009: no distinct roof; pale ground and a dark crown.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05",
+          "X3"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/H0404/inputs/index.png",
+        "query": "Outline and neighbours",
+        "outcome": "The 6 × 3.6 m outline sits on the small roof, a little larger than it. Shed range H0415 is 5 m south-west, house H0387 7 m north, house H0434 8 m south-east.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=Kunda%20%22T%C3%A4he%202a%22%20kuur%20puukuurid%20korteri%C3%BChistu",
+        "query": "Kunda \"Tähe 2a\" kuur puukuurid korteriühistu (run with the session search tool; one search serves the three shed shapes that share this address)",
+        "outcome": "Entries of housing associations in other towns. Nothing on Kunda.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%22T%C3%A4he%202a%22%20%D1%81%D0%B0%D1%80%D0%B0%D0%B9%20%D0%B4%D1%80%D0%BE%D0%B2%D1%8F%D0%BD%D0%BE%D0%B9%20%D0%B4%D0%BE%D0%BC",
+        "query": "Кунда \"Tähe 2a\" сарай дровяной дом (run with the session search tool; one search serves the three shed shapes)",
+        "outcome": "Shops for garden sheds and unrelated pages.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://livekluster.ehr.ee/ui/ehr/v1/",
+        "query": "Building register: no code is attached to this outline in the brief or the address register",
+        "outcome": "No register record, so no dates. Removal is bracketed only by the images.",
+        "refs": [
+          "MAP"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/H0404/inputs",
+        "query": "brief height record and wall_profile_2019.json",
+        "outcome": "2009: ground 51.59 m and no raised returns inside the outline. Ground round the outline in 2019: 51.3 m north, 51.6 m south.",
+        "refs": [
+          "ALS09",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=1307784",
+        "query": "Oblique frames 148083 (2014) and 1307784 (2017) enlarged",
+        "outcome": "Lawn at the spot, with a two-pole frame; no shed.",
+        "refs": [
+          "F148083",
+          "F1307784"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/H0404/inputs/aerial-2005.png",
+      "pinpoint": "Whole crop at 4×; close-up in three-years-50m.png, middle panel",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The small pale roof just right of the grey stepped roof, below the pale square house roof by the street.",
+      "observation": "Pale grey roof about 4–5 m across at the outline, slightly longer north–south, with a dark shadow 1.5–2 m wide on its north and east sides. Bare earth track 3 m north. Dark crowns 3 m east. The stepped grey shed range lies 5 m south-west.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/H0404/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "A pale blur at the spot, not separable from the track.",
+      "june_use": "Suggests the shed is older than 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/H0404/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "No distinct roof; pale ground and a dark tree crown.",
+      "june_use": "Suggests removal by 2009.",
+      "target_supported": false
+    },
+    "X3": {
+      "kind": "aerial",
+      "date": "1993–2000, 2005, 2009",
+      "basis": "Years of the three national image layers supplied with the project.",
+      "location": "records/H0404/evidence/three-years-50m.png",
+      "original_url": "https://xgis.maaamet.ee/",
+      "pinpoint": "Centre of each 50 m panel: earlier, 2005, 2009",
+      "credit": "Maa- ja Ruumiamet; crops made from the supplied input images",
+      "observation": "The small roof is clear in the middle (2005) panel and absent as a distinct roof in the right (2009) panel.",
+      "june_use": "Close-up of the direct 2005 evidence beside the comparison years.",
+      "target_supported": true
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/H0404/inputs/index.png",
+      "pinpoint": "Teal outline H0404 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Teal outline sits on the small roof.",
+      "observation": "Outline 6 × 3.6 m, 21.7 m², long axis 164° east of north.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "F148083": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0404/evidence/F148083-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=148083",
+      "pinpoint": "Crop x 2850–3110, y 2470–2670 of the 6000 × 4000 frame 2014-05-16-10-53-53",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 148083",
+      "visual_check": "Oblique looking north-west. The grass right of the patched shed roof.",
+      "observation": "Grass and a pole with stays east of the shed range; no small shed.",
+      "june_use": "Shows the shed gone by 2014.",
+      "target_supported": false
+    },
+    "F1307784": {
+      "kind": "photo",
+      "date": "2017-06-15",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0404/evidence/F1307784-2017-06-15.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1307784",
+      "pinpoint": "Crop x 5800–6200, y 2660–2940 of the 7952 × 5304 frame 2017-06-15-12-40-38",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1307784",
+      "visual_check": "Oblique looking north-west. The lawn right of the grey patched roof.",
+      "observation": "Mown lawn east of the shed range with a two-pole power-line frame and a stay; no building.",
+      "june_use": "Shows the spot empty in 2017.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/H0404/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 51.59 m; no raised returns inside the outline.",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/H0404/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Median ground at 1 m: north 51.32 m, east 51.47 m, south 51.61 m, west 51.51 m.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "construction_and_materials": {
+      "state": "unknown",
+      "detail": "No source shows wall and roof materials of this shed; it was gone before the first oblique photos.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "basement_plinth_raised_voids": {
+      "state": "unknown",
+      "detail": "No source shows plinth of this shed; it was gone before the first oblique photos.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "unknown",
+      "detail": "No source shows main face of this shed; it was gone before the first oblique photos.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "unknown",
+      "detail": "No source shows rear face of this shed; it was gone before the first oblique photos.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "left_return": {
+      "state": "unknown",
+      "detail": "No source shows left end of this shed; it was gone before the first oblique photos.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "right_return": {
+      "state": "unknown",
+      "detail": "No source shows right end of this shed; it was gone before the first oblique photos.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "window_and_door_schedule": {
+      "state": "unknown",
+      "detail": "No source shows doors and windows of this shed; it was gone before the first oblique photos.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "unknown",
+      "detail": "No source shows the entrance of this shed; it was gone before the first oblique photos.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "unknown",
+      "detail": "No source shows wall finish of this shed; it was gone before the first oblique photos.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "unknown",
+      "detail": "No source shows utilities of this shed; it was gone before the first oblique photos.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "unknown",
+      "detail": "No source shows inside layout of this shed; it was gone before the first oblique photos.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "identity_and_use": {
+      "state": "observed",
+      "detail": "Small detached shed in the yard of the houses; use not known.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "june_existence_and_condition": {
+      "state": "observed",
+      "detail": "Standing in summer 2005: a whole small roof with a shadow.",
+      "refs": [
+        "A05",
+        "X3"
+      ],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "inferred",
+      "detail": "Probably there before 2000; drawn on the 2006 map; no trace in the 2009 laser data; lawn in 2014 and 2017.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "MAP",
+        "ALS09",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "measured_later",
+      "detail": "About 6 × 3.6 m by the 2006 map, long axis 164° east of north; the roof seen in 2005 looks a little smaller.",
+      "refs": [
+        "MAP",
+        "A05"
+      ],
+      "values": {
+        "length_m": 6.0,
+        "width_m": 3.6,
+        "axis_deg": 163.7
+      }
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "unknown",
+      "detail": "Height not measured by any source; the shadow of 1.5–2 m suggests a low single storey.",
+      "refs": [
+        "A05",
+        "X3"
+      ],
+      "values": {}
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "observed",
+      "detail": "Pale grey roof, lighter than the shed range beside it; form not resolved.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "not_applicable",
+      "detail": "Single small box.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "balconies_galleries_canopies": {
+      "state": "not_applicable",
+      "detail": "None on a small shed.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "unknown",
+      "detail": "None known.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "measured_later",
+      "detail": "Ground 51.3 m on the north and 51.6 m on the south of the outline in 2019.",
+      "refs": [
+        "WALL19"
+      ],
+      "values": {}
+    },
+    "route_to_street_and_next_junction": {
+      "state": "observed",
+      "detail": "Beside the earth track that links the yards; 3 m south of it.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "observed",
+      "detail": "Grass round the shed, bare earth on the track.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "unknown",
+      "detail": "A two-pole power-line frame stands at this spot in 2014 and 2017; whether poles stood here in 2005 is not resolved.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "observed",
+      "detail": "No fence seen.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "observed",
+      "detail": "The large shed range H0415 lies 5 m south-west.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "unknown",
+      "detail": "Nothing resolved beside it.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "observed",
+      "detail": "Dark tree crowns 3 m east and south-east of the shed.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "observed",
+      "detail": "House H0387 7 m north, house H0434 8 m south-east.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "observed",
+      "detail": "Summer, full leaf; nothing parked beside it.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "inferred",
+      "detail": "Present in 2005, absent in 2009 laser data and in 2014 and 2017 views.",
+      "refs": [
+        "A05",
+        "ALS09",
+        "F148083",
+        "F1307784"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [],
+  "shared_object_refs": [
+    "O-H0400-TRACK-SE"
+  ],
+  "parts": [
+    {
+      "id": "P-ROOF",
+      "name": "Roof",
+      "position": "Whole plan",
+      "description": "Pale grey in 2005; form not resolved.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "model_colour": "pale grey"
+      },
+      "confidence": "low"
+    }
+  ],
+  "validation": [
+    {
+      "test": "2006 map outline against the 2005 roof",
+      "result": "The outline sits on the small roof.",
+      "limitation": "The roof is only about ten pixels across.",
+      "refs": [
+        "MAP",
+        "A05"
+      ]
+    },
+    {
+      "test": "Later sources for survival",
+      "result": "No raised returns in 2009; lawn in 2014 and 2017.",
+      "limitation": "Removal year not fixed closer than 2006–2009.",
+      "refs": [
+        "ALS09",
+        "F148083",
+        "F1307784"
+      ]
+    }
+  ],
+  "model_limit": "trace"
+}
