@@ -355,3 +355,11 @@ Last updated 2026-12-19, first research session.
 
 - Present, partial_detail. Register 108040167 "34-place car garage", two levels, no year. Built into a 2.5 m step: lower boxes open north, upper boxes open south; about ten dark red doors per side in obliques 143293 (2014), 1033182 (2016), 1307784 (2017). Roof ridge one third in from the north; flat asbestos-cement sheets.
 - Open: door count against the 34 places, year, 2005 door colour, object at the north-east corner. Objects: O-H0669-YARD (shared in fact with H0701 Pargi põik 3 — link it there), O-H0669-TRACK-E.
+
+## H0683 Ehitajate tn 1 — filed (present, partial_detail)
+
+- Two-storey brick house of 1958, 16 flats, bracket plan with wings to the NORTH. Old pale roof in 2005; white metal roof and plastic windows by May 2014. Association reports 2010–2012 only say a loan was taken in 2008–2009; what it paid for is not stated.
+- Not seen for 2005: wall colour (grey bare render in 2014–2017, twins are ochre), window frames, chimneys.
+- Position fix for the next IDs: H0702 is the narrow shed 5 m SOUTH of the house (about 641649–641670 E, 6598538–6598545 N; grey tiled gable roof in 2016). H0695 "Ehitajate tn 1a" is the hipped house about 641700, 6598550 (dark new roof by 2014), not the small roof near H0660 noted earlier. Red-striped garage row at about 641730, 6598515–6598545 is probably H0710.
+- Objects: O-H0683-RECESS, O-H0683-WEST-GROUND (shared ground toward Ehitajate tn 5), O-H0683-NORTH-DRIVE, O-H0683-SOUTH-BUSHES.
+- Searches run (ET, RU): nothing on this house.

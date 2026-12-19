@@ -2678,5 +2678,65 @@
     "confidence": "medium",
     "also_seen_from": [],
     "owner": "H0669"
+  },
+  {
+    "id": "O-H0683-RECESS",
+    "name": "Planted strip in the north recess",
+    "position": "About 641653–641670 E, 6598563–6598572 N",
+    "description": "Dark bushes and one tree crown between the wings in 2005; one tree, lawn and a low hedge along the drive in 2014–2016.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F1033182"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0683"
+  },
+  {
+    "id": "O-H0683-WEST-GROUND",
+    "name": "Hard ground west of the house",
+    "position": "About 641615–641638 E, 6598545–6598585 N, between this house and Ehitajate tn 5",
+    "description": "Pale bare ground in 2005, joining the drive on the north; used for parking in 2017.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F1307784"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0683"
+  },
+  {
+    "id": "O-H0683-NORTH-DRIVE",
+    "name": "Drive along the north side",
+    "position": "From about 641630 E, 6598580 N to 641690 E, 6598568 N",
+    "description": "Pale drive about 5 m wide between the house and the hedged lawn in 2005; asphalt in 2014–2016.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F143293"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0683"
+  },
+  {
+    "id": "O-H0683-SOUTH-BUSHES",
+    "name": "Line of bushes south of the house",
+    "position": "About 641640–641675 E, 6598543–6598550 N",
+    "description": "Dark bushes between the south wall and the shed in 2005; the ground rises here.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "WALL19"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0683"
   }
 ]
