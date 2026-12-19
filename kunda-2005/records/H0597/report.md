@@ -266,7 +266,7 @@ The pale tower top, its long shadow and the annex of 2005 match the tower and an
 
 records/H0597/inputs/aerial-2005.png  
 Centre of the crop at 4×  
-Dark grey roof about 39 m long and 18 m wide with several paler rectangular patches, long axis north-north-east. At the north end, where the plan narrows to about 12 m, two pale roofs lie side by side, each about 6 m square; a black shadow about 12 m long falls from them to the north-north-west, far longer than the shadows of the one-storey houses nearby. A small pale lean-to roof on the east side near the south end, and a step in the east wall near the north end with a black shadow. Along the west side a pale bare strip about 8 m wide with heaps and many small pale objects, and a line of pale debris running west from it. A pale gravel track loops round the north, west and south sides.  
+Dark grey roof about 39 m long and 18 m wide with several paler rectangular patches, long axis north-north-east. At the north end, where the plan narrows to about 12 m, two pale roofs lie side by side, each about 6 m square; a black shadow about 12 m long falls from them to the north-north-east, far longer than the shadows of the one-storey houses nearby. A small pale lean-to roof on the east side near the south end, and a step in the east wall near the north end with a black shadow. Along the west side a pale bare strip about 8 m wide with heaps and many small pale objects, and a line of pale debris running west from it. A pale gravel track loops round the north, west and south sides.  
 North up. The dark roof with pale pieces at its top end, left of the near-white roof of Ehitajate tn 7.  
 Direct evidence for summer 2005.
 
@@ -364,7 +364,7 @@ Later ground levels.
 
 records/H0597/inputs/aerial-2005.png  
 Direct inspection at 4×  
-Dark grey roof about 39 × 18 m with paler rectangular patches, long axis north-north-east. At the north end two pale roofs side by side, about 6 × 6 m each, and from them a black shadow about 12 m long falling north-north-west. A small pale lean-to on the east side near the south end. Along the west side a pale bare strip with heaps and small pale objects, inside a pale gravel track that loops round the building.
+Dark grey roof about 39 × 18 m with paler rectangular patches, long axis north-north-east. At the north end two pale roofs side by side, about 6 × 6 m each, and from them a black shadow about 12 m long falling north-north-east. A small pale lean-to on the east side near the south end. Along the west side a pale bare strip with heaps and small pale objects, inside a pale gravel track that loops round the building.
 
 ### earlier later comparison
 

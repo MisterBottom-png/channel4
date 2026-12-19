@@ -2173,7 +2173,9 @@
     ],
     "values": {},
     "confidence": "medium",
-    "also_seen_from": [],
+    "also_seen_from": [
+      "N0007"
+    ],
     "owner": "N0006"
   },
   {
@@ -2225,5 +2227,95 @@
     "confidence": "medium",
     "also_seen_from": [],
     "owner": "H0698"
+  },
+  {
+    "id": "O-G0216-UFRAME",
+    "name": "Pale U-shaped frame west of the middle plots",
+    "position": "About 641492–641495.5 E, 6598511–6598519 N",
+    "description": "Pale lines about 0.5 m wide forming the west, north and south sides of a rectangle about 3.5 × 8 m, dark inside, with a red-brown dug bed about 5 × 13 m along its open east side, in 2005. Only a faint pale mark in 2009. Not identified.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [],
+    "owner": "G0216"
+  },
+  {
+    "id": "O-G0216-DITCH",
+    "name": "Ditch across the meadow",
+    "position": "From about 641392 E, 6598459 N east-north-east to 641513 E, 6598500 N, then south to about 641520 E, 6598461 N",
+    "description": "Drawn 2–4 m wide on the 2006 map. In 2005 a faint straight overgrown line across the meadow and a curved dark and pale band at the bend by the middle plots; no water seen.",
+    "status": "observed",
+    "refs": [
+      "MAP",
+      "A05"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "G0216"
+  },
+  {
+    "id": "O-G0216-SOUTH-PLOTS",
+    "name": "Southern garden plots",
+    "position": "About 641515–641555 E, 6598400–6598455 N",
+    "description": "Dug red-brown beds of about 12 × 16 m and 9 × 10 m, a bed of about 13 × 9 m planted in a regular grid with two white strips about 1.5 × 4 m at its south edge, a white strip about 1.5 × 4 m and small white objects at the plot edges, in 2005. Mostly grown over by 2009.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "G0216"
+  },
+  {
+    "id": "O-G0216-RINGS",
+    "name": "Two white rings by the footpath",
+    "position": "641562.3 E, 6598448.8 N and 641565.8 E, 6598444 N",
+    "description": "Two white rings about 3 m across with darker centres in 2005; gone by 2009. Not identified.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [],
+    "owner": "G0216"
+  },
+  {
+    "id": "O-G0216-FENCE-PATH",
+    "name": "Footpath along the west side of the hospital fence",
+    "position": "From about 641569 E, 6598600 N south by 641564 E, 6598540 N to about 641566 E, 6598445 N",
+    "description": "Thin worn line in grass about 3 m outside the hospital's west fence in 2005, drawn as a footpath on the 2006 map; it continues the slope paths of the square to the north and ends by the white rings.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "MAP"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "G0216"
+  },
+  {
+    "id": "O-N0008-BEDS",
+    "name": "Dug garden beds round the structures",
+    "position": "About 641504–641538 E, 6598488–6598532 N",
+    "description": "Bare red-brown soil in straight-edged beds in summer 2005: about 7 × 12 m and 6 × 8 m in the north-west, about 20 × 22 m in the south-east, divided by a dark line. Partly brown, partly mown pale in 2009.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "N0008"
   }
 ]

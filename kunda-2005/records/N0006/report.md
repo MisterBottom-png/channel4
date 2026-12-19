@@ -8,7 +8,7 @@ present · trace
 
 A straight-sided pale rectangle with a shadow at one end, beside freshly dug beds, in the 2005 image; nothing on the spot in 2009. That is enough to say a light garden structure stood here in summer 2005, but not to describe its sides. [A05, LATE, MAP]
 
-Related IDs  H0647
+Related IDs  H0647, N0007
 
 ## Findings
 
@@ -166,7 +166,7 @@ Seen in the 2005 image only; its absence in 2009 and the mapped field round it f
 - **refs**  ["A05", "LATE"]
 - **values**  {}
 - **confidence**  medium
-- **also seen from**  []
+- **also seen from**  ["N0007"]
 
 ## Validation
 

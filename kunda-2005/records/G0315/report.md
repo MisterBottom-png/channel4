@@ -34,7 +34,7 @@ North edge: Mäe tn 18 and the shop hall continue into the square to the north, 
 
 ### Canopy shadows occlusions  ·  observed
 
-Shadows fall north-north-west: about 12 m from the five-storey block and from the depot tower, 4–5 m from the two-storey houses. Tree crowns hide the west recess of Ehitajate tn 8 and the ground west of it, the south part of the shed row, parts of the market court and the east side of Ehitajate tn 9. [A05]
+Shadows fall north-north-east: about 12 m from the five-storey block and from the depot tower, 4–5 m from the two-storey houses. Tree crowns hide the west recess of Ehitajate tn 8 and the ground west of it, the south part of the shed row, parts of the market court and the east side of Ehitajate tn 9. [A05]
 
 ### Disappeared or unlisted  ·  observed
 

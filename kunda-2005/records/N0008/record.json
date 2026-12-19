@@ -1,0 +1,558 @@
+{
+  "id": "N0008",
+  "target": "2005-06",
+  "summary": "A group of light garden structures stood in summer 2005 on household plots on the slope south-west of the old hospital, about 70 m west of its south end. Four pale covers show: a narrow row 19 m long and about 3 m wide, broken in the middle (two film tunnels or narrow greenhouses end to end); a white hut about 2.5 m square beside it; a pale cover about 3 × 5.5 m south of the row; and another about 3 × 6 m further south. Red-brown dug beds lie between them and straight dark lines divide the plots. White shapes stand on the same ground before 2000 and several remain in 2009. The 2006 map draws the ground as garden. No document or ground photo shows the structures.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP"
+  ],
+  "reason": "Straight-sided pale rectangles with short shadows among dug beds in the 2005 image, on ground mapped as garden, with like shapes before 2000 and in 2009. Light garden structures stood here in summer 2005; their sides cannot be described.",
+  "linked_ids": [
+    "N0007",
+    "N0006",
+    "H0698"
+  ],
+  "conflicts": [
+    "One record covers four structures on neighbouring plots because none can be described beyond its top surface; each is listed as a part with its own position.",
+    "Tunnels, greenhouses or huts: the long narrow row is pale with a slight blue cast, like film or glass; the square one is pure white, like a sheet roof. None is proven.",
+    "The pale shapes before 2000 lie partly in other places than those of 2005, so the single structures were moved or rebuilt over the years."
+  ],
+  "follow_up": [
+    "A ground photo of the garden plots from 2003–2007.",
+    "A pale U-shaped frame about 3.5 × 8 m lies 25 m west (near 641494 E, 6598515 N); it is recorded as an object of the square G0216."
+  ],
+  "searches": {
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=Kunda%20linn%20aiamaad%20p%C3%B5llulapid%20kasvuhooned%20Koidu%20t%C3%A4nav%20Ehitajate%20t%C3%A4nav%20mets%20org%202005",
+        "query": "Kunda linn aiamaad põllulapid kasvuhooned Koidu tänav Ehitajate tänav mets org 2005 (run with the session search tool while researching N0006, same slope)",
+        "outcome": "Fifteen results: archive plot plans of the 1930s–50s, municipal papers, a noise map. Nothing on garden plots or greenhouses here.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%D0%BE%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%8B%20%D1%82%D0%B5%D0%BF%D0%BB%D0%B8%D1%86%D1%8B%20%D0%B7%D0%B0%20%D0%B4%D0%BE%D0%BC%D0%BE%D0%BC%20%D0%9A%D0%BE%D0%B9%D0%B4%D1%83%2087%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%AD%D1%85%D0%B8%D1%82%D0%B0%D1%8F%D1%82%D0%B5%202005%20%D1%84%D0%BE%D1%82%D0%BE",
+        "query": "Кунда огороды теплицы за домом Койду 87 улица Эхитаяте 2005 фото (run with the session search tool while researching N0006, same slope)",
+        "outcome": "Eleven results: a municipal newsletter, archive photos of other places, an archive plot plan. Nothing on this slope.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=143293",
+        "query": "May 2014 oblique, read for the garden plots nine years later",
+        "outcome": "Dug beds with small pale huts and film frames stand on this part of the slope (upper right of the crop); which of them, if any, are the 2005 objects cannot be told.",
+        "refs": [
+          "F143293"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/N0008/inputs/context-ground.csv",
+        "query": "2009 ground samples within 12 m of the point",
+        "outcome": "Twenty samples from 44.34 to 46.96 m, rising about 2 m from west to east.",
+        "refs": [
+          "GRID09"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=143293",
+        "query": "Same 2014 frame, read for the look of the garden structures",
+        "outcome": "The plots in use in 2014 carry low huts of pale sheet and film-covered frames beside dug beds, with no fences round them. It shows the kind of thing, not the 2005 objects themselves.",
+        "refs": [
+          "F143293"
+        ]
+      }
+    ],
+    "unmarked_2005": [
+      {
+        "where": "records/N0008/evidence/three-years-60m.png",
+        "query": "Central 60 m of the 2005 crop enlarged about 11×, and the square's crop at 12×",
+        "outcome": "Narrow pale row from about 641520.5 to 641523.5 E and 6598510 to 6598529 N with a dark break near 6598520 N; white square about 2.5 m across at 641515.8 E, 6598518.7 N; pale rectangle about 3 × 5.5 m at 641520 E, 6598506 N; pale rectangle about 3 × 6 m at 641525.4 E, 6598493 N with a smaller pale strip beside it. Dug beds: about 7 × 12 m and 6 × 8 m north-west of the row, and one of about 20 × 22 m east and south of the third cover, divided by a dark line.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/N0008/evidence/three-years-60m.png",
+        "query": "Same 60 m window before 2000, in 2005 and in 2009",
+        "outcome": "Before 2000: four or five white rectangles on the same ground, the largest about 4 × 8 m, in a somewhat different arrangement. 2009: the white hut, a pale cover south of it, a pale strip on the big bed and the southern cover remain; the long narrow row is no longer clear.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/N0008/inputs/index.png and map_features_60m.json",
+        "query": "Outlines and 2006 map features within 60 m",
+        "outcome": "No building outline. The point lies in area A0994, drawn as garden (aed, 5,311 m², symbol S1523 8 m away). A ditch line 2–4 m wide (R3590) runs 11 m away and natural grassland lies west of it.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/N0008/inputs/index.png",
+      "pinpoint": "Teal outline N0008 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Centre of the index lies on open ground with no building outline.",
+      "observation": "No outline; the ground is drawn as garden (aed) A0994.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "F143293": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/N0008/evidence/F143293-gardens-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=143293",
+      "pinpoint": "Crop x 4800–6000, y 900–1900 of the 6000 × 4000 frame",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 143293",
+      "visual_check": "Oblique from the north, south at the top, west to the right. The two-storey building with the pale hipped roof at left is the old hospital Ehitajate tn 3; the garden plots lie right of it.",
+      "observation": "Dug beds with small pale huts and film frames at upper right and lower right of the crop; rough grass and worn footpaths between.",
+      "june_use": "Shows the kind of garden structure used on this slope; single objects cannot be placed exactly from the slanted view.",
+      "target_supported": false
+    },
+    "GRID09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Sample year column in the file.",
+      "location": "records/N0008/inputs/context-ground.csv",
+      "pinpoint": "Rows within 12 m of 641521 E, 6598510 N",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning ground grid at 5 m",
+      "observation": "Twenty samples from 44.34 to 46.96 m, rising about 2 m from west to east.",
+      "june_use": "Ground level only.",
+      "target_supported": false
+    },
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/N0008/inputs/aerial-2005.png",
+      "pinpoint": "Central 120 px of the crop at about 11×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. On the slope west of the fenced garden of the old hospital, beyond a belt of bushes.",
+      "observation": "Narrow pale row about 3 × 19 m with a dark break in the middle; a white square about 2.5 m across west of it; a pale rectangle about 3 × 5.5 m south of the row and another about 3 × 6 m further south, each with a short dark shadow at the north end. Red-brown dug beds between them; straight dark lines between plots; a curved dark and pale line west of the group.",
+      "june_use": "Direct evidence that light garden structures stood here in summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/N0008/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, same window at 1 m.",
+      "observation": "Four or five white rectangles on the same ground, largest about 4 × 8 m.",
+      "june_use": "Shows the plots carried structures before 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/N0008/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, same window at 1 m.",
+      "observation": "A white hut, two pale covers and a pale strip remain; ground partly pale and mown.",
+      "june_use": "Shows the plots still in use in 2009.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "identity_and_use": {
+      "state": "inferred",
+      "detail": "Light structures on household garden plots: film tunnels or narrow greenhouses, a hut and two greenhouse-like covers. No source names them.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "june_existence_and_condition": {
+      "state": "observed",
+      "detail": "Standing in summer 2005 among freshly dug beds.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "observed",
+      "detail": "Structures on this ground before 2000, in 2005 and in 2009, with changes of place between the years.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "inferred",
+      "detail": "Four covers, all with the long axis close to north–south: row about 3 × 19 m centred near 641522 E, 6598519.5 N; hut about 2.5 × 2.5 m at 641515.8 E, 6598518.7 N; cover about 3 × 5.5 m at 641520 E, 6598506 N; cover about 3 × 6 m at 641525.4 E, 6598493 N. From 0.5 m pixels, ±1 m.",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "row_length_m_est": 19.0,
+        "row_width_m_est": 3.0,
+        "hut_side_m_est": 2.5
+      }
+    },
+    "construction_and_materials": {
+      "state": "unknown",
+      "detail": "Film, glass or sheet on frames: not known.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "basement_plinth_raised_voids": {
+      "state": "unknown",
+      "detail": "No bases seen.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "inferred",
+      "detail": "All low, about 2 m or less by their short shadows.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "observed",
+      "detail": "Top surfaces pale: the long row with a slight blue cast, the hut pure white, the two southern covers grey-white. Forms not resolved.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "unknown",
+      "detail": "No fronts can be told.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "unknown",
+      "detail": "Sides not seen from above.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "left_return": {
+      "state": "unknown",
+      "detail": "North ends in their own shadows.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "right_return": {
+      "state": "unknown",
+      "detail": "South ends not seen.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "observed",
+      "detail": "A smaller pale strip about 2 × 4 m lies beside the southern cover.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "window_and_door_schedule": {
+      "state": "unknown",
+      "detail": "No opening can be seen.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "balconies_galleries_canopies": {
+      "state": "not_applicable",
+      "detail": "Garden structures.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "unknown",
+      "detail": "Door positions not known.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "observed",
+      "detail": "Pale blue-white, white and grey-white in 2005.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "not_applicable",
+      "detail": "Household garden plots.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "unknown",
+      "detail": "None resolved.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "measured_later",
+      "detail": "Ground 44.3–47.0 m in 2009, rising about 2 m from west to east across 20 m. The 2006 map draws a ditch 2–4 m wide 11 m from the point; a curved dark and pale line west of the group in 2005 fits it.",
+      "refs": [
+        "GRID09",
+        "MAP",
+        "A05"
+      ],
+      "values": {}
+    },
+    "route_to_street_and_next_junction": {
+      "state": "observed",
+      "detail": "No road. Worn footpaths cross the meadow from the north-west and run on between the plots.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "observed",
+      "detail": "Dug soil and rough grass; no paving.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "not_applicable",
+      "detail": "Open garden ground without road or lamp.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "observed",
+      "detail": "Straight dark lines run north–south between the plots at about 641504 E, 641512 E and 641538 E; whether low fences, hedges or grass balks is not resolved.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "observed",
+      "detail": "Further plots with small pale objects lie 45–100 m south.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "not_applicable",
+      "detail": "Garden plots.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "observed",
+      "detail": "Dug beds of about 7 × 12 m, 6 × 8 m and 20 × 22 m; a belt of bushes and small trees along the east side between the plots and the hospital fence.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "observed",
+      "detail": "The old hospital stands about 70 m east behind the bush belt and its garden fence; open meadow to the west.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "observed",
+      "detail": "Summer; bare soil in the beds. Nobody resolved.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "unknown",
+      "detail": "Frames, covers and doors are not known.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "inferred",
+      "detail": "Three image years show structures on this ground and the 2006 map draws it as garden.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "LATE",
+        "MAP"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [
+    {
+      "id": "O-N0008-BEDS",
+      "name": "Dug garden beds round the structures",
+      "position": "About 641504–641538 E, 6598488–6598532 N",
+      "description": "Bare red-brown soil in straight-edged beds in summer 2005: about 7 × 12 m and 6 × 8 m in the north-west, about 20 × 22 m in the south-east, divided by a dark line. Partly brown, partly mown pale in 2009.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "LATE"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    }
+  ],
+  "shared_object_refs": [],
+  "parts": [
+    {
+      "id": "P-ROW",
+      "name": "Long narrow row",
+      "position": "641520.5–641523.5 E, 6598510–6598529 N",
+      "description": "Pale cover about 3 × 19 m in two lengths end to end.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "model_colour": "pale blue-white"
+      },
+      "confidence": "low"
+    },
+    {
+      "id": "P-HUT",
+      "name": "White hut",
+      "position": "641515.8 E, 6598518.7 N",
+      "description": "White square about 2.5 m across; a white hut also in 2009.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "LATE"
+      ],
+      "values": {
+        "model_colour": "white"
+      },
+      "confidence": "low"
+    },
+    {
+      "id": "P-C3",
+      "name": "Cover south of the row",
+      "position": "641520 E, 6598506 N",
+      "description": "Grey-white rectangle about 3 × 5.5 m.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "model_colour": "grey-white"
+      },
+      "confidence": "low"
+    },
+    {
+      "id": "P-C4",
+      "name": "Southern cover",
+      "position": "641525.4 E, 6598493 N",
+      "description": "Grey-white rectangle about 3 × 6 m with a smaller pale strip beside it; a pale cover here also in 2009.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "LATE"
+      ],
+      "values": {
+        "model_colour": "grey-white"
+      },
+      "confidence": "low"
+    }
+  ],
+  "validation": [
+    {
+      "test": "Presence across the three image years",
+      "result": "Structures on this ground in all three, with changes of place.",
+      "limitation": "The earlier and later images are at 1 m.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "LATE"
+      ]
+    },
+    {
+      "test": "Land use on the 2006 map",
+      "result": "Drawn as garden.",
+      "limitation": "The map shows no small structures here.",
+      "refs": [
+        "MAP",
+        "A05"
+      ]
+    }
+  ],
+  "model_limit": "trace"
+}

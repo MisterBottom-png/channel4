@@ -298,3 +298,11 @@ Last updated 2026-12-19, first research session.
 - House numbers in the quarter have changed (association of Ehitajate tn 8 was first "Ehitajate 3"); treat old addresses with care.
 - Objects: O-H0698-GARDEN, O-H0698-FORECOURT (H0683 should reference it when filed), O-H0698-SHRUBS-S.
 - Searches ET ×2 and RU ×1 found no history or photo. Leads: Virumaa Teataja on the hospital's closing; register documents for the roof works.
+
+## Square G0216 and discoveries N0007, N0008 (filed)
+
+- G0216 (641400–641600 E, 6598400–6598600 N) filed as limited: hospital in the north-east corner, the rest meadow, an overgrown ditch (2006 map, 2–4 m) and three clusters of household garden plots. Owns O-G0216-UFRAME, O-G0216-DITCH, O-G0216-SOUTH-PLOTS, O-G0216-RINGS, O-G0216-FENCE-PATH.
+- N0007: garden hut about 3 × 5.5 m at 641513.6 E, 6598593.3 N; present 2005 and 2009. Shares O-N0006-BEDS.
+- N0008: four light garden structures near 641521 E, 6598510 N (long narrow row 3 × 19 m, white hut, two covers) as parts of one record; structures there before 2000 and in 2009 too. Owns O-N0008-BEDS.
+- Correction made: in this image tile shadows fall north-north-east (sun in the south-south-west, early afternoon). G0215, G0315 and H0597 said north-north-west and were corrected and refiled.
+- Open: white rings at 641562/641566 E, 6598449/6598444 N; U-shaped frame at 641494 E, 6598515 N; tilled strip at the south-east edge continues east; square to the south unread.

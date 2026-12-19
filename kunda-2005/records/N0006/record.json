@@ -10,7 +10,8 @@
   ],
   "reason": "A straight-sided pale rectangle with a shadow at one end, beside freshly dug beds, in the 2005 image; nothing on the spot in 2009. That is enough to say a light garden structure stood here in summer 2005, but not to describe its sides.",
   "linked_ids": [
-    "H0647"
+    "H0647",
+    "N0007"
   ],
   "conflicts": [
     "Greenhouse or hut: the pale tone with green showing through at the south end points to a film or glass greenhouse; a tool hut with a pale sheet roof is not ruled out.",
@@ -465,7 +466,9 @@
       ],
       "values": {},
       "confidence": "medium",
-      "also_seen_from": []
+      "also_seen_from": [
+        "N0007"
+      ]
     }
   ],
   "shared_object_refs": [],

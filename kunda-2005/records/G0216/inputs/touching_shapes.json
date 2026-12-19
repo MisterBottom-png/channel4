@@ -1,0 +1,100 @@
+[
+  {
+    "id": "H0698",
+    "zone": "Western edge",
+    "epk_year": 2006,
+    "kind": "Residential or public",
+    "e": 641597.35,
+    "n": 6598547.29,
+    "long_m": 50.1,
+    "short_m": 17.8,
+    "area_m2": 802.3,
+    "axis_deg": 14.1,
+    "match_iou": 0.937,
+    "parcel_now": "Ehitajate tn 3",
+    "addr_now": "Ehitajate tn 3",
+    "etak": 304292,
+    "ehr": "108004368",
+    "name_now": "üldhooldekodu",
+    "first_use": 1959,
+    "levels_now": 2,
+    "etak_h": 11,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": 10.1,
+    "use_now": "Üldhooldekodu",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004368",
+    "locator": "Ehitajate tn 3",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.500505,
+    "lat": 59.500836,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": "MAP",
+    "note": "The nearby hgl map label is a lead for the historical health-care setting. Building use and signs need confirmation.",
+    "tile": "K01",
+    "view_m": 81.3,
+    "aerial_rgb": "#e6ece6",
+    "pixel_count": 2772,
+    "luma_iqr": 15.9,
+    "near_axis_m": 36.1,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 11.22,
+    "ground_model_m": 53.49,
+    "top_model_m": 64.71,
+    "pitch_model_deg": 21.6,
+    "roof_patches_model": 9,
+    "reg_technical": 1,
+    "roof_now": "sheet metal",
+    "wall_now": "brick",
+    "finish_now": "render",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641583.4,
+            6598524.9
+          ],
+          [
+            641595.6,
+            6598573.4
+          ],
+          [
+            641612.8,
+            6598569
+          ],
+          [
+            641610.2,
+            6598558.5
+          ],
+          [
+            641607.5,
+            6598559.4
+          ],
+          [
+            641600.4,
+            6598531.2
+          ],
+          [
+            641602.7,
+            6598530.7
+          ],
+          [
+            641600.1,
+            6598520.6
+          ],
+          [
+            641583.4,
+            6598524.9
+          ]
+        ]
+      ]
+    }
+  }
+]

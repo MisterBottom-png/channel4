@@ -34,7 +34,7 @@ North edge: the loop road and the lawn continue north toward the next blocks. Ea
 
 ### Canopy shadows occlusions  ·  observed
 
-Shadows fall north-north-west. The tree belt in the west and a tree group about 45 × 35 m south-west of the block hide the ground under them; the tree group throws a black shadow on the south-west gable area of Koidu tn 87 and on the west end of the car park. [A05]
+Shadows fall north-north-east. The tree belt in the west and a tree group about 45 × 35 m south-west of the block hide the ground under them; the tree group throws a black shadow on the south-west gable area of Koidu tn 87 and on the west end of the car park. [A05]
 
 ### Disappeared or unlisted  ·  observed
 
