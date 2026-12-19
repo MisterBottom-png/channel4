@@ -77,9 +77,11 @@ Last updated 2026-12-19, first research session.
 - `research/tools/gprep.py GID OUTDIR` prepares a survey square (4× image, comparison strip, px-to-map rule).
 
 ## North wetland squares (G0410, G0409, G0408) — filed limited
-- North of the terrace wood the ground is open and wet, with a large still water body (near-black in 2005, bright green in 2009). It is NOT identified. The 2025 water plan (research/kundavesi/uvka.txt, section 1.3.4) lists the parish lakes and none fits. Next lead: a base map of about 2005 or the environmental register (EELIS) for the name and type.
+- North of the terrace wood the ground is open and wet, with a large still water body (near-black in 2005, bright green in 2009). Identified while filing G0407 as a coastal lagoon behind a reed spit on the open sea (Fotoladu 5932010, 8 May 2022; object O-G0407-LAGOON). Its name is still not found. The 2025 water plan (research/kundavesi/uvka.txt, section 1.3.4) lists the parish lakes and none fits. Next lead: a base map of about 2005 or the environmental register (EELIS) for the name and type.
 - The earlier composite disagrees with 2005 in G0408 (pale textured surface where water is, dark where shore is). Open.
 - Objects filed: O-G0410-WETLAND, O-G0410-CHANNELS, O-G0410-POOL-E.
 - uvka.txt lines 1330–1352 list the town's open ditches and culverts (Koidu tn along the road opposite the kindergarten, end of Koidu tn after the water station, between Koidu tn and Astangu). Use for O-G0213-DITCH and later street squares. It is a 2025 list, so check each ditch on the 2005 image.
 - gprep.py now handles clips made of several polygons.
 - later.py (research/tools) builds an "excluded" record for a house built after 2005 on an unbuilt plot; each still needs its own look at the images, EHR and searches.
+- G0407: white object at 641911 E, 6600266 N in all three image years, filed as O-G0407-BOULDER (inferred). Pale specks in the lagoon may be boulders too.
+- fotoladu.py: second argument is the camera folder from the index path (a7r3 etc.), not K1/K2.

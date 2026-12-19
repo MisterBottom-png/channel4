@@ -16,8 +16,8 @@
     "Water surface near-black with pale specks in 2005 and bright green in 2009, as in the squares to the south."
   ],
   "follow_up": [
-    "Identify the water body. The Viru-Nigula water plan of 2025 lists only three natural lakes in the whole parish, the largest 3.8 ha (Moltja), three dammed lakes and one man-made pond; this water is wider than 200 m, so it may be a seasonal or unregistered lagoon, or a registered coastal water. Check a base map of about 2005 and the environmental register.",
-    "Resolve the pre-2000 state from the dated sheets of the earlier composite if they can be separated."
+    "Resolve the pre-2000 state from the dated sheets of the earlier composite if they can be separated.",
+    "The water is a coastal lagoon behind a reed spit (2022 oblique, object O-G0407-LAGOON filed with square G0407). Its name is still not found; check the environmental register and a base map of about 2005."
   ],
   "searches": {
     "unmarked_2005": [
@@ -38,6 +38,14 @@
         "refs": [
           "EARLY",
           "LATE"
+        ]
+      },
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=5932010",
+        "query": "Oblique frame of 8 May 2022 found while filing G0407, opened and compared with this square",
+        "outcome": "Shows the lagoon, reed and spit; settles what kind of water this is.",
+        "refs": [
+          "F5932010"
         ]
       }
     ],
@@ -119,6 +127,19 @@
       "credit": "Viru-Nigula Vallavalitsus",
       "observation": "Lists three natural lakes in the parish, largest Moltja järv 3.8 ha; dammed lakes Kunda, Aseri and Padaoru; one man-made pond (Vasta). Does not describe a water body north of the Koidu estate.",
       "june_use": "Background only; twenty years later than the target.",
+      "target_supported": false
+    },
+    "F5932010": {
+      "kind": "photo",
+      "date": "2022-05-08",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/G0408/evidence/F5932010-2022-05-08.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=5932010",
+      "pinpoint": "Whole frame at one-eighth size",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 5932010",
+      "visual_check": "Oblique from the air. Lagoon in the centre, terrace wood at top left, open sea at right. Lagoon outline matches the 2005 shore.",
+      "observation": "A shallow enclosed lagoon ringed by straw-coloured reed, cut off from the open sea by a reed-covered spit.",
+      "june_use": "Identifies the water as a coastal lagoon. Seventeen years later than the target; no 2005 detail is taken from it.",
       "target_supported": false
     }
   },
@@ -219,6 +240,15 @@
       "refs": [
         "A05",
         "EARLY"
+      ]
+    },
+    {
+      "test": "2005 plan view against 2022 oblique",
+      "result": "Lagoon outline matches.",
+      "limitation": "Oblique is 17 years later.",
+      "refs": [
+        "A05",
+        "F5932010"
       ]
     }
   ],

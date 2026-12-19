@@ -95,6 +95,11 @@ The wetland, its channels and the east pool are recorded here as three landscape
 - **limitation**  Map index shows no vegetation or water detail.
 - **refs**  ["A05", "MAP"]
 
+- **test**  2005 plan view against 2022 oblique
+- **result**  Lagoon outline matches.
+- **limitation**  Oblique is 17 years later.
+- **refs**  ["A05", "F5932010"]
+
 ## Conflicts
 
 - The water north of the boundary is near-black in 2005, mid-grey in the earlier composite and bright green in 2009. The green is taken as floating plants or algae on a still, shallow pool in the 2009 season; whether the surface was clear or part-covered in June 2005 is not settled by one image.
@@ -103,11 +108,11 @@ The wetland, its channels and the east pool are recorded here as three landscape
 
 ## Follow up
 
-- Name and type of the open ground (reed bed, coastal meadow or mire) and of the water body are not identified; look for them on a period base map or a nature-protection text before modelling the backdrop.
-
 - Ground level and the wood-edge slope should be read from the 2009 ground grid when terrain is built.
 
 - No ground-level or oblique photo of this spot has been looked for beyond the town frames; check Fotoladu frames that look north from the estate.
+
+- The water is a coastal lagoon behind a reed spit (2022 oblique, object O-G0407-LAGOON filed with square G0407). Its name is still not found; check the environmental register and a base map of about 2005.
 
 ## Sources
 
@@ -143,6 +148,14 @@ Teal clip line with a notch round the bay; no outlines or symbols.
 Clip notch compared with the shore in the 2005 image; they agree within a few metres.  
 Independent outline from a map dated one year after the target.
 
+### F5932010 · 2022-05-08
+
+records/G0410/evidence/F5932010-2022-05-08.jpg  
+Whole frame at one-eighth size  
+A shallow enclosed lagoon ringed by straw-coloured reed, cut off from the open sea by a reed-covered spit.  
+Oblique from the air. Lagoon in the centre, terrace wood at top left, open sea at right. Lagoon outline matches the 2005 shore.  
+Identifies the water as a coastal lagoon. Seventeen years later than the target; no 2005 detail is taken from it.
+
 ## Search log
 
 ### unmarked 2005
@@ -156,6 +169,10 @@ Wood, open wet ground, channels and two water bodies. No roof, fence line, track
 records/G0410/inputs/aerial-1993-2000.png and aerial-2009.png  
 Wood edge, channels, bay and east pool in both years  
 Same wood edge, same bay, same channel lines in all three years. East pool larger before 2000. Water green in 2009.
+
+https://fotoladu.maaruum.ee/?foto=5932010  
+Oblique frame of 8 May 2022 found while filing G0407, opened and compared with this square  
+Shows the lagoon, reed and spit; settles what kind of water this is.
 
 ### map and neighbour check
 

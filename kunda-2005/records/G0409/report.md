@@ -60,6 +60,11 @@ The shore ground belongs to the wetland object O-G0410-WETLAND filed with the sq
 - **limitation**  Map index shows no water outline.
 - **refs**  ["A05", "MAP"]
 
+- **test**  2005 plan view against 2022 oblique
+- **result**  Lagoon outline matches.
+- **limitation**  Oblique is 17 years later.
+- **refs**  ["A05", "F5932010"]
+
 ## Conflicts
 
 - Water colour: near-black with scattered pale specks in 2005, grey before 2000, uniform bright green in 2009. A full green cover in 2009 points to floating plants or an algal bloom on shallow still water. The June 2005 surface is taken as dark open water from the 2005 image; the specks may be birds, foam or floating plants and are not identified.
@@ -68,9 +73,9 @@ The shore ground belongs to the wetland object O-G0410-WETLAND filed with the sq
 
 ## Follow up
 
-- The water body is not named or identified here (natural lagoon, old pit or settling pond). Find it on a period base map before it is modelled as backdrop.
-
 - Shoreline level in June 2005 is unknown; the 2009 height data may give the water level.
+
+- The water is a coastal lagoon behind a reed spit (2022 oblique, object O-G0407-LAGOON filed with square G0407). Its name is still not found; check the environmental register and a base map of about 2005.
 
 ## Sources
 
@@ -106,6 +111,14 @@ Three small teal polygons along the south edge; nothing else.
 Slivers compared with the 2005 shore: the west triangle covers shore ground and fringe, the middle strip the tip of the reed tongue, the east wedge shore ground and fringe.  
 Independent outline from a map dated one year after the target.
 
+### F5932010 · 2022-05-08
+
+records/G0409/evidence/F5932010-2022-05-08.jpg  
+Whole frame at one-eighth size  
+A shallow enclosed lagoon ringed by straw-coloured reed, cut off from the open sea by a reed-covered spit.  
+Oblique from the air. Lagoon in the centre, terrace wood at top left, open sea at right. Lagoon outline matches the 2005 shore.  
+Identifies the water as a coastal lagoon. Seventeen years later than the target; no 2005 detail is taken from it.
+
 ## Search log
 
 ### unmarked 2005
@@ -119,6 +132,10 @@ Water, a dark shore fringe and straw-coloured wet ground. No boat, jetty, post o
 records/G0409/inputs/aerial-1993-2000.png and aerial-2009.png  
 Shoreline and slivers in both years  
 Shoreline in the same place within a few metres in all three years. Water green in 2009.
+
+https://fotoladu.maaruum.ee/?foto=5932010  
+Oblique frame of 8 May 2022 found while filing G0407, opened and compared with this square  
+Shows the lagoon, reed and spit; settles what kind of water this is.
 
 ### map and neighbour check
 

@@ -784,6 +784,38 @@
     "owner": "G0410"
   },
   {
+    "id": "O-G0407-LAGOON",
+    "name": "Coastal lagoon and reed spit north of the estate wood",
+    "position": "Water roughly 641780–642000 E, 6599755–6600320 N and beyond to the west; spit and reed north and east of it",
+    "description": "Enclosed shallow lagoon. Dark water in the 2005 image, green in 2009, pale green-brown in 2022. Separated from the open sea by a low reed-covered spit. Name not found.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE",
+      "F5932010"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "G0407"
+  },
+  {
+    "id": "O-G0407-BOULDER",
+    "name": "White object on the low ground, probably a large boulder",
+    "position": "About 641911 E, 6600266 N",
+    "description": "Bright white oblong about 1.5 × 3 m in 2005; bright spot before 2000; object with a shadow in 2009. Height unknown.",
+    "status": "inferred",
+    "refs": [
+      "A05",
+      "EARLY",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [],
+    "owner": "G0407"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",

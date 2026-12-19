@@ -16,8 +16,8 @@
     "The earlier composite has a mosaic seam across the north part of the frame, so brightness there is not comparable."
   ],
   "follow_up": [
-    "The water body is not named or identified here (natural lagoon, old pit or settling pond). Find it on a period base map before it is modelled as backdrop.",
-    "Shoreline level in June 2005 is unknown; the 2009 height data may give the water level."
+    "Shoreline level in June 2005 is unknown; the 2009 height data may give the water level.",
+    "The water is a coastal lagoon behind a reed spit (2022 oblique, object O-G0407-LAGOON filed with square G0407). Its name is still not found; check the environmental register and a base map of about 2005."
   ],
   "searches": {
     "unmarked_2005": [
@@ -38,6 +38,14 @@
         "refs": [
           "EARLY",
           "LATE"
+        ]
+      },
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=5932010",
+        "query": "Oblique frame of 8 May 2022 found while filing G0407, opened and compared with this square",
+        "outcome": "Shows the lagoon, reed and spit; settles what kind of water this is.",
+        "refs": [
+          "F5932010"
         ]
       }
     ],
@@ -99,6 +107,19 @@
       "visual_check": "Slivers compared with the 2005 shore: the west triangle covers shore ground and fringe, the middle strip the tip of the reed tongue, the east wedge shore ground and fringe.",
       "observation": "Three small teal polygons along the south edge; nothing else.",
       "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "F5932010": {
+      "kind": "photo",
+      "date": "2022-05-08",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/G0409/evidence/F5932010-2022-05-08.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=5932010",
+      "pinpoint": "Whole frame at one-eighth size",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 5932010",
+      "visual_check": "Oblique from the air. Lagoon in the centre, terrace wood at top left, open sea at right. Lagoon outline matches the 2005 shore.",
+      "observation": "A shallow enclosed lagoon ringed by straw-coloured reed, cut off from the open sea by a reed-covered spit.",
+      "june_use": "Identifies the water as a coastal lagoon. Seventeen years later than the target; no 2005 detail is taken from it.",
       "target_supported": false
     }
   },
@@ -200,6 +221,15 @@
       "refs": [
         "A05",
         "MAP"
+      ]
+    },
+    {
+      "test": "2005 plan view against 2022 oblique",
+      "result": "Lagoon outline matches.",
+      "limitation": "Oblique is 17 years later.",
+      "refs": [
+        "A05",
+        "F5932010"
       ]
     }
   ],

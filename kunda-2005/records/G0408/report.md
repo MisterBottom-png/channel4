@@ -60,6 +60,11 @@ Shore ground and water are parts of one large wet landscape that also covers the
 - **limitation**  Composite date range 1993–2000 and unknown season.
 - **refs**  ["A05", "EARLY"]
 
+- **test**  2005 plan view against 2022 oblique
+- **result**  Lagoon outline matches.
+- **limitation**  Oblique is 17 years later.
+- **refs**  ["A05", "F5932010"]
+
 ## Conflicts
 
 - The earlier composite does not match 2005 here. Where 2005 and 2009 show open water it shows a pale, mottled, textured surface, and where 2005 shows shore ground in the north-east corner it shows a smooth dark surface. Either the tones are reversed by the film and season (pale = floating plant mats or glare on water, dark = wet bare ground), or the water lay differently before 2000. This is not resolved; the 2005 image is used for June 2005.
@@ -68,9 +73,9 @@ Shore ground and water are parts of one large wet landscape that also covers the
 
 ## Follow up
 
-- Identify the water body. The Viru-Nigula water plan of 2025 lists only three natural lakes in the whole parish, the largest 3.8 ha (Moltja), three dammed lakes and one man-made pond; this water is wider than 200 m, so it may be a seasonal or unregistered lagoon, or a registered coastal water. Check a base map of about 2005 and the environmental register.
-
 - Resolve the pre-2000 state from the dated sheets of the earlier composite if they can be separated.
+
+- The water is a coastal lagoon behind a reed spit (2022 oblique, object O-G0407-LAGOON filed with square G0407). Its name is still not found; check the environmental register and a base map of about 2005.
 
 ## Sources
 
@@ -114,6 +119,14 @@ Lists three natural lakes in the parish, largest Moltja järv 3.8 ha; dammed lak
   
 Background only; twenty years later than the target.
 
+### F5932010 · 2022-05-08
+
+records/G0408/evidence/F5932010-2022-05-08.jpg  
+Whole frame at one-eighth size  
+A shallow enclosed lagoon ringed by straw-coloured reed, cut off from the open sea by a reed-covered spit.  
+Oblique from the air. Lagoon in the centre, terrace wood at top left, open sea at right. Lagoon outline matches the 2005 shore.  
+Identifies the water as a coastal lagoon. Seventeen years later than the target; no 2005 detail is taken from it.
+
 ## Search log
 
 ### unmarked 2005
@@ -127,6 +140,10 @@ Water, shore fringe and violet-brown ground. No boat, jetty, post or roof.
 records/G0408/inputs/aerial-1993-2000.png and aerial-2009.png  
 Shoreline and strip in both years  
 2009 matches 2005 (shore in the same place, water green). The earlier composite differs in tone and pattern; see conflicts.
+
+https://fotoladu.maaruum.ee/?foto=5932010  
+Oblique frame of 8 May 2022 found while filing G0407, opened and compared with this square  
+Shows the lagoon, reed and spit; settles what kind of water this is.
 
 ### map and neighbour check
 
