@@ -1084,6 +1084,21 @@
     "owner": "G0412"
   },
   {
+    "id": "O-H0245-PLOT",
+    "name": "Dug plot south of Koidu tn 69a",
+    "position": "About 641889–641897 E, 6598995–6599011 N, between the hedge line and the path",
+    "description": "Plot about 6 × 16 m with dark dug rows in 2005, a small turquoise-green object and a pale sandy patch at its south end. Gone by 2009, when lawn and the new kindergarten car park take its place.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0245"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",
