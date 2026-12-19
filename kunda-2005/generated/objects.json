@@ -208,5 +208,55 @@
       "H0491"
     ],
     "owner": "H0417"
+  },
+  {
+    "id": "O-H0304-TRACK",
+    "name": "Track from the west lane to the house",
+    "position": "From the lane about 110 m west to the south-west corner",
+    "description": "Unsealed pale track in 2005 and 2009.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [
+      "H0288"
+    ],
+    "owner": "H0304"
+  },
+  {
+    "id": "O-H0304-BEDS",
+    "name": "Vegetable beds on the plot",
+    "position": "West and south-east of the house",
+    "description": "Brown worked beds in the 2005 orthophoto, the western about 8 × 12 m.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F143620"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0304"
+  },
+  {
+    "id": "O-H0304-BOUNDARY-E",
+    "name": "Hedge or fence line east of the house",
+    "position": "North–south line about 12 m east of the house, about 60 m long",
+    "description": "Dark straight line in 2005. Clipped hedge in 2016.",
+    "status": "inferred",
+    "refs": [
+      "A05",
+      "F1032957"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [
+      "H0290",
+      "H0265"
+    ],
+    "owner": "H0304"
   }
 ]

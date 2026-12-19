@@ -2,7 +2,7 @@ order,id,locator,zone,cell,upstream_action,state,decision,model_limit,brief,reco
 1,H0409,Mäe tn 16,Western edge,G0314,massing,filed,present,volume,briefs/H0409.md,records/H0409/record.json
 2,H0364,Mäe tn 20,Western edge,G0314,massing,filed,present,partial_detail,briefs/H0364.md,records/H0364/record.json
 3,H0417,Mäe tn 22,Western edge,G0314,massing,filed,present,volume,briefs/H0417.md,records/H0417/record.json
-4,H0304,Koidu tn 77,Western edge,G0314,massing,open,,,briefs/H0304.md,records/H0304/record.json
+4,H0304,Koidu tn 77,Western edge,G0314,massing,filed,present,volume,briefs/H0304.md,records/H0304/record.json
 5,H0354,Koidu tn 85a,Western edge,G0314,massing,open,,,briefs/H0354.md,records/H0354/record.json
 6,H0288,Koidu tn 79,Western edge,G0314,massing,open,,,briefs/H0288.md,records/H0288/record.json
 7,H0290,Koidu tn 75,Western edge,G0314,massing,open,,,briefs/H0290.md,records/H0290/record.json
