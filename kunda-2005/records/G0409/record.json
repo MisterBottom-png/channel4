@@ -1,0 +1,207 @@
+{
+  "id": "G0409",
+  "target": "2005-06",
+  "summary": "Only three slivers along the south edge, about 0.16 ha together, are inside the survey area. All three are shore fringe of the wet ground filed in G0410: a triangle at 641827–641866 E reaching 34 m north, a strip at 641909–641947 E up to 8 m deep on the reed tongue, and a wedge at 641954–642000 E up to 25 m deep. The rest of the square is one sheet of still water. Nothing built in any year.",
+  "decision": "limited",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP"
+  ],
+  "reason": "The three slivers and the water around them were read at 4× and compared with both other years and the map. No structure. Filed as limited because the clip lines cut partly across water and a dark shore fringe whose make-up (reed, shadow or shallow water) cannot be told from above.",
+  "linked_ids": [],
+  "conflicts": [
+    "Water colour: near-black with scattered pale specks in 2005, grey before 2000, uniform bright green in 2009. A full green cover in 2009 points to floating plants or an algal bloom on shallow still water. The June 2005 surface is taken as dark open water from the 2005 image; the specks may be birds, foam or floating plants and are not identified.",
+    "The earlier composite has a mosaic seam across the north part of the frame, so brightness there is not comparable."
+  ],
+  "follow_up": [
+    "The water body is not named or identified here (natural lagoon, old pit or settling pond). Find it on a period base map before it is modelled as backdrop.",
+    "Shoreline level in June 2005 is unknown; the 2009 height data may give the water level."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/G0409/inputs/aerial-2005.png",
+        "query": "Whole crop at 4×, shore slivers and open water",
+        "outcome": "Water, a dark shore fringe and straw-coloured wet ground. No boat, jetty, post or roof.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/G0409/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Shoreline and slivers in both years",
+        "outcome": "Shoreline in the same place within a few metres in all three years. Water green in 2009.",
+        "refs": [
+          "EARLY",
+          "LATE"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/G0409/inputs/index.png",
+        "query": "Three clip polygons, outlines and symbols",
+        "outcome": "Three teal slivers on the south edge. No outline or symbol.",
+        "refs": [
+          "MAP"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/G0409/inputs/aerial-2005.png",
+      "pinpoint": "Whole crop at 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The inlet lines up with the gap between the middle and east clip slivers.",
+      "observation": "Near-black water with faint pale specks and a slightly lighter brown plume off the south-west shore. Shore ground straw and olive. A dark green-black fringe 3–6 m wide along the water's edge. A narrow inlet at about 641950 E on the south edge.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/G0409/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Grey water with a mosaic seam; pale shore ground with the same outline; the inlet and a small dark basin at its head.",
+      "june_use": "Shows the shoreline is older than 2005.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/G0409/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Uniform bright green water surface; pale straw shore with a lighter rim; dark inlet at the same place.",
+      "june_use": "Shoreline unchanged by 2009.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/G0409/inputs/index.png",
+      "pinpoint": "Teal outline G0409 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Slivers compared with the 2005 shore: the west triangle covers shore ground and fringe, the middle strip the tip of the reed tongue, the east wedge shore ground and fringe.",
+      "observation": "Three small teal polygons along the south edge; nothing else.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "NW_quadrant": {
+      "state": "observed",
+      "detail": "Open water only. Outside the survey area.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "NE_quadrant": {
+      "state": "observed",
+      "detail": "Open water with scattered pale specks. Outside the survey area.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "SW_quadrant": {
+      "state": "observed",
+      "detail": "Water, and the shore running from the west edge at about 6599850 N south-east to about 641880 E on the south edge. The west sliver sits on this shore: straw-coloured ground in its south-west part, dark fringe and water toward its north tip.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "SE_quadrant": {
+      "state": "observed",
+      "detail": "Water narrowing to an inlet at about 641950 E. The middle sliver covers the north tip of the reed tongue west of the inlet; the east sliver covers shore ground east of it, with a dark fringe along its north-west side.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "boundary_and_neighbours": {
+      "state": "observed",
+      "detail": "All three slivers join the wet ground of G0410 across the south edge. The east sliver continues into the square to the east. No building anywhere in the frame.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "canopy_shadows_occlusions": {
+      "state": "observed",
+      "detail": "No trees. The only uncertainty is the dark shore fringe, which hides whether the edge is reed, low bank or shallow water.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "disappeared_or_unlisted": {
+      "state": "observed",
+      "detail": "No structure, boat or jetty before 2000, in 2005 or in 2009.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "paths_water_ground_and_open_space": {
+      "state": "observed",
+      "detail": "No path. The water body is at least 200 m across in this frame and extends beyond it north, east and west. The inlet at about 641950 E leads south to the channel junction recorded in G0410.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "shared_objects_and_landscape": {
+      "state": "observed",
+      "detail": "The shore ground belongs to the wetland object O-G0410-WETLAND filed with the square to the south. No object is owned here.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [],
+  "shared_object_refs": [],
+  "parts": [],
+  "validation": [
+    {
+      "test": "Three image years compared",
+      "result": "Same shoreline, nothing built.",
+      "limitation": "Water surface state differs between years; seam in the earlier composite.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ]
+    },
+    {
+      "test": "Map slivers against 2005 shore",
+      "result": "Slivers fall on shore ground and fringe.",
+      "limitation": "Map index shows no water outline.",
+      "refs": [
+        "A05",
+        "MAP"
+      ]
+    }
+  ],
+  "symbol_review": {}
+}

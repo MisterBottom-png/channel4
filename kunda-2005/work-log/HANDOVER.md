@@ -75,3 +75,11 @@ Last updated 2026-12-19, first research session.
 - New source folder `research/kundavesi/` (README inside): Viru-Nigula water plan 2025–2037 with 2024 photos. Leads from it for later records: the Aia street well pump house was demolished in 2008 (stood in 2005); Jaama tn well house photo (fig4a); fire water tanks at Jaama tn 1, Tööstuse tn 8 and 10; Lontova/harbour wells at Lontova tee 8A, Sadama tee 27, Sadama tn 6. The plan also covers sewage pumping stations and the treatment plant (search uvka.txt for "reoveepump" and "reoveepuhasti").
 - DuckDuckGo HTML throttles (HTTP 202, zero results) after many queries. Wait or use the session WebSearch tool; record the URL of the result actually used as `where`, since the checker wants an http address.
 - `research/tools/gprep.py GID OUTDIR` prepares a survey square (4× image, comparison strip, px-to-map rule).
+
+## North wetland squares (G0410, G0409, G0408) — filed limited
+- North of the terrace wood the ground is open and wet, with a large still water body (near-black in 2005, bright green in 2009). It is NOT identified. The 2025 water plan (research/kundavesi/uvka.txt, section 1.3.4) lists the parish lakes and none fits. Next lead: a base map of about 2005 or the environmental register (EELIS) for the name and type.
+- The earlier composite disagrees with 2005 in G0408 (pale textured surface where water is, dark where shore is). Open.
+- Objects filed: O-G0410-WETLAND, O-G0410-CHANNELS, O-G0410-POOL-E.
+- uvka.txt lines 1330–1352 list the town's open ditches and culverts (Koidu tn along the road opposite the kindergarten, end of Koidu tn after the water station, between Koidu tn and Astangu). Use for O-G0213-DITCH and later street squares. It is a 2025 list, so check each ditch on the 2005 image.
+- gprep.py now handles clips made of several polygons.
+- later.py (research/tools) builds an "excluded" record for a house built after 2005 on an unbuilt plot; each still needs its own look at the images, EHR and searches.

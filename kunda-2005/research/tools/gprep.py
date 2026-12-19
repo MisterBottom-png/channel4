@@ -7,7 +7,9 @@ R=f'records/{g}/inputs/'
 b=json.load(open(R+'brief.json')); s=b['survey_square']
 print('bbox',s['bbox'],'area',round(s.get('area_m2',0)))
 print('members',s['members']); print('touching',s['touching']); print('point_leads',s['point_leads'],'symbols',b.get('map_symbol_leads'),'discoveries',[d.get('id') for d in b.get('discoveries_nearby',[])])
-print('clip',[[round(x),round(y)] for x,y in s['clip']['coordinates'][0]])
+c=s['clip']
+for ring in ([c['coordinates'][0]] if c['type']=='Polygon' else [q[0] for q in c['coordinates']]):
+    print('clip',[[round(x),round(y)] for x,y in ring])
 import os
 for x in (json.load(open(R+'touching_shapes.json')) if os.path.exists(R+'touching_shapes.json') else []):
     print(' ',x['id'],x.get('kind'),'|',x.get('addr_now'),'|',x.get('name_now'),'|',x.get('first_use'),x.get('long_m'),'x',x.get('short_m'),'@',round(x['e']),round(x['n']),'ehr',x.get('ehr'))
