@@ -391,3 +391,23 @@ Last updated 2026-12-19, first research session.
 
 - About ten separate sheet-metal box garages, 33 × 6 m strip, doors east to the lane. 2005 roofs from the north: cream, red-brown, red-brown, cream, white, red-brown, white, dark gap, pale. Unregistered. Shares O-H0695-ISLAND.
 - Objects: O-H0716-LANE, O-H0716-PLOT-SW (tilled plot; belongs to the allotment squares G0316/G0317 edge).
+
+## G0316 survey square — STOPPED PART-WAY (19 Dec 2026), nothing filed yet
+
+Square 641600–641800 E, 6598400–6598600 N. Opened with `kunda.py next`; no record written, no discovery registered.
+
+Done so far:
+- All eight buildings in the square are filed: H0660, H0669, H0683, H0695, H0701, H0702, H0710, H0716 (H0642 and H0698 touch the edge).
+- 2005 image read at 4× (`research/tools/gprep.py G0316 <scratch>`; E = 641576 + px/8, N = 6598624 − py/8).
+- `research/tools/blobs.py G0316 <scratch> 641576 6598624` listed 113 pale blobs; the list is saved as `work-log/scratch-G0316/G0316-blobs.json` (rows: E, N, area m², width, length). Blobs 0–23 are the known building roofs.
+- Seen by eye in the 2005 image (not yet in any record): rough meadow with bushes south of H0683/H0698; tilled plot about 641697–641718 E, 6598459–6598509 N; lane from the junction south past the garages to a cross path at about N 6598420; road curving south-east past H0701; a white round object about 4 m across at about 641721.5, 6598473 (tank-like, not identified); allotment strips with huts and greenhouses.
+
+Planned, NOT yet done:
+- Three new allotment-block discoveries (register with `kunda.py add G0316 E N ...`, then `refresh`, `open`):
+  1. West row along the tilled plot, about 641684–641702 E, 6598437–6598498 N: blobs 28, 30, 32, 33, 36, 47, 54, 56, 57, 58, 59.
+  2. Strip north of the cross path in the south-west, about 641619–641683 E, 6598414–6598436 N: blobs 61 and 65 (long narrow white strips, maybe film tunnels), 66–71, 73; plus 77, 78, 81, 83, 85 just south of the path (north of N0009's box).
+  3. Block east of the lane, about 641722–641800 E, 6598400–6598510 N: blobs 25, 29, 31, 34, 37, 40–42, 44–46, 49, 53, 55, 60, 62–64, 72, 74–76, 79; plus 82, 84 south of the cross path (north of N0012's box). Blob 41 is a pale mass about 7 × 21 m, not one roof.
+  Each blob still needs a check by eye, a tone (white / grey / blue-grey) and a look at the 1993–2000 and 2009 images and at Fotoladu frame 142189 (May 2014) to see whether it covers these blocks. Roofs east of 641800 E belong to G0416.
+- Then the G0316 square record itself (same pattern as G0317: quadrant findings, decision 'limited'), with shared objects O-H0695-ISLAND, O-H0716-LANE, O-H0716-PLOT-SW, O-H0701-ROAD-SE, and new objects for the meadow, the cross path and the white round object.
+- Small unassigned items: blob 24 (about 641704.5, 6598514.6, 2 m), blobs 26, 27, 50, 51 at the west edge near 641588–641608 E (check against G0216).
+- After that: `kunda.py check G0316`, `finish`, `status`, commit, push, `kunda.py next`.

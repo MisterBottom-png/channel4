@@ -1,0 +1,78 @@
+{
+  "id": "G0316",
+  "target": "2005-06",
+  "summary": "",
+  "decision": "",
+  "decision_sources": [],
+  "reason": "",
+  "linked_ids": [],
+  "conflicts": [],
+  "follow_up": [],
+  "searches": {
+    "unmarked_2005": [],
+    "earlier_later_comparison": [],
+    "map_and_neighbour_check": []
+  },
+  "sources": {},
+  "findings": {
+    "NW_quadrant": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "NE_quadrant": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "SW_quadrant": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "SE_quadrant": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "boundary_and_neighbours": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "canopy_shadows_occlusions": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "disappeared_or_unlisted": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "paths_water_ground_and_open_space": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    },
+    "shared_objects_and_landscape": {
+      "state": "",
+      "detail": "",
+      "refs": [],
+      "values": {}
+    }
+  },
+  "objects": [],
+  "shared_object_refs": [],
+  "parts": [],
+  "validation": [],
+  "symbol_review": {}
+}
