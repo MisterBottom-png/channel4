@@ -2113,5 +2113,67 @@
     "confidence": "low",
     "also_seen_from": [],
     "owner": "H0647"
+  },
+  {
+    "id": "O-G0215-VALLEY-PATH",
+    "name": "Footpath along the valley side",
+    "position": "From the road end at about 641507 E, 6598742 N south-south-west by 641503 E, 6598721 N, 641490 E, 6598676 N to about 641474 E, 6598599 N at the south edge",
+    "description": "Worn earth path about 1 m wide in 2005, running along the east edge of the tree belt and partly under the crowns; a broad pale track on the same line before 2000; drawn as a footpath on the 2006 map. Falls from 43.6 m at the road end to about 42.3 m and rises again to 43.6 m at the south edge (2009 levels).",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "MAP",
+      "GRID09"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "G0215"
+  },
+  {
+    "id": "O-G0215-SLOPE-PATHS",
+    "name": "Worn footpaths across the slope south of the car park",
+    "position": "From the car park edge near 641543 E, 6598711 N by 641559 E, 6598657 N to the junction near 641575 E, 6598649 N; a second from near 641595 E, 6598702 N south to the same junction; from the junction south-west toward 641552 E, 6598621 N and beyond",
+    "description": "Thin pale lines of trodden earth in rough grass, about 0.5–1 m wide, in 2005; the same lines are drawn as footpaths on the 2006 map. They climb the bank from about 44.7 m at the car park to 51 m at the junction.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "MAP",
+      "GRID09"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "G0215"
+  },
+  {
+    "id": "O-G0215-ROADEND-BOX",
+    "name": "Turquoise object at the road end",
+    "position": "About 641507.5 E, 6598735 N, on the west side of the loop road where the valley footpath starts",
+    "description": "Pale turquoise rectangle about 3 × 2.5 m with a small dark mark at its north side in 2005. Read as a waste container by likeness to the one at the pharmacy bend; not proven.",
+    "status": "observed",
+    "refs": [
+      "A05"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [],
+    "owner": "G0215"
+  },
+  {
+    "id": "O-N0006-BEDS",
+    "name": "Dug garden beds beside the structure",
+    "position": "A strip about 8 m wide from about 641518 E, 6598611 N south to the square edge and beyond, and a bed about 10 × 12 m centred near 641508 E, 6598594 N.",
+    "description": "Bare red-brown soil in straight-edged beds, freshly dug in summer 2005; the east strip is still dug in 2009.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "N0006"
   }
 ]

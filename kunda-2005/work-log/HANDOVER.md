@@ -281,3 +281,11 @@ Last updated 2026-12-19, first research session.
 - Map symbol S1443 (cellar, 641696 E, 6598651 N) not confirmed: under tree crowns west of Ehitajate tn 8 in all three years. Open lead.
 - Square naming: first two digits step east by 200 m (G03 = 641600 E), last two step south (15 = 6598600–6598800 N). G0314 is north, G0415 east; G0215 (west) and G0316 (south) are not yet read.
 - Scripts edited by hand after their script ran (rerunning the script would drop these): H0584, H0601, H0642 shared_object_refs; H0489 also_seen_from.
+
+## Square G0215 and discovery N0006 (filed)
+
+- G0215 (641400–641600 E, 6598600–6598800 N) filed as limited. Holds Koidu tn 87 with road loop and car park, the open slope up to the old polyclinic yard, household garden plots and the tree belt on the valley side. Owns O-G0215-VALLEY-PATH, O-G0215-SLOPE-PATHS, O-G0215-ROADEND-BOX.
+- Ground steps (2009 levels): valley path 41.3–43.6 m, Koidu tn 87 and car park about 44.7–44.9 m, then a bank of about 6 m up to 51–53.5 m at the fire depot and polyclinic yard.
+- N0006: greenhouse-like structure about 4 × 5.5 m at 641516 E, 6598608 N among dug beds; present 2005, gone 2009; filed present/trace. Owns O-N0006-BEDS.
+- Open: a second such structure at 641513.6 E, 6598593.3 N (south of the square; still there 2009) for the square to the south; turquoise object at the road end (641507.5, 6598735); white rectangle at 641519, 6598705; white object at 641570, 6598637; map fence line west of the polyclinic yard not seen in 2005.
+- `kunda.py add` and `refresh` need the venv Python (shapely): `.venv/bin/python kunda.py add ...`.

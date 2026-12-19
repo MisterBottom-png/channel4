@@ -1118,5 +1118,176 @@
     "checks": [
       "New discovery. Resolve against existing IDs. Trace its actual 2005 extent. Distances are from a point."
     ]
+  },
+  "N0006": {
+    "id": "N0006",
+    "parent": "G0215",
+    "cell": "G0215",
+    "where": "Small pale roof among garden beds west of Ehitajate tn 5",
+    "why": "A pale grey-white rectangle about 4 x 6.5 m with a shadow stands beside tilled garden beds in the 2005 image; no outline or register record covers it.",
+    "zone": "New lead",
+    "kind": "Unresolved lead",
+    "action": "check",
+    "bbox": [
+      641515.8,
+      6598608.3,
+      641515.8,
+      6598608.3
+    ],
+    "same_locator": [],
+    "neighbours": [],
+    "context": [
+      [
+        "A0964",
+        0.0
+      ],
+      [
+        "S1479",
+        9.71
+      ],
+      [
+        "A0967",
+        15.58
+      ],
+      [
+        "R3586",
+        15.58
+      ],
+      [
+        "A0940",
+        21.24
+      ],
+      [
+        "R3995",
+        21.24
+      ],
+      [
+        "A0970",
+        32.2
+      ],
+      [
+        "R4053",
+        32.2
+      ],
+      [
+        "S1482",
+        32.43
+      ],
+      [
+        "A0963",
+        34.9
+      ],
+      [
+        "R4052",
+        34.9
+      ],
+      [
+        "S1487",
+        35.51
+      ],
+      [
+        "A1003",
+        39.9
+      ],
+      [
+        "R3622",
+        39.9
+      ],
+      [
+        "S1488",
+        42.01
+      ],
+      [
+        "A0942",
+        44.52
+      ],
+      [
+        "R4056",
+        44.52
+      ],
+      [
+        "S1483",
+        46.54
+      ],
+      [
+        "A0994",
+        49.5
+      ],
+      [
+        "R3625",
+        49.5
+      ],
+      [
+        "A0958",
+        51.09
+      ],
+      [
+        "R3624",
+        51.09
+      ],
+      [
+        "S1480",
+        51.94
+      ],
+      [
+        "R3596",
+        52.54
+      ],
+      [
+        "R3626",
+        52.54
+      ],
+      [
+        "A0939",
+        52.99
+      ],
+      [
+        "R4050",
+        52.99
+      ],
+      [
+        "R3627",
+        54.17
+      ],
+      [
+        "R4000",
+        54.17
+      ],
+      [
+        "S1484",
+        54.23
+      ],
+      [
+        "A0969",
+        54.4
+      ],
+      [
+        "R4055",
+        54.4
+      ],
+      [
+        "A1002",
+        56.4
+      ],
+      [
+        "R3794",
+        56.4
+      ],
+      [
+        "A0956",
+        57.11
+      ],
+      [
+        "R3798",
+        57.11
+      ],
+      [
+        "R4001",
+        59.96
+      ]
+    ],
+    "checks": [
+      "New discovery. Resolve against existing IDs. Trace its actual 2005 extent. Distances are from a point."
+    ]
   }
 }
