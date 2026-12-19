@@ -210,3 +210,8 @@ Last updated 2026-12-19, first research session.
 - H0475 and H0503 (duplicates of H0479): yard canopies under the hall roof.
 - Fotoladu crops: hall in 1307784 x 3380–4320, y 1700–2380; in 148083 x 1340–1900, y 1940–2400; in 143293 x 2880–3480, y 1780–2300. Pioneeri tn 4 in 1307784 x 3050–3650, y 1560–1940; in 143293 x 3400–3740, y 2000–2280.
 - In frame 1307784 (x 2000–5000, y 1200–3000 at half scale) the school buildings south-west of the hall, the pink-white building with a new metal roof and the car park with stalls are all in view, useful for the Pioneeri tn 1/1a records.
+
+## Mäe tn 18 (filed)
+
+- H0491 (present, partial detail): panel block of 1981, register 108004493, association 80113362. KEY POINT: fully renovated May–December 2018; end walls, plinth and stairwells were still unrepaired in 2010–2013. So the May 2014 and June 2017 obliques show the old walls: pale panels, six balcony stacks (1, 2, 2, 1) with dark red-brown fronts and four canopied doors on the south-east, four recessed stair bays with rear steps on the north-west. Near-black patched felt roof in 2005. Owns O-H0491-PARKING-SE; carries O-H0417-COURT-SE and O-H0417-ROUND-PATCH.
+- The pharmacy Mäe tn 18a (L0750) joins its south-west end: blue-grey flat roof about 22 × 18 m in 2005; one storey, shop front with blue sign and arched porch in 2017. Not yet filed. Fotoladu crops: 1307784 x 2100–3450, y 1150–1600; 143293 x 3560–4500, y 2180–2560.

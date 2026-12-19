@@ -1775,6 +1775,21 @@
     "owner": "H0479"
   },
   {
+    "id": "O-H0491-PARKING-SE",
+    "name": "Parking strip along the south-east face of Mäe tn 18",
+    "position": "From about 641648 E, 6598752 N to 641705 E, 6598803 N, 8–14 m from the face",
+    "description": "Pale hard strip beside the street with about ten cars parked nose-in in 2005, separated from the house by a narrow green strip with a row of small trees.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F1307784"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0491"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",

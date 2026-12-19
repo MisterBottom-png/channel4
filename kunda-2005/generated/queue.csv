@@ -99,7 +99,7 @@ order,id,locator,zone,cell,upstream_action,state,decision,model_limit,brief,reco
 98,H0479,Mäe tn 33,Western edge,G0315,massing,filed,present,partial_detail,briefs/H0479.md,records/H0479/record.json
 99,H0475,Mäe tn 33,Western edge,G0315,check,filed,duplicate,omit,briefs/H0475.md,records/H0475/record.json
 100,H0503,Mäe tn 33,Western edge,G0315,check,filed,duplicate,omit,briefs/H0503.md,records/H0503/record.json
-101,H0491,Mäe tn 18,Western edge,G0315,massing,started,,,briefs/H0491.md,records/H0491/record.json
+101,H0491,Mäe tn 18,Western edge,G0315,massing,filed,present,partial_detail,briefs/H0491.md,records/H0491/record.json
 102,H0558,Pioneeri tn 1a,Western edge,G0315,massing,open,,,briefs/H0558.md,records/H0558/record.json
 103,H0565,Pioneeri tn 1,Western edge,G0315,check,open,,,briefs/H0565.md,records/H0565/record.json
 104,H0566,Pioneeri tn 1,Western edge,G0315,check,open,,,briefs/H0566.md,records/H0566/record.json

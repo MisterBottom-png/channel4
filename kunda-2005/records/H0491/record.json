@@ -1,216 +1,684 @@
 {
   "id": "H0491",
   "target": "2005-06",
-  "summary": "",
-  "decision": "",
-  "decision_sources": [],
-  "reason": "",
-  "linked_ids": [],
-  "conflicts": [],
-  "follow_up": [],
+  "summary": "Mäe tn 18 is a five-storey concrete panel block of 1981 with four stairwells, 76 × 13 m, standing askew to the street grid with its long axis running south-west to north-east; the low pharmacy building Mäe tn 18a joins its south-west end. In summer 2005 it had a near-black felt roof with many pale patches and a parking strip with about ten cars along its south-east face. The house was fully renovated from May to December 2018 and now has a new board facade, so only views before that show the old walls. Photos of 2014 and June 2017 show them: pale grey-white panels, six balcony stacks with dark red-brown fronts and four doors under canopies on the south-east face, and four recessed full-height stair bays with rear doors and steps on the north-west face. The association planned to insulate the end walls from 2010 but had not done so by 2017, so that state is close to 2005; window frames and paint in 2005 are not proven.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "EHR",
+    "MAP"
+  ],
+  "reason": "The 2005 orthophoto shows the long dark flat roof on the registered outline with cars parked along it; the same roof is there before 2000 and in 2009, and the register gives first use 1981.",
+  "linked_ids": [
+    "L0750",
+    "H0417",
+    "H0409",
+    "H0514",
+    "H0489",
+    "H0549"
+  ],
+  "conflicts": [
+    "The 2006 map shape (100.3 × 19 m, 1,404 m²) joins the block and the pharmacy Mäe tn 18a; the register polygon of the block alone is 76 × 13 m (939 m²).",
+    "Height 16.3 m in the 2009 laser data and 16.2 m in the register against 18.1 m in the 2019 model, which was surveyed after the 2018 renovation raised the roof build-up.",
+    "A small loan was repaid in full in 2010; what it paid for (before 2010) is not stated, so a repair between 2005 and 2010 cannot be ruled out.",
+    "Whether the window frames of 2005 were the original timber ones; by 2017 most look white and may be plastic."
+  ],
+  "follow_up": [
+    "A ground photo of the south-east face before 2018; estate agents' adverts for flats in the house from 2005–2017 may hold one.",
+    "What the earlier loan (repaid 2010) was used for.",
+    "Colour of the door canopies and balcony fronts in 2005.",
+    "The renovation project of 2017 would hold survey drawings of the old facades."
+  ],
   "searches": {
-    "unmarked_2005": [],
-    "earlier_later_comparison": [],
-    "map_and_neighbour_check": [],
-    "period_images_ET": [],
-    "period_images_RU": [],
-    "archives_press_video": [],
-    "construction_and_changes": [],
-    "height_and_ground": [],
-    "street_and_adjacent_views": []
+    "unmarked_2005": [
+      {
+        "where": "records/H0491/inputs/aerial-2005.png",
+        "query": "Direct inspection at 4×",
+        "outcome": "Near-black flat roof about 76 × 13 m with many pale patches and small boxes, long axis south-west to north-east. Black shadow at the north-east end and along the north-west side. About ten dark cars on a strip along the south-east face. Lawn panels and paths with a round sandy patch on the north-west. The blue-grey roof of the pharmacy joins the south-west end.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/H0491/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Side-by-side with 2005",
+        "outcome": "Earlier: same roof and yard layout. 2009: same dark roof; no change to the outline.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/H0491/inputs/index.png",
+        "query": "Outline and neighbours",
+        "outcome": "The teal outline covers the block and the pharmacy together (overlap with the register polygon 0.61). Mäe tn 16 16 m north-east; Mäe tn 22 30 m north-west; Pioneeri tn 4 29 m east; Koidu tn 87 28 m west.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=%22M%C3%A4e%2018%22%20Kunda%20korteri%C3%BChistu%20renoveerimine%202018%20KredEx%20paneelmaja%20enne%20ja%20p%C3%A4rast%20foto",
+        "query": "\"Mäe 18\" Kunda korteriühistu renoveerimine 2018 KredEx paneelmaja enne ja pärast foto (run with the session search tool)",
+        "outcome": "Seventeen results on the national renovation grant scheme and news from other towns; one news item on another Kunda house (Pargi 8). Nothing on Mäe tn 18 and no photo.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%22M%C3%A4e%2018%22%20%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%B8%D1%80%D0%B0%20%D0%BF%D0%B0%D0%BD%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%BE%D0%BC%20%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%D0%9C%D1%8F%D1%8D%2018%20%D1%84%D0%BE%D1%82%D0%BE%20%D0%B4%D0%BE%D0%BC%20%D0%B4%D0%BE%20%D1%80%D0%B5%D0%BD%D0%BE%D0%B2%D0%B0%D1%86%D0%B8%D0%B8",
+        "query": "Кунда \"Mäe 18\" квартира панельный дом Кунда Мяэ 18 фото дом до реновации (run with the session search tool)",
+        "outcome": "Eighteen results on panel-house renovation in general and a flat advert for another Mäe street house; nothing on Mäe tn 18.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://ariregister.rik.ee/est/company/80113362",
+        "query": "Annual reports of the housing association, 2010–2025; register record 108004493",
+        "outcome": "2010–2013: a loan for insulating the end walls and plinth and repairing the stairwells was decided each year and each year put off. 2014–2017: decision to borrow for full renovation; project ready in 2017. 2018: works from May to December with state grant. 2019: house called fully renovated in 2018.",
+        "refs": [
+          "AR10",
+          "AR12",
+          "AR18",
+          "EHR"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/H0491/inputs",
+        "query": "brief height record, later_lod2.json, wall_profile_2019.json",
+        "outcome": "2009: ground 50.28 m, 95th percentile of 432 returns 66.57 m (16.3 m). 2019 model: ground 49.89 m, top 68.0 m. Ground by the walls: south-east face 50.53 m, north-west face 49.99 m, north-east end 50.09 m, toward the pharmacy 51.77 m.",
+        "refs": [
+          "ALS09",
+          "LOD2",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=1307784",
+        "query": "Oblique frames 1307784 (June 2017, from south-east) and 143293 (May 2014, from north) enlarged at full resolution",
+        "outcome": "Both long faces and the north-east end seen before the 2018 renovation. No street-level photo and nothing older than 2009 found.",
+        "refs": [
+          "F1307784",
+          "F143293"
+        ]
+      }
+    ]
   },
-  "sources": {},
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/H0491/inputs/aerial-2005.png",
+      "pinpoint": "Whole crop at 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The near-black long roof running diagonally through the middle of the crop, with the blue-grey roof at its lower left end.",
+      "observation": "Near-black flat roof about 76 m long and 13 m wide with many pale grey patches and small pale boxes scattered along it, long axis from south-west to north-east. A black shadow about 12 m long at the north-east end and a narrower one along the north-west side. Against the south-west end a lower blue-grey flat roof about 22 × 18 m. Along the south-east face a narrow green strip with small dark tree crowns, then a pale hard strip with about ten dark cars parked nose-in, then the street. On the north-west side four short paths lead from the face across lawn panels to a path parallel to the block; a round sand-coloured patch about 8 m across lies in the yard beyond.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/H0491/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Same long roof, pharmacy roof and path layout.",
+      "june_use": "Older than 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/H0491/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Same dark roof and yard.",
+      "june_use": "No change by 2009.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/H0491/inputs/index.png",
+      "pinpoint": "Teal outline H0491 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Teal outline covers the dark roof and the blue-grey roof at its south-west end.",
+      "observation": "Outline 100.3 × 19 m, 1,404 m², long axis 49° east of north; block and pharmacy drawn as one shape.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "EHR": {
+      "kind": "register",
+      "date": "retrieved 2026-12-19",
+      "basis": "Live building register record. Field dates are later than 2005 except first use.",
+      "location": "records/H0491/evidence/ehr.json",
+      "original_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004493",
+      "pinpoint": "EHR code 108004493, API https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108004493",
+      "credit": "Ehitisregister, Maa- ja Ruumiamet",
+      "observation": "Name \"elamu\", first use 1981, existing, 5 storeys, length 76.1 m, width 13.0 m, height 16.2 m, depth −1.3 m, 150 rooms, heated area 3,774 m², net area 4,433.2 m², footprint 1,015.2 m², gross volume 16,969 m³. Precast reinforced concrete frame and floors, multi-layer reinforced concrete wall panels; the present facade-board finish, roll roofing and heat-recovery ventilation describe the state after 2018. District heating. Corners E,N: 641637.33,6598762.85; 641693.83,6598811.83; 641685.64,6598821.43; 641629.14,6598772.28.",
+      "june_use": "Identity, first use and construction type. Technical fields describe the later register state.",
+      "target_supported": false
+    },
+    "AR10": {
+      "kind": "document",
+      "date": "2010 financial year",
+      "basis": "Reporting year printed on the report.",
+      "location": "records/H0491/evidence/ar-80113362-447266.pdf",
+      "original_url": "https://ariregister.rik.ee/est/company/80113362",
+      "pinpoint": "Page 3, activity report",
+      "credit": "Housing association of Mäe tn 18, annual report filed in the e-Äriregister",
+      "observation": "The general meeting decided to borrow for larger repairs \"nagu otsaseinte ja vundamendisokli soojustamine ja trepikodade remont\" (insulating the end walls and plinth and repairing the stairwells); the board then decided not to borrow because of the recession. In 2010 the last 22,032 kroons of an earlier loan were repaid.",
+      "june_use": "Shows the end walls, plinth and stairwells were still unrepaired in 2010, so also in 2005.",
+      "target_supported": false
+    },
+    "AR12": {
+      "kind": "document",
+      "date": "2012 financial year",
+      "basis": "Reporting year printed on the report.",
+      "location": "records/H0491/evidence/ar-80113362-9001076203.pdf",
+      "original_url": "https://ariregister.rik.ee/est/company/80113362",
+      "pinpoint": "Page 3, activity report",
+      "credit": "Housing association of Mäe tn 18, annual report filed in the e-Äriregister",
+      "observation": "The same repairs are again planned and the loan application put off to 2013 because the state grant could no longer be applied for in 2012.",
+      "june_use": "Shows no end-wall insulation by the end of 2012.",
+      "target_supported": false
+    },
+    "AR18": {
+      "kind": "document",
+      "date": "2018 financial year",
+      "basis": "Reporting year printed on the report.",
+      "location": "records/H0491/evidence/ar-80113362-9006020155.pdf",
+      "original_url": "https://ariregister.rik.ee/est/company/80113362",
+      "pinpoint": "Page 3, activity report",
+      "credit": "Housing association of Mäe tn 18, annual report filed in the e-Äriregister",
+      "observation": "\"2018. aasta mais alustati maja renoveerimstöödega ning tööd lõpetati detsembris.\" (Renovation works began in May 2018 and ended in December), paid by bank loan, state reconstruction grant and owners' payments.",
+      "june_use": "Dates the present facade to 2018; views before May 2018 show the old walls.",
+      "target_supported": false
+    },
+    "F1307784": {
+      "kind": "photo",
+      "date": "2017-06-15",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0491/evidence/F1307784-2017-06-15.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1307784",
+      "pinpoint": "Crop x 2100–3450, y 1150–1600 of the 7952 × 5304 frame 2017-06-15-12-40-38, enlarged 1.4×",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1307784",
+      "visual_check": "Oblique looking north-west. The long five-storey block with the dark roof; the low pharmacy at its left end.",
+      "observation": "South-east face: five floors of pale grey-white panels with window bands, most frames white. Six balcony stacks with dark red-brown fronts: a single stack at each end and two pairs between. Four doors at ground level, each under a grey box canopy. A low hedge and a row of large trees stand before the face; cars park on the street. Flat dark grey felt roof with rows of low ventilation boxes. North-east end wall blank and pale. The pharmacy at the south-west end is one storey with a flat dark roof, a white-framed shop front with a blue sign and a small arched porch.",
+      "june_use": "Old walls one year before the renovation, twelve years after the target.",
+      "target_supported": false
+    },
+    "F143293": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0491/evidence/F143293-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=143293",
+      "pinpoint": "Crop x 3560–4500, y 2180–2560 of the 6000 × 4000 frame 2014-05-16-09-46-08, enlarged 2×",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 143293",
+      "visual_check": "Oblique from the north, south at the top. The long block seen from its north-west side; the pharmacy at the right end.",
+      "observation": "North-west face: pale grey-white panels with window bands on five floors and four dark recessed stair bays the full height of the house, each with a flight of steps down to a path. Between the paths lawn panels edged by low kerb walls; cars on the yard road. North-east end wall blank white. Grey felt roof with ventilation boxes. The pharmacy roof is lower, flat, with several boxes.",
+      "june_use": "Rear face and yard four years before the renovation.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/H0491/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 50.28 m, upper returns p95 66.57 m from 432 returns, height 16.29 m.",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    },
+    "LOD2": {
+      "kind": "other",
+      "date": "2019 survey, model updated 2021",
+      "basis": "Dates stated in the file.",
+      "location": "records/H0491/inputs/later_lod2.json",
+      "pinpoint": "ETAK 298351 faces",
+      "credit": "Maa- ja Ruumiamet, 3D building model from 2019 low-altitude laser scanning",
+      "observation": "Ground 49.89 m, top 68.0 m.",
+      "june_use": "Later measurement of the shell.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/H0491/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Median ground at 1 m: south-east face 50.53 m, north-west face 49.99 m, north-east end 50.09 m, south-west return by the pharmacy 51.77 m.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    }
+  },
   "findings": {
     "identity_and_use": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Block of flats Mäe tn 18, register code 108004493.",
+      "refs": [
+        "A05",
+        "MAP",
+        "EHR"
+      ],
       "values": {}
     },
     "june_existence_and_condition": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Standing and lived in in summer 2005: whole dark roof with patches, about ten cars along the south-east face.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
       "values": {}
     },
     "renovation_timeline": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "measured_later",
+      "detail": "Built 1981. End walls, plinth and stairwells still awaiting repair in 2010–2013. Full renovation May–December 2018 with a new facade.",
+      "refs": [
+        "EHR",
+        "AR10",
+        "AR12",
+        "AR18"
+      ],
       "values": {}
     },
     "plan_parts_dimensions_orientation": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
+      "state": "measured_later",
+      "detail": "Straight slab 76.1 × 13.0 m, long axis 49° east of north, with four stairwells; the pharmacy joins its south-west end.",
+      "refs": [
+        "EHR",
+        "MAP",
+        "A05"
+      ],
+      "values": {
+        "length_m": 76.1,
+        "width_m": 13.0,
+        "axis_deg": 49.0
+      }
     },
     "construction_and_materials": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "measured_later",
+      "detail": "Precast reinforced concrete frame and floors with multi-layer concrete wall panels; felt roll roofing on a flat roof.",
+      "refs": [
+        "EHR",
+        "F1307784"
+      ],
       "values": {}
     },
     "basement_plinth_raised_voids": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "measured_later",
+      "detail": "Cellar floor 1.3 m below ground by the register; a low plinth, uninsulated until 2018.",
+      "refs": [
+        "EHR",
+        "AR10"
+      ],
       "values": {}
     },
     "storeys_datum_floor_pitch": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
+      "state": "measured_later",
+      "detail": "Five storeys; roof edge about 16.3 m above the 2009 ground.",
+      "refs": [
+        "EHR",
+        "ALS09"
+      ],
+      "values": {
+        "top95_m": 66.57,
+        "ground_m": 50.28
+      }
     },
     "roof_heights_form_and_equipment": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Flat roof, near black in 2005 with many pale repair patches and small ventilation boxes in rows.",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
       "values": {}
     },
     "street_or_primary_face": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "South-east face: pale grey-white panels, window bands on five floors, four doors under box canopies and six balcony stacks, as in June 2017.",
+      "refs": [
+        "F1307784"
+      ],
       "values": {}
     },
     "opposite_face": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "North-west face: pale panels with window bands and four full-height recessed stair bays with rear doors and steps, as in May 2014. In shadow in 2005.",
+      "refs": [
+        "F143293"
+      ],
       "values": {}
     },
     "left_return": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "North-east end wall: blank pale panels in 2014 and 2017, not yet insulated.",
+      "refs": [
+        "F1307784",
+        "F143293",
+        "AR12"
+      ],
       "values": {}
     },
     "right_return": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "South-west end: covered up to the first floor by the pharmacy building; a balcony stack stands at this corner of the south-east face.",
+      "refs": [
+        "F1307784",
+        "A05"
+      ],
       "values": {}
     },
     "additional_faces_and_wings": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "not_applicable",
+      "detail": "Straight slab; the pharmacy at the south-west end is a separate building with its own record.",
+      "refs": [
+        "MAP"
+      ],
       "values": {}
     },
     "window_and_door_schedule": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "Window bands on five floors on both long faces, four south-east doors and four north-west doors; windows per floor not counted and the 2005 frames not known.",
+      "refs": [
+        "F1307784",
+        "F143293"
+      ],
       "values": {}
     },
     "balconies_galleries_canopies": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "Six balcony stacks on the south-east face with dark red-brown fronts: one at each end and two pairs between the doors. A grey box canopy over each of the four doors.",
+      "refs": [
+        "F1307784"
+      ],
       "values": {}
     },
     "entrances_thresholds_steps_rails": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "Each stairwell runs through the house: a door under a canopy on the south-east and a rear door with a flight of steps on the north-west. Four short paths on the north-west side in 2005 match the four stair bays.",
+      "refs": [
+        "A05",
+        "F143293",
+        "F1307784"
+      ],
       "values": {}
     },
     "finish_colours_seams_wear": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "Pale grey-white panels with dark red-brown balcony fronts in 2014–2017; paint and wear in 2005 are not known.",
+      "refs": [
+        "F1307784",
+        "F143293"
+      ],
       "values": {}
     },
     "businesses_text_ads_signs": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "not_applicable",
+      "detail": "Dwelling only; the pharmacy next door is recorded separately.",
+      "refs": [
+        "EHR"
+      ],
       "values": {}
     },
     "technical_features_utilities": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "measured_later",
+      "detail": "District heating; ventilation shafts ending in low boxes on the roof. The heat-recovery ventilation of the register dates from 2018.",
+      "refs": [
+        "EHR",
+        "AR18"
+      ],
       "values": {}
     },
     "ground_slope_drains_retaining_edges": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "measured_later",
+      "detail": "Ground about 0.5 m higher on the south-east side (50.5 m) than on the north-west (50.0 m); it rises toward the pharmacy (51.8 m). Lawn panels on the north-west are edged by low kerb walls in 2014.",
+      "refs": [
+        "WALL19",
+        "F143293"
+      ],
       "values": {}
     },
     "route_to_street_and_next_junction": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "The south-east face lies along the street that meets Mäe street at the north-east end of the block, beside Mäe tn 16.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "surfaces_paths_kerbs_parking": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Pale hard parking strip along the south-east face with about ten cars; four short paths and a parallel path on the north-west side.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "lighting_wires_road_furniture": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "Poles cannot be made out in 2005; none is clear in the later views of this block either.",
+      "refs": [
+        "F1307784"
+      ],
       "values": {}
     },
     "fences_gates_boundaries": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "No fence; a low hedge runs before the south-east face in 2017 where a green strip with small crowns shows in 2005.",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
       "values": {}
     },
     "yards_sheds_garages_service_spaces": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Shared courtyard with Mäe tn 22 on the north-west: lawn panels, paths and a round sandy patch.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
       "values": {}
     },
     "play_sport_rug_frames_benches_bins": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "Poles like rug or washing frames stand on the lawn panels north-west of the block in 2017; they cannot be made out in 2005.",
+      "refs": [
+        "F1307784"
+      ],
       "values": {}
     },
     "trees_hedges_lawns_worn_paths": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "A row of small dark tree crowns in the green strip before the south-east face; lawn panels on the north-west.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "neighbours_sightlines_shared_objects": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Mäe tn 16 across the junction to the north-east; Mäe tn 22 parallel 30 m north-west; Pioneeri tn 4 and the shop hall to the east; the school to the south.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
       "values": {}
     },
     "vehicles_activity_season": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Summer, full leaf; about ten dark cars parked along the south-east face.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "type_specific_details": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "measured_later",
+      "detail": "150 rooms on five floors, four stairwells; the same panel type with through stairwells as Koidu tn 71.",
+      "refs": [
+        "EHR",
+        "F143293"
+      ],
       "values": {}
     },
     "visual_validation": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "Roof outline, four rear paths and parking strip of 2005 match the block seen in 2014 and 2017 before renovation.",
+      "refs": [
+        "A05",
+        "F143293",
+        "F1307784"
+      ],
       "values": {}
     }
   },
-  "objects": [],
-  "shared_object_refs": [],
-  "parts": [],
-  "validation": [],
-  "model_limit": ""
+  "objects": [
+    {
+      "id": "O-H0491-PARKING-SE",
+      "name": "Parking strip along the south-east face of Mäe tn 18",
+      "position": "From about 641648 E, 6598752 N to 641705 E, 6598803 N, 8–14 m from the face",
+      "description": "Pale hard strip beside the street with about ten cars parked nose-in in 2005, separated from the house by a narrow green strip with a row of small trees.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    }
+  ],
+  "shared_object_refs": [
+    "O-H0417-COURT-SE",
+    "O-H0417-ROUND-PATCH"
+  ],
+  "parts": [
+    {
+      "id": "P-ROOF",
+      "name": "Flat roof",
+      "position": "Whole plan",
+      "description": "Flat felt roof, near black with pale patches in 2005, rows of low ventilation boxes.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
+      "values": {
+        "model_colour": "near-black felt with pale patches"
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-SE",
+      "name": "South-east face",
+      "position": "Long side toward the street",
+      "description": "Five floors of pale panels with window bands, four doors under box canopies, six balcony stacks (1, 2, 2, 1); from June 2017.",
+      "status": "inferred",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {
+        "doors": 4,
+        "balcony_stacks": 6,
+        "floors": 5
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-NW",
+      "name": "North-west face",
+      "position": "Long side toward the courtyard",
+      "description": "Five floors of pale panels with four full-height recessed stair bays, each with a rear door and steps; from May 2014.",
+      "status": "inferred",
+      "refs": [
+        "F143293"
+      ],
+      "values": {
+        "stair_bays": 4,
+        "floors": 5
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-NE",
+      "name": "North-east end wall",
+      "position": "Short end toward Mäe tn 16",
+      "description": "Blank pale panel wall.",
+      "status": "inferred",
+      "refs": [
+        "F1307784",
+        "F143293"
+      ],
+      "values": {
+        "openings": 0
+      },
+      "confidence": "medium"
+    }
+  ],
+  "validation": [
+    {
+      "test": "Register polygon and 2006 map outline against the 2005 roof",
+      "result": "The polygon fits the dark roof; the map shape adds the pharmacy.",
+      "limitation": "The map joins two buildings.",
+      "refs": [
+        "EHR",
+        "MAP",
+        "A05"
+      ]
+    },
+    {
+      "test": "Association reports against the 2014 and 2017 views",
+      "result": "Both views predate the 2018 renovation and show bare panel end walls, as the reports of 2010–2013 imply.",
+      "limitation": "Small repairs and window changes between 2005 and 2014 are not recorded.",
+      "refs": [
+        "AR10",
+        "AR18",
+        "F143293",
+        "F1307784"
+      ]
+    }
+  ],
+  "model_limit": "partial_detail"
 }
