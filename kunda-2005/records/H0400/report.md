@@ -137,7 +137,7 @@ Dense broadleaf crowns along the west side and at the south-west corner, about 6
 
 ### Neighbours sightlines shared objects  ·  observed
 
-A matching house, Tähe tn 2, 19 m east; Mäe tn 12 across the street; Mäe tn 31 across the side road. [A05, MAP]
+A matching house (candidate H0387) 22 m east and another, Tähe tn 2, 19 m south beyond the sheds; Mäe tn 12 across the street; Mäe tn 31 across the side road. [A05, MAP]
 
 ### Vehicles activity season  ·  observed
 
@@ -263,7 +263,7 @@ Roof outline, ridge direction and chimney positions in 2005 match the 2014 view;
 
 records/H0400/inputs/aerial-2005.png  
 Whole crop at 4×  
-Near-white roof about 17 × 16 m with a faint north–south ridge line and six small dark marks, three on each slope. Shadow about 4 m wide along the north and east sides. Dense tree crowns touch the west side and the south-west corner. Lawn to the east as far as the house Tähe tn 2. A worn earth track runs from the south-east corner east past the grey shed roofs. The street is 8 m north; the side road passes 12 m west.  
+Near-white roof about 17 × 16 m with a faint north–south ridge line and six small dark marks, three on each slope. Shadow about 4 m wide along the north and east sides. Dense tree crowns touch the west side and the south-west corner. Lawn to the east as far as the next pale square roof (candidate H0387). A worn earth track runs from the south-east corner east past the grey shed roofs. The street is 8 m north; the side road passes 12 m west.  
 North up. The pale square roof just south of the street, right of the side-road junction, with a matching roof to its east.  
 Direct evidence for summer 2005.
 
@@ -369,7 +369,7 @@ Dates the roof replacement, so the earlier roof applies to 2005.
 
 records/H0400/inputs/aerial-2005.png  
 Direct inspection at 4×  
-Near-white roof about 17 × 16 m with a faint ridge line running north–south and six small dark marks, three on each slope. Shadow about 4 m wide on the north and east sides. Dense tree crowns against the west side and south-west corner. A worn track leaves the south-east corner toward the sheds. Lawn to the east.
+Near-white roof about 17 × 16 m with a faint ridge line running north–south and six small dark marks, three on each slope. Shadow about 4 m wide on the north and east sides. Dense tree crowns against the west side and south-west corner. A worn track leaves the south-east corner toward the sheds. Lawn to the east. The grey-roofed house to the south is Tähe tn 2.
 
 ### earlier later comparison
 
@@ -381,7 +381,7 @@ Earlier: the same pale roof with dots. 2009: the roof is green, the only change 
 
 records/H0400/inputs/index.png  
 Outline and neighbours  
-Outline fits the roof (overlap 0.92). The shed of Tähe tn 2a is 4 m south-east, the house Tähe tn 2 is 19 m east, Mäe tn 12 is 22 m north across the street, Mäe tn 31 is 27 m west across the side road.
+Outline fits the roof (overlap 0.92). The shed of Tähe tn 2a is 4 m south-east, a like house (candidate H0387) is 22 m east and the house Tähe tn 2 is 19 m south, Mäe tn 12 is 22 m north across the street, Mäe tn 31 is 27 m west across the side road.
 
 ### period images ET
 

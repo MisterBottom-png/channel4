@@ -1392,6 +1392,37 @@
     "owner": "H0400"
   },
   {
+    "id": "O-H0445-YARD-ROAD",
+    "name": "Unpaved yard road south of Tähe tn 2",
+    "position": "From the side road at about 641930 E, 6598795 N east along the south wall to about 641990 E, 6598815 N",
+    "description": "Pale earth and gravel road serving the houses and sheds behind the side road; cars parked on it in 2005, 2014 and 2017.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F148083",
+      "F1307784"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0445"
+  },
+  {
+    "id": "O-H0445-TREES",
+    "name": "Trees beside Tähe tn 2",
+    "position": "North-west corner and east side of the house",
+    "description": "Broadleaf crowns at the north-west corner and a group between this house and the next one east in 2005; still there in 2014.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F143293"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0445"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",
