@@ -464,7 +464,9 @@
     }
   },
   "objects": [],
-  "shared_object_refs": [],
+  "shared_object_refs": [
+    "O-G0411-STRIP"
+  ],
   "parts": [],
   "validation": [
     {

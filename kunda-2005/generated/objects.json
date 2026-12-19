@@ -1049,6 +1049,25 @@
     "owner": "G0511"
   },
   {
+    "id": "O-G0411-STRIP",
+    "name": "Open grass strip in the terrace wood",
+    "position": "West–east near 6599490–6599510 N; open from about 641915 E to the east edge of the square and beyond; side opening near 641924 E, 6599472 N",
+    "description": "Grass strip 5–10 m wide with ragged tree edges, a pale continuous line before 2000, half overgrown by 2005, a sandy road by 2009. Its use in 2005 (old track, ride or service line) is not known.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [
+      "L0815",
+      "L0886"
+    ],
+    "owner": "G0411"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",

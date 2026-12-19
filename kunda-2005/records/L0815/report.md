@@ -143,6 +143,10 @@ No vehicle or activity. Full leaf. [A05]
 
 Predecessor check: no roof, yard or clearing at this outline in 1993–2000, 2005 or 2009. [EARLY, A05, LATE]
 
+## Shared object refs
+
+- O-G0411-STRIP
+
 ## Validation
 
 - **test**  Outline against three image years

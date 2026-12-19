@@ -1,0 +1,62 @@
+{
+  "id": "G0411",
+  "target": "2005-06",
+  "automatic_placement": false,
+  "survey_square": {
+    "id": "G0411",
+    "bbox": [
+      641800,
+      6599400,
+      642000,
+      6599600
+    ],
+    "area_m2": 40000.0,
+    "clip": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641800.0,
+            6599400.0
+          ],
+          [
+            641800.0,
+            6599600.0
+          ],
+          [
+            642000.0,
+            6599600.0
+          ],
+          [
+            642000.0,
+            6599400.0
+          ],
+          [
+            641800.0,
+            6599400.0
+          ]
+        ]
+      ]
+    },
+    "members": [
+      "L0816",
+      "L0753",
+      "L0815",
+      "L0886"
+    ],
+    "touching": [
+      "L0753",
+      "L0755",
+      "L0815",
+      "L0816",
+      "L0886"
+    ],
+    "point_leads": []
+  },
+  "map_symbol_leads": [],
+  "touching_shapes": "touching_shapes.json",
+  "discoveries_nearby": [],
+  "suggested_queries_only": [
+    "Find roof shapes first. Compare with the plan in a second pass. Inspect each quadrant, including partially covered edges."
+  ]
+}

@@ -1,0 +1,472 @@
+[
+  {
+    "id": "L0753",
+    "zone": "Northern terraces",
+    "epk_year": null,
+    "kind": "Residential or public",
+    "e": 641979.3,
+    "n": 6599404.01,
+    "long_m": 16.5,
+    "short_m": 10.8,
+    "area_m2": 165.8,
+    "axis_deg": 52.5,
+    "match_iou": 0,
+    "parcel_now": "Astangu tn 16",
+    "addr_now": "Astangu tn 16",
+    "etak": 6136901,
+    "ehr": "120551822",
+    "name_now": "Üksikelamu",
+    "first_use": 2010,
+    "levels_now": 2,
+    "etak_h": 8,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": 8.5,
+    "use_now": "11101 Üksikelamu",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120551822",
+    "locator": "Astangu tn 16",
+    "locator_source": "ETAK",
+    "source": "REG",
+    "sheet": null,
+    "boundary_inside_pct": 100,
+    "lon": 26.507809,
+    "lat": 59.508392,
+    "aerial05": "unresolved",
+    "action": "exclude_later",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 29.1,
+    "aerial_rgb": "#343c40",
+    "pixel_count": 503,
+    "luma_iqr": 42.7,
+    "near_axis_m": 73.7,
+    "near_axis_type": "pinnastee",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 8.41,
+    "ground_model_m": 40.56,
+    "top_model_m": 48.97,
+    "pitch_model_deg": 36.9,
+    "roof_patches_model": 3,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641978.69,
+            6599396.63
+          ],
+          [
+            641977.37,
+            6599398.35
+          ],
+          [
+            641974.35,
+            6599396.04
+          ],
+          [
+            641969.91,
+            6599401.83
+          ],
+          [
+            641972.9,
+            6599404.12
+          ],
+          [
+            641972.06,
+            6599405.22
+          ],
+          [
+            641982.19,
+            6599412.98
+          ],
+          [
+            641988.79,
+            6599404.37
+          ],
+          [
+            641978.69,
+            6599396.63
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "L0755",
+    "zone": "Northern terraces",
+    "epk_year": null,
+    "kind": "Residential or public",
+    "e": 641822.44,
+    "n": 6599394.5,
+    "long_m": 15.7,
+    "short_m": 12.4,
+    "area_m2": 164.7,
+    "axis_deg": 115.9,
+    "match_iou": 0,
+    "parcel_now": "Astangu tn 24",
+    "addr_now": "Astangu tn 24",
+    "etak": 6136903,
+    "ehr": "120540948",
+    "name_now": "üksikelamu",
+    "first_use": 2022,
+    "levels_now": 2,
+    "etak_h": 7,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": 8,
+    "use_now": "Üksikelamu",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120540948",
+    "locator": "Astangu tn 24",
+    "locator_source": "ETAK",
+    "source": "REG",
+    "sheet": null,
+    "boundary_inside_pct": 100,
+    "lon": 26.505035,
+    "lat": 59.508359,
+    "aerial05": "unresolved",
+    "action": "exclude_later",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 28.3,
+    "aerial_rgb": "#33433f",
+    "pixel_count": 514,
+    "luma_iqr": 52.6,
+    "near_axis_m": 111.7,
+    "near_axis_type": "pinnastee",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 7.49,
+    "ground_model_m": 39.22,
+    "top_model_m": 46.71,
+    "pitch_model_deg": 28.7,
+    "roof_patches_model": 4,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641816.25,
+            6599390.29
+          ],
+          [
+            641817.45,
+            6599392.77
+          ],
+          [
+            641813.29,
+            6599394.79
+          ],
+          [
+            641816.59,
+            6599401.6
+          ],
+          [
+            641821.02,
+            6599399.46
+          ],
+          [
+            641821.82,
+            6599401.36
+          ],
+          [
+            641831.64,
+            6599396.58
+          ],
+          [
+            641827.03,
+            6599387.11
+          ],
+          [
+            641823.49,
+            6599388.84
+          ],
+          [
+            641822.67,
+            6599387.16
+          ],
+          [
+            641816.25,
+            6599390.29
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "L0815",
+    "zone": "Northern terraces",
+    "epk_year": null,
+    "kind": "Residential or public",
+    "e": 641989.26,
+    "n": 6599445.93,
+    "long_m": 14.1,
+    "short_m": 9.9,
+    "area_m2": 139.2,
+    "axis_deg": 156.8,
+    "match_iou": 0,
+    "parcel_now": "Toolse tee 19",
+    "addr_now": "Toolse tee 19",
+    "etak": 7106157,
+    "ehr": "120662384",
+    "name_now": "elamu",
+    "first_use": 2014,
+    "levels_now": 2,
+    "etak_h": 7,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": 7.5,
+    "use_now": "Üksikelamu",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120662384",
+    "locator": "Toolse tee 19",
+    "locator_source": "ETAK",
+    "source": "REG",
+    "sheet": null,
+    "boundary_inside_pct": 100,
+    "lon": 26.508012,
+    "lat": 59.508765,
+    "aerial05": "unresolved",
+    "action": "exclude_later",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 25.9,
+    "aerial_rgb": "#3a4645",
+    "pixel_count": 414,
+    "luma_iqr": 41.3,
+    "near_axis_m": 31.8,
+    "near_axis_type": "pinnastee",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 7.42,
+    "ground_model_m": 39.02,
+    "top_model_m": 46.44,
+    "pitch_model_deg": 30.7,
+    "roof_patches_model": 3,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641987.49,
+            6599437.51
+          ],
+          [
+            641981.94,
+            6599450.45
+          ],
+          [
+            641983.19,
+            6599450.98
+          ],
+          [
+            641991.04,
+            6599454.34
+          ],
+          [
+            641996.58,
+            6599441.41
+          ],
+          [
+            641987.49,
+            6599437.51
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "L0816",
+    "zone": "Northern terraces",
+    "epk_year": null,
+    "kind": "Residential or public",
+    "e": 641807.34,
+    "n": 6599429.63,
+    "long_m": 19.2,
+    "short_m": 11.4,
+    "area_m2": 189.5,
+    "axis_deg": 170.3,
+    "match_iou": 0,
+    "parcel_now": "Astangu tn 26",
+    "addr_now": "Astangu tn 26",
+    "etak": 7106376,
+    "ehr": "120726845",
+    "name_now": "hoone",
+    "first_use": 2017,
+    "levels_now": 2,
+    "etak_h": 7,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": 7.1,
+    "use_now": "11101 Üksikelamu",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120726845",
+    "locator": "Astangu tn 26",
+    "locator_source": "ETAK",
+    "source": "REG",
+    "sheet": null,
+    "boundary_inside_pct": 100,
+    "lon": 26.504791,
+    "lat": 59.50868,
+    "aerial05": "unresolved",
+    "action": "exclude_later",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 31.7,
+    "aerial_rgb": "#2c3838",
+    "pixel_count": 587,
+    "luma_iqr": 40.8,
+    "near_axis_m": 76.3,
+    "near_axis_type": "pinnastee",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 8.21,
+    "ground_model_m": 38.24,
+    "top_model_m": 46.45,
+    "pitch_model_deg": 38.2,
+    "roof_patches_model": 6,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641813.83,
+            6599421.14
+          ],
+          [
+            641804.52,
+            6599419.55
+          ],
+          [
+            641803.88,
+            6599423.32
+          ],
+          [
+            641802.06,
+            6599422.97
+          ],
+          [
+            641801.27,
+            6599427.06
+          ],
+          [
+            641803.17,
+            6599427.43
+          ],
+          [
+            641801.27,
+            6599438.51
+          ],
+          [
+            641810.58,
+            6599440.11
+          ],
+          [
+            641813.83,
+            6599421.14
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "L0886",
+    "zone": "Northern terraces",
+    "epk_year": null,
+    "kind": "Ancillary or industrial",
+    "e": 641986.34,
+    "n": 6599454.45,
+    "long_m": 8.5,
+    "short_m": 3.9,
+    "area_m2": 33.3,
+    "axis_deg": 66.8,
+    "match_iou": 0,
+    "parcel_now": "Toolse tee 19",
+    "addr_now": "Toolse tee 19",
+    "etak": 8889142,
+    "ehr": null,
+    "name_now": null,
+    "first_use": null,
+    "levels_now": null,
+    "etak_h": null,
+    "etak_kind": "Kõrval- või tootmishoone",
+    "ehr_h": null,
+    "use_now": null,
+    "ehr_url": null,
+    "locator": "Toolse tee 19",
+    "locator_source": "ETAK",
+    "source": "REG",
+    "sheet": null,
+    "boundary_inside_pct": 100,
+    "lon": 26.507967,
+    "lat": 59.508842,
+    "aerial05": "unclear",
+    "action": "comparison",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 18.5,
+    "aerial_rgb": "#1d2435",
+    "pixel_count": 57,
+    "luma_iqr": 15.1,
+    "near_axis_m": 28.4,
+    "near_axis_type": "pinnastee",
+    "als": "2022 kevad",
+    "lod_update": "2023-06-01",
+    "lod_h": 3.1,
+    "ground_model_m": 39.13,
+    "top_model_m": 42.23,
+    "pitch_model_deg": 0.1,
+    "roof_patches_model": 1,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641981.65,
+            6599454.56
+          ],
+          [
+            641989.5,
+            6599457.92
+          ],
+          [
+            641991.04,
+            6599454.34
+          ],
+          [
+            641983.19,
+            6599450.98
+          ],
+          [
+            641981.65,
+            6599454.56
+          ]
+        ]
+      ]
+    }
+  }
+]
