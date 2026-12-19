@@ -1920,6 +1920,24 @@
     "owner": "H0617"
   },
   {
+    "id": "O-H0601-LOOP-TRACK",
+    "name": "Gravel loop track round Ehitajate tn 7 and 7a",
+    "position": "From the street at about 641655 E, 6598682 N west round the north end of the house, then south between the two buildings and on round the depot",
+    "description": "Pale gravel track that leaves the street north of the house, passes between Ehitajate tn 7 and 7a and loops round the west side of the depot building back to the lane on the south; the same in 2014.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F148083",
+      "F143293"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [
+      "H0597"
+    ],
+    "owner": "H0601"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",

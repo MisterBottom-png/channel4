@@ -248,3 +248,10 @@ Last updated 2026-12-19, first research session.
 - Full rebuilding 2011 to summer 2012 (roof, insulation, all windows and doors), so the 2014 obliques (pink walls, blue-grey metal roof) do not show 2005. 2005: near-white asbestos-cement hipped roof with about six ridge stacks. Walls, entrances and colours of 2005 are open.
 - Objects: O-H0617-EAST-LAWN, O-H0617-WEST-GARDEN (also seen from H0584; H0584 refiled with the reference).
 - Leads: photo before 2011; reconstruction project drawings; scanned reports 2005–2010 (no text layer) not read; date of renumbering 3 → 8.
+
+## Ehitajate tn 7 (filed)
+
+- H0601 filed as present / partial_detail. Register 108004359 (no year; now a guest house), one-storey plastered brick house 29.7 × 12.8 m, hipped roof with cross gables. 2005 roof near-white asbestos cement; reroofing in dark brown caught half-done in May 2014 (Fotoladu 148083/143293), finished by 2017.
+- Object O-H0601-LOOP-TRACK lists H0597 in also_seen_from: when H0597 is filed, put 'O-H0601-LOOP-TRACK' in its shared_object_refs.
+- Catalogue card photobuildings.com/object/195882 ("Ehitajate, 7", fire depot, type project TD-3, now car workshops) most likely describes H0597 (Ehitajate tn 7a), which has a tower in the 2014 view.
+- Leads: use in 2005; photo before 2014; building year.
