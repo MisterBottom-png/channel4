@@ -315,6 +315,8 @@ The roof outline and four entrance aprons of 2005 agree with the four stair bays
 
 - O-H0354-SLAB
 
+- O-H0257-PLAYYARD
+
 ## Validation
 
 - **test**  Identity of the block in the October 2005 photograph

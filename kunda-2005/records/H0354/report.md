@@ -219,6 +219,10 @@ Position, size and flat roof agree between the 2005 orthophoto, the 2006 map and
 - **confidence**  medium
 - **also seen from**  ["H0417"]
 
+## Shared object refs
+
+- O-H0330-FORECOURT
+
 ## Validation
 
 - **test**  Outline against the 2005 roof

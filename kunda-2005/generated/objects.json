@@ -431,6 +431,53 @@
     "owner": "H0330"
   },
   {
+    "id": "O-H0257-FORECOURT",
+    "name": "Forecourt along the south-east face of Koidu tn 81",
+    "position": "Whole south-east side",
+    "description": "Paved strip with four entrance aprons and about eight vehicles in 2005.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0257"
+  },
+  {
+    "id": "O-H0257-PLAYYARD",
+    "name": "Play yard south-east of the forecourt",
+    "position": "Between Koidu tn 81 and Koidu tn 83, east part",
+    "description": "Bare sandy patch about 10 m across with reddish-brown objects and two diagonal paths in 2005; sandpit and frames in 2014.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F148083"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [
+      "H0330"
+    ],
+    "owner": "H0257"
+  },
+  {
+    "id": "O-H0257-GREEN-OBJECT",
+    "name": "Green object at the foot of the south-east face",
+    "position": "Near the south-west end of the forecourt",
+    "description": "Green box-like object in both October 2005 frames, about the height of a car. Bin shelter, container or kiosk; not identified.",
+    "status": "observed",
+    "refs": [
+      "OCT477",
+      "OCT476"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [],
+    "owner": "H0257"
+  },
+  {
     "id": "O-H0402-PLOT-NW",
     "name": "Rectangular plot on the north-west lawn",
     "position": "About 20 m north-west of the block, toward its south-west half",

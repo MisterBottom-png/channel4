@@ -563,7 +563,9 @@
       ]
     }
   ],
-  "shared_object_refs": [],
+  "shared_object_refs": [
+    "O-H0330-FORECOURT"
+  ],
   "parts": [
     {
       "id": "P-ROOF",
