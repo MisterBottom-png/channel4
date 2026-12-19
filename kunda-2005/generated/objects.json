@@ -1624,6 +1624,34 @@
     "owner": "L0752"
   },
   {
+    "id": "O-H0569-YARD-W",
+    "name": "Gravel yard west of Pargi tn 5",
+    "position": "About 641880–641893 E, 6598690–6598712 N",
+    "description": "Pale gravel yard about 12 × 20 m against the west side of the house with a short drive to Pargi street.",
+    "status": "observed",
+    "refs": [
+      "A05"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0569"
+  },
+  {
+    "id": "O-H0562-PATH-E",
+    "name": "Path past the east side of Pargi tn 3",
+    "position": "From about 641944 E, 6598722 N south-east to 641975 E, 6598698 N",
+    "description": "Pale footpath leaving the Pargi street pavement at the north-east corner of the house and running south-east through the trees.",
+    "status": "observed",
+    "refs": [
+      "A05"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0562"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",

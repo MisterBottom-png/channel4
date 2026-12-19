@@ -1,0 +1,539 @@
+{
+  "id": "H0588",
+  "target": "2005-06",
+  "summary": "The shed of Pargi tn 5 is a long low brick building of about 14 × 6.8 m standing 6 m south of the house among large trees. In summer 2005 it shows as a mottled brown-grey roof, darker than every roof round it, with a narrow white strip at its west end, and tree crowns over parts of it. The register lists one shed for this address (code 108004420, 82 m², brick with asbestos-cement roof), which fits. By 2017 it was a ruin: a roofless frame of rafters over white wall stubs under the trees. Its state in 2005 was roofed but old; doors and walls were not seen.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP",
+    "EHR"
+  ],
+  "reason": "The 2005 orthophoto shows a dark mottled roof on the 2006 map outline, and the register lists a shed of this size at the address.",
+  "linked_ids": [
+    "H0569",
+    "H0581",
+    "H0609",
+    "H0603"
+  ],
+  "conflicts": [
+    "The 2009 height value (8.8 m) comes from the tree crowns over the shed, not from its roof; the 2019 model gives 3.9 m.",
+    "The register gives the shed only as a point 13 m west of this outline; it is matched by size (82 m² against 94 m² mapped) and by being the only shed registered at Pargi tn 5.",
+    "Footprint dark and mottled in 2005: part of the roof may already have been broken; the image cannot settle it."
+  ],
+  "follow_up": [
+    "A ground photo of the shed from the yard of Pargi tn 5 before 2010.",
+    "Number of door bays (eight flats would suggest eight compartments).",
+    "When the roof fell in (between 2009 and 2017)."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/H0588/inputs/aerial-2005.png",
+        "query": "Direct inspection at 4×",
+        "outcome": "Mottled brown-grey roof about 14 × 7 m, long axis east-north-east, darker than the house roofs, with a narrow white strip across its west end. Dark tree crowns over its south side and east end. A thin shadow line on the north side.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/H0588/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Side-by-side with 2005",
+        "outcome": "Earlier composite: a row of a dozen or so small pale roofs along a curved track at the edge of the field south of the houses. A paler oblong roof stands at this place, apart from the row. 2009 mosaic: dark tree crowns over the place with a paler patch at the west end.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/H0588/inputs/index.png",
+        "query": "Outline and neighbours",
+        "outcome": "Outline 14 × 6.8 m on the dark roof (overlap 0.78). Pargi tn 5 is 6 m north; foundation H0581 11 m west.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=Kunda%20Pargi%20t%C3%A4nav%20haljasala%20vanad%20kuurid%20vundamendid%20lammutamine%20Pargi%20tn%203%20Pargi%20tn%205",
+        "query": "Kunda Pargi tänav haljasala vanad kuurid vundamendid lammutamine Pargi tn 3 Pargi tn 5 (run with the session search tool; one search serves the foundations and sheds of this green area, here the shed of Pargi tn 5)",
+        "outcome": "Demolition news from other towns and a college thesis on the road surfaces of Pargi, Pargi põik and Tähe streets. Nothing on these sheds.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9F%D0%B0%D1%80%D0%B3%D0%B8%20%D1%81%D0%B0%D1%80%D0%B0%D0%B8%20%D1%81%D0%BD%D0%BE%D1%81%20%D1%84%D1%83%D0%BD%D0%B4%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%B7%D0%B5%D0%BB%D1%91%D0%BD%D0%B0%D1%8F%20%D0%B7%D0%BE%D0%BD%D0%B0%20Pargi%203%20Pargi%205%20Kunda",
+        "query": "Кунда улица Парги сараи снос фундамент зелёная зона Pargi 3 Pargi 5 Kunda (run with the session search tool; one search serves the foundations and sheds of this green area, here the shed of Pargi tn 5)",
+        "outcome": "Results from Russian and Kyrgyz towns only.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108004420",
+        "query": "Register lookup by the address Pargi tn 5, then the shed record",
+        "outcome": "One shed is registered at Pargi tn 5: code 108004420, footprint 82 m², gross volume 194 m³, brick walls, timber roof frame, asbestos-cement roofing, no first-use date, no permits. It is given only as a point 13 m west of this outline.",
+        "refs": [
+          "EHR"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/H0588/inputs",
+        "query": "brief height record and wall_profile_2019.json",
+        "outcome": "2009: ground 55.54 m; top returns are trees. 2019 model: ground 54.88 m, top 58.77 m (3.9 m). Ground 55.2 m on the north side, 56.45 m on the south.",
+        "refs": [
+          "ALS09",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=1307784",
+        "query": "Oblique frame 1307784 (2017) enlarged at full resolution; positions matched by the pattern of sheds south of Pargi tn 3 and 5",
+        "outcome": "A roofless frame and wall stubs under the trees at the place of the shed.",
+        "refs": [
+          "F1307784"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/H0588/inputs/aerial-2005.png",
+      "pinpoint": "Whole crop at 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The dark mottled oblong just below the left pale house roof, among the trees.",
+      "observation": "Mottled brown-grey roof about 14 m long and 6–7 m wide, long axis east-north-east, much darker than the near-white house roof 6 m to the north. A narrow white strip about 1 m wide runs across its west end. Dark tree crowns cover its south edge and east end, and a thin shadow lies along its north side. A small white object stands 2 m north of its west end.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/H0588/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Earlier composite: a row of a dozen or so small pale roofs along a curved track at the edge of the field south of the houses. A paler oblong roof stands at this place, apart from the row.",
+      "june_use": "Older than 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/H0588/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "2009 mosaic: dark tree crowns over the place with a paler patch at the west end.",
+      "june_use": "Four years after the target.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/H0588/inputs/index.png",
+      "pinpoint": "Teal outline H0588 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Teal outline sits on the small pale roof.",
+      "observation": "2006 map shape 14 × 6.8 m, 94 m², long axis 74° east of north.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "F1307784": {
+      "kind": "photo",
+      "date": "2017-06-15",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0588/evidence/F1307784-2017-06-15.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1307784",
+      "pinpoint": "Crop x 4060–4460, y 3400–3710 of the 7952 × 5304 frame 2017-06-15-12-40-38, enlarged 3×",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1307784",
+      "visual_check": "Oblique looking north-west. The pale skeleton frame in the lower middle, between dark tree crowns; the house wall is at the right edge.",
+      "observation": "Between large trees south of the house: a roofless timber frame of rafters or joists about 4 m wide over pale wall stubs, with white sheet or slab pieces lying at both ends; a second pale wall piece with a blue sheet lies 8 m east under the next tree.",
+      "june_use": "Shows the shed as a ruin twelve years after the target.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/H0588/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 55.54 m; upper returns p95 64.33 m from 31 returns are tree crowns.",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/H0588/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Median ground at 1 m: north side 55.21 m, west end 55.60 m, east end 55.97 m, south side 56.45 m.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    },
+    "EHR": {
+      "kind": "register",
+      "date": "retrieved 2026-12-19",
+      "basis": "Live building register record. Field dates are later than 2005 except first use.",
+      "location": "records/H0588/evidence/ehr.json",
+      "original_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004420",
+      "pinpoint": "EHR code 108004420, API https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108004420",
+      "credit": "Ehitisregister, Maa- ja Ruumiamet",
+      "observation": "Name \"kuur\" (shed), existing, no first-use date. Footprint 82 m², gross volume 194 m³, net area 76.9 m². Brick structure, walls of brick and small block, timber roof frame, asbestos-cement roofing, shallow foundation, mains electricity. Held only as a point at 641890.11 E, 6598685.37 N.",
+      "june_use": "Identity, first use and construction type. Technical fields describe the later register state.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "basement_plinth_raised_voids": {
+      "state": "not_applicable",
+      "detail": "A small shed on open green land; there is nothing to record for a plinth.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "not_applicable",
+      "detail": "A small shed on open green land; there is nothing to record for wings.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "balconies_galleries_canopies": {
+      "state": "not_applicable",
+      "detail": "A small shed on open green land; there is nothing to record for canopies.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "not_applicable",
+      "detail": "A small shed on open green land; there is nothing to record for signs.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "not_applicable",
+      "detail": "A small shed on open green land; there is nothing to record for yard furniture.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "identity_and_use": {
+      "state": "observed",
+      "detail": "Fuel and store shed of the house Pargi tn 5; register code 108004420 by size and address.",
+      "refs": [
+        "A05",
+        "MAP",
+        "EHR"
+      ],
+      "values": {}
+    },
+    "june_existence_and_condition": {
+      "state": "observed",
+      "detail": "Roofed in summer 2005, dark and mottled, partly under trees.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "inferred",
+      "detail": "Standing before 2000 with a paler roof; dark and mottled in 2005; under tree crowns in 2009; a roofless ruin in 2017.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "LATE",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "measured_later",
+      "detail": "Oblong 14.0 × 6.8 m, long axis 74° east of north.",
+      "refs": [
+        "MAP",
+        "A05"
+      ],
+      "values": {
+        "length_m": 14.0,
+        "width_m": 6.8,
+        "axis_deg": 74.2
+      }
+    },
+    "construction_and_materials": {
+      "state": "measured_later",
+      "detail": "Brick walls, timber roof frame and asbestos-cement roofing by the register; the white wall stubs of 2017 fit silicate brick.",
+      "refs": [
+        "EHR",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "unknown",
+      "detail": "One low storey by its size and short shadow; no height was measured in 2009 or 2019.",
+      "refs": [
+        "A05",
+        "ALS09"
+      ],
+      "values": {}
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "observed",
+      "detail": "Mottled brown-grey in 2005, darker than asbestos cement usually looks, so mossy or covered with felt or debris; one or two low pitches, not readable.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "unknown",
+      "detail": "The door side is most likely the north, toward the house, but no view shows it.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "unknown",
+      "detail": "The far side of the shed of Pargi tn 5 cannot be seen in a vertical image.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "left_return": {
+      "state": "unknown",
+      "detail": "End walls of the shed of Pargi tn 5 are not seen in any source.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "right_return": {
+      "state": "unknown",
+      "detail": "No view shows the other end of the shed of Pargi tn 5.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "window_and_door_schedule": {
+      "state": "unknown",
+      "detail": "Openings of the shed of Pargi tn 5 cannot be seen from above.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "unknown",
+      "detail": "The door side of the shed of Pargi tn 5 is not known.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "observed",
+      "detail": "Roof mottled brown-grey; a white strip at the west end.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "unknown",
+      "detail": "No wire or pipe to the shed of Pargi tn 5 can be made out.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "measured_later",
+      "detail": "Ground rises about 1.2 m from the north side (55.2 m) to the south side (56.45 m).",
+      "refs": [
+        "WALL19"
+      ],
+      "values": {
+        "ground_north_m": 55.21,
+        "ground_south_m": 56.45
+      }
+    },
+    "route_to_street_and_next_junction": {
+      "state": "observed",
+      "detail": "Six metres across the grass from the south end of the house; no made path seen.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "observed",
+      "detail": "Grass between the house and the shed.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "unknown",
+      "detail": "Nothing of this kind is visible near the shed of Pargi tn 5 in 2005.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "unknown",
+      "detail": "No fence line can be seen round it in 2005.",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "observed",
+      "detail": "The only shed in the yard of Pargi tn 5; the old shed row of the green land begins 20 m to the south.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "observed",
+      "detail": "Large dark crowns over the south side and east end; they are tall pines or spruces in 2017.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "observed",
+      "detail": "Pargi tn 5 house 6 m north; foundation H0581 11 m west; sheds H0603 and H0609 20–22 m south.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "observed",
+      "detail": "Summer, full leaf; no vehicle or person.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "inferred",
+      "detail": "Size fits a row of about eight store compartments for the eight flats; an inference from 14 m length, not seen.",
+      "refs": [
+        "A05",
+        "EARLY"
+      ],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "inferred",
+      "detail": "Dark roof at the mapped place in 2005; the ruin of 2017 lies at the same place under the same trees.",
+      "refs": [
+        "A05",
+        "MAP",
+        "F1307784"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [],
+  "shared_object_refs": [],
+  "parts": [
+    {
+      "id": "P-BODY",
+      "name": "Shed body",
+      "position": "Whole outline",
+      "description": "Long low shed under a dark mottled roof; brick by the register.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {
+        "length_m": 14.0,
+        "width_m": 6.8,
+        "axis_deg": 74.2
+      },
+      "confidence": "medium"
+    }
+  ],
+  "validation": [
+    {
+      "test": "2006 map shape against the 2005 image",
+      "result": "The shape lies on the dark mottled roof.",
+      "limitation": "At 0.5 m a roof of this size is only a few pixels across.",
+      "refs": [
+        "MAP",
+        "A05"
+      ]
+    },
+    {
+      "test": "2005 roof against the 2009 image and the 2017 oblique",
+      "result": "Tree cover in 2009; a roofless ruin of like length in 2017.",
+      "limitation": "Positions in the oblique were matched by pattern, not measured.",
+      "refs": [
+        "A05",
+        "LATE",
+        "F1307784"
+      ]
+    }
+  ],
+  "model_limit": "volume"
+}

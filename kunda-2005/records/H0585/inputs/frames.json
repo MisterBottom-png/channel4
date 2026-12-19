@@ -1,0 +1,23 @@
+{
+  "year": 2005,
+  "credit": "Maa- ja Ruumiamet, 2005 orthophotography, of2005",
+  "tiles": [
+    "K01"
+  ],
+  "bbox_EPSG3301_W_S_E_N": [
+    641866,
+    6598606,
+    642017,
+    6598755
+  ],
+  "pixel_m": 0.5,
+  "uncovered": "grey",
+  "context_grid_count_2009": 900,
+  "review_box_EPSG3301": [
+    641866,
+    6598606,
+    642017,
+    6598755
+  ],
+  "source_comparisons": "data/dates/comparison.json"
+}

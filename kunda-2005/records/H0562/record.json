@@ -1,0 +1,637 @@
+{
+  "id": "H0562",
+  "target": "2005-06",
+  "summary": "Pargi tn 3 is a two-storey timber house of eight flats with plastered walls and stove heating, first used in 1960, about 17.5 × 15.4 m, standing gable-end to Pargi street on its south side, the east twin of Pargi tn 5. In summer 2005 its roof was near white with a north–south ridge and about eight chimney marks. The housing association (registered 2002) put on a new roof with insulation in 2009, cast a concrete apron round the house in 2009–2010 and fitted new outer doors in 2010; its 2009 report already calls the whole house insulated. The blue-grey sheet roof, rendered chimneys and smooth light-grey walls seen in 2014 and 2017 are therefore later than 2005. For 2005 the old roof of the twin, Pargi tn 5, is the guide. Doors were not seen.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "EHR",
+    "MAP"
+  ],
+  "reason": "The 2005 orthophoto shows the pale roof on the mapped outline; the same roof is there before 2000, and the register gives first use 1960.",
+  "linked_ids": [
+    "H0569",
+    "H0585",
+    "H0582",
+    "L0660",
+    "H0596",
+    "L0752"
+  ],
+  "conflicts": [
+    "The 2009 report says the whole house is insulated but gives no year; whether wall insulation was on in June 2005 is not known. The association dates from 2002, so it falls between 2002 and 2009.",
+    "Height 8.45 m above ground in the 2009 laser data against 9.6 m in the 2019 model; the model's ground level is 1.2 m lower.",
+    "Footprint 255 m² in the register against 269–286 m² in the map and polygon."
+  ],
+  "follow_up": [
+    "Year of the wall insulation (2002–2009).",
+    "Door positions; the 2010 report speaks of outer doors in the plural.",
+    "A ground photo from Pargi street, 2003–2007."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/H0562/inputs/aerial-2005.png",
+        "query": "Direct inspection at 4×",
+        "outcome": "Near-white roof about 18 × 15 m, ridge north–south with the west half lighter, about eight small dark marks. Shadow 4–5 m wide on the north and east. A pale path leaves the street at the north-east corner and runs south-east. Dense dark trees south and east.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/H0562/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Side-by-side with 2005",
+        "outcome": "Earlier: same pale roof. 2009: roof still pale, so the image predates or just meets the new roof of that year.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/H0562/inputs/index.png",
+        "query": "Outline and neighbours",
+        "outcome": "Outline fits the roof (overlap 0.83). Twin house Pargi tn 5 17 m west; sheds H0585 and H0582 16–18 m south.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://ariregister.rik.ee/est/company/80170325",
+        "query": "Business register page and annual reports of the housing association, 2009–2025",
+        "outcome": "Registered 19 June 2002. 2009: new roof with insulation; apron begun. 2010: rest of the apron, new outer doors. 2012: water pipes and ground-floor floor. 2019: a new outer door. 2022: insulation redone.",
+        "refs": [
+          "AR09",
+          "AR10"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/H0562/inputs",
+        "query": "brief height record, later_lod2.json, wall_profile_2019.json",
+        "outcome": "2009: ground 55.24 m, 95th percentile of 83 returns 63.69 m. 2019 model: ground 54.05 m, top 63.64 m. Ground by the walls: north 54.35 m, west 55.07 m, east 55.14 m, south 56.56 m.",
+        "refs": [
+          "ALS09",
+          "LOD2",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=1307784",
+        "query": "Oblique frames 1307784 (2017, from south-east) and 143293 (2014, from north) enlarged at full resolution",
+        "outcome": "Roof and south gable in 2017; north gable and west wall in 2014; all after the works of 2009–2010. Nothing older than 2009 found.",
+        "refs": [
+          "F1307784",
+          "F143293"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=Kunda%20%22Pargi%205%22%20OR%20%22Pargi%203%22%20korter%20puumaja%20ahik%C3%BCte%20m%C3%BC%C3%BCa%20Kunda%20linn%20Pargi%20tn",
+        "query": "Kunda \"Pargi 5\" OR \"Pargi 3\" korter puumaja ahiküte müüa Kunda linn Pargi tn (run with the session search tool; one search serves both houses, here Pargi tn 3)",
+        "outcome": "Thirteen results: a register page of another Pargi street association, adverts in other towns and a Finnish-portal advert for a flat in a 1960 eight-flat house on Mäe street. Nothing on this house.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%22Pargi%205%22%20OR%20%22Pargi%203%22%20%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%B8%D1%80%D0%B0%20%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%BE%D0%BC%20%D0%BF%D0%B5%D1%87%D0%BD%D0%BE%D0%B5%20%D0%BE%D1%82%D0%BE%D0%BF%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20%D0%9A%D1%83%D0%BD%D0%B4%D0%B0",
+        "query": "Кунда \"Pargi 5\" OR \"Pargi 3\" квартира деревянный дом печное отопление продажа Кунда (run with the session search tool; one search serves both houses, here Pargi tn 3)",
+        "outcome": "Sixteen results from other towns and countries; none on Kunda.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/H0562/inputs/aerial-2005.png",
+      "pinpoint": "Whole crop at 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The right one of the two pale square roofs south of the street.",
+      "observation": "Near-white roof about 18 m north–south by 15 m with a clear ridge line, the west half lighter than the east, and about eight small dark marks in two rows. Shadow 4–5 m wide along the north and east sides. A pale path leaves the street pavement at the north-east corner and runs south-east past the house. Dense dark tree crowns to the south and east; a bright green crown to the north-east. A short pale path joins the street to the north-west corner.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/H0562/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Same pale roof.",
+      "june_use": "Older than 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/H0562/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Roof still pale.",
+      "june_use": "Taken before the 2009 re-roofing shows.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/H0562/inputs/index.png",
+      "pinpoint": "Teal outline H0562 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Teal outline sits on the roof.",
+      "observation": "Outline 17.5 × 15.4 m, 269 m², long axis 15° west of north.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "EHR": {
+      "kind": "register",
+      "date": "retrieved 2026-12-19",
+      "basis": "Live building register record. Field dates are later than 2005 except first use.",
+      "location": "records/H0562/evidence/ehr.json",
+      "original_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004416",
+      "pinpoint": "EHR code 108004416, API https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108004416",
+      "credit": "Ehitisregister, Maa- ja Ruumiamet",
+      "observation": "Name \"elamu 8-korteriline\", first use 1960, existing, 2 storeys, 18 rooms, gross volume 1,587 m³, net area 418.2 m², footprint 255 m², polygon 286 m². Timber structure, timber outer walls with plaster, timber floors and roof frame, asbestos-cement roofing (as registered), shallow foundation, stoves on solid fuel, mains water, sewer and gas. Corners E,N: 641945.64,6598699.76; 641940.63,6598718.03; 641926.09,6598714.04; 641931.10,6598695.77.",
+      "june_use": "Identity, first use and construction type. Technical fields describe the later register state.",
+      "target_supported": false
+    },
+    "AR09": {
+      "kind": "document",
+      "date": "2009 financial year",
+      "basis": "Reporting year printed on the report.",
+      "location": "records/H0562/evidence/ar-80170325-388654.pdf",
+      "original_url": "https://ariregister.rik.ee/est/company/80170325",
+      "pinpoint": "Page 3, activity report",
+      "credit": "Housing association of Pargi tn 3, annual report filed in the e-Äriregister",
+      "observation": "\"Terve maja on soojustatud. 2009. aastal teostatud tööks oli uue katuse panemine koos soojustusega. Samuti alustati panduse valamisega ümber maja.\" (The whole house is insulated. In 2009 a new roof with insulation was put on. Casting of an apron round the house was begun.)",
+      "june_use": "Dates the new roof to 2009, after the target; the insulation is undated.",
+      "target_supported": false
+    },
+    "AR10": {
+      "kind": "document",
+      "date": "2010 financial year",
+      "basis": "Reporting year printed on the report.",
+      "location": "records/H0562/evidence/ar-80170325-407360.pdf",
+      "original_url": "https://ariregister.rik.ee/est/company/80170325",
+      "pinpoint": "Page 3, activity report",
+      "credit": "Housing association of Pargi tn 3, annual report filed in the e-Äriregister",
+      "observation": "Work of 2010: part of the new apron cast and new outer doors fitted.",
+      "june_use": "Dates the outer doors and apron seen later to 2010.",
+      "target_supported": false
+    },
+    "F1307784": {
+      "kind": "photo",
+      "date": "2017-06-15",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0562/evidence/F1307784-2017-06-15.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1307784",
+      "pinpoint": "Crop x 4300–5150, y 3250–3800 of the 7952 × 5304 frame 2017-06-15-12-40-38, enlarged 2×",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1307784",
+      "visual_check": "Oblique looking north-west. The right house, with the blue-grey roof.",
+      "observation": "Blue-grey profiled sheet roof, ridge north–south, with six rendered stacks and a white aerial dish. South gable smooth light grey with four small white-framed windows in two rows on its east half; the west half behind a tree. A fenced flower garden against the west wall; gravel drive from the street to a bin store between the houses.",
+      "june_use": "State after the 2009–2010 works; only form and window places are of use for 2005.",
+      "target_supported": false
+    },
+    "F143293": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0562/evidence/F143293-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=143293",
+      "pinpoint": "Crop x 2200–2900, y 1100–1500 of the 6000 × 4000 frame 2014-05-16-09-46-08, enlarged 2×",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 143293",
+      "visual_check": "Oblique from the north, south at the top. The house at top left with the white-blue roof.",
+      "observation": "North gable toward the street: smooth grey wall with four small windows in two rows. West long wall grey with a dark fenced bed along it. New sheet roof with two stacks in view.",
+      "june_use": "North gable after renovation, nine years after the target.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/H0562/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 55.24 m, upper returns p95 63.69 m from 83 returns, height 8.45 m.",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    },
+    "LOD2": {
+      "kind": "other",
+      "date": "2019 survey, model updated 2021",
+      "basis": "Dates stated in the file.",
+      "location": "records/H0562/inputs/later_lod2.json",
+      "pinpoint": "ETAK 505886 faces",
+      "credit": "Maa- ja Ruumiamet, 3D building model from 2019 low-altitude laser scanning",
+      "observation": "Ground 54.05 m, top 63.64 m.",
+      "june_use": "Later measurement of the shell.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/H0562/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Median ground at 1 m: north end 54.35 m, west side 55.07 m, east side 55.14 m, south end 56.56 m.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "identity_and_use": {
+      "state": "observed",
+      "detail": "Eight-flat house Pargi tn 3, register code 108004416.",
+      "refs": [
+        "A05",
+        "MAP",
+        "EHR"
+      ],
+      "values": {}
+    },
+    "june_existence_and_condition": {
+      "state": "observed",
+      "detail": "Standing in summer 2005 with a whole pale roof.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "measured_later",
+      "detail": "Built 1960. Association from 2002. Walls insulated at an unknown date before the end of 2009. New roof with insulation 2009. Apron 2009–2010. New outer doors 2010.",
+      "refs": [
+        "EHR",
+        "AR09",
+        "AR10"
+      ],
+      "values": {}
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "measured_later",
+      "detail": "Near-square block 17.5 × 15.4 m (roof about 18.9 × 15.1 m by the register polygon), long axis and ridge 15° west of north, gable to the street.",
+      "refs": [
+        "EHR",
+        "MAP",
+        "A05"
+      ],
+      "values": {
+        "length_m": 17.5,
+        "width_m": 15.4,
+        "axis_deg": 165.0
+      }
+    },
+    "construction_and_materials": {
+      "state": "measured_later",
+      "detail": "Timber structure and outer walls with plaster, timber floors, shallow foundation; asbestos-cement roofing until 2009.",
+      "refs": [
+        "EHR",
+        "AR09"
+      ],
+      "values": {}
+    },
+    "basement_plinth_raised_voids": {
+      "state": "unknown",
+      "detail": "The concrete apron of 2009–2010 hides the old foot of the walls; no earlier view.",
+      "refs": [
+        "AR09"
+      ],
+      "values": {}
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "measured_later",
+      "detail": "Two storeys; roof top about 8.5 m above the 2009 ground.",
+      "refs": [
+        "EHR",
+        "ALS09",
+        "LOD2"
+      ],
+      "values": {
+        "top95_m": 63.69,
+        "ground_m": 55.24
+      }
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "observed",
+      "detail": "Low double-pitched roof, ridge north–south, near white in 2005 with about eight chimney marks. The sheet roof and rendered stacks of 2014–2017 date from 2009.",
+      "refs": [
+        "A05",
+        "AR09",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "inferred",
+      "detail": "North gable toward Pargi street: four small windows in two rows, as in 2014; the smooth grey finish is later.",
+      "refs": [
+        "F143293"
+      ],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "inferred",
+      "detail": "South gable: four small windows in two rows on its east half in 2017; west half hidden.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "left_return": {
+      "state": "unknown",
+      "detail": "East long wall: not seen in any view.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "right_return": {
+      "state": "unknown",
+      "detail": "West long wall: seen at a flat angle in 2014, openings not countable.",
+      "refs": [
+        "F143293"
+      ],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "not_applicable",
+      "detail": "Single block without wings.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "window_and_door_schedule": {
+      "state": "unknown",
+      "detail": "Gables with four small windows each in later views; long walls and doors not countable.",
+      "refs": [
+        "F143293",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "balconies_galleries_canopies": {
+      "state": "inferred",
+      "detail": "No balcony on either gable in 2014 and 2017.",
+      "refs": [
+        "F1307784",
+        "F143293"
+      ],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "unknown",
+      "detail": "No door seen; the outer doors were renewed in 2010 and one again in 2019.",
+      "refs": [
+        "AR10"
+      ],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "unknown",
+      "detail": "Smooth light grey in 2014–2017 after insulation; whether the 2005 walls were old plaster or already insulated is open.",
+      "refs": [
+        "AR09",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "not_applicable",
+      "detail": "Dwelling only.",
+      "refs": [
+        "EHR"
+      ],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "measured_later",
+      "detail": "Stoves on solid fuel with chimneys; mains water, sewer and gas.",
+      "refs": [
+        "EHR"
+      ],
+      "values": {}
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "measured_later",
+      "detail": "Ground rises about 2.2 m from the street end (54.35 m) to the south end (56.56 m), the steepest of this house group.",
+      "refs": [
+        "WALL19"
+      ],
+      "values": {}
+    },
+    "route_to_street_and_next_junction": {
+      "state": "observed",
+      "detail": "Short pale paths from the Pargi street pavement to both north corners; a longer path runs south-east past the east side.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "observed",
+      "detail": "Grass round the house with pale footpaths; no parking place seen in 2005.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "unknown",
+      "detail": "Poles cannot be made out in 2005; line poles and a lamp post stand at the street in 2014 and 2017.",
+      "refs": [
+        "F143293"
+      ],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "unknown",
+      "detail": "The fenced flower garden on the west side in 2014–2017 cannot be seen or ruled out in 2005.",
+      "refs": [
+        "F143293"
+      ],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "observed",
+      "detail": "Sheds H0585 and H0582 stand 16–18 m south beyond a belt of trees.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "unknown",
+      "detail": "No yard furniture can be made out; the bin store between the houses in 2017 may be later.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "observed",
+      "detail": "Dense dark tree crowns south and east of the house; a bright green crown to the north-east.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "observed",
+      "detail": "Twin house Pargi tn 5 17 m west; open field with a paved place across the street; side road to Tähe street 35 m east.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "observed",
+      "detail": "Summer, full leaf; no vehicle at the house.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "measured_later",
+      "detail": "Eight flats, 18 rooms, net area 418 m².",
+      "refs": [
+        "EHR"
+      ],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "inferred",
+      "detail": "Roof outline and ridge of 2005 match the house seen later; the roof skin itself changed in 2009.",
+      "refs": [
+        "A05",
+        "AR09",
+        "F1307784"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [
+    {
+      "id": "O-H0562-PATH-E",
+      "name": "Path past the east side of Pargi tn 3",
+      "position": "From about 641944 E, 6598722 N south-east to 641975 E, 6598698 N",
+      "description": "Pale footpath leaving the Pargi street pavement at the north-east corner of the house and running south-east through the trees.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    }
+  ],
+  "shared_object_refs": [],
+  "parts": [
+    {
+      "id": "P-ROOF",
+      "name": "Pitched roof",
+      "position": "Whole plan",
+      "description": "Low double pitch, ridge north–south, near white in 2005 with about eight chimney marks; replaced 2009.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "AR09"
+      ],
+      "values": {
+        "model_colour": "near-white corrugated sheet"
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-N",
+      "name": "North gable",
+      "position": "End toward Pargi street",
+      "description": "Four small windows in two rows; from 2014, finish later.",
+      "status": "inferred",
+      "refs": [
+        "F143293"
+      ],
+      "values": {
+        "windows": 4
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-S",
+      "name": "South gable",
+      "position": "End away from the street",
+      "description": "Four small windows in two rows on the east half; from 2017.",
+      "status": "inferred",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {
+        "windows_seen": 4
+      },
+      "confidence": "low"
+    }
+  ],
+  "validation": [
+    {
+      "test": "Register polygon and 2006 map outline against the 2005 roof",
+      "result": "Both cover the roof; overlap 0.83.",
+      "limitation": "Roof overhang.",
+      "refs": [
+        "EHR",
+        "MAP",
+        "A05"
+      ]
+    },
+    {
+      "test": "Association reports against the later views",
+      "result": "The new sheet roof of the 2014 and 2017 views is the one put on in 2009.",
+      "limitation": "The year of wall insulation is not stated.",
+      "refs": [
+        "AR09",
+        "F143293",
+        "F1307784"
+      ]
+    }
+  ],
+  "model_limit": "partial_detail"
+}

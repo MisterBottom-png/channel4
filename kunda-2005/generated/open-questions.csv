@@ -441,16 +441,49 @@ H0592,follow_up,The white object at its south-west corner in 2005.
 H0592,follow_up,"The thesis 'Kunda linnas Pargi, Pargi põik ja Tähe tänavate teekatete rekonstrueerimise projekt' (dspace.tktk.ee/handle/20.500.12863/2406) may hold street photos of Pargi street; it was found in the search and not yet opened."
 H0592,conflicts,The rim in 2017 looks nearer 6 × 5 m than the mapped 7.2 × 4.7 m; the oblique view is not measurable.
 H0592,conflicts,The small white object at the south-west corner in 2005 is not identified.
+H0581,follow_up,What stood on the foundation and when it was taken down.
+H0581,follow_up,A ground photo of the lawn west of Pargi tn 5 before 2009.
+H0581,conflicts,Whether the cells held low walls or only footings in 2005 cannot be measured from above.
+H0569,follow_up,Door positions on the long sides; no view shows them clear of trees.
+H0569,follow_up,Whether the house was lived in throughout; the roof in 2017 is in poor repair.
+H0569,follow_up,"A ground photo from Pargi street, 2003–2007."
+H0569,follow_up,What the pale band at the foot of the north gable in the 2014 view is (porch roof or sunlit plinth).
+H0569,conflicts,Height 8.7 m above ground in the 2009 laser data against 9.15 m in the 2019 model; the ground levels used differ by 0.6 m.
+H0569,conflicts,Footprint 255 m² in the register against 288–290 m² in the polygon and on the 2006 map (roof overhang).
+H0569,conflicts,"No housing association was found for this house, so there is no written record of works."
+H0588,follow_up,A ground photo of the shed from the yard of Pargi tn 5 before 2010.
+H0588,follow_up,Number of door bays (eight flats would suggest eight compartments).
+H0588,follow_up,When the roof fell in (between 2009 and 2017).
+H0588,conflicts,"The 2009 height value (8.8 m) comes from the tree crowns over the shed, not from its roof; the 2019 model gives 3.9 m."
+H0588,conflicts,The register gives the shed only as a point 13 m west of this outline; it is matched by size (82 m² against 94 m² mapped) and by being the only shed registered at Pargi tn 5.
+H0588,conflicts,Footprint dark and mottled in 2005: part of the roof may already have been broken; the image cannot settle it.
+H0562,follow_up,Year of the wall insulation (2002–2009).
+H0562,follow_up,Door positions; the 2010 report speaks of outer doors in the plural.
+H0562,follow_up,"A ground photo from Pargi street, 2003–2007."
+H0562,conflicts,"The 2009 report says the whole house is insulated but gives no year; whether wall insulation was on in June 2005 is not known. The association dates from 2002, so it falls between 2002 and 2009."
+H0562,conflicts,Height 8.45 m above ground in the 2009 laser data against 9.6 m in the 2019 model; the model's ground level is 1.2 m lower.
+H0562,conflicts,Footprint 255 m² in the register against 269–286 m² in the map and polygon.
 H0609,follow_up,Any ground photo of the shed row south of Pargi tn 3 and 5 before 2009.
 H0609,follow_up,Whose sheds these were (most likely wood sheds and cellars of the stove-heated houses Pargi tn 3 and 5).
 H0609,conflicts,"The 2009 image shows only a pale mark here, so the shed seen in 2005 was gone or roofless four years later; no later view of it standing exists."
+L0660,follow_up,An oblique or ground view before 2009 would show whether the shed already had its later size.
+L0660,conflicts,"The west third of the shape is under tree crowns in 2005, so a low part of the shed there cannot be ruled out."
+L0660,conflicts,The 2009 height value (14.3 m) is tree crowns; the 2019 model gives 3.6 m.
 H0603,follow_up,A ground photo of the shed pair before 2009.
 H0603,follow_up,Which of the two sheds survived to 2017.
 H0603,conflicts,In the 2017 view one of the pair H0603/H0602 stands and the other is rubble; the match of each to its map shape is not certain.
+H0585,follow_up,A ground or oblique view before 2009 to settle the 2005 length.
+H0585,follow_up,Whether the greenhouse stood in 2005 (not visible in the vertical image).
+H0585,conflicts,Only about half of the mapped 9.6 m length shows as roof in 2005; the rest is under trees or in shadow.
+H0585,conflicts,"The later shape L0660 (12.3 × 6.7 m) is larger; the growth, including the greenhouse, is taken as later than 2005."
+H0585,conflicts,The 2009 height value (12.5 m) is tree crowns.
 H0602,follow_up,A ground photo of the shed pair before 2009.
 H0602,follow_up,The faint pale square just north of it.
 H0602,conflicts,In the 2017 view one of the pair H0603/H0602 stands and the other is rubble; the match of each to its map shape is not certain.
 H0602,conflicts,"A faint pale square 3 m north of the roof in 2005 is not mapped; it may be a slab, a lower lean-to or a cellar top."
+H0582,follow_up,A ground photo of the shed pair before 2009.
+H0582,follow_up,Door side and wall material in 2005.
+H0582,conflicts,The roof looks about 7 × 5 m in 2005 and about 8 × 5 m in 2017 against the mapped 6.2 × 5.7 m; small sheds of this kind were often extended.
 H0596,follow_up,A ground photo of this shed before 2009.
 H0596,follow_up,"The pale mound with a red-brown middle 10 m south-east of it in 2005 (heap of sand, rubble or a bonfire place); to be recorded with square G0415 or its neighbour."
 H0596,conflicts,The shed of 2017 may have been re-roofed or rebuilt after 2005; only its place and size are carried back.

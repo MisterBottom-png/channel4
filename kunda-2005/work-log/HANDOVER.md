@@ -176,3 +176,14 @@ Last updated 2026-12-19, first research session.
 - Frame 143293 (2014, from north) is the only view of the office's road side: pink lower floor, green upper band, entrance pad at the north end of the office. Whether this finish existed in 2005 is open.
 - Useful lookup: `https://livekluster.ehr.ee/api/geoinfo/v1/getgeoobjectsbyaddress?address=Kunda%20Pargi%20tn%2030` lists every register object of an address, including ones with only a point.
 - Open: building years of all five, the 2005 user of the office, door colours of the garage row in 2005, any ground photo 2003–2007.
+
+## Pargi tn 26, Pargi tn 3 and 5 and the green land south of Pargi street (filed)
+
+- L0752 (Pargi tn 26, business building of 2008): excluded. In 2005 the plot was a green with an orange-brown paved place and paths (objects O-L0752-PLACE, O-L0752-PATHS, O-L0752-PATH-W). What the paved place was is open.
+- A pale-roofed block seen before 2000 at the west edge of that field (just east of the store shed H0538, about 641858 E, 6598727 N) was gone by 2005. Not a candidate; find its address and demolition date when square G0415 is surveyed.
+- H0569 Pargi tn 5 and H0562 Pargi tn 3: twin 1960 timber houses, gable to the street. Pargi tn 5 kept its old asbestos-cement roof to 2017 (guide for 2005). Pargi tn 3: association from 19.06.2002; new roof 2009, apron 2009–2010, new outer doors 2010; wall insulation undated (2002–2009). Doors of both unseen.
+- H0588 = brick shed of Pargi tn 5 (register 108004420 by size), dark roof in 2005, ruin by 2017. H0585 and H0582 = shed pair of Pargi tn 3; L0660 = later larger shape of H0585 (duplicate).
+- H0581 and H0592 = roofless foundations (trace). H0609, H0603, H0602, H0596 = small sheds left from a longer row seen before 2000; H0609 gone by 2009.
+- Unmapped in 2005: a pale mound with red-brown middle about 10 m south-east of H0596 (about 641957 E, 6598658 N); a white object at the south-west corner of H0592. Record with the square.
+- Lead not yet opened: college thesis "Kunda linnas Pargi, Pargi põik ja Tähe tänavate teekatete rekonstrueerimise projekt", dspace.tktk.ee/handle/20.500.12863/2406 — may hold street photos and the pre-reconstruction state of these streets.
+- Method note: positions in the 2017 oblique 1307784 for small sheds were matched by an affine fit through three known roofs, then by pattern; not measured.

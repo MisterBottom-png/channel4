@@ -1,216 +1,515 @@
 {
   "id": "H0581",
   "target": "2005-06",
-  "summary": "",
-  "decision": "",
-  "decision_sources": [],
-  "reason": "",
-  "linked_ids": [],
-  "conflicts": [],
-  "follow_up": [],
+  "summary": "A roofless square foundation of about 7.3 × 7.1 m on the lawn 17 m west-south-west of the house Pargi tn 5. In summer 2005 it shows as a pale square rim divided by a pale cross into four cells with dark grass or bushes inside; there is no roof and no wall shadow. It is the base of a small four-compartment building, most likely an old shed or cellar block, removed before 2005. A 2017 photo shows the same low masonry rim overgrown with bushes and young trees. It is to be shown as a ground trace, not as a building.",
+  "decision": "trace",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP",
+    "F1307784"
+  ],
+  "reason": "The 2005 image shows a pale square rim with a cross inside and no roof at the mapped place; the 2006 map marks a foundation; the rim is still there in 2017.",
+  "linked_ids": [
+    "H0592",
+    "H0588",
+    "H0569"
+  ],
+  "conflicts": [
+    "Whether the cells held low walls or only footings in 2005 cannot be measured from above."
+  ],
+  "follow_up": [
+    "What stood on the foundation and when it was taken down.",
+    "A ground photo of the lawn west of Pargi tn 5 before 2009."
+  ],
   "searches": {
-    "unmarked_2005": [],
-    "earlier_later_comparison": [],
-    "map_and_neighbour_check": [],
-    "period_images_ET": [],
-    "period_images_RU": [],
-    "archives_press_video": [],
-    "construction_and_changes": [],
-    "height_and_ground": [],
-    "street_and_adjacent_views": []
+    "unmarked_2005": [
+      {
+        "where": "records/H0581/inputs/aerial-2005.png",
+        "query": "Direct inspection at 4× and of the centre at 6×",
+        "outcome": "Pale square rim about 7 × 7 m with a pale cross dividing it into four cells; the cells are dark green-brown. No shadow outside the rim. Grass all round; the gravel yard of Pargi tn 5 begins 6 m north-east.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/H0581/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Side-by-side with 2005",
+        "outcome": "Earlier: a small pale square at the place, not clear whether roofed. 2009: a pale square outline in grass.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/H0581/inputs/index.png",
+        "query": "Outline and neighbours",
+        "outcome": "The outline sits on the pale rim. Shed H0588 11 m east; house Pargi tn 5 17 m east-north-east; foundation H0592 24 m south-west.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=Kunda%20Pargi%20t%C3%A4nav%20haljasala%20vanad%20kuurid%20vundamendid%20lammutamine%20Pargi%20tn%203%20Pargi%20tn%205",
+        "query": "Kunda Pargi tänav haljasala vanad kuurid vundamendid lammutamine Pargi tn 3 Pargi tn 5 (run with the session search tool; one search serves the foundations and sheds of this green area, here the foundation H0581)",
+        "outcome": "Nothing on these foundations; unrelated demolition news and a road-surface thesis.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9F%D0%B0%D1%80%D0%B3%D0%B8%20%D1%81%D0%B0%D1%80%D0%B0%D0%B8%20%D1%81%D0%BD%D0%BE%D1%81%20%D1%84%D1%83%D0%BD%D0%B4%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%B7%D0%B5%D0%BB%D1%91%D0%BD%D0%B0%D1%8F%20%D0%B7%D0%BE%D0%BD%D0%B0%20Pargi%203%20Pargi%205%20Kunda",
+        "query": "Кунда улица Парги сараи снос фундамент зелёная зона Pargi 3 Pargi 5 Kunda (run with the session search tool; one search serves the foundations and sheds of this green area, here the foundation H0581)",
+        "outcome": "No result on Kunda.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://livekluster.ehr.ee/api/geoinfo/v1/getgeoobjectsbyaddress?address=Kunda%20Pargi%20tn%205",
+        "query": "Register lookup by address",
+        "outcome": "Pargi tn 5 has the house and one shed registered; the shed (82 m²) is matched to H0588, so this foundation has no register record.",
+        "refs": [
+          "MAP"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/H0581/inputs",
+        "query": "brief height record and wall_profile_2019.json",
+        "outcome": "2009: ground 54.64 m, no raised returns. 2019 ground round the outline 54.25–54.83 m, lowest on the north.",
+        "refs": [
+          "ALS09",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=1307784",
+        "query": "Oblique frame 1307784 (2017) enlarged at full resolution",
+        "outcome": "Low masonry rim with bushes and young trees growing inside.",
+        "refs": [
+          "F1307784"
+        ]
+      }
+    ]
   },
-  "sources": {},
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/H0581/inputs/aerial-2005.png",
+      "pinpoint": "Whole crop at 4×; centre at 6×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The pale four-cell square left of the pale house roof.",
+      "observation": "Pale square rim about 7 m across with a pale cross inside dividing it into four cells of about 3 × 3 m; the cells are dark green-brown. No shadow falls outside the rim, unlike the house 17 m away. Grass all round; a pale gravel yard begins 6 m to the north-east and dark tree crowns stand 6 m to the south.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/H0581/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "A small pale square at the place; roofed or not cannot be told.",
+      "june_use": "The building or its base is older than 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/H0581/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "A pale square outline in grass.",
+      "june_use": "Rim unchanged in 2009.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/H0581/inputs/index.png",
+      "pinpoint": "Teal outline H0581 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Teal outline sits on the pale rim.",
+      "observation": "2006 map shape 7.3 × 7.1 m, 51 m², classed as a foundation.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "F1307784": {
+      "kind": "photo",
+      "date": "2017-06-15",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0581/evidence/F1307784-2017-06-15.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1307784",
+      "pinpoint": "Crop x 4060–4460, y 3400–3710 of the 7952 × 5304 frame 2017-06-15-12-40-38, enlarged 3×",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1307784",
+      "visual_check": "Oblique looking north-west. The dark low rim with green bushes at upper left.",
+      "observation": "A low dark-grey masonry rim, a few courses high, enclosing dense bushes and young trees 2–3 m tall; mown lawn round it.",
+      "june_use": "Shows the same foundation overgrown twelve years after the target.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/H0581/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 54.64 m; no returns above ground on the outline.",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/H0581/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Median ground at 1 m: north 54.25 m, east 54.52 m, south 54.66 m, west 54.83 m.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    }
+  },
   "findings": {
-    "identity_and_use": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
-    },
-    "june_existence_and_condition": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
-    },
-    "renovation_timeline": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
-    },
-    "plan_parts_dimensions_orientation": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
-    },
-    "construction_and_materials": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
-    },
-    "basement_plinth_raised_voids": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
-    },
     "storeys_datum_floor_pitch": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "not_applicable",
+      "detail": "Only a foundation with cross walls was left in 2005, so there is nothing to record for storeys.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "roof_heights_form_and_equipment": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "not_applicable",
+      "detail": "Only a foundation with cross walls was left in 2005, so there is nothing to record for a roof.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "street_or_primary_face": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "not_applicable",
+      "detail": "Only a foundation with cross walls was left in 2005, so there is nothing to record for a main face.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "opposite_face": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "not_applicable",
+      "detail": "Only a foundation with cross walls was left in 2005, so there is nothing to record for a rear face.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "left_return": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "not_applicable",
+      "detail": "Only a foundation with cross walls was left in 2005, so there is nothing to record for a left end wall.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "right_return": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "not_applicable",
+      "detail": "Only a foundation with cross walls was left in 2005, so there is nothing to record for a right end wall.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "additional_faces_and_wings": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "not_applicable",
+      "detail": "Only a foundation with cross walls was left in 2005, so there is nothing to record for wings.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "window_and_door_schedule": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "not_applicable",
+      "detail": "Only a foundation with cross walls was left in 2005, so there is nothing to record for windows and doors.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "balconies_galleries_canopies": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "not_applicable",
+      "detail": "Only a foundation with cross walls was left in 2005, so there is nothing to record for canopies.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "entrances_thresholds_steps_rails": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
-    },
-    "finish_colours_seams_wear": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "not_applicable",
+      "detail": "Only a foundation with cross walls was left in 2005, so there is nothing to record for entrances.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "businesses_text_ads_signs": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "not_applicable",
+      "detail": "Only a foundation with cross walls was left in 2005, so there is nothing to record for signs.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "technical_features_utilities": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
-    },
-    "ground_slope_drains_retaining_edges": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
-    },
-    "route_to_street_and_next_junction": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
-    },
-    "surfaces_paths_kerbs_parking": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
-    },
-    "lighting_wires_road_furniture": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
-    },
-    "fences_gates_boundaries": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "not_applicable",
+      "detail": "Only a foundation with cross walls was left in 2005, so there is nothing to record for service fittings.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "yards_sheds_garages_service_spaces": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "not_applicable",
+      "detail": "Only a foundation with cross walls was left in 2005, so there is nothing to record for yard spaces.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "play_sport_rug_frames_benches_bins": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "not_applicable",
+      "detail": "Only a foundation with cross walls was left in 2005, so there is nothing to record for yard furniture.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "identity_and_use": {
+      "state": "observed",
+      "detail": "Roofless four-cell foundation of a removed small building on the lawn west of Pargi tn 5.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "june_existence_and_condition": {
+      "state": "observed",
+      "detail": "In summer 2005 a pale rim and cross without roof or shadow; a ruin at ground level.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "inferred",
+      "detail": "A small pale square before 2000; bare foundation in 2005 and 2009; overgrown by 2017.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "LATE",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "measured_later",
+      "detail": "Square 7.3 × 7.1 m divided into four cells, sides about 18° off the compass points like the house.",
+      "refs": [
+        "MAP",
+        "A05"
+      ],
+      "values": {
+        "length_m": 7.3,
+        "width_m": 7.1,
+        "cells": 4
+      }
+    },
+    "construction_and_materials": {
+      "state": "inferred",
+      "detail": "Stone or concrete footing walls, pale in 2005 and dark grey in 2017.",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "basement_plinth_raised_voids": {
+      "state": "inferred",
+      "detail": "The rim stands a few courses above the lawn in 2017; the cells may be shallow pits.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "observed",
+      "detail": "Pale grey-white rim and cross; dark green-brown cells.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "measured_later",
+      "detail": "Ground falls about 0.6 m from west (54.8 m) to north (54.25 m).",
+      "refs": [
+        "WALL19"
+      ],
+      "values": {
+        "ground_m": 54.64
+      }
+    },
+    "route_to_street_and_next_junction": {
+      "state": "observed",
+      "detail": "On open lawn 18 m south of Pargi street; the gravel yard of Pargi tn 5 lies 6 m north-east.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "observed",
+      "detail": "Grass round the rim.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "unknown",
+      "detail": "Nothing of this kind can be made out at the foundation in 2005.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "unknown",
+      "detail": "No fence line can be seen at this scale.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "trees_hedges_lawns_worn_paths": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Open lawn; dark tree crowns 6 m to the south. The bushes inside the rim in 2017 are later growth.",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
       "values": {}
     },
     "neighbours_sightlines_shared_objects": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Shed H0588 11 m east; house Pargi tn 5 17 m east-north-east; foundation H0592 24 m south-west.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
       "values": {}
     },
     "vehicles_activity_season": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Summer; nothing stands on or beside the foundation.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "type_specific_details": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "Four equal cells suggest a block of four store rooms or cellars.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "visual_validation": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "The 2005 rim, the 2006 foundation shape and the overgrown rim of 2017 are at one place and of one size.",
+      "refs": [
+        "A05",
+        "MAP",
+        "F1307784"
+      ],
       "values": {}
     }
   },
   "objects": [],
   "shared_object_refs": [],
-  "parts": [],
-  "validation": [],
-  "model_limit": ""
+  "parts": [
+    {
+      "id": "P-RIM",
+      "name": "Foundation rim and cross walls",
+      "position": "Whole outline",
+      "description": "Low pale footing walls forming a square of four cells; nothing above them.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
+      "values": {
+        "length_m": 7.3,
+        "width_m": 7.1,
+        "cells": 4
+      },
+      "confidence": "medium"
+    }
+  ],
+  "validation": [
+    {
+      "test": "2006 foundation shape against the 2005 image",
+      "result": "The shape lies on a pale four-cell rim without roof or shadow.",
+      "limitation": "Rim height cannot be measured from above.",
+      "refs": [
+        "MAP",
+        "A05"
+      ]
+    },
+    {
+      "test": "2005 rim against the 2017 oblique",
+      "result": "A low rim of like size is still there, overgrown.",
+      "limitation": "Twelve years later.",
+      "refs": [
+        "A05",
+        "F1307784"
+      ]
+    }
+  ],
+  "model_limit": "trace"
 }
