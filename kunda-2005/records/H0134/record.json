@@ -545,7 +545,9 @@
       ]
     }
   ],
-  "shared_object_refs": [],
+  "shared_object_refs": [
+    "O-G0511-ROAD"
+  ],
   "parts": [
     {
       "id": "P-ROOF",

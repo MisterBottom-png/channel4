@@ -496,10 +496,11 @@
     },
     "neighbours_sightlines_shared_objects": {
       "state": "observed",
-      "detail": "A red and white lattice mast shows in 2005 as a long orange-and-white streak leaning north-east from a base near the north-west corner of H0121, 75 m east-north-east; the 2013 photo shows the mast. It belongs with H0121.",
+      "detail": "A red and white lattice mast shows in 2005 as a long orange-and-white streak leaning north-east from a base near the north-west corner of H0121, 75 m east-north-east; the 2013 photo shows the mast. It belongs with H0121. A radio mast is mapped in 2006 off the south-east corner of this building (S1153); in 2005 a thin dark line runs north-east from that point across the lawn beside the footpath, read as the mast's shadow (object O-G0511-MAST).",
       "refs": [
         "A05",
-        "F16680"
+        "F16680",
+        "MAP"
       ],
       "values": {}
     },
@@ -564,7 +565,9 @@
     }
   ],
   "shared_object_refs": [
-    "O-H0134-YARD"
+    "O-H0134-YARD",
+    "O-G0511-ROAD",
+    "O-G0511-MAST"
   ],
   "parts": [
     {

@@ -190,6 +190,8 @@ Roof on the same outline before 2000, in 2005, 2009 and 2013. [EARLY, A05, LATE,
 
 - O-H0125-LAWN
 
+- O-G0511-MAST
+
 ## Validation
 
 - **test**  2006 map outline against the 2005 roof

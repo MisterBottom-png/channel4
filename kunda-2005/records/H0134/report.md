@@ -186,6 +186,10 @@ Roof on the same outline before 2000, in 2005, 2009 and 2013. [EARLY, A05, LATE,
 - **confidence**  medium
 - **also seen from**  ["H0125"]
 
+## Shared object refs
+
+- O-G0511-ROAD
+
 ## Validation
 
 - **test**  Register polygon against the 2005 roof

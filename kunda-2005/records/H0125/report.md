@@ -144,7 +144,7 @@ Mown-looking lawn east of the building with scattered pale marks; a group of tal
 
 ### Neighbours sightlines shared objects  ·  observed
 
-A red and white lattice mast shows in 2005 as a long orange-and-white streak leaning north-east from a base near the north-west corner of H0121, 75 m east-north-east; the 2013 photo shows the mast. It belongs with H0121. [A05, F16680]
+A red and white lattice mast shows in 2005 as a long orange-and-white streak leaning north-east from a base near the north-west corner of H0121, 75 m east-north-east; the 2013 photo shows the mast. It belongs with H0121. A radio mast is mapped in 2006 off the south-east corner of this building (S1153); in 2005 a thin dark line runs north-east from that point across the lawn beside the footpath, read as the mast's shadow (object O-G0511-MAST). [A05, F16680, MAP]
 
 ### Vehicles activity season  ·  observed
 
@@ -227,6 +227,10 @@ Roof, porch and south block agree between the 2005 plan view and the 2013 obliqu
 ## Shared object refs
 
 - O-H0134-YARD
+
+- O-G0511-ROAD
+
+- O-G0511-MAST
 
 ## Validation
 

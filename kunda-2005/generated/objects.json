@@ -995,6 +995,60 @@
     "owner": "H0131"
   },
   {
+    "id": "O-G0511-ROAD",
+    "name": "Gravel road along the north side of the station yard",
+    "position": "From about 642088 E, 6599478 N east to 642200 E, 6599465 N and on east",
+    "description": "Pale gravel about 5 m wide. Ends at the yard's north-west corner in 2005 and continues west only as a green ride. A pale line and a dark line run along its south side.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [
+      "H0134",
+      "H0125"
+    ],
+    "owner": "G0511"
+  },
+  {
+    "id": "O-G0511-TOWER",
+    "name": "Light tower north of the road (map symbol S1151)",
+    "position": "642175.9 E, 6599486.2 N by the 2006 map; white object within 2 m of that point in 2005",
+    "description": "Mapped as a light tower in 2006. In the 2005 image a white object about 3 m across stands there in a gap in the trees; a bright spot is there before 2000. Form and height unknown.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "MAP"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [],
+    "owner": "G0511"
+  },
+  {
+    "id": "O-G0511-MAST",
+    "name": "Radio mast by the south-east corner of H0125 (map symbol S1153)",
+    "position": "642174.6 E, 6599400.4 N by the 2006 map",
+    "description": "Mapped as a radio mast in 2006. In the 2005 image a small pale spot lies at the point and a thin dark line runs about 25 m north-east from it across the lawn, read as the mast's shadow. Not visible in 2013.",
+    "status": "inferred",
+    "refs": [
+      "A05",
+      "MAP",
+      "F16680"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [
+      "H0125",
+      "H0131"
+    ],
+    "owner": "G0511"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",

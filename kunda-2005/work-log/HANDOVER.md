@@ -85,3 +85,12 @@ Last updated 2026-12-19, first research session.
 - later.py (research/tools) builds an "excluded" record for a house built after 2005 on an unbuilt plot; each still needs its own look at the images, EHR and searches.
 - G0407: white object at 641911 E, 6600266 N in all three image years, filed as O-G0407-BOULDER (inferred). Pale specks in the lagoon may be boulders too.
 - fotoladu.py: second argument is the camera folder from the index path (a7r3 etc.), not K1/K2.
+
+## Toolse tee 15 — station yard ("Kunda kordon"), filed 2026-12-19
+- Notes and sources: research/kordon/README.md; shared record helpers in research/tools/kordon.py (2013 oblique source, lease-document source, web search entries).
+- Filed: H0134 (store, 1962, roof re-covered after 2005), H0125 (long main building, no register record), H0131 (shed), square G0511 (objects O-G0511-ROAD, O-G0511-TOWER for symbol S1151, O-G0511-MAST for symbol S1153).
+- Best view: Fotoladu 16680, 14 May 2013, 1920 px, from the west. East crop shows H0121 (grey roof by a red and white lattice mast), the two-storey blue-roofed building further east, the car park, and rubble where H0140 and a small box stood in 2005.
+- Still to file in this yard: H0141, H0140, H0121, H0123 and others; add O-H0131-PAVED-YARD, O-H0125-LAWN, O-G0511-MAST etc. to their shared refs and to the owners' also_seen_from.
+- In the 2005 image the red and white mast by H0121 shows as a long orange-and-white streak leaning north-east. Two red oblongs and two dark vehicles stand on the paved yard.
+- Coast squares G0306–G0510 filed limited; straight ditch-like line O-G0509-LINE ends at the creek of O-G0510-POND. A second line from the lagoon shore to it is later than 2005 (seen 2009 only).
+- frames.py lists frames by map point, which is NOT the scene centre for obliques; always view the contact sheet.
