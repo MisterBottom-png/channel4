@@ -363,3 +363,10 @@ Last updated 2026-12-19, first research session.
 - Position fix for the next IDs: H0702 is the narrow shed 5 m SOUTH of the house (about 641649–641670 E, 6598538–6598545 N; grey tiled gable roof in 2016). H0695 "Ehitajate tn 1a" is the hipped house about 641700, 6598550 (dark new roof by 2014), not the small roof near H0660 noted earlier. Red-striped garage row at about 641730, 6598515–6598545 is probably H0710.
 - Objects: O-H0683-RECESS, O-H0683-WEST-GROUND (shared ground toward Ehitajate tn 5), O-H0683-NORTH-DRIVE, O-H0683-SOUTH-BUSHES.
 - Searches run (ET, RU): nothing on this house.
+
+## H0695 Ehitajate tn 1a — filed (present, volume)
+
+- Single-storey brick block about 21 × 23 m, today a care home (register 108004514, no first-use year). 2005: pale low roof (north and west wings plus lower south-east part), pale concrete yard on the east, white van-size vehicle at the NW corner. Converted between 2005 and May 2014 (dark brown roof, cream walls).
+- OPEN: what the building was in 2005 (searches ET, RU and plain address found nothing). Council permits or the town paper would say.
+- Objects: O-H0695-YARD-E, O-H0695-PLOT-S, O-H0695-VEHICLE, O-H0695-ISLAND (junction island; H0716/H0669/H0701 may share it).
+- Next neighbours confirmed on the index: H0710 = small hipped roof 3 m south; H0716 = red and pale garage row along the lane; H0702 = shed south of Ehitajate tn 1.

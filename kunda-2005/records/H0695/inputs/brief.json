@@ -1,0 +1,652 @@
+{
+  "id": "H0695",
+  "target": "2005-06",
+  "status": "unreviewed",
+  "upstream_action": "massing",
+  "automatic_placement": false,
+  "checks": [],
+  "town_frame": "EPSG:3301 in metres. X=E-643000, Y=absolute elevation, Z=6598500-N. Check winding after conversion.",
+  "town_xz_closed_rings": [
+    [
+      [
+        -1307.9,
+        -62
+      ],
+      [
+        -1288.7,
+        -56.9
+      ],
+      [
+        -1290.7,
+        -49.1
+      ],
+      [
+        -1287.9,
+        -48.4
+      ],
+      [
+        -1289.2,
+        -43.1
+      ],
+      [
+        -1294.2,
+        -44.5
+      ],
+      [
+        -1296.3,
+        -36.7
+      ],
+      [
+        -1313.4,
+        -41.1
+      ],
+      [
+        -1307.9,
+        -62
+      ]
+    ]
+  ],
+  "building_record": {
+    "id": "H0695",
+    "zone": "Western edge",
+    "epk_year": 2006,
+    "kind": "Residential or public",
+    "e": 641699.09,
+    "n": 6598549.29,
+    "long_m": 22.9,
+    "short_m": 21.6,
+    "area_m2": 426.5,
+    "axis_deg": 104.7,
+    "match_iou": 0.846,
+    "parcel_now": "Ehitajate tn 1a",
+    "addr_now": "Ehitajate tn 1a",
+    "etak": 303750,
+    "ehr": "108004514",
+    "name_now": "Üldhooldekodu",
+    "first_use": null,
+    "levels_now": 1,
+    "etak_h": 6,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": null,
+    "use_now": "Üldhooldekodu",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004514",
+    "locator": "Ehitajate tn 1a",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.502301,
+    "lat": 59.500819,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": "MAP",
+    "note": "Check the nearby hot map abbreviation. Avoid applying the present care-home identity, entrance signs or renovations to 2005 without confirmation.",
+    "tile": "K01",
+    "view_m": 39.3,
+    "aerial_rgb": "#e0e2d8",
+    "pixel_count": 1429,
+    "luma_iqr": 21.3,
+    "near_axis_m": 5.6,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 7.17,
+    "ground_model_m": 55.79,
+    "top_model_m": 62.96,
+    "pitch_model_deg": 19.5,
+    "roof_patches_model": 6,
+    "reg_technical": 1,
+    "roof_now": "sheet metal",
+    "wall_now": null,
+    "finish_now": "render",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641692.1,
+            6598562
+          ],
+          [
+            641711.3,
+            6598556.9
+          ],
+          [
+            641709.3,
+            6598549.1
+          ],
+          [
+            641712.1,
+            6598548.4
+          ],
+          [
+            641710.8,
+            6598543.1
+          ],
+          [
+            641705.8,
+            6598544.5
+          ],
+          [
+            641703.7,
+            6598536.7
+          ],
+          [
+            641686.6,
+            6598541.1
+          ],
+          [
+            641692.1,
+            6598562
+          ]
+        ]
+      ]
+    }
+  },
+  "height_record": {
+    "id": "H0695",
+    "locator": "Ehitajate tn 1a",
+    "zone": "Western edge",
+    "E": 641699.09,
+    "N": 6598549.29,
+    "kind": "Residential or public",
+    "action": "massing",
+    "aerial05": "form",
+    "match_iou": 0.846,
+    "status": "paired",
+    "ground_2009_m": 56.74,
+    "edge_p10_m": 56.38,
+    "edge_p90_m": 57.07,
+    "edge_relief_m": 0.68,
+    "edge_support_p90_m": 2.68,
+    "centroid_ground_m": 56.73,
+    "ground_check_late_m": 56.71,
+    "returns_2009": 133,
+    "hull_fraction": 0.97,
+    "object_z50_m": 62.04,
+    "object_z95_m": 63.01,
+    "object_h95_m": 6.27,
+    "lod_height_m": 7.17,
+    "lod_ground_m": 55.79,
+    "lod_top_m": 62.96,
+    "lod_scan": "2019 madal",
+    "etak_height_m": 6,
+    "ehr_height_m": null,
+    "levels_later": 1,
+    "height_for_preview_m": 6.27,
+    "height_confirmed_2005_m": null,
+    "first_floor_z_2005_m": null,
+    "entrance_step_count_2005": null,
+    "scene_flags": [],
+    "review_flags": [],
+    "near_edge_2019_p10_m": 56.16,
+    "near_edge_2019_p90_m": 56.89,
+    "profile_stations_2019": 85,
+    "stations_with_near_far_2019": 85,
+    "offsets_to_check_2019": 0
+  },
+  "timeline": [],
+  "evidence": "evidence.json",
+  "research_needed": {
+    "presence_in_june": null,
+    "physical_system": null,
+    "roof_and_parapet": null,
+    "floor_spacing": null,
+    "floor_datum": null,
+    "front": null,
+    "rear": null,
+    "end_1": null,
+    "end_2": null,
+    "entrances": null,
+    "raised_parts": null,
+    "window_joinery": null,
+    "balconies": null,
+    "finish": null,
+    "yard_objects": null,
+    "access": null,
+    "landscape": null,
+    "known_changes": null,
+    "validation_views": null
+  },
+  "observations": [],
+  "inferred_model_choices": [],
+  "conflicts": [],
+  "unresolved": [],
+  "later_technical": {
+    "KONS_VUND": [
+      "madalvundament"
+    ],
+    "KONS_KKONSTR": [
+      "tellis"
+    ],
+    "KONS_VLAED": [
+      "monteeritav raudbetoon"
+    ],
+    "KONS_VALISV": [
+      "krohv"
+    ],
+    "KONS_SARIKAD": [
+      "monteeritav raudbetoon"
+    ],
+    "KONS_KATUS": [
+      "plekk"
+    ]
+  },
+  "later_lod2": "later_lod2.json",
+  "wall_profile_2019": "wall_profile_2019.json",
+  "context_index": {
+    "id": "H0695",
+    "cell": "G0316",
+    "where": "Ehitajate tn 1a",
+    "zone": "Western edge",
+    "kind": "Residential or public",
+    "action": "massing",
+    "bbox": [
+      641686.6,
+      6598536.7,
+      641712.1,
+      6598562.0
+    ],
+    "same_locator": [],
+    "neighbours": [
+      [
+        "H0710",
+        3.37
+      ],
+      [
+        "H0683",
+        9.18
+      ],
+      [
+        "H0660",
+        13.27
+      ],
+      [
+        "H0702",
+        16.16
+      ],
+      [
+        "H0716",
+        16.9
+      ],
+      [
+        "H0669",
+        50.77
+      ],
+      [
+        "H0633",
+        55.1
+      ],
+      [
+        "H0701",
+        55.3
+      ]
+    ],
+    "context": [
+      [
+        "A0463",
+        0.0
+      ],
+      [
+        "A1001",
+        0.0
+      ],
+      [
+        "R3791",
+        0.0
+      ],
+      [
+        "R3848",
+        0.0
+      ],
+      [
+        "T0112",
+        1.87
+      ],
+      [
+        "R4004",
+        5.59
+      ],
+      [
+        "A0893",
+        9.12
+      ],
+      [
+        "R3811",
+        9.12
+      ],
+      [
+        "A0938",
+        10.93
+      ],
+      [
+        "R3851",
+        10.93
+      ],
+      [
+        "R3934",
+        11.24
+      ],
+      [
+        "R3942",
+        11.24
+      ],
+      [
+        "R3849",
+        11.48
+      ],
+      [
+        "R3927",
+        11.83
+      ],
+      [
+        "A0996",
+        12.45
+      ],
+      [
+        "R3602",
+        12.45
+      ],
+      [
+        "R3850",
+        12.62
+      ],
+      [
+        "A0924",
+        17.28
+      ],
+      [
+        "R3792",
+        17.28
+      ],
+      [
+        "R4008",
+        17.96
+      ],
+      [
+        "A0926",
+        20.8
+      ],
+      [
+        "R3802",
+        20.9
+      ],
+      [
+        "R3877",
+        21.0
+      ],
+      [
+        "A0941",
+        21.58
+      ],
+      [
+        "R3812",
+        21.58
+      ],
+      [
+        "R3839",
+        21.58
+      ],
+      [
+        "R3933",
+        22.59
+      ],
+      [
+        "A0925",
+        23.63
+      ],
+      [
+        "R3793",
+        23.65
+      ],
+      [
+        "A0881",
+        24.27
+      ],
+      [
+        "R3845",
+        24.27
+      ],
+      [
+        "R3878",
+        28.4
+      ],
+      [
+        "R3923",
+        28.4
+      ],
+      [
+        "R4005",
+        32.0
+      ],
+      [
+        "R3875",
+        34.31
+      ],
+      [
+        "R3876",
+        34.31
+      ],
+      [
+        "R3819",
+        36.39
+      ],
+      [
+        "R3842",
+        37.54
+      ],
+      [
+        "A0883",
+        37.61
+      ],
+      [
+        "R3844",
+        37.61
+      ],
+      [
+        "R3911",
+        37.71
+      ],
+      [
+        "R3932",
+        37.71
+      ],
+      [
+        "R3879",
+        41.36
+      ],
+      [
+        "A0884",
+        43.04
+      ],
+      [
+        "R3810",
+        43.04
+      ],
+      [
+        "A0887",
+        45.0
+      ],
+      [
+        "R3809",
+        45.0
+      ],
+      [
+        "R3803",
+        45.98
+      ],
+      [
+        "A0875",
+        46.79
+      ],
+      [
+        "R3813",
+        46.79
+      ],
+      [
+        "R3530",
+        46.94
+      ],
+      [
+        "R3801",
+        49.65
+      ],
+      [
+        "R3428",
+        52.06
+      ],
+      [
+        "R3808",
+        52.38
+      ],
+      [
+        "A1002",
+        54.4
+      ],
+      [
+        "R3840",
+        54.4
+      ],
+      [
+        "R3841",
+        54.4
+      ],
+      [
+        "R3523",
+        54.61
+      ],
+      [
+        "S1415",
+        55.37
+      ],
+      [
+        "R3600",
+        56.41
+      ],
+      [
+        "A0892",
+        56.63
+      ],
+      [
+        "R3529",
+        56.63
+      ],
+      [
+        "R3846",
+        56.63
+      ],
+      [
+        "S1416",
+        58.93
+      ],
+      [
+        "A0927",
+        59.2
+      ],
+      [
+        "R3843",
+        59.2
+      ]
+    ],
+    "checks": []
+  },
+  "map_features_60m": "map_features_60m.json",
+  "nearby_candidates": [
+    {
+      "id": "H0710",
+      "locator": "Ehitajate tn 1b",
+      "bearing_from_bbox_centres_deg": 149.6,
+      "distance_m": 3.37,
+      "action": "massing"
+    },
+    {
+      "id": "H0683",
+      "locator": "Ehitajate tn 1",
+      "bearing_from_bbox_centres_deg": 284.3,
+      "distance_m": 9.18,
+      "action": "massing"
+    },
+    {
+      "id": "H0660",
+      "locator": "Ehitajate tn 2",
+      "bearing_from_bbox_centres_deg": 12.8,
+      "distance_m": 13.27,
+      "action": "massing"
+    },
+    {
+      "id": "H0702",
+      "locator": "Ehitajate tn 1",
+      "bearing_from_bbox_centres_deg": 257.2,
+      "distance_m": 16.16,
+      "action": "massing"
+    },
+    {
+      "id": "H0716",
+      "locator": "Maakoha tee",
+      "bearing_from_bbox_centres_deg": 130.5,
+      "distance_m": 16.9,
+      "action": "massing"
+    },
+    {
+      "id": "H0669",
+      "locator": "Pargi põik 1",
+      "bearing_from_bbox_centres_deg": 68.8,
+      "distance_m": 50.77,
+      "action": "massing"
+    },
+    {
+      "id": "H0633",
+      "locator": "Ehitajate tn 8",
+      "bearing_from_bbox_centres_deg": 31.6,
+      "distance_m": 55.1,
+      "action": "trace_only"
+    },
+    {
+      "id": "H0701",
+      "locator": "Pargi põik 3",
+      "bearing_from_bbox_centres_deg": 97.0,
+      "distance_m": 55.3,
+      "action": "massing"
+    }
+  ],
+  "framing": "60 m from outline is an index only. Inspect the complete yard, adjoining streets and every connected approach.",
+  "discoveries_nearby": [],
+  "suggested_queries_only": [
+    "\"Kunda\" \"Ehitajate 1a\" 2005 foto",
+    "\"Kunda\" \"Ehitajate tn 1a\" remont renoveerimine ühistu",
+    "Kunda Ehitajate 1a õu hoov mänguväljak 2003 2004 2006 2007",
+    "Кунда \"Ehitajate 1a\" старые фотографии 2005 двор",
+    "Кунда Ehitajate 1a улица ремонт дома фото видео",
+    "Kunda \"Ehitajate tn 1b\" vaade 2005",
+    "Kunda \"Üldhooldekodu\" ajalugu",
+    "\"108004514\" Kunda ehitusprojekt energiaaudit"
+  ],
+  "nearby_classes": {
+    "teedeala": 1,
+    "haljasala": 8,
+    "tänava/platsi serv": 19,
+    "kapitaalne piirdeaed": 9,
+    "ehitise selgitav kiri": 1,
+    "tänava telg": 11,
+    "eraõu": 2,
+    "kõlvikupiir": 3,
+    "puittaimede rida": 3,
+    "looduslik rohumaa": 1,
+    "aed": 2,
+    "kohalik tee": 1,
+    "muu lage": 3,
+    "lehtpuuharvik": 1,
+    "põõsaharvik": 1
+  },
+  "notes": [
+    {
+      "id": "H0695",
+      "note": "Check the nearby hot map abbreviation. Avoid applying the present care-home identity, entrance signs or renovations to 2005 without confirmation.",
+      "refs": "MAP"
+    }
+  ],
+  "part_notes": [],
+  "additional_review": [],
+  "raised_edge_leads": []
+}

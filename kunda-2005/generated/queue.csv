@@ -143,7 +143,7 @@ order,id,locator,zone,cell,upstream_action,state,decision,model_limit,brief,reco
 142,H0660,Ehitajate tn 2,Western edge,G0316,massing,filed,present,partial_detail,briefs/H0660.md,records/H0660/record.json
 143,H0669,Pargi põik 1,Western edge,G0316,massing,filed,present,partial_detail,briefs/H0669.md,records/H0669/record.json
 144,H0683,Ehitajate tn 1,Western edge,G0316,massing,filed,present,partial_detail,briefs/H0683.md,records/H0683/record.json
-145,H0695,Ehitajate tn 1a,Western edge,G0316,massing,open,,,briefs/H0695.md,records/H0695/record.json
+145,H0695,Ehitajate tn 1a,Western edge,G0316,massing,filed,present,volume,briefs/H0695.md,records/H0695/record.json
 146,H0701,Pargi põik 3,Western edge,G0316,massing,open,,,briefs/H0701.md,records/H0701/record.json
 147,H0702,Ehitajate tn 1,Western edge,G0316,massing,open,,,briefs/H0702.md,records/H0702/record.json
 148,H0710,Ehitajate tn 1b,Western edge,G0316,massing,open,,,briefs/H0710.md,records/H0710/record.json

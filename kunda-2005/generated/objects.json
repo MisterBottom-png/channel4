@@ -2738,5 +2738,63 @@
     "confidence": "medium",
     "also_seen_from": [],
     "owner": "H0683"
+  },
+  {
+    "id": "O-H0695-YARD-E",
+    "name": "Concrete yard east of the building",
+    "position": "About 641709–641722 E, 6598535–6598558 N",
+    "description": "Very pale hard yard about 12 × 22 m in 2005, open to the junction; paved and partly marked off by 2016.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F1033182"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0695"
+  },
+  {
+    "id": "O-H0695-PLOT-S",
+    "name": "Small plot south of the west wing",
+    "position": "About 641697–641704 E, 6598527–6598536 N",
+    "description": "Pale paths around dark squares in 2005; a terrace and garden in 2014–2017.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F1307784"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [],
+    "owner": "H0695"
+  },
+  {
+    "id": "O-H0695-VEHICLE",
+    "name": "White vehicle at the north-west corner",
+    "position": "About 641696 E, 6598565 N",
+    "description": "White long vehicle, about 6 m, on the drive in the 2005 image.",
+    "status": "observed",
+    "refs": [
+      "A05"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [],
+    "owner": "H0695"
+  },
+  {
+    "id": "O-H0695-ISLAND",
+    "name": "Oval green island in the junction",
+    "position": "About 641743 E, 6598555 N",
+    "description": "Grass oval about 12 × 18 m in the middle of the junction east of the yard in 2005.",
+    "status": "observed",
+    "refs": [
+      "A05"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0695"
   }
 ]

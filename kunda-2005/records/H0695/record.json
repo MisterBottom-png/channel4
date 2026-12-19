@@ -1,0 +1,683 @@
+{
+  "id": "H0695",
+  "target": "2005-06",
+  "summary": "Ehitajate tn 1a is a single-storey rendered brick building of about 21 × 23 m, now registered as a general care home. In summer 2005 it stands with a pale low-pitched roof: an L of two wings along the north and west sides and a lower infill in the south-east, with a pale concrete yard on the east. What the building was used for in 2005 is not established. By May 2014 it has a dark brown roof, cream walls and new windows, so the present look is later than the target date.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP",
+    "EHR"
+  ],
+  "reason": "The 2005 orthophoto shows the whole roof on the map outline, the same block as before 2000 and in 2009; walls and openings of 2005 are not seen.",
+  "linked_ids": [
+    "H0710",
+    "H0716",
+    "H0683",
+    "H0660"
+  ],
+  "conflicts": [
+    "Use in June 2005: the register gives only today's use (general care home) and no first-use year; no source found says what the building was built as or housed in 2005.",
+    "Roof: pale in 2005, tan-brown in the 2009 image and dark brown in 2014; whether 2009 already shows new roofing or works under way cannot be told.",
+    "The register lists a prefabricated concrete roof structure, which suggests an originally flat or low roof; the 2005 image already shows low hips on the north and west wings."
+  ],
+  "follow_up": [
+    "Former use and the year of conversion to a care home; council building permits or the town newspaper of 2006–2013 should say.",
+    "A ground photo from 2003–2007 of the north and west walls.",
+    "Whether the white vehicle at the north-west corner in 2005 belongs to a business in the building."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/H0695/inputs/aerial-2005.png",
+        "query": "Direct inspection at 10 px/m",
+        "outcome": "A nearly square pale roof about 21 × 23 m. Low hip lines run from the north-west corner; the north wing is slightly greyer than the west wing; two small dark red marks near the centre; a lower pale part fills the south-east. Shadow along the north and east sides. A very pale concrete yard about 12 × 22 m on the east side. A white long vehicle at the north-west corner on the drive. South of the building a small pale garden plot with dark squares, then a small hipped roof.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/H0695/evidence/three-years-60m.png",
+        "query": "Side-by-side of the three years, 60 m window",
+        "outcome": "Before 2000: the same square block, evenly pale, with the small building to the south. 2009: same outline, the roof tan-brown, the east yard pale as before.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/H0695/inputs/index.png",
+        "query": "Outline and neighbours",
+        "outcome": "Outline 22.9 × 21.6 m with a step in the east side fits the roof. The small hipped building H0710 stands 3 m south, the garage row H0716 17 m south-east, Ehitajate tn 1 9 m west and Ehitajate tn 2 13 m north across the drive.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=Kunda%20%22Ehitajate%201a%22%20hooldekodu%20endine%20hoone%20saun%20OR%20pesumaja%20OR%20kauplus%20OR%20lasteaed",
+        "query": "Kunda \"Ehitajate 1a\" hooldekodu endine hoone saun OR pesumaja OR kauplus OR lasteaed (run with the session search tool); also the plain query \"Ehitajate 1a\" Kunda",
+        "outcome": "Fourteen and fourteen results: the town care home's statute (a different address, Ehitajate tn 9), register pages of neighbouring housing associations, unrelated papers. Nothing on this building or its earlier use.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%22Ehitajate%201a%22%20%D0%B4%D0%BE%D0%BC%20%D0%BF%D1%80%D0%B5%D1%81%D1%82%D0%B0%D1%80%D0%B5%D0%BB%D1%8B%D1%85%20%D0%B1%D1%8B%D0%B2%D1%88%D0%B5%D0%B5%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B1%D0%B0%D0%BD%D1%8F%20OR%20%D0%BF%D1%80%D0%B0%D1%87%D0%B5%D1%87%D0%BD%D0%B0%D1%8F%20OR%20%D0%BC%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD",
+        "query": "Кунда \"Ehitajate 1a\" дом престарелых бывшее здание баня OR прачечная OR магазин (run with the session search tool)",
+        "outcome": "Ten results on care homes elsewhere. Nothing on this building.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108004514",
+        "query": "Register record 108004514",
+        "outcome": "General care home, existing, one storey, footprint 418 m², net area 350.3 m², volume 1,421 m³; brick, render, sheet-metal roofing, boiler and heat pump, mechanical ventilation. No first-use year and no dated permit in the public record. The technical data describe the converted building.",
+        "refs": [
+          "EHR"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/H0695/inputs",
+        "query": "brief height record, later_lod2.json and wall_profile_2019.json",
+        "outcome": "2009: ground 56.74 m, p95 63.01 m from 133 returns. 2019 model: ground 55.79 m, eaves about 59.7–60.4 m, ridge 63.0 m. Ground 1 m out in 2019: north 56.44 m, east 56.8–56.9 m, south 56.91 m, west 56.28 m.",
+        "refs": [
+          "ALS09",
+          "LOD19",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=1033182",
+        "query": "Oblique frames 143293 (May 2014), 1033182 (September 2016) and 1307784 (June 2017) enlarged at full resolution",
+        "outcome": "The converted building from the north, north-west and south-east. Nothing older than 2014 and no street-level photo found.",
+        "refs": [
+          "F143293",
+          "F1033182",
+          "F1307784"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/H0695/inputs/aerial-2005.png",
+      "pinpoint": "Centre of the crop",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The square roof just right of the centre of the crop, east of the bracket-shaped house.",
+      "observation": "A nearly square pale roof about 21 × 23 m. Low hip lines run from the north-west corner toward the centre; the north wing is a shade greyer than the west wing; two small dark red marks sit near the centre; the south-east quarter is a lower pale surface with a short white strip at its east edge. A black shadow 2–3 m wide lies along the north and east sides. East of the building a very pale concrete yard about 12 × 22 m reaches the street; a white long vehicle stands on the drive at the north-west corner. South of the west wing lies a small plot with pale paths and dark squares, and beside it a small hipped roof.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/H0695/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up.",
+      "observation": "The same square block, evenly pale, with shadow on its west and north sides; the small building to the south is there.",
+      "june_use": "Older than 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/H0695/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up.",
+      "observation": "Same outline; roof tan-brown; pale yard on the east.",
+      "june_use": "Still standing in 2009; roof colour differs from 2005.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/H0695/inputs/index.png",
+      "pinpoint": "Teal outline H0695 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Outline fits the roof.",
+      "observation": "Outline 22.9 × 21.6 m, 426.5 m², axis 104.7°, recorded 2006; register polygon 466 m² with a stepped east side.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "EHR": {
+      "kind": "register",
+      "date": "retrieved 2026-12-19",
+      "basis": "Live building register record. Field dates are later than 2005 except first use.",
+      "location": "records/H0695/evidence/ehr.json",
+      "original_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004514",
+      "pinpoint": "EHR code 108004514, API https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108004514",
+      "credit": "Ehitisregister, Maa- ja Ruumiamet",
+      "observation": "General care home (Üldhooldekodu), existing; no first-use year. One storey, footprint 418 m², net area 350.3 m², volume 1,421 m³. Shallow foundation, brick walls, prefabricated reinforced-concrete ceiling and roof structure, rendered outside, sheet-metal roofing, local heating with boiler and air heat pump, mechanical ventilation.",
+      "june_use": "Identity, first use and construction type. Technical fields describe the later register state.",
+      "target_supported": false
+    },
+    "F143293": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0695/evidence/F143293-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=143293",
+      "pinpoint": "Crop x 4200–4560, y 840–1120 of the 6000 × 4000 frame 2014-05-16-09-46-08",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 143293",
+      "visual_check": "Oblique from the north; south is toward the top. The dark-roofed building at the centre; the small hipped building behind it is H0710.",
+      "observation": "Dark brown roof with ridges along the north and west wings and a paler low roof over the south-east part; one chimney with a metal flue. Cream rendered walls with a dark plinth. The long wall toward the camera has six windows; the west wall has a door with steps. A terrace with seats on the south side and a garden behind. A paved yard on the east.",
+      "june_use": "The converted state nine years after the target.",
+      "target_supported": false
+    },
+    "F1033182": {
+      "kind": "photo",
+      "date": "2016-09-09",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0695/evidence/F1033182-2016-09-09.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1033182",
+      "pinpoint": "Crop x 2500–2940, y 820–1240 of the 7360 × 4912 frame 2016-09-09-10-58-32",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1033182",
+      "visual_check": "Oblique from the north; south is at the top, east at the left. The north wall faces the camera.",
+      "observation": "North wall: cream render, dark red-brown plinth, five dark-framed windows. Dark brown roof on the north and west wings, a tan low roof over the south-east part, one chimney. Paved yard on the east (left), a small tree at the north-east corner, a terrace and lawn on the south, a white van on the lane to the west.",
+      "june_use": "North side eleven years after the target, after conversion.",
+      "target_supported": false
+    },
+    "F1307784": {
+      "kind": "photo",
+      "date": "2017-06-15",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0695/evidence/F1307784-2017-06-15.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1307784",
+      "pinpoint": "Crop x 1080–1640, y 3080–3560 of the 7952 × 5304 frame 2017-06-15-12-40-38",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1307784",
+      "visual_check": "Oblique looking north-west. The south and east sides face the camera.",
+      "observation": "Dark roof now over the whole building with a lower lean-to part in the south-east; cream walls; a blue-grey boarded porch at the south-east corner toward the paved yard; a door with a blue canopy in the south wall; a garden with a round flower bed and a paved terrace on the south-west.",
+      "june_use": "South and east sides twelve years after the target.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/H0695/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 56.74 m, upper returns p95 63.01 m from 133 returns, height 6.27 m.",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    },
+    "LOD19": {
+      "kind": "other",
+      "date": "2019 survey, model updated 2021",
+      "basis": "Dates stated in the file.",
+      "location": "records/H0695/inputs/later_lod2.json",
+      "pinpoint": "ETAK 303750 faces",
+      "credit": "Maa- ja Ruumiamet, 3D building model from 2019 low-altitude laser scanning",
+      "observation": "Shell with ground 55.79 m, eaves about 59.7–60.4 m, ridge 63.0 m.",
+      "june_use": "Later measurement of the shell.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/H0695/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Median ground 1 m out: north 56.44 m, east 56.8–56.9 m, south 56.91 m, west 56.28 m.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "identity_and_use": {
+      "state": "measured_later",
+      "detail": "Building Ehitajate tn 1a, register 108004514, today a general care home; its use in 2005 is not known.",
+      "refs": [
+        "EHR",
+        "MAP"
+      ],
+      "values": {
+        "ehr_code": "108004514"
+      }
+    },
+    "june_existence_and_condition": {
+      "state": "observed",
+      "detail": "Standing in summer 2005 with a whole pale roof and a clean concrete yard on the east.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "inferred",
+      "detail": "Older than 2000. Pale roof in 2005, tan-brown in 2009, dark brown with cream walls and new windows by May 2014: the conversion falls between 2005 and 2014.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "LATE",
+        "F143293"
+      ],
+      "values": {
+        "converted_after": 2005,
+        "converted_by": 2014
+      }
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "measured_later",
+      "detail": "Nearly square block about 22.9 × 21.6 m, long axis 15° south of east, with a 5 m wide step in the east side.",
+      "refs": [
+        "MAP",
+        "EHR"
+      ],
+      "values": {
+        "length_m": 22.9,
+        "width_m": 21.6,
+        "axis_deg": 104.7,
+        "footprint_m2": 418.0
+      }
+    },
+    "construction_and_materials": {
+      "state": "measured_later",
+      "detail": "Brick walls, rendered; prefabricated concrete roof structure. The pale roof covering of 2005 is not identified.",
+      "refs": [
+        "EHR",
+        "A05"
+      ],
+      "values": {
+        "walls": "brick, rendered"
+      }
+    },
+    "basement_plinth_raised_voids": {
+      "state": "inferred",
+      "detail": "A dark plinth band about half a metre high shows in 2016; whether it was there in 2005 is not seen.",
+      "refs": [
+        "F1033182"
+      ],
+      "values": {}
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "measured_later",
+      "detail": "One storey: eaves about 4 m and ridge about 7 m above the 2019 model ground.",
+      "refs": [
+        "LOD19",
+        "EHR"
+      ],
+      "values": {
+        "ground_m": 55.79,
+        "eaves_m": 59.7,
+        "ridge_m": 63.0,
+        "storeys": 1
+      }
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "observed",
+      "detail": "Low-pitched pale roof in 2005 with hip lines from the north-west corner, a north and a west wing and a lower south-east part; two small dark red marks near the centre, probably chimneys.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "inferred",
+      "detail": "North wall toward the drive: five or six windows in 2014–2016; the openings of 2005 are not seen.",
+      "refs": [
+        "F1033182",
+        "F143293"
+      ],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "inferred",
+      "detail": "South wall: a door with a canopy and a terrace in 2017, toward the garden; state in 2005 not seen.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "left_return": {
+      "state": "inferred",
+      "detail": "East side toward the concrete yard, with the stepped south-east part; a boarded porch stands there in 2017.",
+      "refs": [
+        "F1307784",
+        "A05"
+      ],
+      "values": {}
+    },
+    "right_return": {
+      "state": "inferred",
+      "detail": "West wall toward the lane and Ehitajate tn 1: a door with steps in 2014.",
+      "refs": [
+        "F143293"
+      ],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "observed",
+      "detail": "The south-east part is lower than the two wings and has its own roof surface.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "window_and_door_schedule": {
+      "state": "unknown",
+      "detail": "Windows and doors of 2005 are not seen; the 2014–2017 openings belong to the converted building.",
+      "refs": [
+        "F1033182",
+        "A05"
+      ],
+      "values": {}
+    },
+    "balconies_galleries_canopies": {
+      "state": "unknown",
+      "detail": "No canopy can be made out in 2005; those seen in 2017 are later.",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "unknown",
+      "detail": "The 2005 entrance is not seen; the concrete yard on the east suggests the service side was there.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "unknown",
+      "detail": "Cream render in 2014–2017 after conversion; the wall colour of 2005 is not seen.",
+      "refs": [
+        "F1033182"
+      ],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "unknown",
+      "detail": "No sign can be seen and no source names an occupant in 2005.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "inferred",
+      "detail": "Two dark red marks on the 2005 roof and one chimney in 2014–2016 point to a boiler or stoves inside.",
+      "refs": [
+        "A05",
+        "F1033182"
+      ],
+      "values": {}
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "measured_later",
+      "detail": "Nearly level: about 56.3–56.4 m on the west and north, 56.8–56.9 m on the east and south.",
+      "refs": [
+        "WALL19"
+      ],
+      "values": {
+        "west_m": 56.28,
+        "north_m": 56.44,
+        "east_m": 56.84,
+        "south_m": 56.91
+      }
+    },
+    "route_to_street_and_next_junction": {
+      "state": "observed",
+      "detail": "The drive along the north side joins the street junction with the oval green island about 25 m to the east; a lane passes the west side southward.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "observed",
+      "detail": "A very pale concrete yard about 12 × 22 m on the east side, open to the junction; pale drive on the north and west.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "unknown",
+      "detail": "No lamp or pole can be made out in 2005.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "unknown",
+      "detail": "No fence line can be made out around the building in 2005.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "observed",
+      "detail": "A small hipped building 3 m south (H0710) and a row of red and pale garage roofs along the lane to the south-east (H0716).",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "unknown",
+      "detail": "Nothing of the kind can be made out.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "observed",
+      "detail": "A small plot with pale paths and dark squares, like beds, south of the west wing; trees and rough grass further south.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "observed",
+      "detail": "Ehitajate tn 1 across the lane to the west, Ehitajate tn 2 across the drive to the north, the junction with the oval island to the east.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "observed",
+      "detail": "Summer, full leaf; a white long vehicle, van or small bus size, stands at the north-west corner.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "inferred",
+      "detail": "A single-storey brick service building of the old quarter with a concrete yard; its original purpose is not documented.",
+      "refs": [
+        "EHR",
+        "A05"
+      ],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "inferred",
+      "detail": "Outline and roof layout of 2005 match the building photographed in 2014–2017 and the 2019 model; the finishes do not carry back.",
+      "refs": [
+        "A05",
+        "F143293",
+        "LOD19"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [
+    {
+      "id": "O-H0695-YARD-E",
+      "name": "Concrete yard east of the building",
+      "position": "About 641709–641722 E, 6598535–6598558 N",
+      "description": "Very pale hard yard about 12 × 22 m in 2005, open to the junction; paved and partly marked off by 2016.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F1033182"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    },
+    {
+      "id": "O-H0695-PLOT-S",
+      "name": "Small plot south of the west wing",
+      "position": "About 641697–641704 E, 6598527–6598536 N",
+      "description": "Pale paths around dark squares in 2005; a terrace and garden in 2014–2017.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
+      "values": {},
+      "confidence": "low",
+      "also_seen_from": []
+    },
+    {
+      "id": "O-H0695-VEHICLE",
+      "name": "White vehicle at the north-west corner",
+      "position": "About 641696 E, 6598565 N",
+      "description": "White long vehicle, about 6 m, on the drive in the 2005 image.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {},
+      "confidence": "low",
+      "also_seen_from": []
+    },
+    {
+      "id": "O-H0695-ISLAND",
+      "name": "Oval green island in the junction",
+      "position": "About 641743 E, 6598555 N",
+      "description": "Grass oval about 12 × 18 m in the middle of the junction east of the yard in 2005.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    }
+  ],
+  "shared_object_refs": [],
+  "parts": [
+    {
+      "id": "P-ROOF-NW",
+      "name": "Roof over the north and west wings",
+      "position": "L along the north and west sides",
+      "description": "Pale low-pitched roof with hip lines from the north-west corner in 2005; dark brown by 2014.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "LOD19"
+      ],
+      "values": {
+        "model_colour": "pale grey",
+        "ridge_m": 63.0,
+        "eaves_m": 59.7
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-ROOF-SE",
+      "name": "Lower roof over the south-east part",
+      "position": "South-east quarter",
+      "description": "Pale lower surface in 2005; tan low roof in 2014–2016.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F1033182"
+      ],
+      "values": {
+        "model_colour": "pale grey"
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-WALLS",
+      "name": "Outer walls",
+      "position": "All four sides",
+      "description": "Rendered brick, one storey; colour and openings of 2005 not seen.",
+      "status": "inferred",
+      "refs": [
+        "EHR",
+        "F1033182"
+      ],
+      "values": {
+        "storeys": 1,
+        "finish": "render"
+      },
+      "confidence": "low"
+    }
+  ],
+  "validation": [
+    {
+      "test": "Map outline against the 2005 roof",
+      "result": "The square block with the stepped east side fits the roof.",
+      "limitation": "None of note.",
+      "refs": [
+        "MAP",
+        "A05"
+      ]
+    },
+    {
+      "test": "2005 roof layout against the 2014–2017 photos",
+      "result": "Same wings and lower south-east part.",
+      "limitation": "The building was converted in between; walls, openings and colours of 2005 stay unknown.",
+      "refs": [
+        "A05",
+        "F143293",
+        "F1033182"
+      ]
+    }
+  ],
+  "model_limit": "volume"
+}
