@@ -94,8 +94,8 @@ order,id,locator,zone,cell,upstream_action,state,decision,model_limit,brief,reco
 93,H0602,Haljasala,School and western housing,G0415,massing,filed,present,volume,briefs/H0602.md,records/H0602/record.json
 94,H0582,Pargi tn 3,School and western housing,G0415,massing,filed,present,volume,briefs/H0582.md,records/H0582/record.json
 95,H0596,Haljasala,School and western housing,G0415,massing,filed,present,volume,briefs/H0596.md,records/H0596/record.json
-96,G0415,200 m survey square,Boundary sweep,G0415,sweep,open,,,briefs/G0415.md,records/G0415/record.json
-97,H0489,Pioneeri tn 4,Western edge,G0315,massing,open,,,briefs/H0489.md,records/H0489/record.json
+96,G0415,200 m survey square,Boundary sweep,G0415,sweep,filed,limited,,briefs/G0415.md,records/G0415/record.json
+97,H0489,Pioneeri tn 4,Western edge,G0315,massing,started,,,briefs/H0489.md,records/H0489/record.json
 98,H0479,Mäe tn 33,Western edge,G0315,massing,open,,,briefs/H0479.md,records/H0479/record.json
 99,H0475,Mäe tn 33,Western edge,G0315,check,open,,,briefs/H0475.md,records/H0475/record.json
 100,H0503,Mäe tn 33,Western edge,G0315,check,open,,,briefs/H0503.md,records/H0503/record.json

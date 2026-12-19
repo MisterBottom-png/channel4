@@ -1697,6 +1697,22 @@
     "owner": "H0483"
   },
   {
+    "id": "O-G0415-PARGI-STREET",
+    "name": "Pargi street between the west junction and the side road to Tähe street",
+    "position": "Centre line from about 641800 E, 6598678 N to about 642000 E, 6598744 N, bearing about 72°",
+    "description": "Grey asphalt carriageway about 7 m wide, darker and more even than the pale side roads, with a pale footpath 2 m wide behind a grass strip on its north side and no made footpath on the south side. Single dark tree crowns stand in the north grass strip at intervals of 25–30 m. Short pale drives leave it southward to Pargi tn 5 and Pargi tn 3. No vehicle on it in 2005.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "G0415"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",

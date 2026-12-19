@@ -1,0 +1,102 @@
+{
+  "id": "G0415",
+  "target": "2005-06",
+  "automatic_placement": false,
+  "survey_square": {
+    "id": "G0415",
+    "bbox": [
+      641800,
+      6598600,
+      642000,
+      6598800
+    ],
+    "area_m2": 40000.0,
+    "clip": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641800.0,
+            6598600.0
+          ],
+          [
+            641800.0,
+            6598800.0
+          ],
+          [
+            642000.0,
+            6598800.0
+          ],
+          [
+            642000.0,
+            6598600.0
+          ],
+          [
+            641800.0,
+            6598600.0
+          ]
+        ]
+      ]
+    },
+    "members": [
+      "L0694",
+      "H0541",
+      "H0494",
+      "H0524",
+      "H0538",
+      "H0561",
+      "L0752",
+      "H0592",
+      "H0581",
+      "H0569",
+      "H0472",
+      "L0812",
+      "H0588",
+      "H0562",
+      "H0483",
+      "H0609",
+      "L0660",
+      "H0464",
+      "H0603",
+      "H0585",
+      "H0602",
+      "H0582",
+      "H0596"
+    ],
+    "touching": [
+      "H0445",
+      "H0457",
+      "H0464",
+      "H0472",
+      "H0474",
+      "H0483",
+      "H0494",
+      "H0524",
+      "H0538",
+      "H0541",
+      "H0561",
+      "H0562",
+      "H0569",
+      "H0581",
+      "H0582",
+      "H0585",
+      "H0588",
+      "H0592",
+      "H0596",
+      "H0602",
+      "H0603",
+      "H0609",
+      "L0660",
+      "L0694",
+      "L0752",
+      "L0812"
+    ],
+    "point_leads": []
+  },
+  "map_symbol_leads": [],
+  "touching_shapes": "touching_shapes.json",
+  "discoveries_nearby": [],
+  "suggested_queries_only": [
+    "Find roof shapes first. Compare with the plan in a second pass. Inspect each quadrant, including partially covered edges."
+  ]
+}

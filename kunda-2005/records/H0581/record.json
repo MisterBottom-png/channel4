@@ -1,7 +1,7 @@
 {
   "id": "H0581",
   "target": "2005-06",
-  "summary": "A roofless square foundation of about 7.3 × 7.1 m on the lawn 17 m west-south-west of the house Pargi tn 5. In summer 2005 it shows as a pale square rim divided by a pale cross into four cells with dark grass or bushes inside; there is no roof and no wall shadow. It is the base of a small four-compartment building, most likely an old shed or cellar block, removed before 2005. A 2017 photo shows the same low masonry rim overgrown with bushes and young trees. It is to be shown as a ground trace, not as a building.",
+  "summary": "A roofless square foundation of about 7.3 × 7.1 m on the lawn 17 m west-south-west of the house Pargi tn 5. In summer 2005 it shows as a pale square rim divided by a pale cross into four cells with dark grass or bushes inside; there is no roof and no wall shadow. Whatever stood on it was removed before 2005. A 2017 photo shows the same low masonry rim overgrown with bushes and young trees. It is to be shown as a ground trace, not as a building. The older composite image shows a house of the Pargi tn 5 type on this spot before 2000 (footprint about 641865–641884 E, 6598675–6598698 N); the foundation lies inside that footprint, so it is most likely a remnant of that house, such as a cellar or stove base, and not of a shed.",
   "decision": "trace",
   "decision_sources": [
     "A05",
@@ -17,11 +17,13 @@
     "H0569"
   ],
   "conflicts": [
-    "Whether the cells held low walls or only footings in 2005 cannot be measured from above."
+    "Whether the cells held low walls or only footings in 2005 cannot be measured from above.",
+    "Square G0415 found a twin-type house on this spot in the 1993–2000 composite; the 7 × 7 m foundation is far smaller than that house (about 19 × 23 m), so what part of it survives here is open."
   ],
   "follow_up": [
     "What stood on the foundation and when it was taken down.",
-    "A ground photo of the lawn west of Pargi tn 5 before 2009."
+    "A ground photo of the lawn west of Pargi tn 5 before 2009.",
+    "Demolition year of the house west of Pargi tn 5 (probably Pargi tn 7)."
   ],
   "searches": {
     "unmarked_2005": [

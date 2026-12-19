@@ -196,3 +196,9 @@ Last updated 2026-12-19, first research session.
 - L0812 (duplicate of H0457): west half of the shed row. Tähe tn 2 association built a new woodshed in 2020; place not stated.
 - Web searches in Estonian and Russian found nothing on this address. Lead not yet followed: National Archives (ra.ee) plot plans of Kunda borough, 1930s.
 - Next in queue: square G0415 (carry the leads listed above for it: demolished block east of H0538, pale mound, do not record the Pargi street tree row twice, it is O-H0483-TREE-ROW).
+
+## Square G0415 (filed, limited)
+
+- Owns O-G0415-PARGI-STREET.
+- New finding: the 1993–2000 composite shows two more twin-type houses, gone by 2005: one north of Pargi street at about 641855–641873 E, 6598717–6598741 N (land parcel Pargi tn 28 today) and one south of it at about 641865–641884 E, 6598675–6598698 N (probably Pargi tn 7; nothing registered). Foundation H0581 lies inside the southern footprint; its record was amended. Enlarged crop: records/G0415/evidence/early-lost-houses-10x.png. Demolition years not known.
+- Open: pale mound near 641959 E, 6598658 N; small red object at the street edge near 641867 E, 6598709 N.
