@@ -1,0 +1,595 @@
+{
+  "id": "H0131",
+  "target": "2005-06",
+  "summary": "Narrow single-storey shed about 18 × 6.4 m, long axis north–south, between the lawn east of the main building H0125 and the paved yard of the station at Toolse tee 15. In the summer 2005 orthophoto it has a blue-grey gable roof with visible sheet joints. No register record was supplied. A 2013 air photo shows a dark grey roof, a lime-green north end and pale long walls; the roof colour differs from 2005, so the 2013 finish is taken as a later repaint or re-roofing and is not used for June 2005.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP",
+    "ALS09",
+    "F16680"
+  ],
+  "reason": "The roof is on the mapped outline before 2000, in 2005 and in 2009 with laser returns 4 m above ground. Walls are seen only in 2013 after an evident change of finish, so only the volume and roof form are safe.",
+  "linked_ids": [
+    "H0125",
+    "H0140",
+    "H0121",
+    "H0123"
+  ],
+  "conflicts": [
+    "Roof colour: bright before 2000, blue-grey with sheet joints in 2005, dark grey in 2009 and 2013. Either the covering was changed between 2005 and 2009 or a painted metal roof weathered; not settled.",
+    "Map overlap with the later building layer is only 0.62: the later outline is shorter or shifted. The 2005 roof measures about 18 × 6.5 m on the image and fits the 2006 map.",
+    "No register record; use unknown. Its place beside the vehicle yard suggests a garage or store, which is an interpretation."
+  ],
+  "follow_up": [
+    "Register record for year, name and use (EHR search by address).",
+    "East wall toward the paved yard, where garage doors would be: no view.",
+    "Wall finish in 2005: needs a photo from 2003–2007."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/H0131/inputs/aerial-2005.png",
+        "query": "Direct inspection at 4×",
+        "outcome": "Blue-grey gable roof about 18 × 6.5 m, ridge north–south, sheet joints visible, pale edge strip on the west and south, shadow on the north and east. A thin path from H0125 reaches its north-west corner. Small pale structures stand in line south of it.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/H0131/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Side-by-side with 2005",
+        "outcome": "Earlier: bright narrow roof on the same outline. 2009: dark grey roof on the same outline.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/H0131/inputs/index.png",
+        "query": "Outline and neighbours",
+        "outcome": "Outline fits the roof. H0140 is 8 m south, H0121 12 m north-east, H0125 23 m west.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=%22Toolse%20tee%2015%22%20Kunda",
+        "query": "\"Toolse tee 15\" Kunda (session web search tool, 2026-12-19)",
+        "outcome": "One relevant hit: a lease annex for Toolse tee 15 naming the site 'Kunda kordon'. No photo.",
+        "refs": [
+          "DOCS"
+        ]
+      },
+      {
+        "where": "https://www.google.com/search?q=Kunda%20piirivalvekordon%20Toolse%20tee%20kordon%20hoone%20ajalugu%202005",
+        "query": "Kunda piirivalvekordon Toolse tee kordon hoone ajalugu 2005 (session web search tool, 2026-12-19)",
+        "outcome": "Second lease annex for the same address; other hits concern border stations elsewhere. No period photo and no history of the Kunda station.",
+        "refs": [
+          "DOCS"
+        ]
+      },
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=16680",
+        "query": "Oblique frames with a map point within 200 m of 642120 E, 6599415 N; contact sheet of 17 frames viewed",
+        "outcome": "Earliest frames are from 14 May 2013. Frame 16680 shows the whole yard from the west. Nothing from 2003–2007.",
+        "refs": [
+          "F16680"
+        ]
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%D0%BF%D0%BE%D0%B3%D1%80%D0%B0%D0%BD%D0%B7%D0%B0%D1%81%D1%82%D0%B0%D0%B2%D0%B0%20%D0%BA%D0%BE%D1%80%D0%B4%D0%BE%D0%BD%20%D0%BF%D0%BE%D0%B3%D1%80%D0%B0%D0%BD%D0%B8%D1%87%D0%BD%D0%B0%D1%8F%20%D0%BE%D1%85%D1%80%D0%B0%D0%BD%D0%B0%20Toolse%20tee%20%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5",
+        "query": "Кунда погранзастава кордон пограничная охрана Toolse tee здание (session web search tool, 2026-12-19)",
+        "outcome": "Only pages on Toolse castle and Kunda railway station. Nothing on the border station.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=120643064",
+        "query": "Register record of store H0134 at the same address, read for the age of the yard",
+        "outcome": "First use 1962 for the store. No record supplied for this shed.",
+        "refs": [
+          "EHR134"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/H0131/inputs",
+        "query": "brief height record, wall_profile_2019.json",
+        "outcome": "Ground 40.2 m; 26 returns in 2009, 95th percentile 44.22 m (4.0 m above ground). 2019 ground by the walls 40.0–40.3 m.",
+        "refs": [
+          "ALS09",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=16680",
+        "query": "Frame 16680 enlarged over the east part of the yard",
+        "outcome": "North end, west wall and roof seen in 2013. No street-level imagery found.",
+        "refs": [
+          "F16680"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/H0131/inputs/aerial-2005.png",
+      "pinpoint": "Crop at 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The narrow blue-grey roof between the long white roof of H0125 (west) and the square white roof of H0121 (north-east).",
+      "observation": "Blue-grey gable roof about 18 × 6.5 m with regular sheet joints, ridge north–south; pale strip along the west and south edges; shadow 2 m wide on the north and east. West: lawn and the end of a thin diagonal path. East: white paved yard with two dark vehicles and two red oblongs about 1.5 × 4.5 m side by side at its south edge. South: a pale box about 5 × 5 m and then the pale roof of H0140.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/H0131/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Bright narrow roof on the same outline; bright yard east.",
+      "june_use": "Shows the shed is older than 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/H0131/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Dark grey roof on the same outline; gravel yard with parked cars east.",
+      "june_use": "Roof colour changed by 2009.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/H0131/inputs/index.png",
+      "pinpoint": "Teal outline H0131 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Teal outline sits on the blue-grey roof.",
+      "observation": "Outline 18 × 6.4 m.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "F16680": {
+      "kind": "photo",
+      "date": "2013-05-14",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0131/evidence/F16680-2013-05-14.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=16680",
+      "pinpoint": "Crop x 740–1180, y 0–380 of the 1920 px frame; the shed is at the bottom of the crop",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 16680",
+      "visual_check": "Oblique from the west, north to the left. The shed with a lime-green left end lies below (west of) the gravel car park and right of the mast.",
+      "observation": "Low shed with a shallow dark grey gable roof and green fascia; north end wall lime green with one small window; west long wall pale with one small window near the south end; a concrete apron at the north end. Piles of pale rubble lie south of it where small buildings stood in 2005.",
+      "june_use": "Later view (eight years after the target). Used for wall finish, storeys and openings where nothing suggests a change; roof coverings are checked against the 2005 image.",
+      "target_supported": false
+    },
+    "DOCS": {
+      "kind": "document",
+      "date": "2012-10-29 and 2014-01-21",
+      "basis": "Lease date and form date quoted in the search result summaries.",
+      "location": "research/kordon/README.md",
+      "original_url": "https://adr-docs.karlerss.com/x05dJ0ud3osEIeVDSZGCQkJcISxA8PX7/Toolse tee 15, Kunda_Lisa 5_hoone sisekorraeeskiri_PPA.doc.pdf",
+      "pinpoint": "Search result summaries of two lease annexes for Toolse tee 15",
+      "credit": "Riigi Kinnisvara AS lease annexes, mirrored at adr-docs.karlerss.com",
+      "observation": "Lease no. Ü4504/12 of 29 October 2012 lets premises at 'Toolse tee 15, Kunda kordon'; the house rules of 21 January 2014 name an officer of the Kunda kordon as the after-hours contact. The documents themselves were not opened; only the search summaries were read.",
+      "june_use": "Names the site as the Kunda kordon (border guard station) seven years after the target. Use in 2005 is inferred.",
+      "target_supported": false
+    },
+    "EHR134": {
+      "kind": "register",
+      "date": "retrieved 2026-12-19",
+      "basis": "Live building register record of the neighbouring store.",
+      "location": "records/H0134/evidence/ehr.json",
+      "original_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120643064",
+      "pinpoint": "EHR code 120643064 (H0134)",
+      "credit": "Ehitisregister, Maa- ja Ruumiamet",
+      "observation": "Store no. 1, Toolse tee 15, first use 1962.",
+      "june_use": "Age of the yard only; says nothing about this building directly.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/H0131/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 40.22 m; 95th percentile of 26 returns 44.22 m (4.0 m above ground).",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/H0131/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Ground at 1 m from the walls: west 40.03, north 40.06, east 40.17, south 40.28 m.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "identity_and_use": {
+      "state": "inferred",
+      "detail": "Outbuilding of the station yard, probably a garage or store row facing the paved vehicle yard. Not documented.",
+      "refs": [
+        "A05",
+        "DOCS"
+      ],
+      "values": {}
+    },
+    "june_existence_and_condition": {
+      "state": "observed",
+      "detail": "Standing in summer 2005 with a whole blue-grey roof.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "observed",
+      "detail": "Bright roof before 2000, blue-grey in 2005, dark grey in 2009 and 2013; lime-green and pale walls in 2013.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "LATE",
+        "F16680"
+      ],
+      "values": {}
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "measured_later",
+      "detail": "Plain rectangle 18 × 6.4 m (2006 map), long axis 7° east of north.",
+      "refs": [
+        "MAP",
+        "A05"
+      ],
+      "values": {
+        "length_m": 18.0,
+        "width_m": 6.4,
+        "axis_deg": 6.7
+      }
+    },
+    "construction_and_materials": {
+      "state": "unknown",
+      "detail": "No register data. Roof in 2005 looks like sheet with regular joints (metal or asbestos cement).",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "basement_plinth_raised_voids": {
+      "state": "unknown",
+      "detail": "No plinth or cellar opening is known; the walls were seen only from far above in 2013.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "measured_later",
+      "detail": "One low storey; top of returns 4.0 m above ground in 2009.",
+      "refs": [
+        "ALS09",
+        "F16680"
+      ],
+      "values": {
+        "top95_m": 44.22,
+        "ground_m": 40.22
+      }
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "observed",
+      "detail": "Shallow gable roof, ridge along the building. No chimney or vent resolved.",
+      "refs": [
+        "A05",
+        "F16680"
+      ],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "unknown",
+      "detail": "East face to the paved yard. Not seen in any image.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "measured_later",
+      "detail": "West face: pale wall with one small window near the south end in 2013.",
+      "refs": [
+        "F16680"
+      ],
+      "values": {}
+    },
+    "left_return": {
+      "state": "measured_later",
+      "detail": "North end: lime green with one small window and a concrete apron in 2013. Finish in 2005 unknown.",
+      "refs": [
+        "F16680"
+      ],
+      "values": {}
+    },
+    "right_return": {
+      "state": "unknown",
+      "detail": "South end toward H0140. Unseen.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "observed",
+      "detail": "No wing on the 2005 roof outline. A separate pale box about 5 × 5 m stands 2–3 m south of the south end in 2005.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "window_and_door_schedule": {
+      "state": "unknown",
+      "detail": "Two small windows known from 2013 (north end, west wall). Doors unknown.",
+      "refs": [
+        "F16680"
+      ],
+      "values": {}
+    },
+    "balconies_galleries_canopies": {
+      "state": "not_applicable",
+      "detail": "Outbuilding.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "unknown",
+      "detail": "Entrances taken to be on the east from the paved yard; not seen.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "unknown",
+      "detail": "Roof blue-grey in 2005. Walls in 2005 not seen; the green and pale scheme of 2013 matches the repainted station buildings and may be later than 2005.",
+      "refs": [
+        "A05",
+        "F16680"
+      ],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "unknown",
+      "detail": "No sign or lettering can be made out on the shed.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "unknown",
+      "detail": "No vent, flue, meter box or cable entry is visible from above.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "measured_later",
+      "detail": "Level, 40.0–40.3 m.",
+      "refs": [
+        "WALL19"
+      ],
+      "values": {}
+    },
+    "route_to_street_and_next_junction": {
+      "state": "observed",
+      "detail": "The paved yard east of the shed joins a paved drive that runs north to the road, 70 m away.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "observed",
+      "detail": "White hard-paved yard about 40 × 35 m on the east in 2005; lawn on the west; thin diagonal path from H0125 to the north-west corner.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "unknown",
+      "detail": "No lamp post or pole can be told apart from the mast stays and shadows around the shed.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "unknown",
+      "detail": "No fence line shows between the lawn, the shed and the paved yard.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "observed",
+      "detail": "Stands in a row with a small pale box and H0140 to the south, all along the west edge of the paved yard.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "not_applicable",
+      "detail": "Service yard.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "observed",
+      "detail": "Lawn west; a dark shrub or small tree against the east side near the south end; no tall tree touching the roof.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "observed",
+      "detail": "The red and white lattice mast stands about 25 m north-north-east, by H0121; its image lies across H0121 in the 2005 photo.",
+      "refs": [
+        "A05",
+        "F16680"
+      ],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "observed",
+      "detail": "Summer. On the paved yard east of the shed: two dark vehicles and two red oblongs about 1.5 × 4.5 m parked side by side (cars or boats; not identified).",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "unknown",
+      "detail": "Number of bays or doors unknown.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "inferred",
+      "detail": "Roof on the same outline before 2000, in 2005, 2009 and 2013.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "LATE",
+        "F16680"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [
+    {
+      "id": "O-H0131-PAVED-YARD",
+      "name": "Paved vehicle yard of the station",
+      "position": "East of H0131 and H0140, south of H0121, about 40 × 35 m",
+      "description": "White hard paving in 2005 with a drive north to the road; two dark vehicles and two red oblongs on it. Worn gravel with five parked cars in 2013.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "LATE",
+        "F16680"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    }
+  ],
+  "shared_object_refs": [
+    "O-H0125-LAWN"
+  ],
+  "parts": [
+    {
+      "id": "P-ROOF",
+      "name": "Gable roof",
+      "position": "Whole plan",
+      "description": "Shallow gable, ridge north–south, blue-grey sheet with regular joints in 2005.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "model_colour": "blue-grey sheet (2005 image)"
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-WALLS",
+      "name": "Walls",
+      "position": "All sides",
+      "description": "Single low storey. Finish in 2005 unknown; pale long wall and lime-green north end in 2013.",
+      "status": "measured_later",
+      "refs": [
+        "F16680",
+        "ALS09"
+      ],
+      "values": {},
+      "confidence": "low"
+    }
+  ],
+  "validation": [
+    {
+      "test": "2006 map outline against the 2005 roof",
+      "result": "18 × 6.4 m outline covers the roof.",
+      "limitation": "Later building layer overlaps only 0.62.",
+      "refs": [
+        "MAP",
+        "A05"
+      ]
+    },
+    {
+      "test": "Roof colour through time",
+      "result": "Blue-grey 2005, dark grey 2009 and 2013.",
+      "limitation": "Different sensors and seasons.",
+      "refs": [
+        "A05",
+        "LATE",
+        "F16680"
+      ]
+    }
+  ],
+  "model_limit": "volume"
+}

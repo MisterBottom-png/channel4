@@ -227,6 +227,12 @@ H0125,follow_up,Eaves and ridge heights from the 2009 point cloud if the raw poi
 H0125,conflicts,"No building-register record is attached (the brief has no EHR code and marks identity to be checked). Name, building year and construction are therefore not documented; the form (long single-storey block with a central porch) and the site name suggest a barracks or station building of the Soviet border guard, which is an interpretation."
 H0125,conflicts,The 2009 laser height (7.6 m above ground at the 95th percentile) may include the three chimneys or nearby tree crowns; eaves and ridge are not separated.
 H0125,conflicts,"The 2013 photo shows flaking roof sheet and a neglected look; in 2005 the roof is clean and bright and the forecourt swept, so the building was probably in use in 2005. Not documented."
+H0131,follow_up,"Register record for year, name and use (EHR search by address)."
+H0131,follow_up,"East wall toward the paved yard, where garage doors would be: no view."
+H0131,follow_up,Wall finish in 2005: needs a photo from 2003–2007.
+H0131,conflicts,"Roof colour: bright before 2000, blue-grey with sheet joints in 2005, dark grey in 2009 and 2013. Either the covering was changed between 2005 and 2009 or a painted metal roof weathered; not settled."
+H0131,conflicts,Map overlap with the later building layer is only 0.62: the later outline is shorter or shifted. The 2005 roof measures about 18 × 6.5 m on the image and fits the 2006 map.
+H0131,conflicts,"No register record; use unknown. Its place beside the vehicle yard suggests a garage or store, which is an interpretation."
 H0514,follow_up,"Find any photograph of the north-west entrance face. Try the Facebook group ""Koidu 87 Kunda"" found in a search (not opened; do not request access to a closed group)."
 H0514,follow_up,Find a 2003–2007 view of the walls.
 H0514,follow_up,Identify the red-orange elongated object at the roadside north of the block in 2005.

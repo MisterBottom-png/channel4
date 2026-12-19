@@ -1,0 +1,94 @@
+{
+  "id": "G0511",
+  "target": "2005-06",
+  "automatic_placement": false,
+  "survey_square": {
+    "id": "G0511",
+    "bbox": [
+      642000,
+      6599400,
+      642200,
+      6599600
+    ],
+    "area_m2": 40000.0,
+    "clip": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            642000.0,
+            6599400.0
+          ],
+          [
+            642000.0,
+            6599600.0
+          ],
+          [
+            642200.0,
+            6599600.0
+          ],
+          [
+            642200.0,
+            6599400.0
+          ],
+          [
+            642000.0,
+            6599400.0
+          ]
+        ]
+      ]
+    },
+    "members": [
+      "H0134",
+      "H0125",
+      "H0131"
+    ],
+    "touching": [
+      "H0125",
+      "H0131",
+      "H0134",
+      "L0744"
+    ],
+    "point_leads": [
+      "S1151",
+      "S1153"
+    ]
+  },
+  "map_symbol_leads": [
+    {
+      "kirjeldus": "kerge torn",
+      "tekst": "KTORN1",
+      "igds_color": 0,
+      "id": "S1151",
+      "year_hint": 2006,
+      "geometry_3301": {
+        "type": "Point",
+        "coordinates": [
+          642175.9,
+          6599486.2
+        ]
+      },
+      "layer": "symbols"
+    },
+    {
+      "kirjeldus": "raadiomast",
+      "tekst": "TVMAS1",
+      "igds_color": 0,
+      "id": "S1153",
+      "year_hint": 2006,
+      "geometry_3301": {
+        "type": "Point",
+        "coordinates": [
+          642174.6,
+          6599400.4
+        ]
+      },
+      "layer": "symbols"
+    }
+  ],
+  "touching_shapes": "touching_shapes.json",
+  "discoveries_nearby": [],
+  "suggested_queries_only": [
+    "Find roof shapes first. Compare with the plan in a second pass. Inspect each quadrant, including partially covered edges."
+  ]
+}

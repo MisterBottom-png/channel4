@@ -222,7 +222,7 @@ Roof, porch and south block agree between the 2005 plan view and the 2013 obliqu
 - **refs**  ["A05", "EARLY"]
 - **values**  {}
 - **confidence**  medium
-- **also seen from**  []
+- **also seen from**  ["H0131"]
 
 ## Shared object refs
 

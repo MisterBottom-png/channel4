@@ -973,8 +973,26 @@
     ],
     "values": {},
     "confidence": "medium",
-    "also_seen_from": [],
+    "also_seen_from": [
+      "H0131"
+    ],
     "owner": "H0125"
+  },
+  {
+    "id": "O-H0131-PAVED-YARD",
+    "name": "Paved vehicle yard of the station",
+    "position": "East of H0131 and H0140, south of H0121, about 40 × 35 m",
+    "description": "White hard paving in 2005 with a drive north to the road; two dark vehicles and two red oblongs on it. Worn gravel with five parked cars in 2013.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE",
+      "F16680"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0131"
   },
   {
     "id": "O-H0514-ROAD-NW",

@@ -1,0 +1,419 @@
+{
+  "id": "H0131",
+  "target": "2005-06",
+  "status": "unreviewed",
+  "upstream_action": "massing",
+  "automatic_placement": false,
+  "checks": [],
+  "town_frame": "EPSG:3301 in metres. X=E-643000, Y=absolute elevation, Z=6598500-N. Check winding after conversion.",
+  "town_xz_closed_rings": [
+    [
+      [
+        -808.2,
+        -907.4
+      ],
+      [
+        -806.1,
+        -925.3
+      ],
+      [
+        -799.8,
+        -924.4
+      ],
+      [
+        -801.9,
+        -906.7
+      ],
+      [
+        -808.2,
+        -907.4
+      ]
+    ]
+  ],
+  "building_record": {
+    "id": "H0131",
+    "zone": "Northern terraces",
+    "epk_year": 2006,
+    "kind": "Ancillary or industrial",
+    "e": 642195.99,
+    "n": 6599415.96,
+    "long_m": 18,
+    "short_m": 6.4,
+    "area_m2": 113.8,
+    "axis_deg": 6.7,
+    "match_iou": 0.617,
+    "parcel_now": "Toolse tee 15",
+    "addr_now": "Toolse tee 15",
+    "etak": 301221,
+    "ehr": null,
+    "name_now": null,
+    "first_use": null,
+    "levels_now": null,
+    "etak_h": 4,
+    "etak_kind": "Kõrval- või tootmishoone",
+    "ehr_h": null,
+    "use_now": null,
+    "ehr_url": null,
+    "locator": "Toolse tee 15",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.511641,
+    "lat": 59.508427,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 28.6,
+    "aerial_rgb": "#a5b2b0",
+    "pixel_count": 292,
+    "luma_iqr": 17.9,
+    "near_axis_m": 42.4,
+    "near_axis_type": "tänava telg",
+    "als": null,
+    "lod_update": null,
+    "lod_h": null,
+    "ground_model_m": null,
+    "top_model_m": null,
+    "pitch_model_deg": null,
+    "roof_patches_model": null,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            642191.8,
+            6599407.4
+          ],
+          [
+            642193.9,
+            6599425.3
+          ],
+          [
+            642200.2,
+            6599424.4
+          ],
+          [
+            642198.1,
+            6599406.7
+          ],
+          [
+            642191.8,
+            6599407.4
+          ]
+        ]
+      ]
+    }
+  },
+  "height_record": {
+    "id": "H0131",
+    "locator": "Toolse tee 15",
+    "zone": "Northern terraces",
+    "E": 642195.99,
+    "N": 6599415.96,
+    "kind": "Ancillary or industrial",
+    "action": "massing",
+    "aerial05": "form",
+    "match_iou": 0.617,
+    "status": "paired",
+    "ground_2009_m": 40.22,
+    "edge_p10_m": 40.12,
+    "edge_p90_m": 40.34,
+    "edge_relief_m": 0.22,
+    "edge_support_p90_m": 1.54,
+    "centroid_ground_m": 40.36,
+    "ground_check_late_m": 40.27,
+    "returns_2009": 26,
+    "hull_fraction": 0.76,
+    "object_z50_m": 43.96,
+    "object_z95_m": 44.22,
+    "object_h95_m": 4.0,
+    "lod_height_m": null,
+    "lod_ground_m": null,
+    "lod_top_m": null,
+    "lod_scan": null,
+    "etak_height_m": 4,
+    "ehr_height_m": null,
+    "levels_later": null,
+    "height_for_preview_m": 4.0,
+    "height_confirmed_2005_m": null,
+    "first_floor_z_2005_m": null,
+    "entrance_step_count_2005": null,
+    "scene_flags": [],
+    "review_flags": [],
+    "near_edge_2019_p10_m": 40.03,
+    "near_edge_2019_p90_m": 40.22,
+    "profile_stations_2019": 47,
+    "stations_with_near_far_2019": 47,
+    "offsets_to_check_2019": 0
+  },
+  "timeline": [],
+  "evidence": "evidence.json",
+  "research_needed": {
+    "presence_in_june": null,
+    "physical_system": null,
+    "roof_and_parapet": null,
+    "floor_spacing": null,
+    "floor_datum": null,
+    "front": null,
+    "rear": null,
+    "end_1": null,
+    "end_2": null,
+    "entrances": null,
+    "raised_parts": null,
+    "window_joinery": null,
+    "balconies": null,
+    "finish": null,
+    "yard_objects": null,
+    "access": null,
+    "landscape": null,
+    "known_changes": null,
+    "validation_views": null
+  },
+  "observations": [],
+  "inferred_model_choices": [],
+  "conflicts": [],
+  "unresolved": [],
+  "later_technical": null,
+  "later_lod2": null,
+  "wall_profile_2019": "wall_profile_2019.json",
+  "context_index": {
+    "id": "H0131",
+    "cell": "G0511",
+    "where": "Toolse tee 15",
+    "zone": "Northern terraces",
+    "kind": "Ancillary or industrial",
+    "action": "massing",
+    "bbox": [
+      642191.8,
+      6599406.7,
+      642200.2,
+      6599425.3
+    ],
+    "same_locator": [
+      "H0121",
+      "H0123",
+      "H0125",
+      "H0134",
+      "H0140",
+      "H0141"
+    ],
+    "neighbours": [
+      [
+        "H0140",
+        8.51
+      ],
+      [
+        "H0121",
+        12.11
+      ],
+      [
+        "H0125",
+        23.28
+      ],
+      [
+        "H0141",
+        34.31
+      ],
+      [
+        "H0123",
+        41.2
+      ]
+    ],
+    "context": [
+      [
+        "A0810",
+        0.0
+      ],
+      [
+        "S1152",
+        12.47
+      ],
+      [
+        "S1153",
+        18.57
+      ],
+      [
+        "T0084",
+        20.99
+      ],
+      [
+        "A0806",
+        29.96
+      ],
+      [
+        "R2071",
+        29.96
+      ],
+      [
+        "S1469",
+        30.38
+      ],
+      [
+        "A0805",
+        35.69
+      ],
+      [
+        "R2183",
+        35.69
+      ],
+      [
+        "A0788",
+        35.89
+      ],
+      [
+        "R2072",
+        35.89
+      ],
+      [
+        "R2973",
+        35.89
+      ],
+      [
+        "R2070",
+        36.79
+      ],
+      [
+        "A0463",
+        39.43
+      ],
+      [
+        "R2979",
+        39.43
+      ],
+      [
+        "R2975",
+        42.42
+      ],
+      [
+        "R2370",
+        44.44
+      ],
+      [
+        "A0809",
+        45.44
+      ],
+      [
+        "R2978",
+        45.44
+      ],
+      [
+        "R2371",
+        49.92
+      ],
+      [
+        "R2976",
+        49.92
+      ],
+      [
+        "A0807",
+        52.6
+      ],
+      [
+        "R2390",
+        52.6
+      ],
+      [
+        "R2981",
+        52.6
+      ],
+      [
+        "A0796",
+        57.04
+      ],
+      [
+        "R2377",
+        57.04
+      ],
+      [
+        "R2974",
+        57.04
+      ],
+      [
+        "R2977",
+        58.99
+      ],
+      [
+        "S1164",
+        59.71
+      ]
+    ],
+    "checks": [
+      "shared locator"
+    ]
+  },
+  "map_features_60m": "map_features_60m.json",
+  "nearby_candidates": [
+    {
+      "id": "H0140",
+      "locator": "Toolse tee 15",
+      "bearing_from_bbox_centres_deg": 182.3,
+      "distance_m": 8.51,
+      "action": "massing"
+    },
+    {
+      "id": "H0121",
+      "locator": "Toolse tee 15",
+      "bearing_from_bbox_centres_deg": 53.8,
+      "distance_m": 12.11,
+      "action": "massing"
+    },
+    {
+      "id": "H0125",
+      "locator": "Toolse tee 15",
+      "bearing_from_bbox_centres_deg": 288.4,
+      "distance_m": 23.28,
+      "action": "massing"
+    },
+    {
+      "id": "H0141",
+      "locator": "Toolse tee 15",
+      "bearing_from_bbox_centres_deg": 239.5,
+      "distance_m": 34.31,
+      "action": "massing"
+    },
+    {
+      "id": "H0123",
+      "locator": "Toolse tee 15",
+      "bearing_from_bbox_centres_deg": 74.4,
+      "distance_m": 41.2,
+      "action": "massing"
+    }
+  ],
+  "framing": "60 m from outline is an index only. Inspect the complete yard, adjoining streets and every connected approach.",
+  "discoveries_nearby": [],
+  "suggested_queries_only": [
+    "\"Kunda\" \"Toolse tee 15\" 2005 foto",
+    "\"Kunda\" \"Toolse tee 15\" remont renoveerimine ühistu",
+    "Kunda Toolse tee 15 õu hoov mänguväljak 2003 2004 2006 2007",
+    "Кунда \"Toolse tee 15\" старые фотографии 2005 двор",
+    "Кунда Toolse tee 15 улица ремонт дома фото видео",
+    "Kunda \"Toolse tee 15\" vaade 2005"
+  ],
+  "nearby_classes": {
+    "eraõu": 1,
+    "raadiomast": 2,
+    "ehitise selgitav kiri": 1,
+    "haljasala": 2,
+    "kapitaalne piirdeaed": 7,
+    "õu": 1,
+    "mets": 4,
+    "jalgrada": 2,
+    "teedeala": 1,
+    "tänava/platsi serv": 3,
+    "tänava telg": 3,
+    "kohalik tee": 1,
+    "okasmets": 1
+  },
+  "notes": [],
+  "part_notes": [],
+  "additional_review": [],
+  "raised_edge_leads": []
+}

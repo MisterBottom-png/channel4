@@ -1,0 +1,378 @@
+[
+  {
+    "id": "H0125",
+    "zone": "Northern terraces",
+    "epk_year": 2006,
+    "kind": "Ancillary or industrial",
+    "e": 642163.45,
+    "n": 6599427.27,
+    "long_m": 44.5,
+    "short_m": 16.1,
+    "area_m2": 605,
+    "axis_deg": 6.3,
+    "match_iou": 0,
+    "parcel_now": "Toolse tee 15",
+    "addr_now": null,
+    "etak": null,
+    "ehr": null,
+    "name_now": null,
+    "first_use": null,
+    "levels_now": null,
+    "etak_h": null,
+    "etak_kind": null,
+    "ehr_h": null,
+    "use_now": null,
+    "ehr_url": null,
+    "locator": "Toolse tee 15",
+    "locator_source": "Parcel",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.511074,
+    "lat": 59.508539,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 69.6,
+    "aerial_rgb": "#e1e7df",
+    "pixel_count": 2095,
+    "luma_iqr": 10.3,
+    "near_axis_m": 22.2,
+    "near_axis_type": "tänava telg",
+    "als": null,
+    "lod_update": null,
+    "lod_h": null,
+    "ground_model_m": null,
+    "top_model_m": null,
+    "pitch_model_deg": null,
+    "roof_patches_model": null,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            642159.8,
+            6599449.4
+          ],
+          [
+            642172.9,
+            6599448.1
+          ],
+          [
+            642168.4,
+            6599407.6
+          ],
+          [
+            642165.8,
+            6599407.9
+          ],
+          [
+            642165.3,
+            6599404.2
+          ],
+          [
+            642157.3,
+            6599405.2
+          ],
+          [
+            642157.7,
+            6599408.9
+          ],
+          [
+            642154.5,
+            6599409.2
+          ],
+          [
+            642156.3,
+            6599425.1
+          ],
+          [
+            642154.2,
+            6599425.3
+          ],
+          [
+            642155.2,
+            6599434.7
+          ],
+          [
+            642158.2,
+            6599434.4
+          ],
+          [
+            642159.8,
+            6599449.4
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H0131",
+    "zone": "Northern terraces",
+    "epk_year": 2006,
+    "kind": "Ancillary or industrial",
+    "e": 642195.99,
+    "n": 6599415.96,
+    "long_m": 18,
+    "short_m": 6.4,
+    "area_m2": 113.8,
+    "axis_deg": 6.7,
+    "match_iou": 0.617,
+    "parcel_now": "Toolse tee 15",
+    "addr_now": "Toolse tee 15",
+    "etak": 301221,
+    "ehr": null,
+    "name_now": null,
+    "first_use": null,
+    "levels_now": null,
+    "etak_h": 4,
+    "etak_kind": "Kõrval- või tootmishoone",
+    "ehr_h": null,
+    "use_now": null,
+    "ehr_url": null,
+    "locator": "Toolse tee 15",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.511641,
+    "lat": 59.508427,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 28.6,
+    "aerial_rgb": "#a5b2b0",
+    "pixel_count": 292,
+    "luma_iqr": 17.9,
+    "near_axis_m": 42.4,
+    "near_axis_type": "tänava telg",
+    "als": null,
+    "lod_update": null,
+    "lod_h": null,
+    "ground_model_m": null,
+    "top_model_m": null,
+    "pitch_model_deg": null,
+    "roof_patches_model": null,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            642191.8,
+            6599407.4
+          ],
+          [
+            642193.9,
+            6599425.3
+          ],
+          [
+            642200.2,
+            6599424.4
+          ],
+          [
+            642198.1,
+            6599406.7
+          ],
+          [
+            642191.8,
+            6599407.4
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H0134",
+    "zone": "Northern terraces",
+    "epk_year": 2006,
+    "kind": "Ancillary or industrial",
+    "e": 642093.13,
+    "n": 6599408.07,
+    "long_m": 24.8,
+    "short_m": 9.9,
+    "area_m2": 243.3,
+    "axis_deg": 7.4,
+    "match_iou": 0.829,
+    "parcel_now": "Toolse tee 15",
+    "addr_now": "Toolse tee 15",
+    "etak": 301423,
+    "ehr": "120643064",
+    "name_now": "Ladu nr.1",
+    "first_use": 1962,
+    "levels_now": null,
+    "etak_h": 7,
+    "etak_kind": "Kõrval- või tootmishoone",
+    "ehr_h": null,
+    "use_now": "Reoveepuhasti hoone",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120643064",
+    "locator": "Toolse tee 15",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.50982,
+    "lat": 59.50839,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 39.9,
+    "aerial_rgb": "#babdb1",
+    "pixel_count": 776,
+    "luma_iqr": 37.9,
+    "near_axis_m": 56.4,
+    "near_axis_type": "kohalik tee",
+    "als": null,
+    "lod_update": null,
+    "lod_h": null,
+    "ground_model_m": null,
+    "top_model_m": null,
+    "pitch_model_deg": null,
+    "roof_patches_model": null,
+    "reg_technical": 1,
+    "roof_now": "fibre-cement sheet",
+    "wall_now": "brick or small block",
+    "finish_now": "none recorded",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            642086.7,
+            6599396.5
+          ],
+          [
+            642089.8,
+            6599421
+          ],
+          [
+            642099.6,
+            6599419.6
+          ],
+          [
+            642096.4,
+            6599395.1
+          ],
+          [
+            642086.7,
+            6599396.5
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "L0744",
+    "zone": "Northern terraces",
+    "epk_year": null,
+    "kind": "Residential or public",
+    "e": 642041.74,
+    "n": 6599400.31,
+    "long_m": 34,
+    "short_m": 12.4,
+    "area_m2": 398.7,
+    "axis_deg": 58.4,
+    "match_iou": 0,
+    "parcel_now": "Astangu tn 12",
+    "addr_now": "Astangu tn 12",
+    "etak": 6124411,
+    "ehr": "120558133",
+    "name_now": "Kahepereelamu",
+    "first_use": 2011,
+    "levels_now": 2,
+    "etak_h": 7,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": 6.1,
+    "use_now": "11212 Kahe korteriga elamu",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120558133",
+    "locator": "Astangu tn 12",
+    "locator_source": "ETAK",
+    "source": "REG",
+    "sheet": null,
+    "boundary_inside_pct": 100,
+    "lon": 26.508908,
+    "lat": 59.508338,
+    "aerial05": "unresolved",
+    "action": "exclude_later",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 52.3,
+    "aerial_rgb": "#354041",
+    "pixel_count": 1323,
+    "luma_iqr": 39,
+    "near_axis_m": 64.9,
+    "near_axis_type": "pinnastee",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 6.68,
+    "ground_model_m": 40.41,
+    "top_model_m": 47.09,
+    "pitch_model_deg": 1.3,
+    "roof_patches_model": 3,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            642031.6,
+            6599386.67
+          ],
+          [
+            642027.32,
+            6599393.62
+          ],
+          [
+            642026.48,
+            6599393.1
+          ],
+          [
+            642024.27,
+            6599396.68
+          ],
+          [
+            642053.23,
+            6599414.51
+          ],
+          [
+            642055.53,
+            6599410.77
+          ],
+          [
+            642054.06,
+            6599409.86
+          ],
+          [
+            642058.24,
+            6599403.07
+          ],
+          [
+            642031.6,
+            6599386.67
+          ]
+        ]
+      ]
+    }
+  }
+]
