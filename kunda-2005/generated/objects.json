@@ -2801,7 +2801,8 @@
     "values": {},
     "confidence": "medium",
     "also_seen_from": [
-      "H0701"
+      "H0701",
+      "H0716"
     ],
     "owner": "H0695"
   },
@@ -2905,5 +2906,33 @@
     "confidence": "low",
     "also_seen_from": [],
     "owner": "H0710"
+  },
+  {
+    "id": "O-H0716-LANE",
+    "name": "Lane along the garage fronts",
+    "position": "From the junction at about 641735 E, 6598545 N south-south-west to about 641712 E, 6598470 N",
+    "description": "Pale lane about 6 m wide in 2005, leaving the junction past the garages toward the allotments.",
+    "status": "observed",
+    "refs": [
+      "A05"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0716"
+  },
+  {
+    "id": "O-H0716-PLOT-SW",
+    "name": "Tilled plot south-west of the row",
+    "position": "About 641697–641718 E, 6598459–6598509 N",
+    "description": "Dark brown tilled ground with fine rows, about 20 × 50 m, in 2005.",
+    "status": "observed",
+    "refs": [
+      "A05"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0716"
   }
 ]

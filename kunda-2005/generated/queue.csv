@@ -147,7 +147,7 @@ order,id,locator,zone,cell,upstream_action,state,decision,model_limit,brief,reco
 146,H0701,Pargi põik 3,Western edge,G0316,massing,filed,present,partial_detail,briefs/H0701.md,records/H0701/record.json
 147,H0702,Ehitajate tn 1,Western edge,G0316,massing,filed,present,partial_detail,briefs/H0702.md,records/H0702/record.json
 148,H0710,Ehitajate tn 1b,Western edge,G0316,massing,filed,present,partial_detail,briefs/H0710.md,records/H0710/record.json
-149,H0716,Maakoha tee,Western edge,G0316,massing,open,,,briefs/H0716.md,records/H0716/record.json
+149,H0716,Maakoha tee,Western edge,G0316,massing,filed,present,partial_detail,briefs/H0716.md,records/H0716/record.json
 150,G0316,200 m survey square,Boundary sweep,G0316,sweep,open,,,briefs/G0316.md,records/G0316/record.json
 151,H0780,Vana kalmistu,School and western housing,G0416,check,open,,,briefs/H0780.md,records/H0780/record.json
 152,G0416,200 m survey square,Boundary sweep,G0416,sweep,open,,,briefs/G0416.md,records/G0416/record.json

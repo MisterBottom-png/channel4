@@ -386,3 +386,8 @@ Last updated 2026-12-19, first research session.
 - Register 108004244 found by address lookup: "ladu /end raadioamatöör.klubi/" (warehouse, former radio amateurs' club). Square 9.5 × 10 m, one storey, steep hipped roof (top 6 m), white render in 2014; decaying by 2016.
 - OPEN: when the club used it; a thin dark line north of it in 2005 (O-H0710-LINE-N) may be a mast shadow. Searches ET and RU for a Kunda radio club found nothing; try erau.ee history pages directly.
 - Shares O-H0695-YARD-E.
+
+## H0716 garage row on Maakoha tee — filed (present, partial_detail)
+
+- About ten separate sheet-metal box garages, 33 × 6 m strip, doors east to the lane. 2005 roofs from the north: cream, red-brown, red-brown, cream, white, red-brown, white, dark gap, pale. Unregistered. Shares O-H0695-ISLAND.
+- Objects: O-H0716-LANE, O-H0716-PLOT-SW (tilled plot; belongs to the allotment squares G0316/G0317 edge).

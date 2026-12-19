@@ -1,0 +1,633 @@
+{
+  "id": "H0716",
+  "target": "2005-06",
+  "summary": "A row of about ten single sheet-metal box garages stands along the west side of the lane that leaves the old-quarter junction southward (Maakoha tee), east of Ehitajate tn 1a and 1b. In summer 2005 the row is about 33 m long and 6 m deep, with roofs alternating red-brown and pale. The same row stands in 2014–2017 with red, brown and grey boxes and double doors facing east to the lane. The boxes are not registered; their number and colours in 2005 are read from the roofs only.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP",
+    "F1033182"
+  ],
+  "reason": "The 2005 orthophoto shows the row of separate small roofs on the map outline; a row stands there before 2000, in 2009 and in the photos of 2014–2017.",
+  "linked_ids": [
+    "H0710",
+    "H0695",
+    "H0701"
+  ],
+  "conflicts": [
+    "Number of boxes: eight or nine roof fields can be told apart in 2005, about ten boxes in 2016–2017; boxes may have been added or swapped.",
+    "No register entry and no address of its own; the brief locator is only the street name."
+  ],
+  "follow_up": [
+    "A ground photo of the door fronts along the lane.",
+    "Whether single boxes were replaced between 2005 and 2014."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/H0716/inputs/aerial-2005.png",
+        "query": "Direct inspection, 40 m window enlarged",
+        "outcome": "A straight row about 33 m long and 5.5–6 m deep, leaning 13° east of north, made of separate roof fields about 3–3.5 m wide. From the north: cream, red-brown, red-brown, cream, white, red-brown, white, a darker gap or low box, then one pale box at the south end. A shadow line along the east fronts. Bushes behind on the west; the pale lane in front.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/H0716/evidence/three-years-40m.png",
+        "query": "Side-by-side of the three years, 40 m window",
+        "outcome": "Before 2000: a pale ribbed strip at the same place, already a row. 2009: the row is there, the single roofs blurred in pale and reddish tones.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/H0716/inputs/index.png",
+        "query": "Outline and neighbours",
+        "outcome": "Map outline 33.2 × 6.3 m, a single strip. Ehitajate tn 1b lies 9 m west, the warehouse Pargi põik 3 32 m east across the lane and junction.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=Kunda%20Ehitajate%20t%C3%A4nav%20Maakoha%20tee%20plekkgaraa%C5%BEid%20garaa%C5%BEiboksid%20vana%20linnaosa%20garaa%C5%BE%20m%C3%BC%C3%BCk",
+        "query": "Kunda Ehitajate tänav Maakoha tee plekkgaraažid garaažiboksid vana linnaosa garaaž müük (run with the session search tool)",
+        "outcome": "Thirteen results: flat and commercial listings in Kunda and unrelated foreign listings. Nothing on these garages.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%D0%BC%D0%B5%D1%82%D0%B0%D0%BB%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%B3%D0%B0%D1%80%D0%B0%D0%B6%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20Ehitajate%20OR%20%22Maakoha%20tee%22%20%D0%B3%D0%B0%D1%80%D0%B0%D0%B6%D0%B8%20%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B9%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%20%D0%9A%D1%83%D0%BD%D0%B4%D0%B0",
+        "query": "Кунда металлический гараж продажа Ehitajate OR \"Maakoha tee\" гаражи старый город Кунда (run with the session search tool)",
+        "outcome": "Nine results, all garage listings in other countries. Nothing on Kunda.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://livekluster.ehr.ee/api/geoinfo/v1/getgeoobjectsbyaddress?address=Kunda%20Ehitajate%20tn%201b",
+        "query": "Register address lookups for the neighbouring plots",
+        "outcome": "The plot of Ehitajate tn 1b ends at about 641723.7 E on its east side, at the back of the row; no register building covers the garages.",
+        "refs": [
+          "CAD"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/H0716/inputs",
+        "query": "brief height record and wall_profile_2019.json",
+        "outcome": "2009: ground 57.79 m, p95 60.3 m from 49 returns, height 2.51 m. Ground 1 m out in 2019: east front 57.59 m, north end 57.47 m, south end 57.99 m, west back 57.35–57.8 m.",
+        "refs": [
+          "ALS09",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=1307784",
+        "query": "Oblique frames 143293 (May 2014), 1033182 (September 2016) and 1307784 (June 2017) enlarged at full resolution",
+        "outcome": "The row from the north, from above and from the south-east with the door fronts. Nothing older than 2014 and no street-level photo found.",
+        "refs": [
+          "F143293",
+          "F1033182",
+          "F1307784"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/H0716/inputs/aerial-2005.png",
+      "pinpoint": "Centre of the crop",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The striped red and pale strip at the centre of the crop, west of the lane.",
+      "observation": "A straight row about 33 m long and 5.5–6 m deep leaning 13° east of north, made of separate roof fields each about 3–3.5 m wide. From the north the fields read cream, red-brown, red-brown, cream, white, red-brown, white, then a darker gap or low box and one pale box at the south end. A thin shadow runs along the east fronts and a wider one at the north end. Green bushes lie behind the row on the west; the pale lane runs along the east fronts and widens into the junction at the north end.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/H0716/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up.",
+      "observation": "A pale ribbed strip at the same place with a shadow on its west side.",
+      "june_use": "A garage row stood here before 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/H0716/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up.",
+      "observation": "Row at the same place, roofs blurred pale and reddish.",
+      "june_use": "Still there in 2009.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/H0716/inputs/index.png",
+      "pinpoint": "Teal outline H0716 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Outline fits the row.",
+      "observation": "Outline 33.2 × 6.3 m, 208.2 m², axis 12.9°, recorded 2006.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "CAD": {
+      "kind": "register",
+      "date": "read 2026-12-19",
+      "basis": "Address lookup as served on the retrieval date.",
+      "location": "https://livekluster.ehr.ee/api/geoinfo/v1/getgeoobjectsbyaddress?address=Kunda%20Ehitajate%20tn%201b",
+      "pinpoint": "Cadastral unit 34501:005:0018 and building 108004244",
+      "credit": "Estonian Building Register and Land Board",
+      "observation": "The plot of Ehitajate tn 1b has its east corners at about 641719.3 E, 6598510.8 N and 641723.7 E, 6598531.4 N; the only building on it is the former club 108004244. The garage row is not a register object.",
+      "june_use": "Shows the row is unregistered and stands on or beside the plot edge; nothing on 2005 by itself.",
+      "target_supported": false
+    },
+    "F143293": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0716/evidence/F143293-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=143293",
+      "pinpoint": "Crop x 4100–4320, y 740–920 of the 6000 × 4000 frame 2014-05-16-09-46-08",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 143293",
+      "visual_check": "Oblique from the north; south is toward the top. The row runs from the centre to the upper right; the paved yard of the care home is at the lower right.",
+      "observation": "Separate boxes with low roofs in red-brown and rust, the northern one with pale patches; dark door fronts toward the lane on the left.",
+      "june_use": "The row nine years after the target.",
+      "target_supported": false
+    },
+    "F1033182": {
+      "kind": "photo",
+      "date": "2016-09-09",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0716/evidence/F1033182-2016-09-09.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1033182",
+      "pinpoint": "Crop x 2240–2440, y 740–1080 of the 7360 × 4912 frame 2016-09-09-10-58-32",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1033182",
+      "visual_check": "Oblique from the north, nearly overhead; south is at the top, the lane at the left.",
+      "observation": "Ten roof fields in a row: from the north (bottom) a rusty patched one, four red-brown ones, then dark brown, red, grey ribbed, brown and grey at the south end. Each is a separate box about 3 m wide with a ribbed sheet roof. A grass verge lies between the fronts and the lane; trees behind.",
+      "june_use": "Count and roof colours eleven years after the target.",
+      "target_supported": false
+    },
+    "F1307784": {
+      "kind": "photo",
+      "date": "2017-06-15",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0716/evidence/F1307784-2017-06-15.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1307784",
+      "pinpoint": "Crop x 1180–1640, y 3540–3860 of the 7952 × 5304 frame 2017-06-15-12-40-38",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1307784",
+      "visual_check": "Oblique looking north-west. The door fronts face the lane at the lower right; the north end is at the upper right.",
+      "observation": "About ten sheet-metal boxes with low gable or single-pitch roofs. Fronts with double doors painted red-brown, one yellow; side walls red-brown or grey. The boxes differ in height and depth and stand a little apart. Dense trees behind, the lane in front.",
+      "june_use": "Door fronts and colours twelve years after the target.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/H0716/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 57.79 m, upper returns p95 60.3 m from 49 returns, height 2.51 m.",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/H0716/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Median ground 1 m out: east front 57.59 m, north end 57.47 m, south end 57.99 m, west back 57.35–57.8 m.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "identity_and_use": {
+      "state": "inferred",
+      "detail": "A row of private sheet-metal box garages on the lane side; unregistered.",
+      "refs": [
+        "A05",
+        "F1307784",
+        "CAD"
+      ],
+      "values": {}
+    },
+    "june_existence_and_condition": {
+      "state": "observed",
+      "detail": "Standing in summer 2005 as a full row with eight or nine roof fields told apart.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "inferred",
+      "detail": "A row since before 2000; movable boxes, so single ones may have been swapped, but the row keeps its length through 2017.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "LATE",
+        "F1033182"
+      ],
+      "values": {}
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "measured_later",
+      "detail": "Strip 33.2 × 6.3 m, axis 13° east of north; each box about 3–3.5 m wide and 5.5–6 m deep.",
+      "refs": [
+        "MAP",
+        "A05"
+      ],
+      "values": {
+        "length_m": 33.2,
+        "depth_m": 6.3,
+        "axis_deg": 12.9,
+        "box_width_m": 3.3
+      }
+    },
+    "construction_and_materials": {
+      "state": "inferred",
+      "detail": "Sheet steel on frames, ribbed sheet roofs, by the 2016–2017 photos.",
+      "refs": [
+        "F1033182",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "basement_plinth_raised_voids": {
+      "state": "not_applicable",
+      "detail": "Boxes set on the ground.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "measured_later",
+      "detail": "One level, about 2.5 m high above ground at 57.79 m.",
+      "refs": [
+        "ALS09"
+      ],
+      "values": {
+        "ground_m": 57.79,
+        "top_m": 60.3
+      }
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "observed",
+      "detail": "Low single roofs per box; in 2005 they read from the north as cream, red-brown, red-brown, cream, white, red-brown, white, a darker gap or low box, and pale.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "inferred",
+      "detail": "East fronts to the lane: one double door per box, painted red-brown in 2017, one yellow.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "unknown",
+      "detail": "The west backs are hidden by bushes.",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "left_return": {
+      "state": "inferred",
+      "detail": "South end: side wall of the last box, grey in 2017.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "right_return": {
+      "state": "inferred",
+      "detail": "North end: side wall of the first box toward the concrete yard, rusty red-brown in 2014–2017.",
+      "refs": [
+        "F143293",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "not_applicable",
+      "detail": "A plain row.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "window_and_door_schedule": {
+      "state": "inferred",
+      "detail": "About ten double doors on the east side in 2017, no windows; eight or nine boxes can be told apart in 2005.",
+      "refs": [
+        "F1307784",
+        "A05"
+      ],
+      "values": {
+        "doors_2017_est": 10,
+        "boxes_2005_min": 8,
+        "boxes_2005_max": 9
+      }
+    },
+    "balconies_galleries_canopies": {
+      "state": "not_applicable",
+      "detail": "None.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "inferred",
+      "detail": "Doors open at ground level onto a verge beside the lane.",
+      "refs": [
+        "F1307784",
+        "F1033182"
+      ],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "inferred",
+      "detail": "Red-brown paint and rust on most boxes, grey on some, in 2014–2017; the red-brown and pale roofs of 2005 fit the same mix.",
+      "refs": [
+        "F1307784",
+        "A05"
+      ],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "not_applicable",
+      "detail": "Private garages without signs.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "unknown",
+      "detail": "Nothing can be seen.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "measured_later",
+      "detail": "The front lies at about 57.6 m and rises to 58.0 m at the south end.",
+      "refs": [
+        "WALL19"
+      ],
+      "values": {
+        "front_m": 57.59,
+        "south_end_m": 57.99
+      }
+    },
+    "route_to_street_and_next_junction": {
+      "state": "observed",
+      "detail": "The lane in front runs from the junction with the oval island at the north end south-west toward the allotments.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "observed",
+      "detail": "Pale gravel or worn asphalt lane along the fronts, about 6 m wide.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "unknown",
+      "detail": "No lamp or pole can be made out.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "unknown",
+      "detail": "No fence can be made out.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "observed",
+      "detail": "The row closes the east side of the ground behind Ehitajate tn 1b; the concrete yard of Ehitajate tn 1a meets its north end.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "not_applicable",
+      "detail": "None expected at a garage row; none seen.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "observed",
+      "detail": "Bushes close behind the row on the west; a dark brown tilled plot starts about 10 m south-west of the south end.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "observed",
+      "detail": "Ehitajate tn 1b behind, the warehouse Pargi põik 3 across the junction, allotments to the south.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "observed",
+      "detail": "Summer; no vehicle in front of the doors.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "inferred",
+      "detail": "Factory-made or home-welded steel box garages of the late Soviet years, set side by side without a common roof.",
+      "refs": [
+        "F1307784",
+        "F1033182"
+      ],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "inferred",
+      "detail": "Row length, place and the red-and-pale mix of 2005 match the boxes photographed in 2014–2017.",
+      "refs": [
+        "A05",
+        "F1033182",
+        "F1307784"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [
+    {
+      "id": "O-H0716-LANE",
+      "name": "Lane along the garage fronts",
+      "position": "From the junction at about 641735 E, 6598545 N south-south-west to about 641712 E, 6598470 N",
+      "description": "Pale lane about 6 m wide in 2005, leaving the junction past the garages toward the allotments.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    },
+    {
+      "id": "O-H0716-PLOT-SW",
+      "name": "Tilled plot south-west of the row",
+      "position": "About 641697–641718 E, 6598459–6598509 N",
+      "description": "Dark brown tilled ground with fine rows, about 20 × 50 m, in 2005.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    }
+  ],
+  "shared_object_refs": [
+    "O-H0695-ISLAND"
+  ],
+  "parts": [
+    {
+      "id": "P-ROW",
+      "name": "Row of box garages",
+      "position": "Whole strip, north to south",
+      "description": "Eight or nine separate boxes told apart in 2005, about ten in 2016–2017; each about 3.3 × 6 m and 2.5 m high.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F1033182",
+        "ALS09"
+      ],
+      "values": {
+        "boxes_2005_min": 8,
+        "boxes_2005_max": 9,
+        "boxes_2016": 10,
+        "height_m": 2.5
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-ROOFS",
+      "name": "Roofs",
+      "position": "Per box, north to south",
+      "description": "2005: cream, red-brown, red-brown, cream, white, red-brown, white, darker gap or low box, pale.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "colours_2005": "cream, red-brown, red-brown, cream, white, red-brown, white, dark, pale"
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-DOORS",
+      "name": "Door fronts",
+      "position": "East side to the lane",
+      "description": "Double steel doors, red-brown in 2017 with one yellow; 2005 colours not seen.",
+      "status": "inferred",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {
+        "doors_2017_est": 10
+      },
+      "confidence": "low"
+    }
+  ],
+  "validation": [
+    {
+      "test": "Map outline against the 2005 row",
+      "result": "Fits in length and depth.",
+      "limitation": "The outline is one strip; the boxes are separate.",
+      "refs": [
+        "MAP",
+        "A05"
+      ]
+    },
+    {
+      "test": "2005 row against the 2016–2017 photos",
+      "result": "Same row, same kind of boxes.",
+      "limitation": "Single boxes may have changed; door colours of 2005 unknown.",
+      "refs": [
+        "A05",
+        "F1033182",
+        "F1307784"
+      ]
+    }
+  ],
+  "model_limit": "partial_detail"
+}
