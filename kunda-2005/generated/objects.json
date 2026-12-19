@@ -816,6 +816,39 @@
     "owner": "G0407"
   },
   {
+    "id": "O-G0307-ISLET",
+    "name": "Islet in the lagoon with boulders",
+    "position": "Centre about 641620 E, 6600361 N; boulder beside it at about 641644 E, 6600377 N",
+    "description": "Round low islet about 30 m across (2009 outline). In the 2005 image nearly submerged: a brown strip about 3 × 12 m and two white boulders showing. One more boulder about 2 m across stands in the water 25 m to the north-east.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "G0307"
+  },
+  {
+    "id": "O-G0306-SPIT",
+    "name": "Reed spit and scalloped sea shore",
+    "position": "Between the lagoon and the sea, about 641600–641800 E, 6600400–6600545 N, continuing east and west",
+    "description": "Low spit 90–150 m wide, green cover in the 2005 image, three seaward points with a wet grey-brown rim, one pale bare patch by the lagoon. Boulders stand in the shallow sea off it.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "LATE",
+      "F5932010"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "G0306"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",
