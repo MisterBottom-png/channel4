@@ -77,7 +77,7 @@ order,id,locator,zone,cell,upstream_action,state,decision,model_limit,brief,reco
 76,H0524,Pargi tn 30,School and western housing,G0415,massing,filed,present,volume,briefs/H0524.md,records/H0524/record.json
 77,H0538,Pargi tn 30,School and western housing,G0415,massing,filed,present,volume,briefs/H0538.md,records/H0538/record.json
 78,H0561,Pargi tn 30,Western edge,G0415,check,filed,present,volume,briefs/H0561.md,records/H0561/record.json
-79,L0752,Pargi tn 26,School and western housing,G0415,exclude_later,open,,,briefs/L0752.md,records/L0752/record.json
+79,L0752,Pargi tn 26,School and western housing,G0415,exclude_later,filed,excluded,omit,briefs/L0752.md,records/L0752/record.json
 80,H0592,Haljasala,School and western housing,G0415,trace_only,open,,,briefs/H0592.md,records/H0592/record.json
 81,H0581,Pargi tn 5,School and western housing,G0415,trace_only,open,,,briefs/H0581.md,records/H0581/record.json
 82,H0569,Pargi tn 5,School and western housing,G0415,massing,open,,,briefs/H0569.md,records/H0569/record.json

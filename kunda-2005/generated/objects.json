@@ -1582,6 +1582,48 @@
     "owner": "H0494"
   },
   {
+    "id": "O-L0752-PLACE",
+    "name": "Paved place in the field north of Pargi street",
+    "position": "About 641912 E, 6598748 N",
+    "description": "Orange-brown paved or gravel place about 6 × 10 m with four dark bushes or small trees round it.",
+    "status": "observed",
+    "refs": [
+      "A05"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "L0752"
+  },
+  {
+    "id": "O-L0752-PATHS",
+    "name": "Orange-brown paths from the paved place",
+    "position": "North-east branch to about 641925 E, 6598773 N; south branch to about 641921 E, 6598723 N",
+    "description": "Two straight paths about 2 m wide of the same orange-brown surface, one to the tree group at the garage-row corner, one to the Pargi street pavement.",
+    "status": "observed",
+    "refs": [
+      "A05"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "L0752"
+  },
+  {
+    "id": "O-L0752-PATH-W",
+    "name": "Curved orange-brown path in the west of the field",
+    "position": "From about 641866 E, 6598768 N south to 641850 E, 6598707 N",
+    "description": "Path about 2 m wide curving from the south apron of the garage row to Pargi street, passing 8 m east of the store H0524.",
+    "status": "observed",
+    "refs": [
+      "A05"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "L0752"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",
