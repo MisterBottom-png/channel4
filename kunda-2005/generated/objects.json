@@ -927,6 +927,22 @@
     "owner": "G0510"
   },
   {
+    "id": "O-H0134-YARD",
+    "name": "Service yard between the store and the main building",
+    "position": "East of H0134, about 25 × 20 m, with a track leaving north-east",
+    "description": "Bare pale gravel or sand in 2005 with two parked or stored objects. Gravel in 2009 and 2013.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE",
+      "F16680"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0134"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",
