@@ -61,3 +61,10 @@ Last updated 2026-12-19, first research session.
 - Area records: leave `shared_object_refs` empty. The checker wants a reciprocal link that a square cannot receive (`also_seen_from` accepts building IDs only). Name the member objects in the `shared_objects_and_landscape` finding instead. Objects owned by a square (O-G0314-MAIN-ROAD, O-G0314-MEADOW) work normally; add their IDs to the `shared_object_refs` of each building listed in `also_seen_from`.
 - Aerial crop for a square is 496 px = 248 m (2 px per m); the square is the central 400 px. E = 641576 + px/2, N = 6599024 − py/2 for G0314.
 - Open leads in G0314: pale object at about 641708 E 6598993 N; red-brown objects on the Koidu tn 81 lawn; small dark roof at about 641804 E 6598810 N just outside the east edge.
+
+## Update: N0001, N0002 filed; kindergarten written sources
+
+- N0001 filed `present`, trace only: small garden structure (greenhouse, frame or light shed) on the Koidu tn 79 plot. N0002 filed `uncertain`, omit: grey mass north of shed H0290, roof or tree not settled.
+- `linked_ids` may hold only building and discovery IDs (H, L, N...), never a G square.
+- New written period source in `research/kelluke/` (see its README): the kindergarten's development plan adopted 13 January 2005 (yard had a wire-mesh fence, building decaying, yard in poor state; roof repair planned 2005, windows and pool 2006, yard works 2005–2007) and the kindergarten history page (opened 17 March 1986, renovated 2006, playgrounds built summer 2008, new fence 2017). Use both when doing H0265. Riigi Teataja needs a browser: load the act page with Playwright, take the "Lisa" link, then curl the PDF.
+- Other Kunda institutions probably have similar 2004–2006 development plans in Riigi Teataja (school, sports hall, library, club). Search "Kunda arengukava 2005" there for each public building.

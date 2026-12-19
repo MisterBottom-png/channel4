@@ -236,7 +236,7 @@ Position, roof form and east-end part agree between the 2005 orthophoto and the 
 - **refs**  ["A05", "F1032957"]
 - **values**  {}
 - **confidence**  low
-- **also seen from**  ["H0290", "H0265"]
+- **also seen from**  ["H0290", "H0265", "N0002"]
 
 ## Shared object refs
 

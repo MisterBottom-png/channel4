@@ -181,7 +181,7 @@ The mapped outline, the pre-2000 roof and the 2005 roof agree; the 2009 and 2014
 - **refs**  ["A05", "LATE"]
 - **values**  {}
 - **confidence**  low
-- **also seen from**  ["H0265"]
+- **also seen from**  ["H0265", "N0002"]
 
 ## Shared object refs
 

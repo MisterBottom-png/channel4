@@ -1,0 +1,501 @@
+{
+  "id": "N0001",
+  "target": "2005-06",
+  "summary": "Small garden structure on the Koidu tn 79 plot, about 3.5 × 4.5 m, pale grey-white top with a narrow shadow on its east side in the 2005 orthophoto. It stands 12 m east of the house and 8 m south-east of the outbuilding H0268, at the west edge of the large tilled plot. Still there in 2009. In May 2014 the same spot holds a low rectangular timber frame about 3.5 × 2 m with no cover. Read as a small greenhouse, cold frame or light shed; which one is not known.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "LATE",
+    "F143620"
+  ],
+  "reason": "A separate small pale rectangle with its own shadow shows at the same spot in 2005 and 2009, and a framed base remains there in 2014. That is enough to say a small structure stood here in June 2005. Its height, walls and cover are not seen, so it is kept as a ground trace only.",
+  "linked_ids": [
+    "H0288",
+    "H0268"
+  ],
+  "conflicts": [
+    "Shed or greenhouse: the pale, slightly blue-green top in 2009 and the open slatted frame in 2014 point to a film or glass covered frame; the 2005 top looks opaque pale grey like the house roof. Not settled.",
+    "The 2014 frame is about 3.5 × 2 m, smaller than the 3.5 × 4.5 m top of 2005. Either the structure was rebuilt smaller or the 2005 top overhung or included a lean-to."
+  ],
+  "follow_up": [
+    "A ground photo of the Koidu tn 79 garden from 2003–2008 would show what it was. None found online; the plot is a private home, so no contact is to be made.",
+    "Orthophoto years 2002–2008 at 0.25–0.5 m, if obtained, would show whether the top is glass or film (seasonal change) or a fixed roof.",
+    "Record O-H0268-SMALL-ROOFS describes this roof and the lean-to at the east end of H0268 together; keep the lean-to there and this structure here."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/N0001/inputs/aerial-2005.png",
+        "query": "Central 40 m of the crop enlarged 10×",
+        "outcome": "Pale grey-white rectangle about 3.5 m east–west by 4.5 m north–south, dark shadow about 1 m wide on its east side, standing at the west edge of the brown tilled plot.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/N0001/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Same 40 m window in both years",
+        "outcome": "Earlier: nothing certain at the spot (a pale spot lies 10 m north by the outbuilding). 2009: small pale blue-green rectangle at the same spot.",
+        "refs": [
+          "EARLY",
+          "LATE"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/N0001/inputs/index.png",
+        "query": "Outlines within 20 m",
+        "outcome": "No outline at the point. H0268 and H0288 are the nearest outlines.",
+        "refs": [
+          "MAP"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://html.duckduckgo.com/html/?q=Kunda%20%22Koidu%2079%22%20aed%20kasvuhoone%20kuur%20vana%20foto",
+        "query": "Kunda \"Koidu 79\" aed kasvuhoone kuur vana foto",
+        "outcome": "One result, a flat listing at Koidu tn 79 in Tallinn. Nothing for Kunda.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://html.duckduckgo.com/html/?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9A%D0%BE%D0%B9%D0%B4%D1%83%2079%20%D1%87%D0%B0%D1%81%D1%82%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%BE%D0%BC%20%D1%81%D0%B0%D1%80%D0%B0%D0%B9%20%D1%82%D0%B5%D0%BF%D0%BB%D0%B8%D1%86%D0%B0%20%D1%84%D0%BE%D1%82%D0%BE",
+        "query": "Кунда улица Койду 79 частный дом сарай теплица фото",
+        "outcome": "Ten results, none about this address (other towns, general garden pages, Wikipedia article on Kunda).",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108003941",
+        "query": "Register record of the house Koidu tn 79, read for H0288, checked for any second building on the plot",
+        "outcome": "Only the house is registered. No record for a shed or greenhouse.",
+        "refs": [
+          "MAP"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/N0001/inputs/context-ground.csv",
+        "query": "2009 ground samples within 6 m of the point",
+        "outcome": "Ground 43.6 m on the north to 44.1 m on the south, so the plot falls about 0.5 m northward over 10 m. No object height: a 5 m grid cannot resolve it.",
+        "refs": [
+          "GRID09"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=143620",
+        "query": "Full-resolution tiles x 2750–3600, y 2150–2850 of the 2014 near-vertical frame",
+        "outcome": "Low rectangular frame with pale edges and brown slatted inside, throwing a short shadow, at the spot. No roofed shed.",
+        "refs": [
+          "F143620"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/N0001/inputs/aerial-2005.png",
+      "pinpoint": "Central 80 × 80 px of the 280 px crop at 10×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The house roof of Koidu tn 79 is at the lower left and the outbuilding H0268 at the upper left of the 40 m window.",
+      "observation": "Pale grey-white rectangle about 3.5 × 4.5 m, long side north–south, with a 1 m dark shadow strip on the east. West edge of the brown tilled plot; grass on its west.",
+      "june_use": "Direct evidence that the structure stood in summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/N0001/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, same window at 1 m.",
+      "observation": "Blurred grey ground at the spot; no object can be told apart.",
+      "june_use": "Does not show whether it existed before 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/N0001/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, same window at 1 m.",
+      "observation": "Small pale blue-green rectangle about 3 × 4 m at the same spot, grass all round; the tilled plot is now grass.",
+      "june_use": "Shows it outlasted 2005.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/N0001/inputs/index.png",
+      "pinpoint": "Teal outline N0001 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Yellow outlines of H0268 and H0288 near the centre of the index.",
+      "observation": "No outline at the point.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "F143620": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/N0001/evidence/F143620-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=143620",
+      "pinpoint": "Crop x 3000–3400, y 2480–2850 of frame 2014-05-16-09-50-30",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 143620",
+      "visual_check": "Near-vertical view with west at the top and north to the right. House roof at upper left, outbuilding H0268 at upper right; the frame lies below and between them, which is east of the house.",
+      "observation": "Low rectangular frame about 3.5 × 2 m with pale boards on the edges and brown slats or soil inside, casting a short shadow to the upper right. No cover on it.",
+      "june_use": "Later state only. Suggests a frame-type garden structure.",
+      "target_supported": false
+    },
+    "GRID09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Sample year column in the file.",
+      "location": "records/N0001/inputs/context-ground.csv",
+      "pinpoint": "Rows within 6 m of 641735 E, 6598977 N",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning ground grid at 5 m",
+      "observation": "Ground 43.62–44.09 m, falling north.",
+      "june_use": "Ground level near 2005; garden ground is unlikely to have changed much.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "identity_and_use": {
+      "state": "inferred",
+      "detail": "Small garden structure of the Koidu tn 79 household: greenhouse, cold frame or light shed. Disproved as a greenhouse if a ground photo shows boarded walls and a solid roof.",
+      "refs": [
+        "A05",
+        "LATE",
+        "F143620"
+      ],
+      "values": {}
+    },
+    "june_existence_and_condition": {
+      "state": "observed",
+      "detail": "Standing in the summer 2005 orthophoto with an even pale top and a clean shadow edge.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "observed",
+      "detail": "Not resolved before 2000. Present 2005 and 2009. By May 2014 an uncovered low frame about 3.5 × 2 m is at the spot.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "LATE",
+        "F143620"
+      ],
+      "values": {}
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "inferred",
+      "detail": "About 3.5 m east–west by 4.5 m north–south in 2005, centre about 641735 E, 6598977 N, sides roughly square to the compass. Pixel estimate, ±0.5 m.",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "e_w_m_est": 3.5,
+        "n_s_m_est": 4.5
+      }
+    },
+    "construction_and_materials": {
+      "state": "unknown",
+      "detail": "Not seen in 2005. The 2014 frame is timber boards.",
+      "refs": [
+        "A05",
+        "F143620"
+      ],
+      "values": {}
+    },
+    "basement_plinth_raised_voids": {
+      "state": "unknown",
+      "detail": "No base visible from above.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "inferred",
+      "detail": "Single low volume. The 1 m shadow, set against the 3 m deep shadow of the house eaves in the same image, suggests a height of about 1.5–2 m.",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "height_m_model": 1.8
+      }
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "unknown",
+      "detail": "Even pale top with no visible ridge; flat, mono-pitch or shallow arch cannot be told apart at 0.5 m.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "unknown",
+      "detail": "West side, toward the house yard. Not seen.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "unknown",
+      "detail": "East side, toward the tilled plot. In its own shadow.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "left_return": {
+      "state": "unknown",
+      "detail": "North end. Not seen.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "right_return": {
+      "state": "unknown",
+      "detail": "South end. Not seen.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "not_applicable",
+      "detail": "Single small rectangle.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "window_and_door_schedule": {
+      "state": "unknown",
+      "detail": "No opening can be resolved.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "balconies_galleries_canopies": {
+      "state": "not_applicable",
+      "detail": "Small garden structure.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "unknown",
+      "detail": "Door side not known.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "observed",
+      "detail": "Top pale grey-white in 2005, close in tone to the house roof; pale blue-green in the 2009 mosaic, whose colours are shifted overall.",
+      "refs": [
+        "A05",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "not_applicable",
+      "detail": "Private garden.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "unknown",
+      "detail": "Nothing resolved.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "measured_later",
+      "detail": "Ground 43.6–44.1 m in 2009, falling about 0.5 m northward across the spot.",
+      "refs": [
+        "GRID09"
+      ],
+      "values": {}
+    },
+    "route_to_street_and_next_junction": {
+      "state": "observed",
+      "detail": "Reached across the lawn from the house 12 m west; no path is worn to it in 2005.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "observed",
+      "detail": "Rough grass on the west side, bare brown soil of the tilled plot on the east side.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "not_applicable",
+      "detail": "Garden interior.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "unknown",
+      "detail": "No fence line resolved next to it.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "observed",
+      "detail": "Outbuilding H0268 lies 8 m north-west and has its own small pale lean-to at its east end, which is a different object.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "not_applicable",
+      "detail": "None in this garden corner.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "observed",
+      "detail": "Tilled plot about 12 × 18 m directly east with two or three pale objects in its south part; a round dark shrub 2 m north of the structure.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "observed",
+      "detail": "Hidden from the estate road by the house and its tree group; open toward the east across the tilled plot.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "observed",
+      "detail": "No vehicle. Plot freshly tilled and brown, trees in full leaf, so growing season.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "unknown",
+      "detail": "If a greenhouse: cover of film or glass, not decided. If a shed: wall boarding not seen.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "inferred",
+      "detail": "Same spot holds a small rectangle in 2005 and 2009 and a framed base in 2014.",
+      "refs": [
+        "A05",
+        "LATE",
+        "F143620"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [],
+  "shared_object_refs": [
+    "O-H0288-PLOT-E",
+    "O-H0268-SMALL-ROOFS"
+  ],
+  "parts": [
+    {
+      "id": "P-TOP",
+      "name": "Top surface",
+      "position": "Whole plan",
+      "description": "Pale grey-white rectangle about 3.5 × 4.5 m in 2005.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "e_w_m_est": 3.5,
+        "n_s_m_est": 4.5
+      },
+      "confidence": "medium"
+    }
+  ],
+  "validation": [
+    {
+      "test": "Same spot across years",
+      "result": "Rectangle in 2005 and 2009; framed base in 2014.",
+      "limitation": "2014 object is smaller than the 2005 top.",
+      "refs": [
+        "A05",
+        "LATE",
+        "F143620"
+      ]
+    },
+    {
+      "test": "Position against mapped outlines",
+      "result": "12 m east of the house outline and 8 m south-east of the outbuilding outline; no outline of its own.",
+      "limitation": "Map dated 2006 and may omit small garden structures.",
+      "refs": [
+        "A05",
+        "MAP"
+      ]
+    }
+  ],
+  "model_limit": "trace"
+}

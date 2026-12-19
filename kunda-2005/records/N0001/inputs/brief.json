@@ -1,0 +1,349 @@
+{
+  "id": "N0001",
+  "target": "2005-06",
+  "automatic_placement": false,
+  "context_index": {
+    "id": "N0001",
+    "parent": "G0314",
+    "cell": "G0314",
+    "where": "Small shed in the garden of Koidu tn 79",
+    "why": "Pale roof about 2.5 x 3 m with its own shadow on the 2005 orthophoto, detached, 12 m east of the house and 8 m south-east of outbuilding H0268. Not outlined on the 2006 map index.",
+    "zone": "Western edge",
+    "kind": "Unresolved lead",
+    "action": "check",
+    "bbox": [
+      641735.0,
+      6598977.0,
+      641735.0,
+      6598977.0
+    ],
+    "same_locator": [],
+    "neighbours": [
+      [
+        "H0268",
+        7.57
+      ],
+      [
+        "H0288",
+        16.33
+      ],
+      [
+        "H0304",
+        33.47
+      ],
+      [
+        "H0290",
+        50.28
+      ]
+    ],
+    "context": [
+      [
+        "A0907",
+        0.0
+      ],
+      [
+        "A0835",
+        14.44
+      ],
+      [
+        "R3515",
+        14.44
+      ],
+      [
+        "R3513",
+        14.61
+      ],
+      [
+        "S1472",
+        17.45
+      ],
+      [
+        "R3514",
+        24.56
+      ],
+      [
+        "S1398",
+        29.7
+      ],
+      [
+        "S1458",
+        34.23
+      ],
+      [
+        "A0905",
+        38.95
+      ],
+      [
+        "R3943",
+        38.95
+      ],
+      [
+        "R3512",
+        40.95
+      ],
+      [
+        "S1401",
+        45.71
+      ],
+      [
+        "A0834",
+        46.22
+      ],
+      [
+        "R4064",
+        46.22
+      ],
+      [
+        "A0463",
+        46.51
+      ],
+      [
+        "R3516",
+        46.51
+      ],
+      [
+        "R3944",
+        50.28
+      ],
+      [
+        "R3491",
+        52.17
+      ],
+      [
+        "R3945",
+        52.91
+      ],
+      [
+        "R3946",
+        52.91
+      ],
+      [
+        "R3910",
+        53.21
+      ],
+      [
+        "A0906",
+        53.93
+      ],
+      [
+        "R3485",
+        53.93
+      ],
+      [
+        "R4076",
+        55.1
+      ],
+      [
+        "R3486",
+        55.12
+      ],
+      [
+        "A0989",
+        56.1
+      ],
+      [
+        "R3509",
+        56.1
+      ],
+      [
+        "R4067",
+        57.37
+      ],
+      [
+        "R4075",
+        57.37
+      ],
+      [
+        "S1188",
+        58.76
+      ],
+      [
+        "R3581",
+        59.03
+      ],
+      [
+        "S1452",
+        59.11
+      ]
+    ],
+    "checks": [
+      "New discovery. Resolve against existing IDs. Trace its actual 2005 extent. Distances are from a point."
+    ]
+  },
+  "map_features_60m": "map_features_60m.json",
+  "nearby_candidates": [
+    {
+      "id": "H0268",
+      "locator": "Koidu tn 79",
+      "bearing_from_bbox_centres_deg": 306.3,
+      "distance_m": 7.57,
+      "action": "massing"
+    },
+    {
+      "id": "H0288",
+      "locator": "Koidu tn 79",
+      "bearing_from_bbox_centres_deg": 237.9,
+      "distance_m": 16.33,
+      "action": "massing"
+    },
+    {
+      "id": "H0304",
+      "locator": "Koidu tn 77",
+      "bearing_from_bbox_centres_deg": 130.2,
+      "distance_m": 33.47,
+      "action": "massing"
+    },
+    {
+      "id": "H0290",
+      "locator": "Koidu tn 75",
+      "bearing_from_bbox_centres_deg": 104.4,
+      "distance_m": 50.28,
+      "action": "massing"
+    }
+  ],
+  "framing": "60 m from outline is an index only. Inspect the complete yard, adjoining streets and every connected approach.",
+  "discoveries_nearby": [
+    {
+      "id": "N0002",
+      "parent": "G0314",
+      "cell": "G0314",
+      "where": "Grey roof north of kindergarten shed H0290",
+      "why": "Grey roof about 5 x 5 m with a shadow to the north-east on the 2005 orthophoto, touching or just north of the pale shed roof H0290. Not outlined on the 2006 map index. May be a second shed or a play pavilion.",
+      "zone": "Western edge",
+      "kind": "Unresolved lead",
+      "action": "check",
+      "bbox": [
+        641787.0,
+        6598976.0,
+        641787.0,
+        6598976.0
+      ],
+      "same_locator": [],
+      "neighbours": [
+        [
+          "H0290",
+          5.45
+        ],
+        [
+          "H0265",
+          19.87
+        ],
+        [
+          "H0304",
+          24.98
+        ],
+        [
+          "H0268",
+          57.57
+        ],
+        [
+          "N0001",
+          52.01
+        ]
+      ],
+      "context": [
+        [
+          "A0907",
+          0.0
+        ],
+        [
+          "A0906",
+          2.46
+        ],
+        [
+          "R3485",
+          2.46
+        ],
+        [
+          "A0835",
+          18.95
+        ],
+        [
+          "R3513",
+          18.95
+        ],
+        [
+          "R3486",
+          19.0
+        ],
+        [
+          "R3487",
+          20.06
+        ],
+        [
+          "S1472",
+          36.63
+        ],
+        [
+          "S1401",
+          37.19
+        ],
+        [
+          "S1400",
+          48.99
+        ],
+        [
+          "R3514",
+          49.55
+        ],
+        [
+          "A0905",
+          52.4
+        ],
+        [
+          "R3512",
+          52.4
+        ],
+        [
+          "R3943",
+          52.4
+        ],
+        [
+          "A0834",
+          52.5
+        ],
+        [
+          "R4064",
+          52.5
+        ],
+        [
+          "R3515",
+          52.54
+        ],
+        [
+          "T0106",
+          57.63
+        ],
+        [
+          "R2138",
+          59.55
+        ]
+      ],
+      "checks": [
+        "New discovery. Resolve against existing IDs. Trace its actual 2005 extent. Distances are from a point."
+      ]
+    }
+  ],
+  "suggested_queries_only": [
+    "\"Kunda\" \"Small shed in the garden of Koidu 79\" 2005 foto",
+    "\"Kunda\" \"Small shed in the garden of Koidu tn 79\" remont renoveerimine ühistu",
+    "Kunda Small shed in the garden of Koidu 79 õu hoov mänguväljak 2003 2004 2006 2007",
+    "Кунда \"Small shed in the garden of Koidu 79\" старые фотографии 2005 двор",
+    "Кунда Small shed in the garden of Koidu 79 улица ремонт дома фото видео",
+    "Kunda \"Koidu tn 79\" vaade 2005"
+  ],
+  "nearby_classes": {
+    "eraõu": 2,
+    "haljasala": 7,
+    "kõlvikupiir": 4,
+    "õu": 1,
+    "okaspuuharvik": 2,
+    "kohalik tee": 1,
+    "jalgrada": 1,
+    "teedeala": 1,
+    "tänava/platsi serv": 4,
+    "tänava telg": 6,
+    "kitsas nõlv": 1,
+    "kapitaalne piirdeaed": 2
+  }
+}

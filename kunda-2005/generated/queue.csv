@@ -10,8 +10,8 @@ order,id,locator,zone,cell,upstream_action,state,decision,model_limit,brief,reco
 9,H0330,Koidu tn 83,Western edge,G0314,massing,filed,present,partial_detail,briefs/H0330.md,records/H0330/record.json
 10,H0257,Koidu tn 81,Western edge,G0314,massing,filed,present,volume,briefs/H0257.md,records/H0257/record.json
 11,G0314,200 m survey square,Boundary sweep,G0314,sweep,filed,limited,,briefs/G0314.md,records/G0314/record.json
-12,N0002,Grey roof north of kindergarten shed H0290,Western edge,G0314,check,open,,,briefs/N0002.md,records/N0002/record.json
-13,N0001,Small shed in the garden of Koidu tn 79,Western edge,G0314,check,open,,,briefs/N0001.md,records/N0001/record.json
+12,N0002,Grey roof north of kindergarten shed H0290,Western edge,G0314,check,filed,uncertain,omit,briefs/N0002.md,records/N0002/record.json
+13,N0001,Small shed in the garden of Koidu tn 79,Western edge,G0314,check,filed,present,trace,briefs/N0001.md,records/N0001/record.json
 14,H0402,Koidu tn 85,Western edge,G0214,massing,filed,present,volume,briefs/H0402.md,records/H0402/record.json
 15,G0214,200 m survey square,Boundary sweep,G0214,sweep,open,,,briefs/G0214.md,records/G0214/record.json
 16,G0213,200 m survey square,Boundary sweep,G0213,sweep,open,,,briefs/G0213.md,records/G0213/record.json

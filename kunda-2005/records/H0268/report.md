@@ -209,7 +209,7 @@ Position, size and ridge direction agree between the 2005 orthophoto, the 2006 m
 - **refs**  ["A05", "LATE"]
 - **values**  {}
 - **confidence**  low
-- **also seen from**  ["H0288"]
+- **also seen from**  ["H0288", "N0001"]
 
 ## Shared object refs
 

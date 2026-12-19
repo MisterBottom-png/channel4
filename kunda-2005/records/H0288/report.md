@@ -218,7 +218,7 @@ Roof split, porch position and size agree between the 2005 orthophoto, the regis
 - **refs**  ["A05", "LATE"]
 - **values**  {}
 - **confidence**  medium
-- **also seen from**  ["H0268", "H0304"]
+- **also seen from**  ["H0268", "H0304", "N0001"]
 
 ## Shared object refs
 
