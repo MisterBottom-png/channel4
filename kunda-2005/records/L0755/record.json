@@ -1,0 +1,490 @@
+{
+  "id": "L0755",
+  "target": "2005-06",
+  "summary": "The outline is a two-storey detached house at Astangu tn 24. The register gives first use 2022, but a roofed building already stands at the outline in the 2009 image. In June 2005 the plot was closed forest: the 2005 orthophoto shows tree crowns over the whole outline. No earlier building stood here. Excluded from the 2005 town; show the plot as forest.",
+  "decision": "excluded",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "EHR"
+  ],
+  "reason": "The outline position is closed forest in the earlier composite and in 2005. The 2009 image shows a cleared sandy site with a grey-roofed building about 10 × 7 m at the outline, so the house was begun between 2005 and 2009 and entered in the register much later. Nothing preceded it.",
+  "linked_ids": [],
+  "conflicts": [
+    "Register first use 2022 against a roofed building at the outline in 2009 with a 7.1 m height record: the house stood unfinished or unregistered for years. This does not touch 2005, when the plot was forest.",
+    "The grey-pink oval north of the outline is not identified (bare crown, gap or boulder)."
+  ],
+  "follow_up": [
+    "None needed for the building."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/L0755/inputs/aerial-2005.png",
+        "query": "Direct inspection at 4× of the outline position and 60 m round it",
+        "outcome": "Closed forest over the outline: conifer and mixed crowns 3–6 m wide. A grey-pink oval about 8 × 5 m lies 8 m west and 25 m north of the outline centre (near 641814 E, 6599420 N); smaller pink-brown crowns stand 10–40 m south. The grass forest ride shows at the south-west corner of the frame, about 70 m away.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/L0755/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Side-by-side with 2005, looking for any predecessor roof or clearing",
+        "outcome": "Earlier composite: closed forest over the outline; the ride is a pale band at the south-west corner. 2009 mosaic: a grey-roofed building about 10 × 7 m with a darker west part stands at the outline on cleared sand; a sandy street passes its west side and runs north; a foundation lies 22 m south-east (L0742). Forest remains to the west and south.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/L0755/inputs/index.png",
+        "query": "Later outline laid on the 2005 image; neighbour outlines",
+        "outcome": "The teal outline (15.7 × 12.4 m enclosing rectangle) lies on tree crowns. No 2005 roof within 100 m.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=Kunda%20%22Astangu%20tn%2024%22%20elamu",
+        "query": "Kunda \"Astangu tn 24\" elamu (run with the session search tool)",
+        "outcome": "Eighteen results, Tallinn Astangu housing associations and district pages; nothing for Kunda.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%22Astangu%2024%22%20%D0%B4%D0%BE%D0%BC",
+        "query": "Кунда \"Astangu 24\" дом (run with the session search tool)",
+        "outcome": "Seventeen results of the same kind; nothing for Kunda.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=120540948",
+        "query": "Register record",
+        "outcome": "First use 2022. No earlier building recorded on the plot.",
+        "refs": [
+          "EHR"
+        ]
+      },
+      {
+        "where": "https://viru-nigula.ee/sites/default/files/documents/2026-01/Elamupiirkonna%20detailplaneeringu%20koostamise%20algatamise%20keskkonnam%C3%B5ju%20strateegilise%20hindamise%20%28KSH%29%20eelhindamine.pdf",
+        "query": "Viru-Nigula planning paper of 2026 (opened and read; notes in research/astangu)",
+        "outcome": "States that the Toolse tee housing area part II detailed plan was adopted in 2005; the month is not given. The 2005 image shows no building work yet.",
+        "refs": []
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/L0755/inputs",
+        "query": "brief height record and wall_profile_2019.json",
+        "outcome": "Ground 39.38 m in 2009; upper returns 46.48 m from 39 returns, read as the roof of the house standing in 2009.",
+        "refs": [
+          "ALS09",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/",
+        "query": "Not searched for this plot: all oblique frames date from 2009 or later and the only question is whether anything stood in 2005",
+        "outcome": "No street or oblique view used.",
+        "refs": []
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/L0755/inputs/aerial-2005.png",
+      "pinpoint": "0.5 m orthophoto crop viewed at 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. Located by coordinates and by the grass ride at the south-west corner, the same ride as in square G0312.",
+      "observation": "Closed forest over the outline: conifer and mixed crowns 3–6 m wide. A grey-pink oval about 8 × 5 m lies 8 m west and 25 m north of the outline centre (near 641814 E, 6599420 N); smaller pink-brown crowns stand 10–40 m south. The grass forest ride shows at the south-west corner of the frame, about 70 m away.",
+      "june_use": "Direct evidence of the plot in summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/L0755/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, same frame.",
+      "observation": "Earlier composite: closed forest over the outline; the ride is a pale band at the south-west corner.",
+      "june_use": "Predecessor check.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/L0755/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, same frame.",
+      "observation": "2009 mosaic: a grey-roofed building about 10 × 7 m with a darker west part stands at the outline on cleared sand; a sandy street passes its west side and runs north; a foundation lies 22 m south-east (L0742). Forest remains to the west and south.",
+      "june_use": "Shows how far building had come four years after the target.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "later register geometry",
+      "basis": "The outline is the later register shape drawn on the 2005 image; the brief gives no plan year for it.",
+      "location": "records/L0755/inputs/index.png",
+      "pinpoint": "Teal outline L0755 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Outline position compared with the canopy under it.",
+      "observation": "The teal outline (15.7 × 12.4 m enclosing rectangle) lies on tree crowns. No 2005 roof within 100 m.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/L0755/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 39.38 m in 2009; upper returns 46.48 m from 39 returns, read as the roof of the house standing in 2009.",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/L0755/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Ground at 1 m from the later outline: 39.33–39.38 m on the north-west sides, 39.71–39.72 m on the south-east; the 2019 levels follow garden grading and may differ from 2005.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    },
+    "EHR": {
+      "kind": "register",
+      "date": "retrieved 2026-12-19",
+      "basis": "Live building register record. Field dates are later than 2005 except first use.",
+      "location": "records/L0755/evidence/ehr.json",
+      "original_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120540948",
+      "pinpoint": "EHR code 120540948, API https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=120540948",
+      "credit": "Ehitisregister, Maa- ja Ruumiamet",
+      "observation": "Üksikelamu (detached house), Astangu tn 24; first use 2022; two storeys; height 8.0 m; 16.0 × 13.0 m; footprint 155 m².",
+      "june_use": "Identity, first use and construction type. Technical fields describe the later register state.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "construction_and_materials": {
+      "state": "not_applicable",
+      "detail": "No building stood on the plot in June 2005, so there is nothing to record for wall and frame materials.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "basement_plinth_raised_voids": {
+      "state": "not_applicable",
+      "detail": "No building stood on the plot in June 2005, so there is nothing to record for plinth or basement.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "not_applicable",
+      "detail": "No building stood on the plot in June 2005, so there is nothing to record for storeys and floor levels.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "not_applicable",
+      "detail": "No building stood on the plot in June 2005, so there is nothing to record for roof.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "not_applicable",
+      "detail": "No building stood on the plot in June 2005, so there is nothing to record for main face.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "not_applicable",
+      "detail": "No building stood on the plot in June 2005, so there is nothing to record for rear face.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "left_return": {
+      "state": "not_applicable",
+      "detail": "No building stood on the plot in June 2005, so there is nothing to record for left end wall.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "right_return": {
+      "state": "not_applicable",
+      "detail": "No building stood on the plot in June 2005, so there is nothing to record for right end wall.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "not_applicable",
+      "detail": "No building stood on the plot in June 2005, so there is nothing to record for wings and extra faces.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "window_and_door_schedule": {
+      "state": "not_applicable",
+      "detail": "No building stood on the plot in June 2005, so there is nothing to record for windows and doors.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "balconies_galleries_canopies": {
+      "state": "not_applicable",
+      "detail": "No building stood on the plot in June 2005, so there is nothing to record for balconies and canopies.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "not_applicable",
+      "detail": "No building stood on the plot in June 2005, so there is nothing to record for entrances and steps.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "not_applicable",
+      "detail": "No building stood on the plot in June 2005, so there is nothing to record for finishes and colours.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "not_applicable",
+      "detail": "No building stood on the plot in June 2005, so there is nothing to record for signs.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "not_applicable",
+      "detail": "No building stood on the plot in June 2005, so there is nothing to record for service fittings.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "not_applicable",
+      "detail": "No building stood on the plot in June 2005, so there is nothing to record for lamps, wires and street furniture.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "not_applicable",
+      "detail": "No building stood on the plot in June 2005, so there is nothing to record for yard buildings.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "not_applicable",
+      "detail": "No building stood on the plot in June 2005, so there is nothing to record for play and yard equipment.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "not_applicable",
+      "detail": "No building stood on the plot in June 2005, so there is nothing to record for type details.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "identity_and_use": {
+      "state": "observed",
+      "detail": "In June 2005 this was forest on the terrace north-west of the estate. The house did not exist.",
+      "refs": [
+        "A05",
+        "EHR"
+      ],
+      "values": {}
+    },
+    "june_existence_and_condition": {
+      "state": "observed",
+      "detail": "No structure. Crowns cover the outline in the summer 2005 image.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "inferred",
+      "detail": "Forest before 2000 and in 2005. Roofed building on a cleared site in 2009. First use entered in the register as 2022.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "LATE",
+        "EHR"
+      ],
+      "values": {}
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "measured_later",
+      "detail": "Later house outline about 15.7 × 12.4 m, stepped, from the register polygon; the register sheet gives 16.0 × 13.0 m. For reference only.",
+      "refs": [
+        "EHR"
+      ],
+      "values": {}
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "measured_later",
+      "detail": "Ground 39.3–39.7 m round the later outline in 2019, a little higher on the south-east; 39.38 m in the 2009 record. The 2009 upper returns at 46.5 m (7.1 m above ground) are the roof of the building standing in 2009.",
+      "refs": [
+        "ALS09",
+        "WALL19"
+      ],
+      "values": {
+        "ground_m": 39.38
+      }
+    },
+    "route_to_street_and_next_junction": {
+      "state": "observed",
+      "detail": "No road or path to the plot in 2005. The grass ride passes about 70 m to the south-west.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "observed",
+      "detail": "Forest floor under closed canopy.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "observed",
+      "detail": "None visible in the forest.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "observed",
+      "detail": "Conifer and mixed crowns 3–6 m wide; a few pink-brown crowns, bare or dying tops, south of the outline.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "observed",
+      "detail": "Nothing built within 100 m in 2005. Later outlines L0816 (20 m), L0742 (22 m) and L0760 (38 m) lie on forest in the same image.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "observed",
+      "detail": "No vehicle or activity. Full leaf.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "inferred",
+      "detail": "Predecessor check: no roof, yard or clearing at this outline in 1993–2000 or 2005.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "LATE"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [],
+  "shared_object_refs": [],
+  "parts": [],
+  "validation": [
+    {
+      "test": "Outline against three image years",
+      "result": "Closed tree cover before 2000 and in 2005; cleared site with a roofed building in 2009.",
+      "limitation": "Something smaller than a crown could hide under the canopy; none is recorded.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "LATE"
+      ]
+    },
+    {
+      "test": "Register year against the 2009 image",
+      "result": "First use 2022 by the register, yet the building is roofed in 2009; the register year marks registration, not the start of building.",
+      "limitation": "Register year is self-reported.",
+      "refs": [
+        "EHR",
+        "LATE"
+      ]
+    }
+  ],
+  "model_limit": "omit"
+}

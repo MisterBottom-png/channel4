@@ -1,0 +1,358 @@
+{
+  "id": "L0830",
+  "target": "2005-06",
+  "status": "unreviewed",
+  "upstream_action": "comparison",
+  "automatic_placement": false,
+  "checks": [
+    "Later candidate. Check independent evidence of presence before placing anything in June 2005.",
+    "Resolve the original action before authoring geometry. Preserve exclusions, construction stages and review flags.",
+    "Review footprint identity and splits before using later data.",
+    "No preview height. Investigate instead of assigning the height of a nearby structure."
+  ],
+  "town_frame": "EPSG:3301 in metres. X=E-643000, Y=absolute elevation, Z=6598500-N. Check winding after conversion.",
+  "town_xz_closed_rings": [
+    [
+      [
+        -1032.88,
+        -895.5
+      ],
+      [
+        -1028.7,
+        -898.77
+      ],
+      [
+        -1025.35,
+        -894.48
+      ],
+      [
+        -1029.52,
+        -891.21
+      ],
+      [
+        -1032.88,
+        -895.5
+      ]
+    ]
+  ],
+  "building_record": {
+    "id": "L0830",
+    "zone": "Northern terraces",
+    "epk_year": null,
+    "kind": "Ancillary or industrial",
+    "e": 641970.89,
+    "n": 6599394.99,
+    "long_m": 5.4,
+    "short_m": 5.3,
+    "area_m2": 28.9,
+    "axis_deg": 142,
+    "match_iou": 0,
+    "parcel_now": "Astangu tn 16",
+    "addr_now": null,
+    "etak": 7438207,
+    "ehr": null,
+    "name_now": null,
+    "first_use": null,
+    "levels_now": null,
+    "etak_h": 4,
+    "etak_kind": "Kõrval- või tootmishoone",
+    "ehr_h": null,
+    "use_now": null,
+    "ehr_url": null,
+    "locator": "Astangu tn 16",
+    "locator_source": "Parcel",
+    "source": "REG",
+    "sheet": null,
+    "boundary_inside_pct": 100,
+    "lon": 26.507655,
+    "lat": 59.508314,
+    "aerial05": "unclear",
+    "action": "comparison",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 18.5,
+    "aerial_rgb": "#2a2e3c",
+    "pixel_count": 58,
+    "luma_iqr": 19,
+    "near_axis_m": 89,
+    "near_axis_type": "pinnastee",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 4.27,
+    "ground_model_m": 40.48,
+    "top_model_m": 44.75,
+    "pitch_model_deg": 14.3,
+    "roof_patches_model": 3,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641967.12,
+            6599395.5
+          ],
+          [
+            641971.3,
+            6599398.77
+          ],
+          [
+            641974.65,
+            6599394.48
+          ],
+          [
+            641970.48,
+            6599391.21
+          ],
+          [
+            641967.12,
+            6599395.5
+          ]
+        ]
+      ]
+    }
+  },
+  "height_record": {
+    "id": "L0830",
+    "locator": "Astangu tn 16",
+    "zone": "Northern terraces",
+    "E": 641970.89,
+    "N": 6599394.99,
+    "kind": "Ancillary or industrial",
+    "action": "comparison",
+    "aerial05": "unclear",
+    "match_iou": 0,
+    "status": "hold",
+    "ground_2009_m": 41.01,
+    "edge_p10_m": 40.65,
+    "edge_p90_m": 41.07,
+    "edge_relief_m": 0.42,
+    "edge_support_p90_m": 1.2,
+    "centroid_ground_m": 40.96,
+    "ground_check_late_m": 40.99,
+    "returns_2009": 0,
+    "hull_fraction": null,
+    "object_z50_m": null,
+    "object_z95_m": null,
+    "object_h95_m": null,
+    "lod_height_m": 4.27,
+    "lod_ground_m": 40.48,
+    "lod_top_m": 44.75,
+    "lod_scan": "2019 madal",
+    "etak_height_m": 4,
+    "ehr_height_m": null,
+    "levels_later": null,
+    "height_for_preview_m": null,
+    "height_confirmed_2005_m": null,
+    "first_floor_z_2005_m": null,
+    "entrance_step_count_2005": null,
+    "scene_flags": [
+      "image_inconclusive",
+      "comparison_layer"
+    ],
+    "review_flags": [
+      "few_returns"
+    ],
+    "near_edge_2019_p10_m": 40.77,
+    "near_edge_2019_p90_m": 41.01,
+    "profile_stations_2019": 20,
+    "stations_with_near_far_2019": 18,
+    "offsets_to_check_2019": 1
+  },
+  "timeline": [],
+  "evidence": "evidence.json",
+  "research_needed": {
+    "presence_in_june": null,
+    "physical_system": null,
+    "roof_and_parapet": null,
+    "floor_spacing": null,
+    "floor_datum": null,
+    "front": null,
+    "rear": null,
+    "end_1": null,
+    "end_2": null,
+    "entrances": null,
+    "raised_parts": null,
+    "window_joinery": null,
+    "balconies": null,
+    "finish": null,
+    "yard_objects": null,
+    "access": null,
+    "landscape": null,
+    "known_changes": null,
+    "validation_views": null
+  },
+  "observations": [],
+  "inferred_model_choices": [],
+  "conflicts": [],
+  "unresolved": [],
+  "later_technical": null,
+  "later_lod2": "later_lod2.json",
+  "wall_profile_2019": "wall_profile_2019.json",
+  "context_index": {
+    "id": "L0830",
+    "cell": "G0412",
+    "where": "Astangu tn 16",
+    "zone": "Northern terraces",
+    "kind": "Ancillary or industrial",
+    "action": "comparison",
+    "bbox": [
+      641967.12,
+      6599391.21,
+      641974.65,
+      6599398.77
+    ],
+    "same_locator": [
+      "L0753"
+    ],
+    "neighbours": [
+      [
+        "L0753",
+        0.72
+      ],
+      [
+        "L0743",
+        8.67
+      ],
+      [
+        "L0815",
+        41.99
+      ],
+      [
+        "L0744",
+        49.67
+      ],
+      [
+        "L0886",
+        53.55
+      ],
+      [
+        "L0754",
+        59.95
+      ]
+    ],
+    "context": [
+      [
+        "A0825",
+        0.0
+      ],
+      [
+        "A0824",
+        23.23
+      ],
+      [
+        "R2397",
+        23.23
+      ],
+      [
+        "A0808",
+        35.15
+      ],
+      [
+        "R2394",
+        35.15
+      ],
+      [
+        "R2971",
+        35.15
+      ],
+      [
+        "S1176",
+        39.69
+      ]
+    ],
+    "checks": [
+      "later comparison",
+      "shared locator",
+      "ambiguous aerial",
+      "raised edge to inspect",
+      "height unresolved",
+      "check identity"
+    ]
+  },
+  "map_features_60m": "map_features_60m.json",
+  "nearby_candidates": [
+    {
+      "id": "L0753",
+      "locator": "Astangu tn 16",
+      "bearing_from_bbox_centres_deg": 41.8,
+      "distance_m": 0.72,
+      "action": "exclude_later"
+    },
+    {
+      "id": "L0743",
+      "locator": "Astangu tn 18",
+      "bearing_from_bbox_centres_deg": 243.7,
+      "distance_m": 8.67,
+      "action": "exclude_later"
+    },
+    {
+      "id": "L0815",
+      "locator": "Toolse tee 19",
+      "bearing_from_bbox_centres_deg": 19.9,
+      "distance_m": 41.99,
+      "action": "exclude_later"
+    },
+    {
+      "id": "L0744",
+      "locator": "Astangu tn 12",
+      "bearing_from_bbox_centres_deg": 85.5,
+      "distance_m": 49.67,
+      "action": "exclude_later"
+    },
+    {
+      "id": "L0886",
+      "locator": "Toolse tee 19",
+      "bearing_from_bbox_centres_deg": 14.5,
+      "distance_m": 53.55,
+      "action": "comparison"
+    },
+    {
+      "id": "L0754",
+      "locator": "Astangu tn 20",
+      "bearing_from_bbox_centres_deg": 252.6,
+      "distance_m": 59.95,
+      "action": "exclude_later"
+    }
+  ],
+  "framing": "60 m from outline is an index only. Inspect the complete yard, adjoining streets and every connected approach.",
+  "discoveries_nearby": [],
+  "suggested_queries_only": [
+    "\"Kunda\" \"Astangu 16\" 2005 foto",
+    "\"Kunda\" \"Astangu tn 16\" remont renoveerimine ühistu",
+    "Kunda Astangu 16 õu hoov mänguväljak 2003 2004 2006 2007",
+    "Кунда \"Astangu 16\" старые фотографии 2005 двор",
+    "Кунда Astangu 16 улица ремонт дома фото видео",
+    "Kunda \"Astangu tn 16\" vaade 2005"
+  ],
+  "nearby_classes": {
+    "mets": 3,
+    "jalgrada": 3,
+    "okasmets": 1
+  },
+  "notes": [],
+  "part_notes": [],
+  "additional_review": [],
+  "raised_edge_leads": [
+    {
+      "id": "L0830",
+      "edge": "3",
+      "first_station_m": "1.72",
+      "last_station_m": "3.72",
+      "n_stations": "3",
+      "edge_offset_m": "1.75",
+      "drop_m": "0.3",
+      "start_E": "641968.04",
+      "start_N": "6599391.49",
+      "end_E": "641966.81",
+      "end_N": "6599393.06",
+      "source": "2019 ALS",
+      "use": "review_only"
+    }
+  ]
+}
