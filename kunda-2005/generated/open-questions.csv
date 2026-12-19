@@ -582,6 +582,13 @@ H0549,conflicts,"The register calls it an industrial building with small café, 
 H0549,conflicts,"Footprint 1,204 m² in the register against 1,335 m² for the polygon."
 H0549,conflicts,"Height 7.4 m above the mean 2009 ground against 9.1 m in the 2019 model, which measures from the low west side (50.93 m)."
 H0549,conflicts,"Roof colours differ by year: hall blue-grey in 2005, grey in 2009, dark grey felt in 2014–2017, so the hall roof may have been re-covered between 2005 and 2014."
+H0584,follow_up,"What the house was (dwelling, hostel or office of the building trust) and when it was built; the street name and the hipped roof suggest the 1950s."
+H0584,follow_up,Demolition date between May 2014 and June 2017 and any photo taken then; the town paper or council decisions of 2014–2016 may name it.
+H0584,follow_up,A ground photo from 2003–2007 for the entrances and wall colour.
+H0584,follow_up,"Count of window axes on the south face, hidden by perspective in 2014."
+H0584,conflicts,"No register record: the address query for Ehitajate tn 4 returns only a heating pipe and a street-lighting network, so year, use and materials have no documentary source."
+H0584,conflicts,"Height: the 2009 laser data give 12.1 m for the 95th percentile, which is the roof ridge zone, not the eaves; the eaves height is an estimate from two storeys."
+H0584,conflicts,The windows look dark and empty in May 2014; whether the house was already empty in 2005 is not known.
 H0514,follow_up,"Find any photograph of the north-west entrance face. Try the Facebook group ""Koidu 87 Kunda"" found in a search (not opened; do not request access to a closed group)."
 H0514,follow_up,Find a 2003–2007 view of the walls.
 H0514,follow_up,Identify the red-orange elongated object at the roadside north of the block in 2005.

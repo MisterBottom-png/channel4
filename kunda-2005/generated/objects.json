@@ -1858,6 +1858,37 @@
     "owner": "H0549"
   },
   {
+    "id": "O-H0584-YARD-S",
+    "name": "South yard of Ehitajate tn 4",
+    "position": "About 641675–641700 E, 6598662–6598672 N",
+    "description": "Sand-coloured bare yard along the south face with several small dark objects in 2005; rough grass and rubble in 2014.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F148083"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0584"
+  },
+  {
+    "id": "O-H0584-HARD-N",
+    "name": "Hard strip north and east of Ehitajate tn 4",
+    "position": "Along the north face and round the east end, about 641670–641712 E, 6598685–6598700 N",
+    "description": "Pale grey hard surface between the house and Ehitajate tn 9, joined to the street at the east end; asphalt in 2014 and 2017.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F148083",
+      "F1307784"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0584"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",

@@ -236,3 +236,8 @@ Last updated 2026-12-19, first research session.
 - 2005 roofs: hall and east wing blue-grey, west wing and lean-to dark, annex near white; dark grey felt by 2014. Wall colour (pale yellow-cream) known only from 2014.
 - The playground patch north-east of it is the object O-H0489-PLAY-PATCH (owned by H0489; H0549 added to its also_seen_from). New objects: O-H0549-POST-ROW (fence posts), O-H0549-YARD-SW.
 - Leads: what the building was built as in 1959; ground photo of the east face.
+
+## Ehitajate tn 4 (filed)
+
+- H0584 filed as present / partial_detail: a two-storey white rendered house 33.8 × 14.8 m with a tall hipped roof of pale square tiles. It stood in 2005, 2009 and May 2014 (Fotoladu 148083, 143293) and was gone by June 2017 (1307784, bare soil). No register record exists (address query returns only utility networks), so year and use are open.
+- Leads: demolition date 2014–2017 (town paper, council decisions); what the house was; a ground photo.
