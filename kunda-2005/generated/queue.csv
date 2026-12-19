@@ -63,8 +63,8 @@ order,id,locator,zone,cell,upstream_action,state,decision,model_limit,brief,reco
 62,H0361,Mäe tn 12,School and western housing,G0414,massing,filed,present,partial_detail,briefs/H0361.md,records/H0361/record.json
 63,H0400,Mäe tn 29,School and western housing,G0414,massing,filed,present,partial_detail,briefs/H0400.md,records/H0400/record.json
 64,H0445,Tähe tn 2,School and western housing,G0414,massing,filed,present,partial_detail,briefs/H0445.md,records/H0445/record.json
-65,L0881,Tähe tn 2a,School and western housing,G0414,comparison,open,,,briefs/L0881.md,records/L0881/record.json
-66,H0415,Tähe tn 2a,School and western housing,G0414,massing,open,,,briefs/H0415.md,records/H0415/record.json
+65,L0881,Tähe tn 2a,School and western housing,G0414,comparison,filed,duplicate,omit,briefs/L0881.md,records/L0881/record.json
+66,H0415,Tähe tn 2a,School and western housing,G0414,massing,filed,present,volume,briefs/H0415.md,records/H0415/record.json
 67,H0404,Tähe tn 2a,School and western housing,G0414,massing,open,,,briefs/H0404.md,records/H0404/record.json
 68,H0387,Tähe tn 2a,School and western housing,G0414,massing,open,,,briefs/H0387.md,records/H0387/record.json
 69,H0457,Tähe tn 4a,School and western housing,G0414,massing,open,,,briefs/H0457.md,records/H0457/record.json

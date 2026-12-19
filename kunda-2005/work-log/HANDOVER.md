@@ -133,3 +133,11 @@ Last updated 2026-12-19, first research session.
 - A sales advert on etuovi.com (eight-flat 1960 house on Mäe street, insulated facade, new roof) has no house number; not used. Like houses: Mäe 29, H0387 to its east, Tähe 2 to its south, H0434 and H0483 further south-east, so check it when filing H0445.
 - Parts with status must not use the bare word "unknown" (checker rejects it); use "not seen in any source".
 - H0426 wording fixed (roofs of Mäe 29 and Tähe 2 are low-pitched, not flat).
+
+## Tähe tn 2 and the shed range north of it (filed)
+
+- H0445 Tähe tn 2 filed as present: like Mäe 29; pale sheet roof in 2005 and 2009, replaced 2012, house insulated 2020 (reports 80337050). Walls in 2014/2017 are still the old bare beige plaster.
+- H0415 filed as present (volume): yard shed range, grey stepped roof, about 3.3 m high. L0881 filed as duplicate of H0415 (later strip along its south side).
+- Track O-H0400-TRACK-SE is shared by H0400 and H0415.
+- Next in this yard: H0404 (small roof 4 m north-east of the sheds, gone by 2017?), H0387 and H0434 (like houses; H0434 still had its old pale sheet roof in 2017, a good guide to how all four roofs looked in 2005), L0812/H0457/H0472 (shed row south of the yard road), H0483 (house with garden).
+- A two-pole power-line frame stands about 6 m east of the shed range in 2014/2017 (near 641975 E, 6598832 N); check for 2005 when filing H0404.

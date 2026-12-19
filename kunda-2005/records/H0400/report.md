@@ -219,13 +219,13 @@ Roof outline, ridge direction and chimney positions in 2005 match the 2014 view;
 ### Worn track south-east of Mäe tn 29
 
 - **id**  O-H0400-TRACK-SE
-- **position**  From about 641945 E, 6598838 N east to 641975 E, 6598845 N
-- **description**  Bare earth track from the house corner past the sheds toward the yard road, in 2005 and 2014.
+- **position**  From about 641945 E, 6598840 N east to 641990 E, 6598848 N
+- **description**  Bare earth track 3–4 m wide from the house corner along the north side of the shed range toward the yard road of the houses to the east, in 2005 and 2014.
 - **status**  observed
 - **refs**  ["A05", "F143293"]
 - **values**  {}
 - **confidence**  medium
-- **also seen from**  []
+- **also seen from**  ["H0415"]
 
 ## Validation
 
