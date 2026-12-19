@@ -1,0 +1,647 @@
+{
+  "id": "H0434",
+  "target": "2005-06",
+  "summary": "Tähe tn 4a is a two-storey timber house with plastered walls, 18 rooms and stove heating, first used in 1968, about 18.8 × 16.3 m, the south-east one of the group of like houses between Mäe and Tähe streets. In summer 2005 its roof was near white with an east–west ridge and about eight small chimney marks. This is the one house of the group that kept its old roof: photos of 2014 and 2017 still show grey corrugated asbestos-cement sheets, weathered and patched, with seven or eight brick chimney stacks. So its roof form and chimneys can be taken for 2005, only cleaner. The south long wall is white-painted plaster with five or six windows on each floor and no door; the north wall has windows on two floors. Doors were not seen. The date of the white paint is not known.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "EHR",
+    "MAP"
+  ],
+  "reason": "The 2005 orthophoto shows the pale roof on the mapped outline, the same roof is there before 2000 and in 2009, and the register gives first use 1968.",
+  "linked_ids": [
+    "H0457",
+    "H0445",
+    "H0415",
+    "H0404",
+    "H0408",
+    "H0464",
+    "H0483",
+    "H0387"
+  ],
+  "conflicts": [
+    "The register calls the use a detached house ('üksikelamu') although it has 18 rooms and a housing association; it is a block of flats like its twins.",
+    "Height 8.6 m above ground in the 2009 laser data against 9.15 m in the 2019 model; the ground levels used differ by 0.6 m.",
+    "Footprint 256 m² in the register against 305 m² in the polygon and on the 2006 map (roof overhang)."
+  ],
+  "follow_up": [
+    "Door positions: none on the south wall; look for a view of the north side and the gable ends without trees.",
+    "Date of the white wall paint; the twin Tähe tn 2 had bare plaster in 2014, so this paint may be later than 2005.",
+    "A ground photo of the yard from 2003–2007.",
+    "No reports exist for the housing association (registered 2018), so works before that are undocumented."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/H0434/inputs/aerial-2005.png",
+        "query": "Direct inspection at 4×",
+        "outcome": "Near-white roof about 19 × 16 m with an east–west ridge line and about eight small dark marks. Shadow 4–5 m wide on the north and east. A dark car close to the south-west corner on the yard road. Tree crowns against the west side; a tall dark crown at the north-east corner. A pale path runs along the east side.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/H0434/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Side-by-side with 2005",
+        "outcome": "Earlier: same pale roof. 2009: same roof, greyer and mottled; a car on the south side.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/H0434/inputs/index.png",
+        "query": "Outline and neighbours",
+        "outcome": "Outline fits the roof (overlap 0.88). Shed range H0415 7 m north-west, shed row H0457 8 m south-west, long shed H0408 10 m north-east, shed H0464 15 m south-east.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=Kunda%20%22T%C3%A4he%204a%22%20korteri%C3%BChistu%20maja%20kuurid%20foto",
+        "query": "Kunda \"Tähe 4a\" korteriühistu maja kuurid foto (run with the session search tool; one search serves this house and its shed row)",
+        "outcome": "Seventeen results on other Kunda housing associations and court rulings. Nothing on this house.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%22T%C3%A4he%204a%22%20OR%20%22%D0%A2%D1%8F%D1%85%D0%B5%204%D0%B0%22%20%D0%B4%D0%BE%D0%BC%20%D1%81%D0%B0%D1%80%D0%B0%D0%B8%20%D1%84%D0%BE%D1%82%D0%BE",
+        "query": "Кунда \"Tähe 4a\" OR \"Тяхе 4а\" дом сараи фото (run with the session search tool; one search serves this house and its shed row)",
+        "outcome": "Fifteen results, none on this address.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://ariregister.rik.ee/est/company/80493784",
+        "query": "Business register page of the housing association",
+        "outcome": "Registered 12 January 2018; no annual reports filed. No record of works.",
+        "refs": [
+          "AR"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/H0434/inputs",
+        "query": "brief height record, later_lod2.json, wall_profile_2019.json",
+        "outcome": "2009: ground 52.32 m, 95th percentile of 91 returns 60.89 m (8.6 m). 2019 model: ground 51.72 m, top 60.87 m. Ground by the walls: north 51.82 m, east 52.35 m, south 52.34 m, west 51.9–52.2 m.",
+        "refs": [
+          "ALS09",
+          "LOD2",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=1307784",
+        "query": "Oblique frames 148083, 143293 (2014) and 1307784 (2017) enlarged at full resolution",
+        "outcome": "South wall and roof in 148083 and 1307784; north wall in 143293. No street-level photo and nothing older than 2009 found.",
+        "refs": [
+          "F148083",
+          "F143293",
+          "F1307784"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/H0434/inputs/aerial-2005.png",
+      "pinpoint": "Whole crop at 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The pale square roof right of the middle, south-east of the grey stepped shed roof.",
+      "observation": "Near-white roof about 19 m east–west by 16 m with a faint east–west ridge line and about eight small dark marks. Shadow 4–5 m wide along the north and east sides. A dark car stands close to the south-west corner on the pale yard road. Tree crowns against the west side and a tall dark crown at the north-east corner. A pale path runs north–south along the east side and joins the road to the long shed in the north-east.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/H0434/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Same pale roof.",
+      "june_use": "Older than 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/H0434/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Same roof, greyer and mottled; a car on the south side.",
+      "june_use": "Old roof still on in 2009.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/H0434/inputs/index.png",
+      "pinpoint": "Teal outline H0434 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Teal outline sits on the roof.",
+      "observation": "Outline 18.8 × 16.3 m, 305 m², long axis 77° east of north.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "EHR": {
+      "kind": "register",
+      "date": "retrieved 2026-12-19",
+      "basis": "Live building register record. Field dates are later than 2005 except first use.",
+      "location": "records/H0434/evidence/ehr.json",
+      "original_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004429",
+      "pinpoint": "EHR code 108004429, API https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108004429",
+      "credit": "Ehitisregister, Maa- ja Ruumiamet",
+      "observation": "Name \"elamu\", first use 1968, existing, 2 storeys, 18 rooms, gross volume 1,543 m³, net area 418.3 m², footprint 256 m², polygon 305 m². Timber structure, timber outer walls with plaster, timber floors and roof frame, asbestos-cement roofing, shallow foundation, stoves on solid fuel, mains water, sewer and gas. Corners E,N: 641974.58,6598810.76; 641992.92,6598815.09; 641989.21,6598830.84; 641970.86,6598826.51.",
+      "june_use": "Identity, first use and construction type. Technical fields describe the later register state.",
+      "target_supported": false
+    },
+    "AR": {
+      "kind": "register",
+      "date": "read 2026-12-19",
+      "basis": "Date the register page was read.",
+      "location": "records/H0434/evidence/ariregister-80493784.txt",
+      "original_url": "https://ariregister.rik.ee/est/company/80493784",
+      "pinpoint": "General data block",
+      "credit": "e-Äriregister",
+      "observation": "Housing association of Tähe tn 4a registered 12 January 2018; no annual reports listed.",
+      "june_use": "Shows there is no written record of works for this house.",
+      "target_supported": false
+    },
+    "F148083": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0434/evidence/F148083-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=148083",
+      "pinpoint": "Crop x 2960–3220, y 2600–2820 of the 6000 × 4000 frame 2014-05-16-10-53-53",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 148083",
+      "visual_check": "Oblique looking north-west. The house with the grey mottled roof in the middle, a silver car on the road before it.",
+      "observation": "Grey corrugated sheet roof with darker ridge zone and about seven brick stacks. South wall white, two floors, five or six windows each, no door. East gable in shade with windows. Trees close on the west and north-east.",
+      "june_use": "Old roof and south wall, nine years after the target.",
+      "target_supported": false
+    },
+    "F143293": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0434/evidence/F143293-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=143293",
+      "pinpoint": "Crop x 1470–1710, y 1470–1690 of the 6000 × 4000 frame 2014-05-16-09-46-08",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 143293",
+      "visual_check": "Oblique from the north, south at the top. The grey-roofed house with red-brown chimneys.",
+      "observation": "Grey sheet roof with seven red-brown brick stacks and pale patch strips. North wall pale grey with windows on two floors, the middle hidden by a tree. West gable partly seen.",
+      "june_use": "North wall and chimney count.",
+      "target_supported": false
+    },
+    "F1307784": {
+      "kind": "photo",
+      "date": "2017-06-15",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0434/evidence/F1307784-2017-06-15.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1307784",
+      "pinpoint": "Crop x 5980–6360, y 2840–3160 of the 7952 × 5304 frame 2017-06-15-12-40-38",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1307784",
+      "visual_check": "Oblique looking north-west. The grey-roofed house above the blue car.",
+      "observation": "Corrugated asbestos-cement roof, grey with lichen, loose patch sheets near the ridge, seven or eight low brick stacks in two rows. South wall white-painted plaster on a low plinth: six windows on the ground floor and five or six above, white frames, no door. East gable dark, close to trees.",
+      "june_use": "Clearest view of the old roof type and the south wall.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/H0434/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 52.32 m, upper returns p95 60.89 m from 91 returns, height 8.57 m.",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    },
+    "LOD2": {
+      "kind": "other",
+      "date": "2019 survey, model updated 2021",
+      "basis": "Dates stated in the file.",
+      "location": "records/H0434/inputs/later_lod2.json",
+      "pinpoint": "ETAK 463950 faces",
+      "credit": "Maa- ja Ruumiamet, 3D building model from 2019 low-altitude laser scanning",
+      "observation": "Ground 51.72 m, top 60.87 m.",
+      "june_use": "Later measurement of the shell.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/H0434/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Median ground at 1 m: north side 51.82 m, east 52.35 m, south 52.34 m, west 51.87 m.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "identity_and_use": {
+      "state": "observed",
+      "detail": "House of flats Tähe tn 4a, register code 108004429.",
+      "refs": [
+        "A05",
+        "MAP",
+        "EHR"
+      ],
+      "values": {}
+    },
+    "june_existence_and_condition": {
+      "state": "observed",
+      "detail": "Standing in summer 2005 with a whole pale roof; a car beside it, so lived in.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "inferred",
+      "detail": "Built 1968. Old sheet roof still on in 2017. No record of any works; wall paint undated.",
+      "refs": [
+        "EHR",
+        "LATE",
+        "F1307784",
+        "AR"
+      ],
+      "values": {}
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "measured_later",
+      "detail": "Near-square block 18.8 × 16.3 m, long axis and ridge 77° east of north.",
+      "refs": [
+        "EHR",
+        "MAP",
+        "A05"
+      ],
+      "values": {
+        "length_m": 18.8,
+        "width_m": 16.3,
+        "axis_deg": 76.6
+      }
+    },
+    "construction_and_materials": {
+      "state": "measured_later",
+      "detail": "Timber structure and outer walls with plaster, timber floors, shallow foundation, corrugated asbestos-cement roofing.",
+      "refs": [
+        "EHR",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "basement_plinth_raised_voids": {
+      "state": "inferred",
+      "detail": "A low plinth band, darker than the wall, under the south wall in 2017.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "measured_later",
+      "detail": "Two storeys; roof top about 8.6 m above the 2009 ground.",
+      "refs": [
+        "EHR",
+        "ALS09",
+        "LOD2"
+      ],
+      "values": {
+        "top95_m": 60.89,
+        "ground_m": 52.32
+      }
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "observed",
+      "detail": "Low double-pitched roof, ridge east–west, near white in 2005 with about eight chimney marks. The same roof in 2017: corrugated sheets and seven or eight low brick stacks in two rows.",
+      "refs": [
+        "A05",
+        "F1307784",
+        "F143293"
+      ],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "inferred",
+      "detail": "South long wall toward the yard road: six windows on the ground floor and five or six above, no door, as in 2014 and 2017.",
+      "refs": [
+        "F1307784",
+        "F148083"
+      ],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "inferred",
+      "detail": "North long wall: windows on two floors, the middle hidden by a tree in 2014.",
+      "refs": [
+        "F143293"
+      ],
+      "values": {}
+    },
+    "left_return": {
+      "state": "unknown",
+      "detail": "West gable: behind trees in every view.",
+      "refs": [
+        "F143293"
+      ],
+      "values": {}
+    },
+    "right_return": {
+      "state": "unknown",
+      "detail": "East gable: in deep shade in 2014 and 2017; windows only guessed.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "not_applicable",
+      "detail": "Single block without wings.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "window_and_door_schedule": {
+      "state": "unknown",
+      "detail": "South wall about eleven or twelve windows in all; other walls not countable; no door found.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "balconies_galleries_canopies": {
+      "state": "inferred",
+      "detail": "No balcony on the south or north wall in 2014 and 2017.",
+      "refs": [
+        "F1307784",
+        "F143293"
+      ],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "unknown",
+      "detail": "No door seen on any visible wall; the entrances are probably in the gable ends or behind the north tree.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "unknown",
+      "detail": "White-painted plaster on the south wall and pale grey on the north in 2014–2017; the 2005 finish is not known.",
+      "refs": [
+        "F1307784",
+        "F143293"
+      ],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "not_applicable",
+      "detail": "Dwelling only.",
+      "refs": [
+        "EHR"
+      ],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "measured_later",
+      "detail": "Stoves on solid fuel with brick chimneys; mains water, sewer and gas.",
+      "refs": [
+        "EHR",
+        "F143293"
+      ],
+      "values": {}
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "measured_later",
+      "detail": "Ground about 0.5 m lower on the north side (51.8 m) than on the south and east (52.3 m).",
+      "refs": [
+        "WALL19"
+      ],
+      "values": {}
+    },
+    "route_to_street_and_next_junction": {
+      "state": "observed",
+      "detail": "Reached by the yard road from the side road past Tähe tn 2; a path along the east side leads north toward Mäe street.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "observed",
+      "detail": "Unpaved pale road along the south wall where a dark car stands; grass elsewhere.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "unknown",
+      "detail": "Nothing resolved in 2005.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "observed",
+      "detail": "No fence round the house.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "observed",
+      "detail": "Its shed is the east half of the row H0457 across the road; the shed range H0415 lies to the north-west.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "unknown",
+      "detail": "No yard furniture can be made out on the grass round the house in the 2005 image.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "observed",
+      "detail": "Tree crowns against the west wall and a tall dark crown at the north-east corner; both are large broadleaf trees in 2017.",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "observed",
+      "detail": "Tähe tn 2 19 m west, the long shed of Mäe tn 25a 10 m north-east, the garden house Tähe tn 4 18 m south-west.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "observed",
+      "detail": "Summer, full leaf; one dark car at the south-west corner.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "measured_later",
+      "detail": "18 rooms on two floors, net area 418 m²; the same size as the eight-flat twins, so most likely eight flats.",
+      "refs": [
+        "EHR"
+      ],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "inferred",
+      "detail": "Roof outline, ridge and chimney marks of 2005 match the unchanged roof seen in 2014 and 2017.",
+      "refs": [
+        "A05",
+        "F143293",
+        "F1307784"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [
+    {
+      "id": "O-H0434-PATH-E",
+      "name": "Path east of Tähe tn 4a",
+      "position": "From about 641996 E, 6598808 N north to 641993 E, 6598842 N",
+      "description": "Pale worn path 2–3 m wide along the east side of the house, joining the yard road in the south and the road by the long shed in the north; a gravel track in 2017.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    }
+  ],
+  "shared_object_refs": [
+    "O-H0445-YARD-ROAD"
+  ],
+  "parts": [
+    {
+      "id": "P-ROOF",
+      "name": "Pitched roof",
+      "position": "Whole plan",
+      "description": "Low double pitch, ridge east–west, corrugated asbestos-cement sheets, near white in 2005; seven or eight brick stacks.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
+      "values": {
+        "model_colour": "near-white corrugated sheet"
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-S",
+      "name": "South wall",
+      "position": "Long side toward the yard road",
+      "description": "Six ground-floor and five or six upper windows, no door; from 2017.",
+      "status": "inferred",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {
+        "ground_floor_windows": 6
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-N",
+      "name": "North wall",
+      "position": "Long side",
+      "description": "Windows on two floors, middle hidden; from 2014.",
+      "status": "inferred",
+      "refs": [
+        "F143293"
+      ],
+      "values": {
+        "floors": 2
+      },
+      "confidence": "low"
+    }
+  ],
+  "validation": [
+    {
+      "test": "Register polygon and 2006 map outline against the 2005 roof",
+      "result": "Both cover the roof; overlap 0.88.",
+      "limitation": "Roof overhang.",
+      "refs": [
+        "EHR",
+        "MAP",
+        "A05"
+      ]
+    },
+    {
+      "test": "2005 roof against the 2014 and 2017 views",
+      "result": "Same ridge direction and chimney layout; roof never replaced.",
+      "limitation": "Sheets weathered and patched after 2005.",
+      "refs": [
+        "A05",
+        "F143293",
+        "F1307784"
+      ]
+    }
+  ],
+  "model_limit": "partial_detail"
+}

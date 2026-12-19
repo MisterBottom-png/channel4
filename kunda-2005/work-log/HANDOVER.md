@@ -148,3 +148,10 @@ Last updated 2026-12-19, first research session.
 - H0404: small shed 6 × 3.6 m, there in 2005, gone by 2009; height unknown; filed as trace.
 - Useful tool: `https://livekluster.ehr.ee/api/geoinfo/v1/getgeoobjectsbyaddress?address=Kunda%20M%C3%A4e%20tn%2027` finds register codes by address, also for demolished buildings that the brief lacks. Try it for every candidate without a register code.
 - Source kinds allowed: aerial, photo, video, plan, map, register, scan, document, oral_history, other. Aerial/photo/map sources need a `visual_check` text.
+
+## Tähe tn 4a and the shed row (filed)
+
+- H0434 Tähe tn 4a filed as present: 1968, twin of the others; it kept its old corrugated asbestos-cement roof to 2017 (seven or eight brick stacks). Use its 2017 crop as the guide to how the roofs of Mäe 27, Mäe 29 and Tähe 2 looked in 2005. Doors still not seen on any of the twins.
+- H0457 filed as present (volume): shed row of two registered sheds (120865245 of Tähe tn 2, 120865250 of Tähe tn 4a). L0812 is the later shape of the west shed: file as duplicate of H0457.
+- Register codes found by address for the next ones: H0472 = puukuur 120798349 (Tähe tn 4); H0483 = elamu 108003940 (Tähe tn 4); H0464/H0474 = kuur 121440952 (Tähe tn 4d); H0408 = kuur 108004422 (Mäe tn 25a).
+- Shared: O-H0445-YARD-ROAD (H0445, H0457, H0434); O-H0434-PATH-E.

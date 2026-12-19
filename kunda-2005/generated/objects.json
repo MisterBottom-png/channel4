@@ -1409,7 +1409,8 @@
     "values": {},
     "confidence": "medium",
     "also_seen_from": [
-      "H0457"
+      "H0457",
+      "H0434"
     ],
     "owner": "H0445"
   },
@@ -1427,6 +1428,21 @@
     "confidence": "medium",
     "also_seen_from": [],
     "owner": "H0445"
+  },
+  {
+    "id": "O-H0434-PATH-E",
+    "name": "Path east of Tähe tn 4a",
+    "position": "From about 641996 E, 6598808 N north to 641993 E, 6598842 N",
+    "description": "Pale worn path 2–3 m wide along the east side of the house, joining the yard road in the south and the road by the long shed in the north; a gravel track in 2017.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F1307784"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0434"
   },
   {
     "id": "O-H0514-ROAD-NW",
