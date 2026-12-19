@@ -1,1 +1,159 @@
-[]
+[
+  {
+    "id": "O-H0409-YARD-N",
+    "name": "Courtyard hard surface and parking between Mäe 16 and Mäe 20",
+    "position": "Strip along the north face, about E 641700–641790",
+    "description": "Pale hard surface with four parked vehicles in 2005. Widened in 2015. 2005 kerb line and material not resolved.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "AR2014"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [
+      "H0364"
+    ],
+    "owner": "H0409"
+  },
+  {
+    "id": "O-H0409-TREES-S",
+    "name": "Tree row along the south footpath",
+    "position": "South of the footpath, full length of the block",
+    "description": "About ten deciduous crowns in 2005. Fewer in 2014.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F148083"
+    ],
+    "values": {
+      "count_2005_approx": 10
+    },
+    "confidence": "medium",
+    "also_seen_from": [
+      "H0479"
+    ],
+    "owner": "H0409"
+  },
+  {
+    "id": "O-H0409-PATHS-S",
+    "name": "Four south entrance paths and the east–west footpath",
+    "position": "South face",
+    "description": "Present before 2000 and in 2005.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0409"
+  },
+  {
+    "id": "O-H0364-RUG-E",
+    "name": "East rug-beating frame",
+    "position": "South lawn edge in front of the eastern entrance, model estimate near E 641766.2, N 6598869.2",
+    "description": "Yellow-painted tubular steel frame with rounded top corners. Seen 31 January 2005. Position from the earlier model, uncertain by about 2 m.",
+    "status": "observed",
+    "refs": [
+      "JAN05A",
+      "JAN05B",
+      "GUIDE"
+    ],
+    "values": {
+      "length_model_m": 4.04
+    },
+    "confidence": "high",
+    "also_seen_from": [
+      "H0409"
+    ],
+    "owner": "H0364"
+  },
+  {
+    "id": "O-H0364-RUG-W",
+    "name": "West rug-beating frame",
+    "position": "West part of the south lawn, model estimate near E 641711.8, N 6598852.8",
+    "description": "Metal frame with several uprights seen 15 February 2007. June 2005 presence rests on continuity and on a resident recollection of frames on both sides.",
+    "status": "inferred",
+    "refs": [
+      "FEB07",
+      "GUIDE"
+    ],
+    "values": {
+      "length_model_m": 4.07
+    },
+    "confidence": "medium",
+    "also_seen_from": [
+      "H0409"
+    ],
+    "owner": "H0364"
+  },
+  {
+    "id": "O-H0364-SWING",
+    "name": "Rear swing frame",
+    "position": "Grass north of the rear kerb, model estimate near E 641746.3, N 6598908.5",
+    "description": "Steel frame with two A-shaped ends and a top bar, seen on 3 October 2005 in three frames. No seat or chains visible. Beam about 2.8 m long and 2.4 m high from 2019 and 2021 laser points, as reported.",
+    "status": "inferred",
+    "refs": [
+      "OCT473",
+      "OCT476",
+      "OCT477",
+      "GUIDE"
+    ],
+    "values": {
+      "beam_span_later_m": 2.8,
+      "beam_height_later_m": 2.4
+    },
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0364"
+  },
+  {
+    "id": "O-H0364-REAR-STRIP",
+    "name": "Rear parking strip, crushed stone band and kerb",
+    "position": "Along the north face",
+    "description": "Asphalt lane with a crushed limestone band and concrete kerb on the north, as on 3 October 2005 and as recorded for 2004.",
+    "status": "observed",
+    "refs": [
+      "OCT476",
+      "OCT473",
+      "A05",
+      "GUIDE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0364"
+  },
+  {
+    "id": "O-H0364-PLANTERS",
+    "name": "Concrete planters by the south face",
+    "position": "In front of the eastern part of the south face",
+    "description": "Two low rectangular concrete planters with small conifers, seen 31 January 2005.",
+    "status": "observed",
+    "refs": [
+      "JAN05A"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [
+      "H0409"
+    ],
+    "owner": "H0364"
+  },
+  {
+    "id": "O-H0364-BINS",
+    "name": "Waste containers",
+    "position": "West end of the rear strip",
+    "description": "Green containers seen 3 October 2005.",
+    "status": "observed",
+    "refs": [
+      "OCT473"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0364"
+  }
+]

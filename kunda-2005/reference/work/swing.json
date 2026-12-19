@@ -1,0 +1,48 @@
+{
+  "name": "Swing_frame",
+  "local_xz_midpoint_m": [
+    21.72,
+    -27.572499999999998
+  ],
+  "beam_endpoints_x_absoluteY_z_m": [
+    [
+      21.84,
+      51.069,
+      -28.965
+    ],
+    [
+      21.6,
+      51.069,
+      -26.18
+    ]
+  ],
+  "span_between_legs_m": 2.7953219850314204,
+  "average_beam_height_above_ground_m": 2.3772850886141423,
+  "feet_x_absoluteY_z_m": [
+    [
+      21.031994692527483,
+      48.63186703145256,
+      -29.03463061895634
+    ],
+    [
+      22.648005307472516,
+      48.60842987123153,
+      -28.89536938104366
+    ],
+    [
+      20.791994692527485,
+      48.77051139538933,
+      -26.24963061895634
+    ],
+    [
+      22.408005307472518,
+      48.75605134747003,
+      -26.11036938104366
+    ]
+  ],
+  "foot_spread_m": 1.622,
+  "top_radius_m": 0.041,
+  "leg_radius_m": 0.033,
+  "seat_in_mesh": false,
+  "status": "Bare steel A-frame visible in three 3 October 2005 photos. June presence inferred. Placement and size fitted to 2019 and 2021 returns. Foot spread, colours and fittings interpreted."
+}

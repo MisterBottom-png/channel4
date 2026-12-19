@@ -1,1 +1,20 @@
 id,topic,note
+H0409,follow_up,"Find any 2003–2007 ground or oblique photograph that shows the walls of Mäe 16. The Wayback Machine copy of kundamae20.ee galleries could not be reached from this session (connection reset on web.archive.org). Retry and check every gallery image for Mäe 16 in the background, especially views looking south-east from Mäe 20."
+H0409,follow_up,Open the 2009–2012 annual reports of Korteriühistu Kunda Männiku (register code 80069454). They are listed on the business register page but had no direct file link in the page source retrieved here.
+H0409,follow_up,"Annual reports for 2020, 2023 and 2024 downloaded as invalid files. Retry."
+H0409,follow_up,Count risers at each of the eight entrances from a ground photograph. The 2014 oblique photographs show steps but not their number.
+H0409,follow_up,Resolve the north lawn objects seen in 2014 near the west half of the courtyard against the rug frames recorded under H0364.
+H0409,follow_up,"Search Meie Kodu, Virumaa Teataja and DIGAR for Mäe 16. dea.digar.ee returned HTTP 403 from this session."
+H0409,follow_up,"Open the flat listings for Mäe 16 on kv.ee (3742913, 3716030, 3794326), kinnisvara24.ee (240084373) and city24.ee (7807023) from a session that is not blocked, and inspect their exterior photographs for steps, plinth and doors. These show the present state only."
+H0409,conflicts,"The supplied brief lists a mapped area of 819.9 m² and the register polygon 821 m², while the register field ehitisalunePind gives 891 m². The larger figure may include porches, steps or balcony slabs. Not resolved."
+H0409,conflicts,Register heat source lists both a boiler with liquid fuel and district heating. These are later register entries and say nothing certain about 2005.
+H0364,follow_up,"The association website copies on web.archive.org (galleries of 31-01-05, 03-10-05, 15-02-07, 30-04-07, the work list 2000–2011 and the 2012 energy audit) could not be opened from this session; the proxy reset every connection. The facts taken from them here come from the earlier study text and from six locally stored photographs. Reopen the originals and every other gallery frame, in particular 204_0475, 204_0478, 204_0479, 289_8995 and 302_0284, which are cited by the earlier study but are not stored locally."
+H0364,follow_up,Find a summer view across a courtyard entrance flight to count risers.
+H0364,follow_up,"Find a dated 2005 view of the west half of the courtyard lawn to confirm the west rug frame, which is only seen in February 2007."
+H0364,follow_up,Find any view showing whether the swing had a seat or chains in summer 2005.
+H0364,follow_up,"The coloured patch at the west gable in the 2005 orthophoto (green, orange and yellow pixels near E 641692, N 6598868) is unexplained. Check for play equipment, laundry or planting."
+H0364,follow_up,Read the association annual reports from 2009 onward at https://ariregister.rik.ee/est/company/80121539 for the dates of gable insulation and the 2015 car park works.
+H0364,follow_up,East gable has no parts entry because no photograph of it is held. Add one once frame 204_0479 or another dated view has been opened.
+H0364,conflicts,"Wall description: the 2012 energy audit, as summarised in the earlier study, describes 300 mm lightweight concrete panels, while the register says multilayer reinforced concrete panel. Both kept."
+H0364,conflicts,Height: 2009 laser 16.55 m (66.28 − 49.73) against the 2019 model 16.87 m (65.99 − 49.12). The difference comes from different ground definitions on a site that falls to the north.
+H0364,conflicts,"Rear stair count: the earlier study tested six, seven and eight risers against later laser data without a clear winner."
