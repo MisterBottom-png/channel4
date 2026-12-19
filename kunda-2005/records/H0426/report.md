@@ -254,7 +254,7 @@ Roof form and drive agree in all three orthophotos and the three later obliques.
 records/H0426/inputs/aerial-2005.png  
 Centre of the crop at 4×  
 Long hipped roof, near white on the south slope and pale grey on the north, with straight ridge and hips and no dormer. Dense dark tree crowns touch the north eaves over the west half and stand at the west end and the north-east corner. South of the wall a pale paved strip with two narrow dark hedge strips; then a looped drive of pale hard surface enclosing a yellow-brown rough grass island; the drive joins the diagonal road in the west and the side road in the east, where one dark car stands.  
-North up. The hipped roof south of the street, between the triangular lawn with the small brick building and the two near-white flat roofs of Mäe tn 29 and Tähe tn 2.  
+North up. The hipped roof south of the street, between the triangular lawn with the small brick building and the two near-white low-pitched roofs of Mäe tn 29 and Tähe tn 2.  
 Direct evidence for summer 2005.
 
 ### EARLY · 1993–2000

@@ -125,3 +125,11 @@ Last updated 2026-12-19, first research session.
 - New discovery N0003: play shelter in the kindergarten east yard, about 6 × 14 m, near 641877 E, 6598976 N, there before 2000, gone by 2009. Needs its own record (pattern: scratchpad wn2.py for N0002).
 - H0384 south face settled from frame 1307784 (2017): single corner balcony stacks, double inner stacks, four doors with canopies.
 - N0003 filed (present, trace). H0361 (Mäe tn 12) filed: large-block house of 1973 with a low pitched roof; roof near-white asbestos-cement sheets in 2005 and 2009, replaced dark under a 2013 loan. Entrances and glazed stair bays on the SOUTH (street) face, balconies on the north. Owns O-H0361-NORTH-LAWN and O-H0361-PATHS-S.
+
+## Mäe tn 29 (filed)
+
+- H0400 filed as present. Eight-flat timber house of 1960. Roof near white with six chimneys in 2005; green by 2009 (roof loan 2008, reports 80250834). Green roof in 2014/2017 photos is not for 2005.
+- Not seen: doors, east and west sides, 2005 wall colour. Gables in 2014: white south (four windows per floor), pale grey north (two window columns).
+- A sales advert on etuovi.com (eight-flat 1960 house on Mäe street, insulated facade, new roof) has no house number; not used. Three like houses stand here (Mäe 29, Tähe 2, and others south), so check it when filing H0445.
+- Parts with status must not use the bare word "unknown" (checker rejects it); use "not seen in any source".
+- H0426 wording fixed (roofs of Mäe 29 and Tähe 2 are low-pitched, not flat).

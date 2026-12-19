@@ -1362,6 +1362,36 @@
     "owner": "H0361"
   },
   {
+    "id": "O-H0400-TREES-W",
+    "name": "Trees west of Mäe tn 29",
+    "position": "About 641918–641930 E, 6598830–6598858 N",
+    "description": "Dense broadleaf crowns between the house and the side road in 2005; still there in 2017 with flowering shrubs.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F1307784"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0400"
+  },
+  {
+    "id": "O-H0400-TRACK-SE",
+    "name": "Worn track south-east of Mäe tn 29",
+    "position": "From about 641945 E, 6598838 N east to 641975 E, 6598845 N",
+    "description": "Bare earth track from the house corner past the sheds toward the yard road, in 2005 and 2014.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F143293"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0400"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",
