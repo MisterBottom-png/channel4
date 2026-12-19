@@ -127,8 +127,8 @@ order,id,locator,zone,cell,upstream_action,state,decision,model_limit,brief,reco
 126,G0116,200 m survey square,Boundary sweep,G0116,sweep,filed,limited,,briefs/G0116.md,records/G0116/record.json
 127,G0117,200 m survey square,Boundary sweep,G0117,sweep,filed,limited,,briefs/G0117.md,records/G0117/record.json
 128,G0217,200 m survey square,Boundary sweep,G0217,sweep,filed,limited,,briefs/G0217.md,records/G0217/record.json
-129,G0218,200 m survey square,Boundary sweep,G0218,sweep,open,,,briefs/G0218.md,records/G0218/record.json
-130,G0318,200 m survey square,Boundary sweep,G0318,sweep,open,,,briefs/G0318.md,records/G0318/record.json
+129,G0218,200 m survey square,Boundary sweep,G0218,sweep,filed,limited,,briefs/G0218.md,records/G0218/record.json
+130,G0318,200 m survey square,Boundary sweep,G0318,sweep,filed,limited,,briefs/G0318.md,records/G0318/record.json
 131,H0845,Kalmistu tee 2c,Western edge,G0317,massing,open,,,briefs/H0845.md,records/H0845/record.json
 132,H0863,Maakoha tee 8,Western edge,G0317,massing,open,,,briefs/H0863.md,records/H0863/record.json
 133,H0867,Maakoha tee 8,Western edge,G0317,massing,open,,,briefs/H0867.md,records/H0867/record.json

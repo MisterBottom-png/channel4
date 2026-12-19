@@ -2378,5 +2378,50 @@
     "confidence": "low",
     "also_seen_from": [],
     "owner": "G0217"
+  },
+  {
+    "id": "O-G0318-PATCH",
+    "name": "Striped pale patch in the meadow",
+    "position": "About 641705–641770 E, 6598055–6598140 N",
+    "description": "Pale yellowish patch of about 50 × 80 m with five or six dark parallel stripes running north-west to south-east in 2005: mown hay in swaths or a row crop. Pale mown meadow in 2009.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "G0318"
+  },
+  {
+    "id": "O-G0318-WHITE-ROW",
+    "name": "Row of small white objects at the garden edge",
+    "position": "641734–641740 E, 6598180–6598191 N",
+    "description": "Four or five white objects about 1–1.5 m each in a line 12 m long along the west side of the garden trees in 2005; white marks on the same line in 2009. Beehives or stone blocks.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [],
+    "owner": "G0318"
+  },
+  {
+    "id": "O-G0318-GREY-MASS",
+    "name": "Grey mass at the forest edge",
+    "position": "About 641698 E, 6598174 N",
+    "description": "Grey-mauve irregular mass about 5 × 6 m among dark tree crowns with black shadow in 2005; not seen in 2009. Not identified.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [],
+    "owner": "G0318"
   }
 ]

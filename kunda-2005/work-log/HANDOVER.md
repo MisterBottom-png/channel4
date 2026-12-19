@@ -317,3 +317,9 @@ Last updated 2026-12-19, first research session.
 - G0117: only an 800 m² sliver inside the survey; trees and grass, nothing built.
 - G0217 (641400–641600 E, 6598200–6598400 N): meadow, forest and the southernmost garden plots; no roof in 2005. Owns O-G0217-PLOT (fenced plot; a white hut stands there by 2009, not in 2005) and O-G0217-LINES (two straight ditch-like lines).
 - For the square to the east: small pale-roofed hut near 641620 E, 6598296 N, pale heap near 641610 E, 6598309 N, pale-brown strip near 641608 E, 6598340–6598360 N.
+
+## Squares G0218 and G0318 (filed, limited)
+
+- G0218: forest triangle, nothing built; the wood was open and crossed by a pale line before 2000.
+- G0318 (641600–641800 E, 6598000–6598200 N): forest, meadow and the south end of a farm garden; no roof inside. Owns O-G0318-PATCH, O-G0318-WHITE-ROW (beehives or stones), O-G0318-GREY-MASS (unidentified, 641698 E, 6598174 N).
+- For the square to the north (G0317): the farmstead buildings near 641715–641750 E, 6598205–6598220 N, and a violet-blue flowering shrub at about 641770 E, 6598200 N (second lilac hint for the flight date).
