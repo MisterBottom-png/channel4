@@ -1,0 +1,774 @@
+{
+  "id": "H0299",
+  "target": "2005-06",
+  "summary": "Koidu tn 71 is a five-storey panel block of 60 flats with four stairwells, first used in 1986, 76 × 12.2 m, lying east–west between the kindergarten and the block Koidu tn 73. In summer 2005 it had a dark blue-grey flat bitumen roof with small pale vent marks, a paved parking strip along the north side with about ten cars, and a footpath with four entrance paths along the south side. The house was fully renovated with a loan taken in 2014, and photos of 2018 show a new green facade. Photos of May 2014, taken just before that work, still show the old state: white panel bands with red-brown strips at the windows, four south doors under yellow canopies, six stacks of brown balconies on the south face and four glazed stair bays with rear doors on the north face. That layout is taken for 2005; the yellow canopy paint and the doors themselves were renewed in 2011.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "EHR",
+    "MAP"
+  ],
+  "reason": "The 2005 orthophoto shows the dark flat roof on the mapped outline with cars and paths round it, the same roof is there before 2000 and in 2009, and the register gives first use 1986.",
+  "linked_ids": [
+    "H0255",
+    "H0236",
+    "H0265",
+    "H0245",
+    "H0361"
+  ],
+  "conflicts": [
+    "Height: 16.0 m above ground in the 2009 laser data against 17.4 m in the 2019 model; the roof was insulated and fitted with ventilation ducts in the renovation between the two, so the 2009 figure is used.",
+    "The reports do not say in words what the 2014–2015 works were; the sums (85,568 and 101,163 euros) and the 2018 photo point to full insulation and ventilation.",
+    "Yellow door canopies in 2014: the outer doors were renovated in 2011, so the colour may date from then and not from 2005."
+  ],
+  "follow_up": [
+    "Ground photo of either long face from 2003–2007 for the canopy colour, door type and balcony fronts.",
+    "Balcony count per stack (four or five floors) from a sharper or lower view.",
+    "The blue object in the shadow north of the west part in 2005 (about 641940 E, 6598975 N): car or van; check a second image.",
+    "What stood at the play area north of the parking strip in 2005: frames and kerbs are counted in the record of the yard (Koidu tn 69)."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/H0299/inputs/aerial-2005.png",
+        "query": "Direct inspection at 4×",
+        "outcome": "Dark blue-grey flat roof about 76 × 12 m with about sixteen small pale marks in two rows and a pale scuffed patch near the west end. White west gable edge in sun. Shadow 9–10 m wide to the north with a blue object in it. Paved strip north of the shadow with nine or ten cars in a row. South: footpath, five lawn strips cut by four paths, then a second path. A turquoise object at the south-east corner.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/H0299/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Side-by-side with 2005",
+        "outcome": "Earlier: same roof, parking strip with cars and south paths. 2009: same dark roof; about eight cars on the strip; a bare earth strip (pipe trench) running south from the west gable.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/H0299/inputs/index.png",
+        "query": "Outline and neighbours",
+        "outcome": "Outline fits the roof (overlap 0.995). Koidu tn 73 is 16 m north-east, Koidu tn 69 60 m north across the yard, the kindergarten 59 m west, Mäe tn 12 about 70 m south.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=Kunda%20%22Koidu%2071%22%20korteri%C3%BChistu%20renoveerimine%20soojustamine%20maja%20foto",
+        "query": "Kunda \"Koidu 71\" korteriühistu renoveerimine soojustamine maja foto (run with the session search tool)",
+        "outcome": "Nineteen results: the register entry of the association and general pieces on renovation grants. No photo or news on this house.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%22Koidu%2071%22%20%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%B8%D1%80%D0%B0%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20%D0%B4%D0%BE%D0%BC%20%D1%84%D0%BE%D1%82%D0%BE",
+        "query": "Кунда \"Koidu 71\" квартира продажа дом фото (run with the session search tool)",
+        "outcome": "Ten results, all for places abroad. Nothing on this house.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://ariregister.rik.ee/est/company/80105428",
+        "query": "All filed reports of the association read (2010–2025)",
+        "outcome": "Association active since October 1999. 2009: balancing valves in the heating system. 2010: repair of the stairs on the rear side of the house. 2011: outer doors renovated, energy audit, boiler-room window. 2012: renovation designs paid for. 2014: investment loan of about 331,000 euros to 2034; repair works 85,568 euros in 2014 and 101,163 euros in 2015.",
+        "refs": [
+          "AR2010",
+          "AR2011",
+          "AR2012",
+          "AR2014",
+          "AR2015"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/H0299/inputs",
+        "query": "brief height record, later_lod2.json, wall_profile_2019.json",
+        "outcome": "2009: ground 42.70 m, 95th percentile of 281 returns 58.69 m (16.0 m). 2019 model: ground 42.19 m, top 59.58 m. Ground by the walls: north 42.45 m, east 42.70 m, south 42.8–42.9 m, west 42.78 m.",
+        "refs": [
+          "ALS09",
+          "LOD2",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=148083",
+        "query": "Oblique frames 148083 and 143293 (2014) and 1663416 (2018) enlarged at full resolution",
+        "outcome": "South face and east gable in 148083, north face and west gable in 143293, both before the renovation; the renovated house in 1663416. No street-level photo and nothing older than 2009 found.",
+        "refs": [
+          "F148083",
+          "F143293",
+          "F1663416"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/H0299/inputs/aerial-2005.png",
+      "pinpoint": "Whole crop at 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The dark long roof in the middle, south of the yard with sandy patches, west of the pale roof of Koidu tn 73 and east of the dark kindergarten roof.",
+      "observation": "Dark blue-grey flat roof about 76 × 12 m with about sixteen small pale marks in two rows and a pale scuffed patch near the west end. The west gable shows as a white edge. Shadow 9–10 m wide along the north side with a blue object in it near the west part. North of the shadow a pale paved strip with nine or ten cars side by side (white, dark, three red, pale). A road loops round the west gable, with one dark car on it. South: a footpath along the wall, five lawn strips cut by four short paths, and a second path parallel to the first. A turquoise object at the south-east corner by the path junction. Rough lawn with worn diagonal paths to the south.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/H0299/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Same roof, parking strip with a row of cars, and south paths.",
+      "june_use": "Older than 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/H0299/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Same dark roof; about eight cars on the strip; a bare earth strip running south from the west gable.",
+      "june_use": "Roof and surroundings unchanged in 2009.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/H0299/inputs/index.png",
+      "pinpoint": "Teal outline H0299 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Teal outline sits on the roof.",
+      "observation": "Outline 76 × 12.2 m, long axis 85° east of north.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "EHR": {
+      "kind": "register",
+      "date": "retrieved 2026-12-19",
+      "basis": "Live building register record. Field dates are later than 2005 except first use.",
+      "location": "records/H0299/evidence/ehr.json",
+      "original_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004502",
+      "pinpoint": "EHR code 108004502, API https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108004502",
+      "credit": "Ehitisregister, Maa- ja Ruumiamet",
+      "observation": "Name \"elamu 60-korteriline\", first use 1986, existing, 5 storeys, 150 rooms, gross volume 15,192 m³, net area 4,387.3 m², footprint 921 m². Precast reinforced-concrete structure and floors, multi-layer concrete wall panels, plaster finish, bitumen or PVC sheet or roll roofing, district heating. Corners E,N: 641914.50,6598950.38; 641990.17,6598957.21; 641989.07,6598969.27; 641913.41,6598962.44.",
+      "june_use": "Identity, first use and construction type. Technical fields describe the later register state.",
+      "target_supported": false
+    },
+    "F148083": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0299/evidence/F148083-south-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=148083",
+      "pinpoint": "Crop x 3150–3730, y 1800–2190 of the 6000 × 4000 frame 2014-05-16-10-53-53",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 148083",
+      "visual_check": "Oblique looking north-west. The long block with the black roof and four yellow door canopies, the parking strip behind it.",
+      "observation": "South face before renovation: white panel bands on five floors with red-brown strips between the windows; four doors under yellow canopies, each with a short paved ramp to the footpath; six stacks of brown-fronted balconies: one at the west end, two side by side between the first and second doors, two side by side between the third and fourth doors and one at the east end. East gable plain white. Black bitumen roof with a low parapet and about sixteen small vent hoods. Concrete parking strip on the north with three cars; lamp posts on the yard lawn.",
+      "june_use": "Layout of the south face and roof in the old state, nine years after the target.",
+      "target_supported": false
+    },
+    "F143293": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0299/evidence/F143293-north-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=143293",
+      "pinpoint": "Crop x 760–1640, y 2200–2720 of the 6000 × 4000 frame 2014-05-16-09-46-08",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 143293",
+      "visual_check": "Oblique from the north, south at the top. The long block with the dark roof beyond the parking strip; green waste containers at its far left corner.",
+      "observation": "North face before renovation: white panel bands with dark red-brown bands under the windows; four full-height dark stair bays, each with a rear door and a paved path with steps to the parking road. West gable plain white. Parking strip with six cars. The road loops round the west gable.",
+      "june_use": "Layout of the north face in the old state.",
+      "target_supported": false
+    },
+    "F1663416": {
+      "kind": "photo",
+      "date": "2018-05-10",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0299/evidence/F1663416-2018-05-10.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1663416",
+      "pinpoint": "Crop x 2400–3900, y 1700–2400 of the 7952 × 5304 frame 2018-05-10-15-41-38, half scale",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1663416",
+      "visual_check": "Oblique from the north, south at the top. The green-fronted block with pipe runs on its roof.",
+      "observation": "After renovation: pale green insulated facade with darker green stair bays, new grey roof with long ventilation ducts. None of this applies to 2005.",
+      "june_use": "Shows the renovation was complete by May 2018.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/H0299/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 42.70 m, upper returns p95 58.69 m from 281 returns, height 15.99 m.",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    },
+    "LOD2": {
+      "kind": "other",
+      "date": "2019 survey, model updated 2021",
+      "basis": "Dates stated in the file.",
+      "location": "records/H0299/inputs/later_lod2.json",
+      "pinpoint": "ETAK 301634 faces",
+      "credit": "Maa- ja Ruumiamet, 3D building model from 2019 low-altitude laser scanning",
+      "observation": "Ground 42.19 m, top 59.58 m.",
+      "june_use": "Later measurement of the shell.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/H0299/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Median ground at 1 m: north side 42.45 m, east gable 42.70 m, south side 42.91 m, west gable 42.78 m.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    },
+    "AR2010": {
+      "kind": "document",
+      "date": "2010",
+      "basis": "Financial year of the annual report filed with the business register.",
+      "location": "records/H0299/evidence/ar-80105428-929120.pdf",
+      "original_url": "https://ariregister.rik.ee/est/company/80105428/file/929120",
+      "pinpoint": "Management report and notes on repair costs and loans",
+      "credit": "Korteriühistu Kunda Koidu 71, via e-Äriregister",
+      "observation": "Repair fund of 150,000 kroons used for repairing the stairs on the rear side of the house. Balancing valves fitted in the heating system in 2009. Future need: renovate the heating system and insulate the house.",
+      "june_use": "Dates later works, so the earlier state applies to 2005.",
+      "target_supported": false
+    },
+    "AR2011": {
+      "kind": "document",
+      "date": "2011",
+      "basis": "Financial year of the annual report filed with the business register.",
+      "location": "records/H0299/evidence/ar-80105428-478879.pdf",
+      "original_url": "https://ariregister.rik.ee/est/company/80105428/file/478879",
+      "pinpoint": "Management report and notes on repair costs and loans",
+      "credit": "Korteriühistu Kunda Koidu 71, via e-Äriregister",
+      "observation": "Outer doors of the house renovated (2,032 euros), energy audit made, boiler-room window replaced.",
+      "june_use": "Dates later works, so the earlier state applies to 2005.",
+      "target_supported": false
+    },
+    "AR2012": {
+      "kind": "document",
+      "date": "2012",
+      "basis": "Financial year of the annual report filed with the business register.",
+      "location": "records/H0299/evidence/ar-80105428-9001032472.pdf",
+      "original_url": "https://ariregister.rik.ee/est/company/80105428/file/9001032472",
+      "pinpoint": "Management report and notes on repair costs and loans",
+      "credit": "Korteriühistu Kunda Koidu 71, via e-Äriregister",
+      "observation": "Repair fund used for renovation design projects.",
+      "june_use": "Dates later works, so the earlier state applies to 2005.",
+      "target_supported": false
+    },
+    "AR2014": {
+      "kind": "document",
+      "date": "2014",
+      "basis": "Financial year of the annual report filed with the business register.",
+      "location": "records/H0299/evidence/ar-80105428-9002822169.pdf",
+      "original_url": "https://ariregister.rik.ee/est/company/80105428/file/9002822169",
+      "pinpoint": "Management report and notes on repair costs and loans",
+      "credit": "Korteriühistu Kunda Koidu 71, via e-Äriregister",
+      "observation": "Association active since October 1999; 60 flats. Repair works of 85,568 euros in 2014.",
+      "june_use": "Dates later works, so the earlier state applies to 2005.",
+      "target_supported": false
+    },
+    "AR2015": {
+      "kind": "document",
+      "date": "2015",
+      "basis": "Financial year of the annual report filed with the business register.",
+      "location": "records/H0299/evidence/ar-80105428-9003679753.pdf",
+      "original_url": "https://ariregister.rik.ee/est/company/80105428/file/9003679753",
+      "pinpoint": "Management report and notes on repair costs and loans",
+      "credit": "Korteriühistu Kunda Koidu 71, via e-Äriregister",
+      "observation": "Investment loan from 2014 with a balance of about 331,000 euros, running to June 2034. Repair works of 101,163 euros in 2015.",
+      "june_use": "Dates later works, so the earlier state applies to 2005.",
+      "target_supported": false
+    },
+    "PB": {
+      "kind": "document",
+      "date": "read 2026-12-19",
+      "basis": "Date the catalogue file was read.",
+      "location": "research/photobuildings/kunda-buildings.tsv",
+      "original_url": "https://photobuildings.com/object/14501/",
+      "pinpoint": "Row \"Koidu, 71\"",
+      "credit": "PhotoBuildings, volunteer building catalogue, CC-BY-SA",
+      "observation": "Lists the house as a five-storey dwelling of type project 111-66-6.",
+      "june_use": "Unconfirmed attribution of the type project.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "identity_and_use": {
+      "state": "observed",
+      "detail": "Apartment block Koidu tn 71, register code 108004502, 60 flats, run by its housing association since 1999.",
+      "refs": [
+        "A05",
+        "MAP",
+        "EHR",
+        "AR2014"
+      ],
+      "values": {}
+    },
+    "june_existence_and_condition": {
+      "state": "observed",
+      "detail": "Standing and lived in during summer 2005: whole roof, ten cars on its parking strip.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "inferred",
+      "detail": "Built 1986. Heating valves 2009, rear stairs repaired 2010, outer doors renewed 2011, full renovation under a 2014 loan, finished by 2018. Nothing is recorded before 2009, so June 2005 is taken as the original shell.",
+      "refs": [
+        "AR2010",
+        "AR2011",
+        "AR2014",
+        "AR2015",
+        "F1663416"
+      ],
+      "values": {}
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "measured_later",
+      "detail": "Simple rectangle 76 × 12.2 m, long axis 85° east of north; the south face looks toward 175°.",
+      "refs": [
+        "EHR",
+        "MAP",
+        "A05"
+      ],
+      "values": {
+        "length_m": 76.0,
+        "width_m": 12.2,
+        "axis_deg": 84.9
+      }
+    },
+    "construction_and_materials": {
+      "state": "measured_later",
+      "detail": "Precast concrete frame and floors, multi-layer concrete wall panels, bitumen roll roofing, per the register. A volunteer catalogue names type project 111-66-6.",
+      "refs": [
+        "EHR",
+        "PB"
+      ],
+      "values": {}
+    },
+    "basement_plinth_raised_voids": {
+      "state": "unknown",
+      "detail": "A plinth band shows under both long faces in 2014; height and cellar windows not resolved. The reports mention a boiler room with a window.",
+      "refs": [
+        "F148083",
+        "AR2011"
+      ],
+      "values": {}
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "measured_later",
+      "detail": "Five storeys; roof edge about 16 m above ground in 2009.",
+      "refs": [
+        "EHR",
+        "ALS09"
+      ],
+      "values": {
+        "top95_m": 58.69,
+        "ground_m": 42.7
+      }
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "observed",
+      "detail": "Flat roof, dark blue-grey in 2005, with about sixteen small pale vent marks in two rows; the same black bitumen roof with vent hoods and a low parapet in 2014.",
+      "refs": [
+        "A05",
+        "F148083"
+      ],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "inferred",
+      "detail": "South face: white panel bands with red-brown strips between the windows, four doors under canopies and six balcony stacks, as in May 2014. The four entrance paths of 2005 match the doors.",
+      "refs": [
+        "F148083",
+        "A05"
+      ],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "inferred",
+      "detail": "North face: white bands with dark red-brown bands under the windows and four full-height stair bays with rear doors, as in May 2014. In shadow in 2005.",
+      "refs": [
+        "F143293",
+        "A05"
+      ],
+      "values": {}
+    },
+    "left_return": {
+      "state": "inferred",
+      "detail": "West gable: plain white panels without openings in 2014; a white edge in 2005.",
+      "refs": [
+        "F143293",
+        "A05"
+      ],
+      "values": {}
+    },
+    "right_return": {
+      "state": "inferred",
+      "detail": "East gable: plain white panels without openings in 2014.",
+      "refs": [
+        "F148083"
+      ],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "not_applicable",
+      "detail": "Single rectangular block.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "window_and_door_schedule": {
+      "state": "unknown",
+      "detail": "Window bands on five floors on both long faces; four south doors and four north doors. Windows per floor not counted; frame types in 2005 unknown.",
+      "refs": [
+        "F148083",
+        "F143293"
+      ],
+      "values": {}
+    },
+    "balconies_galleries_canopies": {
+      "state": "inferred",
+      "detail": "Six balcony stacks on the south face with brown fronts: single at each end, pairs between doors one and two and between doors three and four. A canopy over each south door, yellow in 2014.",
+      "refs": [
+        "F148083"
+      ],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "inferred",
+      "detail": "Each stairwell runs through the house: a south door with a short paved ramp or steps to the footpath, and a north door with steps to the parking road. The north steps were repaired in 2010, the outer doors in 2011.",
+      "refs": [
+        "F148083",
+        "F143293",
+        "AR2010",
+        "AR2011"
+      ],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "unknown",
+      "detail": "White panels with red-brown strips in 2014, before the renovation. Likely the factory finish, but no view from 2003–2007 confirms the colours.",
+      "refs": [
+        "F148083",
+        "F143293"
+      ],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "not_applicable",
+      "detail": "Purely residential in the register.",
+      "refs": [
+        "EHR"
+      ],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "measured_later",
+      "detail": "District heating with a boiler room in the house; mains water and sewer; no gas network.",
+      "refs": [
+        "EHR",
+        "AR2011"
+      ],
+      "values": {}
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "measured_later",
+      "detail": "Nearly level: 42.45 m on the north, 42.9 m on the south.",
+      "refs": [
+        "WALL19"
+      ],
+      "values": {}
+    },
+    "route_to_street_and_next_junction": {
+      "state": "observed",
+      "detail": "Reached by the block road that comes from the north past Koidu tn 73, runs along the north side as the parking strip and loops round the west gable to the south footpath.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "observed",
+      "detail": "Pale paved parking strip about 55 m long on the north side with nine or ten cars; footpath along the south wall with four entrance paths and five lawn strips; a second parallel path beyond them.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "unknown",
+      "detail": "Not resolved in 2005. Lamp posts stand on the yard lawn north of the strip and by the south path in 2014.",
+      "refs": [
+        "F148083"
+      ],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "observed",
+      "detail": "No fence round the block. The kindergarten boundary line lies 28 m west.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "observed",
+      "detail": "No shed or garage. A turquoise object at the south-east corner near 642002 E, 6598952 N, where green waste containers stand in 2014.",
+      "refs": [
+        "A05",
+        "F143293"
+      ],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "observed",
+      "detail": "The play yard with sandy patches lies north of the parking strip and is recorded with Koidu tn 69. Nothing resolved on the south lawn.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "observed",
+      "detail": "No trees close to the walls. Two dark crowns on the yard lawn north of the strip near 641925 and 641972 E, 6598990 N. Rough lawn with worn diagonal paths and scattered small trees to the south.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "observed",
+      "detail": "Koidu tn 73 at right angles to the north-east, Koidu tn 69 across the yard to the north, the kindergarten to the west, Mäe tn 12 up the slope to the south.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "observed",
+      "detail": "Summer, full leaf. Nine or ten cars on the north strip, among them three red and two white; one dark car on the west loop; a blue object in the north shadow.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "measured_later",
+      "detail": "Four stairwells with through passages; 60 flats and 150 rooms on five floors.",
+      "refs": [
+        "EHR",
+        "F148083",
+        "F143293"
+      ],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "inferred",
+      "detail": "Roof, vent rows, parking strip and four south paths of 2005 agree with the May 2014 views taken before the renovation.",
+      "refs": [
+        "A05",
+        "F148083",
+        "F143293"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [
+    {
+      "id": "O-H0299-PARKING-N",
+      "name": "Parking strip north of Koidu tn 71",
+      "position": "About 641925–641982 E, 6598980–6598988 N",
+      "description": "Pale paved strip about 55 × 7 m beside the block road, with nine or ten cars parked side by side in 2005; concrete slabs in 2014.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F148083"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    },
+    {
+      "id": "O-H0299-PATHS-S",
+      "name": "Footpaths south of Koidu tn 71",
+      "position": "Along the south face, 641912–641992 E, 6598935–6598950 N",
+      "description": "Footpath along the wall, four short entrance paths across five lawn strips, and a second parallel path about 8 m out; the paths join the north–south path at the east end.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "EARLY"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    },
+    {
+      "id": "O-H0299-LOOP-W",
+      "name": "Road loop round the west gable",
+      "position": "About 641898–641912 E, 6598940–6598985 N",
+      "description": "Paved road from the parking strip round the west gable to the south footpath, about 5 m wide, with one dark car on it in 2005.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F143293"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    }
+  ],
+  "shared_object_refs": [
+    "O-H0236-YARD-S",
+    "O-H0361-NORTH-LAWN"
+  ],
+  "parts": [
+    {
+      "id": "P-ROOF",
+      "name": "Flat roof",
+      "position": "Whole plan",
+      "description": "Dark bitumen, low parapet, about sixteen vent hoods in two rows.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F148083"
+      ],
+      "values": {
+        "model_colour": "dark blue-grey bitumen"
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-S",
+      "name": "South face",
+      "position": "Long side",
+      "description": "White bands, red-brown window strips, four doors with canopies, six balcony stacks; from May 2014.",
+      "status": "inferred",
+      "refs": [
+        "F148083"
+      ],
+      "values": {
+        "doors": 4,
+        "balcony_stacks": 6
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-N",
+      "name": "North face",
+      "position": "Long side toward the parking strip",
+      "description": "White bands, dark red-brown bands, four stair bays with rear doors; from May 2014.",
+      "status": "inferred",
+      "refs": [
+        "F143293"
+      ],
+      "values": {
+        "doors": 4
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-E",
+      "name": "East gable",
+      "position": "Short side",
+      "description": "Plain white panels.",
+      "status": "inferred",
+      "refs": [
+        "F148083"
+      ],
+      "values": {
+        "openings": 0
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-W",
+      "name": "West gable",
+      "position": "Short side",
+      "description": "Plain white panels.",
+      "status": "inferred",
+      "refs": [
+        "F143293"
+      ],
+      "values": {
+        "openings": 0
+      },
+      "confidence": "medium"
+    }
+  ],
+  "validation": [
+    {
+      "test": "Register polygon and 2006 map outline against the 2005 roof",
+      "result": "Both cover the roof; overlap 0.995.",
+      "limitation": "None of note.",
+      "refs": [
+        "EHR",
+        "MAP",
+        "A05"
+      ]
+    },
+    {
+      "test": "Reports against the facade by year",
+      "result": "Old white and red-brown facade in May 2014; loan taken 2014; green facade in 2018.",
+      "limitation": "No report before 2010 and no photo before 2009.",
+      "refs": [
+        "F148083",
+        "AR2015",
+        "F1663416"
+      ]
+    }
+  ],
+  "model_limit": "partial_detail"
+}

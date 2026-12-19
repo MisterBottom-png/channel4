@@ -214,7 +214,7 @@ Roof form, vent positions and south paths in 2005 agree with the 2014 views; the
 - **refs**  ["A05", "F148083"]
 - **values**  {}
 - **confidence**  medium
-- **also seen from**  []
+- **also seen from**  ["H0299"]
 
 ### Footpath and entrance paths south of Mäe tn 12
 

@@ -155,3 +155,9 @@ Last updated 2026-12-19, first research session.
 - H0457 filed as present (volume): shed row of two registered sheds (120865245 of Tähe tn 2, 120865250 of Tähe tn 4a). L0812 is the later shape of the west shed: file as duplicate of H0457.
 - Register codes found by address for the next ones: H0472 = puukuur 120798349 (Tähe tn 4); H0483 = elamu 108003940 (Tähe tn 4); H0464/H0474 = kuur 121440952 (Tähe tn 4d); H0408 = kuur 108004422 (Mäe tn 25a).
 - Shared: O-H0445-YARD-ROAD (H0445, H0457, H0434); O-H0434-PATH-E.
+
+## Koidu tn 71 (filed)
+
+- H0299 filed as present: 60-flat panel block of 1986. Fully renovated under a 2014 loan (green facade by 2018). The May 2014 obliques (148083 south, 143293 north) still show the old state: white bands, red-brown window strips, four south doors with yellow canopies, six balcony stacks south, four stair bays with rear doors north. Outer doors renewed 2011, rear steps 2010.
+- Shared: O-H0236-YARD-S (H0236, H0299), O-H0361-NORTH-LAWN (H0361, H0299). New objects O-H0299-PARKING-N, O-H0299-PATHS-S, O-H0299-LOOP-W.
+- Next: H0255 Koidu tn 73 (catalogue type 111-66-0); carry O-H0236-YARD-S and add H0255 to its also_seen_from.

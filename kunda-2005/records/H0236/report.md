@@ -284,7 +284,7 @@ Roof outline, four south aprons and the positions of the two brown-tinted balcon
 - **refs**  ["A05", "LATE", "F1663416"]
 - **values**  {}
 - **confidence**  medium
-- **also seen from**  []
+- **also seen from**  ["H0299"]
 
 ## Validation
 

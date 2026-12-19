@@ -1143,7 +1143,9 @@
     ],
     "values": {},
     "confidence": "medium",
-    "also_seen_from": [],
+    "also_seen_from": [
+      "H0299"
+    ],
     "owner": "H0236"
   },
   {
@@ -1343,7 +1345,9 @@
     ],
     "values": {},
     "confidence": "medium",
-    "also_seen_from": [],
+    "also_seen_from": [
+      "H0299"
+    ],
     "owner": "H0361"
   },
   {
@@ -1443,6 +1447,51 @@
     "confidence": "medium",
     "also_seen_from": [],
     "owner": "H0434"
+  },
+  {
+    "id": "O-H0299-PARKING-N",
+    "name": "Parking strip north of Koidu tn 71",
+    "position": "About 641925–641982 E, 6598980–6598988 N",
+    "description": "Pale paved strip about 55 × 7 m beside the block road, with nine or ten cars parked side by side in 2005; concrete slabs in 2014.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F148083"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0299"
+  },
+  {
+    "id": "O-H0299-PATHS-S",
+    "name": "Footpaths south of Koidu tn 71",
+    "position": "Along the south face, 641912–641992 E, 6598935–6598950 N",
+    "description": "Footpath along the wall, four short entrance paths across five lawn strips, and a second parallel path about 8 m out; the paths join the north–south path at the east end.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0299"
+  },
+  {
+    "id": "O-H0299-LOOP-W",
+    "name": "Road loop round the west gable",
+    "position": "About 641898–641912 E, 6598940–6598985 N",
+    "description": "Paved road from the parking strip round the west gable to the south footpath, about 5 m wide, with one dark car on it in 2005.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F143293"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0299"
   },
   {
     "id": "O-H0514-ROAD-NW",
