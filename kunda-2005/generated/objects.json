@@ -849,6 +849,22 @@
     "owner": "G0306"
   },
   {
+    "id": "O-G0206-SHOAL",
+    "name": "Shoal with boulders west of the spit tip",
+    "position": "Centre about 641422 E, 6600554 N",
+    "description": "Low brown shoal about 25 × 12 m, just awash in the 2005 image, pale and dry in 2009, with two white boulders on its east end.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "G0206"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",

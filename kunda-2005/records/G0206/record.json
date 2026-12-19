@@ -1,0 +1,224 @@
+{
+  "id": "G0206",
+  "target": "2005-06",
+  "summary": "About 1.4 ha: the west tip of the reed spit. In 2005 the tip ends in a rounded head near 641465 E, 6600590 N with a grey-green bare rim 10–20 m wide; behind it the spit is under dark green cover with small pale patches along the lagoon side and the large pale bare patch at the east edge (shared with G0306). The lagoon lies south-west and is open to the sea round the tip. A shoal about 25 × 12 m with two white boulders lies 40 m west of the tip. Nothing built in any year.",
+  "decision": "limited",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP"
+  ],
+  "reason": "Read at 4× in four quadrants and compared with both other years and the map. No structure, track or boat. Filed as limited because the cover type is inferred from colour and the low shore shifts with water level.",
+  "linked_ids": [],
+  "conflicts": [
+    "The earlier composite shows a bright round blob about 6 m across near 641554 E, 6600483 N on the lagoon shore. In 2005 that place has only small pale patches and in 2009 a faint pale spot. It may have been a flock of birds, a foam or drift heap, or a flaw; it is not carried into 2005.",
+    "Tip outline: the map clip is squarer than the rounded 2005 head and reaches a little further west in 2009, when a pale sand apron lies off the tip. The 2005 image is used for June 2005.",
+    "Cover green in 2005, brown and straw in 2009; read as season, as in G0306."
+  ],
+  "follow_up": [
+    "Depth of the gap between the tip and the shoal is unknown; in 2005 it reads as shallow brown water about 40 m wide.",
+    "Plant cover of the spit to be confirmed from a summer oblique or ground photo."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/G0206/inputs/aerial-2005.png",
+        "query": "Whole crop at 4×, swept NW, NE, SW, SE",
+        "outcome": "Spit tip, shoal, lagoon and sea. White dots in the water. No roof, track, fence, post line or boat.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/G0206/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Tip, shoal and bright spots in both years",
+        "outcome": "Tip and shoal in the same places in all three years. The bright blob of the earlier composite does not recur.",
+        "refs": [
+          "EARLY",
+          "LATE"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/G0206/inputs/index.png",
+        "query": "Clip line, outlines and symbols",
+        "outcome": "Clip follows the spit tip. The shoal is outside it. No outline or symbol.",
+        "refs": [
+          "MAP"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/G0206/inputs/aerial-2005.png",
+      "pinpoint": "Whole crop at 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. Tip lines up with the clip.",
+      "observation": "Rounded spit head with a grey-green rim; dark green cover behind with pale straw patches 3–8 m across along the south-west side; a pale lobed drift heap on the north shore near 641525 E, 6600577 N; north-side bay with brown shallow water. West of the tip a brown shoal with two white dots. Sea brown in the north-west, lagoon near-black in the south-west, white dots in both.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/G0206/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale. Tones reversed against 2005.",
+      "observation": "Tip with several parallel drift bands; dark round weed patches in the sea to the north-west; bright round blob on the lagoon shore.",
+      "june_use": "Shows the tip is older than 2005.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/G0206/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Brown spit with a pale rim and a pale apron off the tip; pale shoal west of it; green water.",
+      "june_use": "Confirms tip and shoal after 2005.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/G0206/inputs/index.png",
+      "pinpoint": "Teal outline G0206 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Clip compared with the 2005 tip; same place, squarer outline.",
+      "observation": "Teal clip round the tip; no outlines.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "NW_quadrant": {
+      "state": "observed",
+      "detail": "The spit head with its bare rim, and brown shallow sea north and west of it. The shoal with two white boulders is centred near 641422 E, 6600554 N.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "NE_quadrant": {
+      "state": "observed",
+      "detail": "North shore of the spit: a bay about 35 m wide near 641545 E, 6600570 N with a narrow dark inlet at its head, a pale drift heap west of it and a bare grey point east of it at about 641580 E, 6600590 N.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "SW_quadrant": {
+      "state": "observed",
+      "detail": "Lagoon water with a few white dots, the largest near 641383 E, 6600494 N and 641476 E, 6600415 N. Outside the survey area.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "SE_quadrant": {
+      "state": "observed",
+      "detail": "Lagoon shore of the spit running south-east, with a thin pale waterline, small straw patches, and the large pale bare patch at the east edge near 641595 E, 6600440 N.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "boundary_and_neighbours": {
+      "state": "observed",
+      "detail": "East edge continues as the spit of G0306. All other sides are water. No building in the frame.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "canopy_shadows_occlusions": {
+      "state": "observed",
+      "detail": "No trees or shadows. Ground under the green cover is not visible.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "disappeared_or_unlisted": {
+      "state": "observed",
+      "detail": "No structure in any year. One bright blob before 2000 is unexplained and absent later.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "paths_water_ground_and_open_space": {
+      "state": "observed",
+      "detail": "No path. The lagoon opens to the sea through the shallow gap between the spit tip and the shoal, about 40 m wide in the 2005 image.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "shared_objects_and_landscape": {
+      "state": "observed",
+      "detail": "The spit is the object O-G0306-SPIT filed with the square to the east; the lagoon is O-G0407-LAGOON. The shoal is recorded here.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [
+    {
+      "id": "O-G0206-SHOAL",
+      "name": "Shoal with boulders west of the spit tip",
+      "position": "Centre about 641422 E, 6600554 N",
+      "description": "Low brown shoal about 25 × 12 m, just awash in the 2005 image, pale and dry in 2009, with two white boulders on its east end.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    }
+  ],
+  "shared_object_refs": [],
+  "parts": [],
+  "validation": [
+    {
+      "test": "Three image years compared",
+      "result": "Tip and shoal persist; nothing built.",
+      "limitation": "Shore line shifts with water level; earlier tones reversed.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ]
+    },
+    {
+      "test": "Map clip against 2005 tip",
+      "result": "Same place.",
+      "limitation": "Clip outline is generalised.",
+      "refs": [
+        "A05",
+        "MAP"
+      ]
+    }
+  ],
+  "symbol_review": {}
+}

@@ -1,0 +1,209 @@
+{
+  "id": "G0406",
+  "target": "2005-06",
+  "summary": "About 1.3 ha: a strip of sea shore 45–80 m deep along the south edge. In 2005 the waterline is a saw-tooth of five grey-brown points 25–40 m apart (near 641823, 641863, 641887, 641926 and 641968 E, between 6600455 and 6600483 N) with small bays between them. Behind the points the ground is under green low cover taken to be reed and shore meadow, with pale drift lines and a few white boulders. The sea north of it is shallow, brown, with lighter shoals. Nothing built in any year.",
+  "decision": "limited",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP"
+  ],
+  "reason": "Read at 2× and 4× in four quadrants and compared with both other years and the map. No structure, track or boat. Filed as limited because the cover type is inferred from colour and the waterline depends on sea level.",
+  "linked_ids": [],
+  "conflicts": [
+    "The map clip has points up to 20 m further seaward than the 2005 waterline, and its points do not sit exactly on the 2005 points. The shore cusps keep their spacing but shift; the 2005 image is used for June 2005.",
+    "Cover green in 2005, straw with pale green-white bands in 2009; read as season and washed-up algae.",
+    "A pale shoal with a dark line on its south side near 642008 E, 6600579 N (just outside the square) is a sand bar; bars lie in other places before 2000 and in 2009."
+  ],
+  "follow_up": [
+    "Plant cover to be confirmed from a summer oblique or ground photo.",
+    "Sea level on the 2005 flight day unknown."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/G0406/inputs/aerial-2005.png",
+        "query": "Whole crop at 2× and 4×, swept NW, NE, SW, SE",
+        "outcome": "Sea, saw-tooth shore, green cover, boulders. No roof, track, fence, boat or net stakes.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/G0406/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Shore cusps and offshore bars in both years",
+        "outcome": "Cusped shore in all three years, cusps slightly shifted. Sand bars move. Nothing built.",
+        "refs": [
+          "EARLY",
+          "LATE"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/G0406/inputs/index.png",
+        "query": "Clip line, outlines and symbols",
+        "outcome": "Clip is a saw-tooth sea shore. No outline or symbol.",
+        "refs": [
+          "MAP"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/G0406/inputs/aerial-2005.png",
+      "pinpoint": "Whole crop at 2× and 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. Points compared one by one with the clip.",
+      "observation": "Dark brown sea with lighter brown bands and scattered white dots. Shore: five grey-brown triangular points with thin pale edges and dark bays. Behind: dark and bright green fine-grained cover, pale yellow drift lines 20–40 m inland, white dots up to 2 m across on the land near 641806 E, 6600411 N and 641993 E, 6600410 N.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/G0406/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale. Tones reversed against 2005.",
+      "observation": "Cusped shore with several banded drift lines; dark cover behind; pale bars offshore.",
+      "june_use": "Shows the cusped shore is older than 2005.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/G0406/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Cusped shore with pale rim; straw land with pale green-white bands; green sea with pale bars and dark weed.",
+      "june_use": "Confirms shore form after 2005.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/G0406/inputs/index.png",
+      "pinpoint": "Teal outline G0406 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Clip compared with the 2005 shore; same form, points offset up to 20 m.",
+      "observation": "Teal saw-tooth clip; no outlines.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "NW_quadrant": {
+      "state": "observed",
+      "detail": "Open shallow sea with a few white dots. Outside the survey area.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "NE_quadrant": {
+      "state": "observed",
+      "detail": "Open shallow sea with lighter shoal bands; a pale bar touches the east edge near 6600579 N. Outside the survey area.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "SW_quadrant": {
+      "state": "observed",
+      "detail": "Two shore points and the bays between them; behind them green cover with a pale forked drift line near 641825 E, 6600420 N and a white boulder near the south-west corner.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "SE_quadrant": {
+      "state": "observed",
+      "detail": "Three shore points, the middle one the sharpest; a deeper bay near 641940 E, 6600447 N. Behind them brighter green cover with pale drift patches near 641955 E, 6600415 N.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "boundary_and_neighbours": {
+      "state": "observed",
+      "detail": "The strip continues west as the spit of G0306 and south as the low ground of G0407. Sea to the north. No building in the frame.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "canopy_shadows_occlusions": {
+      "state": "observed",
+      "detail": "No trees or shadows. Ground under the green cover is not visible.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "disappeared_or_unlisted": {
+      "state": "observed",
+      "detail": "No structure in any of the three years.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "paths_water_ground_and_open_space": {
+      "state": "observed",
+      "detail": "No path or wheel track on the shore. The grey-brown points are bare wet ground 5–15 m deep.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "shared_objects_and_landscape": {
+      "state": "inferred",
+      "detail": "The shore is the eastward run of the spit object O-G0306-SPIT filed with the square to the west. The cusps are a natural shore form. No object is owned here.",
+      "refs": [
+        "A05",
+        "LATE"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [],
+  "shared_object_refs": [],
+  "parts": [],
+  "validation": [
+    {
+      "test": "Three image years compared",
+      "result": "Same shore form; nothing built.",
+      "limitation": "Cusps shift; water level differs.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ]
+    },
+    {
+      "test": "Map clip against 2005 shore",
+      "result": "Same form with offsets up to 20 m.",
+      "limitation": "Shore mapped at another water level.",
+      "refs": [
+        "A05",
+        "MAP"
+      ]
+    }
+  ],
+  "symbol_review": {}
+}

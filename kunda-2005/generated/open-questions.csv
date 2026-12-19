@@ -172,6 +172,19 @@ G0306,follow_up,Heights of the spit above sea level from the 2009 height data.
 G0306,conflicts,"Seaward waterline: the map clip runs 5–15 m outside the 2005 waterline in the bays, and the 2009 image shows wide pale drift bands where 2005 shows green. The shore is low and its line depends on sea level and season; the 2005 image is used for June 2005."
 G0306,conflicts,"Cover: green in 2005, brown and straw with pale green-white bands in 2009. Read as reed and shore plants in summer leaf against a dead spring state with washed-up algae. Not checked on the ground."
 G0306,conflicts,The earlier composite shows fine parallel streaks in the sea off the points. They may be wave lines or drifting weed; they are not structures.
+G0206,follow_up,Depth of the gap between the tip and the shoal is unknown; in 2005 it reads as shallow brown water about 40 m wide.
+G0206,follow_up,Plant cover of the spit to be confirmed from a summer oblique or ground photo.
+G0206,conflicts,"The earlier composite shows a bright round blob about 6 m across near 641554 E, 6600483 N on the lagoon shore. In 2005 that place has only small pale patches and in 2009 a faint pale spot. It may have been a flock of birds, a foam or drift heap, or a flaw; it is not carried into 2005."
+G0206,conflicts,"Tip outline: the map clip is squarer than the rounded 2005 head and reaches a little further west in 2009, when a pale sand apron lies off the tip. The 2005 image is used for June 2005."
+G0206,conflicts,"Cover green in 2005, brown and straw in 2009; read as season, as in G0306."
+G0205,follow_up,Sea level at the time of the 2005 flight is unknown; it sets how much of the spit head was dry.
+G0205,conflicts,In 2009 the spit head reaches a few metres further north with a pale sand rim and fills the sliver; in 2005 the same place is mostly awash. Taken as a sea-level difference.
+G0205,conflicts,"The earlier composite shows long pale sand bars and wave lines across the square that are not visible in 2005, when the bottom shows as even brown-olive. Different water level and clarity; no fixed feature is involved."
+G0406,follow_up,Plant cover to be confirmed from a summer oblique or ground photo.
+G0406,follow_up,Sea level on the 2005 flight day unknown.
+G0406,conflicts,"The map clip has points up to 20 m further seaward than the 2005 waterline, and its points do not sit exactly on the 2005 points. The shore cusps keep their spacing but shift; the 2005 image is used for June 2005."
+G0406,conflicts,"Cover green in 2005, straw with pale green-white bands in 2009; read as season and washed-up algae."
+G0406,conflicts,"A pale shoal with a dark line on its south side near 642008 E, 6600579 N (just outside the square) is a sand bar; bars lie in other places before 2000 and in 2009."
 H0514,follow_up,"Find any photograph of the north-west entrance face. Try the Facebook group ""Koidu 87 Kunda"" found in a search (not opened; do not request access to a closed group)."
 H0514,follow_up,Find a 2003–2007 view of the walls.
 H0514,follow_up,Identify the red-orange elongated object at the roadside north of the block in 2005.

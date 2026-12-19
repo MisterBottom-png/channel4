@@ -1,0 +1,207 @@
+{
+  "id": "G0205",
+  "target": "2005-06",
+  "summary": "Only a sliver of about 330 m² on the south edge is inside the survey area (641463–641498 E, up to 6600613 N): the very head of the reed spit. In 2005 the bare grey rim of the spit ends at about 6600603 N, so most of the sliver is shallow water with a dark wet edge. The rest of the square is shallow sea over a brown-olive bottom strewn with boulders. Nothing built in any year.",
+  "decision": "limited",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP"
+  ],
+  "reason": "The sliver and the sea were read at 2× and 4× and compared with both other years and the map. No structure. Filed as limited because the sliver lies at the waterline and whether it was dry in June 2005 depends on sea level on the day.",
+  "linked_ids": [],
+  "conflicts": [
+    "In 2009 the spit head reaches a few metres further north with a pale sand rim and fills the sliver; in 2005 the same place is mostly awash. Taken as a sea-level difference.",
+    "The earlier composite shows long pale sand bars and wave lines across the square that are not visible in 2005, when the bottom shows as even brown-olive. Different water level and clarity; no fixed feature is involved."
+  ],
+  "follow_up": [
+    "Sea level at the time of the 2005 flight is unknown; it sets how much of the spit head was dry."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/G0205/inputs/aerial-2005.png",
+        "query": "Sliver and the whole sea frame",
+        "outcome": "Spit head, dark wet edge, shallow sea with some hundreds of dots. No boat, net stake line, jetty or mark.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/G0205/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Spit head and boulder field in both years",
+        "outcome": "Spit head in the same place; boulder clusters recur in 2009; sand bars only before 2000.",
+        "refs": [
+          "EARLY",
+          "LATE"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/G0205/inputs/index.png",
+        "query": "Clip sliver, outlines and symbols",
+        "outcome": "One small teal sliver on the south edge. No outline or symbol.",
+        "refs": [
+          "MAP"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/G0205/inputs/aerial-2005.png",
+      "pinpoint": "Whole crop at 2× and 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. Spit head sits under the clip sliver.",
+      "observation": "Brown-olive shallow sea with paler streaks running west-north-west, darker water in the south, and many pale and white dots 0.5–2 m across, several with a dark side. At the bottom the grey head of the spit with a dark edge.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/G0205/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Pale elongated sand bars, wave lines in the north-east, dark round weed patches in the south-west.",
+      "june_use": "Shows shifting bars; not used for 2005.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/G0205/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Green shallow sea with pale sand and dark weed patches; white dots in clusters; spit head with pale rim.",
+      "june_use": "Confirms boulders and spit head after 2005.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/G0205/inputs/index.png",
+      "pinpoint": "Teal outline G0205 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Sliver compared with the 2005 spit head; the head ends a few metres short of the sliver's north side.",
+      "observation": "Teal sliver only.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "NW_quadrant": {
+      "state": "observed",
+      "detail": "Shallow sea, olive bottom with pale streaks and scattered dots. Outside the survey area.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "NE_quadrant": {
+      "state": "observed",
+      "detail": "Shallow sea, paler and more even, few dots. Outside the survey area.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "SW_quadrant": {
+      "state": "observed",
+      "detail": "Darker water with the densest scatter of white dots; the west half of the sliver lies at its south edge and is awash.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "SE_quadrant": {
+      "state": "observed",
+      "detail": "Dark deeper water east of the spit head; the east half of the sliver covers the dark wet edge of the head.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "boundary_and_neighbours": {
+      "state": "observed",
+      "detail": "The sliver joins the spit tip of G0206 to the south. Sea on all other sides. No building in the frame.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "canopy_shadows_occlusions": {
+      "state": "observed",
+      "detail": "No trees. Water covers most of the sliver; the bottom shows through, so depth is small.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "disappeared_or_unlisted": {
+      "state": "observed",
+      "detail": "No structure in any of the three years.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "paths_water_ground_and_open_space": {
+      "state": "observed",
+      "detail": "All water apart from the spit head. No path, mark or mooring.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "shared_objects_and_landscape": {
+      "state": "inferred",
+      "detail": "The dots are taken to be erratic boulders on a shallow bottom because their clusters recur in 2009. They belong to the sea shore backdrop of the spit object O-G0306-SPIT; no object is owned here.",
+      "refs": [
+        "A05",
+        "LATE"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [],
+  "shared_object_refs": [],
+  "parts": [],
+  "validation": [
+    {
+      "test": "Three image years compared",
+      "result": "Spit head persists; nothing built.",
+      "limitation": "Water level and clarity differ.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ]
+    },
+    {
+      "test": "Map sliver against 2005 spit head",
+      "result": "Sliver is mostly awash in 2005.",
+      "limitation": "Sea level on the flight day unknown.",
+      "refs": [
+        "A05",
+        "MAP"
+      ]
+    }
+  ],
+  "symbol_review": {}
+}
