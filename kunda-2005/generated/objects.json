@@ -702,6 +702,24 @@
     "owner": "G0313"
   },
   {
+    "id": "O-G0312-RIDE",
+    "name": "Forest ride",
+    "position": "From about 641725 E, 6599400 N to about 641788 E, 6599200 N, continuing south to the lane by the water works",
+    "description": "Grass ride 6–8 m wide with faint wheel lines; a wide bare track before 2000, mown green in 2009.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [
+      "L0760"
+    ],
+    "owner": "G0312"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "L0760",
+    "zone": "Northern terraces",
+    "epk_year": null,
+    "kind": "Residential or public",
+    "e": 641772.23,
+    "n": 6599376.84,
+    "long_m": 14.3,
+    "short_m": 9,
+    "area_m2": 116.7,
+    "axis_deg": 54.2,
+    "match_iou": 0,
+    "parcel_now": "Astangu tn 25",
+    "addr_now": "Astangu tn 25",
+    "etak": 6493653,
+    "ehr": "120604923",
+    "name_now": "Kaksikelamu",
+    "first_use": 2010,
+    "levels_now": 2,
+    "etak_h": 6,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": 6.2,
+    "use_now": "11102 Ridaelamu või kaksikelamu sektsioon (juhul kui on oma katus ja sissepääs maapinnalt)",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120604923",
+    "locator": "Astangu tn 25",
+    "locator_source": "ETAK",
+    "source": "REG",
+    "sheet": null,
+    "boundary_inside_pct": 100,
+    "lon": 26.504137,
+    "lat": 59.508218,
+    "aerial05": "unresolved",
+    "action": "exclude_later",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 25.9,
+    "aerial_rgb": "#2d3b3c",
+    "pixel_count": 332,
+    "luma_iqr": 42.5,
+    "near_axis_m": 141.5,
+    "near_axis_type": "pinnastee",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 6.43,
+    "ground_model_m": 38.98,
+    "top_model_m": 45.41,
+    "pitch_model_deg": 3,
+    "roof_patches_model": 2,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641770.56,
+            6599369.87
+          ],
+          [
+            641767.71,
+            6599373.83
+          ],
+          [
+            641765.87,
+            6599372.5
+          ],
+          [
+            641763.48,
+            6599375.81
+          ],
+          [
+            641775.05,
+            6599384.15
+          ],
+          [
+            641780.29,
+            6599376.89
+          ],
+          [
+            641770.56,
+            6599369.87
+          ]
+        ]
+      ]
+    }
+  }
+]

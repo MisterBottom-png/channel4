@@ -1,0 +1,230 @@
+{
+  "id": "G0312",
+  "target": "2005-06",
+  "summary": "Forest square on the terrace north of the housing estate. In 2005 it is closed mixed forest cut only by one grass ride, 6–8 m wide, running from about 641725 E at the north edge south-south-east to about 641788 E at the south edge, where it continues toward the water works. Nothing built. The one mapped outline, the house Astangu tn 25 (L0760), dates from 2010 and its plot is forest in 2005.",
+  "decision": "limited",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP"
+  ],
+  "reason": "The square was read at 4× and compared with both other years and the map. No roof or yard shows in any year inside the survey area. Filed as limited because the forest canopy hides the ground everywhere except on the ride.",
+  "linked_ids": [
+    "L0760"
+  ],
+  "conflicts": [
+    "In the earlier composite the ride is a wide pale track with bare edges and meets an east–west track near 6599226 N; in 2005 it is narrow and grassed, and the east–west track is not visible. Read as an old forest road going out of use."
+  ],
+  "follow_up": [
+    "The east–west track of the earlier composite at about 6599226 N: check on a leaf-off image or the 2009 ground grid whether its bed still existed in 2005.",
+    "Several grey-brown crowns (dead or bare trees) stand in a group near 641690 E, 6599300 N; a patch of brighter low growth there in 2009 suggests a small gap. Not a structure, but worth a look if a ground photo of the forest turns up.",
+    "Use of the ride (old road, service line) is not known; a period map would say."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/G0312/inputs/aerial-2005.png",
+        "query": "Sweep at 4×, quadrant by quadrant",
+        "outcome": "Closed canopy; one grass ride with faint wheel lines; scattered grey-brown crowns. No roof or hard edge.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/G0312/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Same sweep in both years",
+        "outcome": "Earlier: forest, wide pale track on the ride line and an east–west track in the south. 2009: forest, ride mown green with a sandy stretch at its south end; a building site appears just outside the north-east corner.",
+        "refs": [
+          "EARLY",
+          "LATE"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/G0312/inputs/index.png",
+        "query": "Clip, outlines and symbol leads",
+        "outcome": "One later outline, L0760, on forest. No symbol leads. The clip cuts off the north-west part of the square.",
+        "refs": [
+          "MAP"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/G0312/inputs/aerial-2005.png",
+      "pinpoint": "Whole crop at 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. Square is the central 400 px. The ride is the only landmark; it lines up with the track east of the water works in the square to the south.",
+      "observation": "Closed mixed forest, crowns 4–8 m wide. A bright green ride 6–8 m wide with two faint wheel lines in its southern half, and a band of deep shadow along its west side. Groups of grey-brown crowns near the centre and the north-west.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/G0312/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Forest with a pale track 8–10 m wide on the ride line, widening near 6599300 N, and a second track crossing east–west near 6599226 N.",
+      "june_use": "Shows the older track network.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/G0312/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Forest; ride bright green and regular; sandy stretch at the south end; cleared site with a new roof outside the north-east corner.",
+      "june_use": "Shows building began north-east only after 2005.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/G0312/inputs/index.png",
+      "pinpoint": "Teal outline G0312 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Clip and outline compared with the canopy.",
+      "observation": "Teal clip with a slanted west side; one magenta later outline near the north-east corner.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "NW_quadrant": {
+      "state": "observed",
+      "detail": "Mostly outside the clip. Closed forest with many grey-brown crowns among the green.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "NE_quadrant": {
+      "state": "observed",
+      "detail": "Forest. The ride enters from the north edge at about 641725 E and runs south-south-east. The later outline L0760 lies on closed canopy 30 m east of the ride.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "SW_quadrant": {
+      "state": "observed",
+      "detail": "Closed forest with a band of brighter deciduous crowns running east–west near 6599240 N, about where the earlier composite shows a track.",
+      "refs": [
+        "A05",
+        "EARLY"
+      ],
+      "values": {}
+    },
+    "SE_quadrant": {
+      "state": "observed",
+      "detail": "Forest. The ride continues to the south edge at about 641788 E, with two faint wheel lines and a shadow band 8–10 m wide on its west side.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "boundary_and_neighbours": {
+      "state": "observed",
+      "detail": "South edge meets G0313, where the ride becomes the track along the east side of the water works. Nothing built touches any edge in 2005.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "canopy_shadows_occlusions": {
+      "state": "observed",
+      "detail": "Canopy covers all but the ride, about 95 per cent of the survey area. Ground, small tracks and any low object are hidden.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "disappeared_or_unlisted": {
+      "state": "observed",
+      "detail": "No structure in any year. The wide track of the earlier composite has narrowed to a grass ride by 2005.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "paths_water_ground_and_open_space": {
+      "state": "observed",
+      "detail": "One grass ride 6–8 m wide, about 230 m long inside the square, lightly used by vehicles. No water visible.",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "ride_width_m_est": 7
+      }
+    },
+    "shared_objects_and_landscape": {
+      "state": "observed",
+      "detail": "The ride is one object with the track seen east of the water works in G0313; it is owned here.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [
+    {
+      "id": "O-G0312-RIDE",
+      "name": "Forest ride",
+      "position": "From about 641725 E, 6599400 N to about 641788 E, 6599200 N, continuing south to the lane by the water works",
+      "description": "Grass ride 6–8 m wide with faint wheel lines; a wide bare track before 2000, mown green in 2009.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": [
+        "L0760"
+      ]
+    }
+  ],
+  "shared_object_refs": [],
+  "parts": [],
+  "validation": [
+    {
+      "test": "Three image years compared",
+      "result": "Forest and one ride in all three; no roof.",
+      "limitation": "Canopy hides the ground.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ]
+    },
+    {
+      "test": "Later outline against the 2005 canopy",
+      "result": "L0760 lies on unbroken crowns.",
+      "limitation": "Outline is a later register shape.",
+      "refs": [
+        "A05",
+        "MAP"
+      ]
+    }
+  ],
+  "symbol_review": {}
+}

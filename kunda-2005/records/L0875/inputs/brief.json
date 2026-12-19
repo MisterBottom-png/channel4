@@ -1,0 +1,335 @@
+{
+  "id": "L0875",
+  "target": "2005-06",
+  "status": "unreviewed",
+  "upstream_action": "exclude_later",
+  "automatic_placement": false,
+  "checks": [
+    "Later candidate. Check independent evidence of presence before placing anything in June 2005.",
+    "Resolve the original action before authoring geometry. Preserve exclusions, construction stages and review flags.",
+    "Review footprint identity and splits before using later data.",
+    "Later first-use year. Check for replacement, rebuilding or registration lag.",
+    "No preview height. Investigate instead of assigning the height of a nearby structure."
+  ],
+  "town_frame": "EPSG:3301 in metres. X=E-643000, Y=absolute elevation, Z=6598500-N. Check winding after conversion.",
+  "town_xz_closed_rings": [
+    [
+      [
+        -1235.41,
+        -953.61
+      ],
+      [
+        -1232.95,
+        -953.87
+      ],
+      [
+        -1232,
+        -945.09
+      ],
+      [
+        -1234.46,
+        -944.82
+      ],
+      [
+        -1234.08,
+        -941.32
+      ],
+      [
+        -1244.06,
+        -940.24
+      ],
+      [
+        -1246.04,
+        -958.58
+      ],
+      [
+        -1236.06,
+        -959.66
+      ],
+      [
+        -1235.41,
+        -953.61
+      ]
+    ]
+  ],
+  "building_record": {
+    "id": "L0875",
+    "zone": "Northern terraces",
+    "epk_year": null,
+    "kind": "Residential or public",
+    "e": 641760.61,
+    "n": 6599449.88,
+    "long_m": 18.5,
+    "short_m": 12.5,
+    "area_m2": 207,
+    "axis_deg": 173.8,
+    "match_iou": 0,
+    "parcel_now": "Astangu tn 27",
+    "addr_now": "Astangu tn 27",
+    "etak": 8275703,
+    "ehr": "121324241",
+    "name_now": "Elamu",
+    "first_use": 2020,
+    "levels_now": 1,
+    "etak_h": null,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": 5,
+    "use_now": "Üksikelamu",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/121324241",
+    "locator": "Astangu tn 27",
+    "locator_source": "ETAK",
+    "source": "REG",
+    "sheet": null,
+    "boundary_inside_pct": 100,
+    "lon": 26.50398,
+    "lat": 59.508877,
+    "aerial05": "unresolved",
+    "action": "exclude_later",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 29.9,
+    "aerial_rgb": "#3b5246",
+    "pixel_count": 645,
+    "luma_iqr": 48.9,
+    "near_axis_m": 87.9,
+    "near_axis_type": "pinnastee",
+    "als": "2022 kevad",
+    "lod_update": "2023-06-01",
+    "lod_h": 5.66,
+    "ground_model_m": 38.24,
+    "top_model_m": 43.9,
+    "pitch_model_deg": 17.7,
+    "roof_patches_model": 5,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641764.59,
+            6599453.61
+          ],
+          [
+            641767.05,
+            6599453.87
+          ],
+          [
+            641768,
+            6599445.09
+          ],
+          [
+            641765.54,
+            6599444.82
+          ],
+          [
+            641765.92,
+            6599441.32
+          ],
+          [
+            641755.94,
+            6599440.24
+          ],
+          [
+            641753.96,
+            6599458.58
+          ],
+          [
+            641763.94,
+            6599459.66
+          ],
+          [
+            641764.59,
+            6599453.61
+          ]
+        ]
+      ]
+    }
+  },
+  "height_record": {
+    "id": "L0875",
+    "locator": "Astangu tn 27",
+    "zone": "Northern terraces",
+    "E": 641760.61,
+    "N": 6599449.88,
+    "kind": "Residential or public",
+    "action": "exclude_later",
+    "aerial05": "unresolved",
+    "match_iou": 0,
+    "status": "hold",
+    "ground_2009_m": 38.08,
+    "edge_p10_m": 37.69,
+    "edge_p90_m": 38.49,
+    "edge_relief_m": 0.8,
+    "edge_support_p90_m": 1.82,
+    "centroid_ground_m": 38.12,
+    "ground_check_late_m": 37.98,
+    "returns_2009": 46,
+    "hull_fraction": 0.8,
+    "object_z50_m": 50.55,
+    "object_z95_m": 58.88,
+    "object_h95_m": 20.79,
+    "lod_height_m": 5.66,
+    "lod_ground_m": 38.24,
+    "lod_top_m": 43.9,
+    "lod_scan": "2022 kevad",
+    "etak_height_m": null,
+    "ehr_height_m": 5,
+    "levels_later": 1,
+    "height_for_preview_m": null,
+    "height_confirmed_2005_m": null,
+    "first_floor_z_2005_m": null,
+    "entrance_step_count_2005": null,
+    "scene_flags": [
+      "image_inconclusive",
+      "comparison_layer",
+      "opening_date_check"
+    ],
+    "review_flags": [
+      "variable_tops",
+      "variable_lower",
+      "height_conflict"
+    ],
+    "near_edge_2019_p10_m": 37.52,
+    "near_edge_2019_p90_m": 38.4,
+    "profile_stations_2019": 59,
+    "stations_with_near_far_2019": 59,
+    "offsets_to_check_2019": 0
+  },
+  "timeline": [],
+  "evidence": "evidence.json",
+  "research_needed": {
+    "presence_in_june": null,
+    "physical_system": null,
+    "roof_and_parapet": null,
+    "floor_spacing": null,
+    "floor_datum": null,
+    "front": null,
+    "rear": null,
+    "end_1": null,
+    "end_2": null,
+    "entrances": null,
+    "raised_parts": null,
+    "window_joinery": null,
+    "balconies": null,
+    "finish": null,
+    "yard_objects": null,
+    "access": null,
+    "landscape": null,
+    "known_changes": null,
+    "validation_views": null
+  },
+  "observations": [],
+  "inferred_model_choices": [],
+  "conflicts": [],
+  "unresolved": [],
+  "later_technical": null,
+  "later_lod2": "later_lod2.json",
+  "wall_profile_2019": "wall_profile_2019.json",
+  "context_index": {
+    "id": "L0875",
+    "cell": "G0311",
+    "where": "Astangu tn 27",
+    "zone": "Northern terraces",
+    "kind": "Residential or public",
+    "action": "exclude_later",
+    "bbox": [
+      641753.96,
+      6599440.24,
+      641768.0,
+      6599459.66
+    ],
+    "same_locator": [],
+    "neighbours": [
+      [
+        "L0816",
+        33.91
+      ],
+      [
+        "L0760",
+        57.89
+      ]
+    ],
+    "context": [
+      [
+        "A0825",
+        0.0
+      ],
+      [
+        "S1185",
+        10.59
+      ],
+      [
+        "A0841",
+        29.26
+      ],
+      [
+        "R4074",
+        29.26
+      ],
+      [
+        "A0844",
+        37.99
+      ],
+      [
+        "R2401",
+        37.99
+      ],
+      [
+        "R2398",
+        42.88
+      ]
+    ],
+    "checks": [
+      "later comparison",
+      "ambiguous aerial",
+      "height unresolved",
+      "check identity",
+      "check predecessor"
+    ]
+  },
+  "map_features_60m": "map_features_60m.json",
+  "nearby_candidates": [
+    {
+      "id": "L0816",
+      "locator": "Astangu tn 26",
+      "bearing_from_bbox_centres_deg": 113.4,
+      "distance_m": 33.91,
+      "action": "exclude_later"
+    },
+    {
+      "id": "L0760",
+      "locator": "Astangu tn 25",
+      "bearing_from_bbox_centres_deg": 171.5,
+      "distance_m": 57.89,
+      "action": "exclude_later"
+    }
+  ],
+  "framing": "60 m from outline is an index only. Inspect the complete yard, adjoining streets and every connected approach.",
+  "discoveries_nearby": [],
+  "suggested_queries_only": [
+    "\"Kunda\" \"Astangu 27\" 2005 foto",
+    "\"Kunda\" \"Astangu tn 27\" remont renoveerimine ühistu",
+    "Kunda Astangu 27 õu hoov mänguväljak 2003 2004 2006 2007",
+    "Кунда \"Astangu 27\" старые фотографии 2005 двор",
+    "Кунда Astangu 27 улица ремонт дома фото видео",
+    "Kunda \"Astangu tn 26\" vaade 2005",
+    "Kunda \"Elamu\" ajalugu",
+    "\"121324241\" Kunda ehitusprojekt energiaaudit"
+  ],
+  "nearby_classes": {
+    "mets": 3,
+    "segamets": 1,
+    "jalgrada": 1,
+    "veejuhe 4-6m": 1,
+    "metsasiht": 1
+  },
+  "notes": [],
+  "part_notes": [],
+  "additional_review": [],
+  "raised_edge_leads": []
+}

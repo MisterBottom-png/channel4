@@ -1,20 +1,21 @@
 {
   "target": "2005-06",
-  "next": "L0760",
+  "next": "L0875",
   "structure_states": {
-    "open": 1187,
-    "filed": 16
+    "open": 1186,
+    "filed": 17
   },
   "area_states": {
-    "filed": 4,
-    "open": 311
+    "filed": 5,
+    "open": 310
   },
   "structure_decisions": {
     "present": 15,
-    "uncertain": 1
+    "uncertain": 1,
+    "excluded": 1
   },
   "area_decisions": {
-    "limited": 4
+    "limited": 5
   },
   "registered_discoveries": 2,
   "issues": []
