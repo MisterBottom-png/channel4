@@ -1,0 +1,587 @@
+{
+  "id": "H0475",
+  "target": "2005-06",
+  "status": "unreviewed",
+  "upstream_action": "check",
+  "automatic_placement": false,
+  "checks": [
+    "Resolve the original action before authoring geometry. Preserve exclusions, construction stages and review flags.",
+    "Review footprint identity and splits before using later data.",
+    "No preview height. Investigate instead of assigning the height of a nearby structure."
+  ],
+  "town_frame": "EPSG:3301 in metres. X=E-643000, Y=absolute elevation, Z=6598500-N. Check winding after conversion.",
+  "town_xz_closed_rings": [
+    [
+      [
+        -1227.3,
+        -288.9
+      ],
+      [
+        -1202.6,
+        -295.4
+      ],
+      [
+        -1201.5,
+        -290.6
+      ],
+      [
+        -1226.1,
+        -284.1
+      ],
+      [
+        -1227.3,
+        -288.9
+      ]
+    ]
+  ],
+  "building_record": {
+    "id": "H0475",
+    "zone": "Western edge",
+    "epk_year": 2006,
+    "kind": "Open shelter",
+    "e": 641785.61,
+    "n": 6598789.75,
+    "long_m": 25.6,
+    "short_m": 4.9,
+    "area_m2": 125.8,
+    "axis_deg": 75.3,
+    "match_iou": 0.009,
+    "parcel_now": "Mäe tn 33",
+    "addr_now": null,
+    "etak": null,
+    "ehr": null,
+    "name_now": null,
+    "first_use": null,
+    "levels_now": null,
+    "etak_h": null,
+    "etak_kind": null,
+    "ehr_h": null,
+    "use_now": null,
+    "ehr_url": null,
+    "locator": "Mäe tn 33",
+    "locator_source": "Parcel",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.503986,
+    "lat": 59.502947,
+    "aerial05": "unclear",
+    "action": "check",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 39.7,
+    "aerial_rgb": "#eff9f5",
+    "pixel_count": 297,
+    "luma_iqr": 3,
+    "near_axis_m": 17.6,
+    "near_axis_type": "tänava telg",
+    "als": null,
+    "lod_update": null,
+    "lod_h": null,
+    "ground_model_m": null,
+    "top_model_m": null,
+    "pitch_model_deg": null,
+    "roof_patches_model": null,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641772.7,
+            6598788.9
+          ],
+          [
+            641797.4,
+            6598795.4
+          ],
+          [
+            641798.5,
+            6598790.6
+          ],
+          [
+            641773.9,
+            6598784.1
+          ],
+          [
+            641772.7,
+            6598788.9
+          ]
+        ]
+      ]
+    }
+  },
+  "height_record": {
+    "id": "H0475",
+    "locator": "Mäe tn 33",
+    "zone": "Western edge",
+    "E": 641785.61,
+    "N": 6598789.75,
+    "kind": "Open shelter",
+    "action": "check",
+    "aerial05": "unclear",
+    "match_iou": 0.009,
+    "status": "hold",
+    "ground_2009_m": 51.18,
+    "edge_p10_m": 51.1,
+    "edge_p90_m": 51.23,
+    "edge_relief_m": 0.13,
+    "edge_support_p90_m": 7.23,
+    "centroid_ground_m": 51.16,
+    "ground_check_late_m": 51.03,
+    "returns_2009": 36,
+    "hull_fraction": 0.81,
+    "object_z50_m": 56.15,
+    "object_z95_m": 56.6,
+    "object_h95_m": 5.42,
+    "lod_height_m": null,
+    "lod_ground_m": null,
+    "lod_top_m": null,
+    "lod_scan": null,
+    "etak_height_m": null,
+    "ehr_height_m": null,
+    "levels_later": null,
+    "height_for_preview_m": null,
+    "height_confirmed_2005_m": null,
+    "first_floor_z_2005_m": null,
+    "entrance_step_count_2005": null,
+    "scene_flags": [
+      "image_inconclusive",
+      "no_later_link",
+      "special_structure"
+    ],
+    "review_flags": [],
+    "near_edge_2019_p10_m": 51.0,
+    "near_edge_2019_p90_m": 51.13,
+    "profile_stations_2019": 58,
+    "stations_with_near_far_2019": 31,
+    "offsets_to_check_2019": 0
+  },
+  "timeline": [],
+  "evidence": "evidence.json",
+  "research_needed": {
+    "presence_in_june": null,
+    "physical_system": null,
+    "roof_and_parapet": null,
+    "floor_spacing": null,
+    "floor_datum": null,
+    "front": null,
+    "rear": null,
+    "end_1": null,
+    "end_2": null,
+    "entrances": null,
+    "raised_parts": null,
+    "window_joinery": null,
+    "balconies": null,
+    "finish": null,
+    "yard_objects": null,
+    "access": null,
+    "landscape": null,
+    "known_changes": null,
+    "validation_views": null
+  },
+  "observations": [],
+  "inferred_model_choices": [],
+  "conflicts": [],
+  "unresolved": [],
+  "later_technical": null,
+  "later_lod2": null,
+  "wall_profile_2019": "wall_profile_2019.json",
+  "context_index": {
+    "id": "H0475",
+    "cell": "G0315",
+    "where": "Mäe tn 33",
+    "zone": "Western edge",
+    "kind": "Open shelter",
+    "action": "check",
+    "bbox": [
+      641772.7,
+      6598784.1,
+      641798.5,
+      6598795.4
+    ],
+    "same_locator": [
+      "H0479",
+      "H0503"
+    ],
+    "neighbours": [
+      [
+        "H0479",
+        0.0
+      ],
+      [
+        "H0503",
+        0.0
+      ],
+      [
+        "H0447",
+        11.48
+      ],
+      [
+        "L0694",
+        22.37
+      ],
+      [
+        "H0494",
+        23.14
+      ],
+      [
+        "H0489",
+        42.21
+      ],
+      [
+        "H0541",
+        42.77
+      ],
+      [
+        "H0409",
+        47.69
+      ],
+      [
+        "H0384",
+        48.95
+      ],
+      [
+        "H0538",
+        49.58
+      ],
+      [
+        "H0426",
+        58.43
+      ],
+      [
+        "H0524",
+        58.49
+      ]
+    ],
+    "context": [
+      [
+        "A0878",
+        0.0
+      ],
+      [
+        "A0880",
+        0.0
+      ],
+      [
+        "R2355",
+        0.0
+      ],
+      [
+        "T0103",
+        5.17
+      ],
+      [
+        "A0463",
+        6.11
+      ],
+      [
+        "R2356",
+        6.11
+      ],
+      [
+        "R3493",
+        6.11
+      ],
+      [
+        "A0877",
+        11.69
+      ],
+      [
+        "R3501",
+        11.69
+      ],
+      [
+        "R2357",
+        11.71
+      ],
+      [
+        "T0107",
+        16.78
+      ],
+      [
+        "R3891",
+        17.61
+      ],
+      [
+        "R3494",
+        19.45
+      ],
+      [
+        "A0879",
+        21.69
+      ],
+      [
+        "R3483",
+        21.69
+      ],
+      [
+        "R3890",
+        30.65
+      ],
+      [
+        "R3894",
+        31.02
+      ],
+      [
+        "R3907",
+        31.02
+      ],
+      [
+        "R3886",
+        33.84
+      ],
+      [
+        "R3896",
+        34.84
+      ],
+      [
+        "R3892",
+        35.17
+      ],
+      [
+        "R3893",
+        35.17
+      ],
+      [
+        "A0900",
+        35.72
+      ],
+      [
+        "A0897",
+        37.08
+      ],
+      [
+        "R3504",
+        37.08
+      ],
+      [
+        "A0914",
+        38.38
+      ],
+      [
+        "R3502",
+        38.38
+      ],
+      [
+        "S1367",
+        39.1
+      ],
+      [
+        "R3884",
+        39.14
+      ],
+      [
+        "R3895",
+        39.14
+      ],
+      [
+        "R3555",
+        41.69
+      ],
+      [
+        "R3882",
+        42.73
+      ],
+      [
+        "R3885",
+        42.73
+      ],
+      [
+        "A0853",
+        43.11
+      ],
+      [
+        "R3471",
+        43.11
+      ],
+      [
+        "A0895",
+        45.27
+      ],
+      [
+        "R3503",
+        45.27
+      ],
+      [
+        "A0933",
+        45.3
+      ],
+      [
+        "R3566",
+        45.3
+      ],
+      [
+        "R3889",
+        46.09
+      ],
+      [
+        "R3888",
+        46.62
+      ],
+      [
+        "A0902",
+        47.69
+      ],
+      [
+        "R3489",
+        47.69
+      ],
+      [
+        "R3093",
+        49.7
+      ],
+      [
+        "R3460",
+        52.76
+      ],
+      [
+        "R3461",
+        52.76
+      ],
+      [
+        "S1386",
+        55.2
+      ],
+      [
+        "R3462",
+        56.68
+      ],
+      [
+        "A0852",
+        58.63
+      ],
+      [
+        "R3470",
+        58.63
+      ],
+      [
+        "R2352",
+        58.89
+      ]
+    ],
+    "checks": [
+      "shared locator",
+      "ambiguous aerial",
+      "height unresolved",
+      "check identity"
+    ]
+  },
+  "map_features_60m": "map_features_60m.json",
+  "nearby_candidates": [
+    {
+      "id": "H0479",
+      "locator": "Mäe tn 33",
+      "bearing_from_bbox_centres_deg": 250.8,
+      "distance_m": 0.0,
+      "action": "massing"
+    },
+    {
+      "id": "H0503",
+      "locator": "Mäe tn 33",
+      "bearing_from_bbox_centres_deg": 212.3,
+      "distance_m": 0.0,
+      "action": "check"
+    },
+    {
+      "id": "H0447",
+      "locator": "Mäe tn 33a",
+      "bearing_from_bbox_centres_deg": 43.3,
+      "distance_m": 11.48,
+      "action": "massing"
+    },
+    {
+      "id": "L0694",
+      "locator": "Pargi tn 30",
+      "bearing_from_bbox_centres_deg": 136.0,
+      "distance_m": 22.37,
+      "action": "comparison"
+    },
+    {
+      "id": "H0494",
+      "locator": "Tähe tn 1",
+      "bearing_from_bbox_centres_deg": 100.1,
+      "distance_m": 23.14,
+      "action": "massing"
+    },
+    {
+      "id": "H0489",
+      "locator": "Pioneeri tn 4",
+      "bearing_from_bbox_centres_deg": 264.0,
+      "distance_m": 42.21,
+      "action": "massing"
+    },
+    {
+      "id": "H0541",
+      "locator": "Pargi tn 30",
+      "bearing_from_bbox_centres_deg": 157.2,
+      "distance_m": 42.77,
+      "action": "massing"
+    },
+    {
+      "id": "H0409",
+      "locator": "Mäe tn 16",
+      "bearing_from_bbox_centres_deg": 317.4,
+      "distance_m": 47.69,
+      "action": "massing"
+    },
+    {
+      "id": "H0384",
+      "locator": "Mäe tn 14",
+      "bearing_from_bbox_centres_deg": 32.7,
+      "distance_m": 48.95,
+      "action": "massing"
+    },
+    {
+      "id": "H0538",
+      "locator": "Pargi tn 30",
+      "bearing_from_bbox_centres_deg": 137.3,
+      "distance_m": 49.58,
+      "action": "massing"
+    },
+    {
+      "id": "H0426",
+      "locator": "Mäe tn 31",
+      "bearing_from_bbox_centres_deg": 67.6,
+      "distance_m": 58.43,
+      "action": "massing"
+    },
+    {
+      "id": "H0524",
+      "locator": "Pargi tn 30",
+      "bearing_from_bbox_centres_deg": 121.0,
+      "distance_m": 58.49,
+      "action": "massing"
+    }
+  ],
+  "framing": "60 m from outline is an index only. Inspect the complete yard, adjoining streets and every connected approach.",
+  "discoveries_nearby": [],
+  "suggested_queries_only": [
+    "\"Kunda\" \"Mäe 33\" 2005 foto",
+    "\"Kunda\" \"Mäe tn 33\" remont renoveerimine ühistu",
+    "Kunda Mäe 33 õu hoov mänguväljak 2003 2004 2006 2007",
+    "Кунда \"Mäe 33\" старые фотографии 2005 двор",
+    "Кунда Mäe 33 улица ремонт дома фото видео",
+    "Kunda \"Mäe tn 33\" vaade 2005"
+  ],
+  "nearby_classes": {
+    "eraõu": 1,
+    "haljasala": 12,
+    "kapitaalne piirdeaed": 4,
+    "ehitise selgitav kiri": 2,
+    "teedeala": 1,
+    "tänava/platsi serv": 13,
+    "tänava telg": 15,
+    "tootmisõu": 1,
+    "jalgrada": 2
+  },
+  "notes": [],
+  "part_notes": [],
+  "additional_review": [],
+  "raised_edge_leads": []
+}

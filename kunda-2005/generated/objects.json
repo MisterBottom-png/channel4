@@ -1713,6 +1713,66 @@
     "owner": "G0415"
   },
   {
+    "id": "O-H0489-PLAY-PATCH",
+    "name": "Play patch south-west of Pioneeri tn 4",
+    "position": "About 641671–641694 E, 6598738–6598758 N",
+    "description": "Red-brown bare patch about 20 × 15 m with a few small pale objects, beside a north–south footpath. A playground with a red slide stands at the place in 2014 and 2017; the 2005 equipment is not resolved.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE",
+      "F148083"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [],
+    "owner": "H0489"
+  },
+  {
+    "id": "O-H0489-PATHS",
+    "name": "Footpaths on the lawn west and south of Pioneeri tn 4",
+    "position": "North–south path along about 641694 E from 6598790 N to 6598700 N; cross path from about 641682 E, 6598775 N to 641745 E, 6598758 N",
+    "description": "Pale surfaced footpaths about 2 m wide: one running north–south 25 m west of the house and one crossing east–west 20 m south of it to the street. Both are on the older composite.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0489"
+  },
+  {
+    "id": "O-H0479-YARD",
+    "name": "Service yard of the shop hall",
+    "position": "About 641772–641797 E, 6598762–6598790 N",
+    "description": "Pale grey paved yard about 22 × 25 m in the angle of the L, open to the diagonal road at its north-east corner, with dark edge lines on the south and east (fence or wall). A red car and two green containers in 2005.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F148083"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0479"
+  },
+  {
+    "id": "O-H0479-WEST-FRONT",
+    "name": "Paved front and parking west of the shop hall",
+    "position": "About 641733–641752 E, 6598750–6598805 N",
+    "description": "Pale hard strip 8–10 m wide between the west front and the street, used for parking: four or five cars in 2005. It widens into a paved square with crossing paths south of the hall.",
+    "status": "observed",
+    "refs": [
+      "A05"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0479"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",

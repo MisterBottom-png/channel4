@@ -202,3 +202,11 @@ Last updated 2026-12-19, first research session.
 - Owns O-G0415-PARGI-STREET.
 - New finding: the 1993–2000 composite shows two more twin-type houses, gone by 2005: one north of Pargi street at about 641855–641873 E, 6598717–6598741 N (land parcel Pargi tn 28 today) and one south of it at about 641865–641884 E, 6598675–6598698 N (probably Pargi tn 7; nothing registered). Foundation H0581 lies inside the southern footprint; its record was amended. Enlarged crop: records/G0415/evidence/early-lost-houses-10x.png. Demolition years not known.
 - Open: pale mound near 641959 E, 6598658 N; small red object at the street edge near 641867 E, 6598709 N.
+
+## Pioneeri tn 4 and the shop hall Mäe tn 33 (filed)
+
+- H0489 Pioneeri tn 4 (present, partial detail): timber eight-flat house of 1961, register 108004252, no association found. Near-white roof in 2005 and 2009; black bitumen roof with five rendered chimneys by May 2014. One east door near the middle. Objects: O-H0489-PLAY-PATCH (brown patch south-west, playground later), O-H0489-PATHS.
+- H0479 shop hall (present, partial detail): register 108004525 "Männiku kauplus". Catalogue card photobuildings.com/object/193676 (saved in evidence): project 1985, built 1988, architect I. Jalas, two sales halls, café-bar, bottle point. Roof near white in 2005, grey 2009, dark grey 2014. Yellow walls, Konsum sign and yellow board fence are shown only from 2014; the 2005 sign and colours are OPEN. Objects: O-H0479-YARD, O-H0479-WEST-FRONT. Carries O-H0409-TREES-S and O-H0447-LAWN.
+- H0475 and H0503 (duplicates of H0479): yard canopies under the hall roof.
+- Fotoladu crops: hall in 1307784 x 3380–4320, y 1700–2380; in 148083 x 1340–1900, y 1940–2400; in 143293 x 2880–3480, y 1780–2300. Pioneeri tn 4 in 1307784 x 3050–3650, y 1560–1940; in 143293 x 3400–3740, y 2000–2280.
+- In frame 1307784 (x 2000–5000, y 1200–3000 at half scale) the school buildings south-west of the hall, the pink-white building with a new metal roof and the car park with stalls are all in view, useful for the Pioneeri tn 1/1a records.

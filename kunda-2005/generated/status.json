@@ -1,25 +1,26 @@
 {
   "target": "2005-06",
-  "next": "H0489",
+  "next": "H0491",
   "structure_states": {
-    "open": 1132,
-    "filed": 71,
-    "started": 1
+    "open": 1129,
+    "filed": 75
   },
   "area_states": {
     "filed": 27,
     "open": 288
   },
   "structure_decisions": {
-    "present": 52,
+    "present": 54,
     "uncertain": 1,
     "excluded": 12,
-    "duplicate": 4,
+    "duplicate": 6,
     "trace": 2
   },
   "area_decisions": {
     "limited": 27
   },
   "registered_discoveries": 3,
-  "issues": []
+  "issues": [
+    "H0479 needs a reciprocal object link to O-H0447-LAWN"
+  ]
 }
