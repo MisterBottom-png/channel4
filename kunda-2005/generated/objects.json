@@ -1147,6 +1147,38 @@
     "owner": "H0236"
   },
   {
+    "id": "O-G0413-DITCH",
+    "name": "Ditch with tree belt north of the lane",
+    "position": "From about 641815 E, 6599078 N round by 641835 E, 6599073 N to 641884 E, 6599084 N, then straight to about 642013 E, 6599115 N",
+    "description": "Straight drainage ditch, drawn 4–6 m wide on the 2006 map; a dark line 2–3 m wide in 2005 with a belt of tall trees on the south bank east of 641900 E and a pale sandy strip along the north bank. Present before 2000 and in 2009.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "LATE",
+      "MAP"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "G0413"
+  },
+  {
+    "id": "O-G0413-OLD-TRACK",
+    "name": "Old track line through the wood",
+    "position": "From the ride near 641806 E, 6599144 N by 641892 E, 6599170 N to the north-east corner of the square and on into G0412",
+    "description": "Pale open track before 2000; in 2005 a thin dark curved line with a bright green margin under young wood. Use in 2005 unknown.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [],
+    "owner": "G0413"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",

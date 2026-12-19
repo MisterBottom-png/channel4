@@ -1,0 +1,532 @@
+{
+  "id": "H0447",
+  "target": "2005-06",
+  "status": "unreviewed",
+  "upstream_action": "massing",
+  "automatic_placement": false,
+  "checks": [
+    "Review footprint identity and splits before using later data.",
+    "No preview height. Investigate instead of assigning the height of a nearby structure."
+  ],
+  "town_frame": "EPSG:3301 in metres. X=E-643000, Y=absolute elevation, Z=6598500-N. Check winding after conversion.",
+  "town_xz_closed_rings": [
+    [
+      [
+        -1198.8,
+        -314.2
+      ],
+      [
+        -1191.5,
+        -314.2
+      ],
+      [
+        -1191.5,
+        -306.3
+      ],
+      [
+        -1199,
+        -306.3
+      ],
+      [
+        -1198.8,
+        -314.2
+      ]
+    ]
+  ],
+  "building_record": {
+    "id": "H0447",
+    "zone": "Western edge",
+    "epk_year": 2006,
+    "kind": "Ancillary or industrial",
+    "e": 641804.8,
+    "n": 6598810.23,
+    "long_m": 7.9,
+    "short_m": 7.5,
+    "area_m2": 58.5,
+    "axis_deg": 0,
+    "match_iou": 0.597,
+    "parcel_now": "Mäe tn 33a",
+    "addr_now": "Mäe tn 33a",
+    "etak": 300879,
+    "ehr": null,
+    "name_now": null,
+    "first_use": null,
+    "levels_now": null,
+    "etak_h": 4,
+    "etak_kind": "Kõrval- või tootmishoone",
+    "ehr_h": null,
+    "use_now": null,
+    "ehr_url": null,
+    "locator": "Mäe tn 33a",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.504338,
+    "lat": 59.503125,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 18.5,
+    "aerial_rgb": "#676b7b",
+    "pixel_count": 144,
+    "luma_iqr": 11.6,
+    "near_axis_m": 13.4,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 4.34,
+    "ground_model_m": 50.28,
+    "top_model_m": 54.62,
+    "pitch_model_deg": 1.8,
+    "roof_patches_model": 1,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641801.2,
+            6598814.2
+          ],
+          [
+            641808.5,
+            6598814.2
+          ],
+          [
+            641808.5,
+            6598806.3
+          ],
+          [
+            641801,
+            6598806.3
+          ],
+          [
+            641801.2,
+            6598814.2
+          ]
+        ]
+      ]
+    }
+  },
+  "height_record": {
+    "id": "H0447",
+    "locator": "Mäe tn 33a",
+    "zone": "Western edge",
+    "E": 641804.8,
+    "N": 6598810.23,
+    "kind": "Ancillary or industrial",
+    "action": "massing",
+    "aerial05": "form",
+    "match_iou": 0.597,
+    "status": "review",
+    "ground_2009_m": 50.74,
+    "edge_p10_m": 50.55,
+    "edge_p90_m": 50.83,
+    "edge_relief_m": 0.29,
+    "edge_support_p90_m": 1.99,
+    "centroid_ground_m": 50.66,
+    "ground_check_late_m": 50.52,
+    "returns_2009": 13,
+    "hull_fraction": 0.63,
+    "object_z50_m": 54.6,
+    "object_z95_m": 54.74,
+    "object_h95_m": 4.0,
+    "lod_height_m": 4.34,
+    "lod_ground_m": 50.28,
+    "lod_top_m": 54.62,
+    "lod_scan": "2019 madal",
+    "etak_height_m": 4,
+    "ehr_height_m": null,
+    "levels_later": null,
+    "height_for_preview_m": null,
+    "height_confirmed_2005_m": null,
+    "first_floor_z_2005_m": null,
+    "entrance_step_count_2005": null,
+    "scene_flags": [
+      "weak_overlap"
+    ],
+    "review_flags": [],
+    "near_edge_2019_p10_m": 50.39,
+    "near_edge_2019_p90_m": 50.79,
+    "profile_stations_2019": 28,
+    "stations_with_near_far_2019": 28,
+    "offsets_to_check_2019": 0
+  },
+  "timeline": [],
+  "evidence": "evidence.json",
+  "research_needed": {
+    "presence_in_june": null,
+    "physical_system": null,
+    "roof_and_parapet": null,
+    "floor_spacing": null,
+    "floor_datum": null,
+    "front": null,
+    "rear": null,
+    "end_1": null,
+    "end_2": null,
+    "entrances": null,
+    "raised_parts": null,
+    "window_joinery": null,
+    "balconies": null,
+    "finish": null,
+    "yard_objects": null,
+    "access": null,
+    "landscape": null,
+    "known_changes": null,
+    "validation_views": null
+  },
+  "observations": [],
+  "inferred_model_choices": [],
+  "conflicts": [],
+  "unresolved": [],
+  "later_technical": null,
+  "later_lod2": "later_lod2.json",
+  "wall_profile_2019": "wall_profile_2019.json",
+  "context_index": {
+    "id": "H0447",
+    "cell": "G0414",
+    "where": "Mäe tn 33a",
+    "zone": "Western edge",
+    "kind": "Ancillary or industrial",
+    "action": "massing",
+    "bbox": [
+      641801.0,
+      6598806.3,
+      641808.5,
+      6598814.2
+    ],
+    "same_locator": [],
+    "neighbours": [
+      [
+        "H0479",
+        6.28
+      ],
+      [
+        "H0475",
+        11.48
+      ],
+      [
+        "H0384",
+        30.69
+      ],
+      [
+        "L0694",
+        31.36
+      ],
+      [
+        "H0494",
+        31.54
+      ],
+      [
+        "H0409",
+        33.71
+      ],
+      [
+        "H0503",
+        35.03
+      ],
+      [
+        "H0426",
+        42.73
+      ],
+      [
+        "H0541",
+        57.01
+      ],
+      [
+        "H0538",
+        58.65
+      ]
+    ],
+    "context": [
+      [
+        "A0880",
+        0.0
+      ],
+      [
+        "A0463",
+        6.81
+      ],
+      [
+        "R3494",
+        6.81
+      ],
+      [
+        "R3493",
+        10.56
+      ],
+      [
+        "R3894",
+        13.43
+      ],
+      [
+        "R3890",
+        13.74
+      ],
+      [
+        "R3907",
+        13.74
+      ],
+      [
+        "R3891",
+        14.13
+      ],
+      [
+        "A0878",
+        15.9
+      ],
+      [
+        "R2355",
+        15.9
+      ],
+      [
+        "A0879",
+        17.57
+      ],
+      [
+        "R3483",
+        17.57
+      ],
+      [
+        "R3892",
+        18.5
+      ],
+      [
+        "R3893",
+        18.5
+      ],
+      [
+        "T0103",
+        21.23
+      ],
+      [
+        "R2356",
+        21.74
+      ],
+      [
+        "A0853",
+        25.6
+      ],
+      [
+        "R3471",
+        25.6
+      ],
+      [
+        "A0877",
+        25.8
+      ],
+      [
+        "R3501",
+        25.8
+      ],
+      [
+        "R2357",
+        27.2
+      ],
+      [
+        "A0902",
+        30.89
+      ],
+      [
+        "R3489",
+        30.89
+      ],
+      [
+        "S1367",
+        32.92
+      ],
+      [
+        "R3462",
+        35.48
+      ],
+      [
+        "R3460",
+        39.8
+      ],
+      [
+        "R3461",
+        39.8
+      ],
+      [
+        "R3093",
+        42.47
+      ],
+      [
+        "A0900",
+        43.38
+      ],
+      [
+        "A0852",
+        46.3
+      ],
+      [
+        "R3470",
+        46.3
+      ],
+      [
+        "T0107",
+        49.72
+      ],
+      [
+        "R3455",
+        51.1
+      ],
+      [
+        "R3906",
+        51.13
+      ],
+      [
+        "R3908",
+        51.13
+      ],
+      [
+        "R3092",
+        53.16
+      ],
+      [
+        "A0903",
+        53.54
+      ],
+      [
+        "R3490",
+        53.54
+      ],
+      [
+        "T0104",
+        53.61
+      ],
+      [
+        "A0905",
+        55.06
+      ],
+      [
+        "R3488",
+        55.06
+      ],
+      [
+        "R3603",
+        55.98
+      ],
+      [
+        "R2352",
+        56.62
+      ],
+      [
+        "R2353",
+        59.08
+      ],
+      [
+        "R3478",
+        59.08
+      ]
+    ],
+    "checks": [
+      "height unresolved",
+      "check identity"
+    ]
+  },
+  "map_features_60m": "map_features_60m.json",
+  "nearby_candidates": [
+    {
+      "id": "H0479",
+      "locator": "Mäe tn 33",
+      "bearing_from_bbox_centres_deg": 233.8,
+      "distance_m": 6.28,
+      "action": "massing"
+    },
+    {
+      "id": "H0475",
+      "locator": "Mäe tn 33",
+      "bearing_from_bbox_centres_deg": 223.3,
+      "distance_m": 11.48,
+      "action": "check"
+    },
+    {
+      "id": "H0384",
+      "locator": "Mäe tn 14",
+      "bearing_from_bbox_centres_deg": 27.3,
+      "distance_m": 30.69,
+      "action": "massing"
+    },
+    {
+      "id": "L0694",
+      "locator": "Pargi tn 30",
+      "bearing_from_bbox_centres_deg": 161.4,
+      "distance_m": 31.36,
+      "action": "comparison"
+    },
+    {
+      "id": "H0494",
+      "locator": "Tähe tn 1",
+      "bearing_from_bbox_centres_deg": 119.8,
+      "distance_m": 31.54,
+      "action": "massing"
+    },
+    {
+      "id": "H0409",
+      "locator": "Mäe tn 16",
+      "bearing_from_bbox_centres_deg": 293.0,
+      "distance_m": 33.71,
+      "action": "massing"
+    },
+    {
+      "id": "H0503",
+      "locator": "Mäe tn 33",
+      "bearing_from_bbox_centres_deg": 218.5,
+      "distance_m": 35.03,
+      "action": "check"
+    },
+    {
+      "id": "H0426",
+      "locator": "Mäe tn 31",
+      "bearing_from_bbox_centres_deg": 76.4,
+      "distance_m": 42.73,
+      "action": "massing"
+    },
+    {
+      "id": "H0541",
+      "locator": "Pargi tn 30",
+      "bearing_from_bbox_centres_deg": 176.0,
+      "distance_m": 57.01,
+      "action": "massing"
+    },
+    {
+      "id": "H0538",
+      "locator": "Pargi tn 30",
+      "bearing_from_bbox_centres_deg": 156.5,
+      "distance_m": 58.65,
+      "action": "massing"
+    }
+  ],
+  "framing": "60 m from outline is an index only. Inspect the complete yard, adjoining streets and every connected approach.",
+  "discoveries_nearby": [],
+  "suggested_queries_only": [
+    "\"Kunda\" \"Mäe 33a\" 2005 foto",
+    "\"Kunda\" \"Mäe tn 33a\" remont renoveerimine ühistu",
+    "Kunda Mäe 33a õu hoov mänguväljak 2003 2004 2006 2007",
+    "Кунда \"Mäe 33a\" старые фотографии 2005 двор",
+    "Кунда Mäe 33a улица ремонт дома фото видео",
+    "Kunda \"Mäe tn 33\" vaade 2005"
+  ],
+  "nearby_classes": {
+    "haljasala": 9,
+    "teedeala": 1,
+    "tänava/platsi serv": 12,
+    "tänava telg": 13,
+    "eraõu": 1,
+    "kapitaalne piirdeaed": 5,
+    "ehitise selgitav kiri": 3,
+    "tootmisõu": 1
+  },
+  "notes": [],
+  "part_notes": [],
+  "additional_review": [],
+  "raised_edge_leads": []
+}

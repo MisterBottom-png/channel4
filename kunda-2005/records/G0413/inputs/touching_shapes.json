@@ -1,0 +1,418 @@
+[
+  {
+    "id": "H0236",
+    "zone": "School and western housing",
+    "epk_year": 2006,
+    "kind": "Residential or public",
+    "e": 641945.73,
+    "n": 6599031.77,
+    "long_m": 76.1,
+    "short_m": 12.1,
+    "area_m2": 919.8,
+    "axis_deg": 84.9,
+    "match_iou": 0.782,
+    "parcel_now": "Koidu tn 69",
+    "addr_now": "Koidu tn 69",
+    "etak": 301674,
+    "ehr": "108004499",
+    "name_now": "elamu 60 krt.",
+    "first_use": 1984,
+    "levels_now": 5,
+    "etak_h": 17,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": null,
+    "use_now": "Muu kolme või enama korteriga elamu",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004499",
+    "locator": "Koidu tn 69",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.506971,
+    "lat": 59.505064,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 118.3,
+    "aerial_rgb": "#a2afae",
+    "pixel_count": 3134,
+    "luma_iqr": 19,
+    "near_axis_m": 5.7,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 17.1,
+    "ground_model_m": 39.82,
+    "top_model_m": 56.92,
+    "pitch_model_deg": 0.3,
+    "roof_patches_model": 3,
+    "reg_technical": 1,
+    "roof_now": "bitumen or PVC sheet or roll",
+    "wall_now": "layered reinforced concrete panel",
+    "finish_now": "other",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641983.1,
+            6599041.1
+          ],
+          [
+            641984.2,
+            6599029.1
+          ],
+          [
+            641908.4,
+            6599022.4
+          ],
+          [
+            641907.4,
+            6599034.5
+          ],
+          [
+            641983.1,
+            6599041.1
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H0245",
+    "zone": "School and western housing",
+    "epk_year": 2006,
+    "kind": "Ancillary or industrial",
+    "e": 641892.08,
+    "n": 6599016.79,
+    "long_m": 8.6,
+    "short_m": 6.7,
+    "area_m2": 57.6,
+    "axis_deg": 174.9,
+    "match_iou": 0.63,
+    "parcel_now": "Koidu tn 69a",
+    "addr_now": "Koidu tn 69a",
+    "etak": 293236,
+    "ehr": null,
+    "name_now": null,
+    "first_use": null,
+    "levels_now": null,
+    "etak_h": 4,
+    "etak_kind": "Kõrval- või tootmishoone",
+    "ehr_h": null,
+    "use_now": null,
+    "ehr_url": null,
+    "locator": "Koidu tn 69a",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.506014,
+    "lat": 59.504948,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 18.5,
+    "aerial_rgb": "#585668",
+    "pixel_count": 145,
+    "luma_iqr": 12.1,
+    "near_axis_m": 3.3,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 4.34,
+    "ground_model_m": 40.63,
+    "top_model_m": 44.97,
+    "pitch_model_deg": 2.8,
+    "roof_patches_model": 1,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641895,
+            6599021.4
+          ],
+          [
+            641895.8,
+            6599012.8
+          ],
+          [
+            641889.1,
+            6599012.2
+          ],
+          [
+            641888.4,
+            6599020.8
+          ],
+          [
+            641895,
+            6599021.4
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H0255",
+    "zone": "School and western housing",
+    "epk_year": 2006,
+    "kind": "Residential or public",
+    "e": 642008.65,
+    "n": 6599000.9,
+    "long_m": 59.7,
+    "short_m": 13,
+    "area_m2": 772.7,
+    "axis_deg": 174.8,
+    "match_iou": 0.994,
+    "parcel_now": "Koidu tn 73",
+    "addr_now": "Koidu tn 73",
+    "etak": 296877,
+    "ehr": "108004410",
+    "name_now": "elamu",
+    "first_use": 1988,
+    "levels_now": 5,
+    "etak_h": 17,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": 16.1,
+    "use_now": "Muu kolme või enama korteriga elamu",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004410",
+    "locator": "Koidu tn 73",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.508061,
+    "lat": 59.504766,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 93.3,
+    "aerial_rgb": "#9ba7a7",
+    "pixel_count": 2631,
+    "luma_iqr": 88.9,
+    "near_axis_m": 8,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 18.12,
+    "ground_model_m": 39.99,
+    "top_model_m": 58.11,
+    "pitch_model_deg": 0.3,
+    "roof_patches_model": 11,
+    "reg_technical": 1,
+    "roof_now": "bitumen or PVC sheet or roll",
+    "wall_now": "layered reinforced concrete panel",
+    "finish_now": "cladding board incl. fibre cement",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641999.5,
+            6599030
+          ],
+          [
+            642012.4,
+            6599031.2
+          ],
+          [
+            642017.8,
+            6598971.8
+          ],
+          [
+            642004.9,
+            6598970.6
+          ],
+          [
+            641999.5,
+            6599030
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H0265",
+    "zone": "Western edge",
+    "epk_year": 2006,
+    "kind": "Residential or public",
+    "e": 641829.26,
+    "n": 6598987.88,
+    "long_m": 63.2,
+    "short_m": 49.9,
+    "area_m2": 1608.7,
+    "axis_deg": 175.8,
+    "match_iou": 0.783,
+    "parcel_now": "Koidu tn 75",
+    "addr_now": "Koidu tn 75",
+    "etak": 308955,
+    "ehr": "108004507",
+    "name_now": "lasteaed",
+    "first_use": 1985,
+    "levels_now": 2,
+    "etak_h": 8,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": 7.7,
+    "use_now": "Koolieelne lasteasutus (lastesõim, -aed, päevakodu, lasteaed-algkool)",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004507",
+    "locator": "Koidu tn 75",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.504887,
+    "lat": 59.50471,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": "MAP, A05",
+    "note": "Low, spreading preschool with a sheltered court. Check the wings separately. The later register gives two levels. Preserve the open space between this site and the housing arc.",
+    "tile": "K01",
+    "view_m": 102.3,
+    "aerial_rgb": "#454253",
+    "pixel_count": 5409,
+    "luma_iqr": 43.6,
+    "near_axis_m": 0,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 8.35,
+    "ground_model_m": 41.97,
+    "top_model_m": 50.32,
+    "pitch_model_deg": 0.7,
+    "roof_patches_model": 13,
+    "reg_technical": 1,
+    "roof_now": "bitumen or PVC sheet or roll",
+    "wall_now": "layered reinforced concrete panel",
+    "finish_now": "blockwork",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641818.6,
+            6599011.8
+          ],
+          [
+            641818.6,
+            6599014
+          ],
+          [
+            641833.6,
+            6599015
+          ],
+          [
+            641843.7,
+            6599015.6
+          ],
+          [
+            641853.8,
+            6599016.3
+          ],
+          [
+            641854.3,
+            6599009.5
+          ],
+          [
+            641851,
+            6599009.4
+          ],
+          [
+            641851.2,
+            6599006.5
+          ],
+          [
+            641852.8,
+            6598981.4
+          ],
+          [
+            641854.3,
+            6598956.9
+          ],
+          [
+            641850.5,
+            6598956.7
+          ],
+          [
+            641850.7,
+            6598953.1
+          ],
+          [
+            641844.7,
+            6598952.6
+          ],
+          [
+            641841.2,
+            6599006.9
+          ],
+          [
+            641837.1,
+            6599006.5
+          ],
+          [
+            641837.4,
+            6599001.9
+          ],
+          [
+            641820.2,
+            6599000.9
+          ],
+          [
+            641819.9,
+            6599004.9
+          ],
+          [
+            641816.9,
+            6599004.7
+          ],
+          [
+            641820.2,
+            6598954.2
+          ],
+          [
+            641815.7,
+            6598953.9
+          ],
+          [
+            641816.1,
+            6598950.4
+          ],
+          [
+            641809,
+            6598949.9
+          ],
+          [
+            641804.8,
+            6599002.9
+          ],
+          [
+            641807.3,
+            6599003.1
+          ],
+          [
+            641806.8,
+            6599011
+          ],
+          [
+            641818.6,
+            6599011.8
+          ]
+        ]
+      ]
+    }
+  }
+]
