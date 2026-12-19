@@ -1,0 +1,691 @@
+{
+  "id": "H0669",
+  "target": "2005-06",
+  "summary": "Pargi põik 1 is a garage block about 30.7 × 13.5 m built into a slope east of the old quarter, registered as a 34-place car garage on two levels. Its gabled roof, with the ridge nearer the north side, shows whole in summer 2005, white on the south slope and pale grey on the north, as before 2000 and in 2009. Photos of 2014–2017 show rows of dark red garage doors along both long sides, the lower level opening north and the upper level south, grey walls and a roof of flat asbestos-cement sheets. Building year, the 2005 door colour and whether all boxes were in use are not established.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP",
+    "EHR",
+    "F1307784"
+  ],
+  "reason": "The 2005 orthophoto shows the whole roof on the register outline; the building stands in every year compared and in the later photos.",
+  "linked_ids": [
+    "H0701",
+    "H0633",
+    "H0660"
+  ],
+  "conflicts": [
+    "The register counts 34 places; about ten door bays can be seen on each long side in the later photos, which gives about twenty. The rest may lie behind double-depth bays or were counted otherwise.",
+    "Height: 5.2 m above the upper (south) ground in 2009 against 7.9 m above the lower (north) ground in the 2019 model; both describe the same roof on a 2.5 m step in the ground.",
+    "No year of first use in the register."
+  ],
+  "follow_up": [
+    "Exact count of doors on each side and whether the two levels differ.",
+    "Building year; the type suggests the 1960s–1980s.",
+    "Door colour in 2005; dark red in 2014–2017.",
+    "What the small pale object at the north-east corner was in 2005; a concrete platform with a low wall lies there in 2017."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/H0669/inputs/aerial-2005.png",
+        "query": "Direct inspection at 4×",
+        "outcome": "Roof about 31 × 13.5 m lying east-south-east, the south two thirds bright white and the north third pale blue-grey, split by a straight ridge line. Black shadow about 3 m deep along the north side and the east end. A small pale object about 3 × 4 m at the north-east corner. Hard pale ground on the south side joined to the street junction; rough dry grass to the north; a clipped lawn at the west end.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/H0669/evidence/three-years-50m.png",
+        "query": "Side-by-side of the three years, 50 m window",
+        "outcome": "Before 2000: the same roof with a dark shadow line along the north side. 2009: the same roof, north part grey, south part pale; shadow on the north and west.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/H0669/inputs/index.png",
+        "query": "Outline and neighbours",
+        "outcome": "Map outline 30.7 × 13.5 m fits the roof; register polygon 413.6 m². Pargi põik 3 stands 13 m to the south across the yard and Ehitajate tn 2 42 m to the west across the street.",
+        "refs": [
+          "MAP",
+          "A05",
+          "EHR"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=Kunda%20%22Pargi%20p%C3%B5ik%201%22%20garaa%C5%BE%20garaa%C5%BEi%C3%BChistu%20autogaraa%C5%BE%20Kunda%20linn",
+        "query": "Kunda \"Pargi põik 1\" garaaž garaažiühistu autogaraaž Kunda linn (run with the session search tool)",
+        "outcome": "Fifteen results: register pages of housing and garage associations at other addresses and in other towns. Nothing on this garage.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%22Pargi%20p%C3%B5ik%22%20%D0%B3%D0%B0%D1%80%D0%B0%D0%B6%D0%B8%20%D0%B3%D0%B0%D1%80%D0%B0%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%BE%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%B8%D0%B2%20%D0%B4%D0%B2%D1%83%D1%85%D1%83%D1%80%D0%BE%D0%B2%D0%BD%D0%B5%D0%B2%D1%8B%D0%B9%20%D0%B3%D0%B0%D1%80%D0%B0%D0%B6%2034%20%D0%BC%D0%B5%D1%81%D1%82%D0%B0%20%D0%9A%D1%83%D0%BD%D0%B4%D0%B0",
+        "query": "Кунда \"Pargi põik\" гаражи гаражный кооператив двухуровневый гараж 34 места Кунда (run with the session search tool)",
+        "outcome": "Twelve results: toy garages, listings abroad and register pages of associations elsewhere. Nothing on this garage.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108040167",
+        "query": "Building register record 108040167, 19 December 2026",
+        "outcome": "'34-place car garage', use class other terminal building, existing; two storeys, footprint 358 m², net area 596 m², volume 1,568 m³; no year, no materials, no utilities, no permits listed. The address query for Pargi põik 1 returned no rows.",
+        "refs": [
+          "EHR"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/H0669/inputs",
+        "query": "brief height record, later_lod2.json and wall_profile_2019.json",
+        "outcome": "2009: ground 59.23 m, p95 64.44 m from 129 returns. 2019 model: ground 56.49 m, top 64.35 m. Ground 1 m out in 2019: south side 59.14–59.24 m, east end 59.08 m, west end 58.31 m falling to 57.41 m, north side 56.65 m.",
+        "refs": [
+          "ALS09",
+          "LOD19",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=1307784",
+        "query": "Oblique frames 143293 (May 2014), 1033182 (September 2016) and 1307784 (June 2017) enlarged at full resolution",
+        "outcome": "North side with the lower doors (2014, 2016), south side with the upper doors, east gable and roof (2017). The west gable is seen only at a flat angle. No street-level photo and nothing older than 2014 found.",
+        "refs": [
+          "F143293",
+          "F1033182",
+          "F1307784"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/H0669/inputs/aerial-2005.png",
+      "pinpoint": "Centre of the crop at 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The white-and-grey roof at the centre, east of the curving street.",
+      "observation": "A straight-sided roof about 31 m by 13.5 m, long axis east-south-east. A sharp line runs along it about one third of the way in from the north side: north of it the roof is pale blue-grey, south of it bright white. A black shadow about 3 m deep lies along the whole north side and round the east end. At the north-east corner a small pale object about 3 × 4 m. South of the building pale hard ground reaches from the street junction to the wall; a dark tree stands at the south-east corner where an earth track leaves east. North of the building rough yellow-green grass; at the west end a clipped lawn inside the street curve.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/H0669/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Same roof with a dark shadow line along its north side.",
+      "june_use": "Older than 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/H0669/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Same roof; north part grey, south part pale.",
+      "june_use": "Still standing in 2009.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/H0669/inputs/index.png",
+      "pinpoint": "Teal outline H0669 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Outline fits the roof.",
+      "observation": "Outline 30.7 × 13.5 m, 411.8 m², axis 103°, recorded 2006; register polygon 413.6 m².",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "EHR": {
+      "kind": "register",
+      "date": "retrieved 2026-12-19",
+      "basis": "Live building register record. Field dates are later than 2005 except first use.",
+      "location": "records/H0669/evidence/ehr.json",
+      "original_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108040167",
+      "pinpoint": "EHR code 108040167, API https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108040167",
+      "credit": "Ehitisregister, Maa- ja Ruumiamet",
+      "observation": "'34 kohaline autogaraaz' (34-place car garage), use class other terminal building, existing. Two storeys, footprint 358 m², net area 596 m², volume 1,568 m³. No year of first use, no materials; water, sewer, electricity and heating all entered as none.",
+      "june_use": "Identity, first use and construction type. Technical fields describe the later register state.",
+      "target_supported": false
+    },
+    "F1033182": {
+      "kind": "photo",
+      "date": "2016-09-09",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0669/evidence/F1033182-2016-09-09.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1033182",
+      "pinpoint": "Crop x 1650–2300, y 1250–1650 of the 7360 × 4912 frame 2016-09-09-10-58-32",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1033182",
+      "visual_check": "Oblique from the north; south is at the top. The long grey roof at the centre with red doors along its near side.",
+      "observation": "North side: a row of dark red garage doors between grey piers at the lower level, at least eight in the open part and more behind a tree at the east end, under a band of grey wall. North roof slope dark grey, patched with flat asbestos-cement sheets of different ages; south slope paler. Grass reaches the doors; no worn drive in front of them.",
+      "june_use": "Lower level and roof eleven years after the target; the north doors look little used by then.",
+      "target_supported": false
+    },
+    "F143293": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0669/evidence/F143293-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=143293",
+      "pinpoint": "Crop x 3450–4050, y 780–1100 of the 6000 × 4000 frame 2014-05-16-09-46-08",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 143293",
+      "visual_check": "Oblique from the north-west; south is at the top. The long grey-roofed building at the centre.",
+      "observation": "North side with about ten dark red doors at the lower level; grey west gable wall; a low flat-topped annex or platform at the north-east corner; grass on the north, asphalt street to the west.",
+      "june_use": "Shows the same doors in May 2014.",
+      "target_supported": false
+    },
+    "F1307784": {
+      "kind": "photo",
+      "date": "2017-06-15",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0669/evidence/F1307784-2017-06-15.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1307784",
+      "pinpoint": "Crop x 1900–3100, y 2900–3800 of the 7952 × 5304 frame 2017-06-15-12-40-38; the garage at the lower left",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1307784",
+      "visual_check": "Oblique looking north-west. The long roof at lower left with a red strip along its near (south) side.",
+      "observation": "South side: a row of about ten dark red doors between white piers under the eaves, opening onto a worn gravel yard. East gable: plain pale grey wall without openings. Roof: wide pale grey south slope and narrow dark grey north slope of flat sheets with patches; no chimney or vent. At the north-east corner a pale concrete platform with a low wall. Two street lamps stand at the street west of the building.",
+      "june_use": "Upper level, east gable and roof form twelve years after the target.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/H0669/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 59.23 m, upper returns p95 64.44 m from 129 returns, height 5.21 m.",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    },
+    "LOD19": {
+      "kind": "other",
+      "date": "2019 survey, model updated 2021",
+      "basis": "Dates stated in the file.",
+      "location": "records/H0669/inputs/later_lod2.json",
+      "pinpoint": "ETAK 303943 faces",
+      "credit": "Maa- ja Ruumiamet, 3D building model from 2019 low-altitude laser scanning",
+      "observation": "Shell: ground 56.49 m, eaves 61.4–61.7 m, top 64.35 m.",
+      "june_use": "Later measurement of the shell.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/H0669/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Median ground 1 m out: south side 59.14–59.24 m, east end 59.08 m, west end 58.31 m (57.41 m at 6 m), north side 56.65 m.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "identity_and_use": {
+      "state": "measured_later",
+      "detail": "Garage block registered as a 34-place car garage, register 108040167.",
+      "refs": [
+        "EHR",
+        "MAP"
+      ],
+      "values": {
+        "ehr_code": "108040167",
+        "places_register": 34
+      }
+    },
+    "june_existence_and_condition": {
+      "state": "observed",
+      "detail": "Standing in summer 2005 with a whole roof; the south yard is bare hard ground, the north side rough grass.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "inferred",
+      "detail": "Standing before 2000; no change of outline or roof form between then, 2005, 2009 and 2014–2017; single roof sheets were patched over time.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "LATE",
+        "F1033182",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "measured_later",
+      "detail": "Plain rectangle 30.7 × 13.5 m, long axis 103° (east-south-east).",
+      "refs": [
+        "MAP",
+        "EHR"
+      ],
+      "values": {
+        "length_m": 30.7,
+        "width_m": 13.5,
+        "axis_deg": 103.0
+      }
+    },
+    "construction_and_materials": {
+      "state": "inferred",
+      "detail": "Masonry walls, grey and unpainted in the later photos, with a roof of flat asbestos-cement sheets; the register gives no materials.",
+      "refs": [
+        "F1307784",
+        "F1033182"
+      ],
+      "values": {}
+    },
+    "basement_plinth_raised_voids": {
+      "state": "measured_later",
+      "detail": "Built into a slope: the north side stands about 2.5 m lower than the south side, so the lower garage level is a half-basement open to the north.",
+      "refs": [
+        "WALL19"
+      ],
+      "values": {
+        "south_ground_m": 59.2,
+        "north_ground_m": 56.65
+      }
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "measured_later",
+      "detail": "Two levels: eaves at 61.4–61.7 m and roof top at 64.35 m in the 2019 model, that is eaves about 2.3 m above the south ground and about 5 m above the north ground.",
+      "refs": [
+        "ALS09",
+        "LOD19",
+        "EHR"
+      ],
+      "values": {
+        "top_m": 64.35,
+        "eaves_m": 61.5,
+        "north_ground_m": 56.49,
+        "south_ground_m": 59.23,
+        "levels": 2
+      }
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "observed",
+      "detail": "Gabled roof with the ridge about one third in from the north side; south slope white and north slope pale grey in 2005; flat asbestos-cement sheets, patched, in 2016–2017. No chimney or vent.",
+      "refs": [
+        "A05",
+        "F1307784",
+        "F1033182"
+      ],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "inferred",
+      "detail": "South long side toward the yard: about ten garage doors of the upper level between piers under the eaves; dark red doors and white piers in 2017.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "inferred",
+      "detail": "North long side: about ten garage doors of the lower level between grey piers with a band of wall above; dark red in 2014 and 2016.",
+      "refs": [
+        "F1033182",
+        "F143293"
+      ],
+      "values": {}
+    },
+    "left_return": {
+      "state": "inferred",
+      "detail": "East gable end: plain pale grey wall without openings in 2017.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "right_return": {
+      "state": "inferred",
+      "detail": "West gable end toward the street: grey wall, seen only at a flat angle in 2014.",
+      "refs": [
+        "F143293"
+      ],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "observed",
+      "detail": "A small pale object about 3 × 4 m at the north-east corner in 2005; a concrete platform with a low wall there in 2017.",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "window_and_door_schedule": {
+      "state": "inferred",
+      "detail": "About ten vehicle doors on each long side by the later photos; no windows seen.",
+      "refs": [
+        "F1307784",
+        "F1033182"
+      ],
+      "values": {
+        "doors_south_est": 10,
+        "doors_north_est": 10
+      }
+    },
+    "balconies_galleries_canopies": {
+      "state": "not_applicable",
+      "detail": "Garage block.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "inferred",
+      "detail": "Upper boxes are entered level from the south yard, lower boxes from the grass on the north side.",
+      "refs": [
+        "F1307784",
+        "F1033182"
+      ],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "unknown",
+      "detail": "Grey walls, dark red doors and white piers in 2014–2017; the colours of 2005 are not seen.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "unknown",
+      "detail": "No sign or box number can be read in any view.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "inferred",
+      "detail": "No utilities by the register; nothing on the roof.",
+      "refs": [
+        "EHR",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "measured_later",
+      "detail": "Ground steps down about 2.5 m from the south side (59.2 m) to the north side (56.65 m); the west end falls from 58.3 m to 57.4 m within 6 m.",
+      "refs": [
+        "WALL19"
+      ],
+      "values": {
+        "step_m": 2.5
+      }
+    },
+    "route_to_street_and_next_junction": {
+      "state": "observed",
+      "detail": "The south yard opens straight onto the street junction with the oval traffic island about 25 m to the south-west.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "observed",
+      "detail": "Pale hard ground, gravel or broken asphalt, along the south side; rough grass on the north; an earth track leaving east from the south-east corner.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "inferred",
+      "detail": "No lamp can be made out in 2005; two street lamps stand at the street west of the building in 2016–2017.",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "observed",
+      "detail": "No fence; a clipped lawn inside the street curve at the west end.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "observed",
+      "detail": "The south yard is shared with the long building Pargi põik 3 to the south.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "not_applicable",
+      "detail": "Garage yard.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "observed",
+      "detail": "A dark tree at the south-east corner, a clipped lawn at the west end, dry rough grass with a faint path to the north and woodland beginning about 20 m to the east.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "observed",
+      "detail": "Pargi põik 3 13 m south, Ehitajate tn 2 across the street to the west, open grass to the north, wooded ground to the east.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "observed",
+      "detail": "Summer; no vehicle in the yard or at the doors.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "inferred",
+      "detail": "A two-level row garage using the slope, each level a single row of boxes entered from its own side.",
+      "refs": [
+        "F1307784",
+        "F1033182",
+        "WALL19"
+      ],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "inferred",
+      "detail": "Roof size, off-centre ridge and the two tones of 2005 match the building photographed in 2014–2017.",
+      "refs": [
+        "A05",
+        "F1307784",
+        "F1033182"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [
+    {
+      "id": "O-H0669-YARD",
+      "name": "Garage yard between Pargi põik 1 and 3",
+      "position": "About 641755–641790 E, 6598555–6598570 N",
+      "description": "Pale hard ground from the street junction to the south doors in 2005; worn gravel in 2017.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    },
+    {
+      "id": "O-H0669-TRACK-E",
+      "name": "Earth track leaving east",
+      "position": "From the south-east corner at about 641792 E, 6598566 N east to about 641830 E, 6598564 N, ending at a pale bare patch",
+      "description": "Brown two-rut track about 3 m wide through grass in 2005, ending at a pale sandy patch about 8 m across at the wood edge.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    }
+  ],
+  "shared_object_refs": [],
+  "parts": [
+    {
+      "id": "P-ROOF",
+      "name": "Gabled roof with off-centre ridge",
+      "position": "Whole plan",
+      "description": "South slope about 9 m wide, white in 2005; north slope about 4.5 m wide, pale grey in 2005; flat asbestos-cement sheets.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
+      "values": {
+        "model_colour": "pale grey asbestos-cement sheet",
+        "top_m": 64.35,
+        "south_slope_width_m_est": 9,
+        "north_slope_width_m_est": 4.5
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-S",
+      "name": "South side, upper level",
+      "position": "Long side toward the yard",
+      "description": "About ten garage doors between piers; dark red doors, white piers in 2017.",
+      "status": "inferred",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {
+        "doors_est": 10
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-N",
+      "name": "North side, lower level",
+      "position": "Long side toward the grass",
+      "description": "About ten garage doors between grey piers, a band of wall above; dark red doors in 2014–2016.",
+      "status": "inferred",
+      "refs": [
+        "F1033182",
+        "F143293"
+      ],
+      "values": {
+        "doors_est": 10
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-E",
+      "name": "East gable",
+      "position": "Short end",
+      "description": "Plain pale grey wall without openings.",
+      "status": "inferred",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {
+        "openings": 0
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-NE",
+      "name": "Object at the north-east corner",
+      "position": "Against the east end of the north side",
+      "description": "Pale object about 3 × 4 m in 2005; a concrete platform with a low wall in 2017.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
+      "values": {
+        "size_m_est": "3 x 4"
+      },
+      "confidence": "low"
+    }
+  ],
+  "validation": [
+    {
+      "test": "Register outline against the 2005 roof",
+      "result": "The outline fits the roof.",
+      "limitation": "The register gives no year or materials.",
+      "refs": [
+        "EHR",
+        "A05"
+      ]
+    },
+    {
+      "test": "2005 roof against the 2014–2017 photos",
+      "result": "Same roof form and tones.",
+      "limitation": "Doors and wall colours date from nine to twelve years later.",
+      "refs": [
+        "A05",
+        "F1033182",
+        "F1307784"
+      ]
+    }
+  ],
+  "model_limit": "partial_detail"
+}

@@ -350,3 +350,8 @@ Last updated 2026-12-19, first research session.
 - Present, partial_detail. Register 108004240: 1958, brick, 16 flats, asbestos-cement tile roof. Bracket plan with two west wings. Same roof 1990s, 2005, 2009; empty and boarded by May 2014 (obliques 143293, 1032956, 1033182, 1307784 — all four sides seen between them). Occupancy in June 2005 not established; photobuildings 195883 says abandoned, undated, no photo.
 - Useful frames for the old quarter: 1033182 (2016-09-09-10-58-32, a7r) looks south over the whole quarter (top = south, left = east); 1032956 (2016-09-09-10-54-15) looks from the west-north-west. In both, the twin house Ehitajate tn 1 (H0683) is pink with a new white metal roof; in 2005 its roof is near white tiles like H0660's, so the renovation is later — date it when H0683 comes up (association 80170472 exists).
 - Open: when the house emptied; door in north end wall (flat or cellar); east side window count.
+
+## H0669 (Pargi põik 1 garage) — filed
+
+- Present, partial_detail. Register 108040167 "34-place car garage", two levels, no year. Built into a 2.5 m step: lower boxes open north, upper boxes open south; about ten dark red doors per side in obliques 143293 (2014), 1033182 (2016), 1307784 (2017). Roof ridge one third in from the north; flat asbestos-cement sheets.
+- Open: door count against the 34 places, year, 2005 door colour, object at the north-east corner. Objects: O-H0669-YARD (shared in fact with H0701 Pargi põik 3 — link it there), O-H0669-TRACK-E.

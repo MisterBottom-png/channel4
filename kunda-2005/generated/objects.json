@@ -2649,5 +2649,34 @@
     "confidence": "medium",
     "also_seen_from": [],
     "owner": "H0660"
+  },
+  {
+    "id": "O-H0669-YARD",
+    "name": "Garage yard between Pargi põik 1 and 3",
+    "position": "About 641755–641790 E, 6598555–6598570 N",
+    "description": "Pale hard ground from the street junction to the south doors in 2005; worn gravel in 2017.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F1307784"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0669"
+  },
+  {
+    "id": "O-H0669-TRACK-E",
+    "name": "Earth track leaving east",
+    "position": "From the south-east corner at about 641792 E, 6598566 N east to about 641830 E, 6598564 N, ending at a pale bare patch",
+    "description": "Brown two-rut track about 3 m wide through grass in 2005, ending at a pale sandy patch about 8 m across at the wood edge.",
+    "status": "observed",
+    "refs": [
+      "A05"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0669"
   }
 ]
