@@ -620,6 +620,22 @@
     "owner": "H0211"
   },
   {
+    "id": "O-H0211-WELLS",
+    "name": "Two bore-well covers",
+    "position": "On the lawn beside the pump house and station; exact coordinates not fixed",
+    "description": "Round concrete covers about 2 m across and 0.3 m high over the shafts of wells pk-13 and pk-14 (2024 photo). The wells are older than the station.",
+    "status": "measured_later",
+    "refs": [
+      "UVKA"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [
+      "H0201"
+    ],
+    "owner": "H0211"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",

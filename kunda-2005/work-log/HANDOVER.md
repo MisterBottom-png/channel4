@@ -68,3 +68,10 @@ Last updated 2026-12-19, first research session.
 - `linked_ids` may hold only building and discovery IDs (H, L, N...), never a G square.
 - New written period source in `research/kelluke/` (see its README): the kindergarten's development plan adopted 13 January 2005 (yard had a wire-mesh fence, building decaying, yard in poor state; roof repair planned 2005, windows and pool 2006, yard works 2005–2007) and the kindergarten history page (opened 17 March 1986, renovated 2006, playgrounds built summer 2008, new fence 2017). Use both when doing H0265. Riigi Teataja needs a browser: load the act page with Playwright, take the "Lisa" link, then curl the PDF.
 - Other Kunda institutions probably have similar 2004–2006 development plans in Riigi Teataja (school, sports hall, library, club). Search "Kunda arengukava 2005" there for each public building.
+
+## Update: water works filed (H0211, H0201), squares G0214, G0213
+
+- H0211 Koidu tn 44a water treatment station: built 1999 (parish water plan) / first use 2000 (register); white silicate brick, hipped metal roof; filed partial_detail from 2019 air photo and 2024 ground photo. H0201 Koidu tn 44 old pump house: grey plaster, flat roof, older than 1999; filed volume.
+- New source folder `research/kundavesi/` (README inside): Viru-Nigula water plan 2025–2037 with 2024 photos. Leads from it for later records: the Aia street well pump house was demolished in 2008 (stood in 2005); Jaama tn well house photo (fig4a); fire water tanks at Jaama tn 1, Tööstuse tn 8 and 10; Lontova/harbour wells at Lontova tee 8A, Sadama tee 27, Sadama tn 6. The plan also covers sewage pumping stations and the treatment plant (search uvka.txt for "reoveepump" and "reoveepuhasti").
+- DuckDuckGo HTML throttles (HTTP 202, zero results) after many queries. Wait or use the session WebSearch tool; record the URL of the result actually used as `where`, since the checker wants an http address.
+- `research/tools/gprep.py GID OUTDIR` prepares a survey square (4× image, comparison strip, px-to-map rule).

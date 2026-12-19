@@ -111,12 +111,21 @@ G0213,follow_up,Ground under the trees in the triangle north of about 6599040 N 
 G0213,follow_up,The ditch or track line at about 6599030 N runs west to a corner at about 641520 E and then south along the west side of the hard court; its depth and whether it held water in 2005 are not known.
 G0213,follow_up,The forest clearing west of the triangle is outside the survey area but would be seen from Koidu street between the trees; decide during modelling whether a backdrop is needed.
 G0213,conflicts,Earlier composite: unbroken forest over the whole square. 2005: a clearing about 60 × 90 m with fresh brown tracks 30–90 m west of the triangle. So the felling dates between the composite and 2005; the tracks look recent in 2005.
-H0211,follow_up,"Wall material and colour in 2005: a ground photo from the lane, or the 2000 building design in the town or water company archive. AS Kunda Vesi's web site has no history page."
-H0211,follow_up,What stood here before 2000: check the 1980s town plans and the building register archive file for 108004254.
-H0211,follow_up,Fence and gate: the map carries a 'permanent fence' line round the plot and the 2019 photo shows gate posts on the track; the 2005 fence type is not seen under the trees.
+H0211,follow_up,What was changed outside in 2014–2015: the design or procurement papers of OÜ Kunda Vesi would say. Until then the 2005 roof sheet and door colour are unknown.
+H0211,follow_up,East and north walls have not been seen from the ground.
+H0211,follow_up,What stood here before 1999: check the 1980s town plans and the register archive file for 108004254.
+H0211,follow_up,Fence: a wire-mesh fence on posts stands on the south-west side in 2024 and the 2006 map data carry a 'permanent fence' line; its 2005 form is not seen under the trees.
 H0211,follow_up,The small white box 15 m west of the track in 2019 (mapped 'trafo' symbol S1397 nearby) needs its own check for 2005.
-H0211,conflicts,"Register: outer wall finish 'ceramic brick'. 2019 oblique: the visible north and west walls look pale, nearly white. Either pale silicate brick, paint or later cladding; the 2005 wall colour is not known."
-H0211,conflicts,"Earlier composite shows a flat bright top with a line pattern on this footprint, not a hipped roof. Read as an older flat-roofed or open structure (possibly a clean-water reservoir) rebuilt in 2000; no document seen that says so."
+H0211,conflicts,"Year: water plan says built 1999, register says first use 2000. Both are before 2005."
+H0211,conflicts,Register: outer wall finish 'ceramic brick'. The 2024 photo shows white silicate brick. The photo is followed.
+H0211,conflicts,"The station was 'partly reconstructed in 2014–2015'. The plan lists equipment changes; whether the roof sheet, door or wall bays were altered then is not stated."
+H0211,conflicts,"Earlier composite shows a flat bright top with a line pattern on this footprint, not a hipped roof. Read as an older flat structure or the building site; no document seen that says which."
+H0201,follow_up,Building year and original design: register archive file for 108003895 or the water company's asset list.
+H0201,follow_up,Which wall carries the door and the projecting piers seen in the 2024 photo: a second ground view or a site plan is needed.
+H0201,follow_up,"Roof details seen as pale patches in 2005 (two near the north edge, one at the east edge) may be hatches, vents or repairs; a low oblique photo from before 2010 would tell."
+H0201,follow_up,Whether the building was in use in 2005 or already replaced by the 1999 station for pumping is not stated in the water plan.
+H0201,conflicts,The register gives no first-use year. The earlier composite proves it stood before 2000; nothing read gives the building year.
+H0201,conflicts,The brief's height preview is 4.6–4.9 m while the 2019 model has wall tops at 4.2 m and one higher edge at 4.9 m; read as a parapet or a raised roof part on one side.
 H0514,follow_up,"Find any photograph of the north-west entrance face. Try the Facebook group ""Koidu 87 Kunda"" found in a search (not opened; do not request access to a closed group)."
 H0514,follow_up,Find a 2003–2007 view of the walls.
 H0514,follow_up,Identify the red-orange elongated object at the roadside north of the block in 2005.

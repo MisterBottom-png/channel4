@@ -1,216 +1,637 @@
 {
   "id": "H0201",
   "target": "2005-06",
-  "summary": "",
-  "decision": "",
-  "decision_sources": [],
-  "reason": "",
-  "linked_ids": [],
-  "conflicts": [],
-  "follow_up": [],
+  "summary": "Town pump house (register name 'linna pumbamaja nr.12', Koidu tn 44): a single-storey flat-roofed building about 13.0 × 13.9 m with grey rough-plastered walls, 4 m north of the water treatment station H0211 in the spruce trees north of the kindergarten lane. Older than the 1999 station: it already shows in the 1993–2000 composite. In the summer 2005 orthophoto its dark flat roof with pale edges is in place. Walls are known only from a 2024 ground photo and a 2019 air photo.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP",
+    "EHR",
+    "PH24A"
+  ],
+  "reason": "The roof is seen in all three image years on the mapped outline, and the register describes a one-storey plastered brick building with a rolled-felt flat roof. Only a corner of the walls has been seen from the ground, in 2024, so the volume is safe and the wall layout is not.",
+  "linked_ids": [
+    "H0211"
+  ],
+  "conflicts": [
+    "The register gives no first-use year. The earlier composite proves it stood before 2000; nothing read gives the building year.",
+    "The brief's height preview is 4.6–4.9 m while the 2019 model has wall tops at 4.2 m and one higher edge at 4.9 m; read as a parapet or a raised roof part on one side."
+  ],
+  "follow_up": [
+    "Building year and original design: register archive file for 108003895 or the water company's asset list.",
+    "Which wall carries the door and the projecting piers seen in the 2024 photo: a second ground view or a site plan is needed.",
+    "Roof details seen as pale patches in 2005 (two near the north edge, one at the east edge) may be hatches, vents or repairs; a low oblique photo from before 2010 would tell.",
+    "Whether the building was in use in 2005 or already replaced by the 1999 station for pumping is not stated in the water plan."
+  ],
   "searches": {
-    "unmarked_2005": [],
-    "earlier_later_comparison": [],
-    "map_and_neighbour_check": [],
-    "period_images_ET": [],
-    "period_images_RU": [],
-    "archives_press_video": [],
-    "construction_and_changes": [],
-    "height_and_ground": [],
-    "street_and_adjacent_views": []
+    "unmarked_2005": [
+      {
+        "where": "records/H0201/inputs/aerial-2005.png",
+        "query": "Direct inspection at 4× and a 15× crop of the roof",
+        "outcome": "Dark flat roof about 13 × 14 m, pale edge strips on the south and west, two pale patches near the north edge and one at the east edge, shadow on the north and east; bare pale ground on the west.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/H0201/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Side-by-side with 2005",
+        "outcome": "Earlier: bright flat roof on the same outline, bare ground west. 2009: grey-green flat roof, same outline, trees closer.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/H0201/inputs/index.png",
+        "query": "Outline and neighbour",
+        "outcome": "Outline fits the roof. H0211 outlined 4 m south.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://html.duckduckgo.com/html/?q=Kunda%20%22pumbamaja%22%20Koidu%2044%20linna%20pumbamaja%20puurkaev",
+        "query": "Kunda \"pumbamaja\" Koidu 44 linna pumbamaja puurkaev",
+        "outcome": "Tried twice; the search service answered HTTP 202 with no results both times (throttled). Counted as not searched by this route.",
+        "refs": []
+      },
+      {
+        "where": "https://www.riigiteataja.ee/akt/406062025063",
+        "query": "Kunda linna pumbamaja Koidu 44 veepuhastusjaam Kunda Vesi ajalugu (session web search tool; this is the result that was used)",
+        "outcome": "No period photo. The parish water plan has two 2024 ground photos that show this building beside the wells and behind the station.",
+        "refs": [
+          "UVKA",
+          "PH24A",
+          "PH24B"
+        ]
+      },
+      {
+        "where": "https://fotoladu.maaruum.ee/",
+        "query": "Oblique frames within 150 m, as listed for H0211",
+        "outcome": "Nothing from 2003–2007. Frame 2146780 (2019) shows the roof between trees.",
+        "refs": [
+          "F2146780"
+        ]
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://html.duckduckgo.com/html/?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%D0%BD%D0%B0%D1%81%D0%BE%D1%81%D0%BD%D0%B0%D1%8F%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20Koidu%2044%20%D0%B2%D0%BE%D0%B4%D0%BE%D0%B7%D0%B0%D0%B1%D0%BE%D1%80%20%D1%81%D0%BA%D0%B2%D0%B0%D0%B6%D0%B8%D0%BD%D0%B0",
+        "query": "Кунда насосная станция Koidu 44 водозабор скважина",
+        "outcome": "Ten results, all general pages about pump stations and wells in other countries. Nothing about Kunda.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108003895",
+        "query": "Register record",
+        "outcome": "Use 'kaevumaja' (well house); no first-use year; one storey; footprint 179 m², closed net area 82.1 m², volume 739 m³; brick and small-block walls, plaster finish, precast concrete roof structure, bitumen or roll roofing; electricity only.",
+        "refs": [
+          "EHR"
+        ]
+      },
+      {
+        "where": "https://www.riigiteataja.ee/akt/406062025063",
+        "query": "Water plan section 2.3.1",
+        "outcome": "Names wells pk-13 and pk-14 beside the station. Does not describe this building or give its year.",
+        "refs": [
+          "UVKA"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/H0201/inputs",
+        "query": "brief height record, later_lod2.json, wall_profile_2019.json",
+        "outcome": "Ground 40.9 m on the west, 40.7–40.8 m on the south, 40.5 m by the north and east walls, falling to 39.4 m six metres north and 39.8 m six metres east. Wall tops 44.6 m, highest edge 45.2 m.",
+        "refs": [
+          "ALS09",
+          "LOD2",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://www.riigiteataja.ee/aktilisa/4060/6202/5063/Viru-Nigula%20valla%20UVKA%202025-2037_270525.pdf",
+        "query": "Figure 3 photos, PDF page 28",
+        "outcome": "Corner of the building with piers and a rusty door beside the well covers; its end seen behind the station.",
+        "refs": [
+          "PH24A",
+          "PH24B"
+        ]
+      }
+    ]
   },
-  "sources": {},
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/H0201/inputs/aerial-2005.png",
+      "pinpoint": "Crop at 4× and central 60 × 60 px at 15×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The smaller, northern one of the two roofs in the trees; the hipped roof of H0211 is directly south.",
+      "observation": "Dark flat roof about 13 × 14 m with narrow pale strips along the south and west edges, two pale patches near the north edge and one at the east edge. Shadow 2–3 m deep on the north and east. Pale bare ground and the end of the gravel track on the west.",
+      "june_use": "Direct evidence that the building stood in summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/H0201/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, same frame.",
+      "observation": "Bright flat square roof on the same outline; bright bare ground on its west side.",
+      "june_use": "Shows the building is older than the 1999 station.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/H0201/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, same frame.",
+      "observation": "Grey-green flat roof on the same outline; gravel patch on the west.",
+      "june_use": "Unchanged in plan by 2009.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/H0201/inputs/index.png",
+      "pinpoint": "Teal outline H0201 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Teal outline sits on the flat roof.",
+      "observation": "Outline about 13 × 14 m.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "EHR": {
+      "kind": "register",
+      "date": "retrieved 2026-12-19",
+      "basis": "Live building register record. Field dates are later than 2005 except first use.",
+      "location": "records/H0201/evidence/ehr.json",
+      "original_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003895",
+      "pinpoint": "EHR code 108003895, API https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108003895",
+      "credit": "Ehitisregister, Maa- ja Ruumiamet",
+      "observation": "linna pumbamaja nr.12, Koidu tn 44; no first-use year; one storey; footprint 179 m²; brick and small-block walls, plaster; precast concrete roof structure; bitumen or roll roofing.",
+      "june_use": "Identity, first use and construction type. Technical fields describe the later register state.",
+      "target_supported": false
+    },
+    "F2146780": {
+      "kind": "photo",
+      "date": "2019-04-21",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0201/evidence/F2146780-2019-04-21.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=2146780",
+      "pinpoint": "Crop x 4100–4700, y 2600–3100 of frame 2019-04-21-11-22-43_K1",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 2146780",
+      "visual_check": "Oblique view from the north; the hipped roof of H0211 is at the top, this roof is the dark flat surface with pale edge lines just below it among the spruce.",
+      "observation": "Dark flat roof with a pale parapet or edge line on two sides, largely hidden by spruce crowns. A pale rail or kerb runs along one edge.",
+      "june_use": "Later view. Confirms the flat roof and edge.",
+      "target_supported": false
+    },
+    "PH24A": {
+      "kind": "photo",
+      "date": "2024-07-18",
+      "basis": "Date printed in the figure caption.",
+      "location": "research/kundavesi/fig3a-koidu-wells-and-pumphouse-2024-07-18.png",
+      "original_url": "https://www.riigiteataja.ee/akt/406062025063",
+      "pinpoint": "Figure 3, first photo, PDF page 28",
+      "credit": "OÜ Alkranel, in the Viru-Nigula water plan 2025–2037",
+      "visual_check": "Ground view across a lawn with two round concrete well covers; the building corner at the right edge is identified as the pump house by the caption naming the Koidu wells and by its grey plaster, unlike the white brick station.",
+      "observation": "Grey rough-plastered wall with projecting piers the full wall height, stained at the base; a narrow rusty metal door between two piers. Two round concrete well covers about 2 m across lie on the mown lawn 5–15 m from the wall.",
+      "june_use": "Later view of wall finish only.",
+      "target_supported": false
+    },
+    "PH24B": {
+      "kind": "photo",
+      "date": "2024-07-18",
+      "basis": "Date printed in the figure caption.",
+      "location": "research/kundavesi/fig3b-koidu-treatment-station-2024-07-18.png",
+      "original_url": "https://www.riigiteataja.ee/akt/406062025063",
+      "pinpoint": "Figure 3, second photo, PDF page 28, left edge",
+      "credit": "OÜ Alkranel, in the Viru-Nigula water plan 2025–2037",
+      "visual_check": "Ground view from the south-west of the white-brick station; the grey building beyond its north end is this pump house.",
+      "observation": "Grey plastered end of the building, lower than the station eaves, with stepped projecting blocks or piers.",
+      "june_use": "Later view of wall finish only.",
+      "target_supported": false
+    },
+    "UVKA": {
+      "kind": "other",
+      "date": "2025-05-28",
+      "basis": "Date of the council regulation the plan is annexed to.",
+      "location": "research/kundavesi/viru-nigula-uvka-2025-2037.pdf",
+      "original_url": "https://www.riigiteataja.ee/akt/406062025063",
+      "pinpoint": "Section 2.3.1, PDF pages 26–28",
+      "credit": "Viru-Nigula Vallavolikogu; plan prepared by OÜ Alkranel",
+      "observation": "The Kunda treatment station 'was built in 1999 and partly reconstructed in 2014–2015'. Two bore wells pk-13 and pk-14 beside it in shafts with heads below ground. Clean-water tank 210 m³, three aeration chambers, two pressure filters.",
+      "june_use": "Dates the building to before 2005 and warns of a partial rebuild in 2014–2015.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/H0201/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 40.93 m, top returns 45.51 m, height 4.6 m, 48 returns.",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    },
+    "LOD2": {
+      "kind": "other",
+      "date": "2019 survey, model updated 2021",
+      "basis": "Dates stated in the file.",
+      "location": "records/H0201/inputs/later_lod2.json",
+      "pinpoint": "ETAK 302755 faces",
+      "credit": "Maa- ja Ruumiamet, 3D building model from 2019 low-altitude laser scanning",
+      "observation": "Flat roof: wall tops 44.57–44.59 m, one edge to 45.2 m; ground 40.37 m.",
+      "june_use": "Later measurement of the shell.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/H0201/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Ground at 1 m from the walls: west 40.86, south 40.70, north 40.54, east 40.48 m; at 6 m: north 39.36, east 39.82 m.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    }
+  },
   "findings": {
     "identity_and_use": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "Pump house of the town water supply beside its two bore wells. Name from the present register; the building predates the 1999 station, so it is the older works building.",
+      "refs": [
+        "EHR",
+        "EARLY",
+        "UVKA"
+      ],
       "values": {}
     },
     "june_existence_and_condition": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Standing in summer 2005 with a dark, patched-looking flat roof.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "renovation_timeline": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Present with a bright roof before 2000, dark roof in 2005, grey-green in 2009, still standing with stained plaster in 2024. No rebuilding recorded.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "LATE",
+        "PH24A"
+      ],
       "values": {}
     },
     "plan_parts_dimensions_orientation": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
+      "state": "measured_later",
+      "detail": "Near-square 13.0 m east–west by 13.9 m north–south from the register polygon, sides square to the compass. The 2005 roof fits it.",
+      "refs": [
+        "EHR",
+        "MAP",
+        "A05"
+      ],
+      "values": {
+        "e_w_m": 13.0,
+        "n_s_m": 13.9
+      }
     },
     "construction_and_materials": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "measured_later",
+      "detail": "Brick and small-block walls, plastered; precast concrete roof slabs; rolled bitumen roofing (register). The 2024 photo shows grey rough plaster with full-height piers.",
+      "refs": [
+        "EHR",
+        "PH24A"
+      ],
       "values": {}
     },
     "basement_plinth_raised_voids": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "No plinth line visible in the 2024 corner view. The ground drops about 1.2 m on the north and east, so more wall may be exposed there.",
+      "refs": [
+        "PH24A",
+        "WALL19"
+      ],
       "values": {}
     },
     "storeys_datum_floor_pitch": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
+      "state": "measured_later",
+      "detail": "One storey; wall tops about 3.7–4.2 m above the ground on the west and south.",
+      "refs": [
+        "LOD2",
+        "WALL19",
+        "EHR"
+      ],
+      "values": {
+        "wall_top_m": 44.6,
+        "ground_w_m": 40.86
+      }
     },
     "roof_heights_form_and_equipment": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
+      "state": "observed",
+      "detail": "Flat roof seen in 2005. Later heights: 44.6 m generally, one edge 45.2 m, 2009 top returns 45.5 m.",
+      "refs": [
+        "A05",
+        "LOD2",
+        "ALS09"
+      ],
+      "values": {
+        "roof_m": 44.6,
+        "high_edge_m": 45.2
+      }
     },
     "street_or_primary_face": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "South face toward H0211, 4 m away. Not seen face-on.",
+      "refs": [
+        "PH24B"
+      ],
       "values": {}
     },
     "opposite_face": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "North face above the falling ground. Unseen.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "left_return": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "West face toward the gravel patch where the track ends. Probably the working side; not confirmed.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "right_return": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "East face against the trees. Unseen.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "additional_faces_and_wings": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "measured_later",
+      "detail": "Projecting piers or stepped blocks on at least one wall in 2024; which wall is not fixed.",
+      "refs": [
+        "PH24A",
+        "PH24B"
+      ],
       "values": {}
     },
     "window_and_door_schedule": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "measured_later",
+      "detail": "One narrow metal door between two piers on the wall facing the wells (2024). No window seen on that stretch. Rest unknown.",
+      "refs": [
+        "PH24A"
+      ],
       "values": {}
     },
     "balconies_galleries_canopies": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "not_applicable",
+      "detail": "Utility building.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "entrances_thresholds_steps_rails": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "measured_later",
+      "detail": "The door seen in 2024 opens at lawn level without steps.",
+      "refs": [
+        "PH24A"
+      ],
       "values": {}
     },
     "finish_colours_seams_wear": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "measured_later",
+      "detail": "Grey rough plaster, weathered and stained dark near the ground in 2024; rust-brown door. Roof dark in 2005. Wall colour in 2005 not seen but plaster of this kind is rarely renewed on utility buildings.",
+      "refs": [
+        "PH24A",
+        "A05"
+      ],
       "values": {}
     },
     "businesses_text_ads_signs": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "No sign seen.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "technical_features_utilities": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Pale patches on the roof in 2005, two near the north edge and one at the east edge, each about 1–2 m: hatches, vents or repairs.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "ground_slope_drains_retaining_edges": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "measured_later",
+      "detail": "Building stands at the edge of a drop: ground 40.9 m on the west, 39.4 m six metres north and 39.8 m six metres east.",
+      "refs": [
+        "WALL19"
+      ],
       "values": {}
     },
     "route_to_street_and_next_junction": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Reached by the gravel track that passes the west side of H0211 from the lane 60 m south.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "surfaces_paths_kerbs_parking": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Bare pale gravel or sand patch about 8 × 15 m west of the building in 2005, where the track ends; grass in 2024.",
+      "refs": [
+        "A05",
+        "PH24A"
+      ],
       "values": {}
     },
     "lighting_wires_road_furniture": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "Nothing resolved.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "fences_gates_boundaries": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "Inside the same fenced works plot as H0211 according to the 2006 map data; no fence visible in 2005.",
+      "refs": [
+        "MAP"
+      ],
       "values": {}
     },
     "yards_sheds_garages_service_spaces": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "measured_later",
+      "detail": "Two round concrete well covers on the lawn beside the building in 2024, over wells pk-13 and pk-14 whose heads are below ground.",
+      "refs": [
+        "PH24A",
+        "UVKA"
+      ],
       "values": {}
     },
     "play_sport_rug_frames_benches_bins": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "not_applicable",
+      "detail": "Utility plot.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "trees_hedges_lawns_worn_paths": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Dense trees touch the north and east sides in 2005; the west side is open.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "neighbours_sightlines_shared_objects": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Hidden from the lane by H0211; visible only from the track.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
       "values": {}
     },
     "vehicles_activity_season": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "No vehicle. Full leaf.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "type_specific_details": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "Pump equipment and whether the building was still in service in 2005 are not documented.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "visual_validation": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "Flat roof on the same outline in 1993–2000, 2005, 2009 and 2019.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "LATE",
+        "F2146780"
+      ],
       "values": {}
     }
   },
   "objects": [],
-  "shared_object_refs": [],
-  "parts": [],
-  "validation": [],
-  "model_limit": ""
+  "shared_object_refs": [
+    "O-H0211-TRACK",
+    "O-H0211-GATE",
+    "O-H0211-WELLS"
+  ],
+  "parts": [
+    {
+      "id": "P-ROOF",
+      "name": "Flat roof",
+      "position": "Whole plan",
+      "description": "Dark rolled roofing in 2005 with pale edge strips on the south and west.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "EHR"
+      ],
+      "values": {},
+      "confidence": "medium"
+    },
+    {
+      "id": "P-WALLS",
+      "name": "Walls",
+      "position": "All sides",
+      "description": "Grey rough plaster with full-height piers on at least one side (2024). About 4 m high on the west and south, more on the north and east where the ground falls.",
+      "status": "measured_later",
+      "refs": [
+        "PH24A",
+        "LOD2",
+        "WALL19"
+      ],
+      "values": {
+        "height_w_m": 3.8,
+        "model_colour": "weathered grey plaster (2024)"
+      },
+      "confidence": "low"
+    }
+  ],
+  "validation": [
+    {
+      "test": "Register polygon against the 2005 roof",
+      "result": "13.0 × 13.9 m polygon covers the flat roof.",
+      "limitation": "Tree crowns overlap the north-east corner.",
+      "refs": [
+        "EHR",
+        "A05"
+      ]
+    },
+    {
+      "test": "Existence before the 1999 station",
+      "result": "Roof present in the 1993–2000 composite.",
+      "limitation": "The composite's exact year is not known.",
+      "refs": [
+        "EARLY",
+        "UVKA"
+      ]
+    }
+  ],
+  "model_limit": "volume"
 }
