@@ -141,3 +141,10 @@ Last updated 2026-12-19, first research session.
 - Track O-H0400-TRACK-SE is shared by H0400 and H0415.
 - Next in this yard: H0404 (small roof 4 m north-east of the sheds, gone by 2017?), H0387 and H0434 (like houses; H0434 still had its old pale sheet roof in 2017, a good guide to how all four roofs looked in 2005), L0812/H0457/H0472 (shed row south of the yard road), H0483 (house with garden).
 - A two-pole power-line frame stands about 6 m east of the shed range in 2014/2017 (near 641975 E, 6598832 N); check for 2005 when filing H0404.
+
+## Mäe tn 27 (H0387) and shed H0404 (filed)
+
+- H0387 is Mäe tn 27 (register 108004430, eight flats, 1960, status demolished), not Tähe tn 2a. Standing in summer 2005 with a whole pale roof, ridge east–west; lawn by 2009. No photo found; demolition year open (2005–2009).
+- H0404: small shed 6 × 3.6 m, there in 2005, gone by 2009; height unknown; filed as trace.
+- Useful tool: `https://livekluster.ehr.ee/api/geoinfo/v1/getgeoobjectsbyaddress?address=Kunda%20M%C3%A4e%20tn%2027` finds register codes by address, also for demolished buildings that the brief lacks. Try it for every candidate without a register code.
+- Source kinds allowed: aerial, photo, video, plan, map, register, scan, document, oral_history, other. Aerial/photo/map sources need a `visual_check` text.

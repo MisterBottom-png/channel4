@@ -1,0 +1,50 @@
+[
+  {
+    "type": "Feature",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641959.92,
+            6598861.85
+          ],
+          [
+            641963.46,
+            6598846.49
+          ],
+          [
+            641981.63,
+            6598850.69
+          ],
+          [
+            641978.09,
+            6598866.05
+          ],
+          [
+            641959.92,
+            6598861.85
+          ]
+        ]
+      ]
+    },
+    "properties": {
+      "object_type": "EHR_KOOD",
+      "object_code": "108004430",
+      "object_address": "Lääne-Viru maakond, Kunda linn, Mäe tn 27",
+      "object_name": "Elamu 8-Korteriline",
+      "ads_oid": null,
+      "kaos_id_peamine": "11222",
+      "aadr_id": [
+        "2784764"
+      ],
+      "adrid": null,
+      "object_status": "EHITIS_SEISUND_LAMUT",
+      "building_type": "H",
+      "ownership_form": null,
+      "ET": "Hoone 108004430 (Elamu 8-Korteriline): Mäe tn 27, Kunda linn, Lääne-Viru maakond",
+      "EN": "Building 108004430 (Elamu 8-Korteriline): Mäe tn 27, Kunda linn, Lääne-Viru maakond",
+      "RU": "Здание 108004430 (Elamu 8-Korteriline): Mäe tn 27, Kunda linn, Lääne-Viru maakond"
+    }
+  }
+]

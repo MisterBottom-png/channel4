@@ -1,0 +1,375 @@
+{
+  "ehitis": {
+    "ehitiseKujud": {
+      "ruumikuju": [
+        {
+          "oper": "A",
+          "adobId": null,
+          "adsOid": null,
+          "nahtus": "HOONE",
+          "adsLiik": null,
+          "ehit_id": "28293488",
+          "ehrKood": "108004430",
+          "kujuJnr": "1",
+          "nimetus": null,
+          "pindala": "294.0",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  641959.92,
+                  6598861.85
+                ],
+                [
+                  641963.46,
+                  6598846.49
+                ],
+                [
+                  641981.63,
+                  6598850.69
+                ],
+                [
+                  641978.09,
+                  6598866.05
+                ],
+                [
+                  641959.92,
+                  6598861.85
+                ]
+              ]
+            ]
+          },
+          "gis_kood": null,
+          "kuju_liik": null,
+          "nahtusTxt": "hoone",
+          "mkm_joonis": null,
+          "nliik_kood": null,
+          "geometryTxt": "Geomeetria punktid on geomeetria objektis",
+          "lahiaadress": "Mäe tn 27",
+          "taisaadress": "Lääne-Viru maakond, Kunda linn, Mäe tn 27",
+          "viitepunktX": "641970.78",
+          "viitepunktY": "6598856.27",
+          "date_updated": "2022-05-28T06:23:03.727",
+          "geom_updated": "2008-06-07T09:20:23.000",
+          "geometryType": "Geomeetria tüüp on geomeetria objektis",
+          "ads_esitamine": null,
+          "hoone_kuju_id": "26381893",
+          "tyhistatud_kp": null,
+          "geometryTypeTxt": "Geomeetria tüüp on geomeetria objektis",
+          "sissepaasu_punkt": null,
+          "kujuMoodustusviis": "K",
+          "sissepaasupunktid": {
+            "sissepaasupunkt": []
+          },
+          "ehitiseKujuAadressid": {
+            "aadress": [
+              {
+                "id": "29560673",
+                "olek": "T",
+                "oper": "A",
+                "adrId": "766830",
+                "tekst": null,
+                "aadr_id": "2784764",
+                "kuju_id": "26381893",
+                "olekTxt": "tühistatud",
+                "tase1_id": "59",
+                "tase2_id": "345",
+                "tase3_id": null,
+                "tase4_id": null,
+                "tase5_id": "1023086",
+                "tase6_id": null,
+                "tase7_id": "1025674",
+                "tase8_id": null,
+                "tase1_kood": "59",
+                "tase2_kood": "345",
+                "koodaadress": "593450000000000NP00005PU300000000",
+                "lahiaadress": "Mäe tn 27",
+                "taisaadress": "Lääne-Viru maakond, Kunda linn, Mäe tn 27",
+                "tase1_nimetus": "Lääne-Viru maakond",
+                "tase2_nimetus": "Kunda linn",
+                "tase3_nimetus": null,
+                "tase4_nimetus": null,
+                "tase5_nimetus": "Mäe tn",
+                "tase6_nimetus": null,
+                "tase7_nimetus": "27",
+                "tase8_nimetus": null,
+                "aadressTekstina": null
+              }
+            ]
+          },
+          "kujuMoodustusviisTxt": "kaardistatud"
+        }
+      ]
+    },
+    "ehitiseAndmed": {
+      "url": "URL pole kasutusel",
+      "oper": "A",
+      "adsOid": null,
+      "ehitId": "28293488",
+      "ehrKood": "108004430",
+      "nimetus": "elamu 8-korteriline",
+      "seisund": "EHITIS_SEISUND_LAMUT",
+      "kaosKood": "11222",
+      "markused": null,
+      "kaosIdTxt": "Muu kolme või enama korteriga elamu",
+      "seisundTxt": "Lammutatud",
+      "verTekkAeg": "2025-05-31T06:09:54.517",
+      "taisaadress": "Lääne-Viru maakond, Kunda linn, Mäe tn 27",
+      "rajatisHoone": "H",
+      "esmaneKasutus": "1960",
+      "kaosIdPeamine": "11222",
+      "katastriyksused": "katastriuksused on eraldi plokis",
+      "rajatishoonetxt": "hoone"
+    },
+    "ehitiseKehand": {
+      "kehand": [
+        {
+          "tekkeviis": "P",
+          "kehandOper": "A",
+          "ehitiseOsad": {
+            "ehitiseOsa": [
+              {
+                "id": "25474232",
+                "liik": "Y",
+                "tahis": null,
+                "adsOid": null,
+                "kaosId": "11222",
+                "adob_id": null,
+                "ehrKood": "108004430-3821458",
+                "liikTxt": null,
+                "nimetus": "Üldkasutatav ala",
+                "osaOper": "I",
+                "spun_id": null,
+                "kaosKood": "11222",
+                "markused": null,
+                "osa_kood": "3821458",
+                "dokumendil": "J",
+                "osaUpdated": "2024-05-30T19:54:09.666",
+                "kaosNimetus": "Muu kolme või enama korteriga elamu",
+                "ads_esitamine": null,
+                "ehitiseOsaPohiandmed": {
+                  "pind": "19.7"
+                }
+              }
+            ]
+          },
+          "hoone_kuju_id": "26381893",
+          "kehandUpdated": "2022-05-28T06:23:03.727",
+          "esmane_kasutus": "1960",
+          "do_ehitis_kehand_id": "8414004"
+        }
+      ]
+    },
+    "ehitiseAadressid": {
+      "aadress": [
+        {
+          "oper": "A",
+          "adrId": "766830",
+          "olekviit": {
+            "olek": "T",
+            "olekTxt": "normaliseerimata"
+          },
+          "koodaadress": "593450000000000NP00005PU300000000",
+          "lahiaadress": "Mäe tn 27",
+          "taisaadress": "Lääne-Viru maakond, Kunda linn, Mäe tn 27",
+          "aadressTekstina": null
+        }
+      ]
+    },
+    "ehitisePohiandmed": {
+      "lift": "0",
+      "maakond": "59",
+      "kinavald": null,
+      "ehAlustKp": null,
+      "mahtBruto": "1563.0",
+      "oletuslik": "0",
+      "tubadeArv": "18",
+      "omandiLiik": "EHITIS_OMANDI_LIIK_VALLAS",
+      "omavalitsus": "345",
+      "kavKasutusKp": null,
+      "omandiLiikTxt": "vallasasi",
+      "vetteEhitatud": null,
+      "yldkasut_pind": "19.7",
+      "ajehKasutalgKp": null,
+      "maxKorrusteArv": "2",
+      "minKorrusteArv": "2",
+      "ajehKasutloppKp": null,
+      "ehitisalunePind": "258.0",
+      "suletud_netopind": "421.9",
+      "soltumatuVallasAsi": null
+    },
+    "ehitiseEnergiamargised": {
+      "energiamargis": []
+    },
+    "ehitiseKasutusotstarbed": {
+      "kasutusotstarve": [
+        {
+          "oper": "A",
+          "kaosId": "11222",
+          "ehos_id": null,
+          "kaosKood": "11222",
+          "kaosIdTxt": "Muu kolme või enama korteriga elamu",
+          "eluruumidePind": "402.2",
+          "mitteeluruumidePind": null
+        },
+        {
+          "oper": "I",
+          "kaosId": "11222",
+          "ehos_id": "25474232",
+          "kaosKood": "11222",
+          "kaosIdTxt": "Muu kolme või enama korteriga elamu",
+          "eluruumidePind": null,
+          "mitteeluruumidePind": null
+        }
+      ]
+    },
+    "ehitiseEnergiamargisedV3": {
+      "energiamargis": []
+    },
+    "ehitiseTehnilisedNaitajad": {
+      "tehnilineNaitaja": [
+        {
+          "oper": "A",
+          "jrkNr": "0",
+          "klKood": "KONS_VUND",
+          "tenaId": "103",
+          "nimetus": "madalvundament",
+          "klNimetus": "Vundamendi liik",
+          "eh_tehna_id": null,
+          "lisavaartus": "vundament/20/"
+        },
+        {
+          "oper": "A",
+          "jrkNr": "1",
+          "klKood": "KONS_KKONSTR",
+          "tenaId": "215",
+          "nimetus": "puit",
+          "klNimetus": "Kande- ja jäigastavate konstruktsioonide materjal",
+          "eh_tehna_id": null,
+          "lisavaartus": "kandekonst/70/"
+        },
+        {
+          "oper": "A",
+          "jrkNr": "6",
+          "klKood": "KONS_VLAED",
+          "tenaId": "407",
+          "nimetus": "puit",
+          "klNimetus": "Vahelagede kandva osa materjal",
+          "eh_tehna_id": null,
+          "lisavaartus": "vahelaed/40/"
+        },
+        {
+          "oper": "A",
+          "jrkNr": "4",
+          "klKood": "KONS_VSEIN",
+          "tenaId": "505",
+          "nimetus": "puit",
+          "klNimetus": "Välisseina liik",
+          "eh_tehna_id": null,
+          "lisavaartus": "valissein/40/"
+        },
+        {
+          "oper": "A",
+          "jrkNr": "7",
+          "klKood": "KONS_KATUS",
+          "tenaId": "603",
+          "nimetus": "eterniit",
+          "klNimetus": "Katusekatte materjal",
+          "eh_tehna_id": null,
+          "lisavaartus": "katus_kate/20/"
+        },
+        {
+          "oper": "A",
+          "jrkNr": "3",
+          "klKood": "KONS_VALISV",
+          "tenaId": "703",
+          "nimetus": "krohv",
+          "klNimetus": "Välisseina välisviimistluse materjal",
+          "eh_tehna_id": null,
+          "lisavaartus": "valis_viim/30/"
+        },
+        {
+          "oper": "A",
+          "jrkNr": "20",
+          "klKood": "TEHNO_VESI",
+          "tenaId": "1103",
+          "nimetus": "võrk",
+          "klNimetus": "Veevarustuse liik",
+          "eh_tehna_id": null,
+          "lisavaartus": "kylm_vesi/1"
+        },
+        {
+          "oper": "A",
+          "jrkNr": "30",
+          "klKood": "TEHNO_KANAL",
+          "tenaId": "1403",
+          "nimetus": "võrk",
+          "klNimetus": "Kanalisatsiooni liik",
+          "eh_tehna_id": null,
+          "lisavaartus": "kanalisats/1"
+        },
+        {
+          "oper": "A",
+          "jrkNr": "90",
+          "klKood": "TEHNO_GAAS",
+          "tenaId": "1705",
+          "nimetus": "olemas",
+          "klNimetus": "Võrgu- või mahutigaasi olemasolu",
+          "eh_tehna_id": null,
+          "lisavaartus": "gaas/2"
+        },
+        {
+          "oper": "A",
+          "jrkNr": "60",
+          "klKood": "TEHNO_ENERGIA",
+          "tenaId": "2606",
+          "nimetus": "tahke (puit, turvas, brikett, puitgraanul, saepuru vmt)",
+          "klNimetus": "Energiakandja",
+          "eh_tehna_id": null,
+          "lisavaartus": "kytuseliik/4"
+        },
+        {
+          "oper": "A",
+          "jrkNr": "10",
+          "klKood": "TEHNO_ELEKLIIK",
+          "tenaId": "2303",
+          "nimetus": "võrk",
+          "klNimetus": "Elektrisüsteemi liik",
+          "eh_tehna_id": null,
+          "lisavaartus": "elekter/1"
+        },
+        {
+          "oper": "A",
+          "jrkNr": "40",
+          "klKood": "TEHNO_SOOJAVLIIK",
+          "tenaId": "2405",
+          "nimetus": "kohtküte",
+          "klNimetus": "Soojusvarustuse liik",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "50",
+          "klKood": "TEHNO_SOOJUSA",
+          "tenaId": "2507",
+          "nimetus": "ahi, kamin, pliit",
+          "klNimetus": "Soojusallikas",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "5",
+          "klKood": "KONS_SARIKAD",
+          "tenaId": "907",
+          "nimetus": "puit",
+          "klNimetus": "Katuste ja katuselagede kandva osa materjal",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        }
+      ]
+    }
+  }
+}
