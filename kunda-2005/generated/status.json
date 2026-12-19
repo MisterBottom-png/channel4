@@ -2,8 +2,9 @@
   "target": "2005-06",
   "next": "H0417",
   "structure_states": {
-    "open": 1199,
-    "filed": 2
+    "open": 1198,
+    "filed": 2,
+    "started": 1
   },
   "area_states": {
     "open": 315

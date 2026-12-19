@@ -91,7 +91,7 @@ South (courtyard) face on 31 January 2005: five bands of off-white panels with d
 
 ### Opposite face  ·  inferred
 
-North (rear) face. In 2014 it has four dark recessed communal stacks above four rear entrances. October 2005 frames show the edge of the face with a dark recessed stack and a handrail at the north-west corner. The whole face is not seen in any 2005 frame held locally. Confidence medium. [F143293, OCT477, OCT476]
+North (rear) face. In 2014 it has four dark recessed communal stacks above four rear entrances. October 2005 frames show the edge of the face with a dark recessed stack and a handrail at the north-east corner. The whole face is not seen in any 2005 frame held locally. Confidence medium. [F143293, OCT477, OCT476]
 
 ~~~json
 {
@@ -149,7 +149,7 @@ The site falls northward. 2019 medians: south side about 49.6–49.7 m, north wa
 
 ### Route to street and next junction  ·  observed
 
-The rear strip joins the north–south lane at the west gable. South entrances reach a footpath and the shared courtyard, which joins the same lane to the west and the path past the east gable. [A05, OCT477]
+The rear strip joins the north–south lane at the west gable. South entrances reach a footpath and the shared courtyard, which joins the same lane to the west and the path past the east gable. [A05, OCT473]
 
 ### Surfaces paths kerbs parking  ·  observed
 
@@ -165,7 +165,7 @@ No fences around the block in the 2005 orthophoto or in the ground photographs. 
 
 ### Yards sheds garages service spaces  ·  inferred
 
-Green waste containers stand at the west end of the rear strip on 3 October 2005, four months after the target. Their June position is assumed to be the same. No sheds in the 2005 orthophoto. [OCT473, A05]
+Green waste containers stand at the east end of the rear strip on 3 October 2005, four months after the target. Their June position is assumed to be the same. No sheds in the 2005 orthophoto. [OCT473, A05]
 
 ### Play sport rug frames benches bins  ·  observed
 
@@ -177,7 +177,7 @@ October 2005: a rowan with berries and several young broadleaf and conifer trees
 
 ### Neighbours sightlines shared objects  ·  observed
 
-Faces Mäe 16 across the courtyard. October 2005 frames looking west show a white panel block with reddish window infill, which by direction should be Mäe 22, and frames looking east show two more white blocks with orange-red infill, which by direction should include Mäe 14. These identifications are by direction only and must be checked in those records. [OCT473, OCT476, A05]
+Faces Mäe 16 across the courtyard. The 3 October 2005 frames looking west show, by bearing, the Koidu street blocks H0514 and H0402 (blank north-east gables, south-east faces with orange-red window infill); Mäe 22 is hidden behind Mäe 20 from there. The frame looking east shows a white five-storey block with a blank west gable beyond the east end of the strip, a block of the northern row east of Mäe 20, and a low white building to its left. These identifications rest on bearings and need checking in those records. [OCT473, OCT476, A05]
 
 ### Vehicles activity season  ·  observed
 
@@ -223,7 +223,7 @@ The earlier model was matched to frame 204_0477 with picked points on the swing 
 
 - **id**  P-N
 - **position**  Bearing 345.8°
-- **description**  Four communal recessed stacks above four rear entrances, from 2014. Only the north-west corner is seen in 2005.
+- **description**  Four communal recessed stacks above four rear entrances, from 2014. Only the north-east corner is seen in 2005.
 - **status**  inferred
 - **refs**  ["F143293", "OCT477"]
 - **values**  {"length_m": 76.31}
@@ -389,7 +389,7 @@ The earlier model was matched to frame 204_0477 with picked points on the swing 
 ### Waste containers
 
 - **id**  O-H0364-BINS
-- **position**  West end of the rear strip
+- **position**  East end of the rear strip
 - **description**  Green containers seen 3 October 2005.
 - **status**  observed
 - **refs**  ["OCT473"]
@@ -517,24 +517,24 @@ Entrance form and the east frame five months before June. The riser count is hid
 
 reference/analysis/204_0473.jpg  
 921 × 614 px, whole frame  
-View west along the rear strip. Old dark asphalt lane beside the building and a band of fresh pale crushed stone on the north, with a concrete kerb and lawn. A swing frame of two A-shaped ends and a top bar stands on the grass at the left edge. Green waste containers and a silver car at the far west end. Beyond, a white panel block with a blank gable and reddish window infill, and a small white two-storey building.  
-Rear (north) side of Mäe 20, identified by the block wall and recessed stacks at the frame edge and by the long strip seen north of the roof in the 2005 orthophoto.  
+View east along the rear strip from its west part, with the lawn and kerb on the left (north). Old dark asphalt lane on the right beside the building and a band of fresh pale crushed stone on the left, with a concrete kerb against the lawn. A swing frame of two A-shaped ends and a top bar stands on the grass at the left edge. Green waste containers and a silver car stand at the far east end. Beyond them a white five-storey panel block shows a blank west gable and a face with reddish window infill and dark recessed stacks; a low white flat-roofed building stands to the left behind trees.  
+Rear (north) side of Mäe 20. Direction fixed by the lawn and swing lying on the left, which is north of the strip in the 2005 orthophoto and in the earlier camera fit.  
 Four months after June. The swing frame, kerb and trees are taken to have stood in June. The crushed stone is recorded for 2004, so it was present in June; the paving that followed was not.
 
 ### OCT476 · 2005-10-03
 
 reference/analysis/204_0476.jpg  
 921 × 614 px, whole frame  
-View east along the rear strip. Crushed stone band with kerb on the right, asphalt on the left. Rowan tree with berries on the lawn and the swing frame at the right edge. Part of the north face of Mäe 20 at the left with dark recessed stacks. In the distance two white panel blocks with blank gables and orange-red infill between windows.  
-Rear (north) side of Mäe 20, identified by the block wall and recessed stacks at the frame edge and by the long strip seen north of the roof in the 2005 orthophoto.  
+View west along the rear strip from its east part. Crushed stone band with kerb on the right (north), asphalt on the left. Rowan tree with berries on the lawn and the swing frame at the right edge. Part of the north face of Mäe 20 at the left with dark recessed stacks. In the distance two white panel blocks with blank gables and orange-red infill between windows.  
+Rear side of Mäe 20, building on the left (south), lawn on the right (north).  
 Four months after June. The swing frame, kerb and trees are taken to have stood in June. The crushed stone is recorded for 2004, so it was present in June; the paving that followed was not.
 
 ### OCT477 · 2005-10-03
 
 reference/analysis/204_0477.jpg  
 921 × 614 px, whole frame  
-View east from the west end of the rear strip. Asphalt with patches, the crushed stone band, a kerb line turning at the west end. The swing frame stands on the grass right of centre, with no seat or chains visible. The north-west corner of Mäe 20 with a dark recessed stack and a handrail at the left.  
-Rear (north) side of Mäe 20, identified by the block wall and recessed stacks at the frame edge and by the long strip seen north of the roof in the 2005 orthophoto.  
+View west from the east end of the rear strip. Asphalt with patches, the crushed stone band, and a kerb line turning at the east end. The swing frame stands on the grass right of centre, with no seat or chains visible. The north-east corner of Mäe 20 with a dark recessed stack and a handrail is at the left. In the distance stand white five-storey blocks with blank gables, orange-red window infill and vertical recessed slots. From the camera position of the earlier fit the nearest of them lies on a bearing of about 258°, which matches the north-east gable of H0514 on Koidu street; Mäe 22 lies about 11° further left and is hidden behind Mäe 20.  
+Rear side of Mäe 20. The earlier camera fit places this camera near the east end looking west, which agrees with the building lying on the left.  
 Four months after June. The swing frame, kerb and trees are taken to have stood in June. The crushed stone is recorded for 2004, so it was present in June; the paving that followed was not.
 
 ### FEB07 · 2007-02-15
