@@ -108,7 +108,7 @@ order,id,locator,zone,cell,upstream_action,state,decision,model_limit,brief,reco
 107,L0750,Mäe tn 18a,Western edge,G0315,comparison,filed,present,partial_detail,briefs/L0750.md,records/L0750/record.json
 108,H0549,Ehitajate tn 9,Western edge,G0315,massing,filed,present,partial_detail,briefs/H0549.md,records/H0549/record.json
 109,H0584,Ehitajate tn 4,Western edge,G0315,massing,filed,present,partial_detail,briefs/H0584.md,records/H0584/record.json
-110,H0617,Ehitajate tn 8,Western edge,G0315,massing,open,,,briefs/H0617.md,records/H0617/record.json
+110,H0617,Ehitajate tn 8,Western edge,G0315,massing,filed,present,partial_detail,briefs/H0617.md,records/H0617/record.json
 111,H0601,Ehitajate tn 7,Western edge,G0315,massing,open,,,briefs/H0601.md,records/H0601/record.json
 112,H0597,Ehitajate tn 7a,Western edge,G0315,massing,open,,,briefs/H0597.md,records/H0597/record.json
 113,H0633,Ehitajate tn 8,Western edge,G0315,trace_only,open,,,briefs/H0633.md,records/H0633/record.json

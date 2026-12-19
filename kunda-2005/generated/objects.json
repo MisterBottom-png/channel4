@@ -1889,6 +1889,37 @@
     "owner": "H0584"
   },
   {
+    "id": "O-H0617-EAST-LAWN",
+    "name": "Lawn east of Ehitajate tn 8",
+    "position": "About 641737–641760 E, 6598620–6598668 N, between the house and the street",
+    "description": "Open lawn with two thin worn paths crossing it diagonally and a row of small tree crowns near the wall in 2005; lawn with a few young trees in 2014.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F148083"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0617"
+  },
+  {
+    "id": "O-H0617-WEST-GARDEN",
+    "name": "Trees and garden beds west of Ehitajate tn 8",
+    "position": "About 641680–641712 E, 6598630–6598670 N",
+    "description": "Dense tree crowns filling the recess and the ground west of the house, with dark-green garden beds and a north–south path beyond, reaching up to the south yard of Ehitajate tn 4.",
+    "status": "observed",
+    "refs": [
+      "A05"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [
+      "H0584"
+    ],
+    "owner": "H0617"
+  },
+  {
     "id": "O-H0514-ROAD-NW",
     "name": "Access road and entrance paths north-west of Koidu tn 87",
     "position": "Along the whole north-west face",

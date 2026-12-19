@@ -556,7 +556,9 @@
       "also_seen_from": []
     }
   ],
-  "shared_object_refs": [],
+  "shared_object_refs": [
+    "O-H0617-WEST-GARDEN"
+  ],
   "parts": [
     {
       "id": "P-ROOF",

@@ -241,3 +241,10 @@ Last updated 2026-12-19, first research session.
 
 - H0584 filed as present / partial_detail: a two-storey white rendered house 33.8 × 14.8 m with a tall hipped roof of pale square tiles. It stood in 2005, 2009 and May 2014 (Fotoladu 148083, 143293) and was gone by June 2017 (1307784, bare soil). No register record exists (address query returns only utility networks), so year and use are open.
 - Leads: demolition date 2014–2017 (town paper, council decisions); what the house was; a ground photo.
+
+## Ehitajate tn 8 (filed)
+
+- H0617 filed as present / partial_detail. Register 108004253, 1959, two-storey plastered brick house of 16 flats, C-shaped plan. Association 80204490 was founded in 2004 as "Ehitajate 3" (older house number).
+- Full rebuilding 2011 to summer 2012 (roof, insulation, all windows and doors), so the 2014 obliques (pink walls, blue-grey metal roof) do not show 2005. 2005: near-white asbestos-cement hipped roof with about six ridge stacks. Walls, entrances and colours of 2005 are open.
+- Objects: O-H0617-EAST-LAWN, O-H0617-WEST-GARDEN (also seen from H0584; H0584 refiled with the reference).
+- Leads: photo before 2011; reconstruction project drawings; scanned reports 2005–2010 (no text layer) not read; date of renumbering 3 → 8.

@@ -1,0 +1,693 @@
+{
+  "id": "H0617",
+  "target": "2005-06",
+  "summary": "Ehitajate tn 8 is a two-storey plastered brick house of 16 flats, first used in 1959, with a C-shaped plan: a body 41 m long with two short wings reaching west at its ends. Its housing association still carries the older address Ehitajate 3 in its first name. In summer 2005 it had a near-white hipped roof of asbestos-cement sheets with about six dark dots along the ridge. The house was fully rebuilt in 2011–2012: new roof, insulated walls and plinth, all windows and doors replaced. The pink walls and blue-grey metal roof seen in 2014 therefore do not show the 2005 state, and no view of the walls before 2011 has been found.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "EHR",
+    "MAP"
+  ],
+  "reason": "The 2005 orthophoto shows the whole C-shaped near-white hipped roof on the registered outline; the same roof is there before 2000 and in 2009, and the register gives first use 1959.",
+  "linked_ids": [
+    "H0633",
+    "H0584",
+    "H0660"
+  ],
+  "conflicts": [
+    "The association was founded in 2004 as \"Ehitajate 3\" while the house is now Ehitajate tn 8; the street was renumbered at some date not found, so older documents may list the house as number 3.",
+    "The register still lists asbestos-cement roofing, although the roof was replaced in 2011–2012 and is blue-grey sheet metal in 2014.",
+    "Footprint 741 m² in the register against 778 m² for the polygon.",
+    "Height 11.5 m in the 2009 laser data against 12.8 m in the 2019 model, measured after the new roof and insulation."
+  ],
+  "follow_up": [
+    "Any photo of the house before 2011: wall colour, window pattern, doors and chimneys of 2005.",
+    "The reconstruction project of 2010–2011 would hold survey drawings of the old facades.",
+    "When the address changed from Ehitajate 3 to Ehitajate tn 8.",
+    "The scanned association reports for 2005–2010 (image-only PDFs in the evidence folder) have not been read line by line."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/H0617/inputs/aerial-2005.png",
+        "query": "Direct inspection at 4×",
+        "outcome": "Near-white hipped roof in a C shape: a north–south body about 41 m long with two short wings to the west at the ends and a recess between them filled with dark tree crowns. About six small dark dots along the ridge. Black shadow along the north end. Lawn with crossing worn paths on the east; tree mass and garden beds on the west; a long narrow pale roof stands 12 m south-east.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/H0617/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Side-by-side with 2005",
+        "outcome": "Earlier: same pale C-shaped roof. 2009: same roof, pale grey with darker streaks; outline unchanged.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/H0617/inputs/index.png",
+        "query": "Outline and neighbours",
+        "outcome": "The 2006 map outline fits the roof (overlap with the register polygon 0.87). Ehitajate tn 2 11 m south, Ehitajate tn 4 12 m north-west, a shed with the same address 12 m south-east.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=Kunda%20%22Ehitajate%208%22%20OR%20%22Ehitajate%203%22%20korterelamu%201959%20rekonstrueerimine%202011%20KredEx%20Kunda%20korteri%C3%BChistu%20foto",
+        "query": "Kunda \"Ehitajate 8\" OR \"Ehitajate 3\" korterelamu 1959 rekonstrueerimine 2011 KredEx Kunda korteriühistu foto (run with the session search tool)",
+        "outcome": "Eighteen results: register pages of other associations in Kunda, Tõrva, Narva and Tartu, a flat advert on Mäe street. Nothing on this house and no photo.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%22Ehitajate%208%22%20%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%B8%D1%80%D0%B0%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20%D0%B4%D0%B2%D1%83%D1%85%D1%8D%D1%82%D0%B0%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%BE%D0%BC%201959%20%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%D0%AD%D1%85%D0%B8%D1%82%D0%B0%D1%8F%D1%82%D0%B5%20%D1%84%D0%BE%D1%82%D0%BE",
+        "query": "Кунда \"Ehitajate 8\" квартира продажа двухэтажный дом 1959 Кунда Эхитаяте фото (run with the session search tool)",
+        "outcome": "Thirteen results: flat adverts in other towns and one on Mäe street in Kunda. Nothing on Ehitajate tn 8.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://ariregister.rik.ee/est/company/80204490",
+        "query": "Annual reports of the housing association, 2011–2025; register record 108004253",
+        "outcome": "2011: full reconstruction with state loan and grant begun: roof replaced, walls and plinth insulated, heating and ventilation rebuilt, all windows and doors replaced. 2012: works ended in summer. Later reports list only loan repayments. Reports for 2005–2010 are scans without a text layer.",
+        "refs": [
+          "AR11",
+          "AR12",
+          "EHR"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/H0617/inputs",
+        "query": "brief height record, later_lod2.json, wall_profile_2019.json",
+        "outcome": "2009: ground 54.53 m, 95th percentile of 233 returns 65.99 m (11.5 m). 2019 model: ground 53.93 m, top 66.76 m. Ground by the walls: east face 54.29 m, south end 54.66 m, north end 54.05 m, west wings 54.4 m.",
+        "refs": [
+          "ALS09",
+          "LOD2",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=148083",
+        "query": "Oblique frames 148083 and 143293 (May 2014) enlarged at full resolution",
+        "outcome": "East face, north end and roof seen after the 2011–2012 rebuilding. No street-level photo and nothing older than 2009 found.",
+        "refs": [
+          "F148083",
+          "F143293"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/H0617/inputs/aerial-2005.png",
+      "pinpoint": "Centre of the crop at 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The near-white C-shaped roof in the middle of the crop.",
+      "observation": "Near-white hipped roof in a C shape: a body about 41 m long running north-north-east with a short wing reaching west at each end; hips and valleys show as fine lines, and the south-facing hip of the north part is slightly greyer. About six small dark dots stand in a row along the ridge. Between the wings on the west side a recess holds dark-green tree crowns that hide the wall. A black shadow lies along the north end. East of the house a lawn with two thin worn paths crossing it and a row of small crowns near the wall. West of the trees garden beds and a path. A long narrow pale roof stands 12 m to the south-east.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/H0617/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Same pale C-shaped roof with dark shadow in the west recess.",
+      "june_use": "Older than 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/H0617/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Same roof, pale grey with darker streaks; the yard unchanged.",
+      "june_use": "Old roof still in place in 2009.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/H0617/inputs/index.png",
+      "pinpoint": "Teal outline H0617 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Teal outline fits the C-shaped roof.",
+      "observation": "Outline 41.2 × 21.9 m, 779.4 m², axis 13.7°, recorded 2006.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "EHR": {
+      "kind": "register",
+      "date": "retrieved 2026-12-19",
+      "basis": "Live building register record. Field dates are later than 2005 except first use.",
+      "location": "records/H0617/evidence/ehr.json",
+      "original_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004253",
+      "pinpoint": "EHR code 108004253, API https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108004253",
+      "credit": "Ehitisregister, Maa- ja Ruumiamet",
+      "observation": "Name \"elamu\", first use 1959, existing, 2 storeys, 31 rooms, footprint 741 m², closed net area 1,142.4 m², gross volume 5,068 m³. Shallow foundation, brick walls with plaster, timber floors and roof structure, roofing listed as eterniit (asbestos cement). Mains water, sewer, electricity and gas; district heating. Corners E,N: 641704.63,6598625.48; 641725.83,6598620.34; 641735.49,6598660.19; 641723.34,6598663.14; 641714.77,6598665.22; 641712.13,6598654.4; 641717.41,6598653.11; 641712.99,6598634.87; 641707.23,6598636.26.",
+      "june_use": "Identity, first use and construction type. Technical fields describe the later register state.",
+      "target_supported": false
+    },
+    "AR11": {
+      "kind": "document",
+      "date": "2011 financial year",
+      "basis": "Reporting year printed on the report.",
+      "location": "records/H0617/evidence/ar-80204490-9002461790.pdf",
+      "original_url": "https://ariregister.rik.ee/est/company/80204490",
+      "pinpoint": "Page 3, activity report",
+      "credit": "Housing association of Ehitajate tn 8 (earlier named after Ehitajate 3), annual report filed in the e-Äriregister",
+      "observation": "The association, formed in September 2004 to run a house of 16 flats, reports full reconstruction with state loan and grant: \"Alustati töödega: katuse vahetus; fassaadi, sokkli soojustamine; küttesüsteemi-ja ventilatsioonisüsteemi rekonstrueerimisega, vahetati kõik aknad ning uksed.\" (Works begun: roof replacement; insulation of walls and plinth; rebuilding of heating and ventilation; all windows and doors were replaced.)",
+      "june_use": "Dates the present roof, wall finish, windows and doors to 2011–2012; none of them shows the 2005 state.",
+      "target_supported": false
+    },
+    "AR12": {
+      "kind": "document",
+      "date": "2012 financial year",
+      "basis": "Reporting year printed on the report.",
+      "location": "records/H0617/evidence/ar-80204490-9002461786.pdf",
+      "original_url": "https://ariregister.rik.ee/est/company/80204490",
+      "pinpoint": "Page 3, activity report",
+      "credit": "Housing association of Ehitajate tn 8 (earlier named after Ehitajate 3), annual report filed in the e-Äriregister",
+      "observation": "\"Suvel lõppesid Kredexi laenu ja toetuse abil rekonstueerimistööd.\" (The reconstruction works paid by state loan and grant ended in summer.)",
+      "june_use": "End date of the rebuilding.",
+      "target_supported": false
+    },
+    "F148083": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0617/evidence/F148083-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=148083",
+      "pinpoint": "Crop x 600–1150, y 2350–2800 of the 6000 × 4000 frame 2014-05-16-10-53-53, enlarged 2×",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 148083",
+      "visual_check": "Oblique looking north-west. The pink house with the blue-grey roof at the left edge; Ehitajate tn 4 above it.",
+      "observation": "East face after rebuilding: two floors of windows in even rows on pink rendered walls with white surrounds above a pale plinth; hipped blue-grey sheet-metal roof with a pale ventilation box. Lawn with a few young trees on the east, two cars parked at the north-east corner.",
+      "june_use": "Shows the form and the rhythm of window axes; finish, roof and frames date from 2011–2012.",
+      "target_supported": false
+    },
+    "F143293": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0617/evidence/F143293-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=143293",
+      "pinpoint": "Crop x 3700–4200, y 1300–1650 of the 6000 × 4000 frame 2014-05-16-09-46-08, enlarged 2×",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 143293",
+      "visual_check": "Oblique from the north, south at the top. The pink house with the pale blue-grey hipped roof in the middle.",
+      "observation": "North end and north wing after rebuilding: two floors, pink walls with white window surrounds, a door with a small canopy and steps at the north end, cars parked in the recess between the wings on the west side. Hipped sheet-metal roof with ventilation boxes along the ridge.",
+      "june_use": "Shows the wings and the recess used as a yard; finishes date from 2011–2012.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/H0617/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 54.53 m, upper returns p95 65.99 m from 233 returns, height 11.46 m.",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    },
+    "LOD2": {
+      "kind": "other",
+      "date": "2019 survey, model updated 2021",
+      "basis": "Dates stated in the file.",
+      "location": "records/H0617/inputs/later_lod2.json",
+      "pinpoint": "ETAK 304931 faces",
+      "credit": "Maa- ja Ruumiamet, 3D building model from 2019 low-altitude laser scanning",
+      "observation": "Ground 53.93 m, top 66.76 m.",
+      "june_use": "Later measurement of the shell.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/H0617/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Median ground at 1 m: east face 54.29 m, south end 54.66 m, north end 54.05–54.07 m, west faces of the wings 54.38–54.49 m.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "identity_and_use": {
+      "state": "observed",
+      "detail": "Block of 16 flats Ehitajate tn 8, register code 108004253; earlier address Ehitajate 3 by the association's first name.",
+      "refs": [
+        "A05",
+        "MAP",
+        "EHR",
+        "AR11"
+      ],
+      "values": {}
+    },
+    "june_existence_and_condition": {
+      "state": "observed",
+      "detail": "Standing in summer 2005 with a whole near-white roof; lived in, since the housing association had been formed in 2004.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "AR11"
+      ],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "measured_later",
+      "detail": "First used 1959. Old roof still on in 2009. Full rebuilding 2011 to summer 2012: roof, wall and plinth insulation, heating, ventilation, all windows and doors.",
+      "refs": [
+        "EHR",
+        "LATE",
+        "AR11",
+        "AR12"
+      ],
+      "values": {}
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "measured_later",
+      "detail": "C-shaped plan: body 41.0 m long and about 15.9 m deep, with a wing 11.1 m wide projecting 5.4–5.9 m west at each end; long axis 13.7° east of north.",
+      "refs": [
+        "EHR",
+        "A05"
+      ],
+      "values": {
+        "length_m": 41.0,
+        "body_depth_m": 15.9,
+        "wing_width_m": 11.1,
+        "wing_projection_m": 5.7,
+        "axis_deg": 13.7
+      }
+    },
+    "construction_and_materials": {
+      "state": "measured_later",
+      "detail": "Plastered brick walls, timber floors and roof structure; asbestos-cement roofing until 2011.",
+      "refs": [
+        "EHR",
+        "AR11"
+      ],
+      "values": {}
+    },
+    "basement_plinth_raised_voids": {
+      "state": "inferred",
+      "detail": "A plinth, insulated in 2011–2012; a pale plinth band shows in 2014. A cellar is not registered.",
+      "refs": [
+        "AR11",
+        "F148083"
+      ],
+      "values": {}
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "measured_later",
+      "detail": "Two storeys under a hipped roof; ridge zone about 11.5 m above the ground in 2009, before the new roof.",
+      "refs": [
+        "EHR",
+        "ALS09"
+      ],
+      "values": {
+        "top95_m": 65.99,
+        "ground_m": 54.53
+      }
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "observed",
+      "detail": "Hipped roof over body and wings, near white in 2005, with about six small dark dots along the ridge that are most likely chimney or vent stacks.",
+      "refs": [
+        "A05",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "inferred",
+      "detail": "East face, 41 m long: two floors of windows in even rows, as kept in the rebuilding; the 2005 finish and frames are not seen.",
+      "refs": [
+        "F148083",
+        "A05"
+      ],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "unknown",
+      "detail": "West face with the recess between the wings: hidden by tree crowns in 2005 and seen only from above in 2014.",
+      "refs": [
+        "A05",
+        "F143293"
+      ],
+      "values": {}
+    },
+    "left_return": {
+      "state": "inferred",
+      "detail": "South end, 21.8 m wide across body and wing; not seen in any oblique view.",
+      "refs": [
+        "EHR",
+        "A05"
+      ],
+      "values": {}
+    },
+    "right_return": {
+      "state": "inferred",
+      "detail": "North end, 21.3 m wide: two floors with a door under a small canopy in 2014; in black shadow in 2005.",
+      "refs": [
+        "F143293",
+        "A05"
+      ],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "measured_later",
+      "detail": "Two west wings, each 11.1 m wide, with a recess 18.8 m long between them.",
+      "refs": [
+        "EHR",
+        "A05"
+      ],
+      "values": {
+        "recess_length_m": 18.8
+      }
+    },
+    "window_and_door_schedule": {
+      "state": "unknown",
+      "detail": "Window and door positions in 2014 follow the rebuilding of 2011–2012, when all were replaced; the 2005 count and frames are not known.",
+      "refs": [
+        "AR11",
+        "F148083"
+      ],
+      "values": {}
+    },
+    "balconies_galleries_canopies": {
+      "state": "unknown",
+      "detail": "No balcony is seen in 2014; whether the house had any before 2011 is not known.",
+      "refs": [
+        "F148083",
+        "F143293"
+      ],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "unknown",
+      "detail": "A door with a canopy and steps at the north end in 2014; the entrances of 2005 are hidden by shadow and trees.",
+      "refs": [
+        "F143293",
+        "A05"
+      ],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "unknown",
+      "detail": "Plaster by the register; the pink paint of 2014 dates from the rebuilding, and the 2005 colour is not known.",
+      "refs": [
+        "EHR",
+        "AR11"
+      ],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "not_applicable",
+      "detail": "Dwelling only.",
+      "refs": [
+        "EHR"
+      ],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "measured_later",
+      "detail": "Mains water, sewer, electricity and gas; district heating, rebuilt with the ventilation in 2011–2012.",
+      "refs": [
+        "EHR",
+        "AR11"
+      ],
+      "values": {}
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "measured_later",
+      "detail": "Nearly level: 54.05 m at the north end, 54.29 m along the east face, 54.66 m at the south end.",
+      "refs": [
+        "WALL19"
+      ],
+      "values": {
+        "north_m": 54.05,
+        "east_m": 54.29,
+        "south_m": 54.66
+      }
+    },
+    "route_to_street_and_next_junction": {
+      "state": "observed",
+      "detail": "A street runs along the east lawn 25 m from the house and meets the hard area by Ehitajate tn 4 at the north; a lane passes the south end.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "observed",
+      "detail": "Two thin worn paths cross the east lawn; hard surface at the north end and along the south end; no marked parking in 2005.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "unknown",
+      "detail": "No pole can be made out by the house in 2005.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "unknown",
+      "detail": "No fence line can be made out in 2005 under the trees.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "observed",
+      "detail": "A long narrow shed stands 12 m south-east of the house, recorded separately; the west recess is under trees in 2005 and used for parking in 2014.",
+      "refs": [
+        "A05",
+        "F143293",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "unknown",
+      "detail": "Nothing of the kind can be made out in 2005 on the lawn or under the trees.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "observed",
+      "detail": "Dense tree crowns in the west recess and west of the house, garden beds beyond them; a row of small crowns along the east face; open lawn to the street.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "observed",
+      "detail": "Ehitajate tn 4 to the north-west, Ehitajate tn 2 to the south with the same roof type, the market place 40 m north-east across the street.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "observed",
+      "detail": "Summer, full leaf; no vehicle at the house.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "measured_later",
+      "detail": "16 flats and 31 rooms on two floors; one of a pair of like houses with Ehitajate tn 2.",
+      "refs": [
+        "EHR",
+        "AR11",
+        "A05"
+      ],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "inferred",
+      "detail": "The C-shaped roof of 2005 matches the register polygon and the house seen in 2014 after rebuilding.",
+      "refs": [
+        "A05",
+        "EHR",
+        "F143293"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [
+    {
+      "id": "O-H0617-EAST-LAWN",
+      "name": "Lawn east of Ehitajate tn 8",
+      "position": "About 641737–641760 E, 6598620–6598668 N, between the house and the street",
+      "description": "Open lawn with two thin worn paths crossing it diagonally and a row of small tree crowns near the wall in 2005; lawn with a few young trees in 2014.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F148083"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    },
+    {
+      "id": "O-H0617-WEST-GARDEN",
+      "name": "Trees and garden beds west of Ehitajate tn 8",
+      "position": "About 641680–641712 E, 6598630–6598670 N",
+      "description": "Dense tree crowns filling the recess and the ground west of the house, with dark-green garden beds and a north–south path beyond, reaching up to the south yard of Ehitajate tn 4.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": [
+        "H0584"
+      ]
+    }
+  ],
+  "shared_object_refs": [],
+  "parts": [
+    {
+      "id": "P-ROOF",
+      "name": "Hipped roof",
+      "position": "Whole plan",
+      "description": "Hipped roof over body and both wings, near-white asbestos-cement in 2005 with about six stacks along the ridge.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "EHR"
+      ],
+      "values": {
+        "model_colour": "near-white asbestos cement",
+        "ridge_stacks": 6
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-E",
+      "name": "East face",
+      "position": "Long side toward the lawn and street",
+      "description": "Two floors, 41 m long, windows in even rows; finish of 2005 not seen.",
+      "status": "inferred",
+      "refs": [
+        "F148083",
+        "EHR"
+      ],
+      "values": {
+        "length_m": 41.0,
+        "floors": 2
+      },
+      "confidence": "low"
+    },
+    {
+      "id": "P-WINGS",
+      "name": "West wings",
+      "position": "North and south ends, west side",
+      "description": "Two wings 11.1 m wide projecting 5.4–5.9 m with an 18.8 m recess between.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "EHR"
+      ],
+      "values": {
+        "wing_width_m": 11.1,
+        "recess_length_m": 18.8
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-N",
+      "name": "North end",
+      "position": "Short end toward Ehitajate tn 4",
+      "description": "Two floors, 21.3 m wide; a door with canopy in 2014.",
+      "status": "inferred",
+      "refs": [
+        "F143293",
+        "EHR"
+      ],
+      "values": {
+        "width_m": 21.3,
+        "floors": 2
+      },
+      "confidence": "low"
+    }
+  ],
+  "validation": [
+    {
+      "test": "Register polygon and 2006 map outline against the 2005 roof",
+      "result": "Both fit the C-shaped roof.",
+      "limitation": "Roof overhang hides the exact wall line.",
+      "refs": [
+        "EHR",
+        "MAP",
+        "A05"
+      ]
+    },
+    {
+      "test": "Association reports against the 2009 orthophoto and 2014 views",
+      "result": "Old pale roof in 2009; new blue-grey metal roof and pink walls in 2014, as the 2011–2012 works imply.",
+      "limitation": "No view of the walls before 2011 exists in the material found.",
+      "refs": [
+        "AR11",
+        "AR12",
+        "LATE",
+        "F148083"
+      ]
+    }
+  ],
+  "model_limit": "partial_detail"
+}
