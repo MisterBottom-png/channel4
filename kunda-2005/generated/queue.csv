@@ -41,7 +41,7 @@ order,id,locator,zone,cell,upstream_action,state,decision,model_limit,brief,reco
 40,H0125,Toolse tee 15,Northern terraces,G0511,massing,filed,present,partial_detail,briefs/H0125.md,records/H0125/record.json
 41,H0131,Toolse tee 15,Northern terraces,G0511,massing,filed,present,volume,briefs/H0131.md,records/H0131/record.json
 42,G0511,200 m survey square,Boundary sweep,G0511,sweep,filed,limited,,briefs/G0511.md,records/G0511/record.json
-43,L0816,Astangu tn 26,Northern terraces,G0411,exclude_later,open,,,briefs/L0816.md,records/L0816/record.json
+43,L0816,Astangu tn 26,Northern terraces,G0411,exclude_later,filed,excluded,omit,briefs/L0816.md,records/L0816/record.json
 44,L0753,Astangu tn 16,Northern terraces,G0411,exclude_later,open,,,briefs/L0753.md,records/L0753/record.json
 45,L0815,Toolse tee 19,Northern terraces,G0411,exclude_later,open,,,briefs/L0815.md,records/L0815/record.json
 46,L0886,Toolse tee 19,Northern terraces,G0411,comparison,open,,,briefs/L0886.md,records/L0886/record.json
