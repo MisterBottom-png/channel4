@@ -54,3 +54,10 @@ Last updated 2026-12-19, first research session.
 - The kindergarten at Koidu tn 75 is "lasteaed Kelluke" (H0265). Leads: lasteaedkelluke.ee, its Facebook page, a Yandex Maps gallery, et.wikipedia "Koidu tänav (Kunda)".
 - Checker rules learnt: an object's `also_seen_from` list forces every listed, already filed record to carry the object id in `shared_object_refs` (status shows these as issues). When filing H0514, H0402, H0491, H0265, H0257 add the ids that name them: O-H0417-LANE-NW (H0402), O-H0417-COURT-SE and O-H0417-ROUND-PATCH (H0491), O-H0354-SLAB (H0330), O-H0290-SANDPITS (H0265). Validation `test` text must be at least 4 characters. The same sentence must not repeat across findings.
 - Never list a search in a record unless it was actually run; one slip in H0290 was caught and replaced with the real query and result.
+
+## Update: first survey square filed (G0314)
+
+- G0314 filed as `limited`. Two discoveries registered: N0001 (small shed, Koidu tn 79 garden, 641735 E 6598977 N) and N0002 (grey roof north of kindergarten shed H0290, 641787 E 6598976 N, gone by 2009). Both need their own records.
+- Area records: leave `shared_object_refs` empty. The checker wants a reciprocal link that a square cannot receive (`also_seen_from` accepts building IDs only). Name the member objects in the `shared_objects_and_landscape` finding instead. Objects owned by a square (O-G0314-MAIN-ROAD, O-G0314-MEADOW) work normally; add their IDs to the `shared_object_refs` of each building listed in `also_seen_from`.
+- Aerial crop for a square is 496 px = 248 m (2 px per m); the square is the central 400 px. E = 641576 + px/2, N = 6599024 − py/2 for G0314.
+- Open leads in G0314: pale object at about 641708 E 6598993 N; red-brown objects on the Koidu tn 81 lawn; small dark roof at about 641804 E 6598810 N just outside the east edge.

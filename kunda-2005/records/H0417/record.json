@@ -696,8 +696,9 @@
     }
   ],
   "shared_object_refs": [
-    "O-H0354-SLAB",
-    "O-H0354-PATH-SE"
+    "O-G0314-MAIN-ROAD",
+    "O-H0354-PATH-SE",
+    "O-H0354-SLAB"
   ],
   "parts": [
     {

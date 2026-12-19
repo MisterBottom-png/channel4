@@ -478,6 +478,46 @@
     "owner": "H0257"
   },
   {
+    "id": "O-G0314-MAIN-ROAD",
+    "name": "Main north–south pedestrian road",
+    "position": "From about 641688 E, 6599000 N south to about 641700 E, 6598830 N where it meets the Mäe tn 16 court",
+    "description": "Pale concrete or asphalt strip about 6 m wide with a narrower parallel footpath on its west side. Surface material and kerbs not determined from above.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [
+      "H0364",
+      "H0417",
+      "H0330",
+      "H0288"
+    ],
+    "owner": "G0314"
+  },
+  {
+    "id": "O-G0314-MEADOW",
+    "name": "Meadow north of Mäe tn 20",
+    "position": "Centre about 641740 E, 6598905 N",
+    "description": "Open grass about 90 × 60 m with curved mowing lines in 2005; three or four single trees along its south edge by the parking strip.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [
+      "H0364",
+      "H0304"
+    ],
+    "owner": "G0314"
+  },
+  {
     "id": "O-H0402-PLOT-NW",
     "name": "Rectangular plot on the north-west lawn",
     "position": "About 20 m north-west of the block, toward its south-west half",

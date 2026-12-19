@@ -222,11 +222,13 @@ Roof split, porch position and size agree between the 2005 orthophoto, the regis
 
 ## Shared object refs
 
-- O-H0304-TRACK
+- O-G0314-MAIN-ROAD
+
+- O-H0268-SMALL-ROOFS
 
 - O-H0268-YARD-S
 
-- O-H0268-SMALL-ROOFS
+- O-H0304-TRACK
 
 ## Validation
 

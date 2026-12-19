@@ -399,6 +399,10 @@ The earlier model was matched to frame 204_0477 with picked points on the swing 
 
 ## Shared object refs
 
+- O-G0314-MAIN-ROAD
+
+- O-G0314-MEADOW
+
 - O-H0409-YARD-N
 
 ## Validation

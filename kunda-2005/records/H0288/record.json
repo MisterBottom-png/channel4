@@ -604,9 +604,10 @@
     }
   ],
   "shared_object_refs": [
-    "O-H0304-TRACK",
+    "O-G0314-MAIN-ROAD",
+    "O-H0268-SMALL-ROOFS",
     "O-H0268-YARD-S",
-    "O-H0268-SMALL-ROOFS"
+    "O-H0304-TRACK"
   ],
   "parts": [
     {
