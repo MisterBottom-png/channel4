@@ -1,216 +1,633 @@
 {
   "id": "H0494",
   "target": "2005-06",
-  "summary": "",
-  "decision": "",
-  "decision_sources": [],
-  "reason": "",
-  "linked_ids": [],
-  "conflicts": [],
-  "follow_up": [],
+  "summary": "Tähe tn 1 is a single-storey brick garage row of 46 boxes, about 71 × 14 m, running east-north-east from the east end of the Pargi tn 30 garage wing toward the side road by Tähe tn 2. The boxes stand back to back, 23 doors on the north side and 23 on the south. In summer 2005 the roof was pale grey and patchy with a slightly darker patch at the north-east corner, and pale gravel or concrete aprons lay along both door sides. Photos of 2014 and 2017 show a low double-pitched roof of grey asbestos-cement sheets with many patches, red-brown brick walls and mostly red-brown doors. The 2006 map shape of this candidate also takes in the red-roofed garage wings of Pargi tn 30; those are a different building and are filed as L0694.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "EHR",
+    "MAP"
+  ],
+  "reason": "The 2005 orthophoto shows the long pale roof on the register outline; the same roof is there before 2000 and in 2009.",
+  "linked_ids": [
+    "L0694",
+    "H0541",
+    "H0538",
+    "H0524",
+    "H0426",
+    "H0445"
+  ],
+  "conflicts": [
+    "The 2006 map shape (120.6 × 27.8 m box, 1,517 m²) joins this row to the red-roofed L-shaped garage wings of Pargi tn 30. The register separates them: the row is 967 m² in its polygon. Only the row is modelled here.",
+    "The 2009 height value of 4.9 m comes from returns over the whole 2006 shape, including the higher red-roofed wing; the 2019 model gives the row 3.4 m.",
+    "Register footprint 991 m² against 967 m² polygon area.",
+    "The register calls the roofing 'eterniit' (asbestos cement) while the photos show many dark patches that look like roofing felt."
+  ],
+  "follow_up": [
+    "A ground photo of either door side from before 2010, for door colours and numbers in 2005.",
+    "Year of building; the register has no first-use date.",
+    "Whether the dark north-east roof patch of 2005 is the same repair as the dark sheets seen there in 2017.",
+    "The east end wall is not seen in any view."
+  ],
   "searches": {
-    "unmarked_2005": [],
-    "earlier_later_comparison": [],
-    "map_and_neighbour_check": [],
-    "period_images_ET": [],
-    "period_images_RU": [],
-    "archives_press_video": [],
-    "construction_and_changes": [],
-    "height_and_ground": [],
-    "street_and_adjacent_views": []
+    "unmarked_2005": [
+      {
+        "where": "records/H0494/inputs/aerial-2005.png",
+        "query": "Direct inspection at 4×",
+        "outcome": "Long pale roof about 71 × 14 m, long axis east-north-east, mottled with small darker spots mainly on the south half and a grey-green patch about 6 × 5 m at the north-east corner. Dark shadow line along the north side. Pale aprons along both long sides, the southern one ragged against the grass. West of it the red roofs of Pargi tn 30.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/H0494/evidence/earlier-and-2009.png",
+        "query": "Side-by-side with 2005",
+        "outcome": "Earlier: same pale roof of the same length. 2009: same roof, pale and patchy; a new dark-roofed building stands in the field to the south-east.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/H0494/inputs/index.png",
+        "query": "Outline and neighbours",
+        "outcome": "The teal 2006 shape covers the pale row and the red L-shaped wings together. The register polygon of the row begins where the red roof ends. Mäe tn 31 is 25 m north, Tähe tn 2 23 m east.",
+        "refs": [
+          "MAP",
+          "A05",
+          "EHR"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=Kunda%20%22T%C3%A4he%201%22%20garaa%C5%BEid%20garaa%C5%BEi%C3%BChistu%20garaa%C5%BEiboks%20Kunda%20linn%20T%C3%A4he%20tn%201",
+        "query": "Kunda \"Tähe 1\" garaažid garaažiühistu garaažiboks Kunda linn Tähe tn 1 (run with the session search tool)",
+        "outcome": "Eighteen results: garage associations in Tartu and other towns. Nothing on this row.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%D0%B3%D0%B0%D1%80%D0%B0%D0%B6%20%D0%B1%D0%BE%D0%BA%D1%81%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20%22T%C3%A4he%201%22%20OR%20%22%D0%A2%D1%8F%D1%85%D0%B5%201%22%20%D0%B3%D0%B0%D1%80%D0%B0%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%BE%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%B8%D0%B2%20%D0%9A%D1%83%D0%BD%D0%B4%D0%B0",
+        "query": "Кунда гараж бокс продажа \"Tähe 1\" OR \"Тяхе 1\" гаражный кооператив Кунда (run with the session search tool)",
+        "outcome": "Fifteen results, all garage adverts in other countries.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108004220",
+        "query": "Building register record",
+        "outcome": "Named 'garaažid 46 boksi', existing, one storey, no first-use date and no permits listed.",
+        "refs": [
+          "EHR"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/H0494/inputs",
+        "query": "brief height record, later_lod2.json, wall_profile_2019.json",
+        "outcome": "2009: ground 52.77 m, 95th percentile of 455 returns 57.67 m over the whole 2006 shape. 2019 model of the row: ground 52.24 m, top 55.64 m (3.4 m). Ground 52.5–52.6 m along the north side, 52.6–52.8 m along the south side.",
+        "refs": [
+          "ALS09",
+          "LOD2",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=143293",
+        "query": "Oblique frames 143293 (2014, north side) and 1307784 (2017, south side) enlarged at full resolution",
+        "outcome": "Both door sides and the roof are clear. No street-level photo and nothing older than 2009 found.",
+        "refs": [
+          "F143293",
+          "F1307784"
+        ]
+      }
+    ]
   },
-  "sources": {},
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/H0494/inputs/aerial-2005.png",
+      "pinpoint": "Whole crop at 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The long pale strip right of the red L-shaped roof, below the large hipped grey roof.",
+      "observation": "Long pale roof about 71 × 14 m, long axis east-north-east. Surface mottled with small darker spots, more on the south half; a grey-green patch about 6 × 5 m at the north-east corner. A dark shadow line about 2 m wide along the north side. Pale apron about 8 m wide along the north side, joining the paved road before Mäe tn 31; a ragged pale apron 5–8 m wide along the south side against rough grass. The west end meets the red roof of Pargi tn 30 at a pale wall line. No vehicles at the row.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/H0494/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Same pale roof, same length, joined to the then pale roofs of Pargi tn 30.",
+      "june_use": "Older than 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/H0494/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Same roof, pale and patchy; aprons as before.",
+      "june_use": "No change of form by 2009.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/H0494/inputs/index.png",
+      "pinpoint": "Teal outline H0494 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "The teal outline follows the pale roof on the east and the red roofs on the west.",
+      "observation": "2006 shape of 1,517 m² in a 120.6 × 27.8 m box: the pale row together with the red L-shaped wings.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "EHR": {
+      "kind": "register",
+      "date": "retrieved 2026-12-19",
+      "basis": "Live building register record. Field dates are later than 2005 except first use.",
+      "location": "records/H0494/evidence/ehr.json",
+      "original_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004220",
+      "pinpoint": "EHR code 108004220, API https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108004220",
+      "credit": "Ehitisregister, Maa- ja Ruumiamet",
+      "observation": "Name \"garaažid 46 boksi\", use other terminal building, existing, 1 storey, no first-use date. Footprint 991 m², gross volume 2,528 m³, net area 807.7 m². Brick structure, walls of brick and small block faced in ceramic brick, timber roof frame, asbestos-cement roofing, shallow foundation, mains electricity, no water or heating. Corners E,N: 641850.76,6598772.91; 641851.10,6598771.62; 641919.55,6598790.62; 641915.85,6598803.97; 641849.57,6598785.13; 641847.68,6598784.59.",
+      "june_use": "Identity, first use and construction type. Technical fields describe the later register state.",
+      "target_supported": false
+    },
+    "F143293": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0494/evidence/F143293-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=143293",
+      "pinpoint": "Crop x 2050–2750, y 1520–1860 of the 6000 × 4000 frame 2014-05-16-09-46-08, enlarged 2×",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 143293",
+      "visual_check": "Oblique from the north with south at the top. The long grey patched roof across the middle; the red roof of Pargi tn 30 at the right edge.",
+      "observation": "North door side: a continuous row of about 23 doors, red-brown with a few pale ones, under a narrow eaves line. Roof of grey sheets in strips with dark felt patches and a few holes or dark squares. Gravel apron before the doors, grass beyond. A white parapet wall divides the row from the red roof.",
+      "june_use": "North side and roof, nine years after the target.",
+      "target_supported": false
+    },
+    "F1307784": {
+      "kind": "photo",
+      "date": "2017-06-15",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0494/evidence/F1307784-2017-06-15.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1307784",
+      "pinpoint": "Crop x 4450–5500, y 2380–2980 of the 7952 × 5304 frame 2017-06-15-12-40-38",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1307784",
+      "visual_check": "Oblique looking north-west. The long patched roof running from the red roof at left to lower right.",
+      "observation": "South door side: about 23 doors, mostly red-brown, some pale, two black ones with white graffiti near the west third. Walls red-brown brick. Low double-pitched roof, grey asbestos-cement sheets with large darker felt-covered areas, the biggest at the east end. Broken concrete and gravel apron on the south.",
+      "june_use": "South side and roof form; door colours here are later than 2005.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/H0494/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 52.77 m, upper returns p95 57.67 m from 455 returns over the whole 2006 shape, so the top value belongs to the higher red-roofed wing.",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    },
+    "LOD2": {
+      "kind": "other",
+      "date": "2019 survey, model updated 2021",
+      "basis": "Dates stated in the file.",
+      "location": "records/H0494/inputs/later_lod2.json",
+      "pinpoint": "ETAK 295693 faces",
+      "credit": "Maa- ja Ruumiamet, 3D building model from 2019 low-altitude laser scanning",
+      "observation": "Ground 52.24 m, top 55.64 m, height 3.4 m for the row.",
+      "june_use": "Later measurement of the shell.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/H0494/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Median ground at 1 m: north side 52.56 m, east end 52.60 m, south side 52.63–52.79 m.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    }
+  },
   "findings": {
     "identity_and_use": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "measured_later",
+      "detail": "Garage row of 46 private boxes, Tähe tn 1, register code 108004220.",
+      "refs": [
+        "EHR",
+        "MAP",
+        "A05"
+      ],
       "values": {}
     },
     "june_existence_and_condition": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Standing in summer 2005 under a whole but patchy pale roof.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
       "values": {}
     },
     "renovation_timeline": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "Older than 2000 and unchanged in plan to 2017. Roof patched piece by piece by box owners; no general renewal seen.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "LATE",
+        "F1307784"
+      ],
       "values": {}
     },
     "plan_parts_dimensions_orientation": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
+      "state": "measured_later",
+      "detail": "Oblong 71.0 × 13.9 m, long axis 74° east of north; two rows of 23 boxes back to back, each box about 3.1 m wide and 6.9 m deep.",
+      "refs": [
+        "EHR",
+        "A05"
+      ],
+      "values": {
+        "length_m": 71.0,
+        "width_m": 13.9,
+        "axis_deg": 74.5,
+        "boxes": 46,
+        "box_width_m": 3.1
+      }
     },
     "construction_and_materials": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "measured_later",
+      "detail": "Brick and small-block walls faced in ceramic brick, timber roof frame, asbestos-cement sheet roofing.",
+      "refs": [
+        "EHR",
+        "F1307784"
+      ],
       "values": {}
     },
     "basement_plinth_raised_voids": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "No plinth can be told apart from the brick wall in the oblique views.",
+      "refs": [
+        "F1307784"
+      ],
       "values": {}
     },
     "storeys_datum_floor_pitch": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
+      "state": "measured_later",
+      "detail": "One storey; roof top 55.64 m, about 3.4 m above ground, in the 2019 model.",
+      "refs": [
+        "EHR",
+        "LOD2"
+      ],
+      "values": {
+        "top_m": 55.64,
+        "ground_m": 52.24
+      }
     },
     "roof_heights_form_and_equipment": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "2005: pale grey roof with small darker spots and one grey-green patch at the north-east corner. Later views show its form: a low double pitch with the ridge along the middle and eaves over both door rows.",
+      "refs": [
+        "A05",
+        "F143293",
+        "F1307784"
+      ],
       "values": {}
     },
     "street_or_primary_face": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "North door side toward Mäe tn 31: about 23 doors in an unbroken row, red-brown with a few pale ones in 2014.",
+      "refs": [
+        "F143293"
+      ],
       "values": {}
     },
     "opposite_face": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "South door side toward the field: about 23 doors, mostly red-brown in 2017.",
+      "refs": [
+        "F1307784"
+      ],
       "values": {}
     },
     "left_return": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "West end: built against the garage wing of Pargi tn 30, with a white parapet wall standing above both roofs.",
+      "refs": [
+        "F143293",
+        "F1307784"
+      ],
       "values": {}
     },
     "right_return": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "East end wall toward the side road: only its top edge is seen; it looks blank.",
+      "refs": [
+        "F1307784"
+      ],
       "values": {}
     },
     "additional_faces_and_wings": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "not_applicable",
+      "detail": "Single straight row.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "window_and_door_schedule": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "46 vehicle doors, 23 on each long side, no windows seen. Door leaves in 2005 are not known.",
+      "refs": [
+        "EHR",
+        "F143293",
+        "F1307784"
+      ],
       "values": {}
     },
     "balconies_galleries_canopies": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "not_applicable",
+      "detail": "Garage row; only the roof eaves project over the doors.",
+      "refs": [
+        "F1307784"
+      ],
       "values": {}
     },
     "entrances_thresholds_steps_rails": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "Doors open at apron level; no steps or ramps seen.",
+      "refs": [
+        "F143293",
+        "F1307784"
+      ],
       "values": {}
     },
     "finish_colours_seams_wear": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "Red-brown brick and red-brown doors in 2014–2017; door paint in 2005 cannot be read from above.",
+      "refs": [
+        "F1307784"
+      ],
       "values": {}
     },
     "businesses_text_ads_signs": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "not_applicable",
+      "detail": "Private garages; no sign seen in any view.",
+      "refs": [
+        "F1307784"
+      ],
       "values": {}
     },
     "technical_features_utilities": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "measured_later",
+      "detail": "Mains electricity only; no water, sewer or heating.",
+      "refs": [
+        "EHR"
+      ],
       "values": {}
     },
     "ground_slope_drains_retaining_edges": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "measured_later",
+      "detail": "Nearly level: 52.6 m on the north side, 52.6–52.8 m on the south.",
+      "refs": [
+        "WALL19"
+      ],
       "values": {}
     },
     "route_to_street_and_next_junction": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "North apron joins the paved road before Mäe tn 31, which meets the side road at the east end; the south apron is reached round the east end.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "surfaces_paths_kerbs_parking": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Pale hard apron about 8 m wide on the north; ragged pale gravel 5–8 m wide on the south.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "lighting_wires_road_furniture": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "No poles or lamps can be made out along the row in 2005.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "fences_gates_boundaries": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "A fence cannot be resolved at this image scale; the red timber fences seen north of the row in 2014–2017 run along new lawn edges that are not there in 2005.",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
       "values": {}
     },
     "yards_sheds_garages_service_spaces": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "The row itself is the garage group of the quarter; the service yard of Pargi tn 30 lies behind its west end.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
       "values": {}
     },
     "play_sport_rug_frames_benches_bins": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "not_applicable",
+      "detail": "Garage aprons without yard furniture.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "trees_hedges_lawns_worn_paths": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Rough grass south of the south apron with a worn path running south-west; dark trees near the south-east corner.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "neighbours_sightlines_shared_objects": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Mäe tn 31 25 m north across its lawn strip; Tähe tn 2 23 m east across the side road; open field to the south.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
       "values": {}
     },
     "vehicles_activity_season": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Summer; no vehicle stands on either apron.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "type_specific_details": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "Boxes are back to back under one ridge, so each is entered only from its own side.",
+      "refs": [
+        "F143293",
+        "F1307784"
+      ],
       "values": {}
     },
     "visual_validation": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "Roof length, tone and the patch at the north-east corner in 2005 agree with the roof seen in 2014 and 2017.",
+      "refs": [
+        "A05",
+        "F143293",
+        "F1307784"
+      ],
       "values": {}
     }
   },
-  "objects": [],
+  "objects": [
+    {
+      "id": "O-H0494-APRON-N",
+      "name": "North apron of the garage row",
+      "position": "Strip about 8 m wide north of the row, 641850–641920 E",
+      "description": "Pale hard ground before the north doors, joined to the paved road before Mäe tn 31.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F143293"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    },
+    {
+      "id": "O-H0494-APRON-S",
+      "name": "South apron of the garage row",
+      "position": "Strip 5–8 m wide south of the row",
+      "description": "Pale gravel and broken concrete before the south doors with a ragged edge to rough grass.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": []
+    }
+  ],
   "shared_object_refs": [],
-  "parts": [],
-  "validation": [],
-  "model_limit": ""
+  "parts": [
+    {
+      "id": "P-ROOF",
+      "name": "Roof of the row",
+      "position": "Whole plan",
+      "description": "Low double pitch, ridge along the long axis, pale grey sheets with spots and one darker patch at the north-east corner in 2005.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F1307784"
+      ],
+      "values": {
+        "model_colour": "pale grey patchy sheet"
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-N",
+      "name": "North door side",
+      "position": "Long side toward Mäe tn 31",
+      "description": "About 23 garage doors in a row; brick wall; from 2014.",
+      "status": "inferred",
+      "refs": [
+        "F143293"
+      ],
+      "values": {
+        "doors": 23
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-S",
+      "name": "South door side",
+      "position": "Long side toward the field",
+      "description": "About 23 garage doors; brick wall; from 2017.",
+      "status": "inferred",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {
+        "doors": 23
+      },
+      "confidence": "medium"
+    }
+  ],
+  "validation": [
+    {
+      "test": "Register polygon against the 2005 roof",
+      "result": "The polygon covers the pale roof from the red roof to the east end.",
+      "limitation": "Polygon surveyed later.",
+      "refs": [
+        "EHR",
+        "A05"
+      ]
+    },
+    {
+      "test": "2005 roof against the 2014 and 2017 obliques",
+      "result": "Same length and the same patchy pale roof.",
+      "limitation": "Doors and walls are only seen nine and twelve years later.",
+      "refs": [
+        "A05",
+        "F143293",
+        "F1307784"
+      ]
+    }
+  ],
+  "model_limit": "partial_detail"
 }

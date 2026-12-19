@@ -28,7 +28,7 @@
   "follow_up": [
     "Year of building and first user (most likely a Soviet-era motor depot or town service yard); the register has no first-use date.",
     "Who used the office in 2005 and whether there was a sign on the road side.",
-    "West wall toward the side road: no view of it found.",
+    "Whether the green and pink road-side finish of 2014 was there in 2005.",
     "Whether the pink gable and white walls were already so in 2005.",
     "File H0541 as the office part of this building; file H0494 as the separate 46-box garage row."
   ],
@@ -122,7 +122,7 @@
       {
         "where": "https://fotoladu.maaruum.ee/?foto=1307784",
         "query": "Oblique frames 148083 (2014) and 1307784 (2017) enlarged at full resolution",
-        "outcome": "Yard side of both wings and the south gable are clear in both. The west wall toward the road and the north wall are not seen. No street-level photo and nothing older than 2009 found.",
+        "outcome": "Yard side of both wings and the south gable are clear in both. The west and north walls are seen only in frame 143293 of 2014. No street-level photo and nothing older than 2009 found.",
         "refs": [
           "F148083",
           "F1307784"
@@ -215,6 +215,19 @@
       "visual_check": "Oblique looking north-west. Same building; a grey car in the yard by the office.",
       "observation": "As in 2014; the two timber doors are now grey sheet doors, and the east arm shows six grey doors. Office yard wall: about seven windows on the upper floor and a canopy over a door. The gable is pink with a dark red verge and base strip. Two small trees on the road side of the north–south wing.",
       "june_use": "Clearest view; door colours here are later than 2005.",
+      "target_supported": false
+    },
+    "F143293Y": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/L0694/evidence/F143293-yard-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=143293",
+      "pinpoint": "Crop x 2600–3200, y 1380–1900 of the 6000 × 4000 frame 2014-05-16-09-46-08, enlarged 2×",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 143293",
+      "visual_check": "Oblique from the north, south at the top. The red L-shaped roof at the bottom, the grey office roof at right with its road side toward the viewer.",
+      "observation": "Road-side wall of the office: lower floor pink, upper floor a green band with about ten windows; at the north end of the office a paved pad and a dark entrance. North wall of the east arm white and blank with a grey band below the eave. Road-side wall of the garage wing white and blank with two small trees before it.",
+      "june_use": "Only view of the west and north walls, nine years after the target.",
       "target_supported": false
     },
     "ALS09": {
@@ -340,9 +353,10 @@
       "values": {}
     },
     "street_or_primary_face": {
-      "state": "unknown",
-      "detail": "West wall along the side road: not seen in any source; only a grass strip and paths in front of it in 2005.",
+      "state": "inferred",
+      "detail": "West wall along the side road, from the 2014 view: office with a pink lower floor and a green upper band holding about ten windows; a paved pad with an entrance at the north end of the office; garage wing wall white and blank. In 2005 three short paths cross the grass strip to this wall and a pale pad lies at the same north end.",
       "refs": [
+        "F143293Y",
         "A05"
       ],
       "values": {}
@@ -357,11 +371,10 @@
       "values": {}
     },
     "left_return": {
-      "state": "unknown",
-      "detail": "North wall of the east arm toward the lawn: hidden in both obliques; a plain shadow line in 2005.",
+      "state": "inferred",
+      "detail": "North wall of the east arm toward the lawn: white, blank, with a grey band under the eave in 2014.",
       "refs": [
-        "A05",
-        "F1307784"
+        "F143293Y"
       ],
       "values": {}
     },
@@ -549,7 +562,11 @@
       ],
       "values": {},
       "confidence": "medium",
-      "also_seen_from": []
+      "also_seen_from": [
+        "H0538",
+        "H0524",
+        "H0561"
+      ]
     }
   ],
   "shared_object_refs": [],

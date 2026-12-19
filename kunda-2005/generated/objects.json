@@ -1544,8 +1544,42 @@
     ],
     "values": {},
     "confidence": "medium",
-    "also_seen_from": [],
+    "also_seen_from": [
+      "H0538",
+      "H0524",
+      "H0561"
+    ],
     "owner": "L0694"
+  },
+  {
+    "id": "O-H0494-APRON-N",
+    "name": "North apron of the garage row",
+    "position": "Strip about 8 m wide north of the row, 641850–641920 E",
+    "description": "Pale hard ground before the north doors, joined to the paved road before Mäe tn 31.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F143293"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0494"
+  },
+  {
+    "id": "O-H0494-APRON-S",
+    "name": "South apron of the garage row",
+    "position": "Strip 5–8 m wide south of the row",
+    "description": "Pale gravel and broken concrete before the south doors with a ragged edge to rough grass.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F1307784"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "H0494"
   },
   {
     "id": "O-H0514-ROAD-NW",

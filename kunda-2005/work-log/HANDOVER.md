@@ -166,3 +166,13 @@ Last updated 2026-12-19, first research session.
 
 - Owns O-G0414-MAE-STREET (refs carried by H0361, H0384, H0400, H0387) and O-G0414-SIDE-ROAD (H0400, H0445). When filing H0378 (Mäe tn 25), H0426-like neighbours or the shop hall, add them to these objects' also_seen_from and carry the ref.
 - Open small items: white round objects on lawns (641961 E, 6598918 N and two south of the kindergarten), sandy patch near 641878 E, 6598899 N.
+
+## Pargi tn 30 yard and the Tähe tn 1 garage row (filed)
+
+- L0694 = whole garage-office building Pargi tn 30 (register 108004482): dark-roofed two-storey office (south 35 m of the west wing) and red-roofed garage wings in 2005. H0541 is the office part only and is filed as duplicate of L0694.
+- H0494 = 46-box brick garage row Tähe tn 1 (register 108004220), 71 × 13.9 m; its 2006 map shape wrongly includes the red garage wings of Pargi tn 30.
+- H0538 = long timber store shed (register 108004483, matched by footprint); H0524 = small block store (108004484, matched by footprint); H0561 = gate house (108004481), only a weak mark under trees in 2005.
+- Shared object O-L0694-YARD (service yard) is carried by H0538, H0524, H0561.
+- Frame 143293 (2014, from north) is the only view of the office's road side: pink lower floor, green upper band, entrance pad at the north end of the office. Whether this finish existed in 2005 is open.
+- Useful lookup: `https://livekluster.ehr.ee/api/geoinfo/v1/getgeoobjectsbyaddress?address=Kunda%20Pargi%20tn%2030` lists every register object of an address, including ones with only a point.
+- Open: building years of all five, the 2005 user of the office, door colours of the garage row in 2005, any ground photo 2003–2007.

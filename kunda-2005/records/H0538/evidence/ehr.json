@@ -1,0 +1,340 @@
+{
+  "ehitis": {
+    "ehitiseKujud": {
+      "ruumikuju": [
+        {
+          "oper": "U",
+          "adobId": "11367410",
+          "adsOid": "ME00901254",
+          "nahtus": "HOONE",
+          "adsLiik": "ME",
+          "ehit_id": "31634090",
+          "ehrKood": "108004483",
+          "kujuJnr": "1",
+          "nimetus": null,
+          "pindala": null,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              641827.46,
+              6598747.94
+            ]
+          },
+          "gis_kood": null,
+          "kuju_liik": null,
+          "nahtusTxt": "hoone",
+          "mkm_joonis": null,
+          "nliik_kood": null,
+          "geometryTxt": "Geomeetria punktid on geomeetria objektis",
+          "lahiaadress": "Pargi tn 30",
+          "taisaadress": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Pargi tn 30",
+          "viitepunktX": "6598747.94",
+          "viitepunktY": "641827.46",
+          "date_updated": "2026-05-02T09:57:44.393",
+          "geom_updated": "2026-05-02T09:57:44.393",
+          "geometryType": "Geomeetria tüüp on geomeetria objektis",
+          "ads_esitamine": null,
+          "hoone_kuju_id": "30747745",
+          "tyhistatud_kp": null,
+          "geometryTypeTxt": "Geomeetria tüüp on geomeetria objektis",
+          "sissepaasu_punkt": null,
+          "kujuMoodustusviis": "A",
+          "sissepaasupunktid": {
+            "sissepaasupunkt": []
+          },
+          "ehitiseKujuAadressid": {
+            "aadress": [
+              {
+                "id": "44061735",
+                "olek": "K",
+                "oper": "A",
+                "adrId": "2808770",
+                "tekst": null,
+                "aadr_id": "5132634",
+                "kuju_id": "30747745",
+                "olekTxt": "kehtiv",
+                "tase1_id": "7430896",
+                "tase2_id": "7430920",
+                "tase3_id": "7431237",
+                "tase4_id": null,
+                "tase5_id": "7440428",
+                "tase6_id": null,
+                "tase7_id": "7853272",
+                "tase8_id": null,
+                "tase1_kood": "60",
+                "tase2_kood": "903",
+                "koodaadress": "60903361200000S2U0000AZQW00000000",
+                "lahiaadress": "Pargi tn 30",
+                "taisaadress": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Pargi tn 30",
+                "tase1_nimetus": "Lääne-Viru maakond",
+                "tase2_nimetus": "Viru-Nigula vald",
+                "tase3_nimetus": "Kunda linn",
+                "tase4_nimetus": null,
+                "tase5_nimetus": "Pargi tn",
+                "tase6_nimetus": null,
+                "tase7_nimetus": "30",
+                "tase8_nimetus": null,
+                "aadressTekstina": null
+              }
+            ]
+          },
+          "kujuMoodustusviisTxt": "arvutatud"
+        }
+      ]
+    },
+    "ehitiseAndmed": {
+      "url": "URL pole kasutusel",
+      "oper": "A",
+      "adsOid": "ME00901254",
+      "ehitId": "31634090",
+      "ehrKood": "108004483",
+      "nimetus": "ladu",
+      "seisund": "EHITIS_SEISUND_OLEMA",
+      "kaosKood": "12529",
+      "markused": null,
+      "kaosIdTxt": "Muu laohoone",
+      "seisundTxt": "Olemas",
+      "verTekkAeg": "2026-05-02T09:57:44.714",
+      "taisaadress": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Pargi tn 30",
+      "rajatisHoone": "H",
+      "esmaneKasutus": null,
+      "kaosIdPeamine": "30045",
+      "katastriyksused": "katastriuksused on eraldi plokis",
+      "rajatishoonetxt": "hoone"
+    },
+    "ehitiseKehand": {
+      "kehand": [
+        {
+          "tekkeviis": "P",
+          "kehandOper": "A",
+          "ehitiseOsad": {
+            "ehitiseOsa": [
+              {
+                "id": "29326844",
+                "liik": "M",
+                "tahis": null,
+                "adsOid": null,
+                "kaosId": "30045",
+                "adob_id": null,
+                "ehrKood": "108004483-3724226",
+                "liikTxt": "Mitteeluruum",
+                "nimetus": "ladu",
+                "osaOper": "A",
+                "spun_id": null,
+                "kaosKood": "12529",
+                "markused": null,
+                "osa_kood": "3724226",
+                "dokumendil": "J",
+                "osaUpdated": "2026-05-02T09:57:44.375",
+                "kaosNimetus": "Muu laohoone",
+                "ads_esitamine": null,
+                "ehitiseOsaPohiandmed": {
+                  "pind": "502.0"
+                }
+              }
+            ]
+          },
+          "hoone_kuju_id": "30747745",
+          "kehandUpdated": "2026-05-02T09:57:44.374",
+          "esmane_kasutus": null,
+          "do_ehitis_kehand_id": "13688097"
+        }
+      ]
+    },
+    "ehitiseAadressid": {
+      "aadress": [
+        {
+          "oper": "A",
+          "adrId": "2808770",
+          "olekviit": {
+            "olek": "K",
+            "olekTxt": "kehtiv"
+          },
+          "koodaadress": "60903361200000S2U0000AZQW00000000",
+          "lahiaadress": "Pargi tn 30",
+          "taisaadress": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Pargi tn 30",
+          "aadressTekstina": null
+        }
+      ]
+    },
+    "ehitisePohiandmed": {
+      "lift": "0",
+      "maakond": "60",
+      "kinavald": null,
+      "ehAlustKp": null,
+      "mahtBruto": "1551.0",
+      "oletuslik": "0",
+      "omandiLiik": "EHITIS_OMANDI_LIIK_KINNIS",
+      "omavalitsus": "903",
+      "kavKasutusKp": null,
+      "omandiLiikTxt": "kinnisasi",
+      "vetteEhitatud": null,
+      "ajehKasutalgKp": null,
+      "maxKorrusteArv": "1",
+      "minKorrusteArv": "1",
+      "ajehKasutloppKp": null,
+      "ehitisalunePind": "517.0",
+      "suletud_netopind": "502.0",
+      "soltumatuVallasAsi": null
+    },
+    "ehitiseEnergiamargised": {
+      "energiamargis": []
+    },
+    "ehitiseKatastriyksused": {
+      "ehitiseKatastriyksus": [
+        {
+          "id": "43642026",
+          "olek": "K",
+          "oper": "A",
+          "adob_id": 8124330,
+          "ads_oid": "CU00179541",
+          "kayk_id": "3517551",
+          "kontrKp": null,
+          "lahiaadress": "Pargi tn 30",
+          "taisaadress": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Pargi tn 30",
+          "katastritunnus": "34501:005:0017",
+          "seostamiseViis": null
+        }
+      ]
+    },
+    "ehitiseKasutusotstarbed": {
+      "kasutusotstarve": [
+        {
+          "oper": "A",
+          "kaosId": "30045",
+          "ehos_id": null,
+          "kaosKood": "12529",
+          "kaosIdTxt": "Muu laohoone",
+          "eluruumidePind": null,
+          "mitteeluruumidePind": "502.0"
+        },
+        {
+          "oper": "A",
+          "kaosId": "30045",
+          "ehos_id": "29326844",
+          "kaosKood": "12529",
+          "kaosIdTxt": "Muu laohoone",
+          "eluruumidePind": null,
+          "mitteeluruumidePind": null
+        }
+      ]
+    },
+    "ehitiseEnergiamargisedV3": {
+      "energiamargis": []
+    },
+    "ehitiseTehnilisedNaitajad": {
+      "tehnilineNaitaja": [
+        {
+          "oper": "A",
+          "jrkNr": "0",
+          "klKood": "KONS_VUND",
+          "tenaId": "103",
+          "nimetus": "madalvundament",
+          "klNimetus": "Vundamendi liik",
+          "eh_tehna_id": null,
+          "lisavaartus": "vundament/20/"
+        },
+        {
+          "oper": "A",
+          "jrkNr": "1",
+          "klKood": "KONS_KKONSTR",
+          "tenaId": "215",
+          "nimetus": "puit",
+          "klNimetus": "Kande- ja jäigastavate konstruktsioonide materjal",
+          "eh_tehna_id": null,
+          "lisavaartus": "kandekonst/70/"
+        },
+        {
+          "oper": "A",
+          "jrkNr": "4",
+          "klKood": "KONS_VSEIN",
+          "tenaId": "599",
+          "nimetus": "muu",
+          "klNimetus": "Välisseina liik",
+          "eh_tehna_id": null,
+          "lisavaartus": "valissein/90/"
+        },
+        {
+          "oper": "A",
+          "jrkNr": "7",
+          "klKood": "KONS_KATUS",
+          "tenaId": "603",
+          "nimetus": "eterniit",
+          "klNimetus": "Katusekatte materjal",
+          "eh_tehna_id": null,
+          "lisavaartus": "katus_kate/20/"
+        },
+        {
+          "oper": "A",
+          "jrkNr": "20",
+          "klKood": "TEHNO_VESI",
+          "tenaId": "1102",
+          "nimetus": "puudub",
+          "klNimetus": "Veevarustuse liik",
+          "eh_tehna_id": null,
+          "lisavaartus": "kylm_vesi/0"
+        },
+        {
+          "oper": "A",
+          "jrkNr": "30",
+          "klKood": "TEHNO_KANAL",
+          "tenaId": "1402",
+          "nimetus": "puudub",
+          "klNimetus": "Kanalisatsiooni liik",
+          "eh_tehna_id": null,
+          "lisavaartus": "kanalisats/0"
+        },
+        {
+          "oper": "A",
+          "jrkNr": "90",
+          "klKood": "TEHNO_GAAS",
+          "tenaId": "1702",
+          "nimetus": "puudub",
+          "klNimetus": "Võrgu- või mahutigaasi olemasolu",
+          "eh_tehna_id": null,
+          "lisavaartus": "gaas/0"
+        },
+        {
+          "oper": "A",
+          "jrkNr": "60",
+          "klKood": "TEHNO_ENERGIA",
+          "tenaId": "2602",
+          "nimetus": "puudub",
+          "klNimetus": "Energiakandja",
+          "eh_tehna_id": null,
+          "lisavaartus": "kytuseliik/0"
+        },
+        {
+          "oper": "A",
+          "jrkNr": "10",
+          "klKood": "TEHNO_ELEKLIIK",
+          "tenaId": "2303",
+          "nimetus": "võrk",
+          "klNimetus": "Elektrisüsteemi liik",
+          "eh_tehna_id": null,
+          "lisavaartus": "elekter/1"
+        },
+        {
+          "oper": "A",
+          "jrkNr": "40",
+          "klKood": "TEHNO_SOOJAVLIIK",
+          "tenaId": "2402",
+          "nimetus": "puudub",
+          "klNimetus": "Soojusvarustuse liik",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "50",
+          "klKood": "TEHNO_SOOJUSA",
+          "tenaId": "2502",
+          "nimetus": "puudub",
+          "klNimetus": "Soojusallikas",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        }
+      ]
+    }
+  }
+}

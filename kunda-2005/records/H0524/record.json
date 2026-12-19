@@ -1,0 +1,561 @@
+{
+  "id": "H0524",
+  "target": "2005-06",
+  "summary": "A small block-built store, about 17.6 × 10.8 m, at the north-east corner of the service yard of Pargi tn 30, just off the north end of the long store shed. In summer 2005 it shows as an even pale roof with three or four cars parked on the yard before its north side. Photos of 2014 and 2017 show a low grey asbestos-cement roof falling to the south, white plastered south and east walls without openings and an open or door front under the north eave toward the yard. It is the register building 'ladu' (store) 108004484, of block walls with plaster. No building year was found.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP",
+    "EHR"
+  ],
+  "reason": "The 2005 orthophoto shows the pale roof on the 2006 map outline; it is there before 2000 and in 2009.",
+  "linked_ids": [
+    "L0694",
+    "H0538",
+    "H0494",
+    "H0561"
+  ],
+  "conflicts": [
+    "The register gives the two stores of this address only as points at one place; this one is matched to code 108004484 by its footprint (178 m² against 189 m² mapped) and block walls.",
+    "Height 4.1 m in the 2009 laser data against 4.8 m in the 2019 model, whose ground level is 0.6 m lower."
+  ],
+  "follow_up": [
+    "A ground view of the north front for the number of door bays.",
+    "Building year and use in 2005."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/H0524/inputs/aerial-2005.png",
+        "query": "Direct inspection at 4×",
+        "outcome": "Even pale roof about 18 × 11 m, long axis east-north-east. Shadow on the east end. Three or four cars side by side on the yard north of it, and a dark vehicle at its north-west corner. Grass south and east.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/H0524/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Side-by-side with 2005",
+        "outcome": "Earlier: same pale roof. 2009: same roof.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/H0524/inputs/index.png",
+        "query": "Outline and neighbours",
+        "outcome": "Outline fits the roof (overlap 0.82). The long shed H0538 is 1.2 m south-west; the garage row H0494 17.5 m north.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=Kunda%20%22Pargi%2030%22%20garaa%C5%BE%20kontor%20O%C3%9C%20Kunda%20linn%20Pargi%20tn%2030",
+        "query": "Kunda \"Pargi 30\" garaaž kontor OÜ Kunda linn Pargi tn 30 (run with the session search tool; one search serves all buildings of this address, here the small store)",
+        "outcome": "Housing associations on Pargi street and unrelated companies only; nothing on this yard.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%22Pargi%2030%22%20%D0%B3%D0%B0%D1%80%D0%B0%D0%B6%20%D0%BA%D0%BE%D0%BD%D1%82%D0%BE%D1%80%D0%B0%20%D1%84%D0%B8%D1%80%D0%BC%D0%B0%20%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%D0%9F%D0%B0%D1%80%D0%B3%D0%B8%2030",
+        "query": "Кунда \"Pargi 30\" гараж контора фирма Кунда Парги 30 (run with the session search tool; one search serves all buildings of this address, here the small store)",
+        "outcome": "No result on this address.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://livekluster.ehr.ee/api/geoinfo/v1/getgeoobjectsbyaddress?address=Kunda%20Pargi%20tn%2030",
+        "query": "Register lookup by address, then record 108004484",
+        "outcome": "108004484: store, footprint 178 m², block walls with plaster, precast concrete parts, asbestos-cement roof, no first-use date, no permits.",
+        "refs": [
+          "EHR"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/H0524/inputs",
+        "query": "brief height record, later_lod2.json, wall_profile_2019.json",
+        "outcome": "2009: ground 53.32 m, 95th percentile of 50 returns 57.39 m. 2019 model: ground 52.71 m, top 57.51 m. Ground 52.8 m on the north, 53.3 m on the east, 53.5 m on the south.",
+        "refs": [
+          "ALS09",
+          "LOD2",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=1307784",
+        "query": "Oblique frames 143293 (2014) and 1307784 (2017) enlarged at full resolution",
+        "outcome": "South and east walls in 2017; north front and roof in 2014. No street-level photo found.",
+        "refs": [
+          "F143293",
+          "F1307784"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/H0524/inputs/aerial-2005.png",
+      "pinpoint": "Whole crop at 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The small pale oblong right of the top of the long pale roof.",
+      "observation": "Even pale roof about 18 × 11 m, long axis east-north-east, with a shadow 2–3 m wide off its east end. On the pale yard north of it three or four cars stand side by side, noses to the building, and a dark vehicle stands at the north-west corner. Grass with a few dark bushes south and east; an orange-brown path runs north–south about 8 m east of it.",
+      "june_use": "Direct evidence for summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/H0524/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Same pale roof.",
+      "june_use": "Older than 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/H0524/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, half scale.",
+      "observation": "Same roof.",
+      "june_use": "No change by 2009.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/H0524/inputs/index.png",
+      "pinpoint": "Teal outline H0524 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Teal outline sits on the roof.",
+      "observation": "Outline 17.6 × 10.8 m, 189 m², long axis 74° east of north.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "EHR": {
+      "kind": "register",
+      "date": "retrieved 2026-12-19",
+      "basis": "Live building register record. Field dates are later than 2005 except first use.",
+      "location": "records/H0524/evidence/ehr.json",
+      "original_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004484",
+      "pinpoint": "EHR code 108004484, API https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108004484",
+      "credit": "Ehitisregister, Maa- ja Ruumiamet",
+      "observation": "Name \"ladu\" (store), use other storage building, existing, no first-use date. Footprint 178 m², gross volume 670 m³, net area 152.6 m². Walls of small or large block with plaster, precast reinforced-concrete parts, asbestos-cement roofing, shallow foundation, mains electricity. The register holds only a point for it, shared with the other store of this address.",
+      "june_use": "Identity, first use and construction type. Technical fields describe the later register state.",
+      "target_supported": false
+    },
+    "F143293": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0524/evidence/F143293-yard-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=143293",
+      "pinpoint": "Crop x 2600–3200, y 1380–1900 of the 6000 × 4000 frame 2014-05-16-09-46-08, enlarged 2×",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 143293",
+      "visual_check": "Oblique from the north, south at the top. The square grey roof left of the long roof.",
+      "observation": "Grey asbestos-cement roof in one low pitch falling away to the south; under the north eave a long dark opening over most of the front, with something stored inside; yard slabs run up to it.",
+      "june_use": "North front and roof, nine years after the target.",
+      "target_supported": false
+    },
+    "F1307784": {
+      "kind": "photo",
+      "date": "2017-06-15",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0524/evidence/F1307784-yard-2017-06-15.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1307784",
+      "pinpoint": "Crop x 3700–4800, y 2500–3200 of the 7952 × 5304 frame 2017-06-15-12-40-38",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1307784",
+      "visual_check": "Oblique looking north-west. The white-walled building with the grey roof in the middle, three dark cars behind it.",
+      "observation": "White plastered south wall about 17 m long and east wall, both without windows or doors, darker at the foot. Grey-white rough roof. Trees at the south-west and north-east corners; three cars parked on the yard north of it.",
+      "june_use": "South and east walls, twelve years after the target.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/H0524/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 53.32 m, upper returns p95 57.39 m from 50 returns, height 4.07 m.",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    },
+    "LOD2": {
+      "kind": "other",
+      "date": "2019 survey, model updated 2021",
+      "basis": "Dates stated in the file.",
+      "location": "records/H0524/inputs/later_lod2.json",
+      "pinpoint": "ETAK 301630 faces",
+      "credit": "Maa- ja Ruumiamet, 3D building model from 2019 low-altitude laser scanning",
+      "observation": "Ground 52.71 m, top 57.51 m.",
+      "june_use": "Later measurement of the shell.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/H0524/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Median ground at 1 m: north side 52.81 m, east end 53.27 m, south side 53.46 m.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "identity_and_use": {
+      "state": "measured_later",
+      "detail": "Small store of Pargi tn 30, register code 108004484.",
+      "refs": [
+        "EHR",
+        "MAP",
+        "A05"
+      ],
+      "values": {}
+    },
+    "june_existence_and_condition": {
+      "state": "observed",
+      "detail": "Standing in summer 2005 with a whole pale roof and cars parked before it.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "inferred",
+      "detail": "Older than 2000; no change seen to 2017.",
+      "refs": [
+        "EARLY",
+        "LATE",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "measured_later",
+      "detail": "Oblong 17.6 × 10.8 m, long axis 74° east of north.",
+      "refs": [
+        "MAP",
+        "A05"
+      ],
+      "values": {
+        "length_m": 17.6,
+        "width_m": 10.8,
+        "axis_deg": 74.1
+      }
+    },
+    "construction_and_materials": {
+      "state": "measured_later",
+      "detail": "Plastered block walls, precast concrete parts, asbestos-cement sheet roof.",
+      "refs": [
+        "EHR",
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "basement_plinth_raised_voids": {
+      "state": "inferred",
+      "detail": "A darker damp band at the foot of the south wall in 2017; no plinth step.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "measured_later",
+      "detail": "One high storey; roof top about 4.1 m above the 2009 ground.",
+      "refs": [
+        "ALS09",
+        "LOD2"
+      ],
+      "values": {
+        "top95_m": 57.39,
+        "ground_m": 53.32
+      }
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "observed",
+      "detail": "Even pale roof in 2005 without ridge line; later views show one low pitch falling south.",
+      "refs": [
+        "A05",
+        "F143293"
+      ],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "inferred",
+      "detail": "North front toward the yard: a long dark opening under the eave in 2014.",
+      "refs": [
+        "F143293"
+      ],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "inferred",
+      "detail": "South wall: white plaster without openings in 2017.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "left_return": {
+      "state": "inferred",
+      "detail": "East wall: white plaster without openings in 2017.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "right_return": {
+      "state": "unknown",
+      "detail": "West end, 1.2 m from the long shed: not seen.",
+      "refs": [
+        "F143293"
+      ],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "not_applicable",
+      "detail": "Single block.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "window_and_door_schedule": {
+      "state": "unknown",
+      "detail": "No windows seen; the bays of the north front cannot be counted.",
+      "refs": [
+        "F143293"
+      ],
+      "values": {}
+    },
+    "balconies_galleries_canopies": {
+      "state": "not_applicable",
+      "detail": "Store without such parts.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "inferred",
+      "detail": "Entered from the yard on the north at slab level.",
+      "refs": [
+        "F143293"
+      ],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "unknown",
+      "detail": "White plaster in 2017; the 2005 wall colour cannot be read from above.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "not_applicable",
+      "detail": "Store; no sign in any view.",
+      "refs": [
+        "F1307784"
+      ],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "measured_later",
+      "detail": "Mains electricity only.",
+      "refs": [
+        "EHR"
+      ],
+      "values": {}
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "measured_later",
+      "detail": "Ground about 0.6 m higher on the south side than on the north.",
+      "refs": [
+        "WALL19"
+      ],
+      "values": {}
+    },
+    "route_to_street_and_next_junction": {
+      "state": "observed",
+      "detail": "Reached across the service yard from its south gate; the yard's north-east corner lies before the front.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "observed",
+      "detail": "Pale hard yard on the north used for parking; grass on the south and east.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "unknown",
+      "detail": "No pole or lamp can be made out at the store in 2005.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "unknown",
+      "detail": "Whether the gap between the store and the garage row was fenced in 2005 cannot be seen.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "observed",
+      "detail": "Closes the north-east corner of the service yard.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "not_applicable",
+      "detail": "Service yard building.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "observed",
+      "detail": "A few dark bushes off the south-east corner; an orange-brown footpath crosses the field 8 m east.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "observed",
+      "detail": "Long shed 1.2 m south-west; garage row 17.5 m north.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "observed",
+      "detail": "Summer; three or four cars side by side north of the store and one dark vehicle at its north-west corner.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "measured_later",
+      "detail": "Net floor area 153 m².",
+      "refs": [
+        "EHR"
+      ],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "inferred",
+      "detail": "Roof plan of 2005 matches the store seen in 2014 and 2017, down to the parking place north of it.",
+      "refs": [
+        "A05",
+        "F143293",
+        "F1307784"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [],
+  "shared_object_refs": [
+    "O-L0694-YARD"
+  ],
+  "parts": [
+    {
+      "id": "P-ROOF",
+      "name": "Roof",
+      "position": "Whole plan",
+      "description": "One low pitch falling south, pale sheets.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F143293"
+      ],
+      "values": {
+        "model_colour": "pale grey sheet"
+      },
+      "confidence": "medium"
+    }
+  ],
+  "validation": [
+    {
+      "test": "2006 outline against the 2005 roof",
+      "result": "Outline covers the roof; overlap 0.82.",
+      "limitation": "Roof overhang.",
+      "refs": [
+        "MAP",
+        "A05"
+      ]
+    },
+    {
+      "test": "2005 roof against the 2014 and 2017 views",
+      "result": "Same building in the same place.",
+      "limitation": "Walls only seen later.",
+      "refs": [
+        "A05",
+        "F143293",
+        "F1307784"
+      ]
+    }
+  ],
+  "model_limit": "volume"
+}

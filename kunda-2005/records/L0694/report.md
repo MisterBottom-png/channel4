@@ -62,17 +62,17 @@ Office two storeys, top 60.4 m, about 7–8 m above the yard. Garage wings one h
 
 2005: dark grey office roof, red garage roofs with a pale cross line. Later views show the office roof as a single low pitch falling to the yard with one hatch, and the red roofs as low single pitches falling to the yard with a white parapet at the cross line. [A05, F148083, F1307784]
 
-### Street or primary face  ·  unknown
+### Street or primary face  ·  inferred
 
-West wall along the side road: not seen in any source; only a grass strip and paths in front of it in 2005. [A05]
+West wall along the side road, from the 2014 view: office with a pink lower floor and a green upper band holding about ten windows; a paved pad with an entrance at the north end of the office; garage wing wall white and blank. In 2005 three short paths cross the grass strip to this wall and a pale pad lies at the same north end. [F143293Y, A05]
 
 ### Opposite face  ·  inferred
 
 Yard side of the west wing, as in 2014–2017: office with about seven windows on each floor and a door with a canopy near the middle; garage part with two wide doors. [F148083, F1307784]
 
-### Left return  ·  unknown
+### Left return  ·  inferred
 
-North wall of the east arm toward the lawn: hidden in both obliques; a plain shadow line in 2005. [A05, F1307784]
+North wall of the east arm toward the lawn: white, blank, with a grey band under the eave in 2014. [F143293Y]
 
 ### Right return  ·  inferred
 
@@ -197,7 +197,7 @@ Roof colours, the cross line and the plan of 2005 match the 2014 and 2017 views 
 - **refs**  ["A05", "F148083"]
 - **values**  {}
 - **confidence**  medium
-- **also seen from**  []
+- **also seen from**  ["H0538", "H0524", "H0561"]
 
 ## Validation
 
@@ -229,7 +229,7 @@ Roof colours, the cross line and the plan of 2005 match the 2014 and 2017 views 
 
 - Who used the office in 2005 and whether there was a sign on the road side.
 
-- West wall toward the side road: no view of it found.
+- Whether the green and pink road-side finish of 2014 was there in 2005.
 
 - Whether the pink gable and white walls were already so in 2005.
 
@@ -292,6 +292,14 @@ Crop x 3400–4700, y 2200–2850 of the 7952 × 5304 frame 2017-06-15-12-40-38
 As in 2014; the two timber doors are now grey sheet doors, and the east arm shows six grey doors. Office yard wall: about seven windows on the upper floor and a canopy over a door. The gable is pink with a dark red verge and base strip. Two small trees on the road side of the north–south wing.  
 Oblique looking north-west. Same building; a grey car in the yard by the office.  
 Clearest view; door colours here are later than 2005.
+
+### F143293Y · 2014-05-16
+
+records/L0694/evidence/F143293-yard-2014-05-16.jpg  
+Crop x 2600–3200, y 1380–1900 of the 6000 × 4000 frame 2014-05-16-09-46-08, enlarged 2×  
+Road-side wall of the office: lower floor pink, upper floor a green band with about ten windows; at the north end of the office a paved pad and a dark entrance. North wall of the east arm white and blank with a grey band below the eave. Road-side wall of the garage wing white and blank with two small trees before it.  
+Oblique from the north, south at the top. The red L-shaped roof at the bottom, the grey office roof at right with its road side toward the viewer.  
+Only view of the west and north walls, nine years after the target.
 
 ### ALS09 · 2009
 
@@ -375,4 +383,4 @@ brief height record, later_lod2.json, wall_profile_2019.json
 
 https://fotoladu.maaruum.ee/?foto=1307784  
 Oblique frames 148083 (2014) and 1307784 (2017) enlarged at full resolution  
-Yard side of both wings and the south gable are clear in both. The west wall toward the road and the north wall are not seen. No street-level photo and nothing older than 2009 found.
+Yard side of both wings and the south gable are clear in both. The west and north walls are seen only in frame 143293 of 2014. No street-level photo and nothing older than 2009 found.

@@ -400,7 +400,7 @@ G0414,conflicts,"A bare sandy patch about 8 m across lies near 641878 E, 6598899
 G0414,conflicts,"The lawn south of the kindergarten shows straight-edged panels of different green (mown against unmown, or old plot bounds); their meaning in 2005 is open."
 L0694,follow_up,Year of building and first user (most likely a Soviet-era motor depot or town service yard); the register has no first-use date.
 L0694,follow_up,Who used the office in 2005 and whether there was a sign on the road side.
-L0694,follow_up,West wall toward the side road: no view of it found.
+L0694,follow_up,Whether the green and pink road-side finish of 2014 was there in 2005.
 L0694,follow_up,Whether the pink gable and white walls were already so in 2005.
 L0694,follow_up,File H0541 as the office part of this building; file H0494 as the separate 46-box garage row.
 L0694,conflicts,"The brief calls the kind 'residential or public'; the register says garage-office, other industrial building, and the photos agree with the register."
@@ -410,6 +410,27 @@ L0694,conflicts,"The register gives length 71.3 m and width 50.0 m, which are th
 L0694,conflicts,Before 2000 the whole roof was pale; the red covering came between that image and 2005.
 H0541,follow_up,"All open points on the office (road-side wall, 2005 wall colours, user) are kept in the L0694 record."
 H0541,conflicts,"The 2006 map drew the office as its own shape, the later survey as one L-shaped building with the garages; both describe the same walls."
+H0494,follow_up,"A ground photo of either door side from before 2010, for door colours and numbers in 2005."
+H0494,follow_up,Year of building; the register has no first-use date.
+H0494,follow_up,Whether the dark north-east roof patch of 2005 is the same repair as the dark sheets seen there in 2017.
+H0494,follow_up,The east end wall is not seen in any view.
+H0494,conflicts,"The 2006 map shape (120.6 × 27.8 m box, 1,517 m²) joins this row to the red-roofed L-shaped garage wings of Pargi tn 30. The register separates them: the row is 967 m² in its polygon. Only the row is modelled here."
+H0494,conflicts,"The 2009 height value of 4.9 m comes from returns over the whole 2006 shape, including the higher red-roofed wing; the 2019 model gives the row 3.4 m."
+H0494,conflicts,Register footprint 991 m² against 967 m² polygon area.
+H0494,conflicts,The register calls the roofing 'eterniit' (asbestos cement) while the photos show many dark patches that look like roofing felt.
+H0524,follow_up,A ground view of the north front for the number of door bays.
+H0524,follow_up,Building year and use in 2005.
+H0524,conflicts,The register gives the two stores of this address only as points at one place; this one is matched to code 108004484 by its footprint (178 m² against 189 m² mapped) and block walls.
+H0524,conflicts,"Height 4.1 m in the 2009 laser data against 4.8 m in the 2019 model, whose ground level is 0.6 m lower."
+H0538,follow_up,A ground view of the west side for the door bays.
+H0538,follow_up,Building year and what was stored here in 2005.
+H0538,follow_up,East wall toward the field: hidden by bushes in 2017.
+H0538,conflicts,The register gives the two stores of this address only as points at one place; this shed is matched to code 108004483 by its footprint (517 m² against 531 m² mapped) and timber structure.
+H0538,conflicts,Height 3.9 m in the 2009 laser data against 4.7 m in the 2019 model; the model's ground level is 0.9 m lower.
+H0561,follow_up,"A ground view of the yard entrance from Pargi street, for the gate itself and the hut's door and window."
+H0561,follow_up,Whether a gate or barrier stood here in 2005.
+H0561,conflicts,"The 2019 model gives a top 4.2 m above ground, too high for this hut; tree returns are the likely cause. No height is taken from it."
+H0561,conflicts,2006 map shape 5.2 × 3.0 m against register polygon 4.7 × 3.1 m.
 H0514,follow_up,"Find any photograph of the north-west entrance face. Try the Facebook group ""Koidu 87 Kunda"" found in a search (not opened; do not request access to a closed group)."
 H0514,follow_up,Find a 2003–2007 view of the walls.
 H0514,follow_up,Identify the red-orange elongated object at the roadside north of the block in 2005.
