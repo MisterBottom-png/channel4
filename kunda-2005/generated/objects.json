@@ -155,5 +155,58 @@
     "confidence": "medium",
     "also_seen_from": [],
     "owner": "H0364"
+  },
+  {
+    "id": "O-H0417-LANE-NW",
+    "name": "Parking lane along the north-west side of Mäe 22",
+    "position": "Between Mäe 22 and the Koidu blocks, with a lawn island",
+    "description": "Pale paved lane with about seven parked vehicles in 2005. Present before 2000 and in 2009. Kerbs and material not resolved.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [
+      "H0514",
+      "H0402"
+    ],
+    "owner": "H0417"
+  },
+  {
+    "id": "O-H0417-COURT-SE",
+    "name": "Courtyard path grid and lawn panels between Mäe 22 and Mäe 18",
+    "position": "South-east of the block, about 30 m deep",
+    "description": "Footpath parallel to the block, four entrance paths and cross paths dividing lawn panels. Layout older than 2000. Tree crowns in 2005.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [
+      "H0491"
+    ],
+    "owner": "H0417"
+  },
+  {
+    "id": "O-H0417-ROUND-PATCH",
+    "name": "Round sand-coloured patch in the courtyard",
+    "position": "Courtyard between Mäe 22 and Mäe 18",
+    "description": "About 7 m across in the 2005 aerial. Read as a sandpit or worn play spot; what stood on it is not established. Not found again in the 2009 mosaic at 1 m.",
+    "status": "inferred",
+    "refs": [
+      "A05"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [
+      "H0491"
+    ],
+    "owner": "H0417"
   }
 ]

@@ -7,7 +7,7 @@ Last updated 2026-12-19, first research session.
 - All five packs installed. `python3 mobile.py check` reports 1,747 of 1,747 original files.
 - Use the virtual environment: `.venv/bin/python kunda.py ...` (Pillow, shapely, pyproj, requests installed).
 - Filed: H0409 Mäe tn 16 (present, model limit volume) and H0364 Mäe tn 20 (present, model limit partial_detail).
-- Current: H0417 Mäe tn 22. Opened and prepared, record not yet written. Its register record and all annual reports of association 80113853 are saved in records/H0417/evidence. The reports contain no narrative of works. The register lists the wall finish as render, so the block was insulated or rendered at some later date that still has to be found.
+- Filed: H0417 Mäe tn 22 (present, model limit volume). South-east face known from a 2014 oblique (six balcony stacks, four entrances). North-west face not seen in any source. A loan of about 795,000 kroons was outstanding at the end of 2008 (ran to October 2018); what it paid for is open. Balcony railings renovated 2020.
 - Everything else is open: 1,198 structures and 315 squares.
 
 ## New town-wide resources made this session
@@ -26,7 +26,7 @@ Last updated 2026-12-19, first research session.
 
 ## Next steps
 
-1. H0417 Mäe tn 22. No 2005 wall view found yet. Frames 204_0476 and 204_0477 (3 October 2005) look WEST from behind Mäe 20, but by bearing they show the Koidu street blocks H0514 and H0402 (white panels, orange-red infill, blank north-east gables), which makes them dated 2005 wall views for those two records. Mäe 22 is hidden behind Mäe 20 in them.
+1. H0417 is filed. Open leads: a view of its north-west face, the purpose of the pre-2009 loan, Russian-language searches (engine returned empty lists), the Orthodox congregation listed at the address. Frames 204_0476 and 204_0477 (3 October 2005) look WEST from behind Mäe 20 and show the Koidu blocks H0514 and H0402 (white panels, orange-red infill, blank north-east gables): use them as dated 2005 wall views for those two records.
 2. Reopen H0409 when a 2003–2007 wall photograph turns up. Its follow-up list has the concrete leads.
 3. H0384 Mäe 14: it is hidden behind Mäe 20 in the October 2005 frames. Frame 204_0473 looks EAST and shows the next block of the northern row east of Mäe 20, not Mäe 14. It was repainted with colour fields by June 2010.
 4. Then continue with `kunda.py next` through H0384 Mäe 14, H0491 Mäe 18, H0417 Mäe 22, the hall H0479 and so on. For each: register record, association reports, the three aerials, a north and a south 2014 frame, then searches in Estonian and Russian.
@@ -43,10 +43,3 @@ Last updated 2026-12-19, first research session.
 - A finding marked `observed` needs at least one source with `target_supported` true.
 - A parts or objects entry cannot use the status `unknown`. Leave the part out and note it in `follow_up`.
 - `research/tools/websearch.py "query"` runs a search with a recordable address and retries.
-
-## H0417 notes so far (not yet in its record)
-
-- 2005 orthophoto (records/H0417/inputs/aerial-2005.png, viewed at 4×): grey flat roof, long axis about 49°. North-west side has a lane with parked cars. South-east side has four entrance paths and a courtyard with a round sand patch and trees, shared with Mäe 18. Mäe 18 has a dark roof with pale patches and a separate grey-roofed part at its south-west end.
-- Register 108004496: "elamu 60-korteriline", first use 1983, 5 storeys, 151 rooms, polygon 76.3 × 11.5 m.
-- 2019 ground: north-west side 48.48 m at 1 m, south-east side about 48.9 m, so the site falls to the north-west.
-- Frame 144039 (16 May 2014, looking east) shows only roofs and south-west gables of Mäe 22 and Mäe 18. A frame looking north-west or south-east is still needed for the long faces. Run `research/tools/prep.py ID <dir>` first for each new building; it gathers register, association, heights and aerial sheets in one step.
