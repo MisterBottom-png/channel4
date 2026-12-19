@@ -1,0 +1,571 @@
+{
+  "id": "H0290",
+  "target": "2005-06",
+  "summary": "A narrow single-storey building about 14.7 × 5.4 m stood in summer 2005 between the house Koidu tn 77 and the west wing of the kindergarten at Koidu tn 75, with a pale roof and a dark mass at its north end. It appears before 2000 and on the 2006 map. In 2009 its site is bare sand and in 2014 it is kindergarten lawn with sandpits, so it was removed between 2006 and 2009. Its use, walls and height are not documented; it is taken to have been a kindergarten store or shed.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "MAP"
+  ],
+  "reason": "The 2005 orthophoto shows a pale roof on the mapped outline, a roof stands there before 2000, and the 2006 map still draws the building.",
+  "linked_ids": [
+    "H0304",
+    "H0265",
+    "H0268"
+  ],
+  "conflicts": [
+    "The building is absent from the 2009 mosaic and all later sources, so no later photograph or height survey can describe it.",
+    "The 2005 image shows a dark irregular mass at the north end of the roof; it may be a tree, a ruined or unroofed part, or a lower dark-roofed part."
+  ],
+  "follow_up": [
+    "Search kindergarten histories and photographs (Kunda lasteaed Kelluke, Koidu 75) from before 2009 for views of the west yard; this building should appear behind the west wing.",
+    "Find the kindergarten ground works of about 2008–2009 (procurement or council minutes) that removed it.",
+    "Establish its height and wall material from any ground photograph. No survey covers it.",
+    "Open the Yandex Maps gallery and the kindergarten's own web and Facebook galleries for old yard photographs."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/H0290/inputs/aerial-2005.png",
+        "query": "Direct inspection at 4× of the roof and its surroundings",
+        "outcome": "Narrow pale roof, east shadow, dark mass at the north end and sand patches recorded.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/H0290/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Side-by-side comparison with 2005",
+        "outcome": "Present before 2000 and in 2005, absent in 2009.",
+        "refs": [
+          "EARLY",
+          "A05",
+          "LATE"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/H0290/inputs/index.png",
+        "query": "Outline and neighbour labels",
+        "outcome": "Outline fits the pale roof. No register or current map identifier.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://fotoladu.maaruum.ee/",
+        "query": "Frames identified for the neighbouring plot Koidu tn 77",
+        "outcome": "The collection begins in 2009, after the removal. Frame 143620 (2014) shows the cleared site.",
+        "refs": [
+          "F143620"
+        ]
+      },
+      {
+        "where": "https://html.duckduckgo.com/html/?q=Kunda%20lasteaed%20%22Koidu%2075%22%20kuur%20lammutamine",
+        "query": "Kunda lasteaed \"Koidu 75\" kuur lammutamine",
+        "outcome": "Five results: the kindergarten's own pages (lasteaedkelluke.ee), the municipality page, a place listing and the Estonian Wikipedia article on Koidu tänav in Kunda. None opened yet; none is a period photograph in the result list.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://html.duckduckgo.com/html/?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%D0%B4%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%B0%D0%B4%20Kelluke%20Koidu%2075%20%D1%84%D0%BE%D1%82%D0%BE%202005",
+        "query": "Кунда детский сад Kelluke Koidu 75 фото 2005",
+        "outcome": "Ten results: the PhotoBuildings catalogue entry for Koidu 75 (project 211-1-146, two storeys, kindergarten Kelluke; the entry carries no photograph), a Yandex Maps gallery of the kindergarten (not opened), the kindergarten's Facebook and web pages and the Russian Wikipedia article on Kunda. No 2005 image seen in this session.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://livekluster.ehr.ee/ui/ehr/v1/",
+        "query": "Register link for this outline in the brief",
+        "outcome": "The brief carries no register code. No construction or demolition record read.",
+        "refs": [
+          "MAP"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/H0290/inputs",
+        "query": "brief height record and wall_profile_2019.json",
+        "outcome": "Ground about 43.0–43.3 m. No building height exists in either survey.",
+        "refs": [
+          "ALS09",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=143620",
+        "query": "Full-resolution tiles of the 2014 frame over the site",
+        "outcome": "Cleared lawn only.",
+        "refs": [
+          "F143620"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/H0290/inputs/aerial-2005.png",
+      "pinpoint": "0.5 m orthophoto crop viewed at 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The narrow pale roof between the square house roof to the west and the long dark kindergarten roof to the east.",
+      "observation": "Pale grey-white rectangular roof about 14 × 5 m with its long side north–south, 15 m east of the house roof of Koidu tn 77 and about 16 m west of the kindergarten's west wing. A narrow shadow along its east side. A dark irregular mass about 6 m across at its north end. Bare sand patches lie between it and the kindergarten. A straight dark hedge or fence line runs north–south just west of it.",
+      "june_use": "Shows the building standing in summer 2005. Roof only.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/H0290/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, 1 m composite.",
+      "observation": "A bright narrow roof at the same place west of the kindergarten wing, lying north–south.",
+      "june_use": "Shows the building existed before 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/H0290/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, 1 m mosaic. The kindergarten wing and the house Koidu tn 77 fix the position.",
+      "observation": "No roof at the place. A broad strip of bare sand runs along the west side of the kindergarten across the site.",
+      "june_use": "Dates the removal to 2009 at the latest.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/H0290/inputs/index.png",
+      "pinpoint": "Teal outline H0290 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "North up. The outline lies on the narrow pale roof.",
+      "observation": "Mapped rectangle 14.7 × 5.4 m, 78.1 m², long axis 172°. Ancillary or production building. No current topographic or register identifier. Gap to H0304 15.1 m and to the kindergarten H0265 16.3 m.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "F143620": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0304/evidence/F143620-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=143620",
+      "pinpoint": "Crop x 2700–3300, y 2650–3150 of frame 2014-05-16-09-50-30, lower part, east of the house plot",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 143620",
+      "visual_check": "Near-vertical view with west at the top. The house Koidu tn 77 and the kindergarten fix the site.",
+      "observation": "The site is mown kindergarten lawn with a row of sandpits and play frames. No building or foundation shows.",
+      "june_use": "Confirms the building was gone by 2014.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/H0290/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Ground on the former site in 2019: 42.94 m on the east side, 43.33 m on the west side, about 43.0 m at both ends.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/H0290/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 43.2 m. No building returns, which agrees with the building being gone in 2009.",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "identity_and_use": {
+      "state": "inferred",
+      "detail": "Narrow ancillary building on the kindergarten side of the boundary line, listed under Koidu tn 75. Taken to be a store or shed of the kindergarten; not documented.",
+      "refs": [
+        "MAP",
+        "A05"
+      ],
+      "values": {}
+    },
+    "june_existence_and_condition": {
+      "state": "observed",
+      "detail": "Standing with an intact pale roof in the 2005 summer orthophoto. Gone by 2009.",
+      "refs": [
+        "A05",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "observed",
+      "detail": "Present before 2000, in 2005 and on the 2006 map; site cleared to bare sand in the 2009 mosaic; lawn and sandpits in 2014.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "MAP",
+        "LATE",
+        "F143620"
+      ],
+      "values": {
+        "removed_after_year": 2006,
+        "removed_by_year": 2009
+      }
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "measured_later",
+      "detail": "Rectangle 14.7 × 5.4 m on the 2006 map, long axis 172° (nearly north–south). The 2005 roof fits it.",
+      "refs": [
+        "MAP",
+        "A05"
+      ],
+      "values": {
+        "length_m": 14.7,
+        "width_m": 5.4,
+        "axis_bearing_deg": 172.1,
+        "polygon_area_m2": 78.1
+      }
+    },
+    "construction_and_materials": {
+      "state": "unknown",
+      "detail": "No view of the walls exists in the sources inspected.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "basement_plinth_raised_voids": {
+      "state": "unknown",
+      "detail": "Nothing can be said from a roof-only view.",
+      "refs": [
+        "A05",
+        "WALL19"
+      ],
+      "values": {}
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "unknown",
+      "detail": "Taken as one storey from its 5.4 m width and short shadow; not measured.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "unknown",
+      "detail": "Pale even roof in 2005 without a visible ridge line at 0.5 m, so a low mono-pitch or shallow gable. No height: the building was gone before the 2009 survey.",
+      "refs": [
+        "A05",
+        "ALS09"
+      ],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "unknown",
+      "detail": "East long side, toward the kindergarten. Only its narrow shadow is seen.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "unknown",
+      "detail": "West long side, toward the boundary line and Koidu tn 77. Unseen.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "left_return": {
+      "state": "unknown",
+      "detail": "South end, 5.4 m. Unseen.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "right_return": {
+      "state": "unknown",
+      "detail": "North end, covered by the dark mass in 2005.",
+      "refs": [
+        "A05",
+        "EARLY"
+      ],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "unknown",
+      "detail": "The dark mass at the north end in 2005 may be a further part of the building or a tree.",
+      "refs": [
+        "A05",
+        "EARLY"
+      ],
+      "values": {}
+    },
+    "window_and_door_schedule": {
+      "state": "unknown",
+      "detail": "No opening seen in any source.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "balconies_galleries_canopies": {
+      "state": "not_applicable",
+      "detail": "Narrow single-storey shed-type building.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "unknown",
+      "detail": "Door side not known; the sand patches on the east side suggest use from the kindergarten side.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "unknown",
+      "detail": "Roof pale grey-white in 2005. Walls unseen.",
+      "refs": [
+        "A05",
+        "EARLY"
+      ],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "not_applicable",
+      "detail": "Ancillary building; no sign can be expected to resolve.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "unknown",
+      "detail": "Nothing resolved on or near the roof.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "measured_later",
+      "detail": "Site ground about 43.0–43.3 m in 2019, slightly higher on the west. The ground was reworked in about 2009, so 2005 levels may differ by a few decimetres.",
+      "refs": [
+        "WALL19",
+        "ALS09",
+        "LATE"
+      ],
+      "values": {
+        "ground_2009_m": 43.2
+      }
+    },
+    "route_to_street_and_next_junction": {
+      "state": "observed",
+      "detail": "In 2005 the paved apron round the kindergarten's west wing lies about 10 m east; sand patches link it to the building.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "observed",
+      "detail": "Grass with bare sand patches east of the building in 2005.",
+      "refs": [
+        "A05",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "not_applicable",
+      "detail": "No road or lamp belongs to this spot.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "inferred",
+      "detail": "A straight dark line runs north–south 3–5 m west of the building in 2005, the same hedge or fence line that bounds the Koidu tn 77 plot.",
+      "refs": [
+        "A05",
+        "F143620"
+      ],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "inferred",
+      "detail": "Itself the service building of the kindergarten's west yard.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "observed",
+      "detail": "Round sand patches, read as sandpits, lie east and north-east of the building in 2005, between it and the kindergarten wing.",
+      "refs": [
+        "A05",
+        "LATE"
+      ],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "observed",
+      "detail": "Grass round the building; trees to the north in 2005.",
+      "refs": [
+        "A05",
+        "EARLY"
+      ],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "observed",
+      "detail": "Koidu tn 77 at 15 m west beyond the boundary line; kindergarten west wing at 16 m east.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "observed",
+      "detail": "No vehicle. Full leaf.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "unknown",
+      "detail": "Store, wood shed or play shelter: not decided.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "inferred",
+      "detail": "The mapped outline, the pre-2000 roof and the 2005 roof agree; the 2009 and 2014 images agree on its absence.",
+      "refs": [
+        "A05",
+        "MAP",
+        "EARLY",
+        "LATE"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [
+    {
+      "id": "O-H0290-SANDPITS",
+      "name": "Sand patches west of the kindergarten wing",
+      "position": "Between the building and the kindergarten apron",
+      "description": "Round bare sand patches in the 2005 orthophoto, read as sandpits.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "LATE"
+      ],
+      "values": {},
+      "confidence": "low",
+      "also_seen_from": [
+        "H0265"
+      ]
+    }
+  ],
+  "shared_object_refs": [
+    "O-H0304-BOUNDARY-E"
+  ],
+  "parts": [
+    {
+      "id": "P-ROOF",
+      "name": "Roof",
+      "position": "Whole plan",
+      "description": "Pale grey-white even roof in 2005.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "EARLY"
+      ],
+      "values": {},
+      "confidence": "medium"
+    }
+  ],
+  "validation": [
+    {
+      "test": "Outline against the 2005 roof",
+      "result": "The 14.7 × 5.4 m map rectangle sits on the pale roof.",
+      "limitation": "Map dated 2006.",
+      "refs": [
+        "MAP",
+        "A05"
+      ]
+    },
+    {
+      "test": "Removal date bracket",
+      "result": "Roof in 2005 and on the 2006 map; bare sand in 2009; lawn in 2014.",
+      "limitation": "The 2006 map may repeat older survey data, so removal could be as early as late 2005.",
+      "refs": [
+        "A05",
+        "MAP",
+        "LATE",
+        "F143620"
+      ]
+    }
+  ],
+  "model_limit": "trace"
+}

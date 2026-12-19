@@ -29,7 +29,8 @@
     "Find any view showing whether the swing had a seat or chains in summer 2005.",
     "The coloured patch at the west gable in the 2005 orthophoto (green, orange and yellow pixels near E 641692, N 6598868) is unexplained. Check for play equipment, laundry or planting.",
     "Read the association annual reports from 2009 onward at https://ariregister.rik.ee/est/company/80121539 for the dates of gable insulation and the 2015 car park works.",
-    "East gable has no parts entry because no photograph of it is held. Add one once frame 204_0479 or another dated view has been opened."
+    "East gable has no parts entry because no photograph of it is held. Add one once frame 204_0479 or another dated view has been opened.",
+    "Confirm the type project (111-66-6 per PhotoBuildings) from a plan or the association's documents, then use the series drawings for bay widths and floor heights."
   ],
   "searches": {
     "unmarked_2005": [
@@ -371,6 +372,18 @@
       "observation": "Ground 49.12 m, top 65.99 m, height 16.87 m.",
       "june_use": "Later measurement.",
       "target_supported": false
+    },
+    "PB": {
+      "kind": "document",
+      "date": "read 2026-12-19",
+      "basis": "Date the catalogue page was read. Entry date not shown.",
+      "location": "research/photobuildings/kunda-buildings.tsv",
+      "original_url": "https://photobuildings.com/object/193760/",
+      "pinpoint": "Row \"Mäe, 20\"",
+      "credit": "PhotoBuildings, volunteer building catalogue, CC-BY-SA",
+      "observation": "Lists the building as a five-storey dwelling of type project 111-66-6. No photograph is attached to the entry.",
+      "june_use": "A contributor's attribution of the type project, which would fix panel sizes and layouts if confirmed. Not a document.",
+      "target_supported": false
     }
   },
   "findings": {
@@ -424,11 +437,12 @@
     },
     "construction_and_materials": {
       "state": "measured_later",
-      "detail": "Precast panel block. Register: multilayer reinforced concrete panels. Audit as reported: 300 mm lightweight concrete panels, reinforced concrete floor panels, full unheated cellar with concrete block walls. January 2005 shows horizontal panel bands with separate reddish infill between windows.",
+      "detail": "Precast panel block. Register: multilayer reinforced concrete panels. Audit as reported: 300 mm lightweight concrete panels, reinforced concrete floor panels, full unheated cellar with concrete block walls. January 2005 shows horizontal panel bands with separate reddish infill between windows. A volunteer catalogue (PhotoBuildings) attributes the block to type project 111-66-6; this is unconfirmed.",
       "refs": [
         "EHR",
         "GUIDE",
-        "JAN05A"
+        "JAN05A",
+        "PB"
       ],
       "values": {
         "wall_panel_thickness_2012_mm": 300

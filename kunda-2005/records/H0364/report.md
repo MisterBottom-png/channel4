@@ -45,7 +45,7 @@ Rectangle with a slight step in the register polygon on the south side. Long sid
 
 ### Construction and materials  ·  measured_later
 
-Precast panel block. Register: multilayer reinforced concrete panels. Audit as reported: 300 mm lightweight concrete panels, reinforced concrete floor panels, full unheated cellar with concrete block walls. January 2005 shows horizontal panel bands with separate reddish infill between windows. [EHR, GUIDE, JAN05A]
+Precast panel block. Register: multilayer reinforced concrete panels. Audit as reported: 300 mm lightweight concrete panels, reinforced concrete floor panels, full unheated cellar with concrete block walls. January 2005 shows horizontal panel bands with separate reddish infill between windows. A volunteer catalogue (PhotoBuildings) attributes the block to type project 111-66-6; this is unconfirmed. [EHR, GUIDE, JAN05A, PB]
 
 ~~~json
 {
@@ -447,6 +447,8 @@ The earlier model was matched to frame 204_0477 with picked points on the swing 
 
 - East gable has no parts entry because no photograph of it is held. Add one once frame 204_0479 or another dated view has been opened.
 
+- Confirm the type project (111-66-6 per PhotoBuildings) from a plan or the association's documents, then use the series drawings for bay widths and floor heights.
+
 ## Sources
 
 ### A05 · 2005
@@ -584,6 +586,14 @@ building faces
 Ground 49.12 m, top 65.99 m, height 16.87 m.  
   
 Later measurement.
+
+### PB · read 2026-12-19
+
+research/photobuildings/kunda-buildings.tsv  
+Row "Mäe, 20"  
+Lists the building as a five-storey dwelling of type project 111-66-6. No photograph is attached to the entry.  
+  
+A contributor's attribution of the type project, which would fix panel sizes and layouts if confirmed. Not a document.
 
 ## Search log
 

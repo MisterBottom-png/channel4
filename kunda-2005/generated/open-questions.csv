@@ -6,6 +6,7 @@ H0409,follow_up,Count risers at each of the eight entrances from a ground photog
 H0409,follow_up,Resolve the north lawn objects seen in 2014 near the west half of the courtyard against the rug frames recorded under H0364.
 H0409,follow_up,"Search Meie Kodu, Virumaa Teataja and DIGAR for Mäe 16. dea.digar.ee returned HTTP 403 from this session."
 H0409,follow_up,"Open the flat listings for Mäe 16 on kv.ee (3742913, 3716030, 3794326), kinnisvara24.ee (240084373) and city24.ee (7807023) from a session that is not blocked, and inspect their exterior photographs for steps, plinth and doors. These show the present state only."
+H0409,follow_up,"Confirm the type project (111-133-3 per PhotoBuildings) from a plan or the association's documents, then use the series drawings for bay widths and floor heights."
 H0409,conflicts,"The supplied brief lists a mapped area of 819.9 m² and the register polygon 821 m², while the register field ehitisalunePind gives 891 m². The larger figure may include porches, steps or balcony slabs. Not resolved."
 H0409,conflicts,Register heat source lists both a boiler with liquid fuel and district heating. These are later register entries and say nothing certain about 2005.
 H0364,follow_up,"The association website copies on web.archive.org (galleries of 31-01-05, 03-10-05, 15-02-07, 30-04-07, the work list 2000–2011 and the 2012 energy audit) could not be opened from this session; the proxy reset every connection. The facts taken from them here come from the earlier study text and from six locally stored photographs. Reopen the originals and every other gallery frame, in particular 204_0475, 204_0478, 204_0479, 289_8995 and 302_0284, which are cited by the earlier study but are not stored locally."
@@ -15,6 +16,7 @@ H0364,follow_up,Find any view showing whether the swing had a seat or chains in 
 H0364,follow_up,"The coloured patch at the west gable in the 2005 orthophoto (green, orange and yellow pixels near E 641692, N 6598868) is unexplained. Check for play equipment, laundry or planting."
 H0364,follow_up,Read the association annual reports from 2009 onward at https://ariregister.rik.ee/est/company/80121539 for the dates of gable insulation and the 2015 car park works.
 H0364,follow_up,East gable has no parts entry because no photograph of it is held. Add one once frame 204_0479 or another dated view has been opened.
+H0364,follow_up,"Confirm the type project (111-66-6 per PhotoBuildings) from a plan or the association's documents, then use the series drawings for bay widths and floor heights."
 H0364,conflicts,"Wall description: the 2012 energy audit, as summarised in the earlier study, describes 300 mm lightweight concrete panels, while the register says multilayer reinforced concrete panel. Both kept."
 H0364,conflicts,Height: 2009 laser 16.55 m (66.28 − 49.73) against the 2019 model 16.87 m (65.99 − 49.12). The difference comes from different ground definitions on a site that falls to the north.
 H0364,conflicts,"Rear stair count: the earlier study tested six, seven and eight risers against later laser data without a clear winner."
@@ -27,6 +29,7 @@ H0417,follow_up,Count risers at the eight entrances. The north-west side is abou
 H0417,follow_up,Explain the dark irregular patch on the north-east part of the roof in May 2014 and check whether it existed in 2005; the 2005 orthophoto shows an even grey roof.
 H0417,follow_up,"Find what the loan outstanding in 2008 (about 795,000 kroons, ending October 2018) paid for and when the work was done."
 H0417,follow_up,Repeat the Russian-language searches; the engine returned empty lists in this session.
+H0417,follow_up,"Confirm the type project (111-66-6 per PhotoBuildings) from a plan or the association's documents, then use the series drawings for bay widths and floor heights."
 H0417,conflicts,"Height: 2009 laser gives 16.18 m above a 48.88 m ground, the 2019 model 17.13 m above 48.09 m. The roof tops agree (65.06 and 65.22 m); the site falls to the north-west, so the two use different ground references."
 H0417,conflicts,"A business directory lists a Moscow Patriarchate Orthodox congregation at Mäe tn 22. The register shows residential use only. Whether a flat served as a prayer room in 2005, and whether anything showed outside, is not established."
 H0304,follow_up,"Find a ground or oblique photograph from 2003–2010 showing the walls and roof covering. The Fotoladu 2009, 2010 and 2013 frames have not been checked for this plot."
@@ -42,3 +45,21 @@ H0354,follow_up,"Check the pale square slab on the lawn about 15 m east-south-ea
 H0354,follow_up,Web searches returned no usable result; repeat with another engine.
 H0354,conflicts,"Height: 2009 laser 3.64 m above 44.07 m ground, 2019 model 4.21 m above 43.51 m. The roof tops agree (47.71 and 47.72 m); the ground references differ."
 H0354,conflicts,"No building register entry is linked, so there is no documented year of construction or owner type."
+H0288,follow_up,"Find a ground photograph of the house from 2003–2010 for wall colour, windows and the porch."
+H0288,follow_up,"Establish the wall material; the register says only ""other""."
+H0288,follow_up,Check the 1930 date against pre-war and Soviet-period maps of Kunda.
+H0288,follow_up,"Read the Estonian Wikipedia article on Koidu tänav (Kunda), found in a search, for the street's history and any photographs."
+H0288,follow_up,Searches by address return only the Tallinn street of the same name; search instead by street history and neighbouring landmarks.
+H0288,conflicts,"The register gives first use 1930, well before the surrounding estate; the year is a register entry and has not been checked against any plan or map."
+H0288,conflicts,"Height: surveys give 6.75 m (2009) and 7.5 m (2019) for a one-storey house; tall trees stand against it, so these are not taken as ridge heights without a photograph."
+H0290,follow_up,"Search kindergarten histories and photographs (Kunda lasteaed Kelluke, Koidu 75) from before 2009 for views of the west yard; this building should appear behind the west wing."
+H0290,follow_up,Find the kindergarten ground works of about 2008–2009 (procurement or council minutes) that removed it.
+H0290,follow_up,Establish its height and wall material from any ground photograph. No survey covers it.
+H0290,follow_up,Open the Yandex Maps gallery and the kindergarten's own web and Facebook galleries for old yard photographs.
+H0290,conflicts,"The building is absent from the 2009 mosaic and all later sources, so no later photograph or height survey can describe it."
+H0290,conflicts,"The 2005 image shows a dark irregular mass at the north end of the roof; it may be a tree, a ruined or unroofed part, or a lower dark-roofed part."
+H0268,follow_up,Find a ground photograph showing the south long wall and the east gable.
+H0268,follow_up,"Establish the use in 2005 from a plan, a register history or a resident's account already published."
+H0268,follow_up,Identify the two very small roofs seen in 2005 south-east of this building.
+H0268,conflicts,"Height: 5.75 m (2009) and 6.76 m (2019) above ground that differs by 0.8 m between the two; the plot falls to the north, so the figures use different ground levels."
+H0268,conflicts,"Mapped as ancillary, but the east gable has a door with steps and a pale finished wall, which would also suit a small dwelling."

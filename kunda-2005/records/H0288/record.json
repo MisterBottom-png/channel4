@@ -1,216 +1,680 @@
 {
   "id": "H0288",
   "target": "2005-06",
-  "summary": "",
-  "decision": "",
-  "decision_sources": [],
-  "reason": "",
-  "linked_ids": [],
-  "conflicts": [],
-  "follow_up": [],
+  "summary": "Koidu tn 79 is a single-storey detached house with a gable roof, registered with first use in 1930, on a garden plot north-west of Koidu tn 77. It stood in summer 2005 with a pale roof split along a north–south ridge and a small porch on its east side. A May 2014 oblique shows grey asbestos-cement roof sheet, yellowish walls and the east porch with steps. No 2003–2007 photograph of its walls has been found.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "EHR",
+    "MAP"
+  ],
+  "reason": "The 2005 orthophoto shows the roof on the mapped outline, it appears before 2000 and in 2009, and the register gives first use 1930 for a house that still stands.",
+  "linked_ids": [
+    "H0268",
+    "H0304"
+  ],
+  "conflicts": [
+    "The register gives first use 1930, well before the surrounding estate; the year is a register entry and has not been checked against any plan or map.",
+    "Height: surveys give 6.75 m (2009) and 7.5 m (2019) for a one-storey house; tall trees stand against it, so these are not taken as ridge heights without a photograph."
+  ],
+  "follow_up": [
+    "Find a ground photograph of the house from 2003–2010 for wall colour, windows and the porch.",
+    "Establish the wall material; the register says only \"other\".",
+    "Check the 1930 date against pre-war and Soviet-period maps of Kunda.",
+    "Read the Estonian Wikipedia article on Koidu tänav (Kunda), found in a search, for the street's history and any photographs.",
+    "Searches by address return only the Tallinn street of the same name; search instead by street history and neighbouring landmarks."
+  ],
   "searches": {
-    "unmarked_2005": [],
-    "earlier_later_comparison": [],
-    "map_and_neighbour_check": [],
-    "period_images_ET": [],
-    "period_images_RU": [],
-    "archives_press_video": [],
-    "construction_and_changes": [],
-    "height_and_ground": [],
-    "street_and_adjacent_views": []
+    "unmarked_2005": [
+      {
+        "where": "records/H0288/inputs/aerial-2005.png",
+        "query": "Direct inspection at 4× of the roof and its surroundings",
+        "outcome": "Two-tone roof, east attachment, trees and path recorded.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/H0288/inputs/aerial-1993-2000.png and aerial-2009.png",
+        "query": "Side-by-side comparison with 2005",
+        "outcome": "House present in all three with the same outline.",
+        "refs": [
+          "EARLY",
+          "A05",
+          "LATE"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/H0288/inputs/index.png",
+        "query": "Outline and neighbour labels",
+        "outcome": "Outline fits the roof and porch.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      },
+      {
+        "where": "https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108003941",
+        "query": "EHR code 108003941",
+        "outcome": "Register record saved. Polygon gives the body and porch sizes.",
+        "refs": [
+          "EHR"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://fotoladu.maaruum.ee/",
+        "query": "Frames already identified for the neighbouring plot Koidu tn 77",
+        "outcome": "No frame from 2003–2007. Frames 143620 (2014) and 1032957 (2016) show the house from above.",
+        "refs": [
+          "F143620",
+          "F1032957"
+        ]
+      },
+      {
+        "where": "https://html.duckduckgo.com/html/?q=Kunda%20%22Koidu%2079%22",
+        "query": "Kunda \"Koidu 79\"",
+        "outcome": "Two results, both for Koidu 79 in Tallinn. Nothing for Kunda.",
+        "refs": []
+      },
+      {
+        "where": "https://html.duckduckgo.com/html/?q=Kunda%20%22Koidu%20tn%2079%22%20maja",
+        "query": "Kunda \"Koidu tn 79\" maja",
+        "outcome": "Nine results, all for the Tallinn address of the same name.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://html.duckduckgo.com/html/?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%22Koidu%2079%22%20%D0%B4%D0%BE%D0%BC",
+        "query": "Кунда \"Koidu 79\" дом",
+        "outcome": "Three results, all Tallinn.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108003941",
+        "query": "Register record searched for permits and dated changes",
+        "outcome": "No dated building document in the record.",
+        "refs": [
+          "EHR"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/H0288/inputs",
+        "query": "brief height record, later_lod2.json and wall_profile_2019.json",
+        "outcome": "Ground 43.9–44.5 m. Height figures 6.75 and 7.5 m kept as upper bounds only.",
+        "refs": [
+          "ALS09",
+          "LOD2",
+          "WALL19"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=143620",
+        "query": "Full-resolution tiles of the 2014 and 2016 frames",
+        "outcome": "Roof, east eaves and porch seen. No wall seen face-on.",
+        "refs": [
+          "F143620",
+          "F1032957"
+        ]
+      }
+    ]
   },
-  "sources": {},
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/H0288/inputs/aerial-2005.png",
+      "pinpoint": "0.5 m orthophoto crop viewed at 4×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The roof lies about 40 m west-north-west of the roof of Koidu tn 77 and about 10 m south of a longer beige roof (H0268).",
+      "observation": "Pale roof about 10 × 12 m, its west half white and its east half pale grey, which fits two pitches either side of a north–south ridge. A small pale attachment about 2 × 3 m on the east side. Dense dark tree crowns stand close to the south-west, south and north sides. A narrow path leaves toward the lane to the west. Grass round the house; a large brown cultivated plot lies about 25 m to the east-north-east.",
+      "june_use": "Roof, porch position and planting in summer 2005. Walls not resolved.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/H0288/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, 1 m composite.",
+      "observation": "A bright roof of the same size at the same spot, with a second bright roof to its north. Trees close by.",
+      "june_use": "Shows the house existed before 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/H0288/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, 1 m mosaic.",
+      "observation": "Pale roof with a west-east tone split and the small east attachment, as in 2005. Trees to the south and west.",
+      "june_use": "Shows no change between 2005 and 2009.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/H0288/inputs/index.png",
+      "pinpoint": "Teal outline H0288 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "North up. The outline lies on the pale roof. H0268 and H0304 are labelled.",
+      "observation": "Mapped rectangle 12.8 × 12.2 m, 133.5 m², which encloses the main body and the east porch. Gap to H0268 10.5 m, to H0304 38.2 m.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "EHR": {
+      "kind": "register",
+      "date": "retrieved 2026-12-19",
+      "basis": "Live building register record. Field dates are later than 2005 except first use.",
+      "location": "records/H0288/evidence/ehr.json",
+      "original_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003941",
+      "pinpoint": "EHR code 108003941, API https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108003941",
+      "credit": "Ehitisregister, Maa- ja Ruumiamet",
+      "observation": "Name \"elamu\", detached house, first use 1930, existing, 1 storey, 1 room recorded, gross volume 344 m³, net area 89.2 m², footprint 120 m², polygon 133.3 m². Main body about 10.0 m east–west by 12.7 m north–south (E 641708.8–641718.9, N 6598958.1–6598971.1) with a porch 2.1 × 3.5 m on the east side between N 6598960.3 and 6598963.8. Structure and wall type \"other\", timber floor and roof structure, asbestos-cement roof sheet, stove heating, own water supply.",
+      "june_use": "Identity, first use and construction type. Technical fields describe the later register state.",
+      "target_supported": false
+    },
+    "F143620": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0288/evidence/F143620-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=143620",
+      "pinpoint": "Crop of the full-resolution tile block x 2850–3500, y 2250–2750 of frame 2014-05-16-09-50-30; the house is the left of the two roofs.",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 143620",
+      "visual_check": "Near-vertical view with west at the top and north to the right. Identified by its porch on the east side, as in the register polygon, and by the long outbuilding H0268 to its north.",
+      "observation": "Gable roof of pale grey corrugated sheet with the ridge north–south; the west pitch is in shade. Yellow-ochre walls show under the east eaves. A porch with its own small grey roof projects from the east wall near the south end, with pale steps on its east side and a yellow object beside it. A dark barrel or bin stands at the porch corner. Bare dark soil lies off the south gable. Trees stand to the west.",
+      "june_use": "Roof form, porch and wall tone nine years after the target.",
+      "target_supported": false
+    },
+    "F1032957": {
+      "kind": "photo",
+      "date": "2016-09-09",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/H0288/evidence/F1032957-2016-09-09.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=1032957",
+      "pinpoint": "Crop from the tile block x 4000–5400, y 2700–3900 at half resolution of frame 2016-09-09-10-54-16; the house is at the right edge.",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 1032957",
+      "visual_check": "Oblique view. Identified by the long outbuilding H0268 beside it and the plot's position at the bend of the estate road.",
+      "observation": "Grey corrugated gable roof and the small porch roof seen from above. Mown grass on the plot.",
+      "june_use": "Confirms the roof sheet and porch two years after the first oblique.",
+      "target_supported": false
+    },
+    "ALS09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Survey year in the height record of the brief.",
+      "location": "records/H0288/inputs/brief.json",
+      "pinpoint": "height_record",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning, project height record",
+      "observation": "Ground 44.43 m, upper returns p95 51.18 m from 34 returns, height 6.75 m.",
+      "june_use": "Nearest height survey to 2005.",
+      "target_supported": false
+    },
+    "LOD2": {
+      "kind": "other",
+      "date": "2019 survey, model updated 2021",
+      "basis": "Dates stated in the file.",
+      "location": "records/H0288/inputs/later_lod2.json",
+      "pinpoint": "ETAK 300207 faces",
+      "credit": "Maa- ja Ruumiamet, 3D building model from 2019 low-altitude laser scanning",
+      "observation": "Model ground 43.84 m, top 51.34 m, model height 7.5 m.",
+      "june_use": "Later measurement of the shell.",
+      "target_supported": false
+    },
+    "WALL19": {
+      "kind": "other",
+      "date": "2019",
+      "basis": "Survey year stated in the project relief files.",
+      "location": "records/H0288/inputs/wall_profile_2019.json",
+      "pinpoint": "stations on each outline edge, levels 1 to 6 m outward",
+      "credit": "Maa- ja Ruumiamet, 2019 laser scanning, processed in the project relief pack",
+      "observation": "Median ground 1 m out: west side 44.27 m, north side 43.95 m, east side 44.3–44.45 m, south side 44.45 m. The plot falls about 0.5 m from south to north.",
+      "june_use": "Later ground levels.",
+      "target_supported": false
+    }
+  },
   "findings": {
     "identity_and_use": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
+      "state": "observed",
+      "detail": "Detached dwelling, Koidu tn 79, EHR 108003941, ETAK 300207. The 2005 roof lies on the mapped outline.",
+      "refs": [
+        "A05",
+        "MAP",
+        "EHR"
+      ],
+      "values": {
+        "first_use_year": 1930
+      }
     },
     "june_existence_and_condition": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Standing and roofed in the 2005 summer orthophoto, before 2000 and in 2009. Whether it was lived in during 2005 is not shown by these sources.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "LATE"
+      ],
       "values": {}
     },
     "renovation_timeline": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "No dated work found. Roof sheet in 2014 is the same asbestos-cement type the register lists, so no re-roofing is indicated between 2005 and 2014.",
+      "refs": [
+        "F143620",
+        "EHR",
+        "A05"
+      ],
       "values": {}
     },
     "plan_parts_dimensions_orientation": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
+      "state": "measured_later",
+      "detail": "Main body about 10.0 × 12.7 m with the long side north–south, plus a porch 2.1 × 3.5 m on the east side near the south end. Map rectangle 12.8 × 12.2 m covers both.",
+      "refs": [
+        "EHR",
+        "MAP",
+        "A05"
+      ],
+      "values": {
+        "length_m": 12.7,
+        "width_m": 10.0,
+        "axis_bearing_deg": 1.2,
+        "polygon_area_m2": 133.3
+      }
     },
     "construction_and_materials": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "Register gives \"other\" for structure and wall, timber for floors and roof frame. The wall material has not been seen closely; yellowish wall surfaces in 2014 could be painted board or render.",
+      "refs": [
+        "EHR",
+        "F143620"
+      ],
       "values": {}
     },
     "basement_plinth_raised_voids": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "Hidden under the eaves in both obliques. Shallow foundation per the register.",
+      "refs": [
+        "EHR",
+        "F143620"
+      ],
       "values": {}
     },
     "storeys_datum_floor_pitch": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
+      "state": "measured_later",
+      "detail": "One storey in the register. Porch steps in 2014 show the floor sits a few risers above the ground; count not resolved.",
+      "refs": [
+        "EHR",
+        "F143620"
+      ],
+      "values": {
+        "storeys": 1
+      }
     },
     "roof_heights_form_and_equipment": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "Gable roof with a north–south ridge, seen in 2014 and matching the west–east tone split of the roof in 2005. Corrugated asbestos-cement sheet. No chimney can be picked out with certainty. Ridge height not established; survey heights of 6.75–7.5 m are upper bounds.",
+      "refs": [
+        "A05",
+        "F143620",
+        "EHR",
+        "ALS09"
+      ],
       "values": {}
     },
     "street_or_primary_face": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "East side, with the entrance porch near its south end and yellowish wall under the eaves in 2014. The 2005 attachment at the same place shows the porch existed then.",
+      "refs": [
+        "F143620",
+        "A05",
+        "EHR"
+      ],
       "values": {}
     },
     "opposite_face": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "West side, toward the lane. Screened by trees in every view.",
+      "refs": [
+        "A05",
+        "F143620"
+      ],
       "values": {}
     },
     "left_return": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "South gable. Not seen face-on; trees stand close in 2005.",
+      "refs": [
+        "A05",
+        "F143620"
+      ],
       "values": {}
     },
     "right_return": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "North gable, toward the outbuilding H0268. In shadow in 2005 and hidden in the obliques.",
+      "refs": [
+        "A05",
+        "F1032957"
+      ],
       "values": {}
     },
     "additional_faces_and_wings": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "East porch 2.1 × 3.5 m with its own small roof, present in 2005, 2009, 2014 and 2016.",
+      "refs": [
+        "EHR",
+        "A05",
+        "LATE",
+        "F143620"
+      ],
       "values": {}
     },
     "window_and_door_schedule": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "No opening can be counted from the views available. The door is taken to be in the porch.",
+      "refs": [
+        "F143620"
+      ],
       "values": {}
     },
     "balconies_galleries_canopies": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "not_applicable",
+      "detail": "Single-storey house. The porch is covered under additional parts.",
+      "refs": [
+        "F143620",
+        "EHR"
+      ],
       "values": {}
     },
     "entrances_thresholds_steps_rails": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "Entrance through the east porch with pale steps on its east side in 2014. Steps and rails in 2005 not seen.",
+      "refs": [
+        "F143620",
+        "A05"
+      ],
       "values": {}
     },
     "finish_colours_seams_wear": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "Yellow-ochre wall tone and grey weathered roof sheet in 2014. 2005 wall colour not seen; the roof was pale in 2005.",
+      "refs": [
+        "F143620",
+        "A05"
+      ],
       "values": {}
     },
     "businesses_text_ads_signs": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "not_applicable",
+      "detail": "Private dwelling without any sign in the views.",
+      "refs": [
+        "EHR",
+        "F143620"
+      ],
       "values": {}
     },
     "technical_features_utilities": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "Stove heating per the register implies a chimney, which is not resolved. A pole stands west of the house in 2014; a line to the house is not seen.",
+      "refs": [
+        "EHR",
+        "F143620"
+      ],
       "values": {}
     },
     "ground_slope_drains_retaining_edges": {
-      "state": "",
-      "detail": "",
-      "refs": [],
-      "values": {}
+      "state": "measured_later",
+      "detail": "Ground 44.45 m on the south side falling to 43.95 m on the north side in 2019.",
+      "refs": [
+        "WALL19",
+        "ALS09"
+      ],
+      "values": {
+        "south_ground_2019_m": 44.45,
+        "north_ground_2019_m": 43.95
+      }
     },
     "route_to_street_and_next_junction": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "In 2005 a narrow path runs from the house west to the lane at the edge of the plot, which leads north to the estate road.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
       "values": {}
     },
     "surfaces_paths_kerbs_parking": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "Grass and a narrow earth path in 2005. No paved surface or vehicle at the house.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "lighting_wires_road_furniture": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "A pole west of the house in 2014; not resolved in 2005.",
+      "refs": [
+        "F143620",
+        "A05"
+      ],
       "values": {}
     },
     "fences_gates_boundaries": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "unknown",
+      "detail": "No fence line can be made out round this house in 2005. The 2016 view shows open mown grass.",
+      "refs": [
+        "A05",
+        "F1032957"
+      ],
       "values": {}
     },
     "yards_sheds_garages_service_spaces": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "The long outbuilding H0268 stands 10.5 m to the north. Two very small roofs, each about 3 m, lie north-east of the house in 2005, and a large brown plot beyond them.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
       "values": {}
     },
     "play_sport_rug_frames_benches_bins": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "not_applicable",
+      "detail": "Private garden with nothing of this kind resolved.",
+      "refs": [
+        "A05",
+        "F143620"
+      ],
       "values": {}
     },
     "trees_hedges_lawns_worn_paths": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "2005: large dark crowns against the south-west and south sides and more to the north; grass elsewhere. The trees are still there in 2014.",
+      "refs": [
+        "A05",
+        "F143620"
+      ],
       "values": {}
     },
     "neighbours_sightlines_shared_objects": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "North: outbuilding H0268. East-south-east: Koidu tn 77 at 38 m. The plot is open to the estate road to the north and screened by trees to the west.",
+      "refs": [
+        "A05",
+        "MAP"
+      ],
       "values": {}
     },
     "vehicles_activity_season": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "observed",
+      "detail": "No vehicle. Full leaf.",
+      "refs": [
+        "A05"
+      ],
       "values": {}
     },
     "type_specific_details": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "measured_later",
+      "detail": "Small old dwelling of 89.2 m² with stove heating and its own water supply, older than the panel estate around it.",
+      "refs": [
+        "EHR",
+        "A05"
+      ],
       "values": {}
     },
     "visual_validation": {
-      "state": "",
-      "detail": "",
-      "refs": [],
+      "state": "inferred",
+      "detail": "Roof split, porch position and size agree between the 2005 orthophoto, the register polygon and the 2014 oblique.",
+      "refs": [
+        "A05",
+        "EHR",
+        "F143620"
+      ],
       "values": {}
     }
   },
-  "objects": [],
-  "shared_object_refs": [],
-  "parts": [],
-  "validation": [],
-  "model_limit": ""
+  "objects": [
+    {
+      "id": "O-H0288-TREES",
+      "name": "Tree group round the house",
+      "position": "South-west, south and north of the house",
+      "description": "Dense dark crowns in 2005, still present in 2014.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F143620"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": [
+        "H0268"
+      ]
+    },
+    {
+      "id": "O-H0288-PLOT-E",
+      "name": "Large cultivated plot",
+      "position": "About 25 m east-north-east of the house, about 15 × 28 m",
+      "description": "Brown worked soil in the 2005 orthophoto, between this house and Koidu tn 77.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "LATE"
+      ],
+      "values": {},
+      "confidence": "medium",
+      "also_seen_from": [
+        "H0268",
+        "H0304"
+      ]
+    }
+  ],
+  "shared_object_refs": [
+    "O-H0304-TRACK",
+    "O-H0268-YARD-S",
+    "O-H0268-SMALL-ROOFS"
+  ],
+  "parts": [
+    {
+      "id": "P-ROOF",
+      "name": "Gable roof",
+      "position": "Main body, ridge north–south",
+      "description": "Pale two-tone roof in 2005; grey corrugated asbestos-cement sheet in 2014.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F143620"
+      ],
+      "values": {},
+      "confidence": "medium"
+    },
+    {
+      "id": "P-PORCH",
+      "name": "East porch",
+      "position": "East side near the south end, 2.1 × 3.5 m",
+      "description": "Small roofed porch with steps in 2014; attachment at the same place in 2005.",
+      "status": "observed",
+      "refs": [
+        "A05",
+        "F143620",
+        "EHR"
+      ],
+      "values": {
+        "width_m": 3.5,
+        "depth_m": 2.1
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-E",
+      "name": "East wall",
+      "position": "Bearing 91°, 12.7 m",
+      "description": "Yellow-ochre under the eaves in 2014.",
+      "status": "inferred",
+      "refs": [
+        "F143620"
+      ],
+      "values": {
+        "length_m": 12.7
+      },
+      "confidence": "low"
+    }
+  ],
+  "validation": [
+    {
+      "test": "Outline against independent sources",
+      "result": "Register polygon (10.0 × 12.7 m plus porch) and map rectangle 12.8 × 12.2 m both fit the 2005 roof.",
+      "limitation": "Eaves overhang blurs the edge by about 0.5 m.",
+      "refs": [
+        "EHR",
+        "MAP",
+        "A05"
+      ]
+    },
+    {
+      "test": "Ridge direction",
+      "result": "North–south ridge in the 2014 oblique matches the west–east tone split in 2005 and 2009.",
+      "limitation": "Tone split is indirect.",
+      "refs": [
+        "F143620",
+        "A05",
+        "LATE"
+      ]
+    }
+  ],
+  "model_limit": "volume"
 }

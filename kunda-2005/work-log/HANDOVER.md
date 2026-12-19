@@ -43,3 +43,14 @@ Last updated 2026-12-19, first research session.
 - A finding marked `observed` needs at least one source with `target_supported` true.
 - A parts or objects entry cannot use the status `unknown`. Leave the part out and note it in `follow_up`.
 - `research/tools/websearch.py "query"` runs a search with a recordable address and retries.
+
+
+## Session notes added later on 2026-12-19
+
+- Filed so far: H0409, H0364, H0417, H0304 (Koidu 77 house), H0354 (Koidu 85a brick substation), H0288 (Koidu 79 house), H0268 (its outbuilding), H0290 (kindergarten shed, standing 2005, gone by 2009, model limit trace).
+- New tools: `research/tools/frames.py E N RADIUS out.jpg [years]` lists indexed oblique frames near a point and makes a contact sheet (map points are unreliable, some show forest); `research/tools/rec.py` has helpers for writing records (see any w*.py pattern in the records: sources, findings F(), parts P(), objects O()).
+- Best oblique frames for the Mäe/Koidu estate: 2014-05-16-10-53-53 (id 148083, nex7, looks north-west; crop x300–2100,y700–1500 shows Koidu 83, 85, 87, the substation and Mäe 22, saved in research/fotoladu/img), 2014-05-16-09-50-30 (id 143620, near-vertical, west up; kindergarten and Koidu 77/79), 2016-09-09-10-54-16 (id 1032957, a7r; kindergarten, Koidu 77/79, Mäe 20 area), 2014-05-16-09-56-06 (id 144039).
+- New source: research/photobuildings/kunda-buildings.tsv, 76 catalogue rows with type-project codes per address (volunteer data, unconfirmed). Lead not reachable from this session: arhitektfoto.ee/gallery/387 (plans and photos of the Koidu–Mäe quarter). Try it first in a new session.
+- The kindergarten at Koidu tn 75 is "lasteaed Kelluke" (H0265). Leads: lasteaedkelluke.ee, its Facebook page, a Yandex Maps gallery, et.wikipedia "Koidu tänav (Kunda)".
+- Checker rules learnt: an object's `also_seen_from` list forces every listed, already filed record to carry the object id in `shared_object_refs` (status shows these as issues). When filing H0514, H0402, H0491, H0265, H0257 add the ids that name them: O-H0417-LANE-NW (H0514, H0402), O-H0417-COURT-SE and O-H0417-ROUND-PATCH (H0491), O-H0354-SLAB (H0402), O-H0290-SANDPITS (H0265). Validation `test` text must be at least 4 characters. The same sentence must not repeat across findings.
+- Never list a search in a record unless it was actually run; one slip in H0290 was caught and replaced with the real query and result.

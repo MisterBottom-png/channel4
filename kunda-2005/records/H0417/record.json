@@ -33,7 +33,8 @@
     "Count risers at the eight entrances. The north-west side is about 0.45 m lower than the south-east side in 2019.",
     "Explain the dark irregular patch on the north-east part of the roof in May 2014 and check whether it existed in 2005; the 2005 orthophoto shows an even grey roof.",
     "Find what the loan outstanding in 2008 (about 795,000 kroons, ending October 2018) paid for and when the work was done.",
-    "Repeat the Russian-language searches; the engine returned empty lists in this session."
+    "Repeat the Russian-language searches; the engine returned empty lists in this session.",
+    "Confirm the type project (111-66-6 per PhotoBuildings) from a plan or the association's documents, then use the series drawings for bay widths and floor heights."
   ],
   "searches": {
     "unmarked_2005": [
@@ -306,6 +307,18 @@
       "observation": "Works paid from the repair fund in 2020: balcony railings renovated (2,765 €), sewer pipe repair in the cellar, a sketch drawing for a bin shelter and parking area (50 €), boiler room cleaning and painting. The 2017 report gives the end date of the old loan as 30 October 2018. The 2025 report lists small roof repairs (622 €).",
       "june_use": "Dates later money and works. Says nothing directly about 2005.",
       "target_supported": false
+    },
+    "PB": {
+      "kind": "document",
+      "date": "read 2026-12-19",
+      "basis": "Date the catalogue page was read. Entry date not shown.",
+      "location": "research/photobuildings/kunda-buildings.tsv",
+      "original_url": "https://photobuildings.com/object/193757/",
+      "pinpoint": "Row \"Mäe, 22\"",
+      "credit": "PhotoBuildings, volunteer building catalogue, CC-BY-SA",
+      "observation": "Lists the building as a five-storey dwelling of type project 111-66-6. No photograph is attached to the entry.",
+      "june_use": "A contributor's attribution of the type project, which would fix panel sizes and layouts if confirmed. Not a document.",
+      "target_supported": false
     }
   },
   "findings": {
@@ -359,10 +372,11 @@
     },
     "construction_and_materials": {
       "state": "measured_later",
-      "detail": "Register describes a precast concrete panel block with render as the external finish. The 2014 photograph shows horizontal panel bands. Panel series and thickness are not documented for this house. The register finish is a later entry and does not date the surface.",
+      "detail": "Register describes a precast concrete panel block with render as the external finish. The 2014 photograph shows horizontal panel bands. Panel series and thickness are not documented for this house. The register finish is a later entry and does not date the surface. A volunteer catalogue (PhotoBuildings) attributes the block to type project 111-66-6; this is unconfirmed.",
       "refs": [
         "EHR",
-        "F148083"
+        "F148083",
+        "PB"
       ],
       "values": {}
     },
@@ -682,7 +696,10 @@
       ]
     }
   ],
-  "shared_object_refs": [],
+  "shared_object_refs": [
+    "O-H0354-SLAB",
+    "O-H0354-PATH-SE"
+  ],
   "parts": [
     {
       "id": "P-ROOF",

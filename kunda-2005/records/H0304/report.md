@@ -238,6 +238,10 @@ Position, roof form and east-end part agree between the 2005 orthophoto and the 
 - **confidence**  low
 - **also seen from**  ["H0290", "H0265"]
 
+## Shared object refs
+
+- O-H0288-PLOT-E
+
 ## Validation
 
 - **test**  Outline against independent sources

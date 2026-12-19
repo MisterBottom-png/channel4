@@ -293,5 +293,91 @@
       "H0417"
     ],
     "owner": "H0354"
+  },
+  {
+    "id": "O-H0288-TREES",
+    "name": "Tree group round the house",
+    "position": "South-west, south and north of the house",
+    "description": "Dense dark crowns in 2005, still present in 2014.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F143620"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [
+      "H0268"
+    ],
+    "owner": "H0288"
+  },
+  {
+    "id": "O-H0288-PLOT-E",
+    "name": "Large cultivated plot",
+    "position": "About 25 m east-north-east of the house, about 15 × 28 m",
+    "description": "Brown worked soil in the 2005 orthophoto, between this house and Koidu tn 77.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [
+      "H0268",
+      "H0304"
+    ],
+    "owner": "H0288"
+  },
+  {
+    "id": "O-H0290-SANDPITS",
+    "name": "Sand patches west of the kindergarten wing",
+    "position": "Between the building and the kindergarten apron",
+    "description": "Round bare sand patches in the 2005 orthophoto, read as sandpits.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [
+      "H0265"
+    ],
+    "owner": "H0290"
+  },
+  {
+    "id": "O-H0268-YARD-S",
+    "name": "Bare yard strip along the south wall",
+    "position": "South side, about 14 × 4 m, wider at the south-west corner",
+    "description": "Pale bare earth in 2005 and 2009.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [
+      "H0288"
+    ],
+    "owner": "H0268"
+  },
+  {
+    "id": "O-H0268-SMALL-ROOFS",
+    "name": "Two very small roofs",
+    "position": "One off the east end, one about 12 m south-east",
+    "description": "Each about 3 m across in the 2005 orthophoto. Purpose not established.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "LATE"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [
+      "H0288"
+    ],
+    "owner": "H0268"
   }
 ]

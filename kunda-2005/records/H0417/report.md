@@ -46,7 +46,7 @@ Simple rectangle. Register polygon about 76.3 × 11.5 m, long axis 49° east of 
 
 ### Construction and materials  ·  measured_later
 
-Register describes a precast concrete panel block with render as the external finish. The 2014 photograph shows horizontal panel bands. Panel series and thickness are not documented for this house. The register finish is a later entry and does not date the surface. [EHR, F148083]
+Register describes a precast concrete panel block with render as the external finish. The 2014 photograph shows horizontal panel bands. Panel series and thickness are not documented for this house. The register finish is a later entry and does not date the surface. A volunteer catalogue (PhotoBuildings) attributes the block to type project 111-66-6; this is unconfirmed. [EHR, F148083, PB]
 
 ### Basement plinth raised voids  ·  unknown
 
@@ -330,6 +330,12 @@ Roof outline, four south-east paths and courtyard in the 2005 aerial agree with 
 - **confidence**  low
 - **also seen from**  ["H0491"]
 
+## Shared object refs
+
+- O-H0354-SLAB
+
+- O-H0354-PATH-SE
+
 ## Validation
 
 - **test**  Outline against independent sources
@@ -377,6 +383,8 @@ Roof outline, four south-east paths and courtyard in the 2005 aerial agree with 
 - Find what the loan outstanding in 2008 (about 795,000 kroons, ending October 2018) paid for and when the work was done.
 
 - Repeat the Russian-language searches; the engine returned empty lists in this session.
+
+- Confirm the type project (111-66-6 per PhotoBuildings) from a plan or the association's documents, then use the series drawings for bay widths and floor heights.
 
 ## Sources
 
@@ -475,6 +483,14 @@ Tegevusaruanne page 3 and the notes on loans and expenses
 Works paid from the repair fund in 2020: balcony railings renovated (2,765 €), sewer pipe repair in the cellar, a sketch drawing for a bin shelter and parking area (50 €), boiler room cleaning and painting. The 2017 report gives the end date of the old loan as 30 October 2018. The 2025 report lists small roof repairs (622 €).  
   
 Dates later money and works. Says nothing directly about 2005.
+
+### PB · read 2026-12-19
+
+research/photobuildings/kunda-buildings.tsv  
+Row "Mäe, 22"  
+Lists the building as a five-storey dwelling of type project 111-66-6. No photograph is attached to the entry.  
+  
+A contributor's attribution of the type project, which would fix panel sizes and layouts if confirmed. Not a document.
 
 ## Search log
 

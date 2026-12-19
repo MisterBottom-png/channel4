@@ -623,7 +623,9 @@
       ]
     }
   ],
-  "shared_object_refs": [],
+  "shared_object_refs": [
+    "O-H0288-PLOT-E"
+  ],
   "parts": [
     {
       "id": "P-ROOF",

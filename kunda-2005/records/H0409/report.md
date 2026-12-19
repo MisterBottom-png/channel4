@@ -46,7 +46,7 @@ Simple rectangle. Register polygon 73.40 × 11.19 m, long axis bearing 75.8° ea
 
 ### Construction and materials  ·  measured_later
 
-Register: precast reinforced concrete frame, floors and roof deck, multilayer reinforced concrete external panels, shallow foundation. Photographs from 2014 show horizontal panel bands. This is the later register description of what is taken to be the original structure. The panel series and thickness are not documented for this house; the Mäe 20 audit values must not be copied. [EHR, F143293]
+Register: precast reinforced concrete frame, floors and roof deck, multilayer reinforced concrete external panels, shallow foundation. Photographs from 2014 show horizontal panel bands. This is the later register description of what is taken to be the original structure. The panel series and thickness are not documented for this house; the Mäe 20 audit values must not be copied. A volunteer catalogue (PhotoBuildings) attributes the block to type project 111-133-3; this is unconfirmed. [EHR, F143293, PB]
 
 ### Basement plinth raised voids  ·  unknown
 
@@ -444,6 +444,8 @@ Roof outline, south paths and courtyard in the 2005 aerial agree with the 2014 o
 
 - Open the flat listings for Mäe 16 on kv.ee (3742913, 3716030, 3794326), kinnisvara24.ee (240084373) and city24.ee (7807023) from a session that is not blocked, and inspect their exterior photographs for steps, plinth and doors. These show the present state only.
 
+- Confirm the type project (111-133-3 per PhotoBuildings) from a plan or the association's documents, then use the series drawings for bay widths and floor heights.
+
 ## Sources
 
 ### A05 · 2005
@@ -573,6 +575,14 @@ height_record
 Ground 50.10 m, upper returns p50 65.61 m and p95 66.06 m from 226 returns, height 15.97 m.  
   
 Nearest height survey to 2005.
+
+### PB · read 2026-12-19
+
+research/photobuildings/kunda-buildings.tsv  
+Row "Mäe, 16"  
+Lists the building as a five-storey dwelling of type project 111-133-3. No photograph is attached to the entry.  
+  
+A contributor's attribution of the type project, which would fix panel sizes and layouts if confirmed. Not a document.
 
 ## Search log
 
