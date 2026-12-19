@@ -1,0 +1,752 @@
+{
+  "id": "N0011",
+  "target": "2005-06",
+  "automatic_placement": false,
+  "context_index": {
+    "id": "N0011",
+    "parent": "G0317",
+    "cell": "G0317",
+    "where": "Garden hut on the bushy strip north-west of Kalmistu tee 2c",
+    "why": "Pale roof about 5.5 m square in 2005, 2009 and 2014 with no map outline",
+    "zone": "Western edge",
+    "kind": "Unresolved lead",
+    "action": "check",
+    "bbox": [
+      641619.6,
+      6598309.0,
+      641619.6,
+      6598309.0
+    ],
+    "same_locator": [],
+    "neighbours": [
+      [
+        "H0845",
+        24.64
+      ],
+      [
+        "N0010",
+        48.57
+      ]
+    ],
+    "context": [
+      [
+        "A0942",
+        0.0
+      ],
+      [
+        "R4001",
+        2.84
+      ],
+      [
+        "A0928",
+        8.72
+      ],
+      [
+        "R3864",
+        8.72
+      ],
+      [
+        "A0997",
+        11.72
+      ],
+      [
+        "R3597",
+        11.72
+      ],
+      [
+        "R4002",
+        11.72
+      ],
+      [
+        "A0923",
+        12.22
+      ],
+      [
+        "R3587",
+        12.22
+      ],
+      [
+        "S1414",
+        15.66
+      ],
+      [
+        "R3968",
+        29.12
+      ],
+      [
+        "S1440",
+        34.42
+      ],
+      [
+        "A0977",
+        53.4
+      ],
+      [
+        "R3829",
+        53.4
+      ],
+      [
+        "R3837",
+        53.4
+      ],
+      [
+        "S1506",
+        58.13
+      ],
+      [
+        "R3836",
+        58.14
+      ]
+    ],
+    "checks": [
+      "New discovery. Resolve against existing IDs. Trace its actual 2005 extent. Distances are from a point."
+    ]
+  },
+  "map_features_60m": "map_features_60m.json",
+  "nearby_candidates": [
+    {
+      "id": "H0845",
+      "locator": "Kalmistu tee 2c",
+      "bearing_from_bbox_centres_deg": 144.4,
+      "distance_m": 24.64,
+      "action": "massing"
+    },
+    {
+      "id": "N0010",
+      "locator": "Allotment huts and greenhouses, block west of the field road, south part",
+      "bearing_from_bbox_centres_deg": 94.7,
+      "distance_m": 48.57,
+      "action": "check"
+    }
+  ],
+  "framing": "60 m from outline is an index only. Inspect the complete yard, adjoining streets and every connected approach.",
+  "discoveries_nearby": [
+    {
+      "id": "N0009",
+      "parent": "G0317",
+      "cell": "G0317",
+      "where": "Allotment huts and greenhouses, block west of the field road, north part",
+      "why": "About fourteen small pale roofs on the garden plots in the 2005 image, none with a map outline",
+      "zone": "New lead",
+      "kind": "Unresolved lead",
+      "action": "check",
+      "bbox": [
+        641675.0,
+        6598365.0,
+        641675.0,
+        6598365.0
+      ],
+      "same_locator": [],
+      "neighbours": [],
+      "context": [
+        [
+          "A0997",
+          0.0
+        ],
+        [
+          "S1507",
+          22.05
+        ],
+        [
+          "A0928",
+          34.7
+        ],
+        [
+          "R4002",
+          34.7
+        ],
+        [
+          "A0874",
+          38.18
+        ],
+        [
+          "R3925",
+          38.18
+        ],
+        [
+          "A0876",
+          39.77
+        ],
+        [
+          "R3814",
+          39.77
+        ],
+        [
+          "R3924",
+          39.77
+        ],
+        [
+          "T0108",
+          40.75
+        ],
+        [
+          "A0941",
+          45.32
+        ],
+        [
+          "R4003",
+          45.32
+        ],
+        [
+          "R3969",
+          55.39
+        ],
+        [
+          "A0875",
+          58.05
+        ],
+        [
+          "R3923",
+          58.05
+        ],
+        [
+          "R3926",
+          58.05
+        ]
+      ],
+      "checks": [
+        "New discovery. Resolve against existing IDs. Trace its actual 2005 extent. Distances are from a point."
+      ]
+    },
+    {
+      "id": "N0010",
+      "parent": "G0317",
+      "cell": "G0317",
+      "where": "Allotment huts and greenhouses, block west of the field road, south part",
+      "why": "About thirteen small pale roofs on the garden plots in the 2005 image, none with a map outline",
+      "zone": "Western edge",
+      "kind": "Unresolved lead",
+      "action": "check",
+      "bbox": [
+        641668.0,
+        6598305.0,
+        641668.0,
+        6598305.0
+      ],
+      "same_locator": [],
+      "neighbours": [
+        [
+          "H0845",
+          34.25
+        ]
+      ],
+      "context": [
+        [
+          "A0928",
+          0.0
+        ],
+        [
+          "S1506",
+          9.65
+        ],
+        [
+          "A0997",
+          25.12
+        ],
+        [
+          "R4002",
+          25.12
+        ],
+        [
+          "A0942",
+          26.98
+        ],
+        [
+          "R3864",
+          26.98
+        ],
+        [
+          "A0977",
+          31.42
+        ],
+        [
+          "R3829",
+          31.42
+        ],
+        [
+          "R3830",
+          31.42
+        ],
+        [
+          "R3968",
+          32.69
+        ],
+        [
+          "R3837",
+          34.2
+        ],
+        [
+          "R4001",
+          34.82
+        ],
+        [
+          "A0876",
+          44.34
+        ],
+        [
+          "R3969",
+          44.34
+        ],
+        [
+          "S1414",
+          45.26
+        ],
+        [
+          "S1436",
+          47.46
+        ],
+        [
+          "R3597",
+          48.22
+        ],
+        [
+          "R3924",
+          49.12
+        ],
+        [
+          "A0923",
+          49.73
+        ],
+        [
+          "R3587",
+          49.73
+        ],
+        [
+          "R3836",
+          52.97
+        ],
+        [
+          "A0985",
+          53.78
+        ],
+        [
+          "R3966",
+          53.78
+        ]
+      ],
+      "checks": [
+        "New discovery. Resolve against existing IDs. Trace its actual 2005 extent. Distances are from a point."
+      ]
+    },
+    {
+      "id": "N0012",
+      "parent": "G0317",
+      "cell": "G0317",
+      "where": "Allotment huts and greenhouses, block east of the field road, north part",
+      "why": "About seventeen small pale roofs on the garden plots in the 2005 image, none with a map outline",
+      "zone": "New lead",
+      "kind": "Unresolved lead",
+      "action": "check",
+      "bbox": [
+        641765.0,
+        6598380.0,
+        641765.0,
+        6598380.0
+      ],
+      "same_locator": [],
+      "neighbours": [],
+      "context": [
+        [
+          "A0874",
+          0.0
+        ],
+        [
+          "A0876",
+          19.8
+        ],
+        [
+          "R3814",
+          19.8
+        ],
+        [
+          "S1508",
+          26.27
+        ],
+        [
+          "A0875",
+          28.65
+        ],
+        [
+          "R3926",
+          28.65
+        ],
+        [
+          "A0997",
+          52.04
+        ],
+        [
+          "R3925",
+          52.04
+        ],
+        [
+          "R3924",
+          57.74
+        ]
+      ],
+      "checks": [
+        "New discovery. Resolve against existing IDs. Trace its actual 2005 extent. Distances are from a point."
+      ]
+    },
+    {
+      "id": "N0013",
+      "parent": "G0317",
+      "cell": "G0317",
+      "where": "Allotment huts and greenhouses, block east of the field road, middle part",
+      "why": "About sixteen small pale roofs on the garden plots in the 2005 image, none with a map outline",
+      "zone": "New lead",
+      "kind": "Unresolved lead",
+      "action": "check",
+      "bbox": [
+        641770.0,
+        6598335.0,
+        641770.0,
+        6598335.0
+      ],
+      "same_locator": [],
+      "neighbours": [
+        [
+          "N0012",
+          45.28
+        ]
+      ],
+      "context": [
+        [
+          "A0876",
+          0.0
+        ],
+        [
+          "A0874",
+          14.75
+        ],
+        [
+          "R3814",
+          14.75
+        ],
+        [
+          "S1492",
+          25.67
+        ],
+        [
+          "R3815",
+          49.27
+        ],
+        [
+          "S1508",
+          53.64
+        ],
+        [
+          "A0997",
+          56.62
+        ],
+        [
+          "R3924",
+          56.62
+        ],
+        [
+          "A0928",
+          57.92
+        ],
+        [
+          "R3969",
+          57.92
+        ],
+        [
+          "R4002",
+          57.92
+        ],
+        [
+          "R3925",
+          59.89
+        ]
+      ],
+      "checks": [
+        "New discovery. Resolve against existing IDs. Trace its actual 2005 extent. Distances are from a point."
+      ]
+    },
+    {
+      "id": "N0014",
+      "parent": "G0317",
+      "cell": "G0317",
+      "where": "Allotment huts and greenhouses, dense block north of the road junction",
+      "why": "About twenty small pale roofs close together in the 2005 image, none with a map outline",
+      "zone": "New lead",
+      "kind": "Unresolved lead",
+      "action": "check",
+      "bbox": [
+        641780.0,
+        6598287.0,
+        641780.0,
+        6598287.0
+      ],
+      "same_locator": [],
+      "neighbours": [
+        [
+          "N0013",
+          49.03
+        ]
+      ],
+      "context": [
+        [
+          "A0876",
+          0.0
+        ],
+        [
+          "S1492",
+          23.46
+        ],
+        [
+          "A0463",
+          28.9
+        ],
+        [
+          "R3766",
+          28.9
+        ],
+        [
+          "R3838",
+          30.41
+        ],
+        [
+          "R3962",
+          30.41
+        ],
+        [
+          "R3971",
+          30.41
+        ],
+        [
+          "R3969",
+          31.37
+        ],
+        [
+          "R3970",
+          31.37
+        ],
+        [
+          "A0977",
+          31.59
+        ],
+        [
+          "R3972",
+          31.59
+        ],
+        [
+          "A0923",
+          31.8
+        ],
+        [
+          "R4039",
+          31.8
+        ],
+        [
+          "A0973",
+          31.83
+        ],
+        [
+          "R3767",
+          31.83
+        ],
+        [
+          "R3815",
+          35.48
+        ],
+        [
+          "R3764",
+          45.31
+        ],
+        [
+          "R3765",
+          45.31
+        ],
+        [
+          "A0862",
+          47.13
+        ],
+        [
+          "R3768",
+          47.13
+        ],
+        [
+          "S1441",
+          53.7
+        ],
+        [
+          "S1435",
+          57.51
+        ],
+        [
+          "S1358",
+          58.01
+        ],
+        [
+          "A0920",
+          59.54
+        ],
+        [
+          "R3833",
+          59.54
+        ]
+      ],
+      "checks": [
+        "New discovery. Resolve against existing IDs. Trace its actual 2005 extent. Distances are from a point."
+      ]
+    },
+    {
+      "id": "N0015",
+      "parent": "G0317",
+      "cell": "G0317",
+      "where": "Garden huts north-west of the Maakoha tee 8 barn",
+      "why": "A long white structure and smaller pale roofs in a hedged garden in the 2005 image, none with a map outline",
+      "zone": "Western edge",
+      "kind": "Unresolved lead",
+      "action": "check",
+      "bbox": [
+        641690.0,
+        6598240.0,
+        641690.0,
+        6598240.0
+      ],
+      "same_locator": [],
+      "neighbours": [
+        [
+          "H0863",
+          35.32
+        ]
+      ],
+      "context": [
+        [
+          "A0985",
+          0.0
+        ],
+        [
+          "A0942",
+          6.14
+        ],
+        [
+          "R3966",
+          6.14
+        ],
+        [
+          "A0923",
+          14.15
+        ],
+        [
+          "R3835",
+          14.15
+        ],
+        [
+          "S1505",
+          16.01
+        ],
+        [
+          "A0977",
+          17.08
+        ],
+        [
+          "R3837",
+          17.08
+        ],
+        [
+          "R3836",
+          20.1
+        ],
+        [
+          "S1428",
+          31.14
+        ],
+        [
+          "A0928",
+          33.7
+        ],
+        [
+          "R3830",
+          33.7
+        ],
+        [
+          "S1436",
+          34.44
+        ],
+        [
+          "R3834",
+          38.42
+        ],
+        [
+          "R3829",
+          38.79
+        ],
+        [
+          "R3864",
+          38.79
+        ],
+        [
+          "A0876",
+          42.85
+        ],
+        [
+          "R3969",
+          42.85
+        ],
+        [
+          "R3968",
+          45.19
+        ],
+        [
+          "R3963",
+          46.11
+        ],
+        [
+          "S1435",
+          46.92
+        ],
+        [
+          "R3587",
+          47.54
+        ],
+        [
+          "A0463",
+          57.35
+        ],
+        [
+          "R3972",
+          57.35
+        ],
+        [
+          "R3974",
+          57.35
+        ],
+        [
+          "R3970",
+          58.73
+        ],
+        [
+          "R3973",
+          58.73
+        ],
+        [
+          "R4039",
+          59.91
+        ]
+      ],
+      "checks": [
+        "New discovery. Resolve against existing IDs. Trace its actual 2005 extent. Distances are from a point."
+      ]
+    }
+  ],
+  "suggested_queries_only": [
+    "\"Kunda\" \"Garden hut on the bushy strip north-west of Kalmistu tee 2c\" 2005 foto",
+    "\"Kunda\" \"Garden hut on the bushy strip north-west of Kalmistu tee 2c\" remont renoveerimine ühistu",
+    "Kunda Garden hut on the bushy strip north-west of Kalmistu tee 2c õu hoov mänguväljak 2003 2004 2006 2007",
+    "Кунда \"Garden hut on the bushy strip north-west of Kalmistu tee 2c\" старые фотографии 2005 двор",
+    "Кунда Garden hut on the bushy strip north-west of Kalmistu tee 2c улица ремонт дома фото видео",
+    "Kunda \"Kalmistu tee 2c\" vaade 2005"
+  ],
+  "nearby_classes": {
+    "muu lage": 1,
+    "kitsas nõlv": 2,
+    "aed": 3,
+    "kõlvikupiir": 6,
+    "pinnastee": 1,
+    "looduslik rohumaa": 3,
+    "põõsaharvik": 1
+  }
+}

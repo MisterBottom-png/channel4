@@ -336,3 +336,11 @@ Last updated 2026-12-19, first research session.
 - Obliques used: 143619 (2014-05-16), 1021248 (2016-08-28), 1033171 (2016-09-09), all looking south-west. Nothing older than 2014; ET and RU searches found nothing.
 - Shared: O-H0867-TRACK (H0863 refers to it). Objects at the barn: greenhouse, white rounded object (unidentified), two ploughed plots. Open: windows/doors of both, wall colours 2005, pale curved strip west of the house.
 - Lead for G0317: separate hut group about 40 m north-west of the barn (about 641670–641700 E, 6598230–6598250 N) with a long white structure, no outlines.
+
+## G0317 + N0009–N0015 (allotment field, south-west part) — filed
+
+- G0317 limited. About 85 unlisted garden structures of 2005 filed in seven discovery records, each structure a part with place, size and roof tone: N0009 (14, west of field road, north), N0010 (13, west, south), N0011 (hut on the bushy strip 27 m NW of H0845, model limit volume), N0012 (15, east, north), N0013 (15, east, middle), N0014 (21, dense block north of the junction), N0015 (5, garden group 35 m NW of the Maakoha tee 8 barn, inside that farm's yard).
+- New tool `research/tools/blobs.py GID SCRATCH E0 N0`: lists pale roof-like blobs in the 4× crop from gprep.py and writes a numbered index image. It needs scipy (`.venv/bin/pip install scipy`; not in requirements.txt). The list is only an index: soil strips and road surface must be dropped by eye. Scratch script `wallot.py` (function `block`) writes an allotment-block discovery record from a list of (E, N, width, length, tone, note).
+- H0863 record.json was patched directly after its script ran (conflict text and link to N0015); rerunning `w863.py` would drop that.
+- Single huts cannot be followed between 1990s, 2005, 2009 and 2014 at this scale; say so rather than guess.
+- Open: allotment blocks continue in G0316 (north), G0417 and G0416 (east) — roofs east of 641800 E were not listed. Two pale patches south of the road bend unidentified (O-G0317-PATCHES). Field road surface in 2005 (gravel or earth).

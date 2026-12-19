@@ -1,0 +1,248 @@
+[
+  {
+    "id": "H0845",
+    "zone": "Western edge",
+    "epk_year": 2006,
+    "kind": "Ancillary or industrial",
+    "e": 641635.26,
+    "n": 6598287.22,
+    "long_m": 5.6,
+    "short_m": 4.4,
+    "area_m2": 24.4,
+    "axis_deg": 54.2,
+    "match_iou": 0,
+    "parcel_now": "Kalmistu tee 2c",
+    "addr_now": null,
+    "etak": null,
+    "ehr": null,
+    "name_now": null,
+    "first_use": null,
+    "levels_now": null,
+    "etak_h": null,
+    "etak_kind": null,
+    "ehr_h": null,
+    "use_now": null,
+    "ehr_url": null,
+    "locator": "Kalmistu tee 2c",
+    "locator_source": "Parcel",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.501003,
+    "lat": 59.49849,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 18.5,
+    "aerial_rgb": "#eff4e7",
+    "pixel_count": 46,
+    "luma_iqr": 18,
+    "near_axis_m": 32.9,
+    "near_axis_type": "pinnastee",
+    "als": null,
+    "lod_update": null,
+    "lod_h": null,
+    "ground_model_m": null,
+    "top_model_m": null,
+    "pitch_model_deg": null,
+    "roof_patches_model": null,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641638.8,
+            6598287.1
+          ],
+          [
+            641634.3,
+            6598283.8
+          ],
+          [
+            641631.7,
+            6598287.4
+          ],
+          [
+            641636.3,
+            6598290.6
+          ],
+          [
+            641638.8,
+            6598287.1
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H0863",
+    "zone": "Western edge",
+    "epk_year": 2006,
+    "kind": "Ancillary or industrial",
+    "e": 641719.92,
+    "n": 6598215.14,
+    "long_m": 20,
+    "short_m": 7.2,
+    "area_m2": 142.6,
+    "axis_deg": 40.9,
+    "match_iou": 0.862,
+    "parcel_now": "Maakoha tee 8",
+    "addr_now": "Maakoha tee 8",
+    "etak": 291804,
+    "ehr": null,
+    "name_now": null,
+    "first_use": null,
+    "levels_now": null,
+    "etak_h": 6,
+    "etak_kind": "Kõrval- või tootmishoone",
+    "ehr_h": null,
+    "use_now": null,
+    "ehr_url": null,
+    "locator": "Maakoha tee 8",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.502449,
+    "lat": 59.497815,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 30.3,
+    "aerial_rgb": "#c0ccc1",
+    "pixel_count": 413,
+    "luma_iqr": 30.2,
+    "near_axis_m": 23.4,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 6.23,
+    "ground_model_m": 50.51,
+    "top_model_m": 56.74,
+    "pitch_model_deg": 43.9,
+    "roof_patches_model": 2,
+    "reg_technical": 0,
+    "roof_now": null,
+    "wall_now": null,
+    "finish_now": null,
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641710.6,
+            6598210
+          ],
+          [
+            641723.9,
+            6598225
+          ],
+          [
+            641729.2,
+            6598220.4
+          ],
+          [
+            641716.1,
+            6598205.3
+          ],
+          [
+            641710.6,
+            6598210
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H0867",
+    "zone": "Western edge",
+    "epk_year": 2006,
+    "kind": "Residential or public",
+    "e": 641749.85,
+    "n": 6598208.5,
+    "long_m": 13,
+    "short_m": 9,
+    "area_m2": 116.8,
+    "axis_deg": 135.6,
+    "match_iou": 0.636,
+    "parcel_now": "Maakoha tee 8",
+    "addr_now": "Maakoha tee 8",
+    "etak": 299498,
+    "ehr": "108003943",
+    "name_now": "elamu",
+    "first_use": 1948,
+    "levels_now": 2,
+    "etak_h": 7,
+    "etak_kind": "Elu- või ühiskondlik hoone",
+    "ehr_h": null,
+    "use_now": "11101 Üksikelamu",
+    "ehr_url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003943",
+    "locator": "Maakoha tee 8",
+    "locator_source": "ETAK",
+    "source": "MAP",
+    "sheet": "64943",
+    "boundary_inside_pct": 100,
+    "lon": 26.502972,
+    "lat": 59.497746,
+    "aerial05": "form",
+    "action": "massing",
+    "refs": null,
+    "note": null,
+    "tile": "K01",
+    "view_m": 24,
+    "aerial_rgb": "#e4ebe1",
+    "pixel_count": 337,
+    "luma_iqr": 195.7,
+    "near_axis_m": 17.5,
+    "near_axis_type": "tänava telg",
+    "als": "2019 madal",
+    "lod_update": "2021-03-06",
+    "lod_h": 7.52,
+    "ground_model_m": 51.08,
+    "top_model_m": 58.6,
+    "pitch_model_deg": 43.9,
+    "roof_patches_model": 3,
+    "reg_technical": 1,
+    "roof_now": "fibre-cement sheet",
+    "wall_now": "timber",
+    "finish_now": "timber",
+    "evidence05_facade": null,
+    "geometry_3301": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            641742.1,
+            6598210
+          ],
+          [
+            641748.5,
+            6598216.3
+          ],
+          [
+            641757.6,
+            6598207
+          ],
+          [
+            641751.2,
+            6598200.7
+          ],
+          [
+            641742.1,
+            6598210
+          ]
+        ]
+      ]
+    }
+  }
+]

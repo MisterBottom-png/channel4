@@ -2545,5 +2545,65 @@
     "confidence": "low",
     "also_seen_from": [],
     "owner": "H0867"
+  },
+  {
+    "id": "O-G0317-FIELD-ROAD",
+    "name": "Field road of the allotments and its junction",
+    "position": "Enters at about 641713 E, 6598400 N, runs south to about 6598290 N, curves south-east to a three-way junction at about 641785 E, 6598262 N and leaves east at about 641800 E, 6598266 N",
+    "description": "Pale even road about 3 m wide in 2005, the same line before 2000 and in 2009; a pale two-rut earth track in 2014. Gravel or bare earth in 2005 is not settled.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "EARLY",
+      "LATE",
+      "F142189"
+    ],
+    "values": {},
+    "confidence": "high",
+    "also_seen_from": [],
+    "owner": "G0317"
+  },
+  {
+    "id": "O-G0317-LANES",
+    "name": "Grass lanes between the allotment blocks",
+    "position": "East–west near 6598330 N west of the road, and near 6598360 and 6598311 N east of it; each 3–5 m wide",
+    "description": "Green lanes with faint wheel marks between the blocks of strips in 2005; two-rut tracks in 2014.",
+    "status": "observed",
+    "refs": [
+      "A05",
+      "F142189"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "G0317"
+  },
+  {
+    "id": "O-G0317-TRACK-SE",
+    "name": "Two-rut track across the south-east meadow",
+    "position": "From the junction at about 641790 E, 6598249 N south-east to the square edge at about 641800 E, 6598232 N and on",
+    "description": "Two thin parallel pale ruts in the grass in 2005.",
+    "status": "observed",
+    "refs": [
+      "A05"
+    ],
+    "values": {},
+    "confidence": "medium",
+    "also_seen_from": [],
+    "owner": "G0317"
+  },
+  {
+    "id": "O-G0317-PATCHES",
+    "name": "Two pale patches south of the road bend",
+    "position": "About 641741.5 E, 6598245 N (square, 5 × 4.5 m) and 641756 E, 6598251 N (strip, 4 × 8 m)",
+    "description": "Pale tan patches in the grass between the road bend and the tree belt in 2005. Not identified.",
+    "status": "observed",
+    "refs": [
+      "A05"
+    ],
+    "values": {},
+    "confidence": "low",
+    "also_seen_from": [],
+    "owner": "G0317"
   }
 ]

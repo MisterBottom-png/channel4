@@ -1,0 +1,823 @@
+{
+  "id": "N0014",
+  "target": "2005-06",
+  "summary": "21 small pale roofs stand in summer 2005 on the household garden plots of the allotment field south of the old quarter, in the dense block just north of the road junction, between about 6598258 and 6598311 N and east of 641742 E. They are huts and greenhouses of 2 to 12 m length set at the ends and edges of ploughed strips; 2 have the pale blue-grey look of film or glass and 11 are larger than about 12 m². None has a map outline or a register record. The same block carries small roofs before 2000 and in 2009, but single structures cannot be followed from year to year at this image scale. Each is listed as a part with its place and size; walls, doors and heights are not known.",
+  "decision": "present",
+  "decision_sources": [
+    "A05",
+    "EARLY",
+    "LATE",
+    "MAP"
+  ],
+  "reason": "Straight-sided pale rectangles with shadows on their north-north-east sides in the 2005 image, on plots that were worked that summer. Light garden structures stood here; only their roofs are seen.",
+  "linked_ids": [
+    "N0013"
+  ],
+  "conflicts": [
+    "Sizes come from 0.5 m pixels and are good to about 1 m; roofs under about 2 m across may be tables, tanks or covered heaps, not structures.",
+    "Hut or greenhouse: told only by tone (even white or grey against translucent blue-grey); not certain for any single item.",
+    "The list was started from an automatic search for pale blobs and then checked by eye; dark-roofed huts under trees would be missed.",
+    "The block continues east of 641800 E into the next square; roofs there are not listed here."
+  ],
+  "follow_up": [
+    "Ground photos of the allotments from 2003–2007 (family albums are the likely source; none is public).",
+    "Which roofs of 2005 are the same structures as those in the May 2014 photo.",
+    "Dark-roofed or tree-covered huts not caught by the pale-roof search."
+  ],
+  "searches": {
+    "unmarked_2005": [
+      {
+        "where": "records/N0014/inputs/aerial-2005.png",
+        "query": "Block read at 8× and 12× with a 10 m grid; pale blobs listed with research/tools/blobs.py and each checked by eye",
+        "outcome": "21 pale roofs kept; pale soil strips, path edges and road surface dropped from the automatic list.",
+        "refs": [
+          "A05"
+        ]
+      }
+    ],
+    "earlier_later_comparison": [
+      {
+        "where": "records/N0014/evidence/three-years-90m.png",
+        "query": "Same 90 m window before 2000, in 2005 and in 2009",
+        "outcome": "Before 2000: A dense patch of white marks in rows, as close together as in 2005. 2009: The same dense patch of white roofs among small dug beds.",
+        "refs": [
+          "EARLY",
+          "LATE",
+          "A05"
+        ]
+      }
+    ],
+    "map_and_neighbour_check": [
+      {
+        "where": "records/N0014/inputs/index.png and map_features_60m.json",
+        "query": "Outlines and 2006 map features",
+        "outcome": "The ground is drawn as garden land (aed); no building outline.",
+        "refs": [
+          "MAP",
+          "A05"
+        ]
+      }
+    ],
+    "period_images_ET": [
+      {
+        "where": "https://www.google.com/search?q=Kunda%20aiamaad%20Kalmistu%20tee%20aiamaa%20krundid%20kuurid%20kasvuhooned%20linna%20maa%20aiandus",
+        "query": "Kunda aiamaad Kalmistu tee aiamaa krundid kuurid kasvuhooned linna maa aiandus (run with the session search tool while researching H0845 on the same field)",
+        "outcome": "Fifteen results: the town cemetery rules of 2014 and archive plans of building plots of the 1930s–1940s. Nothing on the allotments or their huts.",
+        "refs": []
+      }
+    ],
+    "period_images_RU": [
+      {
+        "where": "https://www.google.com/search?q=%D0%9A%D1%83%D0%BD%D0%B4%D0%B0%20%D0%BE%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%8B%20%D1%83%20%D0%BA%D0%BB%D0%B0%D0%B4%D0%B1%D0%B8%D1%89%D0%B0%20Kalmistu%20tee%20%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BA%D0%B8%20%D1%81%D0%B0%D1%80%D0%B0%D0%B9%D1%87%D0%B8%D0%BA%D0%B8%20%D1%82%D0%B5%D0%BF%D0%BB%D0%B8%D1%86%D1%8B%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B6%D0%B0%D0%BD%D0%B5",
+        "query": "Кунда огороды у кладбища Kalmistu tee участки сарайчики теплицы горожане (run with the session search tool while researching H0845 on the same field)",
+        "outcome": "Fifteen results on cemeteries in Estonia and elsewhere. Nothing on garden plots in Kunda.",
+        "refs": []
+      }
+    ],
+    "archives_press_video": [
+      {
+        "where": "https://web.archive.org/web/2016/http://kundamae20.ee/",
+        "query": "Archived kundamae20.ee galleries, for background views of this site",
+        "outcome": "Connection reset by the network proxy, as on every attempt in this session. Not searched.",
+        "refs": []
+      },
+      {
+        "where": "https://dea.digar.ee/",
+        "query": "Newspaper archive reachability",
+        "outcome": "HTTP 403 from this session. Newspaper search not carried out.",
+        "refs": []
+      }
+    ],
+    "construction_and_changes": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=142189",
+        "query": "May 2014 oblique of the whole allotment field, read for what stood nine years later",
+        "outcome": "The block is still worked in 2014 and carries huts with pale sheet roofs and film greenhouses on gabled frames in about the same rows; several strips are ploughed, others fallow.",
+        "refs": [
+          "F142189"
+        ]
+      }
+    ],
+    "height_and_ground": [
+      {
+        "where": "records/N0014/inputs/context-ground.csv",
+        "query": "2009 ground samples inside the block",
+        "outcome": "156 samples from 55.84 to 57.52 m inside the block.",
+        "refs": [
+          "GRID09"
+        ]
+      }
+    ],
+    "street_and_adjacent_views": [
+      {
+        "where": "https://fotoladu.maaruum.ee/?foto=142189",
+        "query": "Same 2014 frame at full size for the look of the structures",
+        "outcome": "Huts are single-room sheds with low sheet roofs, some with board walls painted dark red or left grey; greenhouses are gabled frames about 2 m high covered with film or glass; no fences between most plots. It shows the kind of thing, not the 2005 objects themselves.",
+        "refs": [
+          "F142189"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "A05": {
+      "kind": "aerial",
+      "date": "2005",
+      "basis": "Year of the national orthophoto layer. Full leaf and high sun indicate late spring or summer. Capture day not determined.",
+      "location": "records/N0014/inputs/aerial-2005.png",
+      "pinpoint": "Whole block at 8×",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up. The allotment field south of the old quarter, in the dense block just north of the road junction, between about 6598258 and 6598311 N and east of 641742 E.",
+      "observation": "21 pale straight-sided roofs, white, pale grey or pale blue-grey, 2 to 12 m long, most with the long side running north-north-west along the plot strips, each with a narrow dark shadow on its north or north-east side. Between them red-brown ploughed strips, pale tilled strips and green grass lanes.",
+      "june_use": "Direct evidence that light garden structures stood here in summer 2005.",
+      "target_supported": true
+    },
+    "EARLY": {
+      "kind": "aerial",
+      "date": "1993–2000",
+      "basis": "Date range of the composite layer.",
+      "location": "records/N0014/inputs/aerial-1993-2000.png",
+      "pinpoint": "Composite at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, same window at 1 m.",
+      "observation": "A dense patch of white marks in rows, as close together as in 2005.",
+      "june_use": "Shows the plots were in use with huts before 2000.",
+      "target_supported": false
+    },
+    "LATE": {
+      "kind": "aerial",
+      "date": "2009",
+      "basis": "Year of the mosaic layer.",
+      "location": "records/N0014/inputs/aerial-2009.png",
+      "pinpoint": "2009 mosaic at 1 m",
+      "credit": "Maa- ja Ruumiamet, historical orthophotography",
+      "visual_check": "North up, same window at 1 m.",
+      "observation": "The same dense patch of white roofs among small dug beds.",
+      "june_use": "Shows the block still built on in 2009.",
+      "target_supported": false
+    },
+    "MAP": {
+      "kind": "map",
+      "date": "2006",
+      "basis": "Production year of the basic map sheet given in the brief.",
+      "location": "records/N0014/inputs/index.png",
+      "pinpoint": "Teal outline N0014 in the centre of the index image",
+      "credit": "Maa- ja Ruumiamet, Eesti põhikaart",
+      "visual_check": "Index checked over the block; no outline lies on any of the roofs.",
+      "observation": "The ground is drawn as garden land (aed); no building outline.",
+      "june_use": "Independent outline from a map dated one year after the target.",
+      "target_supported": false
+    },
+    "F142189": {
+      "kind": "photo",
+      "date": "2014-05-16",
+      "basis": "Capture date in the Fotoladu file name and index.",
+      "location": "records/N0014/evidence/F142189-allotments-2014-05-16.jpg",
+      "original_url": "https://fotoladu.maaruum.ee/?foto=142189",
+      "pinpoint": "Crop x 1800–4000, y 1800–3800 of the 6000 × 4000 frame 2014-05-16-09-29-34 at half size",
+      "credit": "Maa- ja Ruumiamet, kaldaerofoto 142189",
+      "visual_check": "Oblique looking north-east; north is toward the upper right. The allotment field fills the crop, the field road runs from lower left to upper right through its middle.",
+      "observation": "Ploughed strips with small huts under pale sheet roofs and white film greenhouses standing at their ends; grass lanes and two-rut tracks between blocks; no fences round most plots.",
+      "june_use": "Shows the kind of structure and the layout nine years later; single huts cannot be matched one to one.",
+      "target_supported": false
+    },
+    "GRID09": {
+      "kind": "other",
+      "date": "2009",
+      "basis": "Sample year column in the file.",
+      "location": "records/N0014/inputs/context-ground.csv",
+      "pinpoint": "Rows inside the block bounds",
+      "credit": "Maa- ja Ruumiamet, 2009 laser scanning ground grid at 5 m",
+      "observation": "156 samples from 55.84 to 57.52 m inside the block.",
+      "june_use": "Ground level only.",
+      "target_supported": false
+    }
+  },
+  "findings": {
+    "identity_and_use": {
+      "state": "inferred",
+      "detail": "Huts, tool sheds and greenhouses on household allotments on town land; no source names any of them.",
+      "refs": [
+        "A05",
+        "MAP",
+        "F142189"
+      ],
+      "values": {}
+    },
+    "june_existence_and_condition": {
+      "state": "observed",
+      "detail": "21 pale roofs standing in summer 2005 among freshly worked plots.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "renovation_timeline": {
+      "state": "inferred",
+      "detail": "The block carries small roofs before 2000, in 2005, 2009 and 2014; single structures were put up, moved and taken down between those years and cannot be dated.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "LATE",
+        "F142189"
+      ],
+      "values": {}
+    },
+    "plan_parts_dimensions_orientation": {
+      "state": "inferred",
+      "detail": "Rectangles from about 2 × 2 m to about 5 × 9 m, most with the long side along the plot strips; places and sizes are listed under parts, good to about 1 m.",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "count": 21,
+        "greenhouse_like": 2
+      }
+    },
+    "construction_and_materials": {
+      "state": "inferred",
+      "detail": "Light self-built frames: board or sheet huts and film or glass greenhouses, by tone in 2005 and by the 2014 view.",
+      "refs": [
+        "A05",
+        "F142189"
+      ],
+      "values": {}
+    },
+    "basement_plinth_raised_voids": {
+      "state": "unknown",
+      "detail": "No base can be seen.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "storeys_datum_floor_pitch": {
+      "state": "inferred",
+      "detail": "Single low spaces about 2 to 2.5 m high, by shadow depth of 1 to 2 m.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "roof_heights_form_and_equipment": {
+      "state": "observed",
+      "detail": "Even pale tops; pitch and form are not resolved in 2005.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "street_or_primary_face": {
+      "state": "unknown",
+      "detail": "No side of any structure is seen.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "opposite_face": {
+      "state": "unknown",
+      "detail": "Sides are not seen from above.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "left_return": {
+      "state": "unknown",
+      "detail": "North ends lie in their own shadow.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "right_return": {
+      "state": "unknown",
+      "detail": "South ends are not seen.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "additional_faces_and_wings": {
+      "state": "observed",
+      "detail": "Several roofs stand end to end or side by side in pairs along one strip edge.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "window_and_door_schedule": {
+      "state": "unknown",
+      "detail": "No opening can be seen.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "balconies_galleries_canopies": {
+      "state": "not_applicable",
+      "detail": "Garden structures.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "entrances_thresholds_steps_rails": {
+      "state": "unknown",
+      "detail": "Door positions not known.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "finish_colours_seams_wear": {
+      "state": "observed",
+      "detail": "Roof tones in 2005: white, pale grey and translucent pale blue-grey; wall colours not seen.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "businesses_text_ads_signs": {
+      "state": "not_applicable",
+      "detail": "Household garden plots.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "technical_features_utilities": {
+      "state": "unknown",
+      "detail": "No pole, wire or water point resolved in the block.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "ground_slope_drains_retaining_edges": {
+      "state": "measured_later",
+      "detail": "Ground in the block in 2009: 156 samples from 55.84 to 57.52 m inside the block.",
+      "refs": [
+        "GRID09"
+      ],
+      "values": {}
+    },
+    "route_to_street_and_next_junction": {
+      "state": "observed",
+      "detail": "Reached by the gravel field road through the middle of the allotments and by grass lanes between the blocks.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "surfaces_paths_kerbs_parking": {
+      "state": "observed",
+      "detail": "Ploughed soil, tilled pale strips and grass lanes; no paving.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "lighting_wires_road_furniture": {
+      "state": "inferred",
+      "detail": "No lamp or pole in the field in 2005 or 2014.",
+      "refs": [
+        "A05",
+        "F142189"
+      ],
+      "values": {}
+    },
+    "fences_gates_boundaries": {
+      "state": "inferred",
+      "detail": "Plot edges show as grass balks; no fence line can be made out in 2005, and most plots are unfenced in 2014.",
+      "refs": [
+        "A05",
+        "F142189"
+      ],
+      "values": {}
+    },
+    "yards_sheds_garages_service_spaces": {
+      "state": "observed",
+      "detail": "The structures themselves are the sheds of the plots; smaller pale dots beside them are not resolved.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "play_sport_rug_frames_benches_bins": {
+      "state": "not_applicable",
+      "detail": "Garden land.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "trees_hedges_lawns_worn_paths": {
+      "state": "observed",
+      "detail": "Scattered dark bushes and small trees along the strip edges, each throwing a round shadow; grass lanes between blocks.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "neighbours_sightlines_shared_objects": {
+      "state": "observed",
+      "detail": "Open on all sides to the neighbouring blocks of the same field; nothing taller than the huts and a few small trees.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "vehicles_activity_season": {
+      "state": "observed",
+      "detail": "Summer; strips freshly ploughed or planted, no vehicle seen in the block.",
+      "refs": [
+        "A05"
+      ],
+      "values": {}
+    },
+    "type_specific_details": {
+      "state": "inferred",
+      "detail": "A town allotment field of the Soviet-period kind still in full use in 2005: narrow strips, each with a hut or greenhouse at one end.",
+      "refs": [
+        "A05",
+        "EARLY",
+        "F142189"
+      ],
+      "values": {}
+    },
+    "visual_validation": {
+      "state": "inferred",
+      "detail": "The 2005 roofs fit the kind and layout of structures photographed in 2014; no single match is claimed.",
+      "refs": [
+        "A05",
+        "F142189"
+      ],
+      "values": {}
+    }
+  },
+  "objects": [],
+  "shared_object_refs": [],
+  "parts": [
+    {
+      "id": "P-01",
+      "name": "Small structure or object 1",
+      "position": "About 641765.3 E, 6598309.5 N",
+      "description": "White roof about 2.5 × 2 m in the 2005 image.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "width_m_est": 2.5,
+        "length_m_est": 2,
+        "tone": "white"
+      },
+      "confidence": "low"
+    },
+    {
+      "id": "P-02",
+      "name": "Hut or greenhouse 2",
+      "position": "About 641773.5 E, 6598309.0 N",
+      "description": "White roof about 5 × 2 m in the 2005 image.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "width_m_est": 5,
+        "length_m_est": 2,
+        "tone": "white"
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-03",
+      "name": "Hut or greenhouse 3",
+      "position": "About 641795.3 E, 6598308.5 N",
+      "description": "White roof about 4.5 × 3.5 m in the 2005 image; bright.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "width_m_est": 4.5,
+        "length_m_est": 3.5,
+        "tone": "white"
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-04",
+      "name": "Hut or greenhouse 4",
+      "position": "About 641774.0 E, 6598300.5 N",
+      "description": "White roof about 3 × 8 m in the 2005 image; bright, long.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "width_m_est": 3,
+        "length_m_est": 8,
+        "tone": "white"
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-05",
+      "name": "Hut or greenhouse 5",
+      "position": "About 641783.0 E, 6598302.5 N",
+      "description": "White roof about 4 × 4.5 m in the 2005 image.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "width_m_est": 4,
+        "length_m_est": 4.5,
+        "tone": "white"
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-06",
+      "name": "Greenhouse-like 6",
+      "position": "About 641792.0 E, 6598298.5 N",
+      "description": "Pale blue-grey roof about 3 × 5.5 m in the 2005 image.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "width_m_est": 3,
+        "length_m_est": 5.5,
+        "tone": "pale blue-grey"
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-07",
+      "name": "Hut or greenhouse 7",
+      "position": "About 641777.0 E, 6598293.0 N",
+      "description": "Pale grey roof about 1.5 × 9 m in the 2005 image; narrow pale strip, perhaps boards or a path, not a roof for certain.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "width_m_est": 1.5,
+        "length_m_est": 9,
+        "tone": "pale grey"
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-08",
+      "name": "Hut or greenhouse 8",
+      "position": "About 641782.5 E, 6598289.5 N",
+      "description": "Pale grey roof about 3.5 × 8 m in the 2005 image; long.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "width_m_est": 3.5,
+        "length_m_est": 8,
+        "tone": "pale grey"
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-09",
+      "name": "Hut or greenhouse 9",
+      "position": "About 641789.5 E, 6598291.5 N",
+      "description": "White roof about 2.5 × 5 m in the 2005 image.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "width_m_est": 2.5,
+        "length_m_est": 5,
+        "tone": "white"
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-10",
+      "name": "Hut or greenhouse 10",
+      "position": "About 641772.0 E, 6598285.5 N",
+      "description": "White roof about 3 × 3.5 m in the 2005 image; bright.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "width_m_est": 3,
+        "length_m_est": 3.5,
+        "tone": "white"
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-11",
+      "name": "Hut or greenhouse 11",
+      "position": "About 641789.5 E, 6598284.5 N",
+      "description": "Pale grey roof about 2.5 × 5 m in the 2005 image.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "width_m_est": 2.5,
+        "length_m_est": 5,
+        "tone": "pale grey"
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-12",
+      "name": "Hut or greenhouse 12",
+      "position": "About 641796.0 E, 6598283.5 N",
+      "description": "Pale grey roof about 3 × 6 m in the 2005 image.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "width_m_est": 3,
+        "length_m_est": 6,
+        "tone": "pale grey"
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-13",
+      "name": "Hut or greenhouse 13",
+      "position": "About 641772.0 E, 6598281.0 N",
+      "description": "White roof about 2.5 × 2.5 m in the 2005 image.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "width_m_est": 2.5,
+        "length_m_est": 2.5,
+        "tone": "white"
+      },
+      "confidence": "low"
+    },
+    {
+      "id": "P-14",
+      "name": "Hut or greenhouse 14",
+      "position": "About 641752.0 E, 6598282.5 N",
+      "description": "White roof about 3 × 3 m in the 2005 image; with a grey framed bed of about 5 × 4 m on its east side.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "width_m_est": 3,
+        "length_m_est": 3,
+        "tone": "white"
+      },
+      "confidence": "low"
+    },
+    {
+      "id": "P-15",
+      "name": "Hut or greenhouse 15",
+      "position": "About 641790.0 E, 6598275.7 N",
+      "description": "White roof about 3.5 × 2 m in the 2005 image; bright.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "width_m_est": 3.5,
+        "length_m_est": 2,
+        "tone": "white"
+      },
+      "confidence": "low"
+    },
+    {
+      "id": "P-16",
+      "name": "Hut or greenhouse 16",
+      "position": "About 641763.0 E, 6598272.5 N",
+      "description": "White roof about 2.5 × 4 m in the 2005 image; bright.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "width_m_est": 2.5,
+        "length_m_est": 4,
+        "tone": "white"
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-17",
+      "name": "Hut or greenhouse 17",
+      "position": "About 641764.0 E, 6598265.5 N",
+      "description": "White roof about 2.5 × 5.5 m in the 2005 image; bright.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "width_m_est": 2.5,
+        "length_m_est": 5.5,
+        "tone": "white"
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "P-18",
+      "name": "Hut or greenhouse 18",
+      "position": "About 641759.0 E, 6598266.0 N",
+      "description": "Pale grey roof about 2 × 4.5 m in the 2005 image.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "width_m_est": 2,
+        "length_m_est": 4.5,
+        "tone": "pale grey"
+      },
+      "confidence": "low"
+    },
+    {
+      "id": "P-19",
+      "name": "Hut or greenhouse 19",
+      "position": "About 641789.0 E, 6598263.0 N",
+      "description": "White roof about 2 × 3 m in the 2005 image.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "width_m_est": 2,
+        "length_m_est": 3,
+        "tone": "white"
+      },
+      "confidence": "low"
+    },
+    {
+      "id": "P-20",
+      "name": "Hut or greenhouse 20",
+      "position": "About 641755.0 E, 6598261.5 N",
+      "description": "White roof about 2.5 × 2.5 m in the 2005 image; close to the road edge.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "width_m_est": 2.5,
+        "length_m_est": 2.5,
+        "tone": "white"
+      },
+      "confidence": "low"
+    },
+    {
+      "id": "P-21",
+      "name": "Greenhouse-like 21",
+      "position": "About 641743.0 E, 6598272.0 N",
+      "description": "Pale blue-grey roof about 3 × 4 m in the 2005 image; at the west edge of the block.",
+      "status": "observed",
+      "refs": [
+        "A05"
+      ],
+      "values": {
+        "width_m_est": 3,
+        "length_m_est": 4,
+        "tone": "pale blue-grey"
+      },
+      "confidence": "medium"
+    }
+  ],
+  "validation": [
+    {
+      "test": "Automatic pale-blob list against the image read by eye",
+      "result": "21 roofs kept after dropping soil strips and road surface.",
+      "limitation": "Dark or tree-covered roofs are not caught; items under 2 m may not be structures.",
+      "refs": [
+        "A05",
+        "MAP"
+      ]
+    },
+    {
+      "test": "Three image years and the 2014 photo",
+      "result": "The block carries huts in every year.",
+      "limitation": "Single structures cannot be followed between years.",
+      "refs": [
+        "EARLY",
+        "A05",
+        "LATE",
+        "F142189"
+      ]
+    }
+  ],
+  "model_limit": "trace"
+}

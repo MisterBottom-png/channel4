@@ -726,7 +726,7 @@ H0863,follow_up,Wall material: the register says 'other' for the cowshed and woo
 H0863,follow_up,Doors on the south-east side toward the house; hidden under the eaves in every view.
 H0863,follow_up,"The white rounded object about 4 × 3 m at 641717 E, 6598220.5 N on the north-west side in 2005 is not identified."
 H0863,follow_up,A ground photo from 2003–2007.
-H0863,conflicts,"The register has two outbuildings at the address, a cowshed of 74 m² and a shed of 54 m², both placed only by one shared point at the house; that they are the two halves of this 143 m² roof is an inference from the sum of the areas."
+H0863,conflicts,"The register has two outbuildings at the address, a cowshed of 74 m² and a shed of 54 m², both placed only by one shared point at the house; that they are the two halves of this 143 m² roof is an inference from the sum of the areas; the shed may instead be the long white garden structure 35 m to the north-west (N0015)."
 H0863,conflicts,The 2009 laser height (5.5 m) and the 2019 model (ridge 6.2 m above a lower ground level) differ by the ground datum used.
 H0867,follow_up,Windows and door: all walls are hidden by trees or the eaves in the views found.
 H0867,follow_up,Wall colour in 2005; the walls look pale grey-white in 2016.
@@ -736,6 +736,56 @@ H0867,follow_up,A ground photo from 2003–2007.
 H0867,conflicts,"The 2006 map outline is a plain 13 × 9 m rectangle; the register outline adds a 2.5 × 4.6 m annex at the south corner, which the 2016 photos confirm."
 H0867,conflicts,The register counts two storeys; the photos show one full floor and an attic under the steep roof.
 H0867,conflicts,The register lists gas as present although the house has no water or sewer; this is most likely bottled gas.
+G0317,follow_up,"Allotment blocks continue north (G0316) and east (G0417, G0416); list their huts in the same way with research/tools/blobs.py and a check by eye."
+G0317,follow_up,Ground photos of the allotments and of the farm from 2003–2007.
+G0317,follow_up,"Whether the field road was gravel or bare earth in 2005; it reads pale and even, about 3 m wide."
+G0317,follow_up,Dark-roofed huts under the small trees along the strip edges.
+G0317,conflicts,"Counts of garden structures depend on the 2 m lower limit of what can be told from soil and heaps; about 80 pale roofs were kept in the seven discovery records, and the true number of huts may differ by ten or more."
+G0317,conflicts,"A pale square patch of about 5 × 4.5 m at 641741.5 E, 6598245 N and a pale strip of about 4 × 8 m at 641756 E, 6598251 N lie south of the road bend in 2005. Bare gravel, heaps or slabs: not identified. The strip is still there in 2009, the square is not."
+N0015,follow_up,Ground photos of the allotments from 2003–2007 (family albums are the likely source; none is public).
+N0015,follow_up,Which roofs of 2005 are the same structures as those in the May 2014 photo.
+N0015,follow_up,Dark-roofed or tree-covered huts not caught by the pale-roof search.
+N0015,conflicts,"Sizes come from 0.5 m pixels and are good to about 1 m; roofs under about 2 m across may be tables, tanks or covered heaps, not structures."
+N0015,conflicts,Hut or greenhouse: told only by tone (even white or grey against translucent blue-grey); not certain for any single item.
+N0015,conflicts,The list was started from an automatic search for pale blobs and then checked by eye; dark-roofed huts under trees would be missed.
+N0015,conflicts,"The register shed 108003945 (54 m², timber) has no outline; it may be the long white roof here (about 36 m² as seen) or part of the barn H0863. Neither is shown."
+N0014,follow_up,Ground photos of the allotments from 2003–2007 (family albums are the likely source; none is public).
+N0014,follow_up,Which roofs of 2005 are the same structures as those in the May 2014 photo.
+N0014,follow_up,Dark-roofed or tree-covered huts not caught by the pale-roof search.
+N0014,conflicts,"Sizes come from 0.5 m pixels and are good to about 1 m; roofs under about 2 m across may be tables, tanks or covered heaps, not structures."
+N0014,conflicts,Hut or greenhouse: told only by tone (even white or grey against translucent blue-grey); not certain for any single item.
+N0014,conflicts,The list was started from an automatic search for pale blobs and then checked by eye; dark-roofed huts under trees would be missed.
+N0014,conflicts,The block continues east of 641800 E into the next square; roofs there are not listed here.
+N0013,follow_up,Ground photos of the allotments from 2003–2007 (family albums are the likely source; none is public).
+N0013,follow_up,Which roofs of 2005 are the same structures as those in the May 2014 photo.
+N0013,follow_up,Dark-roofed or tree-covered huts not caught by the pale-roof search.
+N0013,conflicts,"Sizes come from 0.5 m pixels and are good to about 1 m; roofs under about 2 m across may be tables, tanks or covered heaps, not structures."
+N0013,conflicts,Hut or greenhouse: told only by tone (even white or grey against translucent blue-grey); not certain for any single item.
+N0013,conflicts,The list was started from an automatic search for pale blobs and then checked by eye; dark-roofed huts under trees would be missed.
+N0012,follow_up,Ground photos of the allotments from 2003–2007 (family albums are the likely source; none is public).
+N0012,follow_up,Which roofs of 2005 are the same structures as those in the May 2014 photo.
+N0012,follow_up,Dark-roofed or tree-covered huts not caught by the pale-roof search.
+N0012,conflicts,"Sizes come from 0.5 m pixels and are good to about 1 m; roofs under about 2 m across may be tables, tanks or covered heaps, not structures."
+N0012,conflicts,Hut or greenhouse: told only by tone (even white or grey against translucent blue-grey); not certain for any single item.
+N0012,conflicts,The list was started from an automatic search for pale blobs and then checked by eye; dark-roofed huts under trees would be missed.
+N0011,follow_up,Ground photos of the allotments from 2003–2007 (family albums are the likely source; none is public).
+N0011,follow_up,Which roofs of 2005 are the same structures as those in the May 2014 photo.
+N0011,follow_up,Dark-roofed or tree-covered huts not caught by the pale-roof search.
+N0011,conflicts,"Sizes come from 0.5 m pixels and are good to about 1 m; roofs under about 2 m across may be tables, tanks or covered heaps, not structures."
+N0011,conflicts,Hut or greenhouse: told only by tone (even white or grey against translucent blue-grey); not certain for any single item.
+N0011,conflicts,The list was started from an automatic search for pale blobs and then checked by eye; dark-roofed huts under trees would be missed.
+N0010,follow_up,Ground photos of the allotments from 2003–2007 (family albums are the likely source; none is public).
+N0010,follow_up,Which roofs of 2005 are the same structures as those in the May 2014 photo.
+N0010,follow_up,Dark-roofed or tree-covered huts not caught by the pale-roof search.
+N0010,conflicts,"Sizes come from 0.5 m pixels and are good to about 1 m; roofs under about 2 m across may be tables, tanks or covered heaps, not structures."
+N0010,conflicts,Hut or greenhouse: told only by tone (even white or grey against translucent blue-grey); not certain for any single item.
+N0010,conflicts,The list was started from an automatic search for pale blobs and then checked by eye; dark-roofed huts under trees would be missed.
+N0009,follow_up,Ground photos of the allotments from 2003–2007 (family albums are the likely source; none is public).
+N0009,follow_up,Which roofs of 2005 are the same structures as those in the May 2014 photo.
+N0009,follow_up,Dark-roofed or tree-covered huts not caught by the pale-roof search.
+N0009,conflicts,"Sizes come from 0.5 m pixels and are good to about 1 m; roofs under about 2 m across may be tables, tanks or covered heaps, not structures."
+N0009,conflicts,Hut or greenhouse: told only by tone (even white or grey against translucent blue-grey); not certain for any single item.
+N0009,conflicts,The list was started from an automatic search for pale blobs and then checked by eye; dark-roofed huts under trees would be missed.
 H0474,follow_up,Who used the shed and for what.
 H0474,follow_up,A ground view from the path east of Tähe tn 4a before 2010.
 H0474,follow_up,Whether the register record 121440952 is a newer building put up after 2017.

@@ -8,7 +8,7 @@ present · partial_detail
 
 The 2005 orthophoto shows the whole pale gabled roof on the map outline; the same roof is there before 2000, in 2009, 2014 and 2016. [A05, EARLY, LATE, MAP, F1021248]
 
-Related IDs  H0867
+Related IDs  H0867, N0015
 
 ## Findings
 
@@ -257,7 +257,7 @@ Roof size, axis and ridge of 2005 agree with the map outline, the 2019 model and
 
 ## Conflicts
 
-- The register has two outbuildings at the address, a cowshed of 74 m² and a shed of 54 m², both placed only by one shared point at the house; that they are the two halves of this 143 m² roof is an inference from the sum of the areas.
+- The register has two outbuildings at the address, a cowshed of 74 m² and a shed of 54 m², both placed only by one shared point at the house; that they are the two halves of this 143 m² roof is an inference from the sum of the areas; the shed may instead be the long white garden structure 35 m to the north-west (N0015).
 
 - The 2009 laser height (5.5 m) and the 2019 model (ridge 6.2 m above a lower ground level) differ by the ground datum used.
 
