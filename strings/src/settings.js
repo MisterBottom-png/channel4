@@ -121,6 +121,21 @@ export const MIND = {
   calmsIn: 1.8,          // seconds until fear lets go
 };
 
+// The drawn hand and the ring that show what to do.
+export const GUIDE = {
+  lost: 1.5,             // seconds without a hand until it asks for one
+  wait: 1.2,             // seconds of nobody touching until it shows a move
+  lasts: 3.6,            // one showing, seconds
+  rounds: 3,             // how often one thing is shown before it gives up
+};
+export const GALLERY = {
+  low: 0.42,             // light while it waits for a visitor
+  comes: 0.6,            // seconds a hand must be seen before it begins
+  leaves: 10,            // seconds without a hand until the visitor has left
+  ended: 1,              // the same, once an ending has gone dark
+  again: 10,             // seconds until it tries a lost camera again
+};
+
 export const SOUND = {
   loud: 1.4,
   low: [0.065, 0.10],     // the low tone, asleep and awake
@@ -152,5 +167,6 @@ export const CAMERA = {
   // trembling that is ignored. Turning trembles most.
   calm: { place: [2, 2.5, 0.02], turning: [1.3, 0.9, 0.1], fingers: [2, 2.5, 0.06] },
   hold: 0.5,             // seconds to wait when the hand is lost
+  forget: 1.5,           // and until its middle and its straight fingers are learned anew
   touch: 2,              // seconds after a touch until the camera leads again
 };

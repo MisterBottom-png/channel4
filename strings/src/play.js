@@ -49,7 +49,7 @@ export function makePlay(rig, bond = makeBond()) {
   const whole = puppet.save();
   // `trust` is how things stood when this round began. `you` is where the
   // visitor's eyes are. `met`: seconds since the visitor first moved.
-  let trust = 0, torn = [], you = [0, 6.5, 22], met = 0, judged = false;
+  let trust = 0, torn = [], you = [0, 6.5, 22], met = 0, judged = false, resting = false;
   function begin() {
     trust = bond.trust; met = 0; judged = false;
     puppet.restore(whole);
@@ -96,10 +96,19 @@ export function makePlay(rig, bond = makeBond()) {
     return { ...pose, x: to('x'), y: to('y'), tilt: to('tilt'), turn: to('turn'), curls: pose.curls.map((c) => c * held) };
   }
 
+  function again() {
+    runs = s.runs;
+    acting = false; clock = 0; held = 1;
+    hand.reset();
+    height = null; down = [true, true];
+    state = hand.update(restPose(), STEP);
+    begin();
+  }
+
   function advance(pose) {
     clock += STEP;
     let muscles = { strength: 0, pose: {}, drag: [0, 0], fingers: [0, 0, 0, 0, 0], grips: [] };
-    if (met || state.speed > STORY.stillSpeed) met += STEP;
+    if (resting) met = 0; else if (met || state.speed > STORY.stillSpeed) met += STEP;
     if (s.stage === 'waking' || s.stage === 'hanging') Object.assign(muscles, waking(clock, s.wake, trust));
     if (s.stage === 'pulling') {
       muscles = will.step(STEP, { curls: hand.now.curls, strain: s.strain, anchors: state.anchors, calm: s.calm, snapped: s.snapped });
@@ -128,23 +137,20 @@ export function makePlay(rig, bond = makeBond()) {
       puppet.lines.forEach((l, k) => { if (!l.cut && t > up + 0.5 + ((k * 17) % 40) * 0.03) { cut(k, 1, 0.05); happen('let', state.anchors[k][0]); } });
     } else if (!acting) puppet.step(state.anchors, state.pulls, hand.post);
 
-    const snaps = story.update({ speed: trust < 0 && s.stage !== 'pulling' ? state.speed * (1 - mind.fear) : state.speed,   // it does not wake while it is afraid
+    const snaps = story.update({ speed: resting ? 0 : trust < 0 && s.stage !== 'pulling' ? state.speed * (1 - mind.fear) : state.speed,   // it does not wake while it is afraid
       curls: hand.now.curls, feetDown: !acting && puppet.feetDown,
       tension: puppet.lines.map((l) => l.tension), cut: puppet.lines.map((l) => l.cut) }, STEP);
     for (const k of snaps) { cut(k, 0.35 + ((k * 13) % 10) * 0.035, 1.2); happen('snap', state.anchors[k][0]); }
     listen(muscles);
     if (!judged && (s.stage === 'broken' || s.stage === 'setdown')) { judged = true; bond.after(s.stage); }
-    if (s.runs !== runs) {                       // dark is over: begin again
-      runs = s.runs;
-      acting = false; clock = 0; held = 1;
-      hand.reset();
-      height = null; down = [true, true];
-      state = hand.update(restPose(), STEP);
-      begin();
-    }
+    if (s.runs !== runs) again();                // dark is over
     return { snaps };
   }
-  return { hand, puppet, strings, mind, bond, begin,
+  return { hand, puppet, strings, mind, get bond() { return bond; }, begin,
+    // Start over now, and from here on remember in `other`, if given.
+    restart(other = bond) { bond = other; story.restart(); again(); },
+    // Nobody is there: it hangs and never wakes, however the hand drifts.
+    rest(on) { resting = on; },
     get trust() { return trust; }, get torn() { return torn; }, setYou(p) { you = p; }, ropes, story, advance, get state() { return state; }, get acting() { return acting; },
     // Strings it is holding: { k, point, t, hold }, bent through its palm.
     get grips() { return grips; },

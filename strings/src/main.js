@@ -1,7 +1,7 @@
 // Starts everything and runs the frame loop.
 import { loadModel } from './models.js';
-import { HAND } from './settings.js';
-import { storedBond } from './bond.js';
+import { HAND, GALLERY } from './settings.js';
+import { makeBond, storedBond } from './bond.js';
 import { makePlay, STEP } from './play.js';
 import { makePointer } from './pointer.js';
 import { makeControls } from './controls.js';
@@ -13,12 +13,16 @@ import { makeCamera, cameraWorks, drawSeen } from './camera.js';
 import { makeLeader } from './handpose.js';
 import { makeSoundSwitch } from './sound.js';
 import { makeShown } from './shown.js';
+import { makeGuide, showGuide } from './guide.js';
+import { makeGallery, makeScreen } from './gallery.js';
 
 const canvas = document.getElementById('scene'), note = document.getElementById('note');
 const controls = document.getElementById('controls'), begin = document.getElementById('start');
 const cameraButton = document.getElementById('camera'), seen = document.getElementById('seen');
+const nav = document.querySelector('nav'), leave = document.getElementById('leave'), wait = document.getElementById('wait');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
+// Read out by screen readers. On screen, a drawn hand or a ring shows it.
 const TOUCH_HINT = 'Drag the palm to move. Drag the wrist to turn. Hold a button to pull a finger.';
 const CAMERA_HINT = 'Hold your hand up, fingers to the ceiling. Curl one down to pull its strings.';
 const NO_HAND = 'Hold one hand up to the camera, fingers to the ceiling.';
@@ -34,6 +38,7 @@ async function start() {
     look = makeLook(canvas, HAND);
   } catch (e) {
     console.error(e);
+    note.className = ''; wait.hidden = true;
     note.textContent = 'This browser cannot show 3D, which this piece needs. Try another browser or device.';
     return;
   }
@@ -77,61 +82,139 @@ async function start() {
   const low = [controls, seen, begin.firstElementChild];
   const fit = () => look.resize(Math.max(...low.map((el) => (el.offsetHeight ? innerHeight - el.getBoundingClientRect().top : 0))));
 
-  // The line at the top. A hint goes away once it is understood.
-  let hint = false;
-  const say = (text, isHint = false) => { note.textContent = text; hint = isHint; note.classList.toggle('gone', !text); };
+  // Words only when something is wrong or needs an answer. Hints are quiet.
+  const say = (text, kind = '') => { note.textContent = text; note.className = text ? kind : 'gone'; };
 
-  let playing = false, unseen = 0, followed = 0;
+  let playing = false, gallery = null, worked = false, retry = 0, followed = 0, untouched = 0;
+  const failed = () => camera.state === 'failed';
   const camera = makeCamera((state, text) => {
     const on = state === 'on', wanted = on || state === 'asking' || state === 'loading';
-    cameraButton.textContent = on ? 'Camera on' : wanted ? 'Cancel' : 'Camera off';
-    cameraButton.setAttribute('aria-pressed', String(on));
-    controls.hidden = wanted;
-    seen.hidden = !on;
-    unseen = followed = 0;
-    if (on) say(CAMERA_HINT, true); else say(text || TOUCH_HINT, !text || state === 'failed');
-    if (!on && !wanted) pointer.forget();
+    cameraButton.title = on ? 'Camera on' : wanted ? 'Cancel' : 'Camera off';
+    cameraButton.setAttribute('aria-label', cameraButton.title);
+    cameraButton.setAttribute('aria-pressed', String(wanted));
+    cameraButton.classList.toggle('busy', wanted && !on);
+    controls.hidden = wanted || !!gallery || !playing;
+    seen.hidden = !on || !!gallery;
+    wait.hidden = state !== 'loading' || (!!gallery && worked);
+    wait.classList.remove('open');
+    wait.style.setProperty('--part', (/(\d+)%/.exec(text)?.[1] ?? 0) / 100);
+    followed = 0;
+    guide.reset();
     // Kept when it is refused: right after "allow", the first try fails, and the page reloads.
     if (state === 'asking' || on) remember(!on);
+    if (on) { worked = true; say(CAMERA_HINT, 'quiet'); }
+    else if (gallery && worked) retry = GALLERY.again;           // nobody is there to press anything
+    else if (gallery && state === 'failed') { closeGallery(); say(text); }
+    else if (state === 'asking') say(text, 'late');
+    else if (state === 'loading') say(text, 'quiet');
+    else say(text || TOUCH_HINT, text ? '' : 'quiet');
+    if (!on && !wanted) pointer.forget();
     fit();
   });
-  const lead = makeLeader(pointer, restPose());
+  const lead = makeLeader(pointer, restPose()), guide = makeGuide();
+  const ends = () => ['setdown', 'broken', 'dark'].includes(story.state.stage);
+  const show = showGuide(document.getElementById('guide'), document.getElementById('ring'), () => {
+    const [arm, wrist, knuckle, tip] = [hand.pos[0], hand.pos[1], hand.pos[5], hand.tips()[1]].map((p) => look.toScreen(p));
+    const between = (a, b) => a.map((v, i) => (v + b[i]) / 2);
+    return { palm: between(wrist, knuckle), finger: tip, wrist: between(arm, wrist) };
+  });
   function enter(withCamera) {
     playing = true;
     begin.hidden = true;
-    document.querySelector('nav').hidden = false;
+    nav.hidden = false;
     cameraButton.hidden = !canCamera;
-    if (withCamera) camera.start(); else { controls.hidden = false; say(TOUCH_HINT, true); }
+    guide.reset();
+    if (withCamera) camera.start(); else { controls.hidden = false; say(TOUCH_HINT, 'quiet'); }
     fit();
   }
+
+  // Gallery mode. What happens there is not kept: every visitor is new.
+  const screen = makeScreen(() => closeGallery());
+  function openGallery() {
+    gallery = makeGallery();
+    playing = true; worked = false; retry = 0;
+    begin.hidden = nav.hidden = controls.hidden = true;
+    leave.hidden = false;
+    document.body.classList.add('gallery');
+    guide.reset();
+    play.restart(makeBond());
+    play.rest(true);
+    screen.open();
+    if (canCamera) camera.start(); else say('');
+    fit();
+  }
+  function closeGallery() {
+    if (!gallery) return;
+    gallery = null;
+    playing = false;
+    document.body.classList.remove('gallery');
+    leave.hidden = controls.hidden = true;
+    begin.hidden = false;
+    play.rest(false);
+    play.restart(storedBond());
+    screen.close();
+    if (!['off', 'failed'].includes(camera.state)) camera.stop();
+    say('');
+    controls.hidden = nav.hidden = true;
+    fit();
+  }
+  function visit(dt) {
+    const present = camera.state === 'on' && !!camera.points || pointer.pose.present;
+    const event = gallery.step(dt, { present, stage: story.state.stage });
+    if (event === 'begin') { play.rest(false); guide.reset(); }
+    if (event === 'forget') { play.bond.forget(); play.rest(true); }
+    if (event === 'restart') { play.bond.forget(); play.rest(true); play.restart(); shown.take(); shown.take(); }
+    if (retry > 0 && (retry -= dt) <= 0 && failed()) camera.start();
+  }
+
   document.getElementById('use-camera').hidden = begin.querySelector('small').hidden = !canCamera;
   document.getElementById('use-camera').addEventListener('click', () => enter(true));
   document.getElementById('use-touch').addEventListener('click', () => enter(false));
+  document.getElementById('use-gallery').addEventListener('click', openGallery);
+  leave.addEventListener('click', closeGallery);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGallery(); });
   cameraButton.addEventListener('click', () => (['off', 'failed'].includes(camera.state) ? camera.start() : camera.stop()));
+  // The buttons in the corner step back when nobody needs them. On a touch
+  // screen in a gallery only a touch in that corner brings the way out.
+  const stir = (e) => { if (!gallery || e.pointerType === 'mouse' || (e.clientY < 90 && e.clientX > innerWidth - 90)) untouched = 0; };
+  for (const name of ['pointermove', 'pointerdown']) addEventListener(name, stir, true);
   begin.hidden = false;
+  wait.hidden = true;
   fit();
 
-  const advance = () => { play.advance(lead(camera.pose, STEP)); shown.take(); };
-  // What the camera sees, and a word when it sees no hand.
+  const advance = () => {
+    const pose = lead(camera.pose, STEP);
+    play.advance(gallery?.state.stage === 'waiting' && !pose.present ? gallery.drift() : pose);
+    shown.take();
+  };
+  // What the camera sees, what to show, and who is there.
   function watch(dt) {
+    untouched += dt;
+    document.body.classList.toggle('still', untouched > 3);
+    if (!playing) { show(guide.step(dt, { on: false, pose: pointer.pose }), calm.matches); return; }
     camera.look();
-    if (hint && pointer.touched) say('');
-    if (camera.state !== 'on') return;
-    drawSeen(seen, camera.points);
-    if (camera.points) { unseen = 0; followed += dt; } else unseen += dt;
-    if (unseen > 1.5 && note.textContent !== NO_HAND) say(NO_HAND);
-    if (!unseen && note.textContent === NO_HAND) say(followed < 8 ? CAMERA_HINT : '', true);
-    if (hint && followed > 8) say('');
+    if (gallery) visit(dt);
+    const on = camera.state === 'on', waiting = gallery?.state.stage === 'waiting';
+    if (on && !gallery) {
+      drawSeen(seen, camera.points);
+      if (camera.points) followed += dt;
+      seen.classList.toggle('known', followed > 8);
+    }
+    if (camera.points && note.textContent === NO_HAND) say(CAMERA_HINT, 'quiet');
+    else if (guide.now.what === 'raise' && note.textContent !== NO_HAND) say(NO_HAND, 'quiet');
+    if (failed() && pointer.touched && !gallery) say('');
+    show(guide.step(dt, { on: !ends() && (on || camera.state === 'off' || (failed() && !gallery)), camera: on, seen: on && !!camera.points,
+      busy: pointer.pose.present, pose: on ? camera.pose : pointer.pose, rest: story.state.stage === 'pulling', invite: waiting }), calm.matches);
   }
   // `share`: how far the picture is between the last two steps.
   function draw(time, share = 1) {
     const now = shown.at(share);
     showControls();
-    controls.classList.toggle('away', ['setdown', 'broken', 'dark'].includes(story.state.stage));
+    controls.classList.toggle('away', ends());
     showHand(now);
     showFigure(now);
     look.setPost(now.post);
-    look.setWake(story.glow(), story.light());
+    look.setWake(story.glow(), story.light() * (gallery?.state.room ?? 1));
     look.moveCamera(time, calm.matches);
     look.drawLines(now.lines);
     look.setMood(play.trust);
@@ -140,7 +223,7 @@ async function start() {
     play.setYou([x + hand.now.x * 3, y, z]);
   }
 
-  say(asked() ? 'If you allowed the camera, press "Use my camera" once more.' : '');
+  say(asked() ? 'If you allowed the camera, press the same button once more.' : '');
   let last = 0, left = 0, slow = 0, running = true;
   function frame(now) {
     if (!running) return;
@@ -154,23 +237,27 @@ async function start() {
     // Under 27 pictures a second for a while: draw with less detail.
     slow = dt > 1 / 27 && dt < 5 ? slow + dt : Math.max(0, slow - dt);
     if (slow > 2.5) { look.easeLoad(); slow = 0; }
-    if (playing) watch(Math.min(dt, 1));
-    sound.update(play.heard, play.takeEvents());
+    watch(Math.min(dt, 1));
+    const heard = play.heard;
+    sound.update(gallery ? { ...heard, light: heard.light * gallery.state.room } : heard, play.takeEvents());
     draw(now / 1000, left / STEP);
     requestAnimationFrame(frame);
   }
   addEventListener('resize', fit);
   document.addEventListener('visibilitychange', () => { last = 0; });
   requestAnimationFrame(frame);
+  // A machine set up for a show can open the page with #gallery at the end.
+  if (location.hash === '#gallery') openGallery();
 
   // For the browser tests only.
   if (location.hash === '#test') {
-    window.strings = { play, story, hand, puppet, strings: play.strings, look, pointer, pick, sound, camera,
+    window.strings = { play, story, hand, puppet, strings: play.strings, look, pointer, pick, sound, camera, guide, get gallery() { return gallery; },
       pause() { running = false; }, setWake(w) { story.state.wake = w; },
       run(steps) { for (let i = 0; i < steps; i++) advance(); draw(0); } };
   }
 }
 start().catch((e) => {
   console.error(e);
+  note.className = ''; wait.hidden = true;
   note.textContent = 'Something did not load. Reload the page to try again.';
 });

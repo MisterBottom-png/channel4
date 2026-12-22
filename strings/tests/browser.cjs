@@ -142,7 +142,7 @@ const jobs = {
     if (finger === 1) assert.ok(await own(1) > low + 0.2);
     await page.mouse.up();
     assert.deepEqual((await pose(page)).curls, [0, 0, 0, 0, 0]);
-    assert.ok(await page.evaluate(() => document.getElementById('note').classList.contains('gone')));
+    assert.ok(await page.evaluate(() => document.getElementById('note').className !== ''));
     assert.deepEqual(errors, []);
   },
   async 'touch: one finger moves, two fingers turn'(browser, base) {
@@ -252,17 +252,17 @@ const jobs = {
     const until = (want) => page.waitForFunction((w) => (strings.sound.context?.state ?? 'none') === w, want);
     const button = page.locator('#sound');
     assert.equal(await state(), 'none');
-    assert.equal(await button.textContent(), 'Sound off');
+    assert.equal(await button.getAttribute('aria-label'), 'Sound off');
     await page.click('#use-touch');
     await until('running');
-    await page.waitForFunction(() => document.getElementById('sound').textContent === 'Sound on');
+    await page.waitForFunction(() => document.getElementById('sound').title === 'Sound on');
     await shot(page, 'sound-on');
     await button.click();
     await until('suspended');
     await page.mouse.click(300, 300);                       // switched off stays off
     await page.waitForTimeout(200);
     assert.equal(await state(), 'suspended');
-    assert.equal(await button.textContent(), 'Sound off');
+    assert.equal(await button.getAttribute('aria-label'), 'Sound off');
     await button.focus();
     await page.keyboard.press('Space');                     // the button's own key, not "all fingers"
     await until('running');
@@ -365,6 +365,18 @@ const jobs = {
     await page.reload();
     await loaded(page);
     assert.ok(await page.isHidden('#use-camera') && await page.isVisible('#use-touch'));
+    // A gallery with a touch screen and no camera.
+    await page.click('#use-gallery');
+    await page.waitForFunction(() => strings.guide.now.what === 'move', null, { timeout: 20000 });
+    await page.mouse.move(200, 300);
+    await page.mouse.down();
+    await page.waitForFunction(() => strings.gallery.state.stage === 'visit', null, { timeout: 20000 });
+    await page.mouse.up();
+    const cross = await page.evaluate(() => { const b = document.getElementById('leave').getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; });
+    await page.mouse.move(cross[0] - 40, cross[1] + 40);
+    await page.waitForFunction(() => !document.body.classList.contains('still'));
+    await page.mouse.click(...cross);
+    assert.ok(await page.evaluate(() => !strings.gallery) && await page.isVisible('#use-touch'));
   },
   async 'memory: broken once, it is still torn after a reload, and it mends'(browser, base) {
     const { page, errors } = await open(browser, base);
@@ -382,6 +394,47 @@ const jobs = {
     assert.equal(await page.evaluate(() => strings.play.torn.length), 0);
     assert.ok(await page.evaluate(() => strings.play.trust > 0));
     assert.deepEqual(errors, []);
+  },
+  async 'few words: the ring shows what to do, then goes'(browser, base) {
+    const { page, errors } = await open(browser, base);
+    await loaded(page);
+    await page.evaluate(() => { for (let i = 0; i < 6; i++) strings.look.easeLoad(); });
+    await page.click('#use-touch');
+    const words = await page.evaluate(() => { const n = document.getElementById('note').getBoundingClientRect(); return [document.body.innerText.trim(), n.width]; });
+    assert.ok(words[1] <= 1, 'the hint is for screen readers only');
+    await page.waitForFunction(() => strings.guide.now.what === 'move' && document.getElementById('ring').style.opacity > 0.5, null, { timeout: 20000 });
+    await shot(page, 'guide-ring');
+    await page.evaluate(() => { strings.pointer.pose.x = 0.4; strings.pointer.pose.present = true; });
+    await page.waitForFunction(() => !strings.guide.now.what);
+    await page.evaluate(() => { strings.pointer.pose.present = false; });
+    await page.waitForFunction(() => strings.guide.now.what === 'pull', null, { timeout: 20000 });
+    assert.deepEqual(errors, []);
+  },
+  async 'gallery: it waits, a raised hand begins it, and it can be left'(browser, base) {
+    const { page, errors } = await open(browser, base, {}, pretendCamera);
+    await loaded(page);
+    await page.evaluate(() => { localStorage.setItem('strings-bond', '{"trust":-0.5,"times":1}'); for (let i = 0; i < 6; i++) strings.look.easeLoad(); film.x = -9; filmHand(); });
+    await page.click('#use-gallery');
+    await page.waitForFunction(() => strings.camera.state === 'on', null, { timeout: 60000 });
+    await page.waitForFunction(() => strings.guide.now.what === 'raise' && strings.guide.now.shade === 1, null, { timeout: 30000 });
+    for (const id of ['controls', 'camera', 'sound', 'seen', 'start']) assert.ok(await page.isHidden(`#${id}`), id);
+    assert.deepEqual(await page.evaluate(() => [strings.gallery.state.stage, strings.story.state.wake, strings.play.torn.length]), ['waiting', 0, 0]);
+    await shot(page, 'gallery-waiting');
+    await page.evaluate(() => { film.x = 0.5; });
+    await page.waitForFunction(() => strings.gallery.state.stage === 'visit', null, { timeout: 45000 });
+    await page.waitForFunction(() => strings.guide.now.what === 'curl', null, { timeout: 30000 });
+    await page.waitForFunction(() => strings.gallery.state.room === 1, null, { timeout: 30000 });
+    await shot(page, 'gallery-visit');
+    // The camera breaks: it tries again by itself, without a word.
+    await page.evaluate(() => { strings.camera.stop('failed', 'gone'); });
+    await page.waitForFunction(() => strings.camera.state === 'on', null, { timeout: 60000 });
+    assert.ok(await page.evaluate(() => !!strings.gallery));
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => !strings.gallery && strings.camera.state === 'off', null, { timeout: 15000 });
+    assert.ok(await page.isVisible('#use-gallery') && await page.isHidden('#leave'));
+    // What was kept before the gallery is untouched.
+    assert.deepEqual(await page.evaluate(() => [localStorage.getItem('strings-bond'), strings.play.trust]), ['{"trust":-0.5,"times":1}', -0.5]);
+    assert.deepEqual(errors.filter((e) => !/^(W\d{4}|INFO|WARNING|I\d{4})/.test(e)), []);
   },
   async 'slow devices: less detail step by step, and it still draws'(browser, base) {
     const { page, errors } = await open(browser, base, { deviceScaleFactor: 2 });

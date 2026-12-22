@@ -176,7 +176,8 @@ export function makeSoundSwitch(button, Context = globalThis.AudioContext) {
   button.hidden = !Context;
   const show = () => {
     const live = on && ctx?.state === 'running';
-    button.textContent = live ? 'Sound on' : 'Sound off';
+    button.title = live ? 'Sound on' : 'Sound off';
+    button.setAttribute('aria-label', button.title);
     button.setAttribute('aria-pressed', String(live));
   };
   function wake() {

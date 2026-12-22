@@ -169,3 +169,16 @@ test('a touch leads for two seconds, then the camera again, with no jump on touc
   camera.present = false;
   assert.equal(lead(camera, STEP), rest);
 });
+
+test('missed pictures on a slow device, or a short time away, do not move the middle', () => {
+  const r = makeHandReader(), middle = palmAt(open, 0.5, 0.5), side = palmAt(open, 0.34, 0.5);
+  for (let i = 0; i < 14; i++) r.see(middle, i * 0.7);        // more than half a second for each picture
+  r.see(null, 9.8);
+  assert.ok(r.pose.present);
+  for (let i = 0; i < 6; i++) r.see(side, 10.5 + i * 0.7);
+  assert.ok(r.pose.x > 0.6, `moved only ${r.pose.x}`);
+  for (let i = 0; i < 5; i++) r.see(null, 14.7 + i * 0.7);    // really gone
+  assert.ok(!r.pose.present);
+  r.see(palmAt(open, 0.42, 0.5), 19);
+  assert.ok(Math.abs(r.pose.x) < 0.05, `the middle was not learned anew: ${r.pose.x}`);
+});

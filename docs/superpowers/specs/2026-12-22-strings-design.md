@@ -80,11 +80,18 @@ allowed.
 
 ## Controls
 
-The start screen has two buttons, "Use my camera" and "Use touch or mouse",
-and one line saying that the camera picture stays on this device. During play,
-touch and mouse get a small row of controls at the bottom: a button for each
-finger, "All", and a "Turn" slider. There are also small sound and camera
-on/off buttons.
+The start screen has two buttons, "Camera" and "Mouse" (or "Touch"), a small one
+for the gallery, and one line saying that the camera picture stays on this
+device. During play there are no words. Touch and mouse get a small row at the
+bottom: five buttons shaped like fingers, a fist for all of them, and a turn
+slider. Two small round buttons switch camera and sound. They fade back after 3
+seconds without a mouse move or touch.
+
+**What to do is shown, not written.** For touch, a ring moves on the big hand:
+first across the palm, then down a finger, then along the wrist. For the camera,
+a faint drawn hand asks for a raised hand, then curls a finger. Each part goes
+once it was done, or after three showings. Screen readers still get the words.
+Only problems are written on screen, such as a refused camera.
 
 Both ways of playing produce the same data, so the rest of the piece does not
 know which is in use:
@@ -120,6 +127,22 @@ right turns the hand around the post and leans the post a little, so that the ha
 clearly goes that way. A separate turn goes up to 65 degrees each way. Tilt rolls it. Curling a finger takes in its strings and
 lifts what hangs from them. Movement is smoothed, and its speed is
 capped so bad tracking cannot fling the figure.
+
+## Gallery mode
+
+For a room with a big screen. One press starts it, full screen where allowed.
+
+| State | What happens |
+|---|---|
+| Waiting | Low light. The big hand drifts a little, the figure never wakes. The drawn hand invites |
+| Visit | Begins when a hand is seen for 0.6 seconds. The light comes up and the story runs as always |
+| Leaving | No hand for 10 seconds before the fight: it fades out and starts over |
+
+- While it fights, a lowered hand still means letting go, so that ending plays.
+- It remembers a visitor who stays for another round, and forgets them when they
+  leave. The memory of normal play is not touched.
+- If the camera is lost, it tries again every 10 seconds, without a word.
+- Without a camera, visitors use touch.
 
 ## Look
 
@@ -181,6 +204,8 @@ strings/
     bond.js       what it remembers from one time to the next
     play.js       joins hand, puppet and story into one step
     shown.js      blends steps, so movement is even on any screen
+    guide.js      the ring and the drawn hand that show what to do
+    gallery.js    gallery mode: who is there, full screen
     look.js       lights, glow, floor and view
     finish.js     bleed of light, corners, film grain
     sound.js      all sound

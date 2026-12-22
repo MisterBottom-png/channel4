@@ -25,11 +25,13 @@ export function makeStory(settings = STORY) {
     if (s.stage === 'pulling') return pulling(seen, dt);
     if (s.stage === 'setdown' && s.time >= settings.lower + settings.stand + settings.look + settings.walk) go('dark');
     if (s.stage === 'broken' && s.time >= settings.fall) go('dark');
-    if (s.stage === 'dark' && s.time >= settings.dark) {
-      go('hanging');
-      Object.assign(s, { wake: 0, strain: 0, force: 0, calm: 0, feet: 0, snapped: 0, runs: s.runs + 1 });
-    }
+    if (s.stage === 'dark' && s.time >= settings.dark) restart();
     return [];
+  }
+
+  function restart() {
+    go('hanging');
+    Object.assign(s, { wake: 0, strain: 0, force: 0, calm: 0, feet: 0, snapped: 0, runs: s.runs + 1 });
   }
 
   function pulling(seen, dt) {
@@ -65,7 +67,7 @@ export function makeStory(settings = STORY) {
   // The orange glow follows the wake value, and dies when it breaks.
   const glow = () => (s.stage === 'broken' ? s.wake * clamp(1 - s.time / 2.5, 0, 1) : s.stage === 'dark' && s.last === 'broken' ? 0 : s.wake);
 
-  return { state: s, update, light, glow, tune(changes) { own = { ...settings, ...changes }; },
+  return { state: s, update, restart, light, glow, tune(changes) { own = { ...settings, ...changes }; },
     // For tests: start at a chosen stage.
     jump(stage) {
       s.wake = { hanging: 0, waking: settings.wakingAt }[stage] ?? 1;

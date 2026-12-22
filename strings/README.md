@@ -25,6 +25,20 @@ camera only on `localhost` or `https`.
 | Mouse or touch | Drag the palm to move, the wrist to turn and tilt. Hold a finger button, or drag a finger down. |
 | Keys | 1 to 5 for the fingers, space for all of them |
 
+There are almost no words on screen: a moving ring or a drawn hand shows what to
+do. The buttons in the corner step back when nobody moves.
+
+## Gallery mode
+
+Press "Gallery" on the start screen, or open the page with `#gallery` at the
+end. It fills the screen and waits in low light. It begins when someone raises a
+hand and starts over 10 seconds after they leave. Each visitor starts fresh. To
+leave, press Esc, or move the mouse and press the cross. On a touch screen,
+touch the top right corner first. Without a camera, visitors use touch.
+
+Browsers start sound and full screen only after a press, so with `#gallery`
+press any key once.
+
 The camera picture is read on the device. It is never saved, sent or shown.
 
 How you last treated the figure is kept in your own browser (`strings-bond` in
@@ -45,6 +59,7 @@ Pictures from the browser tests land in `tests/pictures/`.
 - `src/play.js`: joins hand, figure, strings and story. No drawing.
 - `src/bond.js`: what it remembers. `src/mind.js`: where it looks, and fear.
 - `src/look.js`, `finish.js`: the scene, and the last touches on each picture.
+- `src/guide.js`: shows what to do without words. `src/gallery.js`: gallery mode.
 - `src/camera.js`, `tracker.js`, `handpose.js`: from the camera to a hand pose.
 - `src/main.js`: starts everything and runs the frame loop.
 - `models/`: made by `tools/build_models.py` from MakeHuman files. The first

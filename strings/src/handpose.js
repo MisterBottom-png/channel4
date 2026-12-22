@@ -68,7 +68,7 @@ function calm([steady, quick, slack]) {
 // Call `see(hand, time)` for every picture. `hand` is null when there is none.
 export function makeHandReader() {
   const pose = { x: 0, y: 0, tilt: 0, turn: 0, curls: [0, 0, 0, 0, 0], present: false, quick: true };
-  let start = null, samples = 0, filters = null, fingers = makeFingers(), last = 0, seen = -Infinity;
+  let start = null, samples = 0, filters = null, fingers = makeFingers(), last = 0, seen = -Infinity, missed = 0;
   function forget() { start = null; samples = 0; filters = null; fingers = makeFingers(); }
   // How far from the middle, -1 to 1. The middle moves along when the hand goes
   // past the full way, so it answers at once on the way back.
@@ -79,11 +79,15 @@ export function makeHandReader() {
   }
   function see(hand, time) {
     if (!hand) {
-      if (time - seen > CAMERA.hold) { pose.present = false; forget(); }
+      // One missed picture is no reason to let go, or to learn its middle anew.
+      missed++;
+      if (time - seen > CAMERA.hold && missed > 1) pose.present = false;
+      if (time - seen > CAMERA.forget && missed > 2) forget();
       return pose;
     }
     const dt = clamp(time - last, 1 / 120, 0.2), now = stance(hand);
     last = seen = time;
+    missed = 0;
     // However the hand is held when it appears counts as straight.
     start ??= { ...now };
     if (samples < CAMERA.learn) {
