@@ -15,7 +15,8 @@ Then open http://localhost:8000. It needs an internet connection, because the 3D
 - `index.html`: the page
 - `main.js`: camera, drawing and shaders. `KEY` sets how fast the camera moves. The sheets' colours are in the `vL.z>2.25` part of `rockFS`. Where they give way to rock is baked into `canyon.json`.
 - `sound.js`: the sound, off until someone taps the button. `mix` sets how loud each sound is along the ride.
-- `data/river`, `lake`, `falls`, `wind`, `birds`, `paper` (`.mp3`): the recordings
+- `data/river`, `lake`, `falls`, `wind`, `birds`, `paper` (`.mp3`): the nature recordings
+- `data/music.mp3`: the soft guitar music
 - `data/L0.webp` to `L4.webp`: the picture, cut into depth layers
 - `data/canyon.json`, `scene.json`: the 3D canyon, with its light already baked in
 - `data/bed.png`: river depth and the direction the water flows
@@ -33,3 +34,4 @@ Sounds, all from Freesound (CC0), trimmed and looped:
 - Wind: Wind blowing into some cactus spine, Freesound 156414
 - Birds: Isolated Swift Calls, Kinoton (478455)
 - Paper: Paper Flutter, mickdow (320913)
+- Music: Ambient Meditative Guitar Glowin Soundscape, bassimat (880102)

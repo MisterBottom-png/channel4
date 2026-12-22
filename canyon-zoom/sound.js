@@ -1,20 +1,21 @@
-// Sound for the ride. Every sound is a real recording that loops; the mix follows the camera.
+// Sound for the ride: looping nature recordings and one piece of soft guitar music. The mix follows the camera.
 // Nothing is downloaded or played until the visitor turns sound on.
-const LOOP = { river: 22, lake: 36.5, falls: 24.5, wind: 42.5, birds: 48.5, paper: 19.5 }, NAMES = Object.keys(LOOP);   // loop lengths in seconds
+const LOOP = { river: 22, lake: 36.5, falls: 24.5, wind: 42.5, birds: 48.5, paper: 19.5, music: 114.743 }, NAMES = Object.keys(LOOP);   // loop lengths in seconds
 const PAD = .1;                                         // each file has this much spare audio at both ends, outside the loop
 const smooth = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
-let ctx, out, muffle, pan, gain = {}, ready, on = false, pace = 0;
+let ctx, out, muffle, pan, gain = {}, ready, on = false, pace = 0, musicAt = 0;
 
 // how loud each sound is, s metres down the river, moving at a pace from 0 to 1
 function mix(s, pace) {
   const sheets = smooth(.6, 3, s) * (1 - smooth(34, 66, s)), open = smooth(96, 146, s);
   return {
-    river: .75 * (1 - .72 * open),
+    river: .58 * (1 - .72 * open),
     lake: .60 * smooth(104, 150, s),
-    falls: .95 * smooth(70, 172, s) ** 2,
+    falls: .78 * smooth(70, 172, s) ** 2,
     wind: .34 + .20 * open + .55 * pace,
     birds: .05 * smooth(48, 80, s) + .30 * smooth(108, 160, s),
-    paper: .80 * sheets * smooth(.05, .7, pace)
+    paper: .80 * sheets * smooth(.05, .7, pace),
+    music: .95 + .20 * smooth(112, 166, s)               // swells a little at the stone ring
   };
 }
 function echo() {                                       // a soft canyon echo, for the birds and the paper
@@ -30,13 +31,15 @@ async function start() {
   muffle.connect(out).connect(limit).connect(ctx.destination);
   const room = echo(), wet = ctx.createGain(); wet.gain.value = .5; room.connect(wet).connect(muffle);
   pan = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain();
-  await Promise.all(NAMES.map(async n => {
+  const load = async n => {
     const r = await fetch('data/' + n + '.mp3'); if (!r.ok) throw Error(n + ' ' + r.status);
     const buf = await ctx.decodeAudioData(await r.arrayBuffer()), src = ctx.createBufferSource(), g = gain[n] = ctx.createGain();
     src.buffer = buf; src.loop = true; src.loopStart = PAD; src.loopEnd = PAD + LOOP[n]; g.gain.value = 0; src.connect(g);
     if (n === 'birds') { g.connect(pan); pan.connect(muffle); pan.connect(room); } else { g.connect(muffle); if (n === 'paper') g.connect(room); }
-    src.start(0, PAD + Math.random() * LOOP[n]);
-  }));
+    src.start(0, PAD + (n === 'music' ? 0 : Math.random() * LOOP[n]));
+  };
+  await Promise.all(NAMES.filter(n => n !== 'music').map(load));
+  load('music').then(() => { musicAt = ctx.currentTime; }).catch(e => console.error(e));   // the biggest file: it joins in when it is ready
 }
 
 export async function toggle() {                        // call this from a click: browsers only allow sound after one
@@ -53,6 +56,7 @@ export function update(s, moved, dt, time) {            // called every frame
   const v = Math.min(1, Math.abs(moved) / Math.max(dt, .001) / .11);   // share of the whole ride per second
   pace += (v - pace) * Math.min(1, dt * (v > pace ? 6 : 1.6));
   const now = ctx.currentTime, m = mix(s, pace), inside = smooth(.3, 4.2, s);
+  m.music *= musicAt ? smooth(0, 7, now - musicAt) : 0;   // and fades in slowly
   for (const n of NAMES) if (gain[n]) gain[n].gain.setTargetAtTime(m[n] * (.7 + .3 * inside), now, .12);
   muffle.frequency.setTargetAtTime(1100 * (19000 / 1100) ** inside, now, .12);   // from outside the frame the canyon sounds far away
   if (pan.pan) pan.pan.setTargetAtTime(Math.sin(time * .23) * .7, now, .3);     // birds circle
