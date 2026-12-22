@@ -3,7 +3,7 @@
 
 export const HAND = {
   postX: 3.3,            // where the stand is
-  postHeight: 5.2,
+  postHeight: 5.47,
   wristFromPost: 1.15,   // how far the wrist sits in front of the post
   rise: 0.7,             // highest and lowest travel of the hand
   drop: 1.9,

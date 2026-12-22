@@ -18,6 +18,10 @@ import numpy as np
 FIGURE_HEIGHT = 5.3   # scene units, head to toe
 HAND_LENGTH = 6.2     # scene units, cut forearm to middle fingertip
 ADULT = ("caucasian-male-young", "universal-male-young-averagemuscle-averageweight")
+POST = 1.15           # where the stand holds the arm, from the wrist (HAND.wristFromPost)
+ARM_HALF, ARM_FULLER = 0.47, 0.17     # half the height of the forearm, and how much it grows
+BLUNT = 0.72          # 1 is a ball, lower is a blunter end
+ARM_STRAIGHT, ARM_DOME = 1.62, 0.42     # where its round end begins, and how long that is
 STUB = 0.37           # forearm kept, as a share of wrist-to-fingertip length
 
 
@@ -423,6 +427,41 @@ def build_figure(src, out):
 
 # ---------------------------------------------------------------- the big hand
 
+def round_arm(verts, faces, cut, axis):
+    """Make the forearm even in width, with a round end.
+
+    The real arm widens quickly and is cut flat, which looks like a trumpet.
+    """
+    start, x = .15, verts[:, 0]
+    at = np.arange(start, cut[0], .1)
+    near = [verts[np.abs(x - a) < .1] for a in at]
+    size = lambda pick: [np.interp(x, at, [pick(p[:, i]) for p in near]) for i in (1, 2)]
+    low, high = size(np.min), size(np.max)
+    mid = np.stack([(a + b) / 2 for a, b in zip(low, high)], 1)
+    half = np.stack([(b - a) / 2 for a, b in zip(low, high)], 1)
+    off = (verts[:, 1:] - mid) / half                       # 1 is on the skin
+
+    # Where it should be: the same width from the wrist to the end.
+    u = np.clip((x - start) / .75, 0, 1)
+    u = (u * u * (3 - 2 * u))[:, None]
+    fuller = 1 + ARM_FULLER * np.clip((x - start) / (cut[0] - start), 0, 1)[:, None]
+    new_half = half * (1 - u) + np.array([[ARM_HALF, ARM_HALF * 1.12]]) * fuller * u
+    new_mid = mid * (1 - u) + np.column_stack([new_half[:, 0] - ARM_HALF - .02, np.full(len(x), .01)]) * u    # flat underneath
+    side = x > start
+    new_x = start + (x - start) * (ARM_STRAIGHT - start) / (cut[0] - start)
+    moved = np.column_stack([new_x, new_mid + off * new_half])
+
+    # The flat end becomes a dome.
+    radius = half[x > cut[0]].mean()
+    out, rho = (verts - cut) @ axis / radius, np.linalg.norm(off, axis=1)
+    end = side & (out > 0)
+    a = np.clip((out + np.clip(1 - rho, 0, 1)) / 1.21, 0, 1) * np.pi / 2
+    way = off / np.maximum(rho, 1e-6)[:, None]
+    dome = np.column_stack([ARM_STRAIGHT + ARM_DOME * np.sin(a) ** BLUNT, new_mid + way * (np.cos(a) ** BLUNT)[:, None] * new_half])
+    result = np.where(end[:, None], dome, np.where(side[:, None], moved, verts))
+    return smooth(result, faces, np.clip((x - start) / .5, 0, 1) * .5, 14, 1.02)
+
+
 def build_hand(src, out):
     verts, faces, heads, tails, parents, weights = src
     bones = [("forearm", None, "lowerarm01.R"), ("palm", "forearm", "wrist.R")]
@@ -467,14 +506,16 @@ def build_hand(src, out):
     scale = HAND_LENGTH / np.ptp(verts[:, 0])
     verts, joints, ends = verts * scale, joints * scale, ends * scale
     tree = [(b[0], names.index(b[1]) if b[1] else -1, joints[k]) for k, b in enumerate(bones)]
+    # Strings are placed before the arm is reshaped, so its shape never moves them.
+    n = normals_of(verts, faces)
+    verts = round_arm(verts, faces, joints[0], turn @ axis)
     write_glb(out / "hand.glb", "hand", verts, faces, w, tree)
 
-    n = normals_of(verts, faces)
     ji, jw = top4(w)
     under = np.flatnonzero(n[:, 1] < -.75)[::5]
     ties = [{"at": rounded(verts[i]), "joints": ji[i].tolist(), "weights": rounded(jw[i] / 255)}
             for i in under]
-    arm = np.abs(verts[:, 0] - joints[0][0]) < .5
+    arm = np.abs(verts[:, 0] - POST) < .3
     drop = float(joints[0][1] - verts[arm, 1].min())      # from the bone down to the skin
     return {"armDepth": round(drop, 4), "joints": [{"name": t[0], "parent": t[1], "at": rounded(t[2]), "end": rounded(ends[k])}
                        for k, t in enumerate(tree)], "ties": ties}
