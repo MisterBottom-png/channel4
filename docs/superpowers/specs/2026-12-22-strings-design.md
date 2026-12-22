@@ -1,0 +1,219 @@
+# Strings: design
+
+Date: 2026-12-22
+Status: waiting for review
+
+## What it is
+
+A web art piece in 3D. A big white hand on a black stand holds a small white
+human figure by about 40 thin strings. The visitor moves the big hand with
+their own hand. At first the figure is limp. As they play, it wakes up and
+starts to pull back. How they treat it decides how it ends.
+
+It is separate from the Channel 4 game. It shares the repository only.
+
+It works if:
+
+- a visitor understands that their hand moves the big hand within a few
+  seconds, with no instructions beyond the start screen;
+- the figure feels like it has weight;
+- the moment it starts moving by itself is clearly noticed;
+- both endings can be reached, and each feels like a result of what the
+  visitor did.
+
+## What happens
+
+The numbers below are starting values. They live in one settings file and
+will be tuned by playing.
+
+| Stage | What the visitor sees | What moves it on |
+|---|---|---|
+| Start | The still sculpture in black, with two buttons | A button is pressed |
+| Hanging | The figure is limp and only swings | Hand movement fills a "wake" value from 0 to 1. Hanging ends at 0.3 |
+| Waking | It breathes, a hand twitches, its head turns to the viewer. The orange glow rises with the wake value | Wake reaches 1, after about 45 seconds of active play in total |
+| Pulling back | It pulls on the strings, and the big hand is dragged a little | One of the two endings below |
+| Set down | The hand lowers, the feet touch the floor, the strings fall off, and it walks out of view | The walk ends |
+| Broken | The last strings snap, and it falls limp to the floor | 4 seconds pass |
+| Dark | Everything fades to black | 3 seconds pass, then back to Hanging |
+
+Wake only grows while the hand moves. It never falls during a run.
+
+### How the ending is chosen
+
+This happens only while the figure is pulling back.
+
+- **Set down** happens when the hand is lowered until the feet touch the floor
+  for 1.5 seconds, or when the hand stays calm for 8 seconds. A hand that has
+  left the camera's view, or a visitor who has stopped touching the screen,
+  counts as calm. This is how you "let go".
+- **Broken** comes from force. Fast jerks and holding strings tight against
+  the figure's pull fill a "strain" value. Calm movement lets it drop. Each
+  time strain fills up, the tightest string snaps and strain drops by half.
+  When 28 of the 40 strings are gone, the rest snap together.
+- Strings that have snapped stay snapped. The visitor can still turn gentle
+  after some have gone and reach the "Set down" ending.
+- If both would happen at the same moment, "Set down" wins.
+
+## Controls
+
+The start screen has two buttons, "Use my camera" and "Use touch or mouse",
+and one line saying that the camera picture stays on this device. During play
+the only controls are small sound and camera on/off buttons.
+
+Both ways of playing produce the same data, so the rest of the piece does not
+know which is in use:
+
+```
+HandPose {
+  x, y      -1 to 1, position
+  tilt      -1 to 1, roll of the hand
+  curls     five numbers, 0 straight to 1 curled, thumb first
+  present   true when a hand is seen or a pointer is down
+}
+```
+
+**Camera.** MediaPipe Hand Landmarker finds 21 points on one hand, left or
+right. The view is mirrored, so moving right moves the big hand right.
+Distance from the camera is ignored, because one camera judges it badly.
+
+**Touch or mouse.** Drag the palm or empty space to move the hand. Drag a
+finger down to curl it, and it straightens when released. Two fingers on a
+touch screen twist to tilt. With a mouse, the scroll wheel tilts.
+
+**How the big hand answers.** The wrist stays fixed to the stand, as in the
+reference pictures. Up and down makes the post longer or shorter. Left and
+right turns the hand around the post. Tilt rolls it. Curling a finger lifts or
+drops the strings tied to that finger. Movement is smoothed, and its speed is
+capped so bad tracking cannot fling the figure.
+
+## Look
+
+- Matte white hand and figure. The figure is a smooth, plain mannequin with no
+  face details or anatomy, lying on its back in the air as in the pictures.
+- Black post and open, angled base on a dark floor.
+- One soft key light with shadows. The background goes from black to an orange
+  glow low behind the stand, driven by the wake value.
+- The camera drifts very slightly. This is off when the device asks for
+  reduced motion.
+- Works in wide and tall windows. In tall windows the view moves back so the
+  whole sculpture fits.
+
+## Sound
+
+All sound is made in code with Web Audio, with no sound files. It starts from
+the start button, because browsers require a press.
+
+- A low tone throughout, which gets slightly warmer with wake.
+- Creaks and hums that follow how tight the strings are.
+- Breathing, from the Waking stage on. It speeds up with strain.
+- A sharp snap for each broken string.
+- Near silence at the end.
+
+## How it is built
+
+Plain JavaScript modules, with no build step, using Three.js for drawing.
+
+```
+strings/
+  index.html
+  src/
+    main.js       starts everything and runs the frame loop
+    settings.js   every number that needs tuning
+    camera.js     camera picture -> HandPose
+    pointer.js    touch and mouse -> HandPose
+    hand.js       HandPose -> big hand, post and string tie points
+    puppet.js     physics of the figure and strings
+    figure.js     physics points -> the figure's skin
+    story.js      stages, wake, strain and endings
+    look.js       lights, glow, floor and view
+    sound.js      all sound
+  models/         hand.glb, figure.glb
+  vendor/         MediaPipe files and hand model
+  tools/          script that makes the two models
+  tests/
+```
+
+Each frame goes in one direction:
+
+```
+camera or pointer -> hand -> puppet -> story -> figure, look, sound
+```
+
+`story.js` sends its wishes for the figure (how awake, which movement) to
+`puppet.js` for the next frame. `puppet.js` and `story.js` do not use Three.js
+or the page, so they can be tested alone.
+
+### Physics
+
+A small solver written for this piece: weighted points joined by fixed-length
+links, with limits on how joints bend. Strings are links that can go slack but
+cannot stretch. The solver runs at a fixed rate, separate from the drawing
+rate.
+
+This is chosen over a general physics library because the piece needs exact
+string tightness for the story and sound, bend limits on every joint, and an
+easy way to cut strings. It needs little else that a library offers.
+
+The figure "wakes" through muscles: each joint is pulled toward a target pose
+with a strength that comes from the wake value. At strength 0 it is limp.
+Walking away uses a set walk movement at full strength, with the hips guided
+along a path so it cannot fall over.
+
+### Models
+
+Both models come from the MakeHuman base body, whose data is released under
+CC0 (free for any use). The script in `tools/` poses it, smooths away fine
+detail, cuts off a larger, denser hand and forearm, and saves two GLB files.
+The finished files are committed. The MakeHuman program code, which has a
+different license, is not used or copied.
+
+If the hand looks poor at large size, the fallback is the MIT-licensed
+`generic-hand` model from the WebXR Input Profiles project.
+
+## Privacy
+
+The camera picture is read in the browser. It is never saved, sent or shown.
+The camera starts only after its button is pressed, and stops when it is
+turned off or the page closes.
+
+## When something goes wrong
+
+| Problem | What happens |
+|---|---|
+| Camera refused, missing or not allowed here | A short message, then touch or mouse |
+| Allowing the camera reloads the page | The start screen shows again, and the next press works |
+| Hand lost from view | The big hand holds for half a second, then eases to rest |
+| Touch used while the camera is on | Touch takes over until 2 seconds after release |
+| Tracking files fail to load | Same as camera refused |
+| Tab hidden | Physics, story and sound pause |
+| Physics gives a bad number | The figure resets to its hanging pose |
+| 3D drawing not available | A plain message says the browser cannot show it |
+| Slow device | Shadow quality drops first, then resolution |
+
+## Testing
+
+- **Automatic tests** with Node's built-in test runner: strings never stretch
+  beyond a small limit, a limp figure comes to rest, cut strings stop pulling,
+  wake grows only with movement, both endings are reachable, gentle play after
+  some snaps still ends in "Set down", and hand points turn into the right
+  curls and position.
+- **Browser tests** with Playwright: play both endings with scripted input,
+  check the camera-refused path, and take pictures of each stage in wide and
+  tall windows to compare with the reference pictures.
+- **Camera test** with a recorded or still hand image fed in as a fake camera.
+- **By a person**: how it feels with a real hand and camera. This cannot be
+  tested automatically and is needed before it is called finished.
+
+Speed goal: 60 frames a second on an ordinary laptop, 30 on a recent phone.
+
+## Where it is opened
+
+It is published as a private claude.ai page that only its owner can see until
+they share it. It also runs from any plain web server.
+
+The camera does not work inside the Claude phone app, so touch is used there.
+
+## Not included
+
+VR headsets, two hands at once, several visitors at once, saved progress,
+recording or sharing a video, and any link to the Channel 4 game.
