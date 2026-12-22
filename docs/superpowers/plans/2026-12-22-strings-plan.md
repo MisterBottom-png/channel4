@@ -103,6 +103,8 @@ swing it. Movement and weight get fixed now, before the story depends on them.
   with the spec. Measure the frame rate.
 - `strings/README.md`: how to run it, how to test it, and credits.
 - Publish the full version to the same private page, with the camera allowed.
+- Store the models in a file type that also loads for visitors on a public link.
+  The host does not give those visitors `.glb` files.
 
 **Second look:** you play it with your real hand. Then the numbers in
 `settings.js` are tuned from what you say.
