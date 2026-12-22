@@ -1,5 +1,5 @@
 // Starts everything and runs the frame loop.
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { loadModel } from './models.js';
 import { HAND } from './settings.js';
 import { makePlay, STEP } from './play.js';
 import { makePointer } from './pointer.js';
@@ -8,7 +8,7 @@ import { makeHandModel } from './hand.js';
 import { makeFigure } from './figure.js';
 import { makeLook } from './look.js';
 import { restPose } from './handmath.js';
-import { makeCamera, drawSeen } from './camera.js';
+import { makeCamera, cameraWorks, drawSeen } from './camera.js';
 import { makeLeader } from './handpose.js';
 import { makeSoundSwitch } from './sound.js';
 import { makeShown } from './shown.js';
@@ -36,9 +36,8 @@ async function start() {
     note.textContent = 'This browser cannot show 3D, which this piece needs. Try another browser or device.';
     return;
   }
-  const load = (name) => new GLTFLoader().loadAsync(`./models/${name}.glb`).then((g) => g.scene);
-  const [handModel, figureModel, rig] = await Promise.all([
-    load('hand'), load('figure'), fetch('./models/rig.json').then((r) => {
+  const [handModel, figureModel, canCamera, rig] = await Promise.all([
+    loadModel('hand'), loadModel('figure'), cameraWorks(), fetch('./models/rig.json').then((r) => {
       if (!r.ok) throw new Error('rig.json did not load');
       return r.json();
     })]);
@@ -81,7 +80,6 @@ async function start() {
   let hint = false;
   const say = (text, isHint = false) => { note.textContent = text; hint = isHint; note.classList.toggle('gone', !text); };
 
-  const canCamera = Boolean(navigator.mediaDevices?.getUserMedia && globalThis.Worker);
   let playing = false, unseen = 0, followed = 0;
   const camera = makeCamera((state, text) => {
     const on = state === 'on', wanted = on || state === 'asking' || state === 'loading';
@@ -149,8 +147,9 @@ async function start() {
     while (left >= STEP - 1e-9 && n < 4) { advance(); left -= STEP; n++; }
     if (n === 4) left = 0;
     left = Math.max(left, 0);
-    slow = dt > 1 / 32 && dt < 1 ? slow + 1 : Math.max(0, slow - 1);
-    if (slow > 90) { look.easeLoad(); slow = 0; }
+    // Under 27 pictures a second for a while: draw with less detail.
+    slow = dt > 1 / 27 && dt < 1 ? slow + dt : Math.max(0, slow - dt);
+    if (slow > 2.5) { look.easeLoad(); slow = 0; }
     if (playing) watch(Math.min(dt, 1));
     sound.update(play.heard, play.takeEvents());
     draw(now / 1000, left / STEP);

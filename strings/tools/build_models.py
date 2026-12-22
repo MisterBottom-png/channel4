@@ -1,4 +1,4 @@
-"""Make figure.glb, hand.glb and rig.json from the MakeHuman base body (CC0).
+"""Make figure.json, hand.json and rig.json from the MakeHuman base body (CC0).
 
 Usage: python3 strings/tools/build_models.py <source folder> [output folder]
 
@@ -7,8 +7,8 @@ two .target files named in ADULT, all from the MakeHuman data folder.
 
 Only MakeHuman data files (CC0) are read. None of its program code is used.
 """
+import base64
 import json
-import struct
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -194,7 +194,7 @@ def top4(w):
 
 # ---------------------------------------------------------------- writing
 
-def write_glb(path, name, verts, faces, w, joints):
+def write_gltf(path, name, verts, faces, w, joints):
     """joints: list of (name, parent index or -1, position). No rotations."""
     tris = np.vstack([faces[:, [0, 1, 2]], faces[:, [0, 2, 3]]])
     ji, jw = top4(w)
@@ -236,11 +236,8 @@ def write_glb(path, name, verts, faces, w, joints):
             "POSITION": 0, "NORMAL": 1, "JOINTS_0": 2, "WEIGHTS_0": 3}}]}],
         "skins": [{"inverseBindMatrices": 5, "joints": list(range(len(joints)))}],
         "accessors": acc, "bufferViews": views, "buffers": [{"byteLength": len(blob)}]}
-    js = json.dumps(doc, separators=(",", ":")).encode()
-    js += b" " * (-len(js) % 4)
-    path.write_bytes(struct.pack("<III", 0x46546C67, 2, 28 + len(js) + len(blob))
-                     + struct.pack("<II", len(js), 0x4E4F534A) + js
-                     + struct.pack("<II", len(blob), 0x004E4942) + blob)
+    doc["buffers"][0]["uri"] = "data:application/octet-stream;base64," + base64.b64encode(blob).decode()
+    path.write_text(json.dumps(doc, separators=(",", ":")) + "\n")
 
 
 def rounded(a, n=4):
@@ -491,7 +488,7 @@ def build_figure(src, out):
     verts, joints, ends = ((x + move) * scale for x in (verts, joints, ends))
     tree = [(b[0], names.index(b[1]) if b[1] else -1, joints[k]) for k, b in enumerate(bones)]
     # Only the picture gets the joined neck: sizes and tie points stay the same.
-    write_glb(out / "figure.glb", "figure", *join_neck(verts, faces, w, joints[names.index("head")], scale), tree)
+    write_gltf(out / "figure.json", "figure", *join_neck(verts, faces, w, joints[names.index("head")], scale), tree)
 
     # Physics needs a box-like size for each part, and front surface points
     # where strings can be tied.
@@ -596,7 +593,7 @@ def build_hand(src, out):
     # Strings are placed before the arm is reshaped, so its shape never moves them.
     n = normals_of(verts, faces)
     verts = round_arm(verts, faces, joints[0], turn @ axis)
-    write_glb(out / "hand.glb", "hand", verts, faces, w, tree)
+    write_gltf(out / "hand.json", "hand", verts, faces, w, tree)
 
     ji, jw = top4(w)
     under = np.flatnonzero(n[:, 1] < -.75)[::5]
@@ -613,7 +610,7 @@ def main():
     src = load(Path(sys.argv[1]))
     rig = {"figure": build_figure(src, out), "hand": build_hand(src, out)}
     (out / "rig.json").write_text(json.dumps(rig, separators=(",", ":")) + "\n")
-    for f in ("figure.glb", "hand.glb", "rig.json"):
+    for f in ("figure.json", "hand.json", "rig.json"):
         print(f, (out / f).stat().st_size)
     print({p["name"]: p["size"] for p in rig["figure"]["parts"]})
     print("figure ties", len(rig["figure"]["ties"]), "hand ties", len(rig["hand"]["ties"]))

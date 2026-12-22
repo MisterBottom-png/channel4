@@ -154,7 +154,7 @@ strings/
     shown.js      blends steps, so movement is even on any screen
     look.js       lights, glow, floor and view
     sound.js      all sound
-  models/         hand.glb, figure.glb, rig.json (joints and tie points)
+  models/         hand.json, figure.json (glTF), rig.json (joints and tie points)
   vendor/         MediaPipe files and hand model
   tools/          script that makes the two models
   tests/
@@ -197,7 +197,7 @@ so movement looks even on any screen.
 
 Both models come from the MakeHuman base body, whose data is released under
 CC0 (free for any use). The script in `tools/` poses it, smooths away fine
-detail, cuts off a larger, denser hand and forearm, and saves two GLB files.
+detail, cuts off a larger, denser hand and forearm, and saves two glTF files.
 The finished files are committed. The MakeHuman program code, which has a
 different license, is not used or copied.
 
@@ -222,10 +222,11 @@ turned off or the page closes.
 | Hand lost from view | The big hand holds for half a second, then eases to rest |
 | Touch used while the camera is on | Touch takes over until 2 seconds after release |
 | Tracking files fail to load | Same as camera refused |
+| The host keeps the tracking files back (public links) | The camera is not offered |
 | Tab hidden | Physics, story and sound pause |
 | Physics gives a bad number | The figure resets to its hanging pose |
 | 3D drawing not available | A plain message says the browser cannot show it |
-| Slow device | Shadow quality drops first, then resolution |
+| Slow device | Shadow quality drops first, then resolution. Below that it plays slower, but never stops |
 
 ## Testing
 

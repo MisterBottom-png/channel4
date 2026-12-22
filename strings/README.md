@@ -1,0 +1,59 @@
+# Strings
+
+A 3D art piece for the browser. A big white hand holds a small figure by forty
+strings. You move the big hand with your own, through the camera or with touch
+or mouse. The figure wakes up, and how you treat it decides the ending.
+
+It stands on its own and has no link to the Channel 4 game.
+
+## Run it
+
+From this folder:
+
+    npm start
+
+Then open <http://localhost:8000>. There is no build step. Three.js is loaded
+from a public server (jsDelivr), so you need to be online. Browsers allow the
+camera only on `localhost` or `https`.
+
+## Controls
+
+| | |
+|---|---|
+| Camera | Hold one hand up, fingers to the ceiling. Move, lean and turn it. Curl a finger to pull its strings. |
+| Mouse or touch | Drag the palm to move, the wrist to turn and tilt. Hold a finger button, or drag a finger down. |
+| Keys | 1 to 5 for the fingers, space for all of them |
+
+The camera picture is read on the device. It is never saved, sent or shown.
+
+## Test it
+
+    npm install
+    npm test                         # logic, with simulated time
+    npm run test:browser             # in a real browser, needs Playwright
+    node tests/browser.cjs camera    # only the tests with "camera" in the name
+
+Pictures from the browser tests land in `tests/pictures/`.
+
+## Where things are
+
+- `src/settings.js`: every number worth tuning.
+- `src/play.js`: joins hand, figure, strings and story. No drawing.
+- `src/camera.js`, `tracker.js`, `handpose.js`: from the camera to a hand pose.
+- `src/main.js`: starts everything and runs the frame loop.
+- `models/`: made by `tools/build_models.py` from MakeHuman files. The first
+  lines of that script say which files it needs.
+- `vendor/`: the hand-tracking files. See the README there.
+
+The design is in `../docs/superpowers/specs/2026-12-22-strings-design.md`.
+
+## On a public claude.ai link
+
+Visitors there do not get `vendor/hand_landmarker.task`, so the camera button is
+hidden for them and they use touch or mouse.
+
+## Credits
+
+- Hand and figure: made from the MakeHuman base body, CC0.
+- 3D drawing: [Three.js](https://threejs.org), MIT License.
+- Hand tracking: MediaPipe by Google, Apache License 2.0 (`vendor/LICENSE.txt`).

@@ -2,7 +2,7 @@
 
 Date: 2026-12-22
 Spec: [Strings: design](../specs/2026-12-22-strings-design.md)
-Status: steps 1 to 7 built
+Status: all 8 steps built
 
 Each step ends with passing tests and its own commit. Logic is written test
 first. Everything goes in `strings/`, and no Channel 4 file changes.
@@ -38,7 +38,7 @@ tested without a browser.
 
 - `tools/build_models.py` takes the folder with the MakeHuman files, keeps only
   the `body` faces, and removes face detail and anatomy.
-- It writes `figure.glb` (whole body, about 20 joints) and `hand.glb` (left
+- It writes `figure.json` (glTF, whole body, about 20 joints) and `hand.json` (left
   hand and forearm, closed at the cut, made denser and smoothed). The source
   hand has only about 1,600 points, so it needs this.
 - **Check:** joint names and point weights are valid, there are no holes at the

@@ -11,6 +11,16 @@ const WHY = {
 };
 const OTHER = 'The camera did not start. Use touch or mouse.';
 
+// Is it worth offering the camera here? Not without a camera to ask for, and not
+// where the host keeps back the tracking file. Looks at the answer, not the file.
+export async function cameraWorks() {
+  if (!globalThis.navigator?.mediaDevices?.getUserMedia || !globalThis.Worker) return false;
+  const stop = new AbortController();
+  try {
+    return (await fetch(new URL('../vendor/hand_landmarker.task', import.meta.url), { signal: stop.signal })).ok;
+  } catch { return true; } finally { stop.abort(); }      // a hiccup: let the button try
+}
+
 // `changed(state, text)` is told about: off, asking, loading, on, failed.
 export function makeCamera(changed, devices = globalThis.navigator?.mediaDevices) {
   const reader = makeHandReader(), video = document.createElement('video');
@@ -69,7 +79,7 @@ export function makeCamera(changed, devices = globalThis.navigator?.mediaDevices
   }
   // Once per drawn frame: hand the newest picture over when the worker is free.
   function look() {
-    if (state !== 'on' || busy || video.readyState < 2 || video.currentTime === frame) return;
+    if (state !== 'on' || busy || document.hidden || video.readyState < 2 || video.currentTime === frame) return;
     busy = true;
     frame = video.currentTime;
     createImageBitmap(video).then((picture) => {

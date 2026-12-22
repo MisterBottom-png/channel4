@@ -2,7 +2,7 @@
 export function makeHandModel(model, hand) {
   const bones = hand.joints.map((j) => {
     const bone = model.getObjectByName(j.name);
-    if (!bone) throw new Error(`hand.glb has no joint called ${j.name}`);
+    if (!bone) throw new Error(`hand.json has no joint called ${j.name}`);
     return bone;
   });
   return function update({ wrist, local }) {

@@ -2,10 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { rig } from './setup.js';
+import { toGlb } from '../src/glb.js';
 
 for (const [name, joints] of [['figure', rig.figure.parts], ['hand', rig.hand.joints]]) {
-  test(`${name}.glb is whole and matches rig.json`, () => {
-    const b = readFileSync(new URL(`../models/${name}.glb`, import.meta.url));
+  test(`${name}.json is whole and matches rig.json`, () => {
+    const b = Buffer.from(toGlb(JSON.parse(readFileSync(new URL(`../models/${name}.json`, import.meta.url)))));
     assert.ok(b.length < 3e6);
     assert.equal(b.readUInt32LE(8), b.length);
     const n = b.readUInt32LE(12), doc = JSON.parse(b.subarray(20, 20 + n)), bin = b.subarray(28 + n);

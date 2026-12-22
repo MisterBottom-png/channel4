@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 
 const root = path.join(__dirname, '..'), shots = path.join(__dirname, 'pictures');
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.glb': 'model/gltf-binary',
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json',
   '.mjs': 'text/javascript', '.wasm': 'application/wasm' };
 const CDN = 'https://cdn.jsdelivr.net/npm/three@0.187.0/';
 
@@ -78,8 +78,8 @@ function pretendCamera() {
   film.live = () => tracks.some((t) => t.readyState === 'live');
   navigator.mediaDevices.getUserMedia = async () => { const s = canvas.captureStream(20); tracks = s.getTracks(); return s; };
   window.filmHand = async () => {
-    const THREE = await import('three'), { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
-    const model = (await new GLTFLoader().loadAsync('./models/hand.glb')).scene, scene = new THREE.Scene();
+    const THREE = await import('three'), { loadModel } = await import('./src/models.js');
+    const model = await loadModel('hand'), scene = new THREE.Scene();
     const skin = new THREE.MeshStandardMaterial({ color: 0xc98d6b, roughness: 0.8 });
     model.traverse((o) => { if (o.isMesh) { o.material = skin; o.frustumCulled = false; } });
     scene.add(model, new THREE.HemisphereLight(0xffffff, 0x886655, 1.6));
@@ -311,6 +311,15 @@ const jobs = {
     await shot(page, 'camera-finger');
     await page.evaluate(() => { film.curled = 0; });
     await seen('and lets go', () => strings.hand.now.curls[1] < 0.2);
+    // In a hidden tab it does not watch the hand.
+    const hide = (on) => page.evaluate((h) => { Object.defineProperty(document, 'hidden', { value: h, configurable: true }); }, on);
+    await hide(true);
+    await page.waitForTimeout(400);
+    const before = await page.evaluate(() => { film.x = 0.6; return strings.camera.points[0].x; });
+    await page.waitForTimeout(900);
+    assert.equal(await page.evaluate(() => strings.camera.points[0].x), before);
+    await hide(false);
+    await seen('and watches again', () => strings.camera.pose.x < 0.1);
     await page.evaluate(() => { film.x = -9; });                 // out of view
     await seen('it rests when the hand is gone', () => /Hold one hand up/.test(document.getElementById('note').textContent) && Math.abs(strings.hand.now.x) < 0.1);
     await page.click('#camera');
@@ -338,14 +347,29 @@ const jobs = {
   },
   async 'camera: when its files are missing, touch works'(browser, base) {
     const { page } = await open(browser, base, { viewport: { width: 390, height: 844 } }, pretendCamera);
-    await page.context().route('**/vendor/*.task', (r) => r.fulfill({ status: 404, body: '' }));
     await loaded(page);
     await shot(page, 'start-tall');
+    await page.context().route('**/vendor/*.task', (r) => r.fulfill({ status: 404, body: '' }));
     await page.click('#use-camera');
     await page.waitForFunction(() => /did not start/.test(document.getElementById('note').textContent), null, { timeout: 20000 });
     assert.deepEqual(await page.evaluate(() => [strings.camera.state, film.live()]), ['failed', false]);
     assert.ok(await page.isVisible('#controls'));
     await shot(page, 'camera-failed-tall');
+    // Gone from the start: the camera is not offered at all.
+    await page.reload();
+    await loaded(page);
+    assert.ok(await page.isHidden('#use-camera') && await page.isVisible('#use-touch'));
+  },
+  async 'slow devices: less detail step by step, and it still draws'(browser, base) {
+    const { page, errors } = await open(browser, base, { deviceScaleFactor: 2 });
+    await ready(page);
+    const sizes = await page.evaluate(() => {
+      strings.pause();
+      return Array.from({ length: 6 }, () => { strings.look.easeLoad(); strings.look.render(); return document.getElementById('scene').width / innerWidth; });
+    });
+    // A slow test machine may have taken some steps by itself already.
+    assert.deepEqual(sizes, [2, 1.5, 1, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75].slice([2, 1.5, 1, 0.75].indexOf(sizes[0])).slice(0, 6));
+    assert.deepEqual(errors, []);
   },
   async 'without 3D, a plain message shows'(browser, base) {
     const { page } = await open(browser, base, {}, () => { HTMLCanvasElement.prototype.getContext = () => null; });

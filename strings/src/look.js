@@ -263,7 +263,7 @@ export function makeLook(canvas, settings) {
   function easeLoad() {
     level++;
     if (level === 1) { key.shadow.mapSize.set(1024, 1024); key.shadow.map?.dispose(); key.shadow.map = null; }
-    else if (ratio > 1) { ratio = Math.max(1, ratio - 0.5); resize(); }
+    else if (ratio > 0.75) { ratio = ratio > 1 ? Math.max(1, ratio - 0.5) : 0.75; resize(); }
     return level;
   }
   resize();

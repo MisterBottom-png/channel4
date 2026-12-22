@@ -5,7 +5,7 @@ export function makeFigure(model, puppet) {
   const bones = puppet.parts.map((p) => {
     // The loader drops dots from names: "thigh.L" becomes "thighL".
     const bone = model.getObjectByName(p.name.replace('.', ''));
-    if (!bone) throw new Error(`figure.glb has no joint called ${p.name}`);
+    if (!bone) throw new Error(`figure.json has no joint called ${p.name}`);
     return bone;
   });
   return function update({ bodies }) {
