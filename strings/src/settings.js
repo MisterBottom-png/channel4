@@ -7,14 +7,17 @@ export const HAND = {
   wristFromPost: 1.15,   // how far the wrist sits in front of the post
   rise: 0.7,             // highest and lowest travel of the hand
   drop: 1.9,
-  yaw: 20,               // left and right: turn around the post...
+  yaw: 14,               // left and right: turn around the post a little...
   lean: 9,               // ...and lean of the whole post
+  turn: 65,              // turning the hand around the post, each way
   roll: 26,
   wristBend: 23,         // resting shape, as in the reference pictures
   fingerRest: [[-4, 4, 6], [10, 14, 8], [13, 14, 9], [17, 16, 10], [22, 18, 10]],
   fingerCurl: [[14, 26, 30], [38, 52, 34], [38, 52, 34], [38, 52, 34], [38, 50, 34]],
   pull: 1.35,            // how much string a full curl takes in
   follow: 9,             // how quickly the hand answers (higher is quicker)
+  fingerPull: 4.5,       // the same for fingers: closing...
+  fingerRelease: 3,      // ...and opening again
   maxSpeed: 3.2,         // pose units per second
 };
 
@@ -24,7 +27,7 @@ export const PUPPET = {
   substeps: 14,
   airDrag: 1.4,
   spinDrag: 0.9,
-  jointDrag: 5,          // stiffness of a limp body: higher swings less
+  jointDrag: 8,          // stiffness of a limp body: higher swings less
   limitSoftness: 2e-4,
   floorGrip: 0.7,
   postRadius: 0.34,
@@ -56,4 +59,12 @@ export const HANGING_AT = [-0.35, 3.3, 0.05];   // where the pelvis is
 export const STRINGS = {
   head: 3, chest: 5, abdomen: 4, pelvis: 4, upperarm: 2, forearm: 1, hand: 1,
   thigh: 4, shin: 3, foot: 1,                     // 40 with both sides counted
+};
+
+// Which fingers hold which part: 0 thumb, 1 index, 2 middle, 3 ring, 4 little.
+// Parts not named here hang from whatever is right above them.
+export const HOLDERS = {
+  'upperarm.L': [0], 'forearm.L': [0], 'hand.L': [0],
+  'thigh.L': [1], 'shin.L': [2], 'foot.L': [2],
+  'thigh.R': [3], 'shin.R': [4], 'foot.R': [4],
 };

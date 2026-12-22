@@ -3,7 +3,7 @@
 import { HAND } from './settings.js';
 import { rad, clamp, add, sub, scale, cross, unit, qmul, turn, spin } from './math.js';
 
-export const restPose = () => ({ x: 0, y: 0, tilt: 0, curls: [0, 0, 0, 0, 0], present: false });
+export const restPose = () => ({ x: 0, y: 0, tilt: 0, turn: 0, curls: [0, 0, 0, 0, 0], present: false });
 
 const UP = [0, 1, 0], Z = [0, 0, 1], X = [1, 0, 0], NONE = [0, 0, 0, 1];
 
@@ -16,7 +16,7 @@ export function makeHand(rig, settings = HAND) {
     const toward = k < 5 ? unit([-0.35, -0.55, -1]) : [0, -1, 0];
     return unit(cross(along, toward));
   });
-  const now = restPose(), speed = { x: 0, y: 0, tilt: 0, curls: [0, 0, 0, 0, 0] };
+  const now = restPose(), speed = { x: 0, y: 0, tilt: 0, turn: 0, curls: [0, 0, 0, 0, 0] };
   const local = joints.map(() => NONE), rot = joints.map(() => NONE), pos = joints.map((j) => j.at);
   const post = { x: settings.postX, height: settings.postHeight, lean: 0, yaw: 0, roll: 0 };
   let ties = [], anchors = [], before = null;
@@ -25,7 +25,7 @@ export function makeHand(rig, settings = HAND) {
     const h = now.y >= 0 ? now.y * settings.rise : now.y * settings.drop;
     post.height = settings.postHeight + h;
     post.lean = -rad(settings.lean) * now.x;
-    post.yaw = rad(settings.yaw) * now.x;
+    post.yaw = rad(settings.yaw) * now.x + rad(settings.turn) * now.turn;
     post.roll = rad(settings.roll) * now.tilt;
     const lean = spin(Z, post.lean), base = qmul(qmul(lean, spin(UP, post.yaw)), spin(X, post.roll));
     const top = add([settings.postX, 0, 0], turn(lean, [0, post.height, 0]));
@@ -62,8 +62,8 @@ export function makeHand(rig, settings = HAND) {
   }
 
   // Move toward the wanted value with no overshoot and a top speed.
-  function ease(value, v, goal, dt) {
-    const w = settings.follow, off = value - goal, t = (v + w * off) * dt, e = Math.exp(-w * dt);
+  function ease(value, v, goal, dt, w = settings.follow) {
+    const off = value - goal, t = (v + w * off) * dt, e = Math.exp(-w * dt);
     let next = goal + (off + t) * e;
     const step = settings.maxSpeed * dt;
     next = value + clamp(next - value, -step, step);
@@ -75,15 +75,17 @@ export function makeHand(rig, settings = HAND) {
     const old = { ...now, curls: [...now.curls] };
     const goal = {
       x: clamp(ok(pose.x), -1, 1) + drag[0], y: clamp(ok(pose.y), -1, 1) + drag[1],
-      tilt: clamp(ok(pose.tilt), -1, 1) };
-    for (const k of ['x', 'y', 'tilt']) [now[k], speed[k]] = ease(now[k], speed[k], goal[k], dt);
+      tilt: clamp(ok(pose.tilt), -1, 1), turn: clamp(ok(pose.turn), -1, 1) };
+    for (const k of ['x', 'y', 'tilt', 'turn']) [now[k], speed[k]] = ease(now[k], speed[k], goal[k], dt);
     for (let f = 0; f < 5; f++) {
-      [now.curls[f], speed.curls[f]] = ease(now.curls[f], speed.curls[f], clamp(ok(pose.curls[f]), 0, 1), dt);
+      const goal = clamp(ok(pose.curls[f]), 0, 1);
+      [now.curls[f], speed.curls[f]] = ease(now.curls[f], speed.curls[f], goal, dt,
+        goal > now.curls[f] ? settings.fingerPull : settings.fingerRelease);
     }
     now.present = pose.present;
     place();
     anchors = ties.map(skin);
-    const moved = Math.hypot(now.x - old.x, now.y - old.y, (now.tilt - old.tilt) * 0.5,
+    const moved = Math.hypot(now.x - old.x, now.y - old.y, (now.tilt - old.tilt) * 0.5, now.turn - old.turn,
       ...now.curls.map((c, f) => (c - old.curls[f]) * 0.5)) / dt;
     const jerk = before === null ? 0 : Math.abs(moved - before) / dt;
     before = moved;
@@ -101,7 +103,7 @@ export function makeHand(rig, settings = HAND) {
       let best = 0;
       tie.weights.forEach((w, i) => { if (w > tie.weights[best]) best = i; });
       const k = tie.joints[best];
-      return k < 2 ? { finger: -1, reach: 0 } : { finger: Math.floor((k - 2) / 3), reach: [0.55, 0.85, 1][(k - 2) % 3] };
+      return k < 2 ? { finger: -1, reach: 0 } : { finger: Math.floor((k - 2) / 3), reach: [0.8, 0.92, 1][(k - 2) % 3] };
     },
     tips() { return [4, 7, 10, 13, 16].map((k) => add(pos[k], turn(rot[k], sub(joints[k].end, joints[k].at)))); },
   };

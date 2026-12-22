@@ -138,15 +138,18 @@ export function makeLook(canvas, settings) {
 
   const focus = new THREE.Vector3(0.15, 3.5, 0), away = new THREE.Vector3(-0.1, 0.13, 1).normalize();
   let far = 24, pixel = 0.01, ratio = Math.min(globalThis.devicePixelRatio || 1, 2);
-  function resize() {
-    const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1;
+  // `bottom` is how many pixels the controls cover: the sculpture sits above.
+  let bottom = 0;
+  function resize(covered) {
+    if (Number.isFinite(covered)) bottom = covered;
+    const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1, free = Math.max(1 - bottom / h, 0.4);
     renderer.setPixelRatio(ratio);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     const half = Math.tan(camera.fov * Math.PI / 360);
-    far = Math.max(4.95 / half, 5.1 / (half * camera.aspect));      // fit height and width
+    far = Math.max(4.95 / (half * free), 5.1 / (half * camera.aspect));      // fit height and width
     pixel = 2 * half * far / (h * ratio);
-    camera.updateProjectionMatrix();
+    camera.setViewOffset(w, h, 0, bottom / 2, w, h);
   }
   function moveCamera(time, calm) {
     const a = calm ? 0 : Math.sin(time * 0.11) * 0.035, b = calm ? 0 : Math.sin(time * 0.083) * 0.012;

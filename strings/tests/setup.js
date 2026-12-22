@@ -27,5 +27,5 @@ export function world() {
   return w;
 }
 export const wild = (t) => ({
-  x: Math.sin(t * 9), y: Math.sin(t * 7.3), tilt: Math.sin(t * 11),
+  x: Math.sin(t * 9), y: Math.sin(t * 7.3), tilt: Math.sin(t * 11), turn: Math.sin(t * 5),
   curls: [0, 1, 2, 3, 4].map((f) => (Math.sin(t * 8 + f) > 0 ? 1 : 0)) });

@@ -1,6 +1,6 @@
 // Which point of the figure hangs from which point of the hand, and how long
 // each string is. Worked out once, from the resting shapes of both.
-import { HANGING, HANGING_AT, STRINGS } from './settings.js';
+import { HANGING, HANGING_AT, STRINGS, HOLDERS } from './settings.js';
 import { add, sub, turn, length, dot, unit } from './math.js';
 import { jointFrames, layOut } from './puppet.js';
 
@@ -16,6 +16,7 @@ export function tieStrings(rig, hand) {
   parts.forEach((part, k) => {
     const count = STRINGS[part.name.split('.')[0]] ?? 0;
     const own = rig.figure.ties.filter((t) => t.part === k);
+    const held = HOLDERS[part.name], hooks = held ? above.filter((a) => held.includes(a.finger)) : above;
     const along = unit(sub(part.end, part.joint)), span = length(sub(part.end, part.joint));
     for (let i = 0; i < count; i++) {
       // Spread along the part and, on wide parts, side to side.
@@ -25,7 +26,7 @@ export function tieStrings(rig, hand) {
       const tie = own.reduce((a, b) => (off(b) < off(a) ? b : a));
       const p = world(tie);
       const far = (a) => (a.used ? 100 : 0) + (a.p[0] - p[0]) ** 2 + (a.p[2] - p[2]) ** 2;
-      const top = above.reduce((a, b) => (far(b) < far(a) ? b : a));
+      const top = hooks.reduce((a, b) => (far(b) < far(a) ? b : a));
       for (const a of above) if (length(sub(a.p, top.p)) < 0.11) a.used = true;
       out.push({ part: k, at: tie.at, length: length(sub(top.p, p)),
         hand: { at: top.at, joints: top.joints, weights: top.weights, finger: top.finger, reach: top.reach } });

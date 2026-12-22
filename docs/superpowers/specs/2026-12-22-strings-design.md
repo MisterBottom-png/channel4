@@ -57,8 +57,10 @@ This happens only while the figure is pulling back.
 ## Controls
 
 The start screen has two buttons, "Use my camera" and "Use touch or mouse",
-and one line saying that the camera picture stays on this device. During play
-the only controls are small sound and camera on/off buttons.
+and one line saying that the camera picture stays on this device. During play,
+touch and mouse get a small row of controls at the bottom: a button for each
+finger, "All", and a "Turn" slider. There are also small sound and camera
+on/off buttons.
 
 Both ways of playing produce the same data, so the rest of the piece does not
 know which is in use:
@@ -67,6 +69,7 @@ know which is in use:
 HandPose {
   x, y      -1 to 1, position
   tilt      -1 to 1, roll of the hand
+  turn      -1 to 1, how far the hand is turned around the post
   curls     five numbers, 0 straight to 1 curled, thumb first
   present   true when a hand is seen or a pointer is down
 }
@@ -76,14 +79,17 @@ HandPose {
 right. The view is mirrored, so moving right moves the big hand right.
 Distance from the camera is ignored, because one camera judges it badly.
 
-**Touch or mouse.** Drag the palm or empty space to move the hand. Drag a
-finger down to curl it, and it straightens when released. Two fingers on a
-touch screen twist to tilt. With a mouse, the scroll wheel tilts.
+**Touch or mouse.** Drag the palm or empty space to move the hand. Drag the
+wrist sideways to turn it, up or down to tilt it. The slider, the scroll wheel
+and a two-finger twist also turn it. Hold a finger button to curl that finger,
+or slide across the buttons to gather several. "All" curls all five. Dragging
+a finger of the hand down works too. Fingers straighten when released. Keys 1
+to 5 and space do the same as the buttons.
 
 **How the big hand answers.** The wrist stays fixed to the stand, as in the
 reference pictures. Up and down makes the post longer or shorter. Left and
 right turns the hand around the post and leans the post a little, so that the hand
-clearly goes that way. Tilt rolls it. Curling a finger takes in its strings and
+clearly goes that way. A separate turn goes up to 65 degrees each way. Tilt rolls it. Curling a finger takes in its strings and
 lifts what hangs from them. Movement is smoothed, and its speed is
 capped so bad tracking cannot fling the figure.
 
@@ -122,6 +128,7 @@ strings/
     settings.js   every number that needs tuning
     camera.js     camera picture -> HandPose
     pointer.js    touch and mouse -> HandPose
+    controls.js   finger buttons, turn slider and keys
     handmath.js   HandPose -> big hand, post and string tie points
     hand.js       hand math -> the hand's skin
     strings.js    which point of the figure hangs from which point of the hand

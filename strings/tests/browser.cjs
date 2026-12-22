@@ -34,7 +34,8 @@ async function looks(browser, base, name, width, height) {
       const { hand, puppet, look } = strings;
       return [...hand.tips(), hand.pos[0], ...puppet.bodies.map((b) => b.x), [hand.post.x, 0, 0]].map((p) => look.toScreen(p));
     });
-    assert.ok(spots.every(([x, y]) => x > 0 && x < width && y > 0 && y < height), 'something is out of view');
+    const floor = await page.evaluate(() => document.getElementById('controls').getBoundingClientRect().top);
+    assert.ok(spots.every(([x, y]) => x > 0 && x < width && y > 0 && y < floor), 'something is out of view');
     await shot(page, `${name}-${kind}`);
   }
   assert.deepEqual(errors, []);
@@ -43,7 +44,7 @@ async function looks(browser, base, name, width, height) {
 const jobs = {
   'looks right in a wide window, dark and glowing': (browser, base) => looks(browser, base, 'wide', 1280, 800),
   'looks right in a tall window, dark and glowing': (browser, base) => looks(browser, base, 'tall', 390, 780),
-  async 'mouse: dragging moves the hand, a finger drag lifts its strings, the wheel tilts'(browser, base) {
+  async 'mouse: dragging moves the hand, a finger drag lifts its strings, the wheel turns'(browser, base) {
     const { page, errors } = await open(browser, base);
     await ready(page);
     const palm = await page.evaluate(() => strings.look.toScreen(strings.hand.pos[1]));
@@ -54,7 +55,7 @@ const jobs = {
     let now = await pose(page);
     assert.ok(now.x < -0.2 && now.y < -0.05, JSON.stringify(now));
     await page.mouse.wheel(0, 200);
-    await page.waitForFunction(() => strings.pointer.pose.tilt > 0.1);
+    await page.waitForFunction(() => strings.pointer.pose.turn > 0.1);
     await play(page, 200);
     await shot(page, 'mouse-moved');
     const own = (f) => page.evaluate((f) => {
@@ -63,7 +64,7 @@ const jobs = {
     }, f);
     const low = await own(1), tip = await page.evaluate(() => strings.look.toScreen(strings.hand.tips()[1]));
     await page.mouse.move(...tip);
-    const finger = await page.evaluate((t) => strings.pickFinger(...t), tip);
+    const finger = await page.evaluate((t) => strings.pick(...t), tip);
     await page.mouse.down();
     await page.mouse.move(tip[0], tip[1] + 140, { steps: 5 });
     now = await pose(page);
@@ -76,21 +77,65 @@ const jobs = {
     assert.ok(await page.evaluate(() => document.getElementById('note').classList.contains('gone')));
     assert.deepEqual(errors, []);
   },
-  async 'touch: one finger moves, two fingers tilt'(browser, base) {
+  async 'touch: one finger moves, two fingers turn'(browser, base) {
     const { page, errors } = await open(browser, base, { viewport: { width: 390, height: 780 }, hasTouch: true, isMobile: true });
     await ready(page);
     const cdp = await page.context().newCDPSession(page);
     const touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], id) => ({ x, y, id })) });
-    await touch('touchStart', [[200, 600]]);
-    await touch('touchMove', [[260, 560]]);
+    await touch('touchStart', [[200, 500]]);
+    await touch('touchMove', [[260, 460]]);
     await page.waitForFunction(() => strings.pointer.pose.x > 0.2 && strings.pointer.pose.y > 0.1, null, { timeout: 8000 });
-    await touch('touchStart', [[260, 560], [100, 560]]);
-    await touch('touchMove', [[260, 640], [100, 560]]);
-    await page.waitForFunction(() => Math.abs(strings.pointer.pose.tilt) > 0.2, null, { timeout: 8000 });
+    await touch('touchStart', [[260, 460], [100, 460]]);
+    await touch('touchMove', [[260, 540], [100, 460]]);
+    await page.waitForFunction(() => Math.abs(strings.pointer.pose.turn) > 0.2, null, { timeout: 8000 });
     await touch('touchEnd', []);
     await page.waitForFunction(() => !strings.pointer.pose.present, null, { timeout: 8000 });
     await play(page, 60);
     await shot(page, 'touch');
+    assert.deepEqual(errors, []);
+  },
+  async 'controls: All, sliding, keys, the turn slider and a wrist drag'(browser, base) {
+    const { page, errors } = await open(browser, base);
+    await ready(page);
+    const middle = async (name) => { const b = await page.getByRole('button', { name }).boundingBox(); return [b.x + b.width / 2, b.y + b.height / 2]; };
+    const curls = async () => (await pose(page)).curls;
+    await page.mouse.move(...await middle('All'));
+    await page.mouse.down();
+    assert.deepEqual(await curls(), [1, 1, 1, 1, 1]);
+    await play(page, 240);
+    await shot(page, 'pull-all');
+    await page.mouse.up();
+    assert.deepEqual(await curls(), [0, 0, 0, 0, 0]);
+    await page.mouse.move(...await middle('Little'));
+    await page.mouse.down();
+    await page.mouse.move(...await middle('Middle'), { steps: 8 });
+    assert.deepEqual(await curls(), [0, 0, 1, 1, 1]);
+    await page.mouse.up();
+    assert.deepEqual(await curls(), [0, 0, 0, 0, 0]);
+    await page.keyboard.down('1');
+    await page.keyboard.down('3');
+    assert.deepEqual(await curls(), [1, 0, 1, 0, 0]);
+    await page.keyboard.up('1');
+    await page.keyboard.up('3');
+    assert.deepEqual(await curls(), [0, 0, 0, 0, 0]);
+    for (const [name, value] of [['turn-left', -1], ['turn-right', 1]]) {
+      await page.getByRole('slider').fill(String(value));
+      assert.equal((await pose(page)).turn, value);
+      await play(page, 300);
+      await shot(page, name);
+    }
+    await page.getByRole('slider').fill('0');
+    await play(page, 300);
+    const wrist = await page.evaluate(() => {
+      const [a, b] = [0, 1].map((k) => strings.look.toScreen(strings.hand.pos[k]));
+      return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    });
+    await page.mouse.move(...wrist);
+    await page.mouse.down();
+    await page.mouse.move(wrist[0] - 100, wrist[1], { steps: 4 });
+    await page.mouse.up();
+    const now = await pose(page);
+    assert.ok(now.turn < -0.3 && now.x === 0, JSON.stringify(now));
     assert.deepEqual(errors, []);
   },
   async 'without 3D, a plain message shows'(browser, base) {
