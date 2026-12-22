@@ -72,7 +72,8 @@ async function start() {
     const { anchors, pulls } = play.state;
     look.drawLines(puppet.lines.flatMap((l, k) => {
       if (l.cut) return [];
-      const from = anchors[k], to = puppet.tie(k);
+      const from = anchors[k], to = puppet.tie(k), grip = play.grips.find((g) => g.k === k);
+      if (grip) return [{ slot: k, from, to, through: grip.point }];
       return [{ slot: k, from, to, slack: l.length - pulls[k] - length(sub(from, to)) }];
     }).concat(ropes.list()));
     look.render();

@@ -83,9 +83,18 @@ export const STORY = {
   strainRest: 4,         // seconds of calm that empty it
   snapFaster: 0.1,       // each snapped string makes the next come sooner
   lastSnap: 28,          // when this many are gone, the rest go together
-  heave: [2.6, 0.9],     // seconds between pulls, and how long one lasts
-  heaveWeight: 1.3,      // extra weight during a pull
-  heaveDrag: [0.10, 0.30],  // how far a pull drags the big hand, sideways and down
-  lower: 2.4, stand: 3.6, look: 2.8, walk: 7.5,      // parts of being set down
+  lower: 2.4, stand: 3.6, look: 2.8, walk: 6,      // parts of being set down
   fall: 4, dark: 3, fadeOut: 1.6, fadeIn: 1.8,
+};
+
+// How it pulls back. Each act is a row of moments: [name, seconds].
+export const WILL = {
+  arm: [['aim', 0.7], ['reach', 0.9], ['grip', 0.25], ['pull', 0.8], ['hold', 1.0], ['open', 0.6], ['rest', 1.3]],
+  both: [['aim', 0.7], ['reach', 1.0], ['grip', 0.25], ['pull', 1.2], ['hold', 1.5], ['open', 0.8], ['rest', 1.6]],
+  leg: [['aim', 0.6], ['draw', 0.8], ['push', 0.45], ['hold', 1.1], ['open', 0.7], ['rest', 1.2]],
+  order: ['armL', 'legR', 'armR', 'both', 'legL'],
+  hurry: 0.45,           // how much shorter every moment gets at full strain
+  give: 0.75,            // how much of a pull on a string moves the big hand
+  most: 0.8,             // the furthest it can drag the hand down
+  finger: 0.42,          // how far a leg bends the finger that holds it
 };

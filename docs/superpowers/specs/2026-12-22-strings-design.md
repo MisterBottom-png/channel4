@@ -31,12 +31,15 @@ will be tuned by playing.
 | Start | The still sculpture in black, with two buttons | A button is pressed |
 | Hanging | The figure is limp and only swings | Hand movement fills a "wake" value from 0 to 1. Hanging ends at 0.3 |
 | Waking | It breathes, a hand twitches, its head turns to the viewer. The orange glow rises with the wake value | Wake reaches 1, after about 45 seconds of active play in total |
-| Pulling back | It pulls on the strings, and the big hand is dragged a little | One of the two endings below |
+| Pulling back | It acts with purpose, one thing at a time: it looks at a string, reaches, grips it, hauls the big hand down, lets go and looks at the viewer. It also pushes with a leg, and pulls itself up with both arms | One of the two endings below |
 | Set down | The hand lowers, the feet touch the floor, the strings fall off, and it walks out of view | The walk ends |
 | Broken | The last strings snap, and it falls limp to the floor | 4 seconds pass |
 | Dark | Everything fades to black | 3 seconds pass, then back to Hanging |
 
 Wake only grows while the hand moves. It never falls during a run.
+
+If a finger is pulling one of its limbs, that limb is the one that fights back
+next.
 
 ### How the ending is chosen
 
@@ -172,7 +175,9 @@ easy way to cut strings. It needs little else that a library offers.
 The figure "wakes" through muscles: each joint is pulled toward a target pose
 with a strength that comes from the wake value. At strength 0 it is limp.
 Standing up and walking away are set movements that replace the physics for that
-part. The foot on the floor stays in place and carries the body forward.
+part. The walk uses the joint angles of an ordinary human step. The foot rolls
+from heel to toe, and its point on the floor stays in place and carries the body
+forward.
 
 ### Models
 

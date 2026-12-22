@@ -19,7 +19,7 @@ export function makeHand(rig, settings = HAND) {
   const now = restPose(), speed = { x: 0, y: 0, tilt: 0, turn: 0, curls: [0, 0, 0, 0, 0] };
   const local = joints.map(() => NONE), rot = joints.map(() => NONE), pos = joints.map((j) => j.at);
   const post = { x: settings.postX, height: settings.postHeight, lean: 0, yaw: 0, roll: 0 };
-  let ties = [], anchors = [], before = null, drag = [0, 0];      // how far the figure drags the hand
+  let ties = [], anchors = [], before = null, drag = [0, 0], bent = [0, 0, 0, 0, 0];      // how far the figure drags the hand and its fingers
 
   function place() {
     const x = now.x + drag[0], y = now.y + drag[1], h = y >= 0 ? y * settings.rise : y * settings.drop;
@@ -36,7 +36,7 @@ export function makeHand(rig, settings = HAND) {
       else if (k === 1) local[k] = spin(Z, -rad(settings.wristBend));
       else {
         const f = Math.floor((k - 2) / 3), n = (k - 2) % 3;
-        const bend = settings.fingerRest[f][n] + settings.fingerCurl[f][n] * now.curls[f];
+        const bend = settings.fingerRest[f][n] + settings.fingerCurl[f][n] * Math.min(1, now.curls[f] + bent[f]);
         local[k] = spin(axes[k], rad(bend));
       }
       if (k === 0) {
@@ -70,8 +70,8 @@ export function makeHand(rig, settings = HAND) {
     return [next, clamp((v - w * t) * e, -settings.maxSpeed, settings.maxSpeed)];
   }
 
-  function update(pose, dt, dragged = [0, 0]) {
-    drag = dragged;
+  function update(pose, dt, dragged = [0, 0], fingers = [0, 0, 0, 0, 0]) {
+    drag = dragged; bent = fingers;
     const ok = (n) => (Number.isFinite(n) ? n : 0);
     const old = { ...now, curls: [...now.curls] };
     const goal = {
@@ -103,7 +103,7 @@ export function makeHand(rig, settings = HAND) {
     reset() {
       Object.assign(now, restPose());
       Object.assign(speed, { x: 0, y: 0, tilt: 0, turn: 0, curls: [0, 0, 0, 0, 0] });
-      drag = [0, 0]; before = null;
+      drag = [0, 0]; bent = [0, 0, 0, 0, 0]; before = null;
       place();
     },
     setTies(list) { ties = list; anchors = ties.map(skin); return anchors; },
