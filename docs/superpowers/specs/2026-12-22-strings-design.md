@@ -1,7 +1,7 @@
 # Strings: design
 
 Date: 2026-12-22
-Status: waiting for review
+Status: approved
 
 ## What it is
 
