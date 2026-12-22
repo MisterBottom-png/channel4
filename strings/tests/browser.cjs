@@ -113,7 +113,9 @@ const jobs = {
   async 'mouse: dragging moves the hand, a finger drag lifts its strings, the wheel turns'(browser, base) {
     const { page, errors } = await open(browser, base);
     await ready(page);
-    const palm = await page.evaluate(() => strings.look.toScreen(strings.hand.pos[1]));
+    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));    // the view has made room for the buttons
+    // Half way from the wrist to the first knuckle: well inside the palm.
+    const palm = await page.evaluate(() => { const [a, b] = [1, 5].map((k) => strings.look.toScreen(strings.hand.pos[k])); return a.map((v, i) => (v + b[i]) / 2); });
     await page.mouse.move(...palm);
     await page.mouse.down();
     await page.mouse.move(palm[0] - 90, palm[1] + 40, { steps: 5 });
@@ -294,14 +296,18 @@ const jobs = {
     const outside = [];
     page.context().on('request', (q) => { if (!q.url().startsWith(base) && !q.url().startsWith(CDN)) outside.push(q.url()); });
     await loaded(page);
-    await page.evaluate(() => filmHand());
+    // This is about the hand, not the look: draw simply, so a busy machine keeps up.
+    await page.evaluate(() => { for (let i = 0; i < 6; i++) strings.look.easeLoad(); filmHand(); });
     await page.click('#use-camera');
     await page.waitForFunction(() => strings.camera.state === 'on', null, { timeout: 40000 });
-    const seen = (what, test) => page.waitForFunction(test, null, { timeout: 15000 }).catch(async () => {
+    const seen = (what, test) => page.waitForFunction(test, null, { timeout: 45000 }).catch(async () => {
       throw new Error(`${what}: ${await page.evaluate(() => JSON.stringify([strings.camera.state, strings.camera.pose, strings.hand.now.x, document.getElementById('note').textContent]))}`);
     });
     await seen('a hand is found', () => strings.camera.pose?.present && strings.camera.points);
     assert.ok(await page.isHidden('#controls') && await page.isVisible('#seen'));
+    // It first learns where the middle is, from a dozen pictures.
+    await page.evaluate(() => { let last = null; film.read = 0; const look = () => { const p = strings.camera.points; if (p && p !== last) { last = p; film.read++; } requestAnimationFrame(look); }; look(); });
+    await seen('it has learned the middle', () => film.read > 13);
     await page.evaluate(() => { film.x = 0.32; });               // its right, as in a mirror
     await seen('it moves right', () => strings.camera.pose.x > 0.35 && strings.hand.now.x > 0.3);
     await shot(page, 'camera-on');
@@ -360,15 +366,34 @@ const jobs = {
     await loaded(page);
     assert.ok(await page.isHidden('#use-camera') && await page.isVisible('#use-touch'));
   },
+  async 'memory: broken once, it is still torn after a reload, and it mends'(browser, base) {
+    const { page, errors } = await open(browser, base);
+    await ready(page);
+    assert.equal(await page.evaluate(() => strings.play.torn.length), 0);
+    await page.evaluate(() => { strings.pause(); strings.story.jump('broken'); strings.run(3); });
+    await page.reload();
+    await ready(page);
+    assert.equal(await page.evaluate(() => strings.play.torn.length), 6);
+    await play(page, 1);
+    await shot(page, 'torn');
+    await page.evaluate(() => { strings.story.jump('setdown'); strings.run(3); });
+    await page.reload();
+    await loaded(page);
+    assert.equal(await page.evaluate(() => strings.play.torn.length), 0);
+    assert.ok(await page.evaluate(() => strings.play.trust > 0));
+    assert.deepEqual(errors, []);
+  },
   async 'slow devices: less detail step by step, and it still draws'(browser, base) {
     const { page, errors } = await open(browser, base, { deviceScaleFactor: 2 });
     await ready(page);
     const sizes = await page.evaluate(() => {
       strings.pause();
-      return Array.from({ length: 6 }, () => { strings.look.easeLoad(); strings.look.render(); return document.getElementById('scene').width / innerWidth; });
+      return Array.from({ length: 7 }, () => { strings.look.easeLoad(); strings.look.render(); return document.getElementById('scene').width / innerWidth; });
     });
     // A slow test machine may have taken some steps by itself already.
-    assert.deepEqual(sizes, [2, 1.5, 1, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75].slice([2, 1.5, 1, 0.75].indexOf(sizes[0])).slice(0, 6));
+    const steps = [1.75, 1.75, 1.75, 1.25, 1, ...Array(9).fill(0.75)];
+    assert.ok(steps.some((_, i) => String(steps.slice(i, i + 7)) === String(sizes)), String(sizes));
+    assert.equal(sizes.at(-1), 0.75);
     assert.deepEqual(errors, []);
   },
   async 'without 3D, a plain message shows'(browser, base) {

@@ -3,7 +3,7 @@ import { HANGING, STORY, WILL } from './settings.js';
 import { clamp, rad, add, sub, scale, dot, length, turn, qmul, qunit, spin, toVector } from './math.js';
 import { jointFrames, layOut, poseRotation } from './puppet.js';
 
-const smooth = (t) => { const x = clamp(t, 0, 1); return x * x * (3 - 2 * x); };
+export const smooth = (t) => { const x = clamp(t, 0, 1); return x * x * (3 - 2 * x); };
 const mix = (a, b, t) => a + (b - a) * t;
 const kind = (name) => name.split('.')[0];
 const both = (pose, name) => pose[name] ?? pose[kind(name)] ?? [0, 0, 0];
@@ -17,29 +17,28 @@ export function pulse(t, every, lasts) {
 
 // Follows a wanted value like a hand would: it starts slowly, moves, and
 // settles, with no jump in speed and no overshoot.
-function follow(state, goal, quick, dt) {
+export function follow(state, goal, quick, dt) {
   const off = state.x - goal, t = (state.v + quick * off) * dt, e = Math.exp(-quick * dt);
   state.x = goal + (off + t) * e;
   state.v = (state.v - quick * t) * e;
   return state.x;
 }
 
-// Waking: breath first, then a hand that slowly closes, then the head comes round.
-export function waking(time, wake) {
+// Waking: breath first, then a hand that slowly closes. Where it looks is in
+// mind.js. Someone it knows finds it breathing already.
+export function waking(time, wake, trust = 0) {
   const w = clamp((wake - STORY.wakingAt) / (1 - STORY.wakingAt), 0, 1);
-  const breath = Math.sin(time * 1.9), look = smooth((w - 0.35) / 0.4);
+  const known = Math.min(1, Math.abs(trust) * 2), pace = trust < 0 ? 1.9 + 1.1 * known : 1.9;
+  const breath = Math.sin(time * pace), alive = Math.max(smooth(w / 0.1), 0.45 * known);
   const left = pulse(time, 4.7, 2.2) * smooth(w / 0.15), right = pulse(time + 1.7, 6.1, 2.4) * smooth((w - 0.25) / 0.2);
   const pose = {
-    chest: [HANGING.chest[0] + 9 * breath * smooth(w / 0.1), 0, 0],
-    abdomen: [HANGING.abdomen[0] - 5 * breath * smooth(w / 0.1), 0, 0],
+    chest: [HANGING.chest[0] + 9 * breath * alive, 0, 0],
+    abdomen: [HANGING.abdomen[0] - 5 * breath * alive, 0, 0],
     'hand.L': [HANGING.hand[0] + 50 * left, 0, 14 * left], 'forearm.L': [HANGING.forearm[0] + 46 * left, 0, 0],
     'hand.R': [HANGING.hand[0] + 50 * right, 0, 0], 'forearm.R': [HANGING.forearm[0] + 46 * right, 0, 0],
   };
-  if (look > 0) {
-    pose.neck = [mix(HANGING.neck[0], -4, look), 32 * look, 0];
-    pose.head = [mix(HANGING.head[0], -2, look), 46 * look, 0];
-  }
-  return { strength: 0.25 + 0.75 * w, pose, breath: time * 1.9, air: smooth(w / 0.1) };
+  const asleep = wake < STORY.wakingAt;
+  return { strength: asleep ? 0.22 * known : 0.25 + 0.75 * w, pose, breath: time * pace, air: asleep ? 0.45 * known : alive };
 }
 
 // Pulling back. It does one thing at a time, and each has a purpose: look at a
@@ -52,21 +51,26 @@ export function makeWill(puppet) {
   const arm = armPoses(puppet.parts);
   // Straight up to the strings above its chest, then down to the chest.
   const REACH = { L: arm('L', 74, 44), R: arm('R', 74, 44) }, HAUL = { L: arm('L', 20, 36), R: arm('R', 20, 36) };
+  const OFFER = arm('L', -5, -16), BEG = { L: arm('L', 62, 4), R: arm('R', 74, 40) };
   const partOf = (name) => puppet.parts.findIndex((p) => p.name === name);
   const palm = { L: partOf('hand.L'), R: partOf('hand.R') }, trunk = ['chest', 'abdomen', 'head', 'neck'].map(partOf);
   const still = () => ({ x: 0, v: 0 });
-  let act = 'rest', row = [['rest', 0.8]], at = 0, time = 0, next = 0, breath = 0;
+  let act = 'rest', row = [['rest', 0.8]], at = 0, time = 0, next = 0, breath = 0, begged = 0;
   let grips = [], shown = {}, down = still(), bent = still(), sway = still(), force = { x: 0.8, v: 0 };
 
   const palmAt = (side) => {
     const b = puppet.bodies[palm[side]];
     return add(b.x, turn(b.q, scale(add(b.joint, b.end), 0.5)));
   };
-  function choose(curls) {
+  // Two things come before any fight. When the visitor holds still, it stops
+  // too, and holds out a hand. When many strings are gone, it begs.
+  function choose(curls, calm, snapped) {
+    at = time = 0;
+    if (calm > WILL.yieldAt) { act = 'yield'; row = WILL.yield; return; }
+    if (snapped >= WILL.begAt[begged]) { begged++; act = 'beg'; row = WILL.beg; return; }
     const pulled = [0, 1, 2, 3, 4].filter((f) => curls[f] > 0.5);
     act = pulled.length > 2 ? 'both' : pulled.length ? ['armL', 'legL', 'legL', 'legR', 'legR'][pulled[0]] : WILL.order[next++ % WILL.order.length];
     row = act === 'both' ? WILL.both : WILL[act.slice(0, 3)];
-    at = time = 0;
   }
   // Take hold of the trunk string that passes closest to the palm.
   function grip(side, anchors) {
@@ -82,25 +86,29 @@ export function makeWill(puppet) {
   }
   const sidesOf = () => (act === 'both' ? ['L', 'R'] : act.startsWith('arm') ? [act.slice(3)] : []);
 
-  function step(dt, { curls, strain, anchors }) {
+  function step(dt, { curls, strain, anchors, calm = 0, snapped = 0 }) {
     const pace = 1 - WILL.hurry * strain;
     breath += dt * mix(2.2, 3.6, strain);
     time += dt;
+    // These two do not wait for their turn.
+    if ((calm > WILL.yieldAt && act !== 'yield') || (act === 'yield' && calm < 0.2)
+      || (snapped >= WILL.begAt[begged] && act !== 'beg')) choose(curls, calm, snapped);
     while (time >= row[at][1] * pace) {
       time -= row[at][1] * pace;
-      if (++at >= row.length) choose(curls);
+      if (++at >= row.length) choose(curls, calm, snapped);
       if (row[at][0] === 'grip') sidesOf().forEach((side) => grip(side, anchors));
     }
     const [moment, lasts] = row[at], u = smooth(time / (lasts * pace)), side = act.slice(3);
-    if (moment === 'open' || moment === 'rest') grips.forEach((g) => { g.hold -= dt / 0.4; }); else grips.forEach((g) => { g.hold = Math.min(1, g.hold + dt / 0.4); });
+    if (['open', 'rest', 'offer', 'beg'].includes(moment)) grips.forEach((g) => { g.hold -= dt / 0.4; }); else grips.forEach((g) => { g.hold = Math.min(1, g.hold + dt / 0.4); });
     grips = grips.filter((g) => g.hold > 0 && !puppet.lines[g.k].cut);
 
-    // The shape for this moment. `eyes` is 1 when it looks at the viewer.
+    // The shape for this moment. `eyes` is true when it looks at the viewer.
     const air = Math.sin(breath) * 4;
     const want = { abdomen: [-9 - air * 0.4, 0, 0], chest: [-8 + air, 0, 0], 'upperarm.L': HANG, 'upperarm.R': HANG,
       'forearm.L': [-14, 0, 0], 'forearm.R': [-14, 0, 0], 'hand.L': [0, 0, 0], 'hand.R': [0, 0, 0],
       'thigh.L': [-6, 0, 0], 'thigh.R': [-6, 0, 0], 'shin.L': [-46, 0, 0], 'shin.R': [-46, 0, 0] };
-    let eyes = moment === 'rest' ? 1 : 0, power = 1, bend = 0;
+    const eyes = ['rest', 'offer', 'beg'].includes(moment);
+    let power = 1, bend = 0;
     for (const s of sidesOf()) {
       if (['reach', 'grip'].includes(moment)) { want[`upperarm.${s}`] = REACH[s]; want[`forearm.${s}`] = [-34, 0, 0]; power = 1.6; }
       if (['pull', 'hold'].includes(moment)) { want[`upperarm.${s}`] = HAUL[s]; want[`forearm.${s}`] = [92, 0, 0]; want[`hand.${s}`] = [30, 0, 0]; power = 3; }
@@ -110,21 +118,25 @@ export function makeWill(puppet) {
       want.abdomen = [30, 0, 0]; want.chest = [26, 0, 0];
       want['thigh.L'] = want['thigh.R'] = [24, 0, 0];
     }
+    if (moment === 'offer') {                                          // the near hand, open, toward you
+      want['upperarm.L'] = OFFER; want['forearm.L'] = [4, 0, 0]; want['hand.L'] = [-22, 0, 0]; power = 1.3;
+    }
+    if (moment === 'beg') {
+      want['upperarm.L'] = BEG.L; want['upperarm.R'] = BEG.R; want['forearm.L'] = want['forearm.R'] = [38, 0, 0]; want['hand.L'] = want['hand.R'] = [-30, 0, 0];
+      want.chest = [10 + air, 14, 0]; want['thigh.L'] = want['thigh.R'] = [26, 0, 0]; want['shin.L'] = want['shin.R'] = [-70, 0, 0]; power = 1.6;
+    }
     if (act.startsWith('leg')) {
       if (moment === 'draw') { want[`thigh.${side}`] = [74, 0, 0]; want[`shin.${side}`] = [-104, 0, 0]; power = 1.6; }
       if (moment === 'push' || moment === 'hold') {
         want[`thigh.${side}`] = [-14, 0, 0]; want[`shin.${side}`] = [-6, 0, 0]; power = 1.5; bend = 1;
       }
     }
-    // It looks at what it is about to do, then at the viewer.
     const legAct = act.startsWith('leg');
-    want.neck = eyes ? [-4, 30, 0] : legAct ? [22, 0, 0] : [6, side === 'R' ? -14 : 8, 0];
-    want.head = eyes ? [-2, 44, 0] : legAct ? [18, 0, 0] : [4, side === 'R' ? -16 : 10, 0];
 
     // From shape to shape without a jerk. The head and trunk are slower.
     const quick = { pull: 5, push: 5, grip: 5 }[moment] ?? 4, pose = {};
     for (const name in want) {
-      const slow = /neck|head|chest|abdomen/.test(name) ? 0.75 : 1;
+      const slow = /chest|abdomen/.test(name) ? 0.75 : 1;
       shown[name] ??= want[name].map((x) => ({ x, v: 0 }));
       pose[name] = want[name].map((x, i) => follow(shown[name][i], x, quick * slow, dt));
     }
@@ -145,9 +157,11 @@ export function makeWill(puppet) {
     const fingers = [0, 0, 0, 0, 0];
     if (legAct) for (const f of side === 'L' ? [1, 2] : [3, 4]) fingers[f] = Math.max(0, bow);
     return { act, moment, breath, air: 1, strength: follow(force, power, 5, dt), pose, drag: [follow(sway, lean, 5, dt), -drop - bow * 0.25], fingers,
+      // It looks at what it is about to do, then at the viewer.
+      eyes, busy: legAct ? puppet.jointAt(partOf(`foot.${side}`)) : grips[0]?.point ?? null,
       grips: grips.map(({ k, point, t, hold }) => ({ k, point, t, hold: smooth(hold) })) };
   }
-  return { step, reset() { act = 'rest'; row = [['rest', 0.8]]; at = time = next = breath = 0; grips = []; shown = {};
+  return { step, reset() { act = 'rest'; row = [['rest', 0.8]]; at = time = next = breath = begged = 0; grips = []; shown = {};
     down = still(); bent = still(); sway = still(); force = { x: 0.8, v: 0 }; } };
 }
 
@@ -181,7 +195,7 @@ const CROUCH = {
 
 // An upper arm pose: first lowered to the side by `lower` degrees, then swung
 // forward by `swing` degrees.
-function armPoses(parts) {
+export function armPoses(parts) {
   const frames = jointFrames(parts);
   return (side, swing, lower = 33) => {
     const k = parts.findIndex((p) => p.name === `upperarm.${side}`), s = side === 'L' ? 1 : -1;
@@ -229,12 +243,12 @@ export function makeActor(puppet, spot = [-1.7, 0, -0.1]) {
       foot0 = add(from.at, middle(measure(from.pose, from.facing)));
       hips = gait = null;
     },
-    // u goes from 0, however it was hanging, to 1, standing.
-    stand(u, look, dt) {
+    // u goes from 0, however it was hanging, to 1, standing. `eyes` is where neck
+    // and head go to look at the viewer, `look` how much they do.
+    stand(u, look, dt, eyes = STAND) {
       const down = smooth(u / 0.5), up = smooth((u - 0.42) / 0.58);
       const pose = blend(blend(from.pose, CROUCH, down), STAND, up);
-      pose.neck = add(pose.neck, [-4 * look, 30 * look, 0]);
-      pose.head = add(pose.head, [-3 * look, 42 * look, 0]);
+      for (const k of ['neck', 'head']) pose[k] = pose[k].map((v, i) => mix(v, eyes[k][i], look));
       const facing = turned(from.facing, UPRIGHT, smooth(u / 0.6)), m = measure(pose, facing), mid = middle(m);
       const x = mix(foot0[0], spot[0], down) - mid[0], z = mix(foot0[2], spot[2], down) - mid[2];
       const y = Math.max(-m.low, mix(from.at[1], -m.low, smooth(u / 0.35)));
@@ -243,7 +257,7 @@ export function makeActor(puppet, spot = [-1.7, 0, -0.1]) {
     },
     // The hips glide forward. Each foot is planted, rolls from heel to toe,
     // lifts, and swings to its next place. The legs bend to reach their feet.
-    walk(t, dt) {
+    walk(t, dt, look = 0, eyes = STAND) {
       const ease = smooth(t / 1.1), v = GAIT.speed * ease;
       if (!gait) {
         // `flat` is where the ankle is when the foot is flat, counted forward.
@@ -262,6 +276,7 @@ export function makeActor(puppet, spot = [-1.7, 0, -0.1]) {
         abdomen: [3, 5 * wave, 0], chest: [1, 6 * wave, 0], neck: [0, -3 * wave, 0], head: [-3, -3 * wave, 0],
         'upperarm.L': arm('L', -3 - 17 * later), 'upperarm.R': arm('R', -3 + 17 * later),
         'forearm.L': [-20 - 9 * later, 0, 0], 'forearm.R': [-20 + 9 * later, 0, 0] }, ease);
+      for (const k of ['neck', 'head']) pose[k] = pose[k].map((v, i) => mix(v, eyes[k][i], look));
       const soles = legs.map((leg, k) => {
         const foot = gait.feet[k], p = (phase + k * 0.5) % 1, tilt = curve(GAIT.tilt, p) * ease;
         const target = ankle(leg, foot, p, tilt, v, dt);

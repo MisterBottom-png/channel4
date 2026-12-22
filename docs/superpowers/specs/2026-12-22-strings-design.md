@@ -30,9 +30,9 @@ will be tuned by playing.
 |---|---|---|
 | Start | The still sculpture in black, with two buttons | A button is pressed |
 | Hanging | The figure is limp and only swings | Hand movement fills a "wake" value from 0 to 1. Hanging ends at 0.3 |
-| Waking | It breathes, a hand twitches, its head turns to the viewer. The orange glow rises with the wake value | Wake reaches 1, after about 45 seconds of active play in total |
+| Waking | It breathes and a hand closes. Its head follows the big hand, then also looks at the viewer. The orange glow rises with the wake value | Wake reaches 1, after about 45 seconds of active play in total |
 | Pulling back | It acts with purpose, one thing at a time: it looks at a string, reaches, grips it, hauls the big hand down, lets go and looks at the viewer. It also pushes with a leg, and pulls itself up with both arms | One of the two endings below |
-| Set down | The hand lowers, the feet touch the floor, the strings fall off, and it walks out of view | The walk ends |
+| Set down | The hand lowers, the feet touch the floor, the strings fall off, it looks at the viewer, and it walks out of view with one look back | The walk ends |
 | Broken | The last strings snap, and it falls limp to the floor | 4 seconds pass |
 | Dark | Everything fades to black | 3 seconds pass, then back to Hanging |
 
@@ -56,6 +56,27 @@ This happens only while the figure is pulling back.
 - Strings that have snapped stay snapped. The visitor can still turn gentle
   after some have gone and reach the "Set down" ending.
 - If both would happen at the same moment, "Set down" wins.
+
+### What it remembers
+
+A value called trust goes from -1 to 1 and starts at 0. Breaking the figure
+sets it to -0.5, and to -1 the second time. Each gentle ending adds 0.6. It is
+kept in the visitor's own browser, or until the page closes when that is not
+allowed.
+
+| Trust | What changes |
+|---|---|
+| Low | Up to 12 strings are still torn. It wakes later, breathes faster, looks at the viewer only briefly, and curls up when the hand moves fast or comes close. The glow is dark red |
+| High | It wakes sooner, looks at the viewer early and for longer, does not startle, and needs less stillness to trust the hand. The glow is golden |
+
+### What it notices
+
+- Awake, its head follows the finger that pulls, or else the big hand. Then it
+  looks at the viewer, a little to the side their hand is on.
+- When the hand holds still while it fights, it stops, holds out a hand and
+  looks at the viewer.
+- After 8 and 18 snapped strings it stops, lifts both hands and looks at the
+  viewer. The visitor can still turn gentle.
 
 ## Controls
 
@@ -104,9 +125,15 @@ capped so bad tracking cannot fling the figure.
 
 - Matte white hand and figure. The figure is a smooth, plain mannequin with no
   face details or anatomy, lying on its back in the air as in the pictures.
-- Black post and open, angled base on a dark floor.
-- One soft key light with shadows. The background goes from black to an orange
-  glow low behind the stand, driven by the wake value.
+- Black post and open, angled base on a dark, polished wooden table that mirrors
+  the scene softly.
+- One soft key light with shadows. Creases are darker, and thin edges glow when
+  the light is behind them. Strings shine when they are tight.
+- The background goes from black to an orange glow low behind the stand, driven
+  by the wake value. As it grows, so does a big soft shadow of hand and figure
+  on the wall.
+- A little dust in the light, a soft bleed around bright spots, darker corners
+  and a trace of film grain.
 - The camera drifts very slightly. This is off when the device asks for
   reduced motion.
 - Works in wide and tall windows. In tall windows the view moves back so the
@@ -150,9 +177,12 @@ strings/
     story.js      stages, wake, strain and endings
     moves.js      what the figure does by itself, standing up and walking
     ropes.js      strings after they are cut
+    mind.js       where the figure looks, and fear
+    bond.js       what it remembers from one time to the next
     play.js       joins hand, puppet and story into one step
     shown.js      blends steps, so movement is even on any screen
     look.js       lights, glow, floor and view
+    finish.js     bleed of light, corners, film grain
     sound.js      all sound
   models/         hand.json, figure.json (glTF), rig.json (joints and tie points)
   vendor/         MediaPipe files and hand model
@@ -211,7 +241,8 @@ A small drawing of dots and lines shows where the hand is. The MediaPipe
 library tries to send usage reports to Google, so it runs in a worker that can
 load only this page's own files.
 The camera starts only after its button is pressed, and stops when it is
-turned off or the page closes.
+turned off or the page closes. How the figure was last treated is one small
+number in the visitor's own browser. It is never sent.
 
 ## When something goes wrong
 
@@ -226,7 +257,7 @@ turned off or the page closes.
 | Tab hidden | Physics, story and sound pause |
 | Physics gives a bad number | The figure resets to its hanging pose |
 | 3D drawing not available | A plain message says the browser cannot show it |
-| Slow device | Shadow quality drops first, then resolution. Below that it plays slower, but never stops |
+| Slow device | Shadows and mirror get simpler first, then the bleed of light goes, then the mirror, then resolution. Below that it plays slower, but never stops |
 
 ## Testing
 
@@ -253,5 +284,5 @@ The camera does not work inside the Claude phone app, so touch is used there.
 
 ## Not included
 
-VR headsets, two hands at once, several visitors at once, saved progress,
+VR headsets, two hands at once, several visitors at once,
 recording or sharing a video, and any link to the Channel 4 game.

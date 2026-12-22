@@ -194,6 +194,42 @@ def top4(w):
 
 # ---------------------------------------------------------------- writing
 
+def openness(verts, faces, normals, calm, ways=220):
+    """How much open air each point sees, 0 to 1: creases are dark. Looks at the
+    model from many sides and notes which points are in front. Where `calm` is
+    1 it is smoothed much more: the head should show no trace of ears."""
+    edges = np.vstack([faces[:, [i, (i + 1) % 4]] for i in range(4)])
+    cell = np.linalg.norm(verts[edges[:, 0]] - verts[edges[:, 1]], axis=1).mean() * 0.9
+    cloud = np.vstack([verts, verts[faces].mean(1), verts[edges].mean(1)])
+    seen, total = np.zeros(len(verts)), np.zeros(len(verts))
+    for i in range(ways):
+        y = 1 - 2 * (i + 0.5) / ways
+        a = i * np.pi * (3 - 5 ** 0.5)
+        d = np.array([np.cos(a) * (1 - y * y) ** 0.5, y, np.sin(a) * (1 - y * y) ** 0.5])
+        u = np.cross(d, [0.0, 0.0, 1.0] if abs(d[2]) < 0.9 else [1.0, 0.0, 0.0])
+        u /= np.linalg.norm(u)
+        v = np.cross(d, u)
+        at = np.stack([cloud @ u, cloud @ v], 1)
+        at = ((at - at.min(0)) / cell).astype(int)
+        key = at[:, 0] * (at[:, 1].max() + 1) + at[:, 1]
+        front = np.full(key.max() + 1, -np.inf)
+        deep = cloud @ d
+        np.maximum.at(front, key, deep)
+        facing = np.maximum(normals @ d, 0)
+        clear = np.clip(1 - (front[key[:len(verts)]] - deep[:len(verts)] - 2.2 * cell) / (3 * cell), 0, 1)
+        seen += facing * clear
+        total += facing
+    out = seen / np.maximum(total, 1e-9)
+    both = np.vstack([edges, edges[:, ::-1]])
+    count = np.bincount(both[:, 0], minlength=len(verts))
+    for _ in range(4):                            # no speckles
+        out = 0.4 * out + 0.6 * np.bincount(both[:, 0], out[both[:, 1]], len(verts)) / np.maximum(count, 1)
+    even = out
+    for _ in range(150):
+        even = 0.4 * even + 0.6 * np.bincount(both[:, 0], even[both[:, 1]], len(verts)) / np.maximum(count, 1)
+    return np.clip(out + (even - out) * calm, 0, 1)
+
+
 def write_gltf(path, name, verts, faces, w, joints):
     """joints: list of (name, parent index or -1, position). No rotations."""
     tris = np.vstack([faces[:, [0, 1, 2]], faces[:, [0, 2, 3]]])
@@ -201,12 +237,18 @@ def write_gltf(path, name, verts, faces, w, joints):
     ibm = np.tile(np.eye(4, dtype=np.float32), (len(joints), 1, 1))
     for k, (_, _, p) in enumerate(joints):
         ibm[k, 3, :3] = -np.asarray(p)            # column-major
+    normals = normals_of(verts, faces)
+    # `calm`: how much each point belongs to the head.
+    calm = w[:, [j[0] == "head" for j in joints]].sum(1)
+    air = np.round(openness(verts, faces, normals, calm) * 255).astype(np.uint8)
+    print(name, 'openness', np.percentile(air / 255, [0, 5, 25, 50, 95]).round(2))
     parts = [
         (verts.astype(np.float32), 5126, "VEC3", 34962),
-        (normals_of(verts, faces).astype(np.float32), 5126, "VEC3", 34962),
+        (normals.astype(np.float32), 5126, "VEC3", 34962),
         (ji, 5121, "VEC4", 34962), (jw, 5121, "VEC4", 34962),
         (tris.astype(np.uint32).ravel(), 5125, "SCALAR", 34963),
-        (ibm, 5126, "MAT4", None)]
+        (ibm, 5126, "MAT4", None),
+        (np.stack([air, air, air, np.full_like(air, 255)], 1), 5121, "VEC4", 34962)]
     blob, views, acc = b"", [], []
     for arr, kind, shape, target in parts:
         raw = arr.tobytes()
@@ -218,7 +260,7 @@ def write_gltf(path, name, verts, faces, w, joints):
                     "count": len(arr), "type": shape})
         blob += raw + b"\0" * (-len(raw) % 4)
     acc[0]["min"], acc[0]["max"] = parts[0][0].min(0).tolist(), parts[0][0].max(0).tolist()
-    acc[3]["normalized"] = True
+    acc[3]["normalized"] = acc[6]["normalized"] = True
     nodes = []
     for k, (n, parent, p) in enumerate(joints):
         origin = np.asarray(joints[parent][2]) if parent >= 0 else np.zeros(3)
@@ -233,7 +275,7 @@ def write_gltf(path, name, verts, faces, w, joints):
                   "copyright": "Made from the MakeHuman base mesh, CC0 1.0"},
         "scene": 0, "scenes": [{"nodes": [0, len(joints)]}], "nodes": nodes,
         "meshes": [{"primitives": [{"indices": 4, "attributes": {
-            "POSITION": 0, "NORMAL": 1, "JOINTS_0": 2, "WEIGHTS_0": 3}}]}],
+            "POSITION": 0, "NORMAL": 1, "JOINTS_0": 2, "WEIGHTS_0": 3, "COLOR_0": 6}}]}],
         "skins": [{"inverseBindMatrices": 5, "joints": list(range(len(joints)))}],
         "accessors": acc, "bufferViews": views, "buffers": [{"byteLength": len(blob)}]}
     doc["buffers"][0]["uri"] = "data:application/octet-stream;base64," + base64.b64encode(blob).decode()
@@ -431,6 +473,11 @@ def join_neck(verts, faces, w, joint, scale):
     verts, faces, w, height = compact(verts, np.vstack([body, skull, bridge]), w, height)
     here = np.clip(1.3 - np.abs(height - .06) / .42, 0, 1) * (np.abs(verts[:, 0]) < 1.6 * scale)
     verts = smooth(verts, faces, here * .6, 60, 1.0)
+    # The sides of the head still hold dips where the ears were.
+    out = (verts - joint - np.array([0, .48, .04]) * scale) / scale
+    out /= np.linalg.norm(out, axis=1, keepdims=True)
+    ears = np.clip((np.abs(out[:, 0]) - .35) / .3, 0, 1) * np.clip((height - .1) / .25, 0, 1) * (np.abs(verts[:, 0]) < 1.6 * scale)
+    verts = smooth(verts, faces, ears * .7, 260, 1.0)
     e = edges_of(faces)
     e = e[e[:, 0] != e[:, 1]]
     deg = np.bincount(e.ravel(), minlength=len(verts))

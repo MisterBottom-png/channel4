@@ -95,11 +95,30 @@ export const WILL = {
   arm: [['aim', 0.9], ['reach', 1.4], ['grip', 0.4], ['pull', 1.4], ['hold', 1.3], ['open', 1.1], ['rest', 1.6]],
   both: [['aim', 0.9], ['reach', 1.5], ['grip', 0.4], ['pull', 1.8], ['hold', 1.6], ['open', 1.3], ['rest', 1.8]],
   leg: [['aim', 0.8], ['draw', 1.4], ['push', 1.1], ['hold', 1.2], ['open', 1.1], ['rest', 1.6]],
+  yield: [['offer', 30]],
+  yieldAt: 2.2,          // seconds of stillness until it stops fighting
+  beg: [['beg', 2.8]],
+  begAt: [8, 18],        // strings gone when it stops to beg
   order: ['armL', 'legR', 'armR', 'both', 'legL'],
   hurry: 0.3,            // how much shorter every moment gets at full strain
   give: 0.75,            // how much of a pull on a string moves the big hand
   most: 0.8,             // the furthest it can drag the hand down
   finger: 0.42,          // how far a leg bends the finger that holds it
+};
+
+// From one time to the next.
+export const BOND = {
+  hurt: 0.5,             // trust lost by breaking it
+  heal: 0.6,             // trust won by letting it go
+  wake: 0.4,             // how much sooner it wakes with full trust, or later with none
+  sooner: 3,             // seconds less of stillness it needs with full trust
+  // Strings still torn at the start, worst case. Its near arm goes first.
+  torn: ['hand.L', 'forearm.L', 'chest', 'shin.R', 'pelvis', 'foot.R', 'thigh.L', 'abdomen', 'chest', 'thigh.R', 'upperarm.R', 'head'],
+};
+export const MIND = {
+  nerve: 0.3,            // how easily it is frightened when it does not know you
+  fast: [0.95, 2.1],     // hand speed where fear begins, and where it is full
+  calmsIn: 1.8,          // seconds until fear lets go
 };
 
 export const SOUND = {

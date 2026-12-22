@@ -25,7 +25,8 @@ test('being dragged by the figure does not count as moving the hand', () => {
   const p = piece('pulling');
   let far = 0;
   const y = p.hand.pos[1][1];
-  p.go(6, () => ({}), (p) => { far = Math.max(far, y - p.hand.pos[1][1]); return false; });
+  let fastest = 0;                     // just enough movement that it does not stop fighting
+  p.go(8, (t) => ({ x: 0.12 * Math.sin(t) }), (p) => { far = Math.max(far, y - p.hand.pos[1][1]); fastest = Math.max(fastest, p.state.speed); return false; });
   assert.ok(far > 0.2, `dragged only ${far}`);
-  assert.ok(p.story.state.calm > 5.5);
+  assert.ok(fastest < 0.13, `counted ${fastest}`);
 });

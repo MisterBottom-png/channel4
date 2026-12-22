@@ -2,7 +2,8 @@
 
 A 3D art piece for the browser. A big white hand holds a small figure by forty
 strings. You move the big hand with your own, through the camera or with touch
-or mouse. The figure wakes up, and how you treat it decides the ending.
+or mouse. The figure wakes up, and how you treat it decides the ending. It
+remembers how you treated it the next time.
 
 It stands on its own and has no link to the Channel 4 game.
 
@@ -26,6 +27,9 @@ camera only on `localhost` or `https`.
 
 The camera picture is read on the device. It is never saved, sent or shown.
 
+How you last treated the figure is kept in your own browser (`strings-bond` in
+local storage) and goes nowhere else. Clear the site data to start fresh.
+
 ## Test it
 
     npm install
@@ -39,6 +43,8 @@ Pictures from the browser tests land in `tests/pictures/`.
 
 - `src/settings.js`: every number worth tuning.
 - `src/play.js`: joins hand, figure, strings and story. No drawing.
+- `src/bond.js`: what it remembers. `src/mind.js`: where it looks, and fear.
+- `src/look.js`, `finish.js`: the scene, and the last touches on each picture.
 - `src/camera.js`, `tracker.js`, `handpose.js`: from the camera to a hand pose.
 - `src/main.js`: starts everything and runs the frame loop.
 - `models/`: made by `tools/build_models.py` from MakeHuman files. The first

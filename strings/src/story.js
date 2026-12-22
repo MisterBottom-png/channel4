@@ -8,6 +8,8 @@ import { clamp } from './math.js';
 const mean = (a) => a.reduce((s, x) => s + x, 0) / a.length;
 
 export function makeStory(settings = STORY) {
+  // What trust changes: see `tune`.
+  let own = settings;
   const s = { stage: 'hanging', time: 0, wake: 0, strain: 0, force: 0, calm: 0, feet: 0, snapped: 0, runs: 0, last: null };
   function go(stage) { s.stage = stage; s.time = 0; }
 
@@ -16,7 +18,7 @@ export function makeStory(settings = STORY) {
   function update(seen, dt) {
     s.time += dt;
     s.wake = s.stage === 'hanging' || s.stage === 'waking'
-      ? Math.min(1, s.wake + clamp(seen.speed / settings.activeSpeed, 0, 1) * (seen.speed > settings.stillSpeed ? 1 : 0) * dt / settings.wakeTime)
+      ? Math.min(1, s.wake + clamp(seen.speed / settings.activeSpeed, 0, 1) * (seen.speed > settings.stillSpeed ? 1 : 0) * dt / own.wakeTime)
       : s.wake;
     if (s.stage === 'hanging' && s.wake >= settings.wakingAt) go('waking');
     if (s.stage === 'waking' && s.wake >= 1) { go('pulling'); s.calm = s.feet = s.strain = 0; }
@@ -37,7 +39,7 @@ export function makeStory(settings = STORY) {
     // A shaky camera reading should not wipe out seconds of calm.
     s.calm = still ? s.calm + dt : Math.max(0, s.calm - 4 * dt);
     s.feet = seen.feetDown ? s.feet + dt : 0;
-    if (s.calm >= settings.calmTime || s.feet >= settings.feetTime) {      // being set down wins
+    if (s.calm >= own.calmTime || s.feet >= settings.feetTime) {      // being set down wins
       go('setdown');
       s.last = 'setdown';
       s.strain = s.force = 0;
@@ -50,7 +52,7 @@ export function makeStory(settings = STORY) {
     let tight = -1;
     seen.tension.forEach((t, k) => { if (!seen.cut[k] && (tight < 0 || t > seen.tension[tight])) tight = k; });
     s.snapped++;
-    if (s.snapped < settings.lastSnap) return [tight];
+    if (s.snapped < own.lastSnap) return [tight];
     go('broken');
     s.last = 'broken';
     s.strain = s.force = 0;
@@ -63,7 +65,7 @@ export function makeStory(settings = STORY) {
   // The orange glow follows the wake value, and dies when it breaks.
   const glow = () => (s.stage === 'broken' ? s.wake * clamp(1 - s.time / 2.5, 0, 1) : s.stage === 'dark' && s.last === 'broken' ? 0 : s.wake);
 
-  return { state: s, update, light, glow,
+  return { state: s, update, light, glow, tune(changes) { own = { ...settings, ...changes }; },
     // For tests: start at a chosen stage.
     jump(stage) {
       s.wake = { hanging: 0, waking: settings.wakingAt }[stage] ?? 1;

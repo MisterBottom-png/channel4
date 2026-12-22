@@ -16,6 +16,8 @@ export function makeRopes(count) {
       if (share > 0.05) pieces.push(piece(k, k, line(from, at), kick(0), true));
       if (share < 0.95) pieces.push(piece(k, k + count, line(at, to), kick(1), false));
     },
+    // One that was torn long ago: a short end hanging from the hand.
+    tear(k, from, share) { pieces.push(piece(k, k, line(from, [from[0], from[1] - share, from[2]]), [0, 0, 0], true)); },
     step(anchors, dt) {
       for (const p of pieces) {
         p.age += dt;

@@ -1,6 +1,7 @@
 // Starts everything and runs the frame loop.
 import { loadModel } from './models.js';
 import { HAND } from './settings.js';
+import { storedBond } from './bond.js';
 import { makePlay, STEP } from './play.js';
 import { makePointer } from './pointer.js';
 import { makeControls } from './controls.js';
@@ -42,7 +43,7 @@ async function start() {
       return r.json();
     })]);
 
-  const play = makePlay(rig), { hand, puppet, story } = play, shown = makeShown(play);
+  const play = makePlay(rig, storedBond()), { hand, puppet, story } = play, shown = makeShown(play);
   shown.take();
   const showHand = makeHandModel(handModel, hand), showFigure = makeFigure(figureModel, puppet);
   look.addModel(handModel);
@@ -133,7 +134,10 @@ async function start() {
     look.setWake(story.glow(), story.light());
     look.moveCamera(time, calm.matches);
     look.drawLines(now.lines);
-    look.render();
+    look.setMood(play.trust);
+    look.render(calm.matches ? 0 : time);
+    const { x, y, z } = look.eyes;                 // it looks at you: a little to the side your hand is on
+    play.setYou([x + hand.now.x * 3, y, z]);
   }
 
   say(asked() ? 'If you allowed the camera, press "Use my camera" once more.' : '');
@@ -148,7 +152,7 @@ async function start() {
     if (n === 4) left = 0;
     left = Math.max(left, 0);
     // Under 27 pictures a second for a while: draw with less detail.
-    slow = dt > 1 / 27 && dt < 1 ? slow + dt : Math.max(0, slow - dt);
+    slow = dt > 1 / 27 && dt < 5 ? slow + dt : Math.max(0, slow - dt);
     if (slow > 2.5) { look.easeLoad(); slow = 0; }
     if (playing) watch(Math.min(dt, 1));
     sound.update(play.heard, play.takeEvents());
