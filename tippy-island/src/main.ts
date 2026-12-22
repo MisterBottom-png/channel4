@@ -1,6 +1,7 @@
 import './style.css';
 import { MAX_THINGS, SLOW_MOTION, STEP } from './data/numbers.ts';
 import { makeInput } from './input.ts';
+import { makeWatch } from './looks/slow.ts';
 import { makeView } from './looks/view.ts';
 import { tiltDegrees } from './physics/tilt.ts';
 import { makeButtons, makeMeter } from './ui/buttons.ts';
@@ -27,7 +28,7 @@ let slow = false, keepFull = false, nextDrop = 0;
 
 const view = makeView(canvas);
 const input = makeInput(canvas, shelf, ghost, view, () => world);
-makeShelf(shelf, (what, e) => { hint.hidden = true; input.fromShelf(what, e); });
+makeShelf(shelf, view.picture, (what, e) => { hint.hidden = true; input.fromShelf(what, e); });
 const meter = makeMeter(() => ({ things: countThings(world), tilt: tiltDegrees(world) }));
 makeButtons(
   (on) => { slow = on; },
@@ -37,12 +38,14 @@ makeButtons(
 new ResizeObserver(() => view.resize()).observe(canvas);
 view.resize();
 
+const watch = makeWatch(view.simpler);
 let last = performance.now(), waiting = 0;
 function picture(now: number): void {
   requestAnimationFrame(picture);
   // Slow motion is simply fewer steps for each second.
   const passed = (Math.max(0, now - last) / 1000) * (slow ? SLOW_MOTION : 1);
   waiting = Math.min(waiting + passed, MOST_STEPS * STEP);
+  watch(now - last);
   last = now;
 
   input.update();

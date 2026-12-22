@@ -35,6 +35,7 @@ export const TOP_SPIN = 25; // radians/s
 
 // Step 2, from the plan.
 export const RULE_STEPS = 6; // rules run every 6th step, 10 times a second
+export const FIRE_TOP = 12; // seconds a fire burns
 export const FIRE_REACH = 1;
 export const FIRE_CHANCE = 0.5; // each second
 export const SPLASH_REACH = 2.5;
@@ -50,6 +51,10 @@ export const FEW_EVERY = 5;
 export const HOUSE_AFTER = 60;
 export const FLY_LOW = 3;
 export const FLY_HIGH = 6;
+
+// Step 4, from the plan.
+export const SLOW_PICTURE = 20; // ms for one picture. Slower than this for a while...
+export const SLOW_FOR = 2; // ...this many seconds, and the picture gets simpler
 
 // Step 3, from the plan.
 export const LUMP_LIMIT = 6; // parts in one lump

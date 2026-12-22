@@ -1,143 +1,204 @@
 import * as THREE from 'three';
-import { ISLAND_DEPTH, ISLAND_RADIUS } from '../data/numbers.ts';
+import type { Kind } from '../data/things.ts';
+import { makeClay, type Part, type Recipe } from './clay.ts';
 
-/** A box with half sizes `half` and corners as round as `round`. */
-export function roundBlock(half: [number, number, number], round: number): THREE.BufferGeometry {
-  const box = new THREE.BoxGeometry(half[0] * 2, half[1] * 2, half[2] * 2, 7, 7, 7);
-  const place = box.getAttribute('position'), normal = box.getAttribute('normal');
-  const p = new THREE.Vector3(), inner = new THREE.Vector3();
-  const flat = new THREE.Vector3(half[0] - round, half[1] - round, half[2] - round);
-  for (let i = 0; i < place.count; i++) {
-    p.fromBufferAttribute(place, i);
-    inner.copy(p).clamp(flat.clone().negate(), flat);
-    p.sub(inner).normalize();
-    normal.setXYZ(i, p.x, p.y, p.z);
-    place.setXYZ(i, inner.x + p.x * round, inner.y + p.y * round, inner.z + p.z * round);
-  }
-  return box;
+// All shapes come from code: short lists of balls, eggs, sticks and boxes.
+// y = 0 is the ground, z points forward. They stay close to the balls that the
+// physics uses, so things touch where you see them touch.
+
+type P3 = [number, number, number];
+
+/** Where a thing wears eyes, a mouth and wings. The left side is the same as the right. */
+export interface Face {
+  eye: P3; eyeSize: number; eyeOut: number; // eyeOut: how far the eyes look to the side
+  ownEyes: boolean; // else only while it is hungry
+  mouth: P3; mouthSize: number;
+  wing: P3; wingSize: number;
+  top: number;
 }
 
-/** Flat on top, a cone below: the same shape the physics uses. */
-export function islandShape(): THREE.BufferGeometry {
-  const outline = [
-    new THREE.Vector2(0, -ISLAND_DEPTH),
-    new THREE.Vector2(ISLAND_RADIUS, 0),
-    new THREE.Vector2(ISLAND_RADIUS, 0),
-    new THREE.Vector2(0, 0),
-  ];
-  const shape = new THREE.LatheGeometry(outline, 72).toNonIndexed();
-  shape.computeVertexNormals();
+const cream = '#fff3df', brown = '#8f5234', pink = '#f5a9a0', dark = '#3b2b2c';
+const grey = '#7587a6', pale = '#dfe4ec', bark = '#96613c', leaf = '#4fae4b', leafTop = '#7cc84f';
+const red = '#e2483a', wall = '#f9dc9f', stone = '#9a9ca8';
+
+export const recipes: Record<Kind, Recipe & { face: Face }> = {
+  chicken: {
+    cell: 0.0485,
+    parts: [
+      { egg: [0.27, 0.24, 0.31], at: [0, 0.36, -0.04], color: cream },
+      { egg: [0.19, 0.2, 0.18], at: [0, 0.64, 0.17], color: cream, melt: 0.14, head: 1 },
+      { at: [0, 0.45, -0.25], to: [0, 0.66, -0.36], r: 0.1, r2: 0.06, color: cream, melt: 0.1, tail: 1 },
+      { egg: [0.06, 0.13, 0.19], at: [0.26, 0.38, -0.05], lean: 0.25, color: '#ffe2ad', melt: 0.03, both: true },
+      { at: [0.12, 0.05, 0.02], to: [0.12, 0.2, 0], r: 0.052, color: '#ff9d2e', melt: 0.03, both: true, leg: 1 },
+      { egg: [0.075, 0.045, 0.11], at: [0.12, 0.045, 0.07], color: '#ff9d2e', melt: 0.04, both: true, leg: 1 },
+      { at: [0, 0.62, 0.32], to: [0, 0.59, 0.43], r: 0.07, r2: 0.03, color: '#ff9d2e', melt: 0.02, head: 1 },
+      { egg: [0.05, 0.075, 0.06], at: [0, 0.84, 0.22], color: red, melt: 0.03, head: 1 },
+      { egg: [0.05, 0.085, 0.06], at: [0, 0.85, 0.13], color: red, melt: 0.03, head: 1 },
+      { egg: [0.045, 0.06, 0.06], at: [0, 0.8, 0.05], color: red, melt: 0.03, head: 1 },
+      { egg: [0.045, 0.07, 0.045], at: [0, 0.49, 0.34], color: red, melt: 0.02, head: 1 },
+    ],
+    face: { eye: [0.105, 0.71, 0.29], eyeSize: 0.078, eyeOut: 0.45, ownEyes: true, mouth: [0, 0.5, 0.35], mouthSize: 0.21, wing: [0.2, 0.52, -0.05], wingSize: 0.62, top: 0.9 },
+  },
+  wolf: {
+    cell: 0.098,
+    parts: [
+      { egg: [0.4, 0.38, 0.78], at: [0, 0.62, -0.08], color: grey },
+      { egg: [0.4, 0.42, 0.36], at: [0, 0.68, 0.42], color: grey, melt: 0.2 },
+      { egg: [0.36, 0.33, 0.34], at: [0, 1.02, 0.82], color: grey, melt: 0.12, head: 1 },
+      { at: [0, 0.93, 1.02], to: [0, 0.9, 1.24], r: 0.17, r2: 0.12, color: pale, melt: 0.06, head: 1 },
+      { egg: [0.09, 0.07, 0.07], at: [0, 1.0, 1.36], color: dark, melt: 0.02, head: 1 },
+      { at: [0.2, 1.24, 0.76], to: [0.27, 1.5, 0.72], r: 0.13, r2: 0.05, color: grey, melt: 0.05, both: true, head: 1 },
+      { at: [0.23, 0.1, 0.42], to: [0.23, 0.45, 0.4], r: 0.115, r2: 0.13, color: grey, melt: 0.08, both: true, leg: 1 },
+      { at: [0.23, 0.1, -0.52], to: [0.23, 0.45, -0.5], r: 0.115, r2: 0.13, color: grey, melt: 0.08, both: true, leg: -1 },
+      { at: [0, 0.76, -0.78], to: [0, 1.02, -1.16], r: 0.11, r2: 0.18, color: grey, melt: 0.1, tail: 1 },
+      { egg: [0.25, 0.25, 0.2], at: [0, 1.13, -1.28], color: pale, paint: true },
+      { egg: [0.26, 0.4, 0.3], at: [0, 0.5, 0.72], color: pale, paint: true },
+      { egg: [0.5, 0.13, 1], at: [0, 0.02, 0], color: '#56637f', paint: true },
+    ],
+    face: { eye: [0.16, 1.13, 1.06], eyeSize: 0.12, eyeOut: 0.3, ownEyes: true, mouth: [0, 0.82, 1.2], mouthSize: 0.36, wing: [0.3, 0.92, 0], wingSize: 1.05, top: 1.45 },
+  },
+  cow: {
+    cell: 0.145,
+    parts: [
+      { egg: [0.76, 0.68, 1.08], at: [0, 0.98, -0.12], color: cream },
+      { egg: [0.47, 0.45, 0.46], at: [0, 1.5, 1.12], color: cream, melt: 0.25, head: 1 },
+      { egg: [0.4, 0.27, 0.26], at: [0, 1.3, 1.5], color: pink, melt: 0.08, head: 1 },
+      { egg: [0.07, 0.075, 0.07], at: [0.16, 1.36, 1.74], color: '#b8625c', paint: true, both: true },
+      { egg: [0.24, 0.12, 0.13], at: [0.58, 1.6, 1.0], roll: -0.35, color: brown, melt: 0.06, both: true, head: 1 },
+      { at: [0.25, 1.85, 1.05], to: [0.34, 2.06, 1.04], r: 0.1, r2: 0.06, color: '#ead9b0', melt: 0.03, both: true, head: 1 },
+      { at: [0.42, 0.17, 0.55], to: [0.42, 0.62, 0.5], r: 0.19, r2: 0.22, color: cream, melt: 0.12, both: true, leg: 1 },
+      { at: [0.42, 0.17, -0.8], to: [0.42, 0.62, -0.72], r: 0.19, r2: 0.22, color: cream, melt: 0.12, both: true, leg: -1 },
+      { egg: [0.27, 0.2, 0.3], at: [0, 0.4, -0.45], color: pink, melt: 0.08 },
+      { at: [0, 1.25, -1.12], to: [0, 0.75, -1.38], r: 0.075, color: cream, melt: 0.05, tail: 1 },
+      { egg: [0.12, 0.17, 0.12], at: [0, 0.64, -1.41], color: brown, melt: 0.03, tail: 1 },
+      { egg: [1, 0.17, 2], at: [0, 0.02, 0], color: dark, paint: true },
+      { egg: [0.42, 0.55, 0.42], at: [0.62, 1.3, -0.62], color: brown, paint: true },
+      { egg: [0.4, 0.45, 0.36], at: [-0.68, 1.15, 0.12], color: brown, paint: true },
+      { egg: [0.3, 0.4, 0.3], at: [0.7, 0.95, 0.42], color: brown, paint: true },
+      { egg: [0.34, 0.4, 0.4], at: [-0.5, 1.2, -1.0], color: brown, paint: true },
+      { egg: [0.26, 0.3, 0.3], at: [-0.28, 1.78, 1.3], color: brown, paint: true },
+    ],
+    face: { eye: [0.22, 1.68, 1.42], eyeSize: 0.17, eyeOut: 0.3, ownEyes: true, mouth: [0, 1.2, 1.62], mouthSize: 0.52, wing: [0.55, 1.5, -0.1], wingSize: 1.45, top: 2.05 },
+  },
+  tree: {
+    cell: 0.137,
+    parts: [
+      { at: [0, 0.2, 0], to: [0, 1.4, 0], r: 0.33, r2: 0.22, color: bark },
+      { egg: [0.62, 0.14, 0.2], at: [0, 0.1, 0], color: bark, melt: 0.2 },
+      { egg: [0.2, 0.14, 0.62], at: [0, 0.1, 0], color: bark, melt: 0.2 },
+      { egg: [0.86, 0.52, 0.84], at: [0, 1.62, 0], color: leaf, melt: 0.08, tail: 0.5 },
+      { egg: [0.5, 0.45, 0.5], at: [0.34, 2.1, 0.18], color: leaf, melt: 0.12, tail: 0.75 },
+      { egg: [0.52, 0.48, 0.5], at: [-0.3, 2.2, -0.12], color: leaf, melt: 0.12, tail: 0.8 },
+      { egg: [0.46, 0.42, 0.46], at: [0.03, 2.6, 0], color: leafTop, melt: 0.16, tail: 1 },
+      { egg: [0.12, 0.12, 0.12], at: [0.55, 1.72, 0.6], color: red, melt: 0.01, tail: 0.5 },
+      { egg: [0.12, 0.12, 0.12], at: [-0.5, 1.95, 0.42], color: red, melt: 0.01, tail: 0.6 },
+      { egg: [0.12, 0.12, 0.12], at: [0.1, 1.75, -0.82], color: red, melt: 0.01, tail: 0.5 },
+    ],
+    face: { eye: [0.27, 2.22, 0.55], eyeSize: 0.19, eyeOut: 0.2, ownEyes: false, mouth: [0, 1.62, 0.76], mouthSize: 0.58, wing: [0.6, 2.0, 0], wingSize: 1.5, top: 3 },
+  },
+  rock: {
+    cell: 0.1,
+    parts: [
+      { egg: [0.66, 0.6, 0.62], at: [0, 0.66, 0], color: stone },
+      { egg: [0.4, 0.38, 0.42], at: [0.24, 0.9, 0.12], color: '#a9abb6', melt: 0.12 },
+      { egg: [0.42, 0.36, 0.38], at: [-0.26, 0.5, -0.22], color: stone, melt: 0.12 },
+      { egg: [0.38, 0.38, 0.36], at: [-0.2, 0.88, 0.26], color: stone, melt: 0.1 },
+      { egg: [0.12, 0.12, 0.12], at: [0.5, 0.5, 0.42], color: '#7d7f8c', paint: true },
+      { egg: [0.15, 0.15, 0.15], at: [-0.5, 0.96, -0.3], color: '#7d7f8c', paint: true },
+      { egg: [0.12, 0.12, 0.12], at: [0.1, 1.28, 0.1], color: '#c3c5ce', paint: true },
+    ],
+    face: { eye: [0.24, 0.98, 0.56], eyeSize: 0.17, eyeOut: 0.25, ownEyes: false, mouth: [0, 0.55, 0.58], mouthSize: 0.46, wing: [0.5, 0.95, 0], wingSize: 1.15, top: 1.35 },
+  },
+  house: {
+    cell: 0.23,
+    parts: [
+      { box: [1.55, 1.15, 1.55], at: [0, 1.12, 0], round: 0.32, color: wall },
+      { box: [1.74, 0.42, 1.74], at: [0, 2.38, 0], round: 0.38, color: red, melt: 0.05 },
+      { at: [0, 2.72, 0.72], to: [0, 2.72, -0.72], r: 0.78, color: red, melt: 0.5 },
+      { box: [0.24, 0.5, 0.24], at: [0.86, 3.1, -0.7], round: 0.12, color: '#c98b62', melt: 0.05 },
+      { box: [0.45, 0.68, 0.12], at: [0, 0.68, 1.55], round: 0.1, color: '#8d5a3a', melt: 0.02 },
+      { egg: [0.1, 0.1, 0.1], at: [0.26, 0.7, 1.7], color: '#ffd45a', melt: 0.01 },
+      { egg: [0.32, 0.32, 0.14], at: [0.95, 1.18, 1.54], color: '#8fd3f0', melt: 0.03, both: true },
+      { egg: [0.14, 0.34, 0.34], at: [1.54, 1.15, 0], color: '#8fd3f0', melt: 0.03, both: true },
+    ],
+    face: { eye: [0.55, 1.78, 1.6], eyeSize: 0.34, eyeOut: 0.12, ownEyes: false, mouth: [0, 0.98, 1.6], mouthSize: 1.02, wing: [1.6, 2.1, 0], wingSize: 2, top: 3.5 },
+  },
+};
+
+const tooth = (x: number, y: number, way: number): Part =>
+  ({ at: [x, y, 0.2], to: [x, y + way * 0.3, 0.24], r: 0.15, r2: 0.04, color: '#ffffff', melt: 0.01 });
+
+/** Small shapes that any thing can wear, and things that lie around. */
+export const extras = {
+  mouth: {
+    cell: 0.145,
+    parts: [
+      { egg: [1, 0.72, 0.2], at: [0, 0, 0], color: '#5a0a18' },
+      { ring: [0.98, 0.7, 0.13], at: [0, 0, 0.05], color: '#d3283b', melt: 0.03 },
+      { egg: [0.5, 0.22, 0.14], at: [0, -0.32, 0.12], color: '#ff7f8f', melt: 0.03 },
+      ...[-0.62, -0.21, 0.21, 0.62].map((x) => tooth(x, 0.62 - x * x * 0.45, -1)),
+      ...[-0.42, 0, 0.42].map((x) => tooth(x, -0.62 + x * x * 0.45, 1)),
+    ],
+  },
+  wing: {
+    cell: 0.08,
+    parts: [
+      { egg: [0.42, 0.1, 0.26], at: [0.36, 0, 0.05], color: '#ffffff' },
+      { egg: [0.44, 0.075, 0.17], at: [0.62, 0, 0.0], color: '#ffffff', melt: 0.05 },
+      { egg: [0.33, 0.07, 0.16], at: [0.58, 0, -0.22], color: '#cfe4fa', melt: 0.03 },
+      { egg: [0.24, 0.07, 0.14], at: [0.4, 0, -0.38], color: '#a9cdf2', melt: 0.03 },
+    ],
+  },
+  stump: {
+    cell: 0.13,
+    parts: [
+      { at: [0, 0.1, 0], to: [0, 0.32, 0], r: 0.4, r2: 0.36, color: bark },
+      { egg: [0.7, 0.13, 0.22], at: [0, 0.08, 0], color: bark, melt: 0.15 },
+      { egg: [0.22, 0.13, 0.7], at: [0, 0.08, 0], color: bark, melt: 0.15 },
+      { box: [0.6, 0.3, 0.6], at: [0, 0.78, 0], round: 0.05, color: '#e2b57c', cut: true, melt: 0.04 },
+    ],
+  },
+  logs: {
+    cell: 0.11,
+    parts: [
+      { at: [-0.55, 0.14, 0.15], to: [0.55, 0.14, -0.15], r: 0.14, color: bark },
+      { at: [-0.3, 0.2, -0.5], to: [0.3, 0.2, 0.5], r: 0.14, color: '#7d4f30', melt: 0.03 },
+      { at: [-0.45, 0.3, -0.35], to: [0.45, 0.26, 0.3], r: 0.12, color: bark, melt: 0.03 },
+    ],
+  },
+  chute: {
+    cell: 0.26,
+    parts: [
+      { egg: [1.4, 1.0, 1.4], at: [0, 2.2, 0], color: '#ff7a5c' },
+      { egg: [2, 1.2, 2], at: [0, 1.35, 0], color: '#ffe9c9', cut: true, melt: 0.1 },
+      { egg: [0.35, 3, 3], at: [0, 2.2, 0], color: '#ffffff', paint: true },
+      { egg: [0.4, 3, 3], at: [1.25, 2.2, 0], color: '#ffffff', paint: true, both: true },
+      { at: [1.1, 2.5, 0], to: [0.12, 0.05, 0], r: 0.09, color: '#fff6e6', melt: 0.05, both: true },
+    ],
+  },
+  piece: { cell: 0.25, parts: [{ box: [0.5, 0.3, 0.4], at: [0, 0, 0], round: 0.14, color: '#ffffff' }] },
+} satisfies Record<string, Recipe>;
+
+export type Shape = Kind | keyof typeof extras;
+export const shapeNames = [...Object.keys(recipes), ...Object.keys(extras)] as Shape[];
+export const recipeFor = (name: Shape): Recipe => (recipes as Record<string, Recipe>)[name] ?? (extras as Record<string, Recipe>)[name]!;
+
+/** Triangles for the graphics chip. `color` and `bend` are read by the main shader. */
+export function clayShape(name: Shape): THREE.BufferGeometry {
+  const clay = makeClay(recipeFor(name));
+  const shape = new THREE.BufferGeometry();
+  shape.setAttribute('position', new THREE.BufferAttribute(clay.place, 3));
+  shape.setAttribute('normal', new THREE.BufferAttribute(clay.normal, 3));
+  shape.setAttribute('skin', new THREE.BufferAttribute(clay.color, 4));
+  shape.setAttribute('bend', new THREE.BufferAttribute(clay.bend, 3));
+  shape.setIndex(new THREE.BufferAttribute(clay.index, 1));
   return shape;
 }
 
-// One small light for everything. Things far below fade into the sky.
-const light = /* glsl */ `
-  vec3 lit(vec3 color, vec3 n, float height, float glow) {
-    float sun = clamp(dot(n, normalize(vec3(-0.45, 0.8, 0.4))) * 0.5 + 0.5, 0.0, 1.0);
-    vec3 c = color * mix(vec3(0.52, 0.54, 0.64), vec3(1.05, 1.03, 0.98), sun * sqrt(sun));
-    c = mix(c, color * 1.1, glow);
-    return mix(vec3(SKY), c, smoothstep(-24.0, -7.0, height));
-  }`;
-
-export const SKY = '#bfe2f0';
-const glsl = (hex: string): string =>
-  [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255).toFixed(4)).join(',');
-const defines = { SKY: glsl(SKY) };
-
-/** Plain colours for now. `tint` is red, green, blue and glow. */
-export function plainShader(): THREE.ShaderMaterial {
-  return new THREE.ShaderMaterial({
-    defines,
-    vertexShader: /* glsl */ `
-      attribute vec4 tint;
-      varying vec3 vNormal; varying vec4 vTint; varying float vHeight;
-      void main() {
-        mat4 m = modelMatrix * instanceMatrix;
-        vec4 p = m * vec4(position, 1.0);
-        mat3 t = mat3(m); // flat animals are stretched, so the normals need care
-        vNormal = t * (normal / vec3(dot(t[0], t[0]), dot(t[1], t[1]), dot(t[2], t[2])));
-        vTint = tint; vHeight = p.y;
-        gl_Position = projectionMatrix * viewMatrix * p;
-      }`,
-    fragmentShader: /* glsl */ `
-      varying vec3 vNormal; varying vec4 vTint; varying float vHeight;
-      ${light}
-      void main() { gl_FragColor = vec4(lit(vTint.rgb, normalize(vNormal), vHeight, vTint.a), 1.0); }`,
-  });
+/** A plain ball that the main shader can paint too: glue, strings and glowing balls. */
+export function ballShape(): THREE.BufferGeometry {
+  const ball = new THREE.SphereGeometry(1, 10, 7), n = ball.getAttribute('position').count;
+  ball.setAttribute('skin', new THREE.BufferAttribute(new Float32Array(n * 4).fill(1), 4));
+  ball.setAttribute('bend', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+  return ball;
 }
-
-export function islandShader(): THREE.ShaderMaterial {
-  return new THREE.ShaderMaterial({
-    defines,
-    vertexShader: /* glsl */ `
-      varying vec3 vNormal, vPlace;
-      void main() {
-        vNormal = mat3(modelMatrix) * normal; vPlace = position;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-      }`,
-    // Thin rings every 3 units show the middle and how far it tips.
-    fragmentShader: /* glsl */ `
-      varying vec3 vNormal, vPlace;
-      ${light}
-      void main() {
-        vec3 color = vec3(${glsl('#a9805d')});
-        if (vPlace.y > -0.01) {
-          float r = length(vPlace.xz) / 3.0;
-          float line = abs(fract(r - 0.5) - 0.5) / fwidth(r);
-          color = mix(vec3(${glsl('#9ccb62')}), vec3(${glsl('#8dbd55')}), 1.0 - clamp(line - 0.4, 0.0, 1.0));
-        }
-        gl_FragColor = vec4(lit(color, normalize(vNormal), 0.0, 0.0), 1.0);
-      }`,
-  });
-}
-
-/** Soft spots on the ground: shadows, puddles and ash. `tint` ends in how strong it is. */
-export function shadowShader(): THREE.ShaderMaterial {
-  return new THREE.ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    vertexShader: /* glsl */ `
-      attribute vec4 tint;
-      varying vec2 vSpot; varying vec3 vPlace; varying vec4 vTint;
-      void main() {
-        vec4 p = instanceMatrix * vec4(position, 1.0);
-        vSpot = position.xz; vPlace = p.xyz; vTint = tint;
-        gl_Position = projectionMatrix * modelViewMatrix * p;
-      }`,
-    fragmentShader: /* glsl */ `
-      varying vec2 vSpot; varying vec3 vPlace; varying vec4 vTint;
-      void main() {
-        if (length(vPlace.xz) > ${ISLAND_RADIUS.toFixed(1)}) discard;
-        gl_FragColor = vec4(vTint.rgb, vTint.a * smoothstep(1.0, 0.35, length(vSpot)));
-      }`,
-  });
-}
-
-/** Many copies of one shape, drawn in one go. */
-export class Copies {
-  mesh: THREE.InstancedMesh;
-  private tint: THREE.InstancedBufferAttribute;
-  private count = 0;
-  private most: number;
-  constructor(shape: THREE.BufferGeometry, shader: THREE.ShaderMaterial, most: number) {
-    this.most = most;
-    this.tint = new THREE.InstancedBufferAttribute(new Float32Array(most * 4), 4);
-    shape.setAttribute('tint', this.tint);
-    this.mesh = new THREE.InstancedMesh(shape, shader, most);
-    this.mesh.frustumCulled = false;
-  }
-  begin(): void { this.count = 0; }
-  add(m: THREE.Matrix4, color: THREE.Color, last: number): void {
-    if (this.count >= this.most) return;
-    this.mesh.setMatrixAt(this.count, m);
-    this.tint.setXYZW(this.count++, color.r, color.g, color.b, last);
-  }
-  end(): void {
-    this.mesh.count = this.count;
-    this.mesh.instanceMatrix.needsUpdate = true;
-    this.tint.needsUpdate = true;
-  }
-}
-
-/** A plain colour, without three.js changing the numbers. */
-export const plain = (hex: string): THREE.Color => new THREE.Color().setStyle(hex, THREE.LinearSRGBColorSpace);

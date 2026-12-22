@@ -96,5 +96,6 @@ function hop(world: World, b: Body, angle: number): void {
   if (b.think > 0 || b.offGround > 0.1) return;
   b.think = HOP_EVERY * between(world, 0.8, 1.2);
   const inward = Math.hypot(b.x, b.z) > ISLAND_RADIUS - 2 ? homeward(b) : angle;
+  b.heading = inward;
   addSpeed(b, Math.sin(inward) * 3.5, 5.5, Math.cos(inward) * 3.5);
 }

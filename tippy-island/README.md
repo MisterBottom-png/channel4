@@ -4,9 +4,9 @@ A small 3D toy island in the sky that tips towards heavy things. It is a web
 page for phone and computer. It has nothing to do with the Channel 4 game in
 the rest of this repository.
 
-**Now: step 3 of 6, "Sticky".** 6 things, 7 powers, 6 rules, and glue that
-joins things into lumps, in plain colours. There is no clay look, sound or
-sticker book yet.
+**Now: step 4 of 6, "Looks".** 6 things, 7 powers, 6 rules, glue that joins
+things into lumps, and the clay look: every power can be seen on every thing.
+There is no sound, ice or sticker book yet.
 
 ```sh
 npm install
@@ -22,11 +22,14 @@ Needs Node 22.18 or newer.
 | Place | Job |
 | --- | --- |
 | `src/data/numbers.ts` | All numbers to tune |
-| `src/data/things.ts`, `powers.ts` | The lists. A new thing or power is one entry |
+| `src/data/things.ts`, `powers.ts` | The lists. A new thing or power is one entry (a thing also needs a recipe in `looks/shapes.ts`) |
 | `src/world/` | Where everything is, and what just happened |
 | `src/physics/` | Our own physics: `step` `bump` `tilt` `glue` `grab` |
 | `src/rules/` | `burn` `wet` `squash` `smash` `eat` `panic`, plus `lumps`, `walk`, `refill` and `powers` |
-| `src/looks/` | Plain shapes, flames and drops, shaders and the camera |
+| `src/looks/shapes.ts`, `clay.ts` | Recipes of balls and sticks, and what melts them into clay while the page loads |
+| `src/looks/mainShader.ts` | The clay with its layers: soot, wet, slime, fire |
+| `src/looks/cast.ts` | Draws each thing, with eyes, mouth, wings and glue strings |
+| `src/looks/` (the rest) | `ground`, `sky`, `light`, `flames`, `water`, `puffs`, the camera (`view`), and `slow` for slow phones |
 | `src/ui/`, `src/input.ts` | Shelf, buttons, finger and mouse |
 
 Physics and rules never look at the screen, so they can be tested alone. three.js is only
@@ -46,5 +49,13 @@ Gaps the plan leaves open, filled in `numbers.ts` under "Step 3":
 - In a lump, holding still gives you a part's newest power first. Hold on a
   little longer and you get the part itself.
 - Hungry things never eat a part of their own lump.
+
+And in step 4:
+
+- Whatever is hungry gets a face, so a hungry rock, tree or house now stands
+  upright and turns its mouth to where it hops.
+- A slow phone first draws fewer pixels, then half the puffs, then no sun
+  shadows (the soft round ones stay). Physics and rules never change.
+- The strong blur for computers, which the plan calls optional, is not built.
 
 **Keep 30** and the numbers at the top are test tools.

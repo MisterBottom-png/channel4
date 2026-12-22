@@ -42,6 +42,7 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
   min-height: 68px; text-align: center; cursor: grab; touch-action: none;
 }
 .item svg { width: 44px; height: 44px; }
+.item img { width: 52px; height: 52px; margin: -6px 0 -2px; pointer-events: none; }
 .item svg circle, .item svg rect { stroke: #1f334066; stroke-width: 1px; vector-effect: non-scaling-stroke; }
 .item b { font-weight: 500; font-size: 13px; line-height: 1.2; }
 #ghost { position: absolute; left: 0; top: 0; width: 60px; height: 60px; pointer-events: none; }
@@ -50,4 +51,5 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
   #hint { left: 12px; right: auto; bottom: 110px; width: 190px; padding: 0; text-align: left; }
   #shelf { width: min(100%, 760px); grid-template-columns: 6fr 7fr; }
   .item svg { width: 36px; height: 36px; }
+  .item img { width: 44px; height: 44px; }
 }

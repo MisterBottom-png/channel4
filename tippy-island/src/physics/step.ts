@@ -54,7 +54,8 @@ export function stepPhysics(world: World): void {
 
 function forces(world: World, b: Body, [gx, gy, gz]: readonly number[], dt: number): void {
   const legs = thing(b.kind).legs;
-  const upright = legs || b.flat > 0 || (thing(b.kind).roots && !b.fallen);
+  const alive = legs || b.powers.has('hungry'); // whatever has a mouth stands up and looks ahead
+  const upright = alive || b.flat > 0 || (thing(b.kind).roots && !b.fallen);
   if (b.id === world.hand?.id) {
     pullToHand(world, b, dt);
     standUp(b, dt);
@@ -68,9 +69,10 @@ function forces(world: World, b: Body, [gx, gy, gz]: readonly number[], dt: numb
   if (b.chute && b.vy < -CHUTE_SPEED) {
     b.vy += (-CHUTE_SPEED - b.vy) * Math.min(1, 6 * dt);
   }
-  const onFeet = b.limp <= 0 && b.offGround < 0.1;
+  // Without legs it hops, so it also has to keep its balance in the air.
+  const onFeet = b.limp <= 0 && (b.offGround < 0.1 || (alive && !legs));
   if ((upright && onFeet) || (flying && b.limp <= 0) || b.chute) standUp(b, dt);
-  if (legs && b.limp <= 0 && (onFeet || flying)) b.wy += facing(b) * dt;
+  if (alive && b.limp <= 0 && (onFeet || flying)) b.wy += facing(b) * dt;
 }
 
 /** The same for a lump: every part does what it would do alone, and the lump gets the sum. */
@@ -174,9 +176,11 @@ function standUp(b: Body, dt: number): void {
 
 /** Turns a walking animal to look where it goes, as a change of spin for each second. */
 function facing(b: Body): number {
-  if (Math.hypot(b.goX, b.goZ) < 0.1) return 0;
+  const legs = thing(b.kind).legs;
+  const x = legs ? b.goX : Math.sin(b.heading), z = legs ? b.goZ : Math.cos(b.heading);
+  if (Math.hypot(x, z) < 0.1) return 0;
   const fx = 2 * (b.qx * b.qz + b.qw * b.qy), fz = 1 - 2 * (b.qx * b.qx + b.qy * b.qy);
-  const angle = Math.atan2(fz * b.goX - fx * b.goZ, fz * b.goZ + fx * b.goX);
+  const angle = Math.atan2(fz * x - fx * z, fz * z + fx * x);
   return angle * 60 - b.wy * 12;
 }
 

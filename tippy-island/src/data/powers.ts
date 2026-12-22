@@ -1,4 +1,4 @@
-import { BOUNCE } from './numbers.ts';
+import { BOUNCE, FIRE_TOP } from './numbers.ts';
 
 // A new power is one new entry here. They are applied in this order, whatever
 // order you drop them in: size powers, then surface powers, then the rest.
@@ -18,9 +18,9 @@ export interface PowerSpec {
 export const powers = {
   giant: { label: 'Giant', color: '#8e5bd6', size: 2, weight: 8, lasts: Infinity, onGround: 'ball' },
   bouncy: { label: 'Bouncy', color: '#ff6fae', bounce: 0.9, lasts: Infinity, onGround: 'ball' },
-  sticky: { label: 'Sticky', color: '#22d63c', lasts: Infinity, onGround: 'ball' },
+  sticky: { label: 'Sticky', color: '#5fe01a', lasts: Infinity, onGround: 'ball' },
   water: { label: 'Water', color: '#2f8fe8', shared: true, lasts: 15, onGround: 'puddle' },
-  fire: { label: 'Fire', color: '#ff7a1a', shared: true, lasts: 12, onGround: 'campfire' },
+  fire: { label: 'Fire', color: '#ff7a1a', shared: true, lasts: FIRE_TOP, onGround: 'campfire' },
   wings: { label: 'Wings', color: '#ffffff', lift: 2, lasts: Infinity, onGround: 'ball' },
   hungry: { label: 'Hungry', color: '#c22a3a', lasts: Infinity, onGround: 'ball' },
 } satisfies Record<string, PowerSpec>;
