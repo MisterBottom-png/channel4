@@ -142,6 +142,7 @@ strings/
     moves.js      what the figure does by itself, standing up and walking
     ropes.js      strings after they are cut
     play.js       joins hand, puppet and story into one step
+    shown.js      blends steps, so movement is even on any screen
     look.js       lights, glow, floor and view
     sound.js      all sound
   models/         hand.glb, figure.glb, rig.json (joints and tie points)
@@ -175,9 +176,13 @@ easy way to cut strings. It needs little else that a library offers.
 The figure "wakes" through muscles: each joint is pulled toward a target pose
 with a strength that comes from the wake value. At strength 0 it is limp.
 Standing up and walking away are set movements that replace the physics for that
-part. The walk uses the joint angles of an ordinary human step. The foot rolls
-from heel to toe, and its point on the floor stays in place and carries the body
-forward.
+part. In the walk the hips glide forward at a steady speed. Each foot is
+planted, rolls from heel to toe, lifts and swings to its next place, and the legs
+bend to reach their feet.
+
+Everything it does by itself starts and stops slowly, with no trembling. The
+physics runs in fixed steps, and each picture is a blend of the last two steps,
+so movement looks even on any screen.
 
 ### Models
 

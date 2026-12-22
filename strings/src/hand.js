@@ -5,10 +5,10 @@ export function makeHandModel(model, hand) {
     if (!bone) throw new Error(`hand.glb has no joint called ${j.name}`);
     return bone;
   });
-  return function update() {
+  return function update({ wrist, local }) {
     bones.forEach((bone, k) => {
-      if (k === 0) bone.position.set(...hand.pos[0]);
-      bone.quaternion.set(...hand.local[k]);
+      if (k === 0) bone.position.set(...wrist);
+      bone.quaternion.set(...local[k]);
     });
   };
 }

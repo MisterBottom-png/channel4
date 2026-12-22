@@ -120,11 +120,14 @@ export function makeLook(canvas, settings) {
     const thin = Math.max(0.0085, 0.55 * pixel);
     for (const l of list) {
       if (l.points) dots.forEach((d, i) => d.set(...l.points[i]));
-      else if (l.through) dots.forEach((d, i) => {          // held in its hand: two straight parts
-        const t = i / BITS * 2, [a, b, u] = t < 1 ? [l.from, l.through, t] : [l.through, l.to, t - 1];
-        d.set(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u);
-      });
-      else sag(l);
+      else {
+        sag(l);
+        // Held in its hand: two straight parts, as firmly as it holds.
+        if (l.through) dots.forEach((d, i) => {
+          const t = i / BITS * 2, [a, b, u] = t < 1 ? [l.from, l.through, t] : [l.through, l.to, t - 1];
+          d.lerp(eye.set(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u), l.hold);
+        });
+      }
       const half = thin * (l.thin ?? 1);
       let o = l.slot * (BITS + 1) * 6;
       for (let i = 0; i <= BITS; i++) {

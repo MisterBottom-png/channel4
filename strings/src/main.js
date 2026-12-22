@@ -7,7 +7,7 @@ import { makeControls } from './controls.js';
 import { makeHandModel } from './hand.js';
 import { makeFigure } from './figure.js';
 import { makeLook } from './look.js';
-import { length, sub } from './math.js';
+import { makeShown } from './shown.js';
 
 const canvas = document.getElementById('scene'), note = document.getElementById('note');
 const controls = document.getElementById('controls');
@@ -29,7 +29,8 @@ async function start() {
       return r.json();
     })]);
 
-  const play = makePlay(rig), { hand, puppet, ropes, story } = play;
+  const play = makePlay(rig), { hand, puppet, story } = play, shown = makeShown(play);
+  shown.take();
   const showHand = makeHandModel(handModel, hand), showFigure = makeFigure(figureModel, puppet);
   look.addModel(handModel);
   look.addModel(figureModel);
@@ -60,22 +61,18 @@ async function start() {
   const fit = () => look.resize(controls.offsetHeight + 14);
   fit();
 
-  const advance = () => play.advance(pointer.pose);
-  function draw(time) {
+  const advance = () => { play.advance(pointer.pose); shown.take(); };
+  // `share`: how far the picture is between the last two steps.
+  function draw(time, share = 1) {
+    const now = shown.at(share);
     showControls();
     controls.classList.toggle('away', ['setdown', 'broken', 'dark'].includes(story.state.stage));
-    showHand();
-    showFigure();
-    look.setPost(hand.post);
+    showHand(now);
+    showFigure(now);
+    look.setPost(now.post);
     look.setWake(story.glow(), story.light());
     look.moveCamera(time, calm.matches);
-    const { anchors, pulls } = play.state;
-    look.drawLines(puppet.lines.flatMap((l, k) => {
-      if (l.cut) return [];
-      const from = anchors[k], to = puppet.tie(k), grip = play.grips.find((g) => g.k === k);
-      if (grip) return [{ slot: k, from, to, through: grip.point }];
-      return [{ slot: k, from, to, slack: l.length - pulls[k] - length(sub(from, to)) }];
-    }).concat(ropes.list()));
+    look.drawLines(now.lines);
     look.render();
   }
 
@@ -92,7 +89,7 @@ async function start() {
     slow = dt > 1 / 32 && dt < 0.25 ? slow + 1 : Math.max(0, slow - 1);
     if (slow > 90) { look.easeLoad(); slow = 0; }
     if (pointer.touched) note.classList.add('gone');
-    draw(now / 1000);
+    draw(now / 1000, left / STEP);
     requestAnimationFrame(frame);
   }
   addEventListener('resize', fit);

@@ -1,5 +1,5 @@
 // Puts the physics parts onto the skinned figure model.
-import { qmul, qinv } from './math.js';
+import { add, turn, qmul, qinv } from './math.js';
 
 export function makeFigure(model, puppet) {
   const bones = puppet.parts.map((p) => {
@@ -8,13 +8,13 @@ export function makeFigure(model, puppet) {
     if (!bone) throw new Error(`figure.glb has no joint called ${p.name}`);
     return bone;
   });
-  return function update() {
+  return function update({ bodies }) {
     puppet.parts.forEach((p, k) => {
-      const q = puppet.bodies[k].q;
+      const q = bodies[k].q;
       if (p.parent < 0) {
-        bones[k].position.set(...puppet.jointAt(k));
+        bones[k].position.set(...add(bodies[k].x, turn(q, puppet.bodies[k].joint)));
         bones[k].quaternion.set(...q);
-      } else bones[k].quaternion.set(...qmul(qinv(puppet.bodies[p.parent].q), q));
+      } else bones[k].quaternion.set(...qmul(qinv(bodies[p.parent].q), q));
     });
   };
 }

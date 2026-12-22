@@ -184,7 +184,7 @@ export function makePuppet(rig, strings, start, settings = PUPPET) {
         const fast = length(b.v);
         if (fast > settings.maxSpeed) b.v = scale(b.v, settings.maxSpeed / fast);
       }
-      const share = 1 - Math.exp(-settings.jointDrag * h);
+      const share = 1 - Math.exp(-(settings.jointDrag + settings.muscleDrag * Math.min(muscle.strength, 1)) * h);
       for (const j of joints) {                 // friction inside the joints
         const a = bodies[j.a], b = bodies[j.b], d = sub(b.o, a.o), size = length(d);
         if (size < 1e-9) continue;

@@ -71,6 +71,6 @@ export function makePlay(rig) {
     return { snaps };
   }
   return { hand, puppet, strings, ropes, story, advance, get state() { return state; }, get acting() { return acting; },
-    // Strings it is holding: { k, point, t }, bent through its palm.
+    // Strings it is holding: { k, point, t, hold }, bent through its palm.
     get grips() { return grips; } };
 }

@@ -28,6 +28,7 @@ export const PUPPET = {
   airDrag: 1.4,
   spinDrag: 0.9,
   jointDrag: 8,          // stiffness of a limp body: higher swings less
+  muscleDrag: 26,        // extra when it uses its muscles: calm, not springy
   limitSoftness: 2e-4,
   floorGrip: 0.7,
   postRadius: 0.34,
@@ -89,11 +90,11 @@ export const STORY = {
 
 // How it pulls back. Each act is a row of moments: [name, seconds].
 export const WILL = {
-  arm: [['aim', 0.7], ['reach', 0.9], ['grip', 0.25], ['pull', 0.8], ['hold', 1.0], ['open', 0.6], ['rest', 1.3]],
-  both: [['aim', 0.7], ['reach', 1.0], ['grip', 0.25], ['pull', 1.2], ['hold', 1.5], ['open', 0.8], ['rest', 1.6]],
-  leg: [['aim', 0.6], ['draw', 0.8], ['push', 0.45], ['hold', 1.1], ['open', 0.7], ['rest', 1.2]],
+  arm: [['aim', 0.9], ['reach', 1.4], ['grip', 0.4], ['pull', 1.4], ['hold', 1.3], ['open', 1.1], ['rest', 1.6]],
+  both: [['aim', 0.9], ['reach', 1.5], ['grip', 0.4], ['pull', 1.8], ['hold', 1.6], ['open', 1.3], ['rest', 1.8]],
+  leg: [['aim', 0.8], ['draw', 1.4], ['push', 1.1], ['hold', 1.2], ['open', 1.1], ['rest', 1.6]],
   order: ['armL', 'legR', 'armR', 'both', 'legL'],
-  hurry: 0.45,           // how much shorter every moment gets at full strain
+  hurry: 0.3,            // how much shorter every moment gets at full strain
   give: 0.75,            // how much of a pull on a string moves the big hand
   most: 0.8,             // the furthest it can drag the hand down
   finger: 0.42,          // how far a leg bends the finger that holds it
