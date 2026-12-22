@@ -1,14 +1,14 @@
 # Canyon zoom
 
-A web page that flies into a carved picture of a canyon. As you scroll, the picture opens layer by layer into a canyon built from stacked paper sheets, which slowly turns into real rock. The sun goes down on the way to a giant stone ring, and a doorway into the night opens inside it. Behind it: paper islands floating over a mirror lake, a ringed planet, glowing jellyfish, lotus flowers that open as you come near, and a whale full of stars that jumps out of the lake and swims over you. The carving hangs in the middle of it. Flying into it starts the next round.
+A web page that flies into a carved picture of a canyon. As you scroll, the picture opens layer by layer into a canyon built from stacked paper sheets, which slowly turns into real rock. The sun goes down on the way to a giant stone ring, and a doorway into the night opens inside it. Behind it: mossy islands floating over a mirror lake, the Milky Way and a ringed planet, jellyfish, lotus flowers that open as you come near, and a whale that jumps out of the lake and swims over you. The carving hangs in the middle of it. Flying into it starts the next round.
 
 There are five rounds, each in another world, then they repeat:
 
 1. **Sunset**: the one described above.
 2. **Frozen**: ice runs down the canyon ahead of you. The river is solid, the waterfalls hang still, and a whale swims under the ice until it breaks through.
 3. **Under the sea**: the water rises over your eyes and the whole canyon is drowned. Coral, kelp, shoals of fish, and three whales passing over you.
-4. **Fire**: the paper burns, the river is lava, and a dragon comes out of it.
-5. **Light**: everything is drawn in glowing lines, and the rings you fly through play a tune.
+4. **Fire**: the paper burns, the river is lava, the sun is hidden behind the moon, and a dragon comes out of the lava.
+5. **Light**: neon tubes run along the wet black rock under a full moon, and the rings you fly through play a tune.
 
 Everything answers to a tap or click: flowers and jellyfish light up and play a note, the whale sings, the dragon roars, water makes rings, ice cracks, and paper butterflies fly up from the rock.
 
@@ -24,7 +24,7 @@ Then open http://localhost:8000. It needs an internet connection, because the 3D
 
 - `index.html`: the page
 - `main.js`: camera, drawing and shaders. `KEY` sets how fast the camera moves. `RING` is where day turns into night and `END` is where the ride loops; `sound.js` uses the same two numbers, so change both. `ROUNDS` lists the rounds: the name, the number of whales and what falls from the sky. Every shader is built once per round with `WORLD` set to its number (0 to 4); `mat` makes them and `warm` prepares the next round in advance. `touch` decides what a tap does. The sheets' colours are in the `vL.z>2.25` part of `rockFS`. Where they give way to rock is baked into `canyon.json`.
-- `looks.js`: what the sky, air, rock and water look like in rounds 2 to 5
+- `looks.js`: what the sky, air, rock and water look like in rounds 2 to 5, and the rock of the islands in round 1. `SETS` in `main.js` lists the photographed materials each round wears; `fetchSet` loads the next round's while you are still in this one.
 - `worlds.js`: the things that live there: icicles, fir trees, crystals, coral, kelp, fish, flames, lanterns, the dragon, the rings
 - `night.js`: the night world. `ISLES` places the islands, `FALLS` the waterfalls, `path` is the way the camera flies, and `JUMP`, `SEA` and `COIL` are the ways of the whale, the whales under the sea and the dragon. `BREACH` is the moment it breaks the surface. `POD` places the extra whales.
 - `sound.js`: the sound, off until someone taps the button. `mix` sets how loud each sound is along the ride. `note`, `splash`, `whale`, `crack` and `roar` are the sounds that play once.
@@ -35,11 +35,20 @@ Then open http://localhost:8000. It needs an internet connection, because the 3D
 - `data/canyon.json`, `scene.json`: the 3D canyon, with its light already baked in
 - `data/night.json`: the shapes of the islands and the whale
 - `data/bed.png`: river depth and the direction the water flows
+- `data/isle`, `moss`, `ice`, `snow`, `reef`, `sand`, `lava`, `burnt`, `skin` (`.webp`): the materials of the rounds. The ones ending in `N` hold the bumps: red and green say which way the surface leans, blue how open it is.
+- `data/skyIce`, `skyStorm`, `stars`, `moon`, `jupiter` (`.webp`): the skies. The first three cover 4 radians across and 1.5 up from the horizon.
+- `data/fir.webp`: two snowy fir trees, drawn from a scanned tree
 - the other files in `data/`: rock, pebble, sky, water and tree images
 
 ## Credits
 
 Rock scans, rock and pebble textures, trees and sky: Poly Haven (CC0). Water ripples and 3D library: three.js (MIT).
+
+Materials of the rounds:
+
+- Poly Haven (CC0): aerial_rocks_02, aerial_grass_rock, snow_02, coral_fort_wall_02, sand_03, fir_sapling_medium, and the skies winter_lake_01 and approaching_storm
+- ambientCG (CC0): Ice003, Lava001, Rock030, Leather030
+- NASA: the moon (LROC color map, NASA's Scientific Visualization Studio), the Milky Way (Deep Star Maps 2020, NASA/Goddard Space Flight Center Scientific Visualization Studio; Gaia DR2: ESA/Gaia/DPAC) and Jupiter (PIA07782, NASA/JPL/Space Science Institute)
 
 Sounds, all from Freesound (CC0), trimmed and looped:
 

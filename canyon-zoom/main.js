@@ -34,10 +34,16 @@ const U = {                                          // values shared by every s
   uShadow: { value: null }, uShadowM: { value: new THREE.Matrix4() }
 };
 
+const dot1 = (r, g, b, a = 255) => { const t = new THREE.DataTexture(new Uint8Array([r, g, b, a]), 1, 1); t.needsUpdate = true; return t; }, GREY = dot1(90, 90, 92), FLAT = dot1(128, 128, 255), BLACK = dot1(0, 0, 0), CLEAR = dot1(0, 0, 0, 0);     // stand-ins until the real ones are here
+for (const k of ['tM1', 'tM2', 'tM3']) { U[k] = { value: GREY }; U[k + 'N'] = { value: FLAT }; }
+for (const k of ['tPan', 'tStars', 'tMoon', 'tJup', 'tWa', 'tWb', 'tSkin']) U[k] = { value: BLACK };
+U.tFir = { value: CLEAR };
+
 /* ---------- loading ---------- */
 const FILES = ['canyon.json', 'L0.webp', 'L1.webp', 'L2.webp', 'L3.webp', 'L4.webp', 'rockA.jpg', 'rockAN.jpg', 'rockB.jpg', 'rockBN.jpg', 'ground.jpg', 'groundN.jpg', 'pebbles.jpg',
-  'scan1.jpg', 'scan1N.jpg', 'scan2.jpg', 'scan2N.jpg', 'sky.jpg', 'wave1.jpg', 'wave2.jpg', 'trees.webp', 'bed.png', 'night.json'];
-const TOTAL = 20109121; let got = 0;
+  'scan1.jpg', 'scan1N.jpg', 'scan2.jpg', 'scan2N.jpg', 'sky.jpg', 'wave1.jpg', 'wave2.jpg', 'trees.webp', 'bed.png', 'night.json',
+  'isle.webp', 'isleN.webp', 'moss.webp', 'mossN.webp', 'stars.webp', 'moon.webp', 'jupiter.webp'];
+const TOTAL = 21533513; let got = 0;
 async function grab(name) {
   const r = await fetch('data/' + name); if (!r.ok) throw Error(name + ' ' + r.status);
   const rd = r.body.getReader(), parts = [];
@@ -50,6 +56,17 @@ async function image(blob, { srgb = true, wrap = true, aniso = 8 } = {}) {
   const t = new THREE.Texture(img); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
   t.wrapS = t.wrapT = wrap ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
   t.anisotropy = Math.min(aniso, gl.capabilities.getMaxAnisotropy()); t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true; return t;
+}
+
+// The real materials of each round: three surfaces (each with a second picture for its bumps), a sky, and extras. A round's set is fetched while the one before it is running.
+const SETS = [{ tM1: 'isle', tM2: 'moss' }, { tM1: 'ice', tM2: 'snow', tM3: 'burnt', tPan: 'skyIce', tFir: 'fir' }, { tM1: 'reef', tM2: 'sand' }, { tM1: 'lava', tM2: 'burnt', tPan: 'skyStorm', tSkin: 'skin' }, { tM2: 'burnt' }], T = {};
+const flatSky = /^sky|stars|moon|jupiter/, kind = k => ({ srgb: !/N$|wave|bed|skin/.test(k), wrap: !/^L|^sky|bed|trees|stars|moon|fir/.test(k), aniso: /^isle|^moss/.test(k) ? 2 : 8 });
+const parts = w => Object.entries(SETS[w]).flatMap(([k, n]) => /^tM/.test(k) ? [[k, n], [k + 'N', n + 'N']] : [[k, n]]), waiting = {};
+const fetchOne = n => T[n] ? Promise.resolve(T[n]) : waiting[n] ||= (async () => { for (let i = 0; ; i++) try { const r = await fetch('data/' + n + '.webp'); if (!r.ok) throw Error(n); const t = await image(await r.blob(), kind(n)); if (flatSky.test(n)) { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; } return T[n] = t; } catch (e) { if (i > 3) { delete waiting[n]; return null; } await new Promise(f => setTimeout(f, 1500 << i)); } })();
+const fetchSet = w => Promise.all(parts(w).map(([, n]) => fetchOne(n)));
+function wear(w) {                                       // put a round's materials on
+  const now = new Set(); for (const [k, n] of parts(w)) { now.add(n); if (T[n]) U[k].value = T[n]; else { U[k].value = /N$/.test(k) ? FLAT : /^tM/.test(k) ? GREY : k === 'tFir' ? CLEAR : BLACK; fetchOne(n).then(t => { if (t && which === w) U[k].value = t; }); } }
+  SETS.forEach((_, v) => v !== w && parts(v).forEach(([, n]) => { if (T[n] && !now.has(n)) T[n].dispose(); }));      // let the graphics card forget the others
 }
 
 /* ---------- shader pieces ---------- */
@@ -85,11 +102,12 @@ vec3 portRim(float d){
 #else
   const vec3 A=vec3(2.6,1.35,.55),B=vec3(1.1,.30,.75);
 #endif
-  return (A*exp(-d*2.2)+B*exp(-d*.55)*.55)*smoothstep(0.,.5,uPort.x)*(1.+2.5*exp(-uPort.x*.7));}
+  return (A*exp(-d*7.)*.30+A*exp(-d*2.2)*.10+B*exp(-d*.55)*.14)*smoothstep(0.,.5,uPort.x)*(1.+2.5*exp(-uPort.x*.7));}
+vec3 lip(float door,vec3 v){float e=clamp(-door/uPort.w,0.,1.),g=vn(v.xy*34.+uTime*.3)*.6+vn(v.xy*90.-uTime*.5)*.4;return portRim(0.)*mix(.30,.05,e)*(.3+1.1*g);}      // the edge itself
 vec3 airP(vec3 c,vec3 p);
 vec3 air(vec3 c,vec3 p){return airP(paint(c),p);}
 vec3 airP(vec3 c,vec3 p){
-  float door=port(p);if(door<-uPort.w)discard;if(door<0.)return portRim(0.);
+  float door=port(p);if(door<-uPort.w)discard;if(door<0.)return lip(door,normalize(p-cameraPosition));
   vec3 d=p-uCam;float l=length(d);vec3 v=d/l;
   float low=exp(-max(p.y+2.6,0.)*.045);
   float f=1.-exp(-pow(max(l-3.,0.)*mix(mix(.0050,.0078,smoothstep(20.,60.,-uCam.z)),.0040,smoothstep(90.,150.,-uCam.z)),1.12)*(.35+.65*low));
@@ -151,7 +169,13 @@ void main(){
   gl_Position=projectionMatrix*viewMatrix*w;
 }`;
 const rockFS = COMMON + `
-uniform sampler2D tA,tAN,tB,tBN,tG,tGN,tPb,tS1,tS1N,tS2,tS2N;
+uniform sampler2D tA,tAN,tB,tBN,tG,tGN,tPb,tS1,tS2;
+#if WORLD==0
+uniform sampler2D tS1N,tS2N;                              // the other rounds need the room for their own materials
+#else
+#define tS1N tAN
+#define tS2N tAN
+#endif
 uniform highp sampler2DShadow uShadow; uniform mat4 uShadowM; uniform float uClip;
 varying vec3 vP,vN; varying vec2 vUV; varying vec4 vL;
 vec3 triC(sampler2D t,vec3 p,vec3 w){return texture2D(t,p.zy).rgb*w.x+texture2D(t,p.xz).rgb*w.y+texture2D(t,p.xy).rgb*w.z;}
@@ -175,9 +199,7 @@ void main(){
   vec3 w=pow(abs(N),vec3(7.));w/=w.x+w.y+w.z;
 #if WORLD>0
   float kk=spread(vP);
-#if WORLD==4
-  if(kk>=1.){gl_FragColor=vec4(airP(coat(vec3(.3),vP,N,0.,vL.x,0.),vP),1.);return;}
-#endif
+  if(kk>=1.){float sheet=vL.z>2.25?1.-smoothstep(40.,70.,s+(fbm(vP.xy*.4)-.5)*22.):0.;gl_FragColor=vec4(airP(coat(vP,N,sheet,vL.x,shade(vP+N*.06)),vP),1.);return;}
 #else
   const float kk=0.;
 #endif
@@ -207,7 +229,7 @@ void main(){
     }
 
 #if WORLD>0
-    if(kk>0.){vec3 k=coat(card*1.2,vP,n,1.-rock,op,nl*sh*side);gl_FragColor=vec4(airP(mix(paint(c),k,kk)+front(kk),vP),1.);return;}
+    if(kk>0.){vec3 k=coat(vP,n,1.-rock,op,sh);gl_FragColor=vec4(airP(mix(paint(c),k,kk)+front(kk),vP),1.);return;}
 #endif
     gl_FragColor=vec4(air(c,vP),1.);return;
   }
@@ -239,7 +261,7 @@ void main(){
   real+=vec3(1.6,.95,.5)*pow(max(dot(n,hv),0.),gloss)*sh*max(nl,0.)*mix(.10,1.6,wet);
 
 #if WORLD>0
-  if(kk>0.){gl_FragColor=vec4(airP(mix(paint(real),coat(alb,vP,n,0.,vL.x,max(nl,0.)*sh),kk)+front(kk),vP),1.);return;}
+  if(kk>0.){gl_FragColor=vec4(airP(mix(paint(real),coat(vP,N,0.,vL.x,sh),kk)+front(kk),vP),1.);return;}
 #endif
   gl_FragColor=vec4(air(real,vP),1.);
 }`;
@@ -343,13 +365,13 @@ void main(){
 #if WORLD>0
   float kk=spread(vP),lum=dot(t.rgb,vec3(.4,.5,.1));
 #if WORLD==1
-  c=mix(c,vec3(.72,.82,.95)*(.30+2.6*lum)*mix(vec3(1.),vec3(.12,.20,.42),uDark),kk*.92);
+  { float sn=smoothstep(.0,.085,lum+(vn(vP.xy*7.)-.5)*.05+.02);vec3 li=mix(vec3(.46,.55,.70)+vec3(1.9,1.3,.8)*sh*.5,vec3(.07,.11,.19),uDark);c=mix(c,mix(t.rgb*.7+.02,vec3(.72,.77,.84)*(.45+min(lum*4.,.6)),sn*.92)*li*(.45+.55*vH),kk); }      // hoar frost
 #elif WORLD==2
   if(kk>.5)discard;
 #elif WORLD==3
-  c=mix(c,vec3(.012,.009,.009)+vec3(3.4,.75,.07)*smoothstep(.62,.85,vn(vP.xy*9.+vec2(0.,-uTime*.6)))*smoothstep(.2,.9,vH),kk)+front(kk);
+  c=mix(c,vec3(.020,.017,.016)*(.6+lum*3.)+vec3(3.2,.62,.055)*smoothstep(.66,.90,vn(vP.xy*11.+vec2(0.,-uTime*.35)))*smoothstep(.3,.9,vH)*.7+vec3(.30,.06,.01)*lum*(1.-vH),kk)+front(kk);      // burnt, still glowing
 #else
-  c=mix(c,glare(vH*.35+vP.z*.02+uTime*.05)*(.10+2.2*lum),kk);
+  { vec3 q=vec3(0.);float y=level(vP),i=floor(y);for(int k=-1;k<2;k++){float d=(y-i-.5-float(k))*GAP;q+=tube(i+float(k))/(.3+d*d*2.);}c=mix(c,t.rgb*(q*.55+vec3(.06,.07,.11)),kk); }
 #endif
 #endif
   gl_FragColor=vec4(airP(c,vP),1.);
@@ -378,13 +400,11 @@ const fallFS = COMMON + `varying vec2 vF;varying vec3 vP;uniform float uClip,uH;
   if(vP.y<uClip)discard;float d=vF.y,t=uTime;
 #if WORLD==1
   if(uTurn>.5){float r=vn(vec2(vF.x*9.,d*1.6))*.6+vn(vec2(vF.x*24.,d*3.))*.4,e=vn(vec2(vF.x*9.+.25,d*1.6))*.6+vn(vec2(vF.x*24.+.4,d*3.))*.4,w=abs(vF.x)+.35*r-.10*d;if(w>1.||d>.97+.05*r)discard;           // frozen in mid-air
-    vec3 c=mix(vec3(.13,.40,.58),vec3(.80,.93,1.),smoothstep(.25,.75,r+(e-r)*2.2))*mix(vec3(1.),vec3(.13,.24,.46),uDark)*(.75+.5*vn(vec2(vF.x*50.,d*6.)));gl_FragColor=vec4(airP(c,vP),smoothstep(1.,.86,w));return;}
+    vec3 a=texture2D(tM1,vec2(vF.x*.55+uH,d*uH*.06)).rgb,c=(vec3(.10,.24,.31)+a*vec3(.75,.95,1.02)*1.1)*(.55+clamp((e-r)*3.4+.45,0.,1.)*.9)*mix(vec3(.62,.72,.88),vec3(.10,.16,.26),uDark);c=mix(c,vec3(.80,.86,.95)*mix(vec3(.72,.78,.9),vec3(.11,.16,.26),uDark),smoothstep(.55,.72,r)*.7);gl_FragColor=vec4(airP(c,vP),smoothstep(1.,.86,w));return;}
 #elif WORLD==2
   if(turned()>.5)discard;
 #elif WORLD==3
-  if(uTurn>.5){float q=d*uH*.10-t*.09,r=vn(vec2(vF.x*4.,q*1.5))*.55+vn(vec2(vF.x*13.+q*2.,q*4.))*.45,w=abs(vF.x)+.30*r;if(w>1.)discard;gl_FragColor=vec4(airP(mix(vec3(.10,.02,.01),vec3(5.2,1.8,.26),smoothstep(.22,.75,r+.10)),vP),smoothstep(1.,.8,w));return;}
-#elif WORLD==4
-  if(uTurn>.5){float x=vF.x*9.,i=floor(x),h=hash(vec2(i,uH)),z=fract(d*1.3-t*(.25+.3*h)+h*9.);gl_FragColor=vec4(airP(glare(h*.4+.3)*2.4,vP),(1.-smoothstep(.08,.22,abs(fract(x)-.5)))*pow(z,3.));return;}
+  if(uTurn>.5){float q=d*uH*.10-t*.09,r=vn(vec2(vF.x*4.,q*1.5))*.55+vn(vec2(vF.x*13.+q*2.,q*4.))*.45,w=abs(vF.x)+.30*r;if(w>1.)discard;vec3 a=texture2D(tM1,vec2(q*.8,vF.x*.45+uH)).rgb;float h=clamp(smoothstep(.05,.6,a.r-a.b)*.8+smoothstep(.45,.78,r),0.,1.3);gl_FragColor=vec4(airP(a*.12*(1.-min(h,1.))+mix(vec3(1.3,.09,.005),vec3(5.6,1.9,.28),h*h*.7)*h,vP),smoothstep(1.,.8,w));return;}
 #endif
                 // d: how far down, 0 to 1
   float fall=d*uH*.09-t*.34+sqrt(d)*.8;                        // water speeds up and stretches as it drops
@@ -394,6 +414,9 @@ const fallFS = COMMON + `varying vec2 vF;varying vec3 vP;uniform float uClip,uH;
   float side=1.-smoothstep(.30,1.,abs(vF.x)*(1.25-.35*d)+(c-.5)*.8+(b-.5)*.35);
   float al=side*smoothstep(.20,.70,body+.10+.10*d)*smoothstep(0.,.05,d);
   vec3 col=mix(vec3(.20,.18,.20),vec3(.92,.74,.58),smoothstep(.25,.75,body))*(.55+.35*d);
+#if WORLD==4
+  { vec3 q=vec3(0.);float y=level(vP),i=floor(y);for(int k=-1;k<2;k++){float z=(y-i-.5-float(k))*GAP;q+=tube(i+float(k))*step(.52,hash(vec2(i+float(k),3.)))/(.25+z*z);}col=mix(col,smoothstep(.2,.8,body)*(q*.55+vec3(.16,.18,.25)),uTurn); }     // white water, lit by the tubes beside it
+#endif
   gl_FragColor=vec4(air(col,vP),al*.88);}`;
 const mistVS = `attribute vec4 iM;varying vec2 vQ;varying float vA;varying vec3 vP;uniform float uTime;void main(){
   float t=fract(uTime*.045+iM.w);vec3 c=iM.xyz+vec3(sin(iM.w*40.+uTime*.2)*1.2,t*4.6,t*3.);float z=2.2+t*5.;vA=smoothstep(0.,.2,t)*(1.-t)*(1.-t);
@@ -407,7 +430,7 @@ const mistFS = COMMON + `varying vec2 vQ;varying float vA;varying vec3 vP;void m
   float a=smoothstep(1.,.0,r)*vA*(.55+.6*fbm(vP.xy*.7+uTime*.12));gl_FragColor=vec4(paint(vec3(.98,.76,.55)),a*.42);}`;
 const skyVS = `varying vec3 vD;void main(){vD=position;vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position=p.xyww;}`;
 const skyFS = COMMON + SKY + `uniform float uDisc;varying vec3 vD;void main(){
-  vec3 v=normalize(vD);float door=port(cameraPosition+v*900.);if(door<-uPort.w)discard;if(door<0.){gl_FragColor=vec4(portRim(0.),1.);return;}
+  vec3 v=normalize(vD);float door=port(cameraPosition+v*900.);if(door<-uPort.w)discard;if(door<0.){gl_FragColor=vec4(lip(door,v),1.);return;}
 #if WORLD>0
   float kk=turned();if(kk>=1.){gl_FragColor=vec4(dome(v)+(door<20.?portRim(door):vec3(0.)),1.);return;}
 #endif
@@ -415,8 +438,7 @@ const skyFS = COMMON + SKY + `uniform float uDisc;varying vec3 vD;void main(){
   if(uDusk>0.){                                          // the sun has gone: afterglow below, night above, and the first stars
     float side=exp(-pow(atan(v.x,-v.z)*1.1,2.));vec3 g=mix(vec3(1.05,.30,.16)*(.35+.75*side),vec3(.36,.10,.32),smoothstep(0.,.17,y));g=mix(g,vec3(.030,.026,.125),smoothstep(.10,.52,y));
     c=mix(c,g+c*.35,smoothstep(.30,1.,uDusk));
-    float az=atan(v.x,-v.z),el=asin(clamp(v.y,-1.,1.));for(int i=0;i<2;i++){float k=i==0?26.:66.;vec2 s=vec2(az*cos(el*.8)*k,el*k),f=fract(s)-.5,id=floor(s);float h=hash(id+float(i)*7.),b=hash(id+4.),r=length(f-(vec2(hash(id+3.),hash(id+5.))-.5)*.6),px=fwidth(s.y)*1.1,ra=max(.03+.05*b*b*b,px);
-      c+=vec3(.9,.88,1.2)*(1.-smoothstep(0.,ra*1.5,r))*step(.80,h)*(.58+.42*sin(uTime*(.6+2.*b)+h*60.))*smoothstep(.45+.4*b,1.,uDusk)*smoothstep(.10,.40,y)*(.4+2.*b*b*b);}}
+    float az=atan(v.x,-v.z),el=asin(clamp(v.y,-1.,1.));c+=(starry(az,el,15.)+starry(az,el,37.)*.55)*smoothstep(.35,1.,uDusk)*smoothstep(.10,.40,y)*1.2;}
 
 #if WORLD>0
   c=mix(c,dome(v),kk);
@@ -515,8 +537,10 @@ async function build() {
   const meta = fetch('data/scene.json').then(r => r.json());
   const blobs = Object.fromEntries(await Promise.all(FILES.map(async n => [n, await grab(n)])));
   $('msg').textContent = 'Opening it up';
-  const data = { bin: 0, water: 0, bed: 0 }; const T = {};
-  await Promise.all(FILES.filter(n => !n.endsWith('json')).map(async n => { const k = n.split('.')[0]; T[k] = await image(blobs[n], { srgb: !/N$|wave|bed/.test(k), wrap: !/^L|bed|sky|trees/.test(k) }); }));
+  const data = { bin: 0, water: 0, bed: 0 };
+  await Promise.all(FILES.filter(n => !n.endsWith('json')).map(async n => { const k = n.split('.')[0]; T[k] = await image(blobs[n], kind(k)); }));
+  for (const k of ['stars', 'moon', 'jupiter']) { T[k].generateMipmaps = false; T[k].minFilter = THREE.LinearFilter; }
+  U.tStars.value = T.stars; U.tMoon.value = T.moon; U.tJup.value = T.jupiter; U.tWa.value = T.wave1; U.tWb.value = T.wave2;
   T.sky.generateMipmaps = false; T.sky.minFilter = THREE.LinearFilter; T.bed.generateMipmaps = false; T.bed.minFilter = THREE.LinearFilter;
   const J = await meta, buf = Uint8Array.from(atob(JSON.parse(await blobs['canyon.json'].text()).b64), c => c.charCodeAt(0)).buffer; await MeshoptDecoder.ready; Object.assign(river, J.river);
   const u = x => ({ value: x });
@@ -602,10 +626,11 @@ const ROUNDS = [
 let round = ROUNDS[0], which = 0, touched = false;
 const casts = () => [world, night.solid, night.glow, night.fall], isOn = (o, w) => !o.userData.on || o.userData.on.includes(w);
 function setRound(n) {
-  which = n % ROUNDS.length; round = ROUNDS[which]; touched = false; night.round(round, which);
+  which = n % ROUNDS.length; round = ROUNDS[which]; touched = false; night.round(round, which); wear(which);
   for (const s of casts()) s.traverse(o => { if (!o.material || !o.material.in) return; o.layers.mask = isOn(o, which) ? 1 : 0; if (isOn(o, which)) o.material = o.material.in(which); });
 }
-function warm(w) {                                       // prepare the next round's shaders while this one is running, so that it starts without a stutter
+function warm(w) {                                       // prepare the next round's materials and shaders while this one is running, so that it starts without a stutter
+  fetchSet(w).then(async () => { for (const [, n] of parts(w)) if (T[n]) { gl.initTexture(T[n]); await new Promise(f => setTimeout(f, 60)); } });
   const s = new THREE.Scene(); for (const c of casts()) c.traverse(o => { if (o.material && o.material.in && isOn(o, w)) { const k = new THREE.Mesh(o.geometry, o.material.in(w)); k.frustumCulled = false; s.add(k); } });
   return gl.compileAsync(s, camera).catch(() => {});
 }
@@ -778,6 +803,6 @@ canvas.addEventListener('webglcontextlost', () => { $('msg').textContent = 'The 
 
 build().then(() => {
   dpr = Math.min(devicePixelRatio || 1, phone ? 1.5 : 1.75); size(); readScroll(); p = want;
-  if (location.hash === '#still') { window.setRound = setRound; window.still = (q, t = 20) => { p = q; dpr = 1; rush = window.rush || 0; size(); return frame(t); }; window.ready = true; $('load').classList.add('off'); return; }   // for taking pictures
+  if (location.hash === '#still') { window.setRound = setRound; window.fetchSet = fetchSet; window.still = (q, t = 20) => { p = q; dpr = 1; rush = window.rush || 0; size(); return frame(t); }; window.ready = true; $('load').classList.add('off'); return; }   // for taking pictures
   $('load').classList.add('off'); $('sound').classList.add('on'); requestAnimationFrame(t => { last = t; tick(t); }); setTimeout(warm, 4000, 1);
 }).catch(e => { console.error(e); window.ready = 1; $('msg').textContent = 'This could not load. Please reload the page, or try another browser.'; });
