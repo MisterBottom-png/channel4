@@ -6,6 +6,7 @@
 // stacked paper sheets, and farther on real rock pushes up through the sheets.
 import * as THREE from 'three';
 import { MeshoptDecoder } from 'meshopt';
+import * as sound from './sound.js';
 
 const $ = id => document.getElementById(id);
 const WATER = -2.6, HALF = .5;                       // HALF: how wide the picture is at distance 1, halved
@@ -479,9 +480,10 @@ const readScroll = () => { want = clamp(scrollY / Math.max(1, document.documentE
 let last = 0, slow = 0, quick = 0;
 function tick(ms) {
   requestAnimationFrame(tick); const dt = Math.min(.1, (ms - last) / 1000); last = ms;
-  p += (want - p) * (calm ? 1 : 1 - Math.exp(-dt * 5)); if (Math.abs(want - p) < 1e-5) p = want;
+  const from = p; p += (want - p) * (calm ? 1 : 1 - Math.exp(-dt * 5)); if (Math.abs(want - p) < 1e-5) p = want;
   if (!calm) { mouse.sx += (mouse.x - mouse.sx) * Math.min(1, dt * 3); mouse.sy += (mouse.y - mouse.sy) * Math.min(1, dt * 3); }
-  frame(calm ? 20 : ms / 1000);
+  const s = frame(calm ? 20 : ms / 1000); sound.update(s, p - from, dt, ms / 1000);
+  $('sound').classList.toggle('small', p > .03 || $('sound').getAttribute('aria-pressed') === 'true');
   $('hint').classList.toggle('on', p < .02); $('back').classList.toggle('on', p > .985);
   // drop the sharpness a little if this device can't keep up
   if (dt > .030) slow++; else slow = Math.max(0, slow - .5); if (slow > 40 && dpr > .7) { dpr = Math.max(.7, dpr * .82); slow = 0; size(); }
@@ -489,10 +491,17 @@ function tick(ms) {
 addEventListener('scroll', readScroll, { passive: true }); addEventListener('resize', () => { if (phone && innerWidth === W && Math.abs(innerHeight - H) < 120) return; size(); readScroll(); });
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = 1 - e.clientY / innerHeight * 2; } });
 $('back').onclick = () => scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+let busy = false;
+$('sound').onclick = async () => {
+  if (busy) return; busy = true;
+  const b = $('sound'), t = $('soundText'), set = v => b.setAttribute('aria-pressed', v); if (b.getAttribute('aria-pressed') !== 'true') t.textContent = 'Loading sound';
+  try { set(await sound.toggle()); t.textContent = 'Turn on sound'; } catch (e) { console.error(e); set(false); t.textContent = 'Sound did not load. Try again'; }
+  busy = false;
+};
 canvas.addEventListener('webglcontextlost', () => { $('msg').textContent = 'The 3D view stopped. Please reload the page.'; $('load').classList.remove('off'); });
 
 build().then(() => {
   dpr = Math.min(devicePixelRatio || 1, phone ? 1.5 : 1.75); size(); readScroll(); p = want;
   if (location.hash === '#still') { window.still = (q, t = 20) => { p = q; dpr = 1; size(); return frame(t); }; window.ready = true; $('load').classList.add('off'); return; }   // for taking pictures
-  $('load').classList.add('off'); requestAnimationFrame(t => { last = t; tick(t); });
+  $('load').classList.add('off'); $('sound').classList.add('on'); requestAnimationFrame(t => { last = t; tick(t); });
 }).catch(e => { console.error(e); window.ready = 1; $('msg').textContent = 'This could not load. Please reload the page, or try another browser.'; });

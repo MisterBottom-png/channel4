@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Into the carved canyon</title>
-<meta name="claude:search" content="A 3D scroll journey. It opens on a round, layered paper-and-wood carving of a canyon at sunset. As you scroll, the camera flies through the carved ring and down the river, and the carving slowly turns into real rock, water, trees and sky. Also known as an infinite zoom, a scroll zoom or a picture-to-real-world fly-through.">
+<meta name="claude:search" content="A 3D scroll journey. It opens on a round, layered paper-and-wood carving of a canyon at sunset. As you scroll, the camera flies through the carved ring and down the river, and the carving slowly turns into real rock, water, trees and sky. Optional nature sound changes along the way. Also known as an infinite zoom, a scroll zoom or a picture-to-real-world fly-through.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#060b16">
 <style>
@@ -21,6 +21,13 @@ canvas{display:block;width:100%;height:100%}
 #hint{bottom:max(18px,env(safe-area-inset-bottom));margin:0;text-shadow:0 1px 12px #000;opacity:0;transition:opacity .6s;pointer-events:none;white-space:nowrap}
 #back{bottom:max(24px,env(safe-area-inset-bottom));min-height:46px;padding:0 24px;border:0;border-radius:23px;background:#fff3dc;color:#2a1608;font:inherit;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s;white-space:nowrap}
 #back:focus-visible{outline:3px solid #f6b64a;outline-offset:3px}
+#sound{position:absolute;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));height:46px;min-width:46px;padding:0 11px;display:flex;align-items:center;border:0;border-radius:23px;background:#0b1424a6;color:#fbf3e4;font:inherit;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+#sound svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#sound span{overflow:hidden;white-space:nowrap;max-width:12em;padding:0 6px 0 8px;transition:max-width .5s,padding .5s,opacity .3s}
+#sound.small span{max-width:0;padding:0;opacity:0}
+#sound .waves,#sound[aria-pressed=true] .cross{display:none}
+#sound[aria-pressed=true] .waves{display:inline}
+#sound:focus-visible{outline:3px solid #f6b64a;outline-offset:3px}
 .on{opacity:1!important;visibility:visible!important}
 .off{opacity:0!important;pointer-events:none}
 </style>
@@ -32,6 +39,7 @@ canvas{display:block;width:100%;height:100%}
   <canvas id="view" role="img" aria-label="A carved paper canyon inside a round frame. Scrolling flies through it into a real canyon at sunset."></canvas>
   <div id="load"><p id="msg">Loading the canyon</p><div><span id="bar"></span></div></div>
   <p id="hint">Scroll to go in</p>
+  <button id="sound" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="waves" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="cross" d="M16 9.7l4.6 4.6M20.6 9.7L16 14.3"/></svg><span id="soundText">Turn on sound</span></button>
   <button id="back" type="button">Back to the carving</button>
 </div>
 <script type="module" src="main.js"></script>
