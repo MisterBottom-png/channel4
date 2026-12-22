@@ -53,7 +53,7 @@ export function update(s, moved, dt, time) {            // called every frame
   const v = Math.min(1, Math.abs(moved) / Math.max(dt, .001) / .11);   // share of the whole ride per second
   pace += (v - pace) * Math.min(1, dt * (v > pace ? 6 : 1.6));
   const now = ctx.currentTime, m = mix(s, pace), inside = smooth(.3, 4.2, s);
-  for (const n of NAMES) if (gain[n]) gain[n].gain.setTargetAtTime(m[n] * (1.25 - .25 * inside), now, .12);
+  for (const n of NAMES) if (gain[n]) gain[n].gain.setTargetAtTime(m[n] * (.7 + .3 * inside), now, .12);
   muffle.frequency.setTargetAtTime(1100 * (19000 / 1100) ** inside, now, .12);   // from outside the frame the canyon sounds far away
   if (pan.pan) pan.pan.setTargetAtTime(Math.sin(time * .23) * .7, now, .3);     // birds circle
 }
