@@ -32,6 +32,7 @@ export function makeCamera(changed, devices = globalThis.navigator?.mediaDevices
         if (state !== 'on') return;
         points = data.hand?.points ?? null;
         reader.see(data.hand, performance.now() / 1000);
+        look();                             // the next picture at once
       };
       worker.postMessage({ begin: true });
     });
@@ -52,7 +53,7 @@ export function makeCamera(changed, devices = globalThis.navigator?.mediaDevices
     set('asking', 'Allow the camera to use your hand.');
     try {
       if (!devices?.getUserMedia) throw Object.assign(new Error('no camera here'), { name: 'NotFoundError' });
-      const got = await devices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' }, audio: false });
+      const got = await devices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30 }, facingMode: 'user' }, audio: false });
       if (mine !== run) { got.getTracks().forEach((t) => t.stop()); return; }
       stream = got;
       stream.getVideoTracks()[0].addEventListener('ended', () => { if (mine === run) stop('failed', 'The camera stopped. Use touch or mouse.'); });

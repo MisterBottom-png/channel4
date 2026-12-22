@@ -1,51 +1,64 @@
 // 21 points on a real hand -> HandPose. No camera here, so it can be tested.
 import { CAMERA } from './settings.js';
-import { clamp, sub, scale, add, unit, cross, dot, length, toVector } from './math.js';
+import { clamp } from './math.js';
 
 const MCP = [5, 9, 13, 17];                 // where the four fingers begin
-// As in a mirror: right stays right. Up is up, and z comes out of the screen.
-const mirrored = (p) => [-p.x, -p.y, -p.z];
-const angle = (a, b) => Math.acos(clamp(dot(a, b) / (length(a) * length(b) || 1), -1, 1)) * 180 / Math.PI;
 const ramp = ([from, to], v) => clamp((v - from) / (to - from), 0, 1);
 
-// Which way the hand faces: three directions, along, across and out of it.
-export function facing(world) {
-  const p = world.map(mirrored), middle = scale(MCP.reduce((s, k) => add(s, p[k]), [0, 0, 0]), 1 / 4);
-  const along = unit(sub(middle, p[0])), side = sub(p[5], p[17]);
-  const across = unit(sub(side, scale(along, dot(side, along))));
-  return [along, across, cross(along, across)];
+const degrees = (a) => a * 180 / Math.PI;
+const wrap = (d) => d - 360 * Math.round(d / 360);
+
+// Where the palm is (0 to 1), how far it leans and how far it is turned about
+// its own length (degrees, 0 when it faces the camera or has its back to it).
+// As in a mirror: right stays right. All of it is read from the picture. The
+// library also guesses the hand in 3D, but that turns when only a finger curls.
+export function stance({ points, width, height }) {
+  const p = (k) => [points[k].x * width, points[k].y * height, points[k].z * width];
+  const mean = (list, axis) => list.reduce((s, k) => s + p(k)[axis], 0) / list.length, palm = [0, ...MCP];
+  const wrist = p(0), right = wrist[0] - mean(MCP, 0), up = wrist[1] - mean(MCP, 1);
+  const a = p(5), b = p(17), size = Math.hypot(right, up) || 1;
+  // Across the palm, in the direction the hand is held.
+  const across = ((b[0] - a[0]) * up + (a[1] - b[1]) * right) / size;
+  return { x: mean(palm, 0) / width, y: mean(palm, 1) / height, tilt: degrees(Math.atan2(right, up)),
+    turn: degrees(Math.atan2((a[2] - b[2]) * (across < 0 ? -1 : 1), Math.abs(across))) };
 }
-// The turn that takes `from` to `to`, as a vector in radians.
-export function turned(from, to) {
-  const m = [0, 1, 2].map((r) => [0, 1, 2].map((c) => from.reduce((s, _, k) => s + to[k][r] * from[k][c], 0)));
-  const t = m[0][0] + m[1][1] + m[2][2], q = [0, 0, 0, 0], i = [0, 1, 2].reduce((a, k) => (m[k][k] > m[a][a] ? k : a), 0);
-  if (t > 0) {
-    q[3] = 1 + t; q[0] = m[2][1] - m[1][2]; q[1] = m[0][2] - m[2][0]; q[2] = m[1][0] - m[0][1];
-  } else {
-    const j = (i + 1) % 3, k = (i + 2) % 3;
-    q[i] = 1 + m[i][i] - m[j][j] - m[k][k]; q[j] = m[j][i] + m[i][j]; q[k] = m[k][i] + m[i][k]; q[3] = m[k][j] - m[j][k];
-  }
-  const size = Math.hypot(...q) || 1;
-  return toVector(q.map((v) => v / size));
+
+// How far out the thumb and each finger are, in the picture. A curled one is
+// nearer to the wrist.
+export function reaches({ points, width, height }) {
+  const p = (k) => [points[k].x * width, points[k].y * height];
+  const far = (a, b) => { const [ax, ay] = p(a), [bx, by] = p(b); return Math.hypot(ax - bx, ay - by); };
+  const wide = far(5, 17), size = Math.max(far(0, 9), far(0, 5), far(0, 17), wide * 1.2) || 1;
+  return { out: [far(4, 17) / size, ...MCP.map((k) => far(k + 3, 0) / (far(k, 0) || 1))], long: far(0, 9) / (wide || 1) };
 }
-export function curlsOf(world) {
-  const p = world.map(mirrored), size = length(sub(p[9], p[0])) || 1;
-  const thumb = ramp(CAMERA.thumb, length(sub(p[4], p[17])) / size);
-  return [thumb, ...MCP.map((k) => {
-    const chain = [0, k, k + 1, k + 2, k + 3], parts = chain.slice(1).map((c, i) => sub(p[c], p[chain[i]]));
-    return ramp(CAMERA.bend, angle(parts[0], parts[1]) + angle(parts[1], parts[2]) + angle(parts[2], parts[3]));
-  })];
+// Judges each finger against the same finger held straight, which it learns
+// from the visitor's own hand and keeps learning as the hand turns.
+export function makeFingers() {
+  let straight = null, curls = [0, 0, 0, 0, 0];
+  return function read(hand, dt) {
+    const { out, long } = reaches(hand);
+    if (long < CAMERA.flat) return curls;             // the fingers point at the camera: keep what was
+    const kind = (f) => (f ? 'finger' : 'thumb'), limit = (v, f) => clamp(v, ...CAMERA.straight[kind(f)]);
+    straight = out.map((v, f) => {
+      const now = limit(v, f), old = straight?.[f] ?? now;
+      return old + (now - old) * (1 - Math.exp(-dt / (now > old ? CAMERA.opens : CAMERA.closes)));
+    });
+    curls = out.map((v, f) => ramp(CAMERA[kind(f)], v / straight[f]));
+    // From the side a straight thumb looks curled, so it does not count there.
+    curls[0] *= ramp(CAMERA.thumbSeen, Math.abs(stance(hand).turn));
+    return curls;
+  };
 }
 
 // Calms a trembling value: heavy when it is slow, light when it is fast. The
 // last bit of trembling is ignored, so a hand held still really is still.
-function calm(slack) {
+function calm([steady, quick, slack]) {
   let x = null, v = 0, held = 0;
   const share = (hz, dt) => 1 - Math.exp(-2 * Math.PI * hz * dt);
   return (raw, dt) => {
     if (x === null) { x = held = raw; return held; }
     v += ((raw - x) / dt - v) * share(1, dt);
-    x += (raw - x) * share(CAMERA.steady + CAMERA.quick * Math.abs(v), dt);
+    x += (raw - x) * share(steady + quick * Math.abs(v), dt);
     const off = x - held;
     if (Math.abs(off) > slack) held += off - Math.sign(off) * slack;
     return held;
@@ -54,29 +67,33 @@ function calm(slack) {
 
 // Call `see(hand, time)` for every picture. `hand` is null when there is none.
 export function makeHandReader() {
-  const pose = { x: 0, y: 0, tilt: 0, turn: 0, curls: [0, 0, 0, 0, 0], present: false };
-  let start = null, samples = 0, filters = null, last = 0, seen = -Infinity;
-  function forget() { start = null; samples = 0; filters = null; }
+  const pose = { x: 0, y: 0, tilt: 0, turn: 0, curls: [0, 0, 0, 0, 0], present: false, quick: true };
+  let start = null, samples = 0, filters = null, fingers = makeFingers(), last = 0, seen = -Infinity;
+  function forget() { start = null; samples = 0; filters = null; fingers = makeFingers(); }
+  // How far from the middle, -1 to 1. The middle moves along when the hand goes
+  // past the full way, so it answers at once on the way back.
+  function from(axis, k, value) {
+    const reach = CAMERA.reach[k], [low, high] = CAMERA.middle[k];
+    start[axis] = clamp(clamp(start[axis], value - reach, value + reach), low, high);
+    return clamp((start[axis] - value) / reach, -1, 1);
+  }
   function see(hand, time) {
     if (!hand) {
       if (time - seen > CAMERA.hold) { pose.present = false; forget(); }
       return pose;
     }
-    const dt = clamp(time - last, 1 / 120, 0.2), { points, world } = hand;
+    const dt = clamp(time - last, 1 / 120, 0.2), now = stance(hand);
     last = seen = time;
     // However the hand is held when it appears counts as straight.
-    const now = facing(world);
+    start ??= { ...now };
     if (samples < CAMERA.learn) {
-      const sum = start ? start.map((d, i) => add(scale(d, samples), now[i])) : now;
-      const along = unit(sum[0]), across = unit(sub(sum[1], scale(along, dot(sum[1], along))));
-      start = [along, across, cross(along, across)];
       samples++;
+      for (const k of ['x', 'y']) start[k] += (now[k] - start[k]) / samples;
+      for (const k of ['tilt', 'turn']) start[k] += wrap(now[k] - start[k]) / samples;
     }
-    const r = turned(start, now).map((v) => v * 180 / Math.PI);
-    const palm = [0, ...MCP].map((k) => points[k]), mean = (axis) => palm.reduce((s, p) => s + p[axis], 0) / palm.length;
-    const raw = [(CAMERA.middle[0] - mean('x')) / CAMERA.reach[0], (CAMERA.middle[1] - mean('y')) / CAMERA.reach[1],
-      -r[2] / CAMERA.tilt, r[1] / CAMERA.turn].map((v) => clamp(v, -1, 1)).concat(curlsOf(world));
-    filters ??= raw.map((_, i) => calm(i < 2 ? CAMERA.slack[0] : i < 4 ? CAMERA.slack[1] : CAMERA.slack[2]));
+    const raw = [from('x', 0, now.x), from('y', 1, now.y),
+      ...['tilt', 'turn'].map((k) => clamp(wrap(now[k] - start[k]) / CAMERA[k], -1, 1)), ...fingers(hand, dt)];
+    filters ??= raw.map((_, i) => calm(CAMERA.calm[i < 2 ? 'place' : i < 4 ? 'turning' : 'fingers']));
     const out = raw.map((v, i) => filters[i](v, dt));
     [pose.x, pose.y, pose.tilt, pose.turn] = out;
     pose.curls = out.slice(4).map((c) => (c < 0.06 ? 0 : c));

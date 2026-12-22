@@ -47,10 +47,10 @@ async function begin() {
 self.onmessage = async ({ data }) => {
   try {
     if (data.begin) return await begin();
-    const { landmarks, worldLandmarks } = finder.detectForVideo(data.picture, data.time);
+    const { landmarks } = finder.detectForVideo(data.picture, data.time);
     const { width, height } = data.picture;
     data.picture.close();
-    postMessage({ hand: landmarks.length ? { points: landmarks[0], world: worldLandmarks[0], width, height } : null });
+    postMessage({ hand: landmarks.length ? { points: landmarks[0], width, height } : null });
   } catch (e) {
     postMessage({ failed: String(e?.message ?? e) });
   }

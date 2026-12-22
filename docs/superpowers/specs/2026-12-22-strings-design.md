@@ -81,6 +81,10 @@ HandPose {
 **Camera.** MediaPipe Hand Landmarker finds 21 points on one hand, left or
 right. The view is mirrored, so moving right moves the big hand right.
 Distance from the camera is ignored, because one camera judges it badly.
+Place, lean, turn and curls are read from where the points are in the picture,
+not from the library's 3D guess, which turns when only a finger curls. Each
+finger is judged against the visitor's own straight finger. The hand should be
+held with the fingers up: pointing at the camera hides them.
 
 **Touch or mouse.** Drag the palm or empty space to move the hand. Drag the
 wrist sideways to turn it, up or down to tilt it. The slider, the scroll wheel

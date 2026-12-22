@@ -73,7 +73,7 @@ async function record(browser, base, stage, seconds, check) {
 
 // Runs in the page: a camera that films our own hand model, held upright.
 function pretendCamera() {
-  const canvas = Object.assign(document.createElement('canvas'), { width: 640, height: 480 }), film = window.film = { x: 0.5, y: 0.5 };
+  const canvas = Object.assign(document.createElement('canvas'), { width: 640, height: 480 }), film = window.film = { x: 0.5, y: 0.5, curled: 0 };
   let tracks = [];
   film.live = () => tracks.some((t) => t.readyState === 'live');
   navigator.mediaDevices.getUserMedia = async () => { const s = canvas.captureStream(20); tracks = s.getTracks(); return s; };
@@ -91,9 +91,18 @@ function pretendCamera() {
     view.position.set(-1.6, 20, 0.2); view.up.set(-1, 0, 0); view.lookAt(-1.6, 0, 0.2);
     const drawer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     drawer.setSize(420, 420);
-    drawer.render(scene, view);
-    const picture = await createImageBitmap(drawer.domElement), c = canvas.getContext('2d');
-    setInterval(() => { c.fillStyle = '#dcd9d2'; c.fillRect(0, 0, 640, 480); c.drawImage(picture, film.x * 640 - 210, film.y * 480 - 210); }, 50);
+    const { makeHand } = await import('./src/handmath.js'), { makeHandModel } = await import('./src/hand.js'), { HAND } = await import('./src/settings.js');
+    const rig = (await (await fetch('./models/rig.json')).json()).hand, straight = [4, 8, 4], bent = [70, 90, 45];
+    const hand = makeHand(rig, { ...HAND, wristBend: 0, fingerRest: [[0, 0, 0], ...Array(4).fill(straight)], fingerCurl: [[25, 40, 50], ...Array(4).fill(bent)] });
+    const pictures = [], show = makeHandModel(model, hand);
+    for (const curl of [0, 1]) {
+      for (let i = 0; i < 200; i++) hand.update({ x: 0, y: 0, tilt: 0, turn: 0, curls: [0, curl, 0, 0, 0], present: true }, 1 / 60);
+      show({ wrist: [0, 0, 0], local: hand.local });
+      drawer.render(scene, view);
+      pictures.push(await createImageBitmap(drawer.domElement));
+    }
+    const c = canvas.getContext('2d');
+    setInterval(() => { c.fillStyle = '#dcd9d2'; c.fillRect(0, 0, 640, 480); c.drawImage(pictures[film.curled], film.x * 640 - 210, film.y * 480 - 210); }, 50);
     film.still = () => canvas.toDataURL('image/png');
   };
 }
@@ -296,6 +305,12 @@ const jobs = {
     await page.evaluate(() => { film.x = 0.32; });               // its right, as in a mirror
     await seen('it moves right', () => strings.camera.pose.x > 0.35 && strings.hand.now.x > 0.3);
     await shot(page, 'camera-on');
+    await page.evaluate(() => { film.curled = 1; });             // only the index finger
+    await seen('its index finger pulls', () => { const c = strings.hand.now.curls; return c[1] > 0.7 && [0, 2, 3, 4].every((f) => c[f] < 0.3); });
+    await page.waitForTimeout(1500);
+    await shot(page, 'camera-finger');
+    await page.evaluate(() => { film.curled = 0; });
+    await seen('and lets go', () => strings.hand.now.curls[1] < 0.2);
     await page.evaluate(() => { film.x = -9; });                 // out of view
     await seen('it rests when the hand is gone', () => /Hold one hand up/.test(document.getElementById('note').textContent) && Math.abs(strings.hand.now.x) < 0.1);
     await page.click('#camera');

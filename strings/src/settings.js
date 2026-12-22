@@ -19,6 +19,8 @@ export const HAND = {
   fingerPull: 4.5,       // the same for fingers: closing...
   fingerRelease: 3,      // ...and opening again
   maxSpeed: 3.2,         // pose units per second
+  // A real hand already moves smoothly, so the big hand can keep right up with it.
+  quick: { follow: 16, fingerPull: 14, fingerRelease: 9, maxSpeed: 7, wind: 6 },
 };
 
 export const PUPPET = {
@@ -112,17 +114,24 @@ export const SOUND = {
   tight: 2.5,            // the pull at which a string counts as half tight
 };
 
-// Reading a real hand. Fingers: measured on sample hands, where straight and
-// relaxed ones bend up to about 100 degrees in all, and curled ones over 160.
+// Reading a real hand.
 export const CAMERA = {
-  middle: [0.5, 0.54],   // where in the picture the hand rests
-  reach: [0.3, 0.27],    // how far from there is the full way
-  turn: 50, tilt: 42,    // degrees of turning for the full way
-  bend: [108, 178],      // finger bend that counts as straight, and as curled
-  thumb: [0.9, 0.62],    // the same for the thumb: distance to the little finger's base
+  middle: [[0.38, 0.62], [0.4, 0.64]],   // where the hand first shows is its middle, within this part of the picture
+  reach: [0.22, 0.2],    // how far from there is the full way
+  turn: 40, tilt: 34,    // degrees of turning for the full way
+  // Fingers: how far a fingertip is from the wrist, in the picture, as a share of
+  // the same finger held straight. Measured by filming the big hand itself from
+  // several sides: straight is 1, half bent about 0.55, closed 0.35 to 0.65.
+  finger: [0.8, 0.57],   // where a pull begins, and where it is full
+  thumb: [0.75, 0.58],
+  thumbSeen: [25, 12],   // degrees of turn where the thumb no longer counts, and where it fully does
+  straight: { finger: [1.55, 2.4], thumb: [1.2, 1.7] },     // what a straight one can measure
+  opens: 0.2, closes: 14,          // seconds to learn a straighter finger, and to forget it
+  flat: 0.4,             // palm this short against its width points at the camera: fingers wait
   learn: 12,             // pictures used to learn how the hand is held
-  steady: 1.1, quick: 0.9,         // smoothing when slow, and how much it lets go when fast
-  slack: [0.02, 0.06, 0.05],       // trembling that is ignored: place, turning, fingers
+  // Smoothing: how quick when slow, how much quicker when fast, and the
+  // trembling that is ignored. Turning trembles most.
+  calm: { place: [2, 2.5, 0.02], turning: [1.3, 0.9, 0.1], fingers: [2, 2.5, 0.06] },
   hold: 0.5,             // seconds to wait when the hand is lost
   touch: 2,              // seconds after a touch until the camera leads again
 };

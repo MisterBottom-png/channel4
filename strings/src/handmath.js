@@ -16,7 +16,13 @@ export function makeHand(rig, settings = HAND) {
     const toward = k < 5 ? unit([-0.35, -0.55, -1]) : [0, -1, 0];
     return unit(cross(along, toward));
   });
-  const now = restPose(), speed = { x: 0, y: 0, tilt: 0, turn: 0, curls: [0, 0, 0, 0, 0] };
+  const still = () => ({ x: 0, y: 0, tilt: 0, turn: 0, curls: [0, 0, 0, 0, 0] });
+  const now = restPose(), speed = still();
+  // The story judges the hand by this calmer copy, so how quickly the big hand
+  // follows does not change what counts as gentle or rough.
+  const felt = restPose(), feltSpeed = still();
+  // The string each finger has taken in. It winds more softly than the finger moves.
+  const wound = [0, 0, 0, 0, 0], winding = [0, 0, 0, 0, 0];
   const local = joints.map(() => NONE), rot = joints.map(() => NONE), pos = joints.map((j) => j.at);
   const post = { x: settings.postX, height: settings.postHeight, lean: 0, yaw: 0, roll: 0 };
   let ties = [], anchors = [], before = null, drag = [0, 0], bent = [0, 0, 0, 0, 0];      // how far the figure drags the hand and its fingers
@@ -62,47 +68,54 @@ export function makeHand(rig, settings = HAND) {
   }
 
   // Move toward the wanted value with no overshoot and a top speed.
-  function ease(value, v, goal, dt, w = settings.follow) {
+  function ease(value, v, goal, dt, w, top) {
     const off = value - goal, t = (v + w * off) * dt, e = Math.exp(-w * dt);
     let next = goal + (off + t) * e;
-    const step = settings.maxSpeed * dt;
+    const step = top * dt;
     next = value + clamp(next - value, -step, step);
-    return [next, clamp((v - w * t) * e, -settings.maxSpeed, settings.maxSpeed)];
+    return [next, clamp((v - w * t) * e, -top, top)];
+  }
+
+  function follow(at, v, pose, dt, rates) {
+    const ok = (n) => (Number.isFinite(n) ? n : 0);
+    for (const k of ['x', 'y', 'tilt', 'turn']) [at[k], v[k]] = ease(at[k], v[k], clamp(ok(pose[k]), -1, 1), dt, rates.follow, rates.maxSpeed);
+    for (let f = 0; f < 5; f++) {
+      const goal = clamp(ok(pose.curls[f]), 0, 1);
+      [at.curls[f], v.curls[f]] = ease(at.curls[f], v.curls[f], goal, dt,
+        goal > at.curls[f] ? rates.fingerPull : rates.fingerRelease, rates.maxSpeed);
+    }
   }
 
   function update(pose, dt, dragged = [0, 0], fingers = [0, 0, 0, 0, 0]) {
     drag = dragged; bent = fingers;
-    const ok = (n) => (Number.isFinite(n) ? n : 0);
-    const old = { ...now, curls: [...now.curls] };
-    const goal = {
-      x: clamp(ok(pose.x), -1, 1), y: clamp(ok(pose.y), -1, 1),
-      tilt: clamp(ok(pose.tilt), -1, 1), turn: clamp(ok(pose.turn), -1, 1) };
-    for (const k of ['x', 'y', 'tilt', 'turn']) [now[k], speed[k]] = ease(now[k], speed[k], goal[k], dt);
+    const old = { ...felt, curls: [...felt.curls] };
+    follow(now, speed, pose, dt, pose.quick ? settings.quick : settings);
+    follow(felt, feltSpeed, pose, dt, settings);
     for (let f = 0; f < 5; f++) {
-      const goal = clamp(ok(pose.curls[f]), 0, 1);
-      [now.curls[f], speed.curls[f]] = ease(now.curls[f], speed.curls[f], goal, dt,
-        goal > now.curls[f] ? settings.fingerPull : settings.fingerRelease);
+      if (pose.quick) [wound[f], winding[f]] = ease(wound[f], winding[f], clamp(pose.curls[f] || 0, 0, 1), dt, settings.quick.wind, settings.maxSpeed);
+      else { wound[f] = now.curls[f]; winding[f] = speed.curls[f]; }
     }
     now.present = pose.present;
     place();
     anchors = ties.map(skin);
-    const moved = Math.hypot(now.x - old.x, now.y - old.y, (now.tilt - old.tilt) * 0.5, now.turn - old.turn,
-      ...now.curls.map((c, f) => (c - old.curls[f]) * 0.5)) / dt;
+    const moved = Math.hypot(felt.x - old.x, felt.y - old.y, (felt.tilt - old.tilt) * 0.5, felt.turn - old.turn,
+      ...felt.curls.map((c, f) => (c - old.curls[f]) * 0.5)) / dt;
     const jerk = before === null ? 0 : Math.abs(moved - before) / dt;
     before = moved;
     return { anchors, speed: moved, jerk, pulls: ties.map(pullOf) };
   }
 
   // Curling a finger takes in the strings tied to it.
-  const pullOf = (t) => (t.finger < 0 ? 0 : now.curls[t.finger] * settings.pull * t.reach);
+  const pullOf = (t) => (t.finger < 0 ? 0 : wound[t.finger] * settings.pull * t.reach);
 
   place();
   return {
     joints, local, rot, pos, post, now, skin, update,
     // Back to the resting shape at once. Only for when nobody can see it.
     reset() {
-      Object.assign(now, restPose());
-      Object.assign(speed, { x: 0, y: 0, tilt: 0, turn: 0, curls: [0, 0, 0, 0, 0] });
+      Object.assign(now, restPose()); Object.assign(felt, restPose());
+      wound.fill(0); winding.fill(0);
+      Object.assign(speed, still()); Object.assign(feltSpeed, still());
       drag = [0, 0]; bent = [0, 0, 0, 0, 0]; before = null;
       place();
     },

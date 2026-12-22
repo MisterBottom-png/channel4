@@ -19,8 +19,8 @@ const cameraButton = document.getElementById('camera'), seen = document.getEleme
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 const TOUCH_HINT = 'Drag the palm to move. Drag the wrist to turn. Hold a button to pull a finger.';
-const CAMERA_HINT = 'Move and turn your hand. Curl a finger to pull its strings.';
-const NO_HAND = 'Hold one hand up to the camera.';
+const CAMERA_HINT = 'Hold your hand up, fingers to the ceiling. Curl one down to pull its strings.';
+const NO_HAND = 'Hold one hand up to the camera, fingers to the ceiling.';
 
 // Allowing the camera can reload the page. Then the start screen says what to do.
 const ASKED = 'strings-camera-asked';
