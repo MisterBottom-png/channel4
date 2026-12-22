@@ -28,14 +28,14 @@ const world = new THREE.Scene(), paper = new THREE.Scene();
 
 const U = {                                          // values shared by every shader
   uTime: { value: 0 }, uSun: { value: SUN }, uCam: { value: camera.position },
-  uFront: { value: 9 }, uReal: { value: 0 }, uCarve: { value: new THREE.Vector2(30, 82) }, uClip: { value: -99 }, uGrow: { value: new THREE.Vector2() }, uFlat: { value: 1 }, uNight: { value: 0 },
+  uFront: { value: 9 }, uReal: { value: 0 }, uCarve: { value: new THREE.Vector2(30, 82) }, uClip: { value: -99 }, uGrow: { value: new THREE.Vector2() }, uFlat: { value: 1 }, uNight: { value: 0 }, uDusk: { value: 0 }, uTint: { value: 0 }, uSnow: { value: 0 }, uHueDay: { value: new THREE.Matrix3() }, uHue: { value: new THREE.Matrix3() }, uPort: { value: new THREE.Vector4(0, -221.5, 8, 0) }, uOpen: { value: new THREE.Vector2() }, uRip: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) },
   uShadow: { value: null }, uShadowM: { value: new THREE.Matrix4() }
 };
 
 /* ---------- loading ---------- */
 const FILES = ['canyon.json', 'L0.webp', 'L1.webp', 'L2.webp', 'L3.webp', 'L4.webp', 'rockA.jpg', 'rockAN.jpg', 'rockB.jpg', 'rockBN.jpg', 'ground.jpg', 'groundN.jpg', 'pebbles.jpg',
   'scan1.jpg', 'scan1N.jpg', 'scan2.jpg', 'scan2N.jpg', 'sky.jpg', 'wave1.jpg', 'wave2.jpg', 'trees.webp', 'bed.png', 'night.json'];
-const TOTAL = 20061967; let got = 0;
+const TOTAL = 20109121; let got = 0;
 async function grab(name) {
   const r = await fetch('data/' + name); if (!r.ok) throw Error(name + ' ' + r.status);
   const rd = r.body.getReader(), parts = [];
@@ -53,7 +53,7 @@ async function image(blob, { srgb = true, wrap = true, aniso = 8 } = {}) {
 /* ---------- shader pieces ---------- */
 const COMMON = `
 precision highp float;
-uniform float uTime,uReal; uniform vec3 uSun; uniform vec3 uCam;
+uniform float uTime,uReal,uDusk,uTint,uSnow; uniform vec3 uSun; uniform vec3 uCam; uniform vec4 uPort; uniform mat3 uHueDay;
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float a=.5,r=0.;for(int i=0;i<4;i++){r+=a*vn(p);p=p*2.03+17.1;a*=.5;}return r;}
@@ -63,11 +63,22 @@ vec3 haze(vec3 v){                                     // colour of the air, see
   c=mix(c,vec3(.30,.25,.27),(1.-s)*.75);
   return c*.42+vec3(1.0,.42,.09)*pow(s,5.)*.34+vec3(1.5,.75,.22)*pow(s,40.)*.42;
 }
-vec3 air(vec3 c,vec3 p){
+vec3 paint(vec3 c){                                    // colours of this round, then evening
+  c=max(mix(c,uHueDay*c,uTint),0.);return mix(c,c*vec3(.25,.165,.36)+dot(c,vec3(.3,.55,.15))*vec3(.015,.012,.060),uDusk);
+}
+float port(vec3 p){                                     // the doorway in the stone ring: below 0 you look through it into the night
+  if(uPort.x<=0.||p.z>uPort.y)return 99.;vec3 e=cameraPosition,d=p-e;vec2 q=(e+d*(uPort.y-e.z)/d.z).xy-vec2(0.,uPort.z);
+  float a=atan(q.y,q.x);return length(q)-uPort.x*(1.+.10*sin(a*3.+uTime*.5)+.07*sin(a*7.-uTime*.8)+.04*sin(a*13.+uTime*1.1));
+}
+vec3 portRim(float d){return (vec3(2.6,1.35,.55)*exp(-d*2.2)+vec3(1.1,.30,.75)*exp(-d*.55)*.55)*smoothstep(0.,.5,uPort.x)*(1.+2.5*exp(-uPort.x*.7));}
+vec3 airP(vec3 c,vec3 p);
+vec3 air(vec3 c,vec3 p){return airP(paint(c),p);}
+vec3 airP(vec3 c,vec3 p){
+  float door=port(p);if(door<-uPort.w)discard;if(door<0.)return portRim(0.);
   vec3 d=p-uCam;float l=length(d);vec3 v=d/l;
   float low=exp(-max(p.y+2.6,0.)*.045);
   float f=1.-exp(-pow(max(l-3.,0.)*mix(mix(.0050,.0078,smoothstep(20.,60.,-uCam.z)),.0040,smoothstep(90.,150.,-uCam.z)),1.12)*(.35+.65*low));
-  return mix(c,haze(v),clamp(f,0.,.97));
+  return mix(c,paint(haze(v)),clamp(f,0.,.97))+(door<20.?portRim(door):vec3(0.));
 }`;
 const SKY = `
 uniform sampler2D tSky,tPic;uniform float uPic;uniform vec4 uPicR;
@@ -164,6 +175,7 @@ void main(){
       vec3 rr=al*(vec3(6.2,3.5,1.65)*max(dot(nr,uSun),0.)*sh+(mix(vec3(.30,.30,.40),vec3(1.5,.86,.44),fw*fw)+vec3(.12,.12,.15))*op*1.15+.045);
       c=mix(c,rr,rock);
     }
+    c=mix(c,vec3(.95,.90,.85)*(.35+.5*kd)*mix(.4,1.,deep),uSnow*smoothstep(.30,.62,N.y+(vn(vP.xz*2.3)-.5)*.3)*.9);
     gl_FragColor=vec4(air(c,vP),1.);return;
   }
   if(vL.z<.5){
@@ -192,13 +204,14 @@ void main(){
   vec3 real=alb*L;
   vec3 hv=normalize(uSun+V);float gloss=mix(18.,90.,wet);
   real+=vec3(1.6,.95,.5)*pow(max(dot(n,hv),0.),gloss)*sh*max(nl,0.)*mix(.10,1.6,wet);
+  real=mix(real,vec3(.95,.90,.85)*(.30+.55*up+.8*sun),uSnow*smoothstep(.45,.75,n.y+(vn(vP.xz*1.7)-.5)*.35)*(1.-wet)*.9);
   gl_FragColor=vec4(air(real,vP),1.);
 }`;
 
 /* ---------- water ---------- */
 const waterVS = `varying vec3 vP;varying vec4 vR;uniform mat4 uMirror;void main(){vP=position;vR=uMirror*vec4(position,1.);gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`;
 const waterFS = COMMON + `
-uniform sampler2D tMirror,tW1,tW2,tBed,tPb;varying vec3 vP;varying vec4 vR;
+`+dream.RIPPLES+`uniform sampler2D tMirror,tW1,tW2,tBed,tPb;varying vec3 vP;varying vec4 vR;
 vec2 nrm(sampler2D t,vec2 p){return texture2D(t,p).xy*2.-1.;}
 // waves are carried by the current: two copies slide along and take turns, so they never stretch
 vec2 flow(vec2 p,vec2 f,float sc,float spd){
@@ -228,7 +241,7 @@ void main(){
     }
     rk*=cut;
   }
-  w=mix(w,w*.35,cut);
+  w=mix(w,w*.35,cut);vec3 rip=ripples(p);w+=rip.xy*2.6;
   vec3 n=normalize(vec3(w.x*.155*calmer+rk*.05*(vn(p*3.)-.5),1.,w.y*.155*calmer+rk*(lip*.14-.05)));
   float nv=max(dot(n,V),0.);float F=.02+.98*pow(1.-nv,5.);F=mix(F,F*.82,smoothstep(20.,90.,l));
   // the mirror image, broken up by the ripples and drawn out toward the eye
@@ -249,18 +262,19 @@ void main(){
   float toSun=pow(max(dot(reflect(-V,vec3(0.,1.,0.)),uSun),0.),7.);   // the bright path under the sun
   vec3 teal=mix(vec3(.010,.060,.066),vec3(.035,.125,.125),vn(p*vec2(3.,1.2)))*(.8+.4*lip);teal=mix(teal,vec3(.15,.125,.095),.55*(1.-smoothstep(.0,.35,depth)));
   body=mix(body,teal,cut*.94);
-  vec3 c=mix(body,refl,clamp(F,0.,1.)*mix(1.,.62,cut));
-  vec3 cream=mix(vec3(.20,.21,.18),vec3(.72,.54,.29),smoothstep(.10,.75,toSun));
+  body=paint(body);vec3 c=mix(body,refl,clamp(F,0.,1.)*mix(1.,.62,cut));
+  vec3 cream=mix(vec3(.20,.21,.18),vec3(.72,.54,.29),smoothstep(.10,.75,toSun));cream=paint(cream);
   c=mix(c,cream,min(lip*cut,1.)*(.22+.66*smoothstep(.05,.6,toSun)));c=mix(c,cream*vec3(1.05,.80,.55)*.8,(cut-rk)*.45*smoothstep(.1,.7,toSun));
   c*=1.-rk*edge*.62;
+  c+=vec3(1.0,.66,.34)*rip.z*.16;
   // sun sparkle, softer with distance
   vec3 h=normalize(V+uSun);float nh=max(dot(n,h),0.);float gl=mix(900.,190.,smoothstep(4.,70.,l));
-  c+=vec3(1.9,1.10,.48)*(pow(nh,gl)*2.6+pow(nh,gl*.12)*.05)*smoothstep(3.,12.,-vP.z);
+  c+=paint(vec3(1.9,1.10,.48))*(1.-uDusk)*(pow(nh,gl)*2.6+pow(nh,gl*.12)*.05)*smoothstep(3.,12.,-vP.z);
   // thin broken foam where water meets rock
   float lap=sin(depth*26.-uTime*1.1+vn(p*1.7)*5.)*.5+.5;float ed=1.-smoothstep(.0,.20,depth);
   float lace=smoothstep(.52,.78,vn(p*7.+w*1.5)*.6+vn(p*17.+w*2.)*.4+ed*.16);
-  c=mix(c,vec3(.82,.66,.52),lace*ed*(.2+.5*lap)*.42*(1.-cut));
-  gl_FragColor=vec4(air(c,vP),1.);
+  c=mix(c,paint(vec3(.82,.66,.52)),lace*ed*(.2+.5*lap)*.42*(1.-cut));
+  gl_FragColor=vec4(airP(c,vP),1.);
 }`;
 
 /* ---------- trees, birds, sky dome ---------- */
@@ -303,19 +317,28 @@ const fallFS = COMMON + `varying vec2 vF;varying vec3 vP;uniform float uClip,uH;
 const mistVS = `attribute vec4 iM;varying vec2 vQ;varying float vA;varying vec3 vP;uniform float uTime;void main(){
   float t=fract(uTime*.045+iM.w);vec3 c=iM.xyz+vec3(sin(iM.w*40.+uTime*.2)*1.2,t*4.6,t*3.);float z=2.2+t*5.;vA=smoothstep(0.,.2,t)*(1.-t)*(1.-t);
   vec3 r=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]);vP=c+r*position.x*z+vec3(0,1,0)*position.y*z*.8;vP.y=max(vP.y,-2.6);vQ=position.xy;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
-const mistFS = COMMON + `varying vec2 vQ;varying float vA;varying vec3 vP;void main(){float r=length(vQ);float a=smoothstep(1.,.0,r)*vA*(.55+.6*fbm(vP.xy*.7+uTime*.12));gl_FragColor=vec4(vec3(.98,.76,.55),a*.42);}`;
+const mistFS = COMMON + `varying vec2 vQ;varying float vA;varying vec3 vP;void main(){float r=length(vQ);float a=smoothstep(1.,.0,r)*vA*(.55+.6*fbm(vP.xy*.7+uTime*.12));gl_FragColor=vec4(paint(vec3(.98,.76,.55)),a*.42);}`;
 const skyVS = `varying vec3 vD;void main(){vD=position;vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position=p.xyww;}`;
-const skyFS = COMMON + SKY + `uniform float uDisc;varying vec3 vD;void main(){gl_FragColor=vec4(sky(normalize(vD),uDisc),1.);}`;
+const skyFS = COMMON + SKY + `uniform float uDisc;varying vec3 vD;void main(){
+  vec3 v=normalize(vD);float door=port(cameraPosition+v*900.);if(door<-uPort.w)discard;if(door<0.){gl_FragColor=vec4(portRim(0.),1.);return;}
+  float sink=.40*smoothstep(0.,.8,uDusk),y=max(v.y,0.);vec3 c=paint(sky(sink>0.?normalize(v+vec3(0.,sink,0.)):v,uDisc))*(1.+uDusk*1.2);
+  if(uDusk>0.){                                          // the sun has gone: afterglow below, night above, and the first stars
+    float side=exp(-pow(atan(v.x,-v.z)*1.1,2.));vec3 g=mix(vec3(1.05,.30,.16)*(.35+.75*side),vec3(.36,.10,.32),smoothstep(0.,.17,y));g=mix(g,vec3(.030,.026,.125),smoothstep(.10,.52,y));g=max(mix(g,uHueDay*g,uTint*.8),0.);
+    c=mix(c,g+c*.35,smoothstep(.30,1.,uDusk));
+    float az=atan(v.x,-v.z),el=asin(clamp(v.y,-1.,1.));for(int i=0;i<2;i++){float k=i==0?26.:66.;vec2 s=vec2(az*cos(el*.8)*k,el*k),f=fract(s)-.5,id=floor(s);float h=hash(id+float(i)*7.),b=hash(id+4.),r=length(f-(vec2(hash(id+3.),hash(id+5.))-.5)*.6),px=fwidth(s.y)*1.1,ra=max(.03+.05*b*b*b,px);
+      c+=vec3(.9,.88,1.2)*(1.-smoothstep(0.,ra*1.5,r))*step(.80,h)*(.58+.42*sin(uTime*(.6+2.*b)+h*60.))*smoothstep(.45+.4*b,1.,uDusk)*smoothstep(.10,.40,y)*(.4+2.*b*b*b);}}
+  gl_FragColor=vec4(c+(door<20.?portRim(door):vec3(0.)),1.);}`;
 
 /* ---------- the picture ---------- */
-const paperVS = `attribute float aS;varying vec2 vUV;varying float vS,vD;varying vec2 vI;uniform vec4 uRect;uniform float uFlat;
-void main(){vUV=uv;vI=mix(uRect.xy,uRect.zw,vec2(uv.x,1.-uv.y));vS=aS;vec3 q=position;if(uFlat<1.)q*=pow(-q.z/5.2,uFlat-1.);vec4 m=viewMatrix*vec4(q,1.);vD=uFlat<1.?9.:-m.z;gl_Position=projectionMatrix*m;}`;
+const paperVS = `attribute float aS;varying vec2 vUV;varying float vS,vD;varying vec2 vI;varying vec3 vW;uniform vec4 uRect;uniform float uFlat;
+void main(){vUV=uv;vI=mix(uRect.xy,uRect.zw,vec2(uv.x,1.-uv.y));vS=aS;vec3 q=position;if(uFlat<1.)q*=pow(-q.z/5.2,uFlat-1.);vW=q;vec4 m=viewMatrix*vec4(q,1.);vD=uFlat<1.?9.:-m.z;gl_Position=projectionMatrix*m;}`;
 // The last pass applies a film curve; undo it here so the picture keeps its exact colours.
 const paperFS = COMMON + `
-uniform sampler2D tP;uniform float uFront,uKeep,uFlat;varying vec2 vUV,vI;varying float vS,vD;
+uniform sampler2D tP;uniform float uFront,uKeep,uFlat;uniform vec2 uOpen;varying vec3 vW;varying vec2 vUV,vI;varying float vS,vD;
 vec3 unfilm(vec3 y){y=min(y,vec3(.985));vec3 A=2.51-y*2.43,B=.03-y*.59,C=-y*.14;return (-B+sqrt(max(B*B-4.*A*C,0.)))/(2.*A);}
 void main(){
   if(uFlat<1.&&uKeep<.5&&length(vI/800.-1.)>.9)discard;
+  if(uKeep<.5&&uOpen.x>.001){vec3 v=vW-uCam;if(length(v.xy/-v.z)<uOpen.x+uOpen.y*.5)discard;}
   vec4 t=texture2D(tP,vUV);float a=t.a;
   float e=(uFront-log(vS))*2.3+uKeep*50.;                // >0: still picture, <0: already 3D
   a*=smoothstep(0.,1.,e);
@@ -324,6 +347,21 @@ void main(){
   vec3 c=unfilm(t.rgb);
   gl_FragColor=vec4(c,a);
 }`;
+// The opening cut into the picture: sheets of paper around a hole, each one a little deeper. uOpen: hole size, width of all sheets
+const cutVS = `varying vec3 vW;uniform mat4 uInv;void main(){vec4 a=uInv*vec4(position.xy*2.,1.,1.);vW=a.xyz/a.w;gl_Position=vec4(position.xy*2.,0.,1.);}`;
+const cutFS = COMMON + `uniform vec2 uOpen;varying vec3 vW;
+float rim(vec2 a,float k,float r){float n=vn(a*2.1+k*5.3)-.5+.55*(vn(a*5.3+k*9.1)-.5)+.22*(vn(a*13.+k*3.7)-.5);return uOpen.x+uOpen.y*k/7.+n*uOpen.y*.62;}
+void main(){
+  vec3 d=vW-uCam;if(d.z>-.01)discard;vec2 q=d.xy/-d.z;float r=length(q),w=max(uOpen.y,.02);vec2 a=q/max(r,1e-4);float px=fwidth(r);
+  if(uOpen.x<.001||r>uOpen.x+w*1.9)discard;
+  float e0=rim(a,0.,r);vec4 c=vec4(0.,0.,0.,.62*exp(-max(e0-r,0.)/(w*.34))*smoothstep(uOpen.x*.2,uOpen.x*.8,r));           // the shadow the paper throws into the canyon
+  for(int i=0;i<7;i++){float k=float(i),e=rim(a,k,r),on=smoothstep(-px,px,r-e);if(on<=0.)continue;
+    float next=rim(a,k+1.,r),f=k/6.;vec3 s=mix(mix(vec3(.60,.20,.035),vec3(.66,.36,.17),smoothstep(0.,.45,f)),vec3(.62,.57,.50),smoothstep(.35,.9,f));
+    s*=.94+.10*vn(q*vec2(60.,190.)+k*9.);s*=.40+.60*(1.-exp(-max(next-r,0.)/(w*.075)));s*=.78+.30*dot(a,normalize(vec2(-.5,-.8)))*-1.*.5+.16;
+    s+=vec3(.55,.36,.16)*(1.-smoothstep(0.,w*.018+px,r-e))*.55;                                                                 // its lit edge
+    c=mix(c,vec4(s,1.),on);}
+  float out_=rim(a,7.,r),o=smoothstep(-px,px,r-out_);c=mix(c,vec4(0.),o);                                                     // past the last sheet the picture itself goes on
+  gl_FragColor=c;}`;
 const wallFS = COMMON + `uniform float uA,uNight;varying vec3 vP;
 vec3 unfilm(vec3 y){vec3 A=2.51-y*2.43,B=.03-y*.59,C=-y*.14;return (-B+sqrt(max(B*B-4.*A*C,0.)))/(2.*A);}
 vec3 wallCol(vec2 p){
@@ -341,12 +379,12 @@ const quadVS = `varying vec2 vUV;void main(){vUV=uv;gl_Position=vec4(position.xy
 const brightFS = `precision highp float;varying vec2 vUV;uniform sampler2D t;uniform vec2 px;void main(){vec3 c=vec3(0);for(int i=0;i<4;i++){vec2 o=vec2(i<2?-1:1,(i==0||i==2)?-1:1);vec3 s=min(texture2D(t,vUV+o*px).rgb,vec3(14.));c+=s/(1.+.15*max(s.r,max(s.g,s.b)));}c*=.25;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(.75,2.,l),1.);}`;
 const blurFS = `precision highp float;varying vec2 vUV;uniform sampler2D t;uniform vec2 d;void main(){vec3 c=texture2D(t,vUV).rgb*.1964;vec2 a=d*1.411,b=d*3.294,e=d*5.176;c+=(texture2D(t,vUV+a).rgb+texture2D(t,vUV-a).rgb)*.2969+(texture2D(t,vUV+b).rgb+texture2D(t,vUV-b).rgb)*.0945+(texture2D(t,vUV+e).rgb+texture2D(t,vUV-e).rgb)*.0104;gl_FragColor=vec4(c,1.);}`;
 const rayFS = `precision highp float;varying vec2 vUV;uniform sampler2D t;uniform vec2 sun;float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}void main(){vec2 d=(sun-vUV)*.85/28.;vec2 p=vUV+d*h(gl_FragCoord.xy);vec3 c=vec3(0);float w=1.;for(int i=0;i<28;i++){c+=texture2D(t,p).rgb*w;w*=.955;p+=d;}gl_FragColor=vec4(c/16.,1.);}`;
-const outFS = `precision highp float;varying vec2 vUV;uniform sampler2D t,b1,b2,ray;uniform float uFx,uRay,uTime,uFlash,uFast,uDream;uniform vec2 px,uAt;
+const outFS = `precision highp float;varying vec2 vUV;uniform sampler2D t,b1,b2,ray;uniform float uFx,uRay,uTime,uFast,uDream;uniform vec2 px,uAt;
 vec3 film(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 float L(vec3 c){return sqrt(dot(c,vec3(.3,.59,.11)));}
 vec3 glow;float vig;
-vec3 S(vec2 u){return film((texture2D(t,u).rgb*(1.+uFlash*uFlash*5.)+glow*(1.+uFlash*4.))*vig);}
+vec3 S(vec2 u){return film((texture2D(t,u).rgb+glow)*vig);}
 void main(){
   vec2 q=vUV-.5;vig=1.-uFx*dot(q,q)*.55;
   glow=uFx*(texture2D(b1,vUV).rgb*.07+texture2D(b2,vUV).rgb*.09+texture2D(ray,vUV).rgb*uRay*.12);
@@ -357,7 +395,6 @@ void main(){
   g=clamp(g/(min(abs(g.x),abs(g.y))+max((a+b+c+d)*.03,.008)),-6.,6.)*px;vec3 s=.5*(S(vUV-g/6.)+S(vUV+g/6.)),s2=s*.5+.25*(S(vUV-g*.5)+S(vUV+g*.5));
   float l2=L(s2);vec3 col=(l2<lo||l2>hi)?s:s2;col=mix(m,col,smoothstep(.05,.14,hi-lo)*smoothstep(.0,.25,uFx));
   if(uFast>.02){vec3 z=vec3(0.);float n=h(gl_FragCoord.xy);for(int i=0;i<7;i++){float k=(float(i)+n)/7.;z+=S(vUV+(uAt-vUV)*k*.13*uFast);}col=mix(col,z/7.,smoothstep(.05,.45,length(vUV-uAt))*min(1.,uFast*1.6));}   // speed
-  if(uFlash>.001){float d=length((vUV-uAt)*vec2(1.,.8));col=mix(col,vec3(1.,.90,.70),smoothstep(0.,1.,uFlash*1.45-d*1.3*(1.-uFlash)-.30*(1.-uFlash)));}
   col=mix(col*12.92,1.055*pow(max(col,1e-5),vec3(1./2.4))-.055,step(.0031308,col));
   col+=(h(vUV*vec2(913.,717.)+fract(uTime))-.5)*(.005+.011*uFx);
   gl_FragColor=vec4(col,1.);
@@ -365,11 +402,11 @@ void main(){
 
 /* ---------- build ---------- */
 const mat = (vs, fs, uniforms = {}, o = {}) => new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: fs, uniforms: { ...U, ...uniforms }, ...o });
-const river = {}; let farSide, back, night, dayOnly = [], layers = [], wall, water, skyDome, shadowRT;
+const river = {}; let farSide, falls = [], cut, back, night, dayOnly = [], bed, layers = [], wall, water, skyDome, shadowRT;
 const fsq = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), fsScene = new THREE.Scene(), fsCam = new THREE.Camera(); fsq.frustumCulled = false; fsScene.add(fsq);
 const pass = { bright: mat(quadVS, brightFS, { t: { value: null }, px: { value: new THREE.Vector2() } }), blur: mat(quadVS, blurFS, { t: { value: null }, d: { value: new THREE.Vector2() } }),
   ray: mat(quadVS, rayFS, { t: { value: null }, sun: { value: new THREE.Vector2() } }),
-  out: mat(quadVS, outFS, { t: { value: null }, b1: { value: null }, b2: { value: null }, ray: { value: null }, uFx: { value: 0 }, uRay: { value: 1 }, uFlash: { value: 0 }, uFast: { value: 0 }, uDream: { value: 0 }, uAt: { value: new THREE.Vector2(.5, .5) }, px: { value: new THREE.Vector2() } }) };
+  out: mat(quadVS, outFS, { t: { value: null }, b1: { value: null }, b2: { value: null }, ray: { value: null }, uFx: { value: 0 }, uRay: { value: 1 }, uFast: { value: 0 }, uDream: { value: 0 }, uAt: { value: new THREE.Vector2(.5, .5) }, px: { value: new THREE.Vector2() } }) };
 for (const k in pass) { pass[k].depthTest = pass[k].depthWrite = false; }
 const rt = (w, h, depth) => new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, depthBuffer: !!depth, generateMipmaps: false });
 const RT = { main: rt(4, 4, 1), mirror: rt(4, 4, 1), a: rt(4, 4), a2: rt(4, 4), b: rt(4, 4), b2: rt(4, 4), ray: rt(4, 4) };
@@ -414,10 +451,10 @@ async function build() {
     for (const F of J.falls) { const n = F.y.length, pos = [], f = [], ix = [], H = F.y[0] - WATER;
       for (let i = 0; i < n; i++) for (let j = 0; j < 5; j++) { const x = j / 2 - 1, w = F.w * (1 + .35 * i / n); pos.push(F.x + x * w, F.y[i], -F.s[i] - .5 * x * x); f.push(x, i / (n - 1)); if (i < n - 1 && j < 4) { const k = i * 5 + j; ix.push(k, k + 5, k + 1, k + 1, k + 5, k + 6); } }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aF', new THREE.Float32BufferAttribute(f, 2)); g.setIndex(ix);
-      const m = new THREE.Mesh(g, mat(fallVS, fallFS, { uH: u(H) }, { transparent: true, depthWrite: false, side: THREE.DoubleSide })); m.renderOrder = 6; world.add(m);
+      const m = new THREE.Mesh(g, mat(fallVS, fallFS, { uH: u(H) }, { transparent: true, depthWrite: false, side: THREE.DoubleSide })); m.renderOrder = 6; world.add(m); falls.push(m);
       for (let k = 0; k < 9; k++) mist.push(F.x + (k % 3 - 1) * F.w * .8, WATER + .2, -F.s[n - 1] + .8, (k * .1117 + F.x * .37 + 20) % 1); }
     const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.setAttribute('iM', new THREE.InstancedBufferAttribute(new Float32Array(mist), 4)); g.instanceCount = mist.length / 4;
-    const m = new THREE.Mesh(g, mat(mistVS, mistFS, {}, { transparent: true, depthWrite: false })); m.frustumCulled = false; m.renderOrder = 7; world.add(m); }
+    const m = new THREE.Mesh(g, mat(mistVS, mistFS, {}, { transparent: true, depthWrite: false })); m.frustumCulled = false; m.renderOrder = 7; world.add(m); falls.push(m); }
   dayOnly = world.children.slice();
   // sky and water
   skyDome = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24), mat(skyVS, skyFS, { tSky: u(T.sky), uDisc: u(1), tPic: u(T.L4), uPic: u(1), uPicR: u(new THREE.Vector4(J.layers[4].x0, J.layers[4].y0, J.layers[4].x1, J.layers[4].y1)) }, { side: THREE.BackSide, depthWrite: false, depthFunc: THREE.LessEqualDepth })); skyDome.frustumCulled = false; skyDome.renderOrder = 5; world.add(skyDome);
@@ -442,27 +479,43 @@ async function build() {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('aS', new THREE.BufferAttribute(S, 1)); g.setIndex(ix);
     const m = new THREE.Mesh(g, mat(paperVS, paperFS, { tP: u(T['L' + i]), uKeep: u(i === 0 ? 1 : 0), uRect: u(new THREE.Vector4(L.x0, L.y0, L.x1, L.y1)) }, { transparent: true, side: THREE.DoubleSide })); m.renderOrder = 10 - i; m.frustumCulled = false; paper.add(m); return m;
   });
+  cut = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat(cutVS, cutFS, { uInv: u(new THREE.Matrix4()) }, { transparent: true, depthTest: false, depthWrite: false })); cut.frustumCulled = false; cut.renderOrder = 9.4; paper.add(cut);
   { const z = 5.2, g = new THREE.PlaneGeometry(1600, 1600); wall = new THREE.Mesh(g, mat(`varying vec3 vP;void main(){vP=position/${(HALF * z).toFixed(4)};gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`, wallFS, { uA: u(1) }, { transparent: true })); wall.position.z = -z; wall.renderOrder = 9.5; paper.add(wall);
     back = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), mat(`varying vec3 vP;uniform float uFlat;void main(){vP=vec3(position.xy,-90.);vec3 q=vP;q*=pow(90./5.2,uFlat-1.);gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}`, backFS, { tSky: u(T.sky), tPic: u(T.L4), uPic: u(1), uPicR: skyDome.material.uniforms.uPicR }, { transparent: true })); back.renderOrder = 1; back.frustumCulled = false; paper.add(back);
     }
-  night = await dream.build(await blobs['night.json'].text(), gl, mat, U, COMMON, T.trees);
+  night = await dream.build(await blobs['night.json'].text(), gl, mat, U, COMMON, T.trees); world.add(night.paper, night.dusk); setRound(0);
+  night.event = (name, level) => name === 'whale' ? sound.whale(level) : sound.splash();
+  { const c = document.createElement('canvas'), i = T.bed.image, x = c.getContext('2d', { willReadFrequently: true }); c.width = i.width; c.height = i.height; x.drawImage(i, 0, 0); bed = x.getImageData(0, 0, c.width, c.height); }
   for (const k in T) gl.initTexture(T[k]);
 }
 
+/* ---------- rounds ---------- */
+// Every time you fly through the carving the next round begins. night and day: how the colours change, whales: how many jump, fall: 1 snow, 2 petals, 3 sparks
+const ROUNDS = [
+  { name: '', night: [1, 0, 0, 0, 1, 0, 0, 0, 1], day: [1, 0, 0, 0, 1, 0, 0, 0, 1], whales: 1, fall: 0 },
+  { name: 'winter', night: [.644, .694, -.336, .427, 1.055, -.115, .421, .509, .625], day: [.45, .36, .06, .20, .66, .10, .18, .46, .62], whales: 1, fall: 1, snow: true },
+  { name: 'two whales', night: [1.247, .886, -1.003, .27, .953, .082, -.139, .014, .689], day: [.30, .24, .02, .42, .66, .10, .22, .36, .42], whales: 2, fall: 2 },
+  { name: 'fire', night: [.57, .953, .082, .217, 1.039, -.321, -.048, .075, .297], day: [1.02, .06, 0, .09, .62, .16, .27, .14, .60], whales: 3, fall: 3 }
+];
+let round = ROUNDS[0];
+function setRound(n) { round = ROUNDS[n % ROUNDS.length]; U.uHue.value.set(...round.night); U.uHueDay.value.set(...round.day); night.round(round); }
+
 /* ---------- camera ---------- */
-const KEY = [[0, 0], [0.0492, 0.9], [0.1034, 3.2], [0.1585, 7], [0.2204, 14], [0.2925, 29], [0.3645, 54], [0.4323, 88], [0.5001, 126], [0.5595, 158], [0.6061, 188], [.64, RING], [.70, 241], [.78, 268], [.86, 294], [.93, 319], [.97, 332], [1, END]];
+const KEY = [[0, 0], [0.0438, 0.9], [0.0920, 3.2], [0.1410, 7], [0.1961, 14], [0.2603, 29], [0.3243, 54], [0.3847, 88], [0.4450, 126], [0.4978, 158], [0.5393, 188], [.5695, RING], [.615, 239], [.665, 252], [.72, 264], [.78, 278], [.83, 292], [.90, 312], [.955, 329], [1, END]];
 const M = KEY.map((k, i) => { if (!i) return 6; if (i === KEY.length - 1) return 150; const a = (k[1] - KEY[i - 1][1]) / (k[0] - KEY[i - 1][0]), b = (KEY[i + 1][1] - k[1]) / (KEY[i + 1][0] - k[0]); return 2 * a * b / (a + b); });
 function along(p) { let i = 0; while (i < KEY.length - 2 && p > KEY[i + 1][0]) i++; const [a, y0] = KEY[i], [b, y1] = KEY[i + 1], h = b - a, t = (p - a) / h, t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * y0 + (t3 - 2 * t2 + t) * h * M[i] + (-2 * t3 + 3 * t2) * y1 + (t3 - t2) * h * M[i + 1]; }
 const dip = (s, at, w) => Math.exp(-(((s - at) / w) ** 2));
 const height = s => -1.25 * smooth(2, 12, s) + .9 * smooth(38, 62, s) + 1.9 * smooth(66, 98, s) + 3.4 * smooth(98, 130, s) - 1.0 * smooth(134, 166, s) + 4.6 * smooth(172, 206, s) - .45 * dip(s, 27, 9) - .9 * dip(s, 74, 13);   // the dips skim the water
 const eye = new THREE.Vector3(), look = new THREE.Vector3(), mouse = { x: 0, y: 0, sx: 0, sy: 0 };
 let W = 0, H = 0, dpr = 1, p = 0, want = 0, rush = 0;   // rush: 0 to 1, how fast the visitor is flying
+function stage(s, dark) {                               // what is on show, by day or by night
+  paper.visible = s < 5.6 || dark; wall.visible = s < 3.4 || dark; back.visible = dark; cut.visible = !dark && s > .5;
+  layers.forEach((l, i) => l.visible = i < 4 && (dark || s < [5.6, 3.6, 3.6, 3.6][i]));
+  wall.material.depthTest = wall.material.depthWrite = !dark;
+}
 function place(p) {
   const s = along(p), a = W / H, start = a >= 1 ? .5 : .5 / a, dark = s >= RING;
-  paper.visible = s < 9 || dark; wall.visible = s < 3.4 || dark; back.visible = dark;
-  layers.forEach((l, i) => l.visible = i < 4 && (dark || s < [5.6, 9, 9, 9][i]));
-  wall.material.depthTest = wall.material.depthWrite = !dark;
-  if (dark) { placeNight(END - s, a, start); return s; }
+  stage(s, dark); if (dark) { placeNight(END - s, a, start); return s; }
   const on = smooth(4, 13, s), cx = q => { let a = 0; for (const o of [-3, -1.5, 0, 1.5, 3]) a += riverAt(river.c, q + o); return a / 5; };
   eye.set(cx(s) * on, height(s), -s); const f = 9 + s * .07;
   look.set(cx(s + f) * on * .85, height(s) * .8 + height(s + f) * .2 + .4 * smooth(10, 40, s) + 5.2 * smooth(112, 158, s) - 3.6 * smooth(172, 210, s), -s - f);
@@ -472,21 +525,23 @@ function place(p) {
   const end = a >= 1 ? (a > 1.5 ? .46 : .55) : Math.min(.62, .5 / a), last = a >= 1.25 ? .53 : Math.min(.95, .52 / a), t0 = start + (end - start) * smooth(2, 16, s);
   lens(t0 + (last - t0) * smooth(118, 160, s) + .28 * smooth(180, 214, s), a);
   U.uFront.value = 5.6 - 5.2 * smooth(1.6, 9.2, s); U.uFlat.value = 1; wall.material.uniforms.uA.value = 1 - smooth(2.2, 3.4, s); U.uNight.value = 0;
-  U.uGrow.value.set(s, smooth(.5, 5.5, s)); dayOnly.forEach(o => o.visible = s > .5);
+  night.dusk.visible = s > 100; U.uGrow.value.set(s, smooth(.7, 4.2, s)); dayOnly.forEach(o => o.visible = s > .5); falls.forEach(o => o.visible = s > 5);
+  { const hole = .355 * 5.8 / Math.max(5.8 - s, .5), t = smooth(.55, 3.1, s); U.uOpen.value.set(hole * t * (.80 + .20 * t), hole * .30 * Math.min(1, t * 3)); cut.material.uniforms.uInv.value.copy(camera.matrixWorld).multiply(camera.projectionMatrixInverse); }
   farSide.visible = s > 6;
-  U.uReal.value = smooth(48, 112, s); skyDome.material.uniforms.uPic.value = 1 - smooth(9, 44, s);
+  U.uReal.value = smooth(48, 112, s); U.uDusk.value = smooth(92, 192, s); U.uTint.value = smooth(1.5, 26, s); U.uSnow.value = round.snow ? smooth(3, 40, s) : 0; skyDome.material.uniforms.uPic.value = 1 - smooth(9, 44, s);
   return s;
 }
 function lens(t, a) { camera.fov = 2 * Math.atan(t * (1 + rush * .16)) * 180 / Math.PI; camera.aspect = a; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); }
 // Night: the camera is d metres in front of the point where the ride begins, and ends exactly on it.
 const path0 = d => dream.path(Math.max(0, d - 7))[0] - dream.path(d)[0];   // where the way bends next
 function placeNight(d, a, start) {
+  night.side = 4 * clamp((1.3 - a) / .6); night.move(d, U.uTime.value);       // nearer the middle on a narrow screen
   const [x, y] = dream.path(d), m = smooth(0, 6, d), near = path0(d); eye.set(x + mouse.sx * .5 * m, y + mouse.sy * .32 * m, d);
   const f = 9, far = smooth(0, 30, d), k = 9 / (d + 5.2), tilt = a >= 1 ? .13 : .17;     // look at the carving, a little above it, and a little along the way
-  look.set((-x * k * .75 + near * .45) * far, (height(f) * .2) * (1 - far) + (y - y * k * .55 + tilt * 9 * smooth(12, 40, d)) * far, d - f);
+  look.set((-x * k * .75 + near * .45) * far, (height(f) * .2) * (1 - far) + (y - y * k * .55 + tilt * 9 * smooth(12, 40, d) + night.lift * 9) * far, d - f);
   const lean = -near * .055 * far; camera.position.copy(eye); camera.up.set(Math.sin(lean), Math.cos(lean), 0); camera.lookAt(look);
-  const wide = a >= 1 ? .60 : Math.min(.84, .5 / a); lens(start + (wide - start) * smooth(2, 30, d), a);
-  U.uFront.value = 9; U.uFlat.value = .02; wall.material.uniforms.uA.value = 1; U.uNight.value = smooth(1.2, 17, d); U.uReal.value = 0;
+  const wide = a >= 1 ? .60 : Math.min(.84, .5 / a), door = (a >= 1.25 ? .53 : Math.min(.95, .52 / a)) + .28; lens(start + (wide + (door - wide) * smooth(96, 120, d) - start) * smooth(2, 30, d), a);
+  U.uDusk.value = 0; U.uFront.value = 9; U.uFlat.value = .02; U.uOpen.value.set(0, 0); wall.material.uniforms.uA.value = 1; U.uNight.value = smooth(1.2, 17, d); U.uReal.value = 0;
 }
 
 /* ---------- drawing ---------- */
@@ -498,48 +553,95 @@ function size() {
 function draw(m, target, set) { for (const k in set) m.uniforms[k].value = set[k]; fsq.material = m; gl.setRenderTarget(target); gl.render(fsScene, fsCam); }
 const v2 = (x, y) => new THREE.Vector2(x, y), sunP = new THREE.Vector3();
 const dreamscape = cam => { gl.render(night.solid, cam); gl.render(paper, cam); gl.render(night.glow, cam); };   // the carving hangs in the middle of it
+const dayQ = new THREE.Quaternion(), dayP = new THREE.Matrix4(), dayI = new THREE.Matrix4();
+function reflect(level) {                                 // the same scene from an eye mirrored in the water
+  flip.elements[13] = 2 * level; mirrorCam.projectionMatrix.copy(camera.projectionMatrix); mirrorCam.matrixAutoUpdate = false; mirrorCam.matrixWorldAutoUpdate = false;
+  mirrorCam.matrixWorld.multiplyMatrices(flip, camera.matrixWorld).multiply(new THREE.Matrix4().makeScale(1, -1, 1)); mirrorCam.matrixWorldInverse.copy(mirrorCam.matrixWorld).invert(); mirrorCam.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
+  uMirror.value.copy(bias).multiply(mirrorCam.projectionMatrix).multiply(mirrorCam.matrixWorldInverse); U.uClip.value = level - .02; gl.setRenderTarget(RT.mirror);
+}
+function drawNight() {
+  reflect(NIGHTW); gl.clear(); night.uMir.value.copy(uMirror.value); night.tMir.value = null; night.lake.visible = wall.visible = false; dreamscape(mirrorCam); night.lake.visible = wall.visible = true; night.tMir.value = RT.mirror.texture; U.uClip.value = -99;
+  gl.setRenderTarget(RT.main); gl.clear(); dreamscape(camera);
+}
 function frame(time) {
-  U.uTime.value = time; const s = place(p);
-  // what the water reflects: the same scene from a mirrored eye
-  const dark = s >= RING, dreaming = dark && U.uNight.value > 0;
-  if (s >= .5 && !dark || dreaming) {
-    flip.elements[13] = 2 * (dark ? NIGHTW : WATER);
-    mirrorCam.projectionMatrix.copy(camera.projectionMatrix); mirrorCam.matrixAutoUpdate = false; mirrorCam.matrixWorldAutoUpdate = false;
-    mirrorCam.matrixWorld.multiplyMatrices(flip, camera.matrixWorld).multiply(new THREE.Matrix4().makeScale(1, -1, 1)); mirrorCam.matrixWorldInverse.copy(mirrorCam.matrixWorld).invert(); mirrorCam.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
-    uMirror.value.copy(bias).multiply(mirrorCam.projectionMatrix).multiply(mirrorCam.matrixWorldInverse); gl.setRenderTarget(RT.mirror); gl.clear();
-    if (dark) { night.move(END - s, time); night.uMir.value.copy(uMirror.value); night.tMir.value = null; night.lake.visible = wall.visible = false; U.uClip.value = NIGHTW - .02; dreamscape(mirrorCam); night.lake.visible = wall.visible = true; night.tMir.value = RT.mirror.texture; }
-    else { water.visible = false; U.uClip.value = WATER - .02; skyDome.material.uniforms.uDisc.value = .5; gl.render(world, mirrorCam); water.visible = true; skyDome.material.uniforms.uDisc.value = 1; }
-    U.uClip.value = -99;
+  U.uTime.value = time; const now = along(p), dark = now >= RING, open = dark ? 0 : smooth(150, 200, now); U.uPort.value.x = 0;
+  if (open > 0) {                                         // draw the night first; the canyon leaves a hole for it inside the stone ring
+    place(p); dayQ.copy(camera.quaternion); dayP.copy(camera.projectionMatrix); dayI.copy(camera.projectionMatrixInverse); stage(now, true); placeNight(END - now, W / H, .5);
+    camera.quaternion.slerpQuaternions(dayQ, camera.quaternion.clone(), smooth(196, 221.5, now)); camera.updateMatrixWorld(); camera.projectionMatrix.copy(dayP); camera.projectionMatrixInverse.copy(dayI); drawNight();
   }
-  gl.setRenderTarget(RT.main); gl.clear();
-  if (dreaming) dreamscape(camera); else { if (!dark) gl.render(world, camera); if (paper.visible) { gl.clearDepth(); gl.render(paper, camera); } }
-  const w = RT.main.width, h = RT.main.height, fx = dark ? smooth(1.5, 24, END - s) : smooth(1.2, 9, s), flash = (calm ? .35 : 1) * smooth(196, 224, s) * (1 - smooth(RING, RING + 13, s));
+  const s = place(p);
+  if (dark && U.uNight.value > 0) drawNight();
+  else if (dark) { gl.setRenderTarget(RT.main); gl.clear(); gl.render(paper, camera); }
+  else {
+    U.uPort.value.x = 15.5 * open; U.uPort.value.w = 3 * Math.exp(-3 * open);      // it starts as a spark
+    if (s >= .5) {
+      reflect(WATER); if (open > 0) gl.clearDepth(); else gl.clear(); water.visible = false; skyDome.material.uniforms.uDisc.value = .5; gl.render(world, mirrorCam); water.visible = true; skyDome.material.uniforms.uDisc.value = 1; U.uClip.value = -99;
+    }
+    gl.setRenderTarget(RT.main); if (open > 0) gl.clearDepth(); else gl.clear(); gl.render(world, camera);
+    if (paper.visible) { gl.clearDepth(); gl.render(paper, camera); }
+  }
+  night.weather(dark ? smooth(4, 20, END - s) : smooth(5, 26, s), dark ? 1 : U.uDusk.value); gl.render(night.fall, camera);
+  const w = RT.main.width, h = RT.main.height, fx = dark ? smooth(1.5, 24, END - s) : smooth(1.2, 9, s);
   draw(pass.bright, RT.a, { t: RT.main.texture, px: v2(1 / w, 1 / h) });
-  if (dark) sunP.set(0, .3, -5.2); else sunP.copy(SUN).multiplyScalar(900).add(camera.position); sunP.project(camera); draw(pass.ray, RT.ray, { t: RT.a.texture, sun: v2(sunP.x * .5 + .5, sunP.y * .5 + .5) });
+  const sink = .40 * smooth(0, .8, U.uDusk.value); if (dark) sunP.set(0, .3, -5.2); else sunP.set(SUN.x, SUN.y - sink, SUN.z).multiplyScalar(900).add(camera.position); sunP.project(camera); draw(pass.ray, RT.ray, { t: RT.a.texture, sun: v2(sunP.x * .5 + .5, sunP.y * .5 + .5) });
   const qx = 1 / RT.a.width, qy = 1 / RT.a.height, ex = 1 / RT.b.width, ey = 1 / RT.b.height;
   draw(pass.blur, RT.a2, { t: RT.a.texture, d: v2(qx, 0) }); draw(pass.blur, RT.a, { t: RT.a2.texture, d: v2(0, qy) });
   draw(pass.blur, RT.b, { t: RT.a.texture, d: v2(ex, 0) }); draw(pass.blur, RT.b2, { t: RT.b.texture, d: v2(0, ey) }); draw(pass.blur, RT.b, { t: RT.b2.texture, d: v2(ex * 2, 0) }); draw(pass.blur, RT.b2, { t: RT.b.texture, d: v2(0, ey * 2) });
-  draw(pass.out, null, { t: RT.main.texture, b1: RT.a.texture, b2: RT.b2.texture, ray: RT.ray.texture, uFx: fx, uDream: dark ? U.uNight.value : 0, uRay: sunP.z < 1 ? 1 : 0, uFlash: flash, uFast: calm ? 0 : clamp(rush ** 1.4 * .7 * fx + .5 * dip(s, 205, 14) * clamp(rush * 3)), uAt: v2(clamp(sunP.x * .5 + .5), clamp(sunP.y * .5 + .5)), px: v2(1 / w, 1 / h) });
+  const aimed = dark ? smooth(RING, RING + 24, s) : 1 - smooth(150, 195, s);                      // speed streaks run to the sun, later to the carving
+  draw(pass.out, null, { t: RT.main.texture, b1: RT.a.texture, b2: RT.b2.texture, ray: RT.ray.texture, uFx: fx, uDream: dark ? U.uNight.value : smooth(200, RING, s), uRay: sunP.z < 1 ? (dark ? smooth(RING + 2, RING + 26, s) : 1 - smooth(110, 165, s)) : 0, uFast: calm ? 0 : clamp(rush ** 1.4 * .7 * fx + .5 * dip(s, 205, 14) * clamp(rush * 3)), uAt: v2(.5 + (clamp(sunP.x * .5 + .5) - .5) * aimed, .5 + (clamp(sunP.y * .5 + .5) - .5) * aimed), px: v2(1 / w, 1 / h) });
   return s;
 }
 
 /* ---------- run ---------- */
 const readScroll = () => { want = clamp(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)); };
-let last = 0, slow = 0;
+let last = 0, slow = 0, laps = 0, touched = false, clock = 20, tapped = -1e9;
+const say = t => { if ($('hint').textContent !== t) $('hint').textContent = t; };
 function tick(ms) {
   requestAnimationFrame(tick); const dt = Math.min(.1, (ms - last) / 1000); last = ms;
   const from = p; p += (want - p) * (calm ? 1 : 1 - Math.exp(-dt * 5)); if (Math.abs(want - p) < 1e-5) p = want;
   if (!calm) { mouse.sx += (mouse.x - mouse.sx) * Math.min(1, dt * 3); mouse.sy += (mouse.y - mouse.sy) * Math.min(1, dt * 3); }
-  let moved = p - from; if (want > .9995 && p > .9988) { p = want = 0; mouse.sx = mouse.sy = 0; scrollTo({ top: 1, behavior: 'instant' }); $('hint').textContent = 'Scroll to go round again'; }   // through the carving and round again
+  let moved = p - from; if (want > .9995 && p > .9988) { p = want = 0; mouse.sx = mouse.sy = 0; scrollTo({ top: 1, behavior: 'instant' }); setRound(++laps); }   // through the carving and round again
   rush += (clamp(Math.abs(moved) / Math.max(dt, .001) / .10) - rush) * Math.min(1, dt * (Math.abs(moved) > 1e-4 ? 3 : 2)); if (calm) rush = 0;
-  const s = frame(calm ? 20 : ms / 1000); sound.update(s, moved, dt, ms / 1000);
+  if (!calm) clock = ms / 1000; else if (ms - tapped < 5000) clock += dt;   // with reduced motion time stands still, except just after a touch
+  const s = frame(clock); sound.update(s, moved, dt, ms / 1000);
   $('sound').classList.toggle('small', p > .03 || $('sound').getAttribute('aria-pressed') === 'true');
-  $('hint').classList.toggle('on', p < .02); 
+  const d = END - s, ask = s > RING && d < 108 && d > 62 && !touched;
+  if (p < .02) say(laps ? 'Round ' + (laps + 1) + (round.name ? ': ' + round.name : '') : 'Scroll to go in'); else if (ask) say(phone ? 'Tap the flowers' : 'Click the flowers');
+  $('hint').classList.toggle('on', p < .02 || ask);
   // drop the sharpness a little if this device can't keep up
   if (dt > .030) slow++; else slow = Math.max(0, slow - .5); if (slow > 40 && dpr > .7) { dpr = Math.max(.7, dpr * .82); slow = 0; size(); }
 }
 addEventListener('scroll', readScroll, { passive: true }); addEventListener('resize', () => { if (phone && innerWidth === W && Math.abs(innerHeight - H) < 120) return; size(); readScroll(); });
-addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = 1 - e.clientY / innerHeight * 2; } });
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = 1 - e.clientY / innerHeight * 2; if (window.ready === undefined && night) drag(e.clientX, e.clientY, true); } });
+/* ---------- touch ---------- */
+const ray = new THREE.Vector3(), NOTES = [220, 246.94, 277.18, 329.63, 369.99, 440, 493.88, 554.37, 659.26, 739.99, 880];   // A major, five notes, like the music
+function aim(x, y) { return ray.set(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2, .5).unproject(camera).sub(camera.position).normalize(); }
+let nextRip = 0;
+function ripple(x, z, power) { const v = U.uRip.value[nextRip]; nextRip = (nextRip + 1) % 6; v.set(x, z, clock, power); }         // places 6 and 7 belong to the whale
+const onWater = (v, level) => { if (v.y > -.01) return null; const t = (level - camera.position.y) / v.y; return t < 90 ? [camera.position.x + v.x * t, camera.position.z + v.z * t, t] : null; };
+const isRiver = (x, z) => { const u = (x + 60) / 120, v = -z / 240; if (u < 0 || u > 1 || v < 0 || v > 1) return true; const i = ((v * bed.height | 0) * bed.width + (u * bed.width | 0)) * 4; return bed.data[i] > 14; };
+function touch(x, y) {
+  const s = along(p), v = aim(x, y), side = x / innerWidth * 2 - 1; tapped = last;
+  if (s >= RING) {
+    if (U.uNight.value < .3) return; touched = true;
+    const hit = night.touch(camera.position, v, clock), at = hit && hit.at;
+    if (hit) { sound.note(hit.kind, NOTES[hit.note % NOTES.length], side); if (hit.kind === 'flower') ripple(at.x, at.z, .7); return; }
+    const w = onWater(v, NIGHTW); if (w) { ripple(w[0], w[1], 1); night.spark(w[0], NIGHTW + .1, w[1], clock, [.25, 1.1, 1.0], .5); sound.note('water', NOTES[3 + Math.min(7, w[2] / 7 | 0)], side); return; }
+    const q = v.multiplyScalar(17).add(camera.position); night.spark(q.x, q.y, q.z, clock, [1.3, 1.1, 1.5], 1); sound.note('star', NOTES[5 + Math.floor(Math.random() * 6)] * 2, side); return;
+  }
+  if (s < 5) return;
+  const early = s > 130 && night.touch(camera.position, v, clock, false, true); if (early) { touched = true; sound.note('jelly', NOTES[early.note], side); return; }
+  const w = onWater(v, WATER); if (w && isRiver(w[0], w[1])) { ripple(w[0], w[1], 1); sound.note('water', NOTES[3 + Math.min(7, w[2] / 7 | 0)], side); return; }
+  const q = v.multiplyScalar(w ? Math.min(9, w[2] * .8) : 9).add(camera.position); night.flutter(q, clock); sound.note('paper', 0, side);
+}
+canvas.addEventListener('click', e => touch(e.clientX, e.clientY));
+let lastDrag = 0;
+function drag(x, y, mouse) {                             // a finger or the mouse moving over the water leaves a faint wake
+  if (calm || last - lastDrag < 170) return; lastDrag = last; const s = along(p), dark = s >= RING; if (dark ? U.uNight.value < .3 : s < 5) return;
+  const v = aim(x, y), w = onWater(v, dark ? NIGHTW : WATER); if (mouse) canvas.style.cursor = dark && night.touch(camera.position, v, clock, true) ? 'pointer' : '';
+  if (w && w[2] < 40 && (dark || isRiver(w[0], w[1]))) ripple(w[0], w[1], .3);
+}
+addEventListener('touchmove', e => drag(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
 let busy = false;
 $('sound').onclick = async () => {
   if (busy) return; busy = true;
@@ -551,6 +653,6 @@ canvas.addEventListener('webglcontextlost', () => { $('msg').textContent = 'The 
 
 build().then(() => {
   dpr = Math.min(devicePixelRatio || 1, phone ? 1.5 : 1.75); size(); readScroll(); p = want;
-  if (location.hash === '#still') { window.still = (q, t = 20) => { p = q; dpr = 1; rush = window.rush || 0; size(); return frame(t); }; window.ready = true; $('load').classList.add('off'); return; }   // for taking pictures
+  if (location.hash === '#still') { window.setRound = setRound; window.still = (q, t = 20) => { p = q; dpr = 1; rush = window.rush || 0; size(); return frame(t); }; window.ready = true; $('load').classList.add('off'); return; }   // for taking pictures
   $('load').classList.add('off'); $('sound').classList.add('on'); requestAnimationFrame(t => { last = t; tick(t); });
 }).catch(e => { console.error(e); window.ready = 1; $('msg').textContent = 'This could not load. Please reload the page, or try another browser.'; });

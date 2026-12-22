@@ -1,9 +1,9 @@
 // Sound for the ride: looping nature recordings and one piece of soft guitar music. The mix follows the camera.
 // Nothing is downloaded or played until the visitor turns sound on.
-const LOOP = { river: 22, lake: 36.5, falls: 24.5, wind: 42.5, birds: 48.5, paper: 19.5, chimes: 46.5, whale: 25, music: 114.743 }, NAMES = Object.keys(LOOP);   // loop lengths in seconds
+const LOOP = { river: 22, lake: 36.5, falls: 24.5, wind: 42.5, birds: 48.5, paper: 19.5, chimes: 46.5, music: 114.743 }, NAMES = Object.keys(LOOP);   // loop lengths in seconds
 const PAD = .1;                                         // each file has this much spare audio at both ends, outside the loop
 const smooth = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
-let ctx, out, muffle, pan, room, air, was = 0, lastBoom = -9, gain = {}, ready, on = false, pace = 0, musicAt = 0;
+let song, ctx, out, muffle, pan, room, air, was = 0, lastBoom = -9, gain = {}, ready, on = false, pace = 0, musicAt = 0;
 
 // how loud each sound is, s metres down the river, moving at a pace from 0 to 1
 const RING = 222, END = 342, near = (s, at, w) => Math.exp(-(((s - at) / w) ** 2));   // RING: the stone ring, END: back at the carving
@@ -14,15 +14,15 @@ function day(s, pace) {
     lake: .60 * smooth(104, 150, s),
     falls: .78 * smooth(70, 172, s) ** 2,
     wind: .34 + .20 * open + .55 * pace + 1.1 * near(s, 214, 15) * Math.min(1, pace * 3),
-    birds: .05 * smooth(48, 80, s) + .30 * smooth(108, 160, s),
-    paper: .80 * sheets * smooth(.05, .7, pace), chimes: 0, whale: 0,
+    birds: (.05 * smooth(48, 80, s) + .30 * smooth(108, 140, s)) * (1 - smooth(150, 200, s)),           // quiet after sunset
+    paper: .80 * sheets * smooth(.05, .7, pace), chimes: .24 * smooth(150, 215, s),
     music: .85 + .35 * smooth(112, 176, s)
   };
 }
 function mix(s, pace) {
   const m = day(s, pace), hush = 1 - .9 * near(s, 211, 7);       // the music holds its breath just before the ring
   if (s >= RING) {
-    const home = smooth(END - 26, END, s), a = day(0, pace), night = { river: 0, lake: .34, falls: 0, wind: .20 + .45 * pace + 1.1 * near(s, 214, 15) * Math.min(1, pace * 3), birds: 0, paper: 0, chimes: .34, whale: .85 * smooth(230, 248, s) * (1 - smooth(300, 326, s)), music: 1.40 };
+    const home = smooth(END - 26, END, s), a = day(0, pace), night = { river: 0, lake: .34, falls: 0, wind: .20 + .45 * pace + 1.1 * near(s, 214, 15) * Math.min(1, pace * 3), birds: 0, paper: 0, chimes: .34, music: 1.40 };
     for (const n in m) m[n] = night[n] + (a[n] - night[n]) * home;
   }
   m.music *= hush; return m;
@@ -52,13 +52,40 @@ async function start() {
   pan = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain();
   const load = async n => {
     const r = await fetch('data/' + n + '.mp3'); if (!r.ok) throw Error(n + ' ' + r.status);
-    const buf = await ctx.decodeAudioData(await r.arrayBuffer()), src = ctx.createBufferSource(), g = gain[n] = ctx.createGain();
+    const buf = await ctx.decodeAudioData(await r.arrayBuffer()); if (n === 'whale') { song = buf; return; }
+    const src = ctx.createBufferSource(), g = gain[n] = ctx.createGain();
     src.buffer = buf; src.loop = true; src.loopStart = PAD; src.loopEnd = PAD + LOOP[n]; g.gain.value = 0; src.connect(g);
-    if (n === 'birds') { g.connect(pan); pan.connect(muffle); pan.connect(room); } else { g.connect(muffle); if (n === 'paper' || n === 'whale') g.connect(room); }
+    if (n === 'birds') { g.connect(pan); pan.connect(muffle); pan.connect(room); } else { g.connect(muffle); if (n === 'paper') g.connect(room); }
     src.start(0, PAD + (n === 'music' ? 0 : Math.random() * LOOP[n]));
   };
-  await Promise.all(NAMES.filter(n => n !== 'music').map(load));
+  await Promise.all([...NAMES.filter(n => n !== 'music'), 'whale'].map(load));
   load('music').then(() => { musicAt = ctx.currentTime; }).catch(e => console.error(e));   // the biggest file: it joins in when it is ready
+}
+
+// ---- one-off sounds ----
+const live = () => on && ctx && room && air;
+function tone(type, f0, f1, slide, level, attack, decay, side) {
+  const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(), p = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain(); if (p.pan) p.pan.value = side * .6;
+  o.type = type; o.frequency.setValueAtTime(f0, t); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + slide);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(level, t + attack); g.gain.exponentialRampToValueAtTime(.0001, t + attack + decay); o.connect(g).connect(p); p.connect(muffle); p.connect(room); o.start(t); o.stop(t + attack + decay + .05);
+}
+function hiss(level, f0, f1, attack, decay, q = .7) {
+  const t = ctx.currentTime, n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); n.buffer = air; n.loop = true; f.type = 'bandpass'; f.Q.value = q; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + attack + decay);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(level, t + attack); g.gain.exponentialRampToValueAtTime(.0001, t + attack + decay); n.connect(f).connect(g); g.connect(muffle); g.connect(room); n.start(t, Math.random()); n.stop(t + attack + decay + .05);
+}
+export function note(kind, f, side = 0) {               // the answer to a touch
+  if (!live()) return;
+  if (kind === 'flower' || kind === 'star' || kind === 'carving') { const l = kind === 'star' ? .07 : .16; tone('sine', f, f, 0, l, .008, 2.4, side); tone('sine', f * 2, f * 2, 0, l * .35, .006, 1.5, side); tone('sine', f * 3.01, f * 3.01, 0, l * .13, .004, .7, side); if (kind === 'carving') tone('sine', f * 1.5, f * 1.5, 0, l * .7, .05, 3, -side); }
+  if (kind === 'jelly') { tone('triangle', f * .5, f, .35, .15, .06, 1.9, side); tone('sine', f * 1.5, f * 1.5, 0, .05, .3, 1.6, side); }
+  if (kind === 'water') { tone('sine', f, f * 2.1, .09, .15, .005, .28, side); tone('sine', f * 1.5, f * 2.6, .07, .05, .06, .22, side); }
+  if (kind === 'paper') for (let i = 0; i < 5; i++) setTimeout(() => live() && hiss(.10, 2600 + 900 * Math.random(), 1800, .012, .07, 1.2), i * 75);
+  if (kind === 'whale') whale(.8);
+}
+export function splash() { if (!live()) return; hiss(.75, 1500, 260, .10, 3.4, .45); hiss(.30, 5200, 2200, .30, 3.0, .6); tone('sine', 92, 34, 1.2, .6, .03, 2.2, 0); }
+let singing = 0;
+export function whale(level) {                          // one song at a time
+  if (!live() || !song || ctx.currentTime < singing) return; singing = ctx.currentTime + 9;
+  const n = ctx.createBufferSource(), g = ctx.createGain(); n.buffer = song; g.gain.value = 1.15 * level; n.connect(g); g.connect(muffle); g.connect(room); n.start();
 }
 
 export async function toggle() {                        // call this from a click: browsers only allow sound after one
@@ -67,7 +94,7 @@ export async function toggle() {                        // call this from a clic
     if (on) { ready = ready || start(); if (ctx.state !== 'running') ctx.resume(); await ready; }
     if (ctx) out.gain.setTargetAtTime(on ? 1 : 0, ctx.currentTime, on ? .5 : .12);
     if (!on) setTimeout(() => { if (!on) ctx.suspend(); }, 900);
-  } catch (e) { on = false; ready = null; ctx.close(); ctx = null; gain = {}; throw e; }
+  } catch (e) { on = false; ready = null; ctx.close(); ctx = null; gain = {}; singing = 0; throw e; }
   return on;
 }
 export function update(s, moved, dt, time) {            // called every frame
