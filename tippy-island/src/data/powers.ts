@@ -10,19 +10,21 @@ export interface PowerSpec {
   weight?: number; // multiply
   bounce?: number; // replace
   lift?: number; // pushes up with this many times its own weight
+  voicePitch?: number; // multiply. Half the pitch is also twice as long
+  voice?: 'shakes' | 'crackles' | 'bubbles' | 'growls' | 'boings'; // what it adds to a voice
   shared?: boolean; // spreads through a whole lump
   lasts: number; // seconds, or Infinity: until you take it off
   onGround: 'campfire' | 'puddle' | 'ball'; // when dropped on empty ground
 }
 
 export const powers = {
-  giant: { label: 'Giant', color: '#8e5bd6', size: 2, weight: 8, lasts: Infinity, onGround: 'ball' },
-  bouncy: { label: 'Bouncy', color: '#ff6fae', bounce: 0.9, lasts: Infinity, onGround: 'ball' },
+  giant: { label: 'Giant', color: '#8e5bd6', size: 2, weight: 8, voicePitch: 0.5, lasts: Infinity, onGround: 'ball' },
+  bouncy: { label: 'Bouncy', color: '#ff6fae', bounce: 0.9, voice: 'boings', lasts: Infinity, onGround: 'ball' },
   sticky: { label: 'Sticky', color: '#5fe01a', lasts: Infinity, onGround: 'ball' },
-  water: { label: 'Water', color: '#2f8fe8', shared: true, lasts: 15, onGround: 'puddle' },
-  fire: { label: 'Fire', color: '#ff7a1a', shared: true, lasts: FIRE_TOP, onGround: 'campfire' },
-  wings: { label: 'Wings', color: '#ffffff', lift: 2, lasts: Infinity, onGround: 'ball' },
-  hungry: { label: 'Hungry', color: '#c22a3a', lasts: Infinity, onGround: 'ball' },
+  water: { label: 'Water', color: '#2f8fe8', voice: 'bubbles', shared: true, lasts: 15, onGround: 'puddle' },
+  fire: { label: 'Fire', color: '#ff7a1a', voicePitch: 1.3, voice: 'crackles', shared: true, lasts: FIRE_TOP, onGround: 'campfire' },
+  wings: { label: 'Wings', color: '#ffffff', lift: 2, voice: 'shakes', lasts: Infinity, onGround: 'ball' },
+  hungry: { label: 'Hungry', color: '#c22a3a', voice: 'growls', lasts: Infinity, onGround: 'ball' },
 } satisfies Record<string, PowerSpec>;
 
 export type Power = keyof typeof powers;

@@ -25,6 +25,8 @@ export interface View {
   draw(world: World, between: number, aimedAt: Body | null): void;
   turn(dx: number, dy: number): void;
   zoom(times: number): void;
+  /** Where a sound comes from: -1 is far left, 1 far right; near is 1 at the normal distance. */
+  hear(x: number, y: number, z: number): { side: number; near: number };
   /** The nearest thing to a finger, if one is within `extra` pixels. */
   thingAt(world: World, px: number, py: number, extra: number): Body | null;
   /** Where a thing held by a finger at this pixel should hang, as the island sees it. */
@@ -54,6 +56,7 @@ export function makeView(canvas: HTMLCanvasElement): View {
     const up = Math.tan((camera.fov * Math.PI) / 360);
     const fit = Math.max((ISLAND_RADIUS + 0.6) / (up * camera.aspect), (ISLAND_RADIUS + 3) / up);
     const far = fit / zoomed;
+    normalFar = fit;
     camera.position.set(
       Math.sin(yaw) * Math.cos(pitch) * far,
       Math.sin(pitch) * far,
@@ -61,6 +64,14 @@ export function makeView(canvas: HTMLCanvasElement): View {
     );
     camera.lookAt(0, 0, 0);
     camera.updateMatrixWorld();
+  }
+
+  const ear = new THREE.Vector3();
+  let normalFar = 1;
+  function hear(x: number, y: number, z: number): { side: number; near: number } {
+    ear.set(x, y, z).applyMatrix4(island.matrixWorld);
+    const near = Math.min(Math.max((normalFar / ear.distanceTo(camera.position)) ** 1.2, 0.3), 1.6);
+    return { side: Math.min(Math.max(ear.project(camera).x, -1), 1), near };
   }
 
   function resize(): void {
@@ -215,7 +226,7 @@ export function makeView(canvas: HTMLCanvasElement): View {
   }
 
   return {
-    resize, simpler, picture, draw, thingAt, handPoint, groundAt,
+    resize, simpler, picture, draw, thingAt, handPoint, groundAt, hear,
     cost: () => ({ calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }),
     turn(dx, dy) {
       yaw -= dx * 0.006;

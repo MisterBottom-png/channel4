@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Tippy Island</title>
-<meta name="claude:search" content="A small 3D toy island in the sky that tips towards heavy things. Drop a cow, wolf, chicken, tree, rock or house on it, give them fire, water, wings, giant size, hunger, bounce or glue, throw them, and watch the chaos. A physics sandbox game in plain cartoon colours, still being built.">
+<meta name="claude:search" content="A small 3D toy island in the sky that tips towards heavy things. Drop a cow, wolf, chicken, tree, rock or house on it, give them fire, water, wings, giant size, hunger, bounce or glue, throw them, and watch the chaos. A physics sandbox game in soft clay, still being built.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 </head>
 <body>
@@ -14,13 +14,17 @@
     <button id="slow" type="button" aria-pressed="false" aria-label="Slow motion" title="Slow motion (Space)">
       <svg viewBox="0 0 48 32" width="38" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 28h33c6 0 8-4 8-9v-5M44 14l3-7M44 14l-4-7"/><path d="M8 28a12 12 0 1 1 22 0M25 24a6 6 0 1 0-7 2"/></svg>
     </button>
+    <button id="sound" type="button" aria-pressed="true" aria-label="Sound" title="Sound">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M4 12h5l7-6v20l-7-6H4z"/><path class="loud" d="M21 11c3 3 3 7 0 10M25 7c5 5 5 13 0 18"/><path class="quiet" d="M22 12l7 8M29 12l-7 8"/></svg>
+    </button>
     <button id="keep" type="button" aria-pressed="false">Keep 30</button>
     <button id="again" type="button">Start again</button>
   </div>
 </div>
-<p id="hint">Drag sticky onto the cow.</p>
+<p id="hint" hidden>Drag wings onto the cow, and listen.</p>
 <div id="shelf"></div>
 <div id="ghost" hidden></div>
+<button id="play" type="button"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M10 7l15 9-15 9z"/></svg>Play</button>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

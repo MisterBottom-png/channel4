@@ -2,7 +2,7 @@ import type { Power } from '../data/powers.ts';
 import type { Kind } from '../data/things.ts';
 import type { Body, World } from './world.ts';
 
-// What just happened. Looks read this list now; sound and stickers will later.
+// What just happened. Looks and sound read this list; stickers will later.
 export type EventName =
   | 'hardHit' | 'thrown' | 'fellOff' | 'jumpedOff'
   | 'gotPower' | 'lostPower' | 'caughtFire' | 'burntOut' | 'splash' | 'steam'

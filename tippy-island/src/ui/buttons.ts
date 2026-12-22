@@ -1,3 +1,14 @@
+/** The sound button. `play` is the first tap, which phones need before any sound. */
+export function makeSoundButtons(play: () => void, turn: (on: boolean) => void): void {
+  const first = document.getElementById('play')!, sound = document.getElementById('sound')!;
+  first.addEventListener('click', () => { first.hidden = true; play(); });
+  sound.addEventListener('click', () => {
+    const on = sound.getAttribute('aria-pressed') !== 'true';
+    sound.setAttribute('aria-pressed', String(on));
+    turn(on);
+  });
+}
+
 /** The snail button, plus test tools: two buttons and the numbers you need to judge a step. */
 export interface Meter {
   picture(now: number, physicsMs: number): void;

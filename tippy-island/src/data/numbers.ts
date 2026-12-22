@@ -52,6 +52,14 @@ export const HOUSE_AFTER = 60;
 export const FLY_LOW = 3;
 export const FLY_HIGH = 6;
 
+// Step 5, from the plan.
+export const MOST_SOUNDS = 12; // at the same time, with the wind
+export const WINGS_SHAKE = 6; // times a second
+// The plan leaves these open.
+export const SLOW_PITCH = 0.5; // how deep and slow every sound gets in slow motion
+export const SOFTEST_HIT = 3.5; // loss of speed you can just hear
+export const FALL_CRY_BELOW = -1; // a falling thing cries out under this height
+
 // Step 4, from the plan.
 export const SLOW_PICTURE = 20; // ms for one picture. Slower than this for a while...
 export const SLOW_FOR = 2; // ...this many seconds, and the picture gets simpler
