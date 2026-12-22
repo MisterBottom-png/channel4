@@ -359,7 +359,7 @@ export async function build(json, gl, mat, U, COMMON, tTree) {
     move(d, time) {
       const dt = Math.min(.1, Math.max(0, time - lastT)); lastT = time; if (d > 93) ph = d; else { ph = Math.min(ph > 93 ? 93 : ph, d); if (ph < 90 && ph > 14) ph -= dt * 4.2; }
       whales.forEach(({ w, o }, i) => { if (!o.visible) return; const [late, x, y, z, k] = POD[place === 2 ? i + 3 : i], a = ph + late; whaleAt(a, pos, WAYS[place]); whaleAt(a - .6, ahead, WAYS[place]); up.set(Math.sin(a * .11 + i) * .20, 1, 0); m.lookAt(pos, ahead, up); w.value.copy(m).scale(up.set(k, k, k)).setPosition(pos.add(up.set(x + world.side * sm(50, 64, a), y, z))); });
-      const t = place === 2 ? -9 : (BREACH - ph) / 4.2; uSplash.value.set(world.side - 10, NIGHTW, 27, t); ringAt(6, world.side - 10, 27, t, 3.2); ringAt(7, world.side - 9, 30, t - 2.4, 2.6);
+      const t = place === 2 ? -9 : (BREACH - ph) / 4.2; const sx = world.side - (place === 3 ? 2 : 10); uSplash.value.set(sx, NIGHTW, 27, t); ringAt(6, sx, 27, t, 3.2); ringAt(7, sx + 1, 30, t - 2.4, 2.6);
       uDeep.value.set(world.side - 11, 24, (place === 2 ? 0 : sm(99, 86, ph)) * (1 - sm(BREACH, BREACH - 9, ph))); world.lift = .44 * bump(ph, 67, 8);
       const cross = at => before > at && ph <= at && before - ph < 14; if (world.event && dt > 0) { const song = place === 3 ? 'roar' : 'whale'; if (cross(92)) world.event(song, place === 3 ? .5 : 1); if (place === 2 ? cross(66) : cross(BREACH)) world.event(place === 2 ? 'whale' : 'splash', 1); if (place === 3 && cross(72)) world.event('roar', 1); if (cross(32)) world.event(song, .55); } before = ph;
     },
@@ -384,9 +384,9 @@ export async function build(json, gl, mat, U, COMMON, tTree) {
 const BREACH = 85;                                       // the whale breaks the surface when ph gets here
 // where the whale is: [ph, x, y, z]
 const JUMP = [[125, -18, -34, -4], [100, -15, -30, 13], [90, -12.5, -19, 20], [83, -10, -5, 26], [76, -6.5, 8, 34], [69, -2, 15, 47], [62, 3, 17, 63], [54, 11, 16.5, 85], [46, 28, 16, 96], [38, 47, 17, 66], [29, 40, 20, 16], [20, 12, 25, -48], [9, -34, 31, -92], [0, -70, 34, -110]];
-// the other rounds: under the sea a pod comes out of the blue and passes over you, in the fire a dragon winds around you
+// the other rounds: under the sea a pod comes out of the blue and passes over you, in the fire a dragon rears up in front of you and flies over your head
 const SEA = [[130, 26, 8, -90], [112, 20, 7, -46], [96, 11, 5, 4], [86, 4, 5, 28], [77, -3, 8, 44], [68, -4, 11, 62], [59, 3, 12, 82], [50, 16, 11, 100], [41, 38, 10, 78], [32, 40, 11, 30], [22, 20, 14, -24], [11, -16, 18, -66], [0, -44, 20, -96]];
-const COIL = [[130, -26, -40, -30], [112, -22, -34, -6], [100, -17, -27, 12], [92, -13, -15, 21], [86, -10, -4, 27], [79, -5, 9, 34], [72, 2, 16, 46], [65, 9, 16.5, 61], [58, 8, 13.5, 79], [51, -7, 12, 90], [44, -22, 13, 74], [36, -20, 14, 44], [28, 3, 14.5, 20], [20, 21, 14, -8], [11, 9, 17, -44], [0, -30, 24, -84]];
+const COIL = [[130, 0, -46, -8], [112, -.5, -38, 6], [100, -1.5, -28, 17], [92, -2, -18, 23], [85, -2, -5, 27], [80, -1.8, 4, 30], [75, -1.4, 10.5, 35], [70, -1, 13, 42], [65, -1, 13.5, 51], [60, -2, 14, 66], [54, -6, 15.5, 86], [46, -28, 17, 98], [38, -44, 18, 70], [30, -34, 17, 32], [22, -8, 19, 4], [13, 24, 22, -34], [0, 60, 30, -90]];
 export const dragon = (ph, o) => whaleAt(ph, o, COIL);
 function whaleAt(ph, o, WAY) {
   let i = 0; while (i < WAY.length - 2 && ph < WAY[i + 1][0]) i++; const a = WAY[i], b = WAY[i + 1], z = WAY[Math.max(0, i - 1)], c = WAY[Math.min(WAY.length - 1, i + 2)], h = b[0] - a[0], t = Math.min(1, Math.max(0, (ph - a[0]) / h)), t2 = t * t, t3 = t2 * t;

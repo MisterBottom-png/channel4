@@ -32,17 +32,51 @@ function coral(seed) {                                   // a branching bush
   branch(new THREE.Vector3(0, -.08, 0), new THREE.Vector3(0, 1, 0), .075, .24, 0); return S.done();
 }
 function flower() { const S = new Shape(), g = prism(6, .35, .3), P = g.attributes.position, o = new THREE.Matrix4(), v = new THREE.Vector3(); [[0, 7, 1.02, .85], [1, 5, .55, 1.15], [2, 1, 0, 1.35]].forEach(([l, n, lean, h]) => { for (let i = 0; i < n; i++) { const a = (i + l * .5) / n * TAU, e = new THREE.Euler(0, a, -lean * (.85 + .3 * rnd(i + l * 9)), 'YXZ'); o.makeRotationFromEuler(e); for (let j = 0; j < P.count; j++) { v.fromBufferAttribute(P, j); const t = v.y; v.set(v.x * .22, v.y * h * (.8 + .4 * rnd(i + l * 5)), v.z * .22).applyMatrix4(o); S.i.push(S.v(v.x, v.y, v.z, t, l)); } } }); return S.done(true); }
-function dragonShape() {                                 // laid out straight: the nose at z = -3.5, the tail at z = 34
-  const S = new Shape(), R = z => (.52 + .72 * sm(0, 9, z)) * (1 - sm(11, 34.5, z)) ** .85 + .03;
-  S.grid(16, 120, (u, v) => { const z = v * 34, a = u * TAU, r = R(z); return [Math.sin(a) * r, -Math.cos(a) * r * 1.08, z, 0, z, u]; }, true);
-  for (let i = 0; i < 58; i++) { const z = .2 + i * .57, r = R(z), h = r * (.75 + .35 * Math.sin(i * 1.7)) + .12, a = [0, r * 1.02, z - .22], b = [0, r * 1.02, z + .34], t = [0, r + h, z + .62], w = .10 * r + .02; for (const s of [-1, 1]) { const n = [S.v(...a, 5, z), S.v(s * w, r * .98, z + .1, 5, z), S.v(...b, 5, z), S.v(...t, 5, z, 1)]; s > 0 ? S.i.push(n[0], n[3], n[1], n[1], n[3], n[2]) : S.i.push(n[0], n[1], n[3], n[1], n[2], n[3]); } }
-  const loft = (K, part) => { const m = K.length - 1; S.grid(14, m * 4, (u, v) => { const x = Math.min(v * m, m - 1e-4), i = x | 0, f = sm(0, 1, x - i), a = K[i], b = K[i + 1], q = j => a[j] + (b[j] - a[j]) * f, t = u * TAU, c = -Math.cos(t), s = Math.sin(t), mid = (q(2) + q(3)) / 2, h = (q(2) - q(3)) / 2, sq = x => Math.sign(x) * Math.abs(x) ** .8; return [sq(s) * q(1), mid + sq(c) * h, q(0), part, q(0), u]; }); };
-  loft([[.5, .56, .58, -.56], [-.5, .84, .84, -.36], [-1.2, .80, .74, -.20], [-1.9, .52, .44, -.12], [-2.7, .44, .36, -.12], [-3.25, .34, .30, -.10], [-3.5, .03, .10, .02]], 1);
-  loft([[.4, .5, -.1, -.55], [-.9, .56, -.34, -.80], [-1.9, .38, -.62, -.98], [-2.6, .27, -.80, -1.06], [-2.95, .03, -.90, -.98]], 1);
-  const cone = (P, r, part, n = 6) => { const m = P.length - 1; S.grid(6, n, (u, v) => { const x = Math.min(v * m, m - 1e-4), i = x | 0, f = x - i, q = P[i].map((a, j) => a + (P[i + 1][j] - a) * f), w = r * (1 - v) + .004, a = u * TAU; return [q[0] + Math.cos(a) * w, q[1] + Math.sin(a) * w, q[2] + (part === 4 ? Math.sin(a) * w * .4 : 0), part, v, u]; }); };
-  for (const s of [-1, 1]) { cone([[s * .48, .66, -.6], [s * .80, 1.25, .25], [s * 1.0, 1.55, 1.3], [s * .92, 2.05, 2.3]], .17, 4, 12); cone([[s * .70, .25, -.3], [s * 1.10, .45, .5], [s * 1.30, .50, 1.2]], .11, 4, 6); for (let i = 0; i < 5; i++) cone([[s * (.46 - i * .02), -.08, -1.9 - i * .28], [s * (.44 - i * .02), -.40 - .1 * (i % 2), -1.95 - i * .28]], .06, 4, 2);
-    S.grid(8, 6, (u, v) => { const a = u * TAU, b = v * Math.PI; return [s * .70 + Math.sin(b) * Math.cos(a) * .13, .40 + Math.cos(b) * .10, -1.42 + Math.sin(b) * Math.sin(a) * .20, 3, 0, 0]; });
-    S.grid(26, 8, (u, v) => { const lead = 6.2 - 2.3 * Math.sin(Math.min(u * 1.6, 1.57)) + 3.4 * u * u, ch = 5.6 * (1 - u) ** .75 + .15 - .75 * Math.abs(Math.sin(u * Math.PI * 4)) * (1 - u * .7) * (u > .02 ? 1 : 0); return [s * u * 10.5, .45, lead + ch * v, 2, u, v]; }, s > 0); }
+// The dragon, laid out straight: x to the side, y up, z backwards. The nose is at z = -3.5, the tail ends at z = 36.
+// First spare number, the part: 0 body, 1 skull, 2 wing skin, 3 eye, 4 horn, claw and tooth, 5 back spike, 6 leg and wing bone, 7 jaw, 8 fire in the throat.
+// Last spare number: the z of the bone it hangs on, for parts that stay stiff when the back bends (wings and legs).
+const BODY_R = [[0, .62], [2.5, .56], [5, .66], [7.5, 1.10], [9.4, 1.90], [11.2, 2.15], [13.8, 1.72], [16.4, 1.16], [18.4, 1.30], [20.5, .86], [24, .56], [29, .32], [33.5, .16], [36, .05]];
+const WING = 10.4, HIP = 18.2;
+function dragonShape() {
+  const S = new Shape(), R = z => { let i = 0; while (i < BODY_R.length - 2 && z > BODY_R[i + 1][0]) i++; const [a, p] = BODY_R[i], [b, q] = BODY_R[i + 1]; return p + (q - p) * sm(a, b, z); };
+  S.grid(20, 110, (u, v) => { const z = v * 36, a = u * TAU, r = R(z), c = Math.cos(a); return [Math.sin(a) * r * .90, -c * r * (c > 0 ? 1.22 : 1.02), z, 0, z, u]; }, true);
+  const tube = (P, part, hang = 0, n = 8, sides = 8) => { // a round limb through the points [x, y, z, thickness]
+    const m = P.length - 1, V = P.map(p => new THREE.Vector3(...p)), c = new THREE.CatmullRomCurve3(V), t = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3(), o = new THREE.Vector3();
+    S.grid(sides, n * m, (u, v) => { const x = Math.min(v * m, m - 1e-4), i = x | 0, r = P[i][3] + (P[i + 1][3] - P[i][3]) * (x - i); c.getPoint(v, o); c.getTangent(v, t); a.set(.31, .87, .13).cross(t).normalize(); b.crossVectors(t, a); const h = u * TAU, p = Math.cos(h) * r, q = Math.sin(h) * r; return [o.x + a.x * p + b.x * q, o.y + a.y * p + b.y * q, o.z + a.z * p + b.z * q, part, v, u, hang]; });
+  };
+  for (let i = 0; i < 46; i++) {                          // spikes along the back, big on the neck and shoulders
+    const z = .8 + i * .74, r = R(z), h = (.35 + .62 * Math.exp(-(((z - 7) / 6) ** 2))) * (1 - .55 * sm(18, 35, z)) * (i % 2 ? .72 : 1), y = r * .96, w = .07 + .06 * r, n = [S.v(0, y, z - .26, 5, z), S.v(w, y - .06, z + .1, 5, z), S.v(0, y, z + .42, 5, z), S.v(0, y + h, z + .42 + h * .85, 5, z, 1), S.v(-w, y - .06, z + .1, 5, z)];
+    S.i.push(n[0], n[3], n[1], n[1], n[3], n[2], n[0], n[4], n[3], n[4], n[2], n[3]);
+  }
+  for (const f of [-1, 1]) { const n = [S.v(0, .02 * f, 33.4, 5, 33, .1), S.v(1.05, 0, 35.2, 5, 33, .5), S.v(0, 0, 38, 5, 33, 1), S.v(-1.05, 0, 35.2, 5, 33, .5)]; f > 0 ? S.i.push(n[0], n[2], n[1], n[0], n[3], n[2]) : S.i.push(n[0], n[1], n[2], n[0], n[2], n[3]); }  // the blade on the tail
+  // the head
+  const H = 1.22, loft = (K, part) => { const m = K.length - 1; S.grid(16, m * 4, (u, v) => { const x = Math.min(v * m, m - 1e-4), i = x | 0, f = sm(0, 1, x - i), a = K[i], b = K[i + 1], q = j => a[j] + (b[j] - a[j]) * f, t = u * TAU, c = -Math.cos(t), s = Math.sin(t), mid = (q(2) + q(3)) / 2, h = (q(2) - q(3)) / 2, sq = x => Math.sign(x) * Math.abs(x) ** .72; return [sq(s) * q(1) * H, (mid + sq(c) * h) * H, q(0) * H, part, q(0), u]; }); };
+  loft([[.9, .46, .50, -.50], [.1, .84, .74, -.44], [-.5, .88, .80, -.32], [-1.0, .62, .64, -.26], [-1.7, .42, .35, -.24], [-2.5, .33, .23, -.24], [-3.1, .30, .26, -.25], [-3.4, .20, .16, -.24], [-3.52, .03, .0, -.12]], 1);
+  loft([[.75, .44, -.15, -.50], [0, .62, -.28, -.70], [-.8, .50, -.34, -.66], [-1.8, .32, -.36, -.57], [-2.7, .24, -.36, -.54], [-3.15, .16, -.36, -.50], [-3.3, .03, -.40, -.44]], 7);
+  const spike = (P, r, part = 4) => tube(P.map((p, i) => [p[0] * H, p[1] * H, p[2] * H, (r * (1 - i / (P.length - 1)) + .004) * H]), part, 0, 4, 6);
+  for (const s of [-1, 1]) {
+    spike([[s * .46, .60, -.3], [s * .74, .98, .7], [s * 1.04, 1.16, 2.1], [s * 1.20, 1.06, 3.5], [s * 1.08, 1.12, 4.8]], .23);            // horns
+    spike([[s * .74, .34, 0], [s * 1.14, .46, .9], [s * 1.38, .38, 2.2]], .15); spike([[s * .70, -.05, .1], [s * 1.02, -.02, .75], [s * 1.10, -.10, 1.35]], .11); spike([[s * .50, -.62, -.2], [s * .68, -.92, .45], [s * .66, -1.0, 1.0]], .10, 7.5);
+    tube([[s * .26, .34, -1.9, .04], [s * .52, .62, -1.25, .13], [s * .80, .80, -.55, .17], [s * .84, .78, .2, .06]].map(p => p.map(x => x * H)), 1, 0, 4, 6);                                  // brow
+    spike([[s * .16, .20, -3.12], [s * .20, .36, -2.98], [s * .21, .42, -2.7]], .08, 1);
+    for (let i = 0; i < 7; i++) { const z = -1.15 - i * .31, w = .50 - i * .036, h = i === 4 ? .34 : .17 + .07 * (i % 2); spike([[s * w, -.18, z], [s * (w + .02), -.2 - h * .5, z - .02], [s * (w - .02), -.2 - h, z + .03]], .055); spike([[s * (w - .08), -.42, z - .10], [s * (w - .07), -.42 + h * .4, z - .12], [s * (w - .08), -.42 + h * .85, z - .09]], .05, 7.5); }
+    S.grid(8, 6, (u, v) => { const a = u * TAU, b = v * Math.PI; return [(s * .60 + Math.sin(b) * Math.cos(a) * .09) * H, (.42 + Math.cos(b) * .055 + Math.sin(a) * Math.sin(b) * .06) * H, (-1.02 + Math.sin(b) * Math.sin(a) * .20) * H, 3, 0, 0]; });
+    // legs, drawn up under the body: thigh, shin, foot, claws
+    const leg = (z, w, k, hang) => { const A = [[s * w, -.35, z, .62 * k], [s * (w + .75), -1.25 * k, z + 1.1 * k, .52 * k], [s * (w + .70), -2.15 * k, z + .35 * k, .27 * k], [s * (w + .75), -2.75 * k, z + 1.5 * k, .20 * k], [s * (w + .75), -3.15 * k, z + 1.35 * k, .22 * k]]; tube(A, 6, hang, 5, 8); const f = A[4]; for (let i = -1; i < 3; i++) { const a = i === 2 ? Math.PI : i * .5, dx = Math.sin(a), dz = -Math.cos(a), P = [[f[0], f[1], f[2], .15 * k], [f[0] + dx * .55 * k, f[1] - .06 * k, f[2] + dz * .55 * k, .11 * k], [f[0] + dx * .95 * k, f[1] - .30 * k, f[2] + dz * .95 * k, .09 * k]]; tube(P, 6, hang, 3, 6); tube([P[2], [f[0] + dx * 1.22 * k, f[1] - .52 * k, f[2] + dz * 1.20 * k, .06 * k], [f[0] + dx * 1.24 * k, f[1] - .88 * k, f[2] + dz * 1.22 * k, .004]], 4, hang, 3, 6); } };
+    leg(10.2, 1.0, .82, WING); leg(HIP, .62, 1.12, HIP);
+    // wings: an arm, four long fingers, and skin between them
+    const J = (x, y, z) => new THREE.Vector3(s * x, y, z), sh = J(.8, .75, WING), el = J(4.1, .9, 11.9), wr = J(6.6, 1.0, 5.6), root = J(.45, .5, 19.4), tips = [J(17.4, .7, 5.4), J(17.0, .45, 12.4), J(13.2, .4, 18.0), J(7.6, .45, 21.2)], v3 = p => [p.x, p.y, p.z];
+    tube([[...v3(sh), .62], [...v3(el), .34], [...v3(wr), .27]], 6, WING, 8, 8);
+    const ray = tips.map((t, i) => { const mid = wr.clone().lerp(t, .48).add(J(i < 2 ? .5 : .9, .28, i < 2 ? -1.5 : -.9 + i * .1).setY(.28)); return new THREE.QuadraticBezierCurve3(wr, mid, t); });
+    for (const r of ray) tube([0, .33, .66, 1].map(t => [...v3(r.getPoint(t)), .19 * (1 - t) + .035]), 6, WING, 5, 6);
+    tube([[...v3(wr), .16], [wr.x + s * .15, wr.y + .25, wr.z - .8, .11], [wr.x - s * .15, wr.y + .1, wr.z - 1.5, .005]], 4, WING, 4, 6);
+    const skin = (f, n) => S.grid(n, 14, (u, v) => { const p = f(u, v); return [p.x, p.y - .55 * Math.sin(Math.PI * u) * v, p.z, 2, u, v, WING]; }), a = new THREE.Vector3(), b = new THREE.Vector3();
+    for (let i = 0; i < 3; i++) skin((u, v) => { const k = v * (1 - .20 * Math.sin(Math.PI * u) ** .8); ray[i].getPoint(k, a); ray[i + 1].getPoint(k, b); return a.lerp(b, u).clone(); }, 12);
+    const arm = u => u < .5 ? sh.clone().lerp(el, u * 2) : el.clone().lerp(wr, u * 2 - 1);
+    skin((u, v) => { const e = root.clone().lerp(tips[3], u), k = v * (1 - .22 * Math.sin(Math.PI * u) ** .8), q = arm(u); if (u > .5) { const r = ray[3].getPoint(k); return q.lerp(e, k).lerp(r, sm(.5, 1, u)); } return q.lerp(e, k); }, 16);
+    skin((u, v) => { const q = arm(u), e = sh.clone().lerp(wr, u); e.z += .5 * Math.sin(Math.PI * u); e.y -= .1; return q.lerp(e, v); }, 10);
+  }
+  S.grid(8, 8, (u, v) => { const a = u * TAU, b = v * Math.PI; return [Math.sin(b) * Math.cos(a) * .26 * H, (-.36 + Math.cos(b) * .10) * H, (-.85 + Math.sin(b) * Math.sin(a) * 1.0) * H, 8, v, 0]; });
   return S.done();
 }
 
@@ -102,19 +136,40 @@ const spurtVS = `attribute vec4 iM,iS;varying vec2 vQ;varying vec3 vC,vP;uniform
   vec3 r=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),u=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);vP=c+(r*position.x+u*position.y)*s;vQ=position.xy;vC=mix(vec3(5.,2.2,.45),vec3(2.4,.30,.02),clamp(t*.7,0.,1.))*step(iM.y-.1,c.y);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
 const spurtFS = `uniform float uClip;varying vec2 vQ;varying vec3 vC,vP;void main(){float r=dot(vQ,vQ);if(r>1.||vP.y<uClip||port(vP)<0.)discard;gl_FragColor=vec4(vC*(exp(-r*4.)*.45+exp(-r*30.)*1.4)*(1.-r),1.);}`;
 const NS = 48, GAP = .8;                                 // the dragon's spine: so many points, so far apart
-const dragonVS = `attribute vec4 aK;varying vec3 vP,vN,vQ;varying vec4 vI;uniform vec3 uSpine[${NS}],uUp[${NS}];uniform float uTime,uBig,uWing;
-void main(){vec3 q=position,n=normal;float z=q.z;if(aK.x>1.5&&aK.x<2.5){float a=.30+.62*sin(uTime*2.1-aK.y*1.5)+(1.-uWing)*1.1,s=sign(q.x),x=abs(q.x)*uWing;q=vec3(s*cos(a)*x,q.y+sin(a)*x,mix(6.,z,uWing));z=q.z;n=vec3(-s*sin(a),cos(a),0.);}
-  float f=clamp(z/${GAP},0.,${(NS - 2.01).toFixed(2)});int i=int(f);float k=fract(f);vec3 a=uSpine[i],b=uSpine[i+1],c=uSpine[min(i+2,${NS - 1})],o=uSpine[max(i-1,0)],p=mix(a,b,k);vec3 T=normalize(mix(o-b,a-c,k)),U=normalize(mix(uUp[i],uUp[i+1],k));vec3 S=normalize(cross(T,U));U=cross(S,T);
-  vP=p+(S*q.x+U*q.y)*uBig-T*min(z,0.)*uBig;if(z<0.)vP=p+(S*q.x+U*q.y-T*z)*uBig;vN=normalize(S*n.x+U*n.y-T*n.z);vQ=position;vI=aK;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
-const dragonFS = `uniform float uClip,uHit,uWing;varying vec3 vP,vN,vQ;varying vec4 vI;void main(){if(vP.y<uClip)discard;vec3 n=normalize(vN),V=normalize(uCam-vP);if(dot(n,V)<0.)n=-n;float fr=pow(1.-max(dot(n,V),0.),2.5),part=vI.x,fl=exp(-max(uTime-uHit,0.)*.7)*step(uHit,uTime),run=pow(.5+.5*sin(vI.y*.55-uTime*2.4),6.);vec3 c;
-  vec3 L=vec3(.30,.16,.15)*(.6+.4*n.y)+vec3(1.5,.30,.04)*max(-n.y,0.)*.45+vec3(1.6,.75,.30)*max(dot(n,normalize(vec3(.2,.5,-1.))),0.)*.6;
-  if(part<1.5||part>4.5){float u=vI.z*22.,z=vI.y*(part<.5?3.6:6.);vec2 s=vec2(u+.5*mod(floor(z),2.),z),g=fract(s)-.5;float e=length(g*vec2(1.,.8)+vec2(0.,.18)),gap=smoothstep(.36,.56,e),belly=part<.5?smoothstep(.20,.07,min(vI.z,1.-vI.z)):0.;if(part>4.5){gap=.15+.85*vI.z;belly=0.;}if(part>.5&&part<1.5){gap*=.55;}
-    c=mix(vec3(.13,.030,.026),vec3(.30,.075,.035),1.-e)*L*2.2+vec3(3.4,.72,.07)*gap*(.07+.60*run+1.6*fl)+mix(vec3(1.9,.40,.04),vec3(3.6,1.5,.25),.5+.5*sin(vI.y*8.))*belly*(.20+.5*run+fl);
-    if(part>.5&&part<1.5)c+=vec3(4.5,1.6,.2)*smoothstep(-.10,-.28,vQ.y)*smoothstep(-.70,-.35,vQ.y)*smoothstep(.2,-.9,vQ.z)*.75;}
-  else if(part<2.5){float b=vI.y*4.,bone=smoothstep(.10,.02,abs(fract(b+.5)-.5)*(.5+vI.z))+smoothstep(.06,.0,vI.z),vein=1.-smoothstep(.0,.09,abs(vn(vec2(vI.y*26.,vI.z*9.))-.5));c=mix(vec3(.50,.075,.018),vec3(1.5,.36,.05),smoothstep(.1,1.,vI.z)*.7+.3*vI.y)*(.30+.5*abs(dot(n,vec3(.1,.4,-.9))))+vec3(1.9,.5,.06)*vein*(.20+.5*run+fl);c=mix(c,vec3(.05,.012,.010),clamp(bone,0.,1.)*.85);}
-  else if(part<3.5)c=vec3(5.,3.2,.6)*(1.-.92*smoothstep(.05,.02,abs(vQ.z+1.42)));
-  else c=mix(vec3(.16,.10,.08),vec3(.85,.62,.42),vI.y)*(L+.12);
-  c+=vec3(2.6,.62,.10)*fr*.75;gl_FragColor=vec4(airP(c,vP),1.);}`;
+const dragonVS = `attribute vec4 aK;varying vec3 vP,vN,vQ;varying vec4 vI;uniform vec3 uSpine[${NS}],uUp[${NS}];uniform float uTime,uBig,uWing,uJaw;
+void main(){vec3 q=position,n=normal;float at=aK.w>.5?aK.w:q.z,x=abs(q.x),s=sign(q.x);
+  if(aK.w>10.&&aK.w<11.&&q.y>.0){float t=uTime*1.55,a1=mix(1.30,.16+.46*sin(t),uWing),a2=mix(-1.2,-.16+.62*sin(t-1.15),uWing),k=smoothstep(3.5,15.,x),a=a1+a2*.62*k,w=x*mix(.42,1.,uWing);vec2 d=vec2(cos(a),sin(a));q=vec3(s*(d.x*w-d.y*(q.y-.6)),.6+d.y*w+d.x*(q.y-.6),q.z);n=vec3(n.x*d.x-s*n.y*d.y,s*n.x*d.y+n.y*d.x,n.z);}
+  if(aK.x>6.5&&aK.x<7.8){float a=uJaw;vec2 r=q.yz-vec2(-.42,.35);q.yz=vec2(-.42,.35)+vec2(r.x*cos(a)+r.y*sin(a),r.y*cos(a)-r.x*sin(a));}
+  float f=clamp(at/${GAP},0.,${(NS - 2.01).toFixed(2)});int i=int(f);float k=fract(f);vec3 a=uSpine[i],b=uSpine[i+1],c=uSpine[min(i+2,${NS - 1})],o=uSpine[max(i-1,0)],p=mix(a,b,k);vec3 T=normalize(mix(o-b,a-c,k)),U=normalize(mix(uUp[i],uUp[i+1],k)),S=normalize(cross(T,U));U=cross(S,T);
+  float dz=aK.w>.5?q.z-at:min(q.z,0.);vP=p+(S*q.x+U*q.y-T*dz)*uBig;vN=normalize(S*n.x+U*n.y-T*n.z);vQ=position;vI=aK;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
+const dragonFS = `uniform float uClip,uHit,uFire;varying vec3 vP,vN,vQ;varying vec4 vI;void main(){if(vP.y<uClip)discard;float part=floor(vI.x+.01);
+  vec3 V=normalize(uCam-vP),n=part==2.?normalize(cross(dFdx(vP),dFdy(vP))):normalize(vN);if(dot(n,V)<0.)n=-n;
+  float fr=pow(1.-max(dot(n,V),0.),3.),fl=exp(-max(uTime-uHit,0.)*.7)*step(uHit,uTime),run=pow(.5+.5*sin(vI.y*.42+uTime*2.),5.);
+  vec3 sky=vec3(.17,.10,.10)*(.55+.45*n.y),lava=vec3(.85,.17,.025)*max(-n.y*.8+.2,0.)*(.35+.9*exp(-(vP.y+4.2)*.10)),back=vec3(2.6,1.05,.36)*pow(max(dot(n,normalize(vec3(.15,.55,-1.))),0.),1.5),L=sky+lava+back,rim=vec3(2.3,.62,.13)*fr,c;
+  if(part==0.||part==1.||part==6.||part==7.){
+    bool body=part==0.;float along=body?vI.y*2.6:part==6.?vI.y*22.:vI.y*8.,round_=body?vI.z*26.:part==6.?vI.z*10.:vI.z*22.;                    // scales, laid like roof tiles
+    vec2 g=vec2(round_+.5*mod(floor(along),2.),along),f=fract(g)-.5;float l=length(vP-uCam),fine=smoothstep(34.,12.,l),e=length(f*vec2(1.,.75)+vec2(0.,.22)),gap=smoothstep(.40,.62,e),h=hash(floor(g));
+    n=normalize(n+(vec3(f.x,0.,f.y)*.7+.25*(h-.5))*fine*.5);
+    float under=body?smoothstep(.17,.09,min(vI.z,1.-vI.z)):0.,pl=fract(vI.y*1.25+.10*vn(vec2(vI.y*3.,vI.z*30.))),plate=smoothstep(.0,.10,pl)*smoothstep(1.,.90,pl);
+    vec3 alb=mix(vec3(.050,.034,.036),vec3(.105,.060,.052),h*fine+(1.-fine)*.5);alb=mix(alb,vec3(.16,.080,.052)*(.45+.55*plate),under);
+    c=alb*L*(1.-.55*gap*fine)*(part==7.?.45:1.05)+rim*(part==7.?.06:.20);vec3 hh=normalize(V+normalize(vec3(.15,.55,-1.)));c+=vec3(1.6,.75,.35)*pow(max(dot(n,hh),0.),22.)*(part==7.?.05:.30);
+    float hot=body?smoothstep(15.5,8.,vI.y)*smoothstep(-1.,3.,vI.y):0.,crack=smoothstep(.12,.0,abs(vn(vec2(vI.y*.9,vI.z*9.))-.5));                       // the fire inside shows through the chest and the throat
+    c+=vec3(3.4,.78,.09)*((1.-plate)*under*hot*vn(vec2(vI.y*2.1-uTime*.4,vI.z*24.))*(.30+.9*uFire+.6*run)+gap*fine*(1.-under)*hot*.10*(.3+run+2.*uFire)+crack*(body?1.:.0)*.10*(.25+run));c+=vec3(3.,.7,.1)*gap*fl*.6;
+    if(part==1.||part==7.)c+=vec3(2.6,.55,.06)*uFire*(part==1.?smoothstep(-.1,-.36,vQ.y)*.30:smoothstep(-.50,-.42,vQ.y)*.16);}
+  else if(part==2.){float u=vI.y,v=vI.z,m=vn(vec2(u*7.+vQ.x*.4,v*9.)),edge=.985-.05*smoothstep(.45,.8,vn(vQ.xz*2.3));if(v>edge)discard;                     // skin: dark, but light shines through it
+    float fold=.5+.5*sin(u*6.2832*3.+v*2.),vein=smoothstep(.045,.0,abs(vn(vec2(u*5.+v*2.,v*6.)+floor(vQ.x*.2))-.5)),bone=smoothstep(.0,.16,min(u,1.-u)),thru=abs(dot(n,normalize(vec3(.15,.45,-1.))));
+    c=vec3(.060,.022,.020)*L*(.75+.5*m)+vec3(.62,.075,.012)*(.08+.42*thru)*(.35+.65*bone)*(.55+.55*m)*(.75+.25*fold)*(1.-.45*vein)*mix(1.,.55,smoothstep(.75,1.,v))+vec3(1.6,.36,.05)*smoothstep(edge-.035,edge,v)*.30+rim*.10;c+=vec3(2.2,.5,.07)*vein*fl*.5;}
+  else if(part==3.)c=vec3(9.,4.2,.7)*(1.-.92*smoothstep(.05,.02,abs(vQ.z+1.25)));
+  else if(part==8.){if(uFire<.02)discard;c=vec3(4.2,1.05,.10)*uFire*(.5+.8*vn(vQ.xz*6.+uTime*4.));}
+  else if(part==5.)c=mix(vec3(.040,.026,.028),vec3(.16,.085,.06),vI.z)*L*1.7+rim*.40;
+  else c=mix(vec3(.055,.040,.038),vec3(.34,.25,.19),vI.y)*L*1.5*(.8+.2*sin(vI.y*60.))+rim*.35;
+  gl_FragColor=vec4(mix(c,fog(c,vP),.22),1.);}`;
+// what comes out of its mouth: puffs that start small and white hot, and grow and cool as they fly
+const breathVS = `attribute vec4 iS;varying vec2 vQ;varying vec3 vI,vP;uniform vec3 uMouth,uAim;uniform float uTime,uFire;void main(){float t=fract(iS.w+uTime*.85),far=pow(t,.72);vec3 a=normalize(cross(uAim,vec3(.1,1.,.2))),b=cross(uAim,a);float w=iS.x*6.2832+t*2.5,r=(.10+3.3*t*t+.7*t)*sqrt(iS.y);
+  vec3 c=uMouth+uAim*far*19.+(a*cos(w)+b*sin(w))*r+vec3(0.,1.8*t*t,0.);float s=(.24+2.7*pow(t,.85))*(.6+.6*iS.z)*step(iS.y*.98,uFire);
+  vec3 h=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),u=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);vQ=position.xy;vP=c+(h*position.x+u*position.y)*s;vI=vec3(t,iS.x*37.,iS.z);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
+const breathFS = `uniform float uClip,uFire;varying vec2 vQ;varying vec3 vI,vP;void main(){float r=length(vQ);if(r>1.||vP.y<uClip)discard;float t=vI.x,n=vn(vQ*2.2+vI.y+vec2(0.,-uTime*1.5))*.6+vn(vQ*5.+vI.y*1.7+uTime)*.4,q=1.-2.*abs(n-.5),a=smoothstep(1.,.3,r+(n-.5)*1.2)*smoothstep(1.,.45,t)*mix(1.,smoothstep(.45,.95,q)*1.5,smoothstep(.05,.35,t));if(a<.01)discard;
+  gl_FragColor=vec4(mix(mix(vec3(3.2,1.35,.24),vec3(1.9,.33,.025),smoothstep(0.,.20,t)),vec3(.60,.05,.005),smoothstep(.25,.75,t+(.5-n)*.4))*a*uFire*mix(.60,.30,smoothstep(0.,.4,t)),1.);}`;
 
 /* ---------- building ---------- */
 export function build({ mat, U, COMMON, GROW, world, river, spots, night, height }) {
@@ -168,13 +223,20 @@ export function build({ mat, U, COMMON, GROW, world, river, spots, night, height
   { const L = new Shape(); L.grid(18, 12, (a, v) => { const r = v < .98 ? .50 + .34 * Math.sin(Math.min(1, v * 1.25) * 1.75) - (v > .72 ? (v - .72) ** 2 * 9.5 : 0) : .02, h = a * TAU; return [Math.sin(h) * r, v * 1.7 - .8, Math.cos(h) * r, a, v]; }); put(S, 3, slotB(L.done()), mat(lampVS, C + lampFS, {}, two)); }
   put(S, 3, inst(prism(5, .3, .7), 90, { iS: seeds }), mat(chunkVS, C + HEAD + BODY.rock, { uSplash }));
   // the dragon: one body, two places
-  const body = dragonShape(), dragon = (scene, big, wing) => { const D = { uSpine: u(Array.from({ length: NS }, () => new THREE.Vector3())), uUp: u(Array.from({ length: NS }, () => new THREE.Vector3(0, 1, 0))), uBig: u(big), uWing: u(wing), uHit }; D.o = put(scene, 3, body, mat(dragonVS, C + dragonFS, { uSpine: D.uSpine, uUp: D.uUp, uBig: D.uBig, uWing: D.uWing, uHit }, two)); return D; };
-  const nightDragon = dragon(S, 1.12, 1), dayDragon = dragon(world, 1.15, 0), t1 = new THREE.Vector3(), t2 = new THREE.Vector3(), t3 = new THREE.Vector3();
-  function pose(D, way, at, step) {                       // lay the spine along the way, starting at the head
-    const P = D.uSpine.value, Q = D.uUp.value, gap = GAP * D.uBig.value; let a = at, run = 0; way(a, P[0]); t1.copy(P[0]);
+  const body = dragonShape(), dragon = (scene, big) => { const D = { big, uSpine: u(Array.from({ length: NS }, () => new THREE.Vector3())), uUp: u(Array.from({ length: NS }, () => new THREE.Vector3(0, 1, 0))), uWing: u(1), uJaw: u(0), uFire: u(0) }; D.o = put(scene, 3, body, mat(dragonVS, C + dragonFS, { uSpine: D.uSpine, uUp: D.uUp, uBig: u(big), uWing: D.uWing, uJaw: D.uJaw, uFire: D.uFire, uHit }, two)); return D; };
+  const nightDragon = dragon(S, .96), dayDragon = dragon(world, .95), t1 = new THREE.Vector3(), t2 = new THREE.Vector3(), t3 = new THREE.Vector3(), sky = new THREE.Vector3(0, 1, 0), uMouth = u(new THREE.Vector3()), uAim = u(new THREE.Vector3(0, 0, 1));
+  { const F = []; for (let i = 0; i < 150; i++) F.push(rnd(i), rnd(i + 200), rnd(i + 400), (i + rnd(i + 600)) / 150); const o = put(Gl, 3, inst(sq, 150, { iS: F }), mat(breathVS, C + breathFS, { uMouth, uAim, uFire: nightDragon.uFire }, light), 9); nightDragon.breath = o; }
+  function pose(D, way, at, step, time, up) {             // lay the spine along the way, starting at the head, then let the neck, the body and the tail move
+    const P = D.uSpine.value, Q = D.uUp.value, gap = GAP * D.big; let a = at, run = 0; way(a, P[0]); t1.copy(P[0]);
     for (let i = 1; i < NS; i++) { let guard = 60; for (;;) { way(a + step, t2); const d = t1.distanceTo(t2); if (run + d < gap && guard--) { run += d; a += step; t1.copy(t2); continue; } const f = Math.min(1, (gap - run) / Math.max(d, 1e-4)); P[i].lerpVectors(t1, t2, f); a += step * f; t1.copy(P[i]); run = 0; break; } }
-    t3.set(0, 1, 0); for (let i = NS - 1; i >= 0; i--) { const A = P[Math.max(0, i - 1)], B = P[Math.min(NS - 1, i + 1)]; t2.subVectors(A, B).normalize(); t3.lerp(t1.set(0, 1, 0), .10 * (1 - Math.abs(t2.y))); t3.addScaledVector(t2, -t3.dot(t2)); if (t3.lengthSq() < 1e-3) t3.set(0, 0, 1); t3.normalize(); Q[i].copy(t3); }
+    t3.copy(up); for (let i = NS - 1; i >= 0; i--) { const A = P[Math.max(0, i - 1)], B = P[Math.min(NS - 1, i + 1)]; t2.subVectors(A, B).normalize(); t3.lerp(up, .10 * (1 - Math.abs(t2.y))); t3.addScaledVector(t2, -t3.dot(t2)); if (t3.lengthSq() < 1e-3) t3.set(0, 0, 1); t3.normalize(); Q[i].copy(t3); }
+    for (let i = 0; i < NS; i++) { const z = i * GAP, neck = 1 - sm(0, 9.5, z), tail = sm(17, 36, z), A = P[Math.max(0, i - 1)], B = P[Math.min(NS - 1, i + 1)]; t2.subVectors(A, B).normalize(); t1.crossVectors(t2, Q[i]);
+      D.off[i].copy(t1).multiplyScalar((neck * .75 * Math.sin(time * .8) + tail * 2.0 * Math.sin(time * 1.3 - z * .28)) * D.big).addScaledVector(Q[i], (1.25 * Math.sin(Math.PI * Math.min(1, z / 10)) - .38 * Math.sin(time * 1.55 - .5) * sm(3, 10, z) * (1 - tail) + tail * .9 * Math.sin(time * 1.55 - z * .22)) * D.big); }
+    for (let i = 0; i < NS; i++) P[i].add(D.off[i]);
+    t1.subVectors(P[5], P[7]).normalize(); t3.copy(t1).sub(Q[5]).setY(0).normalize(); t3.y = -.20 + .15 * t1.y; t3.normalize();       // the neck bends until the head looks ahead
+    for (let i = 5; i >= 0; i--) { t2.copy(t1).lerp(t3, sm(-1, 6, 6 - i) * .92).normalize(); P[i].copy(P[i + 1]).addScaledVector(t2, gap); Q[i].addScaledVector(t2, -Q[i].dot(t2)).normalize(); }
   }
+  for (const D of [nightDragon, dayDragon]) D.off = Array.from({ length: NS }, () => new THREE.Vector3());
 
   /* 4: light */
   const hoop = new THREE.TorusGeometry(1, .012, 5, 72), rings = [], RA = [], RB = [], NA = [], NB = [];
@@ -191,7 +253,13 @@ export function build({ mat, U, COMMON, GROW, world, river, spots, night, height
     move(w, s, ph, time, ways) {
       uAt.value = s; uHome.value = s < 222 ? 1 : U.uNight.value ** 2;
       if (w === 2 && s > 60 && s < 222) { const a = -time * .055 + 2.2, y = 4.5 + Math.sin(time * .1) * 1.5; t1.set(Math.cos(a) * 17, y, -176 + Math.sin(a) * 21); t2.set(Math.cos(a - .05) * 17, y, -176 + Math.sin(a - .05) * 21); t3.set(-.18 * Math.cos(a), 1, 0); bigOne.value.lookAt(t1, t2, t3).scale(t3.set(2.5, 2.5, 2.5)).setPosition(t1); }
-      if (w === 3) { if (s > 150) pose(nightDragon, (a, o) => ways.dragon(a, o), ph, .14); if (s > 90 && s < 222) { const c = time * .115; pose(dayDragon, (a, o) => o.set(Math.cos(a) * 13.5, -3.7 + 4.6 * Math.sin(a * 3 + .6), -172 + Math.sin(a) * 17), -c, .012); } dayDragon.o.visible = s > 90 && s < 222; }
+      if (w === 3) {
+        if (s > 150) {                                    // it comes out of the lava with its wings folded, opens them, breathes fire, and flies over you
+          const D = nightDragon, fire = sm(75.5, 73, ph) * (1 - sm(66, 64, ph)); D.uWing.value = sm(86, 78, ph); pose(D, (a, o) => { ways.dragon(a, o); o.x += night.side * 1.5 * sm(52, 60, a); return o; }, ph, .14, time, sky); D.uFire.value = fire * (.86 + .14 * Math.sin(time * 9)); D.uJaw.value = .05 + .04 * Math.sin(time * .9) + .42 * Math.max(fire, sm(79, 76, ph) * (1 - sm(64, 60, ph)) * .7, sm(35, 33, ph) * (1 - sm(30, 28, ph)));
+          const P = D.uSpine.value; uAim.value.subVectors(P[0], P[1]).normalize(); uMouth.value.copy(P[0]).addScaledVector(uAim.value, 1.7 * D.big).addScaledVector(D.uUp.value[0], -.62 * D.big); uAim.value.y -= .28; uAim.value.x += .42 + .25 * Math.sin(time * .7); uAim.value.normalize(); D.breath.visible = fire > .01;
+        }
+        const D = dayDragon; D.o.visible = s > 70 && s < 222; if (D.o.visible) { const c = time * .16; t3.set(-.55 * Math.cos(c), 1, -.55 * Math.sin(c)); pose(D, (a, o) => o.set(Math.cos(a) * 25, 25 + 2.5 * Math.sin(a * 2), -210 + Math.sin(a) * 20), -c, .012, time, D.lean = (D.lean || new THREE.Vector3()).copy(t3)); }
+      }
     }
   };
 }
