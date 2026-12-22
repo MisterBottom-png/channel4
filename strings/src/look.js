@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 
 const BLACK = 0x000000;
+const BASE = 0.12;       // how thick the stand's base is
 
 export function makeLook(canvas, settings) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -26,29 +27,39 @@ export function makeLook(canvas, settings) {
   const rim = new THREE.DirectionalLight(0xff7a2a, 0);
   rim.position.set(2, 3.5, -9);
   const rimLow = new THREE.PointLight(0xffa040, 0, 0, 1.6);
-  rimLow.position.set(0.5, 1.2, -5);
+  rimLow.position.set(0.5, -0.6, -5);        // under the table top, so it leaves no spot on it
   // A weak cool light from the right, so the black stand shows in the dark.
-  const edge = new THREE.DirectionalLight(0xc9d6ee, 0.9);
+  const edge = new THREE.DirectionalLight(0xd6dae2, 1.15);
   edge.position.set(9, 5, 6);
   scene.add(key, key.target, fill, edge, rim, rimLow);
 
   const white = new THREE.MeshStandardMaterial({ color: 0xe9e5e0, roughness: 0.72, metalness: 0 });
-  const black = new THREE.MeshStandardMaterial({ color: 0x232327, roughness: 0.6, metalness: 0.15 });
+  // Matte: little shine, or the warm light from behind would turn it orange.
+  const black = new THREE.MeshPhysicalMaterial({ color: 0x3d3c3e, roughness: 0.8, metalness: 0, specularIntensity: 0.3, side: THREE.DoubleSide });
 
-  // The glow stands far behind everything, brightest just above the floor.
+  // A grey wall far behind, with a small warm light low on it, at the table's
+  // edge. The light falls off softly, the way it does on a real wall.
+  const NOISE = `
+    float hash(vec2 v){ return fract(sin(dot(v, vec2(12.9898, 78.233))) * 43758.5453); }
+    float noise(vec2 v){ vec2 i = floor(v), f = fract(v); f = f * f * (3. - 2. * f);
+      return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), f.x), f.y); }`;
+  const wake = { value: 0 }, dim = { value: 1 };
   const glow = new THREE.Mesh(new THREE.PlaneGeometry(160, 60), new THREE.ShaderMaterial({
-    depthWrite: false, toneMapped: false,
-    uniforms: { wake: { value: 0 } },
+    depthWrite: false, toneMapped: false, uniforms: { wake, dim },
     vertexShader: 'varying vec2 p; void main(){ p = position.xy + vec2(0., 30.); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
     fragmentShader: `
-      varying vec2 p; uniform float wake;
-      float grain(vec2 v){ return fract(sin(dot(v, vec2(12.9898, 78.233))) * 43758.5453); }
+      varying vec2 p; uniform float wake, dim; ${NOISE}
       void main(){
-        float d = length(vec2(p.x * .62, p.y * 1.3)) / 15.;
-        vec3 c = mix(vec3(1., .66, .20), vec3(.86, .34, .13), smoothstep(0., .42, d));
-        c = mix(c, vec3(.30, .19, .16), smoothstep(.32, .95, d));
-        c = mix(c, vec3(.13, .12, .12), smoothstep(.85, 1.7, d));
-        gl_FragColor = vec4(c * wake + (grain(gl_FragCoord.xy) - .5) / 200. * wake, 1.);
+        float near = length(vec2(p.x * .80, p.y * 1.0)), wide = length(vec2(p.x * .62, p.y * .86));
+        float plaster = .96 + .045 * noise(p * vec2(.5, .38)) + .03 * noise(p * 2.1);
+        // Grey wall, darker towards the corners; warm light laid over it.
+        vec3 c = vec3(.365, .335, .322) * exp(-dot(p * vec2(.037, .027), p * vec2(.037, .027)));
+        c = mix(c, vec3(.56, .30, .215), .80 * exp(-wide * wide / 78.));
+        c = mix(c, vec3(.94, .41, .17), .95 * exp(-near * near / 30.));
+        c = mix(c, vec3(1., .70, .29), .95 * exp(-near * near / 7.5));
+        c *= plaster;
+        c = mix(vec3(.13, .055, .04), c, smoothstep(-.02, .16, p.y));       // the table's edge, a little out of focus
+        gl_FragColor = vec4(c * wake * dim + (hash(gl_FragCoord.xy) - .5) / 90. * wake * dim, 1.);
       }`,
   }));
   glow.position.set(0.4, 30, -26);
@@ -57,30 +68,83 @@ export function makeLook(canvas, settings) {
   backdrop.add(glow);
   scene.add(backdrop);
 
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(160, 60),
-    new THREE.MeshLambertMaterial({ color: 0x0b0807, emissive: 0x1d0906 }));
+  // A dark wooden table. Near the wall it catches the warm light.
+  const wood = new THREE.MeshLambertMaterial({ color: 0x1c1815, emissive: BLACK, dithering: true });
+  wood.onBeforeCompile = (shader) => {
+    shader.uniforms.wake = wake;
+    shader.vertexShader = shader.vertexShader.replace('void main() {', 'varying vec2 spot; void main() { spot = position.xy;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('void main() {', `varying vec2 spot; uniform float wake; ${NOISE}\nvoid main() {`)
+      .replace('#include <emissivemap_fragment>', `
+        float grain = .80 + .22 * noise(spot * vec2(.22, 2.6)) + .16 * noise(spot * vec2(.9, 11.));
+        diffuseColor.rgb *= grain;
+        float off = 30. - spot.y, across = spot.x - .4;       // how far from the wall, and from the light
+        totalEmissiveRadiance = wake * grain * (vec3(.030, .0085, .0045) * exp(-off / 7.) * exp(-across * across / 110.)
+          + vec3(.0105, .0068, .0056) * exp(-off / 40.) * exp(-across * across / 800.));`);
+  };
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(160, 60), wood);
   floor.rotation.x = -Math.PI / 2;
   floor.position.z = 4;
   floor.receiveShadow = true;
   backdrop.add(floor);
 
-  // Stand: an open channel for the post, on a flat angled frame.
-  const post = new THREE.Group(), T = 0.07, W = 0.56, D = 0.5;
-  const plate = (w, d, x, z) => {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(w, 1, d), black);
-    m.position.set(x, 0.5, z);
-    m.castShadow = m.receiveShadow = true;
-    post.add(m);
+  // Stand: one solid matte pole with a shallow groove down its front. It curves
+  // out into a thin flat base.
+  const post = new THREE.Group(), W = 0.27, D = 0.22;       // half its width and depth
+  const section = (grow) => {                               // seen from above
+    const w = W + grow, d = D + grow, r = 0.07, g = 0.15, path = new THREE.Shape();
+    path.moveTo(-w + r, -d).lineTo(w - r, -d).quadraticCurveTo(w, -d, w, -d + r).lineTo(w, d - r * 0.6);
+    path.quadraticCurveTo(w, d, w - r * 0.6, d).lineTo(g + 0.04, d);
+    path.bezierCurveTo(g, d - 0.13, -g, d - 0.13, -g - 0.04, d);
+    path.lineTo(-w + r * 0.6, d).quadraticCurveTo(-w, d, -w, d - r * 0.6).lineTo(-w, -d + r).quadraticCurveTo(-w, -d, -w + r, -d);
+    return path.getPoints(10);
   };
-  plate(W, T, 0, -D / 2); plate(T, D, -W / 2 + T / 2, 0); plate(T, D, W / 2 - T / 2, 0);
+  // Walls through a row of sections: [height, how much wider].
+  const walls = (rows) => {
+    const at = [], index = [], n = section(0).length;
+    for (const [y, grow] of rows) for (const q of section(grow)) at.push(q.x, y, q.y);
+    for (let r = 0; r + 1 < rows.length; r++) for (let i = 0; i < n - 1; i++) {
+      const a = r * n + i, b = a + n;
+      index.push(a, b, a + 1, a + 1, b, b + 1);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(at, 3));
+    geo.setIndex(index);
+    geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, black);
+    m.castShadow = m.receiveShadow = true;
+    return m;
+  };
+  const CURVE = 0.34, SPREAD = 0.13, INSIDE = 0.3;          // INSIDE: how far it goes up into the wrist
+  const shaft = walls([[0, 0], [1, 0]]);
+  const foot = walls(Array.from({ length: 12 }, (_, i) => {
+    const a = i / 11 * Math.PI / 2;
+    return [BASE + CURVE * (1 - Math.cos(a)), SPREAD * (1 - Math.sin(a))];
+  }));
+  // When the pole leans, the foot bends with it: not at all where it meets the
+  // base, fully where it meets the pole.
+  const straight = foot.geometry.attributes.position.array.slice();
+  function bendFoot(lean) {
+    const at = foot.geometry.attributes.position;
+    for (let i = 0; i < straight.length; i += 3) {
+      const x = straight[i], y = straight[i + 1], u = (y - BASE) / CURVE, a = lean * u * u * (3 - 2 * u);
+      at.array[i] = x * Math.cos(a) - y * Math.sin(a);
+      at.array[i + 1] = x * Math.sin(a) + y * Math.cos(a);
+    }
+    at.needsUpdate = true;
+  }
+  foot.frustumCulled = false;
+  shaft.position.y = BASE + CURVE;
+  post.add(shaft);
   post.position.set(settings.postX, 0, 0);
-  scene.add(post);
+  foot.position.x = settings.postX;
+  scene.add(post, foot);
   const outline = (pts) => pts.map(([x, z]) => new THREE.Vector2(x, z));
-  const frame = new THREE.Shape(outline([[0.42, -0.4], [0.42, 0.34], [-0.55, 0.34], [-2.35, 2.15], [-4.5, 1.65], [-3.9, 0.35], [-1.5, -0.12], [-0.45, -0.4]]));
+  const frame = new THREE.Shape(outline([[0.42, -0.38], [0.42, 0.38], [-0.55, 0.40], [-2.35, 2.15], [-4.5, 1.65], [-3.9, 0.35], [-1.5, -0.10], [-0.45, -0.38]]));
   frame.holes.push(new THREE.Path(outline([[-1.25, 0.5], [-3.55, 0.72], [-3.85, 1.42], [-2.5, 1.74]])));
-  const base = new THREE.Mesh(new THREE.ExtrudeGeometry(frame, { depth: 0.13, bevelSize: 0.025, bevelThickness: 0.025, bevelSegments: 2 }), black);
+  const base = new THREE.Mesh(new THREE.ExtrudeGeometry(frame, { depth: BASE - 0.03, bevelSize: 0.015, bevelThickness: 0.015, bevelSegments: 2 }), black);
   base.rotation.x = Math.PI / 2;
-  base.position.set(settings.postX, 0.18, 0);
+  base.position.set(settings.postX, BASE - 0.015, 0);
   base.castShadow = base.receiveShadow = true;
   scene.add(base);
 
@@ -177,16 +241,17 @@ export function makeLook(canvas, settings) {
 
   function setPost(p) {
     post.rotation.z = p.lean;
-    post.scale.y = p.height;
+    bendFoot(p.lean);
+    shaft.scale.y = p.height - BASE - CURVE + INSIDE;
   }
   // `w`: 0 is full black, 1 is the full orange glow. `light` dims everything.
   function setWake(w, light = 1) {
     renderer.toneMappingExposure = light;
     const e = w * w * (3 - 2 * w);
-    glow.material.uniforms.wake.value = e * light;
+    wake.value = e;
+    dim.value = light;
     rim.intensity = 1.1 * e;
     rimLow.intensity = 6 * e;
-    floor.material.emissiveIntensity = e;
   }
   const spot = new THREE.Vector3();
   function toScreen(p) {
