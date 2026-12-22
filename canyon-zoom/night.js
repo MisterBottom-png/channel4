@@ -3,6 +3,7 @@
 // The carving hangs at the origin (z = -5.2) and the camera comes in from z = +120.
 import * as THREE from 'three';
 import { MeshoptDecoder } from 'meshopt';
+import { TONE, GROUND } from './looks.js';
 
 export const NIGHTW = -4.2;                             // height of the lake
 const Y = NIGHTW.toFixed(2);
@@ -24,10 +25,13 @@ vec3 ripples(vec2 p){                                  // rings running out over
 }
 `;
 const NIGHT = `
-uniform float uNight,uClip;uniform mat3 uHue;
-vec3 hue(vec3 c){return max(uHue*c,0.);}                 // colours of this round
+uniform float uNight,uClip;`+TONE+`
 vec3 airN(vec3 v){float up=clamp(v.y*2.4,0.,1.);return mix(vec3(.080,.034,.125),vec3(.018,.018,.075),up)+vec3(.20,.075,.075)*pow(max(dot(v,normalize(vec3(.16,.10,-1.))),0.),7.);}
-vec3 far(vec3 c,vec3 p){vec3 d=p-uCam;float l=length(d);return mix(c,airN(d/l),1.-exp(-pow(l*.0072,1.5)));}
+vec3 far(vec3 c,vec3 p){
+#if WORLD>0
+  return fog(c,p);
+#endif
+  vec3 d=p-uCam;float l=length(d);return mix(c,airN(d/l),1.-exp(-pow(l*.0072,1.5)));}
 vec3 lit(vec3 c,vec3 n,vec3 p,float ao,float up){
   vec3 v=normalize(uCam-p),q=vec3(0.,0.,-5.2)-p;float r2=dot(q,q);
   vec3 l=mix(vec3(.020,.075,.150),vec3(.085,.075,.220),n.y*.5+.5)*ao+vec3(.52,.36,.50)*max(dot(n,${LIGHT}),0.)*up+vec3(1.6,.75,.25)*max(dot(n,normalize(q)),0.)*24./(24.+r2);
@@ -60,10 +64,14 @@ void main(){
   c=mix(vec3(dot(c,vec3(.3,.5,.2))),c,1.25)*mix(.34,.62,smoothstep(.0,.75,open)*smoothstep(.2,.7,u));gl_FragColor=vec4(max(c,0.),open);
 }`;
 const skyVS = `varying vec3 vV;void main(){vV=position;gl_Position=projectionMatrix*viewMatrix*vec4(position*900.+cameraPosition,1.);}`;
-const skyFS = C => C + `varying vec3 vV;uniform sampler2D tBake;uniform mat3 uHue;
+const skyFS = C => C + `varying vec3 vV;uniform sampler2D tBake;
 const vec3 PD=vec3(.1458,.3280,-.9333);
 void main(){
-  vec3 v=normalize(vV);float az=atan(v.x,-v.z),el=asin(clamp(v.y,-1.,1.));
+  vec3 v=normalize(vV);
+#if WORLD>0
+  gl_FragColor=vec4(dome(v),1.);return;
+#endif
+  float az=atan(v.x,-v.z),el=asin(clamp(v.y,-1.,1.));
   vec4 b=texture2D(tBake,vec2(az/${AZ.toFixed(2)}+.5,(max(el,0.)+${(-EL0).toFixed(2)})/${(EL1 - EL0).toFixed(2)}));vec3 c=b.rgb;float open=b.a,cover=0.;
   // the planet and its rings
   float dc=dot(v,PD),R=.235,q=sqrt(max(1.-dc*dc,0.)),aa=fwidth(q)+1e-5,ball=(1.-smoothstep(R-aa,R+aa,q))*step(0.,dc),t1=dc-sqrt(max(R*R-q*q,0.));
@@ -95,14 +103,19 @@ void main(){
     float t=uTime*.15,id=floor(t),f=fract(t)*4.;vec2 o=vec2(hash(vec2(id,1.))-.5,.62+.3*hash(vec2(id,2.))),dr=normalize(vec2(hash(vec2(id,3.))>.5?1.:-1.,-.42)),z=vec2(az,el)-o-dr*f*.55;float a=dot(z,-dr),e=abs(dot(z,vec2(-dr.y,dr.x)));
     c+=vec3(1.2,1.1,1.3)*(1.-smoothstep(0.,.0035,e))*step(0.,a)*exp(-a*13.)*(1.-smoothstep(.5,1.,f))*1.7*clear;
   }
-  gl_FragColor=vec4(max(uHue*c,0.),1.);
+  gl_FragColor=vec4(c,1.);
 }`;
 
 /* ---------- lake ---------- */
 const lakeVS = `varying vec3 vP;varying vec4 vM;uniform mat4 uMir;void main(){vP=position;vM=uMir*vec4(position,1.);gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`;
-const lakeFS = C => C + NIGHT + `` + RIPPLES + `varying vec3 vP;varying vec4 vM;uniform sampler2D tMir;uniform vec3 uDeep;
+const lakeFS = C => C + NIGHT + `` + RIPPLES + GROUND + `varying vec3 vP;varying vec4 vM;uniform sampler2D tMir;uniform vec3 uDeep;
 void main(){
-  vec3 d=vP-uCam;float l=length(d);vec3 v=d/l;vec2 w=vP.xz;float f=1./(1.+l*.045);
+  vec3 d=vP-uCam;float l=length(d);vec3 v=d/l;vec2 w=vP.xz;
+#if WORLD>0
+  vec3 g0=ground(vP,vM,tMir,-v,0.);float q0=length((w-uDeep.xy)*vec2(1.,.55));g0+=hue(vec3(.15,.6,1.05))*uDeep.z*(exp(-q0*q0*.022)*.7+exp(-q0*q0*.16));                        // something is coming up
+  vec3 k=vec3(0.,0.,-5.2)-vP;g0+=vec3(1.5,.62,.18)*4./(10.+dot(k,k));gl_FragColor=vec4(fog(g0,vP),1.);return;
+#endif
+  float f=1./(1.+l*.045);
   vec2 s=vec2(vn(w*vec2(.55,1.1)+uTime*vec2(.10,.22))-.5+.45*(vn(w*vec2(1.7,3.1)-uTime*.34)-.5),vn(w*vec2(.5,1.2)+7.-uTime*vec2(.09,.2))-.5+.45*(vn(w*vec2(1.5,3.4)+uTime*.38)-.5));
   vec3 rip=ripples(w);s+=rip.xy*1.7;
   vec2 u=vM.xy/vM.w+s*vec2(.022,.050)*(.25+.75*f);vec3 r=texture2D(tMir,clamp(u,vec2(.002),vec2(.998))).rgb;
@@ -127,8 +140,12 @@ vec3 sheet(float i){float h=fract(sin(i*91.7+vL.z*13.)*437.5);vec3 c=h<.26?vec3(
 void main(){
   if(vP.y<uClip)discard;vec3 n=normalize(vN);float b=vQ.y*13.+(vn(vQ.xz*3.+7.)-.5)*2.4+vn(vQ.xz*11.)*.35,i=floor(b),f=b-i,px=fwidth(b);
   vec3 c=mix(sheet(i),sheet(i+1.),smoothstep(1.-max(px,.03),1.,f));c*=.62+.38*smoothstep(0.,.35,f);c*=.93+.12*vn(vec2(vQ.x+vQ.z,vQ.y*3.)*60.);
-  float top=smoothstep(.55,.85,n.y)*smoothstep(.2,.5,vL.y)*smoothstep(-.05,.03,vQ.y);c=mix(c,mix(mix(vec3(.16,.50,.56),vec3(.50,.86,.74),vn(vQ.xz*9.)),vec3(1.5,1.35,1.4),uSnow),top*(.85+.15*uSnow));
-  float ao=.24+.76*vL.x*vL.x;c=lit(c,n,vP,ao,vL.y*.75+.25*ao);
+  float top=smoothstep(.55,.85,n.y)*smoothstep(.2,.5,vL.y)*smoothstep(-.05,.03,vQ.y);c=mix(c,mix(vec3(.16,.50,.56),vec3(.50,.86,.74),vn(vQ.xz*9.)),top*.85);
+  float ao=.24+.76*vL.x*vL.x;
+#if WORLD>0
+  vec3 k=vec3(0.,0.,-5.2)-vP;gl_FragColor=vec4(fog(coat(c*.5,vP,n,0.,ao,max(dot(n,normalize(vec3(-.55,.55,.62))),0.)*vL.y*.7)+c*vec3(1.6,.75,.25)*max(dot(n,normalize(k)),0.)*16./(24.+dot(k,k)),vP),1.);return;
+#endif
+  c=lit(c,n,vP,ao,vL.y*.75+.25*ao);
   float tip=smoothstep(-.28,-1.05,vQ.y);c+=vec3(.10,.85,1.0)*tip*tip*(.75+.25*sin(uTime*.8+vL.z*30.))*.9;                              // glowing roots
   c+=vec3(.25,1.,.85)*top*step(.93,hash(floor(vQ.xz*46.)))*.5;
   gl_FragColor=vec4(hue(far(c,vP)),1.);
@@ -140,7 +157,11 @@ void main(){vec3 c=iM.xyz;c.y+=bob(iR,iR.w);vec2 f=normalize(uCam.xz-c.xz+1e-4);
 const treeFS = C => C + NIGHT + `uniform sampler2D tT;varying vec2 vUV;varying vec3 vP;varying vec2 vK;
 void main(){if(vP.y<uClip)discard;vec4 t=texture2D(tT,vUV);if(t.a<.42)discard;float g=dot(t.rgb,vec3(.3,.6,.1)),leaf=smoothstep(.36,.46,vK.y);
   vec3 a=vK.x<.62?vec3(1.25,.46,.72):vK.x<.84?vec3(.42,1.05,1.10):vec3(1.35,.86,.50);
-  vec3 c=mix(vec3(.42,.30,.50)*(g*4.+.15),a*(g*7.5+.10)*(.55+.75*smoothstep(.4,1.,vK.y)),leaf);gl_FragColor=vec4(hue(far(c,vP)),1.);}`;
+  vec3 c=mix(vec3(.42,.30,.50)*(g*4.+.15),a*(g*7.5+.10)*(.55+.75*smoothstep(.4,1.,vK.y)),leaf);
+#if WORLD==4
+  c=glare(vK.x+vK.y*.3+uTime*.03)*(g*5.+.04)*(.5+.8*vK.y);
+#endif
+  gl_FragColor=vec4(far(c,vP),1.);}`;
 
 /* ---------- lotus ---------- */
 const lotusVS = `attribute vec4 iM;attribute vec2 iR;attribute vec2 aK;attribute float iT;varying float vT;varying vec3 vP;varying vec4 vK;uniform float uTime;uniform vec3 uCam;
@@ -153,7 +174,10 @@ const lotusFS = C => C + NIGHT + `varying float vT;varying vec3 vP;varying vec4 
 void main(){if(vP.y<uClip)discard;vec3 n=normalize(cross(dFdx(vP),dFdy(vP)));vec3 V=normalize(uCam-vP);if(dot(n,V)<0.)n=-n;float v=vK.y;
   vec3 a=vK.w<.55?vec3(1.0,.38,.58):vK.w<.8?vec3(.60,.42,1.0):vec3(.38,.80,.98),c=mix(vec3(1.0,.88,.78),a,smoothstep(.12,.95,v));
   c*=.88+.14*sin(vK.x*20.)*(1.-v*.6);c=lit(c,n,vP,.9,.8)*.75+c*vec3(1.5,.85,.52)*exp(-v*3.1)*1.55+a*.17+vec3(1.,.8,.85)*smoothstep(.90,1.,abs(vK.x))*.22;c=c*(1.+1.3*vT)+(a*.9+vec3(.9,.5,.25)*exp(-v*2.))*vT*(.5+.8*smoothstep(.25,.0,abs(v-(1.-vT)*1.6)));
-  gl_FragColor=vec4(hue(far(c,vP)),1.);}`;
+#if WORLD==4
+  { float e=smoothstep(.80,.97,abs(vK.x))+smoothstep(.93,.99,v)+.5*smoothstep(.10,.03,abs(fract(v*4.-uTime*.4)-.5));c=vec3(.004,.003,.014)+glare(vK.w+v*.25)*(e*.8+.05)*(1.+2.5*vT); }
+#endif
+  gl_FragColor=vec4(far(c,vP),1.);}`;
 
 /* ---------- whale ---------- */
 const SWIM = `uniform mat4 uWhale;vec3 swim(vec3 q){float t=uTime*.8,k=smoothstep(-2.,5.8,q.z),x=max(abs(q.x)-.9,0.);q.y+=sin(q.z*.42-t)*(.10+.75*k*k);q.y+=x*sin(t*.9+.6)*.34*(1.-smoothstep(1.,3.,q.z));q.x+=sin(q.z*.3-t*.5)*.10;return q;}`;
@@ -166,7 +190,15 @@ uniform float uHit;void main(){if(vP.y<uClip)discard;vec3 n=normalize(vN),V=norm
   vec3 c=mix(vec3(.018,.022,.105),vec3(.075,.045,.24),w);c+=vec3(.62,.16,.62)*pow(m,3.)*2.6+vec3(.06,.50,.72)*pow(fbm(q*1.1+w*2.+30.),3.)*2.4+vec3(1.3,.72,.50)*pow(m*w*2.1,5.)*1.2;
   c+=vec3(1.1,1.1,1.5)*(specks(q,3.2,.55)*1.4+specks(q+7.,7.,.6));
   float belly=smoothstep(.05,-.6,vQ.y)*smoothstep(1.,-1.5,vQ.z);c+=vec3(.20,.62,.85)*belly*(.045+.13*smoothstep(.72,1.,abs(sin(atan(vQ.x,-vQ.y)*17.))));
-  c+=vec3(.34,.56,1.35)*fr*fr*1.5+vec3(1.1,.72,.75)*max(dot(n,${LIGHT}),0.)*.13;{float t=uTime-uHit,w=exp(-max(t,0.)*.7)*step(0.,t);c*=1.+.45*w;c+=vec3(.3,.7,1.2)*w*exp(-pow((vQ.z+5.6-t*6.)*.9,2.));}gl_FragColor=vec4(hue(mix(c,far(c,vP),.45)),1.);}`;
+  c+=vec3(.34,.56,1.35)*fr*fr*1.5+vec3(1.1,.72,.75)*max(dot(n,${LIGHT}),0.)*.13;{float t=uTime-uHit,w=exp(-max(t,0.)*.7)*step(0.,t);
+#if WORLD==1
+    c=mix(vec3(.030,.13,.23),vec3(.32,.66,.86),clamp(fr*2.2+.5*m,0.,1.))*(.55+.55*max(dot(n,vec3(0.,.8,.3)),0.))+vec3(.55,.9,1.1)*(1.-smoothstep(.0,.05,abs(vn(q*1.6)-.5)))*.30+vec3(.2,1.1,.6)*max(n.y,0.)*.10+vec3(.8,1.1,1.3)*belly*smoothstep(.72,1.,abs(sin(atan(vQ.x,-vQ.y)*17.)))*.10;      // a whale of ice
+#elif WORLD==2
+    vec3 sk=mix(vec3(.050,.075,.095),vec3(.42,.47,.47),smoothstep(.10,-.45,vQ.y+.12*vn(q*2.)));sk*=.8+.4*vn(q*5.)-.35*belly*smoothstep(.72,1.,abs(sin(atan(vQ.x,-vQ.y)*17.)));c=sk*(vec3(.10,.26,.42)*(.9+.4*n.y)+vec3(.8,1.3,1.4)*caustic(vP.xz*.35)*max(n.y+.1,0.))+vec3(.05,.22,.34)*fr;    // a real one
+#elif WORLD==4
+    float a=atan(vQ.x,vQ.y)*7.,z=vQ.z*1.5-uTime*.35,pa=fwidth(a),pz=fwidth(z);c=vec3(.006,.003,.02)+glare(vQ.z*.07+uTime*.05)*((1.-smoothstep(pz*.8,pz*2.,abs(fract(z)-.5)))*1.5+(1.-smoothstep(pa*.8,pa*2.,abs(fract(a)-.5)))*step(pa,.5)*.7+fr*.9);
+#endif
+    c*=1.+.45*w;c+=hue(vec3(.3,.7,1.2))*w*exp(-pow((vQ.z+5.6-t*6.)*.9,2.));}gl_FragColor=vec4(mix(c,far(c,vP),WORLD==2?.9:.45),1.);}`;
 
 /* ---------- things made of light ---------- */
 const fallVS = `attribute vec4 iM,iR;attribute vec2 iF;varying vec2 vF;varying vec3 vP;varying float vH;uniform float uTime;${BOB}
@@ -188,29 +220,28 @@ void main(){if(vP.y<max(uClip,${Y}))discard;vec3 a=vR.y<.4?vec3(1.05,.40,.80):vR
   else c=a*(vK.x<1.5?.62:.20)*pow(1.-vK.z,1.3)*(.7+.5*sin(vK.z*18.-uTime*2.5));
   gl_FragColor=vec4(hue(c)*(.80+.22*vK.w+2.2*vT)*uNight*exp(-l*.012)*smoothstep(1.2,5.,l),1.);}`;
 // soft round lights: the hearts of the flowers, fireflies, and the dust behind the whale
-const glowVS = `attribute vec4 iM;attribute vec4 iC;varying vec2 vQ;varying vec3 vC;varying vec3 vP;uniform float uTime,uNight;uniform vec3 uCam;uniform vec4 uSplash;uniform mat3 uHue;${SWIM}
+const glowVS = `attribute vec4 iM;attribute vec4 iC;varying vec2 vQ;varying vec3 vC;varying vec3 vP;uniform float uTime,uNight;uniform vec3 uCam;uniform vec4 uSplash;${TONE}${SWIM}
 void main(){vec3 c=iM.xyz;float s=iM.w,k=1.,r=iC.w;
   if(r<-1.5){float t=uSplash.w-(-r-2.)*2.6,a=iM.x,big=step(1.,s);vec3 b=uSplash.xyz;c=b+vec3(cos(a),0.,sin(a)*1.25)*(1.6+iM.y*max(t,0.))+vec3(0.,iM.z*t-2.5*t*t,0.);k=step(0.,t)*smoothstep(${Y}-.1,${Y}+.3,c.y)*mix(.75+.5*sin(uTime*7.+a*40.),smoothstep(0.,.5,t)*exp(-t*.8),big);}
   else if(r>1.5){float a=fract(uTime*.045+r*7.31);c=(uWhale*vec4(swim(vec3(c.x*(.4+a*1.7),c.y*(.4+a*1.4)+.2,4.+a*13.)),1.)).xyz;k=smoothstep(0.,.1,a)*(1.-a)*(.5+.5*sin(uTime*3.+r*90.));}
   else if(r>0.){c+=vec3(sin(uTime*.23+r*40.),sin(uTime*.31+r*70.)*.8,sin(uTime*.19+r*90.))*1.1;k=pow(.5+.5*sin(uTime*(.5+r)+r*200.),2.);}
   else if(r<0.)k=(.85+.15*sin(uTime*.7))*smoothstep(.80,1.,uNight);
-  else k=1.-.75*smoothstep(12.,42.,uCam.z-c.z);
-  vec3 vr=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),vu=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);vP=c+(vr*position.x+vu*position.y)*s;vQ=position.xy;float l=length(c-uCam);vC=(r<0.&&r>-1.5?iC.rgb:max(uHue*iC.rgb,0.))*k*uNight*exp(-l*.012)*smoothstep(1.,4.,l);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
-const burstVS = n => `attribute vec4 iS;varying vec2 vQ;varying vec3 vC,vP;uniform vec4 uB[${n}],uBC[${n}];uniform float uTime,uNight;uniform vec3 uCam;uniform mat3 uHue;
+  else k=(1.-.75*smoothstep(12.,42.,uCam.z-c.z))*(WORLD==0?1.:0.);
+  vec3 vr=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),vu=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);vP=c+(vr*position.x+vu*position.y)*s;vQ=position.xy;float l=length(c-uCam);vC=(r<0.&&r>-1.5?iC.rgb:hue(iC.rgb))*k*uNight*exp(-l*.012)*smoothstep(1.,4.,l);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
+const burstVS = n => `attribute vec4 iS;varying vec2 vQ;varying vec3 vC,vP;uniform vec4 uB[${n}],uBC[${n}];uniform float uTime,uNight;uniform vec3 uCam;${TONE}
 void main(){int i=int(iS.x+.5);vec4 b=uB[i],q=uBC[i];float t=uTime-b.w,on=step(0.,t)*step(t,3.4),a=iS.y*6.2832,h=iS.z*1.7-.55,g=sqrt(max(0.,1.-h*h*.7)),z=q.w;
   vec3 d=vec3(cos(a)*g,h,sin(a)*g)*(.45+.75*iS.w);vec3 c=b.xyz+d*z*1.9*(1.-exp(-t*2.1))+vec3(sin(t*1.7+iS.w*30.)*.25,.42*t,cos(t*1.3+iS.y*30.)*.25)*min(t,1.);
   float s=(.10+.20*iS.w*iS.w)*(.7+.5*z);vec3 vr=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),vu=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);
   if(iS.w<.022){c=b.xyz;s=z*2.6;}                        // a soft flash in the middle
-  vP=c+(vr*position.x+vu*position.y)*s*on;vQ=position.xy;vC=max(uHue*q.rgb,0.)*uNight*on*(iS.w<.022?exp(-t*2.4)*.7:exp(-t*.9)*smoothstep(3.4,2.2,t)*(.65+.5*sin(uTime*9.+iS.y*60.))*1.5);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
+  vP=c+(vr*position.x+vu*position.y)*s*on;vQ=position.xy;vC=hue(q.rgb)*uNight*on*(iS.w<.022?exp(-t*2.4)*.7:exp(-t*.9)*smoothstep(3.4,2.2,t)*(.65+.5*sin(uTime*9.+iS.y*60.))*1.5);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
 const weatherVS = `attribute vec4 iS;varying vec2 vQ;varying vec4 vC;uniform float uTime,uKind,uAmt,uDark;void main(){
-  vec3 box=vec3(26.,18.,26.),e=cameraPosition,p=iS.xyz*box;float w=iS.w*6.2832,k=uKind;
-  p+=k<1.5?vec3(sin(uTime*.5+w)*.6,-uTime*(.7+.6*iS.w),cos(uTime*.4+w)*.6):k<2.5?vec3(uTime*.5+sin(uTime*.9+w)*1.1,-uTime*(.45+.35*iS.w),cos(uTime*.8+w)*.9):vec3(sin(uTime*.7+w)*.8,uTime*(.6+.9*iS.w),cos(uTime*.6+w)*.8);
-  p=e+mod(p-e,box)-box*.5;float l=length(p-e),s=(k<1.5?.030+.045*iS.w*iS.w:k<2.5?.085+.05*iS.w:.030+.05*iS.w*iS.w)*step(fract(iS.w*71.3),uAmt);
-  vec2 q=position.xy;if(k>1.5&&k<2.5){float a=uTime*(1.+iS.w)+w;q=mat2(cos(a),sin(a),-sin(a),cos(a))*(q*vec2(1.,.35+.65*abs(sin(uTime*2.3+w))));}
+  vec3 box=vec3(26.,18.,26.),e=cameraPosition,p=iS.xyz*box;float w=iS.w*6.2832,k=uKind,big=iS.w*iS.w*iS.w;
+  p+=k<1.5?vec3(uTime*(1.1+iS.w)+sin(uTime*.5+w)*.6,-uTime*(1.0+.8*iS.w),cos(uTime*.4+w)*.6+uTime*.5):k<2.5?vec3(sin(uTime*1.3+w)*.25,uTime*(.18+1.3*big),cos(uTime*1.1+w)*.25):vec3(sin(uTime*.7+w)*.9+uTime*.3,uTime*(.7+1.1*iS.w),cos(uTime*.6+w)*.9);
+  p=e+mod(p-e,box)-box*.5;float l=length(p-e),s=(k<1.5?.028+.050*iS.w*iS.w:k<2.5?.014+.075*big:.022+.05*iS.w*iS.w)*step(fract(iS.w*71.3),uAmt);
   vec3 r=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),u=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);vQ=position.xy;
-  float f=smoothstep(.5,2.,l)*smoothstep(13.,8.,l);vC=k<1.5?vec4(mix(vec3(.95),vec3(.62,.72,.95),uDark),.85*f):k<2.5?vec4(mix(vec3(1.,.45,.50),vec3(1.05,.72,.30),step(.55,iS.w)),.95*f):vec4(vec3(3.2,1.1,.25)*(.5+.5*sin(uTime*5.+w*9.)),f);
-  gl_Position=projectionMatrix*viewMatrix*vec4(p+(r*q.x+u*q.y)*s,1.);}`;
-const weatherFS = `precision highp float;varying vec2 vQ;varying vec4 vC;uniform float uKind;void main(){float r=length(uKind>1.5&&uKind<2.5?vQ*vec2(1.,1.55+.5*vQ.x):vQ);float a=uKind>1.5&&uKind<2.5?smoothstep(1.,.88,r):smoothstep(1.,.1,r);if(a*vC.a<.01)discard;gl_FragColor=vec4(vC.rgb,a*vC.a);}`;
+  float f=smoothstep(.5,2.,l)*smoothstep(13.,8.,l);vC=k<1.5?vec4(mix(vec3(.98),vec3(.60,.72,.98),uDark),.9*f):k<2.5?vec4(vec3(.45,.95,1.)*mix(1.,.6,uDark),f*.8):vec4(iS.w<.35?vec3(.05,.045,.045):vec3(4.2,1.3,.22)*(.5+.5*sin(uTime*5.+w*9.)),f);
+  gl_Position=projectionMatrix*viewMatrix*vec4(p+(r*position.x+u*position.y)*s,1.);}`;
+const weatherFS = `precision highp float;varying vec2 vQ;varying vec4 vC;uniform float uKind;void main(){float r=length(vQ);float a=uKind>1.5&&uKind<2.5?smoothstep(1.,.88,r)*(.10+.75*smoothstep(.55,.95,r)+smoothstep(.30,.15,length(vQ-vec2(-.35,.4)))):smoothstep(1.,.1,r);if(a*vC.a<.01)discard;gl_FragColor=vec4(vC.rgb,a*vC.a);}`;
 const flyVS = n => `attribute vec4 iS;varying vec3 vP,vC,vN;uniform vec4 uF[${n}];uniform float uTime;
 void main(){int i=int(iS.x+.5);vec4 b=uF[i];float t=uTime-b.w,on=step(0.,t)*step(t,6.),a=iS.y*6.2832,e=1.-exp(-t*1.4);
   float an=a+t*(.5+iS.w)*(iS.z>.5?1.:-1.);vec3 c=b.xyz+vec3(cos(a),0.,sin(a))*(.3+1.6*iS.w)*e+vec3(cos(an),0.,sin(an))*.7*e+vec3(0.,t*(.35+.5*iS.z)+.18*sin(t*5.+a*3.),0.);
@@ -223,9 +254,11 @@ const glowFS = `precision highp float;uniform float uClip;varying vec2 vQ;varyin
 export async function build(json, gl, mat, U, COMMON, tTree) {
   const J = JSON.parse(json), buf = Uint8Array.from(atob(J.b64), c => c.charCodeAt(0)); await MeshoptDecoder.ready;
   const solid = new THREE.Scene(), glow = new THREE.Scene(), u = x => ({ value: x }), uMir = u(new THREE.Matrix4()), uWhale = u(new THREE.Matrix4()), uSplash = u(new THREE.Vector4()), uDeep = u(new THREE.Vector3()), uHit = u(-99);
+  const HOME = [0, 4];                                   // the floating islands and the flowers belong to the first and the last round
   let LA, LB, JA, JB, lotus, bells, jellyShape;
-  const add = (scene, g, m, order = 0) => { const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.renderOrder = order; scene.add(o); return o; };
+  const add = (scene, g, m, order = 0, on) => { const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.renderOrder = order; if (on) o.userData.on = on; scene.add(o); return o; };
   const inst = (g, n, sets) => { const o = new THREE.InstancedBufferGeometry(); o.index = g.index; for (const k in g.attributes) o.setAttribute(k, g.attributes[k]); for (const k in sets) o.setAttribute(k, new THREE.InstancedBufferAttribute(new Float32Array(sets[k]), sets[k].length / n)); o.instanceCount = n; return o; };
+  const slot = (g, from) => { const o = new THREE.InstancedBufferGeometry(); o.index = g.index; for (const k in g.attributes) o.setAttribute(k, g.attributes[k]); for (const k of ['iM', 'iR', 'iT']) o.setAttribute(k, from.attributes[k]); o.instanceCount = from.instanceCount; return o; };   // other shapes in the same places
   const light = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide };
 
   // shapes
@@ -236,7 +269,7 @@ export async function build(json, gl, mat, U, COMMON, tTree) {
   });
   for (let k = 0; k < 4; k++) {
     const A = [], B = []; ISLES.forEach((I, i) => { if (I[0] === k) { A.push(I[2], I[3], I[4], I[1]); B.push(I[5], rnd(i), I[6], 0); } });
-    add(solid, inst(shape[k].g, A.length / 4, { iM: A, iR: B }), mat(isleVS, isleFS(COMMON), { uStep: u(shape[k].st) }));
+    add(solid, inst(shape[k].g, A.length / 4, { iM: A, iR: B }), mat(isleVS, isleFS(COMMON), { uStep: u(shape[k].st) }), 0, HOME);
   }
   { // small stones circling the carving
     const g = new THREE.IcosahedronGeometry(1, 2), P = g.attributes.position, n = P.count, a = new Float32Array(n * 3), l = new Float32Array(n * 2).fill(1), p = new THREE.Vector3();
@@ -249,11 +282,11 @@ export async function build(json, gl, mat, U, COMMON, tTree) {
   const turn = (I, x, y, z) => { const c = Math.cos(I[5]), s = Math.sin(I[5]); return [I[2] + (x * c + z * s) * I[1], I[3] + y * I[1], I[4] + (-x * s + z * c) * I[1]]; };
   const quad = new THREE.BufferGeometry(); quad.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-.5, 0, 0, .5, 0, 0, .5, 1, 0, -.5, 1, 0]), 3)); quad.setIndex([0, 1, 2, 0, 2, 3]);
   { const A = [], B = [], C = []; ISLES.forEach((I, i) => { const t = shape[I[0]].top, n = Math.min(t.length / 3, 5 + 9 * rnd(i + 50) | 0); for (let j = 0; j < n; j++) { const q = turn(I, t[j * 3], t[j * 3 + 1], t[j * 3 + 2]); A.push(...q, I[1] * (.17 + .24 * rnd(i * 31 + j) ** 1.6)); B.push(0, rnd(i), 0, I[1]); C.push(rnd(i * 17 + j), (rnd(i + 80) + .35 * rnd(i * 7 + j)) % 1, 0); } });
-    add(solid, inst(quad, A.length / 4, { iM: A, iR: B, iT: C }), mat(treeVS, treeFS(COMMON), { tT: u(tTree) }, { side: THREE.DoubleSide })); }
+    add(solid, inst(quad, A.length / 4, { iM: A, iR: B, iT: C }), mat(treeVS, treeFS(COMMON), { tT: u(tTree) }, { side: THREE.DoubleSide }), 0, HOME); }
   { const pos = [], ix = [], n = 26; for (let i = 0; i <= n; i++) for (let j = 0; j < 5; j++) { pos.push(j / 2 - 1, i / n, 0); if (i < n && j < 4) { const k = i * 5 + j; ix.push(k, k + 5, k + 1, k + 1, k + 5, k + 6); } }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(ix);
     const A = [], B = [], C = []; for (const [i, off] of FALLS) { const I = ISLES[i], q = ((Math.round((off - I[5]) / (2 * Math.PI) * 24) % 24) + 24) % 24, a = q / 24 * 2 * Math.PI, r = shape[I[0]].rim, e = r[q * 2] * .96, p = turn(I, Math.sin(a) * e, r[q * 2 + 1] + .01, Math.cos(a) * e); A.push(...p, Math.min(p[1] - NIGHTW + 1, I[1] * 1.9)); B.push(a + I[5], rnd(i), 0, I[1]); C.push(I[1] * .055 + .12, 0); }
-    add(glow, inst(g, A.length / 4, { iM: A, iR: B, iF: C }), mat(fallVS, fallFS(COMMON), {}, light)); }
+    add(glow, inst(g, A.length / 4, { iM: A, iR: B, iF: C }), mat(fallVS, fallFS(COMMON), {}, light), 0, HOME); }
 
   // lotus flowers, close to the way through
   const G = [], GC = [];
@@ -262,7 +295,7 @@ export async function build(json, gl, mat, U, COMMON, tTree) {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aK', new THREE.Float32BufferAttribute(K, 2)); g.setIndex(ix);
     const A = [], B = [], N = 52; for (let i = 0; i < N; i++) { const z = 8 + 104 * (i + rnd(i)) / N, x = (i % 2 ? 1 : -1) * (2.6 + 17 * rnd(i + 20) ** 1.8), s = .55 + 1.9 * rnd(i + 60) ** 2.2, hue = rnd(i + 90), cx = path(z)[0]; A.push(x + cx, z, s, rnd(i + 7)); B.push(hue, 0);
       G.push(x + cx, NIGHTW + .30 * s, z, s * 1.7); GC.push(1.5, .80, .42, 0); }
-    LA = A; LB = B; lotus = inst(g, N, { iM: A, iR: B, iT: new Array(N).fill(-99) }); add(solid, lotus, mat(lotusVS, lotusFS(COMMON), {}, { side: THREE.DoubleSide })); }
+    LA = A; LB = B; lotus = inst(g, N, { iM: A, iR: B, iT: new Array(N).fill(-99) }); add(solid, lotus, mat(lotusVS, lotusFS(COMMON), {}, { side: THREE.DoubleSide }), 0, HOME); }
 
   // jellyfish
   { const pos = [], K = [], ix = []; let b = 0; const nu = 32, nv = 10; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { pos.push(i / nu, j / nv, 0); K.push(0, 0, 0); if (i < nu && j < nv) { const k = j * (nu + 1) + i; ix.push(k, k + 1, k + nu + 1, k + 1, k + nu + 2, k + nu + 1); } } b = (nu + 1) * (nv + 1);
@@ -270,11 +303,12 @@ export async function build(json, gl, mat, U, COMMON, tTree) {
     for (let i = 0; i < 16; i++) arm(1, i / 16, 18); for (let i = 0; i < 5; i++) arm(2, i / 5 + .03, 20);
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aK', new THREE.Float32BufferAttribute(K, 3)); g.setIndex(ix);
     const A = [], B = [], N = 22; for (let i = 0; i < N; i++) { const z = 10 + 96 * (i + rnd(i + 3) * .8) / N, side = i % 2 ? 1 : -1; A.push(path(z)[0] + side * (4.2 + 10 * rnd(i + 13)), 1.2 + 9 * rnd(i + 33), z, .45 + 1.25 * rnd(i + 53) ** 1.7); B.push(rnd(i + 73), rnd(i + 93)); }
-    JA = A; JB = B; jellyShape = g; bells = inst(g, N, { iM: A, iR: B, iT: new Array(N).fill(-99) }); add(glow, bells, mat(jellyVS, jellyFS(COMMON), {}, light)); }
+    JA = A; JB = B; jellyShape = g; bells = inst(g, N, { iM: A, iR: B, iT: new Array(N).fill(-99) }); add(glow, bells, mat(jellyVS, jellyFS(COMMON), {}, light), 0, [0, 2]); }
 
   // whale, and its trail of dust
   const W = shape[4], whales = [uWhale, u(new THREE.Matrix4()), u(new THREE.Matrix4())].map(w => ({ w, o: add(solid, W.g, mat(whaleVS, whaleFS(COMMON), { uStep: u(W.st), uWhale: w, uHit })) }));
-  const POD = [[0, 0, 0, 0, 2.9], [3.0, 9.5, -1.5, 0, 1.45], [6.5, -8, -2, 0, 1.1]];                     // each whale: how far behind, offset, size
+  const oneMore = w => [W.g, mat(whaleVS, whaleFS(COMMON), { uStep: u(W.st), uWhale: w, uHit })];
+  const POD = [[0, 0, 0, 0, 2.9], [3.0, 9.5, -1.5, 0, 1.45], [6.5, -8, -2, 0, 1.1], [0, 0, 0, 0, 3.2], [7, 6, -3.5, 0, 1.9], [13, -7, 1.5, 0, 2.4]];                     // each whale: how far behind, offset, size
   for (let i = 0; i < 320; i++) { G.push((rnd(i + 200) - .5) * 2.6, (rnd(i + 500) - .5) * 1.6, 0, .12 + .30 * rnd(i + 800) ** 3); const h = rnd(i + 900); GC.push(...(h < .5 ? [.7, .9, 1.6] : [1.5, .8, 1.2]), 2 + rnd(i + 40)); }
   for (let i = 0; i < 420; i++) { const z = 4 + 112 * rnd(i + 1100), h = rnd(i + 1700); G.push(path(z)[0] + (rnd(i + 1300) - .5) * 38, NIGHTW + .5 + 15 * rnd(i + 1500) ** 1.6, z, .09 + .20 * rnd(i + 1900) ** 3); GC.push(...(h < .55 ? [1.6, 1.0, .5] : h < .8 ? [.5, 1.4, 1.4] : [1.5, .6, 1.1]), .01 + .98 * rnd(i + 2100)); }
   G.push(0, 0, -6.4, 15, 0, 0, -6.3, 5.5); GC.push(1.5, .52, .16, -1, 2.4, 1.0, .40, -1);   // warm light around the carving
@@ -292,7 +326,7 @@ export async function build(json, gl, mat, U, COMMON, tTree) {
   // little bursts of light, one for each touch
   const NB = 12, uB = u(Array.from({ length: NB }, () => new THREE.Vector4(0, 0, 0, -99))), uBC = u(Array.from({ length: NB }, () => new THREE.Vector4())); let nb = 0;
   const seeds = (n, per) => { const S = []; for (let i = 0; i < n; i++) for (let j = 0; j < per; j++) S.push(i, rnd(i * 91 + j + 3000), rnd(i * 57 + j + 4000), rnd(i * 23 + j + 5000)); return S; };
-  add(glow, inst(sq, NB * 46, { iS: seeds(NB, 46) }), mat(burstVS(NB), glowFS, { uB, uBC }, light));
+  const burst = inst(sq, NB * 46, { iS: seeds(NB, 46) }); add(glow, burst, mat(burstVS(NB), glowFS, { uB, uBC }, light));
   // by day: paper butterflies
   const NF = 6, uF = u(Array.from({ length: NF }, () => new THREE.Vector4(0, 0, 0, -99))); let nf = 0;
   const wing = new THREE.BufferGeometry(); wing.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, -.35, 1, 0, -.75, .82, 0, .05, 0, 0, -.35, .82, 0, .05, 0, 0, .12, 0, 0, .10, .82, 0, .05, .60, 0, .62, 0, 0, -.35, -.82, 0, .05, -1, 0, -.75, 0, 0, -.35, 0, 0, .12, -.82, 0, .05, 0, 0, .10, -.60, 0, .62, -.82, 0, .05], 3));
@@ -300,31 +334,34 @@ export async function build(json, gl, mat, U, COMMON, tTree) {
   const spark = (x, y, z, t, col, size) => { uB.value[nb].set(x, y, z, t); uBC.value[nb].set(...col, size); nb = (nb + 1) % NB; };
 
   // snow, petals or sparks, always around the camera
-  const fall = new THREE.Scene(), fallU = { uKind: u(0), uAmt: u(0), uDark: u(0) }, FS = []; for (let i = 0; i < 900; i++) FS.push(rnd(i + 6000), rnd(i + 7000), rnd(i + 8000), rnd(i + 9000));
-  add(fall, inst(sq, 900, { iS: FS }), mat(weatherVS, weatherFS, fallU, { transparent: true, depthWrite: false }));
+  const fall = new THREE.Scene(), fallU = { uKind: u(0), uAmt: u(0), uDark: u(0) }, FS = []; for (let i = 0; i < 1500; i++) FS.push(rnd(i + 6000), rnd(i + 7000), rnd(i + 8000), rnd(i + 9000));
+  add(fall, inst(sq, 1500, { iS: FS }), mat(weatherVS, weatherFS, fallU, { transparent: true, depthWrite: false }));
   // the first jellyfish and fireflies, already out by the stone ring at sunset
   const dusk = new THREE.Group(), DA = [], DB = [], DM = [], DC = []; [[-8, 4.5, -166, 1.0], [9, 7, -178, 1.25], [-6, 9.5, -192, .8], [7.5, 3.5, -200, .9], [-11, 6, -205, 1.3]].forEach((q, i) => { DA.push(...q); DB.push(rnd(i + 11), [.1, .6, .9, .2, .6][i]); });
   const early = inst(jellyShape, 5, { iM: DA, iR: DB, iT: new Array(5).fill(-99) }), jd = new THREE.Mesh(early, mat(jellyVS, jellyFS(COMMON), { uNight: U.uDusk }, light));
   for (let i = 0; i < 110; i++) { DM.push((rnd(i + 5100) - .5) * 40, -1.8 + 9 * rnd(i + 5200) ** 1.7, -118 - 98 * rnd(i + 5300), .10 + .16 * rnd(i + 5400) ** 2); DC.push(1.6, .95, .45, .01 + .98 * rnd(i + 5500)); }
   const jm = new THREE.Mesh(inst(sq, 110, { iM: DM, iC: DC }), mat(glowVS, glowFS, { uWhale, uSplash, uNight: U.uDusk }, light)); jd.frustumCulled = jm.frustumCulled = false; jd.renderOrder = jm.renderOrder = 8; dusk.add(jd, jm);
+  const dayBurst = new THREE.Mesh(burst, mat(burstVS(NB), glowFS, { uB, uBC, uNight: u(1) }, light)); dayBurst.frustumCulled = false; dayBurst.renderOrder = 9;
 
   const pos = new THREE.Vector3(), ahead = new THREE.Vector3(), m = new THREE.Matrix4(), up = new THREE.Vector3(), q = new THREE.Vector3(), inv = new THREE.Matrix4();
-  let ph = 200, before = 200, lastT = 0;
+  let ph = 200, before = 200, lastT = 0, place = 0;
   const ringAt = (i, x, z, age, power) => { const v = U.uRip.value[i]; if (age > 0 && age < 9) v.set(x, z, U.uTime.value - age, power); else v.w = 0; };
   const jelly = (A, B, i, t, o) => o.set(A[i * 4] + Math.sin(t * .11 + B[i * 2] * 33) * .9, A[i * 4 + 1] + Math.sin(t * .16 + B[i * 2] * 20) * 1.4, A[i * 4 + 2]);
   const world = {
-    solid, glow, lake, uMir, tMir, paper, dusk, fall,
-    round(r) { whales.forEach(({ o }, i) => { o.visible = i < r.whales; }); fallU.uKind.value = r.fall; fall.visible = r.fall > 0; },
+    solid, glow, lake, uMir, tMir, paper, dusk, fall, dayBurst, ph: () => ph,
+    isles(w, k, A, B) { add(solid, inst(shape[k].g, A.length / 4, { iM: A, iR: B }), mat(isleVS, isleFS(COMMON), { uStep: u(shape[k].st) }), 0, [w]); },
+    kit: { inst, shape, sq, LA, JA, light, uSplash, uHit, turn, path, whale: oneMore, slotA: g => slot(g, lotus), slotB: g => slot(g, bells) },
+    round(r, w) { place = w; whales.forEach(({ o }, i) => { o.visible = i < r.whales; }); fallU.uKind.value = r.fall; fall.visible = r.fall > 0; },
     weather(amount, dark) { fallU.uAmt.value = amount; fallU.uDark.value = dark; }, lift: 0, side: 0, event: null, spark,
     flutter(at, t) { uF.value[nf].set(at.x, at.y, at.z, t); nf = (nf + 1) % NF; paper.visible = true; },
     // The whale waits under the lake, jumps, and swims over the visitor. ph is where it is on its way, in the same metres as d.
     // Once it has jumped it keeps going by itself, even if the visitor stops scrolling.
     move(d, time) {
       const dt = Math.min(.1, Math.max(0, time - lastT)); lastT = time; if (d > 93) ph = d; else { ph = Math.min(ph > 93 ? 93 : ph, d); if (ph < 90 && ph > 14) ph -= dt * 4.2; }
-      whales.forEach(({ w, o }, i) => { if (!o.visible) return; const [late, x, y, z, k] = POD[i], a = ph + late; whaleAt(a, pos); whaleAt(a - .6, ahead); up.set(Math.sin(a * .11 + i) * .20, 1, 0); m.lookAt(pos, ahead, up); w.value.copy(m).scale(up.set(k, k, k)).setPosition(pos.add(up.set(x + world.side * sm(50, 64, a), y, z))); });
-      const t = (BREACH - ph) / 4.2; uSplash.value.set(world.side - 10, NIGHTW, 27, t); ringAt(6, world.side - 10, 27, t, 3.2); ringAt(7, world.side - 9, 30, t - 2.4, 2.6);
-      uDeep.value.set(world.side - 11, 24, sm(99, 86, ph) * (1 - sm(BREACH, BREACH - 9, ph))); world.lift = .44 * bump(ph, 67, 8);
-      const cross = at => before > at && ph <= at && before - ph < 14; if (world.event && dt > 0) { if (cross(92)) world.event('whale', 1); if (cross(BREACH)) world.event('splash', 1); if (cross(32)) world.event('whale', .55); } before = ph;
+      whales.forEach(({ w, o }, i) => { if (!o.visible) return; const [late, x, y, z, k] = POD[place === 2 ? i + 3 : i], a = ph + late; whaleAt(a, pos, WAYS[place]); whaleAt(a - .6, ahead, WAYS[place]); up.set(Math.sin(a * .11 + i) * .20, 1, 0); m.lookAt(pos, ahead, up); w.value.copy(m).scale(up.set(k, k, k)).setPosition(pos.add(up.set(x + world.side * sm(50, 64, a), y, z))); });
+      const t = place === 2 ? -9 : (BREACH - ph) / 4.2; uSplash.value.set(world.side - 10, NIGHTW, 27, t); ringAt(6, world.side - 10, 27, t, 3.2); ringAt(7, world.side - 9, 30, t - 2.4, 2.6);
+      uDeep.value.set(world.side - 11, 24, (place === 2 ? 0 : sm(99, 86, ph)) * (1 - sm(BREACH, BREACH - 9, ph))); world.lift = .44 * bump(ph, 67, 8);
+      const cross = at => before > at && ph <= at && before - ph < 14; if (world.event && dt > 0) { const song = place === 3 ? 'roar' : 'whale'; if (cross(92)) world.event(song, place === 3 ? .5 : 1); if (place === 2 ? cross(66) : cross(BREACH)) world.event(place === 2 ? 'whale' : 'splash', 1); if (place === 3 && cross(72)) world.event('roar', 1); if (cross(32)) world.event(song, .55); } before = ph;
     },
     // What is under the finger? Lights it up, unless we are only looking.
     touch(eye, v, t, look, evening) {
@@ -332,7 +369,7 @@ export async function build(json, gl, mat, U, COMMON, tTree) {
       if (evening) { for (let i = 0; i < 5; i++) test(jelly(DA, DB, i, t, pos), 1.15 * DA[i * 4 + 3], 'jelly', i); if (best) { early.attributes.iT.setX(best.i, t); early.attributes.iT.needsUpdate = true; best.note = best.i * 2; } return best; }
       for (let i = 0; i < LA.length / 4; i++) test(pos.set(LA[i * 4], NIGHTW + .35 * LA[i * 4 + 2], LA[i * 4 + 1]), .8 * LA[i * 4 + 2], 'flower', i);
       for (let i = 0; i < JA.length / 4; i++) test(jelly(JA, JB, i, t, pos), 1.15 * JA[i * 4 + 3], 'jelly', i);
-      for (const z of [-3.6, -1.4, .8, 3]) { pos.set(0, 0, z).applyMatrix4(uWhale.value); if (pos.y > NIGHTW) test(pos, 3.6, 'whale', 0); }
+      if (place === 3) { for (const a of [0, 3, 6, 9]) { whaleAt(ph + a, pos, WAYS[3]); if (pos.y > NIGHTW) test(pos, 2.6, 'whale', 0); } } else for (const z of [-3.6, -1.4, .8, 3]) { pos.set(0, 0, z).applyMatrix4(uWhale.value); if (pos.y > NIGHTW) test(pos, 3.6, 'whale', 0); }
       test(pos.set(0, 0, -5.2), 2.4, 'carving', 0);
       if (!best || look) return best; const { kind, i, at } = best;
       if (kind === 'flower') { const h = LB[i * 2]; lotus.attributes.iT.setX(i, t); lotus.attributes.iT.needsUpdate = true; spark(at.x, at.y + .3, at.z, t, h < .55 ? [1.5, .6, .9] : h < .8 ? [1, .7, 1.6] : [.6, 1.3, 1.5], .8 + .5 * LA[i * 4 + 2]); best.note = 8 - Math.round(LA[i * 4 + 2] * 2.6) + i % 3; }
@@ -346,12 +383,17 @@ export async function build(json, gl, mat, U, COMMON, tTree) {
 }
 const BREACH = 85;                                       // the whale breaks the surface when ph gets here
 // where the whale is: [ph, x, y, z]
-const WAY = [[125, -18, -34, -4], [100, -15, -30, 13], [90, -12.5, -19, 20], [83, -10, -5, 26], [76, -6.5, 8, 34], [69, -2, 15, 47], [62, 3, 17, 63], [54, 11, 16.5, 85], [46, 28, 16, 96], [38, 47, 17, 66], [29, 40, 20, 16], [20, 12, 25, -48], [9, -34, 31, -92], [0, -70, 34, -110]];
-function whaleAt(ph, o) {
+const JUMP = [[125, -18, -34, -4], [100, -15, -30, 13], [90, -12.5, -19, 20], [83, -10, -5, 26], [76, -6.5, 8, 34], [69, -2, 15, 47], [62, 3, 17, 63], [54, 11, 16.5, 85], [46, 28, 16, 96], [38, 47, 17, 66], [29, 40, 20, 16], [20, 12, 25, -48], [9, -34, 31, -92], [0, -70, 34, -110]];
+// the other rounds: under the sea a pod comes out of the blue and passes over you, in the fire a dragon winds around you
+const SEA = [[130, 26, 8, -90], [112, 20, 7, -46], [96, 11, 5, 4], [86, 4, 5, 28], [77, -3, 8, 44], [68, -4, 11, 62], [59, 3, 12, 82], [50, 16, 11, 100], [41, 38, 10, 78], [32, 40, 11, 30], [22, 20, 14, -24], [11, -16, 18, -66], [0, -44, 20, -96]];
+const COIL = [[130, -26, -40, -30], [112, -22, -34, -6], [100, -17, -27, 12], [92, -13, -15, 21], [86, -10, -4, 27], [79, -5, 9, 34], [72, 2, 16, 46], [65, 9, 16.5, 61], [58, 8, 13.5, 79], [51, -7, 12, 90], [44, -22, 13, 74], [36, -20, 14, 44], [28, 3, 14.5, 20], [20, 21, 14, -8], [11, 9, 17, -44], [0, -30, 24, -84]];
+export const dragon = (ph, o) => whaleAt(ph, o, COIL);
+function whaleAt(ph, o, WAY) {
   let i = 0; while (i < WAY.length - 2 && ph < WAY[i + 1][0]) i++; const a = WAY[i], b = WAY[i + 1], z = WAY[Math.max(0, i - 1)], c = WAY[Math.min(WAY.length - 1, i + 2)], h = b[0] - a[0], t = Math.min(1, Math.max(0, (ph - a[0]) / h)), t2 = t * t, t3 = t2 * t;
   const f = k => { const ma = (b[k] - z[k]) / (b[0] - z[0]), mb = (c[k] - a[k]) / (c[0] - a[0]); return (2 * t3 - 3 * t2 + 1) * a[k] + (t3 - 2 * t2 + t) * h * ma + (3 * t2 - 2 * t3) * b[k] + (t3 - t2) * h * mb; };
   return o.set(f(1), f(2), f(3));
 }
+const WAYS = [JUMP, JUMP, SEA, COIL, JUMP];
 // the way through, d metres before the carving: [sideways, height]
 const sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }, bump = (d, at, w) => Math.exp(-(((d - at) / w) ** 2));
 export function path(d) { const on = sm(5, 40, d); return [Math.sin(d * .068 + .2) * 4.4 * on, on * (-1.5 - 1.3 * bump(d, 98, 13) + 6.4 * bump(d, 66, 15) - 1.35 * bump(d, 31, 11) + 1.6 * sm(104, 120, d))]; }

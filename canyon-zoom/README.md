@@ -2,9 +2,15 @@
 
 A web page that flies into a carved picture of a canyon. As you scroll, the picture opens layer by layer into a canyon built from stacked paper sheets, which slowly turns into real rock. The sun goes down on the way to a giant stone ring, and a doorway into the night opens inside it. Behind it: paper islands floating over a mirror lake, a ringed planet, glowing jellyfish, lotus flowers that open as you come near, and a whale full of stars that jumps out of the lake and swims over you. The carving hangs in the middle of it. Flying into it starts the next round.
 
-There are four rounds, then they repeat: the first one, winter with snow, green with petals and two whales, and red with sparks and three whales.
+There are five rounds, each in another world, then they repeat:
 
-Everything answers to a tap or click: flowers and jellyfish light up and play a note, the whale sings, water makes rings, and paper butterflies fly up from the rock.
+1. **Sunset**: the one described above.
+2. **Frozen**: ice runs down the canyon ahead of you. The river is solid, the waterfalls hang still, and a whale swims under the ice until it breaks through.
+3. **Under the sea**: the water rises over your eyes and the whole canyon is drowned. Coral, kelp, shoals of fish, and three whales passing over you.
+4. **Fire**: the paper burns, the river is lava, and a dragon comes out of it.
+5. **Light**: everything is drawn in glowing lines, and the rings you fly through play a tune.
+
+Everything answers to a tap or click: flowers and jellyfish light up and play a note, the whale sings, the dragon roars, water makes rings, ice cracks, and paper butterflies fly up from the rock.
 
 ## Run it
 
@@ -17,9 +23,11 @@ Then open http://localhost:8000. It needs an internet connection, because the 3D
 ## What is in here
 
 - `index.html`: the page
-- `main.js`: camera, drawing and shaders. `KEY` sets how fast the camera moves. `RING` is where day turns into night and `END` is where the ride loops; `sound.js` uses the same two numbers, so change both. `ROUNDS` sets the colours, the number of whales and what falls from the sky in each round. `touch` decides what a tap does. The sheets' colours are in the `vL.z>2.25` part of `rockFS`. Where they give way to rock is baked into `canyon.json`.
-- `night.js`: the night world. `ISLES` places the islands, `FALLS` the waterfalls, `path` is the way the camera flies, and `WAY` is where the whale swims. `BREACH` is the moment it breaks the surface. `POD` places the extra whales.
-- `sound.js`: the sound, off until someone taps the button. `mix` sets how loud each sound is along the ride. `note`, `splash` and `whale` are the sounds that play once.
+- `main.js`: camera, drawing and shaders. `KEY` sets how fast the camera moves. `RING` is where day turns into night and `END` is where the ride loops; `sound.js` uses the same two numbers, so change both. `ROUNDS` lists the rounds: the name, the number of whales and what falls from the sky. Every shader is built once per round with `WORLD` set to its number (0 to 4); `mat` makes them and `warm` prepares the next round in advance. `touch` decides what a tap does. The sheets' colours are in the `vL.z>2.25` part of `rockFS`. Where they give way to rock is baked into `canyon.json`.
+- `looks.js`: what the sky, air, rock and water look like in rounds 2 to 5
+- `worlds.js`: the things that live there: icicles, fir trees, crystals, coral, kelp, fish, flames, lanterns, the dragon, the rings
+- `night.js`: the night world. `ISLES` places the islands, `FALLS` the waterfalls, `path` is the way the camera flies, and `JUMP`, `SEA` and `COIL` are the ways of the whale, the whales under the sea and the dragon. `BREACH` is the moment it breaks the surface. `POD` places the extra whales.
+- `sound.js`: the sound, off until someone taps the button. `mix` sets how loud each sound is along the ride. `note`, `splash`, `whale`, `crack` and `roar` are the sounds that play once.
 - `data/river`, `lake`, `falls`, `wind`, `birds`, `paper`, `chimes` (`.mp3`): the looping sounds
 - `data/whale.mp3`: the whale's song
 - `data/music.mp3`: the soft guitar music

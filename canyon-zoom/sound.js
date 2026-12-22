@@ -19,12 +19,15 @@ function day(s, pace) {
     music: .85 + .35 * smooth(112, 176, s)
   };
 }
-function mix(s, pace) {
+function mix(s, pace, w) {
   const m = day(s, pace), hush = 1 - .9 * near(s, 211, 7);       // the music holds its breath just before the ring
   if (s >= RING) {
     const home = smooth(END - 26, END, s), a = day(0, pace), night = { river: 0, lake: .34, falls: 0, wind: .20 + .45 * pace + 1.1 * near(s, 214, 15) * Math.min(1, pace * 3), birds: 0, paper: 0, chimes: .34, music: 1.40 };
     for (const n in m) m[n] = night[n] + (a[n] - night[n]) * home;
   }
+  // the other rounds: which of these sounds are left, and how loud
+  const k = [0, { river: 0, lake: 0, falls: 0, birds: 0, wind: 1.7, chimes: 1.3, music: .9 }, { river: .25, falls: 0, birds: 0, wind: 0, lake: 1.3, chimes: .5, paper: .3 }, { river: .10, lake: 0, falls: .55, birds: 0, wind: .8, chimes: 0, music: .75 }, { river: 0, lake: 0, falls: 0, birds: 0, wind: .25, paper: 0, chimes: .4, music: 1.1 }][w];
+  if (w) { const t = smooth(7, 20, s) * (1 - smooth(END - 16, END - 2, s)); for (const n in k) m[n] *= 1 + (k[n] - 1) * t; if (w === 1) { m.wind += .15 * t; m.chimes += .12 * t; } }
   m.music *= hush; return m;
 }
 // one deep boom with a rush of air, as you go through a ring
@@ -46,7 +49,9 @@ async function start() {
   out = ctx.createGain(); out.gain.value = 0;
   muffle = ctx.createBiquadFilter(); muffle.type = 'lowpass'; muffle.frequency.value = 1100; muffle.Q.value = .4;
   const limit = ctx.createDynamicsCompressor(); limit.threshold.value = -10; limit.ratio.value = 6;
-  muffle.connect(out).connect(limit).connect(ctx.destination);
+  // last in line: anything close to too loud is rounded off instead of cut
+  const half = ctx.createGain(), soft = ctx.createWaveShaper(), curve = new Float32Array(1025); half.gain.value = .5; for (let i = 0; i < 1025; i++) { const x = Math.abs(i / 512 - 1) * 2, y = x < .6 ? x : .6 + .34 * Math.tanh((x - .6) / .34); curve[i] = i < 512 ? -y : y; } soft.curve = curve;
+  muffle.connect(out).connect(limit).connect(half).connect(soft).connect(ctx.destination);
   air = ctx.createBuffer(1, ctx.sampleRate * 2.5 | 0, ctx.sampleRate); { const d = air.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
   room = echo(); const wet = ctx.createGain(); wet.gain.value = .5; room.connect(wet).connect(muffle);
   pan = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain();
@@ -79,9 +84,33 @@ export function note(kind, f, side = 0) {               // the answer to a touch
   if (kind === 'jelly') { tone('triangle', f * .5, f, .35, .15, .06, 1.9, side); tone('sine', f * 1.5, f * 1.5, 0, .05, .3, 1.6, side); }
   if (kind === 'water') { tone('sine', f, f * 2.1, .09, .15, .005, .28, side); tone('sine', f * 1.5, f * 2.6, .07, .05, .06, .22, side); }
   if (kind === 'paper') for (let i = 0; i < 5; i++) setTimeout(() => live() && hiss(.10, 2600 + 900 * Math.random(), 1800, .012, .07, 1.2), i * 75);
-  if (kind === 'whale') whale(.8);
+  if (kind === 'ice') { crack(.35); tone('sine', f * 4, f * 4, 0, .06, .002, .9, side); }
+  if (kind === 'bubble') for (let i = 0; i < 4; i++) setTimeout(() => live() && tone('sine', f * (1 + i * .3), f * (2.2 + i * .5), .08, .10, .004, .12, side), i * 70 + Math.random() * 40);
+  if (kind === 'ember') { hiss(.22, 900, 300, .02, .7, .6); for (let i = 0; i < 5; i++) setTimeout(() => live() && hiss(.22, 2600, 1500, .002, .03, 2), 60 + Math.random() * 500); }
+  if (kind === 'whale') world === 3 ? roar(.9) : whale(.8);
 }
-export function splash() { if (!live()) return; hiss(.75, 1500, 260, .10, 3.4, .45); hiss(.30, 5200, 2200, .30, 3.0, .6); tone('sine', 92, 34, 1.2, .6, .03, 2.2, 0); }
+let world = 0, deep, nextBit = 0;
+export function crack(level) {                          // lake ice really sounds like this: a snap, and a tone that falls down very fast
+  if (!live()) return; hiss(.5 * level, 4200, 900, .002, .10, .5); for (let i = 0; i < 3; i++) setTimeout(() => live() && tone('sine', 2600 - i * 500, 130, .30 + i * .12, .16 * level, .002, .45 + i * .2, Math.random() * 2 - 1), i * 60 + Math.random() * 90);
+}
+export function roar(level) {                           // the dragon
+  if (!live()) return; const t = ctx.currentTime, f = ctx.createBiquadFilter(), g = ctx.createGain(), d = ctx.createWaveShaper(), c = new Float32Array(257); for (let i = 0; i < 257; i++) c[i] = Math.tanh((i / 128 - 1) * 3.2); d.curve = c;
+  f.type = 'lowpass'; f.Q.value = 2.5; f.frequency.setValueAtTime(180, t); f.frequency.exponentialRampToValueAtTime(950, t + .55); f.frequency.exponentialRampToValueAtTime(140, t + 2.9); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.34 * level, t + .35); g.gain.setValueAtTime(.34 * level, t + 1.1); g.gain.exponentialRampToValueAtTime(.0001, t + 3.1); d.connect(f).connect(g); g.connect(muffle); g.connect(room);
+  for (const [a, b] of [[74, 41], [79, 43], [111, 60]]) { const o = ctx.createOscillator(), v = ctx.createOscillator(), h = ctx.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(a * .8, t); o.frequency.linearRampToValueAtTime(a, t + .4); o.frequency.exponentialRampToValueAtTime(b, t + 3); v.frequency.value = 23 + a * .05; h.gain.value = a * .10; v.connect(h).connect(o.frequency); o.connect(d); o.start(t); v.start(t); o.stop(t + 3.2); v.stop(t + 3.2); }
+  hiss(.45 * level, 500, 160, .4, 2.5, .5);
+}
+function rumble(level) {                                // the ground growling, under the fire
+  if (!deep) { const n = ctx.createBufferSource(), f = ctx.createBiquadFilter(); deep = ctx.createGain(); n.buffer = air; n.loop = true; f.type = 'lowpass'; f.frequency.value = 85; f.Q.value = .9; deep.gain.value = 0; n.connect(f).connect(deep).connect(muffle); n.start(); }
+  deep.gain.setTargetAtTime(level, ctx.currentTime, .4);
+}
+function bits(s, now) {                                 // small sounds now and then: ice, bubbles, crackling
+  if (!live() || now < nextBit || !world || s < 14 || s > END - 12) return; const r = Math.random();
+  if (world === 1) { if (nextBit) crack(.10 + .30 * r * r); nextBit = now + 3 + 7 * Math.random(); }
+  if (world === 2) { const f = 260 + 500 * r, n = 2 + r * 5 | 0; for (let i = 0; i < n; i++) setTimeout(() => live() && tone('sine', f * (1 + .2 * i), f * (1.9 + .3 * i), .07, .045, .004, .10, r * 2 - 1), i * 80); nextBit = now + 1 + 3.5 * Math.random(); }
+  if (world === 3) { hiss(.05 + .16 * r * r, 1500 + 2500 * r, 1200, .002, .02 + .05 * r, 1.6); nextBit = now + .05 + .35 * Math.random() ** 2; }
+  if (world === 4) nextBit = now + 9;
+}
+export function splash(level = 1, w = 0) { if (!live()) return; if (w === 1) { crack(1.2); setTimeout(crack, 180, .9); setTimeout(crack, 520, .8); hiss(.55, 5200, 700, .01, 1.6, .5); tone('sine', 80, 30, .9, .7, .01, 1.8, 0); return; } hiss(.75, 1500, 260, .10, 3.4, .45); hiss(.30, 5200, 2200, .30, 3.0, .6); tone('sine', 92, 34, 1.2, .6, .03, 2.2, 0); }
 let singing = 0;
 export function whale(level) {                          // one song at a time
   if (!live() || !song || ctx.currentTime < singing) return; singing = ctx.currentTime + 9;
@@ -94,18 +123,20 @@ export async function toggle() {                        // call this from a clic
     if (on) { ready = ready || start(); if (ctx.state !== 'running') ctx.resume(); await ready; }
     if (ctx) out.gain.setTargetAtTime(on ? 1 : 0, ctx.currentTime, on ? .5 : .12);
     if (!on) setTimeout(() => { if (!on) ctx.suspend(); }, 900);
-  } catch (e) { on = false; ready = null; ctx.close(); ctx = null; gain = {}; singing = 0; throw e; }
+  } catch (e) { on = false; ready = null; ctx.close(); ctx = null; gain = {}; singing = 0; deep = null; throw e; }
   return on;
 }
-export function update(s, moved, dt, time) {            // called every frame
+export function update(s, moved, dt, time, w) {
+  world = w;            // called every frame
   if (!on || !ctx || !gain.paper) return;
   const v = Math.min(1, Math.abs(moved) / Math.max(dt, .001) / .11);   // share of the whole ride per second
   pace += (v - pace) * Math.min(1, dt * (v > pace ? 6 : 1.6));
-  const now = ctx.currentTime, m = mix(s, pace), inside = smooth(.3, 4.2, s) * (1 - smooth(END - 20, END - 1, s));
+  const now = ctx.currentTime, m = mix(s, pace, w), inside = smooth(.3, 4.2, s) * (1 - smooth(END - 20, END - 1, s));
   for (const [at, size] of [[4.4, .45], [214, 1]]) if (was < at && s >= at && s - was < 60 && now - lastBoom > 2) { boom(size); lastBoom = now; } was = s;
   m.music *= musicAt ? smooth(0, 7, now - musicAt) : 0;   // and fades in slowly
   for (const n of NAMES) if (gain[n]) gain[n].gain.setTargetAtTime(m[n] * (.7 + .3 * inside), now, .12);
-  muffle.frequency.setTargetAtTime(1100 * (19000 / 1100) ** inside, now, .12);   // from outside the frame the canyon sounds far away
+  const under = w === 2 ? smooth(7, 10, s) * (1 - smooth(END - 14, END - 2, s)) : 0; bits(s, now); if (w === 3 || deep) rumble(w === 3 ? 1.5 * smooth(6, 16, s) * (1 - smooth(END - 14, END - 2, s)) : 0);
+  muffle.frequency.setTargetAtTime(1100 * (19000 / 1100) ** (inside * (1 - .62 * under)), now, .12);   // from outside the frame the canyon sounds far away
   if (pan.pan) pan.pan.setTargetAtTime(Math.sin(time * .23) * .7, now, .3);     // birds circle
 }
 document.addEventListener('visibilitychange', () => { if (ctx) document.hidden ? ctx.suspend() : on && ctx.resume(); });
