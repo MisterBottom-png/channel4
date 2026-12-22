@@ -2,8 +2,8 @@
 // Two worlds share one camera:
 //   1. "paper": the picture, cut into 5 depth layers and stood up in 3D
 //   2. "world": a real 3D canyon, laid out to line up with the picture
-// Scrolling moves the camera down the river. The picture gives way to the real
-// canyon from far to near, and the canyon itself goes from carved to real rock with distance.
+// Scrolling moves the camera down the river. The picture gives way to a canyon built from
+// stacked paper sheets, and farther on real rock pushes up through the sheets.
 import * as THREE from 'three';
 import { MeshoptDecoder } from 'meshopt';
 
@@ -32,7 +32,7 @@ const U = {                                          // values shared by every s
 /* ---------- loading ---------- */
 const FILES = ['canyon.json', 'L0.webp', 'L1.webp', 'L2.webp', 'L3.webp', 'L4.webp', 'rockA.jpg', 'rockAN.jpg', 'rockB.jpg', 'rockBN.jpg', 'ground.jpg', 'groundN.jpg', 'pebbles.jpg',
   'scan1.jpg', 'scan1N.jpg', 'scan2.jpg', 'scan2N.jpg', 'sky.jpg', 'wave1.jpg', 'wave2.jpg', 'trees.webp', 'bed.png'];
-const TOTAL = 18865072; let got = 0;
+const TOTAL = 19563482; let got = 0;
 async function grab(name) {
   const r = await fetch('data/' + name); if (!r.ok) throw Error(name + ' ' + r.status);
   const rd = r.body.getReader(), parts = [];
@@ -63,11 +63,12 @@ vec3 haze(vec3 v){                                     // colour of the air, see
 vec3 air(vec3 c,vec3 p){
   vec3 d=p-uCam;float l=length(d);vec3 v=d/l;
   float low=exp(-max(p.y+2.6,0.)*.045);
-  float f=1.-exp(-pow(max(l-3.,0.)*mix(.0092,.0040,smoothstep(90.,150.,-uCam.z)),1.12)*(.35+.65*low));
+  float f=1.-exp(-pow(max(l-3.,0.)*mix(mix(.0050,.0078,smoothstep(20.,60.,-uCam.z)),.0040,smoothstep(90.,150.,-uCam.z)),1.12)*(.35+.65*low));
   return mix(c,haze(v),clamp(f,0.,.97));
 }`;
 const SKY = `
-uniform sampler2D tSky;
+uniform sampler2D tSky,tPic;uniform float uPic;uniform vec4 uPicR;
+vec3 unf(vec3 y){y=min(y,vec3(.985));vec3 A=2.51-y*2.43,B=.03-y*.59,C=-y*.14;return (-B+sqrt(max(B*B-4.*A*C,0.)))/(2.*A);}
 vec3 sky(vec3 v,float disc){
   float az=atan(v.x,-v.z)/6.2831853, el=degrees(asin(clamp(v.y,-1.,1.)));
   el=max(el-3.,-.5);                                   // lift the photo so its cloud bank sits under our sun
@@ -82,7 +83,16 @@ vec3 sky(vec3 v,float disc){
   float cloud=smoothstep(.52,.20,l);
   c+=vec3(1.7,.95,.36)*(pow(a,90.)*.55+pow(a,900.)*1.6)*(1.-cloud*.8);
   c+=vec3(1.0,.86,.62)*disc*34.*smoothstep(.99960,.99972,a)*(1.-cloud*.9);
-  return mix(c,haze(normalize(vec3(v.x,max(v.y,0.),v.z))),exp(-max(v.y,0.)*24.)*.7);
+  c=mix(c,haze(normalize(vec3(v.x,max(v.y,0.),v.z))),exp(-max(v.y,0.)*24.)*.7);
+  if(uPic>.001&&v.z<-.1){
+    vec2 q=vec2(800.+v.x/-v.z/.5*800.,800.-v.y/-v.z/.5*800.),t=(q-uPicR.xy)/(uPicR.zw-uPicR.xy);
+    float e=length((q-vec2(800.,440.))/vec2(1.,.82));
+    vec3 gold=mix(vec3(1.05,.27,.012),vec3(.30,.115,.022),smoothstep(180.,900.,e))*(.72+.55*l);
+    vec4 pc=texture2D(tPic,clamp(vec2(t.x,1.-t.y),.004,.996));float in_=pc.a*step(0.,t.x)*step(t.x,1.)*step(0.,t.y)*step(t.y,1.);
+    vec3 ps=unf(pc.rgb);if(disc<.9)ps=min(ps,vec3(1.25,.95,.8));                       // softer in the mirror, or orange turns red on the water
+    c=mix(c,mix(gold,ps,in_*(1.-smoothstep(150.,370.,e))),uPic);
+  }
+  return c;
 }`;
 
 /* ---------- canyon ---------- */
@@ -96,7 +106,7 @@ void main(){
 }`;
 const rockFS = COMMON + `
 uniform sampler2D tA,tAN,tB,tBN,tG,tGN,tPb,tS1,tS1N,tS2,tS2N;
-uniform highp sampler2DShadow uShadow; uniform mat4 uShadowM; uniform vec2 uCarve; uniform float uClip;
+uniform highp sampler2DShadow uShadow; uniform mat4 uShadowM; uniform float uClip;
 varying vec3 vP,vN; varying vec2 vUV; varying vec4 vL;
 vec3 triC(sampler2D t,vec3 p,vec3 w){return texture2D(t,p.zy).rgb*w.x+texture2D(t,p.xz).rgb*w.y+texture2D(t,p.xy).rgb*w.z;}
 vec3 triN(sampler2D t,vec3 p,vec3 n,vec3 w){
@@ -118,6 +128,31 @@ void main(){
   vec3 N=normalize(vN),V=normalize(uCam-vP);float s=-vP.z;
   vec3 w=pow(abs(N),vec3(7.));w/=w.x+w.y+w.z;
   vec3 alb,n; float big=fbm(vP.xz*.11+vP.y*.07),wet=1.-smoothstep(.02,.30+.2*big,vP.y-(${WATER.toFixed(1)}));
+  if(vL.z>2.25){
+    float down=vUV.y*8.,top=smoothstep(.55,.85,N.y);n=N;
+    float rock=smoothstep(40.,70.,s+(fbm(vP.xy*.4)-.5)*22.);
+    // white card up close, then tan, then the burnt orange of the far cliffs
+    float warm=smoothstep(9.,30.,s+vP.y*1.6+(vUV.x-.5)*5.+(fbm(vP.xz*.3)-.5)*6.);
+    vec3 card=mix(vec3(.56,.50,.43),mix(vec3(.42,.25,.12),vec3(.46,.125,.014),smoothstep(.35,1.,warm)),warm);
+    card*=.86+.28*vUV.x;card*=.93+.12*vn(vP.xy*vec2(46.,9.))*vn(vP.xy*vec2(15.,60.))+.05*vn(vP.xy*160.);
+    vec3 key=normalize(vec3(-.62,.55,.56));float kd=.30+.80*clamp(dot(n,key)*1.15,0.,1.);
+    float op=vL.x,deep=mix(.07,1.,pow(op,2.1)),sh=shade(vP+N*.06),nl=max(dot(n,uSun),0.);
+    float side=mix(1.,.36,smoothstep(-1.,4.5,vP.x-uCam.x*.5)*(1.-.5*warm));   // the right bank stands in shade
+    vec3 cool=mix(vec3(.90,.94,1.04),vec3(1.05,.92,.76),smoothstep(4.,26.,s));
+    float hgt=smoothstep(-2.6,2.5,vP.y);
+    vec3 c=card*cool*kd*deep*side*mix(1.12,.92,warm)*(.80+.35*hgt);
+    c+=card*vec3(1.0,.50,.10)*pow(max(dot(-V,uSun),0.),3.)*.30*op*warm;                      // sunset glow between the sheets
+    c+=card*vec3(3.0,1.9,.95)*nl*sh*mix(.50,1.0,warm)*side;
+    float fd=fwidth(down);
+    c+=card*vec3(1.0,.72,.42)*smoothstep(.022+fd*1.2,.0,down)*(1.-smoothstep(.012,.045,fd))*(1.-top)*.35*op*side;           // the cut edge catches a little light
+    if(rock>.001){
+      vec3 a=triC(tA,vP*.2,w),b=triC(tB,vP*.17+3.7,w);float k=smoothstep(.42,.58,fbm(vP.xz*.16+vec2(vP.y*.12,4.)));vec3 al=mix(a*vec3(1.12,1.0,.95),b*vec3(.98,.80,.66),k);al*=mix(1.,.45,wet);
+      vec3 nr=normalize(N+triN(tAN,vP*.2,N,w)*1.2);float fw=.5+.5*dot(nr,normalize(vec3(0.,.12,-1.)));
+      vec3 rr=al*(vec3(6.2,3.5,1.65)*max(dot(nr,uSun),0.)*sh+(mix(vec3(.30,.30,.40),vec3(1.5,.86,.44),fw*fw)+vec3(.12,.12,.15))*op*1.15+.045);
+      c=mix(c,rr,rock);
+    }
+    gl_FragColor=vec4(air(c,vP),1.);return;
+  }
   if(vL.z<.5){
     float far=smoothstep(128.,150.,s);vec3 p=vP*(vL.w>.5?.10:far>.5?.07:.2),pb=vP*(vL.w>.5?.082:far>.5?.06:.17)+3.7;vec3 a=triC(tA,p,w),b=triC(tB,pb,w);
     float m=smoothstep(.42,.58,fbm(vP.xz*.16+vec2(vP.y*.12,4.)));
@@ -144,17 +179,6 @@ void main(){
   vec3 real=alb*L;
   vec3 hv=normalize(uSun+V);float gloss=mix(18.,90.,wet);
   real+=vec3(1.6,.95,.5)*pow(max(dot(n,hv),0.),gloss)*sh*max(nl,0.)*mix(.10,1.6,wet);
-  // carved look: the same cliff as stacked sheets of cut card
-  float carve=1.-smoothstep(uCarve.x,uCarve.y,s+(fbm(vP.xy*.55)-.5)*20.);
-  if(carve>.001){
-    float q=(s+vP.y*.75+.4*sin(vP.x*1.4+vP.y*.7)+.7*fbm(vP.xy*.6))*3.4,fw2=fwidth(q),f=fract(q);
-    float line=1.-smoothstep(.0,.03+fw2*1.1,min(f,1.-f)),rim=smoothstep(.09+fw2*2.5,.03,f)*(1.-line);
-    vec3 card=mix(vec3(.62,.57,.50),vec3(.80,.40,.11),smoothstep(18.,46.,s+vP.y*1.5));
-    card*=mix(vec3(.62,.60,.62),vec3(1.),smoothstep(2.6,-2.2,vP.x-uCam.x*.3));card*=.90+.2*vn(vP.xy*vec2(30.,4.))*.6;
-    vec3 cl=card*(vec3(1.05,.92,.78)*(.05+amb*1.05)*mix(.42,1.08,pow(f,.6))+vec3(2.6,1.7,.9)*max(dot(N,uSun),0.)*sh*.9+dome*.10);
-    cl=mix(cl,cl*.16,line*(1.-smoothstep(.5,1.6,fw2)));cl+=vec3(.75,.45,.14)*rim*.35*(1.-smoothstep(.15,.5,fw2));
-    real=mix(real,cl,carve);
-  }
   gl_FragColor=vec4(air(real,vP),1.);
 }`;
 
@@ -177,7 +201,22 @@ void main(){
   vec2 w=flow(p,f*.55,.050,.10)*.55+flow(p,f*.8,.17,.22)*.62+flow(p+3.,f,.55,.42)*.42*smoothstep(38.,6.,l);
   w+=nrm(tW2,p*.021+vec2(.002,.004)*uTime)*.55;
   float calmer=mix(.55,1.,smoothstep(.02,.35,depth))*(1./(1.+l*.012));
-  vec3 n=normalize(vec3(w.x*.155*calmer,1.,w.y*.155*calmer));
+  float sr=-p.y,cut=1.-smoothstep(20.,50.,sr+(fbm(p*.3)-.5)*14.);
+  // cut-paper water: many short, thin ridges lying across the river
+  float rk=0.,lip=0.,edge=0.;
+  if(cut>.001){
+    float bend=.22*sin(p.x*1.5+sr*.5)+.50*(vn(p*vec2(1.1,.8))-.5)+.24*(vn(p*vec2(3.7,2.4)+9.)-.5)+.07*(vn(p*vec2(11.,5.))-.5),far=smoothstep(5.,11.,l);
+    for(int i=0;i<2;i++){                                // fine ridges close by, wider ones farther off
+      float k=i==0?1.-far:far;if(k<.01)continue;
+      float rq=(sr+bend-uTime*.035)*(i==0?9.5:4.8),rw=fwidth((sr+bend)*(i==0?9.5:4.8)),f1=fract(rq),id=floor(rq);
+      float broken=smoothstep(.40,.66,vn(vec2(p.x*(i==0?2.6:1.5)+id*3.7,id*1.3))*.7+.3*vn(vec2(p.x*(i==0?7.:3.)+id,id*2.1)));
+      float v=k*(1.-smoothstep(.45,1.2,rw));rk+=v;
+      lip+=v*smoothstep(.34,.64,f1)*(1.-smoothstep(.86,.98,f1))*broken;edge+=v*smoothstep(.84,.95,f1)*broken;
+    }
+    rk*=cut;
+  }
+  w=mix(w,w*.35,cut);
+  vec3 n=normalize(vec3(w.x*.155*calmer+rk*.05*(vn(p*3.)-.5),1.,w.y*.155*calmer+rk*(lip*.14-.05)));
   float nv=max(dot(n,V),0.);float F=.02+.98*pow(1.-nv,5.);F=mix(F,F*.82,smoothstep(20.,90.,l));
   // the mirror image, broken up by the ripples and drawn out toward the eye
   vec2 uv=vR.xy/vR.w;vec2 off=vec2(dot(n.xz,vec2(-V.z,V.x))/max(length(V.xz),.05)*.30,dot(n.xz,V.xz)*.95);
@@ -194,14 +233,20 @@ void main(){
   vec3 absb=exp(-path*mix(vec3(1.9,.62,.60),vec3(1.75,.80,.95),real));
   vec3 deep=mix(vec3(.012,.082,.080),vec3(.016,.046,.040),real)*(.65+.6*max(dot(-V,uSun),0.));
   vec3 body=peb*absb+deep*(1.-absb);
-  vec3 c=mix(body,refl,clamp(F,0.,1.));
+  float toSun=pow(max(dot(reflect(-V,vec3(0.,1.,0.)),uSun),0.),7.);   // the bright path under the sun
+  vec3 teal=mix(vec3(.010,.060,.066),vec3(.035,.125,.125),vn(p*vec2(3.,1.2)))*(.8+.4*lip);teal=mix(teal,vec3(.15,.125,.095),.55*(1.-smoothstep(.0,.35,depth)));
+  body=mix(body,teal,cut*.94);
+  vec3 c=mix(body,refl,clamp(F,0.,1.)*mix(1.,.62,cut));
+  vec3 cream=mix(vec3(.20,.21,.18),vec3(.72,.54,.29),smoothstep(.10,.75,toSun));
+  c=mix(c,cream,min(lip*cut,1.)*(.22+.66*smoothstep(.05,.6,toSun)));c=mix(c,cream*vec3(1.05,.80,.55)*.8,(cut-rk)*.45*smoothstep(.1,.7,toSun));
+  c*=1.-rk*edge*.62;
   // sun sparkle, softer with distance
   vec3 h=normalize(V+uSun);float nh=max(dot(n,h),0.);float gl=mix(900.,190.,smoothstep(4.,70.,l));
   c+=vec3(1.9,1.10,.48)*(pow(nh,gl)*2.6+pow(nh,gl*.12)*.05)*smoothstep(3.,12.,-vP.z);
   // thin broken foam where water meets rock
   float lap=sin(depth*26.-uTime*1.1+vn(p*1.7)*5.)*.5+.5;float ed=1.-smoothstep(.0,.20,depth);
   float lace=smoothstep(.52,.78,vn(p*7.+w*1.5)*.6+vn(p*17.+w*2.)*.4+ed*.16);
-  c=mix(c,vec3(.82,.66,.52),lace*ed*(.2+.5*lap)*.42);
+  c=mix(c,vec3(.82,.66,.52),lace*ed*(.2+.5*lap)*.42*(1.-cut));
   gl_FragColor=vec4(air(c,vP),1.);
 }`;
 
@@ -222,7 +267,7 @@ void main(){
   vec3 a=t.rgb*vec3(1.05,.95,.62)+.008;
   vec3 V=normalize(vP-uCam);
   vec3 c=a*(vec3(1.0,.66,.40)*vL*1.1*(.45+.55*vH)+.05)+(a+.01)*vec3(2.7,1.65,.55)*sh*(.3+.7*pow(max(dot(V,uSun),0.),3.));
-  float carve=1.-smoothstep(uCarve.x,uCarve.y,-vP.z);c=mix(c,vec3(.50,.33,.19)*(.12+vL*.8)*(.35+dot(t.rgb,vec3(1.8))),carve*.85);
+  float carve=1.-smoothstep(uCarve.x,uCarve.y,-vP.z);c=mix(c,mix(vec3(.56,.37,.22),vec3(.62,.20,.05),smoothstep(14.,30.,-vP.z))*(.14+vL*.75)*(.35+dot(t.rgb,vec3(1.9)))*(.6+.5*vH),carve*.92);
   gl_FragColor=vec4(air(c,vP),1.);
 }`;
 const birdVS = `attribute vec4 aB;uniform float uTime;varying vec3 vP;void main(){
@@ -258,13 +303,11 @@ uniform sampler2D tP;uniform float uFront,uKeep;varying vec2 vUV,vI;varying floa
 vec3 unfilm(vec3 y){y=min(y,vec3(.985));vec3 A=2.51-y*2.43,B=.03-y*.59,C=-y*.14;return (-B+sqrt(max(B*B-4.*A*C,0.)))/(2.*A);}
 void main(){
   vec4 t=texture2D(tP,vUV);float a=t.a;
-  float k=log(vS)+(fbm(vI*.012)-.5)*.8+(vn(vI*.09)-.5)*.10;
-  float e=(uFront-k)*3.2+uKeep*50.;                    // >0: still picture, <0: already real
-  a*=smoothstep(0.,.16,e);
+  float e=(uFront-log(vS))*2.3+uKeep*50.;                // >0: still picture, <0: already 3D
+  a*=smoothstep(0.,1.,e);
   a*=mix(smoothstep(1.5,3.1,vD),smoothstep(.2,.9,vD),step(.5,uKeep));
   if(a<.004)discard;
   vec3 c=unfilm(t.rgb);
-  c*=mix(.35,1.,smoothstep(.0,.35,e));c+=vec3(1.2,.62,.16)*(smoothstep(.0,.12,e)-smoothstep(.12,.34,e))*.38*(1.-step(50.,e))*smoothstep(2.2,5.,vD);
   gl_FragColor=vec4(c,a);
 }`;
 const wallFS = COMMON + `uniform float uA;varying vec3 vP;
@@ -300,7 +343,7 @@ void main(){
 
 /* ---------- build ---------- */
 const mat = (vs, fs, uniforms = {}, o = {}) => new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: fs, uniforms: { ...U, ...uniforms }, ...o });
-const river = {}; let layers = [], wall, water, skyDome, shadowRT;
+const river = {}; let farSide, layers = [], wall, water, skyDome, shadowRT;
 const fsq = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), fsScene = new THREE.Scene(), fsCam = new THREE.Camera(); fsq.frustumCulled = false; fsScene.add(fsq);
 const pass = { bright: mat(quadVS, brightFS, { t: { value: null }, px: { value: new THREE.Vector2() } }), blur: mat(quadVS, blurFS, { t: { value: null }, d: { value: new THREE.Vector2() } }),
   ray: mat(quadVS, rayFS, { t: { value: null }, sun: { value: new THREE.Vector2() } }),
@@ -333,7 +376,7 @@ async function build() {
     g.setIndex(new THREE.BufferAttribute(new Uint32Array(ix.buffer), 1));
     const P = new Uint16Array(v.buffer), b = new THREE.Box3(); for (let i = 0; i < c.nv; i++) b.expandByPoint(new THREE.Vector3(P[i * 10], P[i * 10 + 1], P[i * 10 + 2]).multiplyScalar(c.st));
     g.boundingSphere = b.getBoundingSphere(new THREE.Sphere()); g.boundingBox = b;
-    const m = new THREE.Mesh(g, mat(rockVS, rockFS, { ...rockU, uStep: u(c.st) })); m.position.set(...c.o); world.add(m); solid.push(m);
+    const m = new THREE.Mesh(g, mat(rockVS, rockFS, { ...rockU, uStep: u(c.st) })); m.position.set(...c.o); world.add(m); solid.push(m); if (c.st === 1 / 16) farSide = m;
   }
   // trees
   { const a = new Float32Array(buf.slice(J.tb[0], J.tb[0] + J.tb[1])), n = a.length / 6, p = new Float32Array(n * 4), t = new Float32Array(n * 2);
@@ -354,7 +397,7 @@ async function build() {
     const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.setAttribute('iM', new THREE.InstancedBufferAttribute(new Float32Array(mist), 4)); g.instanceCount = mist.length / 4;
     const m = new THREE.Mesh(g, mat(mistVS, mistFS, {}, { transparent: true, depthWrite: false })); m.frustumCulled = false; m.renderOrder = 7; world.add(m); }
   // sky and water
-  skyDome = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24), mat(skyVS, skyFS, { tSky: u(T.sky), uDisc: u(1) }, { side: THREE.BackSide, depthWrite: false, depthFunc: THREE.LessEqualDepth })); skyDome.frustumCulled = false; skyDome.renderOrder = 5; world.add(skyDome);
+  skyDome = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24), mat(skyVS, skyFS, { tSky: u(T.sky), uDisc: u(1), tPic: u(T.L4), uPic: u(1), uPicR: u(new THREE.Vector4(J.layers[4].x0, J.layers[4].y0, J.layers[4].x1, J.layers[4].y1)) }, { side: THREE.BackSide, depthWrite: false, depthFunc: THREE.LessEqualDepth })); skyDome.frustumCulled = false; skyDome.renderOrder = 5; world.add(skyDome);
   { const g = new THREE.PlaneGeometry(1600, 1010, 1, 1); g.rotateX(-Math.PI / 2); g.translate(0, WATER, -500); water = new THREE.Mesh(g, mat(waterVS, waterFS, { tMirror: u(RT.mirror.texture), tW1: u(T.wave1), tW2: u(T.wave2), tPb: u(T.pebbles), tBed: u(T.bed), uMirror })); water.frustumCulled = false; world.add(water); }
 
   // sun shadows: the sun and rocks never move, so draw them once
@@ -394,9 +437,10 @@ function place(p) {
   const m = 1 - .6 * smooth(3, 10, s); eye.x += mouse.sx * .32 * m; eye.y += mouse.sy * .22 * m;
   camera.position.copy(eye); camera.up.set(Math.sin((cx(s + f) - cx(s)) * .012 * on), 1, 0); camera.lookAt(look);
   const a = W / H, start = a >= 1 ? .5 : .5 / a, end = a >= 1 ? (a > 1.5 ? .46 : .55) : Math.min(.62, .5 / a); const last = a >= 1.25 ? .53 : Math.min(.95, .52 / a), t0 = start + (end - start) * smooth(2, 16, s); camera.fov = 2 * Math.atan(t0 + (last - t0) * smooth(118, 160, s)) * 180 / Math.PI; camera.aspect = a; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
-  U.uFront.value = 5.4 - 4.5 * smooth(.9, 9.2, s); wall.material.uniforms.uA.value = 1 - smooth(2.2, 3.4, s); wall.visible = s < 3.4; paper.visible = s < 9;
-  U.uReal.value = smooth(48, 112, s);
-  layers.forEach((l, i) => l.visible = s < [5.6, 9, 9, 9, 9][i]);
+  U.uFront.value = 5.6 - 5.2 * smooth(1.6, 9.2, s); wall.material.uniforms.uA.value = 1 - smooth(2.2, 3.4, s); wall.visible = s < 3.4; paper.visible = s < 9;
+  farSide.visible = s > 6;
+  U.uReal.value = smooth(48, 112, s); skyDome.material.uniforms.uPic.value = 1 - smooth(9, 44, s);
+  layers.forEach((l, i) => l.visible = i < 4 && s < [5.6, 9, 9, 9][i]);
   return s;
 }
 

@@ -1,6 +1,6 @@
 # Canyon zoom
 
-A web page that flies into a carved picture of a canyon. As you scroll, the carving slowly turns into a real 3D canyon. It ends at a giant stone ring on a lake, shaped like the carving at the start.
+A web page that flies into a carved picture of a canyon. As you scroll, the picture opens into a canyon built from stacked paper sheets, which slowly turns into real rock. It ends at a giant stone ring on a lake, shaped like the carving at the start.
 
 ## Run it
 
@@ -13,7 +13,7 @@ Then open http://localhost:8000. It needs an internet connection, because the 3D
 ## What is in here
 
 - `index.html`: the page
-- `main.js`: camera, drawing and shaders. `KEY` sets how fast the camera moves, and `uCarve` sets where carved turns into real.
+- `main.js`: camera, drawing and shaders. `KEY` sets how fast the camera moves. The sheets' colours are in the `vL.z>2.25` part of `rockFS`. Where they give way to rock is baked into `canyon.json`.
 - `data/L0.webp` to `L4.webp`: the picture, cut into depth layers
 - `data/canyon.json`, `scene.json`: the 3D canyon, with its light already baked in
 - `data/bed.png`: river depth and the direction the water flows
