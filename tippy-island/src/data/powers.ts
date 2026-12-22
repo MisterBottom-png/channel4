@@ -10,6 +10,7 @@ export interface PowerSpec {
   weight?: number; // multiply
   bounce?: number; // replace
   lift?: number; // pushes up with this many times its own weight
+  shared?: boolean; // spreads through a whole lump
   lasts: number; // seconds, or Infinity: until you take it off
   onGround: 'campfire' | 'puddle' | 'ball'; // when dropped on empty ground
 }
@@ -17,8 +18,9 @@ export interface PowerSpec {
 export const powers = {
   giant: { label: 'Giant', color: '#8e5bd6', size: 2, weight: 8, lasts: Infinity, onGround: 'ball' },
   bouncy: { label: 'Bouncy', color: '#ff6fae', bounce: 0.9, lasts: Infinity, onGround: 'ball' },
-  water: { label: 'Water', color: '#2f8fe8', lasts: 15, onGround: 'puddle' },
-  fire: { label: 'Fire', color: '#ff7a1a', lasts: 12, onGround: 'campfire' },
+  sticky: { label: 'Sticky', color: '#22d63c', lasts: Infinity, onGround: 'ball' },
+  water: { label: 'Water', color: '#2f8fe8', shared: true, lasts: 15, onGround: 'puddle' },
+  fire: { label: 'Fire', color: '#ff7a1a', shared: true, lasts: 12, onGround: 'campfire' },
   wings: { label: 'Wings', color: '#ffffff', lift: 2, lasts: Infinity, onGround: 'ball' },
   hungry: { label: 'Hungry', color: '#c22a3a', lasts: Infinity, onGround: 'ball' },
 } satisfies Record<string, PowerSpec>;
@@ -26,8 +28,8 @@ export const powers = {
 export type Power = keyof typeof powers;
 export const powerNames = Object.keys(powers) as Power[];
 export const powerSpec = (power: Power): PowerSpec => powers[power];
-/** The order on the shelf. */
-export const shelfPowers: Power[] = ['fire', 'water', 'wings', 'giant', 'hungry', 'bouncy'];
+/** The order on the shelf. Sticky becomes the first prize in step 6. */
+export const shelfPowers: Power[] = ['fire', 'water', 'wings', 'giant', 'hungry', 'bouncy', 'sticky'];
 
 export interface Stack { size: number; weight: number; bounce: number; lift: number }
 

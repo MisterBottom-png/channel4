@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { ISLAND_DEPTH, ISLAND_RADIUS, STEP } from '../src/data/numbers.ts';
 import type { Kind } from '../src/data/things.ts';
+import { spotNow } from '../src/physics/glue.ts';
 import { stepPhysics } from '../src/physics/step.ts';
 import { addPower } from '../src/rules/powers.ts';
 import { step } from '../src/world/step.ts';
-import { addThing, type Body, type World } from '../src/world/world.ts';
+import { addThing, makeWorld, type Body, type World } from '../src/world/world.ts';
 import type { EventName } from '../src/world/events.ts';
 
 /** Only physics: nobody walks, burns or eats. */
@@ -57,4 +58,23 @@ export function checkSane(world: World): void {
     }
     if (!b.leaving) assert.ok(b.y < 40, `${b.kind} flew up to ${b.y.toFixed(1)}`);
   }
+}
+
+/** An island where nothing drops from the sky. */
+export function quietWorld(start = 1): World {
+  const world = makeWorld(start);
+  world.nextFew = world.lastHouse = Infinity;
+  return world;
+}
+
+/** How far the lump's glue has come apart. */
+export function worstGlue(world: World): number {
+  let worst = 0;
+  for (const l of world.lumps) {
+    for (const g of l.glue) {
+      const p = spotNow(g.a, g.onA), q = spotNow(g.b, g.onB);
+      worst = Math.max(worst, Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]));
+    }
+  }
+  return worst;
 }

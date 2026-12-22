@@ -1,27 +1,28 @@
 import { FLAT_TIME, SQUASH_TIMES } from '../data/numbers.ts';
 import { thing } from '../data/things.ts';
+import { addSpeed, changeShape, mover, together } from '../physics/glue.ts';
 import { say } from '../world/events.ts';
-import { reshape, type Body, type World } from '../world/world.ts';
+import type { Body, World } from '../world/world.ts';
 
 /** Something much heavier lands on an animal: it goes flat, then pops back up. */
 export function squash(world: World, tick: number): void {
   for (const h of world.hits) {
-    if (h.a.gone || h.b.gone || Math.abs(h.ny) < 0.45) continue;
+    if (h.a.gone || h.b.gone || together(h.a, h.b) || Math.abs(h.ny) < 0.45) continue;
     const [top, under] = h.ny > 0 ? [h.a, h.b] : [h.b, h.a];
-    if (!thing(under.kind).legs || under.leaving || top.weight < under.weight * SQUASH_TIMES) continue;
+    if (!thing(under.kind).legs || under.leaving || mover(top).weight < mover(under).weight * SQUASH_TIMES) continue;
     if (under.flat <= 0) {
       say(world, 'squashed', under, { from: top.id });
-      layFlat(under);
+      if (!under.lump) layFlat(under);
     }
     under.flat = FLAT_TIME;
-    reshape(under);
+    changeShape(under);
   }
   for (const b of world.bodies) {
     if (b.flat <= 0) continue;
     b.flat = Math.max(0, b.flat - tick);
     if (b.flat > 0) continue;
-    reshape(b);
-    if (b.offGround < 0.2) b.vy += 5;
+    changeShape(b);
+    if (b.offGround < 0.2) addSpeed(b, 0, 5, 0);
     say(world, 'poppedUp', b);
   }
 }

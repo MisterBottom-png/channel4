@@ -1,8 +1,9 @@
 import { PANIC_SPEED, SCARED_FROM } from '../data/numbers.ts';
 import { thing } from '../data/things.ts';
+import { isHeld } from '../physics/glue.ts';
 import { say } from '../world/events.ts';
 import { between, chance, type Body, type World } from '../world/world.ts';
-import { wants } from './eat.ts';
+import { couldEat } from './eat.ts';
 import { go, homeward, nearEdge } from './walk.ts';
 
 /** An animal burns or a hunter comes close: it runs fast in a silly line. */
@@ -22,7 +23,7 @@ export function panic(world: World, tick: number): void {
       continue;
     }
     if (before <= 0) { say(world, 'panicked', b, { from: hunter?.id ?? 0 }); b.think = 0; }
-    if (b.flat > 0 || b.id === world.hand?.id) continue;
+    if (b.flat > 0 || isHeld(world, b)) continue;
 
     if (b.think <= 0) {
       b.think = between(world, 0.25, 0.7);
@@ -40,7 +41,7 @@ export function panic(world: World, tick: number): void {
 function nearestHunter(world: World, b: Body): Body | null {
   let best: Body | null = null, bestFar = SCARED_FROM;
   for (const o of world.bodies) {
-    if (!wants(o, b) || !(thing(o.kind).legs || o.powers.has('hungry'))) continue;
+    if (!couldEat(o, b) || !(thing(o.kind).legs || o.powers.has('hungry'))) continue;
     const far = Math.hypot(o.x - b.x, o.y - b.y, o.z - b.z) - o.reach;
     if (far < bestFar) { best = o; bestFar = far; }
   }

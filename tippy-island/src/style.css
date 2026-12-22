@@ -33,9 +33,10 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
 }
 #shelf {
   position: absolute; bottom: 0; left: 50%; width: min(100%, 620px); transform: translateX(-50%);
-  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 8px 4px 12px; gap: 4px 0;
+  display: grid; padding: 8px 4px 12px; gap: 4px 0;
   background: #fff8ea; border-radius: 18px 18px 0 0; touch-action: none;
 }
+.row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
 .item {
   display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px;
   min-height: 68px; text-align: center; cursor: grab; touch-action: none;
@@ -47,6 +48,6 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
 #ghost svg { width: 100%; height: 100%; filter: drop-shadow(0 3px 3px #1f334055); }
 @media (max-height: 480px) {
   #hint { left: 12px; right: auto; bottom: 110px; width: 190px; padding: 0; text-align: left; }
-  #shelf { width: min(100%, 760px); grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  #shelf { width: min(100%, 760px); grid-template-columns: 6fr 7fr; }
   .item svg { width: 36px; height: 36px; }
 }

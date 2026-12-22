@@ -6,10 +6,11 @@ import { thing } from '../data/things.ts';
 import { say } from '../world/events.ts';
 import { removeThing, type Body, type Hit, type World } from '../world/world.ts';
 import { eachTouch, findGround, findPairs, newSpeeds, pushApart, turn, type Touch } from './bump.ts';
+import { canFly, follow, liftOf, minds, mover, pushAt, stick, twist, type Lump, type Mover } from './glue.ts';
 import { pullToHand } from './grab.ts';
 import { gravityNow, stepTilt } from './tilt.ts';
 
-const hitPower = new Map<Body, number>(); // how hard each body was hit in this small step
+const hitPower = new Map<Mover, number>(); // how hard each was hit in this small step
 const FASTEST_HIT_KEPT = 1.5; // slower bumps are of no interest to the rules
 
 /** Moves the whole world on by 1/60 s. */
@@ -25,14 +26,19 @@ export function stepPhysics(world: World): void {
   const dt = STEP / SMALL_STEPS;
 
   for (let i = 0; i < SMALL_STEPS; i++) {
-    for (const b of bodies) if (!b.rooted) move(b, dt);
+    for (const b of bodies) if (!b.rooted && !b.lump) move(b, dt);
+    for (const l of world.lumps) { move(l, dt); follow(l); }
     findPairs(world);
     const pairs = pushApart(0);
+    for (const l of world.lumps) follow(l);
     findGround(world);
     pushApart(pairs);
-    for (const b of bodies) if (!b.rooted) forces(world, b, pull, dt);
+    for (const b of bodies) if (!b.rooted && !b.lump) forces(world, b, pull, dt);
+    for (const l of world.lumps) { follow(l); lumpForces(world, l, pull, dt); }
     newSpeeds();
+    for (const l of world.lumps) follow(l);
     noteHits(world);
+    stick(world);
   }
   noteGround(world);
 
@@ -64,25 +70,54 @@ function forces(world: World, b: Body, [gx, gy, gz]: readonly number[], dt: numb
   }
   const onFeet = b.limp <= 0 && b.offGround < 0.1;
   if ((upright && onFeet) || (flying && b.limp <= 0) || b.chute) standUp(b, dt);
-  if (legs && b.limp <= 0 && (onFeet || flying)) face(b, dt);
+  if (legs && b.limp <= 0 && (onFeet || flying)) b.wy += facing(b) * dt;
 }
 
-/** Wings push up with `lift` times the weight of their thing, at most. */
+/** The same for a lump: every part does what it would do alone, and the lump gets the sum. */
+function lumpForces(world: World, l: Lump, [gx, gy, gz]: readonly number[], dt: number): void {
+  const held = l.parts.find((b) => b.id === world.hand?.id);
+  if (held) {
+    pullToHand(world, held, dt);
+    const [x, y, z] = standing3(held);
+    l.wx += x * dt; l.wy += y * dt; l.wz += z * dt;
+    return;
+  }
+  l.vx += gx! * dt; l.vy += gy! * dt; l.vz += gz! * dt;
+  const animals = minds(l), leader = animals.length === 1 ? animals[0] : null;
+  for (const b of l.parts) {
+    const { legs, roots } = thing(b.kind);
+    const flying = b.lift > 0 && b.y > -3 && canFly(l);
+    if (flying) fly(world, b, dt);
+    if (b.limp > 0 || !(flying || (b.offGround < 0.1 && (legs || (roots && !b.fallen))))) continue;
+    // Several animals turn the lump only as hard as they would turn themselves.
+    // One alone keeps its load in balance, so a cow can carry a house on its head.
+    const strength = 0.3 * (b === leader ? l.weight : b.weight) * b.reach * b.reach * dt;
+    const [x, , z] = standing3(b);
+    // Only one animal decides the way: then the lump turns to look there.
+    const y = b === leader ? facing(b) : 0;
+    twist(l, x * strength, y * strength, z * strength);
+  }
+}
+
+/** Wings push up with `lift` times the weight of the part that wears them, at most. */
 function fly(world: World, b: Body, dt: number): void {
+  const m = mover(b);
+  // Several wings in one lump share the work.
+  const carries = b.lump ? (b.lump.weight * b.weight * b.lift) / liftOf(b.lump.parts) : b.weight;
   const middle = (FLY_LOW + FLY_HIGH) / 2, swing = (FLY_HIGH - FLY_LOW) / 2;
   const height = b.flyAt ?? middle + swing * Math.sin(world.time * 0.6 + b.id);
   const wanted = GRAVITY + (Math.max(height, b.middle + 0.3) - b.y) * 9 - b.vy * 5;
-  b.vy += Math.min(Math.max(wanted, 0), GRAVITY * b.lift) * dt;
+  const up = Math.min(Math.max(wanted, 0) * carries, GRAVITY * b.lift * b.weight);
   // In the air there is no grip, so wings also do the steering.
   let ax = (b.goX - b.vx) * 1.5, az = (b.goZ - b.vz) * 1.5;
   const out = Math.hypot(b.x, b.z);
   if (out > ISLAND_RADIUS - 2) { ax -= (b.x / out) * 6; az -= (b.z / out) * 6; }
   const push = Math.hypot(ax, az);
-  const k = push > 9 ? 9 / push : 1;
-  b.vx += ax * k * dt; b.vz += az * k * dt;
+  const k = (push > 9 ? 9 / push : 1) * carries;
+  pushAt(m, b, ax * k * dt, up * dt, az * k * dt);
 }
 
-function move(b: Body, dt: number): void {
+function move(b: Mover, dt: number): void {
   const speed = Math.hypot(b.vx, b.vy, b.vz);
   if (speed > TOP_SPEED) {
     const k = TOP_SPEED / speed;
@@ -99,7 +134,7 @@ function move(b: Body, dt: number): void {
 }
 
 /** Turns the body's own inertia the way the body is turned now. */
-function turnInertia(b: Body): void {
+function turnInertia(b: Mover): void {
   const { qx: x, qy: y, qz: z, qw: w, spinInv: i, spinInvNow: o } = b;
   const r0 = 1 - 2 * (y * y + z * z), r1 = 2 * (x * y - w * z), r2 = 2 * (x * z + w * y);
   const r3 = 2 * (x * y + w * z), r4 = 1 - 2 * (x * x + z * z), r5 = 2 * (y * z - w * x);
@@ -117,8 +152,8 @@ function turnInertia(b: Body): void {
   row(r6, r7, r8, 6);
 }
 
-/** The soft force that turns a body back onto its feet. */
-function standUp(b: Body, dt: number): void {
+/** The soft force that turns a body back onto its feet, as a change of spin for each second. */
+function standing3(b: Body): [number, number, number] {
   // The body's own up direction.
   const ux = 2 * (b.qx * b.qy - b.qw * b.qz);
   const uy = 1 - 2 * (b.qx * b.qx + b.qz * b.qz);
@@ -129,29 +164,32 @@ function standUp(b: Body, dt: number): void {
   const angle = Math.atan2(lean, uy);
   if (lean > 1e-6) { ax /= lean; az /= lean; } else { ax = 1; az = 0; }
   const pull = Math.min(angle, 1) * STAND_SPRING;
-  b.wx += (ax * pull - b.wx * STAND_DAMPING) * dt;
-  b.wz += (az * pull - b.wz * STAND_DAMPING) * dt;
-  b.wy -= b.wy * 3 * dt;
+  return [ax * pull - b.wx * STAND_DAMPING, -b.wy * 3, az * pull - b.wz * STAND_DAMPING];
 }
 
-/** Turns a walking animal to look where it goes. */
-function face(b: Body, dt: number): void {
-  if (Math.hypot(b.goX, b.goZ) < 0.1) return;
+function standUp(b: Body, dt: number): void {
+  const [x, y, z] = standing3(b);
+  b.wx += x * dt; b.wy += y * dt; b.wz += z * dt;
+}
+
+/** Turns a walking animal to look where it goes, as a change of spin for each second. */
+function facing(b: Body): number {
+  if (Math.hypot(b.goX, b.goZ) < 0.1) return 0;
   const fx = 2 * (b.qx * b.qz + b.qw * b.qy), fz = 1 - 2 * (b.qx * b.qx + b.qy * b.qy);
   const angle = Math.atan2(fz * b.goX - fx * b.goZ, fz * b.goZ + fx * b.goX);
-  b.wy += (angle * 60 - b.wy * 12) * dt;
+  return angle * 60 - b.wy * 12;
 }
 
 function noteHits(world: World): void {
   hitPower.clear();
   eachTouch((t) => {
-    hitPower.set(t.a, (hitPower.get(t.a) ?? 0) + t.pushN / t.a.weight);
-    if (!t.b) return;
-    hitPower.set(t.b, (hitPower.get(t.b) ?? 0) + t.pushN / t.b.weight);
+    hitPower.set(t.ma, (hitPower.get(t.ma) ?? 0) + t.pushN / t.ma.weight);
+    if (!t.b || !t.mb) return;
+    hitPower.set(t.mb, (hitPower.get(t.mb) ?? 0) + t.pushN / t.mb.weight);
     if (t.hit > FASTEST_HIT_KEPT) keepHit(world, t, t.b);
   });
-  for (const [b, power] of hitPower) {
-    if (power < HARD_HIT || b.rooted) continue;
+  for (const b of world.bodies) {
+    if ((hitPower.get(mover(b)) ?? 0) < HARD_HIT || b.rooted) continue;
     if (b.limp <= 0) say(world, 'hardHit', b);
     b.limp = LIMP_TIME;
   }
@@ -166,21 +204,25 @@ function keepHit(world: World, t: Touch, b: Body): void {
 }
 
 const UP = 0.3; // a touch this much from below counts as standing on it
-const standing = new Set<Body>();
+const standing = new Set<Mover>(); // things and lumps
+const feet = new Set<Body>(); // the parts that carry them
 
 /** Notes who stands on the island, also on top of something else. */
 function noteGround(world: World): void {
   standing.clear();
-  const held = world.hand?.id;
-  for (const b of world.bodies) if (b.rooted) standing.add(b);
+  feet.clear();
+  const hand = world.hand && world.bodies.find((b) => b.id === world.hand!.id);
+  const held = hand ? mover(hand) : null;
+  for (const b of world.bodies) if (b.rooted) { standing.add(b); feet.add(b); }
   const spread = (t: Touch): void => {
-    if (t.a.id !== held && t.ny > UP && (!t.b || standing.has(t.b))) standing.add(t.a);
-    if (t.b && t.b.id !== held && t.ny < -UP && standing.has(t.a)) standing.add(t.b);
+    if (t.ma !== held && t.ny > UP && (!t.mb || standing.has(t.mb))) { standing.add(t.ma); feet.add(t.a); }
+    if (t.b && t.mb && t.mb !== held && t.ny < -UP && standing.has(t.ma)) { standing.add(t.mb); feet.add(t.b); }
   };
   let before = -1;
-  while (standing.size !== before) { before = standing.size; eachTouch(spread); }
+  while (standing.size + feet.size !== before) { before = standing.size + feet.size; eachTouch(spread); }
+  for (const l of world.lumps) l.offGround = standing.has(l) ? 0 : l.offGround + STEP;
   for (const b of world.bodies) {
-    b.offGround = standing.has(b) ? 0 : b.offGround + STEP;
+    b.offGround = feet.has(b) ? 0 : b.offGround + STEP;
     if (b.offGround > 0) continue;
     b.chute = false;
     if (canRoot(world, b)) takeRoot(b);
@@ -190,7 +232,7 @@ function noteGround(world: World): void {
 /** A whole tree that stands still and upright on the grass takes root. */
 function canRoot(world: World, b: Body): boolean {
   return thing(b.kind).roots && !b.rooted && !b.fallen && !b.powers.has('wings') && !b.powers.has('hungry')
-    && b.limp <= 0 && b.id !== world.hand?.id
+    && b.limp <= 0 && !b.lump && b.id !== world.hand?.id
     && 1 - 2 * (b.qx * b.qx + b.qz * b.qz) > 0.985
     && Math.abs(b.y - b.middle) < 0.12
     && Math.hypot(b.x, b.z) < ISLAND_RADIUS

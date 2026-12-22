@@ -1,6 +1,7 @@
 import { FLAT_GRIP, GRIP, ISLAND_RADIUS, MAX_THINGS, SKY_HEIGHT } from '../data/numbers.ts';
 import { stack, type Power } from '../data/powers.ts';
 import { kinds, thing, type Kind } from '../data/things.ts';
+import { detach, isHeld, type Lump } from '../physics/glue.ts';
 import { say, type GameEvent } from './events.ts';
 
 /** One hard body built from balls. Position is its middle point (centre of weight). */
@@ -26,6 +27,7 @@ export interface Body {
   // Where it was one step ago, so the picture can glide between steps.
   old: { x: number; y: number; z: number; qx: number; qy: number; qz: number; qw: number };
 
+  lump: Lump | null; // what it is glued into
   powers: Map<Power, number>; // seconds left. The last one you added is last
   offGround: number; // seconds since it last stood on the island
   limp: number; // seconds left without the standing force
@@ -35,6 +37,7 @@ export interface Body {
   fallen: boolean; // a smashed tree, never takes root again
   chute: boolean; // comes down on a parachute
   flat: number; // seconds left as a pancake
+  heat: number; // seconds its unused glue has been burning
   soot: number; // seconds left black and smoking
   full: number; // seconds until it wants to eat again
 
@@ -43,6 +46,7 @@ export interface Body {
   flyAt: number | null; // wanted height, when it is after something
   think: number; // seconds until it changes its mind
   heading: number; // radians, for walking and panic
+  way: number; // radians, how far it strays from the circle when glued to another animal
   panic: number; // seconds of panic left
 }
 
@@ -68,6 +72,7 @@ export interface World {
   nextId: number;
   luck: number; // state of the one random number maker
   bodies: Body[]; // oldest first
+  lumps: Lump[];
   marks: Mark[];
   hits: Hit[];
   events: GameEvent[];
@@ -84,7 +89,7 @@ export interface World {
 export function makeWorld(startNumber: number): World {
   return {
     time: 0, steps: 0, nextId: 1, luck: startNumber >>> 0,
-    bodies: [], marks: [], hits: [], events: [], said: 0, returns: [],
+    bodies: [], lumps: [], marks: [], hits: [], events: [], said: 0, returns: [],
     nextFew: 0, lastHouse: 0, refilled: 0, hand: null,
     tilt: { x: 0, z: 0, speedX: 0, speedZ: 0 },
   };
@@ -173,7 +178,7 @@ export const isHere = (b: Body): boolean => !b.leaving && !b.gone && b.y > -2;
 export function addThing(world: World, kind: Kind, x: number, feet: number, z: number, turn = 0): Body {
   const here = world.bodies.filter(isHere);
   if (here.length >= MAX_THINGS) {
-    const oldest = here.find((b) => b.id !== world.hand?.id);
+    const oldest = here.find((b) => !isHeld(world, b));
     if (oldest) jumpOff(world, oldest);
   }
   const qy = Math.sin(turn / 2), qw = Math.cos(turn / 2);
@@ -184,10 +189,10 @@ export function addThing(world: World, kind: Kind, x: number, feet: number, z: n
     x, y: feet, z, qx: 0, qy, qz: 0, qw,
     vx: 0, vy: 0, vz: 0, wx: 0, wy: 0, wz: 0,
     old: { x, y: feet, z, qx: 0, qy, qz: 0, qw },
-    powers: new Map(), offGround: Infinity, limp: 0,
+    lump: null, powers: new Map(), offGround: Infinity, limp: 0,
     leaving: false, gone: false, rooted: false, fallen: false, chute: false,
-    flat: 0, soot: 0, full: thing(kind).hunter ? between(world, 6, 12) : 0,
-    goX: 0, goZ: 0, flyAt: null, think: 0, heading: turn, panic: 0,
+    flat: 0, heat: 0, soot: 0, full: thing(kind).hunter ? between(world, 6, 12) : 0,
+    goX: 0, goZ: 0, flyAt: null, think: 0, heading: turn, way: 0, panic: 0,
   };
   reshape(body);
   world.bodies.push(body);
@@ -196,6 +201,7 @@ export function addThing(world: World, kind: Kind, x: number, feet: number, z: n
 
 /** Takes a thing out of the world at once: eaten, burnt or broken. */
 export function removeThing(world: World, body: Body): void {
+  detach(world, body);
   body.gone = true;
   if (world.hand?.id === body.id) world.hand = null;
   const i = world.bodies.indexOf(body);
@@ -204,6 +210,7 @@ export function removeThing(world: World, body: Body): void {
 
 /** One hop from wherever it is to past the edge. It touches nothing on the way. */
 function jumpOff(world: World, body: Body): void {
+  detach(world, body);
   const out = Math.hypot(body.x, body.z);
   const angle = out > 0.1 ? Math.atan2(body.z, body.x) : random(world) * Math.PI * 2;
   const speed = Math.max(3, ISLAND_RADIUS + 3 - out); // it is in the air for about 1 s

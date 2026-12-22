@@ -2,6 +2,7 @@ import {
   HOLD_LAG, HOLD_SPRING, HOLD_TOP_PULL, THROW_LIFT, THROW_TIME, TOP_THROW,
 } from '../data/numbers.ts';
 import { say } from '../world/events.ts';
+import { follow, lumpOf, mover } from './glue.ts';
 import { findBody, type Body, type World } from '../world/world.ts';
 
 export type Point = [x: number, y: number, z: number];
@@ -9,7 +10,7 @@ export type Point = [x: number, y: number, z: number];
 export function pickUp(world: World, id: number): void {
   const body = findBody(world, id);
   if (!body || body.leaving) return;
-  body.limp = 0;
+  for (const p of lumpOf(body)) p.limp = 0;
   body.rooted = false; // pulled out of the ground, roots and all
   body.chute = false;
   world.hand = { id, x: body.x, y: body.y, z: body.z };
@@ -24,28 +25,31 @@ export function letGo(world: World, speed: Point = [0, 0, 0]): void {
   const body = world.hand && findBody(world, world.hand.id);
   world.hand = null;
   if (!body) return;
-  [body.vx, body.vy, body.vz] = speed;
+  const m = mover(body);
+  [m.vx, m.vy, m.vz] = speed;
+  if (body.lump) follow(body.lump);
   const flat = Math.hypot(speed[0], speed[2]);
   if (flat < 1) return;
   // A thrown thing tumbles forward, small things faster than big ones.
   const spin = 0.35 / Math.max(body.reach, 0.5);
-  body.wx = speed[2] * spin; body.wy = 0; body.wz = -speed[0] * spin;
+  m.wx = speed[2] * spin; m.wy = 0; m.wz = -speed[0] * spin;
   say(world, 'thrown', body);
 }
 
 /** A soft spring pulls the held thing to the hand. Heavy things follow slower. */
 export function pullToHand(world: World, body: Body, dt: number): void {
   const hand = world.hand!;
-  const w = HOLD_SPRING / body.weight ** HOLD_LAG;
-  let ax = (hand.x - body.x) * w * w - body.vx * 2 * w;
-  let ay = (hand.y - body.y) * w * w - body.vy * 2 * w;
-  let az = (hand.z - body.z) * w * w - body.vz * 2 * w;
+  const m = mover(body); // you hold one part, and the whole lump comes along
+  const w = HOLD_SPRING / m.weight ** HOLD_LAG;
+  let ax = (hand.x - body.x) * w * w - m.vx * 2 * w;
+  let ay = (hand.y - body.y) * w * w - m.vy * 2 * w;
+  let az = (hand.z - body.z) * w * w - m.vz * 2 * w;
   const pull = Math.hypot(ax, ay, az);
   if (pull > HOLD_TOP_PULL) {
     const k = HOLD_TOP_PULL / pull;
     ax *= k; ay *= k; az *= k;
   }
-  body.vx += ax * dt; body.vy += ay * dt; body.vz += az * dt;
+  m.vx += ax * dt; m.vy += ay * dt; m.vz += az * dt;
 }
 
 export interface FingerSpot { t: number; x: number; y: number } // t in seconds

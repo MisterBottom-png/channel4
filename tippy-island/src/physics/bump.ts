@@ -1,10 +1,12 @@
 import { ISLAND_DEPTH, ISLAND_RADIUS } from '../data/numbers.ts';
 import type { Body, World } from '../world/world.ts';
+import { mover, together, type Mover } from './glue.ts';
 
 /** One place where two balls, or a ball and the island, touch. */
 export interface Touch {
   a: Body;
   b: Body | null; // null is the island
+  ma: Mover; mb: Mover | null; // what moves: the thing, or its whole lump
   nx: number; ny: number; nz: number; // points away from b, towards a
   depth: number; // how far they overlap
   // From each middle point to the place they touch.
@@ -39,8 +41,9 @@ function touch(
   const t = (pool[used] ??= {} as Touch);
   used++;
   t.a = a; t.b = b; t.nx = nx; t.ny = ny; t.nz = nz; t.depth = depth;
-  t.ax = px - a.x; t.ay = py - a.y; t.az = pz - a.z;
-  if (b) { t.bx = px - b.x; t.by = py - b.y; t.bz = pz - b.z; } else { t.bx = t.by = t.bz = 0; }
+  const ma = (t.ma = mover(a)), mb = (t.mb = b && mover(b));
+  t.ax = px - ma.x; t.ay = py - ma.y; t.az = pz - ma.z;
+  if (mb) { t.bx = px - mb.x; t.by = py - mb.y; t.bz = pz - mb.z; } else { t.bx = t.by = t.bz = 0; }
 }
 
 // World places of all balls of all bodies, filled once per small step.
@@ -104,7 +107,7 @@ export function findPairs(world: World): void {
     if (a.leaving) continue;
     for (let j = i + 1; j < bodies.length; j++) {
       const b = bodies[j]!;
-      if (b.leaving || (a.rooted && b.rooted)) continue;
+      if (b.leaving || (a.rooted && b.rooted) || together(a, b)) continue;
       const reach = a.reach + b.reach;
       const dx = a.x - b.x, dy = a.y - b.y, dz = a.z - b.z;
       if (dx * dx + dy * dy + dz * dz < reach * reach) touchPair(a, b);
@@ -146,7 +149,7 @@ function touchPair(a: Body, b: Body): void {
 }
 
 /** How much a push of 1 at (rx,ry,rz) in direction n changes the speed there. */
-function ease(b: Body, rx: number, ry: number, rz: number, nx: number, ny: number, nz: number): number {
+function ease(b: Mover, rx: number, ry: number, rz: number, nx: number, ny: number, nz: number): number {
   if (b.rooted) return 0;
   const cx = ry * nz - rz * ny, cy = rz * nx - rx * nz, cz = rx * ny - ry * nx;
   const m = b.spinInvNow;
@@ -157,10 +160,10 @@ function ease(b: Body, rx: number, ry: number, rz: number, nx: number, ny: numbe
 }
 
 const easeBoth = (t: Touch, nx: number, ny: number, nz: number): number =>
-  ease(t.a, t.ax, t.ay, t.az, nx, ny, nz) + (t.b ? ease(t.b, t.bx, t.by, t.bz, nx, ny, nz) : 0);
+  ease(t.ma, t.ax, t.ay, t.az, nx, ny, nz) + (t.mb ? ease(t.mb, t.bx, t.by, t.bz, nx, ny, nz) : 0);
 
 /** Pushes a body: `jx,jy,jz` at (rx,ry,rz). Changes speed, not place. */
-function kick(b: Body, rx: number, ry: number, rz: number, jx: number, jy: number, jz: number): void {
+function kick(b: Mover, rx: number, ry: number, rz: number, jx: number, jy: number, jz: number): void {
   if (b.rooted) return;
   b.vx += jx / b.weight; b.vy += jy / b.weight; b.vz += jz / b.weight;
   const cx = ry * jz - rz * jy, cy = rz * jx - rx * jz, cz = rx * jy - ry * jx;
@@ -171,7 +174,7 @@ function kick(b: Body, rx: number, ry: number, rz: number, jx: number, jy: numbe
 }
 
 /** The same push, but on place and turn. Speeds stay as they are. */
-function shove(b: Body, rx: number, ry: number, rz: number, jx: number, jy: number, jz: number): void {
+function shove(b: Mover, rx: number, ry: number, rz: number, jx: number, jy: number, jz: number): void {
   if (b.rooted) return;
   b.x += jx / b.weight; b.y += jy / b.weight; b.z += jz / b.weight;
   const cx = ry * jz - rz * jy, cy = rz * jx - rx * jz, cz = rx * jy - ry * jx;
@@ -183,7 +186,7 @@ function shove(b: Body, rx: number, ry: number, rz: number, jx: number, jy: numb
 }
 
 /** Turns a body by a small angle around each direction. */
-export function turn(b: Body, x: number, y: number, z: number): void {
+export function turn(b: Mover, x: number, y: number, z: number): void {
   const { qx, qy, qz, qw } = b;
   let nx = qx + 0.5 * (x * qw + y * qz - z * qy);
   let ny = qy + 0.5 * (y * qw + z * qx - x * qz);
@@ -205,15 +208,15 @@ export function pushApart(first: number): number {
     const over = t.depth - OVERLAP_OK;
     const push = !t.b && over > DEEP ? over * DEEP_PART : Math.min(over * PUSH_PART, PUSH_MOST);
     const j = push * t.massN;
-    shove(t.a, t.ax, t.ay, t.az, t.nx * j, t.ny * j, t.nz * j);
-    if (t.b) shove(t.b, t.bx, t.by, t.bz, -t.nx * j, -t.ny * j, -t.nz * j);
+    shove(t.ma, t.ax, t.ay, t.az, t.nx * j, t.ny * j, t.nz * j);
+    if (t.mb) shove(t.mb, t.bx, t.by, t.bz, -t.nx * j, -t.ny * j, -t.nz * j);
   }
   return used;
 }
 
 /** Speed of a against b at the place they touch, along a direction. */
 function speedAlong(t: Touch, x: number, y: number, z: number): number {
-  const { a, b } = t;
+  const { ma: a, mb: b } = t;
   let s = x * (a.vx + a.wy * t.az - a.wz * t.ay)
     + y * (a.vy + a.wz * t.ax - a.wx * t.az)
     + z * (a.vz + a.wx * t.ay - a.wy * t.ax);
@@ -226,8 +229,8 @@ function speedAlong(t: Touch, x: number, y: number, z: number): number {
 }
 
 function kickBoth(t: Touch, x: number, y: number, z: number): void {
-  kick(t.a, t.ax, t.ay, t.az, x, y, z);
-  if (t.b) kick(t.b, t.bx, t.by, t.bz, -x, -y, -z);
+  kick(t.ma, t.ax, t.ay, t.az, x, y, z);
+  if (t.mb) kick(t.mb, t.bx, t.by, t.bz, -x, -y, -z);
 }
 
 /** Works out the new speeds: no moving into each other, bounce, and grip. */

@@ -3,6 +3,7 @@ import { ISLAND_RADIUS, MAX_THINGS } from '../data/numbers.ts';
 import { powerNames, powerSpec, type Power } from '../data/powers.ts';
 import { kinds, thing, things, type Kind } from '../data/things.ts';
 import type { Point } from '../physics/grab.ts';
+import { spotInside } from '../physics/glue.ts';
 import { gravityNow, tiltDegrees } from '../physics/tilt.ts';
 import type { Body, World } from '../world/world.ts';
 import { Puffs } from './puffs.ts';
@@ -31,7 +32,7 @@ const colors = Object.fromEntries(kinds.map((k) => [k, {
   block: plain(thing(k).block?.color ?? '#ffffff'),
 }])) as Record<Kind, { balls: THREE.Color[]; block: THREE.Color }>;
 const powerColors = Object.fromEntries(powerNames.map((p) => [p, plain(powerSpec(p).color)])) as Record<Power, THREE.Color>;
-const fire = plain('#ff6a10'), soot = plain('#2b272d'), wetBlue = plain('#2a6fc4'), pink = plain('#ff86bd');
+const fire = plain('#ff6a10'), soot = plain('#2b272d'), wetBlue = plain('#2a6fc4'), slime = plain(powerSpec('sticky').color), pink = plain('#ff86bd');
 const white = plain('#ffffff'), mouthRed = plain('#8c1022'), shadow = plain('#20301f'), bark = plain('#93613c');
 const ash = plain('#4b464d'), puddle = plain('#2f86dd');
 
@@ -107,6 +108,7 @@ export function makeView(canvas: HTMLCanvasElement): View {
     let glow = 0;
     if (b.powers.has('bouncy')) color.lerp(pink, 0.6);
     if (b.soot > 0) color.lerp(soot, 0.85 * Math.min(1, b.soot / 5));
+    if (b.powers.has('sticky')) color.lerp(slime, 0.35);
     if (b.powers.has('water')) color.lerp(wetBlue, 0.45);
     if (b.powers.has('fire')) {
       const flicker = 0.5 + 0.2 * Math.sin(time * 17 + b.id * 2);
@@ -132,6 +134,19 @@ export function makeView(canvas: HTMLCanvasElement): View {
     s.speed += ((b.size - s.size) * 260 - s.speed * 16) * dt;
     s.size = Math.max(0.2, s.size + s.speed * dt);
     s.flat += ((b.flat > 0 ? 1 : 0) - s.flat) * Math.min(1, dt * 18);
+    if (b.lump) {
+      // Green glue where two parts are joined.
+      color.copy(slime);
+      for (const g of b.lump.glue) {
+        if (g.a !== b) continue;
+        const r = 0.4 * Math.min(g.a.balls[0]!.r, g.b.balls[0]!.r) * (1 + 0.06 * Math.sin(world.time * 5));
+        whole.compose(place, turned, one);
+        const [x, y, z] = spotInside(b, g.onA);
+        ball(x, y, z, r * 1.5, r * 1.5, r * 1.5, 0.5);
+        const s2 = r * 0.7;
+        for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) ball(x + dx * r * 1.3, y - r * 0.5, z + dz * r * 1.3, s2, s2 * 1.6, s2, 0.5);
+      }
+    }
     const moving = b.offGround < 0.1 ? Math.min(1, Math.hypot(b.goX, b.goZ)) : 0;
     s.walked += dt * (5 + 2.4 * Math.hypot(b.goX, b.goZ));
     const struggle = b.id === world.hand?.id && thing(b.kind).legs ? 0.22 : 0;
@@ -170,6 +185,16 @@ export function makeView(canvas: HTMLCanvasElement): View {
       color.copy(white);
       for (const s2 of [-1, 1]) {
         ball(s2 * (side + w * 0.5), high + flap * w * 0.7, spec.block ? 0 : z * 0.4, w, w * 0.22, w * 0.6, 0.5);
+      }
+    }
+    if (b.powers.has('sticky')) {
+      // Green drops that hang down and drip.
+      color.copy(slime);
+      const { half, y: up } = spec.block ?? { half: [spec.balls[0]![3], 0, spec.balls[0]![3]], y: spec.balls[0]![1] };
+      for (let i = 0; i < 6; i++) {
+        const w = Math.min(half[0]! * 0.25, 0.25);
+        const angle = i * 1.05 + b.id, long = w * (1 + 0.6 * Math.sin(world.time * 2.5 + i * 2));
+        ball(Math.sin(angle) * half[0]!, up * 0.95 - long, Math.cos(angle) * half[2]!, w, long + w, w, 0.5);
       }
     }
     if (b.powers.has('hungry')) {

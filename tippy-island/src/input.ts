@@ -3,6 +3,7 @@ import { thing, type Kind } from './data/things.ts';
 import type { View } from './looks/view.ts';
 import { fingerBefore, letGo, moveHand, pickUp, throwSpeed, type FingerSpot } from './physics/grab.ts';
 import { dropPower, givePower, newestPower, takePower } from './rules/powers.ts';
+import { pullOff } from './rules/lumps.ts';
 import { powerIcon } from './ui/icons.ts';
 import { addThing, findBody, removeThing, type Body, type World } from './world/world.ts';
 
@@ -11,6 +12,7 @@ const NEAR_FINGER = 24; // a small thing can be grabbed from this many pixels aw
 const NEAR_MOUSE = 8;
 const POWER_EXTRA = 12; // a power is easier to drop on a thing that walks away
 const HOLD_STILL = 0.4; // seconds before you get hold of a power instead of the thing
+const HOLD_LONGER = 1.1; // seconds before you get hold of one part of a lump instead of its power
 const ABOVE_FINGER = 46; // a held power hangs this many pixels above a finger
 
 interface Finger {
@@ -24,6 +26,7 @@ interface Finger {
   kind: Kind | null; // a thing taken from the shelf
   power: Power | null; // a power taken from the shelf or off a thing
   loose: boolean; // that power is still on its thing, but one move takes it off
+  part: boolean; // one move pulls this part out of its lump
   path: FingerSpot[];
 }
 
@@ -31,7 +34,7 @@ export interface Input {
   /** Called once per picture: keeps what you hold under the finger. */
   update(): void;
   fromShelf(what: { kind: Kind } | { power: Power }, e: PointerEvent): void;
-  /** The thing that would get the power you hold now. */
+  /** The thing that would get the power you hold now, or the part that would come off. */
   aimedAt(): Body | null;
   /** Lets go of everything, for a new island. */
   forget(): void;
@@ -52,7 +55,7 @@ export function makeInput(
     const f: Finger = {
       id: e.pointerId, mouse: e.pointerType === 'mouse', since: s.t,
       startX: s.x, startY: s.y, x: s.x, y: s.y,
-      job: 'wait', grab: null, kind: null, power: null, loose: false, path: [s],
+      job: 'wait', grab: null, kind: null, power: null, loose: false, part: false, path: [s],
     };
     fingers.set(e.pointerId, f);
     return f;
@@ -91,6 +94,7 @@ export function makeInput(
       for (const other of fingers.values()) {
         if (other.job !== 'wait') continue;
         other.job = 'look';
+        other.part = false;
         if (other.loose) { other.loose = false; other.power = null; ghost.hidden = true; }
       }
       return;
@@ -121,6 +125,8 @@ export function makeInput(
       f.grab = addThing(world, f.kind, x, y - 1, z).id;
     }
     if (f.grab === null || !findBody(world, f.grab)) { f.job = 'look'; return; }
+    if (f.part) pullOff(world, findBody(world, f.grab)!);
+    f.part = false;
     f.job = 'hold';
     holder = f;
     pickUp(world, f.grab);
@@ -204,14 +210,20 @@ export function makeInput(
       const world = getWorld();
       const now = performance.now() / 1000;
       for (const f of fingers.values()) {
-        if (f.job !== 'wait' || f.grab === null || f.power || now - f.since < HOLD_STILL) continue;
-        // Held still long enough: the newest power comes loose.
-        const b = findBody(world, f.grab);
+        if (f.job !== 'wait' || f.grab === null || f.part || (f.power && !f.loose)) continue;
+        const b = findBody(world, f.grab), still = now - f.since;
         const power = b && newestPower(b);
-        if (!power) continue;
-        f.power = power;
-        f.loose = true;
-        showGhost(f);
+        if (b?.lump && still >= (power ? HOLD_LONGER : HOLD_STILL)) {
+          // A part without powers comes loose at once, others when you hold on.
+          f.part = true;
+          f.power = null; f.loose = false;
+          ghost.hidden = true;
+        } else if (power && !f.power && still >= HOLD_STILL) {
+          // Held still long enough: the newest power comes loose.
+          f.power = power;
+          f.loose = true;
+          showGhost(f);
+        } else continue;
         try { navigator.vibrate?.(15); } catch { /* not allowed here */ }
       }
       if (holder?.job === 'power') showGhost(holder);
@@ -225,6 +237,7 @@ export function makeInput(
       if ('kind' in what) f.kind = what.kind; else f.power = what.power;
     },
     aimedAt() {
+      for (const f of fingers.values()) if (f.part) return findBody(getWorld(), f.grab ?? -1) ?? null;
       if (holder?.job !== 'power' || overShelf(holder.y)) return null;
       return view.thingAt(getWorld(), powerX(holder), powerY(holder), near(holder) + POWER_EXTRA);
     },

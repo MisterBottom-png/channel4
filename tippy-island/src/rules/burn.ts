@@ -3,7 +3,7 @@ import { thing } from '../data/things.ts';
 import { gapBetween, gapToPoint } from '../physics/bump.ts';
 import { say } from '../world/events.ts';
 import { chance, removeThing, type Body, type World } from '../world/world.ts';
-import { addPower, takePower } from './powers.ts';
+import { addPower } from './powers.ts';
 
 const TOUCH = 0.12;
 
@@ -34,7 +34,8 @@ export function burn(world: World, tick: number): void {
 }
 
 function burntOut(world: World, b: Body): void {
-  takePower(world, b, 'fire');
+  b.powers.delete('fire'); // only here: the other parts of a lump burn out by themselves
+  say(world, 'lostPower', b, { power: 'fire' });
   const { burnsTo } = thing(b.kind);
   if (!burnsTo) return;
   say(world, 'burntOut', b);

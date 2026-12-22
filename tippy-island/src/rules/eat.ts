@@ -1,6 +1,7 @@
 import { BITE_TIME, FULL_TIME } from '../data/numbers.ts';
 import { thing } from '../data/things.ts';
 import { gapBetween } from '../physics/bump.ts';
+import { together } from '../physics/glue.ts';
 import { say } from '../world/events.ts';
 import { between, chance, removeThing, type Body, type World } from '../world/world.ts';
 import { addPower } from './powers.ts';
@@ -8,7 +9,10 @@ import { addPower } from './powers.ts';
 const TOUCH = 0.12;
 
 /** Would `a` eat `b` if it could? Hungry things eat anything lighter. Hunters eat small animals. */
-export function wants(a: Body, b: Body): boolean {
+export const wants = (a: Body, b: Body): boolean => !together(a, b) && couldEat(a, b);
+
+/** The same, but also for something glued to it. It cannot reach that, but it stays scary. */
+export function couldEat(a: Body, b: Body): boolean {
   if (a === b || a.leaving || b.leaving || a.flat > 0 || b.weight >= a.weight) return false;
   if (a.powers.has('hungry')) return true;
   return thing(a.kind).hunter && a.full <= 0 && thing(b.kind).legs && b.weight * 2 <= a.weight;

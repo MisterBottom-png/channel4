@@ -1,34 +1,49 @@
 import { BALL_TIME, CAMPFIRE_TIME, ISLAND_RADIUS, PUDDLE_SIZE, PUDDLE_TIME, SPLASH_REACH } from '../data/numbers.ts';
 import { powerSpec, type Power } from '../data/powers.ts';
 import { gapToPoint } from '../physics/bump.ts';
+import { addSpeed, changeShape, isHeld, lumpOf, mover } from '../physics/glue.ts';
 import { say } from '../world/events.ts';
-import { reshape, type Body, type World } from '../world/world.ts';
+import type { Body, World } from '../world/world.ts';
+import { washGlue } from './lumps.ts';
+
+/** Shared powers belong to a whole lump, all others to one part. */
+const holders = (b: Body, power: Power): Body[] => (powerSpec(power).shared ? [...lumpOf(b)] : [b]);
 
 /** Gives a thing a power. It can hold each power only once. */
 export function addPower(world: World, b: Body, power: Power, from: Body | null = null): void {
   if (b.gone || b.leaving) return;
+  const all = holders(b, power);
+  if (power === 'water') washGlue(world, b);
   // Fire and water meet: both are gone.
-  if ((power === 'fire' && b.powers.has('water')) || (power === 'water' && b.powers.has('fire'))) {
-    b.powers.delete('fire');
-    b.powers.delete('water');
+  const enemy = power === 'fire' ? 'water' : power === 'water' ? 'fire' : null;
+  if (enemy && b.powers.has(enemy)) {
+    for (const p of all) p.powers.delete(enemy);
     steam(world, b);
     return;
   }
+  if (power === 'sticky' && b.powers.has('water')) { say(world, 'glueLost', b, { count: 1 }); return; }
+  for (const p of all) addOne(world, p, power, from);
+}
+
+function addOne(world: World, b: Body, power: Power, from: Body | null): void {
   const isNew = !b.powers.has(power);
   b.powers.delete(power); // the newest is always last
   b.powers.set(power, powerSpec(power).lasts);
   if (!isNew) return;
   if (power === 'wings' || power === 'hungry') b.rooted = false; // pulls itself out of the ground
   if (power === 'hungry') b.full = 0;
-  reshape(b);
+  changeShape(b);
   say(world, power === 'fire' && from ? 'caughtFire' : 'gotPower', b, { power, from: from?.id ?? 0 });
 }
 
 export function takePower(world: World, b: Body, power: Power): void {
-  if (!b.powers.delete(power)) return;
-  b.flyAt = null;
-  reshape(b);
-  say(world, 'lostPower', b, { power });
+  if (!b.powers.has(power)) return;
+  for (const p of holders(b, power)) {
+    if (!p.powers.delete(power)) continue;
+    p.flyAt = null;
+    changeShape(p);
+    say(world, 'lostPower', p, { power });
+  }
 }
 
 export const newestPower = (b: Body): Power | null => [...b.powers.keys()].at(-1) ?? null;
@@ -37,9 +52,9 @@ export const newestPower = (b: Body): Power | null => [...b.powers.keys()].at(-1
 function steam(world: World, b: Body): void {
   say(world, 'steam', b);
   for (const o of world.bodies) {
-    if (o.rooted || o.leaving || o.weight > 6 || o.id === world.hand?.id) continue;
+    if (o.rooted || o.leaving || mover(o).weight > 6 || isHeld(world, o)) continue;
     if (gapToPoint(o, b.x, b.y, b.z) > SPLASH_REACH) continue;
-    o.vy += 11 / Math.sqrt(o.weight);
+    addSpeed(o, 0, 11 / Math.sqrt(o.weight), 0);
     o.limp = 0.5;
   }
 }

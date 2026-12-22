@@ -7,6 +7,7 @@ export type EventName =
   | 'hardHit' | 'thrown' | 'fellOff' | 'jumpedOff'
   | 'gotPower' | 'lostPower' | 'caughtFire' | 'burntOut' | 'splash' | 'steam'
   | 'squashed' | 'poppedUp' | 'smashed' | 'ate' | 'panicked'
+  | 'glued' | 'glueLost' | 'melted' | 'washed' | 'brokeApart' | 'pulledOff'
   | 'cameBack' | 'parachute' | 'grewBack' | 'newHouse';
 
 export interface GameEvent {
@@ -17,7 +18,7 @@ export interface GameEvent {
   kind: Kind | null;
   from: number; // id of the body that did it, or 0
   power: Power | null;
-  count: number; // for a splash: how many fires it put out
+  count: number; // splash: fires it put out. Glue: parts in the lump
   x: number; y: number; z: number; // where
   size: number;
 }

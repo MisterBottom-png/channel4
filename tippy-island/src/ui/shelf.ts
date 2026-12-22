@@ -24,7 +24,13 @@ export type Take = (what: { kind: Kind } | { power: Power }, e: PointerEvent) =>
 
 /** Two short rows: things on top, powers below. */
 export function makeShelf(shelf: HTMLElement, take: Take): void {
-  const add = (label: string, drawing: string, what: Parameters<Take>[0]): void => {
+  const row = (): HTMLElement => {
+    const r = document.createElement('div');
+    r.className = 'row';
+    shelf.append(r);
+    return r;
+  };
+  const add = (to: HTMLElement, label: string, drawing: string, what: Parameters<Take>[0]): void => {
     const item = document.createElement('div');
     item.className = 'item';
     item.innerHTML = `${drawing}<b>${label}</b>`;
@@ -33,8 +39,9 @@ export function makeShelf(shelf: HTMLElement, take: Take): void {
       item.releasePointerCapture?.(e.pointerId);
       take(what, e);
     });
-    shelf.append(item);
+    to.append(item);
   };
-  for (const kind of kinds) add(thing(kind).label, picture(kind), { kind });
-  for (const power of shelfPowers) add(powerSpec(power).label, powerIcon(power), { power });
+  const top = row(), below = row();
+  for (const kind of kinds) add(top, thing(kind).label, picture(kind), { kind });
+  for (const power of shelfPowers) add(below, powerSpec(power).label, powerIcon(power), { power });
 }

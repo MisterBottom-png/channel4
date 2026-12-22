@@ -2,6 +2,7 @@ import {
   GRAVITY, STEP, TILT_CURVE, TILT_DAMPING, TILT_FULL_PUSH, TILT_LIMIT, TILT_SPRING,
 } from '../data/numbers.ts';
 import type { World } from '../world/world.ts';
+import { isHeld, mover } from './glue.ts';
 
 /** Seconds a thing may be off the ground (a tiny hop) and still push. */
 const STILL_ON_GROUND = 0.1;
@@ -12,7 +13,7 @@ export const tiltDegrees = (world: World): number => Math.hypot(world.tilt.x, wo
 export function stepTilt(world: World): void {
   let pushX = 0, pushZ = 0;
   for (const b of world.bodies) {
-    if (b.leaving || b.id === world.hand?.id || b.offGround > STILL_ON_GROUND) continue;
+    if (b.leaving || isHeld(world, b) || mover(b).offGround > STILL_ON_GROUND) continue;
     pushX += b.weight * b.x;
     pushZ += b.weight * b.z;
   }

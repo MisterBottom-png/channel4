@@ -2,6 +2,7 @@ import { RULE_STEPS, STEP } from '../data/numbers.ts';
 import type { World } from '../world/world.ts';
 import { burn } from './burn.ts';
 import { eat } from './eat.ts';
+import { breakGlue, meltGlue, weakHops } from './lumps.ts';
 import { panic } from './panic.ts';
 import { groundPowers, timers } from './powers.ts';
 import { refill } from './refill.ts';
@@ -18,11 +19,14 @@ export function runRules(world: World): void {
   eat(world); // before smash: a hungry giant eats the house, it does not break it
   smash(world);
   squash(world, TICK);
+  breakGlue(world);
   world.hits.length = 0;
   groundPowers(world);
   wet(world);
   burn(world, TICK);
+  meltGlue(world, TICK);
   walk(world, TICK);
+  weakHops(world, TICK);
   panic(world, TICK);
   refill(world, TICK);
 }

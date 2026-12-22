@@ -51,6 +51,17 @@ export const HOUSE_AFTER = 60;
 export const FLY_LOW = 3;
 export const FLY_HIGH = 6;
 
+// Step 3, from the plan.
+export const LUMP_LIMIT = 6; // parts in one lump
+export const MELT_TIME = 6; // seconds of fire that melt glue
+
+// Step 3, gaps the plan leaves open.
+export const LUMP_BREAK = 70; // weight x speed of a hit that breaks glue. The lighter side counts most
+export const LUMP_SPIN = 2.2; // radians/s that glued animals try to go round each other
+export const PULL_SPEED = 1.8; // times walking speed, the most they reach that way
+export const WEAK_HOP_EVERY = 1.3; // wings too weak for their lump make it hop
+export const WEAK_HOP = 4.5; // units/s
+
 // Step 2, gaps the plan leaves open.
 export const FLAT_GRIP = 0.03; // a flat animal slides like paper
 export const PUDDLE_TIME = 15;

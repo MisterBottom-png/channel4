@@ -1,4 +1,5 @@
 import { thing } from '../data/things.ts';
+import { addSpeed, addSpeedToAll, isHeld, mover, together } from '../physics/glue.ts';
 import { say } from '../world/events.ts';
 import { removeThing, type Body, type Hit, type World } from '../world/world.ts';
 import { leaveStump } from './burn.ts';
@@ -14,24 +15,25 @@ export function smash(world: World): void {
 function tryBreak(world: World, h: Hit, victim: Body, hitter: Body, way: 1 | -1): void {
   const limit = thing(victim.kind).smashAt;
   if (limit === null || victim.gone || hitter.gone || victim.leaving) return;
-  if (hitter.weight * h.speed <= limit) return;
+  const heavy = mover(hitter).weight;
+  if (together(victim, hitter) || heavy * h.speed <= limit) return;
 
   // From the hitter to the victim.
   const dx = -h.nx * way, dy = -h.ny * way, dz = -h.nz * way;
   say(world, 'smashed', victim, { from: hitter.id });
-  if (!hitter.rooted && hitter.id !== world.hand?.id) {
+  if (!hitter.rooted && !isHeld(world, hitter)) {
     // It goes on through, a little slower.
     const now = hitter.vx * dx + hitter.vy * dy + hitter.vz * dz;
     const more = Math.max(0, h.speed * 0.6 - now);
-    hitter.vx += dx * more; hitter.vy += dy * more; hitter.vz += dz * more;
+    addSpeedToAll(hitter, dx * more, dy * more, dz * more);
   }
   if (thing(victim.kind).roots && !victim.fallen) {
     leaveStump(world, victim);
     victim.rooted = false;
     victim.fallen = true;
-    const push = Math.min((hitter.weight * h.speed) / victim.weight, 9);
-    victim.vx += dx * push; victim.vz += dz * push; victim.vy += 2;
-    victim.wx += dz * 3; victim.wz -= dx * 3;
+    const push = Math.min((heavy * h.speed) / victim.weight, 9);
+    addSpeed(victim, dx * push, 2, dz * push);
+    if (!victim.lump) { victim.wx += dz * 3; victim.wz -= dx * 3; }
     return;
   }
   removeThing(world, victim);

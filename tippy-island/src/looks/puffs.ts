@@ -26,6 +26,7 @@ const flameYoung = plain('#ffd23e'), flameOld = plain('#ff4a12');
 const smoke = plain('#4a4650'), smokeOld = plain('#8d8a94');
 const white = plain('#ffffff'), steamOld = plain('#dff1f7');
 const drop = plain('#3d9bf0');
+const slime = plain(powerSpec('sticky').color);
 
 const any = (low: number, high: number): number => low + Math.random() * (high - low);
 
@@ -80,6 +81,9 @@ export class Puffs {
         case 'splash': this.cloud(26, { ...e, y: Math.max(e.y, 0.3) }, 2.2, { from: drop, to: white, falls: true, vy: 7, glow: 0.3, size: 0.2 }); break;
         case 'steam': this.cloud(18, e, 1.3, { from: white, to: steamOld, vy: 4, grow: 0.8, life: 1.1, glow: 0.6 }); break;
         case 'gotPower': this.cloud(10, e, 1 + e.size * 0.6, { from: plain(powerSpec(e.power!).color), to: white, vy: 3, size: 0.18 }); break;
+        case 'glued': this.cloud(12, e, 1, { from: slime, to: slime, vy: 3, size: 0.16, falls: true, glow: 0.3 }); break;
+        case 'glueLost': case 'melted': case 'washed': case 'brokeApart': case 'pulledOff':
+          this.cloud(10, e, 1.4, { from: slime, to: white, vy: 4, size: 0.15, falls: true, glow: 0.3 }); break;
         case 'burntOut': this.cloud(8, e, 1, { from: smoke, to: smokeOld, vy: 3, grow: 0.5, glow: 0 }); break;
         case 'squashed': this.cloud(10, { ...e, y: 0.3 }, 2, { from: white, to: white, vy: 1.5, size: 0.2, glow: 0.4 }); break;
         case 'ate': this.cloud(8, e, 1, { from: plain('#c22a3a'), to: white, vy: 3, size: 0.16 }); break;

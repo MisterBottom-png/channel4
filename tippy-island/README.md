@@ -4,8 +4,9 @@ A small 3D toy island in the sky that tips towards heavy things. It is a web
 page for phone and computer. It has nothing to do with the Channel 4 game in
 the rest of this repository.
 
-**Now: step 2 of 6, "Chaos".** 6 things, 6 powers and 6 rules, in plain
-colours. There is no sticky power, clay look, sound or sticker book yet.
+**Now: step 3 of 6, "Sticky".** 6 things, 7 powers, 6 rules, and glue that
+joins things into lumps, in plain colours. There is no clay look, sound or
+sticker book yet.
 
 ```sh
 npm install
@@ -23,8 +24,8 @@ Needs Node 22.18 or newer.
 | `src/data/numbers.ts` | All numbers to tune |
 | `src/data/things.ts`, `powers.ts` | The lists. A new thing or power is one entry |
 | `src/world/` | Where everything is, and what just happened |
-| `src/physics/` | Our own physics: `step` `bump` `tilt` `grab` |
-| `src/rules/` | `burn` `wet` `squash` `smash` `eat` `panic`, plus `walk`, `refill` and `powers` |
+| `src/physics/` | Our own physics: `step` `bump` `tilt` `glue` `grab` |
+| `src/rules/` | `burn` `wet` `squash` `smash` `eat` `panic`, plus `lumps`, `walk`, `refill` and `powers` |
 | `src/looks/` | Plain shapes, flames and drops, shaders and the camera |
 | `src/ui/`, `src/input.ts` | Shelf, buttons, finger and mouse |
 
@@ -37,5 +38,13 @@ the base for drawing.
   cow at the edge still tips it all the way.
 - Something that has just burnt does not catch fire from others while it is
   black, or two animals would light each other for ever.
+
+Gaps the plan leaves open, filled in `numbers.ts` under "Step 3":
+
+- Animals glued together pull across the line between them, so they spin. One
+  animal alone in a lump leads it, and balances what it carries.
+- In a lump, holding still gives you a part's newest power first. Hold on a
+  little longer and you get the part itself.
+- Hungry things never eat a part of their own lump.
 
 **Keep 30** and the numbers at the top are test tools.
