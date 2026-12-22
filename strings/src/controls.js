@@ -33,6 +33,7 @@ export function makeControls(root, pointer) {
   const keyOf = (e) => (e.key === ' ' ? 'all' : /^[1-5]$/.test(e.key) ? String(e.key - 1) : null);
   const focused = (e) => (e.key === ' ' || e.key === 'Enter') && e.target.closest?.('button');
   addEventListener('keydown', (e) => {
+    if (focused(e) && !root.contains(e.target)) return;          // another button's own key
     const b = focused(e) || buttons.find((x) => x.dataset.finger === keyOf(e));
     if (!b || e.ctrlKey || e.metaKey || e.altKey) return;
     e.preventDefault();

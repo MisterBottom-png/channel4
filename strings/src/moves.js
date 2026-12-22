@@ -39,7 +39,7 @@ export function waking(time, wake) {
     pose.neck = [mix(HANGING.neck[0], -4, look), 32 * look, 0];
     pose.head = [mix(HANGING.head[0], -2, look), 46 * look, 0];
   }
-  return { strength: 0.25 + 0.75 * w, pose };
+  return { strength: 0.25 + 0.75 * w, pose, breath: time * 1.9, air: smooth(w / 0.1) };
 }
 
 // Pulling back. It does one thing at a time, and each has a purpose: look at a
@@ -144,7 +144,7 @@ export function makeWill(puppet) {
     const drop = follow(down, goal, 5, dt), bow = follow(bent, bend * WILL.finger, 5, dt);
     const fingers = [0, 0, 0, 0, 0];
     if (legAct) for (const f of side === 'L' ? [1, 2] : [3, 4]) fingers[f] = Math.max(0, bow);
-    return { act, moment, strength: follow(force, power, 5, dt), pose, drag: [follow(sway, lean, 5, dt), -drop - bow * 0.25], fingers,
+    return { act, moment, breath, air: 1, strength: follow(force, power, 5, dt), pose, drag: [follow(sway, lean, 5, dt), -drop - bow * 0.25], fingers,
       grips: grips.map(({ k, point, t, hold }) => ({ k, point, t, hold: smooth(hold) })) };
   }
   return { step, reset() { act = 'rest'; row = [['rest', 0.8]]; at = time = next = breath = 0; grips = []; shown = {};

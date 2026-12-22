@@ -99,3 +99,15 @@ export const WILL = {
   most: 0.8,             // the furthest it can drag the hand down
   finger: 0.42,          // how far a leg bends the finger that holds it
 };
+
+export const SOUND = {
+  loud: 1.4,
+  low: [0.065, 0.10],     // the low tone, asleep and awake
+  hum: 0.010,
+  breath: 0.17,
+  creak: 0.5,
+  creakEvery: 0.55,      // how much the pull must change for one creak
+  creakRest: 0.8,        // shortest time between creaks, seconds
+  echo: 0.22,
+  tight: 2.5,            // the pull at which a string counts as half tight
+};

@@ -7,6 +7,7 @@ import { makeControls } from './controls.js';
 import { makeHandModel } from './hand.js';
 import { makeFigure } from './figure.js';
 import { makeLook } from './look.js';
+import { makeSoundSwitch } from './sound.js';
 import { makeShown } from './shown.js';
 
 const canvas = document.getElementById('scene'), note = document.getElementById('note');
@@ -57,6 +58,7 @@ async function start() {
     return t > -room && t < size && off < room ? 'wrist' : 'palm';
   }
   const pointer = makePointer(canvas, pick), showControls = makeControls(controls, pointer);
+  const sound = makeSoundSwitch(document.getElementById('sound'));
   controls.hidden = false;
   const fit = () => look.resize(controls.offsetHeight + 14);
   fit();
@@ -89,6 +91,7 @@ async function start() {
     slow = dt > 1 / 32 && dt < 0.25 ? slow + 1 : Math.max(0, slow - 1);
     if (slow > 90) { look.easeLoad(); slow = 0; }
     if (pointer.touched) note.classList.add('gone');
+    sound.update(play.heard, play.takeEvents());
     draw(now / 1000, left / STEP);
     requestAnimationFrame(frame);
   }
@@ -98,7 +101,7 @@ async function start() {
 
   // For the browser tests only.
   if (location.hash === '#test') {
-    window.strings = { play, story, hand, puppet, strings: play.strings, look, pointer, pick,
+    window.strings = { play, story, hand, puppet, strings: play.strings, look, pointer, pick, sound,
       pause() { running = false; }, setWake(w) { story.state.wake = w; },
       run(steps) { for (let i = 0; i < steps; i++) advance(); draw(0); } };
   }

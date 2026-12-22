@@ -115,9 +115,12 @@ the start button, because browsers require a press.
 
 - A low tone throughout, which gets slightly warmer with wake.
 - Creaks and hums that follow how tight the strings are.
-- Breathing, from the Waking stage on. It speeds up with strain.
-- A sharp snap for each broken string.
-- Near silence at the end.
+- Breathing, from the Waking stage on, in time with the chest that moves. It
+  speeds up with strain.
+- A sharp snap for each broken string, and a thud when the figure falls.
+- When it is set free: a soft tick for each string that lets go, then its steps.
+- Silence at the end.
+- A small button switches the sound off and on. It stops while the tab is hidden.
 
 ## How it is built
 

@@ -41,6 +41,34 @@ async function looks(browser, base, name, width, height) {
   assert.deepEqual(errors, []);
 }
 
+// Plays one ending without pictures and records its sound, faster than real time.
+async function record(browser, base, stage, seconds, check) {
+  const { page, errors } = await open(browser, base, { viewport: { width: 300, height: 300 } });
+  await ready(page);
+  check(await page.evaluate(async ([from, length]) => {
+    strings.pause();
+    const [{ makePlay, STEP }, { makeSound }, { restPose }] = await Promise.all(['play', 'sound', 'handmath'].map((n) => import(`./src/${n}.js`)));
+    const play = makePlay(await (await fetch('./models/rig.json')).json());
+    const rate = 22050, ctx = new OfflineAudioContext(2, length * rate, rate), sound = makeSound(ctx);
+    play.story.jump(from);
+    for (let i = 0; i < length / STEP; i++) {
+      const t = i * STEP, pose = restPose();
+      if (from === 'pulling') Object.assign(pose, { x: Math.sin(t * 5) > 0 ? 1 : -1, y: Math.sin(t * 3.7) > 0 ? 0.8 : -0.1, curls: pose.curls.map((_, f) => (Math.sin(t * 4 + f) > 0 ? 1 : 0)) });
+      play.advance(pose);
+      sound.update(play.heard, play.takeEvents(), t);
+    }
+    const data = (await ctx.startRendering()).getChannelData(0), loud = [];
+    let peak = 0;
+    for (let s = 0; s + rate / 2 <= data.length; s += rate / 2) {           // loudness of each half second
+      let sum = 0;
+      for (let i = s; i < s + rate / 2; i++) { sum += data[i] ** 2; peak = Math.max(peak, Math.abs(data[i])); }
+      loud.push(Math.sqrt(sum / (rate / 2)));
+    }
+    return { peak, loud, played: sound.played };
+  }, [stage, seconds]));
+  assert.deepEqual(errors, []);
+}
+
 const jobs = {
   'looks right in a wide window, dark and glowing': (browser, base) => looks(browser, base, 'wide', 1280, 800),
   'looks right in a tall window, dark and glowing': (browser, base) => looks(browser, base, 'tall', 390, 780),
@@ -177,6 +205,52 @@ const jobs = {
     await shot(page, 'story-broken');
     assert.deepEqual(errors, []);
   },
+  async 'sound: starts with a press, can be switched off, and stops when the tab is hidden'(browser, base) {
+    const { page, errors } = await open(browser, base);
+    await ready(page);
+    const state = () => page.evaluate(() => strings.sound.context?.state ?? 'none');
+    const until = (want) => page.waitForFunction((w) => (strings.sound.context?.state ?? 'none') === w, want);
+    const button = page.locator('#sound');
+    assert.equal(await state(), 'none');
+    assert.equal(await button.textContent(), 'Sound off');
+    await page.mouse.click(300, 300);
+    await until('running');
+    await page.waitForFunction(() => document.getElementById('sound').textContent === 'Sound on');
+    await shot(page, 'sound-on');
+    await button.click();
+    await until('suspended');
+    await page.mouse.click(300, 300);                       // switched off stays off
+    await page.waitForTimeout(200);
+    assert.equal(await state(), 'suspended');
+    assert.equal(await button.textContent(), 'Sound off');
+    await button.focus();
+    await page.keyboard.press('Space');                     // the button's own key, not "all fingers"
+    await until('running');
+    assert.ok((await pose(page)).curls.every((c) => c < 0.3));
+    const hide = (hidden) => page.evaluate((h) => {
+      Object.defineProperty(document, 'hidden', { value: h, configurable: true });
+      document.dispatchEvent(new Event('visibilitychange'));
+    }, hidden);
+    await hide(true);
+    await until('suspended');
+    await hide(false);
+    await until('running');
+    assert.deepEqual(errors, []);
+  },
+  'sound: a forced ending has one snap per string, does not clip, and ends in silence': (browser, base) => record(browser, base, 'pulling', 21.5, (r) => {
+    assert.equal(r.played.snap, 40);
+    assert.equal(r.played.fall, 1);
+    assert.ok(r.peak < 0.98, `peak ${r.peak}`);
+    assert.ok(r.loud[5] > 0.01, `too quiet: ${r.loud[5]}`);
+    assert.ok(r.loud.at(-1) < 0.0005, `not silent at the end: ${r.loud.at(-1)}`);
+  }),
+  'sound: a gentle ending has steps, no snaps, and ends in silence': (browser, base) => record(browser, base, 'setdown', 17.5, (r) => {
+    assert.equal(r.played.snap, 0);
+    assert.equal(r.played.let, 40);
+    assert.ok(r.played.step >= 8, `${r.played.step} steps`);
+    assert.ok(r.peak < 0.9 && r.loud[8] > 0.005, JSON.stringify(r));
+    assert.ok(r.loud.at(-1) < 0.0005, `not silent at the end: ${r.loud.at(-1)}`);
+  }),
   async 'without 3D, a plain message shows'(browser, base) {
     const { page } = await open(browser, base, {}, () => { HTMLCanvasElement.prototype.getContext = () => null; });
     await page.waitForFunction(() => /cannot show 3D/.test(document.getElementById('note').textContent), null, { timeout: 15000 });
