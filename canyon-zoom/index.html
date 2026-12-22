@@ -3,24 +3,22 @@
 <head>
 <meta charset="utf-8">
 <title>Into the carved canyon</title>
-<meta name="claude:search" content="A 3D scroll journey. It opens on a round, layered paper-and-wood carving of a canyon at sunset. As you scroll, the camera flies through the carved ring and down the river, and the carving slowly turns into real rock, water, trees and sky. Optional nature sound and soft music change along the way. Also known as an infinite zoom, a scroll zoom or a picture-to-real-world fly-through.">
+<meta name="claude:search" content="A 3D scroll journey. It opens on a round, layered paper-and-wood carving of a canyon at sunset. As you scroll, the camera flies through the carved ring and down the river, and the paper canyon pops up around you and slowly turns into real rock, water, trees and sky. You fly through a stone ring into a night of northern lights and paper lanterns, where the carving hangs like a moon, and the ride begins again. Optional nature sound and soft music change along the way. Also known as an infinite zoom, a scroll zoom or a picture-to-real-world fly-through.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#060b16">
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;background:#060b16;color:#fbf3e4;font:17px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
-#track{height:1300vh}
+#track{height:1850vh}
 #stage{position:fixed;inset:0;overflow:hidden}
 canvas{display:block;width:100%;height:100%}
-#load,#hint,#back{position:absolute;left:50%;transform:translateX(-50%);text-align:center}
+#load,#hint{position:absolute;left:50%;transform:translateX(-50%);text-align:center}
 #load{top:50%;width:min(280px,70vw);margin-top:-24px;transition:opacity .8s}
 #load p{margin:0 0 12px}
 #load div{height:3px;background:#ffffff26;border-radius:2px;overflow:hidden}
 #bar{display:block;height:100%;width:0;background:#f6b64a}
 #hint{bottom:max(18px,env(safe-area-inset-bottom));margin:0;text-shadow:0 1px 12px #000;opacity:0;transition:opacity .6s;pointer-events:none;white-space:nowrap}
-#back{bottom:max(24px,env(safe-area-inset-bottom));min-height:46px;padding:0 24px;border:0;border-radius:23px;background:#fff3dc;color:#2a1608;font:inherit;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s;white-space:nowrap}
-#back:focus-visible{outline:3px solid #f6b64a;outline-offset:3px}
 #sound{position:absolute;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));height:46px;min-width:46px;padding:0 11px;display:flex;align-items:center;border:0;border-radius:23px;background:#0b1424a6;color:#fbf3e4;font:inherit;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
 #sound svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #sound span{overflow:hidden;white-space:nowrap;max-width:12em;padding:0 6px 0 8px;transition:max-width .5s,padding .5s,opacity .3s}
@@ -40,7 +38,6 @@ canvas{display:block;width:100%;height:100%}
   <div id="load"><p id="msg">Loading the canyon</p><div><span id="bar"></span></div></div>
   <p id="hint">Scroll to go in</p>
   <button id="sound" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="waves" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="cross" d="M16 9.7l4.6 4.6M20.6 9.7L16 14.3"/></svg><span id="soundText">Turn on sound</span></button>
-  <button id="back" type="button">Back to the carving</button>
 </div>
 <script type="module" src="main.js"></script>
 </body>

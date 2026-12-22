@@ -1,6 +1,6 @@
 # Canyon zoom
 
-A web page that flies into a carved picture of a canyon. As you scroll, the picture opens into a canyon built from stacked paper sheets, which slowly turns into real rock. It ends at a giant stone ring on a lake, shaped like the carving at the start.
+A web page that flies into a carved picture of a canyon. As you scroll, the picture opens into a canyon built from stacked paper sheets, which slowly turns into real rock. At the end of the lake you fly through a giant stone ring and come out at night, under northern lights, among paper lanterns. The carving hangs there like a moon. Flying into it starts the ride again, so it never ends.
 
 ## Run it
 
@@ -13,7 +13,7 @@ Then open http://localhost:8000. It needs an internet connection, because the 3D
 ## What is in here
 
 - `index.html`: the page
-- `main.js`: camera, drawing and shaders. `KEY` sets how fast the camera moves. The sheets' colours are in the `vL.z>2.25` part of `rockFS`. Where they give way to rock is baked into `canyon.json`.
+- `main.js`: camera, drawing and shaders. `KEY` sets how fast the camera moves. `RING` is where day turns into night and `END` is where the ride loops; `sound.js` uses the same two numbers, so change both. The sheets' colours are in the `vL.z>2.25` part of `rockFS`. Where they give way to rock is baked into `canyon.json`.
 - `sound.js`: the sound, off until someone taps the button. `mix` sets how loud each sound is along the ride.
 - `data/river`, `lake`, `falls`, `wind`, `birds`, `paper` (`.mp3`): the nature recordings
 - `data/music.mp3`: the soft guitar music
