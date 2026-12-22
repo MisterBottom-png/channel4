@@ -22,7 +22,7 @@ export function makeLook(canvas, settings) {
   key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048);
   key.shadow.camera.near = 8; key.shadow.camera.far = 34;
-  key.shadow.radius = 7; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.045;
+  key.shadow.radius = 7; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.11;
   const fill = new THREE.HemisphereLight(0xdfe6f2, 0x3a3431, 0.62);
   const rim = new THREE.DirectionalLight(0xff7a2a, 0);
   rim.position.set(2, 3.5, -9);

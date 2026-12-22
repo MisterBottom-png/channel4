@@ -357,6 +357,92 @@ def blur_rows(x, e, deg, rounds):
     return x
 
 
+def pieces(faces, count):
+    """Number of the connected piece each point belongs to."""
+    label, e = np.arange(count), edges_of(faces)
+    while True:
+        low = np.minimum(label[e[:, 0]], label[e[:, 1]])
+        new = label.copy()
+        np.minimum.at(new, e[:, 0], low)
+        np.minimum.at(new, e[:, 1], low)
+        new = new[new]
+        if (new == label).all():
+            return label
+        label = new
+
+
+def edge_loop(faces):
+    """The one open edge of a surface, as points in order."""
+    count, direct = defaultdict(int), {}
+    for f in faces:
+        for a, b in zip(f, np.roll(f, -1)):
+            count[min(a, b), max(a, b)] += 1
+            direct[min(a, b), max(a, b)] = (a, b)
+    nxt = {b: a for a, b in (direct[k] for k, c in count.items() if c == 1)}
+    loop = [next(iter(nxt))]
+    while nxt[loop[-1]] != loop[0]:
+        loop.append(nxt[loop[-1]])
+    assert len(loop) == len(nxt), "expected a single open loop"
+    return np.array(loop)
+
+
+def join_neck(verts, faces, w, joint, scale):
+    """Make head and neck one skin.
+
+    plain_head() leaves the head as a shell over the neck, and its edge shows
+    when the neck bends. Cut both a little apart, bridge the gap, and soften.
+    """
+    up = np.array([0, .93, .36]) / np.linalg.norm([.93, .36])
+    seam = joint + np.array([0, -.19, -.06]) * scale
+    height = (verts - seam) @ up / scale
+    piece = pieces(faces, len(verts))
+    is_head = (piece == piece[verts[:, 1].argmax()])[faces[:, 0]]
+    near = (np.abs(verts[:, 0]) < 1.6 * scale)[faces].all(1)
+    skull = faces[is_head & (height[faces] > .10).all(1)]
+    body = faces[~is_head & ~(near & (height[faces] > -.12).any(1))]
+    own = pieces(body, len(verts))[body[:, 0]]
+    body = body[own == np.bincount(own).argmax()]          # drop loose scraps
+
+    side = np.cross(up, [1, 0, 0])
+    loops = []
+    for part in (body, skull):
+        loop = edge_loop(part)
+        q = verts[loop] - verts[loop].mean(0)
+        a = np.unwrap(np.arctan2(q @ side, q[:, 0]))
+        if a[-1] < a[0]:
+            loop, a = loop[::-1], a[::-1]
+        first = np.argmin(np.mod(a, 2 * np.pi))
+        loop = np.roll(loop, -first)
+        a = np.unwrap(np.roll(a, -first))
+        a -= 2 * np.pi * np.floor(a[0] / (2 * np.pi))
+        loops.append((np.append(loop, loop[0]), np.append(a, a[0] + 2 * np.pi)))
+    (low, la), (high, ha) = loops
+    i = j = 0
+    bridge = []
+    while i + 1 < len(low) or j + 1 < len(high):
+        if j + 1 == len(high) or (i + 1 < len(low) and la[i + 1] <= ha[j + 1]):
+            bridge.append([low[i], low[i + 1], high[j], high[j]])
+            i += 1
+        else:
+            bridge.append([low[i], high[j + 1], high[j], high[j]])
+            j += 1
+    bridge = np.array(bridge)
+    a, b, c = (verts[bridge[:, k]] for k in range(3))
+    outward = np.einsum("ij,ij->i", np.cross(b - a, c - a), (a + b + c) / 3 - seam).sum()
+    if outward < 0:
+        bridge = bridge[:, [1, 0, 2, 3]]
+    verts, faces, w, height = compact(verts, np.vstack([body, skull, bridge]), w, height)
+    here = np.clip(1.3 - np.abs(height - .06) / .42, 0, 1) * (np.abs(verts[:, 0]) < 1.6 * scale)
+    verts = smooth(verts, faces, here * .6, 60, 1.0)
+    e = edges_of(faces)
+    e = e[e[:, 0] != e[:, 1]]
+    deg = np.bincount(e.ravel(), minlength=len(verts))
+    wide = np.clip(1.4 - np.abs(height - .08) / .55, 0, 1)[:, None] * (np.abs(verts[:, :1]) < 1.6 * scale)
+    for _ in range(60):
+        w = w + (blur_rows(w, e, deg, 1) - w) * wide
+    return verts, faces, w
+
+
 def build_figure(src, out):
     verts, faces, heads, tails, parents, weights = src
     bones = [  # name, parent, source bone whose head is the joint, end point
@@ -404,7 +490,8 @@ def build_figure(src, out):
     move = np.array([0, -low, 0])
     verts, joints, ends = ((x + move) * scale for x in (verts, joints, ends))
     tree = [(b[0], names.index(b[1]) if b[1] else -1, joints[k]) for k, b in enumerate(bones)]
-    write_glb(out / "figure.glb", "figure", verts, faces, w, tree)
+    # Only the picture gets the joined neck: sizes and tie points stay the same.
+    write_glb(out / "figure.glb", "figure", *join_neck(verts, faces, w, joints[names.index("head")], scale), tree)
 
     # Physics needs a box-like size for each part, and front surface points
     # where strings can be tied.
