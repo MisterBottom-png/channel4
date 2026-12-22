@@ -1,5 +1,5 @@
 import {
-  GRAVITY, STEP, TILT_CURVE, TILT_DAMPING, TILT_FULL_PUSH, TILT_LIMIT, TILT_SPRING,
+  GRAVITY, MOON_PULL, STEP, TILT_CURVE, TILT_DAMPING, TILT_FULL_PUSH, TILT_LIMIT, TILT_SPRING,
 } from '../data/numbers.ts';
 import type { World } from '../world/world.ts';
 import { isHeld, mover } from './glue.ts';
@@ -36,11 +36,15 @@ export function stepTilt(world: World): void {
   }
 }
 
+/** The moon makes everything fall slowly. */
+export const pullOf = (world: World): number => GRAVITY * (world.moon ? MOON_PULL : 1);
+
 /** For the physics the island stays flat and gravity turns instead. */
 export function gravityNow(world: World): [number, number, number] {
   const degrees = tiltDegrees(world);
-  if (degrees < 1e-9) return [0, -GRAVITY, 0];
+  const pull = pullOf(world);
+  if (degrees < 1e-9) return [0, -pull, 0];
   const angle = (degrees * Math.PI) / 180;
-  const side = (GRAVITY * Math.sin(angle)) / degrees;
-  return [world.tilt.x * side, -GRAVITY * Math.cos(angle), world.tilt.z * side];
+  const side = (pull * Math.sin(angle)) / degrees;
+  return [world.tilt.x * side, -pull * Math.cos(angle), world.tilt.z * side];
 }

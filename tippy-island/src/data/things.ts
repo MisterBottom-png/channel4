@@ -15,6 +15,9 @@ export interface Thing {
   walkSpeed: number;
   hunter: boolean; // eats small animals without the hungry power
   roots: boolean; // fixed to the ground until it is smashed
+  glutton?: boolean; // eats anything lighter, hungry power or not
+  soft?: boolean; // what lands on it bounces and is not hurt
+  bang?: boolean; // goes bang when it burns or is hit hard
   smashAt: number | null; // weight x speed of a hit that breaks it
   balls: Ball[]; // for physics. y = 0 is the ground, z points forward
 }
@@ -54,8 +57,26 @@ export const things = {
       [0, 2.85, 0.5, 0.65], [0, 2.85, -0.5, 0.65],
     ],
   },
+  // Prizes.
+  pig: {
+    label: 'Pig', voice: 'oink', weight: 6, size: 1.4,
+    burns: true, burnsTo: 'soot', legs: true, walkSpeed: 1.6, hunter: false, glutton: true, roots: false, smashAt: null,
+    balls: [[0, 0.58, 0.28, 0.58], [0, 0.58, -0.32, 0.58], [0, 0.78, 0.82, 0.4]],
+  },
+  barrel: {
+    label: 'Barrel', voice: 'bonk', weight: 5, size: 1.4,
+    burns: true, burnsTo: null, legs: false, walkSpeed: 0, hunter: false, bang: true, roots: false, smashAt: null,
+    balls: [[0, 0.7, 0, 0.5], [0.27, 0.22, 0.15, 0.22], [-0.27, 0.22, 0.15, 0.22], [0, 0.22, -0.3, 0.22], [0, 1.1, 0, 0.32]],
+  },
+  sheep: {
+    label: 'Sheep', voice: 'baa', weight: 5, size: 1.6,
+    burns: true, burnsTo: 'soot', legs: true, walkSpeed: 1.4, hunter: false, soft: true, roots: false, smashAt: null,
+    balls: [[0, 0.72, 0.22, 0.66], [0, 0.72, -0.3, 0.66], [0, 1.05, 0.8, 0.34]],
+  },
 } satisfies Record<string, Thing>;
 
 export type Kind = keyof typeof things;
 export const kinds = Object.keys(things) as Kind[];
+/** What is on the shelf from the start. The others are prizes. */
+export const startKinds: Kind[] = ['chicken', 'wolf', 'tree', 'cow', 'rock', 'house'];
 export const thing = (kind: Kind): Thing => things[kind];

@@ -15,6 +15,7 @@ export const wants = (a: Body, b: Body): boolean => !together(a, b) && couldEat(
 export function couldEat(a: Body, b: Body): boolean {
   if (a === b || a.leaving || b.leaving || a.flat > 0 || b.weight >= a.weight) return false;
   if (a.powers.has('hungry')) return true;
+  if (thing(a.kind).glutton) return a.full <= 0;
   return thing(a.kind).hunter && a.full <= 0 && thing(b.kind).legs && b.weight * 2 <= a.weight;
 }
 
@@ -28,8 +29,8 @@ export function eat(world: World): void {
     const food = world.bodies.find((b) => wants(a, b) && (bumped(a, b) || gapBetween(a, b, 1) < TOUCH));
     if (!food) continue;
     removeThing(world, food);
-    say(world, 'ate', food, { from: a.id });
-    a.full = a.powers.has('hungry') ? BITE_TIME : FULL_TIME;
+    say(world, 'ate', food, { by: a });
+    a.full = a.powers.has('hungry') ? BITE_TIME : thing(a.kind).glutton ? FULL_TIME / 2 : FULL_TIME;
     for (const power of food.powers.keys()) addPower(world, a, power);
     // A new one may drop from the sky later.
     if (chance(world, 0.5)) world.returns.push({ kind: food.kind, at: world.time + between(world, 10, 20) });

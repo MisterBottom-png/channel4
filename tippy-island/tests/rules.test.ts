@@ -5,7 +5,7 @@ import { kinds, thing } from '../src/data/things.ts';
 import { letGo, pickUp } from '../src/physics/grab.ts';
 import { addPower, dropPower, givePower, newestPower, takePower } from '../src/rules/powers.ts';
 import { addThing, countThings, makeWorld, type Body, type World } from '../src/world/world.ts';
-import { addGiant, checkSane, happened, keepFlat, move, play, playUntil } from './help.ts';
+import { addGiant, checkSane, happened, keepFlat, move, play, playUntil, quietWorld } from './help.ts';
 
 /** Throws a at b along x, at this speed. */
 function throwAt(world: World, a: Body, speed: number): void {
@@ -89,7 +89,7 @@ test('burn: animals burn for 12 s and walk on black, trees leave a stump, houses
 });
 
 test('a rock does not burn. It is hot and lights what it touches', () => {
-  const world = makeWorld(1);
+  const world = quietWorld();
   const rock = addThing(world, 'rock', 0, 0, 0);
   addPower(world, rock, 'fire');
   const far = addThing(world, 'house', 0, 0, 3.5);
@@ -98,7 +98,7 @@ test('a rock does not burn. It is hot and lights what it touches', () => {
   let near = far;
   assert.ok(playUntil(world, 6, () => {
     keepFlat(world);
-    if (near === far) near = addThing(world, 'house', rock.x + 2.3, 0, rock.z);
+    if (near === far) near = addThing(world, 'house', rock.x + 2.2, 0, rock.z);
     return happened(world, 'caughtFire', near);
   }));
   play(world, 8);

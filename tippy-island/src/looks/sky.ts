@@ -6,7 +6,7 @@ export function skyMesh(): THREE.Mesh {
   const shape = new THREE.BufferGeometry();
   shape.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
   const mesh = new THREE.Mesh(shape, new THREE.ShaderMaterial({
-    uniforms: { time: shared.time },
+    uniforms: { time: shared.time, moon: shared.moon },
     depthWrite: false, depthTest: false,
     vertexShader: /* glsl */ `
       varying vec3 vWay;

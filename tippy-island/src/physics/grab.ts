@@ -3,7 +3,7 @@ import {
 } from '../data/numbers.ts';
 import { say } from '../world/events.ts';
 import { follow, lumpOf, mover } from './glue.ts';
-import { findBody, type Body, type World } from '../world/world.ts';
+import { findBody, lowest, type Body, type World } from '../world/world.ts';
 
 export type Point = [x: number, y: number, z: number];
 
@@ -12,7 +12,7 @@ export function pickUp(world: World, id: number): void {
   if (!body || body.leaving) return;
   for (const p of lumpOf(body)) p.limp = 0;
   body.rooted = false; // pulled out of the ground, roots and all
-  body.chute = false;
+  body.chute = body.sky = false;
   world.hand = { id, x: body.x, y: body.y, z: body.z };
 }
 
@@ -28,8 +28,11 @@ export function letGo(world: World, speed: Point = [0, 0, 0]): void {
   const m = mover(body);
   [m.vx, m.vy, m.vz] = speed;
   if (body.lump) follow(body.lump);
+  // Let go high up, it falls like something from the sky.
+  if (lowest(body) > 1.5) for (const p of lumpOf(body)) p.sky = true;
   const flat = Math.hypot(speed[0], speed[2]);
   if (flat < 1) return;
+  for (const p of lumpOf(body)) { p.thrown = { at: world.time, x: body.x, z: body.z }; p.knocked = null; p.shout = 0; }
   // A thrown thing tumbles forward, small things faster than big ones.
   const spin = 0.35 / Math.max(body.reach, 0.5);
   m.wx = speed[2] * spin; m.wy = 0; m.wz = -speed[0] * spin;

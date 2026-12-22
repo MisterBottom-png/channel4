@@ -5,7 +5,6 @@ import { lightCode, noiseCode, shared, skyCode } from './light.ts';
 
 // One shader draws every thing with every power. Each thing sends a few
 // numbers from 0 to 1, and the powers are painted over the clay in layers.
-// (Ice belongs between slime and fire. It comes with the prizes in step 6.)
 
 const color = (hex: string): string => `vec3(${rgb(hex).map((n) => n.toFixed(3)).join(', ')})`;
 
@@ -14,6 +13,7 @@ const moveCode = /* glsl */ `
   attribute vec3 bend; // leg, head, tail
   attribute vec4 feel; // bouncy, hot, aimed at, a number of its own
   attribute vec4 moves; // place in the walk, size of the steps, nod, wag
+  attribute float cold;
   uniform float time;
   vec3 moved(vec3 p) {
     p.z += bend.x * sin(moves.x) * moves.y;
@@ -31,10 +31,10 @@ export function mainShader(): THREE.ShaderMaterial {
       attribute vec4 skin; // colour, folds
       attribute vec4 paint; // another colour, and how much of it
       attribute vec4 layers; // soot, wet, slime, fire
-      varying vec3 vNormal, vPlace, vOwn, vFlat; varying vec4 vSkin; varying vec4 vLayers, vFeel;
+      varying vec3 vNormal, vPlace, vOwn, vFlat; varying vec4 vSkin; varying vec4 vLayers, vFeel; varying float vCold;
       ${moveCode}
       void main() {
-        vec3 own = moved(position);
+        vec3 own = moved(position + normal * cold * (0.025 + 0.02 * sin(position.y * 9.0 + position.x * 7.0))); // ice is a shell around it
         mat4 m = modelMatrix * instanceMatrix;
         vec4 p = m * vec4(own, 1.0);
         mat3 t = mat3(m); // things are stretched, so the light needs care
@@ -43,12 +43,12 @@ export function mainShader(): THREE.ShaderMaterial {
         // Patterns are measured in units of the island, so a chicken gets a few big spots too.
         vOwn = position; vFlat = normal;
         vSkin = vec4(mix(skin.rgb, paint.rgb, paint.a), skin.a);
-        vLayers = layers; vFeel = feel;
+        vLayers = layers; vFeel = feel; vCold = cold;
         gl_Position = projectionMatrix * viewMatrix * p;
       }`,
     fragmentShader: /* glsl */ `
       uniform float tall; // height of the shape
-      varying vec3 vNormal, vPlace, vOwn, vFlat; varying vec4 vSkin, vLayers, vFeel;
+      varying vec3 vNormal, vPlace, vOwn, vFlat; varying vec4 vSkin, vLayers, vFeel; varying float vCold;
       ${noiseCode}
       ${skyCode}
       ${lightCode}
@@ -107,6 +107,18 @@ export function mainShader(): THREE.ShaderMaterial {
           c = mix(c, mix(vec3(0.0, 0.20, 0.02), vec3(0.20, 0.86, 0.02), thick) * (0.8 + 0.4 * noise(own * 3.0 - vec3(0, time * 0.6, 0))), cover * slime * 0.97);
           glow += vec3(0.04, 0.16, 0.0) * thick * slime;
           shine = mix(shine, 1.5, cover * slime);
+        }
+
+        // 5. Ice: a blue shell with flat sides, white cracks and a bright edge. The clay still shows through.
+        if (vCold > 0.01) {
+          vec3 sides = normalize(floor(n * 2.2 + noise(own * 1.6 + seed) * 0.9) + 0.5);
+          n = normalize(mix(n, sides, vCold * 0.55));
+          float crack = smoothstep(0.045, 0.0, abs(noise(own * 1.7 + seed + 3.0) - 0.5)) + 0.6 * smoothstep(0.03, 0.0, abs(noise(own * 3.4 + seed) - 0.5));
+          float edge = 1.0 - max(dot(n, eye), 0.0);
+          c = mix(c, vec3(0.13, 0.50, 0.86) * (0.65 + 0.5 * dot(c, vec3(0.33))), vCold * 0.78);
+          c = mix(c, vec3(0.86, 0.96, 1.0), vCold * clamp(crack * 0.7 + smoothstep(0.55, 0.95, up) * 0.45 * smoothstep(0.2, 0.7, n.y), 0.0, 1.0));
+          glow += vCold * (vec3(0.05, 0.22, 0.36) * edge * edge * 1.6 + skyAt(reflect(-eye, n), 0.0) * 0.10);
+          shine = mix(shine, 2.0, vCold);
         }
 
         // 6. Fire: orange glow and burning edges.
@@ -182,29 +194,29 @@ export interface Skin {
   paint: THREE.Color | null;
   much: number; // how much of `paint`
   soot: number; wet: number; slime: number; fire: number;
-  bouncy: number; hot: number; aimed: number; seed: number;
+  ice: number; bouncy: number; hot: number; aimed: number; seed: number;
   walk: number; steps: number; nod: number; wag: number;
 }
 export const plainSkin = (): Skin => ({
   paint: null, much: 0, soot: 0, wet: 0, slime: 0, fire: 0,
-  bouncy: 0, hot: 0, aimed: 0, seed: 0, walk: 0, steps: 0, nod: 0, wag: 0,
+  ice: 0, bouncy: 0, hot: 0, aimed: 0, seed: 0, walk: 0, steps: 0, nod: 0, wag: 0,
 });
 
 /** Many copies of one shape, drawn in one go. */
 export class Crowd {
   mesh: THREE.InstancedMesh;
-  private lists: Record<'paint' | 'layers' | 'feel' | 'moves', THREE.InstancedBufferAttribute>;
+  private lists: Record<'paint' | 'layers' | 'feel' | 'moves' | 'cold', THREE.InstancedBufferAttribute>;
   private count = 0;
   private most: number;
   constructor(shape: THREE.BufferGeometry, shader: THREE.ShaderMaterial, most: number, shadow = true) {
     this.most = most;
-    const list = (name: string): THREE.InstancedBufferAttribute => {
-      const a = new THREE.InstancedBufferAttribute(new Float32Array(most * 4), 4);
+    const list = (name: string, each = 4): THREE.InstancedBufferAttribute => {
+      const a = new THREE.InstancedBufferAttribute(new Float32Array(most * each), each);
       a.setUsage(THREE.DynamicDrawUsage);
       shape.setAttribute(name, a);
       return a;
     };
-    this.lists = { paint: list('paint'), layers: list('layers'), feel: list('feel'), moves: list('moves') };
+    this.lists = { paint: list('paint'), layers: list('layers'), feel: list('feel'), moves: list('moves'), cold: list('cold', 1) };
     shape.computeBoundingBox();
     const mine = shader.clone();
     mine.uniforms = { ...shader.uniforms, tall: { value: Math.max(shape.boundingBox!.max.y, shape.boundingBox!.max.x) } };
@@ -221,6 +233,7 @@ export class Crowd {
     l.paint.setXYZW(i, p?.r ?? 1, p?.g ?? 1, p?.b ?? 1, p ? s.much : 0);
     l.layers.setXYZW(i, s.soot, s.wet, s.slime, s.fire);
     l.feel.setXYZW(i, s.bouncy, s.hot, s.aimed, s.seed);
+    l.cold.setX(i, s.ice);
     l.moves.setXYZW(i, s.walk, s.steps, s.nod, s.wag);
   }
   end(): void {

@@ -25,7 +25,7 @@ interface Shown {
   size: number; speed: number; flat: number;
   walked: number;
   squish: number; squishSpeed: number; fell: number; // squash on landing, stretch in the air
-  wet: number; slime: number; fire: number; bouncy: number; wings: number; mouth: number; soot: number;
+  wet: number; slime: number; fire: number; bouncy: number; ice: number; wings: number; mouth: number; horn: number; soot: number;
 }
 
 export class Cast {
@@ -46,8 +46,8 @@ export class Cast {
   private q = new THREE.Quaternion(); private e = new THREE.Euler();
 
   constructor(shader: THREE.ShaderMaterial) {
-    const many: [Shape, number][] = [...kinds.map((k) => [k, MOST] as [Shape, number]), ['mouth', MOST], ['wing', MOST * 2], ['stump', 24], ['logs', 24], ['chute', 12]];
-    for (const [name, most] of many) this.crowds.set(name, new Crowd(clayShape(name), shader, most, name !== 'mouth'));
+    const many: [Shape, number][] = [...kinds.map((k) => [k, MOST] as [Shape, number]), ['mouth', MOST], ['wing', MOST * 2], ['stump', 24], ['logs', 24], ['chute', 12], ['horn', MOST]];
+    for (const [name, most] of many) this.crowds.set(name, new Crowd(clayShape(name), shader, most, name !== 'mouth' && name !== 'horn' && name !== 'wing'));
     this.balls = new Crowd(ballShape(), shader, 500, false);
     const eye = new THREE.SphereGeometry(1, 12, 9);
     this.looks = new THREE.InstancedBufferAttribute(new Float32Array(MOST * 2 * 4), 4);
@@ -107,7 +107,7 @@ export class Cast {
     if (!s) {
       this.shown.set(b.id, (s = {
         size: b.size, speed: 0, flat: b.flat > 0 ? 1 : 0, walked: b.id, squish: 0, squishSpeed: 0, fell: 0,
-        wet: has('water'), slime: has('sticky'), fire: has('fire'), bouncy: has('bouncy'), wings: has('wings'), mouth: has('hungry'), soot: 0,
+        wet: has('water'), slime: has('sticky'), fire: has('fire'), bouncy: has('bouncy'), ice: has('ice'), horn: has('loud'), wings: has('wings'), mouth: has('hungry'), soot: 0,
       }));
     }
     const soft = (now: number, wanted: number, fast: number): number => now + (wanted - now) * Math.min(1, dt * fast);
@@ -118,6 +118,8 @@ export class Cast {
     s.slime = soft(s.slime, has('sticky'), 9);
     s.fire = soft(s.fire, has('fire'), 8);
     s.bouncy = soft(s.bouncy, has('bouncy'), 9);
+    s.ice = soft(s.ice, has('ice') * (b.powers.has('water') ? 1 : 0.85), 7);
+    s.horn = soft(s.horn, has('loud'), 10);
     s.wings = soft(s.wings, has('wings'), 10);
     s.mouth = soft(s.mouth, has('hungry'), 10);
     // A fire turns its thing black from below. Later the soot fades again.
@@ -146,6 +148,8 @@ export class Cast {
     // Feet at y = 0, so size and flatness work from the ground up.
     this.whole.compose(this.place, this.turned, this.one);
     this.whole.multiply(this.m.makeTranslation(0, -b.middle, 0));
+    // Goodbye: it stands up on one side and waves with its whole body.
+    if (b.wave > 0) this.whole.multiply(this.m.makeRotationZ(0.38 * Math.sin(b.wave * 22)));
     this.whole.multiply(this.m.makeScale(s.size * (1 + 0.35 * s.flat), s.size * (1 - 0.82 * s.flat), s.size * (1 + 0.35 * s.flat)));
     if (Math.abs(s.squish) > 0.005) {
       const tall = 1 + s.squish, wide = 1 / Math.sqrt(tall);
@@ -156,25 +160,26 @@ export class Cast {
 
     const skin = this.skin, seed = (b.id * 0.618) % 1;
     skin.soot = s.soot; skin.wet = s.wet; skin.slime = s.slime; skin.fire = s.fire;
-    skin.bouncy = s.bouncy; skin.hot = spec.burns ? 0 : 1; skin.aimed = aimed ? 0.75 + 0.2 * Math.sin(t * 9) : 0; skin.seed = seed * 6;
-    skin.walk = s.walked; skin.steps = face.top * 0.15 * legsGo;
-    skin.nod = face.top * (0.018 + 0.03 * legsGo) * Math.sin(s.walked * 2);
-    skin.wag = spec.legs ? face.top * 0.05 * Math.sin(s.walked * 1.3) : face.top * 0.012 * Math.sin(t * 1.6 + b.id);
+    skin.ice = s.ice; skin.bouncy = s.bouncy; skin.hot = spec.burns ? 0 : 1; skin.aimed = aimed ? 0.75 + 0.2 * Math.sin(t * 9) : 0; skin.seed = seed * 6;
+    const stiff = 1 - s.ice * (b.powers.has('water') ? 1 : 0); // frozen solid: nothing moves
+    skin.walk = s.walked; skin.steps = face.top * 0.15 * legsGo * stiff;
+    skin.nod = face.top * (0.018 + 0.03 * legsGo) * Math.sin(s.walked * 2) * stiff;
+    skin.wag = stiff * (spec.legs ? face.top * 0.05 * Math.sin(s.walked * 1.3) : face.top * 0.012 * Math.sin(t * 1.6 + b.id));
     this.crowds.get(kind)!.add(this.whole, skin);
 
     // Small shapes wear the same soot, water and fire, only thinner.
     const extra = this.extra;
-    extra.soot = s.soot * 0.35; extra.wet = 0; extra.aimed = skin.aimed; extra.seed = skin.seed;
+    extra.soot = s.soot * 0.35; extra.wet = 0; extra.ice = s.ice * 0.5; extra.aimed = skin.aimed; extra.seed = skin.seed;
     const giant = s.size ** -0.3; // a giant has smaller eyes for its size, so it looks big
     if (face.ownEyes || s.mouth > 0.05) {
       const dizzy = b.limp > 0 || b.flat > 0;
       const scared = b.panic > 0 || held || b.leaving || (inAir && b.vy < -7);
       const hungry = b.powers.has('hungry');
       const wide = giant * (dizzy ? 1.15 : scared ? 1.35 : hungry ? 0.85 : 1) * (face.ownEyes ? 1 : s.mouth);
-      const blink = !scared && (t * 0.27 + seed) % 1 < 0.035 ? 0.12 : 1;
+      const blink = stiff < 0.5 ? 1 : !scared && (t * 0.27 + seed) % 1 < 0.035 ? 0.12 : 1;
       const jump = scared ? 0.12 * Math.sin(t * 31 + b.id) : 0;
       this.drawEyes(
-        kind, wide, 0.28 * Math.sin(t * 0.6 + b.id * 2) * (dizzy ? 0 : 1) + jump, dizzy ? 0.15 * Math.sin(t * 7) : 0.05 + jump,
+        kind, wide, 0.28 * Math.sin(t * 0.6 + b.id * 2) * (dizzy ? 0 : stiff) + jump, dizzy ? 0.15 * Math.sin(t * 7) : 0.05 + jump,
         dizzy ? 0.34 : scared ? 0.3 : hungry ? 0.24 : 0.52, blink, dizzy ? 0.5 : 0, skin.nod,
       );
     }
@@ -192,6 +197,12 @@ export class Cast {
         this.q.setFromEuler(this.e.set(0, 0, side > 0 ? flap : Math.PI - flap));
         this.wear('wing', x * side, y, z, r, r, r, this.q, extra);
       }
+    }
+    if (s.horn > 0.05) {
+      // It jumps at every shout.
+      const r = face.mouthSize * s.horn * (0.85 + 0.5 * Math.max(0, 1 - Math.abs(b.shout - 0.1) * 6));
+      this.q.setFromEuler(this.e.set(-0.3, 0.75, 0));
+      this.wear('horn', 0, face.top + r * 0.15 + skin.nod, 0, r, r, r, this.q, extra);
     }
     if (b.chute) {
       this.q.identity();
@@ -221,10 +232,10 @@ export class Cast {
   }
   private ball(color: THREE.Color, slimy = 1): void {
     const e = this.extra;
-    const { soot, wet, aimed } = e;
-    e.paint = color; e.much = 1; e.soot = e.wet = e.aimed = 0; e.slime = color === slime ? slimy : 0;
+    const { soot, wet, aimed, ice } = e;
+    e.paint = color; e.much = 1; e.soot = e.wet = e.aimed = e.ice = 0; e.slime = color === slime ? slimy : 0;
     this.balls.add(this.part, e);
-    e.paint = null; e.much = 0; e.slime = 0; e.soot = soot; e.wet = wet; e.aimed = aimed;
+    e.paint = null; e.much = 0; e.slime = 0; e.soot = soot; e.wet = wet; e.aimed = aimed; e.ice = ice;
   }
 
   /** Slime between glued parts, with strings that hang and swing. */

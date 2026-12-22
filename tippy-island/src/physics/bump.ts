@@ -1,4 +1,5 @@
-import { ISLAND_DEPTH, ISLAND_RADIUS } from '../data/numbers.ts';
+import { ISLAND_DEPTH, ISLAND_RADIUS, SOFT_BOUNCE } from '../data/numbers.ts';
+import { thing } from '../data/things.ts';
 import type { Body, World } from '../world/world.ts';
 import { mover, together, type Mover } from './glue.ts';
 
@@ -257,7 +258,8 @@ export function newSpeeds(): void {
     if (t.ny > 0.5 && t.a.limp <= 0) { gx += t.a.goX; gz += t.a.goZ; }
     if (t.b && t.ny < -0.5 && t.b.limp <= 0) { gx -= t.b.goX; gz -= t.b.goZ; }
     t.goS = gx * t.sx + gz * t.sz; t.goT = gx * t.tx + gz * t.tz;
-    const bounce = t.b ? Math.max(t.a.bounce, t.b.bounce) : t.a.bounce;
+    let bounce = t.b ? Math.max(t.a.bounce, t.b.bounce) : t.a.bounce;
+    if (t.b && (thing(t.a.kind).soft || thing(t.b.kind).soft)) bounce = Math.max(bounce, SOFT_BOUNCE);
     t.bounceTo = speed < -BOUNCE_FROM ? -speed * bounce : 0;
   }
   for (let round = 0; round < ROUNDS; round++) {

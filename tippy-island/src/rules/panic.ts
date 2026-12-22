@@ -2,7 +2,7 @@ import { PANIC_SPEED, SCARED_FROM } from '../data/numbers.ts';
 import { thing } from '../data/things.ts';
 import { isHeld } from '../physics/glue.ts';
 import { say } from '../world/events.ts';
-import { between, chance, type Body, type World } from '../world/world.ts';
+import { between, chance, frozen, type Body, type World } from '../world/world.ts';
 import { couldEat } from './eat.ts';
 import { go, homeward, nearEdge } from './walk.ts';
 
@@ -22,8 +22,9 @@ export function panic(world: World, tick: number): void {
       if (before > 0) { b.think = 0; b.goX = b.goZ = 0; }
       continue;
     }
-    if (before <= 0) { say(world, 'panicked', b, { from: hunter?.id ?? 0 }); b.think = 0; }
+    if (before <= 0) { say(world, 'panicked', b, { by: hunter }); b.think = 0; }
     if (b.flat > 0 || isHeld(world, b)) continue;
+    if (frozen(b)) { b.goX = b.goZ = 0; continue; }
 
     if (b.think <= 0) {
       b.think = between(world, 0.25, 0.7);

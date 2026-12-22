@@ -271,6 +271,6 @@ export function stick(world: World): void {
     giver.powers.delete('sticky');
     // Glue does not hold on a wet thing, and it is used up on a full lump.
     const holds = !other.powers.has('water') && join(world, a, b, x, y, z);
-    say(world, holds ? 'glued' : 'glueLost', giver, { from: other.id, count: lumpOf(giver).length, x, y, z });
+    say(world, holds ? 'glued' : 'glueLost', giver, { by: other, count: lumpOf(giver).length, x, y, z });
   }
 }

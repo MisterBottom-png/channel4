@@ -4,9 +4,10 @@ A small 3D toy island in the sky that tips towards heavy things. It is a web
 page for phone and computer. It has nothing to do with the Channel 4 game in
 the rest of this repository.
 
-**Now: step 5 of 6, "Sound".** 6 things, 7 powers, 6 rules, glue that joins
-things into lumps, the clay look, and a voice for every thing that its powers
-change. There is no ice or sticker book yet.
+**Now: step 6 of 6, "Sticker book".** 9 things, 10 powers and a moon, 6 rules,
+glue that joins things into lumps, the clay look, a voice for every thing, and
+40 stickers with photos. You start with 6 things and 6 powers. The rest are
+prizes, one for every 5 stickers.
 
 ```sh
 npm install
@@ -27,13 +28,17 @@ Needs Node 22.18 or newer.
 | `src/physics/` | Our own physics: `step` `bump` `tilt` `glue` `grab` |
 | `src/rules/` | `burn` `wet` `squash` `smash` `eat` `panic`, plus `lumps`, `walk`, `refill` and `powers` |
 | `src/looks/shapes.ts`, `clay.ts` | Recipes of balls and sticks, and what melts them into clay while the page loads |
-| `src/looks/mainShader.ts` | The clay with its layers: soot, wet, slime, fire |
+| `src/looks/mainShader.ts` | The clay with its layers: soot, wet, slime, ice, fire |
 | `src/looks/cast.ts` | Draws each thing, with eyes, mouth, wings and glue strings |
 | `src/looks/` (the rest) | `ground`, `sky`, `light`, `flames`, `water`, `puffs`, the camera (`view`), and `slow` for slow phones |
 | `src/sound/voices.ts`, `effects.ts` | Recipes for voices and for all other sounds. No sound files |
 | `src/sound/ears.ts` | Watches the game and decides what there is to hear |
 | `src/sound/mixer.ts` | Plays it: at most 12 sounds, powers that bend a voice, a limiter |
-| `src/ui/`, `src/input.ts` | Shelf, buttons, finger and mouse |
+| `src/data/stickers.ts` | All 40 stickers and the prizes. A new sticker is one entry |
+| `src/stickers/check.ts` | Watches the game and finds stickers. It never changes the game |
+| `src/stickers/photo.ts`, `save.ts` | What the photo shows, and the book in this browser or in a file |
+| `src/rules/bang.ts`, `loud.ts`, `src/looks/prizes.ts` | What only the prizes do |
+| `src/ui/`, `src/input.ts` | Shelf, book, ghost hand, buttons, finger and mouse |
 
 Physics and rules never look at the screen, so they can be tested alone. three.js is only
 the base for drawing.
@@ -69,7 +74,25 @@ And in step 5:
 - Slow motion is a quarter of the speed, but sounds go to half (`SLOW_PITCH`).
   At a quarter a phone could no longer play a moo.
 - Giant voices are also louder. What has no mouth whistles when it falls off.
-- The Play button is here, because phones need a tap before any sound. The
-  ghost hand that shows the first move is not built yet.
+- The Play button is here, because phones need a tap before any sound.
 
-**Keep 30** and the numbers at the top are test tools.
+And in step 6:
+
+- Something you let go of high up counts as falling from the sky. Otherwise
+  "Raining cows" and "Soft landing" would be pure luck.
+- "Knocked off the island" belongs to the hardest push of the last seconds. If
+  a rock pushes a cow into a wolf, it was the rock.
+- Barrels come from the sky on a parachute, or they would go bang at once.
+- A loud thing wears a megaphone, and makes a sound only when it also pushes.
+- Fire and ice both go when they meet. Ice that melts washes the glue off too.
+- "Big tilt" needs 18 of the 20 degrees. "No more forest" needs 3 burnt trees.
+- What falls off is photographed at once, not after 0.2 s, or it is too far away.
+- With more than 8 powers, a narrow phone gets a third short row on the shelf,
+  so every item stays wide enough for a finger.
+- The island stands still while the book is open.
+- Loading a book adds to the one you have. It never takes a sticker away.
+- Some browsers throw away what a page saved after a week without a visit. The
+  file from **Save my book** is the safe copy.
+
+**Test tools**, at the bottom of the book, has a new island, "Keep 30" and the
+speed numbers.

@@ -1,6 +1,6 @@
-import { FLAT_GRIP, GRIP, ISLAND_RADIUS, MAX_THINGS, SKY_HEIGHT } from '../data/numbers.ts';
+import { FLAT_GRIP, ISLAND_RADIUS, MAX_THINGS, MOON_PULL, SKY_HEIGHT, WAVE_TIME } from '../data/numbers.ts';
 import { stack, type Power } from '../data/powers.ts';
-import { kinds, thing, type Kind } from '../data/things.ts';
+import { startKinds, thing, type Kind } from '../data/things.ts';
 import { detach, isHeld, type Lump } from '../physics/glue.ts';
 import { say, type GameEvent } from './events.ts';
 
@@ -32,6 +32,7 @@ export interface Body {
   offGround: number; // seconds since it last stood on the island
   limp: number; // seconds left without the standing force
   leaving: boolean; // jumping off because the island is full
+  wave: number; // seconds it still waves before it jumps
   gone: boolean; // no longer in the world
   rooted: boolean; // fixed to the ground
   fallen: boolean; // a smashed tree, never takes root again
@@ -40,6 +41,17 @@ export interface Body {
   heat: number; // seconds its unused glue has been burning
   soot: number; // seconds left black and smoking
   full: number; // seconds until it wants to eat again
+  fuse: number; // seconds until it goes bang
+  shout: number; // seconds until a loud thing makes its next sound
+
+  // What happened to it, for the stickers.
+  sky: boolean; // still falling from the sky
+  slipped: boolean; // lost over the edge
+  bounces: number; // without a stop
+  rests: number; // seconds it has been lying on the ground
+  fell: number; // its speed up or down one step ago
+  knocked: { by: Body; at: number; how: 'hit' | 'shout' | 'bang'; hard: number } | null; // who pushed it last
+  thrown: { at: number; x: number; z: number } | null; // when and where you let go of it
 
   // What it wants. Rules decide this, physics carries it out.
   goX: number; goZ: number; // wanted speed along the ground
@@ -64,6 +76,7 @@ export interface Hit {
   a: Body; b: Body;
   nx: number; ny: number; nz: number; // points from b to a
   speed: number;
+  soft: boolean; // one of them is soft, so nobody is hurt
 }
 
 export interface World {
@@ -71,6 +84,8 @@ export interface World {
   steps: number;
   nextId: number;
   luck: number; // state of the one random number maker
+  kinds: Kind[]; // what may come from the sky: the start set, and prizes you have
+  moon: boolean; // everything falls slowly
   bodies: Body[]; // oldest first
   lumps: Lump[];
   marks: Mark[];
@@ -89,6 +104,7 @@ export interface World {
 export function makeWorld(startNumber: number): World {
   return {
     time: 0, steps: 0, nextId: 1, luck: startNumber >>> 0,
+    kinds: [...startKinds], moon: false,
     bodies: [], lumps: [], marks: [], hits: [], events: [], said: 0, returns: [],
     nextFew: 0, lastHouse: 0, refilled: 0, hand: null,
     tilt: { x: 0, z: 0, speedX: 0, speedZ: 0 },
@@ -105,6 +121,9 @@ export function random(world: World): number {
 }
 export const chance = (world: World, part: number): boolean => random(world) < part;
 export const between = (world: World, low: number, high: number): number => low + random(world) * (high - low);
+
+/** Wet and icy: it cannot move and slides everywhere. */
+export const frozen = (b: Body): boolean => b.powers.has('ice') && b.powers.has('water');
 
 /** Height of the lowest point of a body. */
 export function lowest(b: Body): number {
@@ -140,7 +159,7 @@ export function reshape(b: Body): void {
   b.weight = spec.weight * now.weight;
   b.bounce = now.bounce;
   b.lift = now.lift;
-  b.grip = flat ? FLAT_GRIP : GRIP;
+  b.grip = flat ? Math.min(FLAT_GRIP, now.grip) : now.grip;
   b.middle = my * now.size;
   b.balls = own.map(({ x, y, z, r }) => ({
     x: (x - mx) * now.size, y: (y - my) * now.size, z: (z - mz) * now.size, r: r * now.size,
@@ -190,13 +209,22 @@ export function addThing(world: World, kind: Kind, x: number, feet: number, z: n
     vx: 0, vy: 0, vz: 0, wx: 0, wy: 0, wz: 0,
     old: { x, y: feet, z, qx: 0, qy, qz: 0, qw },
     lump: null, powers: new Map(), offGround: Infinity, limp: 0,
-    leaving: false, gone: false, rooted: false, fallen: false, chute: false,
-    flat: 0, heat: 0, soot: 0, full: thing(kind).hunter ? between(world, 6, 12) : 0,
+    leaving: false, wave: 0, gone: false, rooted: false, fallen: false, chute: false,
+    flat: 0, heat: 0, soot: 0, full: thing(kind).hunter || thing(kind).glutton ? between(world, 6, 12) : 0,
     goX: 0, goZ: 0, flyAt: null, think: 0, heading: turn, way: 0, panic: 0,
+    fuse: Infinity, shout: 0, sky: false, slipped: false, bounces: 0, rests: 0, fell: 0, knocked: null, thrown: null,
   };
   reshape(body);
   world.bodies.push(body);
   return body;
+}
+
+/** Drops a thing from the sky. What goes bang comes on a parachute. */
+export function fromSky(world: World, kind: Kind, x: number, z: number): Body {
+  const b = addThing(world, kind, x, SKY_HEIGHT, z, random(world) * Math.PI * 2);
+  b.sky = true;
+  b.chute = thing(kind).bang ?? false;
+  return b;
 }
 
 /** Takes a thing out of the world at once: eaten, burnt or broken. */
@@ -208,17 +236,22 @@ export function removeThing(world: World, body: Body): void {
   if (i >= 0) world.bodies.splice(i, 1);
 }
 
-/** One hop from wherever it is to past the edge. It touches nothing on the way. */
+/** The island is full: it waves first. */
 function jumpOff(world: World, body: Body): void {
   detach(world, body);
-  const out = Math.hypot(body.x, body.z);
-  const angle = out > 0.1 ? Math.atan2(body.z, body.x) : random(world) * Math.PI * 2;
-  const speed = Math.max(3, ISLAND_RADIUS + 3 - out); // it is in the air for about 1 s
   body.leaving = true;
   body.rooted = false;
-  body.vx = Math.cos(angle) * speed; body.vz = Math.sin(angle) * speed; body.vy = 11;
-  body.wx = body.wy = body.wz = 0;
+  body.wave = WAVE_TIME;
+  body.vx = body.vy = body.vz = body.wx = body.wy = body.wz = 0;
   say(world, 'jumpedOff', body);
+}
+
+/** One hop from wherever it is to past the edge. It touches nothing on the way. */
+export function hopOff(world: World, body: Body): void {
+  const out = Math.hypot(body.x, body.z);
+  const angle = out > 0.1 ? Math.atan2(body.z, body.x) : random(world) * Math.PI * 2;
+  const speed = Math.max(3, ISLAND_RADIUS + 3 - out) * Math.sqrt(world.moon ? MOON_PULL : 1); // it is in the air for about 1 s
+  body.vx = Math.cos(angle) * speed; body.vz = Math.sin(angle) * speed; body.vy = 11 * Math.sqrt(world.moon ? MOON_PULL : 1);
 }
 
 export function countThings(world: World): number {
@@ -249,7 +282,7 @@ export function startIsland(world: World): void {
  * are heavy enough to tip each other off.
  */
 export function dropFromSky(world: World, wanted?: Kind): Body {
-  const kind = wanted ?? kinds[Math.floor(random(world) * kinds.length)]!;
+  const kind = wanted ?? world.kinds[Math.floor(random(world) * world.kinds.length)]!;
   let pushX = 0, pushZ = 0;
   for (const b of world.bodies) {
     if (!isHere(b)) continue;
@@ -263,5 +296,5 @@ export function dropFromSky(world: World, wanted?: Kind): Body {
     const push = Math.hypot(pushX + thing(kind).weight * x, pushZ + thing(kind).weight * z);
     if (push < best.push) best = { x, z, push };
   }
-  return addThing(world, kind, best.x, SKY_HEIGHT, best.z, random(world) * Math.PI * 2);
+  return fromSky(world, kind, best.x, best.z);
 }

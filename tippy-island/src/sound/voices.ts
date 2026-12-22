@@ -129,6 +129,48 @@ const knocks: Recipe = (luck) => {
   return out;
 };
 
+/** Two snorts through a wet nose, and a bit of a squeal. */
+const snort = (to: Float32Array, luck: Luck, at: number, long: number, pitch: number): void => {
+  const wave = new Wave(), nose = new Filter(640, 4), high = new Filter(1750, 5);
+  add(to, at, long, false, (t, part) => {
+    const rattle = 0.55 + 0.45 * Math.sign(Math.sin(t * 34 * 6.28));
+    const x = wave.buzz(pitch * (1 + 0.35 * part)) * rattle + luck.noise() * 0.5 * rattle;
+    return (nose.band(x) * 1.2 + high.band(x) * 0.7) * Math.min(1, t / 0.012) * (1 - slope(0.65, 1, part));
+  });
+};
+const oink: Recipe = (luck) => {
+  const out = make(0.62, () => 0);
+  snort(out, luck, 0, 0.2, luck.between(165, 195));
+  snort(out, luck, 0.26, 0.3, luck.between(210, 250));
+  return out;
+};
+const longOink: Recipe = (luck) => throat(
+  luck, 2.2,
+  (part, t) => mix(mix(420, 780, slope(0, 0.1, part)), 300, slope(0.2, 1, part)) * (1 + 0.05 * Math.sin(t * 70)),
+  (part) => 1 - 0.6 * slope(0.4, 1, part),
+  (part, t) => Math.min(1, t / 0.03) * (1 - part) ** 1.3,
+);
+
+/** A flat, shaky "baaa". */
+const bleat = (luck: Luck, long: number, from: number, to: number): Float32Array => {
+  const quick = luck.between(8, 9.5);
+  return throat(
+    luck, long,
+    (part, t) => mix(from, to, part) * (1 + 0.05 * Math.sin(t * quick * 6.28)),
+    (part) => slope(0.02, 0.12, part),
+    (part, t) => Math.min(1, t / 0.02) * (0.6 + 0.4 * Math.sin(t * quick * 6.28)) * (1 - slope(0.7, 1, part)),
+  );
+};
+const baa: Recipe = (luck) => bleat(luck, 0.8 * luck.between(0.9, 1.1), luck.between(265, 300), 245);
+const longBaa: Recipe = (luck) => bleat(luck, 2.3, 400, 160);
+
+/** A hollow barrel, knocked once. */
+const bonk: Recipe = (luck) => {
+  const out = make(0.4, () => 0);
+  knock(out, 0, luck, [[210, 14, 1], [435, 12, 0.7], [980, 9, 0.35]], 1);
+  return out;
+};
+
 /** What has no mouth whistles down like a dropped anvil in a cartoon. */
 const whistle: Recipe = (luck) => {
   const wave = new Wave(), high = luck.between(1250, 1450);
@@ -136,9 +178,10 @@ const whistle: Recipe = (luck) => {
     wave.sine(high * 0.26 ** part * (1 + 0.012 * Math.sin(t * 45))) * slope(0, 0.05, part) * (1 - part) ** 1.1);
 };
 
-export const voices = { moo, cluck, howl, creak, rumble, knocks, longMoo, longCluck, longHowl, whistle };
-export type Voice = 'moo' | 'cluck' | 'howl' | 'creak' | 'rumble' | 'knocks';
+export const voices = { moo, cluck, howl, creak, rumble, knocks, oink, baa, bonk, longMoo, longCluck, longHowl, longOink, longBaa, whistle };
+export type Voice = 'moo' | 'cluck' | 'howl' | 'creak' | 'rumble' | 'knocks' | 'oink' | 'baa' | 'bonk';
 /** The long, fading cry of a thing that falls into the clouds. */
 export const cries: Record<Voice, keyof typeof voices> = {
   moo: 'longMoo', cluck: 'longCluck', howl: 'longHowl', creak: 'whistle', rumble: 'whistle', knocks: 'whistle',
+  oink: 'longOink', baa: 'longBaa', bonk: 'whistle',
 };

@@ -137,8 +137,53 @@ const snap: Recipe = (luck) => {
   return make(0.8, (_, __, i) => out[i]! + (leaves[i] ?? 0));
 };
 
+/** Teeth that knock together: bursts of very quick, dry clicks. Loops. */
+const chatter: Recipe = (luck) => {
+  const out = make(1.6, () => 0);
+  for (let burst = 0; burst < 4; burst++) {
+    for (let i = 0; i < 6; i++) {
+      const f = new Filter(luck.between(2100, 2900), 5), g = new Filter(1150, 5), loud = luck.between(0.7, 1);
+      add(out, burst * 0.4 + i * 0.052, 0.03, true, (t) => {
+        const x = t < 0.002 ? luck.noise() * 8 : 0;
+        return (f.band(x) + g.band(x) * 0.6) * Math.exp(-t * 120) * loud;
+      });
+    }
+  }
+  return out;
+};
+const bang: Recipe = (luck) => {
+  const deep = new Wave(), body = new Filter(700, 0.7), tail = new Filter(260, 0.8);
+  return make(1.3, (t, part) => Math.tanh(5 * (deep.sine(48 + 190 * Math.exp(-t * 16)) * Math.exp(-t * 5)
+    + body.band(luck.noise()) * Math.exp(-t * 9) * 2.2 + tail.band(luck.noise()) * Math.exp(-t * 3) * 0.9)) * Math.min(1, t / 0.001) * (1 - part) ** 1.6);
+};
+/** Water that turns to ice: small cracks that run away. */
+const freeze: Recipe = (luck) => {
+  const out = make(0.55, () => 0);
+  for (let i = 0; i < 11; i++) {
+    const own = luck.between(0.8, 1.6), at = (i / 11) ** 1.6 * 0.4;
+    knock(out, at, luck, [[2100 * own, 14, 1], [3900 * own, 14, 0.6]], 1 - i * 0.06);
+  }
+  return out;
+};
+/** A camera: two small clacks. */
+const click: Recipe = (luck) => {
+  const out = make(0.2, () => 0);
+  knock(out, 0, luck, [[1900, 3, 1], [4200, 3, 0.8]], 0.8);
+  knock(out, 0.075, luck, [[1300, 3, 1], [3300, 3, 0.8]], 1);
+  return out;
+};
+/** Three bright bells that go up: a prize. */
+const bells: Recipe = (luck) => {
+  const out = make(1.1, () => 0), own = luck.between(0.99, 1.01);
+  [660, 880, 1320].forEach((tone, i) => {
+    const a = new Wave(), b = new Wave();
+    add(out, i * 0.11, 0.8, false, (t, p) => (a.sine(tone * own) + 0.35 * b.sine(tone * own * 2.76) * Math.exp(-t * 14)) * Math.exp(-t * 6) * (1 - p) * Math.min(1, t / 0.003));
+  });
+  return out;
+};
+
 export const effects = {
-  thud, boing, growl, crackle, bubbles, wind, splash, squelch, pull, pop, splat, gulp, crash, snap,
+  thud, boing, growl, crackle, bubbles, wind, splash, squelch, pull, pop, splat, gulp, crash, snap, chatter, bang, freeze, click, bells,
   fwoosh: air(0.75, (p) => mix(380, 1500, slope(0, 0.4, p)) * (1 - 0.6 * slope(0.45, 1, p)), 1.2, (p) => slope(0, 0.18, p) * (1 - p) ** 1.3),
   hiss: air(1, (p) => mix(3600, 2600, p), 0.8, (p, t) => Math.min(1, t / 0.01) * (1 - p) ** 1.8),
   swoosh: air(0.3, (p) => 600 + 1300 * Math.sin(p * Math.PI), 2, (p) => Math.sin(p * Math.PI)),

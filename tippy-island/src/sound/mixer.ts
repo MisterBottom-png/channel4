@@ -11,11 +11,12 @@ import { voices, type Recipe } from './voices.ts';
 const recipes = { ...voices, ...effects } as Record<SoundName, Recipe>;
 export const soundNames = Object.keys(recipes) as SoundName[];
 const VARIANTS = 4; // of each sound, so 5 chickens are not one machine
-const once: SoundName[] = ['wind', 'crackle', 'bubbles'];
+const once: SoundName[] = ['wind', 'crackle', 'bubbles', 'chatter'];
 /** How strong each sound is as it comes out of its recipe, set by measuring them. */
 const levels: Partial<Record<SoundName, number>> = {
   moo: 1.2, howl: 0.5, creak: 1.8, rumble: 0.9, knocks: 2, longMoo: 0.95, longCluck: 0.75, longHowl: 0.5, whistle: 0.35,
   thud: 0.9, boing: 0.9, growl: 2, crackle: 3, bubbles: 0.7, gulp: 0.8, snap: 2.2, pop: 0.7, hiss: 0.7, pull: 0.8,
+  oink: 1.3, baa: 1.1, bonk: 1.4, longOink: 0.8, longBaa: 0.8, chatter: 1.3, bang: 1, freeze: 0.9, click: 0.9, bells: 0.55,
 };
 
 /** Works a sound out, and makes them all equally strong. */
@@ -52,7 +53,7 @@ interface Sound extends Playing {
   source: AudioBufferSourceNode;
   shake: OscillatorNode; depth: GainNode; bend: GainNode; shaken: GainNode;
   out: GainNode; side: StereoPannerNode;
-  over: Partial<Record<'crackle' | 'bubbles', { source: AudioBufferSourceNode; gain: GainNode }>>;
+  over: Partial<Record<'crackle' | 'bubbles' | 'chatter', { source: AudioBufferSourceNode; gain: GainNode }>>;
   speed: number;
 }
 
@@ -64,6 +65,8 @@ export interface Mixer {
   turn(on: boolean): void;
   slow(on: boolean): void;
   hear(world: World, heard: Heard[], place: Place): void;
+  /** A sound of the page itself: the camera, a prize. It comes from nowhere. */
+  chime(sound: SoundName, loud?: number): void;
   /** Works out one more sound ahead of time. Gives false when all are ready. */
   prepare(): boolean;
   count(): number;
@@ -203,7 +206,7 @@ export function makeMixer(): Mixer {
     glide(s.depth.gain, tone.shakes ? 0.4 : 0, seconds);
     glide(s.shaken.gain, tone.shakes ? 0.6 : 1, seconds);
     glide(s.bend.gain, tone.shakes ? speed * 0.09 : 0, seconds);
-    for (const [name, wanted] of [['crackle', tone.crackles], ['bubbles', tone.bubbles]] as const) {
+    for (const [name, wanted] of [['crackle', tone.crackles], ['bubbles', tone.bubbles], ['chatter', tone.chatters]] as const) {
       let o = s.over[name];
       if (!o && !wanted) continue;
       if (!o) {
@@ -243,6 +246,9 @@ export function makeMixer(): Mixer {
       }
       // The loudest first, so a crowd does not push out what matters.
       for (const h of heard.sort((a, b) => b.loud - a.loud)) play(h, place);
+    },
+    chime(sound, loud = 1) {
+      if (ctx?.state === 'running') play({ sound, speaker: null, x: 0, y: 0, z: 0, loud, pitch: 1 / time }, () => ({ side: 0, near: 1 }));
     },
     prepare() {
       const t = todo.shift();

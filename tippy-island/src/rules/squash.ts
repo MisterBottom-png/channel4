@@ -7,11 +7,11 @@ import type { Body, World } from '../world/world.ts';
 /** Something much heavier lands on an animal: it goes flat, then pops back up. */
 export function squash(world: World, tick: number): void {
   for (const h of world.hits) {
-    if (h.a.gone || h.b.gone || together(h.a, h.b) || Math.abs(h.ny) < 0.45) continue;
+    if (h.soft || h.a.gone || h.b.gone || together(h.a, h.b) || Math.abs(h.ny) < 0.45) continue;
     const [top, under] = h.ny > 0 ? [h.a, h.b] : [h.b, h.a];
     if (!thing(under.kind).legs || under.leaving || mover(top).weight < mover(under).weight * SQUASH_TIMES) continue;
     if (under.flat <= 0) {
-      say(world, 'squashed', under, { from: top.id });
+      say(world, 'squashed', under, { by: top });
       if (!under.lump) layFlat(under);
     }
     under.flat = FLAT_TIME;

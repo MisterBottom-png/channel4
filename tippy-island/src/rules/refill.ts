@@ -1,9 +1,9 @@
 import {
-  COME_BACK, COME_BACK_CHANCE, FEW_EVERY, FEW_THINGS, HOUSE_AFTER, ISLAND_RADIUS, MAX_THINGS, SKY_HEIGHT,
+  COME_BACK, COME_BACK_CHANCE, FEW_EVERY, FEW_THINGS, HOUSE_AFTER, ISLAND_RADIUS, MAX_THINGS,
 } from '../data/numbers.ts';
-import { kinds, thing } from '../data/things.ts';
+import { thing } from '../data/things.ts';
 import { say } from '../world/events.ts';
-import { addThing, between, chance, countThings, isHere, random, type World } from '../world/world.ts';
+import { addThing, between, chance, fromSky, countThings, isHere, random, type World } from '../world/world.ts';
 
 /** Never empty, never too full. */
 export function refill(world: World, tick: number): void {
@@ -15,10 +15,10 @@ export function refill(world: World, tick: number): void {
   if (count >= FEW_THINGS) world.nextFew = Math.max(world.nextFew, world.time + 1);
   else if (world.time >= world.nextFew) {
     world.nextFew = world.time + FEW_EVERY;
-    const animals = kinds.filter((k) => thing(k).legs);
+    const animals = world.kinds.filter((k) => thing(k).legs);
     const kind = animals[Math.floor(random(world) * animals.length)]!;
     const { x, z } = anywhere(world);
-    const b = addThing(world, kind, x, SKY_HEIGHT, z, between(world, 0, 6));
+    const b = fromSky(world, kind, x, z);
     b.chute = true;
     say(world, 'parachute', b);
   }
@@ -27,7 +27,7 @@ export function refill(world: World, tick: number): void {
   else if (world.time - world.lastHouse >= HOUSE_AFTER && count < MAX_THINGS) {
     world.lastHouse = world.time;
     const { x, z } = anywhere(world);
-    say(world, 'newHouse', addThing(world, 'house', x, SKY_HEIGHT, z, between(world, 0, 6)));
+    say(world, 'newHouse', fromSky(world, 'house', x, z));
   }
 }
 
@@ -49,7 +49,7 @@ function comeBack(world: World): void {
   if (i < 0 || countThings(world) >= MAX_THINGS) return;
   const { kind } = world.returns.splice(i, 1)[0]!;
   const { x, z } = action(world);
-  say(world, 'cameBack', addThing(world, kind, x, SKY_HEIGHT, z, between(world, 0, 6)));
+  say(world, 'cameBack', fromSky(world, kind, x, z));
 }
 
 /** Where something happened just now, or else on top of somebody. */

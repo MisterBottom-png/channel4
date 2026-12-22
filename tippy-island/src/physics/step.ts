@@ -1,14 +1,14 @@
 import {
-  CHUTE_SPEED, FLY_HIGH, FLY_LOW, GONE_BELOW, GRAVITY, HARD_HIT, ISLAND_RADIUS, LIMP_TIME, ROLL_GRIP,
-  SMALL_STEPS, STAND_DAMPING, STAND_SPRING, STEP, TOP_SPEED, TOP_SPIN,
+  CHUTE_SPEED, FLY_HIGH, FLY_LOW, GONE_BELOW, HARD_HIT, ISLAND_RADIUS, LIMP_TIME, ROLL_GRIP,
+  SLIPPED_BELOW, SMALL_STEPS, STAND_DAMPING, STAND_SPRING, STEP, TOP_SPEED, TOP_SPIN,
 } from '../data/numbers.ts';
 import { thing } from '../data/things.ts';
 import { say } from '../world/events.ts';
-import { removeThing, type Body, type Hit, type World } from '../world/world.ts';
+import { frozen, hopOff, removeThing, type Body, type Hit, type World } from '../world/world.ts';
 import { eachTouch, findGround, findPairs, newSpeeds, pushApart, turn, type Touch } from './bump.ts';
 import { canFly, follow, liftOf, minds, mover, pushAt, stick, twist, type Lump, type Mover } from './glue.ts';
 import { pullToHand } from './grab.ts';
-import { gravityNow, stepTilt } from './tilt.ts';
+import { gravityNow, pullOf, stepTilt } from './tilt.ts';
 
 const hitPower = new Map<Mover, number>(); // how hard each was hit in this small step
 const FASTEST_HIT_KEPT = 1.5; // slower bumps are of no interest to the rules
@@ -26,14 +26,14 @@ export function stepPhysics(world: World): void {
   const dt = STEP / SMALL_STEPS;
 
   for (let i = 0; i < SMALL_STEPS; i++) {
-    for (const b of bodies) if (!b.rooted && !b.lump) move(b, dt);
+    for (const b of bodies) if (!b.rooted && !b.lump && b.wave <= 0) move(b, dt);
     for (const l of world.lumps) { move(l, dt); follow(l); }
     findPairs(world);
     const pairs = pushApart(0);
     for (const l of world.lumps) follow(l);
     findGround(world);
     pushApart(pairs);
-    for (const b of bodies) if (!b.rooted && !b.lump) forces(world, b, pull, dt);
+    for (const b of bodies) if (!b.rooted && !b.lump && b.wave <= 0) forces(world, b, pull, dt);
     for (const l of world.lumps) { follow(l); lumpForces(world, l, pull, dt); }
     newSpeeds();
     for (const l of world.lumps) follow(l);
@@ -46,6 +46,13 @@ export function stepPhysics(world: World): void {
   for (let i = bodies.length - 1; i >= 0; i--) {
     const b = bodies[i]!;
     b.limp = Math.max(0, b.limp - STEP);
+    if (b.wave > 0 && (b.wave -= STEP) <= 0) hopOff(world, b);
+    if (b.y > -1) b.slipped = false;
+    else if (b.y < SLIPPED_BELOW && !b.slipped && !b.leaving && b.id !== world.hand?.id) {
+      b.slipped = true;
+      const push = b.knocked && world.time - b.knocked.at < 6 ? b.knocked : null;
+      say(world, 'slipped', b, { by: push?.by, how: push?.how });
+    }
     if (b.y > GONE_BELOW || b.id === world.hand?.id) continue;
     if (!b.leaving) say(world, 'fellOff', b);
     removeThing(world, b);
@@ -54,8 +61,8 @@ export function stepPhysics(world: World): void {
 
 function forces(world: World, b: Body, [gx, gy, gz]: readonly number[], dt: number): void {
   const legs = thing(b.kind).legs;
-  const alive = legs || b.powers.has('hungry'); // whatever has a mouth stands up and looks ahead
-  const upright = alive || b.flat > 0 || (thing(b.kind).roots && !b.fallen);
+  const alive = (legs || b.powers.has('hungry')) && !frozen(b); // whatever has a mouth stands up and looks ahead
+  const upright = alive || legs || b.flat > 0 || (thing(b.kind).roots && !b.fallen);
   if (b.id === world.hand?.id) {
     pullToHand(world, b, dt);
     standUp(b, dt);
@@ -108,8 +115,9 @@ function fly(world: World, b: Body, dt: number): void {
   const carries = b.lump ? (b.lump.weight * b.weight * b.lift) / liftOf(b.lump.parts) : b.weight;
   const middle = (FLY_LOW + FLY_HIGH) / 2, swing = (FLY_HIGH - FLY_LOW) / 2;
   const height = b.flyAt ?? middle + swing * Math.sin(world.time * 0.6 + b.id);
-  const wanted = GRAVITY + (Math.max(height, b.middle + 0.3) - b.y) * 9 - b.vy * 5;
-  const up = Math.min(Math.max(wanted, 0) * carries, GRAVITY * b.lift * b.weight);
+  const pull = pullOf(world);
+  const wanted = pull + (Math.max(height, b.middle + 0.3) - b.y) * 9 - b.vy * 5;
+  const up = Math.min(Math.max(wanted, 0) * carries, pull * b.lift * b.weight);
   // In the air there is no grip, so wings also do the steering.
   let ax = (b.goX - b.vx) * 1.5, az = (b.goZ - b.vz) * 1.5;
   const out = Math.hypot(b.x, b.z);
@@ -184,12 +192,25 @@ function facing(b: Body): number {
   return angle * 60 - b.wy * 12;
 }
 
+/** Who is behind this push? If a rock pushes a cow into a wolf, it was the rock. The hardest push of the last 2 seconds counts. */
+function cause(world: World, who: Body, by: Body, speed: number): Body['knocked'] {
+  const lately = (k: Body['knocked']): Body['knocked'] => (k && world.time - k.at < 2 ? k : null);
+  const first = lately(by.knocked), pushed = first && first.by !== who ? first : null;
+  const own = mover(by).weight * speed, behind = pushed && pushed.hard > own ? pushed : null;
+  const hard = behind?.hard ?? own;
+  if ((lately(who.knocked)?.hard ?? 0) >= hard) return null;
+  return { by: behind?.by ?? by, at: world.time, how: behind?.how ?? 'hit', hard };
+}
+
+const isSoft = (b: Body): boolean => thing(b.kind).soft === true;
+
 function noteHits(world: World): void {
   hitPower.clear();
   eachTouch((t) => {
-    hitPower.set(t.ma, (hitPower.get(t.ma) ?? 0) + t.pushN / t.ma.weight);
+    const soft = t.b !== null && (isSoft(t.a) || isSoft(t.b)); // nobody is hurt by a sheep
+    if (!soft) hitPower.set(t.ma, (hitPower.get(t.ma) ?? 0) + t.pushN / t.ma.weight);
     if (!t.b || !t.mb) return;
-    hitPower.set(t.mb, (hitPower.get(t.mb) ?? 0) + t.pushN / t.mb.weight);
+    if (!soft) hitPower.set(t.mb, (hitPower.get(t.mb) ?? 0) + t.pushN / t.mb.weight);
     if (t.hit > FASTEST_HIT_KEPT) keepHit(world, t, t.b);
   });
   for (const b of world.bodies) {
@@ -203,7 +224,12 @@ function noteHits(world: World): void {
 function keepHit(world: World, t: Touch, b: Body): void {
   let hit: Hit | undefined = world.hits.find((h) => h.a === t.a && h.b === b);
   if (hit && hit.speed >= t.hit) return;
-  if (!hit) world.hits.push((hit = { a: t.a, b, nx: 0, ny: 0, nz: 0, speed: 0 }));
+  const causes = [cause(world, t.a, b, t.hit), cause(world, b, t.a, t.hit)] as const;
+  if (causes[0]) t.a.knocked = causes[0];
+  if (causes[1]) b.knocked = causes[1];
+  const [top, under] = t.ny > 0.3 ? [t.a, b] : t.ny < -0.3 ? [b, t.a] : [null, null];
+  if (top?.sky && !under.sky) { top.sky = false; say(world, 'landed', top, { by: under }); }
+  if (!hit) world.hits.push((hit = { a: t.a, b, nx: 0, ny: 0, nz: 0, speed: 0, soft: isSoft(t.a) || isSoft(b) }));
   hit.nx = t.nx; hit.ny = t.ny; hit.nz = t.nz; hit.speed = t.hit;
 }
 
@@ -226,9 +252,15 @@ function noteGround(world: World): void {
   while (standing.size + feet.size !== before) { before = standing.size + feet.size; eachTouch(spread); }
   for (const l of world.lumps) l.offGround = standing.has(l) ? 0 : l.offGround + STEP;
   for (const b of world.bodies) {
-    b.offGround = feet.has(b) ? 0 : b.offGround + STEP;
-    if (b.offGround > 0) continue;
-    b.chute = false;
+    const on = feet.has(b);
+    // Bounces in a row: up into the air again at once.
+    if (b.fell < -1.5 && b.vy > 1.5) b.bounces++;
+    b.rests = on && b.vy < 1 ? b.rests + STEP : 0;
+    if (b.rests > 0.12 || b.id === world.hand?.id) b.bounces = 0;
+    b.fell = b.vy;
+    b.offGround = on ? 0 : b.offGround + STEP;
+    if (!on) continue;
+    b.chute = b.sky = false;
     if (canRoot(world, b)) takeRoot(b);
   }
 }

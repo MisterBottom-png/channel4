@@ -24,11 +24,11 @@ export function makeButtons(slow: (on: boolean) => void, keep30: (on: boolean) =
   };
   snail.addEventListener('click', turnSlow);
   addEventListener('keydown', (e) => {
-    if (e.code !== 'Space' || e.repeat) return;
+    if (e.code !== 'Space' || e.repeat || document.querySelector('dialog[open]')) return;
     e.preventDefault(); // or the last button you clicked is pressed again
     turnSlow();
   });
-  addEventListener('keyup', (e) => { if (e.code === 'Space') e.preventDefault(); });
+  addEventListener('keyup', (e) => { if (e.code === 'Space' && !document.querySelector('dialog[open]')) e.preventDefault(); });
 
   const keep = document.getElementById('keep')!;
   keep.addEventListener('click', () => {
@@ -38,6 +38,11 @@ export function makeButtons(slow: (on: boolean) => void, keep30: (on: boolean) =
     keep30(on);
   });
   document.getElementById('again')!.addEventListener('click', again);
+  const speed = document.getElementById('speed')!, meter = document.getElementById('meter')!;
+  speed.addEventListener('click', () => {
+    meter.hidden = !meter.hidden;
+    speed.setAttribute('aria-pressed', String(!meter.hidden));
+  });
 }
 
 export function makeMeter(read: () => { things: number; tilt: number }): Meter {

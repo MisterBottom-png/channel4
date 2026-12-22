@@ -13,6 +13,7 @@ export const shared = {
   sunView: { value: new THREE.Matrix4() },
   sunPicture: { value: null as THREE.Texture | null },
   shadows: { value: 1 }, // 0 on a slow phone
+  moon: { value: 0 }, // 1 when the moon is on
 };
 
 export const noiseCode = /* glsl */ `
@@ -28,6 +29,7 @@ export const noiseCode = /* glsl */ `
 
 /** Colour from top to bottom, and slow clouds above and far below. */
 export const skyCode = /* glsl */ `
+  uniform float moon;
   vec3 skyAt(vec3 way, float t) {
     float up = way.y;
     vec3 c = up > 0.0
@@ -40,7 +42,13 @@ export const skyCode = /* glsl */ `
     float f = noise(p) * 0.52 + noise(turn * p * 2.1 + 3.7) * 0.3 + noise(turn * turn * p * 4.3 + 8.1) * 0.18;
     float cloud = smoothstep(0.5, 0.68, f);
     vec3 white = mix(vec3(0.86, 0.92, 0.97), vec3(0.98, 0.99, 0.99), smoothstep(0.5, 0.8, f));
-    return mix(c, white, cloud * 0.75 * smoothstep(0.02, 0.25, abs(up)));
+    c = mix(c, white, cloud * 0.75 * smoothstep(0.02, 0.25, abs(up)));
+    if (moon < 0.01) return c;
+    // A soft evening with a few stars, still light enough to see everything.
+    vec3 late = c * mix(vec3(0.62, 0.62, 0.86), vec3(0.36, 0.42, 0.74), clamp(abs(up) * 1.6, 0.0, 1.0));
+    vec2 s = way.xz / (abs(up) + 0.3) * 9.0, f2 = fract(s) - 0.5;
+    late += vec3(1.0, 0.96, 0.8) * step(0.86, hash(floor(s))) * smoothstep(0.06, 0.02, length(f2)) * (1.0 - cloud) * smoothstep(0.05, 0.3, abs(up));
+    return mix(c, late, moon);
   }`;
 
 /** `lit` gives soft light, and things far below fade into the clouds. */

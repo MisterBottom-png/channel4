@@ -5,6 +5,7 @@ import { placeBalls } from '../physics/bump.ts';
 import type { GameEvent } from '../world/events.ts';
 import type { Body, World } from '../world/world.ts';
 import { rgb } from './clay.ts';
+import { coldSmoke, ring, bangPuffs } from './prizes.ts';
 import { burnAndSmoke, drawFlame, drawSmoke } from './flames.ts';
 import { noiseCode, shared } from './light.ts';
 import { Crowd, plainSkin, slimeColor } from './mainShader.ts';
@@ -134,7 +135,7 @@ export class Puffs {
       const dust = { type: 'smoke', from: '#f4ecd8', to: '#ffffff' } as const;
       switch (e.name) {
         case 'splash': splash(this, e); break;
-        case 'steam': this.cloud(20, e, 1.3, { type: 'smoke', from: '#ffffff', to: '#eef7fb', vy: 4, size: 0.5, grow: 1, life: 1.3 }); break;
+        case 'steam': case 'thawed': this.cloud(20, e, 1.3, { type: 'smoke', from: '#ffffff', to: '#eef7fb', vy: 4, size: 0.5, grow: 1, life: 1.3 }); break;
         case 'gotPower': this.cloud(10, e, 1 + e.size * 0.6, { from: powerSpec(e.power!).color, to: '#ffffff', vy: 3, size: 0.15 }); break;
         case 'burntOut': this.cloud(9, e, 1, { type: 'smoke', from: '#4b454f', to: '#97929b', vy: 3, size: 0.4, grow: 0.7, life: 1.2 }); break;
         case 'squashed': this.cloud(10, { ...e, y: 0.3 }, 2, { ...dust, vy: 1.2, size: 0.3, grow: 0.4 }); break;
@@ -144,6 +145,9 @@ export class Puffs {
         case 'glued': this.cloud(12, e, 1, { from: slimeColor, to: slimeColor, vy: 3, size: 0.13, falls: true }); break;
         case 'glueLost': case 'melted': case 'washed': case 'brokeApart': case 'pulledOff':
           this.cloud(12, e, 1.4, { from: slimeColor, to: slimeColor, vy: 4, size: 0.14, falls: true }); break;
+        case 'froze': this.cloud(12, e, 1 + e.size, { from: '#bfeaff', to: '#ffffff', vy: 3, size: 0.13, falls: true }); break;
+        case 'bang': bangPuffs(this, e); this.break(e); break;
+        case 'shout': ring(this, e); break;
         default:
       }
     }
@@ -156,6 +160,7 @@ export class Puffs {
     this.last = world.time;
     burnAndSmoke(this, world, dt);
     drip(this, world, dt);
+    coldSmoke(this, world, dt);
     for (const b of world.bodies) {
       if (b.powers.has('sticky') && Math.random() < dt * (2 + b.reach * 2)) {
         this.add({ ...spotOn(b, -0.3), size: any(0.08, 0.15), life: 1, falls: true, from: slimeColor, to: slimeColor });

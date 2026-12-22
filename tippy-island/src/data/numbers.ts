@@ -52,6 +52,22 @@ export const HOUSE_AFTER = 60;
 export const FLY_LOW = 3;
 export const FLY_HIGH = 6;
 
+// Step 6, from the plan.
+export const ICE_GRIP = 0.03; // slides at about 2 degrees
+export const PHOTO_AFTER = 0.2; // seconds after it happened, when the mess looks best
+export const PHOTO_SIZE = 512;
+export const STICKER_SHOWS = 2; // seconds in the corner
+// The plan leaves these open.
+export const MOON_PULL = 0.22; // part of the normal gravity when the moon is on
+export const SOFT_BOUNCE = 0.85; // things that land on something soft
+export const BANG_REACH = 5;
+export const BANG_HIT = 45; // weight x speed of a hit that sets a barrel off
+export const BANG_BURNS = 2; // seconds a barrel burns before it goes off
+export const BANG_FUSE = 0.3; // seconds until the barrel next to it goes too
+export const SHOUT_REACH = 4;
+export const SLIPPED_BELOW = -2; // under this height it is lost, unless it can fly
+export const WAVE_TIME = 0.8; // seconds the oldest thing waves before it jumps off
+
 // Step 5, from the plan.
 export const MOST_SOUNDS = 12; // at the same time, with the wind
 export const WINGS_SHAKE = 6; // times a second

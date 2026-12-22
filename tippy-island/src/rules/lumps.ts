@@ -1,10 +1,11 @@
 import { LUMP_BREAK, MELT_TIME, WEAK_HOP, WEAK_HOP_EVERY } from '../data/numbers.ts';
 import { powerNames, powerSpec } from '../data/powers.ts';
 import {
-  addSpeedToAll, canFly, detach, lumpOf, mover, spotNow, together, unglue, type Lump,
+  addSpeedToAll, canFly, changeShape, detach, lumpOf, mover, spotNow, together, unglue, type Lump,
 } from '../physics/glue.ts';
 import { say, type EventName } from '../world/events.ts';
 import type { Body, World } from '../world/world.ts';
+import { addPower } from './powers.ts';
 
 // How a lump comes apart: water, fire, a very hard hit, or you pull.
 
@@ -12,7 +13,7 @@ import type { Body, World } from '../world/world.ts';
 function fallApart(world: World, lump: Lump, name: EventName): void {
   for (const g of lump.glue) {
     const [x, y, z] = spotNow(g.a, g.onA);
-    say(world, name, g.a, { from: g.b.id, count: lump.parts.length, x, y, z });
+    say(world, name, g.a, { by: g.b, count: lump.parts.length, x, y, z });
   }
   unglue(world, lump, () => true);
 }
@@ -26,12 +27,12 @@ export function washGlue(world: World, b: Body): void {
 /** A very hard hit breaks the glue of the part that was hit. */
 export function breakGlue(world: World): void {
   for (const h of world.hits) {
-    if (h.a.gone || h.b.gone || together(h.a, h.b)) continue;
+    if (h.soft || h.a.gone || h.b.gone || together(h.a, h.b)) continue;
     const wa = mover(h.a).weight, wb = mover(h.b).weight;
     if (((wa * wb) / (wa + wb)) * h.speed <= LUMP_BREAK) continue;
     for (const [hit, by] of [[h.a, h.b], [h.b, h.a]] as const) {
       if (!hit.lump) continue;
-      say(world, 'brokeApart', hit, { from: by.id, count: hit.lump.parts.length });
+      say(world, 'brokeApart', hit, { by, count: hit.lump.parts.length });
       detach(world, hit);
     }
   }
@@ -40,6 +41,8 @@ export function breakGlue(world: World): void {
 /** Fire spreads through a lump and melts the glue after a while. */
 export function meltGlue(world: World, tick: number): void {
   for (const lump of [...world.lumps]) {
+    const icy = lump.parts.find((p) => p.powers.has('ice'));
+    if (icy && lump.parts.some((p) => p.powers.has('fire'))) { addPower(world, icy, 'fire'); continue; }
     // Something new was glued on: it gets what the others already have.
     for (const power of powerNames) {
       if (!powerSpec(power).shared) continue;
@@ -48,7 +51,8 @@ export function meltGlue(world: World, tick: number): void {
       for (const p of lump.parts) {
         if (p.powers.has(power)) continue;
         p.powers.set(power, from.powers.get(power)!);
-        if (power === 'fire') say(world, 'caughtFire', p, { power, from: from.id });
+        if (power === 'ice') changeShape(p);
+        if (power === 'fire') say(world, 'caughtFire', p, { power, by: from });
       }
     }
     lump.heat = lump.parts.some((p) => p.powers.has('fire')) ? lump.heat + tick : 0;

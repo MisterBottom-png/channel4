@@ -1,8 +1,10 @@
 import { RULE_STEPS, STEP } from '../data/numbers.ts';
 import type { World } from '../world/world.ts';
+import { bang } from './bang.ts';
 import { burn } from './burn.ts';
 import { eat } from './eat.ts';
 import { breakGlue, meltGlue, weakHops } from './lumps.ts';
+import { loud } from './loud.ts';
 import { panic } from './panic.ts';
 import { groundPowers, timers } from './powers.ts';
 import { refill } from './refill.ts';
@@ -20,6 +22,7 @@ export function runRules(world: World): void {
   smash(world);
   squash(world, TICK);
   breakGlue(world);
+  bang(world, TICK);
   world.hits.length = 0;
   groundPowers(world);
   wet(world);
@@ -28,5 +31,6 @@ export function runRules(world: World): void {
   walk(world, TICK);
   weakHops(world, TICK);
   panic(world, TICK);
+  loud(world, TICK);
   refill(world, TICK);
 }

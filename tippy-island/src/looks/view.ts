@@ -1,8 +1,9 @@
 import * as THREE from 'three';
-import { ISLAND_RADIUS } from '../data/numbers.ts';
+import { ISLAND_RADIUS, PHOTO_SIZE } from '../data/numbers.ts';
 import type { Kind } from '../data/things.ts';
 import type { Point } from '../physics/grab.ts';
 import { tiltDegrees } from '../physics/tilt.ts';
+import type { Scene } from '../stickers/photo.ts';
 import type { Body, World } from '../world/world.ts';
 import { Cast } from './cast.ts';
 import { Flat, islandMeshes, Traces } from './ground.ts';
@@ -20,6 +21,10 @@ export interface View {
   simpler(): void;
   /** A picture of one thing, for the shelf. */
   picture(kind: Kind): string;
+  /** A photo with a second camera, of what was drawn last. Gives a JPEG as text. */
+  photo(world: World, scene: Scene): Promise<string>;
+  /** Where you see a thing now, in pixels. */
+  screenAt(b: Body): { x: number; y: number };
   /** What the last picture cost. */
   cost(): { calls: number; triangles: number };
   draw(world: World, between: number, aimedAt: Body | null): void;
@@ -107,6 +112,7 @@ export function makeView(canvas: HTMLCanvasElement): View {
     const dt = Math.min(Math.max(world.time - lastTime, 0), 0.05);
     lastTime = world.time;
     shared.time.value = world.time % 1000;
+    shared.moon.value += ((world.moon ? 1 : 0) - shared.moon.value) * Math.min(1, dt * 3);
     cast.shake *= Math.exp(-dt * 9);
     cast.begin();
     flat.begin();
@@ -157,6 +163,62 @@ export function makeView(canvas: HTMLCanvasElement): View {
     }
     pen.putImageData(image, 0, 0);
     return paper.toDataURL();
+  }
+
+  const lens = new THREE.PerspectiveCamera(34, 1, 0.5, 260);
+  let film: THREE.WebGLRenderTarget | null = null;
+
+  /** From the side you look from, but turned if somebody stands in the way. */
+  function placeLens(world: World, s: Scene): void {
+    const far = (s.wide / Math.sin((lens.fov * Math.PI) / 360)) * 1.02;
+    const middle = new THREE.Vector3(s.x, s.y, s.z), off = Math.hypot(s.x, s.z), over = off > ISLAND_RADIUS - 1 && s.y < 0.3;
+    let best = Infinity;
+    const eye = new THREE.Vector3(), spot = new THREE.Vector3(), line = new THREE.Vector3();
+    for (const turned of [0, 0.5, -0.5, 1, -1, 2, -2, 3.1]) {
+      // What falls past the edge is seen from outside.
+      const angle = (over && off > 1 ? Math.atan2(s.x, s.z) : yaw) + turned, up = over ? 0.42 : s.wide > 7 ? 0.62 : 0.38;
+      eye.set(Math.sin(angle) * Math.cos(up), Math.sin(up), Math.cos(angle) * Math.cos(up)).multiplyScalar(far).add(middle);
+      let bad = Math.abs(turned) * 0.2;
+      if (s.faces) bad += 0.8 * Math.max(0, 0.75 - s.faces.x * Math.sin(angle) - s.faces.z * Math.cos(angle));
+      line.copy(middle).sub(eye).normalize();
+      for (const b of world.bodies) {
+        spot.set(b.x, b.y, b.z);
+        if (spot.distanceTo(middle) < s.wide) continue; // it belongs to the photo
+        const along = spot.sub(eye).dot(line);
+        if (along < 0 || along > far - s.wide * 0.7) continue;
+        const beside = Math.sqrt(Math.max(spot.lengthSq() - along * along, 0));
+        bad += Math.max(0, 1 - beside / (b.reach + s.wide * 0.5)) * 3;
+      }
+      if (bad < best) { best = bad; lens.position.copy(eye); }
+    }
+    island.localToWorld(lens.position);
+    lens.up.set(0, 1, 0);
+    lens.lookAt(island.localToWorld(middle));
+    lens.updateMatrixWorld();
+  }
+
+  async function photo(world: World, s: Scene): Promise<string> {
+    const wide = PHOTO_SIZE;
+    film ??= new THREE.WebGLRenderTarget(wide, wide, { samples: 4 });
+    placeLens(world, s);
+    renderer.setRenderTarget(film);
+    renderer.clear();
+    renderer.render(scene, lens);
+    renderer.setRenderTarget(null);
+    const dots = new Uint8Array(wide * wide * 4);
+    await renderer.readRenderTargetPixelsAsync(film, 0, 0, wide, wide, dots); // does not stop the game
+    const paper = document.createElement('canvas');
+    paper.width = paper.height = wide;
+    const pen = paper.getContext('2d')!, image = pen.createImageData(wide, wide);
+    for (let y = 0; y < wide; y++) image.data.set(dots.subarray((wide - 1 - y) * wide * 4, (wide - y) * wide * 4), y * wide * 4);
+    pen.putImageData(image, 0, 0);
+    return paper.toDataURL('image/jpeg', 0.82);
+  }
+
+  function screenAt(b: Body): { x: number; y: number } {
+    seen.set(b.x, b.y, b.z);
+    island.localToWorld(seen).project(camera);
+    return { x: (seen.x * 0.5 + 0.5) * width, y: (0.5 - seen.y * 0.5) * height };
   }
 
   function simpler(): void {
@@ -226,7 +288,7 @@ export function makeView(canvas: HTMLCanvasElement): View {
   }
 
   return {
-    resize, simpler, picture, draw, thingAt, handPoint, groundAt, hear,
+    resize, simpler, picture, photo, screenAt, draw, thingAt, handPoint, groundAt, hear,
     cost: () => ({ calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }),
     turn(dx, dy) {
       yaw -= dx * 0.006;

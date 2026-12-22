@@ -3,7 +3,7 @@ import { powerSpec, type Power } from '../data/powers.ts';
 import { gapToPoint } from '../physics/bump.ts';
 import { addSpeed, changeShape, isHeld, lumpOf, mover } from '../physics/glue.ts';
 import { say } from '../world/events.ts';
-import type { Body, World } from '../world/world.ts';
+import { frozen, type Body, type World } from '../world/world.ts';
 import { washGlue } from './lumps.ts';
 
 /** Shared powers belong to a whole lump, all others to one part. */
@@ -13,7 +13,11 @@ const holders = (b: Body, power: Power): Body[] => (powerSpec(power).shared ? [.
 export function addPower(world: World, b: Body, power: Power, from: Body | null = null): void {
   if (b.gone || b.leaving) return;
   const all = holders(b, power);
+  // Fire and ice meet: the ice melts and leaves it wet.
+  if ((power === 'fire' && b.powers.has('ice')) || (power === 'ice' && b.powers.has('fire'))) { thaw(world, b); return; }
   if (power === 'water') washGlue(world, b);
+  const { cancels } = powerSpec(power);
+  if (cancels && b.powers.has(cancels)) { takePower(world, b, cancels); return; }
   // Fire and water meet: both are gone.
   const enemy = power === 'fire' ? 'water' : power === 'water' ? 'fire' : null;
   if (enemy && b.powers.has(enemy)) {
@@ -32,8 +36,21 @@ function addOne(world: World, b: Body, power: Power, from: Body | null): void {
   if (!isNew) return;
   if (power === 'wings' || power === 'hungry') b.rooted = false; // pulls itself out of the ground
   if (power === 'hungry') b.full = 0;
+  if (power === 'loud') b.shout = 0.15;
   changeShape(b);
-  say(world, power === 'fire' && from ? 'caughtFire' : 'gotPower', b, { power, from: from?.id ?? 0 });
+  say(world, power === 'fire' && from ? 'caughtFire' : 'gotPower', b, { power, by: from });
+  if (frozen(b) && (power === 'ice' || power === 'water')) say(world, 'froze', b);
+}
+
+function thaw(world: World, b: Body): void {
+  const all = [...lumpOf(b)];
+  say(world, 'thawed', b);
+  for (const p of all) {
+    for (const old of ['fire', 'ice'] as const) if (p.powers.delete(old)) say(world, 'lostPower', p, { power: old });
+    changeShape(p);
+  }
+  washGlue(world, b);
+  for (const p of all) addPower(world, p, 'water');
 }
 
 export function takePower(world: World, b: Body, power: Power): void {
@@ -68,7 +85,7 @@ export function splash(world: World, x: number, y: number, z: number, from: Body
     m.left = 0;
     count++;
   }
-  say(world, 'splash', null, { x, y, z, count, from: from?.id ?? 0 });
+  say(world, 'splash', null, { x, y, z, count, by: from });
   for (const b of near) addPower(world, b, 'water');
 }
 

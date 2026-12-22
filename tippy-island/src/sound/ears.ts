@@ -20,6 +20,7 @@ export interface Tone {
   bubbles: boolean;
   growls: boolean;
   boings: boolean;
+  chatters: boolean;
 }
 
 export interface Heard {
@@ -31,7 +32,7 @@ export interface Heard {
 }
 
 export function toneOf(b: Body): Tone {
-  const tone: Tone = { pitch: 1, shakes: 0, crackles: false, bubbles: false, growls: false, boings: false };
+  const tone: Tone = { pitch: 1, shakes: 0, crackles: false, bubbles: false, growls: false, boings: false, chatters: false };
   for (const name of b.powers.keys()) {
     const p = powerSpec(name);
     tone.pitch *= p.voicePitch ?? 1;
@@ -48,6 +49,8 @@ export function hitTone(weight: number, speed: number): { loud: number; pitch: n
     pitch: Math.min(Math.max(1.9 * weight ** -0.24 * (8 / Math.max(speed, 1)) ** 0.15, 0.4), 2),
   };
 }
+
+const SHOUT = 1.7;
 
 interface Known { speakAt: number; vx: number; vy: number; vz: number; hitAt: number; cried: boolean }
 
@@ -101,7 +104,9 @@ export class Ears {
 
   /** A thing uses its voice. In a lump all of them do, at once. */
   private speak(b: Body, loud = 1, pitch = 1): void {
-    for (const p of lumpOf(b)) {
+    // Each sound of a loud thing pushes others away, so the game says when it makes one.
+    if (b.powers.has('loud') && loud < SHOUT) return;
+    for (const p of loud < SHOUT ? lumpOf(b) : [b]) {
       if (this.spoke.has(p) || this.known.get(p.id)?.cried) continue;
       this.spoke.add(p);
       this.list.push({ sound: thing(p.kind).voice, speaker: p, x: p.x, y: p.y, z: p.z, loud, pitch: pitch * this.between(0.94, 1.07) });
@@ -162,17 +167,21 @@ export class Ears {
       case 'gotPower':
         if (e.power === 'fire') this.effect('fwoosh', e, 0.9);
         else if (e.power === 'sticky') this.effect('squelch', e, 0.8);
-        else if (e.power !== 'water') this.effect('pop', e, 0.7, e.power === 'giant' ? 0.6 : 1);
+        else if (e.power === 'ice') this.effect('freeze', e, 0.7, 1.2);
+        else if (e.power !== 'water') this.effect('pop', e, 0.7, e.power === 'giant' ? 0.6 : e.power === 'tiny' ? 1.7 : 1);
         if (b) this.speak(b);
         break;
       case 'caughtFire': this.effect('fwoosh', e, 0.8); if (b) this.speak(b); break;
       case 'lostPower': this.effect('pop', e, 0.5, 0.75); break;
       case 'burntOut': this.effect('puff', e, 0.7); break;
       case 'splash': this.effect('splash', e, 1); break;
-      case 'steam': this.effect('hiss', e, 0.7); break;
+      case 'shout': if (b) this.speak(b, SHOUT); break;
+      case 'bang': this.effect('bang', e, 1.5, e.size ** -0.5); break;
+      case 'froze': this.effect('freeze', e, 0.9, e.size ** -0.4); break;
+      case 'steam': case 'thawed': this.effect('hiss', e, 0.7); break;
       case 'squashed': this.effect('splat', e, 1, e.size ** -0.7); if (b) this.speak(b, 0.9, 1.35); break;
       case 'poppedUp': this.effect('pop', e, 0.8, e.size ** -0.7); break;
-      case 'smashed': this.effect(e.kind === 'house' ? 'crash' : 'snap', e, 1.2, e.size ** -0.5); break;
+      case 'smashed': if (e.how !== 'bang') this.effect(e.kind === 'house' ? 'crash' : 'snap', e, 1.2, e.size ** -0.5); break;
       case 'ate': {
         const eater = findBody(world, e.from);
         this.effect('gulp', eater ?? e, 1, (eater?.size ?? 1) ** -0.7);

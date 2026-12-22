@@ -1,7 +1,7 @@
 import { CHASE_SPEED, FLY_HIGH, HOP_EVERY, HUNT_FROM, ISLAND_RADIUS, LUMP_SPIN, PULL_SPEED } from '../data/numbers.ts';
 import { thing } from '../data/things.ts';
 import { addSpeed, isHeld, minds, type Lump } from '../physics/glue.ts';
-import { between, chance, type Body, type World } from '../world/world.ts';
+import { between, chance, frozen, type Body, type World } from '../world/world.ts';
 import { wants } from './eat.ts';
 
 /** What each thing does by itself: stroll, stop, or go after food. */
@@ -9,7 +9,7 @@ export function walk(world: World, tick: number): void {
   for (const b of world.bodies) {
     const { legs, walkSpeed } = thing(b.kind);
     b.think -= tick;
-    if (b.flat > 0 || b.leaving || isHeld(world, b)) { b.goX = b.goZ = 0; continue; }
+    if (b.flat > 0 || b.leaving || isHeld(world, b) || frozen(b)) { b.goX = b.goZ = 0; continue; }
     if (b.panic > 0) continue; // the panic rule steers
 
     const food = findFood(world, b);
@@ -80,7 +80,7 @@ export const homeward = (b: Body): number => Math.atan2(-b.x, -b.z);
 
 function findFood(world: World, b: Body): Body | null {
   const hungry = b.powers.has('hungry');
-  if (!hungry && !thing(b.kind).hunter) return null;
+  if (!hungry && !thing(b.kind).hunter && !thing(b.kind).glutton) return null;
   let best: Body | null = null, bestFar = hungry ? Infinity : HUNT_FROM;
   for (const o of world.bodies) {
     // It does not look for things that hang in the air or fall past the edge.

@@ -69,13 +69,13 @@ test('a giant cow is half as high, a flying one shakes 6 times a second, and one
   assert.ok(tone('fire').pitch > 1 && tone('fire').crackles);
 });
 
-test('every power changes the voice, except sticky, which lets the whole lump speak at once', () => {
+test('every power changes the voice, except sticky and loud, which change who hears it', () => {
   const world = quiet();
   const plain = toneOf(addThing(world, 'wolf', 5, 0, 0));
   for (const power of powerNames) {
     const b = addThing(world, 'wolf', 0, 0, 0);
     addPower(world, b, power);
-    if (power === 'sticky') assert.deepEqual(toneOf(b), plain); else assert.notDeepEqual(toneOf(b), plain, power);
+    if (power === 'sticky' || power === 'loud') assert.deepEqual(toneOf(b), plain); else assert.notDeepEqual(toneOf(b), plain, power);
   }
   const w = quiet(), cow = addThing(w, 'cow', 0, 0, 0);
   addPower(w, cow, 'sticky');

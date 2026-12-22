@@ -19,6 +19,7 @@ export interface Face {
 
 const cream = '#fff3df', brown = '#8f5234', pink = '#f5a9a0', dark = '#3b2b2c';
 const grey = '#7587a6', pale = '#dfe4ec', bark = '#96613c', leaf = '#4fae4b', leafTop = '#7cc84f';
+const piggy = '#f79bab', wool = '#fffaf0';
 const red = '#e2483a', wall = '#f9dc9f', stone = '#9a9ca8';
 
 export const recipes: Record<Kind, Recipe & { face: Face }> = {
@@ -123,6 +124,55 @@ export const recipes: Record<Kind, Recipe & { face: Face }> = {
     ],
     face: { eye: [0.55, 1.78, 1.6], eyeSize: 0.34, eyeOut: 0.12, ownEyes: false, mouth: [0, 0.98, 1.6], mouthSize: 1.02, wing: [1.6, 2.1, 0], wingSize: 2, top: 3.5 },
   },
+  pig: {
+    cell: 0.118,
+    parts: [
+      { egg: [0.6, 0.56, 0.86], at: [0, 0.7, -0.06], color: piggy },
+      { egg: [0.42, 0.4, 0.38], at: [0, 0.86, 0.72], color: piggy, melt: 0.16, head: 1 },
+      { at: [0, 0.78, 1.0], to: [0, 0.78, 1.2], r: 0.22, r2: 0.2, color: '#e8768d', melt: 0.05, head: 1 },
+      { egg: [0.055, 0.085, 0.06], at: [0.085, 0.79, 1.39], color: '#8c3348', paint: true, both: true },
+      { at: [0.24, 1.14, 0.66], to: [0.36, 1.32, 0.8], r: 0.13, r2: 0.05, color: '#e8768d', melt: 0.04, both: true, head: 1 },
+      { at: [0.32, 0.12, 0.42], to: [0.32, 0.4, 0.4], r: 0.14, r2: 0.17, color: piggy, melt: 0.08, both: true, leg: 1 },
+      { at: [0.32, 0.12, -0.5], to: [0.32, 0.4, -0.46], r: 0.14, r2: 0.17, color: piggy, melt: 0.08, both: true, leg: -1 },
+      { at: [0, 0.84, -0.88], to: [0.09, 1.02, -1.02], r: 0.07, color: '#e8768d', melt: 0.03, tail: 1 },
+      { at: [0.09, 1.02, -1.02], to: [-0.06, 1.12, -1.08], r: 0.065, color: '#e8768d', melt: 0.03, tail: 1 },
+      { egg: [1, 0.13, 2], at: [0, 0.02, 0], color: '#a3475c', paint: true },
+    ],
+    face: { eye: [0.18, 1.02, 1.0], eyeSize: 0.12, eyeOut: 0.32, ownEyes: true, mouth: [0, 0.62, 1.12], mouthSize: 0.36, wing: [0.45, 1.05, -0.05], wingSize: 1.15, top: 1.35 },
+  },
+  barrel: {
+    cell: 0.093,
+    parts: [
+      { at: [0, 0.2, 0], to: [0, 1.15, 0], r: 0.43, color: '#e0503a' },
+      { egg: [0.55, 0.62, 0.55], at: [0, 0.68, 0], color: '#e0503a', melt: 0.06 },
+      { box: [2, 0.3, 2], at: [0, -0.27, 0], round: 0.02, color: '#b63a2b', cut: true, melt: 0.03 },
+      { box: [2, 0.3, 2], at: [0, 1.64, 0], round: 0.02, color: '#b63a2b', cut: true, melt: 0.03 },
+      { box: [2, 0.06, 2], at: [0, 0.3, 0], round: 0.02, color: '#4a4350', paint: true },
+      { box: [2, 0.06, 2], at: [0, 1.08, 0], round: 0.02, color: '#4a4350', paint: true },
+      // A bang painted on it, so you know.
+      { egg: [0.27, 0.12, 0.4], at: [0, 0.7, 0.45], color: '#ffd23e', paint: true },
+      { egg: [0.12, 0.26, 0.4], at: [0, 0.7, 0.45], color: '#ffd23e', paint: true },
+      { at: [0, 1.3, 0], to: [0.1, 1.52, 0.02], r: 0.055, color: '#fff3df', melt: 0.02 },
+      { egg: [0.09, 0.09, 0.09], at: [0.11, 1.57, 0.02], color: '#ffb02e', melt: 0.01 },
+    ],
+    face: { eye: [0.19, 0.95, 0.42], eyeSize: 0.13, eyeOut: 0.3, ownEyes: false, mouth: [0, 0.55, 0.48], mouthSize: 0.34, wing: [0.42, 0.85, 0], wingSize: 1, top: 1.4 },
+  },
+  sheep: {
+    cell: 0.135,
+    parts: [
+      { egg: [0.62, 0.56, 0.78], at: [0, 0.86, -0.08], color: wool },
+      // Wool: many soft bumps.
+      ...([[0.36, 1.2, 0.3], [0.4, 1.22, -0.3], [0.58, 0.88, 0.02], [0.52, 0.8, 0.46], [0.5, 0.8, -0.5], [0.22, 1.3, 0], [0.24, 1.05, -0.78], [0.26, 0.7, -0.78], [0.3, 0.62, 0.36], [0.32, 0.6, -0.3]] as P3[])
+        .map((at): Part => ({ egg: [0.25, 0.23, 0.25], at, color: wool, melt: 0.05, both: true })),
+      { egg: [0.3, 0.33, 0.34], at: [0, 1.12, 0.84], color: '#4d4350', melt: 0.05, head: 1 },
+      { egg: [0.28, 0.18, 0.24], at: [0, 1.42, 0.72], color: wool, melt: 0.05, head: 1 },
+      { egg: [0.2, 0.075, 0.1], at: [0.38, 1.2, 0.76], roll: -0.5, color: '#4d4350', melt: 0.04, both: true, head: 1 },
+      { at: [0.28, 0.12, 0.36], to: [0.28, 0.5, 0.34], r: 0.105, color: '#4d4350', melt: 0.03, both: true, leg: 1 },
+      { at: [0.28, 0.12, -0.44], to: [0.28, 0.5, -0.42], r: 0.105, color: '#4d4350', melt: 0.03, both: true, leg: -1 },
+      { egg: [0.16, 0.16, 0.18], at: [0, 1.0, -0.98], color: wool, melt: 0.04, tail: 1 },
+    ],
+    face: { eye: [0.15, 1.2, 1.1], eyeSize: 0.115, eyeOut: 0.36, ownEyes: true, mouth: [0, 0.98, 1.12], mouthSize: 0.3, wing: [0.5, 1.15, -0.05], wingSize: 1.2, top: 1.6 },
+  },
 };
 
 const tooth = (x: number, y: number, way: number): Part =>
@@ -174,6 +224,16 @@ export const extras = {
       { egg: [0.35, 3, 3], at: [0, 2.2, 0], color: '#ffffff', paint: true },
       { egg: [0.4, 3, 3], at: [1.25, 2.2, 0], color: '#ffffff', paint: true, both: true },
       { at: [1.1, 2.5, 0], to: [0.12, 0.05, 0], r: 0.09, color: '#fff6e6', melt: 0.05, both: true },
+    ],
+  },
+  // What a loud thing wears on its head. Points forward.
+  horn: {
+    cell: 0.21,
+    parts: [
+      { at: [0, 0, -0.55], to: [0, 0, 0.75], r: 0.14, r2: 0.66, color: '#ff4f3e' },
+      { egg: [0.62, 0.62, 0.42], at: [0, 0, 1.3], color: '#7a1420', cut: true, melt: 0.04 },
+      { ring: [0.68, 0.68, 0.1], at: [0, 0, 1.0], color: '#fff3df', melt: 0.03 },
+      { at: [0, -0.2, -0.25], to: [0, -0.55, -0.2], r: 0.1, color: '#4a4350', melt: 0.03 },
     ],
   },
   piece: { cell: 0.25, parts: [{ box: [0.5, 0.3, 0.4], at: [0, 0, 0], round: 0.14, color: '#ffffff' }] },

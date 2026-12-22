@@ -3,27 +3,55 @@
 <head>
 <meta charset="utf-8">
 <title>Tippy Island</title>
-<meta name="claude:search" content="A small 3D toy island in the sky that tips towards heavy things. Drop a cow, wolf, chicken, tree, rock or house on it, give them fire, water, wings, giant size, hunger, bounce or glue, throw them, and watch the chaos. A physics sandbox game in soft clay, still being built.">
+<meta name="claude:search" content="A small 3D toy island in the sky that tips towards heavy things. Drop a cow, wolf, chicken, tree, rock or house on it, give them fire, water, wings, giant size, hunger, bounce or glue, throw them, and watch the chaos. A physics sandbox game in soft clay, with a sticker book of 40 photos and prizes to win.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 </head>
 <body>
 <canvas id="island" aria-label="The island"></canvas>
 <div id="top">
-  <p id="meter">Starting…</p>
+  <p id="meter" hidden></p>
   <div id="tools">
+    <button id="open" type="button" aria-label="Sticker book" title="Sticker book">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8c-3-3-8-3-12-2v19c4-1 9-1 12 2 3-3 8-3 12-2V6c-4-1-9-1-12 2zM16 8v19"/><path fill="currentColor" stroke-width="1.5" d="M22 10l1.3 2.7 3 .4-2.2 2 .6 3-2.7-1.5-2.7 1.5.6-3-2.2-2 3-.4z"/></svg>
+      <span id="badge" hidden></span>
+    </button>
     <button id="slow" type="button" aria-pressed="false" aria-label="Slow motion" title="Slow motion (Space)">
       <svg viewBox="0 0 48 32" width="38" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 28h33c6 0 8-4 8-9v-5M44 14l3-7M44 14l-4-7"/><path d="M8 28a12 12 0 1 1 22 0M25 24a6 6 0 1 0-7 2"/></svg>
     </button>
     <button id="sound" type="button" aria-pressed="true" aria-label="Sound" title="Sound">
       <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M4 12h5l7-6v20l-7-6H4z"/><path class="loud" d="M21 11c3 3 3 7 0 10M25 7c5 5 5 13 0 18"/><path class="quiet" d="M22 12l7 8M29 12l-7 8"/></svg>
     </button>
-    <button id="keep" type="button" aria-pressed="false">Keep 30</button>
-    <button id="again" type="button">Start again</button>
   </div>
 </div>
-<p id="hint" hidden>Drag wings onto the cow, and listen.</p>
+<div id="corner" role="status" hidden></div>
 <div id="shelf"></div>
 <div id="ghost" hidden></div>
+<div id="guide" hidden></div>
+<dialog id="book" aria-label="Sticker book">
+  <header><h1>Sticker book</h1><p><b id="count"></b> <span id="next"></span></p><button class="close" type="button" aria-label="Close">
+    <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M8 8l16 16M24 8L8 24"/></svg></button></header>
+  <div id="stickers"></div>
+  <footer>
+    <p>Your book is kept in this browser, on this device.</p>
+    <button id="save" type="button">Save my book</button>
+    <button id="load" type="button">Load my book</button>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+    <p id="note" role="status"></p>
+    <details><summary>Test tools</summary>
+      <button id="again" type="button">New island</button>
+      <button id="keep" type="button" aria-pressed="false">Keep 30</button>
+      <button id="speed" type="button" aria-pressed="false">Show speed</button>
+    </details>
+  </footer>
+</dialog>
+<dialog id="one" aria-labelledby="oneName">
+  <div id="onePhoto"></div>
+  <h2 id="oneName"></h2>
+  <p id="oneNote" role="status"></p>
+  <button id="keep1" type="button">Save photo</button>
+  <button id="again1" type="button">New photo</button>
+  <button class="close" type="button">Back</button>
+</dialog>
 <button id="play" type="button"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M10 7l15 9-15 9z"/></svg>Play</button>
 <script type="module" src="/src/main.ts"></script>
 </body>
