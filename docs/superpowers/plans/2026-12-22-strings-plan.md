@@ -2,7 +2,7 @@
 
 Date: 2026-12-22
 Spec: [Strings: design](../specs/2026-12-22-strings-design.md)
-Status: waiting for review
+Status: steps 1 to 4 built, waiting for the first look
 
 Each step ends with passing tests and its own commit. Logic is written test
 first. Everything goes in `strings/`, and no Channel 4 file changes.
@@ -13,7 +13,7 @@ first. Everything goes in `strings/`, and no Channel 4 file changes.
 |---|---|
 | Drawing | Three.js 0.187.0, from the jsDelivr CDN |
 | Hand tracking | `@mediapipe/tasks-vision` 1.2.3 and `hand_landmarker.task`, kept in `strings/vendor/` with their license files |
-| Models | MakeHuman `base.obj`, `default.mhskel` and `default_weights.mhw` (CC0), from commit `a8bc2d54ff0ac92e78ff71431b1023eda42bf482` |
+| Models | MakeHuman `base.obj`, `default.mhskel`, `default_weights.mhw` and two adult body shape files (CC0), from commit `a8bc2d54ff0ac92e78ff71431b1023eda42bf482` |
 | Model script | Python 3 with numpy |
 | Tests | `node --test`, and the installed Playwright |
 

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Strings</title>
+<meta name="claude:search" content="An interactive 3D art piece. A big white hand on a black stand holds a small white human figure by forty strings. Drag the hand to swing the figure and pull a finger to lift its strings. Dark, quiet, like a marionette sculpture.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  p { position: fixed; left: 24px; right: 24px; bottom: 28px; margin: 0; text-align: center; pointer-events: none;
+      font: 400 17px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #cfc9c2; transition: opacity 1.6s; }
+  p.gone { opacity: 0; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="scene" aria-label="A large white hand holding a small figure on strings"></canvas>
+<p id="note" role="status">Loading</p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

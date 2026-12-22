@@ -82,8 +82,9 @@ touch screen twist to tilt. With a mouse, the scroll wheel tilts.
 
 **How the big hand answers.** The wrist stays fixed to the stand, as in the
 reference pictures. Up and down makes the post longer or shorter. Left and
-right turns the hand around the post. Tilt rolls it. Curling a finger lifts or
-drops the strings tied to that finger. Movement is smoothed, and its speed is
+right turns the hand around the post and leans the post a little, so that the hand
+clearly goes that way. Tilt rolls it. Curling a finger takes in its strings and
+lifts what hangs from them. Movement is smoothed, and its speed is
 capped so bad tracking cannot fling the figure.
 
 ## Look
@@ -121,13 +122,16 @@ strings/
     settings.js   every number that needs tuning
     camera.js     camera picture -> HandPose
     pointer.js    touch and mouse -> HandPose
-    hand.js       HandPose -> big hand, post and string tie points
+    handmath.js   HandPose -> big hand, post and string tie points
+    hand.js       hand math -> the hand's skin
+    strings.js    which point of the figure hangs from which point of the hand
     puppet.js     physics of the figure and strings
-    figure.js     physics points -> the figure's skin
+    figure.js     body parts -> the figure's skin
+    math.js       small vector and rotation helpers
     story.js      stages, wake, strain and endings
     look.js       lights, glow, floor and view
     sound.js      all sound
-  models/         hand.glb, figure.glb
+  models/         hand.glb, figure.glb, rig.json (joints and tie points)
   vendor/         MediaPipe files and hand model
   tools/          script that makes the two models
   tests/
@@ -145,8 +149,9 @@ or the page, so they can be tested alone.
 
 ### Physics
 
-A small solver written for this piece: weighted points joined by fixed-length
-links, with limits on how joints bend. Strings are links that can go slack but
+A small solver written for this piece: 17 solid body parts joined at the
+joints, with limits on how each joint bends. The floor and the post are solid.
+Body parts do not collide with each other. Strings are links that can go slack but
 cannot stretch. The solver runs at a fixed rate, separate from the drawing
 rate.
 

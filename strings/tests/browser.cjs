@@ -1,0 +1,123 @@
+// Opens the piece in a real browser and uses it with real mouse and touch
+// input. Needs Playwright and `npm install`. Pictures go to tests/pictures/.
+const { chromium } = require('playwright');
+const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
+
+const root = path.join(__dirname, '..'), shots = path.join(__dirname, 'pictures');
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.glb': 'model/gltf-binary' };
+const CDN = 'https://cdn.jsdelivr.net/npm/three@0.187.0/';
+
+async function open(browser, base, options = {}, before = null) {
+  const page = await (await browser.newContext({ viewport: { width: 900, height: 700 }, ...options })).newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !/ReadPixels/.test(m.text())) errors.push(m.text()); });
+  await page.route(`${CDN}**`, (r) => r.fulfill({ path: path.join(root, 'node_modules/three', r.request().url().slice(CDN.length)),
+    contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' } }));
+  if (before) await page.addInitScript(before);
+  await page.goto(`${base}/#test`);
+  return { page, errors };
+}
+const ready = (page) => page.waitForFunction(() => window.strings, null, { timeout: 30000 });
+const pose = (page) => page.evaluate(() => structuredClone(window.strings.pointer.pose));
+// Stop the live loop and play an exact number of steps, so slow machines agree.
+const play = (page, steps) => page.evaluate((n) => { strings.pause(); strings.run(n); strings.look.render(); }, steps);
+const shot = (page, name) => page.screenshot({ path: path.join(shots, `${name}.png`) });
+
+async function looks(browser, base, name, width, height) {
+  const { page, errors } = await open(browser, base, { viewport: { width, height } });
+  await ready(page);
+  for (const [kind, wake] of [['dark', 0], ['glow', 1]]) {
+    await page.evaluate((w) => strings.setWake(w), wake);
+    await play(page, 1);
+    const spots = await page.evaluate(() => {
+      const { hand, puppet, look } = strings;
+      return [...hand.tips(), hand.pos[0], ...puppet.bodies.map((b) => b.x), [hand.post.x, 0, 0]].map((p) => look.toScreen(p));
+    });
+    assert.ok(spots.every(([x, y]) => x > 0 && x < width && y > 0 && y < height), 'something is out of view');
+    await shot(page, `${name}-${kind}`);
+  }
+  assert.deepEqual(errors, []);
+}
+
+const jobs = {
+  'looks right in a wide window, dark and glowing': (browser, base) => looks(browser, base, 'wide', 1280, 800),
+  'looks right in a tall window, dark and glowing': (browser, base) => looks(browser, base, 'tall', 390, 780),
+  async 'mouse: dragging moves the hand, a finger drag lifts its strings, the wheel tilts'(browser, base) {
+    const { page, errors } = await open(browser, base);
+    await ready(page);
+    const palm = await page.evaluate(() => strings.look.toScreen(strings.hand.pos[1]));
+    await page.mouse.move(...palm);
+    await page.mouse.down();
+    await page.mouse.move(palm[0] - 90, palm[1] + 40, { steps: 5 });
+    await page.mouse.up();
+    let now = await pose(page);
+    assert.ok(now.x < -0.2 && now.y < -0.05, JSON.stringify(now));
+    await page.mouse.wheel(0, 200);
+    await page.waitForFunction(() => strings.pointer.pose.tilt > 0.1);
+    await play(page, 200);
+    await shot(page, 'mouse-moved');
+    const own = (f) => page.evaluate((f) => {
+      const all = strings.strings.flatMap((s, k) => (s.hand.finger === f ? [strings.puppet.tie(k)[1]] : []));
+      return all.reduce((a, b) => a + b, 0) / all.length;
+    }, f);
+    const low = await own(1), tip = await page.evaluate(() => strings.look.toScreen(strings.hand.tips()[1]));
+    await page.mouse.move(...tip);
+    const finger = await page.evaluate((t) => strings.pickFinger(...t), tip);
+    await page.mouse.down();
+    await page.mouse.move(tip[0], tip[1] + 140, { steps: 5 });
+    now = await pose(page);
+    assert.ok(finger >= 1 && now.curls[finger] === 1, `finger ${finger}: ${now.curls}`);
+    await play(page, 200);
+    await shot(page, 'mouse-curl');
+    if (finger === 1) assert.ok(await own(1) > low + 0.2);
+    await page.mouse.up();
+    assert.deepEqual((await pose(page)).curls, [0, 0, 0, 0, 0]);
+    assert.ok(await page.evaluate(() => document.getElementById('note').classList.contains('gone')));
+    assert.deepEqual(errors, []);
+  },
+  async 'touch: one finger moves, two fingers tilt'(browser, base) {
+    const { page, errors } = await open(browser, base, { viewport: { width: 390, height: 780 }, hasTouch: true, isMobile: true });
+    await ready(page);
+    const cdp = await page.context().newCDPSession(page);
+    const touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], id) => ({ x, y, id })) });
+    await touch('touchStart', [[200, 600]]);
+    await touch('touchMove', [[260, 560]]);
+    await page.waitForFunction(() => strings.pointer.pose.x > 0.2 && strings.pointer.pose.y > 0.1, null, { timeout: 8000 });
+    await touch('touchStart', [[260, 560], [100, 560]]);
+    await touch('touchMove', [[260, 640], [100, 560]]);
+    await page.waitForFunction(() => Math.abs(strings.pointer.pose.tilt) > 0.2, null, { timeout: 8000 });
+    await touch('touchEnd', []);
+    await page.waitForFunction(() => !strings.pointer.pose.present, null, { timeout: 8000 });
+    await play(page, 60);
+    await shot(page, 'touch');
+    assert.deepEqual(errors, []);
+  },
+  async 'without 3D, a plain message shows'(browser, base) {
+    const { page } = await open(browser, base, {}, () => { HTMLCanvasElement.prototype.getContext = () => null; });
+    await page.waitForFunction(() => /cannot show 3D/.test(document.getElementById('note').textContent), null, { timeout: 15000 });
+  },
+  async 'when a model is missing, the page says so'(browser, base) {
+    const { page } = await open(browser, base, {}, () => {
+      const real = window.fetch;
+      window.fetch = (u, ...a) => (String(u.url ?? u).includes('rig.json') ? Promise.resolve(new Response('', { status: 404 })) : real(u, ...a));
+    });
+    await page.waitForFunction(() => /did not load/.test(document.getElementById('note').textContent), null, { timeout: 15000 });
+  },
+};
+
+(async () => {
+  fs.mkdirSync(shots, { recursive: true });
+  const server = http.createServer((q, r) => {
+    const file = path.join(root, path.normalize(q.url.split('?')[0]).replace(/\/$/, '/index.html'));
+    fs.readFile(file, (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': types[path.extname(file)] || 'text/plain' }); r.end(b); });
+  });
+  await new Promise((done) => server.listen(0, done));
+  const base = `http://localhost:${server.address().port}`, browser = await chromium.launch();
+  const results = await Promise.all(Object.entries(jobs).map(([name, job]) =>
+    job(browser, base).then(() => [true, name], (e) => [false, `${name}\n    ${e.message}`])));
+  for (const [ok, name] of results) console.log(ok ? 'ok    ' : 'FAIL  ', name);
+  await browser.close();
+  server.close();
+  process.exit(results.every(([ok]) => ok) ? 0 : 1);
+})();

@@ -1,0 +1,59 @@
+// Every number that needs tuning lives here. Lengths are scene units
+// (the figure is 5.3 tall), times are seconds, angles are degrees.
+
+export const HAND = {
+  postX: 3.3,            // where the stand is
+  postHeight: 5.2,
+  wristFromPost: 1.15,   // how far the wrist sits in front of the post
+  rise: 0.7,             // highest and lowest travel of the hand
+  drop: 1.9,
+  yaw: 20,               // left and right: turn around the post...
+  lean: 9,               // ...and lean of the whole post
+  roll: 26,
+  wristBend: 23,         // resting shape, as in the reference pictures
+  fingerRest: [[-4, 4, 6], [10, 14, 8], [13, 14, 9], [17, 16, 10], [22, 18, 10]],
+  fingerCurl: [[14, 26, 30], [38, 52, 34], [38, 52, 34], [38, 52, 34], [38, 50, 34]],
+  pull: 1.35,            // how much string a full curl takes in
+  follow: 9,             // how quickly the hand answers (higher is quicker)
+  maxSpeed: 3.2,         // pose units per second
+};
+
+export const PUPPET = {
+  gravity: 13,
+  rate: 60,              // steps per second
+  substeps: 14,
+  airDrag: 1.4,
+  spinDrag: 0.9,
+  jointDrag: 5,          // stiffness of a limp body: higher swings less
+  limitSoftness: 2e-4,
+  floorGrip: 0.7,
+  postRadius: 0.34,
+  maxSpeed: 40,
+};
+
+// Joint limits: [bend back, bend forward, twist, sideways].
+export const LIMITS = {
+  abdomen: [-22, 30, 14, 14],
+  chest: [-22, 26, 14, 12],
+  neck: [-32, 25, 25, 18],
+  head: [-38, 22, 35, 18],
+  upperarm: [-75, 120, 45, 60],
+  forearm: [-48, 95, 30, 4],
+  hand: [-45, 50, 12, 18],
+  thigh: [-24, 105, 25, 32],
+  shin: [-135, 3, 5, 4],
+  foot: [-38, 22, 8, 12],
+};
+
+// The resting shape in the air: [bend, twist, sideways] per joint.
+export const HANGING = {
+  abdomen: [-14, 0, 0], chest: [-16, 0, 0], neck: [-24, 0, 0], head: [-30, 0, 0],
+  upperarm: [-52, 0, 0], forearm: [-20, 0, 0], hand: [-8, 0, 0],
+  thigh: [-10, 0, 0], shin: [-50, 0, 0], foot: [-26, 0, 0],
+};
+export const HANGING_AT = [-0.35, 3.3, 0.05];   // where the pelvis is
+
+export const STRINGS = {
+  head: 3, chest: 5, abdomen: 4, pelvis: 4, upperarm: 2, forearm: 1, hand: 1,
+  thigh: 4, shin: 3, foot: 1,                     // 40 with both sides counted
+};
