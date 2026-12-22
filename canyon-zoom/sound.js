@@ -1,12 +1,12 @@
 // Sound for the ride: looping nature recordings and one piece of soft guitar music. The mix follows the camera.
 // Nothing is downloaded or played until the visitor turns sound on.
-const LOOP = { river: 22, lake: 36.5, falls: 24.5, wind: 42.5, birds: 48.5, paper: 19.5, music: 114.743 }, NAMES = Object.keys(LOOP);   // loop lengths in seconds
+const LOOP = { river: 22, lake: 36.5, falls: 24.5, wind: 42.5, birds: 48.5, paper: 19.5, chimes: 46.5, whale: 25, music: 114.743 }, NAMES = Object.keys(LOOP);   // loop lengths in seconds
 const PAD = .1;                                         // each file has this much spare audio at both ends, outside the loop
 const smooth = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 let ctx, out, muffle, pan, room, air, was = 0, lastBoom = -9, gain = {}, ready, on = false, pace = 0, musicAt = 0;
 
 // how loud each sound is, s metres down the river, moving at a pace from 0 to 1
-const RING = 222, END = 296, near = (s, at, w) => Math.exp(-(((s - at) / w) ** 2));   // RING: the stone ring, END: back at the carving
+const RING = 222, END = 342, near = (s, at, w) => Math.exp(-(((s - at) / w) ** 2));   // RING: the stone ring, END: back at the carving
 function day(s, pace) {
   const sheets = smooth(.6, 3, s) * (1 - smooth(34, 66, s)), open = smooth(96, 146, s);
   return {
@@ -15,14 +15,14 @@ function day(s, pace) {
     falls: .78 * smooth(70, 172, s) ** 2,
     wind: .34 + .20 * open + .55 * pace + 1.1 * near(s, 214, 15) * Math.min(1, pace * 3),
     birds: .05 * smooth(48, 80, s) + .30 * smooth(108, 160, s),
-    paper: .80 * sheets * smooth(.05, .7, pace),
+    paper: .80 * sheets * smooth(.05, .7, pace), chimes: 0, whale: 0,
     music: .85 + .35 * smooth(112, 176, s)
   };
 }
 function mix(s, pace) {
   const m = day(s, pace), hush = 1 - .9 * near(s, 211, 7);       // the music holds its breath just before the ring
   if (s >= RING) {
-    const home = smooth(END - 26, END, s), a = day(0, pace), night = { river: 0, lake: .34, falls: 0, wind: .20 + .45 * pace + 1.1 * near(s, 214, 15) * Math.min(1, pace * 3), birds: 0, paper: 0, music: 1.45 };
+    const home = smooth(END - 26, END, s), a = day(0, pace), night = { river: 0, lake: .34, falls: 0, wind: .20 + .45 * pace + 1.1 * near(s, 214, 15) * Math.min(1, pace * 3), birds: 0, paper: 0, chimes: .34, whale: .85 * smooth(230, 248, s) * (1 - smooth(300, 326, s)), music: 1.40 };
     for (const n in m) m[n] = night[n] + (a[n] - night[n]) * home;
   }
   m.music *= hush; return m;
@@ -36,7 +36,7 @@ function boom(size) {
   f.frequency.setValueAtTime(260, t); f.frequency.exponentialRampToValueAtTime(2600, t + .45); f.frequency.exponentialRampToValueAtTime(180, t + 2.2);
   h.gain.setValueAtTime(.0001, t); h.gain.exponentialRampToValueAtTime(.42 * size, t + .4); h.gain.exponentialRampToValueAtTime(.0001, t + 2.3); n.connect(f).connect(h); h.connect(muffle); h.connect(room); n.start(t);
 }
-function echo() {                                       // a soft canyon echo, for the birds and the paper
+function echo() {                                       // a soft canyon echo, for the birds, the paper and the whale
   const n = ctx.sampleRate * 2.2 | 0, b = ctx.createBuffer(2, n, ctx.sampleRate);
   for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 3.2; }
   const v = ctx.createConvolver(); v.buffer = b; return v;
@@ -54,7 +54,7 @@ async function start() {
     const r = await fetch('data/' + n + '.mp3'); if (!r.ok) throw Error(n + ' ' + r.status);
     const buf = await ctx.decodeAudioData(await r.arrayBuffer()), src = ctx.createBufferSource(), g = gain[n] = ctx.createGain();
     src.buffer = buf; src.loop = true; src.loopStart = PAD; src.loopEnd = PAD + LOOP[n]; g.gain.value = 0; src.connect(g);
-    if (n === 'birds') { g.connect(pan); pan.connect(muffle); pan.connect(room); } else { g.connect(muffle); if (n === 'paper') g.connect(room); }
+    if (n === 'birds') { g.connect(pan); pan.connect(muffle); pan.connect(room); } else { g.connect(muffle); if (n === 'paper' || n === 'whale') g.connect(room); }
     src.start(0, PAD + (n === 'music' ? 0 : Math.random() * LOOP[n]));
   };
   await Promise.all(NAMES.filter(n => n !== 'music').map(load));
