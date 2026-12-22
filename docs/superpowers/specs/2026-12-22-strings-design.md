@@ -136,6 +136,9 @@ strings/
     figure.js     body parts -> the figure's skin
     math.js       small vector and rotation helpers
     story.js      stages, wake, strain and endings
+    moves.js      what the figure does by itself, standing up and walking
+    ropes.js      strings after they are cut
+    play.js       joins hand, puppet and story into one step
     look.js       lights, glow, floor and view
     sound.js      all sound
   models/         hand.glb, figure.glb, rig.json (joints and tie points)
@@ -147,7 +150,7 @@ strings/
 Each frame goes in one direction:
 
 ```
-camera or pointer -> hand -> puppet -> story -> figure, look, sound
+camera or pointer -> play (hand -> puppet -> story) -> figure, look, sound
 ```
 
 `story.js` sends its wishes for the figure (how awake, which movement) to
@@ -168,8 +171,8 @@ easy way to cut strings. It needs little else that a library offers.
 
 The figure "wakes" through muscles: each joint is pulled toward a target pose
 with a strength that comes from the wake value. At strength 0 it is limp.
-Walking away uses a set walk movement at full strength, with the hips guided
-along a path so it cannot fall over.
+Standing up and walking away are set movements that replace the physics for that
+part. The foot on the floor stays in place and carries the body forward.
 
 ### Models
 

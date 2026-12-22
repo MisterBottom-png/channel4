@@ -96,9 +96,8 @@ export function makeLook(canvas, settings) {
 
   // Strings are thin ribbons that always face the viewer and sag when slack.
   const BITS = 10;
-  let lines = null, count = 0;
+  let lines = null;
   function makeLines(n) {
-    count = n;
     const geo = new THREE.BufferGeometry(), index = [];
     geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * (BITS + 1) * 6), 3).setUsage(THREE.DynamicDrawUsage));
     for (let k = 0; k < n; k++) for (let i = 0; i < BITS; i++) {
@@ -110,30 +109,40 @@ export function makeLook(canvas, settings) {
     lines.frustumCulled = false;
     scene.add(lines);
   }
-  const side = new THREE.Vector3(), along = new THREE.Vector3(), eye = new THREE.Vector3(), at = new THREE.Vector3();
-  // `list` holds { from, to, slack } per string. A null entry is not drawn.
+  const side = new THREE.Vector3(), along = new THREE.Vector3(), eye = new THREE.Vector3();
+  // Each entry is { slot, from, to, slack } for a whole string, or
+  // { slot, points, thin } for a cut piece. Slots not named are not drawn.
+  const dots = Array.from({ length: BITS + 1 }, () => new THREE.Vector3());
   function drawLines(list) {
     const buf = lines.geometry.attributes.position, arr = buf.array;
+    arr.fill(0);
     // Never thinner than about one pixel, or it would flicker.
     const thin = Math.max(0.0085, 0.55 * pixel);
-    for (let k = 0; k < count; k++) {
-      const l = list[k];
-      let o = k * (BITS + 1) * 6;
-      if (!l) { arr.fill(0, o, o + (BITS + 1) * 6); continue; }
-      along.set(l.to[0] - l.from[0], l.to[1] - l.from[1], l.to[2] - l.from[2]);
-      const span = along.length() || 1, sag = Math.sqrt(Math.max(l.slack, 0) * span * 0.375);
-      eye.set((l.from[0] + l.to[0]) / 2, (l.from[1] + l.to[1]) / 2, (l.from[2] + l.to[2]) / 2).sub(camera.position);
-      side.crossVectors(along, eye).normalize();
+    for (const l of list) {
+      if (l.points) dots.forEach((d, i) => d.set(...l.points[i]));
+      else sag(l);
+      const half = thin * (l.thin ?? 1);
+      let o = l.slot * (BITS + 1) * 6;
       for (let i = 0; i <= BITS; i++) {
-        const t = i / BITS, bow = 4 * t * (1 - t) * sag, dir = k % 2 ? 1 : -1;
-        at.set(l.from[0] + along.x * t, l.from[1] + along.y * t, l.from[2] + along.z * t)
-          .addScaledVector(side, bow * 0.4 * dir);
-        at.y -= bow * 0.35;
-        arr[o++] = at.x - side.x * thin; arr[o++] = at.y - side.y * thin; arr[o++] = at.z - side.z * thin;
-        arr[o++] = at.x + side.x * thin; arr[o++] = at.y + side.y * thin; arr[o++] = at.z + side.z * thin;
+        along.subVectors(dots[Math.min(i + 1, BITS)], dots[Math.max(i - 1, 0)]);
+        side.crossVectors(along, eye.subVectors(dots[i], camera.position)).normalize();
+        const p = dots[i];
+        arr[o++] = p.x - side.x * half; arr[o++] = p.y - side.y * half; arr[o++] = p.z - side.z * half;
+        arr[o++] = p.x + side.x * half; arr[o++] = p.y + side.y * half; arr[o++] = p.z + side.z * half;
       }
     }
     buf.needsUpdate = true;
+  }
+  function sag(l) {
+    along.set(l.to[0] - l.from[0], l.to[1] - l.from[1], l.to[2] - l.from[2]);
+    const deep = Math.sqrt(Math.max(l.slack, 0) * (along.length() || 1) * 0.375);
+    eye.set(...l.from).sub(camera.position);
+    side.crossVectors(along, eye).normalize();
+    dots.forEach((d, i) => {
+      const t = i / BITS, bow = 4 * t * (1 - t) * deep;
+      d.set(l.from[0] + along.x * t, l.from[1] + along.y * t, l.from[2] + along.z * t).addScaledVector(side, bow * (l.slot % 2 ? 0.4 : -0.4));
+      d.y = Math.max(d.y - bow * 0.35, 0.02);
+    });
   }
 
   const focus = new THREE.Vector3(0.15, 3.5, 0), away = new THREE.Vector3(-0.1, 0.13, 1).normalize();
@@ -163,10 +172,11 @@ export function makeLook(canvas, settings) {
     post.rotation.z = p.lean;
     post.scale.y = p.height;
   }
-  // 0 is full black, 1 is the full orange glow.
-  function setWake(w) {
+  // `w`: 0 is full black, 1 is the full orange glow. `light` dims everything.
+  function setWake(w, light = 1) {
+    renderer.toneMappingExposure = light;
     const e = w * w * (3 - 2 * w);
-    glow.material.uniforms.wake.value = e;
+    glow.material.uniforms.wake.value = e * light;
     rim.intensity = 1.1 * e;
     rimLow.intensity = 6 * e;
     floor.material.emissiveIntensity = e;

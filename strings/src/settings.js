@@ -31,15 +31,15 @@ export const PUPPET = {
   limitSoftness: 2e-4,
   floorGrip: 0.7,
   postRadius: 0.34,
-  maxSpeed: 40,
+  maxSpeed: 18,
 };
 
 // Joint limits: [bend back, bend forward, twist, sideways].
 export const LIMITS = {
   abdomen: [-22, 30, 14, 14],
   chest: [-22, 26, 14, 12],
-  neck: [-32, 25, 25, 18],
-  head: [-38, 22, 35, 18],
+  neck: [-32, 25, 35, 18],
+  head: [-38, 22, 50, 18],
   upperarm: [-75, 120, 45, 60],
   forearm: [-48, 95, 30, 4],
   hand: [-45, 50, 12, 18],
@@ -67,4 +67,25 @@ export const HOLDERS = {
   'upperarm.L': [0], 'forearm.L': [0], 'hand.L': [0],
   'thigh.L': [1], 'shin.L': [2], 'foot.L': [2],
   'thigh.R': [3], 'shin.R': [4], 'foot.R': [4],
+};
+
+export const STORY = {
+  activeSpeed: 0.25,     // hand speed that counts as full play
+  stillSpeed: 0.06,      // below this the hand is calm
+  wakeTime: 45,          // seconds of full play until fully awake
+  wakingAt: 0.3,
+  calmTime: 8,           // calm for this long while it pulls: it is set down
+  feetTime: 1.5,         // or feet on the floor for this long
+  fastFrom: 1.0,         // hand speed where force begins...
+  fastFull: 2.5,         // ...and where it is full
+  holdForce: 0.6,        // force of holding all fingers closed
+  strainTime: 2.2,       // seconds of full force that fill the strain
+  strainRest: 4,         // seconds of calm that empty it
+  snapFaster: 0.1,       // each snapped string makes the next come sooner
+  lastSnap: 28,          // when this many are gone, the rest go together
+  heave: [2.6, 0.9],     // seconds between pulls, and how long one lasts
+  heaveWeight: 1.3,      // extra weight during a pull
+  heaveDrag: [0.10, 0.30],  // how far a pull drags the big hand, sideways and down
+  lower: 2.4, stand: 3.6, look: 2.8, walk: 7.5,      // parts of being set down
+  fall: 4, dark: 3, fadeOut: 1.6, fadeIn: 1.8,
 };

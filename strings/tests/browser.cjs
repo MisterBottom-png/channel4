@@ -138,6 +138,45 @@ const jobs = {
     assert.ok(now.turn < -0.3 && now.x === 0, JSON.stringify(now));
     assert.deepEqual(errors, []);
   },
+  async 'story: set down, it stands, walks off, and the controls come back'(browser, base) {
+    const { page, errors } = await open(browser, base, { viewport: { width: 640, height: 480 } });
+    await ready(page);
+    await page.evaluate(() => { strings.pause(); strings.story.jump('waking'); strings.setWake(0.8); });
+    await play(page, 200);
+    await shot(page, 'story-waking');
+    await page.evaluate(() => strings.story.jump('pulling'));
+    await play(page, 30);
+    await shot(page, 'story-pulling');
+    await page.evaluate(() => strings.story.jump('setdown'));
+    for (const [name, steps] of [['lowered', 140], ['rising', 130], ['standing', 160], ['walking', 210]]) {
+      await play(page, steps);
+      await shot(page, `story-${name}`);
+    }
+    assert.ok(await page.evaluate(() => document.getElementById('controls').classList.contains('away')));
+    await play(page, 600);
+    assert.deepEqual(await page.evaluate(() => [strings.story.state.stage, document.getElementById('controls').classList.contains('away')]), ['hanging', false]);
+    assert.deepEqual(errors, []);
+  },
+  async 'story: forced, the strings snap and it falls'(browser, base) {
+    const { page, errors } = await open(browser, base, { viewport: { width: 640, height: 480 } });
+    await ready(page);
+    const push = (seconds) => page.evaluate((n) => {
+      strings.pause();
+      for (let i = 0; i < n * 60 && strings.story.state.stage === 'pulling'; i++) {
+        const t = window.t = (window.t ?? 0) + 1 / 60;
+        strings.play.advance({ x: Math.sin(t * 5) > 0 ? 0.8 : -0.8, y: Math.sin(t * 3.7) > 0 ? 0.6 : 0, tilt: 0, turn: 0, curls: [0, 0, 0, 0, 0] });
+      }
+      strings.run(1);
+      return strings.story.state.stage;
+    }, seconds);
+    await page.evaluate(() => strings.story.jump('pulling'));
+    await push(9);
+    await shot(page, 'story-snapping');
+    assert.equal(await push(60), 'broken');
+    await play(page, 100);
+    await shot(page, 'story-broken');
+    assert.deepEqual(errors, []);
+  },
   async 'without 3D, a plain message shows'(browser, base) {
     const { page } = await open(browser, base, {}, () => { HTMLCanvasElement.prototype.getContext = () => null; });
     await page.waitForFunction(() => /cannot show 3D/.test(document.getElementById('note').textContent), null, { timeout: 15000 });

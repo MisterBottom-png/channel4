@@ -2,7 +2,7 @@
 
 Date: 2026-12-22
 Spec: [Strings: design](../specs/2026-12-22-strings-design.md)
-Status: steps 1 to 4 built, waiting for the first look
+Status: steps 1 to 5 built
 
 Each step ends with passing tests and its own commit. Logic is written test
 first. Everything goes in `strings/`, and no Channel 4 file changes.

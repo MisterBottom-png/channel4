@@ -19,13 +19,13 @@ export function makeHand(rig, settings = HAND) {
   const now = restPose(), speed = { x: 0, y: 0, tilt: 0, turn: 0, curls: [0, 0, 0, 0, 0] };
   const local = joints.map(() => NONE), rot = joints.map(() => NONE), pos = joints.map((j) => j.at);
   const post = { x: settings.postX, height: settings.postHeight, lean: 0, yaw: 0, roll: 0 };
-  let ties = [], anchors = [], before = null;
+  let ties = [], anchors = [], before = null, drag = [0, 0];      // how far the figure drags the hand
 
   function place() {
-    const h = now.y >= 0 ? now.y * settings.rise : now.y * settings.drop;
+    const x = now.x + drag[0], y = now.y + drag[1], h = y >= 0 ? y * settings.rise : y * settings.drop;
     post.height = settings.postHeight + h;
-    post.lean = -rad(settings.lean) * now.x;
-    post.yaw = rad(settings.yaw) * now.x + rad(settings.turn) * now.turn;
+    post.lean = -rad(settings.lean) * x;
+    post.yaw = rad(settings.yaw) * x + rad(settings.turn) * now.turn;
     post.roll = rad(settings.roll) * now.tilt;
     const lean = spin(Z, post.lean), base = qmul(qmul(lean, spin(UP, post.yaw)), spin(X, post.roll));
     const top = add([settings.postX, 0, 0], turn(lean, [0, post.height, 0]));
@@ -70,11 +70,12 @@ export function makeHand(rig, settings = HAND) {
     return [next, clamp((v - w * t) * e, -settings.maxSpeed, settings.maxSpeed)];
   }
 
-  function update(pose, dt, drag = [0, 0]) {
+  function update(pose, dt, dragged = [0, 0]) {
+    drag = dragged;
     const ok = (n) => (Number.isFinite(n) ? n : 0);
     const old = { ...now, curls: [...now.curls] };
     const goal = {
-      x: clamp(ok(pose.x), -1, 1) + drag[0], y: clamp(ok(pose.y), -1, 1) + drag[1],
+      x: clamp(ok(pose.x), -1, 1), y: clamp(ok(pose.y), -1, 1),
       tilt: clamp(ok(pose.tilt), -1, 1), turn: clamp(ok(pose.turn), -1, 1) };
     for (const k of ['x', 'y', 'tilt', 'turn']) [now[k], speed[k]] = ease(now[k], speed[k], goal[k], dt);
     for (let f = 0; f < 5; f++) {
@@ -98,6 +99,13 @@ export function makeHand(rig, settings = HAND) {
   place();
   return {
     joints, local, rot, pos, post, now, skin, update,
+    // Back to the resting shape at once. Only for when nobody can see it.
+    reset() {
+      Object.assign(now, restPose());
+      Object.assign(speed, { x: 0, y: 0, tilt: 0, turn: 0, curls: [0, 0, 0, 0, 0] });
+      drag = [0, 0]; before = null;
+      place();
+    },
     setTies(list) { ties = list; anchors = ties.map(skin); return anchors; },
     fingerOf(tie) {
       let best = 0;

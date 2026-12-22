@@ -1,9 +1,7 @@
 // Starts everything and runs the frame loop.
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { HAND, PUPPET } from './settings.js';
-import { makeHand } from './handmath.js';
-import { makePuppet } from './puppet.js';
-import { tieStrings, START } from './strings.js';
+import { HAND } from './settings.js';
+import { makePlay, STEP } from './play.js';
 import { makePointer } from './pointer.js';
 import { makeControls } from './controls.js';
 import { makeHandModel } from './hand.js';
@@ -19,7 +17,8 @@ async function start() {
   let look;
   try {
     look = makeLook(canvas, HAND);
-  } catch {
+  } catch (e) {
+    console.error(e);
     note.textContent = 'This browser cannot show 3D, which this piece needs. Try another browser or device.';
     return;
   }
@@ -30,14 +29,11 @@ async function start() {
       return r.json();
     })]);
 
-  const hand = makeHand(rig.hand);
-  const strings = tieStrings(rig, hand);
-  hand.setTies(strings.map((s) => s.hand));
-  const puppet = makePuppet(rig.figure, strings, START);
+  const play = makePlay(rig), { hand, puppet, ropes, story } = play;
   const showHand = makeHandModel(handModel, hand), showFigure = makeFigure(figureModel, puppet);
   look.addModel(handModel);
   look.addModel(figureModel);
-  look.makeLines(strings.length);
+  look.makeLines(puppet.lines.length * 2);
 
   // What is under a point on screen: a finger 0-4, 'wrist', or 'palm' for the
   // rest of the hand and empty space.
@@ -64,28 +60,23 @@ async function start() {
   const fit = () => look.resize(controls.offsetHeight + 14);
   fit();
 
-  const step = 1 / PUPPET.rate;
-  let state = hand.update(pointer.pose, step), wake = 0;
-  function advance() {
-    state = hand.update(pointer.pose, step);
-    puppet.step(state.anchors, state.pulls, hand.post);
-  }
+  const advance = () => play.advance(pointer.pose);
   function draw(time) {
     showControls();
+    controls.classList.toggle('away', ['setdown', 'broken', 'dark'].includes(story.state.stage));
     showHand();
     showFigure();
     look.setPost(hand.post);
-    look.setWake(wake);
+    look.setWake(story.glow(), story.light());
     look.moveCamera(time, calm.matches);
-    look.drawLines(puppet.lines.map((l, k) => {
-      if (l.cut) return null;
-      const from = state.anchors[k], to = puppet.tie(k);
-      return { from, to, slack: l.length - state.pulls[k] - length(sub(from, to)) };
-    }));
+    const { anchors, pulls } = play.state;
+    look.drawLines(puppet.lines.flatMap((l, k) => {
+      if (l.cut) return [];
+      const from = anchors[k], to = puppet.tie(k);
+      return [{ slot: k, from, to, slack: l.length - pulls[k] - length(sub(from, to)) }];
+    }).concat(ropes.list()));
     look.render();
   }
-  for (let i = 0; i < 240; i++) advance();        // let it settle before it is seen
-  puppet.tighten(state.anchors);
 
   note.textContent = 'Drag the palm to move. Drag the wrist to turn. Hold a button to pull a finger.';
   let last = 0, left = 0, slow = 0, running = true;
@@ -95,7 +86,7 @@ async function start() {
     last = now;
     if (dt < 0.25) left += dt;                     // skip the gap after a hidden tab
     let n = 0;
-    while (left >= step && n < 4) { advance(); left -= step; n++; }
+    while (left >= STEP && n < 4) { advance(); left -= STEP; n++; }
     if (n === 4) left = 0;
     slow = dt > 1 / 32 && dt < 0.25 ? slow + 1 : Math.max(0, slow - 1);
     if (slow > 90) { look.easeLoad(); slow = 0; }
@@ -109,8 +100,8 @@ async function start() {
 
   // For the browser tests only.
   if (location.hash === '#test') {
-    window.strings = { hand, puppet, strings, look, pointer, pick,
-      pause() { running = false; }, setWake(w) { wake = w; },
+    window.strings = { play, story, hand, puppet, strings: play.strings, look, pointer, pick,
+      pause() { running = false; }, setWake(w) { story.state.wake = w; },
       run(steps) { for (let i = 0; i < steps; i++) advance(); draw(0); } };
   }
 }

@@ -63,7 +63,7 @@ export function makePuppet(rig, strings, start, settings = PUPPET) {
     part: s.part, at: sub(s.at, parts[s.part].centre), length: s.length, cut: false, tension: 0,
   }));
   const muscle = { strength: 0, pose: {} };
-  let held = null, resets = 0;
+  let held = null, resets = 0, weight = 1;
 
   function reset() {
     const { rot, joint } = layOut(parts, frames, start.pose, start.at, start.facing);
@@ -162,7 +162,7 @@ export function makePuppet(rig, strings, start, settings = PUPPET) {
     for (let i = 1; i <= settings.substeps; i++) {
       const t = i / settings.substeps;
       for (const b of bodies) {
-        b.v[1] -= settings.gravity * h;
+        b.v[1] -= settings.gravity * weight * h;
         b.px = b.x; b.pq = b.q;
         b.x = add(b.x, scale(b.v, h));
         addSpin(b, scale(b.o, h));
@@ -205,6 +205,33 @@ export function makePuppet(rig, strings, start, settings = PUPPET) {
   return {
     parts, bodies, joints, lines, step, reset,
     get resets() { return resets; },
+    // More than 1 makes the figure heavier: how it heaves on its strings.
+    setWeight(w) { weight = w; },
+    // Its shape now, as a pose in degrees, and where its hips are.
+    shape() {
+      const pose = {};
+      for (const j of joints) pose[j.name] = this.angles(j).map((a) => a * 180 / Math.PI);
+      return { pose, at: this.jointAt(0), facing: [...bodies[0].q] };
+    },
+    // Place it by hand instead of by physics (standing up and walking).
+    place(shape, dt) {
+      const { rot, joint } = layOut(parts, frames, shape.pose, shape.at, shape.facing);
+      bodies.forEach((b, k) => {
+        const x = sub(joint[k], turn(rot[k], b.joint));
+        b.v = scale(sub(x, b.x), 1 / dt);
+        b.o = [0, 0, 0];
+        b.x = b.px = x; b.q = b.pq = rot[k];
+      });
+      for (const l of lines) l.tension = 0;
+      held = null;
+    },
+    save() { return structuredClone({ b: bodies.map(({ x, q }) => ({ x, q })), l: lines.map((l) => l.length) }); },
+    restore(saved) {
+      reset();
+      bodies.forEach((b, k) => { b.x = b.px = [...saved.b[k].x]; b.q = b.pq = [...saved.b[k].q]; });
+      lines.forEach((l, k) => { l.length = saved.l[k]; l.cut = false; });
+      muscle.strength = 0; weight = 1;
+    },
     setMuscles(strength, pose) { muscle.strength = strength; muscle.pose = pose ?? muscle.pose; },
     // Take up small slack, so that the figure rests with every string straight.
     tighten(anchors) {
