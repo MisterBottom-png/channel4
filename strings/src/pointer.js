@@ -74,5 +74,5 @@ export function makePointer(target, pick) {
     pose.turn = clamp(pose.turn + (e.deltaY + e.deltaX) * 0.0012, -1, 1);
     touched = true;
   }, { passive: false });
-  return { pose, hold, only, get touched() { return touched; } };
+  return { pose, hold, only, get touched() { return touched; }, forget() { touched = false; } };
 }

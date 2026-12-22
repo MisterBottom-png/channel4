@@ -7,12 +7,25 @@ import { makeControls } from './controls.js';
 import { makeHandModel } from './hand.js';
 import { makeFigure } from './figure.js';
 import { makeLook } from './look.js';
+import { restPose } from './handmath.js';
+import { makeCamera, drawSeen } from './camera.js';
+import { makeLeader } from './handpose.js';
 import { makeSoundSwitch } from './sound.js';
 import { makeShown } from './shown.js';
 
 const canvas = document.getElementById('scene'), note = document.getElementById('note');
-const controls = document.getElementById('controls');
+const controls = document.getElementById('controls'), begin = document.getElementById('start');
+const cameraButton = document.getElementById('camera'), seen = document.getElementById('seen');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+const TOUCH_HINT = 'Drag the palm to move. Drag the wrist to turn. Hold a button to pull a finger.';
+const CAMERA_HINT = 'Move and turn your hand. Curl a finger to pull its strings.';
+const NO_HAND = 'Hold one hand up to the camera.';
+
+// Allowing the camera can reload the page. Then the start screen says what to do.
+const ASKED = 'strings-camera-asked';
+function remember(now) { try { if (now) sessionStorage.setItem(ASKED, Date.now()); else sessionStorage.removeItem(ASKED); } catch { /* not allowed: no matter */ } }
+function asked() { try { const at = Number(sessionStorage.getItem(ASKED)); remember(false); return Date.now() - at < 120000; } catch { return false; } }
 
 async function start() {
   let look;
@@ -59,11 +72,58 @@ async function start() {
   }
   const pointer = makePointer(canvas, pick), showControls = makeControls(controls, pointer);
   const sound = makeSoundSwitch(document.getElementById('sound'));
-  controls.hidden = false;
-  const fit = () => look.resize(controls.offsetHeight + 14);
+
+  // Leave room at the bottom for whatever is shown there.
+  const low = [controls, seen, begin.firstElementChild];
+  const fit = () => look.resize(Math.max(...low.map((el) => (el.offsetHeight ? innerHeight - el.getBoundingClientRect().top : 0))));
+
+  // The line at the top. A hint goes away once it is understood.
+  let hint = false;
+  const say = (text, isHint = false) => { note.textContent = text; hint = isHint; note.classList.toggle('gone', !text); };
+
+  const canCamera = Boolean(navigator.mediaDevices?.getUserMedia && globalThis.Worker);
+  let playing = false, unseen = 0, followed = 0;
+  const camera = makeCamera((state, text) => {
+    const on = state === 'on', wanted = on || state === 'asking' || state === 'loading';
+    cameraButton.textContent = on ? 'Camera on' : wanted ? 'Cancel' : 'Camera off';
+    cameraButton.setAttribute('aria-pressed', String(on));
+    controls.hidden = wanted;
+    seen.hidden = !on;
+    unseen = followed = 0;
+    if (on) say(CAMERA_HINT, true); else say(text || TOUCH_HINT, !text || state === 'failed');
+    if (!on && !wanted) pointer.forget();
+    // Kept when it is refused: right after "allow", the first try fails, and the page reloads.
+    if (state === 'asking' || on) remember(!on);
+    fit();
+  });
+  const lead = makeLeader(pointer, restPose());
+  function enter(withCamera) {
+    playing = true;
+    begin.hidden = true;
+    document.querySelector('nav').hidden = false;
+    cameraButton.hidden = !canCamera;
+    if (withCamera) camera.start(); else { controls.hidden = false; say(TOUCH_HINT, true); }
+    fit();
+  }
+  document.getElementById('use-camera').hidden = begin.querySelector('small').hidden = !canCamera;
+  document.getElementById('use-camera').addEventListener('click', () => enter(true));
+  document.getElementById('use-touch').addEventListener('click', () => enter(false));
+  cameraButton.addEventListener('click', () => (['off', 'failed'].includes(camera.state) ? camera.start() : camera.stop()));
+  begin.hidden = false;
   fit();
 
-  const advance = () => { play.advance(pointer.pose); shown.take(); };
+  const advance = () => { play.advance(lead(camera.pose, STEP)); shown.take(); };
+  // What the camera sees, and a word when it sees no hand.
+  function watch(dt) {
+    camera.look();
+    if (hint && pointer.touched) say('');
+    if (camera.state !== 'on') return;
+    drawSeen(seen, camera.points);
+    if (camera.points) { unseen = 0; followed += dt; } else unseen += dt;
+    if (unseen > 1.5 && note.textContent !== NO_HAND) say(NO_HAND);
+    if (!unseen && note.textContent === NO_HAND) say(followed < 8 ? CAMERA_HINT : '', true);
+    if (hint && followed > 8) say('');
+  }
   // `share`: how far the picture is between the last two steps.
   function draw(time, share = 1) {
     const now = shown.at(share);
@@ -78,19 +138,20 @@ async function start() {
     look.render();
   }
 
-  note.textContent = 'Drag the palm to move. Drag the wrist to turn. Hold a button to pull a finger.';
+  say(asked() ? 'If you allowed the camera, press "Use my camera" once more.' : '');
   let last = 0, left = 0, slow = 0, running = true;
   function frame(now) {
     if (!running) return;
     const dt = last ? (now - last) / 1000 : 0;
     last = now;
-    if (dt < 0.25) left += dt;                     // skip the gap after a hidden tab
+    left += Math.min(dt, 4 * STEP);                // a very slow device plays slower, but never stops
     let n = 0;
-    while (left >= STEP && n < 4) { advance(); left -= STEP; n++; }
+    while (left >= STEP - 1e-9 && n < 4) { advance(); left -= STEP; n++; }
     if (n === 4) left = 0;
-    slow = dt > 1 / 32 && dt < 0.25 ? slow + 1 : Math.max(0, slow - 1);
+    left = Math.max(left, 0);
+    slow = dt > 1 / 32 && dt < 1 ? slow + 1 : Math.max(0, slow - 1);
     if (slow > 90) { look.easeLoad(); slow = 0; }
-    if (pointer.touched) note.classList.add('gone');
+    if (playing) watch(Math.min(dt, 1));
     sound.update(play.heard, play.takeEvents());
     draw(now / 1000, left / STEP);
     requestAnimationFrame(frame);
@@ -101,7 +162,7 @@ async function start() {
 
   // For the browser tests only.
   if (location.hash === '#test') {
-    window.strings = { play, story, hand, puppet, strings: play.strings, look, pointer, pick, sound,
+    window.strings = { play, story, hand, puppet, strings: play.strings, look, pointer, pick, sound, camera,
       pause() { running = false; }, setWake(w) { story.state.wake = w; },
       run(steps) { for (let i = 0; i < steps; i++) advance(); draw(0); } };
   }

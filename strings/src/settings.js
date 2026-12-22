@@ -111,3 +111,18 @@ export const SOUND = {
   echo: 0.22,
   tight: 2.5,            // the pull at which a string counts as half tight
 };
+
+// Reading a real hand. Fingers: measured on sample hands, where straight and
+// relaxed ones bend up to about 100 degrees in all, and curled ones over 160.
+export const CAMERA = {
+  middle: [0.5, 0.54],   // where in the picture the hand rests
+  reach: [0.3, 0.27],    // how far from there is the full way
+  turn: 50, tilt: 42,    // degrees of turning for the full way
+  bend: [108, 178],      // finger bend that counts as straight, and as curled
+  thumb: [0.9, 0.62],    // the same for the thumb: distance to the little finger's base
+  learn: 12,             // pictures used to learn how the hand is held
+  steady: 1.1, quick: 0.9,         // smoothing when slow, and how much it lets go when fast
+  slack: [0.02, 0.06, 0.05],       // trembling that is ignored: place, turning, fingers
+  hold: 0.5,             // seconds to wait when the hand is lost
+  touch: 2,              // seconds after a touch until the camera leads again
+};

@@ -4,7 +4,8 @@ const { chromium } = require('playwright');
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 
 const root = path.join(__dirname, '..'), shots = path.join(__dirname, 'pictures');
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.glb': 'model/gltf-binary' };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.glb': 'model/gltf-binary',
+  '.mjs': 'text/javascript', '.wasm': 'application/wasm' };
 const CDN = 'https://cdn.jsdelivr.net/npm/three@0.187.0/';
 
 async function open(browser, base, options = {}, before = null) {
@@ -18,7 +19,8 @@ async function open(browser, base, options = {}, before = null) {
   await page.goto(`${base}/#test`);
   return { page, errors };
 }
-const ready = (page) => page.waitForFunction(() => window.strings, null, { timeout: 30000 });
+const loaded = (page) => page.waitForFunction(() => window.strings, null, { timeout: 30000 });
+const ready = async (page) => { await loaded(page); await page.click('#use-touch'); };
 const pose = (page) => page.evaluate(() => structuredClone(window.strings.pointer.pose));
 // Stop the live loop and play an exact number of steps, so slow machines agree.
 const play = (page, steps) => page.evaluate((n) => { strings.pause(); strings.run(n); strings.look.render(); }, steps);
@@ -67,6 +69,33 @@ async function record(browser, base, stage, seconds, check) {
     return { peak, loud, played: sound.played };
   }, [stage, seconds]));
   assert.deepEqual(errors, []);
+}
+
+// Runs in the page: a camera that films our own hand model, held upright.
+function pretendCamera() {
+  const canvas = Object.assign(document.createElement('canvas'), { width: 640, height: 480 }), film = window.film = { x: 0.5, y: 0.5 };
+  let tracks = [];
+  film.live = () => tracks.some((t) => t.readyState === 'live');
+  navigator.mediaDevices.getUserMedia = async () => { const s = canvas.captureStream(20); tracks = s.getTracks(); return s; };
+  window.filmHand = async () => {
+    const THREE = await import('three'), { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+    const model = (await new GLTFLoader().loadAsync('./models/hand.glb')).scene, scene = new THREE.Scene();
+    const skin = new THREE.MeshStandardMaterial({ color: 0xc98d6b, roughness: 0.8 });
+    model.traverse((o) => { if (o.isMesh) { o.material = skin; o.frustumCulled = false; } });
+    scene.add(model, new THREE.HemisphereLight(0xffffff, 0x886655, 1.6));
+    const sun = new THREE.DirectionalLight(0xffffff, 2);
+    sun.position.set(-4, 9, 5);
+    scene.add(sun);
+    // Seen from above the back of the hand, fingers up.
+    const view = new THREE.OrthographicCamera(-4, 4, 4, -4, 0.1, 50);
+    view.position.set(-1.6, 20, 0.2); view.up.set(-1, 0, 0); view.lookAt(-1.6, 0, 0.2);
+    const drawer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    drawer.setSize(420, 420);
+    drawer.render(scene, view);
+    const picture = await createImageBitmap(drawer.domElement), c = canvas.getContext('2d');
+    setInterval(() => { c.fillStyle = '#dcd9d2'; c.fillRect(0, 0, 640, 480); c.drawImage(picture, film.x * 640 - 210, film.y * 480 - 210); }, 50);
+    film.still = () => canvas.toDataURL('image/png');
+  };
 }
 
 const jobs = {
@@ -207,13 +236,13 @@ const jobs = {
   },
   async 'sound: starts with a press, can be switched off, and stops when the tab is hidden'(browser, base) {
     const { page, errors } = await open(browser, base);
-    await ready(page);
+    await loaded(page);
     const state = () => page.evaluate(() => strings.sound.context?.state ?? 'none');
     const until = (want) => page.waitForFunction((w) => (strings.sound.context?.state ?? 'none') === w, want);
     const button = page.locator('#sound');
     assert.equal(await state(), 'none');
     assert.equal(await button.textContent(), 'Sound off');
-    await page.mouse.click(300, 300);
+    await page.click('#use-touch');
     await until('running');
     await page.waitForFunction(() => document.getElementById('sound').textContent === 'Sound on');
     await shot(page, 'sound-on');
@@ -251,6 +280,58 @@ const jobs = {
     assert.ok(r.peak < 0.9 && r.loud[8] > 0.005, JSON.stringify(r));
     assert.ok(r.loud.at(-1) < 0.0005, `not silent at the end: ${r.loud.at(-1)}`);
   }),
+  async 'camera: a hand in the picture moves the big hand, and nothing leaves the page'(browser, base) {
+    const { page, errors } = await open(browser, base, {}, pretendCamera);
+    const outside = [];
+    page.context().on('request', (q) => { if (!q.url().startsWith(base) && !q.url().startsWith(CDN)) outside.push(q.url()); });
+    await loaded(page);
+    await page.evaluate(() => filmHand());
+    await page.click('#use-camera');
+    await page.waitForFunction(() => strings.camera.state === 'on', null, { timeout: 40000 });
+    const seen = (what, test) => page.waitForFunction(test, null, { timeout: 15000 }).catch(async () => {
+      throw new Error(`${what}: ${await page.evaluate(() => JSON.stringify([strings.camera.state, strings.camera.pose, strings.hand.now.x, document.getElementById('note').textContent]))}`);
+    });
+    await seen('a hand is found', () => strings.camera.pose?.present && strings.camera.points);
+    assert.ok(await page.isHidden('#controls') && await page.isVisible('#seen'));
+    await page.evaluate(() => { film.x = 0.32; });               // its right, as in a mirror
+    await seen('it moves right', () => strings.camera.pose.x > 0.35 && strings.hand.now.x > 0.3);
+    await shot(page, 'camera-on');
+    await page.evaluate(() => { film.x = -9; });                 // out of view
+    await seen('it rests when the hand is gone', () => /Hold one hand up/.test(document.getElementById('note').textContent) && Math.abs(strings.hand.now.x) < 0.1);
+    await page.click('#camera');
+    assert.deepEqual(await page.evaluate(() => [strings.camera.state, film.live()]), ['off', false]);
+    assert.ok(await page.isVisible('#controls') && await page.isHidden('#seen'));
+    assert.deepEqual(outside, []);
+    // The hand finder writes notes for its makers as warnings.
+    assert.deepEqual(errors.filter((e) => !/^(W\d{4}|INFO|WARNING|I\d{4})/.test(e)), []);
+  },
+  async 'camera refused: it says so, touch works, and after a reload it says what to press'(browser, base) {
+    const { page } = await open(browser, base, {}, () => {
+      navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException('no', 'NotAllowedError'));
+    });
+    await loaded(page);
+    await shot(page, 'start');
+    await page.click('#use-camera');
+    await page.waitForFunction(() => /not allowed here/.test(document.getElementById('note').textContent));
+    assert.equal(await page.evaluate(() => strings.camera.state), 'failed');
+    await page.click('button[data-finger="2"]', { delay: 300 });
+    assert.ok(await page.isVisible('#controls'));
+    await page.reload();
+    await loaded(page);
+    assert.match(await page.textContent('#note'), /once more/);
+    assert.ok(await page.isVisible('#use-camera'));
+  },
+  async 'camera: when its files are missing, touch works'(browser, base) {
+    const { page } = await open(browser, base, { viewport: { width: 390, height: 844 } }, pretendCamera);
+    await page.context().route('**/vendor/*.task', (r) => r.fulfill({ status: 404, body: '' }));
+    await loaded(page);
+    await shot(page, 'start-tall');
+    await page.click('#use-camera');
+    await page.waitForFunction(() => /did not start/.test(document.getElementById('note').textContent), null, { timeout: 20000 });
+    assert.deepEqual(await page.evaluate(() => [strings.camera.state, film.live()]), ['failed', false]);
+    assert.ok(await page.isVisible('#controls'));
+    await shot(page, 'camera-failed-tall');
+  },
   async 'without 3D, a plain message shows'(browser, base) {
     const { page } = await open(browser, base, {}, () => { HTMLCanvasElement.prototype.getContext = () => null; });
     await page.waitForFunction(() => /cannot show 3D/.test(document.getElementById('note').textContent), null, { timeout: 15000 });
@@ -272,9 +353,20 @@ const jobs = {
   });
   await new Promise((done) => server.listen(0, done));
   const base = `http://localhost:${server.address().port}`, browser = await chromium.launch();
-  const results = await Promise.all(Object.entries(jobs).map(([name, job]) =>
-    job(browser, base).then(() => [true, name], (e) => [false, `${name}\n    ${e.message}`])));
-  for (const [ok, name] of results) console.log(ok ? 'ok    ' : 'FAIL  ', name);
+  const wanted = process.argv[2] ?? '';                 // part of a name, to run only some
+  const queue = Object.entries(jobs).filter(([name]) => name.includes(wanted)), results = [];
+  // A few at a time: each page draws 3D without a graphics card.
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    while (queue.length) {
+      const [name, job] = queue.shift(), from = Date.now(), open = [];
+      const own = {};
+      for (const kind of ['newPage', 'newContext']) own[kind] = async (o) => { const made = await browser[kind](o); open.push(made); return made; };
+      const ok = await job(own, base).then(() => true, (e) => { console.log(`FAIL   ${name}\n    ${e.message}`); return false; });
+      if (ok) console.log(`ok     ${name} (${Math.round((Date.now() - from) / 1000)} s)`);
+      results.push([ok]);
+      await Promise.all(open.map((o) => o.close().catch(() => {})));   // or it goes on drawing
+    }
+  }));
   await browser.close();
   server.close();
   process.exit(results.every(([ok]) => ok) ? 0 : 1);

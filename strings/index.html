@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>Strings</title>
-<meta name="claude:search" content="An interactive 3D art piece. A big white hand on a black stand holds a small white human figure by forty strings. Drag the hand to swing the figure, turn it with a slider, and hold a finger button to lift its strings. Dark, quiet, like a marionette sculpture.">
+<meta name="claude:search" content="An interactive 3D art piece. A big white hand on a black stand holds a small white human figure by forty strings. Move your own hand in front of the camera and the big hand follows, or drag it with touch or mouse. Curl a finger to lift its strings. Dark, quiet, like a marionette sculpture.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   :root { color-scheme: dark; }
   html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
-  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
   p { position: fixed; left: 24px; right: 24px; top: 22px; margin: 0; text-align: center; pointer-events: none;
       font: 400 17px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #cfc9c2; transition: opacity 1.6s; }
   p.gone { opacity: 0; }
@@ -24,9 +24,19 @@
   button.on { background: #e9e5e0; border-color: #e9e5e0; color: #0c0b0b; }
   label { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 6px; }
   input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: #e9e5e0; cursor: ew-resize; touch-action: none; }
-  #sound { position: fixed; top: 14px; right: 14px; width: 104px; font: 400 14px/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #cfc9c2; }
-  #sound[hidden] { display: none; }
-  @media (max-width: 870px) { p { left: 18px; right: 132px; text-align: left; } }
+  [hidden] { display: none !important; }
+  nav, #start { font: 400 14px/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #cfc9c2; }
+  nav { position: fixed; top: 14px; right: 14px; display: flex; flex-direction: row-reverse; gap: 8px; }
+  nav button { width: 104px; }
+  #seen { position: fixed; left: 50%; bottom: 16px; width: 128px; height: 96px; transform: translateX(-50%); pointer-events: none;
+          border: 1px solid #6b655f; border-radius: 14px; background: #0c0b0bcc; }
+  #start { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 14px;
+           padding: 0 18px 22px; box-sizing: border-box; }
+  #start div { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  #start button { width: 220px; height: 54px; border-radius: 27px; font-size: 17px; }
+  #start button:first-child { background: #e9e5e0; border-color: #e9e5e0; color: #0c0b0b; }
+  #start small { font-size: 15px; line-height: 1.45; max-width: 460px; text-align: center; text-wrap: balance; }
+  @media (max-width: 1080px) { p { left: 18px; right: 138px; text-align: left; } nav { flex-direction: column; } }
   button:focus-visible, input:focus-visible { outline: 2px solid #ffa84a; outline-offset: 2px; }
 </style>
 <script type="importmap">
@@ -39,7 +49,18 @@
 <body>
 <canvas id="scene" aria-label="A large white hand holding a small figure on strings"></canvas>
 <p id="note" role="status">Loading</p>
-<button type="button" id="sound" hidden>Sound off</button>
+<nav hidden>
+  <button type="button" id="sound" hidden>Sound off</button>
+  <button type="button" id="camera" hidden>Camera off</button>
+</nav>
+<canvas id="seen" width="256" height="192" hidden aria-label="Your hand, as the piece sees it"></canvas>
+<section id="start" hidden>
+  <div>
+    <button type="button" id="use-camera">Use my camera</button>
+    <button type="button" id="use-touch">Use touch or mouse</button>
+  </div>
+  <small>Your camera picture stays on this device. It is never saved, sent or shown.</small>
+</section>
 <form id="controls" hidden>
   <div class="row" role="group" aria-label="Pull fingers">
     <button type="button" data-finger="4">Little</button>

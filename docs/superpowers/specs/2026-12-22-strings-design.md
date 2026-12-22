@@ -132,7 +132,9 @@ strings/
   src/
     main.js       starts everything and runs the frame loop
     settings.js   every number that needs tuning
-    camera.js     camera picture -> HandPose
+    camera.js     the camera: start, stop, messages
+    tracker.js    finds the hand, in a worker
+    handpose.js   21 points -> HandPose, and who leads: camera or touch
     pointer.js    touch and mouse -> HandPose
     controls.js   finger buttons, turn slider and keys
     handmath.js   HandPose -> big hand, post and string tie points
@@ -201,6 +203,9 @@ If the hand looks poor at large size, the fallback is the MIT-licensed
 ## Privacy
 
 The camera picture is read in the browser. It is never saved, sent or shown.
+A small drawing of dots and lines shows where the hand is. The MediaPipe
+library tries to send usage reports to Google, so it runs in a worker that can
+load only this page's own files.
 The camera starts only after its button is pressed, and stops when it is
 turned off or the page closes.
 
