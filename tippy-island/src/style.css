@@ -1,0 +1,47 @@
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none;
+  background: #dfe1e4; color: #2b2c30;
+  font: 500 13px/1.3 system-ui, sans-serif;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+body { position: fixed; inset: 0; touch-action: none; }
+#island { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+#top {
+  position: absolute; top: 0; left: 0; right: 0; padding: 10px 12px;
+  display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between;
+  pointer-events: none;
+}
+#meter { margin: 0; white-space: pre-line; font-variant-numeric: tabular-nums; }
+#tools { display: flex; gap: 8px; }
+button {
+  pointer-events: auto; min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px;
+  background: #2b2c30; color: #fff; font: inherit; font-size: 15px; touch-action: manipulation;
+}
+button[aria-pressed=true] { background: #fff; color: #2b2c30; }
+button:active { background: #55575e; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+
+#hint {
+  position: absolute; left: 0; right: 0; bottom: 124px; margin: 0; padding: 0 24px;
+  text-align: center; font-size: 16px; pointer-events: none;
+}
+#shelf {
+  position: absolute; bottom: 0; left: 50%; width: min(100%, 620px); transform: translateX(-50%);
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding: 6px 4px 14px;
+  background: #f3f4f5; border-radius: 18px 18px 0 0; touch-action: none;
+}
+.item {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  min-height: 84px; text-align: center; cursor: grab; touch-action: none;
+}
+.item svg { width: 44px; height: 44px; stroke: #2b2c3055; stroke-width: 1px; }
+.item svg * { vector-effect: non-scaling-stroke; }
+.item b { font-weight: 500; font-size: 13px; line-height: 1.1; min-height: 2.2em; display: grid; place-items: center; }
+.item span { color: #6a6c73; }
+@media (max-height: 480px) {
+  #hint { left: 12px; right: auto; bottom: 150px; width: 190px; padding: 0; text-align: left; }
+}

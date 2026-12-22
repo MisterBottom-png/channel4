@@ -1,0 +1,26 @@
+name: Check Tippy Island
+on:
+  push:
+    paths: ['tippy-island/**', '.github/workflows/tippy-island.yml']
+  pull_request:
+    paths: ['tippy-island/**', '.github/workflows/tippy-island.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tippy-island
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: npm run build

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tippy Island grey toy</title>
+<meta name="claude:search" content="A small 3D physics toy: a round grey island in the sky that tips towards heavy things. Drag grey shapes such as a cow, a rock or a house from a shelf onto it, pick them up, throw them and watch everything slide off. A test version with a speed readout, similar to a balancing-board sandbox game.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+</head>
+<body>
+<canvas id="island" aria-label="The island"></canvas>
+<div id="top">
+  <p id="meter">Starting…</p>
+  <div id="tools">
+    <button id="keep" type="button" aria-pressed="false">Keep 30 things</button>
+    <button id="again" type="button">Start again</button>
+  </div>
+</div>
+<p id="hint">Drag a shape onto the island. Drag the sky to turn it.</p>
+<div id="shelf"></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
