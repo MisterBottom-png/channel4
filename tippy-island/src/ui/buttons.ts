@@ -1,15 +1,29 @@
-/** Test tools for step 1: two buttons and the numbers you need to judge it. */
+/** The snail button, plus test tools: two buttons and the numbers you need to judge a step. */
 export interface Meter {
   picture(now: number, physicsMs: number): void;
   forgetSlowest(): void;
 }
 
-export function makeButtons(keep30: (on: boolean) => void, again: () => void): void {
+export function makeButtons(slow: (on: boolean) => void, keep30: (on: boolean) => void, again: () => void): void {
+  const snail = document.getElementById('slow')!;
+  const turnSlow = (): void => {
+    const on = snail.getAttribute('aria-pressed') !== 'true';
+    snail.setAttribute('aria-pressed', String(on));
+    slow(on);
+  };
+  snail.addEventListener('click', turnSlow);
+  addEventListener('keydown', (e) => {
+    if (e.code !== 'Space' || e.repeat) return;
+    e.preventDefault(); // or the last button you clicked is pressed again
+    turnSlow();
+  });
+  addEventListener('keyup', (e) => { if (e.code === 'Space') e.preventDefault(); });
+
   const keep = document.getElementById('keep')!;
   keep.addEventListener('click', () => {
     const on = keep.getAttribute('aria-pressed') !== 'true';
     keep.setAttribute('aria-pressed', String(on));
-    keep.textContent = on ? 'Stop dropping' : 'Keep 30 things';
+    keep.textContent = on ? 'Stop at 30' : 'Keep 30';
     keep30(on);
   });
   document.getElementById('again')!.addEventListener('click', again);

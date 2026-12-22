@@ -9,6 +9,9 @@ export const BOUNCE = 0.2;
 export const GRIP = 0.2; // slides at about 11 degrees
 export const TILT_LIMIT = 20; // degrees
 export const TILT_FULL_PUSH = 1000; // weight x distance that tips it all the way
+// 1 is the plan's straight line. Higher is harder to tip with small and middle
+// loads, while a giant cow at the edge still tips it all the way.
+export const TILT_CURVE = 1.25;
 export const TILT_SPRING = 6;
 export const TILT_DAMPING = 2.5;
 export const SKY_HEIGHT = 15; // fall height from the sky
@@ -29,3 +32,36 @@ export const HOLD_TOP_PULL = 300; // units/s²
 export const THROW_LIFT = 0.28; // a throw also goes up by this part of its speed
 export const TOP_SPEED = 40; // nothing ever moves faster, so nothing can explode
 export const TOP_SPIN = 25; // radians/s
+
+// Step 2, from the plan.
+export const RULE_STEPS = 6; // rules run every 6th step, 10 times a second
+export const FIRE_REACH = 1;
+export const FIRE_CHANCE = 0.5; // each second
+export const SPLASH_REACH = 2.5;
+export const SOOT_TIME = 30;
+export const FLAT_TIME = 4;
+export const SQUASH_TIMES = 3; // this many times heavier squashes
+export const CAMPFIRE_TIME = 10;
+export const BALL_TIME = 15;
+export const COME_BACK = [5, 15] as const;
+export const GROW_BACK = 40;
+export const FEW_THINGS = 6;
+export const FEW_EVERY = 5;
+export const HOUSE_AFTER = 60;
+export const FLY_LOW = 3;
+export const FLY_HIGH = 6;
+
+// Step 2, gaps the plan leaves open.
+export const FLAT_GRIP = 0.03; // a flat animal slides like paper
+export const PUDDLE_TIME = 15;
+export const PUDDLE_SIZE = 1.6;
+export const COME_BACK_CHANCE = 0.6;
+export const PANIC_SPEED = 3; // times the walking speed
+export const CHASE_SPEED = 2.3;
+export const SCARED_FROM = 4.5; // a hunter this close is scary
+export const HUNT_FROM = 9; // a hunter sees its food from here
+export const FULL_TIME = 15; // seconds a hunter leaves others alone after a meal
+export const BITE_TIME = 0.8; // seconds between two bites
+export const HOP_EVERY = 0.9;
+export const CHUTE_SPEED = 3.5;
+export const SLOW_MOTION = 0.25;

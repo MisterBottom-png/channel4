@@ -15,6 +15,8 @@ export interface Touch {
   tx: number; ty: number; tz: number;
   massN: number; massS: number; massT: number;
   bounceTo: number; // wanted speed apart after the hit
+  hit: number; // how fast they came together
+  goS: number; goT: number; // wanted speed along the surface: walking feet
   pushN: number; pushS: number; pushT: number;
 }
 
@@ -44,7 +46,7 @@ function touch(
 // World places of all balls of all bodies, filled once per small step.
 const place = new WeakMap<Body, Float64Array>();
 
-function placeBalls(body: Body): void {
+export function placeBalls(body: Body): Float64Array {
   let p = place.get(body);
   if (!p) place.set(body, (p = new Float64Array(body.balls.length * 3)));
   const { qx, qy, qz, qw } = body;
@@ -55,6 +57,7 @@ function placeBalls(body: Body): void {
     p[i * 3 + 1] = body.y + y + qw * uy + qz * ux - qx * uz;
     p[i * 3 + 2] = body.z + z + qw * uz + qx * uy - qy * ux;
   }
+  return p;
 }
 
 // The island seen from the side: flat top, and a slope from the edge to the tip below.
@@ -101,7 +104,7 @@ export function findPairs(world: World): void {
     if (a.leaving) continue;
     for (let j = i + 1; j < bodies.length; j++) {
       const b = bodies[j]!;
-      if (b.leaving) continue;
+      if (b.leaving || (a.rooted && b.rooted)) continue;
       const reach = a.reach + b.reach;
       const dx = a.x - b.x, dy = a.y - b.y, dz = a.z - b.z;
       if (dx * dx + dy * dy + dz * dz < reach * reach) touchPair(a, b);
@@ -115,9 +118,8 @@ export function findPairs(world: World): void {
  */
 export function findGround(world: World): void {
   for (const b of world.bodies) {
-    if (b.leaving || b.y > b.reach) continue;
-    placeBalls(b);
-    const p = place.get(b)!;
+    if (b.leaving || b.rooted || b.y > b.reach) continue;
+    const p = placeBalls(b);
     for (let i = 0; i < b.balls.length; i++) {
       touchIsland(b, p[i * 3]!, p[i * 3 + 1]!, p[i * 3 + 2]!, b.balls[i]!.r);
     }
@@ -145,6 +147,7 @@ function touchPair(a: Body, b: Body): void {
 
 /** How much a push of 1 at (rx,ry,rz) in direction n changes the speed there. */
 function ease(b: Body, rx: number, ry: number, rz: number, nx: number, ny: number, nz: number): number {
+  if (b.rooted) return 0;
   const cx = ry * nz - rz * ny, cy = rz * nx - rx * nz, cz = rx * ny - ry * nx;
   const m = b.spinInvNow;
   return 1 / b.weight
@@ -158,6 +161,7 @@ const easeBoth = (t: Touch, nx: number, ny: number, nz: number): number =>
 
 /** Pushes a body: `jx,jy,jz` at (rx,ry,rz). Changes speed, not place. */
 function kick(b: Body, rx: number, ry: number, rz: number, jx: number, jy: number, jz: number): void {
+  if (b.rooted) return;
   b.vx += jx / b.weight; b.vy += jy / b.weight; b.vz += jz / b.weight;
   const cx = ry * jz - rz * jy, cy = rz * jx - rx * jz, cz = rx * jy - ry * jx;
   const m = b.spinInvNow;
@@ -168,6 +172,7 @@ function kick(b: Body, rx: number, ry: number, rz: number, jx: number, jy: numbe
 
 /** The same push, but on place and turn. Speeds stay as they are. */
 function shove(b: Body, rx: number, ry: number, rz: number, jx: number, jy: number, jz: number): void {
+  if (b.rooted) return;
   b.x += jx / b.weight; b.y += jy / b.weight; b.z += jz / b.weight;
   const cx = ry * jz - rz * jy, cy = rz * jx - rx * jz, cz = rx * jy - ry * jx;
   const m = b.spinInvNow;
@@ -242,6 +247,13 @@ export function newSpeeds(): void {
     t.massT = 1 / easeBoth(t, t.tx, t.ty, t.tz);
     t.pushN = t.pushS = t.pushT = 0;
     const speed = speedAlong(t, t.nx, t.ny, t.nz);
+    t.hit = -speed;
+    // Walking: the feet try to move over the ground at the wanted speed.
+    // Grip limits this too, so nobody walks up a slope they would slide down.
+    let gx = 0, gz = 0;
+    if (t.ny > 0.5 && t.a.limp <= 0) { gx += t.a.goX; gz += t.a.goZ; }
+    if (t.b && t.ny < -0.5 && t.b.limp <= 0) { gx -= t.b.goX; gz -= t.b.goZ; }
+    t.goS = gx * t.sx + gz * t.sz; t.goT = gx * t.tx + gz * t.tz;
     const bounce = t.b ? Math.max(t.a.bounce, t.b.bounce) : t.a.bounce;
     t.bounceTo = speed < -BOUNCE_FROM ? -speed * bounce : 0;
   }
@@ -255,8 +267,8 @@ export function newSpeeds(): void {
 
       // Grip can only be so strong: grip x how hard they are pressed together.
       const most = (t.b ? Math.min(t.a.grip, t.b.grip) : t.a.grip) * t.pushN;
-      let s = t.pushS - speedAlong(t, t.sx, t.sy, t.sz) * t.massS;
-      let u = t.pushT - speedAlong(t, t.tx, t.ty, t.tz) * t.massT;
+      let s = t.pushS + (t.goS - speedAlong(t, t.sx, t.sy, t.sz)) * t.massS;
+      let u = t.pushT + (t.goT - speedAlong(t, t.tx, t.ty, t.tz)) * t.massT;
       const grip = Math.hypot(s, u);
       if (grip > most) { s *= most / grip; u *= most / grip; }
       const ds = s - t.pushS, du = u - t.pushT;
@@ -269,4 +281,30 @@ export function newSpeeds(): void {
 /** Calls `see` for each touch of this small step. */
 export function eachTouch(see: (t: Touch) => void): void {
   for (let i = 0; i < used; i++) see(pool[i]!);
+}
+
+/** Smallest gap between two things. Counting stops at `most`. */
+export function gapBetween(a: Body, b: Body, most: number): number {
+  const far = Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) - a.reach - b.reach;
+  if (far > most) return most;
+  const pa = placeBalls(a), pb = placeBalls(b);
+  let gap = most;
+  for (let i = 0; i < a.balls.length; i++) {
+    for (let j = 0; j < b.balls.length; j++) {
+      gap = Math.min(gap, Math.hypot(
+        pa[i * 3]! - pb[j * 3]!, pa[i * 3 + 1]! - pb[j * 3 + 1]!, pa[i * 3 + 2]! - pb[j * 3 + 2]!,
+      ) - a.balls[i]!.r - b.balls[j]!.r);
+    }
+  }
+  return gap;
+}
+
+/** Gap between a thing and a point. */
+export function gapToPoint(b: Body, x: number, y: number, z: number): number {
+  const p = placeBalls(b);
+  let gap = Infinity;
+  for (let i = 0; i < b.balls.length; i++) {
+    gap = Math.min(gap, Math.hypot(p[i * 3]! - x, p[i * 3 + 1]! - y, p[i * 3 + 2]! - z) - b.balls[i]!.r);
+  }
+  return gap;
 }

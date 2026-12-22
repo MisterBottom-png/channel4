@@ -1,5 +1,5 @@
 import {
-  GRAVITY, STEP, TILT_DAMPING, TILT_FULL_PUSH, TILT_LIMIT, TILT_SPRING,
+  GRAVITY, STEP, TILT_CURVE, TILT_DAMPING, TILT_FULL_PUSH, TILT_LIMIT, TILT_SPRING,
 } from '../data/numbers.ts';
 import type { World } from '../world/world.ts';
 
@@ -17,7 +17,7 @@ export function stepTilt(world: World): void {
     pushZ += b.weight * b.z;
   }
   const push = Math.hypot(pushX, pushZ);
-  const wanted = push > 0 ? (Math.min(push / TILT_FULL_PUSH, 1) * TILT_LIMIT) / push : 0;
+  const wanted = push > 0 ? (Math.min(push / TILT_FULL_PUSH, 1) ** TILT_CURVE * TILT_LIMIT) / push : 0;
 
   const t = world.tilt;
   t.speedX += ((pushX * wanted - t.x) * TILT_SPRING - t.speedX * TILT_DAMPING) * STEP;

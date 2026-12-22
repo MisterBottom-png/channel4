@@ -10,6 +10,8 @@ export function pickUp(world: World, id: number): void {
   const body = findBody(world, id);
   if (!body || body.leaving) return;
   body.limp = 0;
+  body.rooted = false; // pulled out of the ground, roots and all
+  body.chute = false;
   world.hand = { id, x: body.x, y: body.y, z: body.z };
 }
 
@@ -28,7 +30,7 @@ export function letGo(world: World, speed: Point = [0, 0, 0]): void {
   // A thrown thing tumbles forward, small things faster than big ones.
   const spin = 0.35 / Math.max(body.reach, 0.5);
   body.wx = speed[2] * spin; body.wy = 0; body.wz = -speed[0] * spin;
-  say(world, 'thrown', body.id);
+  say(world, 'thrown', body);
 }
 
 /** A soft spring pulls the held thing to the hand. Heavy things follow slower. */

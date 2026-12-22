@@ -1,0 +1,47 @@
+import { BOUNCE } from './numbers.ts';
+
+// A new power is one new entry here. They are applied in this order, whatever
+// order you drop them in: size powers, then surface powers, then the rest.
+
+export interface PowerSpec {
+  label: string;
+  color: string;
+  size?: number; // multiply
+  weight?: number; // multiply
+  bounce?: number; // replace
+  lift?: number; // pushes up with this many times its own weight
+  lasts: number; // seconds, or Infinity: until you take it off
+  onGround: 'campfire' | 'puddle' | 'ball'; // when dropped on empty ground
+}
+
+export const powers = {
+  giant: { label: 'Giant', color: '#8e5bd6', size: 2, weight: 8, lasts: Infinity, onGround: 'ball' },
+  bouncy: { label: 'Bouncy', color: '#ff6fae', bounce: 0.9, lasts: Infinity, onGround: 'ball' },
+  water: { label: 'Water', color: '#2f8fe8', lasts: 15, onGround: 'puddle' },
+  fire: { label: 'Fire', color: '#ff7a1a', lasts: 12, onGround: 'campfire' },
+  wings: { label: 'Wings', color: '#ffffff', lift: 2, lasts: Infinity, onGround: 'ball' },
+  hungry: { label: 'Hungry', color: '#c22a3a', lasts: Infinity, onGround: 'ball' },
+} satisfies Record<string, PowerSpec>;
+
+export type Power = keyof typeof powers;
+export const powerNames = Object.keys(powers) as Power[];
+export const powerSpec = (power: Power): PowerSpec => powers[power];
+/** The order on the shelf. */
+export const shelfPowers: Power[] = ['fire', 'water', 'wings', 'giant', 'hungry', 'bouncy'];
+
+export interface Stack { size: number; weight: number; bounce: number; lift: number }
+
+/** All powers a thing holds, worked out into a few numbers. */
+export function stack(held: Iterable<Power>): Stack {
+  const has = new Set(held);
+  const all: Stack = { size: 1, weight: 1, bounce: BOUNCE, lift: 0 };
+  for (const name of powerNames) {
+    if (!has.has(name)) continue;
+    const p = powerSpec(name);
+    all.size *= p.size ?? 1;
+    all.weight *= p.weight ?? 1;
+    all.bounce = p.bounce ?? all.bounce;
+    all.lift = p.lift ?? all.lift;
+  }
+  return all;
+}

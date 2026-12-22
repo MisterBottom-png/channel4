@@ -1,4 +1,5 @@
-import { BOUNCE, GRIP, ISLAND_RADIUS, MAX_THINGS, SKY_HEIGHT } from '../data/numbers.ts';
+import { FLAT_GRIP, GRIP, ISLAND_RADIUS, MAX_THINGS, SKY_HEIGHT } from '../data/numbers.ts';
+import { stack, type Power } from '../data/powers.ts';
 import { kinds, thing, type Kind } from '../data/things.ts';
 import { say, type GameEvent } from './events.ts';
 
@@ -6,10 +7,12 @@ import { say, type GameEvent } from './events.ts';
 export interface Body {
   id: number;
   kind: Kind;
+  // Worked out from the thing's own numbers and its powers, by reshape().
+  size: number; // 1 is normal
   weight: number;
   bounce: number;
+  lift: number;
   grip: number;
-  stands: boolean;
   balls: { x: number; y: number; z: number; r: number }[]; // from the middle point
   middle: number; // height of the middle point above the feet
   reach: number; // everything is within this distance of the middle point
@@ -23,17 +26,56 @@ export interface Body {
   // Where it was one step ago, so the picture can glide between steps.
   old: { x: number; y: number; z: number; qx: number; qy: number; qz: number; qw: number };
 
+  powers: Map<Power, number>; // seconds left. The last one you added is last
   offGround: number; // seconds since it last stood on the island
   limp: number; // seconds left without the standing force
   leaving: boolean; // jumping off because the island is full
+  gone: boolean; // no longer in the world
+  rooted: boolean; // fixed to the ground
+  fallen: boolean; // a smashed tree, never takes root again
+  chute: boolean; // comes down on a parachute
+  flat: number; // seconds left as a pancake
+  soot: number; // seconds left black and smoking
+  full: number; // seconds until it wants to eat again
+
+  // What it wants. Rules decide this, physics carries it out.
+  goX: number; goZ: number; // wanted speed along the ground
+  flyAt: number | null; // wanted height, when it is after something
+  think: number; // seconds until it changes its mind
+  heading: number; // radians, for walking and panic
+  panic: number; // seconds of panic left
+}
+
+/** Something on the ground that is not a thing. */
+export interface Mark {
+  type: 'campfire' | 'puddle' | 'ball' | 'stump' | 'ash';
+  x: number; z: number;
+  left: number; // seconds
+  power: Power | null; // for a ball
+  size: number;
+}
+
+/** Two things that hit each other since the rules last ran. */
+export interface Hit {
+  a: Body; b: Body;
+  nx: number; ny: number; nz: number; // points from b to a
+  speed: number;
 }
 
 export interface World {
   time: number;
+  steps: number;
   nextId: number;
   luck: number; // state of the one random number maker
   bodies: Body[]; // oldest first
+  marks: Mark[];
+  hits: Hit[];
   events: GameEvent[];
+  said: number;
+  returns: { kind: Kind; at: number }[]; // things that will drop from the sky again
+  nextFew: number; // when the next parachute may come
+  lastHouse: number; // when there last was a house
+  refilled: number; // number of the last event the refill rule has read
   hand: { id: number; x: number; y: number; z: number } | null;
   // Degrees. (x, z) points to the side that is down.
   tilt: { x: number; z: number; speedX: number; speedZ: number };
@@ -41,12 +83,9 @@ export interface World {
 
 export function makeWorld(startNumber: number): World {
   return {
-    time: 0,
-    nextId: 1,
-    luck: startNumber >>> 0,
-    bodies: [],
-    events: [],
-    hand: null,
+    time: 0, steps: 0, nextId: 1, luck: startNumber >>> 0,
+    bodies: [], marks: [], hits: [], events: [], said: 0, returns: [],
+    nextFew: 0, lastHouse: 0, refilled: 0, hand: null,
     tilt: { x: 0, z: 0, speedX: 0, speedZ: 0 },
   };
 }
@@ -59,51 +98,76 @@ export function random(world: World): number {
   t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 }
+export const chance = (world: World, part: number): boolean => random(world) < part;
+export const between = (world: World, low: number, high: number): number => low + random(world) * (high - low);
 
-function makeBody(id: number, kind: Kind): Body {
-  const spec = thing(kind);
+/** Height of the lowest point of a body. */
+export function lowest(b: Body): number {
+  const upX = 2 * (b.qx * b.qy + b.qw * b.qz), upY = 1 - 2 * (b.qx * b.qx + b.qz * b.qz);
+  const upZ = 2 * (b.qy * b.qz - b.qw * b.qx);
+  let low = Infinity;
+  for (const p of b.balls) low = Math.min(low, b.y + upX * p.x + upY * p.y + upZ * p.z - p.r);
+  return low;
+}
 
+/**
+ * Works out a body's numbers again after its powers or shape changed.
+ */
+export function reshape(b: Body): void {
+  const spec = thing(b.kind);
+  const now = stack(b.powers.keys());
+  const flat = b.flat > 0;
+
+  const own = spec.balls.map(([x, y, z, r]) => (flat
+    ? { x: x * 1.2, y: r * 0.25, z: z * 1.2, r: r * 0.25 }
+    : { x, y, z, r }));
   // Each ball weighs as much as its volume says.
   let total = 0, mx = 0, my = 0, mz = 0;
-  for (const [x, y, z, r] of spec.balls) {
+  for (const { x, y, z, r } of own) {
     const part = r ** 3;
     total += part;
     mx += x * part; my += y * part; mz += z * part;
   }
   mx /= total; my /= total; mz /= total;
-  const balls = spec.balls.map(([x, y, z, r]) => ({ x: x - mx, y: y - my, z: z - mz, r }));
+
+  const before = b.balls.length ? lowest(b) : b.y;
+  b.size = now.size;
+  b.weight = spec.weight * now.weight;
+  b.bounce = now.bounce;
+  b.lift = now.lift;
+  b.grip = flat ? FLAT_GRIP : GRIP;
+  b.middle = my * now.size;
+  b.balls = own.map(({ x, y, z, r }) => ({
+    x: (x - mx) * now.size, y: (y - my) * now.size, z: (z - mz) * now.size, r: r * now.size,
+  }));
+
+  // Whatever way it lies, its lowest point stays where it was.
+  const lift = before - lowest(b);
+  b.y += lift; b.old.y += lift;
 
   // How hard it is to spin around each direction.
   let xx = 0, yy = 0, zz = 0, xy = 0, xz = 0, yz = 0, reach = 0;
-  for (const b of balls) {
-    const m = (spec.weight * b.r ** 3) / total;
-    const own = 0.4 * m * b.r * b.r;
-    xx += own + m * (b.y * b.y + b.z * b.z);
-    yy += own + m * (b.x * b.x + b.z * b.z);
-    zz += own + m * (b.x * b.x + b.y * b.y);
-    xy -= m * b.x * b.y; xz -= m * b.x * b.z; yz -= m * b.y * b.z;
-    reach = Math.max(reach, Math.hypot(b.x, b.y, b.z) + b.r);
+  for (const p of b.balls) {
+    const m = (b.weight * (p.r / now.size) ** 3) / total;
+    const self = 0.4 * m * p.r * p.r;
+    xx += self + m * (p.y * p.y + p.z * p.z);
+    yy += self + m * (p.x * p.x + p.z * p.z);
+    zz += self + m * (p.x * p.x + p.y * p.y);
+    xy -= m * p.x * p.y; xz -= m * p.x * p.z; yz -= m * p.y * p.z;
+    reach = Math.max(reach, Math.hypot(p.x, p.y, p.z) + p.r);
   }
-  const a = yy * zz - yz * yz, b = xz * yz - xy * zz, c = xy * yz - xz * yy;
-  const det = xx * a + xy * b + xz * c;
-  const spinInv = [
-    a / det, b / det, c / det,
-    b / det, (xx * zz - xz * xz) / det, (xy * xz - xx * yz) / det,
+  b.reach = reach;
+  const a = yy * zz - yz * yz, d = xz * yz - xy * zz, c = xy * yz - xz * yy;
+  const det = xx * a + xy * d + xz * c;
+  b.spinInv = [
+    a / det, d / det, c / det,
+    d / det, (xx * zz - xz * xz) / det, (xy * xz - xx * yz) / det,
     c / det, (xy * xz - xx * yz) / det, (xx * yy - xy * xy) / det,
   ];
-
-  return {
-    id, kind, weight: spec.weight, bounce: BOUNCE, grip: GRIP, stands: spec.stands,
-    balls, middle: my, reach, spinInv, spinInvNow: spinInv.slice(),
-    x: 0, y: 0, z: 0, qx: 0, qy: 0, qz: 0, qw: 1,
-    vx: 0, vy: 0, vz: 0, wx: 0, wy: 0, wz: 0,
-    old: { x: 0, y: 0, z: 0, qx: 0, qy: 0, qz: 0, qw: 1 },
-    offGround: Infinity, limp: 0, leaving: false,
-  };
 }
 
 /** Things on their way down past the edge no longer count. */
-const isHere = (b: Body): boolean => !b.leaving && b.y > -2;
+export const isHere = (b: Body): boolean => !b.leaving && !b.gone && b.y > -2;
 
 /** Puts a thing with its feet at (x, feet, z), turned by `turn` radians. */
 export function addThing(world: World, kind: Kind, x: number, feet: number, z: number, turn = 0): Body {
@@ -112,12 +176,30 @@ export function addThing(world: World, kind: Kind, x: number, feet: number, z: n
     const oldest = here.find((b) => b.id !== world.hand?.id);
     if (oldest) jumpOff(world, oldest);
   }
-  const body = makeBody(world.nextId++, kind);
-  body.x = x; body.y = feet + body.middle; body.z = z;
-  body.qy = Math.sin(turn / 2); body.qw = Math.cos(turn / 2);
-  body.old = { x: body.x, y: body.y, z: body.z, qx: 0, qy: body.qy, qz: 0, qw: body.qw };
+  const qy = Math.sin(turn / 2), qw = Math.cos(turn / 2);
+  const body: Body = {
+    id: world.nextId++, kind,
+    size: 1, weight: 1, bounce: 0, lift: 0, grip: 0, balls: [], middle: 0, reach: 0,
+    spinInv: [], spinInvNow: new Array<number>(9).fill(0),
+    x, y: feet, z, qx: 0, qy, qz: 0, qw,
+    vx: 0, vy: 0, vz: 0, wx: 0, wy: 0, wz: 0,
+    old: { x, y: feet, z, qx: 0, qy, qz: 0, qw },
+    powers: new Map(), offGround: Infinity, limp: 0,
+    leaving: false, gone: false, rooted: false, fallen: false, chute: false,
+    flat: 0, soot: 0, full: thing(kind).hunter ? between(world, 6, 12) : 0,
+    goX: 0, goZ: 0, flyAt: null, think: 0, heading: turn, panic: 0,
+  };
+  reshape(body);
   world.bodies.push(body);
   return body;
+}
+
+/** Takes a thing out of the world at once: eaten, burnt or broken. */
+export function removeThing(world: World, body: Body): void {
+  body.gone = true;
+  if (world.hand?.id === body.id) world.hand = null;
+  const i = world.bodies.indexOf(body);
+  if (i >= 0) world.bodies.splice(i, 1);
 }
 
 /** One hop from wherever it is to past the edge. It touches nothing on the way. */
@@ -126,9 +208,10 @@ function jumpOff(world: World, body: Body): void {
   const angle = out > 0.1 ? Math.atan2(body.z, body.x) : random(world) * Math.PI * 2;
   const speed = Math.max(3, ISLAND_RADIUS + 3 - out); // it is in the air for about 1 s
   body.leaving = true;
+  body.rooted = false;
   body.vx = Math.cos(angle) * speed; body.vz = Math.sin(angle) * speed; body.vy = 11;
   body.wx = body.wy = body.wz = 0;
-  say(world, 'jumpedOff', body.id);
+  say(world, 'jumpedOff', body);
 }
 
 export function countThings(world: World): number {
@@ -154,13 +237,12 @@ export function startIsland(world: World): void {
 }
 
 /**
- * Drops a normal-sized thing from the sky. Of a few lucky places it takes the
- * one that keeps the island most in balance, because 30 things dropped just
- * anywhere are heavy enough to tip each other off.
+ * Drops something from the sky. Of a few lucky places it takes the one that
+ * keeps the island most in balance, because 30 things dropped just anywhere
+ * are heavy enough to tip each other off.
  */
-export function dropFromSky(world: World): Body {
-  const normal = kinds.filter((k) => k !== 'giantCow');
-  const kind = normal[Math.floor(random(world) * normal.length)]!;
+export function dropFromSky(world: World, wanted?: Kind): Body {
+  const kind = wanted ?? kinds[Math.floor(random(world) * kinds.length)]!;
   let pushX = 0, pushZ = 0;
   for (const b of world.bodies) {
     if (!isHere(b)) continue;
