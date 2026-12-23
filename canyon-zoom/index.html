@@ -38,6 +38,7 @@ canvas{display:block;touch-action:manipulation;-webkit-tap-highlight-color:trans
 <link rel="modulepreload" href="night.js">
 <link rel="modulepreload" href="worlds.js">
 <link rel="modulepreload" href="beasts.js">
+<link rel="modulepreload" href="carve.js">
 <link rel="modulepreload" href="looks.js">
 <link rel="preload" as="fetch" href="data/scene.json" crossorigin>
 <link rel="preload" as="fetch" href="data/layers.json" crossorigin>
@@ -50,9 +51,9 @@ canvas{display:block;touch-action:manipulation;-webkit-tap-highlight-color:trans
 <body>
 <div id="track"></div>
 <div id="stage">
-  <canvas id="view" role="img" aria-label="A carved paper canyon inside a round frame. Scrolling flies through it into a real canyon at sunset."></canvas>
+  <canvas id="view" role="img" aria-label="A round wooden carving of a canyon. Drag to cut through the wood, or scroll or press an arrow key to have it cut for you. Behind it is a living canyon that you travel through by scrolling."></canvas>
   <div id="load"><p id="msg">Loading the canyon</p><div><span id="bar"></span></div></div>
-  <p id="hint">Scroll to go in</p>
+  <p id="hint">Cut the wood</p>
   <button id="sound" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="waves" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="cross" d="M16 9.7l4.6 4.6M20.6 9.7L16 14.3"/></svg><span id="soundText">Turn on sound</span></button>
 </div>
 <script type="module" src="main.js"></script>

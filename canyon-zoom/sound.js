@@ -123,15 +123,24 @@ export async function toggle() {                        // call this from a clic
     if (on) { ready = ready || start(); if (ctx.state !== 'running') ctx.resume(); await ready; }
     if (ctx) out.gain.setTargetAtTime(on ? 1 : 0, ctx.currentTime, on ? .5 : .12);
     if (!on) setTimeout(() => { if (!on) ctx.suspend(); }, 900);
-  } catch (e) { on = false; ready = null; ctx.close(); ctx = null; gain = {}; singing = 0; deep = null; throw e; }
+  } catch (e) { on = false; ready = null; ctx.close(); ctx = null; gain = {}; singing = 0; deep = knife = null; throw e; }
   return on;
 }
-export function update(s, moved, dt, time, w) {
+let knife, grit;
+export function carve(k) {                              // the knife in the wood, k: how hard it is working
+  if (!live()) return; if (!knife) { if (k < .02) return;
+    const n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), h = ctx.createBiquadFilter(); knife = ctx.createGain(); grit = f; n.buffer = air; n.loop = true; n.playbackRate.value = .55; f.type = 'bandpass'; f.Q.value = 1.1; f.frequency.value = 900; h.type = 'peaking'; h.frequency.value = 2600; h.Q.value = 1.4; h.gain.value = 9; knife.gain.value = 0; n.connect(f).connect(h).connect(knife); knife.connect(out); n.start(); }
+  const t = ctx.currentTime; knife.gain.setTargetAtTime(k * (.42 + .40 * Math.random()), t, .018); grit.frequency.setTargetAtTime(650 + 900 * k + 500 * Math.random(), t, .02);      // it catches on the grain, so it is never quite even
+}
+export function snap(level) {                           // wood breaking
+  if (!live()) return; hiss(.9 * level, 2600, 500, .001, .07, .6); tone('triangle', 210, 70, .07, .5 * level, .001, .16, 0); for (let i = 0; i < 4; i++) setTimeout(() => live() && hiss(.35 * level, 3200 - 500 * i, 900, .001, .03 + .02 * i, 1.2), 40 + i * 55 + Math.random() * 40);
+}
+export function update(s, moved, dt, time, w, open = 0) {
   world = w;            // called every frame
   if (!on || !ctx || !gain.paper) return;
   const v = Math.min(1, Math.abs(moved) / Math.max(dt, .001) / .11);   // share of the whole ride per second
   pace += (v - pace) * Math.min(1, dt * (v > pace ? 6 : 1.6));
-  const now = ctx.currentTime, m = mix(s, pace, w), inside = smooth(.3, 4.2, s) * (1 - smooth(END - 20, END - 1, s));
+  const now = ctx.currentTime, m = mix(s, pace, w), inside = Math.max(smooth(.3, 4.2, s) * (1 - smooth(END - 20, END - 1, s)), s < 5 ? .55 * open : 0);      // open: how much comes through the hole in the wood
   for (const [at, size] of [[4.4, .45], [214, 1]]) if (was < at && s >= at && s - was < 60 && now - lastBoom > 2) { boom(size); lastBoom = now; } was = s;
   m.music *= musicAt ? smooth(0, 7, now - musicAt) : 0;   // and fades in slowly
   for (const n of NAMES) if (gain[n]) gain[n].gain.setTargetAtTime(m[n] * (.7 + .3 * inside), now, .12);

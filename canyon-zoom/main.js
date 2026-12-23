@@ -1,10 +1,10 @@
 // Into the carved canyon.
 // Two worlds share one camera:
-//   1. "paper": the picture, cut into 5 depth layers and stood up in 3D
+//   1. "paper": the picture, a block of layered wood, cut into 5 depth layers and stood up in 3D
 //   2. "world": a real 3D canyon, laid out to line up with the picture
-// Scrolling moves the camera down the river. The picture gives way to a canyon built from
-// stacked paper sheets, and farther on real rock pushes up through the sheets. Past the stone
-// ring it is night, and the carving hangs there like a moon: flying into it starts the ride again.
+// You start in front of the picture and cut your way in (carve.js). The world is alive behind the wood and
+// shows through every hole. Once the hole is big enough you are pulled in, and from there scrolling moves
+// the camera down the river. Past the stone ring it is night, and the next carving hangs there like a moon.
 import * as THREE from 'three';
 import { MeshoptDecoder } from 'meshopt';
 import * as sound from './sound.js';
@@ -12,6 +12,7 @@ import * as dream from './night.js';
 import * as worlds from './worlds.js';
 import { model } from './beasts.js';
 import { MOOD, COAT, GROUND } from './looks.js';
+import * as carve from './carve.js';
 
 const $ = id => document.getElementById(id);
 const WATER = -2.6, NIGHTW = dream.NIGHTW, RING = 222, END = 342, HALF = .5;                       // HALF: how wide the picture is at distance 1, halved
@@ -32,7 +33,7 @@ gl.setOpaqueSort((a, b) => a.renderOrder - b.renderOrder || (b.object.userData.z
 
 const U = {                                          // values shared by every shader
   uTime: { value: 0 }, uSun: { value: SUN }, uCam: { value: camera.position },
-  uRound: { value: 0 }, uReal: { value: 0 }, uCarve: { value: new THREE.Vector2(30, 82) }, uClip: { value: -99 }, uLite: { value: 0 }, uGrow: { value: new THREE.Vector2() }, uFlat: { value: 1 }, uNight: { value: 0 }, uDusk: { value: 0 }, uReach: { value: 0 }, uTurn: { value: 0 }, uDark: { value: 0 }, uRes: { value: new THREE.Vector3(1, 1, 2) }, uUnder: { value: new THREE.Vector4() }, uFar: { value: 0 }, uMeet: { value: 0 }, uSink: { value: 1 }, uOpen: { value: new THREE.Vector2() }, uRip: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) },
+  uRound: { value: 0 }, uReal: { value: 0 }, uCarve: { value: new THREE.Vector2(30, 82) }, uClip: { value: -99 }, uLite: { value: 0 }, uGrow: { value: new THREE.Vector2() }, uFlat: { value: 1 }, uNight: { value: 0 }, uDusk: { value: 0 }, uReach: { value: 0 }, uTurn: { value: 0 }, uDark: { value: 0 }, uRes: { value: new THREE.Vector3(1, 1, 2) }, uUnder: { value: new THREE.Vector4() }, uFar: { value: 0 }, uMeet: { value: 0 }, uSink: { value: 1 }, tCut: { value: null }, uCut: { value: new THREE.Vector4() }, uDrop: { value: new THREE.Matrix4() }, uRip: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) },
   uShadow: { value: null }, uShadowM: { value: new THREE.Matrix4() }, uSunK: { value: new THREE.Vector4() }, uLiveM: { value: new THREE.Matrix4() }, uLive: { value: new THREE.Vector4() }, uLiveL: { value: new THREE.Vector3(0, 1, 0) }
 };
 
@@ -514,30 +515,17 @@ const skyFS = COMMON + SKY + `uniform float uDisc;varying vec3 vD;void main(){
   gl_FragColor=vec4(c,1.);}`;
 
 /* ---------- the picture ---------- */
-const paperVS = `attribute float aS;varying vec2 vUV;varying float vS,vD,vA;varying vec2 vI;uniform vec4 uRect;uniform float uFlat,uTime;uniform vec2 uOpen;
-void main(){vUV=uv;vI=mix(uRect.xy,uRect.zw,vec2(uv.x,1.-uv.y));vS=aS;vec3 q=position;vA=0.;if(uFlat<1.)q*=pow(-q.z/5.2,uFlat-1.);
-  else if(uOpen.y>0.){                                    // the sheets wake up: they sway, then bend out of the way, the far ones first
-    float a=clamp((log(aS)-uOpen.x)*.75+.95,0.,1.);a*=a*uOpen.y;vA=a;vec2 d=vI/800.-1.;float r=length(d)+1e-3,z=-q.z;d/=r;d.y=-d.y;
-    float wave=sin(r*13.-uTime*1.7+aS*2.1)+.6*sin(d.x*5.+uTime*1.1+aS*3.7);q.xy+=d*z*(.17*a*a+.0055*wave*a);q.z+=z*(.10*a*a+.010*wave*a);}
-  vec4 m=viewMatrix*vec4(q,1.);vD=uFlat<1.?9.:-m.z;gl_Position=projectionMatrix*m;}`;
+const paperVS = carve.WOODV + `attribute float aS;varying vec2 vUV;varying float vS,vD;varying vec2 vI;uniform vec4 uRect;uniform float uFlat;
+void main(){vUV=uv;vI=mix(uRect.xy,uRect.zw,vec2(uv.x,1.-uv.y));vS=aS;vec3 q=position;if(uFlat<1.)q*=pow(-q.z/5.2,uFlat-1.);q=dropped(q);
+  vec4 m=viewMatrix*vec4(q,1.);vD=uFlat<1.||uCut.w>.5?9.:-m.z;gl_Position=projectionMatrix*m;}`;
 // The last pass applies a film curve; undo it here so the picture keeps its exact colours.
-const paperFS = COMMON + `
-uniform sampler2D tP;uniform float uKeep,uFlat;uniform vec2 uOpen;uniform float uRound;varying vec2 vUV,vI;varying float vS,vD,vA;
+const paperFS = COMMON + carve.WOOD + `
+uniform sampler2D tP;uniform float uKeep,uFlat;uniform float uRound;varying vec2 vUV,vI;varying float vS,vD;
 vec3 unfilm(vec3 y){y=min(y,vec3(.985));vec3 A=2.51-y*2.43,B=.03-y*.59,C=-y*.14;return (-B+sqrt(max(B*B-4.*A*C,0.)))/(2.*A);}
 void main(){
   if(uFlat<1.&&uKeep<.5&&length(vI/800.-1.)>.9)discard;
   vec4 t=texture2D(tP,vUV);float a=t.a;if(a<.004)discard;vec3 c=unfilm(t.rgb);
-  if(uFlat>=1.&&uOpen.y>0.){                              // uOpen.x: how near the opening has come, y: is it awake
-    float g=dot(t.rgb,vec3(.3,.55,.15)),n=vn(vI*.011)*.55+vn(vI*.034)*.30+vn(vI*vec2(.13,.09))*.15,k=uOpen.x-log(vS);
-    k=k+(g-.42)*.95+(n-.5)*1.15;k=min(k,(vD-.50-.8*n)*1.6);float px=fwidth(k)+1e-4;                                  // the dark lines between the sheets split first
-    a*=smoothstep(0.,px*1.6,k);if(a<.004)discard;float e=exp(-max(k,0.)*4.2),e2=exp(-max(k,0.)*17.),seam=smoothstep(.34,.06,g)*vA;
-    if(uRound<.5)c=c*(1.-.35*e2)+vec3(2.6,1.15,.28)*(e2*1.1+seam*.55)+vec3(1.,.42,.08)*e*.28;                          // sunlight breaks through
-    else if(uRound<1.5){float f=smoothstep(.25,.95,e+.45*vn(vI*.09)*e+.2*vn(vI*vec2(.3,.06))*e);c=mix(c,vec3(.40,.62,.78)*(.35+1.1*g),f*.9)+vec3(.45,.85,1.15)*(e2*.9+seam*.5);}                 // it freezes
-    else if(uRound<2.5){c=mix(c,c*vec3(.18,.62,.75),clamp(e*1.2,0.,.9))+vec3(.06,.50,.62)*(e*.35+seam*.5)+vec3(.5,1.1,1.1)*e2*pow(vn(vI*.05+uTime*.6),3.)*2.;}                                   // it gets wet
-    else if(uRound<3.5){float f=smoothstep(.12,.75,e+.25*(vn(vI*.12)-.5));c=mix(c,vec3(.012,.008,.007),f)+vec3(5.,1.25,.14)*e2*(.35+1.1*vn(vI*.07+vec2(0.,uTime*.8)))+vec3(1.4,.28,.03)*seam*.6;}    // it burns
-    else c=c*(1.-.8*e)+mix(vec3(.3,1.3,2.),vec3(1.9,.25,1.5),step(.5,fract(vS*.61)))*(e2*1.6+seam*.8);}               // light runs along its lines
-  else if(uFlat>=1.)a*=mix(smoothstep(1.5,3.1,vD),smoothstep(.2,.9,vD),step(.5,uKeep));
-  if(a<.004)discard;
+  wood(c,a,vI,vS,uRound);a*=smoothstep(.25,.9,vD);if(a<.004)discard;
   gl_FragColor=vec4(c,a);
 }`;
 const wallFS = COMMON + `uniform float uA,uNight;varying vec3 vP;
@@ -550,8 +538,9 @@ vec3 wallCol(vec2 p){
 void main(){vec2 p=vP.xy;float r=length(p);if(r<.900)discard;
   float edge=.9+(1.-uNight)*17.;                         // coming home, the wall grows out from around the carving
   gl_FragColor=vec4(wallCol(p),uA*(uNight>0.?1.-smoothstep(edge-7.,edge,r):1.));}`;
-const backFS = COMMON + SKY + `uniform float uFlat;varying vec3 vP;void main(){if(uFlat<1.&&length(vP.xy)>40.5)discard;vec3 v=normalize(vP),w=v;float az=atan(v.x,-v.z)/6.2831853,el=max(degrees(asin(clamp(v.y,-1.,1.)))-3.,-.5);
-  float l=dot(texture2D(tSky,clamp(vec2(az/.64+.5,1.-(59.4-el)/60.3),vec2(.002),vec2(.998))).rgb,vec3(.3,.59,.11));gl_FragColor=vec4(picSky(v,1.,l),1.);}`;
+const backFS = COMMON + SKY + carve.WOOD + carve.GLOWBACK + `uniform float uFlat,uRound;varying vec3 vP;void main(){if(uFlat<1.&&length(vP.xy)>40.5)discard;vec3 v=normalize(vP),w=v;float az=atan(v.x,-v.z)/6.2831853,el=max(degrees(asin(clamp(v.y,-1.,1.)))-3.,-.5);
+  float l=dot(texture2D(tSky,clamp(vec2(az/.64+.5,1.-(59.4-el)/60.3),vec2(.002),vec2(.998))).rgb,vec3(.3,.59,.11));vec3 c=picSky(v,1.,l);float a=1.;vec2 I=vec2(800.+vP.x/45.*800.,800.-vP.y/45.*800.);wood(c,a,I,90.,uRound);
+  if(uCut.y>.5&&uCut.w<.5){vec4 b=lightBehind(I,uRound);a=max(a,0.);c=mix(b.rgb,c,a);a=max(a,b.a);}if(a<.004)discard;gl_FragColor=vec4(c,a);}`;
 /* ---------- final pass ---------- */
 const quadVS = `varying vec2 vUV;void main(){vUV=uv;gl_Position=vec4(position.xy,0.,1.);}`;
 const brightFS = `precision highp float;varying vec2 vUV;uniform sampler2D t;uniform vec2 px;void main(){vec3 c=vec3(0);for(int i=0;i<4;i++){vec2 o=vec2(i<2?-1:1,(i==0||i==2)?-1:1);vec3 s=min(texture2D(t,vUV+o*px).rgb,vec3(14.));c+=s/(1.+.15*max(s.r,max(s.g,s.b)));}c*=.25;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(.75,2.,l),1.);}`;
@@ -624,11 +613,12 @@ RT.main.depthTexture = new THREE.DepthTexture(4, 4, THREE.UnsignedIntType);
 const uMirror = { value: new THREE.Matrix4() };
 const riverAt = (k, s) => { const f = clamp((s + 10) / 2, 0, k.length - 1.001), i = f | 0; return k[i] + (k[i + 1] - k[i]) * (f - i); };
 
-const u = x => ({ value: x }), S0 = .42;                  // S0: how far you can go before the canyon is there
-let J, HOLD = 0, held = true, whole = false, made = {}; const early = new THREE.Scene();       // early: the sky behind the picture, until the canyon is there
+const u = x => ({ value: x });
+let cut, phase = 'wood', pulled = 0, lit = 0;             // phase: 'wood' while you stand in front of the picture and cut, 'pull' while you are pulled through the hole, then 'ride'. lit: is the world behind the wood ready to be seen
+let J, held = true, whole = false, made = {};
 async function buildPicture() {                          // the picture's layers, stood up in 3D
   const [scene, lay] = await Promise.all([grab('data/scene.json').then(a => JSON.parse(new TextDecoder().decode(a))), pack('layers', true), ...PICTURE.map(n => fetchOne(n, true))]); J = scene; Object.assign(river, J.river); if (PICTURE.some(n => !T[n])) throw Error('picture');
-  skyDome = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24), mat(skyVS, skyFS, { tSky: u(T.sky), uDisc: u(1), tPic: u(T.L4), uPic: u(1), uPicR: u(new THREE.Vector4(J.layers[4].x0, J.layers[4].y0, J.layers[4].x1, J.layers[4].y1)) }, { side: THREE.BackSide, depthWrite: false, depthFunc: THREE.LessEqualDepth })); skyDome.frustumCulled = false; skyDome.renderOrder = 5; early.add(skyDome);
+  skyDome = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24), mat(skyVS, skyFS, { tSky: u(T.sky), uDisc: u(1), tPic: u(T.L4), uPic: u(1), uPicR: u(new THREE.Vector4(J.layers[4].x0, J.layers[4].y0, J.layers[4].x1, J.layers[4].y1)) }, { side: THREE.BackSide, depthWrite: false, depthFunc: THREE.LessEqualDepth })); skyDome.frustumCulled = false; skyDome.renderOrder = 5;
   veil = new THREE.Mesh(new THREE.PlaneGeometry(5000, 5000), mat(`varying vec3 vD;void main(){vec3 p=vec3(position.xy,-226.);vD=p-cameraPosition;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`, skyFS, skyDome.material.uniforms, { depthWrite: false })); veil.frustumCulled = false; veil.visible = false;
   let off = 0; const buf = lay.bin.buffer;
   layers = J.layers.map((L, i) => {
@@ -642,9 +632,9 @@ async function buildPicture() {                          // the picture's layers
     const m = new THREE.Mesh(g, mat(paperVS, paperFS, { tP: u(T['L' + i]), uKeep: u(i === 0 ? 1 : 0), uRect: u(new THREE.Vector4(L.x0, L.y0, L.x1, L.y1)) }, { transparent: true, side: THREE.DoubleSide })); m.renderOrder = 10 - i; m.frustumCulled = false; paper.add(m); return m;
   });
   { const z = 5.2, g = new THREE.PlaneGeometry(1600, 1600); wall = new THREE.Mesh(g, mat(`varying vec3 vP;void main(){vP=position/${(HALF * z).toFixed(4)};gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`, wallFS, { uA: u(1) }, { transparent: true })); wall.position.z = -z; wall.renderOrder = 9.5; paper.add(wall);
-    back = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), mat(`varying vec3 vP;uniform float uFlat;void main(){vP=vec3(position.xy,-90.);vec3 q=vP;q*=pow(90./5.2,uFlat-1.);gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}`, backFS, { tSky: u(T.sky), tPic: u(T.L4), uPic: u(1), uPicR: skyDome.material.uniforms.uPicR }, { transparent: true })); back.renderOrder = 1; back.frustumCulled = false; paper.add(back);
+    back = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), mat(carve.WOODV + `varying vec3 vP;uniform float uFlat;void main(){vP=vec3(position.xy,-90.);vec3 q=vP;q*=pow(90./5.2,uFlat-1.);q=dropped(q);gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}`, backFS, { tSky: u(T.sky), tPic: u(T.L4), uPic: u(1), uPicR: skyDome.material.uniforms.uPicR }, { transparent: true })); back.renderOrder = 1; back.frustumCulled = false; paper.add(back);
     }
-  while (along(HOLD) < S0) HOLD += .0005;
+  cut = carve.build({ mat, U, COMMON, HALF, calm, phone, sound });
 }
 
 async function buildCanyon(data) {                       // everything between the picture and the stone ring
@@ -704,7 +694,7 @@ async function buildCanyon(data) {                       // everything between t
 
   await quiet(); const [nightData, whale] = await Promise.all([pack('night'), pack('whale').then(model)]);
   night = await dream.build(nightData, whale, gl, mat, cast, U, COMMON, T.trees); world.add(night.paper, night.dusk, night.dayBurst); { const o = new THREE.Mesh(skyDome.geometry, mat(skyVS, skyFS, skyDome.material.uniforms, { side: THREE.BackSide, depthWrite: false })); o.frustumCulled = false; o.renderOrder = 5; night.solid.add(o); }      // the same sky on both sides of the stone ring await quiet();
-  extra = worlds.build({ mat, cast, twin, U, COMMON, GROW, world, river: center, spots, falls: J.falls, night, height });
+  world.add(cut.alive); extra = worlds.build({ mat, cast, twin, U, COMMON, GROW, world, river: center, spots, falls: J.falls, night, height });
   night.event = (name, level) => sound[name](level, laps % ROUNDS.length);
 }
 const DATA = { 2: () => pack('sea'), 3: () => pack('dragon').then(model) };
@@ -724,7 +714,7 @@ const ROUNDS = [
 let round = ROUNDS[0], which = 0, touched = false;
 const casts = () => [world, night.solid, night.glow, night.fall, castDay, castNight], isOn = (o, w) => !o.userData.on || o.userData.on.includes(w);
 function setRound(n) {
-  which = n % ROUNDS.length; round = ROUNDS[which]; touched = false; U.uSink.value = which === 4 ? 0 : 1; for (const k of castSun.far) k.visible = which === 4; if (trees) trees.geometry.instanceCount = trees.userData.count[which === 4 ? 1 : 0]; night.round(round, which); wear(which);
+  which = n % ROUNDS.length; round = ROUNDS[which]; touched = false; cut.wear(which); U.uSink.value = which === 4 ? 0 : 1; for (const k of castSun.far) k.visible = which === 4; if (trees) trees.geometry.instanceCount = trees.userData.count[which === 4 ? 1 : 0]; night.round(round, which); wear(which);
   for (const s of casts()) s.traverse(o => { if (!o.material || !o.material.in) return; o.layers.mask = !isOn(o, which) ? 0 : s === world && (o.material.transparent || o === skyDome || o === veil || o === water || farSide.includes(o)) ? 2 : 1; if (isOn(o, which)) o.material = o.material.in(which); });      // 2: drawn after what lies behind the stone ring, see behind()
 }
 async function warm(w) {                                 // prepare the next round's things, materials and shaders while this one is running, so that it starts without a stutter
@@ -735,7 +725,7 @@ function compile(w) {
   return gl.compileAsync(s, camera).catch(() => {});
 }
 async function enter(n) {                                // begin round n. If it isn't ready yet, you wait in front of the picture
-  const w = n % ROUNDS.length; if (!made[w]?.done) { held = true; try { await prepare(w); } catch (e) { console.error(e); laps = n = n - w; } } setRound(n); held = false; readScroll(); setTimeout(() => warm((which + 1) % ROUNDS.length).catch(() => {}), 4000);
+  const w = n % ROUNDS.length; if (!made[w]?.done) { held = true; try { await prepare(w); } catch (e) { console.error(e); laps = n = n - w; } } setRound(n); held = false; setTimeout(() => warm((which + 1) % ROUNDS.length).catch(() => {}), 4000);
 }
 
 /* ---------- camera ---------- */
@@ -748,8 +738,8 @@ const center = q => { let a = 0; for (const o of [-3, -1.5, 0, 1.5, 3]) a += riv
 const eye = new THREE.Vector3(), look = new THREE.Vector3(), mouse = { x: 0, y: 0, sx: 0, sy: 0 };
 let W = 0, H = 0, dpr = 1, p = 0, want = 0, rush = 0;   // rush: 0 to 1, how fast the visitor is flying
 function stage(s, dark) {                               // what is on show, by day or by night
-  paper.visible = s < 5.6 || dark; wall.visible = s < 3.4 || dark; back.visible = dark;
-  layers.forEach((l, i) => l.visible = i < 4 && (dark || s < 5.6));
+  paper.visible = s < 4.4 || dark; wall.visible = s < 3.4 || dark; back.visible = true;
+  layers.forEach((l, i) => l.visible = i < 4);
   wall.material.depthTest = wall.material.depthWrite = !dark;
 }
 function place(p) {
@@ -758,19 +748,18 @@ function place(p) {
   const on = smooth(4, 13, s), cx = center, turn = smooth(which === 2 ? 7 : 5, 20, s), T = calm ? 0 : U.uTime.value;
   eye.set(cx(s) * on, height(s), -s); const f = 9 + s * .07;
   look.set(cx(s + f) * on * .85, height(s) * .8 + height(s + f) * .2 + .4 * smooth(10, 40, s) + 5.2 * smooth(112, 158, s) - 3.6 * smooth(172, 210, s), -s - f);
-  const m = 1 - .6 * smooth(3, 10, s); eye.x += mouse.sx * .32 * m; eye.y += mouse.sy * .22 * m;
+  const m = 1 - .6 * smooth(3, 10, s), into = s * (1 - smooth(3.6, 14, s)) * HALF; eye.x += mouse.sx * .32 * m + cut.hole.x * into; eye.y = Math.max(eye.y + mouse.sy * .22 * m - cut.hole.y * into, -1.9);      // through the middle of the hole, wherever you cut it
   const lean = (cx(s + f) - cx(s)) * .030 * on + .10 * dip(s, 92, 13) * -1 + .09 * dip(s, 118, 12) + .16 * dip(s, 196, 12)
     + (which === 2 ? .035 * Math.sin(T * .5) * turn : which === 4 && !calm ? .30 * Math.sin(s * .075) * turn * (1 - smooth(160, 200, s)) : 0);   // lean into the turns
   camera.position.copy(eye); camera.up.set(Math.sin(lean), Math.cos(lean), 0); camera.lookAt(look);
   const end = a >= 1 ? (a > 1.5 ? .46 : .55) : Math.min(.62, .5 / a), last = a >= 1.25 ? .53 : Math.min(.95, .52 / a), t0 = start + (end - start) * smooth(2, 16, s);
   lens(t0 + (last - t0) * smooth(118, 160, s) + .28 * smooth(180, 214, s), a);
   U.uFlat.value = 1; wall.material.uniforms.uA.value = 1 - smooth(2.2, 3.4, s); U.uNight.value = 0;
-  if (night) night.dusk.visible = s > 100 && (which === 0 || which === 2); U.uGrow.value.set(s, smooth(.02, .5, s)); dayOnly.forEach(o => o.visible = s > .5); falls.forEach(o => o.visible = s > 5);
-  U.uOpen.value.set(5.0 - 4.6 * smooth(.3, 5.2, s) ** .72, smooth(.12, .8, s)); U.uRound.value = which;
-  for (const o of farSide) o.visible = s > 6;
-  U.uReal.value = smooth(48, 112, s); U.uDusk.value = smooth(92, 192, s); U.uDark.value = U.uDusk.value; U.uTurn.value = which ? turn : 0;
-  { const go = smooth(8, 26, s), far = (s - 4) / 22; U.uReach.value = which === 2 ? (go >= 1 ? 999 : 340 * go ** 1.5) : far <= 0 ? 0 : far >= 1 ? 999 : 6 + 2 * (s - 4) + 330 * far ** 3.2; U.uRes.value.z = which !== 2 || s > 11 ? 2 : -.15 + 1.4 * smooth(6, 11, s); }
-  { const f = 7.5 + Math.sin(T * .13) * 2.2; U.uUnder.value.set(cx(s + f) + Math.sin(T * .21) * 1.1, -s - f, (cx(s + f + 2) - cx(s + f - 2)) * -.25 + .15 * Math.cos(T * .21), which === 1 ? smooth(20, 40, s) * (1 - smooth(178, 200, s)) : 0); } skyDome.material.uniforms.uPic.value = 1 - smooth(9, 44, s);
+  if (night) night.dusk.visible = s > 100 && (which === 0 || which === 2); U.uGrow.value.set(999, 1);
+  U.uCut.value.set(smooth(.15, 3.5, s) ** 1.3, 1, lit, 0); U.uRound.value = which;
+  for (const o of farSide) o.visible = true;
+  U.uReal.value = smooth(48, 112, s); U.uDusk.value = smooth(92, 192, s); U.uDark.value = U.uDusk.value; U.uTurn.value = which ? 1 : 0; U.uReach.value = 999; U.uRes.value.z = 2;                        // behind the wood everything is alive from the start
+  { const f = 7.5 + Math.sin(T * .13) * 2.2; U.uUnder.value.set(cx(s + f) + Math.sin(T * .21) * 1.1, -s - f, (cx(s + f + 2) - cx(s + f - 2)) * -.25 + .15 * Math.cos(T * .21), which === 1 ? smooth(20, 40, s) * (1 - smooth(178, 200, s)) : 0); } skyDome.material.uniforms.uPic.value = 0;
   return s;
 }
 function lens(t, a) { camera.fov = 2 * Math.atan(t * (1 + rush * .16)) * 180 / Math.PI; camera.aspect = a; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); }
@@ -784,7 +773,7 @@ function placeNight(d, a, start) {
   look.set((-x * k * .75 + near * .45) * far, (height(f) * .2) * (1 - far) + (y - y * k * .55 + tilt * 9 * smooth(12, 40, d) + night.lift * 9) * far, d - f);
   const lean = -near * .055 * far; camera.position.copy(eye); camera.up.set(Math.sin(lean), Math.cos(lean), 0); camera.lookAt(look);
   const wide = a >= 1 ? .60 : Math.min(.84, .5 / a), door = (a >= 1.25 ? .53 : Math.min(.95, .52 / a)) + .28; lens(start + (wide + (door - wide) * smooth(96, 120, d) - start) * smooth(2, 30, d), a);
-  U.uDusk.value = 0; U.uDark.value = smooth(92, 192, END - d); U.uFar.value = 0; U.uReach.value = 999; U.uTurn.value = 1; U.uRes.value.z = 2; U.uUnder.value.w = 0; U.uFlat.value = .02; U.uOpen.value.set(0, 0); wall.material.uniforms.uA.value = 1; U.uNight.value = smooth(1.2, 17, d); U.uReal.value = smooth(10, 40, d); skyDome.material.uniforms.uPic.value = 0;
+  U.uDusk.value = 0; U.uDark.value = smooth(92, 192, END - d); U.uFar.value = 0; U.uReach.value = 999; U.uTurn.value = 1; U.uRes.value.z = 2; U.uUnder.value.w = 0; U.uFlat.value = .02; U.uCut.value.set(0, 0, 1, 0); wall.material.uniforms.uA.value = 1; U.uNight.value = smooth(1.2, 17, d); U.uReal.value = smooth(10, 40, d); skyDome.material.uniforms.uPic.value = 0;
 }
 
 /* ---------- drawing ---------- */
@@ -831,10 +820,11 @@ function behind(far) {                                   // far: 0 the land behi
 }
 function only(t, x0, y0, x1, y1) { const w = t.width, h = t.height, a = Math.floor(x0 * w), b = Math.floor(y0 * h); t.scissorTest = true; t.scissor.set(a, b, Math.max(1, Math.ceil(x1 * w) - a), Math.max(1, Math.ceil(y1 * h) - b)); }
 const allOf = t => { t.scissorTest = false; t.scissor.set(0, 0, t.width, t.height); };
+function peepAt([x0, y0, x1, y1]) { const e = camera.projectionMatrix.elements, X = x => clamp((x * HALF * e[0] + 1) / 2), Y = y => clamp((1 - y * HALF * e[5]) / 2), m = .07; only(RT.main, X(x0 - m), Y(y1 + m), X(x1 + m), Y(y0 - m)); }      // through a hole in the wood you only see a bit of the world, so only that bit is drawn
 function shoreline() { const m = camera.matrixWorld.elements, e = camera.projectionMatrix.elements, at = x => (m[9] - m[1] * x / e[0]) * e[5] / m[5]; return Math.max(at(-1), at(1)) * .5 + .5; }        // how high on the screen water can reach
 function frame(time) {
   U.uTime.value = time; const now = along(p), dark = now >= RING; spot = now; light(false);
-  if (!whole) { place(p); gl.setRenderTarget(RT.main); gl.clear(); gl.render(early, camera); gl.render(paper, camera); return finish(now, false); }
+  if (!whole || now < .05 && (!cut.holes || !lit)) { place(p); U.uRes.value.set(RT.main.width, RT.main.height, 2); gl.setRenderTarget(RT.main); gl.clear(); board(); return finish(now, false); }      // nothing but wood to see
   if (now < RING) extra.move(which, now, 200, time, dream, shift());
   const joined = !dark && now > 128, far = joined ? smooth(128, 188, now) : -1; if (!dark) behind(far);
   if (joined) {                                           // the canyon first, then the land behind the stone ring wherever the rock leaves it open, then water, haze and spray
@@ -847,18 +837,23 @@ function frame(time) {
   if (dark && U.uNight.value > 0) drawNight(s);
   else if (dark) { gl.setRenderTarget(RT.main); gl.clear(); gl.render(paper, camera); }
   else {
-    const line = U.uRes.value.z; castLive(false, s);
-    if (s >= .2 && (round.mirror || U.uReach.value < 400 && line < 1.1 || which === 3 && U.uReach.value < 400)) {
-      U.uRes.value.set(RT.mirror.width, RT.mirror.height, which === 2 ? -1 : line); reflect(WATER); if (!joined) { gl.clear(); const top = 1 - shoreline() - .10; if (top > .02 && top < .95) { only(RT.mirror, 0, top, 1, 1); gl.setRenderTarget(RT.mirror); } } water.visible = false; skyDome.material.uniforms.uDisc.value = .5; gl.render(world, mirrorCam); water.visible = true; skyDome.material.uniforms.uDisc.value = 1; U.uClip.value = -99; U.uLite.value = 0; light(false); allOf(RT.mirror);
+    castLive(false, s);
+    if (round.mirror) {
+      U.uRes.value.set(RT.mirror.width, RT.mirror.height, 2); reflect(WATER); if (!joined) { gl.clear(); const top = 1 - shoreline() - .10; if (top > .02 && top < .95) { only(RT.mirror, 0, top, 1, 1); gl.setRenderTarget(RT.mirror); } } water.visible = false; skyDome.material.uniforms.uDisc.value = .5; gl.render(world, mirrorCam); water.visible = true; skyDome.material.uniforms.uDisc.value = 1; U.uClip.value = -99; U.uLite.value = 0; light(false); allOf(RT.mirror);
     }
-    U.uRes.value.set(RT.main.width, RT.main.height, line); gl.setRenderTarget(RT.main); if (joined) camera.layers.set(1); else gl.clear(); gl.render(world, camera); camera.layers.enable(0);
-    if (paper.visible) { gl.clearDepth(); gl.render(paper, camera); }
+    U.uRes.value.set(RT.main.width, RT.main.height, 2); gl.setRenderTarget(RT.main); if (joined) camera.layers.set(1); else gl.clear(); const peep = s < .05 && !cut.awake; if (peep) { peepAt(cut.box); gl.setRenderTarget(RT.main); } gl.render(world, camera); camera.layers.enable(0); if (peep) { allOf(RT.main); gl.setRenderTarget(RT.main); }
+    if (paper.visible) { gl.clearDepth(); board(); }
   }
   night.weather(dark ? smooth(4, 20, END - s) : smooth(8, 26, s), dark ? 1 : U.uDusk.value); gl.render(night.fall, camera);
   return finish(s, dark);
 }
+function board() {                                      // the wood, the piece that falls out of it, and the shavings in front
+  gl.render(paper, camera);
+  if (cut.dropping) { const seen = wall.visible; wall.visible = false; U.uCut.value.w = 1; gl.render(paper, camera); U.uCut.value.w = 0; wall.visible = seen; }
+  if (cut.busy) gl.render(cut.front, camera);
+}
 function finish(s, dark) {                               // close shadows, glow, sunbeams, and onto the screen
-  const w = RT.main.width, h = RT.main.height, fx = dark ? smooth(1.5, 24, END - s) : smooth(1.2, 9, s);
+  const w = RT.main.width, h = RT.main.height, fx = dark ? smooth(1.5, 24, END - s) : Math.max(smooth(1.2, 9, s), .4 * lit * clamp(cut.share * 8));
   if (fx > 0) {                                           // the close shadows, at half size, then smoothed
     const e = camera.projectionMatrix.elements, cw = 1 / RT.close.width, ch = 1 / RT.close.height, z = RT.main.depthTexture; toSun.copy(dark ? MOONLIGHT : FROM[which]).transformDirection(camera.matrixWorldInverse);
     draw(pass.close, RT.close, { tZ: z, uT: v2(1 / e[0], 1 / e[5]), px: v2(1 / w, 1 / h), uL: toSun }); draw(pass.soft, RT.close2, { t: RT.close.texture, d: v2(cw, 0) }); draw(pass.soft, RT.close, { t: RT.close2.texture, d: v2(0, ch) });
@@ -882,7 +877,7 @@ const say = t => { if ($('hint').textContent !== t) $('hint').textContent = t; }
 let before = 0, chirp = 0;
 function events(s, was) {                                // things that make a sound when you pass them
   if (s < was || s - was > 30) return; const past = at => was < at && s >= at;
-  if (which === 2 && past(7.5)) sound.splash(.8, 0);
+  if (which === 2 && past(2.5)) sound.splash(.8, 0);
   if (which === 1 && past(6)) sound.crack(.7); if (which === 3 && past(6)) sound.roar(.35);
   if (which === 2 && past(120)) sound.whale(.8); if (which === 3 && past(140)) sound.roar(.6);
   if (which === 4) for (const at of extra.rings) if (past(at)) { const k = chirp++; sound.note('flower', NOTES[[0, 2, 3, 5, 7, 8, 10, 8, 7, 5, 3, 2][k % 12]] * (s > RING ? 1.5 : 1), Math.sin(k)); }
@@ -897,19 +892,44 @@ function tick(ms) {
   requestAnimationFrame(tick); if (ms - last < 9 && (phone || Math.abs(want - p) < 1e-4)) return;       // 60 to 80 pictures a second are plenty: on a fast screen every other one is left out
   const dt = Math.min(.1, (ms - last) / 1000); adapt(ms, (ms - last) / 1000); last = ms;
   if (calm && want === p && stillCalm && ms - tapped > 5200) return; stillCalm = want === p && !held;        // nothing moves, so there is nothing to draw
-  if (held && want > HOLD) want = HOLD;
-  const from = p; p += (want - p) * (calm ? 1 : 1 - Math.exp(-dt * 5)); if (Math.abs(want - p) < 1e-5) p = want;
-  if (!calm) { mouse.sx += (mouse.x - mouse.sx) * Math.min(1, dt * 3); mouse.sy += (mouse.y - mouse.sy) * Math.min(1, dt * 3); }
-  let moved = p - from; if (want > .9995 && p > .9988) { p = want = 0; mouse.sx = mouse.sy = 0; scrollTo({ top: 1, behavior: 'instant' }); before = 0; enter(++laps); }   // through the carving and round again
+  if (phase !== 'ride') enterWood(dt);
+  const from = p; if (phase === 'ride') p += (want - p) * (calm ? 1 : 1 - Math.exp(-dt * 5)); if (Math.abs(want - p) < 1e-5) p = want;
+  if (!calm) { const k = phase === 'ride' ? 1 : phase === 'pull' ? 0 : cut.down ? 0 : .3; mouse.sx += (mouse.x * k - mouse.sx) * Math.min(1, dt * 3); mouse.sy += (mouse.y * k - mouse.sy) * Math.min(1, dt * 3); }      // the wood lies still under the knife
+  let moved = p - from; if (want > .9995 && p > .9988) { p = want = 0; mouse.sx = mouse.sy = 0; scrollTo({ top: 1, behavior: 'instant' }); before = 0; lit = 0; cut.reset(); atWood(); enter(++laps); }   // through the carving and round again
   rush += (clamp(Math.abs(moved) / Math.max(dt, .001) / .10) - rush) * Math.min(1, dt * (Math.abs(moved) > 1e-4 ? 3 : 2)); if (calm) rush = 0;
   if (!calm) clock = ms / 1000; else if (ms - tapped < 5000) clock += dt;   // with reduced motion time stands still, except just after a touch
-  const s = frame(clock); sound.update(s, moved, dt, ms / 1000, which); if (whole) events(s, before); before = s;
-  $('sound').classList.toggle('small', p > .03 || $('sound').getAttribute('aria-pressed') === 'true');
+  cut.update(dt, along(p), clock, center, height);
+  const s = frame(clock); sound.update(s, moved, dt, ms / 1000, which, lit * clamp(cut.share * 7)); if (whole) events(s, before); before = s;
+  $('sound').classList.toggle('small', cut.worked > 60 || p > .03 || $('sound').getAttribute('aria-pressed') === 'true');
   const d = END - s, ask = s > RING && d < 108 && d > 62 && !touched;
-  if (held && scrollY > 40) say('Loading the ' + (laps ? 'next world' : 'canyon')); else if (p < .02) say(laps ? 'Round ' + (laps + 1) + ': ' + (round.name || 'sunset') : 'Scroll to go in'); else if (ask) say((phone ? 'Tap ' : 'Click ') + round.tap);
-  $('hint').classList.toggle('on', held || p < .02 || ask);
+  const done = cut.share > carve.ENOUGH, go = phase === 'ride' && !laps && p < P1 + .012;
+  if (go) say(phone ? 'Swipe up to ride on' : 'Scroll to ride on'); else if (ask) say((phone ? 'Tap ' : 'Click ') + round.tap);
+  else if (phase === 'wood') say(done && (held || !whole) ? 'Almost there, the world behind it is still loading' : done && cut.down ? 'Let go to go in' : cut.holes ? 'Make the hole bigger' : cut.worked > 90 ? 'Go over it again to cut deeper' : laps ? 'Round ' + (laps + 1) + ': ' + (round.name || 'sunset') + '. Cut your way in' : phone ? 'Cut the wood with your finger' : 'Hold and drag to cut the wood');
+  $('hint').classList.toggle('on', phase === 'wood' && !cut.dropping || go || ask);
 }
-addEventListener('scroll', readScroll, { passive: true }); addEventListener('resize', () => { if (phone && innerWidth === W && Math.abs(innerHeight - H) < 120) return; size(); readScroll(); });
+/* ---------- the wood ---------- */
+const P1 = .165; let coasting = false, lastWheel = 0;      // P1: how far you are pulled in. coasting: the scroll that brought you here is still rolling, so it doesn't count as cutting
+const KNIFE = 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44"><path d="M3 41c1-7 4-12 9-16l7 7c-4 5-9 8-16 9z" fill="#e8edf2" stroke="#1b2530" stroke-width="1.5"/><path d="M5 39l11-11" stroke="#8b98a5" stroke-width="1.5"/><path d="M12 25l4-4 7 7-4 4z" fill="#c9a04a" stroke="#1b2530" stroke-width="1.5"/><path d="M16 21L32 5c3-3 10 4 7 7L23 28z" fill="#8a4b22" stroke="#1b2530" stroke-width="1.5"/></svg>') + '") 3 41, crosshair';
+function atWood() {                                      // in front of the picture: a finger or the mouse cuts, and the page doesn't scroll
+  phase = 'wood'; pulled = 0; coasting = true; lastWheel = performance.now(); canvas.style.touchAction = 'none'; canvas.style.cursor = KNIFE; addEventListener('wheel', wheel, { passive: false });
+}
+function enterWood(dt) {
+  const ready = whole && !held; lit = calm ? +ready : clamp(lit + (ready ? dt * 1.4 : -dt * 3));
+  if (phase === 'wood') { p = want = 0; if (ready && lit > .6 && cut.ready) { phase = 'pull'; cut.down = false; cut.open(); } else return; }
+  pulled = calm ? 1 : Math.min(1, pulled + dt / 3.8); want = p = P1 * smooth(0, 1, pulled ** .9);
+  if (pulled === 1) { phase = 'ride'; canvas.style.touchAction = canvas.style.cursor = ''; removeEventListener('wheel', wheel); scrollTo({ top: P1 * (document.documentElement.scrollHeight - innerHeight), behavior: 'instant' }); readScroll(); }
+}
+function nudge(k) {                                       // scrolling or a key in front of the wood: the knife works by itself
+  const now = performance.now(), rest = now - lastWheel; lastWheel = now; if (coasting && rest < 350) return; coasting = false; tapped = last; if (phase === 'wood' && !cut.down) cut.push(k);
+}
+function wheel(e) { if (e.ctrlKey) return; e.preventDefault(); nudge(Math.min(.12, Math.abs(e.deltaY) * (e.deltaMode ? 30 : 1) / 1100)); }
+addEventListener('scroll', () => { if (phase === 'ride') return readScroll(); if (scrollY > 2) { if (phase === 'wood') nudge(.10); scrollTo({ top: 1, behavior: 'instant' }); } }, { passive: true });
+addEventListener('keydown', e => { if (phase === 'ride' || !/^( |Arrow|Page|End|Enter)/.test(e.key) || e.target === $('sound') && /^( |Enter)/.test(e.key)) return; e.preventDefault(); coasting = false; nudge(.2); });
+const onWood = e => { const v = aim(e.clientX, e.clientY), t = (-4.5 - camera.position.z) / v.z; cut.cut((camera.position.x + v.x * t) / (4.5 * HALF), -(camera.position.y + v.y * t) / (4.5 * HALF)); };
+canvas.addEventListener('pointerdown', e => { if (phase !== 'wood' || e.button || !e.isPrimary) return; tapped = last; cut.down = true; try { canvas.setPointerCapture(e.pointerId); } catch {} onWood(e); });
+canvas.addEventListener('pointermove', e => { if (!cut.down || !e.isPrimary) return; tapped = last; const all = e.getCoalescedEvents ? e.getCoalescedEvents() : []; for (const q of all.length ? all : [e]) onWood(q); });
+for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, e => { if (!cut.down || !e.isPrimary) return; cut.down = false; cut.up(); });
+addEventListener('resize', () => { if (phone && innerWidth === W && Math.abs(innerHeight - H) < 120) return; size(); readScroll(); });
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = 1 - e.clientY / innerHeight * 2; if (window.ready === undefined && night && bed) drag(e.clientX, e.clientY, true); } });
 /* ---------- touch ---------- */
 const ray = new THREE.Vector3(), NOTES = [220, 246.94, 277.18, 329.63, 369.99, 440, 493.88, 554.37, 659.26, 739.99, 880];   // A major, five notes, like the music
@@ -953,16 +973,16 @@ canvas.addEventListener('webglcontextlost', () => { $('msg').textContent = 'The 
 const shots = location.hash === '#still';               // for taking pictures
 gl.debug.checkShaderErrors = shots;
 async function start() {
-  await buildPicture(); dpr = top(); size(); readScroll(); p = Math.min(want, HOLD);
-  if (!shots) { await compilePaper(); $('load').classList.add('small'); $('sound').classList.add('on'); requestAnimationFrame(t => { last = t; settle = t + 3000; tick(t); }); }
+  history.scrollRestoration = 'manual'; scrollTo(0, 0); await buildPicture(); dpr = top(); size(); atWood();
+  if (!shots) { await compilePaper(); $('load').classList.add('small'); $('sound').classList.add('on'); requestAnimationFrame(t => { last = t; settle = t + 3000; tick(t); }); if (!calm) setTimeout(() => cut.demo(), 1800); }
   const later = NIGHT.concat(parts(0).map(([, n]) => n)), [data] = await Promise.all([pack('canyon', true), ...ROCK.map(n => fetchOne(n, true))]); if (ROCK.some(n => !T[n])) throw Error('rock');
   const extras = Promise.all(later.map(n => fetchOne(n))).then(() => { U.tStars.value = T.stars; U.tMoon.value = T.moon; U.tJup.value = T.jupiter; });
   await buildCanyon(data); await prepare(0); if (!shots) await compile(0); world.add(skyDome, veil); setRound(0); if (!shots) rehearse();
   whole = true; held = false; $('load').classList.add('off');
-  if (shots) { await extras; for (const w of [1, 2, 3, 4]) await prepare(w); for (let w = 0; w < 5; w++) await fetchSet(w); setRound(0); window.setRound = n => { setRound(n); return fetchSet(n % 5); }; window.fetchSet = fetchSet; window.still = (q, t = 20) => { p = q; dpr = 1; rush = window.rush || 0; size(); return frame(t); }; window.ready = true; return; }
-  readScroll(); await extras; setTimeout(() => warm(1).catch(() => {}), 1500);
+  if (shots) { await extras; for (const w of [1, 2, 3, 4]) await prepare(w); for (let w = 0; w < 5; w++) await fetchSet(w); setRound(0); window.setRound = n => { setRound(n); return fetchSet(n % 5); }; window.fetchSet = fetchSet; window.cut = cut; window.still = (q, t = 20) => { p = q; dpr = 1; lit = 1; rush = window.rush || 0; size(); cut.update(1 / 30, along(p), t, center, height); return frame(t); }; window.ready = true; return; }
+  await extras; setTimeout(() => warm(1).catch(() => {}), 1500);
 }
-const compilePaper = () => gl.compileAsync(paper, camera).catch(() => {});
+const compilePaper = () => Promise.all([gl.compileAsync(paper, camera), gl.compileAsync(cut.front, camera)]).catch(() => {});
 function rehearse() {                                    // draw the canyon once, very small, so that everything is on the graphics card before you fly into it
   const keep = p, size0 = [RT.main.width, RT.main.height]; RT.main.setSize(32, 32); RT.mirror.setSize(16, 16); p = .3; W = W || innerWidth; const main = gl.getRenderTarget(); castStill(); place(p); extra.move(which, along(p), 200, U.uTime.value, dream, shift());
   U.uRes.value.set(32, 32, 2); for (const o of world.children) { o.userData.fc = o.frustumCulled; o.frustumCulled = false; } gl.setRenderTarget(RT.main); gl.clear(); gl.render(world, camera); gl.render(night.solid, camera); gl.render(night.glow, camera); for (const o of world.children) o.frustumCulled = o.userData.fc;
