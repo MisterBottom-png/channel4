@@ -11,6 +11,7 @@ import * as sound from './sound.js';
 import * as dream from './night.js';
 import * as worlds from './worlds.js';
 import * as rocks from './rocks.js';
+import * as real from './real.js';
 import { model } from './beasts.js';
 import { MOOD, COAT, GROUND } from './looks.js';
 import * as knife from './blade.js';
@@ -124,7 +125,7 @@ vec3 haze(vec3 v){                                     // colour of the air, see
   float s=max(dot(v,uSun),0.);float up=clamp(v.y*2.2,0.,1.);
   vec3 c=mix(mix(vec3(.62,.36,.21),vec3(.56,.42,.36),uReal),vec3(.25,.27,.36),up);
   c=mix(c,vec3(.30,.25,.27),(1.-s)*.75);
-  return c*.42+vec3(1.0,.42,.09)*pow(s,5.)*.34+vec3(1.5,.75,.22)*pow(s,40.)*.42;
+  return mix(c,dot(c,vec3(.3,.55,.15))*vec3(.98,1.,1.06),.45)*.42+vec3(.88,.52,.27)*pow(s,5.)*.27+vec3(1.3,.86,.46)*pow(s,40.)*.34;
 }
 vec3 dusky(vec3 c,float k){return mix(c,c*vec3(.25,.165,.36)+dot(c,vec3(.3,.55,.15))*vec3(.015,.012,.060),k);}      // evening light
 vec3 paint(vec3 c){
@@ -208,7 +209,7 @@ const NOTNEAR = `if(vP.y<uClip)discard;
   if(vP.z<-112.&&vP.z>-204.&&abs(vP.x)<43.+9.*vn(vP.yz*.3))discard;      // the far mountains are coarse: not where you would pass right beside them
 #endif
 `;
-const rockFS = COMMON + `
+const rockFS = COMMON + real.SUNLIT + `
 uniform sampler2D tA,tAN,tB,tBN,tG,tGN,tPb,tS1,tS2;
 #if WORLD==0
 uniform sampler2D tS1N,tS2N;                              // the other rounds need the room for their own materials
@@ -271,7 +272,7 @@ void main(){
     if(rock>.001){
       float k=smoothstep(.42,.58,fbm(vP.xz*.16+vec2(vP.y*.12,4.)));vec3 a=vec3(0.),b=a;if(k<1.)a=triC(tA,vP*.2,.2,w);if(k>0.)b=triC(tB,vP*.17+3.7,.17,w);vec3 al=mix(a*vec3(1.12,1.0,.95),b*vec3(.98,.80,.66),k);al*=mix(1.,.45,wet);
       vec3 nr=normalize(N+triN(tAN,vP*.2,.2,w)*1.2);float fw=.5+.5*dot(nr,normalize(vec3(0.,.12,-1.)));
-      vec3 rr=al*(vec3(6.2,3.5,1.65)*max(dot(nr,uSun),0.)*sh+(mix(vec3(.30,.30,.40),vec3(1.5,.86,.44),fw*fw)+vec3(.12,.12,.15))*op*1.15+.045);
+      vec3 rr=al*(vec3(5.9,3.95,2.35)*max(dot(nr,uSun),0.)*sh+(mix(vec3(.44,.49,.70),vec3(1.22,.92,.70),fw*fw)+vec3(.14,.17,.24))*op*1.15+.045);
       c=mix(c,rr,rock);
     }
 
@@ -294,6 +295,8 @@ void main(){
     alb=mix(alb,g,flatg);n=normalize(mix(n,N+(textureGrad(tGN,vP.xz*.42,gX.xz*.42,gY.xz*.42).xzy*2.-1.)*vec3(.9,0.,-.9),flatg));}
   }else if(vL.z<1.5){alb=texture2D(tS1,vUV).rgb*vec3(1.12,.92,.76);n=bump(N,vP,vec2(vUV.x,-vUV.y),texture2D(tS1N,vUV).xyz*2.-1.);}
   else{alb=texture2D(tS2,vUV).rgb*vec3(1.35,1.06,.84);n=bump(N,vP,vec2(vUV.x,-vUV.y),texture2D(tS2N,vUV).xyz*2.-1.);}
+  { float dl=length(vP-uCam),dk=smoothstep(30.,5.,dl);if(dk>0.&&uLite<.5){vec3 q=vP*1.15+1.7;alb*=mix(1.,clamp(.34+dot(triC(tB,q,1.15,w),vec3(.33))/.19*.66,.35,1.7),dk*.7);n=normalize(n+triN(tBN,q,1.15,w)*.7*dk);}      // finer grain close by
+    alb=mix(alb,dot(alb,vec3(.35,.5,.15))*vec3(1.10,1.,.90),.30); }
   // broad colour bands, so the texture never looks repeated
   float band=vP.y+1.3*big+.03*vP.x;
   alb*=mix(vec3(.84,.80,.80),vec3(1.16,1.07,1.0),smoothstep(.25,.75,vn(vec2(band*.9,3.))*.65+big*.45));
@@ -302,15 +305,8 @@ void main(){
 #endif
   alb*=mix(1.,.45,wet);
   alb=mix(alb,vec3(dot(alb,vec3(.35,.5,.15))),.22*uReal);
-  float sh=dot(N,uSun)<-.12&&kk<=0.?0.:shade(vP+N*.05),nl=dot(n,uSun);        // what faces away from the sun needs no shadow
-  float sun=max(nl,0.)*sh*smoothstep(-.12,.10,dot(N,uSun));
-  float amb=vL.x*(.62+.38*clamp(dot(n,N),0.,1.));
-  float fw=.5+.5*dot(n,normalize(vec3(uSun.x,0.12,uSun.z))),up=.5+.5*n.y;
-  vec3 dome=mix(vec3(.30,.30,.40),vec3(1.5,.86,.44),fw*fw)*(.55+.45*up)+vec3(.10,.12,.17)*up;
-  vec3 L=vec3(6.2,3.5,1.65)*sun+dome*amb*1.25+vec3(1.9,.95,.42)*vL.y*2.4+vec3(.050,.036,.034);
-  vec3 real=alb*L;
-  vec3 hv=normalize(uSun+V);float gloss=mix(18.,90.,wet);
-  real+=vec3(1.6,.95,.5)*pow(max(dot(n,hv),0.),gloss)*sh*max(nl,0.)*mix(.10,1.6,wet);
+  float sh=dot(N,uSun)<-.12&&kk<=0.?0.:shade(vP+N*.05);        // what faces away from the sun needs no shadow
+  vec3 real=sunlit(alb,N,n,V,vL.x,vL.y,wet,sh);
 
 #if WORLD==0
   real*=1.-.93*mouth;
@@ -399,13 +395,13 @@ void waves_(){
   // looking down into it: pebbles on the bed, bent by the surface, losing red first as it gets deeper
   vec3 rd=refract(-V,n,.75);float path=depth/max(-rd.y,.3);vec2 bp=p+rd.xz*path;
   float cz=abs(nrm(tW1,bp*.33+vec2(.03,.05)*uTime).x+nrm(tW2,bp*.41-vec2(.04,.02)*uTime).y);float caus=pow(clamp(1.-cz*1.7,0.,1.),5.);
-  vec3 peb=mix(texture2D(tPb,bp*.62).rgb,texture2D(tPb,bp.yx*.23+.4).rgb,.35)*vec3(.95,.84,.70);
+  vec3 peb=mix(texture2D(tPb,bp*1.05).rgb,texture2D(tPb,bp.yx*.37+.4).rgb,.35)*vec3(.95,.84,.70);
   vec3 lightIn=vec3(1.0,.74,.50)*(.55+.55*max(dot(-V,uSun),0.));
   float sun=mix(shade(vP+vec3(0.,.05,0.)),1.,uDusk);
   peb*=lightIn*(.85+caus*.7*smoothstep(.05,.4,depth)*sun)*mix(.62,1.,sun);
   float real=smoothstep(26.,80.,-vP.z);
-  vec3 absb=exp(-path*mix(vec3(1.9,.62,.60),vec3(1.75,.80,.95),real));
-  vec3 deep=mix(vec3(.012,.082,.080),vec3(.016,.046,.040),real)*(.65+.6*max(dot(-V,uSun),0.));
+  vec3 absb=exp(-path*mix(vec3(1.6,.88,1.02),vec3(1.65,.95,1.15),real));
+  vec3 deep=mix(vec3(.016,.044,.037),vec3(.016,.038,.032),real)*(.65+.6*max(dot(-V,uSun),0.));
   vec3 body=peb*absb+deep*mix(.80,1.,sun)*(1.-absb);
   float toSun=pow(max(dot(reflect(-V,vec3(0.,1.,0.)),uSun),0.),7.);   // the bright path under the sun
   vec3 teal=mix(vec3(.010,.060,.066),vec3(.035,.125,.125),vn(p*vec2(3.,1.2)))*(.8+.4*lip);teal=mix(teal,vec3(.15,.125,.095),.55*(1.-smoothstep(.0,.35,depth)));teal*=mix(.75,1.,sun);
@@ -416,7 +412,7 @@ void waves_(){
   c*=1.-rk*edge*.62;
   c+=vec3(1.0,.66,.34)*rip.z*.16;
 #if WORLD==0
-  c+=paint(vec3(.030,.085,.060)*(.30+1.5*pow(max(dot(-V,normalize(vec3(uSun.x,0.,uSun.z))),0.),3.))*crest*(1.-F));                    // light shining through the tops of the waves
+  c+=paint(vec3(.030,.058,.043)*(.30+1.5*pow(max(dot(-V,normalize(vec3(uSun.x,0.,uSun.z))),0.),3.))*crest*(1.-F));                    // light shining through the tops of the waves
 #endif
   // sun sparkle, softer with distance
   vec3 h=normalize(V+uSun);float nh=max(dot(n,h),0.);float gl=mix(900.,190.,smoothstep(4.,70.,l));
@@ -452,7 +448,7 @@ void main(){
   vec4 q=uShadowM*vec4(vP,1.);float sh=uSunK.w<.5?1.:texture(uShadow,vec3(q.xy,q.z-.9*uSunK.z));
   vec3 a=t.rgb*vec3(1.05,.95,.62)+.008;
   vec3 V=normalize(vP-uCam);
-  vec3 c=a*(vec3(1.0,.66,.40)*vL*1.1*(.45+.55*vH)+.05)+(a+.01)*vec3(2.7,1.65,.55)*sh*(.3+.7*pow(max(dot(V,uSun),0.),3.));
+  vec3 c=a*(vec3(1.0,.66,.40)*vL*1.1*(.45+.55*vH)+.05)+a*vec3(1.9,1.45,.85)*sh*(.45+.30*pow(max(dot(V,uSun),0.),3.))*(.55+.45*vH);
   float carve=1.-smoothstep(uCarve.x,uCarve.y,-vP.z);
 #if WORLD==0
   carve*=1.-spread(vP);                                   // the paper trees come alive too
@@ -599,7 +595,8 @@ vec3 film(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 float L(vec3 c){return sqrt(dot(c,vec3(.3,.59,.11)));}
 vec3 glow,dark=vec3(1.);float vig;
-vec3 S(vec2 u){vec3 c=texture2D(t,u).rgb;return film((c*mix(dark,vec3(1.),smoothstep(.9,2.6,max(c.r,max(c.g,c.b))))+glow)*vig);}      // what glows is not darkened
+vec3 lens(vec3 c){float m=max(c.r,max(c.g,c.b)),k=smoothstep(.45,1.,uFx);return film(mix(c,vec3(dot(c,vec3(.25,.6,.15))),.5*smoothstep(.6,3.5,m)*k)*mix(1.,1.06,k));}
+vec3 S(vec2 u){vec3 c=texture2D(t,u).rgb;return lens((c*mix(dark,vec3(1.),smoothstep(.9,2.6,max(c.r,max(c.g,c.b))))+glow)*vig);}      // what glows is not darkened
 void main(){
   float z=lin(textureLod(tZ,vUV,0.).r);
   if(uClose.w>0.&&z<140.){vec2 g=vUV/pc-.5,f=fract(g),b=(floor(g)+.5)*pc,s=vec2(0.);float w=0.;
