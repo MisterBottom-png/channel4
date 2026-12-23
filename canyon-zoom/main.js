@@ -241,6 +241,7 @@ void main(){
 #if WORLD>0
   float kk=spread(vP);
   gHeat=vUV.x*step(vL.z,.2);gThin=vL.y;gEdge=vUV;
+  if(kk>.0){ vec3 q=vP*.19+3.7;float near=smoothstep(34.,6.,length(vP-uCam));gGrit=dot(triC(tB,q,.19,w),vec3(.35,.5,.15))/.205;gLean=triN(tBN,q,.19,w)*.8;if(near>0.&&uLite<.5){q=vP*1.05+1.7;gGrit*=mix(1.,clamp(dot(triC(tB,q,1.05,w),vec3(.35,.5,.15))/.205,.35,1.7),near*.75);gLean+=triN(tBN,q,1.05,w)*.8*near;} }      // photographed stone under every round's own look
   if(kk>=1.){float sheet=vL.z>2.25?1.-smoothstep(40.,70.,s+(fbm(vP.xy*.4)-.5)*22.):0.;gl_FragColor=vec4(airP(coat(vP,N,sheet,vL.x,shade(vP+N*.06)),vP),1.);return;}
 #else
   float kk=spread(vP);
@@ -470,7 +471,7 @@ void main(){
 #if WORLD>0
   float kk=spread(vP),lum=dot(t.rgb,vec3(.4,.5,.1));
 #if WORLD==1
-  { float sn=smoothstep(-.10,.03,lum+(vn(vP.xy*7.)-.5)*.05);vec3 li=mix(vec3(.50,.60,.72)+vec3(1.9,1.35,.9)*sh*.5,vec3(.10,.155,.21),uDark);c=mix(c,mix(t.rgb*.6+.02,vec3(.80,.89,.92)*(.55+min(lum*4.,.6)),sn*.95)*li*(.55+.45*vH),kk); }      // hoar frost
+  { float sn=smoothstep(.02,.20,lum+(vn(vP.xy*9.+vP.z*7.)-.5)*.12)*(.45+.4*vH);vec3 li=mix(vec3(.50,.60,.72)+vec3(1.9,1.35,.9)*sh*.5,vec3(.10,.155,.21),uDark);c=mix(c,mix(t.rgb*.8+.01,vec3(.78,.84,.88)*(.55+min(lum*4.,.5)),sn)*li*(.55+.45*vH),kk); }      // hoar frost
 #elif WORLD==2
   if(kk>.5)discard;
 #elif WORLD==3
@@ -736,11 +737,10 @@ async function buildCanyon(ground) {                           // everything bet
   U.tWa.value = T.wave1; U.tWb.value = T.wave2;
   const rockU = { tA: u(T.rockA), tAN: u(T.rockAN), tB: u(T.rockB), tBN: u(T.rockBN), tG: u(T.ground), tGN: u(T.groundN), tPb: u(T.pebbles), tS1: u(T.scan1), tS1N: u(T.scan1N), tS2: u(T.scan2), tS2N: u(T.scan2N), uFall: u(Array.from({ length: 8 }, () => new THREE.Vector4(0, 1, -999, 0))) }; rocky = mat(rockVS, rockFS, rockU); rockFar = mat(rockVS, rockFS.replace('if(vP.y<uClip)discard;', NOTNEAR), rockU, { side: THREE.DoubleSide }); rockHush = mat(rockVS, COMMON + `uniform float uClip;varying vec3 vP;void main(){${NOTNEAR}gl_FragColor=vec4(0.);}`, {}, { side: THREE.DoubleSide, transparent: true, colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 });
   { const S = phone ? 2048 : 4096; shadowRT = new THREE.WebGLRenderTarget(S, S * 1.5, { format: THREE.RedFormat, depthTexture: new THREE.DepthTexture(S, S * 1.5, THREE.UnsignedIntType) }); const dt = shadowRT.depthTexture; dt.compareFunction = THREE.LessEqualCompare; dt.minFilter = dt.magFilter = THREE.LinearFilter; U.uShadow.value = dt; shadowRT.scissorTest = true; }      // the canyon's own shadows: sun and rocks never move, so they are drawn once a round. The strip above them is for what moves: see castLive
-  await quiet(); const bays = bay.spots = { up: [], side: [] }, geos = rocks.towers(bays); bay.ledges = bays.up; bay.more = [[-71.5, 1.5], [-66, .8], [75, 1.6], [70, .9]].map(([x, w]) => rocks.fall([geos[x < 0 ? 0 : 2]], x, w));
+  await quiet(); const bays = bay.spots = { up: [], side: [] }, geos = rocks.towers(bays); bay.ledges = bays.up; bay.solids = geos.map(q => ({ geometry: q, position: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1, z: 1 } })); bay.more = [[-71.5, 1.5], [-66, .8], [75, 1.6], [70, .9]].map(([x, w]) => rocks.fall([geos[x < 0 ? 0 : 2]], x, w));
   for (const g of geos) { const o = new THREE.Mesh(g, rocky); o.userData.z = -170; o.userData.on = [0, 1, 2, 3]; world.add(o); bay.rocks.push(o); } castSun.bay = bay.rocks.map(o => still(o, rockVS.replace('grow(-w.z,aL.z>.9?aUV.x:.5)', '1.'), SHADE, {}));
   lands[0] = await buildLand(0, ground); lands[0].done = true;
-  { const T3 = await scans, kinds = real.read(T3.bin), L = lands[0]; real.build({ kinds, L, mat, C: COMMON, tex: { ...T3, grain: T.rockB }, center: s => wayAt(0, 'c', s), height: s => heightOf(0, s), phone, avoid: [[J.cuts[0].x, 4, -J.cuts[0].s[0], 3.5]] }).forEach(o => { world.add(o);
-      if (o.userData.small) return; const k = still(o, real.CAST.vs, o.userData.leaf ? real.CAST.leaf : real.CAST.rock, o.material.uniforms); k.visible = false; L.casts.unshift(k); }); }
+  dress(0, await scans);
   // birds
   { const pos = [], b = [], N = 34; for (let i = 0; i < N; i++) { const q = [i * 1.7 + Math.sin(i * 9) * .8, Math.sin(i * 5.1), Math.cos(i * 7.7)]; for (const t of [[-1, 0, -.12], [0, 0, .16], [0, 0, -.16], [1, 0, -.12], [0, 0, -.16], [0, 0, .16]]) { pos.push(...t); b.push(...q, 0); } }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aB', new THREE.Float32BufferAttribute(b, 4)); const m = new THREE.Mesh(g, mat(birdVS, birdFS, {}, { side: THREE.DoubleSide })); m.frustumCulled = false; m.userData.on = [0, 3, 4]; world.add(m); }
@@ -754,7 +754,7 @@ async function buildCanyon(ground) {                           // everything bet
     { const { g: f2, mist: m2 } = worlds.cascade(bay.more.map(worlds.spring)), G = g.clone(); G.setAttribute('iM', new THREE.InstancedBufferAttribute(new Float32Array(m2), 4)); G.instanceCount = m2.length / 4;
       for (const [q, like, on] of [[f2, falls[0], [2, 3]], [G, m, [1, 2, 3]]]) { const o = new THREE.Mesh(q, like.material); o.frustumCulled = false; o.renderOrder = like.renderOrder; o.userData.on = on; world.add(o); falls.push(o); bay.falls.push(o); } }
     // the first round has its own, laid over the real rock
-    { const { g: sheet, mist: m3, feet } = fall.drape([...J.falls, ...bay.more].map(worlds.spring), [...lands[0].solid, ...geos.map(q => ({ geometry: q, position: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1, z: 1 } }))]), G = g.clone();
+    { const { g: sheet, mist: m3, feet } = fall.drape([...J.falls, ...bay.more].map(worlds.spring), [...lands[0].solid, ...bay.solids]), G = g.clone();
       feet.forEach(([x, z, w, dx], i) => { rockU.uFall.value[i].w = dx; bay.feet[i].set(x, z, w, 0); }); G.setAttribute('iM', new THREE.InstancedBufferAttribute(new Float32Array(m3), 4)); G.instanceCount = m3.length / 4;
       const o = new THREE.Mesh(sheet, mat(fall.VS, fall.FS(COMMON), {}, { transparent: true, depthWrite: false, side: THREE.DoubleSide })), k = new THREE.Mesh(G, m.material); for (const [q, n] of [[o, 6], [k, 7]]) { q.renderOrder = n; q.frustumCulled = false; q.userData.on = [0]; world.add(q); bay.falls.push(q); } } }
   // sky and water
@@ -773,7 +773,12 @@ async function buildCanyon(ground) {                           // everything bet
   night.event = (name, level) => sound[name](level, laps % ROUNDS.length);
 }
 const DATA = { 2: () => pack('sea'), 3: () => pack('dragon').then(model) };
-const prepare = w => made[w] ||= (async () => { const [L, data] = await Promise.all([landOf(w), DATA[w] && DATA[w]()]); await quiet(); const near = L.spots, more = w < 4 ? bay.spots : { up: [], side: [] }; extra.make(w, data, { spots: { up: [...near.up, ...more.up], side: [...near.side, ...more.side], down: near.down, drip: near.drip }, river: s => wayAt(w, 'c', s), height: s => heightOf(w, s), floor: s => lineAt(J.ways[w].f, s) }); L.spots = null; made[w].done = true; })().catch(e => { delete made[w]; throw e; });         // make what lives in round w
+// the scanned rocks and bushes of round w, laid over its own canyon (real.js)
+const REAL = [null, { heaps: phone ? 60 : 130, bare: s => s > 34 && s < 96, trees: true }];
+const dress = (w, T3) => { const L = lands[w], at = J.cuts[w], way = lineAt, { heaps, bare, trees } = REAL[w] || {};
+  real.build({ kinds: T3.kinds ||= real.read(T3.bin), L, w, mat, C: COMMON, GROW, tex: { ...T3, grain: T.rockB }, center: s => wayAt(w, 'c', s), height: s => heightOf(w, s), phone, heaps, bare, trees: trees && L.trees && L.trees.geometry, ...(w === 2 && { floor: s => way(J.ways[w].f, s) }), avoid: at ? [[at.x, 4, -at.s[0], 3.5]] : [] }).forEach(o => { o.layers.mask = 0; world.add(o);
+    if (o.userData.small) return; const k = still(o, real.CAST.vs, o.userData.leaf ? real.CAST.leaf : real.CAST.rock, o.material.uniforms); k.visible = false; L.casts.unshift(k); }); };
+const prepare = w => made[w] ||= (async () => { const [L, data] = await Promise.all([landOf(w), DATA[w] && DATA[w]()]); await quiet(); if (REAL[w]) dress(w, await scans); await quiet(); const near = L.spots, more = w < 4 ? bay.spots : { up: [], side: [] }; extra.make(w, data, { spots: { up: [...near.up, ...more.up], side: [...near.side, ...more.side], down: near.down, drip: near.drip }, river: s => wayAt(w, 'c', s), height: s => heightOf(w, s), floor: s => lineAt(J.ways[w].f, s), solids: w < 4 ? [...L.solid, ...bay.solids] : L.solid }); L.spots = null; made[w].done = true; })().catch(e => { delete made[w]; throw e; });         // make what lives in round w
 
 
 /* ---------- rounds ---------- */

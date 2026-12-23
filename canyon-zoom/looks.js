@@ -212,6 +212,7 @@ vec3 dome(vec3 v){                                       // the whole sky
 `;
 
 export const COAT = `
+float gGrit=1.,gScan=0.;vec3 gLean=vec3(0.);              // what a scan or a photo of rock adds to the round's own look: how light the stone is here (1 on average), and how it leans. gScan: 1 on a scanned shape
 float gHeat=0.,gThin=0.;vec2 gEdge=vec2(0.);                                  // gHeat: lava running over this spot (the volcano). gThin: how much light comes through the ice here. gEdge: for the black pillars, a number of its own and how far down from its top edge
 vec3 spec(vec3 n,vec3 V,vec3 L,float g){float h=max(dot(n,normalize(V+L)),0.);return vec3(pow(h,g)*(g*.045+.12)*max(dot(n,L),0.));}
 #if WORLD==4
@@ -228,6 +229,19 @@ float net(vec3 p,float l){if(l>75.)return .20;vec2 q=p.xz-SEA.xz/SEA.y*p.y;q+=.4
 vec3 sea(vec3 p,vec3 n,float ao,float sh){float l=length(p-uCam),k=net(p,l);float lv=live(p+n*.1);sh*=lv;ao*=mix(.48,1.,lv);
   vec3 L=mix(vec3(.050,.125,.165),vec3(.17,.40,.50),n.y*.5+.5)*(.18+.82*ao)+vec3(1.95,2.02,1.72)*max(dot(n,SEA),0.)*(.30+2.1*k)*sh*(.35+.65*ao);L+=vec3(.05,.16,.20)*(.3+.7*ao)*max(n.z,0.);L*=mix(vec3(1.),vec3(.20,.34,.60),uDark)*dim();if(uGem.w>0.){vec3 g=uGem.xyz-p;float d=dot(g,g);L+=vec3(1.05,1.55,1.40)*uGem.w*(.14+.86*max(dot(n,g)/sqrt(d+.01),0.))*(.25+.75*ao)*(9./(5.+d*.55)+exp(-d*.0035)*.28)*smoothstep(.0,.5,uDark+.20);}return L*deep(p.y);}
 #endif
+#if WORLD==1
+// snow in the light: soft, blue where only the sky reaches it, with fine grain and a glint here and there close by
+vec3 snows(vec3 p,vec3 n,vec3 V,float ao,float sh){
+  float l=length(uCam-p),nr=smoothstep(16.,3.,l);vec2 q=p.xz+p.y*vec2(.45,.35);vec3 t=texture2D(tM2N,q*.42).xyz*2.-1.,t2=texture2D(tM2N,q*1.7).xyz*2.-1.;vec2 u=q*.75;float w0=vn(u)+.4*vn(q*2.1);vec3 N=normalize(n+vec3(w0-vn(u+vec2(.25,0.))-.4*vn(q*2.1+vec2(.25,0.)),0.,w0-vn(u+vec2(0.,.25))-.4*vn(q*2.1+vec2(0.,.25)))*.95+vec3(t.x,0.,t.y)*.42+vec3(t2.x,0.,t2.y)*.30*smoothstep(22.,5.,l)+(vec3(vn(q*31.),.5,vn(q*31.+9.))-.5)*.30*nr);
+  float fw=.5+.5*dot(N,normalize(vec3(uSun.x,.15,uSun.z))),wr=max((dot(N,uSun)+.20)/1.20,0.),a=.90+.30*(texture2D(tM2,q*.42).r-.38)+(vn(q*83.)-.5)*.16*nr;
+  vec3 D=(vec3(.43,.53,.71)*(.50+.50*N.y)+vec3(.62,.45,.30)*fw*fw)*(.28+.72*ao)+vec3(2.7,1.85,1.18)*wr*sh+vec3(.03,.07,.12)*(1.-ao),M=(vec3(.070,.105,.19)*(.55+.45*N.y)+vec3(.03,.12,.07)*max(N.y,0.))*(.25+.75*ao)+vec3(.30,.38,.52)*max(dot(N,KEY),0.)*(.3+.7*ao);
+  vec3 c=vec3(.86,.89,.93)*a*mix(D,M,uDark);
+  if(nr>0.){vec2 g=q*62.,i=floor(g),o=vec2(hash(i+1.),hash(i+5.));float h=hash(i+3.);c+=vec3(1.3,1.3,1.4)*step(.955,hash(i))*smoothstep(.30,.05,length(fract(g)-.2-o*.6))*pow(.5+.5*sin(h*60.+dot(V,vec3(29.,17.,23.))*2.5),12.)*nr*(1.-.6*uDark)*(.4+sh);}
+  return c;}
+vec3 heap(vec3 p,vec3 n,vec3 V,float sh){return snows(p,normalize(n+(vec3(vn(p.xz*2.3),.5,vn(p.xz*2.3+7.))-.5)*.35),V,1.,sh*live(p+n*.1));}
+vec3 leafy(vec3 p,vec3 n,vec3 V,vec3 t,float in_,float sh){sh*=live(p+n*.05);float lum=dot(t,vec3(.33)),fr=smoothstep(.28,.80,.5+.5*n.y+(vn(p.xz*23.+p.y*31.)-.5)*.9);vec3 a=mix(t*vec3(.95,.78,.62)*1.25+.004,vec3(.72,.77,.82),fr*.62+.10);      // twigs under a thin layer of frost
+  float fw=.5+.5*dot(n,normalize(vec3(uSun.x,.12,uSun.z)));return a*mix((vec3(.44,.54,.71)*(.6+.4*n.y)+vec3(.62,.45,.30)*fw*fw)*mix(.35,1.,in_)+vec3(2.7,1.85,1.18)*(max(dot(n,uSun),0.)+.35*max(-dot(n,uSun),0.))*sh,vec3(.070,.105,.19)+vec3(.30,.38,.52)*max(dot(n,KEY),0.),uDark);}
+#endif
 // what solid things are made of. sheet: 1 for cut paper, ao: 0 deep in a gap, sh: is it in the light
 vec3 coat(vec3 p,vec3 n,float sheet,float ao,float sh){
   vec3 V=normalize(uCam-p),w=triW(n);grain(p);float l=length(uCam-p);
@@ -240,22 +254,22 @@ vec3 coat(vec3 p,vec3 n,float sheet,float ao,float sh){
   float fw=pow(1.-max(dot(N,V),0.),3.);vec3 L=vec3(.052,.070,.135)*(.45+.55*N.y)*ao*m.w+vec3(.62,.70,.95)*max(dot(N,KEY),0.)*sh*ao+vec3(.85,.58,.40)*pow(max(dot(N,normalize(vec3(.30,.35,-.9))),0.),1.5)*.45*ao+vec3(.18,.13,.11)*max(-N.y,0.)*.35;
   float wet=smoothstep(.62,.40,m.w)*.5+.15;return r*L*1.5+vec3(.30,.38,.60)*fw*.05*ao+vec3(.6,.7,.95)*spec(N,V,KEY,34.).x*wet*sh*.5;
 #elif WORLD==1
-  float ring=smoothstep(-199.,-206.,p.z)*step(p.z,-100.),gap=length(p.xy-vec2(0.,8.))-10.3,ice=clamp(max(sheet,smoothstep(1.7,-2.2,p.y+(vn(p.xz*.8)-.5)*2.4)*.92),0.,1.);vec3 r=vec3(0.),N=n;float o=1.;
+  float ring=smoothstep(-199.,-206.,p.z)*step(p.z,-100.),gap=length(p.xy-vec2(0.,8.))-10.3,lo=smoothstep(-1.45,-2.35,p.y+(vn(p.xz*1.1)-.5)*1.7+(vn(p.xz*4.3+p.y)-.5)*.5),run=vn(vec2((p.x+p.z)*.62+.5*vn(p.xz*2.+p.y*.3),p.y*.05+7.)),ice=max(lo*.96,smoothstep(.735,.83,run)*smoothstep(.5,.1,abs(n.y))*smoothstep(6.,1.,p.y+3.*vn(p.xz*.5))*.9);vec3 r=vec3(0.),N=n;float o=1.;      // clear ice only along the river, and where water ran down the wall and froze
   ice=max(ice,ring*smoothstep(5.2,1.0,gap+(vn(p.xy*.55)-.5)*5.+(vn(p.xy*1.9+p.z)-.5)*1.6)*.96);                   // the arch is glazed with ice around its opening
   float cv=cave(-p.z)*smoothstep(10.5,8.5,p.y)*step(-100.,p.z);cv*=mix(1.,smoothstep(42.,47.,-p.z),smoothstep(-.05,.30,n.z));      // not on the outside of the mountain
  ice=max(ice,cv);
-  if(ice<.99){vec4 m=n3(tM3N,p,.24,w);r=t3(tM3,p,.24,w);r=mix(vec3(dot(r,vec3(.33))),r,.4)*vec3(1.75,1.86,2.05)+.012;float rm=smoothstep(.34,.72,vn(p.xy*.8+p.z*.6)*.55+vn(p.zy*2.6+p.x*2.)*.30+vn(p.xy*9.+p.z*7.)*.25);r=mix(r,vec3(.60,.67,.74),rm*(.34+.30*m.w));N+=m.xyz*1.2*(1.-ice);o=mix(m.w,1.,ice);}
-  float str=0.;if(ice>.01){vec3 q=vec3(p.x,p.y*.45,p.z);vec3 a=t3(tM1,q,.26,w);str=dot(a,vec3(.33));vec4 m=n3(tM1N,q,.26,w);N+=m.xyz*.35*ice+(vec3(vn(p.zy*vec2(3.,.7)),0.,vn(p.xy*vec2(3.,.7)+7.))-.5)*vec3(1.,0.,1.)*.45*ice;r=mix(r,vec3(.055,.20,.29)*(.35+1.3*ao)+a*vec3(.72,.95,1.05)*1.05,ice);}
-  N=normalize(N);vec2 sp=p.xz*.42;vec3 sN=vec3(texture2D(tM2N,sp).xy*2.-1.,1.);
+  if(ice<.99){vec4 m=n3(tM3N,p,.24,w);r=t3(tM3,p,.24,w);r=mix(vec3(dot(r,vec3(.33))),r,.55)*vec3(1.62,1.62,1.70)*mix(1.,.35,gScan)+gScan*vec3(.088,.084,.082);r*=clamp(gGrit,.25,2.2);N+=(m.xyz*mix(1.2,.5,gScan)+gLean)*(1.-ice);o=mix(m.w,1.,max(ice,gScan*.6));
+    float rm=smoothstep(.42,.80,vn(p.xy*.8+p.z*.6)*.40+vn(p.zy*2.6+p.x*2.)*.25+vn(p.xy*9.+p.z*7.)*.20+.22*clamp(gGrit-.6,0.,1.));r=mix(r,vec3(.55,.61,.67),rm*(.16+.30*m.w)*smoothstep(-.5,.4,N.y));}      // rime, where the stone is rough
+  float str=0.;if(ice>.01){vec3 q=vec3(p.x,p.y*.45,p.z);vec3 a=t3(tM1,q,.26,w);str=dot(a,vec3(.33));vec4 m=n3(tM1N,q,.26,w);N+=m.xyz*.35*ice+gLean*.5*ice*(1.-cv)+(vec3(vn(p.zy*vec2(3.,.7)),0.,vn(p.xy*vec2(3.,.7)+7.))-.5)*vec3(1.,0.,1.)*.45*ice;float mk=vn(p.xy*2.1+p.z*1.7)*.6+vn(p.zy*6.+p.x*3.)*.4;r=mix(r,mix(r*vec3(.42,.62,.66),vec3(.045,.095,.120),.40)*mix(.7,1.2,clamp(gGrit*.7,0.,1.4))+a*a*vec3(1.05,1.25,1.35)+vec3(.36,.41,.44)*smoothstep(.40,.72,mk+.25*(str-.3))*.95,ice);}      // the stone shows through, and there is milky ice in between
+  N=normalize(N);
   float sn=smoothstep(.40,.56,N.y*.45+n.y*.55+(vn(p.xz*1.3+p.y)-.5)*.34+(vn(p.xz*5.+p.y*3.)-.5)*.16);if(l>50.){vec4 fm=n3(tM3N,p,.045,w);vec3 fN=normalize(n+fm.xyz*1.6);float far=smoothstep(50.,110.,l)*step(12.,abs(p.x));sn=mix(sn,smoothstep(.30,.52,fN.y*.75+(fm.w-.75)*.5+(vn(p.xz*.10+p.y*.13)-.5)*.35),far);N=normalize(mix(N,fN,far));}      // far mountains: ribs of rock between the snow
-  sn*=1.-cv*smoothstep(.75,.35,ao)*.95;
-  if(sheet>.5)sn=max(sn,smoothstep(.62,.80,vn(p.xz*2.1+p.y*vec2(.8,1.3))+N.y*.35)*.55);
-  r=mix(r,vec3(.80,.84,.90)*(.82+.45*(texture2D(tM2,sp).r-.35)),sn);N=normalize(mix(N,n+vec3(sN.x,.25,sN.y)*.55,sn));
+  sn*=1.-cv*smoothstep(.75,.35,ao)*.95;sn=max(sn,smoothstep(.58,.74,N.y*.6+vn(p.xz*7.+p.y*4.)*.5)*.75*smoothstep(-.1,.3,n.y)*(1.-cv));      // and a little in every hollow
+  vec3 bed=n;
   float fw=.5+.5*dot(N,normalize(vec3(uSun.x,.15,uSun.z))),fr=pow(1.-max(dot(N,V),0.),4.);
   vec3 D=vec3(2.9,1.95,1.20)*max(dot(N,uSun),0.)*sh+(vec3(.40,.50,.68)*(.55+.45*N.y)+vec3(.70,.50,.32)*fw*fw)*(.25+.75*ao)*o,M=(vec3(.070,.105,.19)*(.55+.45*N.y)+vec3(.03,.12,.07)*max(N.y,0.))*(.25+.75*ao)*o+vec3(.30,.38,.52)*max(dot(N,KEY),0.)*(.3+.7*ao);
-  vec3 c=r*mix(D,M,uDark),air=mix(vec3(.62,.66,.72),vec3(.055,.10,.13),uDark);c+=mix(vec3(.16,.50,.60),vec3(.035,.17,.22),uDark)*ring*ice*(1.-sn)*exp(-max(gap,0.)*.42)*(.45+.9*str);c+=air*fr*ice*(1.-sn)*(.25+.75*ao)*.75+vec3(.03,.13,.17)*pow(max(dot(-V,uSun),0.),2.)*ice*(1.-sn)*ao*(1.-uDark);
-  c+=mix(vec3(3.2,2.3,1.5)*spec(N,V,uSun,70.).x*sh,vec3(.7,.85,1.1)*spec(N,V,KEY,60.).x*.16,uDark)*(1.-sn)*mix(.035,.75,ice);
-  vec2 g=floor((p.xz+p.y*vec2(.7,.3))*55.);c+=vec3(1.1,1.15,1.3)*step(.992,hash(g))*pow(.5+.5*sin(hash(g+3.)*60.+dot(V.xz,vec2(31.,17.))*6.),16.)*sn*smoothstep(12.,3.,l)*(1.-.6*uDark);
+  vec3 c=r*mix(D,M,uDark)*(1.-.45*sn*(1.-sn)*4.*.6),air=mix(vec3(.62,.66,.72),vec3(.055,.10,.13),uDark);c+=mix(vec3(.16,.50,.60),vec3(.035,.17,.22),uDark)*ring*ice*(1.-sn)*exp(-max(gap,0.)*.42)*(.45+.9*str);c+=air*min(fr,.35)*ice*(1.-sn)*(.25+.75*ao)*.6+vec3(.03,.13,.17)*pow(max(dot(-V,uSun),0.),2.)*ice*(1.-sn)*ao*(1.-uDark);
+  c+=mix(vec3(3.2,2.3,1.5)*spec(N,V,uSun,70.).x*sh,vec3(.7,.85,1.1)*spec(N,V,KEY,60.).x*.16,uDark)*(1.-sn)*mix(.05,.75,ice);
+  if(sn>.01)c=mix(c,snows(p,normalize(bed+vec3(0.,.35,0.)+(N-bed)*.35),V,mix(.35,1.,ao),sh),smoothstep(.0,.85,sn));
   if(cv>0.){float th=pow(gThin,.8);vec3 q=vec3(p.x*1.1,p.y*.5,p.z*.8),in_=t3(tM1,q+V*.5,.12,w);float vein=dot(in_,vec3(.33));                                  // inside the glacier: daylight comes through the ice, white where it is thin and deep blue where it is thick
     vec3 g=mix(vec3(.006,.075,.21),mix(vec3(.030,.36,.62),vec3(.46,.90,1.0),smoothstep(.42,.95,th)),smoothstep(.03,.48,th))*(.50+1.35*vein)*(.75+.35*dot(N,vec3(0.,.4,.5)));
     c=mix(c,c*.55+g*.80+vec3(.50,.85,1.0)*fr*.10+vec3(1.5,1.7,1.8)*spec(N,V,normalize(vec3(.1,.55,-.8)),44.).x*.18,cv*(1.-sn));}
@@ -309,11 +323,11 @@ vec3 ground(vec3 P,vec4 m,sampler2D mir,vec3 V,float shore){
     c+=vec3(.70,.88,.95)*li*max(cr,rg)*(.8+1.2*exp(-t*2.5))*smoothstep(9.,6.,t);}
   float F=.045+.95*pow(1.-max(V.y,0.),4.5);vec2 o=nn*.012+(vec2(vn(p*3.),vn(p*3.+5.))-.5)*.010;o*=mix(1.,.55,op);float bl=mix(.010,.026,op);vec3 r=texture2D(mir,clamp(uv+o,.002,.998)).rgb*mix(.5,.28,op)+(texture2D(mir,clamp(uv+o*1.8+vec2(0.,bl),.002,.998)).rgb+texture2D(mir,clamp(uv+o*1.8-vec2(0.,bl),.002,.998)).rgb)*mix(.25,.22,op);if(op>.01)r+=(texture2D(mir,clamp(uv+o*2.2+vec2(.004,bl*2.),.002,.998)).rgb+texture2D(mir,clamp(uv+o*2.2-vec2(.004,bl*2.),.002,.998)).rgb)*.14*op;c=mix(c,r,clamp(F*.85,0.,mix(.8,.62,op))*(1.-.45*smoothstep(.10,.5,up)));
   { float a=pl.x*9.5,b=pm.x*3.2,px=.012*l*.12;c+=vec3(.55,.80,.92)*li*(smoothstep(.10+px,.02,a)*.55+smoothstep(.045+px,.008,b)*.30*smoothstep(60.,20.,l))*op;c*=1.+(pl.y-.5)*.45*op; }                     // cracks between the plates
-  vec2 sq=p*.33;vec3 sN=texture2D(tM2N,sq).xyz;float n=fbm(p*mix(vec2(.15,.26),vec2(.12,.15),op)+7.)+(sN.z-.8)*.10+op*(.035+(pl.y-.5)*.16+.13*smoothstep(.13,.02,pl.x)*vn(p*.6)),sn=smoothstep(.50,.60,n+.30*shore),st=smoothstep(.58,.86,vn(vec2(p.x*.45+uTime*1.5+vn(p*.3)*3.,p.y*3.6+uTime*.5)))*.24*(1.-.6*op)*smoothstep(1.5,6.,l);    // drifts, and snow blowing over the ice
-  float gn=vn(p*vec2(.6,2.2)+n*5.);vec3 N=normalize(vec3((sN.x*2.-1.)*.55+(vn(p*vec2(.6,2.2)+n*5.+vec2(.2,0.))-gn)*1.6,1.,(sN.y*2.-1.)*.55+(vn(p*vec2(.6,2.2)+n*5.+vec2(0.,.2))-gn)*1.6));
-  float fw=max(dot(N,normalize(vec3(uSun.x,.42,uSun.z))),0.);vec3 sc=vec3(.80,.84,.90)*(.86+.35*(texture2D(tM2,sq).r-.35))*mix(vec3(.40,.51,.70)*.9+vec3(1.35,.95,.62)*fw*fw*.62,vec3(.060,.092,.165)+vec3(.23,.30,.42)*max(dot(N,KEY),0.)*.8,uDark);
+  vec2 sq=p*.33;vec3 sN=texture2D(tM2N,sq).xyz;float n=fbm(p*mix(vec2(.15,.26),vec2(.12,.15),op)+7.)+(sN.z-.8)*.10+op*(.035+(pl.y-.5)*.16+.13*smoothstep(.13,.02,pl.x)*vn(p*.6)),sn=smoothstep(.49,.62,n+.42*shore),st=smoothstep(.55,.90,vn(vec2(p.x*.45+uTime*1.5+vn(p*.3)*3.,p.y*1.7+uTime*.5+2.*vn(p*.55)))*.6+.4*vn(p*vec2(1.3,2.9)+uTime*vec2(1.8,.3)))*.16*(1.-.6*op)*smoothstep(1.5,6.,l);    // drifts, and snow blowing over the ice
+  float gn=vn(p*vec2(.6,2.2)+n*5.);vec3 N=normalize(vec3((vn(p*vec2(.6,2.2)+n*5.+vec2(.2,0.))-gn)*1.6,1.,(vn(p*vec2(.6,2.2)+n*5.+vec2(0.,.2))-gn)*1.6));
+  float lv=live(P);vec3 sc=snows(P,N,V,1.,shade(P+vec3(0.,.05,0.))*lv);
   float cv=cave(p.y*-1.);sn*=1.-.75*cv;
-  return mix(mix(c,sc,max(sn,st*(1.-cv))),c*vec3(.55,.80,1.)+vec3(.004,.030,.060),cv*.8)*mix(mix(vec3(.42,.50,.66),vec3(.24,.30,.46),uDark),vec3(mix(1.,1.18,uDark)),min(live(P),mix(shade(P+vec3(0.,.05,0.)),1.,uDusk)));
+  vec3 dim=mix(mix(vec3(.42,.50,.66),vec3(.24,.30,.46),uDark),vec3(mix(1.,1.18,uDark)),min(lv,mix(shade(P+vec3(0.,.05,0.)),1.,uDusk)));return mix(mix(c*dim,sc*mix(.55,1.,lv),max(sn,st*(1.-cv))),(c*vec3(.55,.80,1.)+vec3(.004,.030,.060))*dim,cv*.8);
 #elif WORLD==2
   vec2 bn=vec2(vn(p*.23+2.),vn(p*.23+8.))-.5;float sm=smoothstep(17.,4.,l),rq=dot(p,vec2(3.1,5.6))+7.*bn.x+2.6*vn(p*.85)+1.1*vn(p*2.3),h=sin(rq),am=smoothstep(.38,.68,vn(p*.31+5.)),fd=smoothstep(24.,5.,l);vec2 t=texture2D(tM2N,p*.55).xy*2.-1.,t2=texture2D(tM2N,p.yx*.13).xy*2.-1.;
   vec3 n=normalize(vec3(-cos(rq)*.24*sm*am+t.x*.60*fd+t2.x*.42+bn.x*.35,1.,-cos(rq)*.42*sm*am+t.y*.60*fd+t2.y*.42+bn.y*.35)),s=mix(texture2D(tM2,p*.13).rgb,texture2D(tM2,p*.55).rgb,.25+.75*fd);s=mix(vec3(dot(s,vec3(.33))),s,.7)*vec3(2.45,2.34,2.08)*(.88+.12*h*sm*am)*(.66+.6*vn(p*.13+2.));

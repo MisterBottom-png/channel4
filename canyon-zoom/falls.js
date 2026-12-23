@@ -1,4 +1,4 @@
-// The waterfalls of the first round. Each is one unbroken sheet laid over the real rock: it clings where the stone comes forward, falls free below an edge,
+// The waterfalls. Each is one unbroken sheet laid over the real rock: it clings where the stone comes forward, falls free below an edge,
 // parts around bumps and turns white where it lands. A second, thinner sheet in front of it is the spray.
 import * as THREE from 'three';
 const WATER = -2.6, STEP = .2, HALF = 11, sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t;
@@ -42,6 +42,24 @@ export function drape(falls, solids) {
     const e = rows[M], ze = Math.max(...e.z); feet.push([e.x, ze + .2, Math.max(.8, e.half), e.x - x0]); for (let j = 0; j < 10; j++) mist.push(e.x + (rnd(f * 40 + j) - .5) * e.half * 2.6, WATER + .15, ze + .3 + rnd(f * 9 + j) * .8, (j + rnd(f + j)) / 10 * .999);
   });
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('aK', new THREE.Float32BufferAttribute(k, 4)); g.setAttribute('aW', new THREE.Float32BufferAttribute(w, 4)); g.setIndex(ix); return { g, mist, feet };
+}
+// The same falls, frozen: ice that grew down over the real rock in columns, hangs in curtains below every edge and breaks off there. Spare numbers: how deep in a fold, how far down, across, down.
+// ends: where a curtain stops, so that icicles can hang from it: x, y, z, how much room there is below
+export function freeze(falls, solids, NU = 84, DY = .17) {
+  const p = [], k = [], ix = [], ends = [], EYE = 138, wave = (x, q) => { let a = 0; for (let i = 0; i < 3; i++) a += Math.sin(x * (1.7 + i * 1.3) + q * (2.1 + i) + 1.3 * Math.sin(x * (.6 + i * .4) + q)) / (i + 1); return a / 1.83; };
+  falls.forEach((F, f) => {
+    const top = F.y[0] + .25, rock = front(solids, F.x * .92, top), M = Math.round((top - WATER + .3) / DY), x0 = F.x, far0 = -rock(x0, top - .8) - EYE, soft = (x, y) => { let q = 0; for (let i = -2; i <= 2; i++) for (let j = -1; j <= 1; j++) q += rock(x + i * .35, y + j * .4); return q / 15; }, first = p.length / 3;
+    let x = x0, vx = 0, z = null; const hang = new Float32Array(NU + 1), lim = Array.from({ length: NU + 1 }, () => 0);
+    for (let j = 0; j <= M; j++) {
+      const y = top - j * DY, d = j * DY, want = x0 * (-soft(x, y) - EYE) / far0, gully = soft(x + .7, y) - soft(x - .7, y); vx = mix(vx, Math.max(-.5, Math.min(.5, -gully * .22 + (want - x) * .55)), .18); x += vx * DY * 1.4;
+      const wide = F.w * (.30 + .75 * sm(0, 6, d) + .030 * d) * (1 + .12 * wave(y * .5, f * 3)), foot = .8 * sm(2.2, -2.6, y) * F.w, X = i => { const a = i / NU * 2 - 1; return x + a * (wide + foot) * (1 + .16 * wave(y * .9, a > 0 ? f + 3 : f + 8)); }, R = []; for (let i = 0; i <= NU; i++) { let m = -1e4; for (const e of [-.14, 0, .14]) m = Math.max(m, rock(X(i) + e, y), rock(X(i) + e, y + .2)); R.push(m); } const mid = Math.max(...R.filter((q, i) => Math.abs(i / NU - .5) < .2)), base = mid > -900 ? mid : z ? z[NU >> 1] : -190; for (let i = 0; i <= NU; i++) R[i] = Math.max(R[i], base - 2.2);
+      const S = R.map((q, i) => (R[Math.max(0, i - 1)] + 2 * q + R[Math.min(NU, i + 1)]) / 4), old = z; z = S.map((q, i) => { let v = old ? Math.max(q, old[i] - .035) : q; if (v - q > .3) { if (!hang[i]) lim[i] = .5 + 3.2 * rnd(Math.round(X(i) * 3) + f * 31) ** 1.5 + .5 * wave(X(i) * 1.9, f); hang[i] += DY; if (hang[i] > lim[i] && y > -1.2) { if (i % 3 === 0 && Math.abs(i / NU * 2 - 1) < .92) ends.push([X(i), y + .25, v - .05, y - WATER]); v = q; hang[i] = 0; } } else hang[i] = 0; return v; });
+      for (let i = 0; i <= NU; i++) { const a = i / NU * 2 - 1, u = X(i) - x + x0, lean = .35 * wave(y * .35, f + 2), pipe = Math.abs(Math.sin(u * 2.1 + lean + 1.4 * wave(u, f))) ** .6, fine = Math.abs(Math.sin(u * 6.7 + lean * 2 + 2.2 * wave(u * 2, f + 3) + .5 * wave(y * .8, i * .02))) ** .7, lump = wave(u * 1.1, y * .75 + f), edge = Math.sqrt(Math.max(0, 1 - Math.abs(a) ** 2.6));
+        const th = (.16 + .36 * pipe + .13 * fine + .20 * lump + .10 * wave(u * 2.6, y * 1.9)) * (.75 + .25 * F.w) * sm(0, 1.6, d) + foot * .28 * (.7 + .3 * lump); p.push(X(i), y, z[i] + Math.max(.02, th) * edge - .55 * (1 - edge) + .06); k.push(1 - (.62 * pipe + .30 * fine), d / (top - WATER), u, y); }
+    }
+    for (let j = 0; j < M; j++) for (let i = 0; i < NU; i++) { const a = first + j * (NU + 1) + i, b = a + NU + 1; ix.push(a, b, a + 1, a + 1, b, b + 1); }
+  });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('aK', new THREE.Float32BufferAttribute(k, 4)); g.setIndex(ix); g.computeVertexNormals(); return { g, ends };
 }
 export const VS = `attribute vec4 aK,aW;varying vec4 vF,vW;varying vec3 vP;void main(){vF=aK;vW=aW;vP=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`;
 export const FS = C => C + `varying vec4 vF,vW;varying vec3 vP;uniform float uClip;void main(){
