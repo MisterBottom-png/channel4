@@ -666,7 +666,7 @@ async function buildLand(w, data) {
     const i16 = new THREE.InterleavedBuffer(P, 10), i8 = new THREE.InterleavedBuffer(N, 20), u8 = new THREE.InterleavedBuffer(v, 20);
     g.setAttribute('aP', at(i16, 4, 0, false)); g.setAttribute('aN', at(i8, 4, 8, true)); g.setAttribute('aUV', at(i16, 2, 6, true)); g.setAttribute('aL', at(u8, 4, 16, true)); g.setIndex(new THREE.BufferAttribute(new Uint32Array(ix.buffer), 1));
     if (!far) for (let i = 0; i < c.nv; i++) {
-      const x = P[i * 10] * c.st + c.o[0], y = P[i * 10 + 1] * c.st + c.o[1], z = P[i * 10 + 2] * c.st + c.o[2], nx = N[i * 20 + 8] / 127, ny = N[i * 20 + 9] / 127, nz = N[i * 20 + 10] / 127, k = cellAt(x, y, z); if (k >= 0) { full[k] = 1; if (ny < -.3 && y > -1.6) under.push(x, y, z, k); }
+      const x = P[i * 10] * c.st + c.o[0], y = P[i * 10 + 1] * c.st + c.o[1], z = P[i * 10 + 2] * c.st + c.o[2], nx = N[i * 20 + 8] / 127, ny = N[i * 20 + 9] / 127, nz = N[i * 20 + 10] / 127, k = cellAt(x, y, z); if (k >= 0) { full[k] = 1; if (ny < -.3 && y > -1.6) under.push(x, y, z, k, nx, ny, nz); }
       if (i % 5 === 0) { if (ny > .72 || ny < -.55) (ny > 0 ? spots.up : spots.down).push([x, y, z, ny]); else if (ny > -.2) spots.side.push([x, y, z, nx, nz]); }
     }
     const whole = c.cells.reduce((n, q) => n + q[1], 0); g.setDrawRange(0, whole); solid.push({ geometry: g, position: new THREE.Vector3(...c.o), scale: new THREE.Vector3(c.st, c.st, c.st) });
@@ -675,7 +675,7 @@ async function buildLand(w, data) {
       const m = new THREE.Mesh(q, far ? rockFar : rocky); m.position.set(...c.o); m.scale.setScalar(c.st); m.userData = { z: far ? -999 : z + r * .5, on: [w] }; m.layers.mask = 0; world.add(m); if (far) farSide.push(m); twins.push(on => on ? q.setDrawRange(at1, n1) : q.setDrawRange(at0, n)); q.setDrawRange(at0, n);
     }
   }
-  { const had = new Set(), row = 224; for (let i = 0; i < under.length; i += 4) { const k = under[i + 3]; if (had.has(k)) continue; let n = 1; while (n < 20 && k - n * row >= 0 && !full[k - n * row]) n++; const free = Math.min((n - 1) * .5, under[i + 1] - WATER); if (free >= 1) { had.add(k); spots.drip.push([under[i], under[i + 1], under[i + 2], free]); } } }
+  { const had = new Set(), row = 224; for (let i = 0; i < under.length; i += 7) { const k = under[i + 3]; if (had.has(k)) continue; let n = 1; while (n < 20 && k - n * row >= 0 && !full[k - n * row]) n++; const free = Math.min((n - 1) * .5, under[i + 1] - WATER); if (free >= 1) { had.add(k); spots.drip.push([under[i], under[i + 1], under[i + 2], free, ...under.slice(i + 4, i + 7)]); } } }
   // trees: x, y, z, how big, which kind, how light it is there
   { const a = [...new Float32Array(buf.slice(data.tb[0], data.tb[0] + data.tb[1]))]; if (w < 4) for (let i = 0; i < bay.ledges.length; i++) { const q = bay.ledges[i]; if (q[1] > .5 && hash1(i) < .10) a.push(q[0], q[1] - .1, q[2], (1.1 + 1.2 * hash1(i + 9)) * (q[1] < 4 ? .6 : 1), Math.floor(hash1(i + 5) * 4), .5); }
     const n = a.length / 6, p = new Float32Array(n * 4), t = new Float32Array(n * 2); for (let i = 0; i < n; i++) { p.set(a.slice(i * 6, i * 6 + 4), i * 4); t.set(a.slice(i * 6 + 4, i * 6 + 6), i * 2); }
@@ -1071,7 +1071,7 @@ async function start() {
   const extras = Promise.all(later.map(n => fetchOne(n))).then(() => { U.tStars.value = T.stars; U.tMoon.value = T.moon; U.tJup.value = T.jupiter; });
   await buildCanyon(ground); await prepare(0); if (!shots) await compile(0); world.add(skyDome, veil); setRound(0); if (!shots) rehearse();
   whole = true; held = false; $('load').classList.add('off');
-  if (shots) { await extras; setRound(0); const go = setRound; window.setRound = async n => { await prepare(n % 5); await fetchSet(n % 5); go(n); }; window.fetchSet = fetchSet; window.cut = cut; window.blade = blade; Object.assign(window, { ending, night, snap, theEnd, atEnd, photo, fold, unfold, kept: () => kept, setP: q => p = q }); window.cam = camera; window.still = (q, t = 20) => { p = q; dpr = 1; lit = 1; rush = window.rush || 0; size(); clock = t; cut.update(1 / 30, along(p), t, center, height); blade.update(1 / 30, t, along(p)); return frame(t); }; window.ready = true; return; }
+  if (shots) { await extras; setRound(0); const go = setRound; window.setRound = async n => { await prepare(n % 5); await fetchSet(n % 5); go(n); }; window.fetchSet = fetchSet; window.cut = cut; window.blade = blade; Object.assign(window, { world, ending, night, snap, theEnd, atEnd, photo, fold, unfold, kept: () => kept, setP: q => p = q }); window.cam = camera; window.still = (q, t = 20) => { p = q; dpr = 1; lit = 1; rush = window.rush || 0; size(); clock = t; cut.update(1 / 30, along(p), t, center, height); blade.update(1 / 30, t, along(p)); return frame(t); }; window.ready = true; return; }
   await extras; setTimeout(() => warm(1).catch(() => {}), 1500);
 }
 const compilePaper = () => Promise.all([gl.compileAsync(paper, camera), gl.compileAsync(cut.front, camera)]).catch(() => {});
