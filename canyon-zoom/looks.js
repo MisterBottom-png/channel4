@@ -98,7 +98,7 @@ vec3 heaven(vec3 c,vec3 v,float k,float cover){           // what hangs in the s
 uniform sampler2D tWa,tWb;
 #define SEA vec3(.33,.74,-.586)
 uniform vec4 uGem;                                      // the pearl: where it is, and how bright
-float dim(){return mix(1.,mix(.40,.80,uGem.w),uDark);}      // the deep is black at night, unless you brought the pearl
+float dim(){return mix(1.,mix(.62,.88,uGem.w),uDark);}      // the deep is black at night, unless you brought the pearl
 #endif
 #if WORLD==2
 vec3 deep(float y){return exp(min(y+3.4,0.)*vec3(.150,.086,.058));}      // the light that is left, y metres up
@@ -109,7 +109,7 @@ vec3 mood(vec3 v){                                       // colour of the air, s
 #if WORLD==1
   float k=1.-(1.-uDark)*(1.-uDark),tw=4.*uDark*(1.-uDark);return mix(mix(vec3(.46,.57,.72),vec3(.27,.40,.62),up)+vec3(.60,.42,.26)*pow(s,10.)*.6,mix(vec3(.024,.046,.080),vec3(.007,.014,.034),up),k)+(vec3(.52,.21,.10)*pow(s,6.)*exp(-up*7.)+vec3(.020,.045,.120)*exp(-up*2.))*tw*.62;
 #elif WORLD==2
-  float y=v.y,b=max(dot(v,SEA),0.);vec3 c=mix(vec3(.0050,.105,.205),vec3(.016,.205,.330),smoothstep(-.05,.70,y));c=mix(c,vec3(.0020,.034,.078),smoothstep(.0,-.60,y));c*=.80+.45*b;c+=vec3(.040,.23,.24)*b*b*b*b;return c*mix(vec3(1.),vec3(.16,.27,.55),uDark)*dim();
+  float y=v.y,b=max(dot(v,SEA),0.);vec3 c=mix(vec3(.0050,.105,.205),vec3(.016,.205,.330),smoothstep(-.05,.70,y));c=mix(c,vec3(.0020,.034,.078),smoothstep(.0,-.60,y));c*=.80+.45*b;c+=vec3(.040,.23,.24)*b*b*b*b;return c*mix(vec3(1.),vec3(.28,.52,.86),uDark)*dim();
 #elif WORLD==3
   return mix(vec3(.026,.007,.007),vec3(.010,.005,.008),up)+vec3(.30,.050,.008)*exp(-abs(v.y+.02)*8.)*.50*(1.+.6*pow(s,4.));
 #else
@@ -213,7 +213,8 @@ vec3 dome(vec3 v){                                       // the whole sky
 `;
 
 export const COAT = `
-float gGrit=1.,gScan=0.;vec3 gLean=vec3(0.);              // what a scan or a photo of rock adds to the round's own look: how light the stone is here (1 on average), and how it leans. gScan: 1 on a scanned shape
+float gGrit=1.,gScan=0.;vec3 gLean=vec3(0.),gFace=vec3(0.);   // gFace: which way the bare shape faces, where its stored lean is too smooth to lay a picture on without stretching it.
+// what a scan or a photo of rock adds to the round's own look: how light the stone is here (1 on average), and how it leans. gScan: 1 on a scanned shape
 float gHeat=0.,gThin=0.;vec2 gEdge=vec2(0.);                                  // gHeat: lava running over this spot (the volcano). gThin: how much light comes through the ice here. gEdge: for the black pillars, a number of its own and how far down from its top edge
 vec3 spec(vec3 n,vec3 V,vec3 L,float g){float h=max(dot(n,normalize(V+L)),0.);return vec3(pow(h,g)*(g*.045+.12)*max(dot(n,L),0.));}
 #if WORLD==4
@@ -227,8 +228,8 @@ float net(vec3 p,float l){if(l>75.)return .20;vec2 q=p.xz-SEA.xz/SEA.y*p.y;q+=.4
   if(a<1.)k+=(caustic(q*.66)*1.25+caustic(mat2(.80,.60,-.60,.80)*q*.37+.31)*.75)*(1.-a);
   if(a>0.)k+=mix(caustic(vec2(q.x*.26,q.y*.085)+.17)*.45+.08+.16*vn(q*vec2(.16,.06)+uTime*.05),.20,smoothstep(38.,75.,l))*a;return k;}
 // daylight on something under water. ao: 0 deep in a gap, sh: is it in the light
-vec3 sea(vec3 p,vec3 n,float ao,float sh){float l=length(p-uCam),k=net(p,l);float lv=live(p+n*.1);sh*=lv;ao*=mix(.48,1.,lv);
-  vec3 L=mix(vec3(.050,.125,.165),vec3(.17,.40,.50),n.y*.5+.5)*(.18+.82*ao)+vec3(1.95,2.02,1.72)*max(dot(n,SEA),0.)*(.30+2.1*k)*sh*(.35+.65*ao);L+=vec3(.05,.16,.20)*(.3+.7*ao)*max(n.z,0.);L*=mix(vec3(1.),vec3(.20,.34,.60),uDark)*dim();if(uGem.w>0.){vec3 g=uGem.xyz-p;float d=dot(g,g);L+=vec3(1.05,1.55,1.40)*uGem.w*(.14+.86*max(dot(n,g)/sqrt(d+.01),0.))*(.25+.75*ao)*(9./(5.+d*.55)+exp(-d*.0035)*.28)*smoothstep(.0,.5,uDark+.20);}return L*deep(p.y);}
+vec3 sea(vec3 p,vec3 n,float ao,float sh){float l=length(p-uCam),k=net(p,l);float lv=live(p+n*.1);sh*=lv;ao*=mix(.72,1.,lv);
+  vec3 L=mix(vec3(.068,.160,.200),vec3(.18,.42,.52),n.y*.5+.5)*(.32+.68*ao)+vec3(1.95,2.02,1.72)*max(dot(n,SEA),0.)*(.30+2.1*k)*sh*(.35+.65*ao);L+=vec3(.05,.16,.20)*(.3+.7*ao)*max(n.z,0.);L*=mix(vec3(1.),vec3(.46,.74,1.08),uDark)*dim();L+=vec3(.016,.055,.095)*uDark*(.4+.6*ao)*(.5+.5*n.y);if(uGem.w>0.){vec3 g=uGem.xyz-p;float d=dot(g,g);L+=vec3(1.05,1.55,1.40)*uGem.w*(.14+.86*max(dot(n,g)/sqrt(d+.01),0.))*(.25+.75*ao)*(9./(5.+d*.55)+exp(-d*.0035)*.28)*smoothstep(.0,.5,uDark+.20);}return L*deep(p.y);}
 #endif
 #if WORLD==1
 // snow in the light: soft, blue where only the sky reaches it, with fine grain and a glint here and there close by
@@ -243,6 +244,12 @@ vec3 heap(vec3 p,vec3 n,vec3 V,float sh){return snows(p,normalize(n+(vec3(vn(p.x
 vec3 leafy(vec3 p,vec3 n,vec3 V,vec3 t,float in_,float sh){sh*=live(p+n*.05);float lum=dot(t,vec3(.33)),fr=smoothstep(.28,.80,.5+.5*n.y+(vn(p.xz*23.+p.y*31.)-.5)*.9);vec3 a=mix(t*vec3(.95,.78,.62)*1.25+.004,vec3(.72,.77,.82),fr*.62+.10);      // twigs under a thin layer of frost
   float fw=.5+.5*dot(n,normalize(vec3(uSun.x,.12,uSun.z)));return a*mix((vec3(.44,.54,.71)*(.6+.4*n.y)+vec3(.62,.45,.30)*fw*fw)*mix(.35,1.,in_)+vec3(2.7,1.85,1.18)*(max(dot(n,uSun),0.)+.35*max(-dot(n,uSun),0.))*sh,vec3(.070,.105,.19)+vec3(.30,.38,.52)*max(dot(n,KEY),0.),uDark);}
 #endif
+#if WORLD==2
+vec3 heap(vec3 p,vec3 n,vec3 V,float sh){vec2 q=p.xz;float fd=smoothstep(24.,5.,length(uCam-p));vec3 t=texture2D(tM2N,q*.55).xyz*2.-1.,s=mix(texture2D(tM2,q*.13).rgb,texture2D(tM2,q*.55).rgb,.25+.75*fd);s=mix(vec3(dot(s,vec3(.33))),s,.7)*vec3(2.45,2.34,2.08)*(.66+.6*vn(q*.13+2.))*(1.+(vn(q*95.)-.5)*.32*fd);
+  return s*sea(p,normalize(n+vec3(t.x,0.,t.y)*.6*fd),1.,.30+.70*sh)*1.05;}      // sand, piled up against the rock
+vec3 leafy(vec3 p,vec3 n,vec3 V,vec3 t,float in_,float sh){float k=vn(p.xz*.35+7.),g=dot(t,vec3(.33));vec3 a=mix(k<.5?vec3(.20,.14,.045):vec3(.115,.125,.050),vec3(.30,.13,.12),smoothstep(.60,.72,vn(p.xz*.22+31.)))*(.45+min(g*11.,1.9));      // seaweed: brown, olive, and here and there red
+  return a*(sea(p,n,mix(.45,1.,in_),sh)*1.15+vec3(.55,.62,.36)*pow(max(dot(-V,SEA),0.),2.)*(.3+.7*in_)*mix(1.,.25,uDark));}
+#endif
 #if WORLD==3
 vec3 heap(vec3 p,vec3 n,vec3 V,float sh){return vec3(0.);}
 vec3 leafy(vec3 p,vec3 n,vec3 V,vec3 t,float in_,float sh){vec2 e=vec2(p.x+p.z,p.y);float bare=vn(e*23.)*.5+vn(e*61.)*.5;if(in_>.35&&bare>.50)discard;      // burnt: most leaves are gone, and what is left still glows at the edges
@@ -251,7 +258,7 @@ vec3 leafy(vec3 p,vec3 n,vec3 V,vec3 t,float in_,float sh){vec2 e=vec2(p.x+p.z,p
 #endif
 // what solid things are made of. sheet: 1 for cut paper, ao: 0 deep in a gap, sh: is it in the light
 vec3 coat(vec3 p,vec3 n,float sheet,float ao,float sh){
-  vec3 V=normalize(uCam-p),w=triW(n);grain(p);float l=length(uCam-p);
+  vec3 V=normalize(uCam-p),w=triW(n+gFace);grain(p);float l=length(uCam-p);
 #if WORLD!=2
   float lv=live(p+n*.1);sh*=lv;ao*=mix(.50,1.,lv);
 #endif
@@ -282,9 +289,10 @@ vec3 coat(vec3 p,vec3 n,float sheet,float ao,float sh){
     c=mix(c,c*.55+g*.80+vec3(.50,.85,1.0)*fr*.10+vec3(1.5,1.7,1.8)*spec(N,V,normalize(vec3(.1,.55,-.8)),44.).x*.18,cv*(1.-sn));}
   return c;
 #elif WORLD==2
-  vec3 r=t3(tM1,p,.34,w);vec4 m=n3(tM1N,p,.34,w);vec3 N=normalize(n+m.xyz*1.5);float g=dot(r,vec3(.3,.5,.2)),j=vn(p.xz*1.3-p.y*1.1+4.)*.55+vn(p.xz*4.1+p.y*3.3)*.30+vn(p.zy*9.+p.x*7.)*.15,k=vn(p.xz*.45+p.y*.4+9.);r=mix(vec3(g),r,.75);
+  vec3 r=t3(tM1,p,.34,w)*mix(1.,.55,gScan)+gScan*vec3(.165,.145,.115);vec4 m=n3(tM1N,p,.34,w);m.w=mix(m.w,1.,gScan*.5);r*=clamp(.42+.58*gGrit,.4,1.7);vec3 N=normalize(n+m.xyz*mix(1.2,.6,gScan)+gLean);float g=dot(r,vec3(.3,.5,.2)),j=vn(p.xz*1.3-p.y*1.1+4.)*.55+vn(p.xz*4.1+p.y*3.3)*.30+vn(p.zy*9.+p.x*7.)*.15,k=vn(p.xz*.45+p.y*.4+9.);r=mix(vec3(g),r,.75);
   r=mix(r,g*vec3(1.30,.72,.84),smoothstep(.50,.62,j)*smoothstep(.42,.60,k)*.85);r=mix(r,g*vec3(.88,.80,.45),smoothstep(.50,.36,j)*smoothstep(-.3,.5,n.y)*.6);r*=mix(.55,1.,smoothstep(.10,.55,m.w));                             // pink crusts and green turf on the reef
-  float sd=smoothstep(.80,.95,N.y+(vn(p.xz*2.)-.5)*.3);r=mix(r,texture2D(tM2,p.xz*.5).rgb*vec3(2.3,2.2,2.0),sd*.7);return r*sea(p,N,ao*m.w,.15+.85*sh)*1.75;
+  { float f1=vn(p.xz*2.7+p.y*1.9)*.5+vn(p.zy*6.1+p.x*4.)*.3+vn(p.xy*15.+p.z*13.)*.2,tf=smoothstep(.46,.66,f1+.22*N.y)*smoothstep(-.35,.35,n.y),fz=vn(p.xy*vec2(47.,31.)+p.z*29.);r=mix(r,mix(vec3(.050,.052,.020),vec3(.120,.074,.030),vn(p.xz*.9+p.y))*(.45+1.3*fz),tf*.82);N=normalize(N+(fz-.5)*tf*vec3(.5,.2,.5)); }      // short weed on whatever faces up
+  float sd=smoothstep(.74,.93,N.y+(vn(p.xz*2.)-.5)*.4);r=mix(r,texture2D(tM2,p.xz*.5).rgb*vec3(2.3,2.2,2.0),sd*.7);return r*sea(p,N,ao*m.w,.15+.85*sh)*1.75;
 #elif WORLD==3
   float hot=smoothstep(6.5,-2.8,p.y);vec3 r=t3(tM2,p,.24,w);vec4 m=n3(tM2N,p,.24,w);vec3 N=normalize(n+m.xyz*mix(1.15,.5,gScan)+gLean);r=mix(vec3(dot(r,vec3(.33))),r,.35)*mix(1.,.35,gScan)*vec3(.92,.88,.86)+gScan*vec3(.050,.046,.045);r*=clamp(gGrit,.25,2.4);
   float ash=smoothstep(.62,.86,N.y*.75+n.y*.25+(vn(p.xz*1.9+p.y)-.5)*.30)*(1.-.55*hot);r=mix(r,vec3(.150,.143,.140)*(.75+.5*vn(p.xz*23.+p.y*9.)),ash*.75);m.w=mix(m.w,1.,gScan*.6);      // black rock with ash on it

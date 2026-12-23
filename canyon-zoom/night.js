@@ -143,10 +143,14 @@ uniform float uHit;void main(){if(vP.y<uClip)discard;vec3 n=normalize(vN),V=norm
   vec2 q=vec2(vQ.z,vQ.y*1.2+vQ.x*.45),sq=vec2(vQ.z,abs(vQ.x)>1.6?vQ.x:atan(vQ.x,-vQ.y)*1.25);float m=fbm(q*2.2),g=vn(q*vec2(9.,14.))*.6+vn(q*vec2(26.,34.))*.4,sh=live(vP+n*.12);
   vec3 bn=normalize(lean(n,vP,vL,(texture2D(tHideN,vL).xy*2.-1.)*2.6)+(vec3(vn(q*11.),vn(q*11.+5.),vn(q*11.+9.))-.5)*.16);
   vec3 sk=texture2D(tHide,vL).rgb;float pale=smoothstep(.10,.45,sk.g);sk=mix(sk*1.5+vec3(.008,.010,.014),sk*.52,pale);sk*=(.70+.36*g+.24*m)*mix(1.,.80+.35*vn(q*vec2(1.2,3.)),pale);         // dark back, pale grooved belly
+#if WORLD==2
+  { float under=smoothstep(.42,-.50,n.y+(m-.5)*.55),rough=vn(q*vec2(3.,5.))*.5+vn(q*vec2(17.,22.))*.3+vn(q*vec2(48.,61.))*.2,u=clamp((texture2D(tHide,vL).g+.02)/(texture2D(tHide,vL,3.).g+.02),.5,1.7);sk=mix(vec3(.040,.047,.055),vec3(.23,.25,.25)*(.80+.35*rough),under)*mix(1.,u,.9)*(1.-.26*under*smoothstep(-.5,-3.,vQ.z)*smoothstep(1.3,.9,abs(vQ.x))*smoothstep(.86,1.,abs(sin(sq.y*16.+.35*sin(vQ.z*1.3)+m*.8))))*(.62+.75*rough);      // the pale belly runs into the dark back without a line between
+    sk=mix(sk,sk*1.5+.012,smoothstep(.60,.72,vn(q*vec2(1.7,2.9)+31.))*.5);bn=normalize(bn+(vec3(vn(q*31.),vn(q*31.+5.),vn(q*31.+9.))-.5)*.30*smoothstep(40.,10.,length(vP-uCam))); }
+#endif
   { vec2 z=q*3.1,id=floor(z),f=fract(z)-.5-(vec2(hash(id),hash(id+7.))-.5)*.5;float r=length(f),h=hash(id+2.);sk=mix(sk,vec3(.30,.30,.27),step(.86,h)*smoothstep(.17,.10,r)*smoothstep(.02,.09,r)*.55*smoothstep(1.,-3.,vQ.z)); }                // old barnacle scars
   sk=mix(sk,vec3(.18,.19,.19),smoothstep(.035,.0,abs(vn(q*vec2(1.3,2.6)+20.)-.5))*.18);float t=uTime-uHit,w=exp(-max(t,0.)*.7)*step(0.,t);
 #if WORLD==2
-  vec3 c=sk*1.5*(vec3(.13,.36,.46)*(.85+.45*bn.y)+vec3(1.2,1.6,1.5)*caustic(vP.xz*.35)*max(bn.y+.1,0.)*sh)*mix(vec3(1.),vec3(.22,.32,.55),uDark)+vec3(.03,.12,.17)*fr*.6;
+  vec3 c=sk*1.5*(vec3(.13,.36,.46)*(1.05+.45*bn.y)+vec3(.09,.17,.16)*max(-bn.y,0.)+vec3(1.2,1.6,1.5)*caustic(vP.xz*.35)*max(bn.y+.1,0.)*sh)*mix(vec3(1.),vec3(.36,.56,.88),uDark)+vec3(.02,.08,.11)*fr*.22*(.5+.5*bn.y);
 #else
   vec3 am=WORLD==1?vec3(.10,.15,.22):WORLD==4?vec3(.075,.085,.13):vec3(.085,.110,.180),c=sk*(am*(.6+.4*bn.y)*2.+vec3(1.15,1.25,1.50)*max(dot(bn,KEY),0.)*sh+vec3(.7,.55,.45)*max(dot(bn,BIG),0.));
   c+=vec3(.75,.85,1.05)*(spec(bn,V,KEY,70.).x*.55+spec(bn,V,KEY,16.).x*.16)*sh*(.5+g)+vec3(.95,.80,.70)*spec(bn,V,BIG,40.).x*.35+am*fr*.9;                           // wet skin in the moonlight
