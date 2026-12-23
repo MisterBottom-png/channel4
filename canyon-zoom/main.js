@@ -12,7 +12,7 @@ import * as dream from './night.js';
 import * as worlds from './worlds.js';
 import * as rocks from './rocks.js';
 import * as real from './real.js';
-import * as fall from './falls.js';
+import * as fall from './falls.js'; import * as shore from './shore.js';
 import { model } from './beasts.js';
 import { MOOD, COAT, GROUND } from './looks.js';
 import * as knife from './blade.js';
@@ -339,9 +339,11 @@ void main(){vec3 p=position;float l=length(p.xz);p.xz+=cameraPosition.xz;p.z=min
 const waterFS = COMMON + `
 `+dream.RIPPLES+`uniform sampler2D tMirror,tW1,tW2,tBed,tPb;
 #if WORLD==0
-uniform vec4 uFoot[8];                                  // where the falls land: x, z, how wide
 #endif
+uniform vec4 uFoot[9];uniform sampler2D tShore;         // uFoot: where the falls land: x, z, how wide, how strong. The last is the one you cut open. tShore: where rock stands in the river, see shore.js
 varying vec3 vP;varying vec4 vR;varying float vH;
+vec4 shoreAt(vec2 p){vec2 b=vec2((p.x+60.)/120.,-p.y/240.);return mix(texture2D(tShore,b),vec4(1.,0.,.502,.5),smoothstep(.985,.999,max(abs(b.x*2.-1.),abs(b.y*2.-1.))));}
+float feet(vec2 p){float o=0.;for(int i=p.y<-150.?0:8;i<9;i++){vec4 f=uFoot[i];if(f.w<=0.)continue;float r=length((p-f.xy)/vec2(1.,1.35))/f.z,g=.5+.5*sin(r*7.-uTime*3.2+vn(p*1.3)*3.);o=max(o,f.w*smoothstep(3.6,.7,r)*(.62+.38*g*smoothstep(.6,1.6,r)));}return o;}
 `+WAVES+`
 vec2 nrm(sampler2D t,vec2 p){return texture2D(t,p).xy*2.-1.;}
 // waves are carried by the current: two copies slide along and take turns, so they never stretch
@@ -359,6 +361,9 @@ vec4 bedAt(vec2 p){vec4 m=bedMap(p);
 void waves_(){
   vec3 d=uCam-vP;float l=length(d);vec3 V=d/l;vec2 p=vP.xz;
   vec4 m=bedAt(p);
+#if WORLD==3
+  { vec4 b=shoreAt(p);gBank=vec3(b.r*3.,b.g*smoothstep(.02,.2,b.r),feet(p)); }
+#endif
 #if WORLD>0
   float kk=spread(vP);if(kk>=1.){vec3 g=airP(ground(vP,vR,tMirror,V,1.-smoothstep(.02,.25,m.r)),vP);
 #if WORLD==2
@@ -367,6 +372,9 @@ void waves_(){
     gl_FragColor=vec4(g,1.);return;}
 #endif
   vec2 f=vec2((m.g-.502)*2.,-m.b);
+#if WORLD==0
+  vec4 bank=shoreAt(p);float wall=bank.r*3.;vec2 run=vec2((bank.b-.502)*2.,0.);run.y=-sqrt(max(1.-run.x*run.x,0.));f=run*(.12+1.55*bank.a);      // fast in the middle and where it is narrow, slow along the banks, and it parts around rocks
+#endif
   float depth=m.r*1.6;
   // three sizes of real ripple: long swell, river chop, fine wrinkles
   vec2 w=flow(p,f*.55,.050,.10)*.50+flow(p,f*.8,.17,.22)*.66+flow(p+3.,f,.55,.42)*.62*smoothstep(38.,6.,l);
@@ -390,6 +398,11 @@ void waves_(){
     rk*=cut;
   }
   w=mix(w,w*.35,cut);vec3 rip=ripples(p);w+=rip.xy*2.6;
+#if WORLD==0
+  vec2 away=vec2(0.);if(wall<1.6&&l<60.){away=vec2(shoreAt(p+vec2(.16,0.)).r-shoreAt(p-vec2(.16,0.)).r,shoreAt(p+vec2(0.,.16)).r-shoreAt(p-vec2(0.,.16)).r);away/=max(length(away),1e-3);      // small waves run out from every rock
+    w+=away*cos(wall*19.-uTime*2.7+vn(p*1.9)*4.)*exp(-wall*2.4)*(.35+.9*bank.a)*smoothstep(60.,20.,l)*1.1*(1.-cut);}
+#endif
+
   vec2 sw=vec2(0.);float crest=0.;
 #if WORLD==0
   { float live=(1.-cut)*calmer;if(live>.01){vec3 wv=waves(p,l<9.?17:l<30.?11:7);sw=wv.xy*.115*live*(.30+.70*smoothstep(.02,.4,depth*.6));crest=smoothstep(.40,.80,wv.z)*live;w*=1.05;
@@ -428,13 +441,23 @@ void waves_(){
   vec3 h=normalize(V+uSun);float nh=max(dot(n,h),0.);float gl=mix(900.,190.,smoothstep(4.,70.,l));
   c+=paint(vec3(1.9,1.10,.48))*(1.-uDusk)*(pow(nh,gl)*2.6+pow(nh,gl*.12)*.05)*smoothstep(3.,12.,-vP.z)*mix(.25,1.,sun);
 #if WORLD==0
-  if(p.y<-150.){float fo=0.;for(int i=0;i<8;i++){vec2 d=(p-uFoot[i].xy)/vec2(1.,1.35);float r=length(d)/uFoot[i].z,rg=.5+.5*sin(r*7.-uTime*3.2+vn(p*1.3)*3.);fo=max(fo,smoothstep(3.6,.7,r)*(.62+.38*rg*smoothstep(.6,1.6,r)));}
-    if(fo>0.){float t=vn(p*2.6+w*2.+vec2(0.,uTime*.5))*.55+vn(p*8.+w*3.-vec2(0.,uTime*.9))*.45;c=mix(c,paint(vec3(.74,.76,.80)+vec3(.35,.22,.10)*toSun),smoothstep(1.05-fo,1.45-fo*.9,t+.28)*.85);}}      // the churned water under the falls
+  { float fo=feet(p);
+    if(fo>0.){float t=vn(p*2.6+w*2.+vec2(0.,uTime*.5))*.55+vn(p*8.+w*3.-vec2(0.,uTime*.9))*.45;c=mix(c,paint(vec3(.74,.76,.80)+vec3(.35,.22,.10)*toSun),smoothstep(1.05-fo,1.45-fo*.9,t+.28)*.85);} }      // the churned water under the falls
 #endif
   // thin broken foam where water meets rock
   float lap=sin(depth*26.-uTime*1.1+vn(p*1.7)*5.)*.5+.5;float ed=1.-smoothstep(.0,.20,depth);
   float lace=smoothstep(.52,.78,vn(p*7.+w*1.5)*.6+vn(p*17.+w*2.)*.4+ed*.16);
   c=mix(c,paint(vec3(.82,.66,.52)),lace*ed*(.2+.5*lap)*.42*(1.-cut));
+#if WORLD==0
+  if(cut<.99&&l<90.){                                    // white water: a line that comes and goes along every rock, more where the current runs into one, and streaks behind it that drift away
+    float near=1.-smoothstep(45.,90.,l),t=uTime*.16,a=fract(t),b=fract(t+.5),k=abs(a*2.-1.);vec2 sd=vec2(-run.y,run.x),dr=f*6.2;
+    vec2 u=vec2(dot(p-dr*(a-.5),sd),dot(p-dr*(a-.5),run)),v=vec2(dot(p-dr*(b-.5),sd),dot(p-dr*(b-.5),run))+5.;
+    float n1=mix(vn(u*vec2(7.,2.1))*.6+vn(u*vec2(19.,7.))*.4,vn(v*vec2(7.,2.1))*.6+vn(v*vec2(19.,7.))*.4,k),n2=vn(p*13.+w*1.5)*.6+vn(p*31.+w*3.)*.4;
+    float lp=.05+.07*vn(p*2.3+vec2(0.,uTime*.45))+.035*sin(uTime*1.25+vn(p*.7)*11.),bow=max(-dot(run,away),0.)*bank.a,line=smoothstep(lp+.07+l*.002,lp*.5,wall)*smoothstep(.30,.58,n2+.25*bow);
+    float push=bow*exp(-wall*3.6)*smoothstep(.30,.62,n2)*1.4,tail=bank.g*smoothstep(.02,.18,wall)*(.35+bank.a),fleck=smoothstep(.55,.95,bank.a)*smoothstep(.55,.80,vn(p*.22+9.));
+    float fm=max(max(line*.80,push),max(smoothstep(.80-.42*tail,.98-.34*tail,n1)*min(1.,tail*2.2),smoothstep(.74,.86,n1)*fleck*.45));
+    c=mix(c,paint(mix(vec3(.46,.47,.52),vec3(.98,.80,.60),.25+.75*toSun)*mix(.6,1.,sun)),clamp(fm,0.,1.)*.78*near*(1.-cut));}
+#endif
 
 #if WORLD==0
   { float q=vn(p*6.+sw*4.)*.6+vn(p*19.)*.4,h=smoothstep(.2,.6,kk)*smoothstep(1.,.6,kk);c+=front(kk,vec3(p.x,0.,p.y)*1.3)*.5+vec3(3.4,1.9,.65)*smoothstep(.62,.80,q)*h;}      // the edge of the change, glittering over the water
@@ -620,8 +643,10 @@ float L(vec3 c){return sqrt(dot(c,vec3(.3,.59,.11)));}
 vec3 glow,dark=vec3(1.);float vig;
 vec3 lens(vec3 c){float m=max(c.r,max(c.g,c.b)),k=smoothstep(.45,1.,uFx)*step(uRound,.5);return film(mix(c,vec3(dot(c,vec3(.25,.6,.15))),.5*smoothstep(.6,3.5,m)*k)*mix(1.,1.06,k));}
 vec3 S(vec2 u){vec3 c=texture2D(t,u).rgb;return lens((c*mix(dark,vec3(1.),smoothstep(.9,2.6,max(c.r,max(c.g,c.b))))+glow)*vig);}      // what glows is not darkened
+vec2 gUV;
 void main(){
-  float z=lin(textureLod(tZ,vUV,0.).r);
+  gUV=vUV;float z=lin(textureLod(tZ,vUV,0.).r);
+  if(abs(uRound-3.)<.5&&uFx>.5){float k=smoothstep(5.,45.,z)*smoothstep(.72,.30,vUV.y);vec2 q=vUV*vec2(px.y/px.x,1.);gUV+=vec2(sin(q.y*95.-uTime*5.1+3.*sin(q.x*23.+uTime*.7)),.6*sin(q.y*61.-uTime*4.+4.*sin(q.x*31.-uTime)))*.00085*k;}      // the air over the lava is hot and trembles
   if(uClose.w>0.&&z<140.){vec2 g=vUV/pc-.5,f=fract(g),b=(floor(g)+.5)*pc,s=vec2(0.);float w=0.;
     for(int i=0;i<4;i++){vec2 o=vec2(i&1,i>>1);vec3 q=texture2D(tClose,b+o*pc).rgb;float k=(mix(1.-f.x,f.x,o.x)*mix(1.-f.y,f.y,o.y)+.01)/(.01+abs(q.b-z)/z);s+=q.rg*k;w+=k;}
     s=mix(vec2(1.),s/w,uClose.w*exp(-z*.012)*smoothstep(140.,90.,z));dark=pow(vec3(max(s.x,.02)),uClose.xyz)*mix(vec3(.42)*(2.-uClose.xyz),vec3(1.),s.y);}
@@ -629,9 +654,9 @@ void main(){
   glow=uFx*(texture2D(b1,vUV).rgb*.07+texture2D(b2,vUV).rgb*.09+texture2D(ray,vUV).rgb*uRay*.12*mix(.22,1.,smoothstep(25.,170.,z)));      // the rays hang in the air: there is less of it in front of what is near
   glow*=1.+uDream*1.1;glow+=texture2D(b1,vUV).rgb*.05*uDream;
   // light edge smoothing, done on the finished colours so bright edges stay clean
-  vec3 m=S(vUV);float a=L(S(vUV+px*vec2(-1,-1))),b=L(S(vUV+px*vec2(1,-1))),c=L(S(vUV+px*vec2(-1,1))),d=L(S(vUV+px)),e=L(m);
+  vec3 m=S(gUV);float a=L(S(gUV+px*vec2(-1,-1))),b=L(S(gUV+px*vec2(1,-1))),c=L(S(gUV+px*vec2(-1,1))),d=L(S(gUV+px)),e=L(m);
   float lo=min(e,min(min(a,b),min(c,d))),hi=max(e,max(max(a,b),max(c,d)));vec2 g=vec2(-((a+b)-(c+d)),(a+c)-(b+d));
-  g=clamp(g/(min(abs(g.x),abs(g.y))+max((a+b+c+d)*.03,.008)),-6.,6.)*px;vec3 s=.5*(S(vUV-g/6.)+S(vUV+g/6.)),s2=s*.5+.25*(S(vUV-g*.5)+S(vUV+g*.5));
+  g=clamp(g/(min(abs(g.x),abs(g.y))+max((a+b+c+d)*.03,.008)),-6.,6.)*px;vec3 s=.5*(S(gUV-g/6.)+S(gUV+g/6.)),s2=s*.5+.25*(S(gUV-g*.5)+S(gUV+g*.5));
   float l2=L(s2);vec3 col=(l2<lo||l2>hi)?s:s2;col=mix(m,col,smoothstep(.05,.14,hi-lo)*smoothstep(.0,.25,uFx));
   if(uFast>.02){vec3 z=vec3(0.);float n=h(gl_FragCoord.xy);for(int i=0;i<7;i++){float k=(float(i)+n)/7.;z+=S(vUV+(uAt-vUV)*k*.13*uFast);}col=mix(col,z/7.,smoothstep(.05,.45,length(vUV-uAt))*min(1.,uFast*1.6));}   // speed
   col=mix(col*12.92,1.055*pow(max(col,1e-5),vec3(1./2.4))-.055,step(.0031308,col));
@@ -652,7 +677,7 @@ const twins = [], light = on => { for (const f of twins) f(on); };              
 const twin = (o, thin, at) => { const full = o.geometry; twins.push(on => { o.geometry = on || spot < at ? thin : full; }); };                 // the light version in the mirror, and until you are at metres down the river
 let spot = 0;
 const lands = [], farSide = [], farShape = [];      // farShape: the same mountains, only as depth, so that they fade as one
-let land = null, bedAt = { value: BLACK };                       // lands: the canyon of each round, land: the one you are in now
+let land = null, bedAt = { value: BLACK }, shoreMap = { value: dot1(255, 0, 128, 128) };                       // lands: the canyon of each round, land: the one you are in now
 let rocky, rockHush;  let falls = [], back, night, extra, layers = [], wall, water, skyDome, veil, rockFar, shadowRT;
 const fsq = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), fsScene = new THREE.Scene(), fsCam = new THREE.Camera(); fsq.frustumCulled = false; fsScene.add(fsq);
 const pass = { bright: mat(quadVS, brightFS, { t: { value: null }, px: { value: new THREE.Vector2() } }), blur: mat(quadVS, blurFS, { t: { value: null }, d: { value: new THREE.Vector2() } }),
@@ -691,7 +716,7 @@ async function buildPicture() {                          // the picture's layers
   ending = finale.build({ mat, COMMON, HALF, phone });
 }
 
-const bay = { rocks: [], falls: [], more: [], feet: Array.from({ length: 8 }, () => new THREE.Vector4(0, 999, 1, 0)) };            // the rock towers around the stone ring (rocks.js), and the water that runs down them
+const bay = { rocks: [], falls: [], more: [], feet: Array.from({ length: 9 }, () => new THREE.Vector4(0, 999, 1, 0)) };            // the rock towers around the stone ring (rocks.js), and the water that runs down them
 const hash1 = i => { const x = Math.sin(i * 91.7 + 3.1) * 43758.5453; return x - Math.floor(x); };
 // The canyon of round w: its rock, its trees, where its river runs and how deep it is. Each round has its own (data/way0.json and so on)
 const landOf = w => lands[w] ||= (async () => { const L = await buildLand(w, await pack('way' + w)); L.done = true; return lands[w] = L; })().catch(e => { delete lands[w]; throw e; });
@@ -728,7 +753,7 @@ async function buildLand(w, data) {
    
     const t = new THREE.DataTexture(a, 240, 480); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; L.bed = t; L.deep = d; }
   // what throws the canyon's own shadows
-  L.casts = solid.map(o => { const k = still(o, rockVS.replace('grow(-w.z,aL.z>.9?aUV.x:.5)', '1.'), SHADE, {}); return k; }); if (L.trees) { L.casts.push(castTrees(L.trees)); }
+  L.casts = solid.map(o => { const k = still(o, rockVS.replace('grow(-w.z,aL.z>.9?aUV.x:.5)', '1.'), SHADE, {}); return k; }); if (L.trees) { L.casts.push(L.shade = castTrees(L.trees)); }
   for (const k of L.casts) k.visible = false; return L;
 }
 const SHADE = 'void main(){gl_FragColor=vec4(1.);}', still = (o, vs, fs, uniforms) => { const k = new THREE.Mesh(o.geometry, mat(vs, fs, uniforms, { side: THREE.DoubleSide })); k.position.copy(o.position); if (o.scale) k.scale.copy(o.scale); k.frustumCulled = false; castSun.add(k); return k; };
@@ -753,32 +778,35 @@ async function buildCanyon(ground) {                           // everything bet
     const m = new THREE.Mesh(g, mat(mistVS, mistFS, {}, { transparent: true, depthWrite: false })); m.frustumCulled = false; m.renderOrder = 7; m.userData.on = [2]; world.add(m); falls.push(m);
     { const { g: f2, mist: m2 } = worlds.cascade(bay.more.map(worlds.spring)), G = g.clone(); G.setAttribute('iM', new THREE.InstancedBufferAttribute(new Float32Array(m2), 4)); G.instanceCount = m2.length / 4;
       for (const [q, like, on] of [[f2, falls[0], [2]], [G, m, [2]]]) { const o = new THREE.Mesh(q, like.material); o.frustumCulled = false; o.renderOrder = like.renderOrder; o.userData.on = on; world.add(o); falls.push(o); bay.falls.push(o); } }
-    pour(0).forEach(([x, z, w, dx], i) => { rockU.uFall.value[i].w = dx; bay.feet[i].set(x, z, w, 0); }); }
+    pour(0).forEach(([, , , dx], i) => { rockU.uFall.value[i].w = dx; }); }
   // sky and water
   await quiet();
   { const g = new THREE.BufferGeometry(), A = 150, R = 104, v = [], ix = [];                                                 // the water: a fan around the eye, fine close by and wide far off
     for (let j = 0; j <= R; j++) for (let i = 0; i <= A; i++) { const a = (i / A - .5) * 4.4, r = j ? .22 * Math.exp(j / R * 8.6) : 0; v.push(Math.sin(a) * r, 0, -Math.cos(a) * r); }
-    for (let j = 0; j < R; j++) for (let i = 0; i < A; i++) { const a = j * (A + 1) + i, b = a + A + 1; ix.push(a, a + 1, b, a + 1, b + 1, b); } g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(ix); water = new THREE.Mesh(g, mat(waterVS, waterFS, { tMirror: u(RT.mirror.texture), tW1: u(T.wave1), tW2: u(T.wave2), tPb: u(T.pebbles), tBed: bedAt, uMirror, uFoot: u(bay.feet) }, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 })); water.frustumCulled = false; world.add(water); }
+    for (let j = 0; j < R; j++) for (let i = 0; i < A; i++) { const a = j * (A + 1) + i, b = a + A + 1; ix.push(a, a + 1, b, a + 1, b + 1, b); } g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(ix); water = new THREE.Mesh(g, mat(waterVS, waterFS, { tMirror: u(RT.mirror.texture), tW1: u(T.wave1), tW2: u(T.wave2), tPb: u(T.pebbles), tBed: bedAt, uMirror, uFoot: u(bay.feet), tShore: shoreMap }, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 })); water.frustumCulled = false; world.add(water); }
 
   await quiet(); const [nightData, whale] = await Promise.all([pack('night'), pack('whale').then(model)]);
   night = await dream.build(nightData, whale, gl, mat, cast, U, COMMON, T.trees); world.add(night.paper, night.dusk, night.dayBurst); { const o = new THREE.Mesh(skyDome.geometry, mat(skyVS, skyFS, skyDome.material.uniforms, { side: THREE.BackSide, depthWrite: false })); o.frustumCulled = false; o.renderOrder = 5; night.solid.add(o); }      // the same sky on both sides of the stone ring await quiet();
-  { const uTop = Object.fromEntries([0, 3].map(w => [w, J.cuts[w].y[0]]));
-    blade = knife.build({ mat, gl, C: COMMON, U, camera, RT, world, night, worlds, cuts: J.cuts, ways: J.ways, center, calm, phone, sound, ripple, notes: NOTES, shift, path: dream.path, splash: (x, z, k) => { ripple(x, z, 1); night.spark(x, WATER + .3, z, clock, [1.2, 1.5, 1.7], 3 * k); },
-      fall: { water: t => { const f = { get value() { return t.value <= 0 ? 99 : uTop[which] - 1.2 * t.value - 3.1 * t.value ** 2; } }; return mat(fallVS, fallFS, { uPour: f }, { transparent: true, depthWrite: false, side: THREE.DoubleSide }); },
-        mist: a => { const g = falls[1].geometry.clone(); g.setAttribute('iM', new THREE.InstancedBufferAttribute(new Float32Array(a), 4)); g.instanceCount = a.length / 4; const m = new THREE.Mesh(g, falls[1].material); m.frustumCulled = false; m.renderOrder = 7; return m; } } }); }
+  blade = knife.build({ mat, gl, C: COMMON, U, camera, RT, world, night, worlds, cuts: J.cuts, ways: J.ways, center, calm, phone, sound, ripple, notes: NOTES, shift, path: dream.path, splash: (x, z, k) => { ripple(x, z, 1); night.spark(x, WATER + .3, z, clock, [1.2, 1.5, 1.7], 3 * k); } });
   world.add(cut.alive); extra = worlds.build({ mat, cast, twin, U, COMMON, GROW, world, falls: [...J.falls, ...bay.more], night });
   night.event = (name, level) => sound[name](level, laps % ROUNDS.length);
 }
 const DATA = { 2: () => pack('sea'), 3: () => pack('dragon').then(model) };
-// what runs down the towers in round w: one sheet laid over the real rock (falls.js), and the mist at its foot
-const pour = w => { const { g, mist, feet } = fall.drape((w < 4 ? [...J.falls, ...bay.more] : J.falls).map(worlds.spring), [...lands[w].solid, ...(w < 4 ? bay.solids : [])], w < 4 ? 1e4 : -204), G = falls[1].geometry.clone(); G.setAttribute('iM', new THREE.InstancedBufferAttribute(new Float32Array(mist), 4)); G.instanceCount = mist.length / 4;
-  const o = new THREE.Mesh(g, mat(fall.VS, [fall.FS, , , fall.LAVA, fall.NEON][w](COMMON), {}, { transparent: true, depthWrite: false, side: THREE.DoubleSide })), k = new THREE.Mesh(G, falls[1].material); for (const [q, n] of [[o, 6], [k, 7]]) { q.renderOrder = n; q.frustumCulled = false; q.userData.on = [w]; if (w) q.layers.mask = 0; world.add(q); bay.falls.push(q); } return feet; };
+// water or lava that runs down the rock in round w: one sheet laid over the real rock (falls.js), the mist at its foot and the drops it throws up. Gives back where it lands
+const sheet = (w, list, solids, o, uPour, hold) => { let { g, mist, feet, drops } = fall.drape(list, solids, { thick: w === 3, drops: phone ? 26 : w === 3 ? 40 : 80, ...o }), G = falls[1].geometry.clone(), side = { side: THREE.DoubleSide }, soft = { transparent: true, depthWrite: false }; if (o.eye === 0) mist = mist.filter((q, i) => (i >> 2) % (w ? 4 : 2) === 0).map((q, i) => i % 4 === 3 && q < 1 ? q + 1 : q);      // small, close falls: a little mist only
+  G.setAttribute('iM', new THREE.InstancedBufferAttribute(new Float32Array(mist), 4)); G.instanceCount = mist.length / 4;
+  const a = new THREE.Mesh(g, mat(fall.VS, [fall.FS, , , fall.LAVA, fall.NEON][w](COMMON), { uPour }, { ...soft, ...side })), b = new THREE.Mesh(G, falls[1].material), c = new THREE.Mesh(drops, mat(fall.DROPVS, fall.DROPFS(COMMON), { uPour }, { ...soft, ...side })); for (const [q, n, late] of [[a, 6], [b, 7, w ? 2.6 : 1.3], [c, 7]]) { q.renderOrder = n; q.frustumCulled = false; q.userData = { on: [w], late }; if (w) q.layers.mask = 0; world.add(q); hold.push(q); } return feet; };
+const pour = w => lands[w].feet = sheet(w, (w < 4 ? [...J.falls, ...bay.more] : J.falls).map(worlds.spring), [...lands[w].solid, ...(w < 4 ? bay.solids : [])], { near: w < 4 ? 1e4 : -204 }, u(-99), bay.falls);
+// the one you cut open yourself (blade.js)
+const stream = w => { const F = J.cuts[w], t = blade.T[w]; lands[w].foot = sheet(w, [F], lands[w].solid, { zone: [-Math.max(...F.s) - 8, -Math.min(...F.s) + 6], eye: 0 }, t.pour, blade.flood[w])[0]; for (const o of blade.flood[w]) o.visible = false; t.foot = bay.feet[8]; };
+// where rock stands in the river of round w (shore.js)
+const banks = async w => { const L = lands[w], keep = [U.uRound.value, U.uSink.value]; U.uRound.value = w; U.uSink.value = 1; const made = shore.build({ gl, mat, phone, quiet, deep: L.deep, things: [...L.casts.filter(o => o !== L.shade && !o.userData.leaf), ...castSun.bay], lean: s => (wayAt(w, 'c', s + 1) - wayAt(w, 'c', s - 1)) / 2, center: s => wayAt(w, 'c', s) }); [U.uRound.value, U.uSink.value] = keep; L.shore = await made; };
 // the scanned rocks and bushes of round w, laid over its own canyon (real.js)
-const REAL = [null, { heaps: phone ? 60 : 130, bare: s => s > 34 && s < 96, trees: true }, { heaps: phone ? 50 : 110, loose: phone ? 40 : 90, weeds: phone ? 34 : 90 }, { trees: true }, { trees: true }];
-const dress = (w, T3) => { const L = lands[w], at = J.cuts[w], way = lineAt, { heaps, bare, trees, loose, weeds } = REAL[w] || {};
-  real.build({ kinds: T3.kinds ||= real.read(T3.bin), L, w, mat, C: COMMON, GROW, tex: { ...T3, grain: T.rockB }, center: s => wayAt(w, 'c', s), height: s => heightOf(w, s), phone, heaps, bare, loose, weeds, trees: trees && L.trees && L.trees.geometry, ...(w === 2 && { floor: s => way(J.ways[w].f, s), arch: [[-5.4, -13.1, -92.4], [-4.2, -12.9, -93.4], [-2.8, -12.4, -95], [-1.4, -12, -96.6], [0, -11, -96.2], [1.1, -9.7, -95.5], [2.3, -10, -95.4], [3.6, -10.8, -95.4], [5, -11.3, -95.7], [6.6, -11, -95]] }), avoid: at ? [[at.x, 4, -at.s[0], 3.5]] : [] }).forEach(o => { o.layers.mask = 0; world.add(o);
-    if (o.userData.small) return; const k = still(o, real.CAST.vs, o.userData.leaf ? real.CAST.leaf : real.CAST.rock, o.material.uniforms); k.visible = false; L.casts.unshift(k); }); };
-const prepare = w => made[w] ||= (async () => { const [L, data] = await Promise.all([landOf(w), DATA[w] && DATA[w]()]); await quiet(); if (REAL[w]) dress(w, await scans); await quiet(); if (w > 2) pour(w); await quiet(); const near = L.spots, more = w < 4 ? bay.spots : { up: [], side: [] }; extra.make(w, data, { spots: { up: [...near.up, ...more.up], side: [...near.side, ...more.side], down: near.down, drip: near.drip }, river: s => wayAt(w, 'c', s), height: s => heightOf(w, s), floor: s => lineAt(J.ways[w].f, s), solids: w < 4 ? [...L.solid, ...bay.solids] : L.solid }); L.spots = null; made[w].done = true; })().catch(e => { delete made[w]; throw e; });         // make what lives in round w
+const REAL = [null, { heaps: phone ? 60 : 130, bare: s => s > 34 && s < 96, trees: true }, { heaps: phone ? 50 : 110, loose: phone ? 40 : 90, lip: phone ? 40 : 90, weeds: phone ? 34 : 90 }, { trees: true }, { trees: true }];
+const dress = (w, T3) => { const L = lands[w], at = J.cuts[w], way = lineAt, { heaps, bare, trees, loose, lip, weeds } = REAL[w] || {};
+  real.build({ kinds: T3.kinds ||= real.read(T3.bin), L, w, mat, C: COMMON, GROW, tex: { ...T3, grain: T.rockB }, center: s => wayAt(w, 'c', s), height: s => heightOf(w, s), phone, heaps, bare, loose, lip, weeds, trees: trees && L.trees && L.trees.geometry, ...(w === 2 && { floor: s => way(J.ways[w].f, s), arch: [[-5.4, -13.1, -92.4], [-4.2, -12.9, -93.4], [-2.8, -12.4, -95], [-1.4, -12, -96.6], [0, -11, -96.2], [1.1, -9.7, -95.5], [2.3, -10, -95.4], [3.6, -10.8, -95.4], [5, -11.3, -95.7], [6.6, -11, -95]] }), avoid: at ? [[at.x, 4, -at.s[0], 3.5]] : [] }).forEach(o => { o.layers.mask = 0; world.add(o);
+    if (o.userData.small) return; const k = still(o, real.CAST.vs, o.userData.leaf ? real.CAST.leaf : real.CAST.rock, o.material.uniforms); k.visible = false; k.userData.leaf = o.userData.leaf; L.casts.unshift(k); }); };
+const prepare = w => made[w] ||= (async () => { const [L, data] = await Promise.all([landOf(w), DATA[w] && DATA[w]()]); await quiet(); if (REAL[w]) dress(w, await scans); await quiet(); if (w > 2) pour(w); await quiet(); if (J.cuts[w]) { stream(w); await quiet(); await banks(w); } const near = L.spots, more = w < 4 ? bay.spots : { up: [], side: [] }; extra.make(w, data, { spots: { up: [...near.up, ...more.up], side: [...near.side, ...more.side], down: near.down, drip: near.drip }, river: s => wayAt(w, 'c', s), height: s => heightOf(w, s), floor: s => lineAt(J.ways[w].f, s), solids: w < 4 ? [...L.solid, ...bay.solids] : L.solid }); L.spots = null; made[w].done = true; })().catch(e => { delete made[w]; throw e; });         // make what lives in round w
 
 
 /* ---------- rounds ---------- */
@@ -794,7 +822,7 @@ const ROUNDS = [
 let round = ROUNDS[0], which = 0, touched = false;
 const casts = () => [world, night.solid, night.glow, night.fall, castDay, castNight], isOn = (o, w) => !o.userData.on || o.userData.on.includes(w);
 function setRound(n) {
-  which = n % ROUNDS.length; round = ROUNDS[which]; touched = false; cut.wear(which); U.uSink.value = which === 4 ? 0 : 1; land = lands[which]; lands.forEach(L => L.casts && L.casts.forEach(k => k.visible = L === land)); bedAt.value = land.bed; for (const k of castSun.bay) k.visible = which !== 4; night.round(round, which); wear(which); blade.wear(which);
+  which = n % ROUNDS.length; round = ROUNDS[which]; touched = false; cut.wear(which); U.uSink.value = which === 4 ? 0 : 1; land = lands[which]; lands.forEach(L => L.casts && L.casts.forEach(k => k.visible = L === land)); bedAt.value = land.bed; if (land.shore) shoreMap.value = land.shore; bay.feet.forEach((q, i) => { const f = i < 8 ? (land.feet || [])[i] : land.foot; f ? q.set(f[0], f[1], f[2], i < 8 ? 1 : 0) : q.set(0, 999, 1, 0); }); for (const k of castSun.bay) k.visible = which !== 4; night.round(round, which); wear(which); blade.wear(which);
   for (const s of casts()) s.traverse(o => { if (!o.material || !o.material.in) return; o.layers.mask = !isOn(o, which) ? 0 : s === world && (o.material.transparent || o === skyDome || o === veil || o === water || farSide.includes(o)) ? 2 : 1; if (isOn(o, which)) o.material = o.material.in(which); });      // 2: drawn after what lies behind the stone ring, see behind()
 }
 async function warm(w) {                                 // prepare the next round's things, materials and shaders while this one is running, so that it starts without a stutter

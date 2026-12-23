@@ -213,6 +213,7 @@ vec3 dome(vec3 v){                                       // the whole sky
 `;
 
 export const COAT = `
+vec3 ember(float t){t=clamp(t,0.,1.15);float r=6.2*t*t*t;return r*vec3(1.,.025+.40*t*t*t,.085*pow(t,7.));}                          // what heat looks like: 0 is cold rock, .3 a dark red that just shows in the dark, .6 red, .8 orange, 1 yellow, as fresh out of the ground
 float gGrit=1.,gScan=0.;vec3 gLean=vec3(0.),gFace=vec3(0.);   // gFace: which way the bare shape faces, where its stored lean is too smooth to lay a picture on without stretching it.
 // what a scan or a photo of rock adds to the round's own look: how light the stone is here (1 on average), and how it leans. gScan: 1 on a scanned shape
 float gHeat=0.,gThin=0.;vec2 gEdge=vec2(0.);                                  // gHeat: lava running over this spot (the volcano). gThin: how much light comes through the ice here. gEdge: for the black pillars, a number of its own and how far down from its top edge
@@ -227,8 +228,12 @@ vec3 neon(vec3 p,vec3 n){vec2 q=p.xz*.075+p.y*.045;float x=-clamp(p.x*.4,-1.,1.)
 #endif
 #if WORLD==2
 // the bright net the waves throw on everything. Far away it would shrink to stripes, so there it gives way to wide soft patches, drawn out along the view
-float net(vec3 p,float l){if(l>75.)return .20;vec2 q=p.xz-SEA.xz/SEA.y*p.y;q+=.42*vec2(vn(q*.55+uTime*.13),vn(q*.55+9.-uTime*.11));float a=smoothstep(9.,26.,l),k=0.;
-  if(a<1.)k+=(caustic(q*.66)*1.25+caustic(mat2(.80,.60,-.60,.80)*q*.37+.31)*.75)*(1.-a);
+float web(vec2 p,float k){                               // thin bright lines around dark patches, k: how thin
+  p+=.60*(vec2(vn(p*.9+uTime*.21),vn(p*.9+7.-uTime*.17))-.5);vec2 i=floor(p),f=p-i;float a=9.,b=9.;
+  for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 g=vec2(float(x),float(y));float h=hash(i+g),j=hash(i+g+31.7);vec2 o=g-f+.5+.42*sin(uTime*(.5+.5*h)+6.2832*vec2(h,j));float d=length(o);if(d<a){b=a;a=d;}else if(d<b)b=d;}
+  return exp(-(b-a)*k);}
+float net(vec3 p,float l){if(l>75.)return .20;vec2 q=p.xz-SEA.xz/SEA.y*p.y;q+=.42*vec2(vn(q*.55+uTime*.13),vn(q*.55+9.-uTime*.11));float a=smoothstep(12.,32.,l),k=0.;
+  if(a<1.){float th=mix(15.,6.,smoothstep(3.,28.,l));k+=(web(q*vec2(1.25,1.),th)*.80+web(mat2(.80,.60,-.60,.80)*q*vec2(.66,.50)+.31,th)*.62)*(.10+1.35*vn(q*.31+uTime*.07))*(1.-a);}
   if(a>0.)k+=mix(caustic(vec2(q.x*.26,q.y*.085)+.17)*.45+.08+.16*vn(q*vec2(.16,.06)+uTime*.05),.20,smoothstep(38.,75.,l))*a;return k;}
 // daylight on something under water. ao: 0 deep in a gap, sh: is it in the light
 vec3 sea(vec3 p,vec3 n,float ao,float sh){float l=length(p-uCam),k=net(p,l);float lv=live(p+n*.1);sh*=lv;ao*=mix(.72,1.,lv);
@@ -312,8 +317,9 @@ vec3 coat(vec3 p,vec3 n,float sheet,float ao,float sh){
   if(v>0.&&l<90.){float br=smoothstep(.40,.70,vn(p.xz*1.1+p.y*1.4+9.))*v,px=l*.0012,w1=.010+.034*br*vn(p.xy*3.+p.z*3.),cr=smoothstep(w1+px,w1*.2,d1)*w1/(w1+px*.6)+.7*smoothstep(w1*.6+px,w1*.1,d2)*smoothstep(.9,.1,d1),ha=exp(-d1*mix(11.,6.,br));cr*=br*(.45+.55*clamp(1.6-gGrit*.7,0.,1.))*(1.-smoothstep(40.,90.,l));float pu=.75+.25*sin(uTime*.7+vn(p.xz)*9.);      // cracks: thin winding lines, hot only where the rock is open, wide in one place and closed in the next
     c*=1.-.7*smoothstep(.06,.0,d1)*v;c+=mix(vec3(1.6,.12,.008),vec3(4.8,1.35,.19),smoothstep(.45,1.1,cr))*min(cr,1.1)*pu+r*vec3(9.,1.2,.09)*ha*br*pu*(.4+.6*m.w);}
   { vec3 A=vec3(-18.9,1.5,-100.),B=vec3(-18.4,.1,-94.4),q=B-A;float d=length(p-A-q*clamp(dot(p-A,q)/dot(q,q),0.,1.));gHeat=max(gHeat,smoothstep(1.7,.6,d+(vn(p.xz*2.+p.y)-.5)*.6)); }      // where the lava runs over the lip of a ledge
-  if(gHeat>.01){float up=p.y*1.7,a=vn(vec2(up+uTime*1.1,p.x*1.4))*.6+vn(vec2(up*3.1+uTime*2.6,p.z*3.3))*.4,h=smoothstep(.12,.75,gHeat+(a-.5)*.45);vec3 k=t3(tM1,p+vec3(0.,uTime*.35,0.),.22,w);float cr=vn(vec2(p.x*1.1+p.z*.9,p.y*.8+uTime*.5))*.5+vn(vec2(p.x*3.7+p.z*3.1,p.y*2.3+uTime*1.3))*.3+vn(vec2(p.x*9.+p.z*8.,p.y*6.+uTime*2.8))*.2;h*=(.16+1.05*smoothstep(.06,.50,k.r-k.b))*mix(.22,1.25,smoothstep(.34,.62,cr))*mix(.45,1.,smoothstep(.35,.9,gHeat));        // it runs, with dark crust floating on it
-    c=mix(c,vec3(.03,.012,.010)*(.5+k.r*3.),smoothstep(.02,.25,gHeat)*.85)+mix(vec3(1.5,.10,.006),vec3(6.0,1.9,.24),clamp(h*h*h*.95,0.,1.))*h;}
+  if(gHeat>.01){float up=p.y*1.7,a=vn(vec2(p.y*1.9,p.x*1.4))*.6+vn(vec2(p.y*4.3,p.z*3.3))*.4,h=smoothstep(.12,.75,gHeat+(a-.5)*.45),mid=smoothstep(.45,.95,gHeat+(a-.5)*.25),fl=uTime*.55;                        // it runs in a bed it has built for itself: fast and bright in the middle, a cold dark rim on both sides
+    float ac=gHeat*1.5+p.x*.22,n1=vn(vec2(ac*2.,p.y*.32+fl*.6)),n2=vn(vec2(ac*4.6,p.y*.80+fl*1.4)),n3=vn(vec2(ac*11.,p.y*1.9+fl*3.4)),raft=smoothstep(.46,.60,n1*.55+n2*.45),T=.64+.70*(n1*.3+n2*.4+n3*.3-.5)+.12*smoothstep(1.,14.,p.y);T=mix(T,.20+.30*n3,raft*.85);T=mix(.15+.38*smoothstep(.06,.0,abs(vn(p.xy*2.4+p.z)-.5))+.12*n3,T,mid);
+    c=mix(c,vec3(.050,.040,.038)*(.4+1.3*n3)*(vec3(1.,.6,.5)+vec3(1.6,.7,.3)*fw*fw),smoothstep(.02,.25,h))+ember(T)*h;}
   return c+vec3(1.4,.5,.2)*spec(N,V,uSun,40.).x*sh*(1.-uDark)*.35;
 #else
   vec3 r=t3(tM2,p,.24,w),r2=t3(tM2,p,1.1,w);vec4 m=n3(tM2N,p,.24,w),m2=n3(tM2N,p,1.1,w);float nr=smoothstep(30.,8.,l),wet=smoothstep(.30,.62,vn(p.xz*.8+p.y*.23)*.6+vn(p.xz*3.1+p.y*.7+4.)*.4);
@@ -339,6 +345,7 @@ uniform sampler2D tWa,tWb;
 #endif
 vec2 lap2(vec2 p,float t){return (texture2D(tWa,p*.11+t*vec2(.010,.022)).xy+texture2D(tWa,p.yx*.063+t*vec2(-.012,.009)).xy+texture2D(tWb,p*.31+t*vec2(-.02,.035)).xy+texture2D(tWb,p.yx*.19-t*vec2(.022,.016)).xy)*.5-1.;}      // real ripples, four sheets sliding over each other
 #if WORLD>0
+vec3 gBank=vec2(9.,0.).xyy;
 // P: a spot on the water, refl: what it mirrors, shore: 1 at the bank
 vec3 ground(vec3 P,vec4 m,sampler2D mir,vec3 V,float shore){
   vec2 p=P.xz,uv=m.xy/m.w;float l=length(uCam-P);
@@ -366,18 +373,28 @@ vec3 ground(vec3 P,vec4 m,sampler2D mir,vec3 V,float shore){
   s*=1.+(vn(p*95.)-.5)*.32*smoothstep(6.,1.5,l);float rb=smoothstep(.56,.66,fbm(p*.42+3.)+.30*shore);if(rb>0.){vec3 q=texture2D(tM1N,p*.40).xyz;s=mix(s,texture2D(tM1,p*.40).rgb*1.35*(.5+.5*q.z),rb);n=normalize(mix(n,vec3((q.x*2.-1.)*1.4,1.,(q.y*2.-1.)*1.4),rb));}       // rippled sand, with rubble from the reef
   s*=sea(P,n,1.,.30+.70*shade(P+vec3(0.,.05,0.)))*1.05;vec3 rip=ripples(p);s*=1.+max(rip.z,0.)*.8;return mix(s,mood(-V)*deep(P.y+2.)*1.25,smoothstep(16.,95.,l));       // far off the sand is lost in the blue
 #elif WORLD==3
-  // a dark crust, broken into plates that drift down the river; between them you look into the melt
-  vec2 q=p+vec2(0.,uTime*.16),wp=vec2(vn(q*.45),vn(q*.45+7.))-.5,wj=vec2(vn(q*2.9),vn(q*2.9+5.))-.5;float open=smoothstep(.50,.74,fbm(q*.085+3.)+.10*shore),fd=smoothstep(60.,14.,l);
-  vec2 k1=cell(q*vec2(.24,.19)+wp*.9+wj*.16),k2=cell(q*vec2(.72,.60)+wp*1.5+wj*.30+k1.y*9.);float px=l*l*.00022/max(V.y,.08)*.35;
-  vec3 A=texture2D(tM1,q*.17+wp*.1).rgb,NA=texture2D(tM1N,q*.17+wp*.1).xyz,NB=texture2D(tM1N,q.yx*.55).xyz;float ro=dot(A,vec3(.33));
-  float w1=.008+.105*open*open+.045*smoothstep(.45,.9,vn(q*.6))+.03*shore,e1=k1.x-w1*(.5+vn(q*1.7)),e2=k2.x-(.004+.10*open*open+.035*smoothstep(.6,.8,vn(q*.33+4.))),g1=smoothstep(.035+px,-.03-px,e1)*(w1+.03)/(w1+.03+px),g2=smoothstep(.045+px*2.,-.02-px,e2)*(.12+.88*open)*fd;
-  float skin=vn(q*vec2(1.6,.7)+wp*4.)*.6+vn(q*vec2(4.2,1.9)+wj*2.)*.4,melt=max(g1,g2),warm=exp(-max(e1,0.)*(19.-8.*open))*.8+exp(-max(e2,0.)*20.)*(.06+.5*open)*fd;vec3 rip=ripples(p);
-  float h=melt*(.34+.72*smoothstep(.34,.70,skin))*(.75+.35*smoothstep(.0,-.12,min(e1,e2)))+max(rip.z,0.)*.9;h=clamp(h,0.,1.5);
-  vec2 ti=(vec2(hash(vec2(k1.y,3.)),hash(vec2(k1.y,8.)))-.5)*.30+(vec2(hash(vec2(k2.y,3.)),hash(vec2(k2.y,8.)))-.5)*.22;vec3 N=normalize(vec3((NA.x*2.-1.)*1.2+(NB.x*2.-1.)*.7*fd+ti.x+wj.x*.8,1.,(NA.y*2.-1.)*1.2+(NB.y*2.-1.)*.7*fd+ti.y+wj.y*.8));
-  float fw=.5+.5*dot(N,normalize(vec3(uSun.x,.25,uSun.z))),gl=pow(1.-max(V.y,0.),4.);vec3 al=vec3(.040,.036,.036)*(.45+2.6*ro)*(.75+.5*k2.y)*(.5+.5*NA.z);
-  vec3 cr=al*(vec3(.95,.62,.52)*(.4+.6*N.y)+vec3(2.4,1.0,.45)*fw*fw*(1.-.55*uDark)+vec3(3.,1.2,.5)*max(dot(N,uSun),0.)*(1.-uDark))+vec3(1.5,.62,.26)*pow(max(dot(N,normalize(uSun+V)),0.),26.)*(1.-.7*uDark)*.20+mood(reflect(-V,N))*gl*.35;
-  cr+=(vec3(.62,.045,.004)*warm+vec3(.9,.16,.012)*warm*warm)*(.5+.5*NA.z);float lv=min(live(P),mix(shade(P+vec3(0.,.05,0.)),1.,uDusk));cr*=mix(.45,1.,lv);
-  return cr*(1.-min(melt,1.)*.9)+mix(vec3(1.9,.12,.004),vec3(6.2,2.05,.30),smoothstep(.42,1.25,h))*h*(.88+.12*sin(uTime*.9+skin*30.))*mix(1.,.55,smoothstep(30.,110.,l));
+  // Lava is thick: the middle of the river moves as one piece, with a crust of cooled plates on its back. Along the banks it has set hard. In between it is torn, and there you look into the melt.
+  // gBank: metres to the rock, 1 just down the river of a rock, 1 where a fall lands
+  float ed=(vn(p*1.6)-.5)*.42+(vn(p*5.3)-.5)*.14,bk=gBank.x+ed,mv=step(.62,bk),tear=exp(-pow((bk-.62)/.13,2.))*(.35+.9*vn(vec2(p.x*.6,p.y*.5+uTime*.10))),fd=smoothstep(60.,14.,l);
+  vec2 q=p+vec2(0.,uTime*.34)*mv,wp=vec2(vn(q*.45),vn(q*.45+7.))-.5,wj=vec2(vn(q*2.9),vn(q*2.9+5.))-.5;float open=smoothstep(.50,.76,fbm(q*.085+3.))*mv;open=clamp(open+.85*gBank.y*mv*smoothstep(.2,.9,vn(q*.8+4.)+gBank.y*.5),0.,1.);
+  vec2 k1=cell(q*vec2(.27,.20)+wp*.9+wj*.16),k2=cell(q*vec2(.80,.64)+wp*1.5+wj*.30+k1.y*9.);float px=l*l*.00022/max(V.y,.08)*.35;
+  vec3 A=texture2D(tM1,q*.17+wp*.1).rgb,NA=texture2D(tM1N,q*.17+wp*.1).xyz,NB=texture2D(tM1N,q.yx*.55).xyz;float ro=dot(A,vec3(.33)),still=1.-mv;
+  float w1=.006+.080*open*open+.036*smoothstep(.45,.9,vn(q*.6))*mv,e1=k1.x-w1*(.4+1.2*vn(q*1.7)),e2=k2.x-(.003+.085*open*open+.028*smoothstep(.6,.8,vn(q*.33+4.))*mv),g1=smoothstep(.030+px,-.025-px,e1)*(w1+.03)/(w1+.03+px),g2=smoothstep(.040+px*2.,-.02-px,e2)*(.10+.90*open)*fd;
+  float f1=vn(q*vec2(1.5,.55)+wp*4.),f2=vn(q*vec2(4.6,1.5)+wj*2.+wp*5.),f3=vn(q*vec2(12.,4.2)+wj*3.),fil=f1*.36+f2*.38+mix(.5,f3,fd)*.26;vec3 rip=ripples(p);                  // skin that has just formed, drawn out along the river
+  // now and then a plate tips over and sinks: the melt lies open, and a new skin grows over it, quickly at first and then ever slower
+  float cy=uTime/52.+k1.y*7.,ag=fract(cy)-.012*k1.x,sunk=step(.80,hash(vec2(k1.y*50.,floor(cy))))*mv*step(0.,ag)*max(0.,1.-pow(max(ag,0.)*3.6,.36));
+  float melt=max(max(g1,g2)*mix(1.,.55,still),clamp(tear*1.25-.18,0.,1.)*smoothstep(.70,.40,fil-.35*tear)),land=smoothstep(.22,.62,gBank.z+(fil-.5)*.9);melt=max(melt,land);
+  float T=.70+.62*(fil-.5)+.10*open+.14*smoothstep(.0,-.10,min(e1,e2))+.16*land-.16*still+max(rip.z,0.)*.25;                 // the melt itself
+  float rim=.50*exp(-max(e1,0.)*mix(16.,8.,open))+.34*exp(-max(e2,0.)*18.)*(.15+.85*open)*fd;                       // plates are still hot at their edge
+  float cold=max(rim*mix(1.,.8,still),sunk*(.55+.9*fil));
+  // ropes: the soft skin of a plate is pushed together into folds, bowed the way the river runs
+  float sm=smoothstep(.30,.55,hash(vec2(k1.y*31.,2.)))*(1.-smoothstep(.10,.35,sunk)),an=(k1.y-.5)*1.5;vec2 dv=vec2(sin(an),cos(an));float ph=dot(q,dv)*21.+11.*vn(q*.62+k1.y*9.)+4.*vn(q*1.9+3.),rw=1.-smoothstep(.5,1.4,fwidth(ph)),rp=abs(sin(ph*.5)),rs=cos(ph*.5)*sign(sin(ph*.5))*sm*rw;rp=mix(.7,rp,sm*rw);
+  vec2 ti=(vec2(hash(vec2(k1.y,3.)),hash(vec2(k1.y,8.)))-.5)*.30+(vec2(hash(vec2(k2.y,3.)),hash(vec2(k2.y,8.)))-.5)*.22;float rg=1.-.65*sm;vec3 N=normalize(vec3((NA.x*2.-1.)*1.2*rg+(NB.x*2.-1.)*.7*fd*rg+ti.x+wj.x*.8*rg-dv.x*rs*.85,1.,(NA.y*2.-1.)*1.2*rg+(NB.y*2.-1.)*.7*fd*rg+ti.y+wj.y*.8*rg-dv.y*rs*.85));
+  cold+=(1.-rp)*sm*rw*.30*exp(-max(e1,0.)*5.);
+  float fw=.5+.5*dot(N,normalize(vec3(uSun.x,.25,uSun.z))),gl=pow(1.-max(V.y,0.),4.);vec3 al=mix(vec3(.040,.036,.036)*(.45+2.6*ro),vec3(.058,.056,.060)*(.7+.9*ro),sm)*(.75+.5*k2.y)*(.5+.5*NA.z)*(.45+.60*rp);
+  vec3 cr=al*(vec3(.95,.62,.52)*(.4+.6*N.y)+vec3(2.4,1.0,.45)*fw*fw*(1.-.55*uDark)+vec3(3.,1.2,.5)*max(dot(N,uSun),0.)*(1.-uDark))+vec3(1.5,.68,.32)*pow(max(dot(N,normalize(uSun+V)),0.),mix(26.,46.,sm))*(1.-.7*uDark)*mix(.16,.46,sm*rw)+mood(reflect(-V,N))*gl*mix(.35,.75,sm);      // the folded skin is smooth and shines like glass, the rest is rough
+  float lv=min(live(P),mix(shade(P+vec3(0.,.05,0.)),1.,uDusk));cr*=mix(.45,1.,lv)*(1.-smoothstep(.28,.62,cold)*.8);
+  return cr*(1.-min(melt,1.)*.92)+ember(mix(cold,T,clamp(melt,0.,1.)))*(.95+.05*sin(uTime*.9+fil*30.))*mix(1.,.60,smoothstep(30.,110.,l));
 #else
   vec3 rip=ripples(p);vec2 w=lap2(p,uTime*1.2)/(1.+l*.030)+rip.xy*1.3;vec2 o=vec2(w.x*.030,w.y*.075);vec3 r=texture2D(mir,clamp(uv+o,.002,.998)).rgb*.6+texture2D(mir,clamp(uv+o*1.7+vec2(0.,.012),.002,.998)).rgb*.4;
   float F=.16+.84*pow(1.-max(dot(normalize(vec3(-w.x*.3,1.,-w.y*.3)),V),0.),3.);return vec3(.0015,.0022,.0050)+r*F*.95+vec3(.10,.14,.22)*max(rip.z,0.)*.5;       // black water

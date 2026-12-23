@@ -166,11 +166,13 @@ uniform float uHit;void main(){if(vP.y<uClip)discard;vec3 n=normalize(vN),V=norm
 /* ---------- things made of light ---------- */
 const fallVS = `attribute vec4 iM,iR;attribute vec2 iF;varying vec2 vF;varying vec3 vP;varying float vH;uniform float uTime;${BOB}
 void main(){float u=position.x,v=position.y;vec3 c=iM.xyz,d=vec3(sin(iR.x),0.,cos(iR.x)),e=vec3(d.z,0.,-d.x);c.y+=bob(iR,iR.w);float h=iM.w;
-  vP=c+e*u*iF.x*(1.+.8*v)+d*(min(v*h,1.2)*.35+.02*h*sqrt(v))-vec3(0,1,0)*h*v*v*.35-vec3(0,1,0)*h*v*.65;vF=vec2(u,v);vH=h;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
+  vP=c+e*(u*iF.x*(.8+1.9*v*sqrt(v))+iF.x*.5*sin(v*5.+iR.y*9.)*v)+d*(min(v*h,1.2)*.35+.02*h*sqrt(v))-vec3(0,1,0)*h*v*v*.35-vec3(0,1,0)*h*v*.65;vF=vec2(u,v);vH=h;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
 const fallFS = C => C + NIGHT + `varying vec2 vF;varying vec3 vP;varying float vH;
-void main(){if(vP.y<max(uClip,${Y}))discard;float y=vF.y*vH*(1.-.35*(1.-vF.y)),s=vn(vec2(vF.x*7.+vH,y*.55-uTime*1.5))*.6+vn(vec2(vF.x*17.,y*1.2-uTime*2.4))*.4;
-  float a=smoothstep(.25,.85,s+.18)*(1.-smoothstep(.55,1.,abs(vF.x)+.25*s))*smoothstep(0.,.03,vF.y)*(1.-smoothstep(.55,1.,vF.y)*.62);
-  float l=length(vP-uCam);gl_FragColor=vec4(mix(vec3(.42,.50,.62),vec3(.32,.38,.50),vF.y)*a*.55*uNight*exp(-l*.008)*smoothstep(1.,5.,l),1.);}`;
+void main(){if(vP.y<max(uClip,${Y}))discard;
+  // laid out in the time it takes to fall, so it is drawn out as it speeds up. On the long way down it comes apart into bunches, and at last into drops
+  float v=vF.y,d=vH*v*(.65+.35*v),t=(sqrt(d*.204+.02)-uTime)*1.5,x=vF.x*(.8+1.9*v*sqrt(v)),l=length(vP-uCam),nr=smoothstep(70.,15.,l),n1=vn(vec2(x*1.6+vH,t*1.2)),n2=vn(vec2(x*4.4+vH,t*2.3)),n3=vn(vec2(x*12.+vH,t*4.6)),n4=vn(vec2(x*30.+vH,t*10.)),n=n1*.34+n2*.34+mix(.5,n3,.4+.6*nr)*.20+mix(.5,n4,nr)*.12;
+  float e=1.-smoothstep(.45,1.02,abs(vF.x)+(n2-.5)*.7+(n1-.5)*.4),a=e*(smoothstep(mix(.22,.40,v),mix(.60,.70,v),n)*mix(1.05,.72,v)+.10*(1.-v)+.22*v*n1*n2)*smoothstep(0.,.02,v)*(1.-smoothstep(.85,1.,v)*.5);
+  a*=.80+.5*(vn(vec2(x*4.4+vH,t*2.3+.35))-n2);gl_FragColor=vec4(mix(vec3(.44,.53,.66),vec3(.34,.41,.54),v)*a*.62*uNight*exp(-l*.008)*smoothstep(1.,5.,l),1.);}`;
 // where a fall meets the lake: a ring of white water, and spray going up from it. iR: when it starts (-1: the ring), two numbers of its own
 const sprayVS = `attribute vec4 iM;attribute vec3 iR;varying vec2 vQ;varying vec3 vP;varying float vA,vK;uniform float uTime;uniform vec3 uCam;
 void main(){vQ=position.xy;vec3 c=iM.xyz;float s=iM.w;if(iR.x<0.){vK=1.;vA=1.;vP=c+vec3(position.x*s,.05,position.y*s);}
@@ -178,7 +180,7 @@ void main(){vQ=position.xy;vec3 c=iM.xyz;float s=iM.w;if(iR.x<0.){vK=1.;vA=1.;vP
   gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
 const sprayFS = C => C + NIGHT + `varying vec2 vQ;varying vec3 vP;varying float vA,vK;
 void main(){if(vP.y<max(uClip,${Y}))discard;float r=length(vQ);if(r>1.)discard;float l=length(vP-uCam),a;
-  if(vK>.5){float an=atan(vQ.y,vQ.x);a=smoothstep(1.,.2,r)*(smoothstep(.45,.8,vn(vec2(an*3.,r*7.-uTime*1.6))*.5+vn(vP.xz*4.5+uTime*.3)*.5+.35*exp(-r*r*9.)))*1.3;}
+  if(vK>.5){float an=atan(vQ.y,vQ.x);r*=1.667;a=smoothstep(1.,.2,r)*(smoothstep(.45,.8,vn(vec2(an*3.,r*7.-uTime*1.6))*.5+vn(vP.xz*4.5+uTime*.3)*.5+.35*exp(-r*r*9.)))*1.3+pow(.5+.5*sin(r*21.-uTime*4.2+vn(vP.xz*1.3)*2.5),4.)*smoothstep(1.667,.7,r)*smoothstep(.15,.6,r)*(.10+.30*vn(vP.xz*2.6-uTime*.4));}
   else a=smoothstep(1.,0.,r)*vA*(.4+.8*vn(vP.xy*2.2+uTime*.3))*smoothstep(${Y},${(NIGHTW + .5).toFixed(2)},vP.y)*.8;
   gl_FragColor=vec4(vec3(.36,.43,.55)*a*.6*uNight*exp(-l*.010)*smoothstep(1.,5.,l),1.);}`;
 const jellyVS = `attribute vec4 iM;attribute vec2 iR;attribute vec3 aK;attribute float iT;varying float vT;varying vec4 vK;varying vec3 vP;varying vec2 vR;varying float vF;uniform float uTime;uniform vec3 uCam;
@@ -264,7 +266,7 @@ export async function build(J, beast, gl, mat, cast, U, COMMON, tTree) {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(ix);
     const A = [], B = [], C = []; for (const [i, off] of FALLS) { const I = ISLES[i], q = ((Math.round((off - I[5]) / (2 * Math.PI) * 24) % 24) + 24) % 24, a = q / 24 * 2 * Math.PI, r = shape[I[0]].rim, e = r[q * 2] * .96, p = turn(I, Math.sin(a) * e, r[q * 2 + 1] + .01, Math.cos(a) * e); A.push(...p, Math.min(p[1] - NIGHTW + 1, I[1] * 1.9)); B.push(a + I[5], rnd(i), 0, I[1]); C.push(I[1] * .055 + .12, 0); }
     add(glow, inst(g, A.length / 4, { iM: A, iR: B, iF: C }), mat(fallVS, fallFS(COMMON), {}, light), 0, HOME);
-    const P = [], Q = []; for (let i = 0; i < A.length; i += 4) { if (A[i + 1] - NIGHTW > B[i + 3] * 1.9) continue; for (let j = 0; j < 9; j++) { const w = C[i / 2] * (1.8 + 1.4 * rnd(i + j)); P.push(A[i] + Math.sin(B[i]) * 1.35, NIGHTW, A[i + 2] + Math.cos(B[i]) * 1.35, j ? w * 1.5 : w * 4.2); Q.push(j ? (j - 1) / 8 : -1, rnd(i * 3 + j), rnd(i * 5 + j)); } }
+    const P = [], Q = []; for (let i = 0; i < A.length; i += 4) { if (A[i + 1] - NIGHTW > B[i + 3] * 1.9) continue; for (let j = 0; j < 9; j++) { const w = C[i / 2] * (1.8 + 1.4 * rnd(i + j)); P.push(A[i] + Math.sin(B[i]) * 1.35, NIGHTW, A[i + 2] + Math.cos(B[i]) * 1.35, j ? w * 1.5 : w * 7); Q.push(j ? (j - 1) / 8 : -1, rnd(i * 3 + j), rnd(i * 5 + j)); } }
     add(glow, inst(new THREE.PlaneGeometry(2, 2), P.length / 4, { iM: P, iR: Q }), mat(sprayVS, sprayFS(COMMON), {}, light), 0, HOME); }
 
   // lotus flowers, close to the way through
