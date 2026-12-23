@@ -83,7 +83,7 @@ vec3 heaven(vec3 c,vec3 v,float k,float cover){           // what hangs in the s
   if(b>0.){vec2 g=vec2(atan(dot(n,e1),dot(n,e2))/6.2832+.62+uTime*.0004,.5+asin(clamp(dot(n,ax),-1.,1.))/3.1416);vec3 t=texture2D(tJup,vec2(fract(g.x),g.y)).rgb;t=t*t*.75+t*.45;float nl=dot(n,L),li=smoothstep(-.10,.95,nl),mu=max(dot(n,-v),0.);
     vec3 pl=t*vec3(1.05,.95,.84)*li*(.35+.65*pow(mu,.55))*1.25+vec3(.10,.16,.30)*pow(1.-mu,3.)*smoothstep(-.35,.35,nl)*.8;
     float rn=dot(BIG,ax),h=dot(n,ax)/max(dot(L,ax),.05);vec3 sp=n-L*h;float rs=length(sp);if(h<0.)pl*=1.-.55*smoothstep(1.35,1.5,rs)*smoothstep(2.35,2.2,rs);      // the shadow of the rings
-    s=mix(s,pl,b);}
+    c*=1.-.80*b*smoothstep(.55,.95,k)*smoothstep(.02,.34,y);s=mix(s,pl,b);}
   { float dn=dot(v,ax),t2=dot(BIG,ax)/dn;vec3 p=v*t2-BIG;float r=length(p)/R,w=fwidth(r);if(t2>0.&&w<.5){
       float gap=vn(vec2(r*15.,1.))*.45+vn(vec2(r*47.,4.))*.30+vn(vec2(r*140.,7.))*.25,a=smoothstep(1.24,1.36,r)*(1.-smoothstep(2.26,2.36,r))*(.16+.95*smoothstep(.25,.7,gap))*mix(.45,1.,smoothstep(1.4,1.62,r))*(1.-.92*smoothstep(.034,.022,abs(r-1.98)));
       float front=(b>.5&&t2>t1)?1.-b:1.,bb=dot(p,L),s2=dot(p,p)-bb*bb,shade=bb<0.?smoothstep(R*R*.93,R*R*1.04,s2):1.;
@@ -242,7 +242,8 @@ vec3 coat(vec3 p,vec3 n,float sheet,float ao,float sh){
 #elif WORLD==1
   float ring=smoothstep(-199.,-206.,p.z)*step(p.z,-100.),gap=length(p.xy-vec2(0.,8.))-10.3,ice=clamp(max(sheet,smoothstep(1.7,-2.2,p.y+(vn(p.xz*.8)-.5)*2.4)*.92),0.,1.);vec3 r=vec3(0.),N=n;float o=1.;
   ice=max(ice,ring*smoothstep(5.2,1.0,gap+(vn(p.xy*.55)-.5)*5.+(vn(p.xy*1.9+p.z)-.5)*1.6)*.96);                   // the arch is glazed with ice around its opening
-  float cv=cave(-p.z)*smoothstep(10.5,8.5,p.y)*step(-100.,p.z);ice=max(ice,cv);
+  float cv=cave(-p.z)*smoothstep(10.5,8.5,p.y)*step(-100.,p.z);cv*=mix(1.,smoothstep(42.,47.,-p.z),smoothstep(-.05,.30,n.z));      // not on the outside of the mountain
+ ice=max(ice,cv);
   if(ice<.99){vec4 m=n3(tM3N,p,.24,w);r=t3(tM3,p,.24,w);r=mix(vec3(dot(r,vec3(.33))),r,.4)*vec3(1.75,1.86,2.05)+.012;float rm=smoothstep(.34,.72,vn(p.xy*.8+p.z*.6)*.55+vn(p.zy*2.6+p.x*2.)*.30+vn(p.xy*9.+p.z*7.)*.25);r=mix(r,vec3(.60,.67,.74),rm*(.34+.30*m.w));N+=m.xyz*1.2*(1.-ice);o=mix(m.w,1.,ice);}
   float str=0.;if(ice>.01){vec3 q=vec3(p.x,p.y*.45,p.z);vec3 a=t3(tM1,q,.26,w);str=dot(a,vec3(.33));vec4 m=n3(tM1N,q,.26,w);N+=m.xyz*.35*ice+(vec3(vn(p.zy*vec2(3.,.7)),0.,vn(p.xy*vec2(3.,.7)+7.))-.5)*vec3(1.,0.,1.)*.45*ice;r=mix(r,vec3(.055,.20,.29)*(.35+1.3*ao)+a*vec3(.72,.95,1.05)*1.05,ice);}
   N=normalize(N);vec2 sp=p.xz*.42;vec3 sN=vec3(texture2D(tM2N,sp).xy*2.-1.,1.);

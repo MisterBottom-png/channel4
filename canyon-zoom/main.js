@@ -129,7 +129,7 @@ vec3 haze(vec3 v){                                     // colour of the air, see
 vec3 dusky(vec3 c,float k){return mix(c,c*vec3(.25,.165,.36)+dot(c,vec3(.3,.55,.15))*vec3(.015,.012,.060),k);}      // evening light
 vec3 paint(vec3 c){
 #if WORLD==0
-  c=mix(c,dot(c,vec3(.3,.55,.15))*vec3(1.15,.98,.92),uDusk*.55);      // things lose their colour in the dark
+  c=mix(c,dot(c,vec3(.3,.55,.15))*mix(vec3(1.15,.98,.92),vec3(.98,1.30,.78),uDusk),uDusk*mix(.55,.86,uDusk));      // things lose their colour in the dark
 #endif
   return dusky(c,uDusk);}
 vec3 airE(vec3 v){float k=smoothstep(.55,1.,uDark);return k>=1.?airN(v):mix(dusky(haze(v),uDark)*(1.+uDark*1.2),airN(v),k);}      // colour of the air in the first round, from sunset to night
@@ -212,6 +212,10 @@ uniform sampler2D tS1N,tS2N;                              // the other rounds ne
 #define tS2N tAN
 #endif
 uniform float uClip;
+#if WORLD==0
+uniform vec4 uFall[8];                                  // where water comes out of the towers: x, how wide, how high
+vec2 spring(vec3 p){vec2 r=vec2(0.);for(int i=0;i<8;i++){vec4 f=uFall[i];float d=(p.x-f.x)/f.y+(vn(p.yx*vec2(.9,1.3)+f.x)-.5)*.9,h=p.y-f.z;r.x=max(r.x,smoothstep(2.6,1.1,abs(d))*smoothstep(.9,-.6,h));r.y=max(r.y,smoothstep(1.,.55,length(vec2(d*1.05,(h-.1)/(.55+.55*f.y)))));}return r;}      // x: wet, y: the dark mouth it comes out of
+#endif
 varying vec3 vP,vN; varying vec2 vUV; varying vec4 vL;
 vec4 g3(sampler2D t,vec3 p,float k,int a){return a==0?textureGrad(t,p.zy,gX.zy*k,gY.zy*k):a==1?textureGrad(t,p.xz,gX.xz*k,gY.xz*k):textureGrad(t,p.xy,gX.xy*k,gY.xy*k);}
 vec3 triN(sampler2D t,vec3 p,float k,vec3 w){             // p: the place times k. Sides that add nothing are not looked up
@@ -288,6 +292,9 @@ void main(){
   // broad colour bands, so the texture never looks repeated
   float band=vP.y+1.3*big+.03*vP.x;
   alb*=mix(vec3(.84,.80,.80),vec3(1.16,1.07,1.0),smoothstep(.25,.75,vn(vec2(band*.9,3.))*.65+big*.45));
+#if WORLD==0
+  float mouth=0.;if(s>195.){vec2 f=spring(vP);wet=max(wet,f.x*.9);mouth=f.y;}
+#endif
   alb*=mix(1.,.45,wet);
   alb=mix(alb,vec3(dot(alb,vec3(.35,.5,.15))),.22*uReal);
   float sh=dot(N,uSun)<-.12&&kk<=0.?0.:shade(vP+N*.05),nl=dot(n,uSun);        // what faces away from the sun needs no shadow
@@ -300,7 +307,9 @@ void main(){
   vec3 hv=normalize(uSun+V);float gloss=mix(18.,90.,wet);
   real+=vec3(1.6,.95,.5)*pow(max(dot(n,hv),0.),gloss)*sh*max(nl,0.)*mix(.10,1.6,wet);
 
-#if WORLD>0
+#if WORLD==0
+  real*=1.-.93*mouth;
+#else
   if(kk>0.){gl_FragColor=vec4(airP(mix(paint(real),coat(vP,N,0.,vL.x,sh),kk)+front(kk,vP),vP),1.);return;}
 #endif
   gl_FragColor=vec4(air(real,vP),1.);
@@ -340,7 +349,11 @@ void waves_(){
   vec3 d=uCam-vP;float l=length(d);vec3 V=d/l;vec2 p=vP.xz;
   vec4 m=bedAt(p);
 #if WORLD>0
-  float kk=spread(vP);if(kk>=1.){gl_FragColor=vec4(airP(ground(vP,vR,tMirror,V,1.-smoothstep(.02,.25,m.r)),vP),1.);return;}
+  float kk=spread(vP);if(kk>=1.){vec3 g=airP(ground(vP,vR,tMirror,V,1.-smoothstep(.02,.25,m.r)),vP);
+#if WORLD==2
+    g=mix(g,dome(-V),smoothstep(26.,95.,length(vP-uCam)));
+#endif
+    gl_FragColor=vec4(g,1.);return;}
 #endif
   vec2 f=vec2((m.g-.502)*2.,-m.b);
   float depth=m.r*1.6;
@@ -477,27 +490,26 @@ const fallFS = COMMON + `varying vec4 vF;varying vec3 vP,vN;uniform float uClip,
     vec3 t=texture2D(tM1,vec2(x*.28+sd*.13,fl*.55)).rgb;float ed=smoothstep(.80,.25,w),h=clamp(smoothstep(.10,.60,t.r-t.b)*.55+smoothstep(.36,.68,st)*.85-.42*(1.-ed)+.10*smoothstep(.12,.0,q),0.,1.25),rl=(st-vn(vec2((x+.07)*3.+sd,fl*2.2))*.55-vn(vec2((x+.07)*8.+sd,fl*4.5))*.30-.08);
     vec3 c=vec3(.050,.022,.016)*(1.+3.*rl)+t*.05+mix(vec3(1.05,.060,.003),vec3(6.0,2.15,.33),smoothstep(.15,1.05,h))*h*(.92+.08*sin(uTime*2.+d));gl_FragColor=vec4(airP(c,vP),smoothstep(.80,.74,w));return;}
 #endif
-  // water: the pattern is laid out in falling time, so it speeds up and stretches by itself on the way down
-  float T=sqrt(q*H+.05),t=T*1.05-uTime*1.25,x=a+(vn(vec2(T*1.6-uTime*.5,sd))-.5)*.22;
-  float s1=vn(vec2(x*5.+sd,t*.8)),s2=vn(vec2(x*13.+sd*2.,t*1.9)),s3=vn(vec2(x*34.+sd,t*3.4)),s4=vn(vec2(x*80.+sd,t*6.)),body=s1*.34+s2*.30+s3*.22+s4*.14,foam=smoothstep(.72,1.,q),lipq=smoothstep(.16,.0,q);
-  float w=abs(a)*(1.02+.10*ly)+(vn(vec2(T*1.3-uTime*.35,a>0.?sd:sd+9.))-.5)*.42+(s2-.5)*.38*(.5+q),side=smoothstep(1.02,.52,w);
-  float al=side*mix(smoothstep(.34+.14*ly,.70,body+.06*foam),smoothstep(.22,.55,body),max(foam*.8,lipq))*smoothstep(1.03,.84,q+.34*(s1*.5+s2*.5-.5))*smoothstep(.0,.05,q+.05*(s2-.5))*(1.-.45*ly);
-  float lum=.42+.95*smoothstep(.36,.72,body)+(s2-vn(vec2((x+.05)*13.+sd*2.,t*1.9)))*.9+.35*foam;vec3 V=normalize(vP-uCam);float back=pow(max(dot(V,uSun),0.),2.);
-  vec3 col=mix(vec3(.20,.245,.26),vec3(.86,.82,.76),smoothstep(.30,.95,lum))*lum*(vec3(.62,.60,.62)+vec3(1.05,.62,.30)*back);
+  // water: the pattern is laid out in falling time, so it speeds up and stretches by itself on the way down. Many thin threads, thick in the middle, torn at the sides and at the foot of every drop
+  float T=sqrt(q*H+.05),t=T*1.25-uTime*1.35,x=a+(vn(vec2(T*1.3-uTime*.4,sd))-.5)*.10;
+  float s1=vn(vec2(x*4.+sd,t*.55)),s2=vn(vec2(x*15.+sd*2.,t*1.1)),s3=vn(vec2(x*41.+sd,t*2.3)),s4=vn(vec2(x*97.+sd,t*4.2)),body=s1*.26+s2*.28+s3*.26+s4*.20,foam=smoothstep(.70,1.,q),far_=smoothstep(26.,70.,l);
+  float thick=1.12-1.15*pow(abs(a),1.5)-.30*ly-.10*foam,al=smoothstep(.30,.86,thick*.62+(body-.5)*mix(1.9,1.3,far_)+.10)*(1.-smoothstep(.80,1.02,q+(s2-.5)*.34+(s3-.5)*.20))*smoothstep(.0,.05,q+.05*(s2-.5))*(1.-.40*ly);
+  float lum=.50+.75*smoothstep(.34,.70,body)+(s3-.5)*.45+.30*foam;vec3 V=normalize(vP-uCam);float back=pow(max(dot(V,uSun),0.),2.);
+  vec3 col=mix(vec3(.30,.35,.37),vec3(.84,.83,.80),smoothstep(.35,1.05,lum))*lum*(vec3(.62,.60,.62)+vec3(1.05,.62,.30)*back);
 #if WORLD==4
   { vec3 k=vec3(0.);float y=level(vP),i=floor(y);for(int j=-1;j<2;j++){float z=(y-i-.5-float(j))*GAP;k+=tube(i+float(j))*step(.52,hash(vec2(i+float(j),3.)))/(.25+z*z);}col=mix(col,lum*(k*.50+vec3(.13,.15,.22)),uTurn); }     // white water, lit by the tubes beside it
 #endif
   gl_FragColor=vec4(air(col,vP),clamp(al*1.05,0.,.96));}`;
 const mistVS = `attribute vec4 iM;varying vec2 vQ;varying float vA;varying vec3 vP;uniform float uTime;void main(){
   float k=iM.w<1.?1.:.36,t=fract(uTime*.045/k+iM.w);vec3 c=iM.xyz+vec3(sin(iM.w*40.+uTime*.2)*1.2,t*4.6,t*3.)*k;float z=(2.2+t*5.)*k;vA=smoothstep(0.,.2,t)*(1.-t)*(1.-t);
-  vec3 r=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]);c=(modelMatrix*vec4(c,1.)).xyz;vP=c+r*position.x*z+vec3(0,1,0)*position.y*z*.8;vP.y=max(vP.y,-2.6);vQ=position.xy;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
+  vec3 r=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]);c=(modelMatrix*vec4(c,1.)).xyz;vP=c+normalize(cameraPosition-c)*2.2*k+r*position.x*z+vec3(0,1,0)*position.y*z*.8;vQ=position.xy;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
 const mistFS = COMMON + `varying vec2 vQ;varying float vA;varying vec3 vP;void main(){float r=length(vQ);
 #if WORLD==1||WORLD==2||WORLD==4
   if(turned()>.5)discard;
 #elif WORLD==3
-  if(uTurn>.5){float a=smoothstep(1.,.0,r)*vA*(.4+.8*fbm(vP.xy*.7+uTime*.12));gl_FragColor=vec4(vec3(.75,.17,.03),a*.5);return;}
+  if(uTurn>.5){float a=smoothstep(1.,.0,r)*vA*smoothstep(-2.6,-.9,vP.y)*(.4+.8*fbm(vP.xy*.7+uTime*.12));gl_FragColor=vec4(vec3(.75,.17,.03),a*.5);return;}
 #endif
-  float a=smoothstep(1.,.0,r)*vA*(.55+.6*fbm(vP.xy*.7+uTime*.12));gl_FragColor=vec4(paint(vec3(.98,.76,.55)),a*.42);}`;
+  float a=smoothstep(1.,.0,r)*vA*smoothstep(-2.6,-.9,vP.y)*(.55+.6*fbm(vP.xy*.7+uTime*.12));gl_FragColor=vec4(paint(vec3(.98,.76,.55)),a*.42);}`;
 const skyVS = `varying vec3 vD;void main(){vD=position;vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position=p.xyww;}`;
 const skyFS = COMMON + SKY + `uniform float uDisc;varying vec3 vD;void main(){
   vec3 v=normalize(vD),c0;
@@ -675,7 +687,7 @@ async function buildLand(w, data) {
       const m = new THREE.Mesh(q, far ? rockFar : rocky); m.position.set(...c.o); m.scale.setScalar(c.st); m.userData = { z: far ? -999 : z + r * .5, on: [w] }; m.layers.mask = 0; world.add(m); if (far) farSide.push(m); twins.push(on => on ? q.setDrawRange(at1, n1) : q.setDrawRange(at0, n)); q.setDrawRange(at0, n);
     }
   }
-  { const had = new Set(), row = 224; for (let i = 0; i < under.length; i += 7) { const k = under[i + 3]; if (had.has(k)) continue; let n = 1; while (n < 20 && k - n * row >= 0 && !full[k - n * row]) n++; const free = Math.min((n - 1) * .5, under[i + 1] - WATER); if (free >= 1) { had.add(k); spots.drip.push([under[i], under[i + 1], under[i + 2], free, ...under.slice(i + 4, i + 7)]); } } }
+  { const had = new Set(), row = 224; for (let i = 0; i < under.length; i += 7) { const k = under[i + 3]; if (had.has(k)) continue; let n = 1; while (n < 20 && k - n * row >= 0 && !full[k - n * row]) n++; const free = Math.min((n - 1) * .5, under[i + 1] - WATER); if (free >= 1) { had.add(k); let up = 2; while (up < 12 && !full[k + up * row]) up++; spots.drip.push([under[i], under[i + 1], under[i + 2], free, ...under.slice(i + 4, i + 7), up * .5]); } } }
   // trees: x, y, z, how big, which kind, how light it is there
   { const a = [...new Float32Array(buf.slice(data.tb[0], data.tb[0] + data.tb[1]))]; if (w < 4) for (let i = 0; i < bay.ledges.length; i++) { const q = bay.ledges[i]; if (q[1] > .5 && hash1(i) < .10) a.push(q[0], q[1] - .1, q[2], (1.1 + 1.2 * hash1(i + 9)) * (q[1] < 4 ? .6 : 1), Math.floor(hash1(i + 5) * 4), .5); }
     const n = a.length / 6, p = new Float32Array(n * 4), t = new Float32Array(n * 2); for (let i = 0; i < n; i++) { p.set(a.slice(i * 6, i * 6 + 4), i * 4); t.set(a.slice(i * 6 + 4, i * 6 + 6), i * 2); }
@@ -694,7 +706,7 @@ const SHADE = 'void main(){gl_FragColor=vec4(1.);}', still = (o, vs, fs, uniform
 const castTrees = o => still(o, treeVS.replace('grow(-c.z,.5)', '1.'), 'uniform sampler2D tT;varying vec2 vUV;void main(){if(texture2D(tT,vUV).a<.42)discard;gl_FragColor=vec4(1.);}', { tT: u(T.trees) });
 async function buildCanyon(ground) {                           // everything between the picture and the stone ring
   U.tWa.value = T.wave1; U.tWb.value = T.wave2;
-  const rockU = { tA: u(T.rockA), tAN: u(T.rockAN), tB: u(T.rockB), tBN: u(T.rockBN), tG: u(T.ground), tGN: u(T.groundN), tPb: u(T.pebbles), tS1: u(T.scan1), tS1N: u(T.scan1N), tS2: u(T.scan2), tS2N: u(T.scan2N) }; rocky = mat(rockVS, rockFS, rockU); rockFar = mat(rockVS, rockFS, rockU, { side: THREE.DoubleSide });
+  const rockU = { tA: u(T.rockA), tAN: u(T.rockAN), tB: u(T.rockB), tBN: u(T.rockBN), tG: u(T.ground), tGN: u(T.groundN), tPb: u(T.pebbles), tS1: u(T.scan1), tS1N: u(T.scan1N), tS2: u(T.scan2), tS2N: u(T.scan2N), uFall: u(Array.from({ length: 8 }, () => new THREE.Vector4(0, 1, -999, 0))) }; rocky = mat(rockVS, rockFS, rockU); rockFar = mat(rockVS, rockFS, rockU, { side: THREE.DoubleSide });
   { const S = phone ? 2048 : 4096; shadowRT = new THREE.WebGLRenderTarget(S, S * 1.5, { format: THREE.RedFormat, depthTexture: new THREE.DepthTexture(S, S * 1.5, THREE.UnsignedIntType) }); const dt = shadowRT.depthTexture; dt.compareFunction = THREE.LessEqualCompare; dt.minFilter = dt.magFilter = THREE.LinearFilter; U.uShadow.value = dt; shadowRT.scissorTest = true; }      // the canyon's own shadows: sun and rocks never move, so they are drawn once a round. The strip above them is for what moves: see castLive
   await quiet(); const bays = bay.spots = { up: [], side: [] }, geos = rocks.towers(bays); bay.ledges = bays.up; bay.more = [[-71.5, 1.5], [-66, .8], [75, 1.6], [70, .9]].map(([x, w]) => rocks.fall([geos[x < 0 ? 0 : 2]], x, w));
   for (const g of geos) { const o = new THREE.Mesh(g, rocky); o.userData.z = -170; o.userData.on = [0, 1, 2, 3]; world.add(o); bay.rocks.push(o); } castSun.bay = bay.rocks.map(o => still(o, rockVS.replace('grow(-w.z,aL.z>.9?aUV.x:.5)', '1.'), SHADE, {}));
@@ -703,12 +715,13 @@ async function buildCanyon(ground) {                           // everything bet
   { const pos = [], b = [], N = 34; for (let i = 0; i < N; i++) { const q = [i * 1.7 + Math.sin(i * 9) * .8, Math.sin(i * 5.1), Math.cos(i * 7.7)]; for (const t of [[-1, 0, -.12], [0, 0, .16], [0, 0, -.16], [1, 0, -.12], [0, 0, -.16], [0, 0, .16]]) { pos.push(...t); b.push(...q, 0); } }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aB', new THREE.Float32BufferAttribute(b, 4)); const m = new THREE.Mesh(g, mat(birdVS, birdFS, {}, { side: THREE.DoubleSide })); m.frustumCulled = false; m.userData.on = [0, 3, 4]; world.add(m); }
   // waterfalls beside the ring, with mist where they land
+  [...J.falls, ...bay.more].map(worlds.spring).forEach((F, i) => rockU.uFall.value[i].set(F.x, F.w, F.y[0] + .2, 0));
   { const mist = [];
-    const { g: fg, mist: fm } = worlds.cascade(J.falls); mist.push(...fm);
+    const { g: fg, mist: fm } = worlds.cascade(J.falls.map(worlds.spring)); mist.push(...fm);
     { const o = new THREE.Mesh(fg, mat(fallVS, fallFS, { uPour: u(-99) }, { transparent: true, depthWrite: false, side: THREE.DoubleSide })); o.renderOrder = 6; o.frustumCulled = false; o.userData.on = [0, 2, 3, 4]; world.add(o); falls.push(o); }
     const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.setAttribute('iM', new THREE.InstancedBufferAttribute(new Float32Array(mist), 4)); g.instanceCount = mist.length / 4;
     const m = new THREE.Mesh(g, mat(mistVS, mistFS, {}, { transparent: true, depthWrite: false })); m.frustumCulled = false; m.renderOrder = 7; world.add(m); falls.push(m);
-    { const { g: f2, mist: m2 } = worlds.cascade(bay.more), G = g.clone(); G.setAttribute('iM', new THREE.InstancedBufferAttribute(new Float32Array(m2), 4)); G.instanceCount = m2.length / 4;
+    { const { g: f2, mist: m2 } = worlds.cascade(bay.more.map(worlds.spring)), G = g.clone(); G.setAttribute('iM', new THREE.InstancedBufferAttribute(new Float32Array(m2), 4)); G.instanceCount = m2.length / 4;
       for (const [q, like, on] of [[f2, falls[0], [0, 2, 3]], [G, m, [0, 1, 2, 3]]]) { const o = new THREE.Mesh(q, like.material); o.frustumCulled = false; o.renderOrder = like.renderOrder; o.userData.on = on; world.add(o); falls.push(o); bay.falls.push(o); } } }
   // sky and water
   await quiet();

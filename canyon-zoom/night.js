@@ -47,7 +47,11 @@ void main(){
   vec3 d=vP-uCam;float l=length(d);vec3 v=d/l;vec2 w=vP.xz;
 #if WORLD>0
   vec3 g0=ground(vP,vM,tMir,-v,0.);float q0=length((w-uDeep.xy)*vec2(1.,.55));g0+=hue(vec3(.15,.6,1.05))*uDeep.z*(exp(-q0*q0*.022)*.7+exp(-q0*q0*.16));                        // something is coming up
-  vec3 k=vec3(0.,0.,-5.2)-vP;g0+=vec3(1.5,.62,.18)*4./(10.+dot(k,k));gl_FragColor=vec4(fog(g0,vP),1.);return;
+  vec3 k=vec3(0.,0.,-5.2)-vP;g0+=vec3(1.5,.62,.18)*4./(10.+dot(k,k));g0=fog(g0,vP);
+#if WORLD==2
+  g0=mix(g0,dome(v),smoothstep(22.,85.,l));      // far off, the sand is lost in the water
+#endif
+  gl_FragColor=vec4(g0,1.);return;
 #endif
   vec3 rip=ripples(w);vec2 s=lap2(w,uTime*1.1);s=s*(.55+.45*vn(w*.07+uTime*.02))/(1.+l*.022)+rip.xy*1.4;
   vec2 u=vM.xy/vM.w,o=vec2(s.x*.035,s.y*.090);float sm=.004+.010*smoothstep(4.,60.,l);vec3 r=texture2D(tMir,clamp(u+o,.002,.998)).rgb*.5+texture2D(tMir,clamp(u+o*1.3+vec2(0.,sm),.002,.998)).rgb*.25+texture2D(tMir,clamp(u+o*1.3-vec2(0.,sm),.002,.998)).rgb*.25;
@@ -119,8 +123,8 @@ const lotusVS = giant => `attribute vec4 iM;attribute vec2 iR;attribute vec2 aK;
 vec3 petal(float u,float v,float ly,float o,float tilt,float t){float L=mix(1.,.66,ly),a=tilt+mix(-.55,.30,v)*mix(.5,1.,o),w=L*.34*sin(3.1416*pow(clamp(v,0.,1.),.68))*(1.-.35*v),r=.07+L*v*cos(a),y=L*v*sin(a)+u*u*w*.55;vec3 d=vec3(cos(t),0.,sin(t)),e=vec3(-d.z,0.,d.x);return d*(r-u*u*w*.15)+e*u*w+vec3(0,1,0)*y;}
 void main(){float u=position.x,v=position.y,ly=aK.y,s=iM.z;vec3 c=vec3(iM.x,${Y}+.03*s+sin(uTime*.6+iM.w*20.)*.03,iM.y);
   float o=1.-smoothstep(9.+iM.w*5.,34.+iM.w*8.,uCam.z-iM.y);o=mix(.16,1.,o)+.03*sin(uTime*.7+iM.w*30.);float t0=max(uTime-iT,0.);vT=exp(-t0*.9)*step(iT,uTime);o=mix(o,1.12,min(1.,t0*3.)*exp(-t0*.35)*step(iT,uTime));s*=1.+.16*vT*sin(t0*8.);
-  ${giant ? `o=uBloom.y+.02*sin(uTime*.6);vT=.25*uBloom.y*(1.-uBloom.y)*4.;c.y=${Y}-(1.-uBloom.x)*s*1.15+.10*sin(uTime*.5);` : ''}
-  float tilt=mix(${giant ? '1.52,mix(.13,.74,ly)' : '1.45,mix(.20,1.02,ly)'},o),t=aK.x+iM.w*6.,v1=clamp(v,.06,.94);vP=c+petal(u,v,ly,o,tilt,t)*s;vN=normalize(cross(petal(u+.1,v1,ly,o,tilt,t)-petal(u-.1,v1,ly,o,tilt,t),petal(u,v1+.04,ly,o,tilt,t)-petal(u,v1-.04,ly,o,tilt,t)));vK=vec4(u,v,ly,iR.x);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
+  ${giant ? `o=uBloom.y+.02*sin(uTime*.6);vT=.25*uBloom.y*(1.-uBloom.y)*4.;c.y=${Y}-.035*s*uBloom.y-(1.-uBloom.x)*s*1.15+.10*sin(uTime*.5);` : ''}
+  float tilt=mix(${giant ? '1.52,mix(.03,.44,ly)' : '1.45,mix(.20,1.02,ly)'},o),t=aK.x+iM.w*6.,v1=clamp(v,.06,.94);vP=c+petal(u,v,ly,o,tilt,t)*s;vN=normalize(cross(petal(u+.1,v1,ly,o,tilt,t)-petal(u-.1,v1,ly,o,tilt,t),petal(u,v1+.04,ly,o,tilt,t)-petal(u,v1-.04,ly,o,tilt,t)));vK=vec4(u,v,ly,iR.x);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
 const lotusFS = (C, giant) => C + NIGHT + `${giant ? 'uniform vec4 uBloom;' : ''}varying float vT;varying vec3 vP,vN;varying vec4 vK;
 void main(){if(vP.y<uClip)discard;vec3 n=normalize(vN);vec3 V=normalize(uCam-vP);if(dot(n,V)<0.)n=-n;float v=vK.y;
   vec3 a=vK.w<.55?vec3(.86,.30,.46):vK.w<.8?vec3(.80,.62,.78):vec3(.90,.84,.80),c=mix(vec3(.90,.86,.74),a,smoothstep(.25,1.05,v+.10*(vn(vec2(vK.x*5.,v*3.+vK.w*20.))-.5)));
@@ -161,8 +165,18 @@ void main(){float u=position.x,v=position.y;vec3 c=iM.xyz,d=vec3(sin(iR.x),0.,co
   vP=c+e*u*iF.x*(1.+.8*v)+d*(min(v*h,1.2)*.35+.02*h*sqrt(v))-vec3(0,1,0)*h*v*v*.35-vec3(0,1,0)*h*v*.65;vF=vec2(u,v);vH=h;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
 const fallFS = C => C + NIGHT + `varying vec2 vF;varying vec3 vP;varying float vH;
 void main(){if(vP.y<max(uClip,${Y}))discard;float y=vF.y*vH*(1.-.35*(1.-vF.y)),s=vn(vec2(vF.x*7.+vH,y*.55-uTime*1.5))*.6+vn(vec2(vF.x*17.,y*1.2-uTime*2.4))*.4;
-  float a=smoothstep(.25,.85,s+.18)*(1.-smoothstep(.55,1.,abs(vF.x)+.25*s))*smoothstep(0.,.03,vF.y)*(1.-smoothstep(.45,1.,vF.y));
+  float a=smoothstep(.25,.85,s+.18)*(1.-smoothstep(.55,1.,abs(vF.x)+.25*s))*smoothstep(0.,.03,vF.y)*(1.-smoothstep(.55,1.,vF.y)*.62);
   float l=length(vP-uCam);gl_FragColor=vec4(mix(vec3(.42,.50,.62),vec3(.32,.38,.50),vF.y)*a*.55*uNight*exp(-l*.008)*smoothstep(1.,5.,l),1.);}`;
+// where a fall meets the lake: a ring of white water, and spray going up from it. iR: when it starts (-1: the ring), two numbers of its own
+const sprayVS = `attribute vec4 iM;attribute vec3 iR;varying vec2 vQ;varying vec3 vP;varying float vA,vK;uniform float uTime;uniform vec3 uCam;
+void main(){vQ=position.xy;vec3 c=iM.xyz;float s=iM.w;if(iR.x<0.){vK=1.;vA=1.;vP=c+vec3(position.x*s,.05,position.y*s);}
+  else{float t=fract(iR.x+uTime*.22);vK=0.;vA=smoothstep(0.,.18,t)*(1.-t)*(1.-t);c+=vec3((iR.y-.5)*s*(1.+t),s*t*1.3,(iR.z-.5)*s*(1.+t));vec3 r=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]);vP=c+(r*position.x+vec3(0.,1.,0.)*position.y)*s*(.45+.75*t);}
+  gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
+const sprayFS = C => C + NIGHT + `varying vec2 vQ;varying vec3 vP;varying float vA,vK;
+void main(){if(vP.y<max(uClip,${Y}))discard;float r=length(vQ);if(r>1.)discard;float l=length(vP-uCam),a;
+  if(vK>.5){float an=atan(vQ.y,vQ.x);a=smoothstep(1.,.2,r)*(smoothstep(.45,.8,vn(vec2(an*3.,r*7.-uTime*1.6))*.5+vn(vP.xz*4.5+uTime*.3)*.5+.35*exp(-r*r*9.)))*1.3;}
+  else a=smoothstep(1.,0.,r)*vA*(.4+.8*vn(vP.xy*2.2+uTime*.3))*smoothstep(${Y},${(NIGHTW + .5).toFixed(2)},vP.y)*.8;
+  gl_FragColor=vec4(vec3(.36,.43,.55)*a*.6*uNight*exp(-l*.010)*smoothstep(1.,5.,l),1.);}`;
 const jellyVS = `attribute vec4 iM;attribute vec2 iR;attribute vec3 aK;attribute float iT;varying float vT;varying vec4 vK;varying vec3 vP;varying vec2 vR;varying float vF;uniform float uTime;uniform vec3 uCam;
 void main(){float t=uTime*1.25+iR.x*40.,s=iM.w,pu=sin(t),t0=max(uTime-iT,0.);vT=exp(-t0*.8)*step(iT,uTime);pu=mix(pu,sin(t0*7.)*1.7,vT);vec3 c=iM.xyz;c.y+=1.9*(1.-exp(-t0*2.2))*exp(-t0*.30)*step(iT,uTime);c.y+=sin(uTime*.16+iR.x*20.)*1.4+pu*.05*s;c.x+=sin(uTime*.11+iR.x*33.)*.9;vec3 q;vec3 n=vec3(0,1,0);
   if(aK.x<.5){float ph=position.y*1.75,a=position.x*6.2832,r=sin(ph)*(1.+.13*pu*position.y)*(1.+.035*cos(a*8.)*position.y*position.y);q=vec3(cos(a)*r,cos(ph)*.86-.10*pu*position.y,sin(a)*r);n=normalize(vec3(cos(a)*sin(ph),cos(ph),sin(a)*sin(ph)));}
@@ -222,6 +236,7 @@ export async function build(J, beast, gl, mat, cast, U, COMMON, tTree) {
   // shapes
   const shape = J.parts.map(c => {
     const v = new Uint8Array(c.nv * 16), ix = new Uint8Array(c.ni * 4); MeshoptDecoder.decodeGltfBuffer(v, c.nv, 16, buf.subarray(c.v[0], c.v[0] + c.v[1]), 'ATTRIBUTES'); MeshoptDecoder.decodeGltfBuffer(ix, c.ni, 4, buf.subarray(c.i[0], c.i[0] + c.i[1]), 'TRIANGLES');
+    if (c.nv === 6460) { const a = new Int16Array(v.buffer), k = 1 / c.st; for (let i = 0; i < c.nv; i++) { const x = a[i * 8] * c.st, y = a[i * 8 + 1] * c.st, z = a[i * 8 + 2] * c.st; if (y > .515 && x > .08 && x < .24 && z > -.37 && z < -.245) { a[i * 8] = .165 * k; a[i * 8 + 1] = .50 * k; a[i * 8 + 2] = -.215 * k; } } }      // one stone tip only hung on by a corner: tuck it into the rock it leaned on
     const g = new THREE.BufferGeometry(), at = (B, w, n, o, norm) => new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(new B(v.buffer), w), n, o, norm);
     g.setAttribute('aP', at(Int16Array, 8, 3, 0, false)); g.setAttribute('aN', at(Int8Array, 16, 3, 8, true)); g.setAttribute('aL', at(Uint8Array, 16, 2, 12, true)); g.setIndex(new THREE.BufferAttribute(new Uint32Array(ix.buffer), 1)); return { ...c, g };
   });
@@ -244,7 +259,9 @@ export async function build(J, beast, gl, mat, cast, U, COMMON, tTree) {
   { const pos = [], ix = [], n = 26; for (let i = 0; i <= n; i++) for (let j = 0; j < 5; j++) { pos.push(j / 2 - 1, i / n, 0); if (i < n && j < 4) { const k = i * 5 + j; ix.push(k, k + 5, k + 1, k + 1, k + 5, k + 6); } }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(ix);
     const A = [], B = [], C = []; for (const [i, off] of FALLS) { const I = ISLES[i], q = ((Math.round((off - I[5]) / (2 * Math.PI) * 24) % 24) + 24) % 24, a = q / 24 * 2 * Math.PI, r = shape[I[0]].rim, e = r[q * 2] * .96, p = turn(I, Math.sin(a) * e, r[q * 2 + 1] + .01, Math.cos(a) * e); A.push(...p, Math.min(p[1] - NIGHTW + 1, I[1] * 1.9)); B.push(a + I[5], rnd(i), 0, I[1]); C.push(I[1] * .055 + .12, 0); }
-    add(glow, inst(g, A.length / 4, { iM: A, iR: B, iF: C }), mat(fallVS, fallFS(COMMON), {}, light), 0, HOME); }
+    add(glow, inst(g, A.length / 4, { iM: A, iR: B, iF: C }), mat(fallVS, fallFS(COMMON), {}, light), 0, HOME);
+    const P = [], Q = []; for (let i = 0; i < A.length; i += 4) { if (A[i + 1] - NIGHTW > B[i + 3] * 1.9) continue; for (let j = 0; j < 9; j++) { const w = C[i / 2] * (1.8 + 1.4 * rnd(i + j)); P.push(A[i] + Math.sin(B[i]) * 1.35, NIGHTW, A[i + 2] + Math.cos(B[i]) * 1.35, j ? w * 1.5 : w * 4.2); Q.push(j ? (j - 1) / 8 : -1, rnd(i * 3 + j), rnd(i * 5 + j)); } }
+    add(glow, inst(new THREE.PlaneGeometry(2, 2), P.length / 4, { iM: P, iR: Q }), mat(sprayVS, sprayFS(COMMON), {}, light), 0, HOME); }
 
   // lotus flowers, close to the way through
   const G = [], GC = [];
