@@ -13,6 +13,7 @@ import * as worlds from './worlds.js';
 import * as rocks from './rocks.js';
 import { model } from './beasts.js';
 import { MOOD, COAT, GROUND } from './looks.js';
+import * as knife from './blade.js';
 import { ALIVE } from './alive.js';
 import * as carve from './carve.js';
 
@@ -49,7 +50,7 @@ U.tFir = { value: CLEAR }; U.tFish = { value: CLEAR };
 const PICTURE = ['L0', 'L1', 'L2', 'L3', 'L4', 'sky', 'alive'], ROCK = ['rockA', 'rockAN', 'rockB', 'rockBN', 'ground', 'groundN', 'pebbles', 'scan1', 'scan1N', 'scan2', 'scan2N', 'wave1', 'wave2', 'trees'], NIGHT = ['stars', 'moon', 'jupiter'];
 const SMALL = new Set(phone ? ['coral', 'coralN', 'rockA', 'rockAN', 'rockB', 'rockBN', 'scan1', 'scan1N', 'scan2', 'scan2N', 'sky', 'skyIce', 'skyStorm', 'stars'] : []);      // phones get these from data/s, half as wide
 const where = n => 'data/' + (SMALL.has(n) ? 's/' : '') + n + '.webp', nap = ms => new Promise(f => setTimeout(f, ms)), quiet = () => new Promise(f => requestAnimationFrame(() => setTimeout(f)));        // quiet: let the page draw before the next piece of work
-let got = 0, due = phone ? 15737109 : 19330081; const packs = {};
+let got = 0, due = phone ? 10479894 : 14072866; const packs = {};
 async function grab(path, count) {                       // fetch a file, and try again if the line drops
   for (let i = 0; ; i++) try {
     const r = await fetch(path); if (!r.ok) throw Error(path + ' ' + r.status); if (!count) return new Uint8Array(await r.arrayBuffer());
@@ -466,8 +467,8 @@ const birdFS = COMMON + `varying vec3 vP;void main(){
 #endif
   gl_FragColor=vec4(air(vec3(.025,.018,.02),vP),1.);}`;
 const fallVS = `attribute vec4 aK;varying vec4 vF;varying vec3 vP,vN;void main(){vF=aK;vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*w;}`;
-const fallFS = COMMON + `varying vec4 vF;varying vec3 vP,vN;uniform float uClip;void main(){
-  if(vP.y<uClip)discard;float a=vF.x,q=vF.y,H=vF.z,id=floor(vF.w),ly=floor(fract(vF.w)*2.),sd=id*7.3+ly*19.,l=length(vP-uCam);
+const fallFS = COMMON + `varying vec4 vF;varying vec3 vP,vN;uniform float uClip,uPour;void main(){
+  if(vP.y<uClip||vP.y<uPour)discard;float a=vF.x,q=vF.y,H=vF.z,id=floor(vF.w),ly=floor(fract(vF.w)*2.),sd=id*7.3+ly*19.,l=length(vP-uCam);
 #if WORLD==2
   if(turned()>.5)discard;
 #elif WORLD==3
@@ -626,7 +627,7 @@ const lineAt = (k, s) => { const f = clamp((s + 10) / 2, 0, k.length - 1.001), i
 
 const u = x => ({ value: x });
 let cut, phase = 'wood', pulled = 0, lit = 0;             // phase: 'wood' while you stand in front of the picture and cut, 'pull' while you are pulled through the hole, then 'ride'. lit: is the world behind the wood ready to be seen
-let J, held = true, whole = false, made = {};
+let J, blade, held = true, whole = false, made = {};
 async function buildPicture() {                          // the picture's layers, stood up in 3D
   const [scene, lay] = await Promise.all([grab('data/scene.json').then(a => JSON.parse(new TextDecoder().decode(a))), pack('layers', true), ...PICTURE.map(n => fetchOne(n, true))]); J = scene; if (PICTURE.some(n => !T[n])) throw Error('picture'); U.tMask.value = T.alive;
   skyDome = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24), mat(skyVS, skyFS, { tSky: u(T.sky), uDisc: u(1), tPic: u(T.L4), uPic: u(1), uPicR: u(new THREE.Vector4(J.layers[4].x0, J.layers[4].y0, J.layers[4].x1, J.layers[4].y1)) }, { side: THREE.BackSide, depthWrite: false, depthFunc: THREE.LessEqualDepth })); skyDome.frustumCulled = false; skyDome.renderOrder = 5;
@@ -703,7 +704,7 @@ async function buildCanyon(ground) {                           // everything bet
   // waterfalls beside the ring, with mist where they land
   { const mist = [];
     const { g: fg, mist: fm } = worlds.cascade(J.falls); mist.push(...fm);
-    { const o = new THREE.Mesh(fg, mat(fallVS, fallFS, {}, { transparent: true, depthWrite: false, side: THREE.DoubleSide })); o.renderOrder = 6; o.frustumCulled = false; o.userData.on = [0, 2, 3, 4]; world.add(o); falls.push(o); }
+    { const o = new THREE.Mesh(fg, mat(fallVS, fallFS, { uPour: u(-99) }, { transparent: true, depthWrite: false, side: THREE.DoubleSide })); o.renderOrder = 6; o.frustumCulled = false; o.userData.on = [0, 2, 3, 4]; world.add(o); falls.push(o); }
     const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.setAttribute('iM', new THREE.InstancedBufferAttribute(new Float32Array(mist), 4)); g.instanceCount = mist.length / 4;
     const m = new THREE.Mesh(g, mat(mistVS, mistFS, {}, { transparent: true, depthWrite: false })); m.frustumCulled = false; m.renderOrder = 7; world.add(m); falls.push(m);
     { const { g: f2, mist: m2 } = worlds.cascade(bay.more), G = g.clone(); G.setAttribute('iM', new THREE.InstancedBufferAttribute(new Float32Array(m2), 4)); G.instanceCount = m2.length / 4;
@@ -716,6 +717,10 @@ async function buildCanyon(ground) {                           // everything bet
 
   await quiet(); const [nightData, whale] = await Promise.all([pack('night'), pack('whale').then(model)]);
   night = await dream.build(nightData, whale, gl, mat, cast, U, COMMON, T.trees); world.add(night.paper, night.dusk, night.dayBurst); { const o = new THREE.Mesh(skyDome.geometry, mat(skyVS, skyFS, skyDome.material.uniforms, { side: THREE.BackSide, depthWrite: false })); o.frustumCulled = false; o.renderOrder = 5; night.solid.add(o); }      // the same sky on both sides of the stone ring await quiet();
+  { const uTop = Object.fromEntries([0, 3].map(w => [w, J.cuts[w].y[0]]));
+    blade = knife.build({ mat, gl, C: COMMON, U, camera, RT, world, night, worlds, cuts: J.cuts, ways: J.ways, center, calm, phone, sound, ripple, notes: NOTES, splash: (x, z, k) => { ripple(x, z, 1); night.spark(x, WATER + .3, z, clock, [1.2, 1.5, 1.7], 3 * k); },
+      fall: { water: t => { const f = { get value() { return t.value <= 0 ? 99 : uTop[which] - 1.2 * t.value - 3.1 * t.value ** 2; } }; return mat(fallVS, fallFS, { uPour: f }, { transparent: true, depthWrite: false, side: THREE.DoubleSide }); },
+        mist: a => { const g = falls[1].geometry.clone(); g.setAttribute('iM', new THREE.InstancedBufferAttribute(new Float32Array(a), 4)); g.instanceCount = a.length / 4; const m = new THREE.Mesh(g, falls[1].material); m.frustumCulled = false; m.renderOrder = 7; return m; } } }); }
   world.add(cut.alive); extra = worlds.build({ mat, cast, twin, U, COMMON, GROW, world, falls: [...J.falls, ...bay.more], night });
   night.event = (name, level) => sound[name](level, laps % ROUNDS.length);
 }
@@ -736,7 +741,7 @@ const ROUNDS = [
 let round = ROUNDS[0], which = 0, touched = false;
 const casts = () => [world, night.solid, night.glow, night.fall, castDay, castNight], isOn = (o, w) => !o.userData.on || o.userData.on.includes(w);
 function setRound(n) {
-  which = n % ROUNDS.length; round = ROUNDS[which]; touched = false; cut.wear(which); U.uSink.value = which === 4 ? 0 : 1; land = lands[which]; lands.forEach(L => L.casts && L.casts.forEach(k => k.visible = L === land)); bedAt.value = land.bed; for (const k of castSun.bay) k.visible = which !== 4; night.round(round, which); wear(which);
+  which = n % ROUNDS.length; round = ROUNDS[which]; touched = false; cut.wear(which); U.uSink.value = which === 4 ? 0 : 1; land = lands[which]; lands.forEach(L => L.casts && L.casts.forEach(k => k.visible = L === land)); bedAt.value = land.bed; for (const k of castSun.bay) k.visible = which !== 4; night.round(round, which); wear(which); blade.wear(which);
   for (const s of casts()) s.traverse(o => { if (!o.material || !o.material.in) return; o.layers.mask = !isOn(o, which) ? 0 : s === world && (o.material.transparent || o === skyDome || o === veil || o === water || farSide.includes(o)) ? 2 : 1; if (isOn(o, which)) o.material = o.material.in(which); });      // 2: drawn after what lies behind the stone ring, see behind()
 }
 async function warm(w) {                                 // prepare the next round's things, materials and shaders while this one is running, so that it starts without a stutter
@@ -774,6 +779,7 @@ function place(p) {
   eye.set(cx(s) * on, height(s), -s); const f = 9 + s * .07;
   look.set(cx(s + f) * on * .85, height(s) + (height(s + f) - height(s)) * (.2 + (TILT[which] - .2) * smooth(14, 30, s) * (1 - smooth(104, 124, s))) + .4 * smooth(10, 40, s) + 5.2 * smooth(112, 158, s) - 3.6 * smooth(172, 210, s), -s - f);
   const m = 1 - .6 * smooth(3, 10, s), into = s * (1 - smooth(3.6, 14, s)) * HALF; eye.x += mouse.sx * .32 * m + .3 * cut.hole.x * into; eye.y = Math.max(eye.y + mouse.sy * .22 * m - .3 * cut.hole.y * into, -1.9 + lineAt(J.ways[which].f, s) - WATER);      // a little toward the hole, wherever you cut it
+  if (blade && blade.shake) { eye.x += Math.sin(T * 47) * .035 * blade.shake; eye.y += Math.sin(T * 39 + 1) * .030 * blade.shake; }
   const lean = (cx(s + f) - cx(s)) * .030 * on + .10 * dip(s, 92, 13) * -1 + .09 * dip(s, 118, 12) + .16 * dip(s, 196, 12)
     + (which === 2 ? .035 * Math.sin(T * .5) * turn : which === 4 && !calm ? .30 * Math.sin(s * .075) * turn * (1 - smooth(160, 200, s)) : 0);   // lean into the turns
   camera.position.copy(eye); camera.up.set(Math.sin(lean), Math.cos(lean), 0); camera.lookAt(look);
@@ -784,7 +790,8 @@ function place(p) {
   U.uCut.value.set(smooth(.02, 1.1, s), 1, lit, 0); U.uGone.value = s; U.uRound.value = which;
   for (const o of farSide) o.visible = true; for (const o of bay.rocks) o.visible = s > 60; for (const o of bay.falls) o.visible = s > 60;
   U.uReal.value = smooth(48, 112, s); U.uDusk.value = smooth(92, 192, s); U.uDark.value = U.uDusk.value; U.uTurn.value = which ? 1 : 0; U.uReach.value = 999; U.uRes.value.z = 2;                        // behind the wood everything is alive from the start
-  { const f = 7.5 + Math.sin(T * .13) * 2.2; U.uUnder.value.set(cx(s + f) + Math.sin(T * .21) * 1.1, -s - f, (cx(s + f + 2) - cx(s + f - 2)) * -.25 + .15 * Math.cos(T * .21), which === 1 ? smooth(20, 40, s) * (1 - smooth(178, 200, s)) : 0); } skyDome.material.uniforms.uPic.value = 0;
+  { const f = 7.5 + Math.sin(T * .13) * 2.2; U.uUnder.value.set(cx(s + f) + Math.sin(T * .21) * 1.1, -s - f, (cx(s + f + 2) - cx(s + f - 2)) * -.25 + .15 * Math.cos(T * .21), which === 1 ? smooth(20, 40, s) * (1 - smooth(178, 200, s)) : 0); const t = blade && blade.trap; if (t) { const a = T * .7, k = smooth(74, 84, s); U.uUnder.value.x += (t[0] + .9 * Math.cos(a) - U.uUnder.value.x) * k; U.uUnder.value.y += (t[1] + .9 * Math.sin(a) - U.uUnder.value.y) * k; U.uUnder.value.z += (a - U.uUnder.value.z) * k; } }      // the whale under the ice swims ahead of you, until it is caught
+  skyDome.material.uniforms.uPic.value = 0;
   return s;
 }
 function lens(t, a) { camera.fov = 2 * Math.atan(t * (1 + rush * .16)) * 180 / Math.PI; camera.aspect = a; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); }
@@ -926,13 +933,15 @@ function tick(ms) {
   rush += (clamp(Math.abs(moved) / Math.max(dt, .001) / .10) - rush) * Math.min(1, dt * (Math.abs(moved) > 1e-4 ? 3 : 2)); if (calm) rush = 0;
   if (!calm) clock = ms / 1000; else if (ms - tapped < 5000) clock += dt;   // with reduced motion time stands still, except just after a touch
   cut.update(dt, along(p), clock, center, height);
-  const s = frame(clock); sound.update(s, moved, dt, ms / 1000, which, lit * clamp(cut.share * 7)); if (whole) events(s, before); before = s;
+  if (blade && whole) { const k = blade.update(dt, clock, along(p)); if (phase === 'ride') sound.carve(k * .8); }
+  const s = frame(clock); if (blade && whole) blade.seen(); sound.update(s, moved, dt, ms / 1000, which, lit * clamp(cut.share * 7)); if (whole) events(s, before); before = s;
   $('sound').classList.toggle('small', cut.worked > 60 || p > .03 || $('sound').getAttribute('aria-pressed') === 'true');
   const d = END - s, ask = s > RING && d < 108 && d > 62 && !touched;
   const done = cut.share > carve.ENOUGH, go = phase === 'ride' && !laps && p < P1 + .012;
-  if (go) say(phone ? 'Swipe up to ride on' : 'Scroll to ride on'); else if (ask) say((phone ? 'Tap ' : 'Click ') + round.tap);
+  const todo = whole && phase === 'ride' && s < RING && !go ? blade.ask(s) : '';
+  if (go) say(phone ? 'Swipe up to ride on' : 'Scroll to ride on'); else if (todo) say(phone ? todo[0].toUpperCase() + todo.slice(1) : 'Hold and drag: ' + todo); else if (ask) say((phone ? 'Tap ' : 'Click ') + round.tap);
   else if (phase === 'wood') say(done && (held || !whole) ? 'Almost there, the world behind it is still loading' : done && cut.down ? 'Let go to go in' : cut.holes ? 'Make the hole bigger' : cut.worked > 90 ? 'Go over it again to cut deeper' : laps ? 'Round ' + (laps + 1) + ': ' + (round.name || 'sunset') + '. Cut your way in' : phone ? 'Cut the wood with your finger' : 'Hold and drag to cut the wood');
-  $('hint').classList.toggle('on', phase === 'wood' && !cut.dropping || go || ask);
+  $('hint').classList.toggle('on', phase === 'wood' && !cut.dropping || go || ask || !!todo);
 }
 /* ---------- the wood ---------- */
 const P1 = .165; let coasting = false, lastWheel = 0;      // P1: how far you are pulled in. coasting: the scroll that brought you here is still rolling, so it doesn't count as cutting
@@ -944,7 +953,7 @@ function enterWood(dt) {
   const ready = whole && !held; lit = calm ? +ready : clamp(lit + (ready ? dt * 1.4 : -dt * 3));
   if (phase === 'wood') { p = want = 0; if (ready && lit > .6 && cut.ready) { phase = 'pull'; cut.down = false; cut.open(); } else return; }
   pulled = calm ? 1 : Math.min(1, pulled + dt / 3.8); want = p = P1 * smooth(0, 1, pulled ** .9);
-  if (pulled === 1) { phase = 'ride'; canvas.style.touchAction = canvas.style.cursor = ''; removeEventListener('wheel', wheel); scrollTo({ top: P1 * (document.documentElement.scrollHeight - innerHeight), behavior: 'instant' }); readScroll(); }
+  if (pulled === 1) { phase = 'ride'; canvas.style.touchAction = 'pan-y'; canvas.style.cursor = ''; removeEventListener('wheel', wheel); scrollTo({ top: P1 * (document.documentElement.scrollHeight - innerHeight), behavior: 'instant' }); readScroll(); }
 }
 function nudge(k) {                                       // scrolling or a key in front of the wood: the knife works by itself
   const now = performance.now(), rest = now - lastWheel; lastWheel = now; if (coasting && rest < 350) return; coasting = false; tapped = last; if (phase === 'wood' && !cut.down) cut.push(k);
@@ -956,6 +965,19 @@ const onWood = e => { const v = aim(e.clientX, e.clientY), t = (-4.5 - camera.po
 canvas.addEventListener('pointerdown', e => { if (phase !== 'wood' || e.button || !e.isPrimary) return; tapped = last; cut.down = true; try { canvas.setPointerCapture(e.pointerId); } catch {} onWood(e); });
 canvas.addEventListener('pointermove', e => { if (!cut.down || !e.isPrimary) return; tapped = last; const all = e.getCoalescedEvents ? e.getCoalescedEvents() : []; for (const q of all.length ? all : [e]) onWood(q); });
 for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, e => { if (!cut.down || !e.isPrimary) return; cut.down = false; cut.up(); });
+// the same knife during the ride: hold the mouse and draw, or draw sideways with a finger (up and down still scrolls, except on something that waits to be cut)
+let pull = null, justCut = 0;
+const riding = () => phase === 'ride' && whole && blade && along(p) < RING - 6 && along(p) > 5;
+canvas.addEventListener('pointerdown', e => { if (!riding() || e.button || !e.isPrimary) return; pull = { x: e.clientX, y: e.clientY, on: false }; });
+canvas.addEventListener('pointermove', e => {
+  if (!pull || !e.isPrimary) return; if (!riding()) { pull = null; blade.end(); return; } tapped = last;
+  if (!pull.on) { if (Math.hypot(e.clientX - pull.x, e.clientY - pull.y) < 6) return; pull.on = true; try { canvas.setPointerCapture(e.pointerId); } catch {} blade.start(pull.x / innerWidth, 1 - pull.y / innerHeight); }
+  const all = e.getCoalescedEvents ? e.getCoalescedEvents() : []; for (const q of all.length ? all : [e]) { if (Math.hypot(q.clientX - pull.x, q.clientY - pull.y) < 4) continue; pull.x = q.clientX; pull.y = q.clientY; blade.move(q.clientX / innerWidth, 1 - q.clientY / innerHeight); }
+});
+for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, e => { if (!pull || !e.isPrimary) return; if (pull.on) { justCut = performance.now(); blade.end(); } pull = null; });
+let hold = false;
+canvas.addEventListener('touchstart', e => { const t = e.touches[0]; hold = e.touches.length === 1 && riding() && blade.near(t.clientX / innerWidth, 1 - t.clientY / innerHeight); }, { passive: true });
+canvas.addEventListener('touchmove', e => { if (hold && e.cancelable) e.preventDefault(); }, { passive: false });
 addEventListener('resize', () => { if (phone && innerWidth === W && Math.abs(innerHeight - H) < 120) return; size(); readScroll(); });
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = 1 - e.clientY / innerHeight * 2; if (window.ready === undefined && night && land) drag(e.clientX, e.clientY, true); } });
 /* ---------- touch ---------- */
@@ -980,11 +1002,11 @@ function touch(x, y) {
   const w = onWater(v, WATER); if (w && isRiver(w[0], w[1])) { ripple(w[0], w[1], 1); if (which) { night.spark(w[0], WATER + .15, w[1], clock, SPARK[which], .6); sound.note(TAP[which], NOTES[3 + Math.min(7, w[2] / 7 | 0)], side); return; } sound.note('water', NOTES[3 + Math.min(7, w[2] / 7 | 0)], side); return; }
   const q = v.multiplyScalar(w ? Math.min(9, w[2] * .8) : 9).add(camera.position); if (which) { night.spark(q.x, q.y, q.z, clock, SPARK[which], 1); sound.note(TAP[which], NOTES[4 + Math.floor(Math.random() * 6)], side); return; } night.flutter(q, clock); sound.note('paper', 0, side);
 }
-canvas.addEventListener('click', e => touch(e.clientX, e.clientY));
+canvas.addEventListener('click', e => { if (performance.now() - justCut > 120) touch(e.clientX, e.clientY); });
 let lastDrag = 0;
 function drag(x, y, mouse) {                             // a finger or the mouse moving over the water leaves a faint wake
-  if (calm || !whole || last - lastDrag < 170) return; lastDrag = last; const s = along(p), dark = s >= RING; if (dark ? U.uNight.value < .3 : s < 5) return;
-  const v = aim(x, y), w = onWater(v, dark ? NIGHTW : WATER); if (mouse) canvas.style.cursor = dark && night.touch(camera.position, v, clock, true) ? 'pointer' : '';
+  if (calm || !whole || pull && pull.on || last - lastDrag < 170) return; lastDrag = last; const s = along(p), dark = s >= RING; if (dark ? U.uNight.value < .3 : s < 5) return;
+  const v = aim(x, y), w = onWater(v, dark ? NIGHTW : WATER); if (mouse) canvas.style.cursor = dark ? night.touch(camera.position, v, clock, true) ? 'pointer' : '' : phase === 'ride' ? KNIFE : '';
   if (w && w[2] < 40 && (dark || isRiver(w[0], w[1]))) ripple(w[0], w[1], .3);
 }
 addEventListener('touchmove', e => drag(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
@@ -1006,7 +1028,7 @@ async function start() {
   const extras = Promise.all(later.map(n => fetchOne(n))).then(() => { U.tStars.value = T.stars; U.tMoon.value = T.moon; U.tJup.value = T.jupiter; });
   await buildCanyon(ground); await prepare(0); if (!shots) await compile(0); world.add(skyDome, veil); setRound(0); if (!shots) rehearse();
   whole = true; held = false; $('load').classList.add('off');
-  if (shots) { await extras; for (const w of [1, 2, 3, 4]) await prepare(w); for (let w = 0; w < 5; w++) await fetchSet(w); setRound(0); window.setRound = n => { setRound(n); return fetchSet(n % 5); }; window.fetchSet = fetchSet; window.cut = cut; window.still = (q, t = 20) => { p = q; dpr = 1; lit = 1; rush = window.rush || 0; size(); cut.update(1 / 30, along(p), t, center, height); return frame(t); }; window.ready = true; return; }
+  if (shots) { await extras; setRound(0); const go = setRound; window.setRound = async n => { await prepare(n % 5); await fetchSet(n % 5); go(n); }; window.fetchSet = fetchSet; window.cut = cut; window.blade = blade; window.cam = camera; window.still = (q, t = 20) => { p = q; dpr = 1; lit = 1; rush = window.rush || 0; size(); clock = t; cut.update(1 / 30, along(p), t, center, height); blade.update(1 / 30, t, along(p)); return frame(t); }; window.ready = true; return; }
   await extras; setTimeout(() => warm(1).catch(() => {}), 1500);
 }
 const compilePaper = () => Promise.all([gl.compileAsync(paper, camera), gl.compileAsync(cut.front, camera)]).catch(() => {});

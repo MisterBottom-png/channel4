@@ -20,7 +20,7 @@ canvas{display:block;touch-action:manipulation;-webkit-tap-highlight-color:trans
 #load.small{top:auto;bottom:max(12px,env(safe-area-inset-bottom));margin:0;width:min(180px,40vw)}
 #load.small p{display:none}
 #bar{display:block;height:100%;width:0;background:#f6b64a}
-#hint{bottom:max(18px,env(safe-area-inset-bottom));margin:0;text-shadow:0 1px 12px #000;opacity:0;transition:opacity .6s;pointer-events:none;white-space:nowrap}
+#hint{bottom:max(18px,env(safe-area-inset-bottom));margin:0;text-shadow:0 1px 12px #000;opacity:0;transition:opacity .6s;pointer-events:none;width:max-content;max-width:92vw}
 #sound{position:absolute;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));height:46px;min-width:46px;padding:0 11px;display:flex;align-items:center;border:0;border-radius:23px;background:#0b1424a6;color:#fbf3e4;font:inherit;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
 #sound svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #sound span{overflow:hidden;white-space:nowrap;max-width:12em;padding:0 6px 0 8px;transition:max-width .5s,padding .5s,opacity .3s}
@@ -42,6 +42,7 @@ canvas{display:block;touch-action:manipulation;-webkit-tap-highlight-color:trans
 <link rel="modulepreload" href="alive.js">
 <link rel="modulepreload" href="rocks.js">
 <link rel="modulepreload" href="looks.js">
+<link rel="modulepreload" href="blade.js">
 <link rel="preload" as="fetch" href="data/scene.json" crossorigin>
 <link rel="preload" as="fetch" href="data/layers.json" crossorigin>
 <link rel="preload" as="fetch" href="data/L0.webp" crossorigin>

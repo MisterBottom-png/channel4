@@ -5,10 +5,12 @@ A web page where you cut your way into a carved picture of a canyon. Drag with t
 There are five rounds, each in another world, then they repeat:
 
 1. **Sunset**: the one described above.
-2. **Frozen**: ice runs down the canyon ahead of you. The river is solid, the waterfalls hang still, and a whale swims under the ice until it breaks through.
-3. **Under the sea**: the water rises over your eyes and the whole canyon is drowned. Coral, kelp, shoals of fish, and three whales passing over you.
-4. **Fire**: the paper burns, the river is lava, the sun is hidden behind the moon, and a dragon comes flying in from far away, circles above the stone ring, and swoops down breathing fire once you are through.
-5. **Light**: neon tubes run along the wet black rock under a full moon, and the rings you fly through play a tune.
+2. **Frozen**: ice runs down the canyon ahead of you, the river is solid, and the way leads through an ice cave full of icicles. A whale swims under the ice: cut along the ring to free it.
+3. **Under the sea**: the water rises over your eyes and you dive into a deep, dark trench. Cut the giant clam open and its pearl lights your way up. Coral, kelp, shoals of fish, and three whales passing over you.
+4. **Fire**: the paper burns, the river is lava, and it carries you right past a volcano. Cut the glowing crack and lava pours out of the rock. Then the sun is hidden behind the moon, and a dragon comes flying in from far away, circles above the stone ring, and swoops down breathing fire once you are through.
+5. **Light**: black six-sided pillars with neon edges stand under a full moon, and the rings you fly through play a tune. Draw in the air and the line stays there, glowing.
+
+The knife stays with you: hold the mouse and draw, or draw sideways with a finger, and you cut whatever is there. Up and down still scrolls on a phone, except when you start on something that waits to be cut. In round 1 there is water behind a glowing crack in the cliff. Nothing has to be cut to go on.
 
 Everything answers to a tap or click: flowers and jellyfish light up and play a note, the whale sings, the dragon roars, water makes rings, ice cracks, and paper butterflies fly up from the rock.
 
@@ -30,6 +32,7 @@ Then open http://localhost:8000. It needs an internet connection, because the 3D
 - One sky from start to end: both sides of the ring use the same sky shader (`skyFS` in `main.js`), which goes from day to night with `uDark`. In `looks.js`, `heaven` draws the planet, moon and stars of round 1 and `hills` the mountains on the horizon. The rough mountains around the canyon show only in the round of light; in the other rounds `uSink` lowers the canyon's last rocks into the lake and `uMeet` sets how gradually the river turns into the lake.
 - `carve.js`: the wood. A small map holds how deep each spot is cut (`cut` writes it, `up` finds pieces that have come loose and drops them), and `WOOD` draws the grooves, the layers and the torn edge from it. `KNIFE` is how wide a cut is and `ENOUGH` how much must be open before you are pulled in. The shavings are here too, and what they turn into in each round. In `main.js`, `enterWood` moves you from the picture into the ride (`phase`: wood, pull, ride), and `wallFS` is the dark wall around the picture: it slides out of view as you fly in (`RIMZ`), with light from the picture falling on it (`SPILL`).
 - `alive.js`: the picture come to life. `live` turns each spot of the picture into rock, water, sky or bushes for this round (`data/alive.webp` says which is which), and `giveWay` lets the big world take over while you fly in.
+- `blade.js`: the knife during the ride. `extend` draws a cut and `cutFS` is what it looks like in each round. `read` finds the spot under the pointer from the depth of the picture on the screen. `T` holds the big thing to cut in each round: where its crack runs (`pts`), from where to where you can cut it (`range`, in metres), what the hint says (`say`), and what happens after (`open`, then `move`). `cuts` in `scene.json` says where water and lava come out of the rock.
 - `rocks.js`: the rock towers in the bay around the stone ring. Move, add or resize them in `LEFT` and `RIGHT`. `fall` finds where water runs down one.
 - `looks.js`: what the sky, air, rock and water look like in rounds 2 to 5, and the rock of the islands in round 1. `SETS` in `main.js` lists the photographed materials each round wears; `fetchSet` loads the next round's while you are still in this one.
 - `worlds.js`: the things that live there: icicles, frozen waterfalls, slabs of ice, fir trees, crystals, corals, kelp, fish, manta rays, flames, lanterns, the dragon, the rings. `fly` is the dragon's own clock: it moves with time, not with scrolling, and only hurries a little to be in time for you. `cascade` shapes the running waterfalls at the stone ring (water or lava) and `icefall` the frozen ones; both take their ledges from `tiers`.
@@ -48,11 +51,11 @@ Then open http://localhost:8000. It needs an internet connection, because the 3D
 - `data/music.mp3`: the soft guitar music
 - `data/L0.webp` to `L4.webp`: the picture, cut into depth layers
 - `data/layers.json`: how deep each spot of the picture lies
-- `data/canyon.json`, `scene.json`: the 3D canyon, with its light already baked in. Every piece has its triangles twice, in full and light. `cells` in `scene.json` says where each piece starts, how many it has, and its middle and size.
+- `data/way0.json` to `way4.json`: the land of each round, with its light already baked in: rock, trees, how deep the river is and where it flows (`bed`). Every piece has its triangles twice, in full and light. `cells` says where each piece starts, how many it has, and its middle and size. `landOf` in `main.js` loads one, `buildLand` builds it.
+- `data/scene.json`: what the rounds share, and `ways`: the line you fly in each round, one number every 2 m from 10 m before the start (`c` middle, `w` half the width, `h` how high you fly, `f` the ground).
 - `data/night.json`: the shapes of the islands
 - `data/dragon.json`, `whale.json`: the two models. Both were prepared in Blender: the dragon got bones, was straightened from sitting to flying, its mouth was cut open and given teeth, and it went from 800,000 triangles to 61,000 with the fine scales baked into `dragonN.webp`; the whale was straightened and its flippers spread.
 - `data/dragon`, `dragonN`, `whale`, `whaleN` (`.webp`): their skins and the bumps in them
-- `data/bed.png`: river depth and the direction the water flows
 - `data/isle`, `moss`, `ice`, `snow`, `reef`, `sand`, `lava`, `burnt` (`.webp`): the materials of the rounds. The ones ending in `N` hold the bumps: red and green say which way the surface leans, blue how open it is.
 - `data/skyIce`, `skyStorm`, `stars`, `moon`, `jupiter` (`.webp`): the skies. The first three cover 4 radians across and 1.5 up from the horizon.
 - `data/volcano.webp`: a mountain worn down by simulated rain, made for this page. Top half: light from the sky, light from the side, where the mountain is. Bottom half: heat of the lava, how far it has run, its glow on the rock. `volcano` in `looks.js` turns it into the moving picture and adds the ash, the lightning and the fountain.
