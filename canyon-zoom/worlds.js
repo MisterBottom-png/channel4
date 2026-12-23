@@ -176,7 +176,7 @@ const plumeFS = `uniform float uClip;varying vec2 vQ;void main(){if(uClip>-50.)d
 
 /* ---------- building ---------- */
 // Each round is made when it is needed: make(w, data) is called while the round before it is running.
-export function build({ mat, cast, twin, U, COMMON, GROW, world, falls, night }) {
+export function build({ mat, cast, twin, U, COMMON, GROW, world, falls, night, phone }) {
   let spots, xs, height, floor, solids;                          // the round being made: points on its rock, where its river is, how high you fly, and where its bottom is
   const { inst, shape, sq, slotA, slotB, light, uSplash, uHit, turn, path } = night.kit, C = COMMON, u = x => ({ value: x }), sets = [];
   const put = (scene, w, g, m, order = 0) => { const o = new THREE.Mesh(g, m.in(w)); o.frustumCulled = false; o.renderOrder = order; o.userData.on = [w]; o.layers.mask = 0; scene.add(o); return o; };
@@ -209,7 +209,7 @@ export function build({ mat, cast, twin, U, COMMON, GROW, world, falls, night })
     pick(spots.drip, 230, q => q[5] < -.45 && q[1] > 1 && q[2] < -39 && q[2] > -91 && q[3] > 1.8 && q[1] < 9.5 && Math.sin(q[0] * 1.3 + 2 * Math.sin(q[2] * .6)) + rnd(q[0] * 9 + q[2] * 5) > .75).forEach((q, i) => { const h = Math.min(q[3] * (rnd(i + 8) > .93 && Math.abs(q[0] - xs(-q[2])) > 2.6 ? 1.1 : .55), .5 + 2.6 * rnd(i) ** 2.4 + (rnd(i + 8) > .93 ? 9 : 0)); if (Math.abs(q[0] - xs(-q[2])) > 1.3 || q[1] - h > height(-q[2]) + .9) add(q, .34 + h * .16, h, i); });      // in the ice cave
     pick(spots.drip, 330, q => ringed(q) && q[5] < -.55 && q[7] > 1.4 && (Math.hypot(q[0], q[1] - 8) < 11.6 || rnd(q[0] * 9 + q[2] * 7) < .06)).forEach((q, i) => { const n = .5 + .5 * Math.sin(q[0] * 1.15 + 1.7 * Math.sin(q[0] * .55 + q[2] * .4)), h = Math.min(q[3] * .75, .7 + 5.2 * n ** 2 * (.35 + .65 * rnd(i))); add(q, .55 + h * .20, h, i + 7); });
     frozen.ends.forEach(([x, y, z, room], i) => { const h = Math.min(room * .9, .5 + 3.4 * rnd(i + 70) ** 2); add([x, y, z], .30 + h * .20, h, i); });      // and from the curtains of the frozen falls
-    sets.forEach(([A, B, N], k) => { const o = props(world, 1, drips(k), 'drip', A, B, true, { iN: N }), thin = inst(drips(k, 4, 5), A.length / 4, {}); for (const n of ['iM', 'iR', 'iN']) thin.setAttribute(n, o.geometry.attributes[n]); twin(o, thin, 150); }); }
+    sets.forEach(([A, B, N], k) => { const o = props(world, 1, drips(k), 'drip', A, B, true, { iN: N }), thin = inst(drips(k, 4, 5), A.length / 4, {}); for (const n of ['iM', 'iR', 'iN']) thin.setAttribute(n, o.geometry.attributes[n]); twin(o, thin, phone ? 1e4 : 150); }); }
   twin(put(world, 1, frozen.g, mat(icefallVS, C + ICE + icefallFS, {}, two)), light1.g, 130);
   { const A = [], B = [], add = (x, z, s, i) => { if (Math.abs(x - xs(-z)) < 3.2 + s) return; A.push(x, -2.60 - s * .02, z, s); B.push(rnd(i + 3) * 6.28, .16 + .12 * rnd(i + 4), rnd(i + 5), (rnd(i + 6) - .5) * 1.25); };       // slabs of ice, pushed up where the plates meet and piled at the foot of the arch
     for (const [z0, k, n, big] of [[-128, .30, 34, 1.5], [-150, -.42, 46, 2.0], [-168, .22, 52, 2.3], [-184, -.18, 60, 2.5]]) for (let i = 0; i < n; i++) { const x = (i / n - .5) * 84 + rnd(i + z0) * 3; add(x, z0 + x * k + 2.4 * Math.sin(x * .35) + 1.6 * rnd(i * 3 + n), big * (.35 + .75 * rnd(i + n) ** 1.6), i + n * 7); }
@@ -304,7 +304,7 @@ export function build({ mat, cast, twin, U, COMMON, GROW, world, falls, night })
   return {
     rings, get dragon() { return dayDragon; }, giant: v => v.setFromMatrixPosition(bigOne.value), async make(w, data, land) { ({ spots, river: xs, height, floor, solids } = land); await make[w](data); islands(w); },
     move(w, s, ph, time, ways, shift) {
-      if (w === 2) { const z = s < 222 ? -s : 342 - s; for (const [scene, e, a, b, dim] of near) { const on = (scene === world) === s < 222 && a < z + 2 && b > z - 78, d = z - b; e.forEach((o, i) => { o.visible = on && (e.length < 2 || (i === 0) === d < 13); o.renderOrder = Math.max(0, d) * .001; }); dim.visible = on && d < 48; } }
+      if (w === 2) { const z = s < 222 ? -s : 342 - s; for (const [scene, e, a, b, dim] of near) { const on = (scene === world) === s < 222 && a < z + 2 && b > z - 78, d = z - b; e.forEach((o, i) => { o.visible = on && (e.length < 2 || (i === 0) === d < (phone ? 4 : 13)); o.renderOrder = Math.max(0, d) * .001; }); dim.visible = on && d < 48; } }
       uAt.value = s; uHome.value = s < 222 ? 1 : U.uNight.value ** 2;
       if (w === 2 && (whale.visible = s > 60 && s < 222)) { const a = -time * .055 + 2.2, y = 15.5 + Math.sin(time * .1) * 1.5; t1.set(Math.cos(a) * 17, y, -176 + Math.sin(a) * 21); t2.set(Math.cos(a - .05) * 17, y, -176 + Math.sin(a - .05) * 21); t3.set(-.18 * Math.cos(a), 1, 0); bigOne.value.lookAt(t1, t2, t3).scale(t3.set(2.5, 2.5, 2.5)).setPosition(t1); }      // it swims by itself, however you scroll
       if (w === 3) {

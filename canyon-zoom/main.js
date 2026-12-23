@@ -29,7 +29,7 @@ const phone = matchMedia('(pointer: coarse)').matches;
 
 /* ---------- renderer ---------- */
 const canvas = $('view');
-const gl = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+const gl = new THREE.WebGLRenderer({ canvas, antialias: false, depth: false, powerPreference: 'high-performance' });
 gl.autoClear = false;
 gl.outputColorSpace = THREE.LinearSRGBColorSpace;   // the last pass writes the final colours itself
 const camera = new THREE.PerspectiveCamera(53, 1, .05, 1500); camera.layers.enable(1);
@@ -52,7 +52,7 @@ U.uHush = { value: 0 }; U.uGem = { value: new THREE.Vector4() }; U.tShapes = { v
 const PICTURE = ['L0', 'L1', 'L2', 'L3', 'L4', 'sky', 'alive', 'shapes'], ROCK = ['rockA', 'rockAN', 'rockB', 'rockBN', 'ground', 'groundN', 'pebbles', 'scan1', 'scan1N', 'scan2', 'scan2N', 'wave1', 'wave2', 'trees'], NIGHT = ['stars', 'moon', 'jupiter'];
 const SMALL = new Set(phone ? ['coral', 'coralN', 'rockA', 'rockAN', 'rockB', 'rockBN', 'scan1', 'scan1N', 'scan2', 'scan2N', 'sky', 'skyIce', 'skyStorm', 'stars', 'real', 'realN'] : []);      // phones get these from data/s, half as wide
 const where = n => 'data/' + (SMALL.has(n) ? 's/' : '') + n + '.webp', nap = ms => new Promise(f => setTimeout(f, ms));
-let got = 0, due = phone ? 11857252 : 16262152; const packs = {};
+let got = 0, due = phone ? 11955869 : 16360769; const packs = {};
 async function grab(path, count) {                       // fetch a file, and try again if the line drops
   for (let i = 0; ; i++) try {
     const r = await fetch(path); if (!r.ok) throw Error(path + ' ' + r.status); if (!count) return new Uint8Array(await r.arrayBuffer());
@@ -674,7 +674,7 @@ const castSun = new THREE.Scene(), castDay = new THREE.Scene(), castNight = new 
 const cast = (dark, like, fs = 'void main(){gl_FragColor=vec4(1.);}') => { const v = like.material, o = new THREE.Mesh(like.geometry, mat(v.vertexShader, fs, v.uniforms, { side: THREE.DoubleSide })); o.frustumCulled = false; o.userData = { on: like.userData.on, like }; if (o.userData.on) o.layers.mask = 0; (dark ? castNight : castDay).add(o); return like; };
 const twins = [], light = on => { for (const f of twins) f(on); };                              // things that have a light version, for the mirror in the water
 const twin = (o, thin, at) => { const full = o.geometry; twins.push(on => { o.geometry = on || spot < at ? thin : full; }); };                 // the light version in the mirror, and until you are at metres down the river
-let spot = 0;
+let spot = 0; const FARTHER = 40;                       // phones draw the canyon's light version from this many metres on
 const lands = [], farSide = [], farShape = [];      // farShape: the same mountains, only as depth, so that they fade as one
 let land = null, bedAt = { value: BLACK }, shoreMap = { value: dot1(255, 0, 128, 128) };                       // lands: the canyon of each round, land: the one you are in now
 let rocky, rockHush;  let falls = [], back, night, extra, layers = [], wall, water, skyDome, veil, rockFar, shadowRT;
@@ -696,7 +696,7 @@ let J, blade, held = true, whole = false, made = {};
 async function buildPicture() {                          // the picture's layers, stood up in 3D
   const [scene, lay] = await Promise.all([grab('data/scene.json').then(a => JSON.parse(new TextDecoder().decode(a))), pack('layers', true), ...PICTURE.map(n => fetchOne(n, true))]); J = scene; if (PICTURE.some(n => !T[n])) throw Error('picture'); U.tMask.value = T.alive; U.tShapes.value = T.shapes;
   skyDome = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24), mat(skyVS, skyFS, { tSky: u(T.sky), uDisc: u(1), tPic: u(T.L4), uPic: u(1), uPicR: u(new THREE.Vector4(J.layers[4].x0, J.layers[4].y0, J.layers[4].x1, J.layers[4].y1)) }, { side: THREE.BackSide, depthWrite: false, depthFunc: THREE.LessEqualDepth })); skyDome.frustumCulled = false; skyDome.renderOrder = 5;
-  veil = new THREE.Mesh(new THREE.PlaneGeometry(5000, 5000), mat(`varying vec3 vD;void main(){vec3 p=vec3(position.xy,-226.);vD=p-cameraPosition;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`, skyFS, skyDome.material.uniforms, { depthWrite: false })); veil.frustumCulled = false; veil.visible = false;
+  veil = new THREE.Mesh(new THREE.PlaneGeometry(5000, 5000), mat(`varying vec3 vD;void main(){vec3 p=vec3(position.xy,-226.);vD=p-cameraPosition;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`, skyFS, skyDome.material.uniforms, { depthWrite: false, transparent: true })); veil.frustumCulled = false; veil.visible = false;
   let off = 0; const buf = lay.bin.buffer;
   layers = J.layers.map((L, i) => {
     const n = L.n, D = new Uint16Array(buf.slice(off, off + n * n * 2)), pos = new Float32Array(n * n * 3), uv = new Float32Array(n * n * 2), S = new Float32Array(n * n), ix = []; off += n * n * 2;
@@ -737,7 +737,7 @@ async function buildLand(w, data) {
     const whole = c.cells.reduce((n, q) => n + q[1], 0); g.setDrawRange(0, whole); solid.push({ geometry: g, position: new THREE.Vector3(...c.o), scale: new THREE.Vector3(c.st, c.st, c.st) });
     for (const [at0, n, at1, n1, x, y, z, r] of c.cells) {       // pieces of about 10 by 14 metres, so that only what is in view gets drawn. Each has a light version for the mirror in the water
       const q = new THREE.BufferGeometry(); for (const k in g.attributes) q.setAttribute(k, g.attributes[k]); q.setIndex(g.index); q.boundingSphere = new THREE.Sphere(new THREE.Vector3(x - c.o[0], y - c.o[1], z - c.o[2]).divideScalar(c.st), r / c.st);
-      const m = new THREE.Mesh(q, far ? rockFar : rocky); m.position.set(...c.o); m.scale.setScalar(c.st); m.userData = { z: far ? -999 : z + r * .5, on: [w] }; m.layers.mask = 0; world.add(m); if (far) { farSide.push(m); const k = new THREE.Mesh(q, rockHush); k.position.copy(m.position); k.scale.copy(m.scale); k.userData = { z: -999, on: [w] }; k.layers.mask = 0; k.renderOrder = -4.5; k.visible = false; world.add(k); farShape.push(k); } twins.push(on => on ? q.setDrawRange(at1, n1) : q.setDrawRange(at0, n)); q.setDrawRange(at0, n);
+      const m = new THREE.Mesh(q, far ? rockFar : rocky); m.position.set(...c.o); m.scale.setScalar(c.st); m.userData = { z: far ? -999 : z + r * .5, on: [w] }; m.layers.mask = 0; world.add(m); if (far) { farSide.push(m); const k = new THREE.Mesh(q, rockHush); k.position.copy(m.position); k.scale.copy(m.scale); k.userData = { z: -999, on: [w] }; k.layers.mask = 0; k.renderOrder = -4.5; k.visible = false; world.add(k); farShape.push(k); } twins.push(on => on || phone && -z - r - spot > FARTHER ? q.setDrawRange(at1, n1) : q.setDrawRange(at0, n)); q.setDrawRange(at0, n);
     }
   }
   { const had = new Set(), row = 224; for (let i = 0; i < under.length; i += 7) { const k = under[i + 3]; if (had.has(k)) continue; let n = 1; while (n < 20 && k - n * row >= 0 && !full[k - n * row]) n++; const free = Math.min((n - 1) * .5, under[i + 1] - WATER); if (free >= 1) { had.add(k); let up = 2; while (up < 12 && !full[k + up * row]) up++; spots.drip.push([under[i], under[i + 1], under[i + 2], free, ...under.slice(i + 4, i + 7), up * .5]); } } }
@@ -785,10 +785,10 @@ async function buildCanyon(ground) {                           // everything bet
     for (let j = 0; j < R; j++) for (let i = 0; i < A; i++) { const a = j * (A + 1) + i, b = a + A + 1; ix.push(a, a + 1, b, a + 1, b + 1, b); } g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(ix); water = new THREE.Mesh(g, mat(waterVS, waterFS, { tMirror: u(RT.mirror.texture), tW1: u(T.wave1), tW2: u(T.wave2), tPb: u(T.pebbles), tBed: bedAt, uMirror, uFoot: u(bay.feet), tShore: shoreMap }, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 })); water.frustumCulled = false; world.add(water); }
 
   await quiet(); const [nightData, whale] = await Promise.all([pack('night'), pack('whale').then(model)]);
-  night = await dream.build(nightData, whale, gl, mat, cast, U, COMMON, T.trees); world.add(night.paper, night.dusk, night.dayBurst); { const o = new THREE.Mesh(skyDome.geometry, mat(skyVS, skyFS, skyDome.material.uniforms, { side: THREE.BackSide, depthWrite: false })); o.frustumCulled = false; o.renderOrder = 5; night.solid.add(o); }      // the same sky on both sides of the stone ring
+  night = await dream.build(nightData, (await scans).light, whale, gl, mat, cast, twin, U, COMMON, T.trees, phone); world.add(night.paper, night.dusk, night.dayBurst); { const o = new THREE.Mesh(skyDome.geometry, mat(skyVS, skyFS, skyDome.material.uniforms, { side: THREE.BackSide, depthWrite: false })); o.frustumCulled = false; o.renderOrder = 5; night.solid.add(o); }      // the same sky on both sides of the stone ring
   await quiet();
   blade = knife.build({ mat, gl, C: COMMON, U, camera, RT, world, night, worlds, cuts: J.cuts, ways: J.ways, center, calm, phone, sound, ripple, notes: NOTES, shift, path: dream.path, hear: from, splash: (x, z, k) => { ripple(x, z, 1); night.spark(x, WATER + .3, z, clock, [1.2, 1.5, 1.7], 3 * k); } });
-  world.add(cut.alive); extra = worlds.build({ mat, cast, twin, U, COMMON, GROW, world, falls: [...J.falls, ...bay.more], night });
+  world.add(cut.alive); extra = worlds.build({ mat, cast, twin, U, COMMON, GROW, world, falls: [...J.falls, ...bay.more], night, phone });
   night.event = (name, level) => sound[name](level, laps % ROUNDS.length, from(v => night.source(name, v), true));
 }
 const DATA = { 2: () => pack('sea'), 3: () => pack('dragon').then(model) };
@@ -804,7 +804,7 @@ const banks = async w => { const L = lands[w], keep = [U.uRound.value, U.uSink.v
 // the scanned rocks and bushes of round w, laid over its own canyon (real.js)
 const REAL = [null, { heaps: phone ? 60 : 130, bare: s => s > 34 && s < 96, trees: true }, { heaps: phone ? 50 : 110, loose: phone ? 40 : 90, lip: phone ? 40 : 90, weeds: phone ? 34 : 90 }, { trees: true }, { trees: true }];
 const dress = async (w, T3) => { const L = lands[w], at = J.cuts[w], way = lineAt, { heaps, bare, trees, loose, lip, weeds } = REAL[w] || {};
-  (await real.build({ kinds: T3.kinds ||= real.read(T3.bin), L, w, mat, C: COMMON, GROW, tex: { ...T3, grain: T.rockB }, center: s => wayAt(w, 'c', s), height: s => heightOf(w, s), phone, heaps, bare, loose, lip, weeds, trees: trees && L.trees && L.trees.geometry, ...(w === 2 && { floor: s => way(J.ways[w].f, s), arch: [[-5.4, -13.1, -92.4], [-4.2, -12.9, -93.4], [-2.8, -12.4, -95], [-1.4, -12, -96.6], [0, -11, -96.2], [1.1, -9.7, -95.5], [2.3, -10, -95.4], [3.6, -10.8, -95.4], [5, -11.3, -95.7], [6.6, -11, -95]] }), avoid: at ? [[at.x, 4, -at.s[0], 3.5]] : [] })).forEach(o => { o.layers.mask = 0; world.add(o);
+  (await real.build({ kinds: T3.kinds ||= real.read(T3.bin, T3.light), L, w, mat, C: COMMON, GROW, tex: { ...T3, grain: T.rockB }, center: s => wayAt(w, 'c', s), height: s => heightOf(w, s), phone, heaps, bare, loose, lip, weeds, trees: trees && L.trees && L.trees.geometry, ...(w === 2 && { floor: s => way(J.ways[w].f, s), arch: [[-5.4, -13.1, -92.4], [-4.2, -12.9, -93.4], [-2.8, -12.4, -95], [-1.4, -12, -96.6], [0, -11, -96.2], [1.1, -9.7, -95.5], [2.3, -10, -95.4], [3.6, -10.8, -95.4], [5, -11.3, -95.7], [6.6, -11, -95]] }), avoid: at ? [[at.x, 4, -at.s[0], 3.5]] : [] })).forEach(o => { o.layers.mask = 0; world.add(o); if (o.userData.thin) twin(o, o.userData.thin, phone ? -o.userData.z - 18 : -1e4);
     if (o.userData.small) return; const k = still(o, real.CAST.vs, o.userData.leaf ? real.CAST.leaf : real.CAST.rock, o.material.uniforms); k.visible = false; k.userData.leaf = o.userData.leaf; L.casts.unshift(k); }); };
 const prepare = w => made[w] ||= (async () => { const [L, data] = await Promise.all([landOf(w), DATA[w] && DATA[w]()]); await quiet(); if (REAL[w]) await dress(w, await scans); await quiet(); if (w > 2) await pour(w); await quiet(); if (J.cuts[w]) { await stream(w); await quiet(); await banks(w); } const near = L.spots, more = w < 4 ? bay.spots : { up: [], side: [] }; await extra.make(w, data, { spots: { up: [...near.up, ...more.up], side: [...near.side, ...more.side], down: near.down, drip: near.drip }, river: s => wayAt(w, 'c', s), height: s => heightOf(w, s), floor: s => lineAt(J.ways[w].f, s), solids: w < 4 ? [...L.solid, ...bay.solids] : L.solid }); L.spots = null; made[w].done = true; })().catch(e => { delete made[w]; throw e; });         // make what lives in round w
 
@@ -893,7 +893,7 @@ function placeNight(d, a, start) {
 /* ---------- drawing ---------- */
 const TINT = [[.95, 1.08, 1.16], [1.22, 1.06, .86], [1.18, 1, .94], [.55, .70, .75], [1.05, 1.05, .95]], toSun = new THREE.Vector3();      // the colour of the close shadows: above 1 takes more of the red, green or blue away
 const FROM = [SUN, LOWSUN, SEALIGHT, FIRESUN, new THREE.Vector3(.1458, .3280, -.9333)];      // where the light comes from by day, one for each round
-let sunFrom = null, castOf = -1;
+let sunFrom = null, castOf = -1, castNow = -1, castSkip = false;
 function castStill() {                                   // the canyon's own shadows, once at the start of each round
   if (sunFrom === FROM[which] && castOf === which) return; sunFrom = FROM[which]; castOf = which; const S = shadowRT.width, h = Math.max(40, 120 * sunFrom.y + 9), c = new THREE.OrthographicCamera(-52, 52, h, -h, 1, 420), at = new THREE.Vector3(0, 6, -118);
   c.position.copy(at).addScaledVector(sunFrom, 210); c.lookAt(at); c.updateMatrixWorld(); if (land.trees) land.casts.at(-1).visible = which !== 2;
@@ -901,7 +901,8 @@ function castStill() {                                   // the canyon's own sha
   U.uShadowM.value.set(.5, 0, 0, .5, 0, 1 / 3, 0, 1 / 3, 0, 0, .5, .5, 0, 0, 0, 1).multiply(c.projectionMatrix).multiply(c.matrixWorldInverse); U.uSunK.value.set(1 / 104, 1 / (3 * h), 1 / 419, 1);
 }
 function castLive(dark, s) {                             // live shadows: everything that throws one is drawn from where the light is, anew for every picture
-  castStill(); U.uSunK.value.w = dark ? 0 : 1; const L = U.uLive.value, d = END - s, ring = !dark && which === 3; let half = dark ? 48 : 44;
+  castStill(); U.uSunK.value.w = dark ? 0 : 1; const now = which * 2 + dark; if (phone && !shots && now === castNow && (dark || s <= 128) && (castSkip = !castSkip)) return; castNow = now;      // phones draw them for every other picture, except near the ring, where day and night take turns
+  const L = U.uLive.value, d = END - s, ring = !dark && which === 3; let half = dark ? 48 : 44;
   if (dark) mid.set(dream.path(Math.max(0, d - 30))[0], 0, d - 42); else if (ring) { half = 30; mid.copy(extra.dragon.uSpine.value[15]); } else mid.set(center(s + 30), 0, -s - 36);
   L.set(dark || which > 0 && which < 4 && (!ring || extra.dragon.o.visible) ? 1 : 0, .5 / half, 1 / 320, 1); if (!L.x) return;
   const dir = dark ? MOONLIGHT : FROM[which], scene = dark ? castNight : castDay; U.uLiveL.value.copy(dir); for (const o of scene.children) o.visible = o.userData.like.visible;
@@ -911,9 +912,10 @@ function castLive(dark, s) {                             // live shadows: everyt
 const mirrorCam = new THREE.PerspectiveCamera(), under = new THREE.Vector4(), bias = new THREE.Matrix4().set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1), flip = new THREE.Matrix4().makeScale(1, -1, 1).setPosition(0, 2 * WATER, 0);
 function size(w0 = innerWidth, h0 = innerHeight) {
   W = w0; H = h0; gl.setPixelRatio(1); const w = Math.round(W * dpr), h = Math.round(H * dpr); gl.setSize(w, h, false);
-  RT.main.setSize(w, h); RT.close.setSize(w >> 1, h >> 1); RT.close2.setSize(w >> 1, h >> 1); RT.mirror.setSize(Math.round(w * .62), Math.round(h * .62)); const q = [w >> 2, h >> 2], e = [w >> 4, h >> 4].map(x => Math.max(x, 8)); RT.a.setSize(...q); RT.a2.setSize(...q); RT.ray.setSize(...q); RT.b.setSize(...e); RT.b2.setSize(...e);
+  RT.main.setSize(w, h); RT.close.setSize(w >> 1, h >> 1); RT.close2.setSize(w >> 1, h >> 1); const m = phone ? .5 : .62; RT.mirror.setSize(Math.round(w * m), Math.round(h * m)); const q = [w >> 2, h >> 2], e = [w >> 4, h >> 4].map(x => Math.max(x, 8)); RT.a.setSize(...q); RT.a2.setSize(...q); RT.ray.setSize(...q); RT.b.setSize(...e); RT.b2.setSize(...e);
 }
-function draw(m, target, set) { for (const k in set) m.uniforms[k].value = set[k]; fsq.material = m; gl.setRenderTarget(target); gl.render(fsScene, fsCam); }
+function draw(m, target, set) { for (const k in set) m.uniforms[k].value = set[k]; fsq.material = m; gl.setRenderTarget(target); if (target) forget('COLOR_ATTACHMENT0'); gl.render(fsScene, fsCam); }
+function forget(what) { const c = gl.getContext(); c.invalidateFramebuffer(c.FRAMEBUFFER, [c[what]]); }      // what is in there is not needed any more: saves a phone from copying it back and forth
 const v2 = (x, y) => new THREE.Vector2(x, y), sunP = new THREE.Vector3();
 const dreamscape = cam => { gl.render(night.solid, cam); gl.render(paper, cam); const n = U.uNight.value; U.uNight.value = n * (1 - .93 * U.uHush.value); gl.render(night.glow, cam); U.uNight.value = n; };   // the carving hangs in the middle of it
 const dayQ = new THREE.Quaternion(), dayE = new THREE.Vector3(), t0 = new THREE.Vector3(), dayP = new THREE.Matrix4(), dayI = new THREE.Matrix4();
@@ -926,7 +928,7 @@ function reflect(level) {                                 // the same scene from
 }
 function drawNight(s, seen) {                            // seen: the canyon is already drawn, only fill in what lies behind it
   castLive(true, s);
-  if (round.mirror) { const z = U.uRes.value; z.set(RT.mirror.width, RT.mirror.height, z.z); allOf(RT.mirror); reflect(NIGHTW); gl.clear(); night.uMir.value.copy(uMirror.value); night.tMir.value = null; night.lake.visible = wall.visible = false; dreamscape(mirrorCam); night.lake.visible = wall.visible = true; night.tMir.value = RT.mirror.texture; U.uClip.value = -99; U.uLite.value = 0; light(false); }
+  if (round.mirror) { const z = U.uRes.value; z.set(RT.mirror.width, RT.mirror.height, z.z); allOf(RT.mirror); reflect(NIGHTW); gl.clear(); night.uMir.value.copy(uMirror.value); night.tMir.value = null; night.lake.visible = wall.visible = false; dreamscape(mirrorCam); forget('DEPTH_ATTACHMENT'); night.lake.visible = wall.visible = true; night.tMir.value = RT.mirror.texture; U.uClip.value = -99; U.uLite.value = 0; light(false); }
   U.uRes.value.set(RT.main.width, RT.main.height, U.uRes.value.z); gl.setRenderTarget(RT.main); if (!seen) gl.clear(); dreamscape(camera);
 }
 function behind(far) {                                   // far: 0 the land behind the stone ring is lost in the haze, 1 the air is clear. -1: too far away to matter
@@ -958,7 +960,7 @@ function frame(time) {
   else {
     castLive(false, s);
     if (round.mirror) {
-      U.uRes.value.set(RT.mirror.width, RT.mirror.height, 2); reflect(WATER); if (!joined) { gl.clear(); const top = 1 - shoreline() - .10; if (top > .02 && top < .95) { only(RT.mirror, 0, top, 1, 1); gl.setRenderTarget(RT.mirror); } } water.visible = false; skyDome.material.uniforms.uDisc.value = .5; gl.render(world, mirrorCam); water.visible = true; skyDome.material.uniforms.uDisc.value = 1; U.uClip.value = -99; U.uLite.value = 0; light(false); allOf(RT.mirror);
+      U.uRes.value.set(RT.mirror.width, RT.mirror.height, 2); reflect(WATER); if (!joined) { gl.clear(); const top = 1 - shoreline() - .10; if (top > .02 && top < .95) { only(RT.mirror, 0, top, 1, 1); gl.setRenderTarget(RT.mirror); } } water.visible = false; skyDome.material.uniforms.uDisc.value = .5; gl.render(world, mirrorCam); forget('DEPTH_ATTACHMENT'); water.visible = true; skyDome.material.uniforms.uDisc.value = 1; U.uClip.value = -99; U.uLite.value = 0; light(false); allOf(RT.mirror);
     }
     U.uRes.value.set(RT.main.width, RT.main.height, 2); gl.setRenderTarget(RT.main); if (joined) camera.layers.set(1); else gl.clear(); const peep = s < .05 && !cut.awake; if (peep) { peepAt(cut.box); gl.setRenderTarget(RT.main); } gl.render(world, camera); camera.layers.enable(0); if (peep) { allOf(RT.main); gl.setRenderTarget(RT.main); }
     if (paper.visible) { gl.clearDepth(); board(); }
@@ -1013,12 +1015,17 @@ function events(s, was) {                                // things that make a s
 let pace = 16, settle = 0, tries = 0, stillCalm = false, moving = 0; const top = () => Math.min(devicePixelRatio || 1, phone ? 1.5 : 1.75);
 function adapt(ms, dt) {                                 // a little less sharp if this device can't keep up, sharper again when it can
   if (dt > .25 || held || phase === 'pull') { settle = ms + 1500; return; } pace += (Math.min(60, dt * 1000) - pace) * .06; if (ms < settle) return;
-  if (pace > (dpr > 1 ? 24 : 37) && dpr > .7) { dpr = Math.max(.7, dpr * .84); if (moving === 1) tries++; moving = 0; pace = 17; settle = ms + 1500; size(); }
+  if (pace > (phone ? dpr > .95 ? 20 : 37 : dpr > 1 ? 24 : 37) && dpr > .7) { dpr = Math.max(.7, dpr * .84); if (moving === 1) tries++; moving = 0; pace = 17; settle = ms + 1500; size(); }
   else if (pace < 17.6 && dpr < top() && tries < 2 && ms > settle + 9000) { dpr = Math.min(top(), dpr / .84); moving = 1; settle = ms + 1500; size(); }
 }
+// Add #fps to the address to see how well this device keeps up: pictures a second, the longest wait between two of them, how sharp it draws, and the graphics chip
+const meter = location.hash === '#fps' && (() => {
+  const o = document.createElement('pre'), c = gl.getContext(), e = c.getExtension('WEBGL_debug_renderer_info'), chip = e ? c.getParameter(e.UNMASKED_RENDERER_WEBGL) : ''; o.style.cssText = 'position:absolute;left:8px;top:8px;margin:0;padding:6px 8px;background:#000a;color:#fff;font:12px/1.4 monospace;pointer-events:none;white-space:pre-wrap;max-width:60vw'; $('stage').append(o);
+  let from = 0, n = 0, worst = 0, ever = 0; return (ms, gap) => { n++; worst = Math.max(worst, gap); if (ms - from < 1000) return; if (from) { if (whole) ever = Math.max(ever, worst); o.textContent = `${Math.round(n * 1000 / (ms - from))} fps, longest wait ${Math.round(worst)} ms (ever ${Math.round(ever)})\nsharpness ${dpr.toFixed(2)}, ${RT.main.width} x ${RT.main.height}\nround ${which + 1}, ${Math.round(spot)} m\n${chip}`; } from = ms; n = worst = 0; };
+})();
 function tick(ms) {
   requestAnimationFrame(tick); if (ms - last < 9 && (phone || Math.abs(want - p) < 1e-4)) return;       // 60 to 80 pictures a second are plenty: on a fast screen every other one is left out
-  const dt = Math.min(.1, (ms - last) / 1000); adapt(ms, (ms - last) / 1000); last = ms;
+  const dt = Math.min(.1, (ms - last) / 1000); adapt(ms, (ms - last) / 1000); if (meter) meter(ms, ms - last); last = ms;
   if (calm && want === p && stillCalm && ms - tapped > 5200) return; stillCalm = want === p && !held;        // nothing moves, so there is nothing to draw
   if (phase === 'end') atEnd(dt); else if (phase !== 'ride') enterWood(dt);
   const from = p; if (phase === 'ride') p += (want - p) * (calm ? 1 : 1 - Math.exp(-dt * 5)); if (Math.abs(want - p) < 1e-5) p = want;
@@ -1158,7 +1165,7 @@ async function start() {
   if (!shots) { await compilePaper(); $('load').classList.add('small'); $('sound').classList.add('on'); requestAnimationFrame(t => { last = t; settle = t + 3000; tick(t); }); if (!calm && !friend) setTimeout(() => cut.demo(), 1800); }
   const later = NIGHT.concat(parts(0).map(([, n]) => n)), [ground] = await Promise.all([pack('way0', true), ...ROCK.map(n => fetchOne(n, true))]); if (ROCK.some(n => !T[n])) throw Error('rock');
   const extras = Promise.all(later.map(n => fetchOne(n))).then(() => { U.tStars.value = T.stars; U.tMoon.value = T.moon; U.tJup.value = T.jupiter; });
-  scans = Promise.all([pack('real', true), ...['real', 'realN', 'leaf'].map(n => fetchOne(n, true))]).then(([{ bin }, real, realN, leaf]) => ({ bin, real, realN, leaf })); await buildCanyon(ground); await prepare(0); if (!shots) await compile(0); world.add(skyDome, veil); setRound(0); if (!shots) rehearse();
+  const light = pack('light', true); scans = Promise.all([pack('real', true), light, ...['real', 'realN', 'leaf'].map(n => fetchOne(n, true))]).then(([{ bin }, light, real, realN, leaf]) => ({ bin, light, real, realN, leaf })); await buildCanyon(ground); await prepare(0); if (!shots) await compile(0); world.add(skyDome, veil); setRound(0); if (!shots) rehearse();
   whole = true; held = false; $('load').classList.add('off');
   if (shots) { await extras; setRound(0); const go = setRound; window.setRound = async n => { await prepare(n % 5); await fetchSet(n % 5); go(n); }; window.fetchSet = fetchSet; window.cut = cut; window.blade = blade; Object.assign(window, { world, ending, night, snap, theEnd, atEnd, photo, fold, unfold, kept: () => kept, setP: q => p = q }); window.cam = camera; window.still = (q, t = 20) => { p = q; dpr = 1; lit = 1; rush = window.rush || 0; size(); clock = t; cut.update(1 / 30, along(p), t, center, height); blade.update(1 / 30, t, along(p)); return frame(t); }; window.ready = true; return; }
   await extras; setTimeout(() => warm(1).catch(() => {}), 1500);

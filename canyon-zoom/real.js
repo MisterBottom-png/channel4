@@ -49,12 +49,13 @@ void main(){vec4 t=texture2D(tL,vUV);float l=length(uCam-vP);if(t.a<mix(.45,.25,
   c+=a*vec3(1.05,1.15,.45)*vec3(3.6,2.6,1.4)*max(-nl,0.)*sh*.55;                               // light coming through the leaves
   gl_FragColor=vec4(air(c,vP),1.);}`;
 
-export function read(a) {                                // the shapes, out of real.json
+export function read(a, light) {                         // the shapes, out of real.json, and light versions of the big ones, out of light.json
   const v = new DataView(a.buffer, a.byteOffset), n = v.getUint32(0, true), list = JSON.parse(new TextDecoder().decode(a.subarray(4, 4 + n))), at = 4 + n, kinds = {};
-  for (const q of list) {
+  for (const [j, q] of list.entries()) {
+    const less = light.real[j], few = less && new Uint8Array(less[2] * 4); if (few) MeshoptDecoder.decodeGltfBuffer(few, less[2], 4, light.bin.subarray(less[0], less[0] + less[1]), 'TRIANGLES');
     const b = new Uint8Array(q.nv * 16), i = new Uint8Array(q.ni * 4); MeshoptDecoder.decodeGltfBuffer(b, q.nv, 16, a.subarray(at + q.v[0], at + q.v[0] + q.v[1]), 'ATTRIBUTES'); MeshoptDecoder.decodeGltfBuffer(i, q.ni, 4, a.subarray(at + q.i[0], at + q.i[0] + q.i[1]), 'TRIANGLES');
     const s = new THREE.InterleavedBuffer(new Uint16Array(b.buffer), 8), s8 = new THREE.InterleavedBuffer(new Int8Array(b.buffer), 16), base = q.kind === 'leaf' ? 0 : 0, mid = [q.size[0] / 2, base, q.size[2] / 2];
-    (kinds[q.n] ||= []).push({ ...q, pos: new THREE.InterleavedBufferAttribute(s, 3, 0, false), nor: new THREE.InterleavedBufferAttribute(s8, 3, 8, true), uv: new THREE.InterleavedBufferAttribute(s, 2, 6, true), ix: new THREE.BufferAttribute(new Uint32Array(i.buffer), 1), box: new THREE.Vector4(-mid[0], -mid[1], -mid[2], q.st) });
+    (kinds[q.n] ||= []).push({ ...q, pos: new THREE.InterleavedBufferAttribute(s, 3, 0, false), nor: new THREE.InterleavedBufferAttribute(s8, 3, 8, true), uv: new THREE.InterleavedBufferAttribute(s, 2, 6, true), ix: new THREE.BufferAttribute(new Uint32Array(i.buffer), 1), thin: few && new THREE.BufferAttribute(new Uint32Array(few.buffer), 1), box: new THREE.Vector4(-mid[0], -mid[1], -mid[2], q.st) });
   } return kinds;
 }
 
@@ -143,7 +144,7 @@ export async function build({ kinds, L, mat, C, tex, center, height, phone, avoi
     const m = mat(W ? LATER(VS, GROW) : VS, W ? (leaf ? LEAVED(C) : COATED(C)) : leaf ? LEAFFS(C) : FS(C), { uBox: u(g0.box), uLeaf: u(leaf ? 1 : 0), uSlab: u(/cliff/.test(name) ? new THREE.Vector3(g0.size[0] / 2, g0.size[1] / 2, Math.max(g0.size[2], 4)) : new THREE.Vector3()), uSoft: u(heap ? 1 : 0), tR: u(tex.real), tRN: u(tex.realN), tD: u(tex.grain), tL: u(tex.leaf) }, { side: leaf || heap ? THREE.DoubleSide : THREE.FrontSide });      // the backs of stones are never seen
     for (const c in cells) { const P = cells[c], g = new THREE.InstancedBufferGeometry(), A = new Float32Array(P.length * 4), R = new Float32Array(P.length * 4), X = new Float32Array(P.length * 3), box = new THREE.Box3(), t = new THREE.Vector3(), far = Math.hypot(...g0.size); P.forEach((p, i) => { A.set(p.slice(0, 4), i * 4); R.set(p.slice(4, 8), i * 4); X.set(p.slice(8, 11), i * 3); box.expandByPoint(t.set(p[0], p[1], p[2]).addScalar(far * p[3])); box.expandByPoint(t.set(p[0], p[1], p[2]).addScalar(-far * p[3])); });
       g.setAttribute('position', g0.pos); g.setAttribute('normal', g0.nor); g.setAttribute('uv', g0.uv); g.setIndex(g0.ix); g.setAttribute('iA', new THREE.InstancedBufferAttribute(A, 4)); g.setAttribute('iB', new THREE.InstancedBufferAttribute(R, 4)); g.setAttribute('iC', new THREE.InstancedBufferAttribute(X, 3)); g.instanceCount = P.length; g.boundingSphere = box.getBoundingSphere(new THREE.Sphere());
-      const o = new THREE.Mesh(g, m); o.userData = { on: [W], z: -c * 24, leaf, small: /stones|rocks1|drift/.test(name), n: P.length * g0.ni / 3 }; out.push(o); } }
+      const o = new THREE.Mesh(g, m); o.userData = { on: [W], z: -c * 24, leaf, small: /stones|rocks1|drift/.test(name), n: P.length * g0.ni / 3 }; if (g0.thin) { const t = o.userData.thin = new THREE.InstancedBufferGeometry(); for (const k in g.attributes) t.setAttribute(k, g.attributes[k]); t.setIndex(g0.thin); t.instanceCount = P.length; t.boundingSphere = g.boundingSphere; } out.push(o); } }
   const total = {}; for (const k in put) total[k.split(':')[0]] = (total[k.split(':')[0]] || 0) + put[k].length; if (location.hash === '#still') console.log('info real', W, JSON.stringify(total), Math.round(out.reduce((a, o) => a + o.userData.n, 0) / 1000) + 'k triangles in ' + out.length + ' drawings');
   return out;
 }

@@ -229,7 +229,7 @@ void main(){int i=int(iS.x+.5);vec4 b=uF[i];float t=uTime-b.w,on=step(0.,t)*step
 const flyFS = C => C + `varying vec3 vP,vC,vN;void main(){gl_FragColor=vec4(air(vC*(.42+.35*abs(vN.y))+vC*vec3(1.,.6,.25)*.25,vP),1.);}`;
 const glowFS = `precision highp float;uniform float uClip;varying vec2 vQ;varying vec3 vC,vP;void main(){float r=dot(vQ,vQ);if(r>1.||vP.y<max(uClip,${Y}))discard;gl_FragColor=vec4(vC*(exp(-r*5.)*.35+exp(-r*60.)*1.6)*(1.-r)*(WORLD==2?smoothstep(${Y},${Y}+2.2,vP.y):1.),1.);}`;                  // under water it fades out toward the sand
 
-export async function build(J, beast, gl, mat, cast, U, COMMON, tTree) {
+export async function build(J, less, beast, gl, mat, cast, twin, U, COMMON, tTree, phone) {
   const buf = J.bin; await MeshoptDecoder.ready;
   const solid = new THREE.Scene(), glow = new THREE.Scene(), u = x => ({ value: x }), uMir = u(new THREE.Matrix4()), uWhale = u(new THREE.Matrix4()), uSplash = u(new THREE.Vector4()), uDeep = u(new THREE.Vector3()), uHit = u(-99);
   const falls = [], HOME = [0];                                      // the floating islands and the flowers belong to the first round
@@ -240,15 +240,20 @@ export async function build(J, beast, gl, mat, cast, U, COMMON, tTree) {
   const light = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide };
 
   // shapes
-  const shape = J.parts.map(c => {
+  const shape = J.parts.map((c, k) => {
     const v = new Uint8Array(c.nv * 16), ix = new Uint8Array(c.ni * 4); MeshoptDecoder.decodeGltfBuffer(v, c.nv, 16, buf.subarray(c.v[0], c.v[0] + c.v[1]), 'ATTRIBUTES'); MeshoptDecoder.decodeGltfBuffer(ix, c.ni, 4, buf.subarray(c.i[0], c.i[0] + c.i[1]), 'TRIANGLES');
     if (c.nv === 6460) { const a = new Int16Array(v.buffer), k = 1 / c.st; for (let i = 0; i < c.nv; i++) { const x = a[i * 8] * c.st, y = a[i * 8 + 1] * c.st, z = a[i * 8 + 2] * c.st; if (y > .515 && x > .08 && x < .24 && z > -.37 && z < -.245) { a[i * 8] = .165 * k; a[i * 8 + 1] = .50 * k; a[i * 8 + 2] = -.215 * k; } } }      // one stone tip only hung on by a corner: tuck it into the rock it leaned on
     const g = new THREE.BufferGeometry(), at = (B, w, n, o, norm) => new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(new B(v.buffer), w), n, o, norm);
-    g.setAttribute('aP', at(Int16Array, 8, 3, 0, false)); g.setAttribute('aN', at(Int8Array, 16, 3, 8, true)); g.setAttribute('aL', at(Uint8Array, 16, 2, 12, true)); g.setIndex(new THREE.BufferAttribute(new Uint32Array(ix.buffer), 1)); return { ...c, g };
+    g.setAttribute('aP', at(Int16Array, 8, 3, 0, false)); g.setAttribute('aN', at(Int8Array, 16, 3, 8, true)); g.setAttribute('aL', at(Uint8Array, 16, 2, 12, true)); g.setIndex(new THREE.BufferAttribute(new Uint32Array(ix.buffer), 1));
+    const [from, long, ni] = less.isles[k], few = new Uint8Array(ni * 4), thin = new THREE.BufferGeometry(); MeshoptDecoder.decodeGltfBuffer(few, ni, 4, less.bin.subarray(from, from + long), 'TRIANGLES'); for (const n in g.attributes) thin.setAttribute(n, g.attributes[n]); thin.setIndex(new THREE.BufferAttribute(new Uint32Array(few.buffer), 1)); return { ...c, g, thin };
   });
+  // islands of one shape. The mirror and the shadows get a light version of them, and on a phone so do the ones behind the next carving, which you never come close to
+  const isles = (k, A, B, on) => { const m = mat(isleVS, isleFS(COMMON), { uStep: u(shape[k].st) }); for (const far of phone ? [false, true] : [false]) {
+    const a = [], b = []; for (let i = 0; i < A.length; i += 4) if (!phone || A[i + 2] < -20 === far) { a.push(...A.slice(i, i + 4)); b.push(...B.slice(i, i + 4)); } if (!a.length) continue;
+    const thin = inst(shape[k].thin, a.length / 4, { iM: a, iR: b }), o = add(solid, far ? thin : inst(shape[k].g, a.length / 4, { iM: a, iR: b }), m, 0, on); if (!far) twin(o, thin, -1e4); cast(true, { geometry: thin, material: m, userData: o.userData, get visible() { return o.visible; } }); } };
   for (let k = 0; k < 4; k++) {
     const A = [], B = []; ISLES.map((I, i) => [I, i]).filter(([I]) => I[0] === k).sort(([a], [b]) => b[4] - a[4]).forEach(([I, i]) => { A.push(I[2], I[3], I[4], I[1]); B.push(I[5], rnd(i), I[6], 0); });      // nearest first: what they hide is not drawn
-    cast(true, add(solid, inst(shape[k].g, A.length / 4, { iM: A, iR: B }), mat(isleVS, isleFS(COMMON), { uStep: u(shape[k].st) }), 0, HOME));
+    isles(k, A, B, HOME);
   }
   { // small stones circling the carving
     const g = new THREE.IcosahedronGeometry(1, 2), P = g.attributes.position, n = P.count, a = new Float32Array(n * 3), l = new Float32Array(n * 2).fill(1), p = new THREE.Vector3();
@@ -276,9 +281,9 @@ export async function build(J, beast, gl, mat, cast, U, COMMON, tTree) {
   const petals = (nu, nv) => { const pos = [], K = [], ix = []; let base = 0;
     [[9, 0], [8, .5], [6, 1]].forEach(([n, ly]) => { for (let q = 0; q < n; q++) { for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { pos.push(i / nu * 2 - 1, j / nv, 0); K.push((q + ly) / n * 6.2832, ly); if (i < nu && j < nv) { const k = base + j * (nu + 1) + i; ix.push(k, k + 1, k + nu + 1, k + 1, k + nu + 2, k + nu + 1); } } base += (nu + 1) * (nv + 1); } });
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aK', new THREE.Float32BufferAttribute(K, 2)); g.setIndex(ix); return g; };
-  { const g = petals(6, 12), A = [], B = [], N = 52; for (let i = 0; i < N; i++) { const z = 8 + 104 * (i + rnd(i)) / N, x = (i % 2 ? 1 : -1) * (2.6 + 17 * rnd(i + 20) ** 1.8), s = (.55 + 1.9 * rnd(i + 60) ** 2.2) * (Math.hypot(x, z - LOTUSZ) < 11 ? .45 : 1), hue = rnd(i + 90), cx = path(z)[0]; A.push(x + cx, z, s, rnd(i + 7)); B.push(hue, 0);
+  { const g = phone ? petals(4, 9) : petals(6, 12), A = [], B = [], N = 52; for (let i = 0; i < N; i++) { const z = 8 + 104 * (i + rnd(i)) / N, x = (i % 2 ? 1 : -1) * (2.6 + 17 * rnd(i + 20) ** 1.8), s = (.55 + 1.9 * rnd(i + 60) ** 2.2) * (Math.hypot(x, z - LOTUSZ) < 11 ? .45 : 1), hue = rnd(i + 90), cx = path(z)[0]; A.push(x + cx, z, s, rnd(i + 7)); B.push(hue, 0);
       G.push(x + cx, NIGHTW + .30 * s, z, s * 1.7); GC.push(.80, .42, .20, 0); }
-    LA = A; LB = B; lotus = inst(g, N, { iM: A, iR: B, iT: new Array(N).fill(-99) }); add(solid, lotus, mat(lotusVS(false), lotusFS(COMMON), {}, { side: THREE.DoubleSide }), 0, HOME); }
+    LA = A; LB = B; lotus = inst(g, N, { iM: A, iR: B, iT: new Array(N).fill(-99) }); twin(add(solid, lotus, mat(lotusVS(false), lotusFS(COMMON), {}, { side: THREE.DoubleSide }), 0, HOME), slot(petals(3, 5), lotus), -1e4); }
   // the giant one in the middle of the lake
   { const h = uHeart.value; cast(true, add(solid, inst(petals(10, 26), 1, { iM: [h.x, h.z, h.w, .4], iR: [.3, 0], iT: [-99] }), mat(lotusVS(true), lotusFS(COMMON, true), { uBloom }, { side: THREE.DoubleSide }), 0, [0])); }
   // the pillars
@@ -341,7 +346,7 @@ export async function build(J, beast, gl, mat, cast, U, COMMON, tTree) {
   const world = {
     falls, source: (name, v) => { const s = world.spine; return name === 'whale' ? v.setFromMatrixPosition(whales[0].w.value) : name === 'splash' ? v.set(uSplash.value.x, NIGHTW, uSplash.value.z) : (name === 'roar' || name === 'flame') && s ? v.copy(s[0]) : v.set(uHeart.value.x, NIGHTW + 3, uHeart.value.z); },      // where a sound of that name comes from
     solid, glow, lake, uMir, tMir, paper, dusk, fall, dayBurst, ph: () => ph,
-    isles(w, k, A, B) { cast(true, add(solid, inst(shape[k].g, A.length / 4, { iM: A, iR: B }), mat(isleVS, isleFS(COMMON), { uStep: u(shape[k].st) }), 0, [w])); },
+    isles(w, k, A, B) { isles(k, A, B, [w]); },
     kit: { inst, shape, sq, LA, JA, light, uSplash, uHit, turn, path, whale: oneMore, slotA: g => slot(g, lotus), slotB: g => slot(g, bells) },
     round(r, w) { place = w; many = r.whales; world.hush = 0; world.free = false; ph = before = 200; fallU.uKind.value = r.fall; fall.visible = r.fall > 0; },
     weather(amount, dark) { fallU.uAmt.value = amount; fallU.uDark.value = dark; }, lift: 0, side: 0, show: 200, spine: null, event: null, spark, hush: 0, free: false,      // hush: how quiet it is just now. free: what you cut open in the canyon has come along
