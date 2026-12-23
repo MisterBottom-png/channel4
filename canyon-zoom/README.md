@@ -71,8 +71,8 @@ Then open http://localhost:8000. It needs an internet connection, because the 3D
 - `data/coral.webp`, `coralN.webp`: eight scanned corals, their colour and which way their surface points
 - `data/fish.webp`: four fish, cut out of photos
 - `data/sea.json`: the shapes of the corals (one with detail, one light for far away) and how thick the fish are
-- `data/real.bin`: the shapes of the scanned cliffs, boulders and stones, made much lighter. `data/real.webp` and `realN.webp` are their skins on one sheet: colours, and bumps with how open each spot is in blue
-- `data/leaf.webp`: the leaves and twigs of the two scanned bushes (their shapes are in `real.bin`). They stand on ledges close to the way; far off the flat ones from `trees.webp` are enough
+- `data/real.json`: the shapes of the scanned cliffs, boulders and stones, made much lighter. `data/real.webp` and `realN.webp` are their skins on one sheet: colours, and bumps with how open each spot is in blue
+- `data/leaf.webp`: the leaves and twigs of the two scanned bushes (their shapes are in `real.json`). They stand on ledges close to the way; far off the flat ones from `trees.webp` are enough
 - `data/fir.webp`: two snowy fir trees, drawn from a scanned tree
 - `data/s/`: smaller versions of the big pictures, for phones
 - the other files in `data/`: rock, pebble, sky, water and tree images

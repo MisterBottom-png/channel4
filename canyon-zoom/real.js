@@ -1,4 +1,4 @@
-// The scanned things of the first round: cliffs, boulders, stones and bushes (data/real.bin holds their shapes, real.webp, realN.webp and leaf.webp their skins).
+// The scanned things of the first round: cliffs, boulders, stones and bushes (data/real.json holds their shapes, real.webp, realN.webp and leaf.webp their skins).
 // They are laid over the canyon's own rock: slabs of cliff on the walls, boulders and stones where the water meets them, bushes on the ledges near the way.
 import * as THREE from 'three';
 import { MeshoptDecoder } from 'meshopt';
@@ -46,7 +46,7 @@ void main(){if(vP.y<uClip)discard;vec4 t=texture2D(tL,vUV);float l=length(uCam-v
   c+=a*vec3(1.05,1.15,.45)*vec3(3.6,2.6,1.4)*max(-nl,0.)*sh*.55;                               // light coming through the leaves
   gl_FragColor=vec4(air(c,vP),1.);}`;
 
-export function read(a) {                                // the shapes, out of real.bin
+export function read(a) {                                // the shapes, out of real.json
   const v = new DataView(a.buffer, a.byteOffset), n = v.getUint32(0, true), list = JSON.parse(new TextDecoder().decode(a.subarray(4, 4 + n))), at = 4 + n, kinds = {};
   for (const q of list) {
     const b = new Uint8Array(q.nv * 16), i = new Uint8Array(q.ni * 4); MeshoptDecoder.decodeGltfBuffer(b, q.nv, 16, a.subarray(at + q.v[0], at + q.v[0] + q.v[1]), 'ATTRIBUTES'); MeshoptDecoder.decodeGltfBuffer(i, q.ni, 4, a.subarray(at + q.i[0], at + q.i[0] + q.i[1]), 'TRIANGLES');
