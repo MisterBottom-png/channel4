@@ -5,7 +5,7 @@ const WATER = -2.6, STEP = .2, HALF = 11, sm = (a, b, x) => { x = Math.min(1, Ma
 const rnd = i => { const x = Math.sin(i * 127.1 + 8.3) * 43758.5453; return x - Math.floor(x); }, wob = (x, s) => Math.sin(x * 1.1 + s) * .5 + Math.sin(x * 2.7 + s * 2.3) * .3 + Math.sin(x * 5.9 + s * 1.7) * .2;
 
 // how far forward the rock comes, for every spot on the front of the cliff around x: solids are { geometry, position, scale }
-function front(solids, x0, top) {
+function front(solids, x0, top, near = 1e4) {
   const W = Math.round(HALF * 2 / STEP) + 1, H = Math.ceil((top - WATER + 1) / STEP) + 1, Z = new Float32Array(W * H).fill(-1e4), X0 = x0 - HALF, Y0 = WATER - .4;
   for (const { geometry: g, position: o, scale: k } of solids) {
     const P = g.attributes.aP, I = g.index.array, n = Math.min(I.length, g.drawRange.count), v = new Float32Array(P.count * 3);
@@ -14,15 +14,15 @@ function front(solids, x0, top) {
       const a = I[i] * 3, b = I[i + 1] * 3, c = I[i + 2] * 3, ax = v[a], ay = v[a + 1], bx = v[b], by = v[b + 1], cx = v[c], cy = v[c + 1]; if (v[a + 2] > -190 || v[a + 2] < -232) continue;
       const l = Math.max(0, Math.ceil(Math.min(ax, bx, cx))), r = Math.min(W - 1, Math.floor(Math.max(ax, bx, cx))); if (l > r) continue; const d = Math.max(0, Math.ceil(Math.min(ay, by, cy))), u = Math.min(H - 1, Math.floor(Math.max(ay, by, cy)));
       const D = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay); if (Math.abs(D) < 1e-9) continue;
-      for (let y = d; y <= u; y++) for (let x = l; x <= r; x++) { const p = ((x - ax) * (cy - ay) - (cx - ax) * (y - ay)) / D, q = ((bx - ax) * (y - ay) - (x - ax) * (by - ay)) / D; if (p < 0 || q < 0 || p + q > 1) continue; const z = v[a + 2] + p * (v[b + 2] - v[a + 2]) + q * (v[c + 2] - v[a + 2]), j = y * W + x; if (z > Z[j]) Z[j] = z; }
+      for (let y = d; y <= u; y++) for (let x = l; x <= r; x++) { const p = ((x - ax) * (cy - ay) - (cx - ax) * (y - ay)) / D, q = ((bx - ax) * (y - ay) - (x - ax) * (by - ay)) / D; if (p < 0 || q < 0 || p + q > 1) continue; const z = v[a + 2] + p * (v[b + 2] - v[a + 2]) + q * (v[c + 2] - v[a + 2]), j = y * W + x; if (z > Z[j] && z < near) Z[j] = z; }
     }
   }
   return (x, y) => { const p = Math.min(W - 1.001, Math.max(0, (x - X0) / STEP)), q = Math.min(H - 1.001, Math.max(0, (y - Y0) / STEP)), i = p | 0, j = q | 0, f = p - i, g = q - j, k = j * W + i, z = [Z[k], Z[k + 1], Z[k + W], Z[k + W + 1]], m = Math.max(...z); for (let e = 0; e < 4; e++) if (z[e] < m - 6) z[e] = m; return mix(mix(z[0], z[1], f), mix(z[2], z[3], f), g); };
 }
-export function drape(falls, solids) {
+export function drape(falls, solids, near) {                       // near: rock closer than this is not drawn in this round, so nothing may run over it
   const p = [], k = [], w = [], ix = [], mist = [], feet = [], EYE = 138, N = 30;                    // EYE: from here on the river a fall should look upright
   falls.forEach((F, f) => {
-    const top = F.y[0] + .25, rock = front(solids, F.x * .92, top), M = Math.round((top - WATER + .25) / STEP), x0 = F.x, far0 = -rock(x0, top - .8) - EYE;
+    const top = F.y[0] + .25, rock = front(solids, F.x * .92, top, near), M = Math.round((top - WATER + .25) / STEP), x0 = F.x, far0 = -rock(x0, top - .8) - EYE;
     const soft = (x, y) => { let s = 0; for (let i = -2; i <= 2; i++) for (let j = -1; j <= 1; j++) s += rock(x + i * .35, y + j * .4); return s / 15; };
     let x = x0, vx = 0, v = 2.2, tau = 0, len = 0, z = null, hot = new Float32Array(N + 1); const rows = [];
     for (let r = 0; r <= M; r++) {
@@ -77,6 +77,9 @@ export const FS = C => C + `varying vec4 vF,vW;varying vec3 vP;uniform float uCl
   }
   vec3 c=vec3(.50,.57,.68)*lum+vec3(.62,.40,.22)*back*(.25+.95*(1.-al))*lum;al*=1.-.55*smoothstep(-1.2,-2.6,vP.y);
   gl_FragColor=vec4(air(c,vP),clamp(al,0.,.95));}`;
+// the same water at night, lit by the neon beside it and the moon behind it
+export const NEON = C => FS(C).replace('if(vP.y<uClip||vP.y<-2.62)discard;', 'if(vP.y<uClip||vP.y<-2.62||spread(vP)<.5)discard;').replace(/vec3 c=vec3\(\.50.*?\*lum;/, `vec3 k=vec3(0.),ml=normalize(mix(uSun,BIG,uDark));float yy=level(vP),ii=floor(yy);for(int j=-1;j<2;j++){float z=(yy-ii-.5-float(j))*GAP;k+=tube(ii+float(j))*step(.52,hash(vec2(ii+float(j),3.)))/(.30+z*z*1.3);}
+  vec3 c=lum*(vec3(.25,.30,.42)+k*.75+neon(vP,vec3(0.,0.,1.))*.30+vec3(.42,.46,.56)*pow(max(dot(V,ml),0.),2.)*(.3+.9*(1.-al)));`);
 // the same sheet as lava: thick and slow, with a dark skin that tears where it runs fast
 export const LAVA = C => C + `varying vec4 vF,vW;varying vec3 vP;uniform float uClip;void main(){
   if(vP.y<uClip||vP.y<-2.62||vW.z>99.||spread(vP)<.5)discard;float a=abs(vF.x),sd=vW.z*13.7,l=length(vP-uCam),nr=smoothstep(90.,25.,l),x=vW.x,run=vW.y*.42-uTime*mix(.30,.12,a*a),wr=(vn(vec2(run*1.1,x*1.3+sd))-.5);

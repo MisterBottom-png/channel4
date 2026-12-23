@@ -479,7 +479,7 @@ void main(){
     float em=smoothstep(.60,.78,vn(e*vec2(52.,40.))*.5+vn(e*17.+vec2(0.,-uTime*.3))*.5)*smoothstep(.25,.8,vH),ed=smoothstep(.36,.46,bare);
     c=mix(c,vec3(.060,.030,.018)*(.12+lum*5.)*(.4+.6*vH)+vec3(3.6,.66,.06)*em*(.35+lum*4.)*(.5+.5*sin(uTime*2.+iem(e)))+vec3(.55,.09,.012)*ed*lum*3.+vec3(.34,.07,.012)*lum*(1.-vH),kk)+front(kk,vP); }      // burnt, still glowing
 #else
-  { vec3 q=vec3(0.);float y=level(vP),i=floor(y);for(int k=-1;k<2;k++){float d=(y-i-.5-float(k))*GAP;q+=tube(i+float(k))/(.3+d*d*2.);}c=mix(c,t.rgb*(q*.55+vec3(.06,.07,.11)),kk); }
+  { vec3 q=vec3(0.);float y=level(vP),i=floor(y);for(int k=-1;k<2;k++){float d=(y-i-.5-float(k))*GAP;q+=tube(i+float(k))/(.3+d*d*2.);}c=mix(c,(t.rgb*vec3(.92,1.02,.86)+.003)*(.5+.5*vH)*(q*.5+vec3(.26,.31,.42)+vec3(.6,.67,.85)*vL*.6),kk); }
 #endif
 #endif
   gl_FragColor=vec4(airP(c,vP),1.);
@@ -771,14 +771,14 @@ async function buildCanyon(ground) {                           // everything bet
 }
 const DATA = { 2: () => pack('sea'), 3: () => pack('dragon').then(model) };
 // what runs down the towers in round w: one sheet laid over the real rock (falls.js), and the mist at its foot
-const pour = w => { const { g, mist, feet } = fall.drape((w < 4 ? [...J.falls, ...bay.more] : J.falls).map(worlds.spring), [...lands[w].solid, ...(w < 4 ? bay.solids : [])]), G = falls[1].geometry.clone(); G.setAttribute('iM', new THREE.InstancedBufferAttribute(new Float32Array(mist), 4)); G.instanceCount = mist.length / 4;
-  const o = new THREE.Mesh(g, mat(fall.VS, [fall.FS, , , fall.LAVA][w](COMMON), {}, { transparent: true, depthWrite: false, side: THREE.DoubleSide })), k = new THREE.Mesh(G, falls[1].material); for (const [q, n] of [[o, 6], [k, 7]]) { q.renderOrder = n; q.frustumCulled = false; q.userData.on = [w]; if (w) q.layers.mask = 0; world.add(q); bay.falls.push(q); } return feet; };
+const pour = w => { const { g, mist, feet } = fall.drape((w < 4 ? [...J.falls, ...bay.more] : J.falls).map(worlds.spring), [...lands[w].solid, ...(w < 4 ? bay.solids : [])], w < 4 ? 1e4 : -204), G = falls[1].geometry.clone(); G.setAttribute('iM', new THREE.InstancedBufferAttribute(new Float32Array(mist), 4)); G.instanceCount = mist.length / 4;
+  const o = new THREE.Mesh(g, mat(fall.VS, [fall.FS, , , fall.LAVA, fall.NEON][w](COMMON), {}, { transparent: true, depthWrite: false, side: THREE.DoubleSide })), k = new THREE.Mesh(G, falls[1].material); for (const [q, n] of [[o, 6], [k, 7]]) { q.renderOrder = n; q.frustumCulled = false; q.userData.on = [w]; if (w) q.layers.mask = 0; world.add(q); bay.falls.push(q); } return feet; };
 // the scanned rocks and bushes of round w, laid over its own canyon (real.js)
-const REAL = [null, { heaps: phone ? 60 : 130, bare: s => s > 34 && s < 96, trees: true }, { heaps: phone ? 50 : 110, loose: phone ? 40 : 90, weeds: phone ? 34 : 90 }, { trees: true }];
+const REAL = [null, { heaps: phone ? 60 : 130, bare: s => s > 34 && s < 96, trees: true }, { heaps: phone ? 50 : 110, loose: phone ? 40 : 90, weeds: phone ? 34 : 90 }, { trees: true }, { trees: true }];
 const dress = (w, T3) => { const L = lands[w], at = J.cuts[w], way = lineAt, { heaps, bare, trees, loose, weeds } = REAL[w] || {};
   real.build({ kinds: T3.kinds ||= real.read(T3.bin), L, w, mat, C: COMMON, GROW, tex: { ...T3, grain: T.rockB }, center: s => wayAt(w, 'c', s), height: s => heightOf(w, s), phone, heaps, bare, loose, weeds, trees: trees && L.trees && L.trees.geometry, ...(w === 2 && { floor: s => way(J.ways[w].f, s), arch: [[-5.4, -13.1, -92.4], [-4.2, -12.9, -93.4], [-2.8, -12.4, -95], [-1.4, -12, -96.6], [0, -11, -96.2], [1.1, -9.7, -95.5], [2.3, -10, -95.4], [3.6, -10.8, -95.4], [5, -11.3, -95.7], [6.6, -11, -95]] }), avoid: at ? [[at.x, 4, -at.s[0], 3.5]] : [] }).forEach(o => { o.layers.mask = 0; world.add(o);
     if (o.userData.small) return; const k = still(o, real.CAST.vs, o.userData.leaf ? real.CAST.leaf : real.CAST.rock, o.material.uniforms); k.visible = false; L.casts.unshift(k); }); };
-const prepare = w => made[w] ||= (async () => { const [L, data] = await Promise.all([landOf(w), DATA[w] && DATA[w]()]); await quiet(); if (REAL[w]) dress(w, await scans); await quiet(); if (w === 3) pour(w); await quiet(); const near = L.spots, more = w < 4 ? bay.spots : { up: [], side: [] }; extra.make(w, data, { spots: { up: [...near.up, ...more.up], side: [...near.side, ...more.side], down: near.down, drip: near.drip }, river: s => wayAt(w, 'c', s), height: s => heightOf(w, s), floor: s => lineAt(J.ways[w].f, s), solids: w < 4 ? [...L.solid, ...bay.solids] : L.solid }); L.spots = null; made[w].done = true; })().catch(e => { delete made[w]; throw e; });         // make what lives in round w
+const prepare = w => made[w] ||= (async () => { const [L, data] = await Promise.all([landOf(w), DATA[w] && DATA[w]()]); await quiet(); if (REAL[w]) dress(w, await scans); await quiet(); if (w > 2) pour(w); await quiet(); const near = L.spots, more = w < 4 ? bay.spots : { up: [], side: [] }; extra.make(w, data, { spots: { up: [...near.up, ...more.up], side: [...near.side, ...more.side], down: near.down, drip: near.drip }, river: s => wayAt(w, 'c', s), height: s => heightOf(w, s), floor: s => lineAt(J.ways[w].f, s), solids: w < 4 ? [...L.solid, ...bay.solids] : L.solid }); L.spots = null; made[w].done = true; })().catch(e => { delete made[w]; throw e; });         // make what lives in round w
 
 
 /* ---------- rounds ---------- */

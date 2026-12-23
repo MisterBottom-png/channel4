@@ -221,6 +221,9 @@ vec3 spec(vec3 n,vec3 V,vec3 L,float g){float h=max(dot(n,normalize(V+L)),0.);re
 const float GAP=2.7;
 vec3 tube(float i){float h=fract(i*.6180);return h<.34?vec3(1.0,.10,.42):h<.62?vec3(.08,.55,1.25):h<.84?vec3(1.15,.42,.08):vec3(.42,.16,1.2);}   // four colours of neon
 float level(vec3 p){return (p.y+.35+.45*(vn(p.xz*.20)-.5)+.10*(vn(p.xz*.9)-.5))/GAP;}
+// the glow of all the neon round about, too far or too many to count one by one: it comes from both ends of the way, in another colour from each
+vec3 hues(vec2 q){float a=smoothstep(.38,.62,vn(q)),b=smoothstep(.54,.70,vn(q+17.3));return mix(mix(vec3(1.,.13,.48),vec3(.10,.48,1.10),a),mix(vec3(1.05,.40,.10),vec3(.40,.17,1.05),a),b);}
+vec3 neon(vec3 p,vec3 n){vec2 q=p.xz*.075+p.y*.045;float x=-clamp(p.x*.4,-1.,1.),a=max(dot(n,normalize(vec3(x,.25,.9)))*.85+.15,0.),b=max(dot(n,normalize(vec3(x,-.10,-.9)))*.85+.15,0.),lo=.55+.75*exp(-max(p.y+2.6,0.)*.16);float s1=smoothstep(.22,.74,vn(q*2.6+5.)),s2=smoothstep(.22,.74,vn(q*2.6+11.));return (hues(q+3.)*a*(.12+1.35*s1)+hues(q+9.)*b*(.12+1.35*s2))*lo*.95;}      // in pools, with darkness between them
 #endif
 #if WORLD==2
 // the bright net the waves throw on everything. Far away it would shrink to stripes, so there it gives way to wide soft patches, drawn out along the view
@@ -249,6 +252,11 @@ vec3 heap(vec3 p,vec3 n,vec3 V,float sh){vec2 q=p.xz;float fd=smoothstep(24.,5.,
   return s*sea(p,normalize(n+vec3(t.x,0.,t.y)*.6*fd),1.,.30+.70*sh)*1.05;}      // sand, piled up against the rock
 vec3 leafy(vec3 p,vec3 n,vec3 V,vec3 t,float in_,float sh){float k=vn(p.xz*.35+7.),g=dot(t,vec3(.33));vec3 a=mix(k<.5?vec3(.20,.14,.045):vec3(.115,.125,.050),vec3(.30,.13,.12),smoothstep(.60,.72,vn(p.xz*.22+31.)))*(.45+min(g*11.,1.9));      // seaweed: brown, olive, and here and there red
   return a*(sea(p,n,mix(.45,1.,in_),sh)*1.15+vec3(.55,.62,.36)*pow(max(dot(-V,SEA),0.),2.)*(.3+.7*in_)*mix(1.,.25,uDark));}
+#endif
+#if WORLD==4
+vec3 heap(vec3 p,vec3 n,vec3 V,float sh){return vec3(0.);}
+vec3 leafy(vec3 p,vec3 n,vec3 V,vec3 t,float in_,float sh){vec3 q=vec3(0.),ml=normalize(mix(uSun,BIG,uDark));float y=level(p),i=floor(y),thru=pow(max(dot(-V,ml),0.),3.);for(int k=-1;k<2;k++){float d=(y-i-.5-float(k))*GAP;q+=tube(i+float(k))*step(.52,hash(vec2(i+float(k),3.)))/(.35+d*d*1.6);}
+  return (t*vec3(.92,1.02,.86)+.004)*mix(.35,1.,in_)*(vec3(.17,.21,.32)*(.6+.4*n.y)+vec3(.75,.84,1.05)*(max(dot(n,ml),0.)+.45*max(-dot(n,ml),0.)+thru*.8)+neon(p,n)*2.0+q*1.1);}      // real leaves in the moonlight, tinted by whatever neon is nearest
 #endif
 #if WORLD==3
 vec3 heap(vec3 p,vec3 n,vec3 V,float sh){return vec3(0.);}
@@ -308,14 +316,18 @@ vec3 coat(vec3 p,vec3 n,float sheet,float ao,float sh){
     c=mix(c,vec3(.03,.012,.010)*(.5+k.r*3.),smoothstep(.02,.25,gHeat)*.85)+mix(vec3(1.5,.10,.006),vec3(6.0,1.9,.24),clamp(h*h*h*.95,0.,1.))*h;}
   return c+vec3(1.4,.5,.2)*spec(N,V,uSun,40.).x*sh*(1.-uDark)*.35;
 #else
-  vec3 r=t3(tM2,p,.24,w);vec4 m=n3(tM2N,p,.24,w);vec3 N=normalize(n+m.xyz*1.25);r=mix(vec3(dot(r,vec3(.33))),r,.5)*.62;            // wet black rock
+  vec3 r=t3(tM2,p,.24,w),r2=t3(tM2,p,1.1,w);vec4 m=n3(tM2N,p,.24,w),m2=n3(tM2N,p,1.1,w);float nr=smoothstep(30.,8.,l),wet=smoothstep(.30,.62,vn(p.xz*.8+p.y*.23)*.6+vn(p.xz*3.1+p.y*.7+4.)*.4);
+  vec3 N=normalize(n+m.xyz*mix(1.15,.5,gScan)+m2.xyz*.55*nr+gLean);r=mix(r,sqrt(r*r2),.6*nr);r=mix(vec3(dot(r,vec3(.33))),r,.45)*clamp(gGrit,.3,2.2)*mix(1.55,1.05,wet)*(.75+.5*vn(p.xz*.5+p.y*.9));            // dark wet stone
   float y=level(p),i=floor(y),f=y-i-.5,wd=.026+l*.0007,px=fwidth(y)*GAP,far=smoothstep(.25,.9,px);vec3 c=vec3(0.);float gl=mix(40.,14.,smoothstep(5.,40.,l));
   for(int k=-1;k<2;k++){float id=i+float(k),d=(f-float(k))*GAP,on=step(.52,hash(vec2(id,3.)))*(.94+.06*sin(uTime*50.+id*9.)*step(.93,vn(vec2(uTime*3.,id))));vec3 a=tube(id)*on;vec3 q=n*.38+vec3(0.,-d,0.);float d2=dot(q,q);vec3 Ld=q/sqrt(d2);     // light from the tubes above and below
-    c+=r*a*max(dot(N,Ld),0.)*2.5/(.16+d2*1.5)*(.25+.75*ao)*m.w;c+=a*spec(N,V,Ld,gl).x*.55/(.4+d2)*(.2+.8*ao);
+    c+=r*a*(max(dot(N,Ld),0.)*2.7+.35)/(.16+d2*1.1)*(.25+.75*ao)*m.w;c+=a*spec(N,V,Ld,gl).x*.55/(.4+d2)*(.2+.8*ao);
     if(k==0){float t=max(1.-smoothstep(wd,wd+max(px*1.3,.012),abs(d)),0.)*(1.-far);c=mix(c,a*3.2+on*vec3(1.1)*smoothstep(wd,wd*.2,abs(d)),t);c+=a*exp(-abs(d)*9.)*.20*(1.-far);}}
-  c+=r*(vec3(.07,.085,.14)*(.5+.5*N.y)*(.3+.7*ao)+vec3(.24,.26,.32)*max(dot(N,KEY),0.)*ao)+vec3(.5,.55,.65)*spec(N,V,normalize(mix(uSun,BIG,uDark)),50.).x*ao*.6;
-  if(gEdge.x>0.){float e=gEdge.y*2.,q=max(fwidth(e),.002),k=gEdge.x*61.,ln=(1.-smoothstep(.012+q*.6,.03+q*1.6,e))*clamp(.05/q,0.,1.),on=step(.86,fract(k*7.3))*step(.0,24.-l*.2);vec3 a=tube(floor(k));                        // the pillars: the moon catches their edges, and some are lined with neon
-    float beat=.55+.45*sin(uTime*1.3-p.z*.22+k);c+=vec3(.30,.34,.44)*(1.-smoothstep(.004+q*.5,.010+q*1.3,e))*clamp(.012/q,0.,1.)*(.1+2.2*pow(max(dot(n,normalize(mix(uSun,BIG,uDark))),0.),2.))*(.2+.8*ao)*.6+on*a*beat*(ln*3.4+exp(-e*7.)*.34*ao)+r*vec3(.55,.60,.75)*smoothstep(.6,.95,n.y)*ao*.35;}
+  vec3 ml=normalize(mix(uSun,BIG,uDark)),R=reflect(-V,N);float fw=.5+.5*dot(N,normalize(vec3(ml.x,.35,ml.z))),fr=pow(1.-max(dot(N,V),0.),4.),sk=.35+.65*ao;
+  c+=r*(vec3(.085,.105,.17)*(.55+.45*N.y)*sk+vec3(.62,.70,.92)*fw*fw*fw*fw*sk+vec3(.95,1.02,1.2)*max(dot(N,KEY),0.)*(.3+.7*ao)*.8+neon(p,N)*(.25+.75*ao)*m.w);
+  c+=vec3(.75,.82,1.)*spec(N,V,ml,mix(18.,70.,wet)).x*ao*(.35+.65*wet)*1.5;
+  { float y2=level(p+R*2.2),i2=floor(y2),f2=abs(y2-i2-.5)*GAP;c+=(tube(i2)*step(.52,hash(vec2(i2,3.)))*exp(-f2*2.6)*.9+neon(p+R*2.,R)*.30+vec3(.035,.045,.075)*(.5+.5*R.y))*(.05+.95*fr)*(.25+.75*wet)*sk; }      // the wet skin mirrors the tubes across the way
+  if(gEdge.x>0.){float e=gEdge.y*2.,q=max(fwidth(e),.002),k=gEdge.x*61.,ln=(1.-smoothstep(.012+q*.6,.03+q*1.6,e))*clamp(.05/q,0.,1.),on=step(.82,fract(k*7.3))*step(.0,24.-l*.2);vec3 a=tube(floor(k));                        // the pillars: the moon catches their edges, and some are lined with neon
+    float beat=.55+.45*sin(uTime*1.3-p.z*.22+k);c+=vec3(.30,.34,.44)*(1.-smoothstep(.004+q*.5,.010+q*1.3,e))*clamp(.012/q,0.,1.)*(.1+2.2*pow(max(dot(n,normalize(mix(uSun,BIG,uDark))),0.),2.))*(.2+.8*ao)*.6+on*a*beat*(ln*3.4+exp(-e*7.)*.34*ao+r.g*exp(-e*1.1)*5.*(.3+.7*ao))+r*vec3(.55,.60,.75)*smoothstep(.6,.95,n.y)*ao*.35;}
   return c;
 #endif
 }

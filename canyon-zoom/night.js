@@ -77,7 +77,7 @@ const pillarFS = C => C + NIGHT + `varying vec3 vP,vN,vK;varying vec2 vI;void ma
 #if WORLD==4
   vec3 n=normalize(vN),V=normalize(uCam-vP);float l=length(vP-uCam),top=step(.5,n.y),e=top>.5?vK.x:min(vK.x,vK.z),px=max(fwidth(e),.002);vec3 a=tube(floor(vI.x*8.)),L=normalize(BIG);
   float beat=.45+.55*pow(.5+.5*sin(length(vP.xz-vec2(0.,-5.2))*.16-uTime*1.7),3.),w=.030+px*.8,ln=(1.-smoothstep(w*.5,w,e))*clamp(.09/px,0.,1.),fr=pow(1.-max(dot(n,V),0.),4.);
-  float g=vn(vec2(vP.x*3.+vP.z*2.7,vP.y*.8))*.6+vn(vP.xz*4.+vP.y*3.)*.4;vec3 c=vec3(.010,.011,.017)*(.5+g)*(.6+.8*max(n.y,0.))+mood(reflect(-V,n))*fr*2.+vec3(.55,.60,.72)*spec(n,V,L,28.).x*(.25+.6*g);
+  float g=vn(vec2(vP.x*3.+vP.z*2.7,vP.y*.8))*.6+vn(vP.xz*4.+vP.y*3.)*.4;g*=.55+.9*vn(vec2(vP.x*11.+vP.z*9.,vP.y*2.6));vec3 c=vec3(.017,.019,.029)*(.35+1.3*g)*(.6+.8*max(n.y,0.))+neon(vP,n)*(.2+1.1*g)*.030+mood(reflect(-V,n))*fr*2.+vec3(.55,.60,.72)*spec(n,V,L,28.).x*(.25+.6*g);
   c+=a*(ln*(1.7*beat+4.*vI.y)+exp(-e*5.5)*(.10*beat+.9*vI.y)+.10*vI.y);gl_FragColor=vec4(fog(c,vP),1.);
 #else
   discard;
