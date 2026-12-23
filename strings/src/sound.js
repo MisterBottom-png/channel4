@@ -164,7 +164,7 @@ export function makeSound(ctx, out = ctx.destination) {
     to(layers.third.gain, 0.13 * wake * wake * (1 - strain), 0.5);
     to(layers.rub.gain, 0.24 * strain, 0.15);
 
-    if (stage !== 'dancing') { beatAt = at + 1.5; beats = 0; }
+    if (stage !== 'dancing' && stage !== 'puppet') { beatAt = at + 1.5; beats = 0; }
     else if (at >= beatAt - PAUSE) {
       const when = Math.max(at, beatAt), warm = now.warm;
       play('beat', when, 0, 0.55 + 0.45 * warm);

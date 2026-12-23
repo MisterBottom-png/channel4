@@ -1,6 +1,6 @@
 // The big hand without any drawing: HandPose in, joint positions and string
 // tie points out.
-import { HAND } from './settings.js';
+import { HAND, FRONT, DANCE } from './settings.js';
 import { rad, clamp, add, sub, scale, cross, unit, qmul, turn, spin } from './math.js';
 
 export const restPose = () => ({ x: 0, y: 0, tilt: 0, turn: 0, curls: [0, 0, 0, 0, 0], present: false });
@@ -25,7 +25,7 @@ export function makeHand(rig, settings = HAND) {
   const wound = [0, 0, 0, 0, 0], winding = [0, 0, 0, 0, 0];
   const local = joints.map(() => NONE), rot = joints.map(() => NONE), pos = joints.map((j) => j.at);
   const post = { x: settings.postX, height: settings.postHeight, lean: 0, yaw: 0, roll: 0 };
-  let lift = 0, ties = [], anchors = [], before = null, drag = [0, 0], bent = [0, 0, 0, 0, 0];      // how far the figure drags the hand and its fingers
+  let floating = false, lift = 0, ties = [], anchors = [], before = null, drag = [0, 0], bent = [0, 0, 0, 0, 0];      // how far the figure drags the hand and its fingers
 
   function place() {
     const x = now.x + drag[0], y = now.y + drag[1], h = y >= 0 ? y * settings.rise : y * settings.drop;
@@ -37,6 +37,7 @@ export function makeHand(rig, settings = HAND) {
     const top = add([settings.postX, 0, 0], turn(lean, [0, post.height, 0]));
     // Joint positions in the rig are measured from the wrist.
     const wrist = add(top, turn(base, [-settings.wristFromPost, rig.armDepth - joints[0].at[1], 0]));
+    if (floating) float(base, wrist);
     joints.forEach((j, k) => {
       if (k === 0) local[k] = base;
       else if (k === 1) local[k] = spin(Z, -rad(settings.wristBend));
@@ -53,6 +54,14 @@ export function makeHand(rig, settings = HAND) {
         pos[k] = add(pos[j.parent], turn(rot[j.parent], sub(j.at, joints[j.parent].at)));
       }
     });
+  }
+
+  // Puppet mode: no stand. It moves freely, above the figure.
+  function float(base, wrist) {
+    const q = qmul(qmul(spin(X, rad(FRONT.roll) * now.tilt), spin(UP, rad(FRONT.yaw) * now.turn)), spin(Z, rad(FRONT.pitch)));
+    base.splice(0, 4, ...q);
+    const over = [DANCE.spot[0], FRONT.height + now.y * (now.y > 0 ? FRONT.rise : FRONT.sink), now.x * FRONT.reach];
+    wrist.splice(0, 3, ...sub(over, turn(q, [FRONT.over, 0, 0])));
   }
 
   // Where a point on the skin is now.
@@ -112,6 +121,7 @@ export function makeHand(rig, settings = HAND) {
   place();
   return {
     joints, local, rot, pos, post, now, skin, update,
+    float(on) { floating = on; place(); },
     // Back to the resting shape at once. Only for when nobody can see it.
     reset() {
       Object.assign(now, restPose()); Object.assign(felt, restPose());

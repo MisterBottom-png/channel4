@@ -51,7 +51,10 @@ export function makeLook(canvas, settings) {
   edge.position.set(9, 6, -5);
   const across = new THREE.DirectionalLight(0xd6dae2, 0.75);
   across.position.set(9, 4, 7);
-  scene.add(key, key.target, edge, across, rim, rimLow);
+  // These stay where they are as seen by the viewer, wherever the view goes.
+  const lamps = new THREE.Group();
+  lamps.add(edge, across, rim, rimLow);
+  scene.add(key, key.target, lamps);
 
   const NOISE = `
     float hash(vec2 v){ vec3 p = fract(vec3(v.xyx) * .1031); p += dot(p, p.yzx + 33.33); return fract((p.x + p.y) * p.z); }
@@ -351,8 +354,9 @@ export function makeLook(canvas, settings) {
   }
 
   // The view: how near, what it looks at, how high it stands and how far round.
-  const WIDE = { near: 1, x: 0.15, y: 3.5, high: 0.13, side: -0.1 };
+  const WIDE = { near: 1, x: 0.15, y: 3.5, high: 0.13, side: -0.1, round: 0, room: 5.1 };      // `round`: turned about the figure, `room`: half the width it needs
   const focus = new THREE.Vector3(), away = new THREE.Vector3(), shot = { ...WIDE }, turning = {};
+  let flipped = false, roomy = [24, 5];
   let goal = WIDE, drawnAt = 0;
   let full = 24, pixel = 0.01, ratio = Math.min(globalThis.devicePixelRatio || 1, 1.75), quality = 2;
   // `bottom` is how many pixels the controls cover: the sculpture sits above.
@@ -364,7 +368,8 @@ export function makeLook(canvas, settings) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     const half = Math.tan(camera.fov * Math.PI / 360);
-    full = Math.max(4.95 / (half * free), 5.1 / (half * camera.aspect));      // fit height and width
+    roomy = [4.95 / (half * free), 1 / (half * camera.aspect)];
+    full = Math.max(roomy[0], roomy[1] * 5.1);      // fit height and width
     pixel = 2 * half * full / (h * ratio);
     camera.setViewOffset(w, h, 0, bottom / 2, w, h);
     finish.resize(Math.round(w * ratio), Math.round(h * ratio));
@@ -384,21 +389,27 @@ export function makeLook(canvas, settings) {
       turning[k] = (v - w * t) * e;
     }
     focus.set(shot.x, shot.y, 0);
-    away.set(shot.side, shot.high, 1).normalize();
+    away.set(shot.side, shot.high, 1).normalize().applyAxisAngle(THREE.Object3D.DEFAULT_UP, shot.round);
   }
   function moveCamera(time, calm) {
     clock.value = calm ? 0 : time;
     glide(Math.min(Math.max(time - drawnAt, 0), 0.1));
     drawnAt = time;
     key.target.position.y = 3.4 + (shot.y - WIDE.y) * 0.8;      // the light follows it up
-    const far = full * shot.near;
+    const far = Math.max(roomy[0], roomy[1] * shot.room) * shot.near;
     const a = calm ? 0 : Math.sin(time * 0.11) * 0.035, b = calm ? 0 : Math.sin(time * 0.083) * 0.012;
     camera.position.copy(away).applyAxisAngle(THREE.Object3D.DEFAULT_UP, a).multiplyScalar(far).add(focus);
     camera.position.y = Math.max(0.5, camera.position.y + b * far);
     camera.lookAt(focus);
-    backdrop.rotation.y = Math.atan2(camera.position.x - focus.x, camera.position.z - focus.z);
+    lamps.rotation.y = backdrop.rotation.y = Math.atan2(camera.position.x - focus.x, camera.position.z - focus.z);
   }
 
+  // Puppet mode: the big hand floats, and the picture can be flipped like a mirror.
+  function setFront(on, flip = false) {
+    post.visible = foot.visible = base.visible = !on;
+    flipped = on && flip;
+    finish.flip(flipped);
+  }
   function setPost(p) {
     post.rotation.z = p.lean;
     bendFoot(p.lean);
@@ -417,7 +428,7 @@ export function makeLook(canvas, settings) {
   function drawShadow() {
     castHow.value = level ? 0 : 0.5;
     if (level || wake.value < 0.005) return;
-    caster.position.set(4.2, 4.6, 29 - 8 * wake.value);      // it grows as the figure wakes
+    caster.position.set(4.2, 4.6, 29 - 8 * wake.value).applyAxisAngle(THREE.Object3D.DEFAULT_UP, shot.round);      // it grows as the figure wakes
     caster.lookAt(0.2, 0.7 + shot.y, 0);
     caster.updateMatrixWorld();
     castBy.value.copy(HALF).multiply(caster.projectionMatrix).multiply(caster.matrixWorldInverse);
@@ -448,7 +459,7 @@ export function makeLook(canvas, settings) {
   const spot = new THREE.Vector3();
   function toScreen(p) {
     spot.set(...p).project(camera);
-    return [(spot.x + 1) / 2 * canvas.clientWidth, (1 - spot.y) / 2 * canvas.clientHeight];
+    return [((flipped ? -spot.x : spot.x) + 1) / 2 * canvas.clientWidth, (1 - spot.y) / 2 * canvas.clientHeight];
   }
   // Slow devices: softer shadows and mirror first and none on the wall, then no
   // bleeding of light and rougher edges, then no mirror, then fewer pixels.
@@ -463,7 +474,7 @@ export function makeLook(canvas, settings) {
   }
   resize();
   setWake(0);
-  return { scene, camera, renderer, addModel, makeLines, drawLines, resize, moveCamera, setShot, setPost, setWake, setMood, toScreen, easeLoad,
+  return { scene, camera, renderer, addModel, makeLines, drawLines, resize, moveCamera, setShot, setPost, setFront, setWake, setMood, toScreen, easeLoad,
     get mood() { return mood; }, get eyes() { return camera.position; },
     render(time = 0) {
       renderer.shadowMap.needsUpdate = true;

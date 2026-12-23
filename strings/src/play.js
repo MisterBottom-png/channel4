@@ -10,13 +10,15 @@ import { makeActor, makeWill, waking, smooth, follow } from './moves.js';
 import { makeMind } from './mind.js';
 import { makeBond } from './bond.js';
 import { makeDancer } from './dance.js';
+import { tieFront } from './front.js';
 import { makeDuet } from './duet.js';
 import { clamp, add, sub, scale, length } from './math.js';
 
 export const STEP = 1 / PUPPET.rate;
 
 export function makePlay(rig, bond = makeBond()) {
-  const hand = makeHand(rig.hand), strings = tieStrings(rig, hand);
+  const hand = makeHand(rig.hand), forty = tieStrings(rig, hand);
+  let strings = forty, front = false;
   hand.setTies(strings.map((s) => s.hand));
   const puppet = makePuppet(rig.figure, strings, START), ropes = makeRopes(strings.length);
   const story = makeStory(), actor = makeActor(puppet), will = makeWill(puppet), mind = makeMind(puppet), s = story.state;
@@ -25,7 +27,8 @@ export function makePlay(rig, bond = makeBond()) {
   // What there is to hear: how things are now, and what happened since last asked.
   const heard = { stage: s.stage, wake: 0, strain: 0, warm: 0, light: 1, x: 0, breath: 0, air: 0, tight: [0, 0, 0, 0, 0] };
   let events = [], sinking = 0, fallen = false, height = null, down = [true, true];
-  const holders = [0, 1, 2, 3, 4].map((f) => strings.flatMap((t, k) => (t.hand.finger === f ? [k] : [])));
+  const holding = () => [0, 1, 2, 3, 4].map((f) => strings.flatMap((t, k) => (t.hand.finger === f ? [k] : [])));
+  let holders = holding();
   const happen = (kind, x, more) => { if (events.length < 200) events.push({ kind, x, ...more }); };
   // Which fingers are pulled, how brightly their strings shine, and how far
   // each string hung loose when the big hand came down again.
@@ -123,6 +126,12 @@ export function makePlay(rig, bond = makeBond()) {
     made.sounds.forEach((kind) => happen(kind, puppet.bodies[0].x[0]));
     return made;
   }
+  // Puppet mode: only the visitor's hand.
+  function free() {
+    const made = dancer.step(STEP, { now: hand.now, own: [0, 0, 0, 0, 0], eyes: mind.toward(you) });
+    made.sounds.forEach((kind) => happen(kind, puppet.bodies[0].x[0]));
+    return made;
+  }
   // The strings take it up again: they were long enough to stand, and shorten.
   function hoist() {
     if (!loose) loose = puppet.lines.map((l, k) => Math.max(0, length(sub(state.anchors[k], puppet.tie(k))) - l.length + (state.pulls[k] ?? 0)));
@@ -152,6 +161,31 @@ export function makePlay(rig, bond = makeBond()) {
     begin();
   }
 
+  // Puppet mode on or off. It starts over either way. The parts of the strings
+  // are changed in place, so everything that draws them keeps working.
+  const usual = puppet.lines.map(({ part, at, length: long }) => ({ part, at, length: long }));
+  let few = null;
+  function puppetMode(on) {
+    front = false;
+    hand.float(false);
+    strings = forty; holders = holding();
+    puppet.lines.forEach((l, k) => Object.assign(l, usual[k]));
+    hand.setTies(forty.map((t) => t.hand));
+    story.restart(); again();
+    if (!on) return;
+    front = true;
+    hand.float(true);
+    few ??= tieFront(rig, hand);
+    strings = few; holders = holding();
+    hand.setTies(few.map((t) => t.hand));
+    ropes.clear(); torn = [];
+    puppet.lines.forEach((l, k) => { if (few[k]) Object.assign(l, { part: few[k].part, at: sub(few[k].at, rig.figure.parts[few[k].part].centre), length: 1, cut: false }); else l.cut = true; });
+    state = hand.update(restPose(), STEP);
+    story.jump('puppet');
+    dancer.begin(true); dancing = true;
+    dancer.step(STEP, { now: hand.now, own: [0, 0, 0, 0, 0], eyes: mind.toward(you) });
+  }
+
   function advance(pose) {
     clock += STEP;
     let muscles = { strength: 0, pose: {}, drag: [0, 0], fingers: [0, 0, 0, 0, 0], grips: [] };
@@ -169,8 +203,8 @@ export function makePlay(rig, bond = makeBond()) {
       muscles = { ...muscles, strength: 0.4, pose: HANGING, breath: clock * 3.1, air: 0.9 };
       muscles = mind.express(muscles, attention(muscles), STEP);
     }
-    if (s.stage !== 'dancing') dancing = false;
-    const fresh = notes(), made = s.stage === 'dancing' ? dance(fresh) : null;
+    if (s.stage !== 'dancing' && !front) dancing = false;
+    const fresh = notes(), made = s.stage === 'dancing' ? dance(fresh) : front ? free() : null;
     if (made) { muscles.breath = made.breath; muscles.fingers = duet.own.map((c, f) => follow(bent[f], c * 0.6, 9, STEP)); }
     lift = s.stage === 'dancing' ? DANCE.hand * smooth(s.time / DANCE.rise) : s.stage === 'lifted' ? DANCE.hand * (1 - smooth(s.time / STORY.lifted)) : 0;
     puppet.setMuscles(muscles.strength, muscles.pose);
@@ -202,7 +236,7 @@ export function makePlay(rig, bond = makeBond()) {
     if (s.runs !== runs) again();                // dark is over
     return { snaps };
   }
-  return { hand, puppet, strings, mind, duet, dancer, lit, get dancing() { return dancing; }, get bond() { return bond; }, begin,
+  return { hand, puppet, get strings() { return strings; }, puppetMode, get front() { return front; }, mind, duet, dancer, lit, get dancing() { return dancing; }, get bond() { return bond; }, begin,
     // Start over now, and from here on remember in `other`, if given.
     restart(other = bond) { bond = other; story.restart(); again(); },
     // Nobody is there: it hangs and never wakes, however the hand drifts.

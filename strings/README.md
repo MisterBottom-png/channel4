@@ -42,6 +42,22 @@ Then it plays short tunes and waits for you to pull the same fingers.
 There are almost no words on screen: a moving ring or a drawn hand shows what to
 do. The buttons in the corner step back when nobody moves.
 
+## Puppet mode
+
+Press "String puppet" on the start screen, or open the page with `#puppet` at
+the end. The figure stands facing you, with no story and no ending.
+
+| Your hand | The puppet |
+|---|---|
+| Thumb, little finger | the arm on that side |
+| Index, ring finger | the leg on that side |
+| Middle finger | bends over |
+| Sideways, up, down | goes along, hangs in the air, crouches |
+| Turn, lean | turns, leans |
+
+It works like a mirror, with either hand. Without a camera it works with mouse,
+touch and keys. Press Esc or the cross to leave.
+
 ## Gallery mode
 
 Press "Gallery" on the start screen, or open the page with `#gallery` at the
@@ -73,7 +89,8 @@ Pictures from the browser tests land in `tests/pictures/`.
 - `src/play.js`: joins hand, figure, strings and story. No drawing.
 - `src/bond.js`: what it remembers. `src/mind.js`: where it looks, and fear.
 - `src/look.js`, `finish.js`: the scene, and the last touches on each picture.
-- `src/dance.js`: the figure on its feet. `src/duet.js`: the tunes.
+- `src/front.js`: puppet mode: its strings, and which hand is up.
+- `src/dance.js`: the figure on its feet, in the story and in puppet mode. `src/duet.js`: the tunes.
 - `src/view.js`: where the view stands in each part of the story.
 - `src/guide.js`: shows what to do without words. `src/gallery.js`: gallery mode.
 - `src/camera.js`, `tracker.js`, `handpose.js`: from the camera to a hand pose.

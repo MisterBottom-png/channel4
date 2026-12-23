@@ -14,6 +14,7 @@ import { makeLeader } from './handpose.js';
 import { makeSoundSwitch } from './sound.js';
 import { makeShown } from './shown.js';
 import { makeGuide, showGuide } from './guide.js';
+import { makeSide } from './front.js';
 import { shotFor } from './view.js';
 import { makeGallery, makeScreen } from './gallery.js';
 
@@ -59,6 +60,7 @@ async function start() {
   // What is under a point on screen: a finger 0-4, 'wrist', or 'palm' for the
   // rest of the hand and empty space.
   function pick(x, y) {
+    const front = play.front;
     let best = 'palm', near = Infinity;
     for (let f = 0; f < 5; f++) {
       const pts = [3 + f * 3, 4 + f * 3].map((k) => look.toScreen(hand.pos[k])).concat([look.toScreen(hand.tips()[f])]);
@@ -70,6 +72,7 @@ async function start() {
       }
     }
     if (near < Math.max(20, canvas.clientHeight * 0.026)) return best;
+    if (front) return 'palm';                       // the wrist is behind the hand
     const [ax, ay] = look.toScreen(hand.pos[0]), [bx, by] = look.toScreen(hand.pos[1]);
     const dx = bx - ax, dy = by - ay, size = Math.hypot(dx, dy) || 1;
     const t = ((x - ax) * dx + (y - ay) * dy) / size, off = Math.abs((x - ax) * dy - (y - ay) * dx) / size;
@@ -86,7 +89,7 @@ async function start() {
   // Words only when something is wrong or needs an answer. Hints are quiet.
   const say = (text, kind = '') => { note.textContent = text; note.className = text ? kind : 'gone'; };
 
-  let playing = false, gallery = null, worked = false, retry = 0, followed = 0, untouched = 0;
+  let playing = false, side = null, jump = false, gallery = null, worked = false, retry = 0, followed = 0, untouched = 0;
   const failed = () => camera.state === 'failed';
   const camera = makeCamera((state, text) => {
     const on = state === 'on', wanted = on || state === 'asking' || state === 'loading';
@@ -159,6 +162,38 @@ async function start() {
     controls.hidden = nav.hidden = true;
     fit();
   }
+  // Puppet mode: seen from the front, no story. `side` knows which hand is up.
+  function openPuppet() {
+    side = makeSide();
+    play.puppetMode(true);
+    shown.take(); shown.take();
+    document.body.classList.add('front');
+    leave.hidden = false;
+    leave.setAttribute('aria-label', 'Leave puppet mode');
+    turnRound();
+    enter(canCamera);
+  }
+  function turnRound() {
+    jump = true;
+    look.setFront(!!side, side?.state.flip);
+    document.body.classList.toggle('flipped', !!side?.state.flip);
+  }
+  function closePuppet() {
+    if (!side) return;
+    side = null;
+    playing = false;
+    if (!['off', 'failed'].includes(camera.state)) camera.stop();
+    play.puppetMode(false);
+    shown.take(); shown.take();
+    document.body.classList.remove('front');
+    turnRound();
+    leave.setAttribute('aria-label', 'Leave gallery mode');
+    leave.hidden = controls.hidden = nav.hidden = seen.hidden = true;
+    begin.hidden = false;
+    say('');
+    fit();
+  }
+  const closeMode = () => { closeGallery(); closePuppet(); };
   function visit(dt) {
     const present = camera.state === 'on' && !!camera.points || pointer.pose.present;
     const event = gallery.step(dt, { present, stage: story.state.stage });
@@ -172,8 +207,9 @@ async function start() {
   document.getElementById('use-camera').addEventListener('click', () => enter(true));
   document.getElementById('use-touch').addEventListener('click', () => enter(false));
   document.getElementById('use-gallery').addEventListener('click', openGallery);
-  leave.addEventListener('click', closeGallery);
-  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGallery(); });
+  document.getElementById('use-puppet').addEventListener('click', openPuppet);
+  leave.addEventListener('click', closeMode);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMode(); });
   cameraButton.addEventListener('click', () => (['off', 'failed'].includes(camera.state) ? camera.start() : camera.stop()));
   // The buttons in the corner step back when nobody needs them. On a touch
   // screen in a gallery only a touch in that corner brings the way out.
@@ -184,7 +220,9 @@ async function start() {
   fit();
 
   const advance = () => {
-    const pose = lead(camera.pose, STEP);
+    let pose = lead(camera.pose, STEP);
+    // As in a mirror: your right is the right of the picture.
+    if (side) pose = { ...pose, x: pose.x * side.sign, turn: pose.turn * side.sign, tilt: pose.tilt * side.sign };
     play.advance(gallery?.state.stage === 'waiting' && !pose.present ? gallery.drift() : pose);
     shown.take();
   };
@@ -194,6 +232,7 @@ async function start() {
     document.body.classList.toggle('still', untouched > 3);
     if (!playing) { show(guide.step(dt, { on: false, pose: pointer.pose }), calm.matches); return; }
     camera.look();
+    if (side?.step(dt, camera.points)) turnRound();
     if (gallery) visit(dt);
     const on = camera.state === 'on', waiting = gallery?.state.stage === 'waiting';
     if (on && !gallery) {
@@ -205,7 +244,7 @@ async function start() {
     else if (guide.now.what === 'raise' && note.textContent !== NO_HAND) say(NO_HAND, 'quiet');
     if (failed() && pointer.touched && !gallery) say('');
     show(guide.step(dt, { on: !ends() && (on || camera.state === 'off' || (failed() && !gallery)), camera: on, seen: on && !!camera.points,
-      busy: pointer.pose.present, pose: on ? camera.pose : pointer.pose, rest: story.state.stage === 'pulling', invite: waiting, ask: play.duet.ask }), calm.matches);
+      busy: pointer.pose.present, pose: on ? camera.pose : pointer.pose, rest: story.state.stage === 'pulling' && !side, invite: waiting, ask: play.duet.ask }), calm.matches);
   }
   // `share`: how far the picture is between the last two steps.
   function draw(time, share = 1) {
@@ -216,8 +255,9 @@ async function start() {
     showFigure(now);
     look.setPost(now.post);
     // In the dark between two rounds the view jumps back, unseen.
-    look.setShot(shotFor(play, calm.matches), calm.matches || story.light() === 0 || (play.story.state.stage === 'hanging' && story.state.time < 0.1));
-    look.setWake(story.glow(), story.light() * (gallery?.state.room ?? 1));
+    look.setShot(shotFor(play, calm.matches), calm.matches || jump || story.light() === 0 || (play.story.state.stage === 'hanging' && story.state.time < 0.1));
+    look.setWake(story.glow(), story.light() * (gallery?.state.room ?? side?.state.dim ?? 1));
+    jump = false;
     look.moveCamera(time, calm.matches);
     look.drawLines(now.lines);
     look.setMood(play.trust);
@@ -251,10 +291,11 @@ async function start() {
   requestAnimationFrame(frame);
   // A machine set up for a show can open the page with #gallery at the end.
   if (location.hash === '#gallery') openGallery();
+  if (location.hash === '#puppet') openPuppet();
 
   // For the browser tests only.
   if (location.hash === '#test') {
-    window.strings = { play, story, hand, puppet, strings: play.strings, look, pointer, pick, sound, camera, guide, get gallery() { return gallery; },
+    window.strings = { play, story, hand, puppet, strings: play.strings, look, pointer, pick, sound, camera, guide, get side() { return side; }, get gallery() { return gallery; },
       pause() { running = false; }, setWake(w) { story.state.wake = w; },
       run(steps) { for (let i = 0; i < steps; i++) advance(); draw(0); } };
   }

@@ -105,6 +105,26 @@ export const DANCE = {
   step: 0.34,            // seconds for one step
   beat: 1.9,             // seconds for one slow sway
 };
+// Puppet mode: seen from the front, each finger over the limb it moves.
+export const FRONT = {
+  // Finger (-1 is the palm), part, where on it, how far back along the finger.
+  ties: [
+    [0, 'hand.L', [1.57, 3.25, 0.8]], [0, 'forearm.L', [1.2, 3.62, 0.1], 0.35],
+    [1, 'thigh.L', [0.46, 1.65, 0.4]], [1, 'foot.L', [0.55, 0.25, 0.4], 0.3],
+    [2, 'head', [0.24, 5.2, 0.1]], [2, 'head', [-0.24, 5.2, 0.1], 0.1], [2, 'chest', [0, 4.45, -0.3], 0.6],
+    [3, 'thigh.R', [-0.46, 1.65, 0.4]], [3, 'foot.R', [-0.55, 0.25, 0.4], 0.3],
+    [4, 'hand.R', [-1.57, 3.25, 0.8]], [4, 'forearm.R', [-1.2, 3.62, 0.1], 0.35],
+    [-1, 'chest', [0.5, 4.4, 0]], [-1, 'chest', [-0.5, 4.4, 0]], [-1, 'pelvis', [0, 2.9, -0.3]],
+  ],
+  height: 7.45,          // how high the big hand is
+  over: -2.9,            // this point along the hand is over the figure
+  pitch: 30,             // how far its fingers point down
+  reach: 1.7,            // how far it goes to each side
+  rise: 1.25, sink: 1.75,       // and up and down
+  yaw: 34, roll: 24,     // turning and leaning of the big hand...
+  turn: 105, lean: 24,   // ...and of the figure
+  sure: [0.35, 1.5],     // seconds to be sure which hand it is: at first, and later
+};
 // First you play with it, then it plays a few notes and waits for them back.
 export const DUET = {
   free: [10, 20],        // seconds of free play: at least, and at most

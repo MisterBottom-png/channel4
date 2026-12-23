@@ -25,7 +25,7 @@ export function makeFinish(renderer) {
     vec3 t(float x, float y){ return texture2D(from, at + vec2(x, y) * dot_).rgb; }
     void main(){ gl_FragColor = vec4((t(0., 0.) * 4. + (t(-1., 0.) + t(1., 0.) + t(0., -1.) + t(0., 1.)) * 2. + t(-1., -1.) + t(1., -1.) + t(-1., 1.) + t(1., 1.)) / 16., 1.); }`,
   { from: down.uniforms.from, dot_: down.uniforms.dot_ }, { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, transparent: true });
-  const last = pass(`varying vec2 at; uniform sampler2D from, soft; uniform float light, time, wide;
+  const last = pass(`varying vec2 at; uniform sampler2D from, soft; uniform float light, time, wide, flip;
     float hash(vec2 v){ vec3 p = fract(vec3(v.xyx) * .1031); p += dot(p, p.yzx + 33.33); return fract((p.x + p.y) * p.z); }
     // Film-like: bright light rolls off gently instead of clipping (ACES, fitted by S. Hill).
     vec3 film(vec3 c){
@@ -34,14 +34,15 @@ export function makeFinish(renderer) {
       return clamp(mat3(1.60475, -.10208, -.00327, -.53108, 1.10813, -.07276, -.07367, -.00605, 1.07602) * c, 0., 1.);
     }
     void main(){
-      vec3 c = texture2D(from, at).rgb + texture2D(soft, at).rgb * .075;
+      vec2 see = vec2(mix(at.x, 1. - at.x, flip), at.y);
+      vec3 c = texture2D(from, see).rgb + texture2D(soft, see).rgb * .075;
       vec2 off = (at - vec2(.5, .52)) * vec2(min(wide, 1.7), 1.15);
       c *= mix(1., .34, smoothstep(.25, 1.15, length(off)));
       c = film(c * light);
       c = mix(c * 12.92, 1.055 * pow(max(c, 0.), vec3(1. / 2.4)) - .055, step(.0031308, c));
       float l = dot(c, vec3(.3, .6, .1)), g = hash(gl_FragCoord.xy + fract(time) * 719.) - .5;
       gl_FragColor = vec4(c + g * mix(.016, .034, smoothstep(0., .4, l) * smoothstep(1., .5, l)) * smoothstep(0., .02, light), 1.);
-    }`, { from: { value: scene.texture }, soft: { value: small[0].texture }, light: { value: 1 }, time: { value: 0 }, wide: { value: 1 } });
+    }`, { from: { value: scene.texture }, soft: { value: small[0].texture }, light: { value: 1 }, time: { value: 0 }, wide: { value: 1 }, flip: { value: 0 } });
 
   function run(material, from, to) {
     quad.material = material;
@@ -52,6 +53,7 @@ export function makeFinish(renderer) {
   let bleed = true;
   return {
     target: scene,
+    flip(on) { last.uniforms.flip.value = on ? 1 : 0; },
     resize(w, h) {
       scene.setSize(w, h);
       small.forEach((t, i) => t.setSize(Math.max(1, w >> (i + 1)), Math.max(1, h >> (i + 1))));

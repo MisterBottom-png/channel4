@@ -28,6 +28,8 @@ export function makeStory(settings = STORY) {
       if (seen.danced || s.time >= settings.dance) go('lifted');
     }
     if (s.stage === 'lifted' && s.time >= settings.lifted) { go('pulling'); s.calm = s.feet = s.strain = 0; }
+    // Puppet mode has no story: only how lively it is.
+    if (s.stage === 'puppet') s.warm = clamp(s.warm + (clamp(seen.speed / 1.1, 0, 1) - s.warm) * dt / 2.5, 0, 1);
     if (s.stage === 'pulling') return pulling(seen, dt);
     if (s.stage === 'setdown' && s.time >= settings.lower + settings.stand + settings.look + settings.walk) go('dark');
     if (s.stage === 'broken' && s.time >= settings.fall) go('dark');
@@ -69,10 +71,10 @@ export function makeStory(settings = STORY) {
 
   // How bright the whole scene is, 0 to 1.
   const light = () => (s.stage === 'dark' ? clamp(1 - s.time / settings.fadeOut, 0, 1)
-    : s.stage === 'hanging' && s.runs ? clamp(s.time / settings.fadeIn, 0, 1) : 1);
+    : (s.stage === 'hanging' && s.runs) || s.stage === 'puppet' ? clamp(s.time / settings.fadeIn, 0, 1) : 1);
   // The orange glow follows the wake value, and dies when it breaks.
   // While it dances the glow grows with what they do together.
-  const glow = () => (s.stage === 'hanging' || s.stage === 'waking' ? s.wake * 0.6 : s.stage === 'dancing' ? 0.6 + 0.3 * s.warm
+  const glow = () => (s.stage === 'puppet' ? 0.62 + 0.38 * s.warm : s.stage === 'hanging' || s.stage === 'waking' ? s.wake * 0.6 : s.stage === 'dancing' ? 0.6 + 0.3 * s.warm
     : s.stage === 'lifted' ? 0.6 + 0.3 * s.warm + (0.4 - 0.3 * s.warm) * clamp(s.time / settings.lifted, 0, 1) : s.stage === 'broken' ? s.wake * clamp(1 - s.time / 2.5, 0, 1) : s.stage === 'dark' && s.last === 'broken' ? 0 : s.wake);
 
   return { state: s, update, restart, light, glow, tune(changes) { own = { ...settings, ...changes }; },

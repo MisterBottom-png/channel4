@@ -434,6 +434,49 @@ const jobs = {
     await page.waitForFunction(() => strings.guide.now.what === 'pull', null, { timeout: 20000 });
     assert.deepEqual(errors, []);
   },
+  async 'puppet mode: a hand in the camera moves him, as in a mirror, and it can be left'(browser, base) {
+    const { page, errors } = await open(browser, base, {}, pretendCamera);
+    await loaded(page);
+    await page.evaluate(() => { for (let i = 0; i < 6; i++) strings.look.easeLoad(); filmHand(); });
+    await page.click('#use-puppet');
+    await page.waitForFunction(() => strings.camera.state === 'on' && strings.camera.points, null, { timeout: 60000 });
+    assert.equal(await page.evaluate(() => strings.story.state.stage), 'puppet');
+    // Its thumb is on the same side as the visitor's, on screen.
+    await page.waitForFunction(() => strings.side.state.seen && strings.side.state.dim === 1, null, { timeout: 30000 });
+    const thumbs = await page.evaluate(() => { const [t, l] = [0, 4].map((f) => strings.look.toScreen(strings.hand.tips()[f])[0]), p = strings.camera.points; return [t < l, 1 - p[5].x < 1 - p[17].x]; });
+    assert.equal(thumbs[0], thumbs[1]);
+    await page.evaluate(() => { let last = null; film.read = 0; const look = () => { const p = strings.camera.points; if (p && p !== last) { last = p; film.read++; } requestAnimationFrame(look); }; look(); });
+    await page.waitForFunction(() => film.read > 13, null, { timeout: 45000 });
+    const middle = await page.evaluate(() => strings.look.toScreen(strings.puppet.bodies[0].x)[0]);
+    await page.evaluate(() => { film.x = 0.32; });               // to the visitor's right
+    await page.waitForFunction((x) => strings.look.toScreen(strings.puppet.bodies[0].x)[0] > x + 40, middle, { timeout: 45000 });
+    await page.evaluate(() => { film.curled = 1; });             // the index finger: one leg
+    await page.waitForFunction(() => { const [l, r] = ['L', 'R'].map((k) => strings.puppet.jointAt(strings.puppet.parts.findIndex((p) => p.name === `foot.${k}`))[1]); return l > r + 0.6; }, null, { timeout: 45000 });
+    await shot(page, 'puppet-camera');
+    await page.click('#leave');
+    assert.deepEqual(await page.evaluate(() => [strings.story.state.stage, strings.camera.state, strings.play.front, strings.puppet.lines.filter((l) => !l.cut).length]), ['hanging', 'off', false, 40]);
+    assert.ok(await page.isVisible('#use-puppet') && await page.isHidden('#leave'));
+    assert.deepEqual(errors.filter((e) => !/^(W\d{4}|INFO|WARNING|I\d{4})/.test(e)), []);
+  },
+  async 'puppet mode: refused the camera, the buttons work, and the row matches the hand'(browser, base) {
+    const { page } = await open(browser, base, { viewport: { width: 390, height: 844 } }, () => {
+      navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException('no', 'NotAllowedError'));
+    });
+    await loaded(page);
+    await page.evaluate(() => { for (let i = 0; i < 6; i++) strings.look.easeLoad(); });
+    await page.click('#use-puppet');
+    await page.waitForFunction(() => strings.camera.state === 'failed');
+    const x = await page.evaluate(() => [0, 1, 2, 3, 4].map((f) => [document.querySelector(`[data-finger="${f}"]`).getBoundingClientRect().x, strings.look.toScreen(strings.hand.tips()[f])[0]]));
+    for (let f = 0; f < 4; f++) assert.equal(x[f][0] < x[f + 1][0], x[f][1] < x[f + 1][1], `button ${f}: ${JSON.stringify(x)}`);
+    const b = await page.locator('button[data-finger="0"]').boundingBox();
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+    await page.mouse.down();
+    await page.waitForFunction(() => { const [l, r] = ['L', 'R'].map((k) => strings.puppet.bodies[strings.puppet.parts.findIndex((p) => p.name === `hand.${k}`)].x[1]); return l > r + 1.5; }, null, { timeout: 30000 });
+    await page.mouse.up();
+    await shot(page, 'puppet-touch');
+    await page.keyboard.press('Escape');
+    assert.ok(await page.isVisible('#use-puppet') && await page.isHidden('#controls'));
+  },
   async 'gallery: it waits, a raised hand begins it, and it can be left'(browser, base) {
     const { page, errors } = await open(browser, base, {}, pretendCamera);
     await loaded(page);

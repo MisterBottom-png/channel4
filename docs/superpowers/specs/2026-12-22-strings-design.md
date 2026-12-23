@@ -152,6 +152,21 @@ The view moves too: nearer when it wakes, wide for the dance, low for the
 fight, down to the floor when it breaks, far back when it walks away. With
 reduced motion it only changes between two still views.
 
+## Puppet mode
+
+Only the playing, without the story. The view is from the front, the stand is
+gone, and the big hand floats above with its fingers toward the viewer.
+
+- **One finger, one part.** 14 strings instead of 40. Thumb and little finger
+  hold the arms, index and ring finger the legs, the middle finger the head and
+  back. Each finger is above the part it moves, and half a curl lifts half way.
+- **A mirror.** The visitor's thumb and the big hand's thumb are on the same
+  side of the picture. For that the finished picture is flipped for a right
+  hand. If the other hand comes up for 1.5 seconds, it changes in a short dark
+  moment. Without a camera it is a right hand.
+- **Weight.** Off the floor he trails behind the hand and swings slowly to rest.
+- The glow and the beat follow how lively he is. The memory is not touched.
+
 ## Gallery mode
 
 For a room with a big screen. One press starts it, full screen where allowed.
@@ -228,6 +243,7 @@ strings/
     bond.js       what it remembers from one time to the next
     play.js       joins hand, puppet and story into one step
     shown.js      blends steps, so movement is even on any screen
+    front.js      puppet mode: its strings, and which hand is up
     dance.js      the figure on its feet
     duet.js       the tunes: whose turn it is
     view.js       where the view stands in each part

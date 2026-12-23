@@ -8,6 +8,10 @@ const TALL = { near: 1.2, y: 4.8 };                 // the big hand is higher th
 
 export function shotFor(play, calm = false) {
   const { stage, time, wake, strain } = play.story.state;
+  if (stage === 'puppet') {
+    const y = clamp(play.hand.now.y, -1, 1);
+    return { near: 1.04, y: 4.7 + (calm ? 0 : 0.35 * y), x: DANCE.spot[0], high: 0.07, side: 0, round: -Math.PI / 2, room: 3.5 };
+  }
   if (calm) return stage === 'dancing' ? TALL : {};   // no moving view for those who asked for calm
   if (stage === 'waking') {                          // nearer, as it opens its eyes
     const w = smooth((wake - STORY.wakingAt) / 0.35);

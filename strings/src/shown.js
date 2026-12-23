@@ -17,7 +17,7 @@ export function makeShown(play) {
   const look = () => ({
     wrist: [...hand.pos[0]], local: hand.local.map((q) => [...q]), post: { ...hand.post },
     bodies: puppet.bodies.map((b) => ({ x: [...b.x], q: [...b.q] })),
-    anchors: play.state.anchors.map((a) => [...a]), pulls: [...play.state.pulls], shine: play.puppet.lines.map((l, k) => Math.max(l.tension / (l.tension + SOUND.tight * 3), 1.5 * (play.lit[play.strings[k].hand.finger] ?? 0))),
+    anchors: play.state.anchors.map((a) => [...a]), pulls: [...play.state.pulls], shine: play.puppet.lines.map((l, k) => Math.max(l.tension / (l.tension + SOUND.tight * 3), 1.5 * (play.lit[play.strings[k]?.hand.finger] ?? 0), play.front ? 0.35 : 0)),
     straight: play.dancing ? 0.15 : 1,
     grips: new Map(play.grips.map((g) => [g.k, { point: [...g.point], hold: g.hold }])),
     ropes: ropes.list().map((r) => ({ ...r, points: r.points.map((p) => [...p]) })),
