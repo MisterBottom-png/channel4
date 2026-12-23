@@ -70,6 +70,7 @@ void main(){
 const lakeVS = `varying vec3 vP;varying vec4 vM;uniform mat4 uMir;void main(){vP=position;vM=uMir*vec4(position,1.);gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`;
 const lakeFS = C => C + NIGHT + RIPPLES + GROUND + `varying vec3 vP;varying vec4 vM;uniform sampler2D tMir;uniform vec3 uDeep;
 void main(){
+  if(vP.z>123.)discard;                                  // this side of the stone ring there is the river
   vec3 d=vP-uCam;float l=length(d);vec3 v=d/l;vec2 w=vP.xz;
 #if WORLD>0
   vec3 g0=ground(vP,vM,tMir,-v,0.);float q0=length((w-uDeep.xy)*vec2(1.,.55));g0+=hue(vec3(.15,.6,1.05))*uDeep.z*(exp(-q0*q0*.022)*.7+exp(-q0*q0*.16));                        // something is coming up
@@ -302,13 +303,14 @@ export async function build(J, beast, gl, mat, cast, U, COMMON, tTree) {
     isles(w, k, A, B) { cast(true, add(solid, inst(shape[k].g, A.length / 4, { iM: A, iR: B }), mat(isleVS, isleFS(COMMON), { uStep: u(shape[k].st) }), 0, [w])); },
     kit: { inst, shape, sq, LA, JA, light, uSplash, uHit, turn, path, whale: oneMore, slotA: g => slot(g, lotus), slotB: g => slot(g, bells) },
     round(r, w) { place = w; whales.forEach(({ o }, i) => { o.visible = i < r.whales; }); fallU.uKind.value = r.fall; fall.visible = r.fall > 0; },
-    weather(amount, dark) { fallU.uAmt.value = amount; fallU.uDark.value = dark; }, lift: 0, side: 0, event: null, spark,
+    weather(amount, dark) { fallU.uAmt.value = amount; fallU.uDark.value = dark; }, lift: 0, side: 0, show: 200, spine: null, event: null, spark,
     flutter(at, t) { uF.value[nf].set(at.x, at.y, at.z, t); nf = (nf + 1) % NF; paper.visible = true; },
     // The whale waits under the lake, jumps, and swims over the visitor. ph is where it is on its way, in the same metres as d.
     // Once it has jumped it keeps going by itself, even if the visitor stops scrolling.
     move(d, time) {
       const gone = time - lastT, dt = Math.min(.1, Math.max(0, gone)); lastT = time; if (d > 118 || gone <= 0 || gone > .5) ph = d; else ph = Math.max(Math.min(ph, d), ph - dt * 15);      // it may hurry to keep up with you, but never faster than a big animal can
       if (ph < (place === 0 || place === 1 || place === 4 ? 90 : 118) && ph > 14) ph -= dt * 4.2;
+      if (place === 3) ph = world.show;                   // the dragon keeps its own time: see fly in worlds.js
       whales.forEach(({ w, o }, i) => { if (!o.visible) return; const [late, x, y, z, k] = POD[place === 2 ? i + 3 : i], a = ph + late; whaleAt(a, pos, WAYS[place]); whaleAt(a - .6, ahead, WAYS[place]); up.set(Math.sin(a * .11 + i) * .20, 1, 0); m.lookAt(pos, ahead, up); w.value.copy(m).scale(up.set(k, k, k)).setPosition(pos.add(up.set(x + world.side * sm(50, 64, a), y, z))); });
       const t = place === 2 || place === 3 ? -9 : (BREACH - ph) / 4.2; const sx = world.side - 10; uSplash.value.set(sx, NIGHTW, 27, t); ringAt(6, sx, 27, t, 3.2); ringAt(7, sx + 1, 30, t - 2.4, 2.6);
       uDeep.value.set(world.side - 11, 24, (place === 2 || place === 3 ? 0 : sm(99, 86, ph)) * (1 - sm(BREACH, BREACH - 9, ph))); world.lift = .44 * bump(ph, 67, 8);
@@ -320,7 +322,7 @@ export async function build(J, beast, gl, mat, cast, U, COMMON, tTree) {
       if (evening) { for (let i = 0; i < 5; i++) test(jelly(DA, DB, i, t, pos), 1.15 * DA[i * 4 + 3], 'jelly', i); if (best) { early.attributes.iT.setX(best.i, t); early.attributes.iT.needsUpdate = true; best.note = best.i * 2; } return best; }
       for (let i = 0; i < LA.length / 4; i++) test(pos.set(LA[i * 4], NIGHTW + .35 * LA[i * 4 + 2], LA[i * 4 + 1]), .8 * LA[i * 4 + 2], 'flower', i);
       for (let i = 0; i < JA.length / 4; i++) test(jelly(JA, JB, i, t, pos), 1.15 * JA[i * 4 + 3], 'jelly', i);
-      if (place === 3) { for (const a of [0, 3, 6, 9]) { whaleAt(ph + a, pos, WAYS[3]); if (pos.y > NIGHTW) test(pos, 2.6, 'whale', 0); } } else for (const z of [-3.6, -1.4, .8, 3]) { pos.set(0, 0, z).applyMatrix4(uWhale.value); if (pos.y > NIGHTW) test(pos, 3.6, 'whale', 0); }
+      if (place === 3) { if (world.spine) for (const i of [2, 9, 16, 24]) test(world.spine[i], 2.6, 'whale', 0); } else for (const z of [-3.6, -1.4, .8, 3]) { pos.set(0, 0, z).applyMatrix4(uWhale.value); if (pos.y > NIGHTW) test(pos, 3.6, 'whale', 0); }
       test(pos.set(0, 0, -5.2), 2.4, 'carving', 0);
       if (!best || look) return best; const { kind, i, at } = best;
       if (kind === 'flower') { const h = LB[i * 2]; lotus.attributes.iT.setX(i, t); lotus.attributes.iT.needsUpdate = true; spark(at.x, at.y + .3, at.z, t, h < .55 ? [1.5, .6, .9] : h < .8 ? [1, .7, 1.6] : [.6, 1.3, 1.5], .8 + .5 * LA[i * 4 + 2]); best.note = 8 - Math.round(LA[i * 4 + 2] * 2.6) + i % 3; }
@@ -335,9 +337,9 @@ export async function build(J, beast, gl, mat, cast, U, COMMON, tTree) {
 const BREACH = 85;                                       // the whale breaks the surface when ph gets here
 // where the whale is: [ph, x, y, z]
 const JUMP = [[125, -18, -34, -4], [100, -15, -30, 13], [90, -12.5, -19, 20], [83, -10, -5, 26], [76, -6.5, 8, 34], [69, -2, 15, 47], [62, 3, 17, 63], [54, 11, 16.5, 85], [46, 28, 16, 96], [38, 47, 17, 66], [29, 40, 20, 16], [20, 12, 25, -48], [9, -34, 31, -92], [0, -70, 34, -110]];
-// the other rounds: under the sea a pod comes out of the blue and passes over you, in the fire the dragon comes flying out of the dark sun and over your head
+// the other rounds: under the sea a pod comes out of the blue and passes over you, in the fire the dragon leaves its circle above the stone ring, swoops down in front of you, turns, and flies over your head and back to its circle
 const SEA = [[130, 26, 8, -90], [112, 20, 7, -46], [96, 11, 5, 4], [86, 4, 5, 28], [77, -3, 8, 44], [68, -4, 11, 62], [59, 3, 12, 82], [50, 16, 11, 100], [41, 38, 10, 78], [32, 40, 11, 30], [22, 20, 14, -24], [11, -16, 18, -66], [0, -44, 20, -96]];
-const COIL = [[134, 34, 74, -130], [120, 27, 62, -96], [108, 19, 48, -62], [98, 11, 36, -30], [90, 4, 26, -3], [83, -1, 17.5, 18], [78, -1.8, 13, 29], [74, -1.4, 12, 36], [70, -1, 13, 42], [65, -1, 13.5, 51], [60, -2, 14, 66], [54, -6, 15.5, 86], [46, -28, 17, 98], [38, -44, 18, 70], [30, -34, 17, 32], [22, -8, 19, 4], [13, 24, 22, -34], [0, 60, 30, -90]];
+const COIL = [[116, 40, 48, 44], [108, 42, 43, 20], [100, 32, 35, -10], [92, 14, 26, -26], [85, -4, 19, -16], [80, -5, 15, 8], [76, -2.6, 12.6, 28], [74, -1.4, 12, 36], [70, -1, 13, 42], [65, -1, 13.5, 51], [60, -2, 14, 66], [54, -6, 15.5, 86], [46, -28, 17, 98], [38, -44, 18, 70], [30, -34, 17, 32], [22, -8, 19, 4], [13, 24, 22, -34], [0, 60, 30, -90], [-12, 92, 42, -52], [-24, 86, 50, 6], [-48, 60, 52, 50]];
 export const dragon = (ph, o) => whaleAt(ph, o, COIL);
 function whaleAt(ph, o, WAY) {
   let i = 0; while (i < WAY.length - 2 && ph < WAY[i + 1][0]) i++; const a = WAY[i], b = WAY[i + 1], z = WAY[Math.max(0, i - 1)], c = WAY[Math.min(WAY.length - 1, i + 2)], h = b[0] - a[0], t = Math.min(1, Math.max(0, (ph - a[0]) / h)), t2 = t * t, t3 = t2 * t;
@@ -347,4 +349,4 @@ function whaleAt(ph, o, WAY) {
 const WAYS = [JUMP, JUMP, SEA, COIL, JUMP];
 // the way through, d metres before the carving: [sideways, height]
 const sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }, bump = (d, at, w) => Math.exp(-(((d - at) / w) ** 2));
-export function path(d) { const on = sm(5, 40, d); return [Math.sin(d * .068 + .2) * 4.4 * on, on * (-1.5 - 1.3 * bump(d, 98, 13) + 6.4 * bump(d, 66, 15) - 1.35 * bump(d, 31, 11) + 1.6 * sm(104, 120, d))]; }
+export function path(d) { const on = sm(5, 40, d); return [Math.sin(d * .068 + .2) * 4.4 * on, on * (-1.5 - 1.3 * bump(d, 98, 13) + 6.4 * bump(d, 66, 15) - 1.35 * bump(d, 31, 11) + 8.5 * sm(86, 120, d))]; }

@@ -155,7 +155,7 @@ const cubeFS = `uniform float uClip;varying vec3 vP,vQ,vI;varying float vT;void 
   vec3 r=reflect(-V,n);float y=level(vP+r*3.)*1.,s=smoothstep(.12,.02,abs(fract(y)-.5));gl_FragColor=vec4(((t*1.3+vec3(.5))*smoothstep(w,w*.4,1.-e)*.95+t*(exp(-(1.-e)*6.)*.13+.012)+fr*(vec3(.06,.07,.10)+tube(floor(y))*s*.25))*(1.+3.*vT)*exp(-l*.008)*smoothstep(1.,4.,l),1.);}`;
 const spurtVS = `attribute vec4 iM,iS;varying vec2 vQ;varying vec3 vC,vP;uniform float uTime,uReach,uHome;void main(){float per=3.4+2.*fract(iM.x*7.1),cy=uTime/per+fract(iM.x*3.7+iM.z*1.3),t=(fract(cy)*per-iS.w*1.1),on=step(0.,t),a=iS.x*6.2832,pw=iM.w*(.6+.6*fract(floor(cy)*.37+iM.x));vec3 c=iM.xyz+vec3(cos(a),0.,sin(a))*iS.y*1.5*max(t,0.)*sqrt(pw)*.5+vec3(0.,(3.2+3.4*iS.z)*sqrt(pw)*t-3.2*t*t,0.);float s=(.05+.12*iS.y*iS.y)*(.6+.4*pw)*on*uHome*smoothstep(0.,6.,uReach-length(iM.xyz));
   vec3 r=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),u=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);vP=c+(r*position.x+u*position.y)*s;vQ=position.xy;vC=mix(vec3(5.,2.2,.45),vec3(2.4,.30,.02),clamp(t*.7,0.,1.))*step(iM.y-.1,c.y);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
-const spurtFS = `uniform float uClip;varying vec2 vQ;varying vec3 vC,vP;void main(){float r=dot(vQ,vQ);if(r>1.||vP.y<uClip||port(vP)<0.)discard;gl_FragColor=vec4(vC*(exp(-r*5.)*.22+exp(-r*26.)*1.5)*(1.-r),1.);}`;
+const spurtFS = `uniform float uClip;varying vec2 vQ;varying vec3 vC,vP;void main(){float r=dot(vQ,vQ);if(r>1.||vP.y<uClip)discard;gl_FragColor=vec4(vC*(exp(-r*5.)*.22+exp(-r*26.)*1.5)*(1.-r),1.);}`;
 // what comes out of its mouth: puffs that start small and white hot, and grow and cool as they fly
 const breathVS = `attribute vec4 iS;varying vec2 vQ;varying vec3 vI,vP;uniform vec3 uMouth,uAim;uniform float uTime,uFire;void main(){float t=fract(iS.w+uTime*.85),far=pow(t,.72);vec3 a=normalize(cross(uAim,vec3(.1,1.,.2))),b=cross(uAim,a);float w=iS.x*6.2832+t*2.5,r=(.10+3.3*t*t+.7*t)*sqrt(iS.y);
   vec3 c=uMouth+uAim*far*19.+(a*cos(w)+b*sin(w))*r+vec3(0.,1.8*t*t,0.);float s=(.24+2.7*pow(t,.85))*(.6+.6*iS.z)*step(iS.y*.98,uFire);
@@ -178,6 +178,16 @@ export function build({ mat, cast, twin, U, COMMON, GROW, world, river, spots, f
   const near = [], rings = [], seeds = []; for (let i = 0; i < 90; i++) seeds.push(rnd(i + 1), rnd(i + 101), rnd(i + 201), rnd(i + 301));           // near: what is only drawn while you are close to it
   const crystal = prism(6, .28, .35), column = prism(6, 0, .15);
   let nightDragon, dayDragon, bigOne, whale, uMouth, uAim, pose; const t1 = new THREE.Vector3(), t2 = new THREE.Vector3(), t3 = new THREE.Vector3(), up0 = new THREE.Vector3(0, 1, 0);
+  // The dragon's own clock. It never jumps, and it never moves because you scroll: at most it hurries a little to be in time.
+  const w1 = new THREE.Vector3(), lean = new THREE.Vector3(), fly = { t: 0, from: null, armed: true, rate: 1, at: -1, s: -99, ph() { return this.from === null ? 200 : 116 - 4.2 * (this.t - this.from); },
+    on(s, time) {                                        // s: where you are. Gives how far it is in its show: 200 not begun, 116 leaves the circle, 74 breathes fire, 60 passes over you
+      const gone = time - this.at, d = 342 - s, new_ = this.at < 0 || gone < 0 || Math.abs(s - this.s) > 40; if (gone === 0 && !new_) return this.ph(); this.at = time; this.s = s;
+      if (new_) { this.t = s < 14 ? 0 : 30 + time % 33; this.from = d < 116 ? this.t - (116 - d) / 4.2 : null; this.armed = d >= 116; this.rate = 1; return this.ph(); }
+      if (s < 14) { this.t = 0; this.from = null; this.armed = true; return 200; }
+      const dt = Math.min(.5, gone); let hurry = 1 + 2.4 * Math.min(1, Math.max(0, 18 * sm(16, 105, s) - this.t) / 4);
+      if (this.from === null) { if (d > 124) this.armed = true; else if (d < 116 && this.armed) { this.from = this.t; this.armed = false; } }
+      else { const ph = this.ph(); if (ph < -48) this.from = null; else if (ph > 14 && ph > d) hurry = Math.max(hurry, 1 + 2.6 * Math.min(1, (ph - d) / 6)); }
+      this.rate += (hurry - this.rate) * Math.min(1, dt * 1.5); this.t += dt * this.rate; return this.ph(); } };
   const make = [() => { }, () => {
   /* 1: frozen */
   const tree = card();
@@ -247,9 +257,9 @@ export function build({ mat, cast, twin, U, COMMON, GROW, world, river, spots, f
     [[1, 16, -30, -3.6, 60, 2, .3], [3, 15, 31, -3.4, 30, 1, .6], [0, 24, -42, -3, -34, 2, .3], [2, 26, 44, -3, -52, 5, .6]].forEach(I => clip.push([3, I])); }
   put(Gl, 3, slotA(sq), mat(flameVS, C + flameFS, {}, light));
   { const L = new Shape(); L.grid(18, 12, (a, v) => { const r = v < .98 ? .50 + .34 * Math.sin(Math.min(1, v * 1.25) * 1.75) - (v > .72 ? (v - .72) ** 2 * 9.5 : 0) : .02, h = a * TAU; return [Math.sin(h) * r, v * 1.7 - .8, Math.cos(h) * r, a, v]; }); put(S, 3, slotB(L.done()), mat(lampVS, C + lampFS, {}, two)); }
-  // the dragon: one body, two places
-  const dragon = (scene, big) => { const D = { big, uSpine: u(Array.from({ length: NS }, () => new THREE.Vector3())), uUp: u(Array.from({ length: NS }, () => new THREE.Vector3(0, 1, 0))), uWing: u(1), uJaw: u(0), uFire: u(0) }; const uni = { uStep: u(beast.st), uSpine: D.uSpine, uUp: D.uUp, uBig: u(big), uWing: D.uWing, uJaw: D.uJaw, uFire: D.uFire, uHit }; D.o = throws(scene, put(scene, 3, beast.g, mat(dragonVS, C + dragonFS, uni, two))); return D; };
-  nightDragon = dragon(S, 1.12); dayDragon = dragon(world, 1.4); uMouth = u(new THREE.Vector3()); uAim = u(new THREE.Vector3(0, 0, 1));
+  // the dragon: one body, drawn by the canyon and by the land behind it, always at the same spot
+  const dragon = (scene, big, how, order) => { const D = { big, uSpine: u(Array.from({ length: NS }, () => new THREE.Vector3())), uUp: u(Array.from({ length: NS }, () => new THREE.Vector3(0, 1, 0))), uWing: u(1), uJaw: u(0), uFire: u(0) }; const uni = { uStep: u(beast.st), uSpine: D.uSpine, uUp: D.uUp, uBig: D.uBig = u(big), uWing: D.uWing, uJaw: D.uJaw, uFire: D.uFire, uHit }; D.o = throws(scene, put(scene, 3, beast.g, mat(dragonVS, C + dragonFS, uni, how), order)); return D; };
+  nightDragon = dragon(S, 1.4, two, 0); /* transparent: so that it comes after the haze that hides the land behind the ring */ dayDragon = dragon(world, 1.4, { ...two, transparent: true }, -2); night.spine = nightDragon.uSpine.value; uMouth = u(new THREE.Vector3()); uAim = u(new THREE.Vector3(0, 0, 1));
   { const F = []; for (let i = 0; i < 150; i++) F.push(rnd(i), rnd(i + 200), rnd(i + 400), (i + rnd(i + 600)) / 150); const o = put(Gl, 3, inst(sq, 150, { iS: F }), mat(breathVS, C + breathFS, { uMouth, uAim, uFire: nightDragon.uFire }, light), 9); nightDragon.breath = o; }
   pose = (D, way, at, step, time, up) => {             // lay the spine along the way, starting at the head, then let the neck, the body and the tail move
     const P = D.uSpine.value, Q = D.uUp.value, gap = GAP * D.big; let a = at, run = 0; way(a, P[0]); t1.copy(P[0]);
@@ -261,7 +271,7 @@ export function build({ mat, cast, twin, U, COMMON, GROW, world, river, spots, f
     t1.subVectors(P[5], P[7]).normalize(); t3.copy(t1).sub(Q[5]).setY(0).normalize(); t3.y = -.20 + .15 * t1.y; t3.normalize();       // the neck bends until the head looks ahead
     for (let i = 5; i >= 0; i--) { t2.copy(t1).lerp(t3, sm(-1, 6, 6 - i) * .92).normalize(); P[i].copy(P[i + 1]).addScaledVector(t2, gap); Q[i].addScaledVector(t2, -Q[i].dot(t2)).normalize(); }
   };
-  for (const D of [nightDragon, dayDragon]) D.off = Array.from({ length: NS }, () => new THREE.Vector3());
+  nightDragon.off = Array.from({ length: NS }, () => new THREE.Vector3());
 
   }, () => {
   /* 4: light */
@@ -277,16 +287,21 @@ export function build({ mat, cast, twin, U, COMMON, GROW, world, river, spots, f
 
   return {
     rings, get dragon() { return dayDragon; }, make(w, data) { make[w](data); islands(w); },
-    move(w, s, ph, time, ways) {
+    move(w, s, ph, time, ways, shift) {
       if (w === 2) { const z = s < 222 ? -s : 342 - s; for (const [scene, e, a, b, dim] of near) { const on = (scene === world) === s < 222 && a < z + 2 && b > z - 78, d = z - b; e.forEach((o, i) => { o.visible = on && (e.length < 2 || (i === 0) === d < 13); o.renderOrder = Math.max(0, d) * .001; }); dim.visible = on && d < 48; } }
       uAt.value = s; uHome.value = s < 222 ? 1 : U.uNight.value ** 2;
       if (w === 2 && (whale.visible = s > 60 && s < 222)) { const a = -time * .055 + 2.2, y = 15.5 + Math.sin(time * .1) * 1.5; t1.set(Math.cos(a) * 17, y, -176 + Math.sin(a) * 21); t2.set(Math.cos(a - .05) * 17, y, -176 + Math.sin(a - .05) * 21); t3.set(-.18 * Math.cos(a), 1, 0); bigOne.value.lookAt(t1, t2, t3).scale(t3.set(2.5, 2.5, 2.5)).setPosition(t1); }      // it swims by itself, however you scroll
       if (w === 3) {
-        nightDragon.o.visible = s >= 222; if (s >= 222) {   // the same dragon follows you through the ring: out of the dark sun, down to the lava, where it breathes fire, and over your head
-          const D = nightDragon, fire = sm(75.5, 73, ph) * (1 - sm(66, 64, ph)); pose(D, (a, o) => { ways.dragon(a, o); o.x += night.side * 1.5 * sm(52, 60, a); return o; }, ph, .14, time, up0); D.uFire.value = fire * (.86 + .14 * Math.sin(time * 9)); D.uJaw.value = .05 + .04 * Math.sin(time * .9) + .42 * Math.max(fire, sm(79, 76, ph) * (1 - sm(64, 60, ph)) * .7, sm(35, 33, ph) * (1 - sm(30, 28, ph)));
-          const P = D.uSpine.value; uAim.value.subVectors(P[0], P[1]).normalize(); uMouth.value.copy(P[0]).addScaledVector(uAim.value, 1.7 * D.big).addScaledVector(D.uUp.value[0], .12 * D.big); uAim.value.y -= .28; uAim.value.x += .42 + .25 * Math.sin(time * .7); uAim.value.normalize(); D.breath.visible = fire > .01;
-        }
-        const D = dayDragon; /* a circle behind the arch, wide enough that no wing ever touches stone */ D.o.visible = s > 70 && s < 222; if (D.o.visible) { const c = time * .19; t3.set(-.75 * Math.cos(c), 1, .75 * Math.sin(c)); pose(D, (a, o) => o.set(2 + Math.cos(a) * 46, 50 - 11 * Math.sin(a), -276 + Math.sin(a) * 30), -c, .008, time, D.lean = (D.lean || new THREE.Vector3()).copy(t3)); }
+        const D = nightDragon, N = dayDragon, ph = fly.on(s, time), out = sm(116, 100, ph) * (1 - sm(-2, -34, ph)); night.show = ph; D.big = D.uBig.value = N.uBig.value = 1.4 - .28 * out;
+        // out of the haze far away, round and round above the land behind the stone ring, and once you are through: down, round, past you and back up. a: minus its time
+        const way = (a, o) => {
+          const t = -a, c = .19 * t - 1.09, far = 1 - sm(7, 18, t), q = fly.from === null ? 200 : 116 - 4.2 * (t - fly.from), k = sm(116, 101, q) * (1 - sm(-2, -34, q)); o.set(2 + Math.cos(c) * 46, 63 - 5 * Math.sin(c), -276 - Math.sin(c) * 30);
+          if (far > 0) o.lerp(w1.set(70 - 3.5 * t, 120 - 3 * t, -760 + 27 * t), far); o.add(shift); if (k > 0) { ways.dragon(q, w1); w1.x += night.side * 1.5 * sm(52, 60, q); o.lerp(w1, k); } return o; };
+        const c = .19 * fly.t - 1.09, bank = 1 - out; lean.set(-.75 * Math.cos(c) * bank, 1, .75 * Math.sin(c) * bank); pose(D, way, -fly.t, .042, time, lean);
+        const fire = sm(75.5, 73, ph) * (1 - sm(66, 64, ph)); D.uFire.value = N.uFire.value = fire * (.86 + .14 * Math.sin(time * 9)); D.uJaw.value = N.uJaw.value = .05 + .04 * Math.sin(time * .9) + .42 * Math.max(fire, sm(79, 76, ph) * (1 - sm(64, 60, ph)) * .7, sm(35, 33, ph) * (1 - sm(30, 28, ph)));
+        const P = D.uSpine.value; for (let i = 0; i < NS; i++) { N.uSpine.value[i].subVectors(P[i], shift); N.uUp.value[i].copy(D.uUp.value[i]); }
+        uAim.value.subVectors(P[0], P[1]).normalize(); uMouth.value.copy(P[0]).addScaledVector(uAim.value, 1.7 * D.big).addScaledVector(D.uUp.value[0], .12 * D.big); uAim.value.y -= .28; uAim.value.x += .42 + .25 * Math.sin(time * .7); uAim.value.normalize(); D.breath.visible = fire > .01;
+        D.o.visible = s >= 222; N.o.visible = s > 8 && s < 222;
       }
     }
   };
