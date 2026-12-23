@@ -1,11 +1,11 @@
 """Trains the small nets in src/reader.js: 21 points on a hand in; out come five
 bends, the directions of the hand, and the angle of each finger at its knuckle.
 
-    python3 tools/reader/fit.py          (needs numpy; about a minute)
+    python3 tools/reader/fit.py          (needs numpy; about two minutes)
 
 Learns from all films in tools/reader/films (see film.cjs). First it leaves out
 two films and says how well it does on those, then it learns from all of them and
-writes src/reader-data.js.
+writes src/reader-data.js. A film without knuckle angles teaches only the rest.
 """
 import os
 os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
@@ -15,6 +15,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 S = HERE + '/films/'
+UP = 4
 
 def features(P,W):
   # P: picture points in pixels (x right, y down, z), W: 3D points. Both without place and size, picture turned upright.
@@ -44,7 +45,7 @@ def rows(names):
   for n in names:
     for r in json.load(open(S+n+'.json')):
       if not r['points']: continue
-      P.append(r['points']);W.append(r['world']);D.append(r['deg']);K.append(r['knuckles']);U.append(r['up']);B.append(r['back'])
+      P.append(r['points']);W.append(r['world']);D.append(r['deg']);K.append(r.get('knuckles',[np.nan]*5));U.append(r['up']);B.append(r['back'])
   return np.array(P)*[640,480,640],np.array(W),np.concatenate([D,K],1),np.array(U),np.array(B)
 def target(D,U,B,a):
   # bends as a share; directions turned upright like the points (picture y is down, camera y is up)
@@ -52,7 +53,9 @@ def target(D,U,B,a):
   ca,sa=np.cos(a),np.sin(a)
   for v in (U,B):
     x,y=v[:,0],-v[:,1]; t.append(np.stack([x*ca+y*sa,-x*sa+y*ca,v[:,2]],1))
-  t.append(D[:,5:]/90)          # at the knuckle: below 0 is up
+  # At the knuckle: below 0 is up. A finger goes up far less than down and hardly
+  # shows from the front, so up counts four times, or the net would skip it.
+  K=D[:,5:]/90; t.append(np.where(K<0,UP*K,K))
   return np.concatenate(t,1)
 def net(sizes,rng): return [[rng.normal(0,np.sqrt(2/sizes[i]),(sizes[i],sizes[i+1])),np.zeros(sizes[i+1])] for i in range(len(sizes)-1)]
 def run(L,x,keep=False):
@@ -65,11 +68,11 @@ def run(L,x,keep=False):
 def train(X,T,sizes,epochs=60,seed=1,decay=2e-3,noise=.05):
   rng=np.random.default_rng(seed); mu,sd=X.mean(0),X.std(0)+1e-3; X=((X-mu)/sd).astype('f4'); T=T.astype('f4'); L=[[a.astype('f4'),b.astype('f4')] for a,b in net([X.shape[1]]+sizes+[T.shape[1]],rng)]
   M=[[np.zeros_like(p) for p in l] for l in L];V=[[np.zeros_like(p) for p in l] for l in L];step=0;n=len(X);bs=256
-  weight=np.array([1.3]+[1]*4+[.5]*6+[1.2]+[1]*4,'f4')
+  weight=np.array([1.3]+[1]*4+[3]*6+[1.2]+[1]*4,'f4')
   for e in range(epochs):
     lr=2e-3*(.5+.5*np.cos(np.pi*e/epochs))+2e-5; o=rng.permutation(n)
     for i in range(0,n-bs+1,bs):
-      k=o[i:i+bs]; x=np.clip(X[k]+rng.normal(0,noise,(bs,X.shape[1])).astype('f4'),-6,6); hs=run(L,x,True); g=np.clip(hs[-1]-T[k],-.35,.35)*weight/bs; step+=1
+      k=o[i:i+bs]; x=np.clip(X[k]+rng.normal(0,noise,(bs,X.shape[1])).astype('f4'),-6,6); hs=run(L,x,True); g=np.nan_to_num(np.clip(hs[-1]-T[k],-.35,.35))*weight/bs; step+=1
       for j in range(len(L)-1,-1,-1):
         h=hs[j]; gw,gb=h.T@g,g.sum(0); back=g@L[j][0].T
         if j: back*=np.where(h>0,1,.05)
@@ -103,15 +106,15 @@ def both(names):
 def one(job):
   names, seed = job
   X, T = both(names)
-  return train(X, T, [48, 24], epochs=40, noise=.2, decay=.04, seed=seed)
+  return train(X, T, [80, 40], epochs=20, noise=.2, decay=.04, seed=seed)
 
 if __name__ == '__main__':
   films = sorted(f[:-5] for f in os.listdir(S) if f.endswith('.json'))
-  unseen, seeds = films[-2:], (1, 2, 3)
+  unseen, seeds = films[-2:], (1, 2, 3)          # by name: films with moving knuckles
   with Pool(3) as pool:
     nets = pool.map(one, [(films[:-2], s) for s in seeds])
     X, T = both(unseen)
     y = sum(predict(m, X) for m in nets) / len(nets)
     print('films it has not seen:', unseen, 'bends off by', np.abs(y[:, :5] - T[:, :5]).mean(0).round(3), 'follows', [round(float(np.corrcoef(y[:, i], T[:, i])[0, 1]), 2) for i in range(5)])
-    print('at the knuckle, in degrees, off by', (90 * np.abs(y[:, 11:] - T[:, 11:]).mean(0)).round(1), 'follows', [round(float(np.corrcoef(y[:, i], T[:, i])[0, 1]), 2) for i in range(11, 16)])
+    print('at the knuckle, in degrees (up counted four times), off by', (90 * np.abs(y[:, 11:] - T[:, 11:]).mean(0)).round(1), 'follows', [round(float(np.corrcoef(y[:, i], T[:, i])[0, 1]), 2) for i in range(11, 16)])
     save(pool.map(one, [(films, s) for s in seeds]), HERE + '/../../src/reader-data.js')

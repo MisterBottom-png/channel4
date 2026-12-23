@@ -45,7 +45,7 @@ export function makeHand(rig, settings = HAND) {
         const f = Math.floor((k - 2) / 3), n = (k - 2) % 3;
         const bend = settings.fingerRest[f][n] + settings.fingerCurl[f][n] * Math.min(1, now.curls[f] + bent[f]);
         // A straight finger goes up and down at its knuckle.
-        const lift = n || !now.lifts[f] ? 0 : now.lifts[f] * settings.fingerLift[now.lifts[f] > 0 ? 0 : 1];
+        const lift = n ? 0 : now.lifts[f] * settings.fingerLift;
         local[k] = spin(axes[k], rad(bend - lift));
       }
       if (k === 0) {
@@ -107,7 +107,7 @@ export function makeHand(rig, settings = HAND) {
       if (pose.quick) [wound[f], winding[f]] = ease(wound[f], winding[f], clamp(pose.curls[f] || 0, 0, 1), dt, floating ? FRONT.wind : settings.quick.wind, floating ? settings.quick.maxSpeed : settings.maxSpeed);
       else { wound[f] = now.curls[f]; winding[f] = speed.curls[f]; }
     }
-    for (let f = 0; f < 5; f++) [now.lifts[f], lifting[f]] = ease(now.lifts[f], lifting[f], clamp(pose.lifts?.[f] || 0, -1, 1), dt, pose.quick ? settings.quick.lift : settings.follow, settings.quick.maxSpeed);
+    for (let f = 0; f < 5; f++) [now.lifts[f], lifting[f]] = ease(now.lifts[f], lifting[f], clamp(pose.lifts?.[f] || 0, 0, 1), dt, pose.quick ? settings.quick.lift : settings.follow, settings.quick.maxSpeed);
     now.present = pose.present;
     place();
     anchors = ties.map(skin);
@@ -120,7 +120,7 @@ export function makeHand(rig, settings = HAND) {
 
   // Curling a finger takes in the strings tied to it.
   // In puppet mode one that goes up takes in some too, and lets out going down.
-  const pullOf = (t) => (t.finger < 0 ? 0 : curled(t) + (t.raises ? now.lifts[t.finger] * t.raises[now.lifts[t.finger] > 0 ? 0 : 1] : 0));
+  const pullOf = (t) => (t.finger < 0 ? 0 : curled(t) + now.lifts[t.finger] * (t.raises || 0));
   const curled = (t) => (t.takes !== undefined ? wound[t.finger] * t.takes : wound[t.finger] * settings.pull * t.reach);
 
   place();

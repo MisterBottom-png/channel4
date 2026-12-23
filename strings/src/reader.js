@@ -8,6 +8,7 @@
 import { DATA } from './reader-data.js';
 
 const length = (x, y, z = 0) => Math.hypot(x, y, z), PALM = [5, 9, 13, 17];
+const unit = (v) => { const l = length(...v) || 1; return v.map((c) => c / l); }, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
 // What the net looks at: the same points in four ways. Must stay the same as
 // `features` in tools/reader/fit.py.
@@ -20,7 +21,6 @@ export function features(p, w) {
   const cos = Math.cos(angle), sin = Math.sin(angle), upright = ([x, y, z]) => [x * cos + y * sin, y * cos - x * sin, z];
   const wu = w.map(upright), pu = p.map((v) => upright(v).map((c) => c / size));
   // As seen from the palm itself.
-  const unit = (v) => { const l = length(...v) || 1; return v.map((c) => c / l); }, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
   const y = unit(m), side = w[5].map((c, i) => c - w[17][i]), off = dot(side, y), x = unit(side.map((c, i) => c - off * y[i]));
   const z = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]];
   const out = [];
@@ -59,9 +59,26 @@ function run(list) {
   return sum;
 }
 
+// How high the fingers are. The trained nets see a thumb go up, but for the other
+// fingers the picture says more: the angle between a finger and the palm, and
+// how far its tip has moved to where the back of the hand looks.
+function heights(points, width, height, back, knuckles) {
+  const p = points.map((q) => [q.x * width, q.y * height, q.z * width]), from = (a, b) => p[b].map((c, i) => c - p[a][i]);
+  const a = from(0, 5), b = from(0, 17), out = [back[0], back[1], -back[2]];
+  let flat = unit([a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]);
+  if (dot(flat, out) < 0) flat = flat.map((c) => -c);
+  const size = Math.max(...PALM.map((k) => length(...from(0, k).slice(0, 2))), 1.3 * length(...from(5, 17).slice(0, 2))) || 1, deg = 180 / Math.PI;
+  return knuckles.map((k, f) => {
+    const m = 1 + 4 * f, tip = from(m, m + 3), moved = deg * (tip[0] * out[0] + tip[1] * out[1]) / size;
+    const over = (j) => deg * Math.asin(Math.max(-1, Math.min(1, dot(unit(from(m, m + j)), flat))));
+    return f ? 0.7 * over(1) + 0.3 * over(3) + 0.3 * moved - 0.2 * k : 0.6 * moved - 1.3 * k;
+  });
+}
+
 // `hand`: points (shares of the picture), world (the tracker's 3D guess), width
-// and height. Gives bends (0 straight, 1 closed), knuckles (degrees, below
-// 0 is up, toward the back of the hand), and two directions in the picture: `up`, along the hand, and `back`, out of the back of the hand
+// and height. Gives bends (0 straight, 1 closed), heights (how far each finger is
+// up at its knuckle, toward the back of the hand, in degrees that only count
+// against each other: a held hand has its own zero), and two directions in the picture: `up`, along the hand, and `back`, out of the back of the hand
 // (x to the right, y down, z toward the viewer).
 export function readHand({ points, world, width, height }) {
   const sum = Array(16).fill(0);
@@ -77,6 +94,6 @@ export function readHand({ points, world, width, height }) {
       sum[at + 2] += out[at + 2];
     }
   }
-  const unit = (v) => { const l = length(...v) || 1; return v.map((c) => c / l); };
-  return { bends: sum.slice(0, 5), knuckles: sum.slice(11).map((v) => v * 90), up: unit(sum.slice(5, 8)), back: unit(sum.slice(8, 11)) };
+  const bends = sum.slice(0, 5), up = unit(sum.slice(5, 8)), back = unit(sum.slice(8, 11));
+  return { bends, heights: heights(points, width, height, back, sum.slice(11).map((v) => v * 90)), up, back };
 }

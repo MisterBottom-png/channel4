@@ -24,8 +24,8 @@ camera only on `localhost`, `https` or a file opened from disk.
 
 | | |
 |---|---|
-| Camera | Hold one hand up, fingers to the ceiling. Move, lean and turn it. Curl a finger to pull its strings. |
-| Mouse or touch | Drag the palm to move, the wrist to turn and tilt. Hold a finger button, or drag a finger down. |
+| Camera | Hold one hand up, fingers to the ceiling. Move, lean and turn it. Curl a finger, or lower it, to pull its strings. Raise a finger to lift them. |
+| Mouse or touch | Drag the palm to move, the wrist to turn and tilt. Hold a finger button, or drag a finger down or up. |
 | Keys | 1 to 5 for the fingers, space for all of them |
 
 Every pulled finger plays a note. Once the figure is awake, the big hand puts it
@@ -60,6 +60,9 @@ puppet: nine strings hold him, he has weight, and he does nothing by himself.
 | Down | his knees give way and the strings go loose |
 | Turn | turns with your hand |
 | Rock from side to side, or index and ring finger in turn | walks |
+
+Close a finger, lower it, or raise it at its knuckle: all three pull its string.
+Raising the middle finger lifts his head a little instead of letting it down.
 
 It works like a mirror, with either hand. Without a camera it works with mouse,
 touch and keys. Press Esc or the cross to leave.

@@ -14,7 +14,7 @@ for (const h of Object.values(hands)) Object.assign(h, { width: 640, height: h =
 const open = hands.left_hands, up = (c) => c > 0.7, flat = (c) => c < 0.15;
 // Show an open hand first, then this one.
 function curlsOf(first, hand) {
-  const read = makeFingers(), one = (h) => { const r = readHand(h); return read(r.bends, r.knuckles, 1 / 30); };
+  const read = makeFingers(), one = (h) => { const r = readHand(h); return read(r.bends, r.heights, 1 / 30); };
   for (let i = 0; i < 20 && first; i++) one(first);
   return one(hand).curls;
 }
@@ -147,6 +147,35 @@ test('a lost hand is held for half a second, then let go', () => {
   assert.equal(r.pose.present, true);
   r.see(null, 1.7);
   assert.equal(r.pose.present, false);
+});
+
+test('a straight finger that goes up lifts, one that goes down pulls, and only that one', () => {
+  // With the open palm straight at the camera a finger goes up away from it, and
+  // the tracker does not see it: there only the thumb is asked for.
+  const least = { up: 0.25, down: 0.3 };
+  for (const [view, { rest, ...ways }] of Object.entries(filmed.lifts)) for (const [way, hands_] of Object.entries(ways)) hands_.forEach((hand, f) => {
+    if (view === 'palm' && way === 'up' && f) return;
+    const r = makeHandReader();
+    watch(r, film(rest), 1);
+    assert.ok(Math.max(...r.pose.curls, ...r.pose.lifts) < 0.2, `${view}: at rest`);
+    const { curls, lifts } = watch(r, film(hand), 1, 1), got = way === 'up' ? lifts : curls, not = way === 'up' ? curls : lifts;
+    if (f || way === 'up') assert.ok(got[f] > least[way], `${view} ${f} ${way}: ${got}`);
+    if (f) got.forEach((v, k) => { if (k !== f) assert.ok(v < got[f] * 0.7, `${view} ${f} ${way} took ${k} along: ${got}`); });
+    assert.ok(Math.max(...not.slice(1)) < 0.3 && not[0] < 0.4, `${view} ${f} ${way} also did the other: ${not}`);
+  });
+});
+
+test('a closing finger is not a lifted one, and a shaky camera lifts none', () => {
+  for (const poses of Object.values(filmed.views)) for (const f of [0, 1, 2, 3, 4]) {
+    const r = makeHandReader();
+    watch(r, film(poses.open), 1);
+    const { lifts } = watch(r, film(poses[`f${f}`]), 1, 1);
+    assert.ok(Math.max(...lifts.slice(1)) < 0.3 && lifts[0] < 0.4, `${f}: ${lifts}`);     // small enough not to be seen as a pull
+  }
+  const r = makeHandReader();
+  let most = 0;
+  watch(r, (t) => { most = Math.max(most, ...r.pose.lifts); return shaky(open); }, 20);
+  assert.equal(most, 0);
 });
 
 test('a hand held still in front of a shaky camera counts as calm, and is set free', () => {

@@ -54,7 +54,7 @@ test('every finger moves one part of him', () => {
   assert.ok(half > 0.3 && half < (p.at('hand.L')[1] - rest.armL) * 0.8);
 });
 
-test('a straight finger that goes up pulls its part up, half way too, and going down it lets go', () => {
+test('a straight finger that goes up pulls its part up, half way too, and coming down it lets go', () => {
   const p = puppet(), look = () => [p.at('hand.L')[1], p.foot('L'), p.at('head')[1], p.foot('R'), p.at('hand.R')[1]], lift = (f, by) => () => ({ quick: true, lifts: [0, 1, 2, 3, 4].map((k) => (k === f ? by : 0)) });
   p.go(3);
   const rest = look(), least = [1, 1, 0.2, 1, 1];
@@ -65,9 +65,8 @@ test('a straight finger that goes up pulls its part up, half way too, and going 
     const now = look();
     assert.ok(now[f] - rest[f] > least[f] && half[f] - rest[f] > 0.1 && half[f] < now[f], `${f}: ${half[f] - rest[f]} ${now[f] - rest[f]}`);
     for (const k of [0, 1, 3, 4]) if (k !== f) assert.ok(now[k] - rest[k] < 0.35, `${f} moved ${k}`);
-    p.go(2, lift(f, -1));
-    if ([0, 2, 4].includes(f)) assert.ok(rest[f] - look()[f] > 0.3, `${f} down: ${rest[f] - look()[f]}`);
-    p.go(2);
+    p.go(3);
+    assert.ok(Math.abs(look()[f] - rest[f]) < 0.15, `${f} back: ${look()[f] - rest[f]}`);
   }
 });
 

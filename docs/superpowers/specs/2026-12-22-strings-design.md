@@ -113,7 +113,7 @@ right. The view is mirrored, so moving right moves the big hand right.
 Distance from the camera is ignored, because one camera judges it badly.
 Place and lean are read from where the points are in the picture. Bends and turn
 come from three very small trained nets that judge together (`reader.js`). They
-learned from 41,600 pictures of our own 3D hand in random poses from all sides,
+learned from about 80,000 pictures of our own 3D hand in random poses from all sides,
 where the right answers are known (`tools/reader/`). Rules by hand were not good
 enough: sideways, fingers hide each other, and the turn used to flip.
 
@@ -121,6 +121,14 @@ enough: sideways, fingers hide each other, and the turn used to flip.
   sideways. In puppet mode the figure turns as far as the hand.
 - A finger takes its neighbours along, whether one wants it or not. That part is
   taken off, except in a closing fist.
+- **Fingers up and down.** A finger that goes up at its knuckle lifts its string,
+  counted from how this visitor holds a loose hand. The angle between finger and
+  palm in the picture shows it best; for the thumb the trained nets do. A finger
+  that goes down counts as closing: seen from the front, the tracker draws a
+  straight lowered finger like a half closed one, so the two cannot be told apart.
+- Measured on our filmed 3D hand from 8 sides that were not used for tuning: down
+  was read right in 27 of 40 cases, up in 18 of 40. Up is not seen when the open
+  palm looks straight at the camera, because the finger then moves away from it.
 - Known limit: fully sideways, middle, ring and little finger cannot always be
   told apart, because the camera does not see them.
 
@@ -128,7 +136,7 @@ enough: sideways, fingers hide each other, and the turn used to flip.
 wrist sideways to turn it, up or down to tilt it. The slider, the scroll wheel
 and a two-finger twist also turn it. Hold a finger button to curl that finger,
 or slide across the buttons to gather several. "All" curls all five. Dragging
-a finger of the hand down works too. Fingers straighten when released. Keys 1
+a finger of the hand down works too, and dragging it up raises it. Fingers straighten when released. Keys 1
 to 5 and space do the same as the buttons.
 
 **How the big hand answers.** The wrist stays fixed to the stand, as in the
@@ -172,7 +180,8 @@ gone, and the big hand floats above with its fingers toward the viewer.
   and back, so he hangs from it, turns with it and leans with it.
 - **One finger, one part.** Thumb and little finger pull the arms, index and ring
   finger the knees. The middle finger lets out the strings of head and
-  shoulders: he bows. Half a curl lifts half way.
+  shoulders: he bows. Half a curl lifts half way. A finger that goes up lifts
+  too, straight on the big hand.
 - **Weight** (`WOODEN` in `settings.js`). Next to that hand he is small, so he
   falls and swings nearly four times as strongly as the figure of the story. His
   joints are loose and his feet heavy. Let down, his knees give way and strings

@@ -52,6 +52,14 @@ test('each curl moves only its own fingertip, downward or inward', () => {
   }
 });
 
+test('a lifted finger goes up straight, and only that one', () => {
+  const rest = after({}).tips().map((t) => t[1]);
+  for (let f = 0; f < 5; f++) {
+    const now = after({ lifts: [0, 1, 2, 3, 4].map((k) => (k === f ? 1 : 0)) }).tips().map((t) => t[1]);
+    now.forEach((v, k) => assert.ok(k === f ? v > rest[k] + 0.15 : Math.abs(v - rest[k]) < 0.01, `${f} ${k}: ${v - rest[k]}`));
+  }
+});
+
 test('curling a finger lifts what hangs from it', () => {
   for (let f = 0; f < 5; f++) {
     const w = world().settle(), own = w.strings.flatMap((s, k) => (s.hand.finger === f ? [k] : []));

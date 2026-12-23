@@ -24,14 +24,9 @@ export function stance({ points }, { up, back }) {
 // From how each finger is held to how far it is closed (0 to 1), and how far a
 // straight one is up (to 1) or down (to -1) at its knuckle.
 export function makeFingers() {
-  let straight = null, loose = null, time = 0;
-  return function read(bends, knuckles, dt) {
+  let straight = null, level = null, loose = null, time = 0;
+  return function read(bends, heights, dt) {
     time += dt;
-    // A closing finger bends at the knuckle too. What is more than that is a
-    // finger that goes down, and does not count as closing.
-    loose ??= knuckles.map((k) => clamp(k, ...CAMERA.held));
-    const all = (f) => (f ? 235 : 125), lower = knuckles.map((k, f) => Math.max(0, k - loose[f] - CAMERA.curls * Math.max(0, bends[f] * all(f) - k - 12)));
-    bends = bends.map((b, f) => b - lower[f] / all(f));
     // Nobody holds all fingers quite straight: learn this visitor's own rest.
     straight = bends.map((b, f) => {
       const old = straight?.[f] ?? clamp(b, 0, CAMERA.rest / 2), now = b > CAMERA.rest ? old : Math.max(b, 0);   // a pull is no rest
@@ -45,19 +40,28 @@ export function makeFingers() {
       const along = apart * CAMERA.along[f].reduce((most, part, n) => Math.max(most, part * curls[n]), 0);
       return clamp((c - along) / (1 - along), 0, 1);
     });
-    const high = knuckles.map((k, f) => {
-      const up = ramp(CAMERA[f ? 'up' : 'thumbUp'], loose[f] - k), down = ramp(CAMERA[f ? 'down' : 'thumbDown'], lower[f]);
-      return (up || -down) * (1 - ramp([0.1, 0.5], curls[f]));
-    });
-    // Neighbours again, unless all four go the same way.
-    const four = high.slice(1), same = Math.max(Math.min(...four), -Math.max(...four), 0), single = CAMERA.taken * (1 - ramp([0.2, 0.5], same));
+    // A finger that goes up or down at its knuckle. Going down straight cannot be
+    // told from half closed, so it counts as closing, and shows in views where
+    // closing hardly does. While a finger pulls the others tremble along, so
+    // they count less.
+    level = heights.map((h, f) => { const old = level?.[f] ?? h; return old + (h - old) * (1 - Math.exp(-dt / CAMERA.steady)); });
+    loose ??= [...level];
+    const others = (of, f) => Math.max(...of.filter((_, n) => n !== f)), busy = (of, f) => 1 - CAMERA.busy * ramp([0.1, 0.5], others(of, f));
+    const pulls = closed.map((c, f) => Math.max(c, ramp(CAMERA.down, loose[f] - level[f]) * busy(closed, f)));
+    const high = level.map((h, f) => ramp(CAMERA.up, h - loose[f]) * (1 - ramp([0.1, 0.4], pulls[f])) * busy(pulls, f));
+    // Neighbours again, unless all four go up.
+    const single = CAMERA.taken * (1 - ramp([0.2, 0.5], Math.min(...high.slice(1))));
     const lifts = high.map((v, f) => {
-      const along = single * CAMERA.along[f].reduce((most, part, n) => Math.max(most, part * high[n] * Math.sign(v)), 0);
-      return Math.sign(v) * clamp((Math.abs(v) - along) / (1 - along), 0, 1);
+      const along = f ? single * Math.max(f > 1 ? high[f - 1] : 0, high[f + 1] ?? 0) : 0;
+      return clamp((v - along) / (1 - along), 0, 1);
     });
-    // How high a loose finger is held, learned quickly at first.
-    loose = loose.map((old, f) => old + (clamp(knuckles[f], ...CAMERA.held) - old) * (curls[f] > 0.1 ? 0 : 1 - Math.exp(-dt / (time < 0.4 ? 0.12 : CAMERA.loose[high[f] ? 1 : 0]))));
-    return { curls: closed, lifts };
+    // How high a loose finger is held: learned at once, then slowly, and hardly
+    // while others are closed.
+    loose = loose.map((old, f) => {
+      const [soon, up, closing] = CAMERA.loose, wait = time < 0.4 ? 0.12 : high[f] > 0.2 ? up : others(closed, f) > 0.1 ? closing : soon;
+      return closed[f] > 0.1 ? old : old + (heights[f] - old) * (1 - Math.exp(-dt / wait));
+    });
+    return { curls: pulls, lifts };
   };
 }
 
@@ -112,14 +116,14 @@ export function makeHandReader() {
       const off = start.turn - flat;
       zero = flat + clamp(off, -CAMERA.off, CAMERA.off) * ramp([60, 35], Math.abs(off));
     }
-    const { curls, lifts } = fingers(read.bends, read.knuckles, dt);
+    const { curls, lifts } = fingers(read.bends, read.heights, dt);
     const raw = [from('x', 0, now.x), from('y', 1, now.y),
       clamp(wrap(now.tilt - start.tilt) / CAMERA.tilt, -1, 1), clamp(wrap(now.turn - zero) / full, -1, 1), ...curls, ...lifts];
     filters ??= raw.map((_, i) => calm(CAMERA.calm[i < 2 ? 'place' : i < 4 ? 'turning' : 'fingers']));
     const out = raw.map((v, i) => filters[i](v, dt));
     [pose.x, pose.y, pose.tilt, pose.turn] = out;
     pose.curls = out.slice(4, 9).map((c) => (c < 0.06 ? 0 : c));
-    pose.lifts = out.slice(9).map((l) => (Math.abs(l) < 0.06 ? 0 : l));
+    pose.lifts = out.slice(9).map((l) => (l < 0.06 ? 0 : l));
     pose.present = true;
     return pose;
   }

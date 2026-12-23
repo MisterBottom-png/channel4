@@ -1,7 +1,9 @@
 // Films our own 3D hand in random poses, from all sides, and saves what the hand
 // tracker sees in each picture together with the right answer.
 //   node tools/reader/film.cjs t1 2600      -> tools/reader/films/t1.json
-// Odd numbers show the palm, even ones the back. Needs Playwright. 2600 pictures
+// Odd numbers show the palm, even ones the back. With a name that begins with c,
+// like c1, fingers only close and do not go up and down at the knuckle. We used
+// t1 to t16 and c1 to c16. Needs Playwright. 2600 pictures
 // take about 4 minutes; four films can run at the same time.
 const { chromium } = require('playwright');
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path');
@@ -19,7 +21,7 @@ const server = http.createServer((q, r) => {
   const browser = await chromium.launch(), page = await browser.newPage();
   page.on('pageerror', (e) => console.error(e.message));
   await page.goto(`http://localhost:${server.address().port}/`);
-  const rows = await page.evaluate(film, [Number(name.replace(/\D/g, '')), Number(count)]);
+  const rows = await page.evaluate(film, [Number(name.replace(/\D/g, '')), Number(count), !name.startsWith('c')]);
   fs.mkdirSync(path.join(__dirname, 'films'), { recursive: true });
   fs.writeFileSync(path.join(__dirname, 'films', `${name}.json`), JSON.stringify(rows));
   console.log(name, rows.length, 'pictures, hand not found in', rows.filter((r) => !r.points).length);
@@ -28,7 +30,7 @@ const server = http.createServer((q, r) => {
 });
 
 // Runs in the page.
-async function film([number, count]) {
+async function film([number, count, knuckles]) {
   const THREE = await import('three');
   const [{ loadModel }, { makeHand }, { makeHandModel }, { HAND }, { qmul, spin, rad }] = await Promise.all(
     ['models', 'handmath', 'hand', 'settings', 'math'].map((n) => import(`./src/${n}.js`)));
@@ -113,7 +115,7 @@ async function film([number, count]) {
     let bent = bends.map((f) => f(dt));
     const most = Math.max(...bent.slice(1)), share = Math.max(0, together(dt));
     bent = bent.map((v, f) => (f ? v + (most - v) * share : v));
-    let lifted = lifts.map((f) => f(dt));
+    let lifted = lifts.map((f) => (knuckles ? f(dt) : 0));
     const mean = lifted.slice(1).reduce((s, v) => s + v, 0) / 4, shared = Math.max(0, along(dt));
     lifted = lifted.map((v, f) => (f ? v + (mean * 1.6 - v) * shared : v));
     five.forEach((f) => [0, 1, 2].forEach((n) => {
