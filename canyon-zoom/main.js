@@ -36,7 +36,7 @@ const U = {                                          // values shared by every s
 
 const dot1 = (r, g, b, a = 255) => { const t = new THREE.DataTexture(new Uint8Array([r, g, b, a]), 1, 1); t.needsUpdate = true; return t; }, GREY = dot1(90, 90, 92), FLAT = dot1(128, 128, 255), BLACK = dot1(0, 0, 0), CLEAR = dot1(0, 0, 0, 0);     // stand-ins until the real ones are here
 for (const k of ['tM1', 'tM2', 'tM3']) { U[k] = { value: GREY }; U[k + 'N'] = { value: FLAT }; }
-for (const k of ['tPan', 'tStars', 'tMoon', 'tJup', 'tWa', 'tWb', 'tSkin']) U[k] = { value: BLACK };
+for (const k of ['tPan', 'tStars', 'tMoon', 'tJup', 'tWa', 'tWb', 'tSkin', 'tVol']) U[k] = { value: BLACK };
 U.tFir = { value: CLEAR }; U.tFish = { value: CLEAR };
 
 /* ---------- loading ---------- */
@@ -52,15 +52,15 @@ async function grab(name) {
 }
 async function image(blob, { srgb = true, wrap = true, aniso = 8 } = {}) {
   const url = URL.createObjectURL(blob); let img = new Image(); img.src = url; await img.decode();
-  if (phone && wrap && img.width > 1024) { const c = document.createElement('canvas'); c.width = c.height = 1024; c.getContext('2d').drawImage(img, 0, 0, 1024, 1024); img = c; }
+  const most = wrap ? 1024 : 2560; if (phone && img.width > most) { const c = document.createElement('canvas'); c.width = most; c.height = Math.round(img.height * most / img.width); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); img = c; }
   const t = new THREE.Texture(img); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
   t.wrapS = t.wrapT = wrap ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
   t.anisotropy = Math.min(aniso, gl.capabilities.getMaxAnisotropy()); t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true; return t;
 }
 
 // The real materials of each round: three surfaces (each with a second picture for its bumps), a sky, and extras. A round's set is fetched while the one before it is running.
-const SETS = [{ tM1: 'isle', tM2: 'moss' }, { tM1: 'ice', tM2: 'snow', tM3: 'burnt', tPan: 'skyIce', tFir: 'fir' }, { tM1: 'reef', tM2: 'sand', tM3: 'coral', tFish: 'fish' }, { tM1: 'lava', tM2: 'burnt', tPan: 'skyStorm', tSkin: 'skin' }, { tM2: 'burnt' }], T = {};
-const flatSky = /^sky|stars|moon|jupiter/, kind = k => ({ srgb: !/N$|wave|bed|skin/.test(k), wrap: !/^L|^sky|bed|trees|stars|moon|fir|fish/.test(k), aniso: /^isle|^moss/.test(k) ? 2 : 8 });
+const SETS = [{ tM1: 'isle', tM2: 'moss' }, { tM1: 'ice', tM2: 'snow', tM3: 'burnt', tPan: 'skyIce', tFir: 'fir' }, { tM1: 'reef', tM2: 'sand', tM3: 'coral', tFish: 'fish' }, { tM1: 'lava', tM2: 'burnt', tPan: 'skyStorm', tSkin: 'skin', tVol: 'volcano' }, { tM2: 'burnt' }], T = {};
+const flatSky = /^sky|stars|moon|jupiter|volcano/, kind = k => ({ srgb: !/N$|wave|bed|skin|volcano/.test(k), wrap: !/^L|^sky|bed|trees|stars|moon|fir|fish|volcano/.test(k), aniso: /^isle|^moss/.test(k) ? 2 : 8 });
 const parts = w => Object.entries(SETS[w]).flatMap(([k, n]) => /^tM/.test(k) ? [[k, n], [k + 'N', n + 'N']] : [[k, n]]), waiting = {};
 const fetchOne = n => T[n] ? Promise.resolve(T[n]) : waiting[n] ||= (async () => { for (let i = 0; ; i++) try { const r = await fetch('data/' + n + '.webp'); if (!r.ok) throw Error(n); const t = await image(await r.blob(), kind(n)); if (flatSky.test(n)) { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; } return T[n] = t; } catch (e) { if (i > 3) { delete waiting[n]; return null; } await new Promise(f => setTimeout(f, 1500 << i)); } })();
 const fetchSet = w => Promise.all(parts(w).map(([, n]) => fetchOne(n)));
@@ -90,7 +90,11 @@ vec3 paint(vec3 c){                                    // evening light
 }
 float port(vec3 p){                                     // the doorway in the stone ring: below 0 you look through it into the night
   if(uPort.x<=0.||p.z>uPort.y)return 99.;vec3 e=cameraPosition,d=p-e;vec2 q=(e+d*(uPort.y-e.z)/d.z).xy-vec2(0.,uPort.z);
-  float a=atan(q.y,q.x);return length(q)-uPort.x*(1.+.10*sin(a*3.+uTime*.5)+.07*sin(a*7.-uTime*.8)+.04*sin(a*13.+uTime*1.1));
+  float a=atan(q.y,q.x);
+#if WORLD==1
+  {float k=a/6.2832+.5;return length(q)-uPort.x*(.98+.30*abs(fract(k*5.+.2)-.5)+.17*abs(fract(k*11.+.5)-.5)+.10*abs(fract(k*23.+.1)-.5));}      // a hole broken in ice
+#endif
+  return length(q)-uPort.x*(1.+.10*sin(a*3.+uTime*.5)+.07*sin(a*7.-uTime*.8)+.04*sin(a*13.+uTime*1.1));
 }
 vec3 portRim(float d){
 #if WORLD==1
@@ -408,7 +412,7 @@ void main(){
 #if WORLD>0
   float kk=spread(vP),lum=dot(t.rgb,vec3(.4,.5,.1));
 #if WORLD==1
-  { float sn=smoothstep(.0,.085,lum+(vn(vP.xy*7.)-.5)*.05+.02);vec3 li=mix(vec3(.46,.55,.70)+vec3(1.9,1.3,.8)*sh*.5,vec3(.07,.11,.19),uDark);c=mix(c,mix(t.rgb*.7+.02,vec3(.72,.77,.84)*(.45+min(lum*4.,.6)),sn*.92)*li*(.45+.55*vH),kk); }      // hoar frost
+  { float sn=smoothstep(-.10,.03,lum+(vn(vP.xy*7.)-.5)*.05);vec3 li=mix(vec3(.50,.60,.72)+vec3(1.9,1.35,.9)*sh*.5,vec3(.10,.155,.21),uDark);c=mix(c,mix(t.rgb*.6+.02,vec3(.80,.89,.92)*(.55+min(lum*4.,.6)),sn*.95)*li*(.55+.45*vH),kk); }      // hoar frost
 #elif WORLD==2
   if(kk>.5)discard;
 #elif WORLD==3
@@ -432,31 +436,30 @@ const birdFS = COMMON + `varying vec3 vP;void main(){
   gl_FragColor=vec4(airP(glare(vP.x*.05+uTime*.1)*1.4,vP),1.);return;
 #endif
   gl_FragColor=vec4(air(vec3(.025,.018,.02),vP),1.);}`;
-const fallVS = `attribute vec2 aF;varying vec2 vF;varying vec3 vP;void main(){vF=aF;vP=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`;
-const fallFS = COMMON + `varying vec2 vF;varying vec3 vP;uniform float uClip,uH;void main(){
-  if(vP.y<uClip)discard;float d=vF.y,t=uTime;
-#if WORLD==1
-  if(uTurn>.5){float r=vn(vec2(vF.x*9.,d*1.6))*.6+vn(vec2(vF.x*24.,d*3.))*.4,e=vn(vec2(vF.x*9.+.25,d*1.6))*.6+vn(vec2(vF.x*24.+.4,d*3.))*.4,w=abs(vF.x)+.35*r-.10*d;if(w>1.||d>.97+.05*r)discard;           // frozen in mid-air
-    vec3 a=texture2D(tM1,vec2(vF.x*.55+uH,d*uH*.06)).rgb,c=(vec3(.10,.24,.31)+a*vec3(.75,.95,1.02)*1.1)*(.55+clamp((e-r)*3.4+.45,0.,1.)*.9)*mix(vec3(.62,.72,.88),vec3(.10,.16,.26),uDark);c=mix(c,vec3(.80,.86,.95)*mix(vec3(.72,.78,.9),vec3(.11,.16,.26),uDark),smoothstep(.55,.72,r)*.7);gl_FragColor=vec4(airP(c,vP),smoothstep(1.,.86,w));return;}
-#elif WORLD==2
+const fallVS = `attribute vec4 aK;varying vec4 vF;varying vec3 vP,vN;void main(){vF=aK;vP=position;vN=normal;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`;
+const fallFS = COMMON + `varying vec4 vF;varying vec3 vP,vN;uniform float uClip;void main(){
+  if(vP.y<uClip)discard;float a=vF.x,q=vF.y,H=vF.z,id=floor(vF.w),ly=floor(fract(vF.w)*2.),sd=id*7.3+ly*19.,l=length(vP-uCam);
+#if WORLD==2
   if(turned()>.5)discard;
 #elif WORLD==3
-  if(uTurn>.5){float q=d*uH*.10-t*.09,r=vn(vec2(vF.x*4.,q*1.5))*.55+vn(vec2(vF.x*13.+q*2.,q*4.))*.45,w=abs(vF.x)+.30*r;if(w>1.)discard;vec3 a=texture2D(tM1,vec2(q*.8,vF.x*.45+uH)).rgb;float h=clamp(smoothstep(.05,.6,a.r-a.b)*.8+smoothstep(.45,.78,r),0.,1.3);gl_FragColor=vec4(airP(a*.12*(1.-min(h,1.))+mix(vec3(1.3,.09,.005),vec3(5.6,1.9,.28),h*h*.7)*h,vP),smoothstep(1.,.8,w));return;}
+  if(uTurn>.5){                                           // lava: thick and slow, bright where it is fresh, with a dark skin that tears as it drops
+    if(ly>.5)discard;float d=q*H,x=a*1.7+.35*(vn(vec2(d*.7,sd))-.5),fl=d*.30-uTime*.14/(1.+.4*abs(a)),st=vn(vec2(x*3.+sd,fl*2.2))*.55+vn(vec2(x*8.+sd,fl*4.5))*.30+vn(vec2(x*19.,fl*9.))*.15,w=abs(a)+(vn(vec2(d*1.1+sd,a>0.?3.:8.))-.5)*.55+(vn(vec2(d*4.,a>0.?5.:1.)-uTime*vec2(.5,0.))-.5)*.16;if(w>.80)discard;
+    vec3 t=texture2D(tM1,vec2(x*.28+sd*.13,fl*.55)).rgb;float ed=smoothstep(.80,.25,w),h=clamp(smoothstep(.10,.60,t.r-t.b)*.55+smoothstep(.36,.68,st)*.85-.42*(1.-ed)+.10*smoothstep(.12,.0,q),0.,1.25),rl=(st-vn(vec2((x+.07)*3.+sd,fl*2.2))*.55-vn(vec2((x+.07)*8.+sd,fl*4.5))*.30-.08);
+    vec3 c=vec3(.050,.022,.016)*(1.+3.*rl)+t*.05+mix(vec3(1.05,.060,.003),vec3(6.0,2.15,.33),smoothstep(.15,1.05,h))*h*(.92+.08*sin(uTime*2.+d));gl_FragColor=vec4(airP(c,vP),smoothstep(.80,.74,w));return;}
 #endif
-                // d: how far down, 0 to 1
-  float fall=d*uH*.09-t*.34+sqrt(d)*.8;                        // water speeds up and stretches as it drops
-  float x=vF.x+(vn(vec2(fall*1.7,3.))-.5)*.10;
-  float a=vn(vec2(x*11.,fall*2.2)),b=vn(vec2(x*31.+3.,fall*3.4+7.)),c=vn(vec2(x*5.,fall*1.1+9.)),e=vn(vec2(x*70.,fall*2.));
-  float body=a*.34+b*.26+c*.28+e*.12;
-  float side=1.-smoothstep(.30,1.,abs(vF.x)*(1.25-.35*d)+(c-.5)*.8+(b-.5)*.35);
-  float al=side*smoothstep(.20,.70,body+.10+.10*d)*smoothstep(0.,.05,d);
-  vec3 col=mix(vec3(.20,.18,.20),vec3(.92,.74,.58),smoothstep(.25,.75,body))*(.55+.35*d);
+  // water: the pattern is laid out in falling time, so it speeds up and stretches by itself on the way down
+  float T=sqrt(q*H+.05),t=T*1.05-uTime*1.25,x=a+(vn(vec2(T*1.6-uTime*.5,sd))-.5)*.22;
+  float s1=vn(vec2(x*5.+sd,t*.8)),s2=vn(vec2(x*13.+sd*2.,t*1.9)),s3=vn(vec2(x*34.+sd,t*3.4)),s4=vn(vec2(x*80.+sd,t*6.)),body=s1*.34+s2*.30+s3*.22+s4*.14,foam=smoothstep(.72,1.,q),lipq=smoothstep(.16,.0,q);
+  float w=abs(a)*(1.02+.10*ly)+(vn(vec2(T*1.3-uTime*.35,a>0.?sd:sd+9.))-.5)*.42+(s2-.5)*.38*(.5+q),side=smoothstep(1.02,.52,w);
+  float al=side*mix(smoothstep(.34+.14*ly,.70,body+.06*foam),smoothstep(.22,.55,body),max(foam*.8,lipq))*smoothstep(1.03,.84,q+.34*(s1*.5+s2*.5-.5))*smoothstep(.0,.05,q+.05*(s2-.5))*(1.-.45*ly);
+  float lum=.42+.95*smoothstep(.36,.72,body)+(s2-vn(vec2((x+.05)*13.+sd*2.,t*1.9)))*.9+.35*foam;vec3 V=normalize(vP-uCam);float back=pow(max(dot(V,uSun),0.),2.);
+  vec3 col=mix(vec3(.20,.245,.26),vec3(.86,.82,.76),smoothstep(.30,.95,lum))*lum*(vec3(.62,.60,.62)+vec3(1.05,.62,.30)*back);
 #if WORLD==4
-  { vec3 q=vec3(0.);float y=level(vP),i=floor(y);for(int k=-1;k<2;k++){float z=(y-i-.5-float(k))*GAP;q+=tube(i+float(k))*step(.52,hash(vec2(i+float(k),3.)))/(.25+z*z);}col=mix(col,smoothstep(.2,.8,body)*(q*.55+vec3(.16,.18,.25)),uTurn); }     // white water, lit by the tubes beside it
+  { vec3 k=vec3(0.);float y=level(vP),i=floor(y);for(int j=-1;j<2;j++){float z=(y-i-.5-float(j))*GAP;k+=tube(i+float(j))*step(.52,hash(vec2(i+float(j),3.)))/(.25+z*z);}col=mix(col,lum*(k*.50+vec3(.13,.15,.22)),uTurn); }     // white water, lit by the tubes beside it
 #endif
-  gl_FragColor=vec4(air(col,vP),al*.88);}`;
+  gl_FragColor=vec4(air(col,vP),clamp(al*1.05,0.,.96));}`;
 const mistVS = `attribute vec4 iM;varying vec2 vQ;varying float vA;varying vec3 vP;uniform float uTime;void main(){
-  float t=fract(uTime*.045+iM.w);vec3 c=iM.xyz+vec3(sin(iM.w*40.+uTime*.2)*1.2,t*4.6,t*3.);float z=2.2+t*5.;vA=smoothstep(0.,.2,t)*(1.-t)*(1.-t);
+  float k=iM.w<1.?1.:.36,t=fract(uTime*.045/k+iM.w);vec3 c=iM.xyz+vec3(sin(iM.w*40.+uTime*.2)*1.2,t*4.6,t*3.)*k;float z=(2.2+t*5.)*k;vA=smoothstep(0.,.2,t)*(1.-t)*(1.-t);
   vec3 r=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]);vP=c+r*position.x*z+vec3(0,1,0)*position.y*z*.8;vP.y=max(vP.y,-2.6);vQ=position.xy;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
 const mistFS = COMMON + `varying vec2 vQ;varying float vA;varying vec3 vP;void main(){float r=length(vQ);
 #if WORLD==1||WORLD==2||WORLD==4
@@ -578,7 +581,7 @@ async function build() {
 
   // canyon chunks
   const rockU = { tA: u(T.rockA), tAN: u(T.rockAN), tB: u(T.rockB), tBN: u(T.rockBN), tG: u(T.ground), tGN: u(T.groundN), tPb: u(T.pebbles), tS1: u(T.scan1), tS1N: u(T.scan1N), tS2: u(T.scan2), tS2N: u(T.scan2N) };
-  const solid = [], spots = { up: [], down: [], side: [] };
+  const solid = [], spots = { up: [], down: [], side: [], drip: [] }, full = new Uint8Array(224 * 96 * 480), under = [], cellAt = (x, y, z) => { const a = (x + 56) * 2 | 0, b = (y + 8) * 2 | 0, c = -z * 2 | 0; return a < 0 || b < 0 || c < 0 || a > 223 || b > 95 || c > 479 ? -1 : (c * 96 + b) * 224 + a; };
   for (const c of J.chunks) {
     const v = new Uint8Array(c.nv * 20), ix = new Uint8Array(c.ni * 4);
     MeshoptDecoder.decodeGltfBuffer(v, c.nv, 20, new Uint8Array(buf, ...c.v), 'ATTRIBUTES'); MeshoptDecoder.decodeGltfBuffer(ix, c.ni, 4, new Uint8Array(buf, ...c.i), 'TRIANGLES');
@@ -587,10 +590,12 @@ async function build() {
     g.setAttribute('aP', at(i16, 4, 0, 0, false)); g.setAttribute('aN', at(i8, 4, 8, 0, true)); g.setAttribute('aUV', at(i16, 2, 6, 0, true)); g.setAttribute('aL', at(u8, 4, 16, 0, true));
     g.setIndex(new THREE.BufferAttribute(new Uint32Array(ix.buffer), 1));
     const P = new Uint16Array(v.buffer), b = new THREE.Box3(); for (let i = 0; i < c.nv; i++) b.expandByPoint(new THREE.Vector3(P[i * 10], P[i * 10 + 1], P[i * 10 + 2]).multiplyScalar(c.st));
+    if (c.st !== 1 / 16) { const N = new Int8Array(v.buffer); for (let i = 0; i < c.nv; i++) { const x = P[i * 10] * c.st + c.o[0], y = P[i * 10 + 1] * c.st + c.o[1], z = P[i * 10 + 2] * c.st + c.o[2], k = cellAt(x, y, z); if (k < 0) continue; full[k] = 1; if (N[i * 20 + 9] < -38 && y > -1.6) under.push(x, y, z, k); } }
     if (c.st !== 1 / 16) { const N = new Int8Array(v.buffer), step = 7; for (let i = 0; i < c.nv; i += step) { const ny = N[i * 20 + 9] / 127, up = ny > .72; if (up || ny < -.55) (up ? spots.up : spots.down).push([P[i * 10] * c.st + c.o[0], P[i * 10 + 1] * c.st + c.o[1], P[i * 10 + 2] * c.st + c.o[2], ny]); else if (ny > -.2) spots.side.push([P[i * 10] * c.st + c.o[0], P[i * 10 + 1] * c.st + c.o[1], P[i * 10 + 2] * c.st + c.o[2], N[i * 20 + 8] / 127, N[i * 20 + 10] / 127]); } }
     g.boundingSphere = b.getBoundingSphere(new THREE.Sphere()); g.boundingBox = b;
     const m = new THREE.Mesh(g, mat(rockVS, rockFS, { ...rockU, uStep: u(c.st) })); m.position.set(...c.o); world.add(m); solid.push(m); if (c.st === 1 / 16) farSide = m;
   }
+  { const had = new Set(); for (let i = 0; i < under.length; i += 4) { const k = under[i + 3]; if (had.has(k)) continue; let n = 1; while (n < 20 && k - n * 224 >= 0 && !full[k - n * 224]) n++; const free = Math.min((n - 1) * .5, under[i + 1] - WATER); if (free >= 1) { had.add(k); spots.drip.push([under[i], under[i + 1], under[i + 2], free]); } } }
   // trees
   { const a = new Float32Array(buf.slice(J.tb[0], J.tb[0] + J.tb[1])), n = a.length / 6, p = new Float32Array(n * 4), t = new Float32Array(n * 2);
     for (let i = 0; i < n; i++) { p.set(a.subarray(i * 6, i * 6 + 4), i * 4); t.set(a.subarray(i * 6 + 4, i * 6 + 6), i * 2); }
@@ -599,14 +604,11 @@ async function build() {
     const m = new THREE.Mesh(g, mat(treeVS, treeFS, { tT: u(T.trees) }, { side: THREE.DoubleSide })); m.frustumCulled = false; world.add(m); dayOnly.push(m); }
   // birds
   { const pos = [], b = [], N = 34; for (let i = 0; i < N; i++) { const q = [i * 1.7 + Math.sin(i * 9) * .8, Math.sin(i * 5.1), Math.cos(i * 7.7)]; for (const t of [[-1, 0, -.12], [0, 0, .16], [0, 0, -.16], [1, 0, -.12], [0, 0, -.16], [0, 0, .16]]) { pos.push(...t); b.push(...q, 0); } }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aB', new THREE.Float32BufferAttribute(b, 4)); const m = new THREE.Mesh(g, mat(birdVS, birdFS, {}, { side: THREE.DoubleSide })); m.frustumCulled = false; m.userData.on = [0, 1, 3, 4]; world.add(m); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aB', new THREE.Float32BufferAttribute(b, 4)); const m = new THREE.Mesh(g, mat(birdVS, birdFS, {}, { side: THREE.DoubleSide })); m.frustumCulled = false; m.userData.on = [0, 3, 4]; world.add(m); }
   // waterfalls beside the ring, with mist where they land
   { const mist = [];
-    for (const F of J.falls) { const n = F.y.length, pos = [], f = [], ix = [], H = F.y[0] - WATER;
-      for (let i = 0; i < n; i++) for (let j = 0; j < 5; j++) { const x = j / 2 - 1, w = F.w * (1 + .35 * i / n); pos.push(F.x + x * w, F.y[i], -F.s[i] - .5 * x * x); f.push(x, i / (n - 1)); if (i < n - 1 && j < 4) { const k = i * 5 + j; ix.push(k, k + 5, k + 1, k + 1, k + 5, k + 6); } }
-      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aF', new THREE.Float32BufferAttribute(f, 2)); g.setIndex(ix);
-      const m = new THREE.Mesh(g, mat(fallVS, fallFS, { uH: u(H) }, { transparent: true, depthWrite: false, side: THREE.DoubleSide })); m.renderOrder = 6; world.add(m); falls.push(m);
-      for (let k = 0; k < 9; k++) mist.push(F.x + (k % 3 - 1) * F.w * .8, WATER + .2, -F.s[n - 1] + .8, (k * .1117 + F.x * .37 + 20) % 1); }
+    const { g: fg, mist: fm } = worlds.cascade(J.falls); mist.push(...fm);
+    { const o = new THREE.Mesh(fg, mat(fallVS, fallFS, {}, { transparent: true, depthWrite: false, side: THREE.DoubleSide })); o.renderOrder = 6; o.frustumCulled = false; o.userData.on = [0, 2, 3, 4]; world.add(o); falls.push(o); }
     const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.setAttribute('iM', new THREE.InstancedBufferAttribute(new Float32Array(mist), 4)); g.instanceCount = mist.length / 4;
     const m = new THREE.Mesh(g, mat(mistVS, mistFS, {}, { transparent: true, depthWrite: false })); m.frustumCulled = false; m.renderOrder = 7; world.add(m); falls.push(m); }
   dayOnly = world.children.slice();
@@ -639,7 +641,7 @@ async function build() {
     back = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), mat(`varying vec3 vP;uniform float uFlat;void main(){vP=vec3(position.xy,-90.);vec3 q=vP;q*=pow(90./5.2,uFlat-1.);gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}`, backFS, { tSky: u(T.sky), tPic: u(T.L4), uPic: u(1), uPicR: skyDome.material.uniforms.uPicR }, { transparent: true })); back.renderOrder = 1; back.frustumCulled = false; paper.add(back);
     }
   night = await dream.build(await blobs['night.json'].text(), gl, mat, U, COMMON, T.trees); world.add(night.paper, night.dusk, night.dayBurst);
-  extra = worlds.build({ mat, U, COMMON, GROW, world, river: center, spots, night, height, sea: JSON.parse(await blobs['sea.json'].text()) }); setRound(0);
+  extra = worlds.build({ mat, U, COMMON, GROW, world, river: center, spots, falls: J.falls, night, height, sea: JSON.parse(await blobs['sea.json'].text()) }); setRound(0);
   night.event = (name, level) => sound[name](level, laps % ROUNDS.length);
   { const c = document.createElement('canvas'), i = T.bed.image, x = c.getContext('2d', { willReadFrequently: true }); c.width = i.width; c.height = i.height; x.drawImage(i, 0, 0); bed = x.getImageData(0, 0, c.width, c.height); }
   for (const k in T) gl.initTexture(T[k]);
