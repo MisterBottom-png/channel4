@@ -3,6 +3,7 @@
 // Every round uses the same shapes. In the first they keep their own colours; in the others the round's own look goes over them (coat() in looks.js), with drifts of snow or sand at the foot of the walls.
 import * as THREE from 'three';
 import { MeshoptDecoder } from 'meshopt';
+import { rests } from './rest.js';
 const WATER = -2.6, rnd = i => { const x = Math.sin(i * 127.1 + 4.7) * 43758.5453; return x - Math.floor(x); };
 
 // How the low sun and the sky light a surface in the first round, for the canyon's rock and the scans alike.
@@ -26,8 +27,8 @@ void main(){vec3 q=position*uBox.w+uBox.xyz;
   if(uLeaf>.5){float s=q.y*q.y*iA.w;w.xz+=vec2(sin(uTime*1.3+iA.x*3.+q.x*4.),cos(uTime*1.1+iA.z*2.+q.z*5.))*.035*s;}
   vP=w;vN=turn(normal,iB);vUV=uv;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`;
 const FS = C => C + SUNLIT + `
-uniform sampler2D tR,tRN,tD;uniform float uClip,uSoft;varying vec3 vP,vN;varying vec2 vUV;varying float vH,vS;
-void main(){if(vP.y<uClip)discard;vec3 V=normalize(uCam-vP),N=normalize(vN),n=N;if(!gl_FrontFacing&&uSoft<.5)discard;
+uniform sampler2D tR,tRN,tD;uniform float uSoft;varying vec3 vP,vN;varying vec2 vUV;varying float vH,vS;
+void main(){vec3 V=normalize(uCam-vP),N=normalize(vN),n=N;
   vec3 m=texture2D(tRN,vUV).xyz;float l=length(uCam-vP);
   { vec2 lean=m.xy*2.-1.;vec3 a=dFdx(vP),b=dFdy(vP);vec2 c=dFdx(vUV),d=dFdy(vUV);vec3 e=cross(b,N),f=cross(N,a),T=e*c.x+f*d.x,B=e*c.y+f*d.y;float k=inversesqrt(max(max(dot(T,T),dot(B,B)),1e-20));n=normalize(T*k*lean.x+B*k*lean.y+N*sqrt(max(1.-dot(lean,lean),.05))); }
   vec3 alb=texture2D(tR,vUV).rgb;float g=dot(alb,vec3(.35,.5,.15));
@@ -40,8 +41,8 @@ void main(){if(vP.y<uClip)discard;vec3 V=normalize(uCam-vP),N=normalize(vN),n=N;
   vec3 c=sunlit(alb,N,n,V,m.z*mix(.62,1.,smoothstep(-2.8,-1.4,vP.y)),.0,wet,sh);
   gl_FragColor=vec4(air(c,vP),1.);}`;
 const LEAFFS = C => C + `
-uniform sampler2D tL;uniform float uClip;varying vec3 vP,vN;varying vec2 vUV;varying float vH,vS;
-void main(){if(vP.y<uClip)discard;vec4 t=texture2D(tL,vUV);float l=length(uCam-vP);if(t.a<mix(.45,.25,smoothstep(4.,16.,l)))discard;
+uniform sampler2D tL;varying vec3 vP,vN;varying vec2 vUV;varying float vH,vS;
+void main(){vec4 t=texture2D(tL,vUV);float l=length(uCam-vP);if(t.a<mix(.45,.25,smoothstep(4.,16.,l)))discard;
   vec3 V=normalize(uCam-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;float sh=shade(vP+vec3(0.,.04,0.)),nl=dot(N,uSun),fw=.5+.5*dot(N,normalize(vec3(uSun.x,.12,uSun.z))),in_=smoothstep(-.05,.45,vH);
   vec3 a=t.rgb*mix(vec3(.95,.92,.80),vec3(1.10,1.02,.78),vS);
   vec3 c=a*(vec3(5.0,3.4,2.0)*max(nl,0.)*sh+mix(vec3(.44,.49,.70),vec3(1.1,.86,.66),fw*fw)*mix(.45,1.05,in_));
@@ -73,8 +74,8 @@ void main(){`).replace('vec3 w=iA.xyz+turn(q*iA.w,iB);', `vec3 k=1.+vec3(iC.yz,0
 #endif
 `).replace('vN=turn(normal,iB)', 'vN=turn(normalize(normal/k),iB)');
 const COATED = C => C + `
-uniform sampler2D tR,tRN,tD;uniform float uClip,uSoft;varying vec3 vP,vN;varying vec2 vUV;varying float vH,vS;
-void main(){if(vP.y<uClip)discard;float kk=spread(vP);if(kk<.5||(!gl_FrontFacing&&uSoft<.5))discard;vec3 V=normalize(uCam-vP),N=normalize(vN);grain(vP);
+uniform sampler2D tR,tRN,tD;uniform float uSoft;varying vec3 vP,vN;varying vec2 vUV;varying float vH,vS;
+void main(){float kk=spread(vP);vec3 V=normalize(uCam-vP),N=normalize(vN);grain(vP);
   if(uSoft>.5){if(N.y<0.)N=-N;gl_FragColor=vec4(airP(heap(vP,N,V,shade(vP+N*.05))+front(kk,vP),vP),1.);return;}      // a drift
   vec3 m=texture2D(tRN,vUV).xyz,n;float l=length(uCam-vP);
   { vec2 lean=m.xy*2.-1.;vec3 a=gX,b=gY;vec2 c=dFdx(vUV),d=dFdy(vUV);vec3 e=cross(b,N),f=cross(N,a),T=e*c.x+f*d.x,B=e*c.y+f*d.y;float k=inversesqrt(max(max(dot(T,T),dot(B,B)),1e-20));n=normalize(T*k*lean.x+B*k*lean.y+N*sqrt(max(1.-dot(lean,lean),.05))); }
@@ -83,8 +84,8 @@ void main(){if(vP.y<uClip)discard;float kk=spread(vP);if(kk<.5||(!gl_FrontFacing
   gGrit=g*mix(.86,1.14,vS);gLean=n-N;gScan=1.;
   gl_FragColor=vec4(airP(coat(vP,N,0.,m.z*mix(.62,1.,smoothstep(-2.8,-1.4,vP.y)),dot(N,uSun)<-.12?0.:shade(vP+N*.05))+front(kk,vP),vP),1.);}`;
 const LEAVED = C => C + `
-uniform sampler2D tL;uniform float uClip;varying vec3 vP,vN;varying vec2 vUV;varying float vH,vS;
-void main(){if(vP.y<uClip)discard;float kk=spread(vP);vec4 t=texture2D(tL,vUV);float l=length(uCam-vP);if(kk<.5||t.a<mix(.45,.25,smoothstep(4.,16.,l)))discard;
+uniform sampler2D tL;varying vec3 vP,vN;varying vec2 vUV;varying float vH,vS;
+void main(){float kk=spread(vP);vec4 t=texture2D(tL,vUV);float l=length(uCam-vP);if(t.a<mix(.45,.25,smoothstep(4.,16.,l)))discard;
   vec3 V=normalize(uCam-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;gl_FragColor=vec4(airP(leafy(vP,N,V,t.rgb*mix(.85,1.1,vS),smoothstep(-.05,.45,vH),shade(vP+vec3(0.,.04,0.)))+front(kk,vP),vP),1.);}`;
 function drift() {                                       // a low heap, 2 wide and 1 high, thin at the edge
   const p = [], n = [], uv = [], ix = [], R = 9, A = 26, at = (r, a) => (1 - r * r) ** 2 * (1 + .22 * Math.sin(a * 2 + 1) * r + .16 * Math.sin(a * 3 + r * 4) * r);
@@ -93,20 +94,23 @@ function drift() {                                       // a low heap, 2 wide a
   return { n: 'drift', kind: 'drift', size: [2, 1, 2], ni: ix.length, pos: new THREE.Float32BufferAttribute(p, 3), nor: new THREE.Float32BufferAttribute(n, 3), uv: new THREE.Float32BufferAttribute(uv, 2), ix: new THREE.BufferAttribute(new Uint32Array(ix), 1), box: new THREE.Vector4(0, 0, 0, 1) };
 }
 
-export function build({ kinds, L, mat, C, tex, center, height, phone, avoid = [], w: W = 0, GROW = '', floor = () => WATER, bare = () => false, heaps = 0, loose = 0, lip = 0, weeds = 0, arch = null, trees = null }) {
-  const put = {}, Q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), add = (kind, k, x, y, z, s, q, c = rnd(x * 7 + z), sx = 0, sy = 0) => (put[kind + ':' + k] ||= []).push([x, y, z, s, q.x, q.y, q.z, q.w, c, sx, sy]); if (heaps) kinds = { ...kinds, drift: [drift()] };
+export async function build({ kinds, L, mat, C, tex, center, height, phone, avoid = [], w: W = 0, GROW = '', floor = () => WATER, bare = () => false, heaps = 0, loose = 0, lip = 0, weeds = 0, arch = null, trees = null }) {
+  const rest = rests(), put = {}, Q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), add = (kind, k, x, y, z, s, q, c = rnd(x * 7 + z), sx = 0, sy = 0) => (put[kind + ':' + k] ||= []).push([x, y, z, s, q.x, q.y, q.z, q.w, c, sx, sy]); if (heaps) kinds = { ...kinds, drift: [drift()] };
   const turn = (a, tilt = 0, dir = 0) => new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(Math.cos(dir), 0, Math.sin(dir)), tilt).multiply(Q.setFromAxisAngle(Y, a)).clone();
   const wet = (x, z) => { const u = (x + 60) / 120, v = -z / 240; return u >= 0 && u < 1 && v >= 0 && v < 1 && L.deep[(v * 480 | 0) * 240 + (u * 240 | 0)] > 10; };
   const clear = (x, y, z, r) => { let d = 1e9; for (let s = -z - r - 1; s <= -z + r + 1; s += .75) d = Math.min(d, Math.hypot(x - center(s), y - height(s), -z - s)); return d - r; };      // how much room is left to the eye
   const sides = L.spots.side.filter(q => -q[2] > 5 && -q[2] < 122);
   // slabs of cliff on the walls: where the rock faces the river
   const slabs = [], S = { cliff2: [20.2, 7.2, .52], cliff1: [8.3, 5, .8] }; let id = 0;
+  // the same spots, sorted into squares of 1.7 metres, so that only the ones close by have to be looked at. around: goes through all that may lie within r metres
+  const SQ = 1.7, squares = new Map(), square = v => Math.floor(v / SQ); for (const p of sides) { const k = square(p[0]) * 4096 + square(p[2]), l = squares.get(k); l ? l.push(p) : squares.set(k, [p]); }
+  const around = (x, z, r, hit) => { for (let i = square(x - r); i <= square(x + r); i++) for (let j = square(z - r); j <= square(z + r); j++) { const l = squares.get(i * 4096 + j); if (l) for (const p of l) if (hit(p)) return true; } return false; };
   for (const q of sides.map((q, i) => [q, rnd(i + 3)]).sort((a, b) => a[1] - b[1]).map(q => q[0])) {
-    const [x, y, z] = q, s = -z, side = Math.sign(x - center(s)); if (y < floor(s) + .8 || y > 15 || s > 112 || s < 8 || bare(s, y)) continue;
-    const near = sides.filter(p => Math.abs(p[1] - y) < 2.2 && Math.hypot(p[0] - x, p[2] - z) < 3.4); if (near.length < 14) continue;
+    await rest(); const [x, y, z] = q, s = -z, side = Math.sign(x - center(s)); if (y < floor(s) + .8 || y > 15 || s > 112 || s < 8 || bare(s, y)) continue;
+    const near = []; around(x, z, 3.4, p => { if (Math.abs(p[1] - y) < 2.2 && (p[0] - x) ** 2 + (p[2] - z) ** 2 < 11.56) near.push(p); }); if (near.length < 14) continue;
     let nx = 0, nz = 0, px = 0, py = 0, pz = 0; for (const p of near) { nx += p[3]; nz += p[4]; px += p[0]; py += p[1]; pz += p[2]; } const l = Math.hypot(nx, nz) / near.length; if (l < .55) continue; const m = Math.hypot(nx, nz); nx /= m; nz /= m; px /= near.length; pz /= near.length; if (nx * side > -.25) continue;
     const kind = rnd(++id) < .42 ? 'cliff2' : 'cliff1', [w, h, k0] = S[kind], k = k0 * (.75 + .5 * rnd(id + 40)); if (slabs.some(o => Math.hypot(o[0] - px, (o[1] - y) * 1.25, o[2] - pz) < (o[3] + w * k) * .36)) continue;
-    let held = 0; for (const a of [-.36, 0, .36]) for (const b of [-.46, -.05, .33]) { const tx = px + nz * a * w * k, ty = Math.max(floor(s) + .7, y + b * h * k), tz = pz - nx * a * w * k; if (sides.some(p => { const dx = p[0] - tx, dy = p[1] - ty, dz = p[2] - tz, off = dx * nx + dz * nz; return dx * dx + dy * dy + dz * dz - off * off < .8 && Math.abs(off) < .85 && p[3] * nx + p[4] * nz > .25; })) held++; } if (held < 9 || avoid.some(o => Math.hypot(px - o[0], pz - o[2]) < o[3] + w * k * .45)) continue;      // solid wall behind all of it
+    let held = 0; for (const a of [-.36, 0, .36]) for (const b of [-.46, -.05, .33]) { const tx = px + nz * a * w * k, ty = Math.max(floor(s) + .7, y + b * h * k), tz = pz - nx * a * w * k; if (around(tx, tz, 1.25, p => { const dx = p[0] - tx, dy = p[1] - ty, dz = p[2] - tz, off = dx * nx + dz * nz; return dx * dx + dy * dy + dz * dz - off * off < .8 && Math.abs(off) < .85 && p[3] * nx + p[4] * nz > .25; })) held++; } if (held < 9 || avoid.some(o => Math.hypot(px - o[0], pz - o[2]) < o[3] + w * k * .45)) continue;      // solid wall behind all of it
     if (L.spots.down.filter(p => { const dx = p[0] - px, dz = p[2] - pz, dy = p[1] - y; return Math.abs(dx * nz - dz * nx) < .42 * w * k && dy > -.6 * h * k && dy < .35 * h * k && Math.abs(dx * nx + dz * nz) < 2.2; }).length > 3) continue;      // never over the roof of a cave: it would hang there like a plate
     const D = kinds[kind][0].size[2] * k, sink = .16 * D, X = px - nx * sink, Z = pz - nz * sink, a = Math.atan2(nx, nz) + (rnd(id + 9) - .5) * .22; if (clear(px + nx * D * .45, y, pz + nz * D * .45, .6) < .9) continue;
     slabs.push([px, y, pz, w * k]); add(kind, 0, X, y - h * k * .5, Z, k, turn(a, (rnd(id + 5) - .5) * .16, rnd(id + 6) * 6.28)); if (slabs.length > (phone ? 34 : 60)) break;
@@ -114,7 +118,7 @@ export function build({ kinds, L, mat, C, tex, center, height, phone, avoid = []
   // boulders and stones along the water
   const B = ['boulder3', 'boulder4', 'boulder6', 'boulder2'], edge = []; let n = 0;
   for (let s = 4; s < 124; s += .55) for (const side of [-1, 1]) { const c = center(s); let x = c, k = 0; while (wet(x, -s) && k++ < 160) x += side * .25; if (k < 160 && k > 1) edge.push([x, -s, side, Math.abs(x - c)]); }
-  edge.forEach(([x, z, side, wide], i) => { const r = rnd(i * 3 + 1), WATER = floor(-z); if (W && bare(-z, WATER)) return;
+  await rest(); edge.forEach(([x, z, side, wide], i) => { const r = rnd(i * 3 + 1), WATER = floor(-z); if (W && bare(-z, WATER)) return;
     if (r < .20) { const kind = B[Math.floor(rnd(i + 70) * 3.4)], size = kinds[kind][0].size, want = (.45 + 1.5 * rnd(i + 11) ** 2) * Math.min(1.4, .55 + wide * .12), k = want / Math.max(size[0], size[2]) * 1.5, R = want * .75, X = x + side * R * (.55 - .5 * rnd(i + 5)), y = WATER - size[1] * k * (.28 + .22 * rnd(i + 8)); if (clear(X, y + size[1] * k * .6, z, R) > .55) add(kind, 0, X, y, z, k, turn(rnd(i) * 6.28, (rnd(i + 2) - .5) * .5, rnd(i + 4) * 6.28)); }
     const many = phone ? 3 : 7; for (let j = 0; j < many; j++) { const h = i * 11 + j, set = rnd(h) < .6 ? 'rocks1' : 'stones1', v = Math.floor(rnd(h + 1) * kinds[set].length), g = kinds[set][v], want = .07 + .30 * rnd(h + 2) ** 3, k = want / Math.max(...g.size), X = x + side * (.55 * rnd(h + 3) - .42), Z = z + (rnd(h + 4) - .5) * .9; add(set, v, X, WATER - g.size[1] * k * (.10 + .55 * rnd(h + 5)) , Z, k, turn(rnd(h + 6) * 6.28, (rnd(h + 7) - .5) * .7, rnd(h + 8) * 6.28)); } });
   // drifts along the foot of the walls, longer than they are wide
@@ -126,17 +130,17 @@ export function build({ kinds, L, mat, C, tex, center, height, phone, avoid = []
     const h = i % 7, big = i % 9 < 1, sx = [-9.5, -5.2, 6.4, 10.5, 3.1, -13, 14.5][h], s = [117.5, 119, 118.4, 116.6, 119.6, 118, 118.6][h] + (rnd(i + 981) - .5) * (big ? 1 : 5), x = center(s) + sx + (rnd(i + 982) - .5) * (big ? .8 : 5.5), R = big ? .9 + .7 * rnd(i + 983) : .10 + .60 * rnd(i + 984) ** 2.2, kind = B[Math.floor(rnd(i + 985) * 3)], size = kinds[kind][0].size, k = R * 2 / Math.max(size[0], size[2]), y = floor(s) - size[1] * k * (.30 + .25 * rnd(i + 986));
     if (clear(x, y + size[1] * k, -s, R) < .6) continue; add(kind, 0, x, y, -s, k, turn(rnd(i + 987) * 6.28, (rnd(i + 988) - .5) * .7, rnd(i + 989) * 6.28)); if (big) add('drift', 0, x + (rnd(i + 990) - .5) * R * 2, floor(s - .3 * R) - .24 * R, -s + .3 * R, R * 1.7, turn(rnd(i) * 6.28, Math.atan((floor(s + 1) - floor(s - 1)) / 2)), rnd(i), .8, .34 - 1); }      // laid along the slope
   for (let i = 0; i < loose; i++) { const s = 6 + 112 * rnd(i + 950), x = center(s) + (rnd(i + 951) - .5) * 9, R = .10 + .62 * rnd(i + 952) ** 3; if (!wet(x, -s) || !wet(x + R, -s) || !wet(x - R, -s) || bare(s, 0)) continue; const kind = B[Math.floor(rnd(i + 953) * 3)], size = kinds[kind][0].size, k = R * 2 / Math.max(size[0], size[2]), y = floor(s) - size[1] * k * (.35 + .25 * rnd(i + 954)); if (clear(x, y + size[1] * k, -s, R) < .5) continue; add(kind, 0, x, y, -s, k, turn(rnd(i + 955) * 6.28, (rnd(i + 956) - .5) * .6, rnd(i + 957) * 6.28)); if (heaps && i % 2) add('drift', 0, x + .4 * R, floor(s) - .03, -s + .5 * R, R * 1.7, turn(rnd(i) * 6.28), rnd(i), .5, .22 - 1); }
-  { const at = L.spots.up.filter(q => -q[2] > 5 && -q[2] < 122 && q[3] > .6).concat(edge.map(([x, z, side]) => [x + side * .1, floor(-z), z, 1])); let had = 0; for (let i = 0; i < weeds * 14 && had < weeds; i++) { const [x, y, z] = at[Math.floor(rnd(i + 970) * at.length)], d = clear(x, y + .3, z, .4); if (d < .5 || d > 9) continue; const set = rnd(i + 971) < .6 ? 'wild_rooibos_bush' : 'searsia_lucida', v = Math.floor(rnd(i + 972) * kinds[set].length), g = kinds[set][v], k = (.30 + .55 * rnd(i + 973)) * Math.min(1, d * .5 + .3); add(set, v, x, y - .04, z, k, turn(rnd(i + 974) * 6.28, (rnd(i + 975) - .5) * .4, rnd(i) * 6.28)); had++; } }
+  await rest(); { const at = L.spots.up.filter(q => -q[2] > 5 && -q[2] < 122 && q[3] > .6).concat(edge.map(([x, z, side]) => [x + side * .1, floor(-z), z, 1])); let had = 0; for (let i = 0; i < weeds * 14 && had < weeds; i++) { const [x, y, z] = at[Math.floor(rnd(i + 970) * at.length)], d = clear(x, y + .3, z, .4); if (d < .5 || d > 9) continue; const set = rnd(i + 971) < .6 ? 'wild_rooibos_bush' : 'searsia_lucida', v = Math.floor(rnd(i + 972) * kinds[set].length), g = kinds[set][v], k = (.30 + .55 * rnd(i + 973)) * Math.min(1, d * .5 + .3); add(set, v, x, y - .04, z, k, turn(rnd(i + 974) * 6.28, (rnd(i + 975) - .5) * .4, rnd(i) * 6.28)); had++; } }
   // the pictures of bushes close to the way make room for real ones
-  if (trees) { const P = trees.attributes.iP, had = []; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), s = P.getW(i); if (-z < 5 || -z > 122 || clear(x, y + s * .4, z, 0) > 9) continue; had.push([rnd(i + 2), i, x, y, z, s]); }
+  await rest(); if (trees) { const P = trees.attributes.iP, had = []; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), s = P.getW(i); if (-z < 5 || -z > 122 || clear(x, y + s * .4, z, 0) > 9) continue; had.push([rnd(i + 2), i, x, y, z, s]); }
     had.sort((a, b) => a[0] - b[0]).forEach(([, i, x, y, z, s], j) => { P.setW(i, 0); if (j >= (phone ? 34 : 90)) return; const set = rnd(i + 5) < .5 ? 'wild_rooibos_bush' : 'searsia_lucida', v = Math.floor(rnd(i + 6) * kinds[set].length), g = kinds[set][v], k = Math.min(1.5, s * (.8 + .4 * rnd(i + 7)) / g.size[1]); if (clear(x, y + g.size[1] * k * .5, z, Math.max(...g.size) * k * .5) < .35) return; add(set, v, x, y - .05, z, k, turn(rnd(i + 8) * 6.28, (rnd(i + 9) - .5) * .25, rnd(i) * 6.28)); }); P.needsUpdate = true; }
   // bushes on the ledges close to the way
-  if (!W) { const taken = []; L.spots.up.forEach((q, i) => { const [x, y, z, ny] = q, s = -z; if (s < 6 || s > 110 || y < -2.1 || y > 7 || ny < .74 || rnd(i + 2) > .5) return; const d = clear(x, y + .4, z, .6); if (d < .7 || d > 11 || taken.some(t => Math.hypot(t[0] - x, t[1] - y, t[2] - z) < t[3] + .5)) return;
+  await rest(); if (!W) { const taken = []; L.spots.up.forEach((q, i) => { const [x, y, z, ny] = q, s = -z; if (s < 6 || s > 110 || y < -2.1 || y > 7 || ny < .74 || rnd(i + 2) > .5) return; const d = clear(x, y + .4, z, .6); if (d < .7 || d > 11 || taken.some(t => Math.hypot(t[0] - x, t[1] - y, t[2] - z) < t[3] + .5)) return;
       const dry = rnd(i + 5) < .45, set = dry ? 'wild_rooibos_bush' : 'searsia_lucida', v = Math.floor(rnd(i + 6) * kinds[set].length), g = kinds[set][v], k = (.55 + .75 * rnd(i + 7)) * (dry ? 1.25 : 1); taken.push([x, y, z, Math.max(g.size[0], g.size[2]) * k * .55]); if (taken.length > (phone ? 30 : 64)) return; add(set, v, x, y - .05, z, k, turn(rnd(i + 8) * 6.28, (rnd(i + 9) - .5) * .25, rnd(i) * 6.28)); }); }
   // one drawing for each shape in each stretch of 24 metres, so that only what is in view gets drawn
   const out = [], u = v => ({ value: v });
-  for (const key in put) { const [name, v] = key.split(':'), g0 = kinds[name][v], leaf = g0.kind === 'leaf', heap = g0.kind === 'drift', cells = {}; for (const p of put[key]) (cells[Math.floor(-p[2] / 24)] ||= []).push(p);
-    const m = mat(W ? LATER(VS, GROW) : VS, W ? (leaf ? LEAVED(C) : COATED(C)) : leaf ? LEAFFS(C) : FS(C), { uBox: u(g0.box), uLeaf: u(leaf ? 1 : 0), uSlab: u(/cliff/.test(name) ? new THREE.Vector3(g0.size[0] / 2, g0.size[1] / 2, Math.max(g0.size[2], 4)) : new THREE.Vector3()), uSoft: u(heap ? 1 : 0), tR: u(tex.real), tRN: u(tex.realN), tD: u(tex.grain), tL: u(tex.leaf) }, { side: THREE.DoubleSide });
+  for (const key in put) { await rest(); const [name, v] = key.split(':'), g0 = kinds[name][v], leaf = g0.kind === 'leaf', heap = g0.kind === 'drift', cells = {}; for (const p of put[key]) (cells[Math.floor(-p[2] / 24)] ||= []).push(p);
+    const m = mat(W ? LATER(VS, GROW) : VS, W ? (leaf ? LEAVED(C) : COATED(C)) : leaf ? LEAFFS(C) : FS(C), { uBox: u(g0.box), uLeaf: u(leaf ? 1 : 0), uSlab: u(/cliff/.test(name) ? new THREE.Vector3(g0.size[0] / 2, g0.size[1] / 2, Math.max(g0.size[2], 4)) : new THREE.Vector3()), uSoft: u(heap ? 1 : 0), tR: u(tex.real), tRN: u(tex.realN), tD: u(tex.grain), tL: u(tex.leaf) }, { side: leaf || heap ? THREE.DoubleSide : THREE.FrontSide });      // the backs of stones are never seen
     for (const c in cells) { const P = cells[c], g = new THREE.InstancedBufferGeometry(), A = new Float32Array(P.length * 4), R = new Float32Array(P.length * 4), X = new Float32Array(P.length * 3), box = new THREE.Box3(), t = new THREE.Vector3(), far = Math.hypot(...g0.size); P.forEach((p, i) => { A.set(p.slice(0, 4), i * 4); R.set(p.slice(4, 8), i * 4); X.set(p.slice(8, 11), i * 3); box.expandByPoint(t.set(p[0], p[1], p[2]).addScalar(far * p[3])); box.expandByPoint(t.set(p[0], p[1], p[2]).addScalar(-far * p[3])); });
       g.setAttribute('position', g0.pos); g.setAttribute('normal', g0.nor); g.setAttribute('uv', g0.uv); g.setIndex(g0.ix); g.setAttribute('iA', new THREE.InstancedBufferAttribute(A, 4)); g.setAttribute('iB', new THREE.InstancedBufferAttribute(R, 4)); g.setAttribute('iC', new THREE.InstancedBufferAttribute(X, 3)); g.instanceCount = P.length; g.boundingSphere = box.getBoundingSphere(new THREE.Sphere());
       const o = new THREE.Mesh(g, m); o.userData = { on: [W], z: -c * 24, leaf, small: /stones|rocks1|drift/.test(name), n: P.length * g0.ni / 3 }; out.push(o); } }

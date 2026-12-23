@@ -1,13 +1,14 @@
 // The waterfalls. Each is one unbroken sheet laid over the real rock: it clings where the stone comes forward, falls free below an edge,
 // parts around bumps and turns white where it lands. A second, thinner sheet in front of it is the spray.
 import * as THREE from 'three';
+import { rests } from './rest.js';
 const WATER = -2.6, STEP = .2, HALF = 11, sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t;
 const rnd = i => { const x = Math.sin(i * 127.1 + 8.3) * 43758.5453; return x - Math.floor(x); }, wob = (x, s) => Math.sin(x * 1.1 + s) * .5 + Math.sin(x * 2.7 + s * 2.3) * .3 + Math.sin(x * 5.9 + s * 1.7) * .2;
 
 // how far forward the rock comes, for every spot on the front of the cliff around x: solids are { geometry, position, scale }
-function front(solids, x0, top, near = 1e4, zone = [-232, -190]) {      // zone: from where to where down the river to look
-  const W = Math.round(HALF * 2 / STEP) + 1, H = Math.ceil((top - WATER + 1) / STEP) + 1, Z = new Float32Array(W * H).fill(-1e4), X0 = x0 - HALF, Y0 = WATER - .4;
-  for (const { geometry: g, position: o, scale: k } of solids) {
+async function front(solids, x0, top, near = 1e4, zone = [-232, -190]) {      // zone: from where to where down the river to look
+  const W = Math.round(HALF * 2 / STEP) + 1, H = Math.ceil((top - WATER + 1) / STEP) + 1, rest = rests(), Z = new Float32Array(W * H).fill(-1e4), X0 = x0 - HALF, Y0 = WATER - .4;
+  for (const { geometry: g, position: o, scale: k } of solids) { await rest();
     const P = g.attributes.aP, I = g.index.array, n = Math.min(I.length, g.drawRange.count), v = new Float32Array(P.count * 3);
     for (let i = 0; i < P.count; i++) { v[i * 3] = (P.getX(i) * k.x + o.x - X0) / STEP; v[i * 3 + 1] = (P.getY(i) * k.y + o.y - Y0) / STEP; v[i * 3 + 2] = P.getZ(i) * k.z + o.z; }
     for (let i = 0; i < n; i += 3) {
@@ -21,13 +22,13 @@ function front(solids, x0, top, near = 1e4, zone = [-232, -190]) {      // zone:
 }
 // near: rock closer than this is not drawn in this round, so nothing may run over it. eye: from here on the river a fall should look upright (0: it falls straight).
 // thick: lava. It creeps where it touches the rock and only gets fast where it falls free, and there it is drawn out thinner. drops: how many are thrown up by each fall
-export function drape(falls, solids, { near, zone, eye = 138, thick = false, drops = 60 } = {}) {
-  const p = [], k = [], w = [], ix = [], mist = [], feet = [], spat = [], EYE = eye, N = 30;
-  falls.forEach((F, f) => {
-    const top = F.y[0] + .25, rock = front(solids, F.x * (eye ? .92 : 1), top, near, zone), M = Math.round((top - WATER + .25) / STEP), x0 = F.x, far0 = -rock(x0, top - .8) - EYE;
+export async function drape(falls, solids, { near, zone, eye = 138, thick = false, drops = 60 } = {}) {
+  const p = [], k = [], w = [], ix = [], mist = [], feet = [], spat = [], EYE = eye, N = 30, rest = rests();
+  for (const [f, F] of falls.entries()) {
+    const top = F.y[0] + .25, rock = await front(solids, F.x * (eye ? .92 : 1), top, near, zone), M = Math.round((top - WATER + .25) / STEP), x0 = F.x, far0 = -rock(x0, top - .8) - EYE;
     const soft = (x, y) => { let s = 0; for (let i = -2; i <= 2; i++) for (let j = -1; j <= 1; j++) s += rock(x + i * .35, y + j * .4); return s / 15; };
     const slow = thick ? .9 : 2.4, hits = []; let x = x0, vx = 0, v = thick ? 1 : 2.2, tau = 0, len = 0, z = null, hot = new Float32Array(N + 1); const rows = [];
-    for (let r = 0; r <= M; r++) {
+    for (let r = 0; r <= M; r++) { await rest();
       const y = top - r * STEP, d = r * STEP, want = eye ? x0 * (-soft(x, y) - EYE) / far0 : x0, gully = soft(x + .7, y) - soft(x - .7, y); vx = mix(vx, Math.max(-.5, Math.min(.5, -gully * (eye ? .22 : 0) + (want - x) * (eye ? .55 : 1.6))), .22); x += vx * STEP * 1.4;
       const half = F.w * mix(.62, 1, sm(.2, 3.5, d)) * (1 + .30 * wob(y * .55, f * 3 + 1)) * (thick ? 1.25 * Math.max(.5, (1.4 / Math.max(1.4, v)) ** .4) : mix(1, 1.45, sm(0, top - WATER, d))), at = i => x + (i / N * 2 - 1) * half * (1.25 + .10 * wob(y * .8, f + (i < N / 2 ? 2 : 5))) , R = [], mean = soft(x, y);
       for (let i = 0; i <= N; i++) { const e = Math.max(.12, half * 1.3 / N); let m = -1e4; for (const q of [-e, 0, e]) for (const t of [-.2, 0, .2]) m = Math.max(m, rock(at(i) + q, y + t)); R.push(m + .14); } if (!eye) for (const e of [-1, 1]) for (let i = (N >> 1) + e, q = 1.1 * 2.5 * half / N; i >= 0 && i <= N; i += e) R[i] = Math.min(R[i - e] + q, Math.max(R[i - e] - q, R[i]));      // where the wall runs away along the river, the stream does not follow it
@@ -45,17 +46,17 @@ export function drape(falls, solids, { near, zone, eye = 138, thick = false, dro
     for (let r = 0; r < M; r++) for (let i = 0; i < NS; i++) { const a = s0 + r * (NS + 1) + i, b = a + NS + 1; ix.push(a, b, a + 1, a + 1, b, b + 1); }
     for (let j = 0; j < drops; j++) { const land = j < drops * .45 || !hits.length, q = land ? [rows[M].x + (rnd(f * 77 + j) - .5) * rows[M].half * 2.2, WATER + .02, Math.max(...rows[M].z) + .25 * rnd(j + f * 5), 1] : hits[Math.floor(rnd(f * 31 + j) * hits.length)]; spat.push(...q.slice(0, 3), Math.min(.99, q[3] - .01) + Math.floor(rnd(f * 13 + j * 3) * 512)); }
     const e = rows[M], ze = Math.max(...e.z); feet.push([e.x, ze + .2, Math.max(.8, e.half), e.x - x0]); for (let j = 0; j < 10; j++) mist.push(e.x + (rnd(f * 40 + j) - .5) * e.half * 2.6, WATER + .15, ze + .3 + rnd(f * 9 + j) * .8, (j + rnd(f + j)) / 10 * .999);
-  });
+  }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('aK', new THREE.Float32BufferAttribute(k, 4)); g.setAttribute('aW', new THREE.Float32BufferAttribute(w, 4)); g.setIndex(ix); return { g, mist, feet, drops: splash(spat) };
 }
 // The same falls, frozen: ice that grew down over the real rock in columns, hangs in curtains below every edge and breaks off there. Spare numbers: how deep in a fold, how far down, across, down.
 // ends: where a curtain stops, so that icicles can hang from it: x, y, z, how much room there is below
-export function freeze(falls, solids, NU = 84, DY = .17) {
-  const p = [], k = [], ix = [], ends = [], EYE = 138, wave = (x, q) => { let a = 0; for (let i = 0; i < 3; i++) a += Math.sin(x * (1.7 + i * 1.3) + q * (2.1 + i) + 1.3 * Math.sin(x * (.6 + i * .4) + q)) / (i + 1); return a / 1.83; };
-  falls.forEach((F, f) => {
-    const top = F.y[0] + .25, rock = front(solids, F.x * .92, top), M = Math.round((top - WATER + .3) / DY), x0 = F.x, far0 = -rock(x0, top - .8) - EYE, soft = (x, y) => { let q = 0; for (let i = -2; i <= 2; i++) for (let j = -1; j <= 1; j++) q += rock(x + i * .35, y + j * .4); return q / 15; }, first = p.length / 3;
+export async function freeze(falls, solids, NU = 84, DY = .17) {
+  const rest = rests(), p = [], k = [], ix = [], ends = [], EYE = 138, wave = (x, q) => { let a = 0; for (let i = 0; i < 3; i++) a += Math.sin(x * (1.7 + i * 1.3) + q * (2.1 + i) + 1.3 * Math.sin(x * (.6 + i * .4) + q)) / (i + 1); return a / 1.83; };
+  for (const [f, F] of falls.entries()) {
+    const top = F.y[0] + .25, rock = await front(solids, F.x * .92, top), M = Math.round((top - WATER + .3) / DY), x0 = F.x, far0 = -rock(x0, top - .8) - EYE, soft = (x, y) => { let q = 0; for (let i = -2; i <= 2; i++) for (let j = -1; j <= 1; j++) q += rock(x + i * .35, y + j * .4); return q / 15; }, first = p.length / 3;
     let x = x0, vx = 0, z = null; const hang = new Float32Array(NU + 1), lim = Array.from({ length: NU + 1 }, () => 0);
-    for (let j = 0; j <= M; j++) {
+    for (let j = 0; j <= M; j++) { await rest();
       const y = top - j * DY, d = j * DY, want = x0 * (-soft(x, y) - EYE) / far0, gully = soft(x + .7, y) - soft(x - .7, y); vx = mix(vx, Math.max(-.5, Math.min(.5, -gully * .22 + (want - x) * .55)), .18); x += vx * DY * 1.4;
       const wide = F.w * (.30 + .75 * sm(0, 6, d) + .030 * d) * (1 + .12 * wave(y * .5, f * 3)), foot = .8 * sm(2.2, -2.6, y) * F.w, X = i => { const a = i / NU * 2 - 1; return x + a * (wide + foot) * (1 + .16 * wave(y * .9, a > 0 ? f + 3 : f + 8)); }, R = []; for (let i = 0; i <= NU; i++) { let m = -1e4; for (const e of [-.14, 0, .14]) m = Math.max(m, rock(X(i) + e, y), rock(X(i) + e, y + .2)); R.push(m); } const mid = Math.max(...R.filter((q, i) => Math.abs(i / NU - .5) < .2)), base = mid > -900 ? mid : z ? z[NU >> 1] : -190; for (let i = 0; i <= NU; i++) R[i] = Math.max(R[i], base - 2.2);
       const S = R.map((q, i) => (R[Math.max(0, i - 1)] + 2 * q + R[Math.min(NU, i + 1)]) / 4), old = z; z = S.map((q, i) => { let v = old ? Math.max(q, old[i] - .035) : q; if (v - q > .3) { if (!hang[i]) lim[i] = .5 + 3.2 * rnd(Math.round(X(i) * 3) + f * 31) ** 1.5 + .5 * wave(X(i) * 1.9, f); hang[i] += DY; if (hang[i] > lim[i] && y > -1.2) { if (i % 3 === 0 && Math.abs(i / NU * 2 - 1) < .92) ends.push([X(i), y + .25, v - .05, y - WATER]); v = q; hang[i] = 0; } } else hang[i] = 0; return v; });
@@ -63,7 +64,7 @@ export function freeze(falls, solids, NU = 84, DY = .17) {
         const th = (.16 + .36 * pipe + .13 * fine + .20 * lump + .10 * wave(u * 2.6, y * 1.9)) * (.75 + .25 * F.w) * sm(0, 1.6, d) + foot * .28 * (.7 + .3 * lump); p.push(X(i), y, z[i] + Math.max(.02, th) * edge - .55 * (1 - edge) + .06); k.push(1 - (.62 * pipe + .30 * fine), d / (top - WATER), u, y); }
     }
     for (let j = 0; j < M; j++) for (let i = 0; i < NU; i++) { const a = first + j * (NU + 1) + i, b = a + NU + 1; ix.push(a, b, a + 1, a + 1, b, b + 1); }
-  });
+  }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('aK', new THREE.Float32BufferAttribute(k, 4)); g.setIndex(ix); g.computeVertexNormals(); return { g, ends };
 }
 // drops thrown up where a fall lands. iD: where, a number of its own (whole part) and how hard it lands there (the rest)

@@ -99,7 +99,7 @@ void main(){float a=iR.x+sin(uTime*.05+iR.y*9.)*.05,s=iM.w;vec3 c=iM.xyz;
   mat3 m=mat3(cos(a),0.,-sin(a),0.,1.,0.,sin(a),0.,cos(a));vQ=aP*uStep;vP=c+m*vQ*s;vN=m*aN;vL=vec3(aL,iR.z);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
 const isleFS = C => C + NIGHT + `varying vec3 vP,vQ,vN,vL;
 void main(){
-  if(vP.y<uClip)discard;vec3 n=normalize(vN);float ao=.24+.76*vL.x*vL.x;vec3 c=coat(vP,n,0.,ao,.25+.75*vL.y),k=vec3(0.,0.,-5.2)-vP;
+  vec3 n=normalize(vN);float ao=.24+.76*vL.x*vL.x;vec3 c=coat(vP,n,0.,ao,.25+.75*vL.y),k=vec3(0.,0.,-5.2)-vP;
 #if WORLD==0
   c+=vec3(.16,.085,.032)*max(dot(n,normalize(k)),0.)*24./(24.+dot(k,k))*ao;float tip=smoothstep(-.35,-1.05,vQ.y);c*=1.-.35*tip;gl_FragColor=vec4(far(c,vP),1.);
 #else
@@ -111,7 +111,7 @@ const treeVS = `attribute vec4 iM,iR;attribute vec3 iT;varying vec2 vUV;varying 
 void main(){vec3 c=iM.xyz;c.y+=bob(iR,iR.w);vec2 f=normalize(uCam.xz-c.xz+1e-4);vec3 r=vec3(f.y,0.,-f.x);vec2 q=position.xy;vP=c+(r*q.x*(iT.x>.5?1.:-1.)+vec3(0,1,0)*(q.y-.03))*iM.w;vP.x+=sin(uTime*.7+c.x*3.)*.02*q.y*q.y*iM.w;
   vUV=vec2((q.x+.5+1.)*.5,q.y*.5);vK=vec2(iT.y,q.y);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
 const treeFS = C => C + NIGHT + `uniform sampler2D tT;varying vec2 vUV;varying vec3 vP;varying vec2 vK;
-void main(){if(vP.y<uClip)discard;vec4 t=texture2D(tT,vUV);if(t.a<.42)discard;float g=dot(t.rgb,vec3(.3,.6,.1)),leaf=smoothstep(.36,.46,vK.y);
+void main(){vec4 t=texture2D(tT,vUV);if(t.a<.42)discard;float g=dot(t.rgb,vec3(.3,.6,.1)),leaf=smoothstep(.36,.46,vK.y);
   vec3 li=vec3(.075,.095,.155)*(.4+.6*vK.y)+vec3(.62,.70,.95)*(.30+.55*smoothstep(.3,1.,vK.y));vec3 leafy=vK.x<.45?mix(t.rgb,vec3(g)*vec3(2.0,1.25,1.45),.75):t.rgb*vec3(1.05,1.10,.80);vec3 c=mix(t.rgb*.8,leafy*1.35,leaf)*li*1.5;      // some of them are in blossom
 #if WORLD==4
   { vec3 q=vec3(0.);float y=level(vP),i=floor(y);for(int k=-1;k<2;k++){float d=(y-i-.5-float(k))*GAP;q+=tube(i+float(k))/(.3+d*d*2.);}c=t.rgb*(q*.9+vec3(.12,.14,.20)); }
@@ -126,7 +126,7 @@ void main(){float u=position.x,v=position.y,ly=aK.y,s=iM.z;vec3 c=vec3(iM.x,${Y}
   ${giant ? `o=uBloom.y+.02*sin(uTime*.6);vT=.25*uBloom.y*(1.-uBloom.y)*4.;c.y=${Y}-.035*s*uBloom.y-(1.-uBloom.x)*s*1.15+.10*sin(uTime*.5);` : ''}
   float tilt=mix(${giant ? '1.52,mix(.03,.44,ly)' : '1.45,mix(.20,1.02,ly)'},o),t=aK.x+iM.w*6.,v1=clamp(v,.06,.94);vP=c+petal(u,v,ly,o,tilt,t)*s;vN=normalize(cross(petal(u+.1,v1,ly,o,tilt,t)-petal(u-.1,v1,ly,o,tilt,t),petal(u,v1+.04,ly,o,tilt,t)-petal(u,v1-.04,ly,o,tilt,t)));vK=vec4(u,v,ly,iR.x);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
 const lotusFS = (C, giant) => C + NIGHT + `${giant ? 'uniform vec4 uBloom;' : ''}varying float vT;varying vec3 vP,vN;varying vec4 vK;
-void main(){if(vP.y<uClip)discard;vec3 n=normalize(vN);vec3 V=normalize(uCam-vP);if(dot(n,V)<0.)n=-n;float v=vK.y;
+void main(){vec3 n=normalize(vN);vec3 V=normalize(uCam-vP);if(dot(n,V)<0.)n=-n;float v=vK.y;
   vec3 a=vK.w<.55?vec3(.86,.30,.46):vK.w<.8?vec3(.80,.62,.78):vec3(.90,.84,.80),c=mix(vec3(.90,.86,.74),a,smoothstep(.25,1.05,v+.10*(vn(vec2(vK.x*5.,v*3.+vK.w*20.))-.5)));
   float ve=abs(fract(vK.x*(5.+2.*v)+.5)-.5)*2.;c*=.86+.14*smoothstep(.0,.45,ve)*smoothstep(.0,.25,v)+.10*(vn(vec2(vK.x*22.,v*7.))-.5);c=mix(c,c*vec3(1.,.78,.80),smoothstep(.86,1.,abs(vK.x))*.5);      // fine veins
   float thr=max(dot(-n,normalize(vec3(0.,.35,0.)+KEY)),0.);vec3 l=lit(c,n,vP,.35+.65*v,1.)+c*vec3(.42,.36,.40)*thr*.55+c*vec3(1.9,.95,.42)*exp(-v*4.2)*(.55+.45*vK.z);                                    // moonlight, light through the petals, a warm heart
@@ -139,7 +139,7 @@ const whaleVS = `attribute vec4 aP;attribute vec3 aN;attribute vec2 aUV;varying 
 void main(){vQ=aP.xyz*uStep;vec4 p=uWhale*vec4(swim(vQ),1.);vP=p.xyz;vN=mat3(uWhale)*aN;vL=aUV;gl_Position=projectionMatrix*viewMatrix*p;}`;
 const whaleFS = C => C + NIGHT + LEAN + `uniform sampler2D tHide,tHideN;varying vec3 vP,vQ,vN;varying vec2 vL;
 float specks(vec2 q,float g,float k){vec2 s=q*g,id=floor(s),f=fract(s)-.5-(vec2(hash(id+3.),hash(id+5.))-.5)*.6;float b=hash(id+4.);return step(k,hash(id))*exp(-dot(f,f)*mix(90.,22.,b*b*b))*(.4+1.8*b*b)*(.6+.4*sin(uTime*(1.+b*2.)+b*50.));}
-uniform float uHit;void main(){if(vP.y<uClip)discard;vec3 n=normalize(vN),V=normalize(uCam-vP);float fr=pow(1.-abs(dot(n,V)),2.2);
+uniform float uHit;void main(){vec3 n=normalize(vN),V=normalize(uCam-vP);float fr=pow(1.-abs(dot(n,V)),2.2);
   vec2 q=vec2(vQ.z,vQ.y*1.2+vQ.x*.45),sq=vec2(vQ.z,abs(vQ.x)>1.6?vQ.x:atan(vQ.x,-vQ.y)*1.25);float m=fbm(q*2.2),g=vn(q*vec2(9.,14.))*.6+vn(q*vec2(26.,34.))*.4,sh=live(vP+n*.12);
   vec3 bn=normalize(lean(n,vP,vL,(texture2D(tHideN,vL).xy*2.-1.)*2.6)+(vec3(vn(q*11.),vn(q*11.+5.),vn(q*11.+9.))-.5)*.16);
   vec3 sk=texture2D(tHide,vL).rgb;float pale=smoothstep(.10,.45,sk.g);sk=mix(sk*1.5+vec3(.008,.010,.014),sk*.52,pale);sk*=(.70+.36*g+.24*m)*mix(1.,.80+.35*vn(q*vec2(1.2,3.)),pale);         // dark back, pale grooved belly
