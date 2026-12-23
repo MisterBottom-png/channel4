@@ -21,7 +21,7 @@ for (const name of ['XMLHttpRequest', 'WebSocket', 'WebSocketStream', 'WebTransp
 if (self.navigator.sendBeacon) Object.defineProperty(self.navigator, 'sendBeacon', { value: () => false });
 
 const BYTES = 22_500_000;           // about how much there is to load
-let got = 0, finder = null;
+let got = 0, finder = null, colours = null, toColours = null;
 async function bytes(name) {
   const answer = await load(files[name]);
   if (!answer.ok) throw new Error(`${name} did not load`);
@@ -37,8 +37,9 @@ async function bytes(name) {
 }
 
 async function begin() {
-  const [{ HandLandmarker }, program, model] = await Promise.all([
-    import(files['vision_bundle.mjs']), bytes(WASM), bytes('hand_landmarker.task')]);
+  const [{ HandLandmarker }, pixels, program, model] = await Promise.all([
+    import(files['vision_bundle.mjs']), import(files['pixels.js']), bytes(WASM), bytes('hand_landmarker.task')]);
+  ({ toColours } = pixels);
   wasm = program;
   finder = await HandLandmarker.createFromOptions(
     { wasmLoaderPath: files['vision_wasm_module_internal.js'], wasmBinaryPath: files[WASM] },
@@ -53,10 +54,14 @@ self.onmessage = async ({ data }) => {
       for (const [name, at] of Object.entries(data.begin)) files[name] = at instanceof Blob ? URL.createObjectURL(at) : at;
       return await begin();
     }
-    const { landmarks } = finder.detectForVideo(data.picture, data.time);
-    const { width, height } = data.picture;
-    data.picture.close();
-    postMessage({ hand: landmarks.length ? { points: landmarks[0], width, height } : null });
+    const { picture, time } = data, { width, height, bytes } = picture;
+    if (bytes) {
+      if (colours?.width !== width || colours.height !== height) colours = new ImageData(width, height);
+      toColours(picture.format, new Uint8Array(bytes), picture.planes, width, height, colours.data);
+    }
+    const { landmarks } = finder.detectForVideo(bytes ? colours : picture, time);
+    if (!bytes) picture.close();
+    postMessage({ hand: landmarks.length ? { points: landmarks[0], width, height } : null, room: bytes }, bytes ? [bytes] : []);
   } catch (e) {
     postMessage({ failed: String(e?.message ?? e) });
   }

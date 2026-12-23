@@ -100,3 +100,19 @@ test('the picture is flipped for a right hand, not for a left one, and only when
   assert.deepEqual([s.sign, s.state.dim], [1, 1]);
   assert.equal(run(4, null), 0);
 });
+
+test('what is heard never goes below nothing when the camera loses the hand', () => {
+  // The big hand then follows more calmly from one moment to the next, and a
+  // finger on its way up can go a hair past straight.
+  for (const front of [true, false]) {
+    const p = front ? puppet() : piece('dancing');
+    let low = 0, past = 0;
+    p.go(12, (t) => ({ quick: t % 3 < 1.2, curls: Array(5).fill(t % 3 < 1 ? 1 : 0) }), () => {
+      past = Math.min(past, ...p.hand.now.curls);
+      low = Math.min(low, ...p.heard.tight);
+      return false;
+    });
+    assert.ok(past < 0, 'the test moves the fingers so that it matters');
+    assert.ok(low >= 0, `${low}`);
+  }
+});

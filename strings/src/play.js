@@ -59,7 +59,7 @@ export function makePlay(rig, bond = makeBond()) {
     heard.air += ((muscles.air ?? (s.stage === 'setdown' ? 0.5 : dancing ? 0.7 : 0)) - heard.air) * (1 - Math.exp(-3 * STEP));
     holders.forEach((list, f) => {
       const live = list.filter((k) => !puppet.lines[k].cut);
-      const pull = live.reduce((sum, k) => sum + puppet.lines[k].tension, 0) / (live.length || 1) + (dancing && live.length ? hand.now.curls[f] * 2 : 0);
+      const pull = live.reduce((sum, k) => sum + puppet.lines[k].tension, 0) / (live.length || 1) + (dancing && live.length ? Math.max(0, hand.now.curls[f]) * 2 : 0);   // a finger that opens swings a little past straight
       heard.tight[f] += (pull / (pull + SOUND.tight) - heard.tight[f]) * (1 - Math.exp(-14 * STEP));
     });
     // It hits the floor when a fast fall stops, or at the latest when it lies

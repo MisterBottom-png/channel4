@@ -271,6 +271,7 @@ async function start() {
   let last = 0, left = 0, slow = 0, running = true;
   function frame(now) {
     if (!running) return;
+    requestAnimationFrame(frame);                  // first, so one mistake never freezes the piece
     const dt = last ? (now - last) / 1000 : 0;
     last = now;
     left += Math.min(dt, 4 * STEP);                // a very slow device plays slower, but never stops
@@ -285,7 +286,6 @@ async function start() {
     const heard = play.heard;
     sound.update(gallery ? { ...heard, light: heard.light * gallery.state.room } : heard, play.takeEvents());
     draw(now / 1000, left / STEP);
-    requestAnimationFrame(frame);
   }
   addEventListener('resize', fit);
   document.addEventListener('visibilitychange', () => { last = 0; });

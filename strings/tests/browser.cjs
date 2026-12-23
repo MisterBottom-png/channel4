@@ -2,7 +2,7 @@
 // input. Needs Playwright and `npm install`. Pictures go to tests/pictures/.
 const { chromium } = require('playwright');
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
-const { execFileSync } = require('node:child_process');
+const { execFileSync, execSync } = require('node:child_process');
 
 const root = path.join(__dirname, '..'), shots = path.join(__dirname, 'pictures');
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json',
@@ -287,6 +287,55 @@ const jobs = {
     assert.ok(r.played.note > 15 && r.played.beat > 12 && r.played.bass >= 3, JSON.stringify(r.played));
     assert.ok(r.peak < 0.95 && r.loud[8] > 0.01, JSON.stringify(r));
   }),
+  async 'sound: every sound goes away when it is over, and the quietest note does no harm'(browser, base) {
+    const { page, errors } = await open(browser, base, { viewport: { width: 300, height: 260 } });
+    await ready(page);
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Performance.enable');
+    await cdp.send('HeapProfiler.enable');
+    const alive = async () => {
+      for (let i = 0; i < 3; i++) { await cdp.send('HeapProfiler.collectGarbage'); await page.waitForTimeout(200); }
+      return (await cdp.send('Performance.getMetrics')).metrics.find((m) => m.name === 'AudioHandlers').value;
+    };
+    await page.evaluate(async () => {
+      strings.pause();
+      const { makeSound } = await import('./src/sound.js');
+      window.ctx = new AudioContext();
+      window.quiet = { stage: 'hanging', wake: 0, strain: 0, warm: 0, light: 1, x: 0, breath: 0, air: 0, tight: [0, 0, 0, 0, 0] };
+      window.made = makeSound(ctx);
+      made.update(quiet, [], 0);
+    });
+    await page.waitForTimeout(2500);
+    const before = await alive();
+    await page.evaluate(() => { for (const kind of Object.keys(made.played)) for (let i = 0; i < 12; i++) made.update(quiet, [{ kind, x: 0, strength: i ? 0.6 : 0, finger: i % 4 }], ctx.currentTime); });
+    await page.waitForTimeout(12000);
+    const after = await alive();
+    assert.ok(after <= before + 6, `${after - before} parts are still there`);
+    assert.deepEqual(errors, []);
+  },
+  async 'camera: its pictures do not fill the memory, and a mistake does not freeze the piece'(_, base) {
+    // A browser of its own, to see how much memory its page holds.
+    const own = await chromium.launchServer({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] });
+    const browser = await chromium.connect(own.wsEndpoint());
+    const kids = (p) => execSync(`pgrep -P ${p} || true`).toString().split('\n').filter(Boolean).flatMap((k) => [k, ...kids(k)]);
+    const held = () => Math.max(...kids(own.process().pid).map((k) => {
+      try { return +/RssShmem:\s+(\d+)/.exec(fs.readFileSync(`/proc/${k}/status`, 'utf8'))[1] / 1024 * /--type=renderer/.test(fs.readFileSync(`/proc/${k}/cmdline`, 'utf8')); } catch { return 0; }
+    }));
+    const { page } = await open(browser, base, { viewport: { width: 320, height: 280 } });
+    await loaded(page);
+    await page.evaluate(() => { for (let i = 0; i < 8; i++) strings.look.easeLoad(); });
+    await page.click('#use-puppet');
+    await page.waitForFunction(() => strings.camera.state === 'on', null, { timeout: 60000 });
+    await page.waitForTimeout(3000);
+    const before = held();
+    await page.waitForTimeout(12000);
+    const more = held() - before;
+    await page.evaluate(() => { const take = strings.play.takeEvents; window.drawn = 0; const render = strings.look.render; strings.look.render = (t) => { drawn++; render(t); }; strings.play.takeEvents = () => { strings.play.takeEvents = take; throw new Error('on purpose'); }; });
+    await page.waitForFunction(() => drawn > 10, null, { timeout: 20000 });
+    await browser.close();
+    await own.close();
+    assert.ok(more < 25, `${more} MB more in 12 seconds`);
+  },
   async 'dance: it stands, a tune asks for a finger, and the answer makes it leap'(browser, base) {
     const { page, errors } = await open(browser, base, { viewport: { width: 390, height: 844 } });
     await loaded(page);

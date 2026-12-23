@@ -1,10 +1,11 @@
 // The visitor's camera. Its picture goes to the worker and nowhere else: it is
 // never shown, saved or sent.
 import { makeHandReader } from './handpose.js';
+import { canRead } from './pixels.js';
 import { fileAt, filesFor, startWorker } from './files.js';
 
 // All the worker may load.
-const FILES = ['vision_bundle.mjs', 'vision_wasm_module_internal.js', 'vision_wasm_module_internal.wasm', 'hand_landmarker.task'];
+const FILES = ['src/pixels.js', ...['vision_bundle.mjs', 'vision_wasm_module_internal.js', 'vision_wasm_module_internal.wasm', 'hand_landmarker.task'].map((n) => `vendor/${n}`)];
 
 const WHY = {
   NotAllowedError: 'The camera is not allowed here. Use touch or mouse.',
@@ -30,7 +31,7 @@ export function makeCamera(changed, devices = globalThis.navigator?.mediaDevices
   const reader = makeHandReader(), video = document.createElement('video');
   video.muted = true;
   video.playsInline = true;
-  let state = 'off', stream = null, worker = null, ready = null, busy = false, sent = 0, frame = -1, points = null, run = 0;
+  let state = 'off', stream = null, worker = null, ready = null, busy = false, sent = 0, frame = -1, points = null, run = 0, room = null, copies = 'VideoFrame' in globalThis;
   const set = (next, text) => { state = next; changed(next, text); };
 
   function helper() {
@@ -43,13 +44,14 @@ export function makeCamera(changed, devices = globalThis.navigator?.mediaDevices
         if (data.ready) return done();
         if ('loaded' in data) { if (state === 'loading') changed('loading', `Getting ready: ${Math.floor(data.loaded * 99)}%`); return; }
         busy = false;
+        if (data.room) room = data.room;      // the memory comes back, to be used again
         if (state !== 'on') return;
         points = data.hand?.points ?? null;
         reader.see(data.hand, performance.now() / 1000);
         look();                             // the next picture at once
       };
       const mine = worker;
-      filesFor(FILES.map((name) => `vendor/${name}`)).then((found) => mine.postMessage({ begin: Object.fromEntries(FILES.map((name, i) => [name, found[i]])) }),
+      filesFor(FILES).then((found) => mine.postMessage({ begin: Object.fromEntries(FILES.map((path, i) => [path.split('/').pop(), found[i]])) }),
         (e) => broken(e.message));
     });
     return ready;
@@ -88,11 +90,23 @@ export function makeCamera(changed, devices = globalThis.navigator?.mediaDevices
     if (state !== 'on' || busy || document.hidden || video.readyState < 2 || video.currentTime === frame) return;
     busy = true;
     frame = video.currentTime;
-    createImageBitmap(video).then((picture) => {
-      if (!worker || state !== 'on') { busy = false; picture.close(); return; }
+    (copies ? copy().catch(() => { copies = false; return whole(); }) : whole()).then((picture) => {
+      if (!worker || state !== 'on') { busy = false; picture.close?.(); return; }
       sent = Math.max(sent + 1, performance.now());
-      worker.postMessage({ picture, time: sent }, [picture]);
+      worker.postMessage({ picture, time: sent }, [picture.bytes ?? picture]);
     }, () => { busy = false; });
+  }
+  // The raw picture (see pixels.js), or where a browser cannot do that, all of it.
+  const whole = () => createImageBitmap(video);
+  async function copy() {
+    const f = new VideoFrame(video);
+    try {
+      if (!canRead(f.format)) throw new Error(`cannot read ${f.format}`);
+      const { width, height } = f.visibleRect, size = f.allocationSize();
+      const bytes = room?.byteLength === size ? room : new ArrayBuffer(size);
+      room = null;
+      return { bytes, planes: await f.copyTo(bytes), format: f.format, width, height };
+    } finally { f.close(); }
   }
   return { start, stop, look, get state() { return state; }, get points() { return state === 'on' ? points : null; },
     get pose() { return state === 'on' ? reader.pose : null; } };

@@ -206,11 +206,18 @@ For a room with a big screen. One press starts it, full screen where allowed.
 All sound is made in code with Web Audio, with no sound files. It starts from
 the start button, because browsers require a press.
 
+- The strings are worked out as real ones (`tones.js`): a pluck runs up and down
+  the string and loses its high part first, on a wooden body. A pitch never
+  slides, because that sounds like rubber. Harder is louder and clearer. The
+  same string plucked again stops and starts anew.
 - A low tone throughout, which gets slightly warmer with wake.
-- Creaks and hums that follow how tight the strings are.
+- Dry wood creaks when the pull changes. Tight strings sing very quietly, as if
+  stroked with a bow: tighter is clearer, never higher.
+- Under the dance and in puppet mode: a deep drum, a bass string and long soft
+  tones.
 - Breathing, from the Waking stage on, in time with the chest that moves. It
   speeds up with strain.
-- A sharp snap for each broken string, and a thud when the figure falls.
+- A short dry snap for each broken string, and a thud when the figure falls.
 - When it is set free: a soft tick for each string that lets go, then its steps.
 - Silence at the end.
 - A small button switches the sound off and on. It stops while the tab is hidden.
@@ -251,7 +258,9 @@ strings/
     gallery.js    gallery mode: who is there, full screen
     look.js       lights, glow, floor and view
     finish.js     bleed of light, corners, film grain
-    sound.js      all sound
+    tones.js      the sounds themselves: strings, wood, the room
+    sound.js      plays them
+    pixels.js     the raw camera picture, turned into colours
   models/         hand.json, figure.json (glTF), rig.json (joints and tie points)
   vendor/         MediaPipe files and hand model
   tools/          script that makes the two models
@@ -322,6 +331,8 @@ number in the visitor's own browser. It is never sent.
 | Touch used while the camera is on | Touch takes over until 2 seconds after release |
 | Tracking files fail to load | Same as camera refused |
 | The host keeps the tracking files back (public links) | The camera is not offered |
+| Long play | Memory stays level: camera pictures are copied, not drawn (drawing them fills the memory in some browsers), and every sound goes away at its end |
+| A mistake in the code | Shown in the console; the picture goes on |
 | Tab hidden | Physics, story and sound pause |
 | Physics gives a bad number | The figure resets to its hanging pose |
 | 3D drawing not available | A plain message says the browser cannot show it |

@@ -189,15 +189,17 @@ export const GALLERY = {
 export const SOUND = {
   loud: 1.4,
   low: [0.065, 0.10],     // the low tone, asleep and awake
-  hum: 0.010,
+  hum: 0.014,
   breath: 0.17,
-  creak: 0.5,
-  note: 0.30,            // a plucked string
+  creak: 0.16,
+  note: 0.34,            // a plucked string
   notes: [220, 261.6, 293.7, 329.6, 392],      // thumb to little finger
-  bass: [55, 65.4, 43.65, 49],
+  bass: [110, 130.8, 87.3, 98],
+  chords: [[220, 261.6, 329.6], [196, 261.6, 329.6], [220, 261.6, 349.2], [196, 246.9, 293.7]],   // over each bass note
+  pad: 0.035,
   creakEvery: 0.55,      // how much the pull must change for one creak
   creakRest: 0.8,        // shortest time between creaks, seconds
-  echo: 0.22,
+  echo: 0.34,
   tight: 2.5,            // the pull at which a string counts as half tight
 };
 
