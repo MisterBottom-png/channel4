@@ -14,14 +14,16 @@ vec3 dropped(vec3 q){if(uCut.w<.5)return q;return (uDrop*vec4(q*(3.1/-q.z)*pow(-
 export const WOOD = `
 uniform sampler2D tCut;uniform vec4 uCut;               // uCut: how far the hole has torn open, is there anything to cut, is the world behind ready, 1 while drawing the falling piece
 vec3 unf2(vec3 y){y=clamp(y,0.,.985);vec3 A=2.51-y*2.43,B=.03-y*.59,C=-y*.14;return (-B+sqrt(max(B*B-4.*A*C,0.)))/(2.*A);}
-void wood(inout vec3 c,inout float a,vec2 I,float S,float round_){
-  if(uCut.y<.5)return;vec2 q=I/1600.;vec4 m=texture2D(tCut,q);float fr=fwidth(m.r)+.12*min(fwidth(I.y)+fwidth(I.x),3.)*.4;if(uCut.w>.5?m.b<.5:m.b>.5){a=0.;return;}
+bool cutHere(vec2 I){if(uCut.y<.5||uCut.z<=0.)return false;if(uCut.x>0.)return true;vec4 m=texture2D(tCut,I/1600.);return m.r>.5||m.b>0.;}
+float gWood=1.;                                          // how much of the wood is still here
+void wood(inout vec3 c,inout float a,vec3 al,vec2 I,float S,float round_){      // al: the same spot, alive
+  if(uCut.y<.5)return;vec2 q=I/1600.;vec4 m=texture2D(tCut,q);float fr=fwidth(m.r)+.12*min(fwidth(I.y)+fwidth(I.x),3.)*.4;if(uCut.w>.5?m.b<.5:m.b>.5){if(uCut.w>.5)a=0.;else{c=al;gWood=0.;}return;}
   const float e=1.3/256.;float hx=texture2D(tCut,q+vec2(e,0.)).r-texture2D(tCut,q-vec2(e,0.)).r,hy=texture2D(tCut,q+vec2(0.,e)).r-texture2D(tCut,q-vec2(0.,e)).r;
   if(m.r<.002&&uCut.x<=0.)return;
   float bend=vn(I*vec2(.004,.012))*46.,ga=vn(vec2(I.x*.010,(I.y+bend)*.17)),gb=vn(vec2((I.x+bend)*.17,I.y*.010)),fa=vn(vec2(I.x*.045,(I.y+bend)*.85)),fb=vn(vec2((I.x+bend)*.85,I.y*.045));      // the grain of a sheet, and of the sheet below it, which lies the other way
   float torn=(ga-.5)*.13+(fa-.5)*.10,h=m.r+torn*smoothstep(.03,.4,m.r),g=dot(c,vec3(.3,.55,.15)),n=vn(I*vec2(.0075,.013))*.62+vn((I+vec2(0.,bend*.6))*vec2(.016,.060))*.28+fa*.10;
-  float wide=uCut.x>0.?m.g*2.4-uCut.x*(2.2+1.9*log(S)*.25)+(g-.30)*.16+(n-.5)*.62+.05:9.;      // tearing open: along the dark lines first, the far sheets first
-  float k=min((1.-h)*.30,wide),px=(uCut.x>0.?.012:fr*.30)+1e-4;a*=smoothstep(0.,px*1.5,k);if(a<.004)return;
+  float wide=uCut.x>0.?m.g*2.4-uCut.x*2.95+(n-.5)*.30+.10:9.;      // once you are through, the wood turns by itself, from the hole outward
+  float k=min((1.-h)*.30,wide),px=(uCut.x>0.?.010:fr*.30)+1e-4,wd=smoothstep(0.,px*1.5,k);if(uCut.w>.5){a*=wd;if(a<.004)return;}else if(wd<.004){c=al;gWood=0.;return;}
   float H=max(h,uCut.x>0.?1.-clamp(wide*9.,0.,1.):0.),skin=smoothstep(.050,.085,H);
   if(skin>0.){
     float ply=H*6.5,i=floor(ply),f=fract(ply),odd=mod(i,2.),w=fr*6.5+.02,gr=mix(ga,gb,odd),fi=mix(fa,fb,odd);
@@ -37,11 +39,8 @@ void wood(inout vec3 c,inout float a,vec2 I,float S,float round_){
   else if(round_<2.5)c=mix(c,c*vec3(.22,.55,.62),clamp(x*1.3,0.,.85)*on)+vec3(.10,.65,.75)*(x*.22+y*.6)*on;
   else if(round_<3.5){float r=smoothstep(.10,.55,x+.3*(vn(I*.12)-.5));c=mix(c,vec3(.014,.009,.007),r*on)+vec3(5.,1.25,.14)*y*(.35+1.1*vn(I*.07+vec2(0.,uTime*.8)))*on;}
   else c=mix(c,c*.35,x*on)+mix(vec3(.3,1.3,2.),vec3(1.9,.25,1.5),step(.5,fract(floor(H*6.5)*.5)))*y*1.5*on;
+  if(uCut.w<.5){c=mix(al,c,wd);gWood=wd;}
 }`;
-// The last sheet: behind it the world may not be ready yet. Until it is, there is only light
-export const GLOWBACK = `vec4 lightBehind(vec2 I,float round_){vec2 d=(I-vec2(800.,690.))/800.;float r=length(d),a=atan(d.y,d.x),s=.75+.25*vn(vec2(a*4.,uTime*.25))+.2*vn(vec2(a*11.,uTime*.4+7.));
-  vec3 c=round_<.5?vec3(1.5,.72,.20):round_<1.5?vec3(.70,.95,1.20):round_<2.5?vec3(.08,.62,.75):round_<3.5?vec3(1.7,.34,.05):vec3(.75,.35,1.25);return vec4(c*s*exp(-r*1.5)*1.7,1.-uCut.z);}`;
-
 // ---- shavings ----
 // One strip of 14 squares does it all: rolled up it is a shaving; unrolled it is a bird, a fish, a snowflake, a spark or a light
 const chipVS = `attribute vec4 iA,iB,iC,iD;uniform float uPart,uTime;varying vec3 vN,vC,vP;varying vec2 vT;varying float vM;
@@ -136,7 +135,7 @@ export function build({ mat, U, COMMON, HALF, calm, phone, sound }) {
     get holes() { return holes; }, get share() { return holes / all; }, get worked() { return worked; }, get dropping() { return !!drop; },
     cut(x, y) { show = 9; cut(x, y); }, push(x) { auto.want = Math.min(1.04, Math.max(auto.want, auto.u) + x); show = 9; }, demo() { if (show < 0) show = 0; },
     get ready() { return !drop && (holes / all > .34 || holes / all > ENOUGH && !me.down && quietFor > .45); },
-    open(n = M) {                                          // through! From here the hole tears open, and the shavings go ahead of you
+    open(n = Math.round(M * .6)) {                                          // through! From here the hole tears open, and the shavings go ahead of you
       let sx = 0, sy = 0, m = 0; for (let k = 0; k < N * N; k++) if (inside[k] && depth[k] >= 1) { sx += k % N; sy += k / N | 0; m++; } if (m) { me.hole.x = (sx / m + .5) / N * 2 - 1; me.hole.y = (sy / m + .5) / N * 2 - 1; } else me.hole.x = me.hole.y = 0;
       const W = 1.4; for (let k = 0; k < N * N; k++) far[k] = depth[k] >= 1 ? 0 : 9e3; const near = (k, j, w) => { if (far[j] + w < far[k]) far[k] = far[j] + w; };       // how far every spot is from the hole: once down, once up
       for (let y = 1; y < N - 1; y++) for (let x = 1; x < N - 1; x++) { const k = y * N + x; near(k, k - 1, 1); near(k, k - N, 1); near(k, k - N - 1, W); near(k, k - N + 1, W); } for (let y = N - 2; y; y--) for (let x = N - 2; x; x--) { const k = y * N + x; near(k, k + 1, 1); near(k, k + N, 1); near(k, k + N + 1, W); near(k, k + N - 1, W); }

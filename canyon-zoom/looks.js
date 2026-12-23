@@ -128,7 +128,7 @@ vec3 fog(vec3 c,vec3 p){
 #if WORLD==1
   return mix(c,mood(v),1.-exp(-pow(l*mix(.0046,.0062,uDark),1.7)));
 #elif WORLD==2
-  c*=exp(-l*vec3(.034,.0062,.0042));c=mix(c,mood(v),1.-exp(-pow(l*.0145,1.45)));float off=smoothstep(27.,40.,abs(p.x)+3.*vn(p.yz*.3))*step(p.z,-186.)*step(-250.,p.z);if(off>0.){c=mix(c,roof(v,mood(v)),off);l+=200.*off;}return c+shafts(v)*1.1*(1.-exp(-l*.020));
+  c*=exp(-l*vec3(.034,.0062,.0042));c=mix(c,mood(v),1.-exp(-pow(l*.0145,1.45)));return c+shafts(v)*1.1*(1.-exp(-l*.020));
 #elif WORLD==3
   return mix(c,mood(v),1.-exp(-pow(l*.0080,1.5)));
 #else
