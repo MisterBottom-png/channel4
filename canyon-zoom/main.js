@@ -49,9 +49,9 @@ U.uHush = { value: 0 }; U.uGem = { value: new THREE.Vector4() }; U.tShapes = { v
 /* ---------- loading ---------- */
 // The picture comes first and is shown at once. The canyon follows while you look at it, then the night, and each later round while the one before it is running.
 const PICTURE = ['L0', 'L1', 'L2', 'L3', 'L4', 'sky', 'alive', 'shapes'], ROCK = ['rockA', 'rockAN', 'rockB', 'rockBN', 'ground', 'groundN', 'pebbles', 'scan1', 'scan1N', 'scan2', 'scan2N', 'wave1', 'wave2', 'trees'], NIGHT = ['stars', 'moon', 'jupiter'];
-const SMALL = new Set(phone ? ['coral', 'coralN', 'rockA', 'rockAN', 'rockB', 'rockBN', 'scan1', 'scan1N', 'scan2', 'scan2N', 'sky', 'skyIce', 'skyStorm', 'stars'] : []);      // phones get these from data/s, half as wide
+const SMALL = new Set(phone ? ['coral', 'coralN', 'rockA', 'rockAN', 'rockB', 'rockBN', 'scan1', 'scan1N', 'scan2', 'scan2N', 'sky', 'skyIce', 'skyStorm', 'stars', 'real', 'realN'] : []);      // phones get these from data/s, half as wide
 const where = n => 'data/' + (SMALL.has(n) ? 's/' : '') + n + '.webp', nap = ms => new Promise(f => setTimeout(f, ms)), quiet = () => new Promise(f => requestAnimationFrame(() => setTimeout(f)));        // quiet: let the page draw before the next piece of work
-let got = 0, due = phone ? 10503906 : 14096878; const packs = {};
+let got = 0, due = phone ? 11515712 : 15920612; const packs = {};
 async function grab(path, count) {                       // fetch a file, and try again if the line drops
   for (let i = 0; ; i++) try {
     const r = await fetch(path); if (!r.ok) throw Error(path + ' ' + r.status); if (!count) return new Uint8Array(await r.arrayBuffer());
@@ -76,7 +76,7 @@ async function image(blob, { srgb = true, wrap = true, aniso = 8, mips = true } 
 
 // The real materials of each round: three surfaces (each with a second picture for its bumps), a sky, and extras. A round's set is fetched while the one before it is running.
 const SETS = [{ tM1: 'isle', tM2: 'moss', tHide: 'whale' }, { tM1: 'ice', tM2: 'snow', tM3: 'burnt', tPan: 'skyIce', tFir: 'fir', tHide: 'whale' }, { tM1: 'reef', tM2: 'sand', tM3: 'coral', tFish: 'fish', tHide: 'whale' }, { tM1: 'lava', tM2: 'burnt', tPan: 'skyStorm', tSkin: 'dragon', tVol: 'volcano' }, { tM2: 'burnt', tHide: 'whale' }], T = {};
-const kind = k => ({ mips: !/^sky|stars|moon|jupiter|volcano|shapes/.test(k), srgb: !/N$|wave|volcano|alive|shapes/.test(k), wrap: !/^L|^alive|^shapes|^sky|trees|stars|moon|fir|fish|volcano|dragon|whale/.test(k), aniso: /^isle|^moss/.test(k) ? 2 : 8 });
+const kind = k => ({ mips: !/^sky|stars|moon|jupiter|volcano|shapes/.test(k), srgb: !/N$|wave|volcano|alive|shapes/.test(k), wrap: !/^L|^alive|^shapes|^sky|^real|trees|stars|moon|fir|fish|volcano|dragon|whale/.test(k), aniso: /^isle|^moss/.test(k) ? 2 : 8 });
 const parts = w => Object.entries(SETS[w]).flatMap(([k, n]) => /^tM|^tSkin|^tHide/.test(k) ? [[k, n], [k + 'N', n + 'N']] : [[k, n]]), waiting = {};
 const fetchOne = (n, count) => T[n] ? Promise.resolve(T[n]) : waiting[n] ||= (async () => {
   try { const b = packs[n] ||= new Blob([await grab(where(n), count)], { type: 'image/webp' }), t = await image(b, kind(n)); await quiet(); gl.initTexture(t); return T[n] = t; } catch (e) { console.warn(e); return null; } finally { delete waiting[n]; }
@@ -470,6 +470,7 @@ void main(){
 #endif
   gl_FragColor=vec4(airP(c,vP),1.);
 }`;
+let scans;
 const birdVS = `attribute vec4 aB;uniform float uTime;varying vec3 vP;void main(){
   float t=uTime*.10+aB.x*.13;vec3 c=vec3(sin(t+aB.x*.35)*15.+aB.y*3.,11.+aB.z*3.2+sin(t*2.+aB.x)*1.2,-196.+cos(t+aB.x*.35)*17.+aB.y*3.);
   vec3 dir=normalize(vec3(cos(t+aB.x*.35)*15.,0.,-sin(t+aB.x*.35)*17.)),sd=vec3(-dir.z,0.,dir.x);
@@ -717,6 +718,8 @@ async function buildCanyon(ground) {                           // everything bet
   await quiet(); const bays = bay.spots = { up: [], side: [] }, geos = rocks.towers(bays); bay.ledges = bays.up; bay.more = [[-71.5, 1.5], [-66, .8], [75, 1.6], [70, .9]].map(([x, w]) => rocks.fall([geos[x < 0 ? 0 : 2]], x, w));
   for (const g of geos) { const o = new THREE.Mesh(g, rocky); o.userData.z = -170; o.userData.on = [0, 1, 2, 3]; world.add(o); bay.rocks.push(o); } castSun.bay = bay.rocks.map(o => still(o, rockVS.replace('grow(-w.z,aL.z>.9?aUV.x:.5)', '1.'), SHADE, {}));
   lands[0] = await buildLand(0, ground); lands[0].done = true;
+  { const T3 = await scans, kinds = real.read(T3.bin), L = lands[0]; real.build({ kinds, L, mat, C: COMMON, tex: { ...T3, grain: T.rockB }, center: s => wayAt(0, 'c', s), height: s => heightOf(0, s), phone, avoid: [[J.cuts[0].x, 4, -J.cuts[0].s[0], 3.5]] }).forEach(o => { world.add(o);
+      if (o.userData.small) return; const k = still(o, real.CAST.vs, o.userData.leaf ? real.CAST.leaf : real.CAST.rock, o.material.uniforms); k.visible = false; L.casts.unshift(k); }); }
   // birds
   { const pos = [], b = [], N = 34; for (let i = 0; i < N; i++) { const q = [i * 1.7 + Math.sin(i * 9) * .8, Math.sin(i * 5.1), Math.cos(i * 7.7)]; for (const t of [[-1, 0, -.12], [0, 0, .16], [0, 0, -.16], [1, 0, -.12], [0, 0, -.16], [0, 0, .16]]) { pos.push(...t); b.push(...q, 0); } }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aB', new THREE.Float32BufferAttribute(b, 4)); const m = new THREE.Mesh(g, mat(birdVS, birdFS, {}, { side: THREE.DoubleSide })); m.frustumCulled = false; m.userData.on = [0, 3, 4]; world.add(m); }
@@ -1089,7 +1092,7 @@ async function start() {
   if (!shots) { await compilePaper(); $('load').classList.add('small'); $('sound').classList.add('on'); requestAnimationFrame(t => { last = t; settle = t + 3000; tick(t); }); if (!calm && !friend) setTimeout(() => cut.demo(), 1800); }
   const later = NIGHT.concat(parts(0).map(([, n]) => n)), [ground] = await Promise.all([pack('way0', true), ...ROCK.map(n => fetchOne(n, true))]); if (ROCK.some(n => !T[n])) throw Error('rock');
   const extras = Promise.all(later.map(n => fetchOne(n))).then(() => { U.tStars.value = T.stars; U.tMoon.value = T.moon; U.tJup.value = T.jupiter; });
-  await buildCanyon(ground); await prepare(0); if (!shots) await compile(0); world.add(skyDome, veil); setRound(0); if (!shots) rehearse();
+  scans = Promise.all([grab('data/real.bin', true), ...['real', 'realN'].map(n => fetchOne(n, true))]).then(([bin, real, realN]) => ({ bin, real, realN })); await buildCanyon(ground); await prepare(0); if (!shots) await compile(0); world.add(skyDome, veil); setRound(0); if (!shots) rehearse();
   whole = true; held = false; $('load').classList.add('off');
   if (shots) { await extras; setRound(0); const go = setRound; window.setRound = async n => { await prepare(n % 5); await fetchSet(n % 5); go(n); }; window.fetchSet = fetchSet; window.cut = cut; window.blade = blade; Object.assign(window, { world, ending, night, snap, theEnd, atEnd, photo, fold, unfold, kept: () => kept, setP: q => p = q }); window.cam = camera; window.still = (q, t = 20) => { p = q; dpr = 1; lit = 1; rush = window.rush || 0; size(); clock = t; cut.update(1 / 30, along(p), t, center, height); blade.update(1 / 30, t, along(p)); return frame(t); }; window.ready = true; return; }
   await extras; setTimeout(() => warm(1).catch(() => {}), 1500);

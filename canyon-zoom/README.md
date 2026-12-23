@@ -39,6 +39,7 @@ Then open http://localhost:8000. It needs an internet connection, because the 3D
 - `link.js`: squeezes a journey into a link (`pack`) and reads it back (`unpack`, which gives null for a broken link). If you change how it is written, old links stop working. `guide` in `carve.js` makes the knife follow someone else's hole.
 - `blade.js`: the knife during the ride. `extend` draws a cut and `cutFS` is what it looks like in each round. `read` finds the spot under the pointer from the depth of the picture on the screen. `T` holds the big thing to cut in each round: where its crack runs (`pts`), from where to where you can cut it (`range`, in metres), what the hint says (`say`), and what happens after (`open`, then `move`). `cuts` in `scene.json` says where water and lava come out of the rock.
 - `real.js`: what makes the first round look like a photograph. `SUNLIT` is how the low sun and the sky light a surface there: warm sun, blue shade, measured from a photographed sunset. In `main.js`, `lens` lets very bright colours turn white, as in a camera, but never in front of the wood.
+- Scans, also in `real.js`: `build` places them. Slabs of cliff go on the walls (never over the roof of a cave, and never near `avoid`), boulders and stones where the river meets the rock. The edges of a slab are bent back into the wall (`uSlab`). Each shape is drawn once for every 24 metres.
 - `rocks.js`: the rock towers in the bay around the stone ring. Move, add or resize them in `LEFT` and `RIGHT`. `fall` finds where water runs down one.
 - `looks.js`: what the sky, air, rock and water look like in rounds 2 to 5, and the rock of the islands in round 1. `rounded` keeps suns and moons round near the edge of a wide screen. `uGem` is the light of the pearl. `SETS` in `main.js` lists the photographed materials each round wears; `fetchSet` loads the next round's while you are still in this one.
 - `worlds.js`: the things that live there: icicles, frozen waterfalls, slabs of ice, fir trees, crystals, corals, kelp, fish, manta rays, flames, lanterns, the dragon, the rings. `fly` is the dragon's own clock: it moves with time, not with scrolling, and only hurries a little to be in time for you. `spring` makes running water start in a cleft below the top of the rock, `cascade` shapes the running waterfalls at the stone ring (water or lava) and `icefall` the frozen ones; both take their ledges from `tiers`.
@@ -69,6 +70,7 @@ Then open http://localhost:8000. It needs an internet connection, because the 3D
 - `data/coral.webp`, `coralN.webp`: eight scanned corals, their colour and which way their surface points
 - `data/fish.webp`: four fish, cut out of photos
 - `data/sea.json`: the shapes of the corals (one with detail, one light for far away) and how thick the fish are
+- `data/real.bin`: the shapes of the scanned cliffs, boulders and stones, made much lighter. `data/real.webp` and `realN.webp` are their skins on one sheet: colours, and bumps with how open each spot is in blue
 - `data/fir.webp`: two snowy fir trees, drawn from a scanned tree
 - `data/s/`: smaller versions of the big pictures, for phones
 - the other files in `data/`: rock, pebble, sky, water and tree images
@@ -79,6 +81,7 @@ Rock scans, rock and pebble textures, trees and sky: Poly Haven (CC0). Water rip
 
 Materials of the rounds:
 
+- Poly Haven (CC0), scans for the first round: namaqualand_cliff_01, namaqualand_cliff_02, namaqualand_boulder_02, namaqualand_boulder_03, namaqualand_boulder_04, namaqualand_boulder_06, namaqualand_rocks_01, namaqualand_stones_01
 - Poly Haven (CC0): aerial_rocks_02, aerial_grass_rock, snow_02, coral_mud_01, sand_03, fir_sapling_medium, and the skies rocky_ridge_puresky and approaching_storm
 - ambientCG (CC0): Ice003, Lava001, Rock030
 - Smithsonian Open Access (CC0), 3D scans from the National Museum of Natural History: Acropora palmata (USNM 3968), Madrepora cytherea (USNM 229), Pseudodiploria strigosa (USNM 1137708), Pocillopora meandrina (USNM 89696), Pocillopora damicornis (USNM 46926), Leptoseris gardineri (USNM 93447), Porites compressa divaricans, Madrepora formosa (USNM 292)
