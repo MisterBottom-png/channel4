@@ -178,12 +178,15 @@ float level(vec3 p){return (p.y+.35+.45*(vn(p.xz*.20)-.5)+.10*(vn(p.xz*.9)-.5))/
 #endif
 #if WORLD==2
 // daylight on something under water. ao: 0 deep in a gap, sh: is it in the light
-vec3 sea(vec3 p,vec3 n,float ao,float sh){float l=length(p-uCam),k=.17;if(l<34.)k=mix(caustic((p.xz-SEA.xz/SEA.y*p.y)*.62),.17,smoothstep(10.,34.,l));
+vec3 sea(vec3 p,vec3 n,float ao,float sh){float l=length(p-uCam),k=.17;if(l<34.)k=mix(caustic((p.xz-SEA.xz/SEA.y*p.y)*.62),.17,smoothstep(10.,34.,l));float lv=live(p+n*.1);sh*=lv;ao*=mix(.48,1.,lv);
   vec3 L=mix(vec3(.050,.125,.165),vec3(.21,.47,.56),n.y*.5+.5)*(.18+.82*ao)+vec3(1.30,1.42,1.28)*max(dot(n,SEA),0.)*(.30+2.1*k)*sh*(.35+.65*ao);return L*mix(vec3(1.),vec3(.12,.20,.42),uDark);}
 #endif
 // what solid things are made of. sheet: 1 for cut paper, ao: 0 deep in a gap, sh: is it in the light
 vec3 coat(vec3 p,vec3 n,float sheet,float ao,float sh){
   vec3 V=normalize(uCam-p),w=triW(n);grain(p);float l=length(uCam-p);
+#if WORLD!=2
+  float lv=live(p+n*.1);sh*=lv;ao*=mix(.50,1.,lv);
+#endif
 #if WORLD==0
   w=max(w*w-.05,0.);w/=w.x+w.y+w.z;float nr=smoothstep(46.,30.,l);vec3 r=t3(tM1,p,.21,w);vec4 m=vec4(0.,0.,0.,.8);if(nr>0.)m=mix(m,n3(tM1N,p,.21,w),nr);vec3 N=normalize(n+m.xyz*1.1);float top=smoothstep(.45,.75,N.y*.6+n.y*.4+(vn(p.xz*1.7)-.5)*.3);
   if(top>.0){vec3 g=textureGrad(tM2,p.xz*.33,gX.xz*.33,gY.xz*.33).rgb;r=mix(r,g*vec3(.62,.85,.52),top);}r=mix(vec3(dot(r,vec3(.35,.5,.15))),r,.72);
@@ -249,7 +252,7 @@ vec3 ground(vec3 P,vec4 m,sampler2D mir,vec3 V,float shore){
   vec2 sq=p*.33;vec3 sN=texture2D(tM2N,sq).xyz;float n=fbm(p*mix(vec2(.15,.26),vec2(.12,.15),op)+7.)+(sN.z-.8)*.10+op*(.035+(pl.y-.5)*.16+.13*smoothstep(.13,.02,pl.x)*vn(p*.6)),sn=smoothstep(.50,.60,n+.30*shore),st=smoothstep(.58,.86,vn(vec2(p.x*.45+uTime*1.5+vn(p*.3)*3.,p.y*3.6+uTime*.5)))*.24*(1.-.6*op)*smoothstep(1.5,6.,l);    // drifts, and snow blowing over the ice
   float gn=vn(p*vec2(.6,2.2)+n*5.);vec3 N=normalize(vec3((sN.x*2.-1.)*.55+(vn(p*vec2(.6,2.2)+n*5.+vec2(.2,0.))-gn)*1.6,1.,(sN.y*2.-1.)*.55+(vn(p*vec2(.6,2.2)+n*5.+vec2(0.,.2))-gn)*1.6));
   float fw=max(dot(N,normalize(vec3(uSun.x,.42,uSun.z))),0.);vec3 sc=vec3(.80,.84,.90)*(.86+.35*(texture2D(tM2,sq).r-.35))*mix(vec3(.40,.51,.70)*.9+vec3(1.35,.95,.62)*fw*fw*.62,vec3(.060,.092,.165)+vec3(.23,.30,.42)*max(dot(N,KEY),0.)*.8,uDark);
-  return mix(c,sc,max(sn,st));
+  return mix(c,sc,max(sn,st))*mix(mix(vec3(.42,.50,.66),vec3(.24,.30,.46),uDark),vec3(mix(1.,1.18,uDark)),live(P));
 #elif WORLD==2
   float sm=smoothstep(30.,6.,l),rq=p.y*5.2+p.x*1.1+2.4*vn(p*.55)+.9*vn(p*1.9),h=sin(rq),am=smoothstep(.25,.65,vn(p*.21+5.));vec2 t=texture2D(tM2N,p*.55).xy*2.-1.,t2=texture2D(tM2N,p.yx*.13).xy*2.-1.;
   vec3 n=normalize(vec3(-cos(rq)*.16*sm*am+t.x*.55+t2.x*.5,1.,-cos(rq)*.75*sm*am+t.y*.55+t2.y*.5)),s=texture2D(tM2,p*.55).rgb;s=mix(vec3(dot(s,vec3(.33))),s,.7)*vec3(2.55,2.50,2.35)*(.84+.18*h*sm*am)*(.72+.5*vn(p*.13+2.));
@@ -261,7 +264,7 @@ vec3 ground(vec3 P,vec4 m,sampler2D mir,vec3 V,float shore){
   vec2 q2=p*.37+.2*vn(p*.4);vec3 B=mix(texture2D(tM1,q2+d*3.*(f1-.5)).rgb,texture2D(tM1,q2+d*3.*(f2-.5)+.3).rgb,k);
   float n=fbm(p*.13+vec2(0.,t*1.6)),open=smoothstep(.44,.70,n)+.35*shore,h=smoothstep(.06,.62,A.r-A.b)*(.55+1.2*open)+smoothstep(.14,.7,B.r-B.b)*(.12+.75*open)*smoothstep(40.,8.,l);h+=smoothstep(.62,.80,n)*.55;vec3 rip=ripples(p);h=clamp(h+max(rip.z,0.)*.9,0.,1.6);
   vec3 N=normalize(vec3(NA.x*2.-1.,.9,NA.y*2.-1.));vec3 cr=vec3(.030,.027,.028)*(.35+2.2*dot(A,vec3(.33)))*(vec3(.8,.55,.5)*(.5+.5*N.z)+vec3(3.,1.2,.5)*pow(max(dot(N,normalize(uSun+V)),0.),30.)*(1.-.7*uDark));cr+=vec3(.26,.030,.003)*(.25+open)*.55;
-  return cr*(1.-min(h,1.)*.8)+mix(vec3(1.5,.090,.004),vec3(6.4,2.25,.34),clamp(h*h*.75,0.,1.))*h*(.86+.14*sin(uTime*.9+n*40.));
+  float lv=live(P);cr*=mix(.30,1.,lv);h*=mix(.80,1.,lv);return cr*(1.-min(h,1.)*.8)+mix(vec3(1.5,.090,.004),vec3(6.4,2.25,.34),clamp(h*h*.75,0.,1.))*h*(.86+.14*sin(uTime*.9+n*40.));
 #else
   vec3 rip=ripples(p);vec2 w=lap2(p,uTime*1.2)/(1.+l*.030)+rip.xy*1.3;vec2 o=vec2(w.x*.030,w.y*.075);vec3 r=texture2D(mir,clamp(uv+o,.002,.998)).rgb*.6+texture2D(mir,clamp(uv+o*1.7+vec2(0.,.012),.002,.998)).rgb*.4;
   float F=.16+.84*pow(1.-max(dot(normalize(vec3(-w.x*.3,1.,-w.y*.3)),V),0.),3.);return vec3(.0015,.0022,.0050)+r*F*.95+vec3(.10,.14,.22)*max(rip.z,0.)*.5;       // black water

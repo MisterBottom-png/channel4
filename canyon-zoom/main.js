@@ -10,6 +10,7 @@ import { MeshoptDecoder } from 'meshopt';
 import * as sound from './sound.js';
 import * as dream from './night.js';
 import * as worlds from './worlds.js';
+import { model } from './beasts.js';
 import { MOOD, COAT, GROUND } from './looks.js';
 
 const $ = id => document.getElementById(id);
@@ -31,19 +32,19 @@ const world = new THREE.Scene(), paper = new THREE.Scene();
 const U = {                                          // values shared by every shader
   uTime: { value: 0 }, uSun: { value: SUN }, uCam: { value: camera.position },
   uRound: { value: 0 }, uReal: { value: 0 }, uCarve: { value: new THREE.Vector2(30, 82) }, uClip: { value: -99 }, uGrow: { value: new THREE.Vector2() }, uFlat: { value: 1 }, uNight: { value: 0 }, uDusk: { value: 0 }, uReach: { value: 0 }, uTurn: { value: 0 }, uDark: { value: 0 }, uRes: { value: new THREE.Vector3(1, 1, 2) }, uUnder: { value: new THREE.Vector4() }, uPort: { value: new THREE.Vector4(0, -221.5, 8, 0) }, uOpen: { value: new THREE.Vector2() }, uRip: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) },
-  uShadow: { value: null }, uShadowM: { value: new THREE.Matrix4() }
+  uShadow: { value: null }, uShadowM: { value: new THREE.Matrix4() }, uLiveM: { value: new THREE.Matrix4() }, uLive: { value: new THREE.Vector4() }, uLiveL: { value: new THREE.Vector3(0, 1, 0) }
 };
 
-const dot1 = (r, g, b, a = 255) => { const t = new THREE.DataTexture(new Uint8Array([r, g, b, a]), 1, 1); t.needsUpdate = true; return t; }, GREY = dot1(90, 90, 92), FLAT = dot1(128, 128, 255), BLACK = dot1(0, 0, 0), CLEAR = dot1(0, 0, 0, 0);     // stand-ins until the real ones are here
-for (const k of ['tM1', 'tM2', 'tM3']) { U[k] = { value: GREY }; U[k + 'N'] = { value: FLAT }; }
-for (const k of ['tPan', 'tStars', 'tMoon', 'tJup', 'tWa', 'tWb', 'tSkin', 'tVol']) U[k] = { value: BLACK };
+const dot1 = (r, g, b, a = 255) => { const t = new THREE.DataTexture(new Uint8Array([r, g, b, a]), 1, 1); t.needsUpdate = true; return t; }, GREY = dot1(90, 90, 92), FLAT = dot1(128, 128, 255), RED = dot1(118, 26, 18), BLACK = dot1(0, 0, 0), CLEAR = dot1(0, 0, 0, 0);     // stand-ins until the real ones are here
+for (const k of ['tM1', 'tM2', 'tM3', 'tSkin', 'tHide']) { U[k] = { value: GREY }; U[k + 'N'] = { value: FLAT }; }
+for (const k of ['tPan', 'tStars', 'tMoon', 'tJup', 'tWa', 'tWb', 'tVol']) U[k] = { value: BLACK };
 U.tFir = { value: CLEAR }; U.tFish = { value: CLEAR };
 
 /* ---------- loading ---------- */
 const FILES = ['canyon.json', 'L0.webp', 'L1.webp', 'L2.webp', 'L3.webp', 'L4.webp', 'rockA.jpg', 'rockAN.jpg', 'rockB.jpg', 'rockBN.jpg', 'ground.jpg', 'groundN.jpg', 'pebbles.jpg',
-  'scan1.jpg', 'scan1N.jpg', 'scan2.jpg', 'scan2N.jpg', 'sky.jpg', 'wave1.jpg', 'wave2.jpg', 'trees.webp', 'bed.png', 'night.json', 'sea.json',
+  'scan1.jpg', 'scan1N.jpg', 'scan2.jpg', 'scan2N.jpg', 'sky.jpg', 'wave1.jpg', 'wave2.jpg', 'trees.webp', 'bed.png', 'night.json', 'sea.json', 'dragon.json', 'whale.json', 'whale.webp', 'whaleN.webp',
   'isle.webp', 'isleN.webp', 'moss.webp', 'mossN.webp', 'stars.webp', 'moon.webp', 'jupiter.webp'];
-const TOTAL = 22020200; let got = 0;
+const TOTAL = 25304181; let got = 0;
 async function grab(name) {
   const r = await fetch('data/' + name); if (!r.ok) throw Error(name + ' ' + r.status);
   const rd = r.body.getReader(), parts = [];
@@ -59,13 +60,13 @@ async function image(blob, { srgb = true, wrap = true, aniso = 8 } = {}) {
 }
 
 // The real materials of each round: three surfaces (each with a second picture for its bumps), a sky, and extras. A round's set is fetched while the one before it is running.
-const SETS = [{ tM1: 'isle', tM2: 'moss' }, { tM1: 'ice', tM2: 'snow', tM3: 'burnt', tPan: 'skyIce', tFir: 'fir' }, { tM1: 'reef', tM2: 'sand', tM3: 'coral', tFish: 'fish' }, { tM1: 'lava', tM2: 'burnt', tPan: 'skyStorm', tSkin: 'skin', tVol: 'volcano' }, { tM2: 'burnt' }], T = {};
-const flatSky = /^sky|stars|moon|jupiter|volcano/, kind = k => ({ srgb: !/N$|wave|bed|skin|volcano/.test(k), wrap: !/^L|^sky|bed|trees|stars|moon|fir|fish|volcano/.test(k), aniso: /^isle|^moss/.test(k) ? 2 : 8 });
-const parts = w => Object.entries(SETS[w]).flatMap(([k, n]) => /^tM/.test(k) ? [[k, n], [k + 'N', n + 'N']] : [[k, n]]), waiting = {};
+const SETS = [{ tM1: 'isle', tM2: 'moss', tHide: 'whale' }, { tM1: 'ice', tM2: 'snow', tM3: 'burnt', tPan: 'skyIce', tFir: 'fir', tHide: 'whale' }, { tM1: 'reef', tM2: 'sand', tM3: 'coral', tFish: 'fish', tHide: 'whale' }, { tM1: 'lava', tM2: 'burnt', tPan: 'skyStorm', tSkin: 'dragon', tVol: 'volcano' }, { tM2: 'burnt', tHide: 'whale' }], T = {};
+const flatSky = /^sky|stars|moon|jupiter|volcano/, kind = k => ({ srgb: !/N$|wave|bed|volcano/.test(k), wrap: !/^L|^sky|bed|trees|stars|moon|fir|fish|volcano|dragon|whale/.test(k), aniso: /^isle|^moss/.test(k) ? 2 : 8 });
+const parts = w => Object.entries(SETS[w]).flatMap(([k, n]) => /^tM|^tSkin|^tHide/.test(k) ? [[k, n], [k + 'N', n + 'N']] : [[k, n]]), waiting = {};
 const fetchOne = n => T[n] ? Promise.resolve(T[n]) : waiting[n] ||= (async () => { for (let i = 0; ; i++) try { const r = await fetch('data/' + n + '.webp'); if (!r.ok) throw Error(n); const t = await image(await r.blob(), kind(n)); if (flatSky.test(n)) { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; } return T[n] = t; } catch (e) { if (i > 3) { delete waiting[n]; return null; } await new Promise(f => setTimeout(f, 1500 << i)); } })();
 const fetchSet = w => Promise.all(parts(w).map(([, n]) => fetchOne(n)));
 function wear(w) {                                       // put a round's materials on
-  const now = new Set(); for (const [k, n] of parts(w)) { now.add(n); if (T[n]) U[k].value = T[n]; else { U[k].value = /N$/.test(k) ? FLAT : /^tM/.test(k) ? GREY : k === 'tFir' || k === 'tFish' ? CLEAR : BLACK; fetchOne(n).then(t => { if (t && which === w) U[k].value = t; }); } }
+  const now = new Set(); for (const [k, n] of parts(w)) { now.add(n); if (T[n]) U[k].value = T[n]; else { U[k].value = /N$/.test(k) ? FLAT : k === 'tSkin' ? RED : /^tM|^tHide/.test(k) ? GREY : k === 'tFir' || k === 'tFish' ? CLEAR : BLACK; fetchOne(n).then(t => { if (t && which === w) U[k].value = t; }); } }
   SETS.forEach((_, v) => v !== w && parts(v).forEach(([, n]) => { if (T[n] && !now.has(n)) T[n].dispose(); }));      // let the graphics card forget the others
 }
 
@@ -78,6 +79,15 @@ float hi(ivec2 p){uint n=uint(p.x)*1597334677u^uint(p.y)*3812015801u;n=(n^(n>>15
 float hash(vec2 p){return hi(ivec2(floor(p*256.+.5)));}
 float vn(vec2 p){ivec2 i=ivec2(floor(p));vec2 f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hi(i),hi(i+ivec2(1,0)),f.x),mix(hi(i+ivec2(0,1)),hi(i+ivec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float a=.5,r=0.;for(int i=0;i<4;i++){r+=a*vn(p);p=p*2.03+17.1;a*=.5;}return r;}
+uniform highp sampler2DShadow uShadow;uniform mat4 uLiveM;uniform vec4 uLive;uniform vec3 uLiveL;      // uLiveL: where the light for the moving shadows comes from. uLive: on, one metre across and one metre deep in the picture of the shadows, how strong
+float live(vec3 p){                                     // 1 in the light, 0 in the shadow of something
+  if(uLive.x<.5)return 1.;vec3 s=(uLiveM*vec4(p,1.)).xyz;vec2 e=abs(s.xy-.5);float m=max(e.x,e.y);if(m>.49||s.z<0.)return 1.;
+  float z=min(s.z,.9999)-.0006,a=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2832,l=0.,n=0.,f=0.;
+#define TAP(i,c,r,z) texture(uShadow,vec3((clamp(s.xy+vec2(cos(a+i*2.39996),sin(a+i*2.39996))*sqrt((i+.5)/c)*(r)*uLive.y,.002,.998)+vec2(0.,2.))*vec2(.5,.33333),z))
+  for(float i=0.;i<5.;i++)l+=TAP(i,5.,.9,z);if(l>4.999)return 1.;
+  for(float i=0.;i<4.;i++){n+=1.-TAP(i,4.,.7,z-3.*uLive.z);f+=1.-TAP(i,4.,.7,z-12.*uLive.z);}      // is the thing close by, or far above? The further, the softer the edge
+  float r=clamp((.5+n*1.2+f*4.)*.05,.06,1.);l=0.;for(float i=0.;i<12.;i++)l+=TAP(i,12.,r,z);
+  return mix(1.,mix(l/12.,1.,smoothstep(.42,.49,m)),uLive.w);}
 `+MOOD+COAT+`
 vec3 haze(vec3 v){                                     // colour of the air, seen along v
   float s=max(dot(v,uSun),0.);float up=clamp(v.y*2.2,0.,1.);
@@ -188,7 +198,7 @@ uniform sampler2D tS1N,tS2N;                              // the other rounds ne
 #define tS1N tAN
 #define tS2N tAN
 #endif
-uniform highp sampler2DShadow uShadow; uniform mat4 uShadowM; uniform float uClip;
+uniform mat4 uShadowM; uniform float uClip;
 varying vec3 vP,vN; varying vec2 vUV; varying vec4 vL;
 vec3 triC(sampler2D t,vec3 p,vec3 w){return texture2D(t,p.zy).rgb*w.x+texture2D(t,p.xz).rgb*w.y+texture2D(t,p.xy).rgb*w.z;}
 vec3 triN(sampler2D t,vec3 p,vec3 n,vec3 w){
@@ -201,8 +211,8 @@ vec3 bump(vec3 n,vec3 p,vec2 uv,vec3 m){               // normal map without sto
   return normalize(T*k*m.x+B*k*m.y+n*m.z);
 }
 float shade(vec3 p){
-  vec4 s=uShadowM*vec4(p,1.);if(s.x<0.||s.x>1.||s.y<0.||s.y>1.)return 1.;
-  float r=0.;for(int i=0;i<5;i++){vec2 o=i==0?vec2(0):vec2(i<3?1:-1,(i==1||i==3)?1:-1)*vec2(.00022,.00045);r+=texture(uShadow,vec3(s.xy+o,s.z-.0011));}
+  vec4 s=uShadowM*vec4(p,1.);if(s.x<0.||s.x>1.||s.y<0.||s.y>.6666)return 1.;
+  float r=0.;for(int i=0;i<5;i++){vec2 o=i==0?vec2(0):vec2(i<3?1:-1,(i==1||i==3)?1:-1)*vec2(.00022,.00030);r+=texture(uShadow,vec3(s.xy+o,s.z-.0011));}
   return r*.2;
 }
 void main(){
@@ -397,7 +407,7 @@ void main(){
   float k=floor(iT.x+.5);vUV=vec2((q.x+.5+mod(k,2.))*.5,(q.y+(k<1.5?1.:0.))*.5);vP=p;vL=iT.y;vH=q.y;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
 }`;
 const treeFS = COMMON + `
-uniform sampler2D tT;varying vec2 vUV;varying vec3 vP;varying float vL,vH;uniform highp sampler2DShadow uShadow;uniform mat4 uShadowM;uniform vec2 uCarve;uniform float uClip;
+uniform sampler2D tT;varying vec2 vUV;varying vec3 vP;varying float vL,vH;uniform mat4 uShadowM;uniform vec2 uCarve;uniform float uClip;
 void main(){
   if(vP.y<uClip)discard;vec4 t=texture2D(tT,vUV);if(t.a<.42)discard;
   vec4 q=uShadowM*vec4(vP,1.);float sh=texture(uShadow,vec3(q.xy,q.z-.002));
@@ -556,6 +566,9 @@ const mat = (vs, fs, uniforms = {}, o = {}) => {
   const all = { ...U, ...uniforms }, made = [], make = w => { const m = new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: fs, defines: { WORLD: w }, ...o }); m.uniforms = all; m.in = v => made[v] = made[v] || make(v); return m; };
   return made[0] = make(0);
 };
+// what moves and throws a shadow: the same shape once more, drawn from where the light is
+const castDay = new THREE.Scene(), castNight = new THREE.Scene(), liveCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 320), mid = new THREE.Vector3(), MOONLIGHT = new THREE.Vector3(-.550, .550, .628).normalize(), SEALIGHT = new THREE.Vector3(.12, .80, -.588).normalize(), LOWSUN = new THREE.Vector3(.10, .42, -.90).normalize();
+const cast = (dark, like, fs = 'void main(){gl_FragColor=vec4(1.);}') => { const v = like.material, o = new THREE.Mesh(like.geometry, mat(v.vertexShader, fs, v.uniforms, { side: THREE.DoubleSide })); o.frustumCulled = false; o.userData = { on: like.userData.on, like }; (dark ? castNight : castDay).add(o); return like; };
 const river = {}; let farSide, falls = [], back, night, extra, dayOnly = [], bed, layers = [], wall, water, skyDome, shadowRT;
 const fsq = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), fsScene = new THREE.Scene(), fsCam = new THREE.Camera(); fsq.frustumCulled = false; fsScene.add(fsq);
 const pass = { bright: mat(quadVS, brightFS, { t: { value: null }, px: { value: new THREE.Vector2() } }), blur: mat(quadVS, blurFS, { t: { value: null }, d: { value: new THREE.Vector2() } }),
@@ -618,12 +631,13 @@ async function build() {
     for (let j = 0; j <= R; j++) for (let i = 0; i <= A; i++) { const a = (i / A - .5) * 4.4, r = j ? .22 * Math.exp(j / R * 8.6) : 0; v.push(Math.sin(a) * r, 0, -Math.cos(a) * r); }
     for (let j = 0; j < R; j++) for (let i = 0; i < A; i++) { const a = j * (A + 1) + i, b = a + A + 1; ix.push(a, a + 1, b, a + 1, b + 1, b); } g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(ix); water = new THREE.Mesh(g, mat(waterVS, waterFS, { tMirror: u(RT.mirror.texture), tW1: u(T.wave1), tW2: u(T.wave2), tPb: u(T.pebbles), tBed: u(T.bed), uMirror })); water.frustumCulled = false; world.add(water); }
 
-  // sun shadows: the sun and rocks never move, so draw them once
+  // sun shadows: the sun and rocks never move, so draw them once. The strip above them is for what moves: see castLive
   { const S = phone ? 2048 : 4096, c = new THREE.OrthographicCamera(-52, 52, 40, -40, 1, 420), mid = new THREE.Vector3(0, 6, -118); c.position.copy(mid).addScaledVector(SUN, 210); c.lookAt(mid); c.updateMatrixWorld();
-    shadowRT = new THREE.WebGLRenderTarget(S, S, { depthTexture: new THREE.DepthTexture(S, S, THREE.UnsignedIntType) }); const dt = shadowRT.depthTexture; dt.compareFunction = THREE.LessEqualCompare; dt.minFilter = dt.magFilter = THREE.LinearFilter;
+    shadowRT = new THREE.WebGLRenderTarget(S, S * 1.5, { format: THREE.RedFormat, depthTexture: new THREE.DepthTexture(S, S * 1.5, THREE.UnsignedIntType) }); shadowRT.viewport.set(0, 0, S, S); const dt = shadowRT.depthTexture; dt.compareFunction = THREE.LessEqualCompare; dt.minFilter = dt.magFilter = THREE.LinearFilter;
     const keep = solid.map(m => m.material), dm = solid.map(m => mat(rockVS.replace('grow(-w.z,aL.z>.9?aUV.x:.5)', '1.'), 'void main(){gl_FragColor=vec4(1.);}', { uStep: m.material.uniforms.uStep }, { side: THREE.DoubleSide })), hidden = world.children.filter(o => !solid.includes(o));
     solid.forEach((m, i) => m.material = dm[i]); hidden.forEach(o => o.visible = false); gl.setRenderTarget(shadowRT); gl.clear(); gl.render(world, c); solid.forEach((m, i) => { m.material = keep[i]; dm[i].dispose(); }); hidden.forEach(o => o.visible = true); gl.setRenderTarget(null);
-    U.uShadow.value = dt; U.uShadowM.value.set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1).multiply(c.projectionMatrix).multiply(c.matrixWorldInverse); }
+    U.uShadow.value = dt; U.uShadowM.value.set(.5, 0, 0, .5, 0, 1 / 3, 0, 1 / 3, 0, 0, .5, .5, 0, 0, 0, 1).multiply(c.projectionMatrix).multiply(c.matrixWorldInverse);
+    shadowRT.viewport.set(0, S, S / 2, S / 2); shadowRT.scissor.copy(shadowRT.viewport); shadowRT.scissorTest = true; }
 
   // the picture's layers, stood up in 3D
   let off = J.lb[0];
@@ -640,8 +654,8 @@ async function build() {
   { const z = 5.2, g = new THREE.PlaneGeometry(1600, 1600); wall = new THREE.Mesh(g, mat(`varying vec3 vP;void main(){vP=position/${(HALF * z).toFixed(4)};gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`, wallFS, { uA: u(1) }, { transparent: true })); wall.position.z = -z; wall.renderOrder = 9.5; paper.add(wall);
     back = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), mat(`varying vec3 vP;uniform float uFlat;void main(){vP=vec3(position.xy,-90.);vec3 q=vP;q*=pow(90./5.2,uFlat-1.);gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}`, backFS, { tSky: u(T.sky), tPic: u(T.L4), uPic: u(1), uPicR: skyDome.material.uniforms.uPicR }, { transparent: true })); back.renderOrder = 1; back.frustumCulled = false; paper.add(back);
     }
-  night = await dream.build(await blobs['night.json'].text(), gl, mat, U, COMMON, T.trees); world.add(night.paper, night.dusk, night.dayBurst);
-  extra = worlds.build({ mat, U, COMMON, GROW, world, river: center, spots, falls: J.falls, night, height, sea: JSON.parse(await blobs['sea.json'].text()) }); setRound(0);
+  night = await dream.build(await blobs['night.json'].text(), await model(await blobs['whale.json'].text()), gl, mat, cast, U, COMMON, T.trees); world.add(night.paper, night.dusk, night.dayBurst);
+  extra = worlds.build({ mat, cast, dragon: await model(await blobs['dragon.json'].text()), U, COMMON, GROW, world, river: center, spots, falls: J.falls, night, height, sea: JSON.parse(await blobs['sea.json'].text()) }); setRound(0);
   night.event = (name, level) => sound[name](level, laps % ROUNDS.length);
   { const c = document.createElement('canvas'), i = T.bed.image, x = c.getContext('2d', { willReadFrequently: true }); c.width = i.width; c.height = i.height; x.drawImage(i, 0, 0); bed = x.getImageData(0, 0, c.width, c.height); }
   for (const k in T) gl.initTexture(T[k]);
@@ -658,7 +672,7 @@ const ROUNDS = [
   { name: 'light', tap: 'the cubes', whales: 3, fall: 0, mirror: true, ray: .25, glow: 1 }
 ];
 let round = ROUNDS[0], which = 0, touched = false;
-const casts = () => [world, night.solid, night.glow, night.fall], isOn = (o, w) => !o.userData.on || o.userData.on.includes(w);
+const casts = () => [world, night.solid, night.glow, night.fall, castDay, castNight], isOn = (o, w) => !o.userData.on || o.userData.on.includes(w);
 function setRound(n) {
   which = n % ROUNDS.length; round = ROUNDS[which]; touched = false; night.round(round, which); wear(which);
   for (const s of casts()) s.traverse(o => { if (!o.material || !o.material.in) return; o.layers.mask = isOn(o, which) ? 1 : 0; if (isOn(o, which)) o.material = o.material.in(which); });
@@ -718,6 +732,14 @@ function placeNight(d, a, start) {
 }
 
 /* ---------- drawing ---------- */
+function castLive(dark, s) {                             // live shadows: everything that throws one is drawn from where the light is, anew for every picture
+  const L = U.uLive.value, d = END - s, ring = !dark && which === 3; let half = dark ? 48 : 44;
+  if (dark) mid.set(dream.path(Math.max(0, d - 30))[0], 0, d - 42); else if (ring) { half = 30; mid.copy(extra.dragon.uSpine.value[15]); } else mid.set(center(s + 30), 0, -s - 36);
+  L.set(dark || which > 0 && which < 4 && (!ring || extra.dragon.o.visible) ? 1 : 0, .5 / half, 1 / 320, 1); if (!L.x) return;
+  const dir = dark ? MOONLIGHT : which === 2 ? SEALIGHT : LOWSUN, scene = dark ? castNight : castDay; U.uLiveL.value.copy(dir); for (const o of scene.children) o.visible = o.userData.like.visible;
+  liveCam.left = liveCam.bottom = -half; liveCam.right = liveCam.top = half; liveCam.updateProjectionMatrix(); liveCam.position.copy(mid).addScaledVector(dir, 140); liveCam.up.set(0, 1, 0); liveCam.lookAt(mid); liveCam.updateMatrixWorld();
+  U.uLiveM.value.copy(bias).multiply(liveCam.projectionMatrix).multiply(liveCam.matrixWorldInverse); gl.setRenderTarget(shadowRT); gl.clear(false, true, false); gl.render(scene, liveCam);
+}
 const mirrorCam = new THREE.PerspectiveCamera(), bias = new THREE.Matrix4().set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1), flip = new THREE.Matrix4().makeScale(1, -1, 1).setPosition(0, 2 * WATER, 0);
 function size() {
   W = innerWidth; H = innerHeight; gl.setPixelRatio(1); const w = Math.round(W * dpr), h = Math.round(H * dpr); gl.setSize(w, h, false);
@@ -732,7 +754,8 @@ function reflect(level) {                                 // the same scene from
   mirrorCam.matrixWorld.multiplyMatrices(flip, camera.matrixWorld).multiply(new THREE.Matrix4().makeScale(1, -1, 1)); mirrorCam.matrixWorldInverse.copy(mirrorCam.matrixWorld).invert(); mirrorCam.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
   uMirror.value.copy(bias).multiply(mirrorCam.projectionMatrix).multiply(mirrorCam.matrixWorldInverse); U.uClip.value = level - .02; gl.setRenderTarget(RT.mirror);
 }
-function drawNight() {
+function drawNight(s) {
+  castLive(true, s);
   if (round.mirror) { const z = U.uRes.value; z.set(RT.mirror.width, RT.mirror.height, z.z); reflect(NIGHTW); gl.clear(); night.uMir.value.copy(uMirror.value); night.tMir.value = null; night.lake.visible = wall.visible = false; dreamscape(mirrorCam); night.lake.visible = wall.visible = true; night.tMir.value = RT.mirror.texture; U.uClip.value = -99; }
   U.uRes.value.set(RT.main.width, RT.main.height, U.uRes.value.z); gl.setRenderTarget(RT.main); gl.clear(); dreamscape(camera);
 }
@@ -741,14 +764,14 @@ function frame(time) {
   const open = dark ? 0 : smooth(150, 200, now); U.uPort.value.x = 0;
   if (open > 0) {                                         // draw the night first; the canyon leaves a hole for it inside the stone ring
     place(p); dayQ.copy(camera.quaternion); dayP.copy(camera.projectionMatrix); dayI.copy(camera.projectionMatrixInverse); stage(now, true); placeNight(END - now, W / H, .5);
-    camera.quaternion.slerpQuaternions(dayQ, camera.quaternion.clone(), smooth(196, 221.5, now)); camera.updateMatrixWorld(); camera.projectionMatrix.copy(dayP); camera.projectionMatrixInverse.copy(dayI); drawNight();
+    camera.quaternion.slerpQuaternions(dayQ, camera.quaternion.clone(), smooth(196, 221.5, now)); camera.updateMatrixWorld(); camera.projectionMatrix.copy(dayP); camera.projectionMatrixInverse.copy(dayI); drawNight(now);
   }
   const s = place(p);
-  if (dark && U.uNight.value > 0) drawNight();
+  if (dark && U.uNight.value > 0) drawNight(s);
   else if (dark) { gl.setRenderTarget(RT.main); gl.clear(); gl.render(paper, camera); }
   else {
     U.uPort.value.x = 15.5 * open; U.uPort.value.w = 3 * Math.exp(-(which ? 9 : 3) * open);      // it starts as a spark
-    const line = U.uRes.value.z;
+    const line = U.uRes.value.z; castLive(false, s);
     if (s >= .2 && (round.mirror || U.uReach.value < 400 && line < 1.1 || which === 3 && U.uReach.value < 400)) {
       U.uRes.value.set(RT.mirror.width, RT.mirror.height, which === 2 ? -1 : line); reflect(WATER); if (open > 0) gl.clearDepth(); else gl.clear(); water.visible = false; skyDome.material.uniforms.uDisc.value = .5; gl.render(world, mirrorCam); water.visible = true; skyDome.material.uniforms.uDisc.value = 1; U.uClip.value = -99;
     }

@@ -26,16 +26,20 @@ Then open http://localhost:8000. It needs an internet connection, because the 3D
 - `main.js`: camera, drawing and shaders. `KEY` sets how fast the camera moves. `RING` is where day turns into night and `END` is where the ride loops; `sound.js` uses the same two numbers, so change both. `ROUNDS` lists the rounds: the name, the number of whales and what falls from the sky. Every shader is built once per round with `WORLD` set to its number (0 to 4); `mat` makes them and `warm` prepares the next round in advance. `touch` decides what a tap does. The sheets' colours are in the `vL.z>2.25` part of `rockFS`. Where they give way to rock is baked into `canyon.json`.
 - `looks.js`: what the sky, air, rock and water look like in rounds 2 to 5, and the rock of the islands in round 1. `SETS` in `main.js` lists the photographed materials each round wears; `fetchSet` loads the next round's while you are still in this one.
 - `worlds.js`: the things that live there: icicles, frozen waterfalls, slabs of ice, fir trees, crystals, corals, kelp, fish, manta rays, flames, lanterns, the dragon, the rings. `cascade` shapes the running waterfalls at the stone ring (water or lava) and `icefall` the frozen ones; both take their ledges from `tiers`.
+- `beasts.js`: reads the models of the dragon and the whale, and moves and colours the dragon. Its body bends along `NS` points, `GAP` apart.
 - `night.js`: the night world. `ISLES` places the islands, `FALLS` the waterfalls, `path` is the way the camera flies, and `JUMP`, `SEA` and `COIL` are the ways of the whale, the whales under the sea and the dragon. `BREACH` is the moment it breaks the surface. `POD` places the extra whales.
+- Live shadows: `cast` (or `throws` in `worlds.js`) makes a thing throw a shadow. `castLive` in `main.js` draws all of them from where the light is, for every picture, into the strip above the canyon's own shadows, and `live(p)` in the shaders tells how much light is left at a spot. The canyon's own shadows never change and are drawn once.
 - `sound.js`: the sound, off until someone taps the button. `mix` sets how loud each sound is along the ride. `note`, `splash`, `whale`, `crack` and `roar` are the sounds that play once.
 - `data/river`, `lake`, `falls`, `wind`, `birds`, `paper`, `chimes` (`.mp3`): the looping sounds
 - `data/whale.mp3`: the whale's song
 - `data/music.mp3`: the soft guitar music
 - `data/L0.webp` to `L4.webp`: the picture, cut into depth layers
 - `data/canyon.json`, `scene.json`: the 3D canyon, with its light already baked in
-- `data/night.json`: the shapes of the islands and the whale
+- `data/night.json`: the shapes of the islands
+- `data/dragon.json`, `whale.json`: the two models. Both were prepared in Blender: the dragon got bones, was straightened from sitting to flying, its mouth was cut open and given teeth, and it went from 800,000 triangles to 61,000 with the fine scales baked into `dragonN.webp`; the whale was straightened and its flippers spread.
+- `data/dragon`, `dragonN`, `whale`, `whaleN` (`.webp`): their skins and the bumps in them
 - `data/bed.png`: river depth and the direction the water flows
-- `data/isle`, `moss`, `ice`, `snow`, `reef`, `sand`, `lava`, `burnt`, `skin` (`.webp`): the materials of the rounds. The ones ending in `N` hold the bumps: red and green say which way the surface leans, blue how open it is.
+- `data/isle`, `moss`, `ice`, `snow`, `reef`, `sand`, `lava`, `burnt` (`.webp`): the materials of the rounds. The ones ending in `N` hold the bumps: red and green say which way the surface leans, blue how open it is.
 - `data/skyIce`, `skyStorm`, `stars`, `moon`, `jupiter` (`.webp`): the skies. The first three cover 4 radians across and 1.5 up from the horizon. Phones get them at 2560 pixels wide.
 - `data/volcano.webp`: a mountain worn down by simulated rain, made for this page. Top half: light from the sky, light from the side, where the mountain is. Bottom half: heat of the lava, how far it has run, its glow on the rock. `volcano` in `looks.js` turns it into the moving picture and adds the ash, the lightning and the fountain.
 - `data/coral.webp`, `coralN.webp`: eight scanned corals, their colour and which way their surface points
@@ -51,10 +55,15 @@ Rock scans, rock and pebble textures, trees and sky: Poly Haven (CC0). Water rip
 Materials of the rounds:
 
 - Poly Haven (CC0): aerial_rocks_02, aerial_grass_rock, snow_02, coral_mud_01, sand_03, fir_sapling_medium, and the skies rocky_ridge_puresky and approaching_storm
-- ambientCG (CC0): Ice003, Lava001, Rock030, Leather030
+- ambientCG (CC0): Ice003, Lava001, Rock030
 - Smithsonian Open Access (CC0), 3D scans from the National Museum of Natural History: Acropora palmata (USNM 3968), Madrepora cytherea (USNM 229), Pseudodiploria strigosa (USNM 1137708), Pocillopora meandrina (USNM 89696), Pocillopora damicornis (USNM 46926), Leptoseris gardineri (USNM 93447), Porites compressa divaricans, Madrepora formosa (USNM 292)
 - iNaturalist (CC0) fish photos: Lutjanus kasmira (photos/537379969), Chaetodon auriga (photos/638004925), Abudefduf vaigiensis (photos/479258042), Caranx melampygus (photos/608831849)
 - NASA: the moon (LROC color map, NASA's Scientific Visualization Studio), the Milky Way (Deep Star Maps 2020, NASA/Goddard Space Flight Center Scientific Visualization Studio; Gaia DR2: ESA/Gaia/DPAC) and Jupiter (PIA07782, NASA/JPL/Space Science Institute)
+
+Models:
+
+- Dragon: Red Dragon, grab3d.com (CC0)
+- Whale: Humpback Whale, mint.gg (CC0)
 
 Sounds, all from Freesound (CC0), trimmed and looped:
 

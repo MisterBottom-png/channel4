@@ -3,6 +3,7 @@
 // The carving hangs at the origin (z = -5.2) and the camera comes in from z = +120.
 import * as THREE from 'three';
 import { MeshoptDecoder } from 'meshopt';
+import { LEAN } from './beasts.js';
 import { TONE, GROUND } from './looks.js';
 
 export const NIGHTW = -4.2;                             // height of the lake
@@ -33,7 +34,7 @@ vec3 far(vec3 c,vec3 p){
   vec3 d=p-uCam;float l=length(d);return mix(c,airN(d/l),1.-exp(-pow(l*.0050,1.7)));}
 vec3 lit(vec3 c,vec3 n,vec3 p,float ao,float up){
   vec3 v=normalize(uCam-p),q=vec3(0.,0.,-5.2)-p;float r2=dot(q,q);
-  vec3 l=vec3(.060,.080,.145)*(.55+.45*n.y)*ao+vec3(.62,.70,.95)*max(dot(n,KEY),0.)*up+vec3(1.6,.75,.25)*max(dot(n,normalize(q)),0.)*24./(24.+r2);
+  vec3 l=vec3(.060,.080,.145)*(.55+.45*n.y)*ao+vec3(.62,.70,.95)*max(dot(n,KEY),0.)*up*live(p+n*.1)+vec3(1.6,.75,.25)*max(dot(n,normalize(q)),0.)*24./(24.+r2);
   return c*l+vec3(.30,.36,.55)*pow(1.-max(dot(n,v),0.),3.5)*.10*ao;
 }`;
 
@@ -126,28 +127,28 @@ void main(){if(vP.y<uClip)discard;vec3 n=normalize(vN);vec3 V=normalize(uCam-vP)
   gl_FragColor=vec4(far(c,vP),1.);}`;
 
 /* ---------- whale ---------- */
-const SWIM = `uniform mat4 uWhale;vec3 swim(vec3 q){float t=uTime*.8,k=smoothstep(-2.,5.8,q.z),x=max(abs(q.x)-.9,0.);q.y+=sin(q.z*.42-t)*(.10+.75*k*k);q.y+=x*sin(t*.9+.6)*.34*(1.-smoothstep(1.,3.,q.z));q.x+=sin(q.z*.3-t*.5)*.10;return q;}`;
-const whaleVS = `attribute vec3 aP,aN;attribute vec2 aL;varying vec3 vP,vQ,vN;varying vec2 vL;uniform float uStep,uTime;${SWIM}
-void main(){vQ=aP*uStep;vec4 p=uWhale*vec4(swim(vQ),1.);vP=p.xyz;vN=mat3(uWhale)*aN;vL=aL;gl_Position=projectionMatrix*viewMatrix*p;}`;
-const whaleFS = C => C + NIGHT + `varying vec3 vP,vQ,vN;varying vec2 vL;
+const SWIM = `uniform mat4 uWhale;vec3 swim(vec3 q){float t=uTime*.8,k=smoothstep(-2.,5.8,q.z),x=max(abs(q.x)-1.35,0.);q.y+=sin(q.z*.42-t)*(.10+.75*k*k);q.y+=x*sin(t*.9+.6)*.34*(1.-smoothstep(1.,3.,q.z));q.x+=sin(q.z*.3-t*.5)*.10;return q;}`;
+const whaleVS = `attribute vec4 aP;attribute vec3 aN;attribute vec2 aUV;varying vec3 vP,vQ,vN;varying vec2 vL;uniform float uStep,uTime;${SWIM}
+void main(){vQ=aP.xyz*uStep;vec4 p=uWhale*vec4(swim(vQ),1.);vP=p.xyz;vN=mat3(uWhale)*aN;vL=aUV;gl_Position=projectionMatrix*viewMatrix*p;}`;
+const whaleFS = C => C + NIGHT + LEAN + `uniform sampler2D tHide,tHideN;varying vec3 vP,vQ,vN;varying vec2 vL;
 float specks(vec2 q,float g,float k){vec2 s=q*g,id=floor(s),f=fract(s)-.5-(vec2(hash(id+3.),hash(id+5.))-.5)*.6;float b=hash(id+4.);return step(k,hash(id))*exp(-dot(f,f)*mix(90.,22.,b*b*b))*(.4+1.8*b*b)*(.6+.4*sin(uTime*(1.+b*2.)+b*50.));}
 uniform float uHit;void main(){if(vP.y<uClip)discard;vec3 n=normalize(vN),V=normalize(uCam-vP);float fr=pow(1.-abs(dot(n,V)),2.2);
-  vec2 q=vec2(vQ.z,vQ.y*1.2+vQ.x*.45);float an=atan(vQ.x,-vQ.y),m=fbm(q*2.2),g=vn(q*vec2(9.,14.))*.6+vn(q*vec2(26.,34.))*.4,belly=smoothstep(.05,-.6,vQ.y)*smoothstep(1.,-1.5,vQ.z),pl=abs(fract(an*5.4)-.5)*2.,gr=smoothstep(.62,.95,pl)*belly;
-  vec3 bn=normalize(n+(vec3(vn(q*11.),vn(q*11.+5.),vn(q*11.+9.))-.5)*.22+vec3(cos(an),0.,0.)*(pl-.5)*belly*.35);
-  vec3 sk=mix(vec3(.030,.037,.046),vec3(.058,.068,.080),m);sk=mix(sk,vec3(.34,.35,.34)*(.75+.4*m),smoothstep(-.02,-.42,vQ.y+.22*(m-.5)));sk*=(.80+.40*g)*(1.-.62*gr);         // dark back, pale grooved belly
+  vec2 q=vec2(vQ.z,vQ.y*1.2+vQ.x*.45),sq=vec2(vQ.z,abs(vQ.x)>1.6?vQ.x:atan(vQ.x,-vQ.y)*1.25);float m=fbm(q*2.2),g=vn(q*vec2(9.,14.))*.6+vn(q*vec2(26.,34.))*.4,sh=live(vP+n*.12);
+  vec3 bn=normalize(lean(n,vP,vL,(texture2D(tHideN,vL).xy*2.-1.)*2.6)+(vec3(vn(q*11.),vn(q*11.+5.),vn(q*11.+9.))-.5)*.16);
+  vec3 sk=texture2D(tHide,vL).rgb;float pale=smoothstep(.10,.45,sk.g);sk=mix(sk*1.5+vec3(.008,.010,.014),sk*.52,pale);sk*=(.70+.36*g+.24*m)*mix(1.,.80+.35*vn(q*vec2(1.2,3.)),pale);         // dark back, pale grooved belly
   { vec2 z=q*3.1,id=floor(z),f=fract(z)-.5-(vec2(hash(id),hash(id+7.))-.5)*.5;float r=length(f),h=hash(id+2.);sk=mix(sk,vec3(.30,.30,.27),step(.86,h)*smoothstep(.17,.10,r)*smoothstep(.02,.09,r)*.55*smoothstep(1.,-3.,vQ.z)); }                // old barnacle scars
   sk=mix(sk,vec3(.18,.19,.19),smoothstep(.035,.0,abs(vn(q*vec2(1.3,2.6)+20.)-.5))*.18);float t=uTime-uHit,w=exp(-max(t,0.)*.7)*step(0.,t);
 #if WORLD==2
-  vec3 c=sk*1.5*(vec3(.13,.36,.46)*(.85+.45*bn.y)+vec3(1.2,1.6,1.5)*caustic(vP.xz*.35)*max(bn.y+.1,0.))*mix(vec3(1.),vec3(.22,.32,.55),uDark)+vec3(.03,.12,.17)*fr*.6;
+  vec3 c=sk*1.5*(vec3(.13,.36,.46)*(.85+.45*bn.y)+vec3(1.2,1.6,1.5)*caustic(vP.xz*.35)*max(bn.y+.1,0.)*sh)*mix(vec3(1.),vec3(.22,.32,.55),uDark)+vec3(.03,.12,.17)*fr*.6;
 #else
-  vec3 am=WORLD==1?vec3(.10,.15,.22):WORLD==4?vec3(.075,.085,.13):vec3(.085,.110,.180),c=sk*(am*(.6+.4*bn.y)*2.+vec3(1.15,1.25,1.50)*max(dot(bn,KEY),0.)+vec3(.7,.55,.45)*max(dot(bn,BIG),0.));
-  c+=vec3(.75,.85,1.05)*(spec(bn,V,KEY,70.).x*.55+spec(bn,V,KEY,16.).x*.16)*(.5+g)+vec3(.95,.80,.70)*spec(bn,V,BIG,40.).x*.35+am*fr*.9;                           // wet skin in the moonlight
+  vec3 am=WORLD==1?vec3(.10,.15,.22):WORLD==4?vec3(.075,.085,.13):vec3(.085,.110,.180),c=sk*(am*(.6+.4*bn.y)*2.+vec3(1.15,1.25,1.50)*max(dot(bn,KEY),0.)*sh+vec3(.7,.55,.45)*max(dot(bn,BIG),0.));
+  c+=vec3(.75,.85,1.05)*(spec(bn,V,KEY,70.).x*.55+spec(bn,V,KEY,16.).x*.16)*sh*(.5+g)+vec3(.95,.80,.70)*spec(bn,V,BIG,40.).x*.35+am*fr*.9;                           // wet skin in the moonlight
 #if WORLD==1
   c+=vec3(.05,.35,.17)*max(bn.y,0.)*.16;
 #elif WORLD==4
   c+=tube(3.)*pow(max(-bn.y*.5+.5,0.),3.)*.10+tube(1.)*fr*.18;
 #endif
-  c+=vec3(.10,.62,.95)*(specks(q,2.6,.72)*.55+specks(q+7.,6.,.80)*.35)*(WORLD==1?.0:WORLD==4?1.6:.9);                        // a few glowing spots, like fish of the deep sea have
+  c+=vec3(.10,.62,.95)*(specks(sq,2.6,.72)*.55+specks(sq+7.,6.,.80)*.35)*(WORLD==1?.0:WORLD==4?1.6:.9);                        // a few glowing spots, like fish of the deep sea have
 #endif
   c*=1.+.6*w;c+=vec3(.10,.55,.90)*w*exp(-pow((vQ.z+5.6-t*6.)*.9,2.))*.8;gl_FragColor=vec4(mix(c,far(c,vP),WORLD==2?.9:.75),1.);}`;
 
@@ -202,7 +203,7 @@ void main(){int i=int(iS.x+.5);vec4 b=uF[i];float t=uTime-b.w,on=step(0.,t)*step
 const flyFS = C => C + `varying vec3 vP,vC,vN;void main(){gl_FragColor=vec4(air(vC*(.42+.35*abs(vN.y))+vC*vec3(1.,.6,.25)*.25,vP),1.);}`;
 const glowFS = `precision highp float;uniform float uClip;varying vec2 vQ;varying vec3 vC,vP;void main(){float r=dot(vQ,vQ);if(r>1.||vP.y<max(uClip,${Y}))discard;gl_FragColor=vec4(vC*(exp(-r*5.)*.35+exp(-r*60.)*1.6)*(1.-r)*(WORLD==2?smoothstep(${Y},${Y}+2.2,vP.y):1.),1.);}`;                  // under water it fades out toward the sand
 
-export async function build(json, gl, mat, U, COMMON, tTree) {
+export async function build(json, beast, gl, mat, cast, U, COMMON, tTree) {
   const J = JSON.parse(json), buf = Uint8Array.from(atob(J.b64), c => c.charCodeAt(0)); await MeshoptDecoder.ready;
   const solid = new THREE.Scene(), glow = new THREE.Scene(), u = x => ({ value: x }), uMir = u(new THREE.Matrix4()), uWhale = u(new THREE.Matrix4()), uSplash = u(new THREE.Vector4()), uDeep = u(new THREE.Vector3()), uHit = u(-99);
   const HOME = [0, 4];                                   // the floating islands and the flowers belong to the first and the last round
@@ -220,7 +221,7 @@ export async function build(json, gl, mat, U, COMMON, tTree) {
   });
   for (let k = 0; k < 4; k++) {
     const A = [], B = []; ISLES.map((I, i) => [I, i]).filter(([I]) => I[0] === k).sort(([a], [b]) => b[4] - a[4]).forEach(([I, i]) => { A.push(I[2], I[3], I[4], I[1]); B.push(I[5], rnd(i), I[6], 0); });      // nearest first: what they hide is not drawn
-    add(solid, inst(shape[k].g, A.length / 4, { iM: A, iR: B }), mat(isleVS, isleFS(COMMON), { uStep: u(shape[k].st) }), 0, HOME);
+    cast(true, add(solid, inst(shape[k].g, A.length / 4, { iM: A, iR: B }), mat(isleVS, isleFS(COMMON), { uStep: u(shape[k].st) }), 0, HOME));
   }
   { // small stones circling the carving
     const g = new THREE.IcosahedronGeometry(1, 2), P = g.attributes.position, n = P.count, a = new Float32Array(n * 3), l = new Float32Array(n * 2).fill(1), p = new THREE.Vector3();
@@ -257,8 +258,8 @@ export async function build(json, gl, mat, U, COMMON, tTree) {
     JA = A; JB = B; jellyShape = g; bells = inst(g, N, { iM: A, iR: B, iT: new Array(N).fill(-99) }); add(glow, bells, mat(jellyVS, jellyFS(COMMON), {}, light), 0, [0, 2]); }
 
   // whale, and its trail of dust
-  const W = shape[4], whales = [uWhale, u(new THREE.Matrix4()), u(new THREE.Matrix4())].map(w => ({ w, o: add(solid, W.g, mat(whaleVS, whaleFS(COMMON), { uStep: u(W.st), uWhale: w, uHit })) }));
-  const oneMore = w => [W.g, mat(whaleVS, whaleFS(COMMON), { uStep: u(W.st), uWhale: w, uHit })];
+  const oneMore = w => [beast.g, mat(whaleVS, whaleFS(COMMON), { uStep: u(beast.st), uWhale: w, uHit })];
+  const whales = [uWhale, u(new THREE.Matrix4()), u(new THREE.Matrix4())].map(w => { const o = add(solid, ...oneMore(w)); cast(true, o); return { w, o }; });
   const POD = [[0, 0, 0, 0, 2.9], [3.0, 9.5, -1.5, 0, 1.45], [6.5, -8, -2, 0, 1.1], [0, 0, 0, 0, 3.2], [7, 6, -3.5, 0, 1.9], [13, -7, 1.5, 0, 2.4]];                     // each whale: how far behind, offset, size
   for (let i = 0; i < 320; i++) { G.push((rnd(i + 200) - .5) * 2.6, (rnd(i + 500) - .5) * 1.6, 0, .12 + .30 * rnd(i + 800) ** 3); const h = rnd(i + 900); GC.push(...(h < .5 ? [.40, .52, .72] : [.46, .50, .60]), 2 + rnd(i + 40)); }
   for (let i = 0; i < 420; i++) { const z = 4 + 112 * rnd(i + 1100), h = rnd(i + 1700); G.push(path(z)[0] + (rnd(i + 1300) - .5) * 38, NIGHTW + .5 + 15 * rnd(i + 1500) ** 1.6, z, .09 + .20 * rnd(i + 1900) ** 3); GC.push(...(h < .8 ? [1.35, .95, .42] : [.55, 1.0, .9]), .01 + .98 * rnd(i + 2100)); }
@@ -298,7 +299,7 @@ export async function build(json, gl, mat, U, COMMON, tTree) {
   const jelly = (A, B, i, t, o) => o.set(A[i * 4] + Math.sin(t * .11 + B[i * 2] * 33) * .9, A[i * 4 + 1] + Math.sin(t * .16 + B[i * 2] * 20) * 1.4, A[i * 4 + 2]);
   const world = {
     solid, glow, lake, uMir, tMir, paper, dusk, fall, dayBurst, ph: () => ph,
-    isles(w, k, A, B) { add(solid, inst(shape[k].g, A.length / 4, { iM: A, iR: B }), mat(isleVS, isleFS(COMMON), { uStep: u(shape[k].st) }), 0, [w]); },
+    isles(w, k, A, B) { cast(true, add(solid, inst(shape[k].g, A.length / 4, { iM: A, iR: B }), mat(isleVS, isleFS(COMMON), { uStep: u(shape[k].st) }), 0, [w])); },
     kit: { inst, shape, sq, LA, JA, light, uSplash, uHit, turn, path, whale: oneMore, slotA: g => slot(g, lotus), slotB: g => slot(g, bells) },
     round(r, w) { place = w; whales.forEach(({ o }, i) => { o.visible = i < r.whales; }); fallU.uKind.value = r.fall; fall.visible = r.fall > 0; },
     weather(amount, dark) { fallU.uAmt.value = amount; fallU.uDark.value = dark; }, lift: 0, side: 0, event: null, spark,

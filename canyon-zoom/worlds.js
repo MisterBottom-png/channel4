@@ -5,6 +5,7 @@
 //   4 light: rings that ring when you fly through them, and cubes of light
 import * as THREE from 'three';
 import { TONE } from './looks.js';
+import { NS, GAP, dragonVS, dragonFS } from './beasts.js';
 
 const rnd = i => { const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
 const sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
@@ -45,53 +46,6 @@ function lump(seed) {                                    // a broken piece of ro
 // a snowy fir: a picture of a scanned tree on a card that turns to you. Spare numbers: which corner
 function card() { const S = new Shape(), a = S.v(-.31, -.045, 0, 0, 0), b = S.v(.31, -.045, 0, 1, 0), c = S.v(.31, .955, 0, 1, 1), d = S.v(-.31, .955, 0, 0, 1); S.i.push(a, b, c, a, c, d); return S.done(); }
 function flower() { const S = new Shape(), g = prism(6, .35, .3), P = g.attributes.position, o = new THREE.Matrix4(), v = new THREE.Vector3(); [[0, 7, 1.02, .85], [1, 5, .55, 1.15], [2, 1, 0, 1.35]].forEach(([l, n, lean, h]) => { for (let i = 0; i < n; i++) { const a = (i + l * .5) / n * TAU, e = new THREE.Euler(0, a, -lean * (.85 + .3 * rnd(i + l * 9)), 'YXZ'); o.makeRotationFromEuler(e); for (let j = 0; j < P.count; j++) { v.fromBufferAttribute(P, j); const t = v.y; v.set(v.x * .22, v.y * h * (.8 + .4 * rnd(i + l * 5)), v.z * .22).applyMatrix4(o); S.i.push(S.v(v.x, v.y, v.z, t, l)); } } }); return S.done(true); }
-// The dragon, laid out straight: x to the side, y up, z backwards. The nose is at z = -3.5, the tail ends at z = 36.
-// First spare number, the part: 0 body, 1 skull, 2 wing skin, 3 eye, 4 horn, claw and tooth, 5 back spike, 6 leg and wing bone, 7 jaw, 8 fire in the throat.
-// Last spare number: the z of the bone it hangs on, for parts that stay stiff when the back bends (wings and legs).
-const BODY_R = [[0, .60], [2.5, .50], [5, .54], [7.5, .78], [9.4, 1.18], [11.2, 1.30], [13.8, .98], [16.4, .70], [18.4, .84], [20.5, .60], [24, .42], [29, .26], [33.5, .16], [36, .05]];
-const WING = 10.4, HIP = 18.2;
-function dragonShape() {
-  const S = new Shape(), R = z => { let i = 0; while (i < BODY_R.length - 2 && z > BODY_R[i + 1][0]) i++; const [a, p] = BODY_R[i], [b, q] = BODY_R[i + 1]; return p + (q - p) * sm(a, b, z); };
-  S.grid(20, 110, (u, v) => { const z = v * 36, a = u * TAU, r = R(z), c = Math.cos(a); return [Math.sin(a) * r * .90, -c * r * (c > 0 ? 1.12 : 1.02), z, 0, z, u]; }, true);
-  const tube = (P, part, hang = 0, n = 8, sides = 8) => { // a round limb through the points [x, y, z, thickness]
-    const m = P.length - 1, V = P.map(p => new THREE.Vector3(...p)), c = new THREE.CatmullRomCurve3(V), t = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3(), o = new THREE.Vector3();
-    S.grid(sides, n * m, (u, v) => { const x = Math.min(v * m, m - 1e-4), i = x | 0, r = P[i][3] + (P[i + 1][3] - P[i][3]) * (x - i); c.getPoint(v, o); c.getTangent(v, t); a.set(.31, .87, .13).cross(t).normalize(); b.crossVectors(t, a); const h = u * TAU, p = Math.cos(h) * r, q = Math.sin(h) * r; return [o.x + a.x * p + b.x * q, o.y + a.y * p + b.y * q, o.z + a.z * p + b.z * q, part, v, u, hang]; });
-  };
-  for (let i = 0; i < 46; i++) {                          // spikes along the back, big on the neck and shoulders
-    const z = .8 + i * .74, r = R(z), h = (.35 + .62 * Math.exp(-(((z - 7) / 6) ** 2))) * (1 - .55 * sm(18, 35, z)) * (i % 2 ? .72 : 1), y = r * .96, w = .07 + .06 * r, n = [S.v(0, y, z - .26, 5, z), S.v(w, y - .06, z + .1, 5, z), S.v(0, y, z + .42, 5, z), S.v(0, y + h, z + .42 + h * .85, 5, z, 1), S.v(-w, y - .06, z + .1, 5, z)];
-    S.i.push(n[0], n[3], n[1], n[1], n[3], n[2], n[0], n[4], n[3], n[4], n[2], n[3]);
-  }
-  for (const f of [-1, 1]) { const n = [S.v(0, .02 * f, 33.4, 5, 33, .1), S.v(1.05, 0, 35.2, 5, 33, .5), S.v(0, 0, 38, 5, 33, 1), S.v(-1.05, 0, 35.2, 5, 33, .5)]; f > 0 ? S.i.push(n[0], n[2], n[1], n[0], n[3], n[2]) : S.i.push(n[0], n[1], n[2], n[0], n[2], n[3]); }  // the blade on the tail
-  // the head
-  const H = 1.22, loft = (K, part) => { const m = K.length - 1; S.grid(16, m * 4, (u, v) => { const x = Math.min(v * m, m - 1e-4), i = x | 0, f = sm(0, 1, x - i), a = K[i], b = K[i + 1], q = j => a[j] + (b[j] - a[j]) * f, t = u * TAU, c = -Math.cos(t), s = Math.sin(t), mid = (q(2) + q(3)) / 2, h = (q(2) - q(3)) / 2, sq = x => Math.sign(x) * Math.abs(x) ** .72; return [sq(s) * q(1) * H, (mid + sq(c) * h) * H, q(0) * H, part, q(0), u]; }); };
-  loft([[.9, .46, .50, -.50], [.1, .84, .74, -.44], [-.5, .88, .80, -.32], [-1.0, .62, .64, -.26], [-1.7, .42, .35, -.24], [-2.5, .33, .23, -.24], [-3.1, .30, .26, -.25], [-3.4, .20, .16, -.24], [-3.52, .03, .0, -.12]], 1);
-  loft([[.75, .44, -.15, -.50], [0, .62, -.28, -.70], [-.8, .50, -.34, -.66], [-1.8, .32, -.36, -.57], [-2.7, .24, -.36, -.54], [-3.15, .16, -.36, -.50], [-3.3, .03, -.40, -.44]], 7);
-  const spike = (P, r, part = 4) => tube(P.map((p, i) => [p[0] * H, p[1] * H, p[2] * H, (r * (1 - i / (P.length - 1)) + .004) * H]), part, 0, 4, 6);
-  for (const s of [-1, 1]) {
-    spike([[s * .46, .60, -.3], [s * .74, .98, .7], [s * 1.04, 1.16, 2.1], [s * 1.20, 1.06, 3.5], [s * 1.08, 1.12, 4.8]], .23);            // horns
-    spike([[s * .74, .34, 0], [s * 1.14, .46, .9], [s * 1.38, .38, 2.2]], .15); spike([[s * .70, -.05, .1], [s * 1.02, -.02, .75], [s * 1.10, -.10, 1.35]], .11); spike([[s * .50, -.62, -.2], [s * .68, -.92, .45], [s * .66, -1.0, 1.0]], .10, 7.5);
-    tube([[s * .26, .34, -1.9, .04], [s * .52, .62, -1.25, .13], [s * .80, .80, -.55, .17], [s * .84, .78, .2, .06]].map(p => p.map(x => x * H)), 1, 0, 4, 6);                                  // brow
-    spike([[s * .16, .20, -3.12], [s * .20, .36, -2.98], [s * .21, .42, -2.7]], .08, 1);
-    for (let i = 0; i < 7; i++) { const z = -1.15 - i * .31, w = .50 - i * .036, h = i === 4 ? .34 : .17 + .07 * (i % 2); spike([[s * w, -.18, z], [s * (w + .02), -.2 - h * .5, z - .02], [s * (w - .02), -.2 - h, z + .03]], .055); spike([[s * (w - .08), -.42, z - .10], [s * (w - .07), -.42 + h * .4, z - .12], [s * (w - .08), -.42 + h * .85, z - .09]], .05, 7.5); }
-    S.grid(8, 6, (u, v) => { const a = u * TAU, b = v * Math.PI; return [(s * .60 + Math.sin(b) * Math.cos(a) * .09) * H, (.42 + Math.cos(b) * .055 + Math.sin(a) * Math.sin(b) * .06) * H, (-1.02 + Math.sin(b) * Math.sin(a) * .20) * H, 3, 0, 0]; });
-    // legs, drawn up under the body: thigh, shin, foot, claws
-    const leg = (z, w, k, hang) => { const A = [[s * w * .8, -.20, z, .50 * k], [s * (w + .60), -1.15 * k, z + 1.1 * k, .38 * k], [s * (w + .66), -2.15 * k, z + .35 * k, .20 * k], [s * (w + .75), -2.75 * k, z + 1.5 * k, .20 * k], [s * (w + .75), -3.15 * k, z + 1.35 * k, .22 * k]]; tube(A, 6, hang, 5, 8); const f = A[4]; for (let i = -1; i < 3; i++) { const a = i === 2 ? Math.PI : i * .5, dx = Math.sin(a), dz = -Math.cos(a), P = [[f[0], f[1], f[2], .15 * k], [f[0] + dx * .55 * k, f[1] - .06 * k, f[2] + dz * .55 * k, .11 * k], [f[0] + dx * .95 * k, f[1] - .30 * k, f[2] + dz * .95 * k, .09 * k]]; tube(P, 6, hang, 3, 6); tube([P[2], [f[0] + dx * 1.22 * k, f[1] - .52 * k, f[2] + dz * 1.20 * k, .06 * k], [f[0] + dx * 1.24 * k, f[1] - .88 * k, f[2] + dz * 1.22 * k, .004]], 4, hang, 3, 6); } };
-    leg(10.2, .72, .82, WING); leg(HIP, .50, 1.12, HIP);
-    // wings: an arm, four long fingers, and skin between them
-    const J = (x, y, z) => new THREE.Vector3(s * x, y, z), sh = J(.8, .75, WING), el = J(4.1, .9, 11.9), wr = J(6.6, 1.0, 5.6), root = J(.45, .5, 19.4), tips = [J(17.4, .7, 5.4), J(17.0, .45, 12.4), J(13.2, .4, 18.0), J(7.6, .45, 21.2)], v3 = p => [p.x, p.y, p.z];
-    tube([[...v3(sh), .62], [...v3(el), .34], [...v3(wr), .27]], 6, WING, 8, 8);
-    const ray = tips.map((t, i) => { const mid = wr.clone().lerp(t, .48).add(J(i < 2 ? .5 : .9, .28, i < 2 ? -1.5 : -.9 + i * .1).setY(.28)); return new THREE.QuadraticBezierCurve3(wr, mid, t); });
-    for (const r of ray) tube([0, .33, .66, 1].map(t => [...v3(r.getPoint(t)), .19 * (1 - t) + .035]), 6, WING, 5, 6);
-    tube([[...v3(wr), .16], [wr.x + s * .15, wr.y + .25, wr.z - .8, .11], [wr.x - s * .15, wr.y + .1, wr.z - 1.5, .005]], 4, WING, 4, 6);
-    const skin = (f, n) => S.grid(n, 14, (u, v) => { const p = f(u, v); return [p.x, p.y - .55 * Math.sin(Math.PI * u) * v, p.z, 2, u, v, WING]; }), a = new THREE.Vector3(), b = new THREE.Vector3();
-    for (let i = 0; i < 3; i++) skin((u, v) => { const k = v * (1 - .20 * Math.sin(Math.PI * u) ** .8); ray[i].getPoint(k, a); ray[i + 1].getPoint(k, b); return a.lerp(b, u).clone(); }, 12);
-    const arm = u => u < .5 ? sh.clone().lerp(el, u * 2) : el.clone().lerp(wr, u * 2 - 1);
-    skin((u, v) => { const e = root.clone().lerp(tips[3], u), k = v * (1 - .22 * Math.sin(Math.PI * u) ** .8), q = arm(u); if (u > .5) { const r = ray[3].getPoint(k); return q.lerp(e, k).lerp(r, sm(.5, 1, u)); } return q.lerp(e, k); }, 16);
-    skin((u, v) => { const q = arm(u), e = sh.clone().lerp(wr, u); e.z += .5 * Math.sin(Math.PI * u); e.y -= .1; return q.lerp(e, v); }, 10);
-  }
-  S.grid(8, 8, (u, v) => { const a = u * TAU, b = v * Math.PI; return [Math.sin(b) * Math.cos(a) * .26 * H, (-.36 + Math.cos(b) * .10) * H, (-.85 + Math.sin(b) * Math.sin(a) * 1.0) * H, 8, v, 0]; });
-  return S.done();
-}
 
 /* ---------- shaders ---------- */
 // things that stand on the rock or the ground. iM: place and size, iR: turn, stretch, a number of its own, lean
@@ -202,36 +156,6 @@ const cubeFS = `uniform float uClip;varying vec3 vP,vQ,vI;varying float vT;void 
 const spurtVS = `attribute vec4 iM,iS;varying vec2 vQ;varying vec3 vC,vP;uniform float uTime,uReach,uHome;void main(){float per=3.4+2.*fract(iM.x*7.1),cy=uTime/per+fract(iM.x*3.7+iM.z*1.3),t=(fract(cy)*per-iS.w*1.1),on=step(0.,t),a=iS.x*6.2832,pw=iM.w*(.6+.6*fract(floor(cy)*.37+iM.x));vec3 c=iM.xyz+vec3(cos(a),0.,sin(a))*iS.y*1.5*max(t,0.)*sqrt(pw)*.5+vec3(0.,(3.2+3.4*iS.z)*sqrt(pw)*t-3.2*t*t,0.);float s=(.05+.12*iS.y*iS.y)*(.6+.4*pw)*on*uHome*smoothstep(0.,6.,uReach-length(iM.xyz));
   vec3 r=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),u=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);vP=c+(r*position.x+u*position.y)*s;vQ=position.xy;vC=mix(vec3(5.,2.2,.45),vec3(2.4,.30,.02),clamp(t*.7,0.,1.))*step(iM.y-.1,c.y);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
 const spurtFS = `uniform float uClip;varying vec2 vQ;varying vec3 vC,vP;void main(){float r=dot(vQ,vQ);if(r>1.||vP.y<uClip||port(vP)<0.)discard;gl_FragColor=vec4(vC*(exp(-r*5.)*.22+exp(-r*26.)*1.5)*(1.-r),1.);}`;
-const NS = 48, GAP = .8;                                 // the dragon's spine: so many points, so far apart
-const dragonVS = `attribute vec4 aK;varying vec3 vP,vN,vQ;varying vec4 vI;uniform vec3 uSpine[${NS}],uUp[${NS}];uniform float uTime,uBig,uWing,uJaw;
-void main(){vec3 q=position,n=normal;float at=aK.w>.5?aK.w:q.z,x=abs(q.x),s=sign(q.x);
-  if(aK.w>10.&&aK.w<11.&&q.y>.0){float t=uTime*1.55,a1=mix(1.30,.16+.46*sin(t),uWing),a2=mix(-1.2,-.16+.62*sin(t-1.15),uWing),k=smoothstep(3.5,15.,x),a=a1+a2*.62*k,w=x*mix(.42,1.,uWing);vec2 d=vec2(cos(a),sin(a));q=vec3(s*(d.x*w-d.y*(q.y-.6)),.6+d.y*w+d.x*(q.y-.6),q.z);n=vec3(n.x*d.x-s*n.y*d.y,s*n.x*d.y+n.y*d.x,n.z);}
-  if(aK.x>6.5&&aK.x<7.8){float a=uJaw;vec2 r=q.yz-vec2(-.42,.35);q.yz=vec2(-.42,.35)+vec2(r.x*cos(a)+r.y*sin(a),r.y*cos(a)-r.x*sin(a));}
-  float f=clamp(at/${GAP},0.,${(NS - 2.01).toFixed(2)});int i=int(f);float k=fract(f);vec3 a=uSpine[i],b=uSpine[i+1],c=uSpine[min(i+2,${NS - 1})],o=uSpine[max(i-1,0)],p=mix(a,b,k);vec3 T=normalize(mix(o-b,a-c,k)),U=normalize(mix(uUp[i],uUp[i+1],k)),S=normalize(cross(T,U));U=cross(S,T);
-  float dz=aK.w>.5?q.z-at:min(q.z,0.);vP=p+(S*q.x+U*q.y-T*dz)*uBig;vN=normalize(S*n.x+U*n.y-T*n.z);vQ=position;vI=aK;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
-const dragonFS = `uniform sampler2D tSkin;uniform float uClip,uHit,uFire;varying vec3 vP,vN,vQ;varying vec4 vI;void main(){if(vP.y<uClip)discard;float part=floor(vI.x+.01);
-  vec3 V=normalize(uCam-vP),n=part==2.?normalize(cross(dFdx(vP),dFdy(vP))):normalize(vN);if(dot(n,V)<0.)n=-n;
-  float fr=pow(1.-max(dot(n,V),0.),3.),fl=exp(-max(uTime-uHit,0.)*.7)*step(uHit,uTime),run=pow(.5+.5*sin(vI.y*.42+uTime*2.),5.);
-  vec3 sky=vec3(.17,.10,.10)*(.55+.45*n.y),lava=vec3(.85,.17,.025)*max(-n.y*.8+.2,0.)*(.35+.9*exp(-(vP.y+4.2)*.10)),back=vec3(2.6,1.05,.36)*pow(max(dot(n,normalize(vec3(.15,.55,-1.))),0.),1.5),L=sky+lava+back,rim=vec3(2.3,.62,.13)*fr,c;
-  if(part==0.||part==1.||part==6.||part==7.){
-    bool body=part==0.;float along=body?vI.y*2.6:part==6.?vI.y*22.:vI.y*8.,round_=body?vI.z*26.:part==6.?vI.z*10.:vI.z*22.;                    // scales, laid like roof tiles
-    vec2 g=vec2(round_+.5*mod(floor(along),2.),along),f=fract(g)-.5;float l=length(vP-uCam),fine=smoothstep(34.,12.,l),e=length(f*vec2(1.,.75)+vec2(0.,.22)),gap=smoothstep(.40,.62,e),h=hash(floor(g));
-    vec3 bw=triW(normalize(vec3(vQ.x,vQ.y,.2)));grain(vQ);vec4 lk=n3(tSkin,vQ,.55,bw)*.65+n3(tSkin,vQ,1.7,bw)*.5;vec3 rk=t3(tM2,vQ,.42,bw);       // leather and stone, scanned
-    n=normalize(n+(vec3(f.x,0.,f.y)*.8+.25*(h-.5))*fine*.5+lk.xyz*1.1);
-    float under=body?smoothstep(.17,.09,min(vI.z,1.-vI.z)):0.,pl=fract(vI.y*1.25+.10*vn(vec2(vI.y*3.,vI.z*30.))),plate=smoothstep(.0,.10,pl)*smoothstep(1.,.90,pl);
-    vec3 alb=mix(vec3(.050,.034,.036),vec3(.105,.060,.052),h*fine+(1.-fine)*.5);alb=mix(alb,vec3(.16,.080,.052)*(.45+.55*plate),under);alb*=.28+2.9*dot(rk,vec3(.33));
-    c=alb*L*(1.-.55*gap*fine)*(part==7.?.45:1.05)+rim*(part==7.?.06:.20);vec3 hh=normalize(V+normalize(vec3(.15,.55,-1.)));c+=vec3(1.6,.75,.35)*pow(max(dot(n,hh),0.),22.)*(part==7.?.05:.30);
-    float hot=body?smoothstep(15.5,8.,vI.y)*smoothstep(-1.,3.,vI.y):0.,crack=smoothstep(.12,.0,abs(vn(vec2(vI.y*.9,vI.z*9.))-.5));                       // the fire inside shows through the chest and the throat
-    c+=vec3(3.4,.78,.09)*((1.-plate)*under*hot*vn(vec2(vI.y*2.1-uTime*.4,vI.z*24.))*(.18+.75*uFire+.45*run)+gap*fine*(1.-under)*hot*.10*(.3+run+2.*uFire)+crack*(body?1.:.0)*.10*(.25+run));c+=vec3(3.,.7,.1)*gap*fl*.6;
-    if(part==1.||part==7.)c+=vec3(2.6,.55,.06)*uFire*(part==1.?smoothstep(-.1,-.36,vQ.y)*.14:smoothstep(-.50,-.42,vQ.y)*.16);}
-  else if(part==2.){float u=vI.y,v=vI.z,m=vn(vec2(u*7.+vQ.x*.4,v*9.)),edge=.985-.05*smoothstep(.45,.8,vn(vQ.xz*2.3));if(v>edge)discard;                     // skin: dark, but light shines through it
-    float fold=.5+.5*sin(u*6.2832*3.+v*2.),vein=smoothstep(.045,.0,abs(vn(vec2(u*5.+v*2.,v*6.)+floor(vQ.x*.2))-.5)),bone=smoothstep(.0,.16,min(u,1.-u)),thru=abs(dot(n,normalize(vec3(.15,.45,-1.))));
-    grain(vQ);vec4 lk=n3(tSkin,vQ,.30,vec3(0.,1.,0.));n=normalize(n+lk.xzy*.8);m=clamp(m+lk.x*.9,0.,1.4);c=vec3(.060,.022,.020)*L*(.75+.5*m)+vec3(.62,.075,.012)*(.08+.42*thru)*(.35+.65*bone)*(.55+.55*m)*(.75+.25*fold)*(1.-.45*vein)*mix(1.,.55,smoothstep(.75,1.,v))+vec3(1.6,.36,.05)*smoothstep(edge-.035,edge,v)*.30+rim*.10;c+=vec3(2.2,.5,.07)*vein*fl*.5;}
-  else if(part==3.)c=vec3(9.,4.2,.7)*(1.-.92*smoothstep(.05,.02,abs(vQ.z+1.25)));
-  else if(part==8.){if(uFire<.02)discard;c=vec3(4.2,1.05,.10)*uFire*(.5+.8*vn(vQ.xz*6.+uTime*4.));}
-  else if(part==5.)c=mix(vec3(.040,.026,.028),vec3(.16,.085,.06),vI.z)*L*1.3+rim*.10;
-  else c=mix(vec3(.055,.040,.038),vec3(.34,.25,.19),vI.y)*L*1.5*(.8+.2*sin(vI.y*60.))+rim*.35;
-  gl_FragColor=vec4(mix(c,fog(c,vP),.22),1.);}`;
 // what comes out of its mouth: puffs that start small and white hot, and grow and cool as they fly
 const breathVS = `attribute vec4 iS;varying vec2 vQ;varying vec3 vI,vP;uniform vec3 uMouth,uAim;uniform float uTime,uFire;void main(){float t=fract(iS.w+uTime*.85),far=pow(t,.72);vec3 a=normalize(cross(uAim,vec3(.1,1.,.2))),b=cross(uAim,a);float w=iS.x*6.2832+t*2.5,r=(.10+3.3*t*t+.7*t)*sqrt(iS.y);
   vec3 c=uMouth+uAim*far*19.+(a*cos(w)+b*sin(w))*r+vec3(0.,1.8*t*t,0.);float s=(.24+2.7*pow(t,.85))*(.6+.6*iS.z)*step(iS.y*.98,uFire);
@@ -240,12 +164,12 @@ const breathFS = `uniform float uClip,uFire;varying vec2 vQ;varying vec3 vI,vP;v
   gl_FragColor=vec4(mix(mix(vec3(3.2,1.35,.24),vec3(1.9,.33,.025),smoothstep(0.,.20,t)),vec3(.60,.05,.005),smoothstep(.25,.75,t+(.5-n)*.4))*a*uFire*mix(.60,.30,smoothstep(0.,.4,t)),1.);}`;
 
 /* ---------- building ---------- */
-export function build({ mat, U, COMMON, GROW, world, river, spots, falls, night, height, sea }) {
+export function build({ mat, cast, U, COMMON, GROW, world, river, spots, falls, night, height, sea, dragon: beast }) {
   const { inst, shape, sq, slotA, slotB, light, uSplash, uHit, turn, path } = night.kit, C = COMMON, u = x => ({ value: x }), sets = [];
   const put = (scene, w, g, m, order = 0) => { const o = new THREE.Mesh(g, m.in(w)); o.frustumCulled = false; o.renderOrder = order; o.userData.on = [w]; scene.add(o); return o; };
   const two = { side: THREE.DoubleSide }, clip = [], uAt = u(0), uHome = u(1);          // uHome: how much is left of what flies around, 0 back at the carving
   const props = (scene, w, g, body, A, B, grow) => A.length && put(scene, w, inst(g, A.length / 4, { iM: A, iR: B }), mat((body === 'fir' ? firVS : propVS)(grow ? GROW : ''), C + HEAD + BODY[body], {}, body === 'fir' ? two : {}));
-  const S = night.solid, Gl = night.glow, xs = s => river(s);
+  const S = night.solid, Gl = night.glow, xs = s => river(s), CUT = 'uniform sampler2D tFir;varying vec4 vI;void main(){if(texture2D(tFir,vI.xy).a<.5)discard;gl_FragColor=vec4(1.);}', FISH = 'uniform sampler2D tFish;varying vec2 vT;void main(){if(texture2D(tFish,vT).a<.5)discard;gl_FragColor=vec4(1.);}', throws = (scene, o, fs) => o && cast(scene !== world, o, fs);
   const strip = new Shape(); strip.grid(1, 14, (a, v) => [0, v, 0, a * 2 - 1, v, 0, 0]); for (let i = 0; i < 26; i++) strip.grid(1, 5, (a, t) => [0, 0, 0, a * 2 - 1, .06 + .92 * (i + rnd(i) * .5) / 26, i * 2.39996, Math.max(t, .001)]);
   // everything that hangs from or stands on the canyon: spots.down and spots.up are points on the rock, [x, y, z, how flat]
   const pick = (list, n, ok) => { const r = list.filter(ok); for (let i = r.length - 1; i > 0; i--) { const j = rnd(i + 17) * (i + 1) | 0;[r[i], r[j]] = [r[j], r[i]]; } return r.slice(0, n); };
@@ -262,19 +186,19 @@ export function build({ mat, U, COMMON, GROW, world, river, spots, falls, night,
   { const A = [], B = [], add = (x, z, s, i) => { if (Math.abs(x - xs(-z)) < 3.2 + s) return; A.push(x, -2.60 - s * .02, z, s); B.push(rnd(i + 3) * 6.28, .16 + .12 * rnd(i + 4), rnd(i + 5), (rnd(i + 6) - .5) * 1.25); };       // slabs of ice, pushed up where the plates meet and piled at the foot of the arch
     for (const [z0, k, n, big] of [[-128, .30, 34, 1.5], [-150, -.42, 46, 2.0], [-168, .22, 52, 2.3], [-184, -.18, 60, 2.5]]) for (let i = 0; i < n; i++) { const x = (i / n - .5) * 84 + rnd(i + z0) * 3; add(x, z0 + x * k + 2.4 * Math.sin(x * .35) + 1.6 * rnd(i * 3 + n), big * (.35 + .75 * rnd(i + n) ** 1.6), i + n * 7); }
     for (let i = 0; i < 110; i++) { const x = (rnd(i + 900) - .5) * 92, s = .7 + 2.1 * rnd(i + 910) ** 1.5; add(x, -198.5 + 3.2 * rnd(i + 920) - (Math.abs(x) < 9 ? 1 : 0), s, i + 900); }
-    props(world, 1, prism(6, 0, .9), 'ice', A, B, true); }
-  { const A = [], B = []; pick(spots.up, 330, q => q[2] < -44 && q[1] > -2.2 && q[1] < 13).forEach((q, i) => { A.push(q[0], q[1] - .12, q[2], 1.0 + 1.9 * rnd(i + 2) ** 1.5); B.push(rnd(i) * 6, 1, rnd(i + 4), (rnd(i + 6) - .5) * .12); }); props(world, 1, tree, 'fir', A, B, true); }
+    throws(world, props(world, 1, prism(6, 0, .9), 'ice', A, B, true)); }
+  { const A = [], B = []; pick(spots.up, 330, q => q[2] < -44 && q[1] > -2.2 && q[1] < 13).forEach((q, i) => { A.push(q[0], q[1] - .12, q[2], 1.0 + 1.9 * rnd(i + 2) ** 1.5); B.push(rnd(i) * 6, 1, rnd(i + 4), (rnd(i + 6) - .5) * .12); }); throws(world, props(world, 1, tree, 'fir', A, B, true), CUT); }
   { const A = [], B = [], F = [], FB = [];                // spires, two leaning gates, and snowy islets with firs
     for (let i = 0; i < 40; i++) { const z = 114 - i * 4.9, side = i % 2 ? 1 : -1, far = rnd(i + 3), x = path(Math.max(z, 0))[0] + side * (8.5 + 30 * far ** 1.4 + (z < 0 ? 9 : 0)), h = 3 + 11 * far + 5 * rnd(i + 8); for (let j = 0; j < 8; j++) { const a = rnd(i * 9 + j) * 6.28, r = j ? .16 + .26 * rnd(i * 7 + j) : 0, k = j ? .25 + .5 * rnd(i * 5 + j) : 1; A.push(x + Math.cos(a) * h * r * .7, -4.5, z + Math.sin(a) * h * r * .7, h * .20 * (.5 + .7 * k)); B.push(-a, 5.2 * k * (.8 + .4 * rnd(i + j)), rnd(i * 3 + j), j ? -r * 1.15 : (rnd(i) - .5) * .2); } }
     for (const [z, w, h] of [[103, 8.5, 14], [38, 9, 12.5]]) for (const s of [-1, 1]) for (let j = 0; j < 4; j++) { A.push(path(z)[0] + s * (w + j * .9), -4.6, z + (j % 2 - .5) * 1.8, 2.1 - j * .3); B.push(0, (h * 1.30 - j * 2.6) / (2.1 - j * .3), rnd(j + z), s * (.60 - j * .09)); }
-    props(S, 1, crystal, 'ice', A, B);
+    throws(S, props(S, 1, crystal, 'ice', A, B));
     [[0, 9, -19, 96, 1], [1, 11, 24, 82, 2], [2, 9, -21, 58, 4], [3, 10, 20, 47, 5], [0, 12, -24, 24, 3], [2, 12, 25, 12, 1], [1, 22, -44, -30, 2], [3, 26, 42, -46, 5], [0, 34, 4, -96, 4]].forEach(([k, s, x, z, t], i) => { const I = [k, s, x, -3.6 + s * .02, z, t, rnd(i)]; clip.push([1, I]); const p = shape[k].top; for (let j = 0; j < 26; j++) { const e = (rnd(i * 40 + j) * p.length / 3 | 0) * 3, q = turn(I, p[e], p[e + 1], p[e + 2]); F.push(...q, s * (.14 + .20 * rnd(i * 3 + j))); FB.push(rnd(j) * 6, 1, rnd(j + i), 0); } });
     for (let i = 0; i < 420; i++) { const z = 116 - 260 * rnd(i + 90), s = i % 2 ? 1 : -1, x = s * (30 + 48 * rnd(i + 190)); F.push(x, -4.3 + (Math.abs(x) - 30) * .10, z, 4 + 6 * rnd(i + 290)); FB.push(rnd(i) * 6, 1, rnd(i + 7), 0); }
-    props(S, 1, tree, 'fir', F, FB); }
-  put(S, 1, slotA(flower()), mat(flowerVS, C + flowerFS));
+    throws(S, props(S, 1, tree, 'fir', F, FB), CUT); }
+  throws(S, put(S, 1, slotA(flower()), mat(flowerVS, C + flowerFS)));
   put(Gl, 1, slotB(sq), mat(flakeVS, C + flakeFS, {}, light));
   const seeds = []; for (let i = 0; i < 90; i++) seeds.push(rnd(i + 1), rnd(i + 101), rnd(i + 201), rnd(i + 301));
-  put(S, 1, inst(lump(1), 90, { iS: seeds }), mat(chunkVS, C + HEAD + BODY.ice, { uSplash }));
+  throws(S, put(S, 1, inst(lump(1), 90, { iS: seeds }), mat(chunkVS, C + HEAD + BODY.ice, { uSplash })));
 
   /* 2: under the sea */
   const bin = Uint8Array.from(atob(sea.b64), c => c.charCodeAt(0)).buffer, near = [];                                // near: what is only drawn while you are close to it
@@ -284,7 +208,7 @@ export function build({ mat, U, COMMON, GROW, world, river, spots, falls, night,
   const KIND = [[.10, 1.5, .02], [.13, 1.7, .02], [.15, 1.0, .14], [.14, .8, .08], [.12, .8, .05], [.10, .9, .04], [.10, .8, .05], [.16, 1.3, .06]];
   const head = (L, x, y, z, R, k) => { const n = 6 + 7 * R | 0; for (let i = 0; i < n; i++) { const a = i * 2.39996 + rnd(k) * 6, d = R * Math.sqrt(i / n) * (.8 + .4 * rnd(k + i)), t = d / R; L.push([x + Math.cos(a) * d, y + .16 * R * (1 - t * t), z + Math.sin(a) * d, (.95 - .55 * t) * (.6 + .6 * rnd(k * 3 + i)) * (.55 + .25 * R)]); } };       // many corals growing together, big ones in the middle
   const reef = (scene, list, grow) => { const sets = {}, m = mat(coralVS(grow ? GROW : ''), C + coralFS); list.forEach(([x, y, z, big, turn, lean], i) => { let k = 0, r = rnd(Math.floor(x * .35) * 7 + Math.floor(z * .35) * 13) * .55 + rnd(i + 41) * .45; while (k < 7 && r > KIND[k][0]) r -= KIND[k++][0]; const s = KIND[k][1] * big, o = sets[Math.floor(z / 14) + '/' + k + (s < .45)] ||= { k, small: s < .45, a: [], b: [], z0: 1e9, z1: -1e9 }; o.a.push(x, y - KIND[k][2] * s, z, s); o.b.push(turn ?? rnd(i + 1) * TAU, .85 + .35 * rnd(i + 2), (rnd(Math.floor(x * .5) * 3 + Math.floor(z * .4) * 17 + k) * .7 + rnd(i + 3) * .3), lean ?? (rnd(i + 4) - .5) * .35); o.z0 = Math.min(o.z0, z); o.z1 = Math.max(o.z1, z); });
-    for (const o of Object.values(sets)) { const e = (o.small ? [1] : [0, 1]).map(q => put(scene, 2, inst(corals[q][o.k], o.a.length / 4, { iM: o.a, iR: o.b }), m)); near.push([scene, e, o.z0, o.z1]); } };
+    for (const o of Object.values(sets)) { const e = (o.small ? [1] : [0, 1]).map(q => throws(scene, put(scene, 2, inst(corals[q][o.k], o.a.length / 4, { iM: o.a, iR: o.b }), m))); near.push([scene, e, o.z0, o.z1]); } };
   { const out = q => { const l = Math.hypot(q[3], q[4]) || 1; return [q[3] / l, q[4] / l]; }, free = ([x, y, z, s]) => Math.abs(x - xs(-z)) > .8 + s * .9 || y + s < height(-z) - .7, L = pick(spots.up, 420, q => q[1] < 6 && q[2] < -8).map((q, i) => [q[0], q[1], q[2], .45 + 1.1 * rnd(i) ** 2]);
     pick(spots.side, 620, q => q[1] < 4 && q[1] > -2.3 && q[2] < -6).forEach((q, i) => { const [a, b] = out(q); L.push([q[0] - a * .06, q[1] - .05, q[2] - b * .06, (.30 + .75 * rnd(i + 300) ** 2) * (q[2] < -44 ? 1.4 : 1), Math.atan2(b, -a), .35 + .6 * rnd(i + 31)]); });                                       // on the walls, leaning out
     pick(spots.side, 760, q => q[1] < -1.2 && q[2] < -5).forEach((q, i) => { const [a, b] = out(q), d = .1 + 1.5 * rnd(i + 77) ** 2; L.push([q[0] + a * d, -2.62, q[2] + b * d, (.25 + .8 * rnd(i + 500) ** 2) * (q[2] < -44 ? 1.5 : 1)]); });                                                             // along the foot of the walls
@@ -293,34 +217,34 @@ export function build({ mat, U, COMMON, GROW, world, river, spots, falls, night,
     reef(world, L.filter(free), true); }
   { const ASP = .6, NX = 16, NY = 8, fish = sea.fish.map(({ t, a }, k) => { const S = new Shape(), T = []; for (const s of [1, -1]) { const o = S.n; for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) { S.v(i / NX - .5, (.5 - j / NY) * ASP, s * (t[j][i] + .0015)); T.push((i / NX * .992 + .004 + k % 2) / 2, 1 - (j / NY * .992 + .004 + (k >> 1)) / 2); } for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) if (a[j][i]) { const p = o + j * (NX + 1) + i, q = p + 1, r = p + NX + 1, u = r + 1; s > 0 ? S.i.push(p, r, q, q, r, u) : S.i.push(p, q, r, q, u, r); } } const g = S.done(); g.setAttribute('aT', new THREE.Float32BufferAttribute(T, 2)); return g; });
     // [kind, x, y, z, how wide the circle, how many, how long]. Kinds: snapper, butterflyfish, sergeant, trevally
-    const m = mat(fishVS, C + fishFS, { uHome }, two), shoal = (scene, list) => fish.forEach((g, k) => { const A = [], B = []; list.forEach(([f, x, y, z, r, n, s], j) => { if (f === k) for (let i = 0; i < n; i++) { A.push(x, y, z, r + (j % 2 ? .011 : .001)); B.push((i + rnd(j * 99 + i)) / n, rnd(j * 77 + i + 5), rnd(j * 55 + i + 9), s * (.8 + .4 * rnd(i + j))); } }); if (A.length) put(scene, 2, inst(g, A.length / 4, { iM: A, iR: B }), m); });
+    const m = mat(fishVS, C + fishFS, { uHome }, two), shoal = (scene, list) => fish.forEach((g, k) => { const A = [], B = []; list.forEach(([f, x, y, z, r, n, s], j) => { if (f === k) for (let i = 0; i < n; i++) { A.push(x, y, z, r + (j % 2 ? .011 : .001)); B.push((i + rnd(j * 99 + i)) / n, rnd(j * 77 + i + 5), rnd(j * 55 + i + 9), s * (.8 + .4 * rnd(i + j))); } }); if (A.length) throws(scene, put(scene, 2, inst(g, A.length / 4, { iM: A, iR: B }), m), FISH); });
     shoal(world, [[2, 20, 1.3, .3, 1.5, 12, .17], [1, 27, -1.3, -.2, 1.1, 5, .20], [0, 36, 1.3, .7, 2.2, 46, .26], [1, 48, -1.7, -.7, 1.3, 6, .24], [2, 56, 1.5, .2, 2.2, 26, .22], [0, 72, -1.8, 1.4, 2.9, 64, .30], [1, 84, 2.4, -.8, 1.5, 7, .28], [3, 98, 1.5, 2.6, 4.2, 14, .72], [0, 118, -3, .6, 3.8, 84, .34], [2, 132, 4, -.4, 3.0, 34, .27], [1, 142, -5, -1.0, 2.0, 9, .30], [3, 160, 0, 4.4, 7.0, 22, .95], [0, 178, 5, 1.0, 4.6, 90, .36], [2, 196, -5, .4, 3.6, 40, .30]].map(([f, s, dx, dy, r, n, l]) => [f, xs(s) + dx, height(s) + dy, -s - 4, r, n, l]));
     shoal(S, [[0, -6, 0, 92, 4, 80, .36], [2, 8, 1, 76, 3.6, 40, .32], [3, -4, 7, 48, 7, 26, 1.0], [0, 9, 0, 32, 4.4, 80, .36], [1, -7, -2.4, 60, 2.2, 10, .32], [1, 4, -2.2, 20, 1.8, 8, .30], [0, 0, .4, -5.2, 5.6, 70, .32], [3, 26, 12, 50, 10, 24, 1.1]]); }
   { const M = new Shape(), N = 22, le = x => -.40 + .10 * sm(0, .16, x) + .40 * x ** 1.55 + .12 * sm(.8, 1, x), te = x => .40 - .30 * sm(0, .30, x) + .15 * x ** 2.2;                                      // the manta: front and back edge of the wing, x from the middle to the tip
     for (const top of [1, 0]) M.grid(N * 2, 12, (a, v) => { const x = (a - .5) * 2, e = Math.sign(x) * Math.abs(x) ** 1.25, u = Math.abs(e), c = .5 - .5 * Math.cos(v * Math.PI), l = le(u), b = Math.max(te(u), l + .012), h = (.125 * (1 - u) ** 2.6 + .035 * (1 - u) + .003) * Math.sqrt(Math.max(0, 1 - (1 - 2 * c ** .72) ** 2)); return [e, (top ? 1 : -.62) * h, l + (b - l) * c, c, u, top, 0]; }, top === 1);
     for (const s of [-1, 1]) M.grid(6, 6, (a, v) => { const h = a * TAU; return [s * (.115 + .022 * v + .012 * Math.cos(h) * (1 - v * .3)), -.012 - .05 * v * v + .036 * Math.sin(h) * (1 - .45 * v), -.33 - .20 * v, v, .1, 1, 1]; });                     // the two flaps beside its mouth
     M.grid(5, 8, (a, v) => { const h = a * TAU, r = .014 * (1 - v) + .002; return [Math.cos(h) * r, .012 + Math.sin(h) * r, .34 + v * .85, 1, 0, 1, 2]; });
-    const g = M.done(), m = mat(mantaVS, C + mantaFS, { uHome }, two), rays = (scene, list) => { const A = [], B = []; list.forEach(([x, y, z, r, s], i) => { A.push(x, y, z, r); B.push(rnd(i * 7 + 3), s, i % 2, 0); }); put(scene, 2, inst(g, A.length / 4, { iM: A, iR: B }), m); };
+    const g = M.done(), m = mat(mantaVS, C + mantaFS, { uHome }, two), rays = (scene, list) => { const A = [], B = []; list.forEach(([x, y, z, r, s], i) => { A.push(x, y, z, r); B.push(rnd(i * 7 + 3), s, i % 2, 0); }); throws(scene, put(scene, 2, inst(g, A.length / 4, { iM: A, iR: B }), m)); };
     rays(world, [[xs(62), height(62) + 2.6, -66, 4.5, 1.3], [xs(96) + 1, height(96) + 3.4, -104, 7, 1.9], [xs(128), 3.6, -136, 9, 2.4], [xs(150) - 3, 6.5, -160, 12, 2.6], [xs(170), 2.2, -178, 10, 2.2], [4, 8, -196, 15, 3]]); rays(S, [[-3, 2.4, 84, 9, 2.4], [5, 5, 58, 12, 2.8], [-2, 1.6, 34, 10, 2.3], [3, 9, 10, 15, 3.2]]); }
   { const A = [], K = [], KB = []; for (let i = 0; i < 200; i++) { const z = 116 - 190 * rnd(i + 11), s = i % 2 ? 1 : -1, x = path(Math.max(0, z))[0] + s * (3.4 + 24 * rnd(i + 31) ** 1.4); A.push([x, -4.25, z, .7 + 2.3 * rnd(i + 51) ** 2.2]); } for (let i = 0; i < 54; i++) { const d = 116 - 2.3 * i, R = 1 + 1.5 * rnd(i + 90); head(A, path(d)[0] + (i % 2 ? 1 : -1) * (2.6 + R + 11 * rnd(i + 61) ** 1.6), -4.3, d, R, i + 900); } reef(S, A);
-    for (let i = 0; i < 280; i++) { const z = 116 - 210 * rnd(i + 311), s = i % 2 ? 1 : -1, c = Math.floor(rnd(i + 17) * 26), x = s * (9 + 24 * rnd(c + 40)) + (rnd(i + 5) - .5) * 7; K.push(x, -4.3, z, 5 + 13 * rnd(i + 331)); KB.push(rnd(i) * 6, 1, rnd(c + 8), 0); } put(S, 2, inst(strip.done(), K.length / 4, { iM: K, iR: KB }), mat(kelpVS, C + kelpFS, {}, two));
+    for (let i = 0; i < 280; i++) { const z = 116 - 210 * rnd(i + 311), s = i % 2 ? 1 : -1, c = Math.floor(rnd(i + 17) * 26), x = s * (9 + 24 * rnd(c + 40)) + (rnd(i + 5) - .5) * 7; K.push(x, -4.3, z, 5 + 13 * rnd(i + 331)); KB.push(rnd(i) * 6, 1, rnd(c + 8), 0); } throws(S, put(S, 2, inst(strip.done(), K.length / 4, { iM: K, iR: KB }), mat(kelpVS, C + kelpFS, {}, two)));
     [[0, 9, -19, 1.5, 90, 1, .2], [1, 10, 22, 2.5, 76, 2, .5], [2, 8, -17, -.5, 62, 4, .8], [3, 12, 24, 4, 48, 5, .1], [0, 11, -23, 3, 28, 3, .4], [2, 12, 22, 2, 14, 1, .9], [1, 24, -44, 8, -26, 2, .3], [3, 26, 40, 9, -44, 5, .6], [2, 7, 13, -2.4, 101, 2, .7]].forEach(I => clip.push([2, I])); }
   { const T = new Shape(); for (let i = 0; i < 46; i++) { const l = i < 22 ? 1 : i < 36 ? .6 : .2, a = i * 2.39996; T.grid(6, 8, (h, v) => [Math.cos(h * TAU) * .05, 0, Math.sin(h * TAU) * .05, [0, .2, .42, .62, .78, .87, .93, .98, 1][Math.round(v * 8)], a, l], true); } const g = T.done(), n = g.attributes.normal, p = g.attributes.position; for (let i = 0; i < p.count; i++) n.setXYZ(i, p.getX(i) * 20, .1, p.getZ(i) * 20); put(S, 2, slotA(g), mat(anemVS, C + anemFS, {}, two)); }
 
-  const bigOne = { value: new THREE.Matrix4() }; put(world, 2, ...night.kit.whale(bigOne));         // by day a whale circles in front of the ring
+  const bigOne = { value: new THREE.Matrix4() }; throws(world, put(world, 2, ...night.kit.whale(bigOne)));         // by day a whale circles in front of the ring
 
   /* 3: fire */
   const spurts = (scene, list) => { const A = [], B = []; list.forEach(([x, y, z, p], k) => { for (let i = 0; i < 46; i++) { A.push(x, y, z, p); B.push(rnd(k * 50 + i), rnd(k * 51 + i + 9), rnd(k * 53 + i + 19), rnd(k * 57 + i + 29)); } }); put(scene, 3, inst(sq, A.length / 4, { iM: A, iS: B }), mat(spurtVS, C + spurtFS, { uHome }, light), 7); };
   spurts(world, [16, 27, 40, 55, 70, 88, 108, 124, 140, 158, 176, 192].map((s, i) => [xs(s) + (i % 2 ? 1 : -1) * (s < 100 ? 1.5 : 7), -2.6, -s, s < 100 ? .8 : 2.2]));
   spurts(Gl, [[-9, 99, 2], [10, 86, 3], [-13, 68, 4], [12, 50, 3], [-10, 34, 3], [11, 16, 2.4], [-24, -20, 8], [26, -36, 9], [4, -60, 12]].map(([x, z, p]) => [x, -4.2, z, p]));
-  { const A = [], B = []; for (let k = 0; k < 34; k++) { const z = 114 - k * 5.4, side = k % 2 ? 1 : -1, far = rnd(k + 23), x0 = path(Math.max(z, 0))[0] + side * (9 + 26 * far ** 1.3 + (z < 0 ? 8 : 0)), h = 2.5 + 13 * far * rnd(k + 6) + 3 * rnd(k + 61), w = .62 + .45 * far; for (let i = -5; i <= 5; i++) for (let j = -5; j <= 5; j++) { const x = (i + (j & 1) * .5) * w * .98, y = j * w * .85, r = Math.hypot(x, y) / w; if (r > 5.1) continue; const q = r + 1.3 * rnd(k * 7 + (Math.atan2(y, x) * 2 | 0)), t = h * (q < 2.2 ? 1 : q < 3.4 ? .72 : q < 4.6 ? .38 : .13) * (.90 + .16 * rnd(k * 50 + i * 7 + j)); A.push(x0 + x, -4.6, z + y, w * 1.12); B.push(.5236, t / w, rnd(i * 9 + j + k), 0); } } props(S, 3, column, 'rock', A, B);
+  { const A = [], B = []; for (let k = 0; k < 34; k++) { const z = 114 - k * 5.4, side = k % 2 ? 1 : -1, far = rnd(k + 23), x0 = path(Math.max(z, 0))[0] + side * (9 + 26 * far ** 1.3 + (z < 0 ? 8 : 0)), h = 2.5 + 13 * far * rnd(k + 6) + 3 * rnd(k + 61), w = .62 + .45 * far; for (let i = -5; i <= 5; i++) for (let j = -5; j <= 5; j++) { const x = (i + (j & 1) * .5) * w * .98, y = j * w * .85, r = Math.hypot(x, y) / w; if (r > 5.1) continue; const q = r + 1.3 * rnd(k * 7 + (Math.atan2(y, x) * 2 | 0)), t = h * (q < 2.2 ? 1 : q < 3.4 ? .72 : q < 4.6 ? .38 : .13) * (.90 + .16 * rnd(k * 50 + i * 7 + j)); A.push(x0 + x, -4.6, z + y, w * 1.12); B.push(.5236, t / w, rnd(i * 9 + j + k), 0); } } throws(S, props(S, 3, column, 'rock', A, B));
     [[1, 16, -30, -3.6, 60, 2, .3], [3, 15, 31, -3.4, 30, 1, .6], [0, 24, -42, -3, -34, 2, .3], [2, 26, 44, -3, -52, 5, .6]].forEach(I => clip.push([3, I])); }
   put(Gl, 3, slotA(sq), mat(flameVS, C + flameFS, {}, light));
   { const L = new Shape(); L.grid(18, 12, (a, v) => { const r = v < .98 ? .50 + .34 * Math.sin(Math.min(1, v * 1.25) * 1.75) - (v > .72 ? (v - .72) ** 2 * 9.5 : 0) : .02, h = a * TAU; return [Math.sin(h) * r, v * 1.7 - .8, Math.cos(h) * r, a, v]; }); put(S, 3, slotB(L.done()), mat(lampVS, C + lampFS, {}, two)); }
-  put(S, 3, inst(lump(2), 90, { iS: seeds }), mat(chunkVS, C + HEAD + BODY.rock, { uSplash }));
+  throws(S, put(S, 3, inst(lump(2), 90, { iS: seeds }), mat(chunkVS, C + HEAD + BODY.rock, { uSplash })));
   // the dragon: one body, two places
-  const body = dragonShape(), dragon = (scene, big) => { const D = { big, uSpine: u(Array.from({ length: NS }, () => new THREE.Vector3())), uUp: u(Array.from({ length: NS }, () => new THREE.Vector3(0, 1, 0))), uWing: u(1), uJaw: u(0), uFire: u(0) }; D.o = put(scene, 3, body, mat(dragonVS, C + dragonFS, { uSpine: D.uSpine, uUp: D.uUp, uBig: u(big), uWing: D.uWing, uJaw: D.uJaw, uFire: D.uFire, uHit }, two)); return D; };
-  const nightDragon = dragon(S, .96), dayDragon = dragon(world, .95), t1 = new THREE.Vector3(), t2 = new THREE.Vector3(), t3 = new THREE.Vector3(), sky = new THREE.Vector3(0, 1, 0), uMouth = u(new THREE.Vector3()), uAim = u(new THREE.Vector3(0, 0, 1));
+  const dragon = (scene, big) => { const D = { big, uSpine: u(Array.from({ length: NS }, () => new THREE.Vector3())), uUp: u(Array.from({ length: NS }, () => new THREE.Vector3(0, 1, 0))), uWing: u(1), uJaw: u(0), uFire: u(0) }; const uni = { uStep: u(beast.st), uSpine: D.uSpine, uUp: D.uUp, uBig: u(big), uWing: D.uWing, uJaw: D.uJaw, uFire: D.uFire, uHit }; D.o = throws(scene, put(scene, 3, beast.g, mat(dragonVS, C + dragonFS, uni, two))); return D; };
+  const nightDragon = dragon(S, 1.12), dayDragon = dragon(world, 1.10), t1 = new THREE.Vector3(), t2 = new THREE.Vector3(), t3 = new THREE.Vector3(), sky = new THREE.Vector3(0, 1, 0), uMouth = u(new THREE.Vector3()), uAim = u(new THREE.Vector3(0, 0, 1));
   { const F = []; for (let i = 0; i < 150; i++) F.push(rnd(i), rnd(i + 200), rnd(i + 400), (i + rnd(i + 600)) / 150); const o = put(Gl, 3, inst(sq, 150, { iS: F }), mat(breathVS, C + breathFS, { uMouth, uAim, uFire: nightDragon.uFire }, light), 9); nightDragon.breath = o; }
   function pose(D, way, at, step, time, up) {             // lay the spine along the way, starting at the head, then let the neck, the body and the tail move
     const P = D.uSpine.value, Q = D.uUp.value, gap = GAP * D.big; let a = at, run = 0; way(a, P[0]); t1.copy(P[0]);
@@ -345,7 +269,7 @@ export function build({ mat, U, COMMON, GROW, world, river, spots, falls, night,
   for (let w = 1; w < 4; w++) for (let k = 0; k < 4; k++) { const A = [], B = []; clip.forEach(([v, I], i) => { if (v === w && I[0] === k) { A.push(I[2], I[3], I[4], I[1]); B.push(I[5], rnd(i), I[6], 0); } }); if (A.length) night.isles(w, k, A, B); }
 
   return {
-    rings,
+    rings, dragon: dayDragon,
     move(w, s, ph, time, ways) {
       if (w === 2) { const z = s < 222 ? -s : 342 - s; for (const [scene, e, a, b] of near) { const on = (scene === world) === s < 222 && a < z + 2 && b > z - 78, d = z - b, close = d < 13; e.forEach((o, i) => { o.visible = on && (e.length < 2 || (i === 0) === close); o.renderOrder = Math.max(0, d) * .001; }); } }
       uAt.value = s; uHome.value = s < 222 ? 1 : U.uNight.value ** 2;
@@ -353,7 +277,7 @@ export function build({ mat, U, COMMON, GROW, world, river, spots, falls, night,
       if (w === 3) {
         if (s > 150) {                                    // it comes out of the lava with its wings folded, opens them, breathes fire, and flies over you
           const D = nightDragon, fire = sm(75.5, 73, ph) * (1 - sm(66, 64, ph)); D.uWing.value = sm(86, 78, ph); pose(D, (a, o) => { ways.dragon(a, o); o.x += night.side * 1.5 * sm(52, 60, a); return o; }, ph, .14, time, sky); D.uFire.value = fire * (.86 + .14 * Math.sin(time * 9)); D.uJaw.value = .05 + .04 * Math.sin(time * .9) + .42 * Math.max(fire, sm(79, 76, ph) * (1 - sm(64, 60, ph)) * .7, sm(35, 33, ph) * (1 - sm(30, 28, ph)));
-          const P = D.uSpine.value; uAim.value.subVectors(P[0], P[1]).normalize(); uMouth.value.copy(P[0]).addScaledVector(uAim.value, 1.7 * D.big).addScaledVector(D.uUp.value[0], -.62 * D.big); uAim.value.y -= .28; uAim.value.x += .42 + .25 * Math.sin(time * .7); uAim.value.normalize(); D.breath.visible = fire > .01;
+          const P = D.uSpine.value; uAim.value.subVectors(P[0], P[1]).normalize(); uMouth.value.copy(P[0]).addScaledVector(uAim.value, 1.7 * D.big).addScaledVector(D.uUp.value[0], .12 * D.big); uAim.value.y -= .28; uAim.value.x += .42 + .25 * Math.sin(time * .7); uAim.value.normalize(); D.breath.visible = fire > .01;
         }
         const D = dayDragon; D.o.visible = s > 70 && s < 222; if (D.o.visible) { const c = time * .16; t3.set(-.55 * Math.cos(c), 1, -.55 * Math.sin(c)); pose(D, (a, o) => o.set(Math.cos(a) * 25, 25 + 2.5 * Math.sin(a * 2), -210 + Math.sin(a) * 20), -c, .012, time, D.lean = (D.lean || new THREE.Vector3()).copy(t3)); }
       }
