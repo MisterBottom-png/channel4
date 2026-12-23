@@ -77,3 +77,13 @@ export const FS = C => C + `varying vec4 vF,vW;varying vec3 vP;uniform float uCl
   }
   vec3 c=vec3(.50,.57,.68)*lum+vec3(.62,.40,.22)*back*(.25+.95*(1.-al))*lum;al*=1.-.55*smoothstep(-1.2,-2.6,vP.y);
   gl_FragColor=vec4(air(c,vP),clamp(al,0.,.95));}`;
+// the same sheet as lava: thick and slow, with a dark skin that tears where it runs fast
+export const LAVA = C => C + `varying vec4 vF,vW;varying vec3 vP;uniform float uClip;void main(){
+  if(vP.y<uClip||vP.y<-2.62||vW.z>99.||spread(vP)<.5)discard;float a=abs(vF.x),sd=vW.z*13.7,l=length(vP-uCam),nr=smoothstep(90.,25.,l),x=vW.x,run=vW.y*.42-uTime*mix(.30,.12,a*a),wr=(vn(vec2(run*1.1,x*1.3+sd))-.5);
+  float n1=vn(vec2(x*1.3+wr*.6+sd,run*.8)),n2=vn(vec2(x*3.4+wr+sd,run*2.1)),n3=vn(vec2(x*8.+sd,run*5.)),e=a+(n1-.5)*.42+(n2-.5)*.24+(n3-.5)*.10;if(e>.80)discard;
+  float hx=vn(vec2(x*3.4+.22+wr+sd,run*2.1))-n2,hy=vn(vec2(x*3.4+wr+sd,run*2.1+.22))-n2;                       // ropes of half cooled skin
+  float skin=n1*.35+n2*.40+n3*.25,crust=smoothstep(.36,.56,skin+.36*smoothstep(.20,.80,e)-.14*vF.w-.10*smoothstep(4.,.0,vW.y)),seam=1.-smoothstep(.0,.07,abs(n2-.52)+.05*n3);
+  vec3 N=normalize(vec3(-hx*2.6,-hy*2.6,1.));float fw=.5+.5*dot(N,normalize(vec3(uSun.x,.3,uSun.z)));
+  float h=clamp((1.-crust)*(.40+.45*(1.-a)+.35*vF.w)*(.45+1.1*n3)+seam*crust*.55*(1.-smoothstep(.6,.8,e)),0.,1.25);
+  vec3 c=vec3(.045,.036,.034)*(.4+1.2*n3)*(vec3(1.,.5,.35)+vec3(2.6,1.0,.4)*fw*fw)*crust+vec3(.55,.045,.004)*(.35+.65*(1.-crust))+mix(vec3(1.7,.115,.004),vec3(4.6,1.35,.19),smoothstep(.40,1.15,h))*h;
+  gl_FragColor=vec4(airP(c*(.94+.06*sin(uTime*1.7+vW.y))+front(spread(vP),vP),vP),smoothstep(.80,.74,e));}`;
