@@ -106,7 +106,7 @@ export function makeSound(ctx, out = ctx.destination) {
       strike(made.step, at, 0.16, to, random(1.6, 2.2));
     },
     let(at, to) { strike(any(made.lets), at, 0.10, to); },   // a string that slips off
-    step(at, to) { strike(made.step, at, 0.30, to, random(0.92, 1.08)); strike(made.step, at + 0.09, 0.08, to, 1.5); },
+    step(at, to, strength = 1) { const g = mix(0.12, 1, strength); strike(made.step, at, 0.30 * g, to, random(0.92, 1.08)); strike(made.step, at + 0.09, 0.08 * g, to, 1.5); },
     fall(at, to) { strike(made.fall, at, 0.60, to); strike(made.fall, at + 0.13, 0.22, to, 1.35); },
     creak(at, to, strength) { strike(any(made.creaks), at, SOUND.creak * strength, to, random(0.85, 1.15)); },
     // A plucked string: harder is louder and clearer. Plucked again, the same

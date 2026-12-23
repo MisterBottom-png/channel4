@@ -48,15 +48,18 @@ do. The buttons in the corner step back when nobody moves.
 ## Puppet mode
 
 Press "String puppet" on the start screen, or open the page with `#puppet` at
-the end. The figure stands facing you, with no story and no ending.
+the end. The figure faces you, with no story and no ending. He is a real string
+puppet: nine strings hold him, he has weight, and he does nothing by himself.
 
 | Your hand | The puppet |
 |---|---|
 | Thumb, little finger | the arm on that side |
 | Index, ring finger | the leg on that side |
-| Middle finger | bends over |
-| Sideways, up, down | goes along, hangs in the air, crouches |
-| Turn, lean | turns, leans |
+| Middle finger | lets his head and shoulders down: he bows |
+| Sideways, up | trails along, hangs and swings in the air |
+| Down | his knees give way and the strings go loose |
+| Turn | turns with your hand |
+| Rock from side to side, or index and ring finger in turn | walks |
 
 It works like a mirror, with either hand. Without a camera it works with mouse,
 touch and keys. Press Esc or the cross to leave.
@@ -92,8 +95,9 @@ Pictures from the browser tests land in `tests/pictures/`.
 - `src/play.js`: joins hand, figure, strings and story. No drawing.
 - `src/bond.js`: what it remembers. `src/mind.js`: where it looks, and fear.
 - `src/look.js`, `finish.js`: the scene, and the last touches on each picture.
-- `src/front.js`: puppet mode: its strings, and which hand is up.
-- `src/dance.js`: the figure on its feet, in the story and in puppet mode. `src/duet.js`: the tunes.
+- `src/front.js`: puppet mode: its strings, and which hand is up. What the puppet
+  is made of is `WOODEN` in `src/settings.js`.
+- `src/dance.js`: the figure on its feet, in the story. `src/duet.js`: the tunes.
 - `src/view.js`: where the view stands in each part of the story.
 - `src/files.js`: where the files are. `tools/build_one_file.mjs`: the one-file version.
 - `src/guide.js`: shows what to do without words. `src/gallery.js`: gallery mode.

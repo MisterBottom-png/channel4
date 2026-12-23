@@ -38,6 +38,30 @@ export const PUPPET = {
 };
 
 // Joint limits: [bend back, bend forward, twist, sideways].
+// Puppet mode: a puppet of wood. Next to that hand it is small, so everything
+// falls and swings quicker than a person would. It has no will of its own.
+export const WOODEN = {
+  ...PUPPET,
+  gravity: 48,
+  substeps: 16,
+  airDrag: 0.5,
+  spinDrag: 0.8,
+  jointDrag: 3.2,        // loose joints
+  floorGrip: 0.8,
+  maxSpeed: 40,
+  soles: true,
+  shove: 3,              // parts that touch are pushed apart this quickly at most
+  weights: { foot: 4, hand: 2.2, pelvis: 1.8 },      // lead in the feet, as in a real one
+  limits: {              // back, forward, twist, sideways, in degrees
+    abdomen: [-10, 38, 14, 12], chest: [-8, 24, 10, 8], neck: [-14, 34, 40, 14], head: [-16, 34, 35, 14],
+    upperarm: { to: [0.55, -0.5, 0.6], round: 122, twist: 55 }, forearm: [-30, 110, 20, 4], hand: [-40, 50, 12, 25],
+    thigh: [-28, 115, 14, 18], shin: [-125, 0, 3, 2], foot: [-34, 18, 4, 5],
+  },
+  apart: [['forearm', 'pelvis', 0.55], ['forearm', 'abdomen', 0.52], ['forearm', 'chest', 0.55], ['hand', 'pelvis', 0.55], ['hand', 'abdomen', 0.5], ['hand', 'chest', 0.5],
+    ['hand', 'thigh', 0.42], ['forearm', 'thigh', 0.42], ['forearm', 'head', 0.42], ['hand', 'head', 0.42], ['upperarm', 'head', 0.4],
+    ['thigh.L', 'thigh.R', 0.5], ['shin.L', 'shin.R', 0.38], ['foot.L', 'foot.R', 0.32], ['foot.L', 'shin.R', 0.34], ['shin.L', 'foot.R', 0.34], ['hand.L', 'hand.R', 0.35]],
+};
+
 export const LIMITS = {
   abdomen: [-22, 30, 14, 14],
   chest: [-22, 26, 14, 12],
@@ -107,22 +131,29 @@ export const DANCE = {
 };
 // Puppet mode: seen from the front, each finger over the limb it moves.
 export const FRONT = {
-  // Finger (-1 is the palm), part, where on it, how far back along the finger.
+  // Nine strings, as on a real one. Which finger works it, part, where on it,
+  // how loose it is at rest, how much string the finger takes in (or lets out).
+  // `palm`: it is tied to the palm: this far to the front and to the side.
   ties: [
-    [0, 'hand.L', [1.57, 3.25, 0.8]], [0, 'forearm.L', [1.2, 3.62, 0.1], 0.35],
-    [1, 'thigh.L', [0.46, 1.65, 0.4]], [1, 'foot.L', [0.55, 0.25, 0.4], 0.3],
-    [2, 'head', [0.24, 5.2, 0.1]], [2, 'head', [-0.24, 5.2, 0.1], 0.1], [2, 'chest', [0, 4.45, -0.3], 0.6],
-    [3, 'thigh.R', [-0.46, 1.65, 0.4]], [3, 'foot.R', [-0.55, 0.25, 0.4], 0.3],
-    [4, 'hand.R', [-1.57, 3.25, 0.8]], [4, 'forearm.R', [-1.2, 3.62, 0.1], 0.35],
-    [-1, 'chest', [0.5, 4.4, 0]], [-1, 'chest', [-0.5, 4.4, 0]], [-1, 'pelvis', [0, 2.9, -0.3]],
+    { finger: 0, part: 'hand.L', at: [1.55, 3.235, 0.85], loose: 0.3, takes: 2.6 },
+    { finger: 1, part: 'thigh.L', at: [0.47, 1.62, 0.277], loose: 0.02, takes: 1.5 },
+    { finger: 2, part: 'head', at: [0.226, 5.02, 0.13], loose: 0, takes: -1.7, palm: [0.35, 0.3] },
+    { finger: 2, part: 'head', at: [-0.226, 5.02, 0.13], loose: 0, takes: -1.7, palm: [0.35, -0.3] },
+    { finger: 2, part: 'chest', at: [0.5, 4.432, 0.02], loose: 0, takes: -1.6, palm: [0, 0.75] },
+    { finger: 2, part: 'chest', at: [-0.5, 4.432, 0.02], loose: 0, takes: -1.6, palm: [0, -0.75] },
+    { finger: -1, part: 'pelvis', at: [0, 3, -0.219], loose: 0.03, takes: 0, palm: [-0.5, 0] },
+    { finger: 3, part: 'thigh.R', at: [-0.47, 1.62, 0.277], loose: 0.02, takes: 1.3 },
+    { finger: 4, part: 'hand.R', at: [-1.55, 3.235, 0.85], loose: 0.3, takes: 1.95 },
   ],
+  wind: 12,              // how quickly the strings follow the fingers
+  knock: [0.5, 5],       // a foot that lands this fast is just heard, or loud
+  off: -0.02,            // how far his soles hang over the floor at rest
   height: 7.45,          // how high the big hand is
-  over: -2.9,            // this point along the hand is over the figure
+  over: -1.7,            // this point along the hand is over the figure
   pitch: 30,             // how far its fingers point down
   reach: 1.7,            // how far it goes to each side
   rise: 1.25, sink: 1.75,       // and up and down
-  yaw: 34, roll: 24,     // turning and leaning of the big hand...
-  turn: 105, lean: 24,   // ...and of the figure
+  yaw: 85, roll: 34,     // turning and leaning, in degrees
   sure: [0.35, 1.5],     // seconds to be sure which hand it is: at first, and later
 };
 // First you play with it, then it plays a few notes and waits for them back.

@@ -2,78 +2,127 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { piece } from './piece.js';
 import { makeSide } from '../src/front.js';
-import { FRONT } from '../src/settings.js';
+import { add, sub, scale, length, turn } from '../src/math.js';
 import { STEP } from '../src/play.js';
 
+const part = (p, name) => p.puppet.parts.findIndex((q) => q.name === name);
 function puppet() {
   const p = piece();
   p.puppetMode(true);
   p.go(1);
-  p.at = (name) => p.puppet.bodies[p.puppet.parts.findIndex((q) => q.name === name)].x;
-  p.foot = (side) => p.puppet.jointAt(p.puppet.parts.findIndex((q) => q.name === `foot.${side}`))[1];
+  p.at = (name) => p.puppet.bodies[part(p, name)].x;
+  p.foot = (side) => p.puppet.soles[side === 'L' ? 0 : 1].low;
+  p.faces = () => { const [x, , z] = turn(p.puppet.bodies[part(p, 'chest')].q, [0, 0, 1]); return Math.atan2(z, -x) * 180 / Math.PI; };       // 0: to the viewer
   return p;
 }
-const curl = (f) => ({ curls: [0, 1, 2, 3, 4].map((k) => (k === f ? 1 : 0)) });
+const curl = (f, by = 1) => ({ curls: [0, 1, 2, 3, 4].map((k) => (k === f ? by : 0)) });
 
-test('he stands facing the viewer, under the hand, on few strings', () => {
+test('he stands facing the viewer, under the hand, on nine strings', () => {
   const p = puppet();
-  assert.ok(p.at('head')[1] > 4.6 && p.foot('L') < 0.4);
+  assert.ok(p.at('head')[1] > 4.6 && p.foot('L') < 0.05 && p.foot('R') < 0.05 && Math.abs(p.faces()) < 15);
   assert.ok(p.at('hand.L')[2] > p.at('hand.R')[2] + 1, 'his arms are to both sides of the view');
   assert.ok(p.hand.tips().every((t) => t[1] > p.at('head')[1] + 0.3), 'the hand is above him');
-  assert.equal(p.puppet.lines.filter((l) => !l.cut).length, FRONT.ties.length);
+  assert.equal(p.puppet.lines.filter((l) => !l.cut).length, 9);
   // Every finger is over the side it moves.
   const tips = p.hand.tips();
   assert.ok(tips[0][2] > 0 && tips[1][2] > tips[3][2] && tips[4][2] < 0);
 });
 
-test('every finger moves one part of him, and no other', () => {
+test('nothing but the strings holds him up', () => {
+  const p = puppet();
+  p.puppet.lines.forEach((l) => { l.cut = true; });
+  p.go(2);
+  assert.ok(p.at('head')[1] < 1.6 && p.at('pelvis')[1] < 1, `head ${p.at('head')[1]}`);
+  assert.ok(p.puppet.bodies.every((b) => b.x[1] > 0), 'he lies on the floor, not in it');
+});
+
+test('every finger moves one part of him', () => {
   const p = puppet(), look = () => ({ armL: p.at('hand.L')[1], legL: p.foot('L'), head: -p.at('head')[1], legR: p.foot('R'), armR: p.at('hand.R')[1] });
+  p.go(2);
   const rest = look(), names = ['armL', 'legL', 'head', 'legR', 'armR'];
   names.forEach((name, f) => {
     p.go(1.5, () => curl(f));
     const now = look();
-    assert.ok(now[name] - rest[name] > 0.55, `${name}: ${now[name] - rest[name]}`);
-    for (const legs of ['legL', 'legR']) if (legs !== name) assert.ok(Math.abs(now[legs] - rest[legs]) < 0.1, `${name} moved ${legs}`);
-    p.go(1.5);
+    assert.ok(now[name] - rest[name] > 1, `${name}: ${now[name] - rest[name]}`);
+    // The others may hang along a little, as on any real one.
+    for (const other of names) if (other !== name && !(name === 'head' && other.startsWith('arm'))) assert.ok(now[other] - rest[other] < 0.45, `${name} moved ${other} ${now[other] - rest[other]}`);
+    p.go(2);
   });
-  // Half a curl lifts half way.
-  p.go(1.5, () => ({ curls: [0.5, 0, 0, 0, 0] }));
+  p.go(2, () => curl(0, 0.5));
   const half = p.at('hand.L')[1] - rest.armL;
-  p.go(1.5, () => curl(0));
+  p.go(2, () => curl(0));
   assert.ok(half > 0.3 && half < (p.at('hand.L')[1] - rest.armL) * 0.8);
 });
 
 test('he goes along to both sides, up, down, round, and leans', () => {
   const p = puppet(), y = p.at('pelvis')[1];
-  // A foot on the floor does not slide. When rushed he may hop.
-  let last = null, slid = 0;
-  p.go(1.5, () => ({ x: 1 }), () => {
-    const feet = p.dancer.last.feet;
-    if (last) feet.forEach((f, k) => { slid = Math.max(slid, f.down && f.p[1] < 0.24 && last[k].down ? Math.abs(f.p[2] - last[k].p[2]) : 0); });
-    last = feet;
-    return false;
-  });
-  assert.ok(p.at('pelvis')[2] > 1.4 && slid < 0.05, `slid ${slid}`);
-  assert.ok(p.takeEvents().filter((e) => e.kind === 'step').length >= 2, 'he steps');
-  p.go(2, () => ({ x: -1 })); assert.ok(p.at('pelvis')[2] < -1.4);
+  p.go(2, () => ({ x: 1 })); assert.ok(p.at('pelvis')[2] > 1.3);
+  p.go(2, () => ({ x: -1 })); assert.ok(p.at('pelvis')[2] < -1.3);
   p.go(2, () => ({ y: 1 })); assert.ok(p.foot('L') > 0.9 && p.foot('R') > 0.9);
-  p.go(2, () => ({ y: -1 })); assert.ok(p.at('pelvis')[1] < y - 1);
-  p.go(2, () => ({ turn: 1 })); assert.ok(p.dancer.last.yaw > 90);
-  p.go(2, () => ({ tilt: 1 })); assert.ok(p.at('head')[2] > 0.5);
+  // Let down, his knees give way and the strings of his legs hang loose.
+  p.go(2, () => ({ y: -1 }));
+  assert.ok(p.at('pelvis')[1] < y - 1);
+  assert.ok(p.puppet.lines.some((l, k) => !l.cut && l.length - length(sub(p.state.anchors[k], p.puppet.tie(k))) > 0.3), 'some string is loose');
+  p.go(3, () => ({ turn: 1 })); assert.ok(p.faces() > 60, `${p.faces()}`);
+  p.go(3, () => ({ turn: -1 })); assert.ok(p.faces() < -60, `${p.faces()}`);
+  p.go(3, () => ({ tilt: 1 })); assert.ok(p.at('head')[2] > p.at('pelvis')[2] + 0.4);
 });
 
-test('nothing jolts, and it never ends', () => {
-  const p = puppet();
-  let was = null, before = null, worst = 0;
-  p.go(30, (t) => ({ x: Math.sin(t * 2.4), y: Math.sin(t * 1.7), turn: Math.sin(t * 1.3), tilt: Math.sin(t * 0.9), curls: [0, 1, 2, 3, 4].map((f) => (Math.sin(t * 2.6 + f * 2) > 0 ? 1 : 0)) }), () => {
-    const now = p.puppet.bodies.map((b) => [...b.x]), speed = was && now.map((x, k) => x.map((v, i) => (v - was[k][i]) / STEP));
-    if (before) worst = Math.max(worst, ...speed.map((v, k) => Math.hypot(...v.map((x, i) => x - before[k][i]))));
-    was = now; before = speed;
-    assert.ok(now.every((x) => Number.isFinite(x[0] + x[1] + x[2]) && x[1] > 0));
+test('he hangs like a weight: he trails behind the hand, swings past it and comes to rest', () => {
+  const p = puppet(), feet = [], ends = [];
+  p.go(3, () => ({ y: 1 }));
+  p.go(0.3, () => ({ y: 1, x: 0.6, quick: true }));
+  assert.ok(p.hand.now.x > 0.55 && p.at('foot.L')[2] - p.at('hand.L')[2] < p.at('pelvis')[2], 'the hand is there first');
+  p.go(3, () => ({ y: 1, x: 0.6, quick: true }), () => { feet.push(p.at('foot.L')[2]); return false; });
+  p.go(6, () => ({ y: 1, x: 0.6, quick: true }), () => { ends.push(p.at('foot.L')[2]); return false; });
+  assert.ok(Math.max(...feet) - ends.at(-1) > 0.4, `${Math.max(...feet) - ends.at(-1)}`);
+  const last = ends.slice(-120);
+  assert.ok(Math.max(...last) - Math.min(...last) < 0.35, `${Math.max(...last) - Math.min(...last)}`);
+});
+
+test('fingers in turn make him walk, and his feet are heard', () => {
+  const p = puppet(), lifted = [0, 0];
+  p.go(1.5, () => ({ x: -1 }));
+  p.takeEvents();
+  p.go(5, (t) => ({ quick: true, x: -1 + t * 0.4, curls: [0, Math.max(0, Math.sin(t * 5)) * 0.6, 0, Math.max(0, -Math.sin(t * 5)) * 0.6, 0] }), () => { ['L', 'R'].forEach((s, k) => { lifted[k] = Math.max(lifted[k], p.foot(s)); }); return false; });
+  assert.ok(lifted.every((h) => h > 0.2), `${lifted}`);
+  const steps = p.takeEvents().filter((e) => e.kind === 'step');
+  assert.ok(steps.length >= 5 && steps.every((e) => e.strength >= 0 && e.strength <= 1), `${steps.length}`);
+  p.go(4);
+  p.takeEvents();
+  p.go(5);
+  assert.deepEqual(p.takeEvents(), [], 'he stands, and it is quiet');
+});
+
+test('his arms and legs stay out of his body and of each other', () => {
+  const p = puppet(), mid = (name) => { const k = part(p, name), b = p.puppet.bodies[k]; return add(b.x, turn(b.q, scale(add(b.joint, b.end), 0.5))); };
+  let near = 9;
+  p.go(20, (t) => ({ turn: Math.sin(t * 2.1), tilt: Math.sin(t * 1.4), curls: [0, 1, 2, 3, 4].map((f) => (Math.sin(t * 2 + f * 2) > 0 ? 1 : 0)) }), () => {
+    for (const s of ['L', 'R']) near = Math.min(near, length(sub(mid(`forearm.${s}`), mid('abdomen'))));
+    near = Math.min(near, length(sub(mid('shin.L'), mid('shin.R'))));
     return false;
   });
-  assert.ok(worst < 6, `${worst}`);
-  p.go(100);
+  assert.ok(near > 0.27, `${near}`);
+});
+
+test('nothing jolts, a pulled arm hangs still, and it never ends', () => {
+  const p = puppet();
+  let was = null, worst = 0;
+  p.go(30, (t) => ({ x: Math.sin(t * 2.4), y: Math.sin(t * 1.7), turn: Math.sin(t * 1.3), tilt: Math.sin(t * 0.9), curls: [0, 1, 2, 3, 4].map((f) => (Math.sin(t * 2.6 + f * 2) > 0 ? 1 : 0)) }), () => {
+    const now = p.puppet.bodies.map((b) => [...b.v]);
+    if (was) worst = Math.max(worst, ...now.map((v, k) => length(sub(v, was[k]))));
+    was = now;
+    assert.ok(p.puppet.bodies.every((b) => b.x[1] > 0));
+    return false;
+  });
+  assert.ok(worst < 18 && p.puppet.resets === 0, `${worst}`);      // a string that goes tight stops a falling arm at once
+  for (const curls of [[1, 0, 0, 0, 0], [0, 0, 0, 0, 1], [1, 1, 1, 1, 1], [0, 0, 0, 0, 0]]) {
+    let fast = 0;
+    p.go(5, () => ({ curls }));
+    p.go(2, () => ({ curls }), () => { fast = Math.max(fast, ...p.puppet.bodies.map((b) => length(b.v))); return false; });
+    assert.ok(fast < 1.6, `${curls}: ${fast}`);
+  }
+  p.go(60);
   assert.equal(p.story.state.stage, 'puppet');
   assert.ok(p.story.state.warm < 0.05);
 });

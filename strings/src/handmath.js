@@ -102,7 +102,7 @@ export function makeHand(rig, settings = HAND) {
     follow(now, speed, pose, dt, pose.quick ? settings.quick : settings);
     follow(felt, feltSpeed, pose, dt, settings);
     for (let f = 0; f < 5; f++) {
-      if (pose.quick) [wound[f], winding[f]] = ease(wound[f], winding[f], clamp(pose.curls[f] || 0, 0, 1), dt, settings.quick.wind, settings.maxSpeed);
+      if (pose.quick) [wound[f], winding[f]] = ease(wound[f], winding[f], clamp(pose.curls[f] || 0, 0, 1), dt, floating ? FRONT.wind : settings.quick.wind, floating ? settings.quick.maxSpeed : settings.maxSpeed);
       else { wound[f] = now.curls[f]; winding[f] = speed.curls[f]; }
     }
     now.present = pose.present;
@@ -116,7 +116,7 @@ export function makeHand(rig, settings = HAND) {
   }
 
   // Curling a finger takes in the strings tied to it.
-  const pullOf = (t) => (t.finger < 0 ? 0 : wound[t.finger] * settings.pull * t.reach);
+  const pullOf = (t) => (t.finger < 0 ? 0 : t.takes !== undefined ? wound[t.finger] * t.takes : wound[t.finger] * settings.pull * t.reach);
 
   place();
   return {

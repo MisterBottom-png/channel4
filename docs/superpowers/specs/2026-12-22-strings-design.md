@@ -165,14 +165,26 @@ reduced motion it only changes between two still views.
 Only the playing, without the story. The view is from the front, the stand is
 gone, and the big hand floats above with its fingers toward the viewer.
 
-- **One finger, one part.** 14 strings instead of 40. Thumb and little finger
-  hold the arms, index and ring finger the legs, the middle finger the head and
-  back. Each finger is above the part it moves, and half a curl lifts half way.
+- **A real string puppet.** Physics alone moves him, nothing is posed. He has no
+  will: he does not look around, step or breathe by himself.
+- **Nine strings,** as on a real one: two to the head, two to the shoulders, one
+  to the lower back, one to each hand and knee. The palm holds head, shoulders
+  and back, so he hangs from it, turns with it and leans with it.
+- **One finger, one part.** Thumb and little finger pull the arms, index and ring
+  finger the knees. The middle finger lets out the strings of head and
+  shoulders: he bows. Half a curl lifts half way.
+- **Weight** (`WOODEN` in `settings.js`). Next to that hand he is small, so he
+  falls and swings nearly four times as strongly as the figure of the story. His
+  joints are loose and his feet heavy. Let down, his knees give way and strings
+  go loose. Arms, legs and body do not go through each other.
+- **Walking** is up to the visitor: rock the hand, or curl index and ring finger
+  in turn. A foot that lands knocks on the floor, louder when it lands harder.
+- Shoulders are ball joints with a round opening. Three separate angles, as in
+  the story, tip over when an arm points straight up and threw it about.
 - **A mirror.** The visitor's thumb and the big hand's thumb are on the same
   side of the picture. For that the finished picture is flipped for a right
   hand. If the other hand comes up for 1.5 seconds, it changes in a short dark
   moment. Without a camera it is a right hand.
-- **Weight.** Off the floor he trails behind the hand and swings slowly to rest.
 - The glow and the beat follow how lively he is. The memory is not touched.
 
 ## Gallery mode

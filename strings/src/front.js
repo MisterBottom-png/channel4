@@ -1,22 +1,31 @@
 // Puppet mode: the figure faces the viewer and hangs from few strings, each
 // finger over the limb it moves. No story and no ending.
-import { FRONT } from './settings.js';
-import { sub, length } from './math.js';
+import { FRONT, DANCE } from './settings.js';
+import { add, sub, length, turn } from './math.js';
+import { jointFrames, layOut } from './puppet.js';
+import { UPRIGHT } from './moves.js';
 
 const near = (list, at, to) => list.reduce((a, b) => (length(sub(at(b), to)) < length(sub(at(a), to)) ? b : a));
 
-// Same shape as `tieStrings` answers. Which finger holds what is in FRONT.ties.
+// How he stands at rest: straight, soft in the knees, his arms down.
+const STANDING = { upperarm: [-4, 0, 0], 'upperarm.L': [-4, 0, 30], 'upperarm.R': [-4, 0, -30], forearm: [-24, 0, 0], thigh: [6, 0, 0], shin: [-10, 0, 0], foot: [4, 0, 0] };
+export function standing(rig) {
+  const parts = rig.figure.parts, foot = parts.find((p) => p.name === 'foot.L');
+  return { pose: STANDING, at: [DANCE.spot[0], parts[0].joint[1] - (foot.centre[1] - foot.size[1] / 2) + FRONT.off, DANCE.spot[1]], facing: UPRIGHT };
+}
+
+// Same shape as `tieStrings` answers. What hangs from where is in FRONT.ties.
 export function tieFront(rig, hand) {
-  const { parts, ties } = rig.figure, tips = hand.tips(), used = new Set();
+  const { parts } = rig.figure, tips = hand.tips(), used = new Set(), start = standing(rig);
+  const { rot, joint } = layOut(parts, jointFrames(parts), start.pose, start.at, start.facing);
   const hooks = rig.hand.ties.map((t) => ({ ...t, ...hand.fingerOf(t), p: hand.skin(t) }));
-  return FRONT.ties.map(([finger, name, at, back = 0]) => {
-    const part = parts.findIndex((p) => p.name === name), tie = near(ties.filter((t) => t.part === part), (t) => t.at, at);
-    // From the fingertip, or for a finger's second and third string a bit further back.
-    const free = hooks.filter((h) => h.finger === finger && !used.has(h));
-    const goal = finger < 0 ? [tips[2][0] + 1.6, tips[2][1], at[0] * 1.2] : [tips[finger][0] + 0.12 + back, tips[finger][1] - 0.1, tips[finger][2]];
-    const top = near(free, (h) => h.p, goal);
+  return FRONT.ties.map(({ finger, part: name, at, loose, takes, palm }) => {
+    const part = parts.findIndex((p) => p.name === name);
+    const goal = palm ? [start.at[0] - palm[0], tips[2][1] + 1, start.at[2] + palm[1]] : add(tips[finger], [0.12, -0.1, 0]);
+    const top = near(hooks.filter((h) => !used.has(h) && (palm ? h.finger < 0 || h.reach < 0.9 : h.finger === finger)), (h) => h.p, goal);
     used.add(top);
-    return { part, at: tie.at, length: 1, hand: { at: top.at, joints: top.joints, weights: top.weights, finger, reach: top.reach } };
+    const low = add(joint[part], turn(rot[part], sub(at, parts[part].joint)));
+    return { part, at, length: length(sub(top.p, low)) + loose, hand: { at: top.at, joints: top.joints, weights: top.weights, finger, reach: top.reach, takes } };
   });
 }
 

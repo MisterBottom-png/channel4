@@ -1,6 +1,6 @@
 // Joins hand, figure, strings and story into one step of the piece. No drawing,
 // so the whole story can be played in a test.
-import { PUPPET, STORY, SOUND, BOND, DANCE, PLUCK, HANGING } from './settings.js';
+import { PUPPET, STORY, SOUND, BOND, DANCE, PLUCK, HANGING, WOODEN, FRONT } from './settings.js';
 import { makeHand, restPose } from './handmath.js';
 import { makePuppet } from './puppet.js';
 import { tieStrings, START } from './strings.js';
@@ -10,7 +10,7 @@ import { makeActor, makeWill, waking, smooth, follow } from './moves.js';
 import { makeMind } from './mind.js';
 import { makeBond } from './bond.js';
 import { makeDancer } from './dance.js';
-import { tieFront } from './front.js';
+import { tieFront, standing } from './front.js';
 import { makeDuet } from './duet.js';
 import { clamp, add, sub, scale, length } from './math.js';
 
@@ -126,11 +126,18 @@ export function makePlay(rig, bond = makeBond()) {
     made.sounds.forEach((kind) => happen(kind, puppet.bodies[0].x[0]));
     return made;
   }
-  // Puppet mode: only the visitor's hand.
-  function free() {
-    const made = dancer.step(STEP, { now: hand.now, own: [0, 0, 0, 0, 0], eyes: mind.toward(you) });
-    made.sounds.forEach((kind) => happen(kind, puppet.bodies[0].x[0]));
-    return made;
+  // Puppet mode: wooden feet knock on the floor.
+  const feet = [{ up: 0, fall: 0 }, { up: 0, fall: 0 }];
+  function knocks() {
+    puppet.soles.forEach(({ low, fall }, k) => {
+      const f = feet[k], [soft, hard] = FRONT.knock;
+      if (low < 0.03 && f.up > 0.06) {
+        if (f.fall > soft) happen('step', puppet.bodies[0].x[0], { strength: clamp((f.fall - soft) / (hard - soft), 0, 1) });
+        f.up = 0;
+      }
+      if (low > 0.03) f.up = Math.max(f.up, low);
+      f.fall = Math.max(fall, f.fall * 0.8);
+    });
   }
   // The strings take it up again: they were long enough to stand, and shorten.
   function hoist() {
@@ -166,7 +173,8 @@ export function makePlay(rig, bond = makeBond()) {
   const usual = puppet.lines.map(({ part, at, length: long }) => ({ part, at, length: long }));
   let few = null;
   function puppetMode(on) {
-    front = false;
+    front = false; dancing = false;
+    puppet.build(on ? WOODEN : undefined);
     hand.float(false);
     strings = forty; holders = holding();
     puppet.lines.forEach((l, k) => Object.assign(l, usual[k]));
@@ -179,11 +187,11 @@ export function makePlay(rig, bond = makeBond()) {
     strings = few; holders = holding();
     hand.setTies(few.map((t) => t.hand));
     ropes.clear(); torn = [];
-    puppet.lines.forEach((l, k) => { if (few[k]) Object.assign(l, { part: few[k].part, at: sub(few[k].at, rig.figure.parts[few[k].part].centre), length: 1, cut: false }); else l.cut = true; });
+    puppet.lines.forEach((l, k) => { const t = few[k]; if (t) Object.assign(l, { part: t.part, at: sub(t.at, rig.figure.parts[t.part].centre), length: t.length, cut: false }); else l.cut = true; });
     state = hand.update(restPose(), STEP);
     story.jump('puppet');
-    dancer.begin(true); dancing = true;
-    dancer.step(STEP, { now: hand.now, own: [0, 0, 0, 0, 0], eyes: mind.toward(you) });
+    puppet.place(standing(rig), STEP); puppet.still();
+    for (let i = 0; i < 90; i++) puppet.step(state.anchors, state.pulls);      // settle, unseen
   }
 
   function advance(pose) {
@@ -203,8 +211,8 @@ export function makePlay(rig, bond = makeBond()) {
       muscles = { ...muscles, strength: 0.4, pose: HANGING, breath: clock * 3.1, air: 0.9 };
       muscles = mind.express(muscles, attention(muscles), STEP);
     }
-    if (s.stage !== 'dancing' && !front) dancing = false;
-    const fresh = notes(), made = s.stage === 'dancing' ? dance(fresh) : front ? free() : null;
+    if (s.stage !== 'dancing') dancing = false;
+    const fresh = notes(), made = s.stage === 'dancing' ? dance(fresh) : null;
     if (made) { muscles.breath = made.breath; muscles.fingers = duet.own.map((c, f) => follow(bent[f], c * 0.6, 9, STEP)); }
     lift = s.stage === 'dancing' ? DANCE.hand * smooth(s.time / DANCE.rise) : s.stage === 'lifted' ? DANCE.hand * (1 - smooth(s.time / STORY.lifted)) : 0;
     puppet.setMuscles(muscles.strength, muscles.pose);
@@ -225,12 +233,13 @@ export function makePlay(rig, bond = makeBond()) {
       });
       // One by one, quickly, the strings let go of it.
       puppet.lines.forEach((l, k) => { if (!l.cut && t > up + 0.5 + ((k * 17) % 40) * 0.03) { cut(k, 1, 0.05); happen('let', state.anchors[k][0]); } });
-    } else if (!acting && !dancing) puppet.step(state.anchors, s.stage === 'lifted' ? hoist() : state.pulls, hand.post);
+    } else if (!acting && !dancing) puppet.step(state.anchors, s.stage === 'lifted' ? hoist() : state.pulls, front ? null : hand.post);
 
     const snaps = story.update({ speed: resting ? 0 : trust < 0 && s.stage !== 'pulling' ? state.speed * (1 - mind.fear) : state.speed,   // it does not wake while it is afraid
       curls: hand.now.curls, feetDown: !acting && puppet.feetDown,
       tension: puppet.lines.map((l) => l.tension), cut: puppet.lines.map((l) => l.cut), warm: duet.warm, danced: duet.state.mode === 'over' }, STEP);
     for (const k of snaps) { cut(k, 0.35 + ((k * 13) % 10) * 0.035, 1.2); happen('snap', state.anchors[k][0]); }
+    if (front) knocks();
     listen(muscles);
     if (!judged && (s.stage === 'broken' || s.stage === 'setdown')) { judged = true; bond.after(s.stage); }
     if (s.runs !== runs) again();                // dark is over

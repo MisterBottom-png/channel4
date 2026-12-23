@@ -38,9 +38,9 @@ export function layOut(parts, frames, pose, at, facing) {
   return { rot, joint };
 }
 
-export function makePuppet(rig, strings, start, settings = PUPPET) {
-  const parts = rig.parts, frames = jointFrames(parts), n = parts.length;
-  const h = 1 / settings.rate / settings.substeps;
+export function makePuppet(rig, strings, start, usual = PUPPET) {
+  const parts = rig.parts, frames = jointFrames(parts);
+  let settings = usual, h = 1 / settings.rate / settings.substeps, touching = [];
 
   const bodies = parts.map((p) => {
     // Small parts are made a little rounder and heavier than life: steadier.
@@ -62,6 +62,27 @@ export function makePuppet(rig, strings, start, settings = PUPPET) {
   const lines = strings.map((s) => ({
     part: s.part, at: sub(s.at, parts[s.part].centre), length: s.length, cut: false, tension: 0,
   }));
+  const bare = bodies.map(({ w, iw }) => ({ w, iw }));
+  // What it is made of. `made.weights`: how much heavier each kind of part is.
+  // `made.apart`: pairs of parts that cannot go through each other.
+  const reach = (b) => Math.max(length(b.joint), length(b.end));
+  function build(made = usual) {
+    settings = made; h = 1 / made.rate / made.substeps;
+    bodies.forEach((b, k) => {
+      const name = kind(parts[k].name), more = made.weights?.[name] ?? 1, { centre, size, joint } = parts[k];
+      b.w = bare[k].w / more; b.iw = bare[k].iw.map((v) => v / more);
+      b.touch = [[b.joint, b.radius], [b.end, b.radius]];
+      // A real sole: the heel and both sides of the toes.
+      if (made.soles && name === 'foot') b.touch = [[0, -0.42], [0.34, 0.3], [-0.34, 0.3]].map(([x, z]) => [[x * size[0], -size[1] / 2, z * size[2]], 0]);
+    });
+    joints.forEach((j) => {
+      const limit = made.limits?.[kind(j.name)] ?? LIMITS[kind(j.name)];
+      j.ball = limit.round ? { to: unit([limit.to[0] * (j.name.endsWith('.R') ? -1 : 1), limit.to[1], limit.to[2]]), round: rad(limit.round), twist: rad(limit.twist) } : null;
+      j.limit = j.ball ? null : limit.map(rad);
+    });
+    const all = (name) => parts.flatMap((p, k) => (p.name === name || kind(p.name) === name ? [k] : []));
+    touching = (made.apart ?? []).flatMap(([a, b, gap]) => all(a).flatMap((i) => all(b).map((k) => ({ a: bodies[i], b: bodies[k], gap, near: true, far: gap + 0.3 + reach(bodies[i]) + reach(bodies[k]) }))));
+  }
   const muscle = { strength: 0, pose: {} };
   let held = null, resets = 0;
 
@@ -105,8 +126,29 @@ export function makePuppet(rig, strings, start, settings = PUPPET) {
     addSpin(a, scale(ia, -s));
   }
 
+  // A ball joint: free inside a round opening, and it twists only so far. Three
+  // separate angles would tip over when an arm points straight up.
+  function solveBall(j, a, b) {
+    const { to, round, twist: most } = j.ball, along = j.frame[1], dir = turn(qmul(qinv(a.q), b.q), along);
+    const off = Math.acos(clamp(dot(dir, to), -1, 1));
+    if (off > round) twist(a, b, turn(a.q, scale(unit(cross(dir, to)), off - round)), settings.limitSoftness);
+    const rel = qmul(qinv(a.q), b.q);
+    let t = 2 * Math.atan2(dot(rel, along), rel[3]);
+    if (t > Math.PI) t -= 2 * Math.PI; else if (t < -Math.PI) t += 2 * Math.PI;
+    // A raised arm has no clear twist: there it is free, and lowered it turns
+    // back gently.
+    const over = clamp(t, -most, most) - t, quick = 5 * h * clamp(dot(dir, along) * 3, 0, 1);
+    if (over) twist(a, b, turn(b.q, scale(along, clamp(over, -quick, quick))), 0);
+  }
+
   function solveJoint(j) {
     const a = bodies[j.a], b = bodies[j.b];
+    if (j.ball) solveBall(j, a, b); else solveAngles(j, a, b);
+    const ra = turn(a.q, j.at), rb = turn(b.q, b.joint);
+    const d = sub(add(a.x, ra), add(b.x, rb)), gap = length(d);
+    if (gap > 1e-9) pull(a, ra, b, rb, scale(d, 1 / gap), gap);
+  }
+  function solveAngles(j, a, b) {
     const rel = qmul(qinv(a.q), b.q), v = toVector(rel), f = j.frame;
     const at = [dot(v, f[0]), dot(v, f[1]), dot(v, f[2])], [back, fwd, tw, side] = j.limit;
     const to = [clamp(at[0], back, fwd), clamp(at[1], -tw, tw), clamp(at[2], -side, side)];
@@ -115,9 +157,6 @@ export function makePuppet(rig, strings, start, settings = PUPPET) {
       const p = muscle.pose[j.name] ?? muscle.pose[kind(j.name)];
       if (p) turnTo(a, b, qmul(qinv(a.q), b.q), f, p.map(rad), 0.02 / muscle.strength);
     }
-    const ra = turn(a.q, j.at), rb = turn(b.q, b.joint);
-    const d = sub(add(a.x, ra), add(b.x, rb)), gap = length(d);
-    if (gap > 1e-9) pull(a, ra, b, rb, scale(d, 1 / gap), gap);
   }
   function turnTo(a, b, rel, f, to, soft) {
     const goal = fromVector(add(add(scale(f[0], to[0]), scale(f[1], to[1])), scale(f[2], to[2])));
@@ -131,15 +170,27 @@ export function makePuppet(rig, strings, start, settings = PUPPET) {
   }
 
   function solveFloor(b) {
-    for (const p of [b.joint, b.end]) {
-      const r = turn(b.q, p), low = b.x[1] + r[1] - b.radius;
+    for (const [p, radius] of b.touch) {
+      const r = turn(b.q, p), low = b.x[1] + r[1] - radius;
       if (low >= 0) continue;
-      const rc = [r[0], r[1] - b.radius, r[2]];
+      const rc = [r[0], r[1] - radius, r[2]];
       const push = pull(null, null, b, rc, [0, 1, 0], -low);
-      const was = add(b.px, sub(turn(b.pq, p), [0, b.radius, 0])), now = add(b.x, sub(turn(b.q, p), [0, b.radius, 0]));
+      const was = add(b.px, sub(turn(b.pq, p), [0, radius, 0])), now = add(b.x, sub(turn(b.q, p), [0, radius, 0]));
       const slide = [was[0] - now[0], 0, was[2] - now[2]], far = length(slide);
       if (far > 1e-7) pull(null, null, b, rc, scale(slide, 1 / far), Math.min(far, push * b.w * settings.floorGrip + far * 0.05));
     }
+  }
+
+  // Two parts seen as sticks, `gap` thick together: keep them apart.
+  function solveApart({ a, b, gap }) {
+    const a0 = turn(a.q, a.joint), b0 = turn(b.q, b.joint), u = sub(turn(a.q, a.end), a0), v = sub(turn(b.q, b.end), b0);
+    const w = sub(add(a.x, a0), add(b.x, b0)), uu = dot(u, u), vv = dot(v, v), uv = dot(u, v), uw = dot(u, w), vw = dot(v, w), d = uu * vv - uv * uv;
+    let s = d > 1e-6 ? clamp((uv * vw - vv * uw) / d, 0, 1) : 0;
+    const t = clamp((uv * s + vw) / vv, 0, 1);
+    s = clamp((uv * t - uw) / uu, 0, 1);
+    const off = sub(sub(w, scale(v, t)), scale(u, -s)), far = length(off);
+    if (far >= gap || far < 1e-6) return;
+    pull(a, add(a0, scale(u, s)), b, add(b0, scale(v, t)), scale(off, -1 / far), Math.min(gap - far, settings.shove * h));
   }
 
   // The stand's post is solid. It is a line from the floor up, leaning a bit.
@@ -159,6 +210,7 @@ export function makePuppet(rig, strings, start, settings = PUPPET) {
   function step(anchors, pulls = [], post = null) {
     if (!held) held = { anchors, pulls };
     for (const l of lines) l.tension = 0;
+    for (const t of touching) t.near = length(sub(t.a.x, t.b.x)) < t.far;
     for (let i = 1; i <= settings.substeps; i++) {
       const t = i / settings.substeps;
       for (const b of bodies) {
@@ -175,6 +227,7 @@ export function makePuppet(rig, strings, start, settings = PUPPET) {
           Math.max(l.length - p0 - (p1 - p0) * t, 0.3));
       });
       for (const j of joints) solveJoint(j);
+      for (const pair of touching) if (pair.near) solveApart(pair);
       for (const b of bodies) { solveFloor(b); if (post) solvePost(b, post); }
       const air = Math.exp(-settings.airDrag * h), sp = Math.exp(-settings.spinDrag * h);
       for (const b of bodies) {
@@ -194,6 +247,8 @@ export function makePuppet(rig, strings, start, settings = PUPPET) {
         b.o = sub(b.o, scale(ib, s));
       }
     }
+    // Told as if everything were as light as usual, so that it can be compared.
+    for (const l of lines) l.tension *= usual.gravity / settings.gravity;
     held = { anchors: anchors.map((a) => [...a]), pulls: [...pulls] };
     if (!bodies.every((b) => Number.isFinite(b.x[0] + b.x[1] + b.x[2] + b.q[0] + b.q[3] + b.v[0] + b.o[0]))) {
       reset();
@@ -201,9 +256,10 @@ export function makePuppet(rig, strings, start, settings = PUPPET) {
     }
   }
 
+  build();
   reset();
   return {
-    parts, bodies, joints, lines, step, reset,
+    parts, bodies, joints, lines, step, reset, build,
     get resets() { return resets; },
     // Its shape now, as a pose in degrees, and where its hips are.
     shape() {
@@ -223,6 +279,7 @@ export function makePuppet(rig, strings, start, settings = PUPPET) {
       for (const l of lines) l.tension = 0;
       held = null;
     },
+    still() { for (const b of bodies) { b.v = [0, 0, 0]; b.o = [0, 0, 0]; } },
     save() { return structuredClone({ b: bodies.map(({ x, q }) => ({ x, q })), l: lines.map((l) => l.length) }); },
     restore(saved) {
       reset();
@@ -240,6 +297,10 @@ export function makePuppet(rig, strings, start, settings = PUPPET) {
     jointAt(k) { const b = bodies[k]; return add(b.x, turn(b.q, b.joint)); },
     angles(j) { const v = toVector(qmul(qinv(bodies[j.a].q), bodies[j.b].q)); return j.frame.map((f) => dot(v, f)); },
     energy() { return bodies.reduce((s, b) => s + dot(b.v, b.v) / b.w / 2 + dot(b.o, b.o) * 0.02, 0); },
+    // Each foot: how high its sole is, and how quickly it comes down.
+    get soles() {
+      return bodies.flatMap((b, k) => (kind(parts[k].name) === 'foot' ? [{ low: Math.min(...b.touch.map(([p, r]) => b.x[1] + turn(b.q, p)[1] - r)), fall: -b.v[1] }] : []));
+    },
     get feetDown() {
       return parts.some((p, k) => kind(p.name) === 'foot'
         && Math.min(...[bodies[k].joint, bodies[k].end].map((e) => bodies[k].x[1] + turn(bodies[k].q, e)[1])) < bodies[k].radius + 0.03);
