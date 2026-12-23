@@ -46,9 +46,9 @@ U.tFir = { value: CLEAR }; U.tFish = { value: CLEAR };
 
 /* ---------- loading ---------- */
 // The picture comes first and is shown at once. The canyon follows while you look at it, then the night, and each later round while the one before it is running.
-const PICTURE = ['L0', 'L1', 'L2', 'L3', 'L4', 'sky', 'alive'], ROCK = ['rockA', 'rockAN', 'rockB', 'rockBN', 'ground', 'groundN', 'pebbles', 'scan1', 'scan1N', 'scan2', 'scan2N', 'wave1', 'wave2', 'trees', 'bed'], NIGHT = ['stars', 'moon', 'jupiter'];
+const PICTURE = ['L0', 'L1', 'L2', 'L3', 'L4', 'sky', 'alive'], ROCK = ['rockA', 'rockAN', 'rockB', 'rockBN', 'ground', 'groundN', 'pebbles', 'scan1', 'scan1N', 'scan2', 'scan2N', 'wave1', 'wave2', 'trees'], NIGHT = ['stars', 'moon', 'jupiter'];
 const SMALL = new Set(phone ? ['coral', 'coralN', 'rockA', 'rockAN', 'rockB', 'rockBN', 'scan1', 'scan1N', 'scan2', 'scan2N', 'sky', 'skyIce', 'skyStorm', 'stars'] : []);      // phones get these from data/s, half as wide
-const where = n => 'data/' + (SMALL.has(n) ? 's/' : '') + n + (n === 'bed' ? '.png' : '.webp'), nap = ms => new Promise(f => setTimeout(f, ms)), quiet = () => new Promise(f => requestAnimationFrame(() => setTimeout(f)));        // quiet: let the page draw before the next piece of work
+const where = n => 'data/' + (SMALL.has(n) ? 's/' : '') + n + '.webp', nap = ms => new Promise(f => setTimeout(f, ms)), quiet = () => new Promise(f => requestAnimationFrame(() => setTimeout(f)));        // quiet: let the page draw before the next piece of work
 let got = 0, due = phone ? 15737109 : 19330081; const packs = {};
 async function grab(path, count) {                       // fetch a file, and try again if the line drops
   for (let i = 0; ; i++) try {
@@ -74,10 +74,10 @@ async function image(blob, { srgb = true, wrap = true, aniso = 8, mips = true } 
 
 // The real materials of each round: three surfaces (each with a second picture for its bumps), a sky, and extras. A round's set is fetched while the one before it is running.
 const SETS = [{ tM1: 'isle', tM2: 'moss', tHide: 'whale' }, { tM1: 'ice', tM2: 'snow', tM3: 'burnt', tPan: 'skyIce', tFir: 'fir', tHide: 'whale' }, { tM1: 'reef', tM2: 'sand', tM3: 'coral', tFish: 'fish', tHide: 'whale' }, { tM1: 'lava', tM2: 'burnt', tPan: 'skyStorm', tSkin: 'dragon', tVol: 'volcano' }, { tM2: 'burnt', tHide: 'whale' }], T = {};
-const kind = k => ({ mips: !/^sky|stars|moon|jupiter|volcano|bed/.test(k), srgb: !/N$|wave|bed|volcano|alive/.test(k), wrap: !/^L|^alive|^sky|bed|trees|stars|moon|fir|fish|volcano|dragon|whale/.test(k), aniso: /^isle|^moss/.test(k) ? 2 : 8 });
+const kind = k => ({ mips: !/^sky|stars|moon|jupiter|volcano/.test(k), srgb: !/N$|wave|volcano|alive/.test(k), wrap: !/^L|^alive|^sky|trees|stars|moon|fir|fish|volcano|dragon|whale/.test(k), aniso: /^isle|^moss/.test(k) ? 2 : 8 });
 const parts = w => Object.entries(SETS[w]).flatMap(([k, n]) => /^tM|^tSkin|^tHide/.test(k) ? [[k, n], [k + 'N', n + 'N']] : [[k, n]]), waiting = {};
 const fetchOne = (n, count) => T[n] ? Promise.resolve(T[n]) : waiting[n] ||= (async () => {
-  try { const b = packs[n] ||= new Blob([await grab(where(n), count)], { type: n === 'bed' ? 'image/png' : 'image/webp' }), t = await image(b, kind(n)); await quiet(); if (n !== 'bed') gl.initTexture(t); return T[n] = t; } catch (e) { console.warn(e); return null; } finally { delete waiting[n]; }
+  try { const b = packs[n] ||= new Blob([await grab(where(n), count)], { type: 'image/webp' }), t = await image(b, kind(n)); await quiet(); gl.initTexture(t); return T[n] = t; } catch (e) { console.warn(e); return null; } finally { delete waiting[n]; }
 })();
 const fetchSet = w => Promise.all(parts(w).map(([, n]) => fetchOne(n)));
 function wear(w) {                                       // put a round's materials on
@@ -188,12 +188,12 @@ float grow(float s,float id){                          // how tall things stand,
 }
 `;
 const rockVS = GROW + `
-uniform float uReach,uTime,uSink;
+uniform float uReach,uTime,uSink,uRound;
 attribute vec4 aP; attribute vec4 aN; attribute vec2 aUV; attribute vec4 aL;
 varying vec3 vP,vN; varying vec2 vUV; varying vec4 vL;
 void main(){
   vec4 w=modelMatrix*vec4(aP.xyz,1.);if(w.y>-2.6)w.y=-2.6+(w.y+2.6)*grow(-w.z,aL.z>.9?aUV.x:.5);
-  if(w.z<-124.&&w.z>-158.)w.y=mix(w.y,-7.,uSink*smoothstep(-125.,-137.,w.z));      // the canyon's last rocks sink into the lake (not in the round of light)
+  if(w.z<-124.&&w.z>-158.)w.y=mix(w.y,-7.,uSink*smoothstep(-125.,-137.,w.z)*(uRound==3.?smoothstep(-14.,-4.,w.x):1.));      // the canyon's last rocks sink into the lake (not in the round of light)
   if(uReach>0.&&aL.z>.9){                                 // the sheets bend as the change runs over them, and settle as rough rock
     float d=uReach-length(w.xyz+vec3(0.,1.,0.)),k=clamp(d*.22,0.,1.),b=exp(-pow(d*.20-.2,2.))*step(uReach,400.),h=smoothstep(-2.7,-1.2,w.y);vec3 q=w.xyz;
     vec3 o=vec3(sin(q.y*2.3+q.z*1.7)+.6*sin(q.z*5.1+q.y*3.7+1.),.7*sin(q.x*2.9+q.z*2.1+2.)+.4*sin(q.z*6.3),sin(q.x*2.1+q.y*2.7+4.)+.6*sin(q.y*6.1+q.x*4.3));
@@ -228,6 +228,7 @@ void main(){
   vec3 w=pow(abs(N),vec3(7.));w/=w.x+w.y+w.z;w=max(w-.015,0.);w/=w.x+w.y+w.z;grain(vP);
 #if WORLD>0
   float kk=spread(vP);
+  gHeat=vUV.x*step(vL.z,.2);gThin=vL.y;gEdge=vUV;
   if(kk>=1.){float sheet=vL.z>2.25?1.-smoothstep(40.,70.,s+(fbm(vP.xy*.4)-.5)*22.):0.;gl_FragColor=vec4(airP(coat(vP,N,sheet,vL.x,shade(vP+N*.06)),vP),1.);return;}
 #else
   float kk=spread(vP);
@@ -309,7 +310,11 @@ void main(){
 const WAVES = `vec3 waves(vec2 p,int n){float f=1.25,a=1.,s=1.05,it=0.,h=0.,sum=0.;vec2 g=vec2(0.);for(int i=0;i<n;i++){vec2 d=vec2(sin(it),cos(it)*1.25);float x=dot(d,p)*f+uTime*s,w=exp(sin(x)-1.),k=w*cos(x);p-=d*k*a*.24;h+=w*a;g+=d*k*f*a;sum+=a;a*=.80;f*=1.19;s*=1.075;it+=2.3999;}return vec3(g,h)/sum;}
 const float SWELL=.13;`;
 const waterVS = `varying vec3 vP;varying vec4 vR;varying float vH;uniform mat4 uMirror;uniform float uTime,uReach;uniform sampler2D tBed;${WAVES}
-void main(){vec3 p=position;float l=length(p.xz);p.xz+=cameraPosition.xz;p.z=min(p.z,5.);p.y=${WATER.toFixed(1)};vH=.4;vR=uMirror*vec4(p,1.);
+void main(){vec3 p=position;float l=length(p.xz);p.xz+=cameraPosition.xz;p.z=min(p.z,5.);p.y=${WATER.toFixed(1)};vH=.4;
+#if WORLD==2
+  p.y-=20.*texture2D(tBed,vec2(.5,clamp(1.+p.z/240.,0.,1.))).a;      // the sand goes down into the trench
+#endif
+  vR=uMirror*vec4(p,1.);
 #if WORLD==0
   vec2 b=vec2((p.x+60.)/120.,1.+p.z/240.);float dp=b.x>0.&&b.x<1.&&b.y>0.?texture2D(tBed,b).r:1.,k=clamp((uReach-length(p))*.12,0.,1.)*smoothstep(75.,20.,l);if(k>0.){vH=waves(p.xz,7).z;p.y+=(vH-.40)*SWELL*k*(.25+.75*smoothstep(.02,.4,dp));}
 #endif
@@ -527,6 +532,7 @@ const paperFS = COMMON + ALIVE + carve.WOOD + `
 uniform sampler2D tP;uniform float uKeep,uFlat;uniform float uRound;varying vec2 vUV,vI;varying float vS,vD;varying vec3 vP;
 vec3 unfilm(vec3 y){y=min(y,vec3(.985));vec3 A=2.51-y*2.43,B=.03-y*.59,C=-y*.14;return (-B+sqrt(max(B*B-4.*A*C,0.)))/(2.*A);}
 void main(){
+  if(uGone>1.3){grain(vP);gWay=triW(normalize(cross(dFdx(vP),dFdy(vP))));gNear=smoothstep(1.3,2.3,uGone);}
   if(uKeep<.5&&length(vI/800.-1.)>.9)discard;
   vec4 t=texture2D(tP,vUV);float a=t.a;if(a<.004)discard;vec3 c=unfilm(t.rgb);
   bool here=cutHere(vI);float go=giveWay(vI,vS)*smoothstep(.25,.9,vD);if(go<.004||here&&uCut.x>.999&&uCut.z>.999&&(go*=noSky(vI,vS))<.004)discard;vec3 al=here?mix(c,live(c,vI,vS,vP,0.,uRound),uCut.z):c;wood(c,a,al,vI,vS,uRound);if(gWood<1.&&(uCut.x<=.999||uCut.z<=.999))a*=mix(1.,noSky(vI,vS),(1.-gWood)*uCut.z);a*=go;if(a<.004)discard;
@@ -604,7 +610,8 @@ const cast = (dark, like, fs = 'void main(){gl_FragColor=vec4(1.);}') => { const
 const twins = [], light = on => { for (const f of twins) f(on); };                              // things that have a light version, for the mirror in the water
 const twin = (o, thin, at) => { const full = o.geometry; twins.push(on => { o.geometry = on || spot < at ? thin : full; }); };                 // the light version in the mirror, and until you are at metres down the river
 let spot = 0;
-const river = {}, farSide = []; let falls = [], back, night, extra, dayOnly = [], bed, layers = [], wall, water, skyDome, veil, rockFar, shadowRT, trees;
+const lands = [], farSide = []; let land = null, bedAt = { value: BLACK };                       // lands: the canyon of each round, land: the one you are in now
+let rocky;  let falls = [], back, night, extra, layers = [], wall, water, skyDome, veil, rockFar, shadowRT;
 const fsq = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), fsScene = new THREE.Scene(), fsCam = new THREE.Camera(); fsq.frustumCulled = false; fsScene.add(fsq);
 const pass = { bright: mat(quadVS, brightFS, { t: { value: null }, px: { value: new THREE.Vector2() } }), blur: mat(quadVS, blurFS, { t: { value: null }, d: { value: new THREE.Vector2() } }),
   close: mat(quadVS, closeFS.replaceAll('TAPS', phone ? '9' : '14').replaceAll('STEPS', phone ? '7' : '12'), { tZ: { value: null }, uT: { value: new THREE.Vector2() }, px: { value: new THREE.Vector2() }, uL: { value: new THREE.Vector3() } }), soft: mat(quadVS, softFS, { t: { value: null }, d: { value: new THREE.Vector2() } }),
@@ -615,13 +622,13 @@ const rt = (w, h, depth) => new THREE.WebGLRenderTarget(w, h, { type: THREE.Half
 const RT = { close: rt(4, 4), close2: rt(4, 4), main: rt(4, 4, 1), mirror: rt(4, 4, 1), a: rt(4, 4), a2: rt(4, 4), b: rt(4, 4), b2: rt(4, 4), ray: rt(4, 4) };
 RT.main.depthTexture = new THREE.DepthTexture(4, 4, THREE.UnsignedIntType);
 const uMirror = { value: new THREE.Matrix4() };
-const riverAt = (k, s) => { const f = clamp((s + 10) / 2, 0, k.length - 1.001), i = f | 0; return k[i] + (k[i + 1] - k[i]) * (f - i); };
+const lineAt = (k, s) => { const f = clamp((s + 10) / 2, 0, k.length - 1.001), i = f | 0; return k[i] + (k[i + 1] - k[i]) * (f - i); };
 
 const u = x => ({ value: x });
 let cut, phase = 'wood', pulled = 0, lit = 0;             // phase: 'wood' while you stand in front of the picture and cut, 'pull' while you are pulled through the hole, then 'ride'. lit: is the world behind the wood ready to be seen
 let J, held = true, whole = false, made = {};
 async function buildPicture() {                          // the picture's layers, stood up in 3D
-  const [scene, lay] = await Promise.all([grab('data/scene.json').then(a => JSON.parse(new TextDecoder().decode(a))), pack('layers', true), ...PICTURE.map(n => fetchOne(n, true))]); J = scene; Object.assign(river, J.river); if (PICTURE.some(n => !T[n])) throw Error('picture'); U.tMask.value = T.alive;
+  const [scene, lay] = await Promise.all([grab('data/scene.json').then(a => JSON.parse(new TextDecoder().decode(a))), pack('layers', true), ...PICTURE.map(n => fetchOne(n, true))]); J = scene; if (PICTURE.some(n => !T[n])) throw Error('picture'); U.tMask.value = T.alive;
   skyDome = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24), mat(skyVS, skyFS, { tSky: u(T.sky), uDisc: u(1), tPic: u(T.L4), uPic: u(1), uPicR: u(new THREE.Vector4(J.layers[4].x0, J.layers[4].y0, J.layers[4].x1, J.layers[4].y1)) }, { side: THREE.BackSide, depthWrite: false, depthFunc: THREE.LessEqualDepth })); skyDome.frustumCulled = false; skyDome.renderOrder = 5;
   veil = new THREE.Mesh(new THREE.PlaneGeometry(5000, 5000), mat(`varying vec3 vD;void main(){vec3 p=vec3(position.xy,-226.);vD=p-cameraPosition;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`, skyFS, skyDome.material.uniforms, { depthWrite: false })); veil.frustumCulled = false; veil.visible = false;
   let off = 0; const buf = lay.bin.buffer;
@@ -643,42 +650,53 @@ async function buildPicture() {                          // the picture's layers
 
 const bay = { rocks: [], falls: [], more: [] };            // the rock towers around the stone ring (rocks.js), and the water that runs down them
 const hash1 = i => { const x = Math.sin(i * 91.7 + 3.1) * 43758.5453; return x - Math.floor(x); };
-async function buildCanyon(data) {                       // everything between the picture and the stone ring
-  const buf = data.bin.buffer; await MeshoptDecoder.ready; U.tWa.value = T.wave1; U.tWb.value = T.wave2;
-
-  { const c = document.createElement('canvas'), i = T.bed.image, x = c.getContext('2d', { willReadFrequently: true }); c.width = i.width; c.height = i.height; if (!T.bed.flipY) { x.translate(0, i.height); x.scale(1, -1); } x.drawImage(i, 0, 0); bed = x.getImageData(0, 0, c.width, c.height); }
-  // canyon chunks
-  const rockU = { tA: u(T.rockA), tAN: u(T.rockAN), tB: u(T.rockB), tBN: u(T.rockBN), tG: u(T.ground), tGN: u(T.groundN), tPb: u(T.pebbles), tS1: u(T.scan1), tS1N: u(T.scan1N), tS2: u(T.scan2), tS2N: u(T.scan2N) };
-  const solid = [], spots = { up: [], down: [], side: [], drip: [] }, full = new Uint8Array(224 * 96 * 480), under = [], cellAt = (x, y, z) => { const a = (x + 56) * 2 | 0, b = (y + 8) * 2 | 0, c = -z * 2 | 0; return a < 0 || b < 0 || c < 0 || a > 223 || b > 95 || c > 479 ? -1 : (c * 96 + b) * 224 + a; };
-  const rock = mat(rockVS, rockFS, rockU); rockFar = mat(rockVS, rockFS, rockU);
-  for (const c of J.chunks) {
-    await quiet();
+// The canyon of round w: its rock, its trees, where its river runs and how deep it is. Each round has its own (data/way0.json and so on)
+const landOf = w => lands[w] ||= (async () => { const L = await buildLand(w, await pack('way' + w)); L.done = true; return lands[w] = L; })().catch(e => { delete lands[w]; throw e; });
+async function buildLand(w, data) {
+  const buf = data.bin.buffer, low = Math.min(...J.ways[w].f), DEEP = Math.ceil(-low) + 6, HIGH = 48 + DEEP, L = { w, solid: [], spots: { up: [], down: [], side: [], drip: [] } }, { solid, spots } = L, full = new Uint8Array(224 * 2 * HIGH * 480), under = [];      // full: a coarse map of where there is rock, half a metre fine
+  const cellAt = (x, y, z) => { const a = (x + 56) * 2 | 0, b = (y + DEEP) * 2 | 0, c = -z * 2 | 0; return a < 0 || b < 0 || c < 0 || a > 223 || b >= 2 * HIGH || c > 479 ? -1 : (c * 2 * HIGH + b) * 224 + a; };
+  await MeshoptDecoder.ready;
+  for (const c of data.chunks) {
+    await quiet(); const far = c.st === 1 / 16;               // far: the rough mountains all around, only in the round of light. The others have finer ones in their sky (hills in looks.js)
     const v = new Uint8Array(c.nv * 20), ix = new Uint8Array(c.ni * 4);
     MeshoptDecoder.decodeGltfBuffer(v, c.nv, 20, new Uint8Array(buf, ...c.v), 'ATTRIBUTES'); MeshoptDecoder.decodeGltfBuffer(ix, c.ni, 4, new Uint8Array(buf, ...c.i), 'TRIANGLES');
-    const g = new THREE.BufferGeometry(), at = (A, n, o, s, norm) => new THREE.InterleavedBufferAttribute(A, n, o, norm);
-    const i16 = new THREE.InterleavedBuffer(new Uint16Array(v.buffer), 10), i8 = new THREE.InterleavedBuffer(new Int8Array(v.buffer), 20), u8 = new THREE.InterleavedBuffer(new Uint8Array(v.buffer), 20);
-    g.setAttribute('aP', at(i16, 4, 0, 0, false)); g.setAttribute('aN', at(i8, 4, 8, 0, true)); g.setAttribute('aUV', at(i16, 2, 6, 0, true)); g.setAttribute('aL', at(u8, 4, 16, 0, true));
-    g.setIndex(new THREE.BufferAttribute(new Uint32Array(ix.buffer), 1));
-    const P = new Uint16Array(v.buffer);
-    if (c.st !== 1 / 16) { const N = new Int8Array(v.buffer); for (let i = 0; i < c.nv; i++) { const x = P[i * 10] * c.st + c.o[0], y = P[i * 10 + 1] * c.st + c.o[1], z = P[i * 10 + 2] * c.st + c.o[2], k = cellAt(x, y, z); if (k < 0) continue; full[k] = 1; if (N[i * 20 + 9] < -38 && y > -1.6) under.push(x, y, z, k); } }
-    if (c.st !== 1 / 16) { const N = new Int8Array(v.buffer), step = 7; for (let i = 0; i < c.nv; i += step) { const ny = N[i * 20 + 9] / 127, up = ny > .72; if (up || ny < -.55) (up ? spots.up : spots.down).push([P[i * 10] * c.st + c.o[0], P[i * 10 + 1] * c.st + c.o[1], P[i * 10 + 2] * c.st + c.o[2], ny]); else if (ny > -.2) spots.side.push([P[i * 10] * c.st + c.o[0], P[i * 10 + 1] * c.st + c.o[1], P[i * 10 + 2] * c.st + c.o[2], N[i * 20 + 8] / 127, N[i * 20 + 10] / 127]); } }
+    const g = new THREE.BufferGeometry(), at = (A, n, o, norm) => new THREE.InterleavedBufferAttribute(A, n, o, norm), P = new Uint16Array(v.buffer), N = new Int8Array(v.buffer);
+    const i16 = new THREE.InterleavedBuffer(P, 10), i8 = new THREE.InterleavedBuffer(N, 20), u8 = new THREE.InterleavedBuffer(v, 20);
+    g.setAttribute('aP', at(i16, 4, 0, false)); g.setAttribute('aN', at(i8, 4, 8, true)); g.setAttribute('aUV', at(i16, 2, 6, true)); g.setAttribute('aL', at(u8, 4, 16, true)); g.setIndex(new THREE.BufferAttribute(new Uint32Array(ix.buffer), 1));
+    if (!far) for (let i = 0; i < c.nv; i++) {
+      const x = P[i * 10] * c.st + c.o[0], y = P[i * 10 + 1] * c.st + c.o[1], z = P[i * 10 + 2] * c.st + c.o[2], nx = N[i * 20 + 8] / 127, ny = N[i * 20 + 9] / 127, nz = N[i * 20 + 10] / 127, k = cellAt(x, y, z); if (k >= 0) { full[k] = 1; if (ny < -.3 && y > -1.6) under.push(x, y, z, k); }
+      if (i % 5 === 0) { if (ny > .72 || ny < -.55) (ny > 0 ? spots.up : spots.down).push([x, y, z, ny]); else if (ny > -.2) spots.side.push([x, y, z, nx, nz]); }
+    }
     const whole = c.cells.reduce((n, q) => n + q[1], 0); g.setDrawRange(0, whole); solid.push({ geometry: g, position: new THREE.Vector3(...c.o), scale: new THREE.Vector3(c.st, c.st, c.st) });
     for (const [at0, n, at1, n1, x, y, z, r] of c.cells) {       // pieces of about 10 by 14 metres, so that only what is in view gets drawn. Each has a light version for the mirror in the water
       const q = new THREE.BufferGeometry(); for (const k in g.attributes) q.setAttribute(k, g.attributes[k]); q.setIndex(g.index); q.boundingSphere = new THREE.Sphere(new THREE.Vector3(x - c.o[0], y - c.o[1], z - c.o[2]).divideScalar(c.st), r / c.st);
-      // the rough mountains all around (1/16) are for the round of light. The others have finer ones in their sky (hills in looks.js)
-      const m = new THREE.Mesh(q, rock); m.position.set(...c.o); m.scale.setScalar(c.st); m.userData.z = z + r * .5; world.add(m); if (c.st === 1 / 16) { m.material = rockFar; m.userData.z = -999; m.userData.on = [4]; farSide.push(m); } twins.push(on => on ? q.setDrawRange(at1, n1) : q.setDrawRange(at0, n)); q.setDrawRange(at0, n);
+      const m = new THREE.Mesh(q, far ? rockFar : rocky); m.position.set(...c.o); m.scale.setScalar(c.st); m.userData = { z: far ? -999 : z + r * .5, on: [w] }; m.layers.mask = 0; world.add(m); if (far) farSide.push(m); twins.push(on => on ? q.setDrawRange(at1, n1) : q.setDrawRange(at0, n)); q.setDrawRange(at0, n);
     }
   }
-  await quiet(); const tops = spots.up.length, geos = rocks.towers(spots); bay.more = [[-71.5, 1.5], [-66, .8], [75, 1.6], [70, .9]].map(([x, w]) => rocks.fall([geos[x < 0 ? 0 : 2]], x, w));
-  for (const g of geos) { const o = new THREE.Mesh(g, rock); o.userData.z = -170; o.userData.on = [0, 1, 2, 3]; world.add(o); bay.rocks.push(o); }
-  const ledges = spots.up.slice(tops);
-  { const had = new Set(); for (let i = 0; i < under.length; i += 4) { const k = under[i + 3]; if (had.has(k)) continue; let n = 1; while (n < 20 && k - n * 224 >= 0 && !full[k - n * 224]) n++; const free = Math.min((n - 1) * .5, under[i + 1] - WATER); if (free >= 1) { had.add(k); spots.drip.push([under[i], under[i + 1], under[i + 2], free]); } } }
-  // trees
-  { const all = new Float32Array(buf.slice(J.tb[0], J.tb[0] + J.tb[1])), on = i => { const [x, y, z] = all.subarray(i * 6, i * 6 + 3); if (z < -124 && z > -158) return false; for (let a = -1; a < 2; a++) for (let b = -3; b < 2; b++) for (let c = -1; c < 2; c++) { const k = cellAt(x + a * .5, y + b * .5, z + c * .5); if (k >= 0 && full[k]) return true; } return false; }, order = Array.from({ length: all.length / 6 }, (_, i) => i), near = order.filter(on), row = i => [...all.subarray(i * 6, i * 6 + 6)], more = near.length ? ledges.filter((q, i) => q[1] > .5 && hash1(i) < .10).map((q, i) => { const v = row(near[Math.floor(hash1(i + 9) * near.length)]); return [q[0], q[1] - .1, q[2], v[3] * (q[1] < 4 ? .6 : 1), v[4], v[5]]; }) : [], a = Float32Array.from([...near.map(row), ...more, ...order.filter(i => !on(i)).map(row)].flat()), n = a.length / 6, p = new Float32Array(n * 4), t = new Float32Array(n * 2);
-    for (let i = 0; i < n; i++) { p.set(a.subarray(i * 6, i * 6 + 4), i * 4); t.set(a.subarray(i * 6 + 4, i * 6 + 6), i * 2); }
+  { const had = new Set(), row = 224; for (let i = 0; i < under.length; i += 4) { const k = under[i + 3]; if (had.has(k)) continue; let n = 1; while (n < 20 && k - n * row >= 0 && !full[k - n * row]) n++; const free = Math.min((n - 1) * .5, under[i + 1] - WATER); if (free >= 1) { had.add(k); spots.drip.push([under[i], under[i + 1], under[i + 2], free]); } } }
+  // trees: x, y, z, how big, which kind, how light it is there
+  { const a = [...new Float32Array(buf.slice(data.tb[0], data.tb[0] + data.tb[1]))]; if (w < 4) for (let i = 0; i < bay.ledges.length; i++) { const q = bay.ledges[i]; if (q[1] > .5 && hash1(i) < .10) a.push(q[0], q[1] - .1, q[2], (1.1 + 1.2 * hash1(i + 9)) * (q[1] < 4 ? .6 : 1), Math.floor(hash1(i + 5) * 4), .5); }
+    const n = a.length / 6, p = new Float32Array(n * 4), t = new Float32Array(n * 2); for (let i = 0; i < n; i++) { p.set(a.slice(i * 6, i * 6 + 4), i * 4); t.set(a.slice(i * 6 + 4, i * 6 + 6), i * 2); }
     const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-.5, 0, 0, .5, 0, 0, .5, 1, 0, -.5, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
     g.setAttribute('iP', new THREE.InstancedBufferAttribute(p, 4)); g.setAttribute('iT', new THREE.InstancedBufferAttribute(t, 2)); g.instanceCount = n;
-    const m = new THREE.Mesh(g, mat(treeVS, treeFS, { tT: u(T.trees) }, { side: THREE.DoubleSide })); m.frustumCulled = false; world.add(m); dayOnly.push(m); trees = m; m.userData.count = [near.length + more.length, n]; }      // those on the canyon come first, then those on the far mountains
+    if (n) { const m = new THREE.Mesh(g, mat(treeVS, treeFS, { tT: u(T.trees) }, { side: THREE.DoubleSide })); m.frustumCulled = false; m.userData.on = [w]; m.layers.mask = 0; world.add(m); L.trees = m; } }
+  // how deep the river is, half a metre fine, and which way it flows
+  { const d = new Uint8Array(buf, ...data.bed), a = new Uint8Array(d.length * 4), c = J.ways[w].c; for (let j = 0; j < 480; j++) { const s = j / 2, turn = (lineAt(c, s + 1) - lineAt(c, s - 1)) / 2, l = Math.hypot(1, turn), y = 479 - j; for (let i = 0; i < 240; i++) { const k = (y * 240 + i) * 4; a[k] = d[j * 240 + i]; a[k + 1] = 128 + 127 * turn / l; a[k + 2] = 255 * .9 / l; a[k + 3] = 255 * Math.min(1, (WATER - lineAt(J.ways[w].f, s)) / 20); } }      // last: how far down the bottom is, for the trench under the sea
+   
+    const t = new THREE.DataTexture(a, 240, 480); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; L.bed = t; L.deep = d; }
+  // what throws the canyon's own shadows
+  L.casts = solid.map(o => { const k = still(o, rockVS.replace('grow(-w.z,aL.z>.9?aUV.x:.5)', '1.'), SHADE, {}); return k; }); if (L.trees) { L.casts.push(castTrees(L.trees)); }
+  for (const k of L.casts) k.visible = false; return L;
+}
+const SHADE = 'void main(){gl_FragColor=vec4(1.);}', still = (o, vs, fs, uniforms) => { const k = new THREE.Mesh(o.geometry, mat(vs, fs, uniforms, { side: THREE.DoubleSide })); k.position.copy(o.position); if (o.scale) k.scale.copy(o.scale); k.frustumCulled = false; castSun.add(k); return k; };
+const castTrees = o => still(o, treeVS.replace('grow(-c.z,.5)', '1.'), 'uniform sampler2D tT;varying vec2 vUV;void main(){if(texture2D(tT,vUV).a<.42)discard;gl_FragColor=vec4(1.);}', { tT: u(T.trees) });
+async function buildCanyon(ground) {                           // everything between the picture and the stone ring
+  U.tWa.value = T.wave1; U.tWb.value = T.wave2;
+  const rockU = { tA: u(T.rockA), tAN: u(T.rockAN), tB: u(T.rockB), tBN: u(T.rockBN), tG: u(T.ground), tGN: u(T.groundN), tPb: u(T.pebbles), tS1: u(T.scan1), tS1N: u(T.scan1N), tS2: u(T.scan2), tS2N: u(T.scan2N) }; rocky = mat(rockVS, rockFS, rockU); rockFar = mat(rockVS, rockFS, rockU);
+  { const S = phone ? 2048 : 4096; shadowRT = new THREE.WebGLRenderTarget(S, S * 1.5, { format: THREE.RedFormat, depthTexture: new THREE.DepthTexture(S, S * 1.5, THREE.UnsignedIntType) }); const dt = shadowRT.depthTexture; dt.compareFunction = THREE.LessEqualCompare; dt.minFilter = dt.magFilter = THREE.LinearFilter; U.uShadow.value = dt; shadowRT.scissorTest = true; }      // the canyon's own shadows: sun and rocks never move, so they are drawn once a round. The strip above them is for what moves: see castLive
+  await quiet(); const bays = bay.spots = { up: [], side: [] }, geos = rocks.towers(bays); bay.ledges = bays.up; bay.more = [[-71.5, 1.5], [-66, .8], [75, 1.6], [70, .9]].map(([x, w]) => rocks.fall([geos[x < 0 ? 0 : 2]], x, w));
+  for (const g of geos) { const o = new THREE.Mesh(g, rocky); o.userData.z = -170; o.userData.on = [0, 1, 2, 3]; world.add(o); bay.rocks.push(o); } castSun.bay = bay.rocks.map(o => still(o, rockVS.replace('grow(-w.z,aL.z>.9?aUV.x:.5)', '1.'), SHADE, {}));
+  lands[0] = await buildLand(0, ground); lands[0].done = true;
   // birds
   { const pos = [], b = [], N = 34; for (let i = 0; i < N; i++) { const q = [i * 1.7 + Math.sin(i * 9) * .8, Math.sin(i * 5.1), Math.cos(i * 7.7)]; for (const t of [[-1, 0, -.12], [0, 0, .16], [0, 0, -.16], [1, 0, -.12], [0, 0, -.16], [0, 0, .16]]) { pos.push(...t); b.push(...q, 0); } }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aB', new THREE.Float32BufferAttribute(b, 4)); const m = new THREE.Mesh(g, mat(birdVS, birdFS, {}, { side: THREE.DoubleSide })); m.frustumCulled = false; m.userData.on = [0, 3, 4]; world.add(m); }
@@ -690,27 +708,19 @@ async function buildCanyon(data) {                       // everything between t
     const m = new THREE.Mesh(g, mat(mistVS, mistFS, {}, { transparent: true, depthWrite: false })); m.frustumCulled = false; m.renderOrder = 7; world.add(m); falls.push(m);
     { const { g: f2, mist: m2 } = worlds.cascade(bay.more), G = g.clone(); G.setAttribute('iM', new THREE.InstancedBufferAttribute(new Float32Array(m2), 4)); G.instanceCount = m2.length / 4;
       for (const [q, like, on] of [[f2, falls[0], [0, 2, 3]], [G, m, [0, 1, 2, 3]]]) { const o = new THREE.Mesh(q, like.material); o.frustumCulled = false; o.renderOrder = like.renderOrder; o.userData.on = on; world.add(o); falls.push(o); bay.falls.push(o); } } }
-  dayOnly = world.children.slice();
   // sky and water
   await quiet();
   { const g = new THREE.BufferGeometry(), A = 150, R = 104, v = [], ix = [];                                                 // the water: a fan around the eye, fine close by and wide far off
     for (let j = 0; j <= R; j++) for (let i = 0; i <= A; i++) { const a = (i / A - .5) * 4.4, r = j ? .22 * Math.exp(j / R * 8.6) : 0; v.push(Math.sin(a) * r, 0, -Math.cos(a) * r); }
-    for (let j = 0; j < R; j++) for (let i = 0; i < A; i++) { const a = j * (A + 1) + i, b = a + A + 1; ix.push(a, a + 1, b, a + 1, b + 1, b); } g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(ix); water = new THREE.Mesh(g, mat(waterVS, waterFS, { tMirror: u(RT.mirror.texture), tW1: u(T.wave1), tW2: u(T.wave2), tPb: u(T.pebbles), tBed: u(T.bed), uMirror }, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 })); water.frustumCulled = false; world.add(water); }
-
-  // the canyon's shadows: sun and rocks never move, so draw them once a round. The strip above them is for what moves: see castLive
-  { const S = phone ? 2048 : 4096; shadowRT = new THREE.WebGLRenderTarget(S, S * 1.5, { format: THREE.RedFormat, depthTexture: new THREE.DepthTexture(S, S * 1.5, THREE.UnsignedIntType) }); const dt = shadowRT.depthTexture; dt.compareFunction = THREE.LessEqualCompare; dt.minFilter = dt.magFilter = THREE.LinearFilter; U.uShadow.value = dt; shadowRT.scissorTest = true;
-    const still = (o, vs, fs, uniforms) => { const k = new THREE.Mesh(o.geometry, mat(vs, fs, uniforms, { side: THREE.DoubleSide })); k.position.copy(o.position); if (o.scale) k.scale.copy(o.scale); k.frustumCulled = false; castSun.add(k); return k; };
-    castSun.bay = bay.rocks.map(o => { const k = still(o, rockVS.replace('grow(-w.z,aL.z>.9?aUV.x:.5)', '1.'), 'void main(){gl_FragColor=vec4(1.);}', {}); return k; });
-    castSun.far = []; for (const o of solid) { const k = still(o, rockVS.replace('grow(-w.z,aL.z>.9?aUV.x:.5)', '1.'), 'void main(){gl_FragColor=vec4(1.);}', {}); if (o.scale.x === 1 / 16) castSun.far.push(k); }
-    castSun.trees = still(trees, treeVS.replace('grow(-c.z,.5)', '1.'), 'uniform sampler2D tT;varying vec2 vUV;void main(){if(texture2D(tT,vUV).a<.42)discard;gl_FragColor=vec4(1.);}', { tT: u(T.trees) }); }
+    for (let j = 0; j < R; j++) for (let i = 0; i < A; i++) { const a = j * (A + 1) + i, b = a + A + 1; ix.push(a, a + 1, b, a + 1, b + 1, b); } g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(ix); water = new THREE.Mesh(g, mat(waterVS, waterFS, { tMirror: u(RT.mirror.texture), tW1: u(T.wave1), tW2: u(T.wave2), tPb: u(T.pebbles), tBed: bedAt, uMirror }, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 })); water.frustumCulled = false; world.add(water); }
 
   await quiet(); const [nightData, whale] = await Promise.all([pack('night'), pack('whale').then(model)]);
   night = await dream.build(nightData, whale, gl, mat, cast, U, COMMON, T.trees); world.add(night.paper, night.dusk, night.dayBurst); { const o = new THREE.Mesh(skyDome.geometry, mat(skyVS, skyFS, skyDome.material.uniforms, { side: THREE.BackSide, depthWrite: false })); o.frustumCulled = false; o.renderOrder = 5; night.solid.add(o); }      // the same sky on both sides of the stone ring await quiet();
-  world.add(cut.alive); extra = worlds.build({ mat, cast, twin, U, COMMON, GROW, world, river: center, spots, falls: [...J.falls, ...bay.more], night, height });
+  world.add(cut.alive); extra = worlds.build({ mat, cast, twin, U, COMMON, GROW, world, falls: [...J.falls, ...bay.more], night });
   night.event = (name, level) => sound[name](level, laps % ROUNDS.length);
 }
 const DATA = { 2: () => pack('sea'), 3: () => pack('dragon').then(model) };
-const prepare = w => made[w] ||= (async () => { const data = DATA[w] && await DATA[w](); await quiet(); extra.make(w, data); made[w].done = true; })().catch(e => { delete made[w]; throw e; });         // make what lives in round w
+const prepare = w => made[w] ||= (async () => { const [L, data] = await Promise.all([landOf(w), DATA[w] && DATA[w]()]); await quiet(); const near = L.spots, more = w < 4 ? bay.spots : { up: [], side: [] }; extra.make(w, data, { spots: { up: [...near.up, ...more.up], side: [...near.side, ...more.side], down: near.down, drip: near.drip }, river: s => wayAt(w, 'c', s), height: s => heightOf(w, s), floor: s => lineAt(J.ways[w].f, s) }); L.spots = null; made[w].done = true; })().catch(e => { delete made[w]; throw e; });         // make what lives in round w
 
 
 /* ---------- rounds ---------- */
@@ -726,7 +736,7 @@ const ROUNDS = [
 let round = ROUNDS[0], which = 0, touched = false;
 const casts = () => [world, night.solid, night.glow, night.fall, castDay, castNight], isOn = (o, w) => !o.userData.on || o.userData.on.includes(w);
 function setRound(n) {
-  which = n % ROUNDS.length; round = ROUNDS[which]; touched = false; cut.wear(which); U.uSink.value = which === 4 ? 0 : 1; for (const k of castSun.far) k.visible = which === 4; for (const k of castSun.bay) k.visible = which !== 4; if (trees) trees.geometry.instanceCount = trees.userData.count[which === 4 ? 1 : 0]; night.round(round, which); wear(which);
+  which = n % ROUNDS.length; round = ROUNDS[which]; touched = false; cut.wear(which); U.uSink.value = which === 4 ? 0 : 1; land = lands[which]; lands.forEach(L => L.casts && L.casts.forEach(k => k.visible = L === land)); bedAt.value = land.bed; for (const k of castSun.bay) k.visible = which !== 4; night.round(round, which); wear(which);
   for (const s of casts()) s.traverse(o => { if (!o.material || !o.material.in) return; o.layers.mask = !isOn(o, which) ? 0 : s === world && (o.material.transparent || o === skyDome || o === veil || o === water || farSide.includes(o)) ? 2 : 1; if (isOn(o, which)) o.material = o.material.in(which); });      // 2: drawn after what lies behind the stone ring, see behind()
 }
 async function warm(w) {                                 // prepare the next round's things, materials and shaders while this one is running, so that it starts without a stutter
@@ -745,8 +755,9 @@ const KEY = [[0, 0], [0.0438, 0.9], [0.0920, 3.2], [0.1410, 7], [0.1961, 14], [0
 const M = KEY.map((k, i) => { if (!i) return 6; if (i === KEY.length - 1) return 150; const a = (k[1] - KEY[i - 1][1]) / (k[0] - KEY[i - 1][0]), b = (KEY[i + 1][1] - k[1]) / (KEY[i + 1][0] - k[0]); return 2 * a * b / (a + b); });
 function along(p) { let i = 0; while (i < KEY.length - 2 && p > KEY[i + 1][0]) i++; const [a, y0] = KEY[i], [b, y1] = KEY[i + 1], h = b - a, t = (p - a) / h, t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * y0 + (t3 - 2 * t2 + t) * h * M[i] + (-2 * t3 + 3 * t2) * y1 + (t3 - t2) * h * M[i + 1]; }
 const dip = (s, at, w) => Math.exp(-(((s - at) / w) ** 2));
-const height = s => -1.25 * smooth(2, 12, s) + .9 * smooth(38, 62, s) + 1.9 * smooth(66, 98, s) + 3.4 * smooth(98, 130, s) - 1.0 * smooth(134, 166, s) + 4.6 * smooth(172, 206, s) - .45 * dip(s, 27, 9) - .9 * dip(s, 74, 13);   // the dips skim the water
-const center = q => { let a = 0; for (const o of [-3, -1.5, 0, 1.5, 3]) a += riverAt(river.c, q + o); return a / 5; };
+const wayAt = (w, k, s) => { let a = 0; for (const o of [-3, -1.5, 0, 1.5, 3]) a += lineAt(J.ways[w][k], s + o); return a / 5; }, heightOf = (w, s) => { const k = smooth(3, 9, s), a = lineAt(J.ways[w].h, s); return k ? a + (wayAt(w, 'h', s) - a) * k : a; };
+const center = s => wayAt(which, 'c', s), height = s => heightOf(which, s);      // sideways and up, s metres down the river: each round flies its own way
+const TILT = [.2, .35, .62, .3, .3];                       // how much you look where the way goes up or down
 const eye = new THREE.Vector3(), look = new THREE.Vector3(), mouse = { x: 0, y: 0, sx: 0, sy: 0 };
 let W = 0, H = 0, dpr = 1, p = 0, want = 0, rush = 0;   // rush: 0 to 1, how fast the visitor is flying
 const RIMZ = 5.7, SPILL = [[1.5, .66, .18], [.55, .85, 1.15], [.06, .55, .70], [1.7, .34, .05], [.80, .30, 1.25]];      // how far away the wall around the picture counts as being (as deep as the picture's edge goes), and the light that falls out of the picture in each round
@@ -761,8 +772,8 @@ function place(p) {
   stage(s, dark); if (dark) { placeNight(END - s, a, start); return s; }
   const on = smooth(4, 13, s), cx = center, turn = smooth(which === 2 ? 7 : 5, 20, s), T = calm ? 0 : U.uTime.value;
   eye.set(cx(s) * on, height(s), -s); const f = 9 + s * .07;
-  look.set(cx(s + f) * on * .85, height(s) * .8 + height(s + f) * .2 + .4 * smooth(10, 40, s) + 5.2 * smooth(112, 158, s) - 3.6 * smooth(172, 210, s), -s - f);
-  const m = 1 - .6 * smooth(3, 10, s), into = s * (1 - smooth(3.6, 14, s)) * HALF; eye.x += mouse.sx * .32 * m + .3 * cut.hole.x * into; eye.y = Math.max(eye.y + mouse.sy * .22 * m - .3 * cut.hole.y * into, -1.9);      // a little toward the hole, wherever you cut it
+  look.set(cx(s + f) * on * .85, height(s) + (height(s + f) - height(s)) * (.2 + (TILT[which] - .2) * smooth(14, 30, s) * (1 - smooth(104, 124, s))) + .4 * smooth(10, 40, s) + 5.2 * smooth(112, 158, s) - 3.6 * smooth(172, 210, s), -s - f);
+  const m = 1 - .6 * smooth(3, 10, s), into = s * (1 - smooth(3.6, 14, s)) * HALF; eye.x += mouse.sx * .32 * m + .3 * cut.hole.x * into; eye.y = Math.max(eye.y + mouse.sy * .22 * m - .3 * cut.hole.y * into, -1.9 + lineAt(J.ways[which].f, s) - WATER);      // a little toward the hole, wherever you cut it
   const lean = (cx(s + f) - cx(s)) * .030 * on + .10 * dip(s, 92, 13) * -1 + .09 * dip(s, 118, 12) + .16 * dip(s, 196, 12)
     + (which === 2 ? .035 * Math.sin(T * .5) * turn : which === 4 && !calm ? .30 * Math.sin(s * .075) * turn * (1 - smooth(160, 200, s)) : 0);   // lean into the turns
   camera.position.copy(eye); camera.up.set(Math.sin(lean), Math.cos(lean), 0); camera.lookAt(look);
@@ -793,10 +804,10 @@ function placeNight(d, a, start) {
 /* ---------- drawing ---------- */
 const TINT = [[.95, 1.08, 1.16], [1.22, 1.06, .86], [1.18, 1, .94], [.55, .70, .75], [1.05, 1.05, .95]], toSun = new THREE.Vector3();      // the colour of the close shadows: above 1 takes more of the red, green or blue away
 const FROM = [SUN, LOWSUN, SEALIGHT, FIRESUN, new THREE.Vector3(.1458, .3280, -.9333)];      // where the light comes from by day, one for each round
-let sunFrom = null;
+let sunFrom = null, castOf = -1;
 function castStill() {                                   // the canyon's own shadows, once at the start of each round
-  if (sunFrom === FROM[which]) return; sunFrom = FROM[which]; const S = shadowRT.width, h = Math.max(40, 120 * sunFrom.y + 9), c = new THREE.OrthographicCamera(-52, 52, h, -h, 1, 420), at = new THREE.Vector3(0, 6, -118);
-  c.position.copy(at).addScaledVector(sunFrom, 210); c.lookAt(at); c.updateMatrixWorld(); castSun.trees.visible = which !== 2;
+  if (sunFrom === FROM[which] && castOf === which) return; sunFrom = FROM[which]; castOf = which; const S = shadowRT.width, h = Math.max(40, 120 * sunFrom.y + 9), c = new THREE.OrthographicCamera(-52, 52, h, -h, 1, 420), at = new THREE.Vector3(0, 6, -118);
+  c.position.copy(at).addScaledVector(sunFrom, 210); c.lookAt(at); c.updateMatrixWorld(); if (land.trees) land.casts.at(-1).visible = which !== 2;
   shadowRT.viewport.set(0, 0, S, S); shadowRT.scissor.copy(shadowRT.viewport); gl.setRenderTarget(shadowRT); gl.clear(); gl.render(castSun, c); gl.setRenderTarget(null); shadowRT.viewport.set(0, S, S / 2, S / 2); shadowRT.scissor.copy(shadowRT.viewport);
   U.uShadowM.value.set(.5, 0, 0, .5, 0, 1 / 3, 0, 1 / 3, 0, 0, .5, .5, 0, 0, 0, 1).multiply(c.projectionMatrix).multiply(c.matrixWorldInverse); U.uSunK.value.set(1 / 104, 1 / (3 * h), 1 / 419, 1);
 }
@@ -946,7 +957,7 @@ canvas.addEventListener('pointerdown', e => { if (phase !== 'wood' || e.button |
 canvas.addEventListener('pointermove', e => { if (!cut.down || !e.isPrimary) return; tapped = last; const all = e.getCoalescedEvents ? e.getCoalescedEvents() : []; for (const q of all.length ? all : [e]) onWood(q); });
 for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, e => { if (!cut.down || !e.isPrimary) return; cut.down = false; cut.up(); });
 addEventListener('resize', () => { if (phone && innerWidth === W && Math.abs(innerHeight - H) < 120) return; size(); readScroll(); });
-addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = 1 - e.clientY / innerHeight * 2; if (window.ready === undefined && night && bed) drag(e.clientX, e.clientY, true); } });
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = 1 - e.clientY / innerHeight * 2; if (window.ready === undefined && night && land) drag(e.clientX, e.clientY, true); } });
 /* ---------- touch ---------- */
 const ray = new THREE.Vector3(), NOTES = [220, 246.94, 277.18, 329.63, 369.99, 440, 493.88, 554.37, 659.26, 739.99, 880];   // A major, five notes, like the music
 function aim(x, y) { return ray.set(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2, .5).unproject(camera).sub(camera.position).normalize(); }
@@ -954,7 +965,7 @@ const SPARK = [0, [1, 1.2, 1.5], [.5, 1.2, 1.2], [1.6, 1, .5], [.6, 1.1, 1.7]], 
 let nextRip = 0;
 function ripple(x, z, power) { const v = U.uRip.value[nextRip]; nextRip = (nextRip + 1) % 6; v.set(x, z, clock, power); }         // places 6 and 7 belong to the whale
 const onWater = (v, level) => { if (v.y > -.01) return null; const t = (level - camera.position.y) / v.y; return t < 90 ? [camera.position.x + v.x * t, camera.position.z + v.z * t, t] : null; };
-const isRiver = (x, z) => { const u = (x + 60) / 120, v = -z / 240; if (u < 0 || u > 1 || v < 0 || v > 1) return true; const i = ((v * bed.height | 0) * bed.width + (u * bed.width | 0)) * 4; return bed.data[i] > 14; };
+const isRiver = (x, z) => { const u = (x + 60) / 120, v = -z / 240; if (u < 0 || u > 1 || v < 0 || v > 1) return true; return land.deep[(v * 480 | 0) * 240 + (u * 240 | 0)] > 14; };
 function touch(x, y) {
   tapped = last; if (!whole) return; const s = along(p), v = aim(x, y), side = x / innerWidth * 2 - 1;
   if (s >= RING) {
@@ -991,9 +1002,9 @@ gl.debug.checkShaderErrors = shots;
 async function start() {
   history.scrollRestoration = 'manual'; scrollTo(0, 0); await buildPicture(); dpr = top(); size(); atWood();
   if (!shots) { await compilePaper(); $('load').classList.add('small'); $('sound').classList.add('on'); requestAnimationFrame(t => { last = t; settle = t + 3000; tick(t); }); if (!calm) setTimeout(() => cut.demo(), 1800); }
-  const later = NIGHT.concat(parts(0).map(([, n]) => n)), [data] = await Promise.all([pack('canyon', true), ...ROCK.map(n => fetchOne(n, true))]); if (ROCK.some(n => !T[n])) throw Error('rock');
+  const later = NIGHT.concat(parts(0).map(([, n]) => n)), [ground] = await Promise.all([pack('way0', true), ...ROCK.map(n => fetchOne(n, true))]); if (ROCK.some(n => !T[n])) throw Error('rock');
   const extras = Promise.all(later.map(n => fetchOne(n))).then(() => { U.tStars.value = T.stars; U.tMoon.value = T.moon; U.tJup.value = T.jupiter; });
-  await buildCanyon(data); await prepare(0); if (!shots) await compile(0); world.add(skyDome, veil); setRound(0); if (!shots) rehearse();
+  await buildCanyon(ground); await prepare(0); if (!shots) await compile(0); world.add(skyDome, veil); setRound(0); if (!shots) rehearse();
   whole = true; held = false; $('load').classList.add('off');
   if (shots) { await extras; for (const w of [1, 2, 3, 4]) await prepare(w); for (let w = 0; w < 5; w++) await fetchSet(w); setRound(0); window.setRound = n => { setRound(n); return fetchSet(n % 5); }; window.fetchSet = fetchSet; window.cut = cut; window.still = (q, t = 20) => { p = q; dpr = 1; lit = 1; rush = window.rush || 0; size(); cut.update(1 / 30, along(p), t, center, height); return frame(t); }; window.ready = true; return; }
   await extras; setTimeout(() => warm(1).catch(() => {}), 1500);
