@@ -14,13 +14,14 @@ export const HAND = {
   wristBend: 23,         // resting shape, as in the reference pictures
   fingerRest: [[-4, 4, 6], [10, 14, 8], [13, 14, 9], [17, 16, 10], [22, 18, 10]],
   fingerCurl: [[14, 26, 30], [38, 52, 34], [38, 52, 34], [38, 52, 34], [38, 50, 34]],
+  fingerLift: [30, 42],  // how far a straight finger goes up and down, in degrees
   pull: 1.35,            // how much string a full curl takes in
   follow: 9,             // how quickly the hand answers (higher is quicker)
   fingerPull: 4.5,       // the same for fingers: closing...
   fingerRelease: 3,      // ...and opening again
   maxSpeed: 3.2,         // pose units per second
   // A real hand already moves smoothly, so the big hand can keep right up with it.
-  quick: { follow: 26, fingerPull: 24, fingerRelease: 18, maxSpeed: 12, wind: 6 },
+  quick: { follow: 26, fingerPull: 24, fingerRelease: 18, lift: 20, maxSpeed: 12, wind: 6 },
 };
 
 export const PUPPET = {
@@ -133,17 +134,18 @@ export const DANCE = {
 export const FRONT = {
   // Nine strings, as on a real one. Which finger works it, part, where on it,
   // how loose it is at rest, how much string the finger takes in (or lets out).
+  // `raises`: the same for a straight finger that goes up, and down.
   // `palm`: it is tied to the palm: this far to the front and to the side.
   ties: [
-    { finger: 0, part: 'hand.L', at: [1.55, 3.235, 0.85], loose: 0.3, takes: 2.6 },
-    { finger: 1, part: 'thigh.L', at: [0.47, 1.62, 0.277], loose: 0.02, takes: 1.5 },
-    { finger: 2, part: 'head', at: [0.226, 5.02, 0.13], loose: 0, takes: -1.7, palm: [0.35, 0.3] },
-    { finger: 2, part: 'head', at: [-0.226, 5.02, 0.13], loose: 0, takes: -1.7, palm: [0.35, -0.3] },
-    { finger: 2, part: 'chest', at: [0.5, 4.432, 0.02], loose: 0, takes: -1.6, palm: [0, 0.75] },
-    { finger: 2, part: 'chest', at: [-0.5, 4.432, 0.02], loose: 0, takes: -1.6, palm: [0, -0.75] },
+    { finger: 0, part: 'hand.L', at: [1.55, 3.235, 0.85], loose: 0.3, takes: 2.6, raises: [1.2, 0.5] },
+    { finger: 1, part: 'thigh.L', at: [0.47, 1.62, 0.277], loose: 0.02, takes: 1.5, raises: [1.1, 0.3] },
+    { finger: 2, part: 'head', at: [0.226, 5.02, 0.13], loose: 0, takes: -1.7, raises: [0.35, 1.3], palm: [0.35, 0.3] },
+    { finger: 2, part: 'head', at: [-0.226, 5.02, 0.13], loose: 0, takes: -1.7, raises: [0.35, 1.3], palm: [0.35, -0.3] },
+    { finger: 2, part: 'chest', at: [0.5, 4.432, 0.02], loose: 0, takes: -1.6, raises: [0.35, 1.2], palm: [0, 0.75] },
+    { finger: 2, part: 'chest', at: [-0.5, 4.432, 0.02], loose: 0, takes: -1.6, raises: [0.35, 1.2], palm: [0, -0.75] },
     { finger: -1, part: 'pelvis', at: [0, 3, -0.219], loose: 0.03, takes: 0, palm: [-0.5, 0] },
-    { finger: 3, part: 'thigh.R', at: [-0.47, 1.62, 0.277], loose: 0.02, takes: 1.3 },
-    { finger: 4, part: 'hand.R', at: [-1.55, 3.235, 0.85], loose: 0.3, takes: 1.95 },
+    { finger: 3, part: 'thigh.R', at: [-0.47, 1.62, 0.277], loose: 0.02, takes: 1.3, raises: [1, 0.3] },
+    { finger: 4, part: 'hand.R', at: [-1.55, 3.235, 0.85], loose: 0.3, takes: 1.95, raises: [1.3, 0.5] },
   ],
   wind: 12,              // how quickly the strings follow the fingers
   knock: [0.5, 5],       // a foot that lands this fast is just heard, or loud
@@ -251,6 +253,14 @@ export const CAMERA = {
   // How far each finger is taken along by the others: thumb, index, middle, ring, little.
   along: [[0, 0, 0, 0, 0], [0, 0, 0.2, 0.1, 0], [0, 0.25, 0, 0.65, 0.25], [0, 0.12, 0.65, 0, 0.72], [0, 0, 0.25, 0.72, 0]],
   fist: [0.3, 0.6],      // all four bent this far: a fist
+  // A straight finger that goes up or down at its knuckle, in degrees from how
+  // this visitor holds it: where it begins, and where it is full.
+  up: [7, 24], down: [12, 44],
+  thumbUp: [6, 18], thumbDown: [8, 24],
+  curls: 0.53,           // in a closing finger the knuckle bends this share of the rest: that is no lowering
+  held: [-12, 32],       // a loose finger is never higher or lower than this
+  loose: [3, 45],        // seconds to learn how high a loose finger is held, and one that is up or down
+  taken: 0.6,            // neighbours go along up and down this much, compared with closing
   flat: 0.35,            // hand this short in the picture points at the camera: lean and turn wait
   learn: 12,             // pictures used to learn how the hand is held
   // Smoothing: how quick when slow, how much quicker when fast, and the

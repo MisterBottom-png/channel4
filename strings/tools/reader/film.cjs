@@ -80,7 +80,18 @@ async function film([number, count]) {
       return Math.max(0, Math.min(1.05, v));
     };
   };
+  // A straight finger also goes up and down at its knuckle, in degrees (up is less).
+  const knuckle = (up, down) => {
+    let v = 0, to = 0, left = random(), speed = 0, w = 12;
+    return (dt) => {
+      left -= dt;
+      if (left < 0) { const r = random(); to = r < 0.4 ? 0 : r < 0.68 ? random(up, 0) : random(0, down); left = random(0.25, 1.2); w = random(6, 20); }
+      speed += (w * w * (to - v) - 2 * w * speed) * dt;
+      return v += speed * dt;
+    };
+  };
   const five = [0, 1, 2, 3, 4], bends = five.map(finger), together = wander(-1.2, 1, 2.5);
+  const lifts = five.map((f) => (f ? knuckle(-34, 72) : knuckle(-22, 30))), along = wander(-1.2, 1, 2.5);
   const yaw = wander(-105, 105, 2.2, 0.35), tip = wander(-80, 30, 2.2, 0.35), lean = wander(-40, 40, 2, 0.35), wrist = wander(-25, 25, 3, 0.5);
   const x = wander(-2.4, 2.4, 1.5, 0.3), y = wander(-1.2, 1.2, 1.5, 0.3), far = wander(13, 27, 4, 0.6);
   // Everybody bends fingers in another way: how much each joint takes part, how
@@ -102,9 +113,13 @@ async function film([number, count]) {
     let bent = bends.map((f) => f(dt));
     const most = Math.max(...bent.slice(1)), share = Math.max(0, together(dt));
     bent = bent.map((v, f) => (f ? v + (most - v) * share : v));
+    let lifted = lifts.map((f) => f(dt));
+    const mean = lifted.slice(1).reduce((s, v) => s + v, 0) / 4, shared = Math.max(0, along(dt));
+    lifted = lifted.map((v, f) => (f ? v + (mean * 1.6 - v) * shared : v));
     five.forEach((f) => [0, 1, 2].forEach((n) => {
       shape.fingerRest[f][n] = rest[f][n](dt) * (f ? 1 : 0.5);
       shape.fingerCurl[f][n] = (f ? [82, 100, 55] : [25, 45, 60])[n] * style[f][n](dt) * bent[f];
+      if (n === 0) shape.fingerRest[f][0] = Math.min(shape.fingerRest[f][0] + lifted[f], (f ? 98 : 45) - shape.fingerCurl[f][0]);
     }));
     for (let k = 0; k < 2; k++) hand.update({ x: 0, y: 0, tilt: 0, turn: 0, curls: [1, 1, 1, 1, 1], present: true, quick: true }, dt);
     const local = hand.local.map((q) => [...q]);
@@ -120,14 +135,15 @@ async function film([number, count]) {
     const picture = c.getImageData(0, 0, 640, 480), grain = random(4, 30);
     for (let k = 0; k < picture.data.length; k += 4) { const n = (random() - 0.5) * grain; for (let j = 0; j < 3; j++) picture.data[k + j] += n; }
 
-    // The right answer: how far each finger is bent in all, in degrees, and the
-    // directions of the palm as the camera sees them.
+    // The right answer: how far each finger is bent in all, and at its knuckle,
+    // in degrees, and the directions of the palm as the camera sees them.
     const turned = model.getObjectByName(hand.joints[1].name).getWorldQuaternion(new THREE.Quaternion()), seen = eye.quaternion.clone().invert();
     const direction = (v) => new THREE.Vector3(...v).applyQuaternion(turned).applyQuaternion(seen).toArray().map((n) => +n.toFixed(3));
     const sent = await createImageBitmap(picture), { hand: found, failed } = await ask({ picture: sent, time: 1000 + i * 1000 / 30 }, [sent]);
     if (failed) throw new Error(failed);
     const list = (points) => points.map((p) => [p.x, p.y, p.z].map((n) => +n.toFixed(4)));
     rows.push({ deg: five.map((f) => +[0, 1, 2].reduce((s, n) => s + shape.fingerRest[f][n] + shape.fingerCurl[f][n], 0).toFixed(1)),
+      knuckles: five.map((f) => +(shape.fingerRest[f][0] + shape.fingerCurl[f][0]).toFixed(1)),
       up: direction([-1, 0, 0]), back: direction([0, 1, 0]), points: found && list(found.points), world: found && list(found.world) });
   }
   return rows;

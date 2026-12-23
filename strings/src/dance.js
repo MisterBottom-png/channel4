@@ -56,7 +56,7 @@ export function makeDancer(puppet) {
   function step(dt, { now, own, joy = 0, fear = 0, eyes }) {
     time += dt;
     const go = (name, goal, quick) => follow(s[name], goal, quick, dt);
-    const c = now.curls.map((v, f) => Math.max(v, own[f]));
+    const c = now.curls.map((v, f) => Math.max(v, now.lifts?.[f] ?? 0, own[f]));
     const u = smooth(time / DANCE.rise), glad = Math.sin(Math.PI * clamp(joy, 0, 1)) ** 2;
     const y = clamp(now.y, -1, 1), high = Math.max(0, y - 0.12) * DANCE.lift, low = Math.max(0, -y - 0.06) * DANCE.sink;
     const x = go('x', DANCE.spot[0] + clamp(now.x, -1, 1) * DANCE.reach, 6);

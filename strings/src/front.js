@@ -19,13 +19,13 @@ export function tieFront(rig, hand) {
   const { parts } = rig.figure, tips = hand.tips(), used = new Set(), start = standing(rig);
   const { rot, joint } = layOut(parts, jointFrames(parts), start.pose, start.at, start.facing);
   const hooks = rig.hand.ties.map((t) => ({ ...t, ...hand.fingerOf(t), p: hand.skin(t) }));
-  return FRONT.ties.map(({ finger, part: name, at, loose, takes, palm }) => {
+  return FRONT.ties.map(({ finger, part: name, at, loose, takes, raises, palm }) => {
     const part = parts.findIndex((p) => p.name === name);
     const goal = palm ? [start.at[0] - palm[0], tips[2][1] + 1, start.at[2] + palm[1]] : add(tips[finger], [0.12, -0.1, 0]);
     const top = near(hooks.filter((h) => !used.has(h) && (palm ? h.finger < 0 || h.reach < 0.9 : h.finger === finger)), (h) => h.p, goal);
     used.add(top);
     const low = add(joint[part], turn(rot[part], sub(at, parts[part].joint)));
-    return { part, at, length: length(sub(top.p, low)) + loose, hand: { at: top.at, joints: top.joints, weights: top.weights, finger, reach: top.reach, takes } };
+    return { part, at, length: length(sub(top.p, low)) + loose, hand: { at: top.at, joints: top.joints, weights: top.weights, finger, reach: top.reach, takes, raises } };
   });
 }
 

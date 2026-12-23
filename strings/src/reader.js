@@ -1,5 +1,5 @@
-// 21 points on a hand -> how far each finger is bent, and which way the hand
-// points and faces, from the front as well as from the side.
+// 21 points on a hand -> how far each finger is bent, how high it is held at its
+// knuckle, and which way the hand points and faces, from the front as well as from the side.
 //
 // Three very small trained nets that judge together. The points alone are hard to judge by rules: from
 // the side fingers hide each other, and a finger that points at the camera looks
@@ -46,7 +46,7 @@ let nets = null;
 const load = () => (nets ??= DATA.nets.map((layers) => layers.map((l) => ({ from: l.from, to: l.to, w: open(l.w).map((v) => v * l.scale), b: l.b }))));
 
 function run(list) {
-  const start = list.map((v, i) => Math.max(-6, Math.min(6, (v - DATA.mean[i]) / DATA.spread[i]))), sum = Array(11).fill(0), all = load();
+  const start = list.map((v, i) => Math.max(-6, Math.min(6, (v - DATA.mean[i]) / DATA.spread[i]))), sum = Array(16).fill(0), all = load();
   for (const layers of all) {
     let x = start;
     layers.forEach(({ from, to, w, b }, n) => {
@@ -60,17 +60,17 @@ function run(list) {
 }
 
 // `hand`: points (shares of the picture), world (the tracker's 3D guess), width
-// and height. Gives bends (0 straight, 1 closed), and two directions in the
-// picture: `up`, along the hand, and `back`, out of the back of the hand
+// and height. Gives bends (0 straight, 1 closed), knuckles (degrees, below
+// 0 is up, toward the back of the hand), and two directions in the picture: `up`, along the hand, and `back`, out of the back of the hand
 // (x to the right, y down, z toward the viewer).
 export function readHand({ points, world, width, height }) {
-  const sum = Array(11).fill(0);
+  const sum = Array(16).fill(0);
   // Read together with its mirror image, so left and right hands are the same.
   for (const side of [1, -1]) {
     const p = points.map((q) => [(q.x - points[0].x) * width * side, (q.y - points[0].y) * height, (q.z - points[0].z) * width]);
     const w = world.map((q) => [(q.x - world[0].x) * side, q.y - world[0].y, q.z - world[0].z]);
     const { list, angle } = features(p, w), out = run(list), cos = Math.cos(angle), sin = Math.sin(angle);
-    for (let i = 0; i < 5; i++) sum[i] += out[i] / 2;
+    for (let i = 0; i < 5; i++) { sum[i] += out[i] / 2; sum[11 + i] += out[11 + i] / 2; }
     for (const at of [5, 8]) {
       sum[at] += (out[at] * cos - out[at + 1] * sin) * side;
       sum[at + 1] += out[at] * sin + out[at + 1] * cos;
@@ -78,5 +78,5 @@ export function readHand({ points, world, width, height }) {
     }
   }
   const unit = (v) => { const l = length(...v) || 1; return v.map((c) => c / l); };
-  return { bends: sum.slice(0, 5), up: unit(sum.slice(5, 8)), back: unit(sum.slice(8, 11)) };
+  return { bends: sum.slice(0, 5), knuckles: sum.slice(11).map((v) => v * 90), up: unit(sum.slice(5, 8)), back: unit(sum.slice(8, 11)) };
 }

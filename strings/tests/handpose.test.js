@@ -14,9 +14,9 @@ for (const h of Object.values(hands)) Object.assign(h, { width: 640, height: h =
 const open = hands.left_hands, up = (c) => c > 0.7, flat = (c) => c < 0.15;
 // Show an open hand first, then this one.
 function curlsOf(first, hand) {
-  const read = makeFingers();
-  for (let i = 0; i < 20 && first; i++) read(readHand(first).bends, 1 / 30);
-  return read(readHand(hand).bends, 1 / 30);
+  const read = makeFingers(), one = (h) => { const r = readHand(h); return read(r.bends, r.knuckles, 1 / 30); };
+  for (let i = 0; i < 20 && first; i++) one(first);
+  return one(hand).curls;
 }
 const list = (l) => l.map(([x, y, z]) => ({ x, y, z })), film = ({ points, world }) => ({ points: list(points), world: list(world), width: 640, height: 480 });
 const lean = (hand, degrees) => {                    // clockwise in the picture

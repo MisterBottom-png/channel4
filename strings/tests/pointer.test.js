@@ -33,6 +33,18 @@ test('dragging a finger down curls only that finger, and it straightens on relea
   assert.deepEqual(p.pose.curls, [0, 0, 0, 0, 0]);
 });
 
+test('dragging a finger up lifts only that finger, and it comes down on release', () => {
+  const { p, send } = setup(1);
+  send('pointerdown', 1, 500, 400);
+  send('pointermove', 1, 500, 335);
+  assert.deepEqual([p.pose.curls, p.pose.lifts], [[0, 0, 0, 0, 0], [0, 0.5, 0, 0, 0]]);
+  p.hold('button', [0, 1, 0, 0, 0]);                    // closed wins
+  assert.deepEqual([p.pose.curls[1], p.pose.lifts[1]], [1, 0]);
+  p.hold('button', null);
+  send('pointerup', 1, 500, 335);
+  assert.deepEqual(p.pose.lifts, [0, 0, 0, 0, 0]);
+});
+
 test('dragging the wrist turns and tilts without moving the hand', () => {
   const { p, send } = setup('wrist');
   send('pointerdown', 1, 500, 400);

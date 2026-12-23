@@ -21,10 +21,17 @@ export function stance({ points }, { up, back }) {
   return { x: mean('x'), y: mean('y'), tilt: degrees(Math.atan2(-up[0], -up[1])), turn: degrees(Math.atan2(dot(back, beside), dot(back, ahead))), sure: flat > CAMERA.flat };
 }
 
-// From how far each finger is bent to how far it pulls.
+// From how each finger is held to how far it is closed (0 to 1), and how far a
+// straight one is up (to 1) or down (to -1) at its knuckle.
 export function makeFingers() {
-  let straight = null;
-  return function read(bends, dt) {
+  let straight = null, loose = null, time = 0;
+  return function read(bends, knuckles, dt) {
+    time += dt;
+    // A closing finger bends at the knuckle too. What is more than that is a
+    // finger that goes down, and does not count as closing.
+    loose ??= knuckles.map((k) => clamp(k, ...CAMERA.held));
+    const all = (f) => (f ? 235 : 125), lower = knuckles.map((k, f) => Math.max(0, k - loose[f] - CAMERA.curls * Math.max(0, bends[f] * all(f) - k - 12)));
+    bends = bends.map((b, f) => b - lower[f] / all(f));
     // Nobody holds all fingers quite straight: learn this visitor's own rest.
     straight = bends.map((b, f) => {
       const old = straight?.[f] ?? clamp(b, 0, CAMERA.rest / 2), now = b > CAMERA.rest ? old : Math.max(b, 0);   // a pull is no rest
@@ -34,10 +41,23 @@ export function makeFingers() {
     // A finger takes its neighbours along, whether one wants it or not. That
     // part is not meant, so it does not count. In a closing fist all are meant.
     const apart = 1 - ramp(CAMERA.fist, Math.min(...curls.slice(1)));
-    return curls.map((c, f) => {
+    const closed = curls.map((c, f) => {
       const along = apart * CAMERA.along[f].reduce((most, part, n) => Math.max(most, part * curls[n]), 0);
       return clamp((c - along) / (1 - along), 0, 1);
     });
+    const high = knuckles.map((k, f) => {
+      const up = ramp(CAMERA[f ? 'up' : 'thumbUp'], loose[f] - k), down = ramp(CAMERA[f ? 'down' : 'thumbDown'], lower[f]);
+      return (up || -down) * (1 - ramp([0.1, 0.5], curls[f]));
+    });
+    // Neighbours again, unless all four go the same way.
+    const four = high.slice(1), same = Math.max(Math.min(...four), -Math.max(...four), 0), single = CAMERA.taken * (1 - ramp([0.2, 0.5], same));
+    const lifts = high.map((v, f) => {
+      const along = single * CAMERA.along[f].reduce((most, part, n) => Math.max(most, part * high[n] * Math.sign(v)), 0);
+      return Math.sign(v) * clamp((Math.abs(v) - along) / (1 - along), 0, 1);
+    });
+    // How high a loose finger is held, learned quickly at first.
+    loose = loose.map((old, f) => old + (clamp(knuckles[f], ...CAMERA.held) - old) * (curls[f] > 0.1 ? 0 : 1 - Math.exp(-dt / (time < 0.4 ? 0.12 : CAMERA.loose[high[f] ? 1 : 0]))));
+    return { curls: closed, lifts };
   };
 }
 
@@ -58,7 +78,7 @@ function calm([steady, quick, slack]) {
 
 // Call `see(hand, time)` for every picture. `hand` is null when there is none.
 export function makeHandReader() {
-  const pose = { x: 0, y: 0, tilt: 0, turn: 0, curls: [0, 0, 0, 0, 0], present: false, quick: true };
+  const pose = { x: 0, y: 0, tilt: 0, turn: 0, curls: [0, 0, 0, 0, 0], lifts: [0, 0, 0, 0, 0], present: false, quick: true };
   let start = null, held = null, zero = 0, full = CAMERA.turn[0], samples = 0, filters = null, fingers = makeFingers(), last = 0, seen = -Infinity, missed = 0;
   function forget() { start = held = null; samples = 0; filters = null; fingers = makeFingers(); }
   // How far from the middle, -1 to 1. The middle moves along when the hand goes
@@ -92,12 +112,14 @@ export function makeHandReader() {
       const off = start.turn - flat;
       zero = flat + clamp(off, -CAMERA.off, CAMERA.off) * ramp([60, 35], Math.abs(off));
     }
+    const { curls, lifts } = fingers(read.bends, read.knuckles, dt);
     const raw = [from('x', 0, now.x), from('y', 1, now.y),
-      clamp(wrap(now.tilt - start.tilt) / CAMERA.tilt, -1, 1), clamp(wrap(now.turn - zero) / full, -1, 1), ...fingers(read.bends, dt)];
+      clamp(wrap(now.tilt - start.tilt) / CAMERA.tilt, -1, 1), clamp(wrap(now.turn - zero) / full, -1, 1), ...curls, ...lifts];
     filters ??= raw.map((_, i) => calm(CAMERA.calm[i < 2 ? 'place' : i < 4 ? 'turning' : 'fingers']));
     const out = raw.map((v, i) => filters[i](v, dt));
     [pose.x, pose.y, pose.tilt, pose.turn] = out;
-    pose.curls = out.slice(4).map((c) => (c < 0.06 ? 0 : c));
+    pose.curls = out.slice(4, 9).map((c) => (c < 0.06 ? 0 : c));
+    pose.lifts = out.slice(9).map((l) => (Math.abs(l) < 0.06 ? 0 : l));
     pose.present = true;
     return pose;
   }

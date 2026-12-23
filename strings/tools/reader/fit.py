@@ -1,5 +1,5 @@
-"""Trains the small nets in src/reader.js: 21 points on a hand in, five bends and
-the directions of the hand out.
+"""Trains the small nets in src/reader.js: 21 points on a hand in; out come five
+bends, the directions of the hand, and the angle of each finger at its knuckle.
 
     python3 tools/reader/fit.py          (needs numpy; about a minute)
 
@@ -40,18 +40,19 @@ def features(P,W):
   return np.concatenate([wu[:,1:].reshape(n,-1),pu[:,1:].reshape(n,-1),own[:,1:].reshape(n,-1),np.stack(bones,1)],1),a
 def flip(P,W): P=P*[-1,1,1]; W=W*[-1,1,1]; return P,W
 def rows(names):
-  P=[];W=[];D=[];U=[];B=[]
+  P=[];W=[];D=[];K=[];U=[];B=[]
   for n in names:
     for r in json.load(open(S+n+'.json')):
       if not r['points']: continue
-      P.append(r['points']);W.append(r['world']);D.append(r['deg']);U.append(r['up']);B.append(r['back'])
-  return np.array(P)*[640,480,640],np.array(W),np.array(D),np.array(U),np.array(B)
+      P.append(r['points']);W.append(r['world']);D.append(r['deg']);K.append(r['knuckles']);U.append(r['up']);B.append(r['back'])
+  return np.array(P)*[640,480,640],np.array(W),np.concatenate([D,K],1),np.array(U),np.array(B)
 def target(D,U,B,a):
   # bends as a share; directions turned upright like the points (picture y is down, camera y is up)
-  t=[np.clip(D[:,0:1]/125,0,1.1),np.clip(D[:,1:]/235,0,1.1)]
+  t=[np.clip(D[:,0:1]/125,0,1.1),np.clip(D[:,1:5]/235,0,1.1)]
   ca,sa=np.cos(a),np.sin(a)
   for v in (U,B):
     x,y=v[:,0],-v[:,1]; t.append(np.stack([x*ca+y*sa,-x*sa+y*ca,v[:,2]],1))
+  t.append(D[:,5:]/90)          # at the knuckle: below 0 is up
   return np.concatenate(t,1)
 def net(sizes,rng): return [[rng.normal(0,np.sqrt(2/sizes[i]),(sizes[i],sizes[i+1])),np.zeros(sizes[i+1])] for i in range(len(sizes)-1)]
 def run(L,x,keep=False):
@@ -64,7 +65,7 @@ def run(L,x,keep=False):
 def train(X,T,sizes,epochs=60,seed=1,decay=2e-3,noise=.05):
   rng=np.random.default_rng(seed); mu,sd=X.mean(0),X.std(0)+1e-3; X=((X-mu)/sd).astype('f4'); T=T.astype('f4'); L=[[a.astype('f4'),b.astype('f4')] for a,b in net([X.shape[1]]+sizes+[T.shape[1]],rng)]
   M=[[np.zeros_like(p) for p in l] for l in L];V=[[np.zeros_like(p) for p in l] for l in L];step=0;n=len(X);bs=256
-  weight=np.array([1.3]+[1]*4+[.5]*6,'f4')
+  weight=np.array([1.3]+[1]*4+[.5]*6+[1.2]+[1]*4,'f4')
   for e in range(epochs):
     lr=2e-3*(.5+.5*np.cos(np.pi*e/epochs))+2e-5; o=rng.permutation(n)
     for i in range(0,n-bs+1,bs):
@@ -112,4 +113,5 @@ if __name__ == '__main__':
     X, T = both(unseen)
     y = sum(predict(m, X) for m in nets) / len(nets)
     print('films it has not seen:', unseen, 'bends off by', np.abs(y[:, :5] - T[:, :5]).mean(0).round(3), 'follows', [round(float(np.corrcoef(y[:, i], T[:, i])[0, 1]), 2) for i in range(5)])
+    print('at the knuckle, in degrees, off by', (90 * np.abs(y[:, 11:] - T[:, 11:]).mean(0)).round(1), 'follows', [round(float(np.corrcoef(y[:, i], T[:, i])[0, 1]), 2) for i in range(11, 16)])
     save(pool.map(one, [(films, s) for s in seeds]), HERE + '/../../src/reader-data.js')

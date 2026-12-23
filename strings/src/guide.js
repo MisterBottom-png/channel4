@@ -11,7 +11,7 @@ export function makeGuide() {
   const now = { what: null, t: 0, shade: 0, finger: 1 };
   let done = {}, next = null, still = 0, lost = 0, rounds = 0;
   function learn(pose) {
-    if (Math.max(...pose.curls) > 0.5) done.curl = done.pull = true;
+    if (Math.max(...pose.curls, ...(pose.lifts ?? []).map(Math.abs)) > 0.5) done.curl = done.pull = true;
     if (Math.hypot(pose.x, pose.y) > 0.15) done.move = true;
     if (Math.abs(pose.turn) > 0.12 || Math.abs(pose.tilt) > 0.12) done.turn = true;
   }

@@ -42,13 +42,14 @@ export function makePlay(rig, bond = makeBond()) {
   }
   function notes() {
     const out = [];
-    hand.now.curls.forEach((c, f) => {
+    hand.now.curls.forEach((curl, f) => {
+      const c = Math.max(curl, hand.now.lifts[f] * 0.8);      // a finger that goes up pulls too
       const speed = (c - curled[f]) / STEP;
       if (!pulled[f] && c > PLUCK.on && speed > 0) { pulled[f] = true; out.push(f); if (s.stage !== 'setdown' && s.stage !== 'dark' && s.stage !== 'broken') pluck(f, clamp((speed - PLUCK.soft) / (PLUCK.hard - PLUCK.soft), 0, 1)); }
       if (c < PLUCK.off) pulled[f] = false;
       lit[f] *= Math.exp(-STEP / 0.7);
     });
-    curled = [...hand.now.curls];
+    curled = hand.now.curls.map((c, f) => Math.max(c, hand.now.lifts[f] * 0.8));
     return out;
   }
   function listen(muscles) {
@@ -156,7 +157,7 @@ export function makePlay(rig, bond = makeBond()) {
     if (held === 1) return pose;
     const low = s.stage === 'setdown' && s.time < STORY.lower, goal = { x: 0, y: low ? -0.72 : 0.45, tilt: 0, turn: 0 };
     const to = (k) => goal[k] + (clamp(pose[k] || 0, -1, 1) - goal[k]) * held;
-    return { ...pose, x: to('x'), y: to('y'), tilt: to('tilt'), turn: to('turn'), curls: pose.curls.map((c) => c * held) };
+    return { ...pose, x: to('x'), y: to('y'), tilt: to('tilt'), turn: to('turn'), curls: pose.curls.map((c) => c * held), lifts: pose.lifts?.map((l) => l * held) };
   }
 
   function again() {

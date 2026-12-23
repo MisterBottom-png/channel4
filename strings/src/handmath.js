@@ -3,7 +3,7 @@
 import { HAND, FRONT, DANCE } from './settings.js';
 import { rad, clamp, add, sub, scale, cross, unit, qmul, turn, spin } from './math.js';
 
-export const restPose = () => ({ x: 0, y: 0, tilt: 0, turn: 0, curls: [0, 0, 0, 0, 0], present: false });
+export const restPose = () => ({ x: 0, y: 0, tilt: 0, turn: 0, curls: [0, 0, 0, 0, 0], lifts: [0, 0, 0, 0, 0], present: false });
 
 const UP = [0, 1, 0], Z = [0, 0, 1], X = [1, 0, 0], NONE = [0, 0, 0, 1];
 
@@ -22,7 +22,7 @@ export function makeHand(rig, settings = HAND) {
   // follows does not change what counts as gentle or rough.
   const felt = restPose(), feltSpeed = still();
   // The string each finger has taken in. It winds more softly than the finger moves.
-  const wound = [0, 0, 0, 0, 0], winding = [0, 0, 0, 0, 0];
+  const wound = [0, 0, 0, 0, 0], winding = [0, 0, 0, 0, 0], lifting = [0, 0, 0, 0, 0];
   const local = joints.map(() => NONE), rot = joints.map(() => NONE), pos = joints.map((j) => j.at);
   const post = { x: settings.postX, height: settings.postHeight, lean: 0, yaw: 0, roll: 0 };
   let floating = false, lift = 0, ties = [], anchors = [], before = null, drag = [0, 0], bent = [0, 0, 0, 0, 0];      // how far the figure drags the hand and its fingers
@@ -44,7 +44,9 @@ export function makeHand(rig, settings = HAND) {
       else {
         const f = Math.floor((k - 2) / 3), n = (k - 2) % 3;
         const bend = settings.fingerRest[f][n] + settings.fingerCurl[f][n] * Math.min(1, now.curls[f] + bent[f]);
-        local[k] = spin(axes[k], rad(bend));
+        // A straight finger goes up and down at its knuckle.
+        const lift = n || !now.lifts[f] ? 0 : now.lifts[f] * settings.fingerLift[now.lifts[f] > 0 ? 0 : 1];
+        local[k] = spin(axes[k], rad(bend - lift));
       }
       if (k === 0) {
         rot[0] = base;
@@ -105,6 +107,7 @@ export function makeHand(rig, settings = HAND) {
       if (pose.quick) [wound[f], winding[f]] = ease(wound[f], winding[f], clamp(pose.curls[f] || 0, 0, 1), dt, floating ? FRONT.wind : settings.quick.wind, floating ? settings.quick.maxSpeed : settings.maxSpeed);
       else { wound[f] = now.curls[f]; winding[f] = speed.curls[f]; }
     }
+    for (let f = 0; f < 5; f++) [now.lifts[f], lifting[f]] = ease(now.lifts[f], lifting[f], clamp(pose.lifts?.[f] || 0, -1, 1), dt, pose.quick ? settings.quick.lift : settings.follow, settings.quick.maxSpeed);
     now.present = pose.present;
     place();
     anchors = ties.map(skin);
@@ -116,7 +119,9 @@ export function makeHand(rig, settings = HAND) {
   }
 
   // Curling a finger takes in the strings tied to it.
-  const pullOf = (t) => (t.finger < 0 ? 0 : t.takes !== undefined ? wound[t.finger] * t.takes : wound[t.finger] * settings.pull * t.reach);
+  // In puppet mode one that goes up takes in some too, and lets out going down.
+  const pullOf = (t) => (t.finger < 0 ? 0 : curled(t) + (t.raises ? now.lifts[t.finger] * t.raises[now.lifts[t.finger] > 0 ? 0 : 1] : 0));
+  const curled = (t) => (t.takes !== undefined ? wound[t.finger] * t.takes : wound[t.finger] * settings.pull * t.reach);
 
   place();
   return {
@@ -125,7 +130,7 @@ export function makeHand(rig, settings = HAND) {
     // Back to the resting shape at once. Only for when nobody can see it.
     reset() {
       Object.assign(now, restPose()); Object.assign(felt, restPose());
-      wound.fill(0); winding.fill(0);
+      wound.fill(0); winding.fill(0); lifting.fill(0);
       Object.assign(speed, still()); Object.assign(feltSpeed, still());
       drag = [0, 0]; bent = [0, 0, 0, 0, 0]; before = null; lift = 0;
       place();
