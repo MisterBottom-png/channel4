@@ -71,6 +71,7 @@ Then open http://localhost:8000. It needs an internet connection, because the 3D
 - `data/fish.webp`: four fish, cut out of photos
 - `data/sea.json`: the shapes of the corals (one with detail, one light for far away) and how thick the fish are
 - `data/real.bin`: the shapes of the scanned cliffs, boulders and stones, made much lighter. `data/real.webp` and `realN.webp` are their skins on one sheet: colours, and bumps with how open each spot is in blue
+- `data/leaf.webp`: the leaves and twigs of the two scanned bushes (their shapes are in `real.bin`). They stand on ledges close to the way; far off the flat ones from `trees.webp` are enough
 - `data/fir.webp`: two snowy fir trees, drawn from a scanned tree
 - `data/s/`: smaller versions of the big pictures, for phones
 - the other files in `data/`: rock, pebble, sky, water and tree images
@@ -82,6 +83,7 @@ Rock scans, rock and pebble textures, trees and sky: Poly Haven (CC0). Water rip
 Materials of the rounds:
 
 - Poly Haven (CC0), scans for the first round: namaqualand_cliff_01, namaqualand_cliff_02, namaqualand_boulder_02, namaqualand_boulder_03, namaqualand_boulder_04, namaqualand_boulder_06, namaqualand_rocks_01, namaqualand_stones_01
+- Poly Haven (CC0), bushes for the first round: searsia_lucida, wild_rooibos_bush
 - Poly Haven (CC0): aerial_rocks_02, aerial_grass_rock, snow_02, coral_mud_01, sand_03, fir_sapling_medium, and the skies rocky_ridge_puresky and approaching_storm
 - ambientCG (CC0): Ice003, Lava001, Rock030
 - Smithsonian Open Access (CC0), 3D scans from the National Museum of Natural History: Acropora palmata (USNM 3968), Madrepora cytherea (USNM 229), Pseudodiploria strigosa (USNM 1137708), Pocillopora meandrina (USNM 89696), Pocillopora damicornis (USNM 46926), Leptoseris gardineri (USNM 93447), Porites compressa divaricans, Madrepora formosa (USNM 292)
