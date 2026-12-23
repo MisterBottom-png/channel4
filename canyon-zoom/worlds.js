@@ -24,17 +24,17 @@ function prism(sides, point, rough = 0) {                // a crystal (point > 0
   for (let i = 0; i < sides; i++) { const top = 1 - point * (.75 + .5 * rnd(i % sides + 9)), t2 = 1 - point * (.75 + .5 * rnd((i + 1) % sides + 9)), a = S.v(...at(i, -.3, .82)), b = S.v(...at(i + 1, -.3, .82)), c = S.v(...at(i, top, 1)), d = S.v(...at(i + 1, t2, 1)), e = S.v(.08 * (point > 0), 1, .05 * (point > 0), 1); S.i.push(a, c, b, b, c, d, c, e, d); }
   return S.done(true);
 }
-function drips(seed) {                                   // icicles that share one root, 1 long and about 1 wide. First spare number: how far down
+function drips(seed, NU = 7, NV = 9) {                                   // icicles that share one root, 1 long and about 1 wide. First spare number: how far down
   const S = new Shape(); for (let k = 0; k < 9; k++) { const a = k * 2.4 + seed, d = k ? .13 + .36 * rnd(k + seed * 20) : 0, x = Math.cos(a) * d * 1.25, z = Math.sin(a) * d * .55, L = k ? .16 + .72 * rnd(k * 3 + seed * 31) ** 1.6 : 1, r0 = .055 + .075 * Math.sqrt(L);
-    S.grid(7, 9, (u, v) => { const h = u * TAU, t = v ** .8, r = v > .999 ? 0 : r0 * (1 - t) ** .62 * (1 + .16 * Math.sin(t * L * 34 + k) + .10 * rnd(Math.round(v * 9) + k * 11)) * (1 + .35 * Math.exp(-t * L * 22)); return [x + Math.cos(h) * r + .05 * Math.sin(t * 3 + k) * t * L, .10 - t * (L + .10), z + Math.sin(h) * r, t, L, k / 9]; }); } return S.done(); }
+    S.grid(NU, NV, (u, v) => { const h = u * TAU, t = v ** .8, r = v > .999 ? 0 : r0 * (1 - t) ** .62 * (1 + .16 * Math.sin(t * L * 34 + k) + .10 * rnd(Math.round(v * 9) + k * 11)) * (1 + .35 * Math.exp(-t * L * 22)); return [x + Math.cos(h) * r + .05 * Math.sin(t * 3 + k) * t * L, .10 - t * (L + .10), z + Math.sin(h) * r, t, L, k / 9]; }); } return S.done(); }
 const tiers = (F, f, low, high) => { const T = [F.y[0] + .3]; for (let i = 0; T[T.length - 1] > .4; i++) T.push(T[T.length - 1] - (low + (high - low) * rnd(f * 9 + i + 2))); T[T.length - 1] = -2.9; return T; };       // where a fall lands on a ledge and drops again
 const slope = F => y => { const n = F.y.length; let i = 0; while (i < n - 2 && F.y[i + 1] > y) i++; const t = (F.y[i] - y) / (F.y[i] - F.y[i + 1]); return F.s[i] + (F.s[i + 1] - F.s[i]) * Math.min(1, Math.max(0, t)); };
 export function cascade(falls) {                         // running water (or lava): it leaps off each ledge in an arc and lands on the next. Spare numbers: across (-1 to 1), how far down this drop, its height, a number of its own
   const S = new Shape(), mist = []; falls.forEach((F, f) => { const T = tiers(F, f, 4, 8.5), base = slope(F); for (let k = 0; k < T.length - 1; k++) { const rim = (j, x) => j && j < T.length - 1 ? .55 * Math.sin(x * 1.9 + j * 2 + f) + .40 * Math.sin(x * 4.3 + j) : 0, top = T[k], bot = T[k + 1], H = top - bot, id = f * 7 + k, wd = F.w * (.95 + .5 * rnd(id + 40)) * (1 + .12 * k), dx = (rnd(id + 60) - .5) * F.w * .8, d0 = k ? (rnd(id + 59) - .5) * F.w * .8 : 0, sT = base(top) - .05, sB = base(bot) - .55;
       for (let h = 0; h < 2; h++) S.grid(16, 34, (u, v) => { const q = v ** 1.5 * 1.03, a = u * 2 - 1, X = d0 + (dx - d0) * sm(0, .5, q) * .7 + a * wd * (1.05 - .16 * Math.sin(q * 3) + .30 * q * q + h * .22) * (k ? 1 : .35 + .65 * sm(0, .35, q)), y = top + .06 - q * H + rim(k, X) * (1 - q) + rim(k + 1, X) * q, s = Math.min(base(Math.max(y, bot)) - .16, sT + (sB - sT) * Math.min(1, Math.sqrt(q) * 1.08)); return [F.x + X, y, -s + h * .28 - .30 * a * a, a, q, H, id + .2 + h * .5]; });
       const n = k === T.length - 2 ? 9 : 4; for (let j = 0; j < n; j++) mist.push(F.x + dx * .7 + (rnd(id * 5 + j) - .5) * wd * 2.2, bot + .15, -sB + .5, (j + rnd(id + j)) / n * .999 + (n === 4 ? 1 : 0)); } }); return { g: S.done(), mist }; }
-function icefall(falls) {                                // waterfalls that froze: tiers of ice, each a curtain of columns that ends in icicles. Spare numbers: how deep in a fold, how far down the tier, across, down
-  const S = new Shape(), NU = 104, NV = 200, wave = (x, s) => { let a = 0; for (let k = 0; k < 3; k++) a += Math.sin(x * (1.7 + k * 1.3) + s * (2.1 + k) + 1.3 * Math.sin(x * (.6 + k * .4) + s)) / (k + 1); return a / 1.83; };
+function icefall(falls, NU = 104, NV = 200) {                                // waterfalls that froze: tiers of ice, each a curtain of columns that ends in icicles. Spare numbers: how deep in a fold, how far down the tier, across, down
+  const S = new Shape(), wave = (x, s) => { let a = 0; for (let k = 0; k < 3; k++) a += Math.sin(x * (1.7 + k * 1.3) + s * (2.1 + k) + 1.3 * Math.sin(x * (.6 + k * .4) + s)) / (k + 1); return a / 1.83; };
   falls.forEach((F, f) => { const H = F.y[0], T = tiers(F, f, 5, 10), base = slope(F), wide = y => (F.w * (1.25 + .018 * (H - y)) + .30 * wave(y * .55, f) * F.w) * (.22 + .78 * sm(H + .3, H - 3.5, y)) + 1.2 * sm(2.5, -2.6, y);
     S.grid(NU, NV, (u, v) => { const y0 = H + .3 - v * (H + 3.2), a = u * 2 - 1, x = a * wide(y0) * (1 + .10 * wave(y0 * 1.7, a > 0 ? f + 3 : f + 8)) + .5 * Math.sin(y0 * .33 + f * 2), y = y0 + 1.5 * wave(x * .55, f + 11) * (1 - sm(3, -1.5, y0)) * (1 - sm(H - 2, H, y0)); let k = 0; while (k < T.length - 2 && y < T[k + 1]) k++;           // the ledges run unevenly across
       const top = T[k], bot = T[k + 1], id = f * 7 + k, q = Math.min(1, Math.max(0, (top - y) / (top - bot))), sN = base(y0), sB = base(Math.max(bot, y0 - 4));
@@ -164,9 +164,10 @@ const breathFS = `uniform float uClip,uFire;varying vec2 vQ;varying vec3 vI,vP;v
   gl_FragColor=vec4(mix(mix(vec3(3.2,1.35,.24),vec3(1.9,.33,.025),smoothstep(0.,.20,t)),vec3(.60,.05,.005),smoothstep(.25,.75,t+(.5-n)*.4))*a*uFire*mix(.60,.30,smoothstep(0.,.4,t)),1.);}`;
 
 /* ---------- building ---------- */
-export function build({ mat, cast, U, COMMON, GROW, world, river, spots, falls, night, height, sea, dragon: beast }) {
+// Each round is made when it is needed: make(w, data) is called while the round before it is running.
+export function build({ mat, cast, twin, U, COMMON, GROW, world, river, spots, falls, night, height }) {
   const { inst, shape, sq, slotA, slotB, light, uSplash, uHit, turn, path } = night.kit, C = COMMON, u = x => ({ value: x }), sets = [];
-  const put = (scene, w, g, m, order = 0) => { const o = new THREE.Mesh(g, m.in(w)); o.frustumCulled = false; o.renderOrder = order; o.userData.on = [w]; scene.add(o); return o; };
+  const put = (scene, w, g, m, order = 0) => { const o = new THREE.Mesh(g, m.in(w)); o.frustumCulled = false; o.renderOrder = order; o.userData.on = [w]; o.layers.mask = 0; scene.add(o); return o; };
   const two = { side: THREE.DoubleSide }, clip = [], uAt = u(0), uHome = u(1);          // uHome: how much is left of what flies around, 0 back at the carving
   const props = (scene, w, g, body, A, B, grow) => A.length && put(scene, w, inst(g, A.length / 4, { iM: A, iR: B }), mat((body === 'fir' ? firVS : propVS)(grow ? GROW : ''), C + HEAD + BODY[body], {}, body === 'fir' ? two : {}));
   const S = night.solid, Gl = night.glow, xs = s => river(s), CUT = 'uniform sampler2D tFir;varying vec4 vI;void main(){if(texture2D(tFir,vI.xy).a<.5)discard;gl_FragColor=vec4(1.);}', FISH = 'uniform sampler2D tFish;varying vec2 vT;void main(){if(texture2D(tFish,vT).a<.5)discard;gl_FragColor=vec4(1.);}', throws = (scene, o, fs) => o && cast(scene !== world, o, fs);
@@ -174,15 +175,19 @@ export function build({ mat, cast, U, COMMON, GROW, world, river, spots, falls, 
   // everything that hangs from or stands on the canyon: spots.down and spots.up are points on the rock, [x, y, z, how flat]
   const pick = (list, n, ok) => { const r = list.filter(ok); for (let i = r.length - 1; i > 0; i--) { const j = rnd(i + 17) * (i + 1) | 0;[r[i], r[j]] = [r[j], r[i]]; } return r.slice(0, n); };
 
+  const near = [], rings = [], seeds = []; for (let i = 0; i < 90; i++) seeds.push(rnd(i + 1), rnd(i + 101), rnd(i + 201), rnd(i + 301));           // near: what is only drawn while you are close to it
+  const crystal = prism(6, .28, .35), column = prism(6, 0, .15);
+  let nightDragon, dayDragon, bigOne, whale, uMouth, uAim, pose; const t1 = new THREE.Vector3(), t2 = new THREE.Vector3(), t3 = new THREE.Vector3(), up0 = new THREE.Vector3(0, 1, 0);
+  const make = [() => { }, () => {
   /* 1: frozen */
-  const crystal = prism(6, .28, .35), column = prism(6, 0, .15), tree = card();
+  const tree = card();
   { const sets = [0, 1, 2].map(() => [[], []]), ringed = q => q[2] < -199 && Math.hypot(q[0], q[1] - 8) < 13.5, add = (q, s, h, i) => { const [A, B] = sets[i % 3]; A.push(q[0], q[1] + .10, q[2], s); B.push(rnd(i + 5) * 6.28, h / s, rnd(i + 9), 0); };
     pick(spots.drip, 900, q => !ringed(q) && q[3] > 1.4 && q[2] < -196 && (Math.sin(q[0] * .9 + 2 * Math.sin(q[1] * .5)) + rnd(q[0] * 9 + q[1] * 5) > 1.05)).forEach((q, i) => { const h = Math.min(q[3] * .9, (.35 + 1.9 * rnd(i) ** 2.2) * (q[2] < -190 ? 1.7 : 1)); add(q, .40 + h * .34, h, i); });
     pick(spots.drip, 330, q => ringed(q) && (Math.hypot(q[0], q[1] - 8) < 11.6 || rnd(q[0] * 9 + q[2] * 7) < .06)).forEach((q, i) => { const n = .5 + .5 * Math.sin(q[0] * 1.15 + 1.7 * Math.sin(q[0] * .55 + q[2] * .4)), h = Math.min(q[3] * .75, .7 + 5.2 * n ** 2 * (.35 + .65 * rnd(i))); add(q, .55 + h * .20, h, i + 7); });
     falls.forEach((F, f) => { const base = slope(F), T = tiers(F, f, 5, 10); for (let i = 0; i < 54; i++) { const k = 1 + i % (T.length - 2), a = rnd(i * 3 + f) * 1.9 - .95, y = T[k] + 1.0 + 1.1 * Math.sin(a * 5 + k * 2); if (T.length < 3 || y < 2.2) continue;            // and under each ledge of the frozen falls
       const h = Math.min(y + 1.6, (1.0 + 3.6 * rnd(i + 70) ** 1.6) * (.7 + .3 * F.w)); add([F.x + a * F.w * 1.35, y, -base(y) + .30 + .45 * (1 - a * a)], .55 + h * .24, h, i + f); } });
-    sets.forEach(([A, B], k) => props(world, 1, drips(k), 'drip', A, B, true)); }
-  put(world, 1, icefall(falls), mat(icefallVS, C + ICE + icefallFS, {}, two));
+    sets.forEach(([A, B], k) => { const o = props(world, 1, drips(k), 'drip', A, B, true), thin = inst(drips(k, 4, 5), A.length / 4, {}); for (const n of ['iM', 'iR']) thin.setAttribute(n, o.geometry.attributes[n]); twin(o, thin, 150); }); }
+  twin(put(world, 1, icefall(falls), mat(icefallVS, C + ICE + icefallFS, {}, two)), icefall(falls, 52, 80), 130);
   { const A = [], B = [], add = (x, z, s, i) => { if (Math.abs(x - xs(-z)) < 3.2 + s) return; A.push(x, -2.60 - s * .02, z, s); B.push(rnd(i + 3) * 6.28, .16 + .12 * rnd(i + 4), rnd(i + 5), (rnd(i + 6) - .5) * 1.25); };       // slabs of ice, pushed up where the plates meet and piled at the foot of the arch
     for (const [z0, k, n, big] of [[-128, .30, 34, 1.5], [-150, -.42, 46, 2.0], [-168, .22, 52, 2.3], [-184, -.18, 60, 2.5]]) for (let i = 0; i < n; i++) { const x = (i / n - .5) * 84 + rnd(i + z0) * 3; add(x, z0 + x * k + 2.4 * Math.sin(x * .35) + 1.6 * rnd(i * 3 + n), big * (.35 + .75 * rnd(i + n) ** 1.6), i + n * 7); }
     for (let i = 0; i < 110; i++) { const x = (rnd(i + 900) - .5) * 92, s = .7 + 2.1 * rnd(i + 910) ** 1.5; add(x, -198.5 + 3.2 * rnd(i + 920) - (Math.abs(x) < 9 ? 1 : 0), s, i + 900); }
@@ -197,18 +202,18 @@ export function build({ mat, cast, U, COMMON, GROW, world, river, spots, falls, 
     throws(S, props(S, 1, tree, 'fir', F, FB), CUT); }
   throws(S, put(S, 1, slotA(flower()), mat(flowerVS, C + flowerFS)));
   put(Gl, 1, slotB(sq), mat(flakeVS, C + flakeFS, {}, light));
-  const seeds = []; for (let i = 0; i < 90; i++) seeds.push(rnd(i + 1), rnd(i + 101), rnd(i + 201), rnd(i + 301));
   throws(S, put(S, 1, inst(lump(1), 90, { iS: seeds }), mat(chunkVS, C + HEAD + BODY.ice, { uSplash })));
 
+  }, sea => {
   /* 2: under the sea */
-  const bin = Uint8Array.from(atob(sea.b64), c => c.charCodeAt(0)).buffer, near = [];                                // near: what is only drawn while you are close to it
+  const bin = sea.bin.buffer;
   const corals = ['hi', 'lo'].map(key => sea.parts.map(({ [key]: { v, i } }) => { const a = new Int16Array(bin, v[0], v[1] * 6), p = [], t = [], g = new THREE.BufferGeometry(); for (let j = 0; j < v[1]; j++) { p.push(a[j * 6] / 32000, a[j * 6 + 1] / 32000, a[j * 6 + 2] / 32000); t.push((a[j * 6 + 4] & 65535) / 65535, (a[j * 6 + 5] & 65535) / 65535); }
     g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('aT', new THREE.Float32BufferAttribute(t, 2)); g.setIndex(new THREE.BufferAttribute(new Uint16Array(bin, i[0], i[1]), 1)); return g; }));                                         // lo: a light version for small and far ones
   // elkhorn, table, brain, cauliflower, bushy, leafy, finger, staghorn: how often, how big, how deep it sits
   const KIND = [[.10, 1.5, .02], [.13, 1.7, .02], [.15, 1.0, .14], [.14, .8, .08], [.12, .8, .05], [.10, .9, .04], [.10, .8, .05], [.16, 1.3, .06]];
   const head = (L, x, y, z, R, k) => { const n = 6 + 7 * R | 0; for (let i = 0; i < n; i++) { const a = i * 2.39996 + rnd(k) * 6, d = R * Math.sqrt(i / n) * (.8 + .4 * rnd(k + i)), t = d / R; L.push([x + Math.cos(a) * d, y + .16 * R * (1 - t * t), z + Math.sin(a) * d, (.95 - .55 * t) * (.6 + .6 * rnd(k * 3 + i)) * (.55 + .25 * R)]); } };       // many corals growing together, big ones in the middle
   const reef = (scene, list, grow) => { const sets = {}, m = mat(coralVS(grow ? GROW : ''), C + coralFS); list.forEach(([x, y, z, big, turn, lean], i) => { let k = 0, r = rnd(Math.floor(x * .35) * 7 + Math.floor(z * .35) * 13) * .55 + rnd(i + 41) * .45; while (k < 7 && r > KIND[k][0]) r -= KIND[k++][0]; const s = KIND[k][1] * big, o = sets[Math.floor(z / 14) + '/' + k + (s < .45)] ||= { k, small: s < .45, a: [], b: [], z0: 1e9, z1: -1e9 }; o.a.push(x, y - KIND[k][2] * s, z, s); o.b.push(turn ?? rnd(i + 1) * TAU, .85 + .35 * rnd(i + 2), (rnd(Math.floor(x * .5) * 3 + Math.floor(z * .4) * 17 + k) * .7 + rnd(i + 3) * .3), lean ?? (rnd(i + 4) - .5) * .35); o.z0 = Math.min(o.z0, z); o.z1 = Math.max(o.z1, z); });
-    for (const o of Object.values(sets)) { const e = (o.small ? [1] : [0, 1]).map(q => throws(scene, put(scene, 2, inst(corals[q][o.k], o.a.length / 4, { iM: o.a, iR: o.b }), m))); near.push([scene, e, o.z0, o.z1]); } };
+    for (const o of Object.values(sets)) { const e = (o.small ? [1] : [0, 1]).map(q => put(scene, 2, inst(corals[q][o.k], o.a.length / 4, { iM: o.a, iR: o.b }), m)), dim = { geometry: e[e.length - 1].geometry, material: m, userData: e[0].userData, visible: false }; throws(scene, dim); near.push([scene, e, o.z0, o.z1, dim]); } };      // the light version throws the shadow, nobody can tell
   { const out = q => { const l = Math.hypot(q[3], q[4]) || 1; return [q[3] / l, q[4] / l]; }, free = ([x, y, z, s]) => Math.abs(x - xs(-z)) > .8 + s * .9 || y + s < height(-z) - .7, L = pick(spots.up, 420, q => q[1] < 6 && q[2] < -8).map((q, i) => [q[0], q[1], q[2], .45 + 1.1 * rnd(i) ** 2]);
     pick(spots.side, 620, q => q[1] < 4 && q[1] > -2.3 && q[2] < -6).forEach((q, i) => { const [a, b] = out(q); L.push([q[0] - a * .06, q[1] - .05, q[2] - b * .06, (.30 + .75 * rnd(i + 300) ** 2) * (q[2] < -44 ? 1.4 : 1), Math.atan2(b, -a), .35 + .6 * rnd(i + 31)]); });                                       // on the walls, leaning out
     pick(spots.side, 760, q => q[1] < -1.2 && q[2] < -5).forEach((q, i) => { const [a, b] = out(q), d = .1 + 1.5 * rnd(i + 77) ** 2; L.push([q[0] + a * d, -2.62, q[2] + b * d, (.25 + .8 * rnd(i + 500) ** 2) * (q[2] < -44 ? 1.5 : 1)]); });                                                             // along the foot of the walls
@@ -217,7 +222,7 @@ export function build({ mat, cast, U, COMMON, GROW, world, river, spots, falls, 
     reef(world, L.filter(free), true); }
   { const ASP = .6, NX = 16, NY = 8, fish = sea.fish.map(({ t, a }, k) => { const S = new Shape(), T = []; for (const s of [1, -1]) { const o = S.n; for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) { S.v(i / NX - .5, (.5 - j / NY) * ASP, s * (t[j][i] + .0015)); T.push((i / NX * .992 + .004 + k % 2) / 2, 1 - (j / NY * .992 + .004 + (k >> 1)) / 2); } for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) if (a[j][i]) { const p = o + j * (NX + 1) + i, q = p + 1, r = p + NX + 1, u = r + 1; s > 0 ? S.i.push(p, r, q, q, r, u) : S.i.push(p, q, r, q, u, r); } } const g = S.done(); g.setAttribute('aT', new THREE.Float32BufferAttribute(T, 2)); return g; });
     // [kind, x, y, z, how wide the circle, how many, how long]. Kinds: snapper, butterflyfish, sergeant, trevally
-    const m = mat(fishVS, C + fishFS, { uHome }, two), shoal = (scene, list) => fish.forEach((g, k) => { const A = [], B = []; list.forEach(([f, x, y, z, r, n, s], j) => { if (f === k) for (let i = 0; i < n; i++) { A.push(x, y, z, r + (j % 2 ? .011 : .001)); B.push((i + rnd(j * 99 + i)) / n, rnd(j * 77 + i + 5), rnd(j * 55 + i + 9), s * (.8 + .4 * rnd(i + j))); } }); if (A.length) throws(scene, put(scene, 2, inst(g, A.length / 4, { iM: A, iR: B }), m), FISH); });
+    const m = mat(fishVS, C + fishFS, { uHome }, two), shoal = (scene, list) => list.forEach(([f, x, y, z, r, n, s], j) => { const A = [], B = [], g = fish[f]; for (let i = 0; i < n; i++) { A.push(x, y, z, r + (j % 2 ? .011 : .001)); B.push((i + rnd(j * 99 + i)) / n, rnd(j * 77 + i + 5), rnd(j * 55 + i + 9), s * (.8 + .4 * rnd(i + j))); } const o = put(scene, 2, inst(g, n, { iM: A, iR: B }), m), dim = { geometry: o.geometry, material: m, userData: o.userData, visible: false }, R = r * 1.5 + 2; throws(scene, dim, FISH); near.push([scene, [o], z - R, z + R, dim]); });
     shoal(world, [[2, 20, 1.3, .3, 1.5, 12, .17], [1, 27, -1.3, -.2, 1.1, 5, .20], [0, 36, 1.3, .7, 2.2, 46, .26], [1, 48, -1.7, -.7, 1.3, 6, .24], [2, 56, 1.5, .2, 2.2, 26, .22], [0, 72, -1.8, 1.4, 2.9, 64, .30], [1, 84, 2.4, -.8, 1.5, 7, .28], [3, 98, 1.5, 2.6, 4.2, 14, .72], [0, 118, -3, .6, 3.8, 84, .34], [2, 132, 4, -.4, 3.0, 34, .27], [1, 142, -5, -1.0, 2.0, 9, .30], [3, 160, 0, 4.4, 7.0, 22, .95], [0, 178, 5, 1.0, 4.6, 90, .36], [2, 196, -5, .4, 3.6, 40, .30]].map(([f, s, dx, dy, r, n, l]) => [f, xs(s) + dx, height(s) + dy, -s - 4, r, n, l]));
     shoal(S, [[0, -6, 0, 92, 4, 80, .36], [2, 8, 1, 76, 3.6, 40, .32], [3, -4, 7, 48, 7, 26, 1.0], [0, 9, 0, 32, 4.4, 80, .36], [1, -7, -2.4, 60, 2.2, 10, .32], [1, 4, -2.2, 20, 1.8, 8, .30], [0, 0, .4, -5.2, 5.6, 70, .32], [3, 26, 12, 50, 10, 24, 1.1]]); }
   { const M = new Shape(), N = 22, le = x => -.40 + .10 * sm(0, .16, x) + .40 * x ** 1.55 + .12 * sm(.8, 1, x), te = x => .40 - .30 * sm(0, .30, x) + .15 * x ** 2.2;                                      // the manta: front and back edge of the wing, x from the middle to the tip
@@ -231,8 +236,9 @@ export function build({ mat, cast, U, COMMON, GROW, world, river, spots, falls, 
     [[0, 9, -19, 1.5, 90, 1, .2], [1, 10, 22, 2.5, 76, 2, .5], [2, 8, -17, -.5, 62, 4, .8], [3, 12, 24, 4, 48, 5, .1], [0, 11, -23, 3, 28, 3, .4], [2, 12, 22, 2, 14, 1, .9], [1, 24, -44, 8, -26, 2, .3], [3, 26, 40, 9, -44, 5, .6], [2, 7, 13, -2.4, 101, 2, .7]].forEach(I => clip.push([2, I])); }
   { const T = new Shape(); for (let i = 0; i < 46; i++) { const l = i < 22 ? 1 : i < 36 ? .6 : .2, a = i * 2.39996; T.grid(6, 8, (h, v) => [Math.cos(h * TAU) * .05, 0, Math.sin(h * TAU) * .05, [0, .2, .42, .62, .78, .87, .93, .98, 1][Math.round(v * 8)], a, l], true); } const g = T.done(), n = g.attributes.normal, p = g.attributes.position; for (let i = 0; i < p.count; i++) n.setXYZ(i, p.getX(i) * 20, .1, p.getZ(i) * 20); put(S, 2, slotA(g), mat(anemVS, C + anemFS, {}, two)); }
 
-  const bigOne = { value: new THREE.Matrix4() }; throws(world, put(world, 2, ...night.kit.whale(bigOne)));         // by day a whale circles in front of the ring, and rises to let you pass below
+  bigOne = { value: new THREE.Matrix4() }; whale = throws(world, put(world, 2, ...night.kit.whale(bigOne)));         // by day a whale circles in front of the ring, high enough to let you pass below
 
+  }, beast => {
   /* 3: fire */
   const spurts = (scene, list) => { const A = [], B = []; list.forEach(([x, y, z, p], k) => { for (let i = 0; i < 46; i++) { A.push(x, y, z, p); B.push(rnd(k * 50 + i), rnd(k * 51 + i + 9), rnd(k * 53 + i + 19), rnd(k * 57 + i + 29)); } }); put(scene, 3, inst(sq, A.length / 4, { iM: A, iS: B }), mat(spurtVS, C + spurtFS, { uHome }, light), 7); };
   spurts(world, [16, 27, 40, 55, 70, 88, 108, 124, 140, 158, 176, 192].map((s, i) => [xs(s) + (i % 2 ? 1 : -1) * (s < 100 ? 1.5 : 7), -2.6, -s, s < 100 ? .8 : 2.2]));
@@ -241,12 +247,11 @@ export function build({ mat, cast, U, COMMON, GROW, world, river, spots, falls, 
     [[1, 16, -30, -3.6, 60, 2, .3], [3, 15, 31, -3.4, 30, 1, .6], [0, 24, -42, -3, -34, 2, .3], [2, 26, 44, -3, -52, 5, .6]].forEach(I => clip.push([3, I])); }
   put(Gl, 3, slotA(sq), mat(flameVS, C + flameFS, {}, light));
   { const L = new Shape(); L.grid(18, 12, (a, v) => { const r = v < .98 ? .50 + .34 * Math.sin(Math.min(1, v * 1.25) * 1.75) - (v > .72 ? (v - .72) ** 2 * 9.5 : 0) : .02, h = a * TAU; return [Math.sin(h) * r, v * 1.7 - .8, Math.cos(h) * r, a, v]; }); put(S, 3, slotB(L.done()), mat(lampVS, C + lampFS, {}, two)); }
-  throws(S, put(S, 3, inst(lump(2), 90, { iS: seeds }), mat(chunkVS, C + HEAD + BODY.rock, { uSplash })));
   // the dragon: one body, two places
   const dragon = (scene, big) => { const D = { big, uSpine: u(Array.from({ length: NS }, () => new THREE.Vector3())), uUp: u(Array.from({ length: NS }, () => new THREE.Vector3(0, 1, 0))), uWing: u(1), uJaw: u(0), uFire: u(0) }; const uni = { uStep: u(beast.st), uSpine: D.uSpine, uUp: D.uUp, uBig: u(big), uWing: D.uWing, uJaw: D.uJaw, uFire: D.uFire, uHit }; D.o = throws(scene, put(scene, 3, beast.g, mat(dragonVS, C + dragonFS, uni, two))); return D; };
-  const nightDragon = dragon(S, 1.12), dayDragon = dragon(world, 1.10), t1 = new THREE.Vector3(), t2 = new THREE.Vector3(), t3 = new THREE.Vector3(), sky = new THREE.Vector3(0, 1, 0), uMouth = u(new THREE.Vector3()), uAim = u(new THREE.Vector3(0, 0, 1));
+  nightDragon = dragon(S, 1.12); dayDragon = dragon(world, 1.4); uMouth = u(new THREE.Vector3()); uAim = u(new THREE.Vector3(0, 0, 1));
   { const F = []; for (let i = 0; i < 150; i++) F.push(rnd(i), rnd(i + 200), rnd(i + 400), (i + rnd(i + 600)) / 150); const o = put(Gl, 3, inst(sq, 150, { iS: F }), mat(breathVS, C + breathFS, { uMouth, uAim, uFire: nightDragon.uFire }, light), 9); nightDragon.breath = o; }
-  function pose(D, way, at, step, time, up) {             // lay the spine along the way, starting at the head, then let the neck, the body and the tail move
+  pose = (D, way, at, step, time, up) => {             // lay the spine along the way, starting at the head, then let the neck, the body and the tail move
     const P = D.uSpine.value, Q = D.uUp.value, gap = GAP * D.big; let a = at, run = 0; way(a, P[0]); t1.copy(P[0]);
     for (let i = 1; i < NS; i++) { let guard = 60; for (;;) { way(a + step, t2); const d = t1.distanceTo(t2); if (run + d < gap && guard--) { run += d; a += step; t1.copy(t2); continue; } const f = Math.min(1, (gap - run) / Math.max(d, 1e-4)); P[i].lerpVectors(t1, t2, f); a += step * f; t1.copy(P[i]); run = 0; break; } }
     t3.copy(up); for (let i = NS - 1; i >= 0; i--) { const A = P[Math.max(0, i - 1)], B = P[Math.min(NS - 1, i + 1)]; t2.subVectors(A, B).normalize(); t3.lerp(up, .10 * (1 - Math.abs(t2.y))); t3.addScaledVector(t2, -t3.dot(t2)); if (t3.lengthSq() < 1e-3) t3.set(0, 0, 1); t3.normalize(); Q[i].copy(t3); }
@@ -255,31 +260,33 @@ export function build({ mat, cast, U, COMMON, GROW, world, river, spots, falls, 
     for (let i = 0; i < NS; i++) P[i].add(D.off[i]);
     t1.subVectors(P[5], P[7]).normalize(); t3.copy(t1).sub(Q[5]).setY(0).normalize(); t3.y = -.20 + .15 * t1.y; t3.normalize();       // the neck bends until the head looks ahead
     for (let i = 5; i >= 0; i--) { t2.copy(t1).lerp(t3, sm(-1, 6, 6 - i) * .92).normalize(); P[i].copy(P[i + 1]).addScaledVector(t2, gap); Q[i].addScaledVector(t2, -Q[i].dot(t2)).normalize(); }
-  }
+  };
   for (const D of [nightDragon, dayDragon]) D.off = Array.from({ length: NS }, () => new THREE.Vector3());
 
+  }, () => {
   /* 4: light */
-  const hoop = new THREE.TorusGeometry(1, .011, 8, 84), rings = [], RA = [], RB = [], NA = [], NB = [];
+  const hoop = new THREE.TorusGeometry(1, .011, 8, 84), RA = [], RB = [], NA = [], NB = [];
   for (let s = 13, i = 0; s < 210; s += 6.6, i++) { rings.push(s); RA.push(xs(s), height(s), -s, s < 110 ? 1.75 : 2.6); RB.push(i, s, (xs(s + 2) - xs(s - 2)) / 4, (height(s + 2) - height(s - 2)) / 4); }
   for (let d = 114, i = 0; d > 12; d -= 6.8, i++) { rings.push(342 - d); const p = path(d), a = path(d - 2), b = path(d + 2); NA.push(p[0], p[1], d, 2.7); NB.push(i, 342 - d, (a[0] - b[0]) / 4, (a[1] - b[1]) / 4); }
   put(world, 4, inst(hoop, RA.length / 4, { iM: RA, iR: RB }), mat(ringVS, C + ringFS, { uAt }, light), 8); put(Gl, 4, inst(hoop, NA.length / 4, { iM: NA, iR: NB }), mat(ringVS, C + ringFS, { uAt }, light));
   { const box = new THREE.BoxGeometry(2, 2, 2); put(Gl, 4, slotB(box), mat(cubeVS, C + cubeFS, {}, light)); }
 
+  }];
   // islands standing in the ice, the sand and the lava
-  for (let w = 1; w < 4; w++) for (let k = 0; k < 4; k++) { const A = [], B = []; clip.forEach(([v, I], i) => { if (v === w && I[0] === k) { A.push(I[2], I[3], I[4], I[1]); B.push(I[5], rnd(i), I[6], 0); } }); if (A.length) night.isles(w, k, A, B); }
+  const islands = w => { for (let k = 0; k < 4; k++) { const A = [], B = []; clip.forEach(([v, I], i) => { if (v === w && I[0] === k) { A.push(I[2], I[3], I[4], I[1]); B.push(I[5], rnd(i), I[6], 0); } }); if (A.length) night.isles(w, k, A, B); } };
 
   return {
-    rings, dragon: dayDragon,
+    rings, get dragon() { return dayDragon; }, make(w, data) { make[w](data); islands(w); },
     move(w, s, ph, time, ways) {
-      if (w === 2) { const z = s < 222 ? -s : 342 - s; for (const [scene, e, a, b] of near) { const on = (scene === world) === s < 222 && a < z + 2 && b > z - 78, d = z - b, close = d < 13; e.forEach((o, i) => { o.visible = on && (e.length < 2 || (i === 0) === close); o.renderOrder = Math.max(0, d) * .001; }); } }
+      if (w === 2) { const z = s < 222 ? -s : 342 - s; for (const [scene, e, a, b, dim] of near) { const on = (scene === world) === s < 222 && a < z + 2 && b > z - 78, d = z - b; e.forEach((o, i) => { o.visible = on && (e.length < 2 || (i === 0) === d < 13); o.renderOrder = Math.max(0, d) * .001; }); dim.visible = on && d < 48; } }
       uAt.value = s; uHome.value = s < 222 ? 1 : U.uNight.value ** 2;
-      if (w === 2 && s > 60 && s < 222) { const a = -time * .055 + 2.2, near = Math.min(1, Math.max(0, (s - 118) / 42)), y = 4.5 + Math.sin(time * .1) * 1.5 + 11.5 * near * near * (3 - 2 * near); t1.set(Math.cos(a) * 17, y, -176 + Math.sin(a) * 21); t2.set(Math.cos(a - .05) * 17, y, -176 + Math.sin(a - .05) * 21); t3.set(-.18 * Math.cos(a), 1, 0); bigOne.value.lookAt(t1, t2, t3).scale(t3.set(2.5, 2.5, 2.5)).setPosition(t1); }
+      if (w === 2 && (whale.visible = s > 60 && s < 222)) { const a = -time * .055 + 2.2, y = 15.5 + Math.sin(time * .1) * 1.5; t1.set(Math.cos(a) * 17, y, -176 + Math.sin(a) * 21); t2.set(Math.cos(a - .05) * 17, y, -176 + Math.sin(a - .05) * 21); t3.set(-.18 * Math.cos(a), 1, 0); bigOne.value.lookAt(t1, t2, t3).scale(t3.set(2.5, 2.5, 2.5)).setPosition(t1); }      // it swims by itself, however you scroll
       if (w === 3) {
-        if (s > 150) {                                    // it comes out of the lava with its wings folded, opens them, breathes fire, and flies over you
-          const D = nightDragon, fire = sm(75.5, 73, ph) * (1 - sm(66, 64, ph)); D.uWing.value = sm(86, 78, ph); pose(D, (a, o) => { ways.dragon(a, o); o.x += night.side * 1.5 * sm(52, 60, a); return o; }, ph, .14, time, sky); D.uFire.value = fire * (.86 + .14 * Math.sin(time * 9)); D.uJaw.value = .05 + .04 * Math.sin(time * .9) + .42 * Math.max(fire, sm(79, 76, ph) * (1 - sm(64, 60, ph)) * .7, sm(35, 33, ph) * (1 - sm(30, 28, ph)));
+        nightDragon.o.visible = s >= 222; if (s >= 222) {   // the same dragon follows you through the ring: out of the dark sun, down to the lava, where it breathes fire, and over your head
+          const D = nightDragon, fire = sm(75.5, 73, ph) * (1 - sm(66, 64, ph)); pose(D, (a, o) => { ways.dragon(a, o); o.x += night.side * 1.5 * sm(52, 60, a); return o; }, ph, .14, time, up0); D.uFire.value = fire * (.86 + .14 * Math.sin(time * 9)); D.uJaw.value = .05 + .04 * Math.sin(time * .9) + .42 * Math.max(fire, sm(79, 76, ph) * (1 - sm(64, 60, ph)) * .7, sm(35, 33, ph) * (1 - sm(30, 28, ph)));
           const P = D.uSpine.value; uAim.value.subVectors(P[0], P[1]).normalize(); uMouth.value.copy(P[0]).addScaledVector(uAim.value, 1.7 * D.big).addScaledVector(D.uUp.value[0], .12 * D.big); uAim.value.y -= .28; uAim.value.x += .42 + .25 * Math.sin(time * .7); uAim.value.normalize(); D.breath.visible = fire > .01;
         }
-        const D = dayDragon; D.o.visible = s > 70 && s < 222; if (D.o.visible) { const c = time * .16; t3.set(-.55 * Math.cos(c), 1, -.55 * Math.sin(c)); pose(D, (a, o) => o.set(Math.cos(a) * 25, 25 + 2.5 * Math.sin(a * 2), -210 + Math.sin(a) * 20), -c, .012, time, D.lean = (D.lean || new THREE.Vector3()).copy(t3)); }
+        const D = dayDragon; /* a circle behind the arch, wide enough that no wing ever touches stone */ D.o.visible = s > 70 && s < 222; if (D.o.visible) { const c = time * .19; t3.set(-.75 * Math.cos(c), 1, .75 * Math.sin(c)); pose(D, (a, o) => o.set(2 + Math.cos(a) * 46, 50 - 11 * Math.sin(a), -276 + Math.sin(a) * 30), -c, .008, time, D.lean = (D.lean || new THREE.Vector3()).copy(t3)); }
       }
     }
   };

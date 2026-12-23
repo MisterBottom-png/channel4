@@ -3,8 +3,8 @@
 import * as THREE from 'three';
 import { MeshoptDecoder } from 'meshopt';
 
-export async function model(json) {
-  const J = JSON.parse(json), buf = Uint8Array.from(atob(J.b64), c => c.charCodeAt(0)), v = new Uint8Array(J.nv * 20), ix = new Uint8Array(J.ni * 4); await MeshoptDecoder.ready;
+export async function model(J) {
+  const buf = J.bin, v = new Uint8Array(J.nv * 20), ix = new Uint8Array(J.ni * 4); await MeshoptDecoder.ready;
   MeshoptDecoder.decodeGltfBuffer(v, J.nv, 20, buf.subarray(0, J.v), 'ATTRIBUTES'); MeshoptDecoder.decodeGltfBuffer(ix, J.ni, 4, buf.subarray(J.v), 'TRIANGLES');
   const g = new THREE.BufferGeometry(), at = (B, w, n, o, norm) => new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(new B(v.buffer), w), n, o, norm);
   g.setAttribute('aP', at(Int16Array, 10, 4, 0, false)); g.setAttribute('aN', at(Int8Array, 20, 3, 8, true)); g.setAttribute('aUV', at(Uint16Array, 10, 2, 6, true)); g.setAttribute('aK', at(Uint8Array, 20, 3, 16, true));
@@ -28,7 +28,7 @@ void main(){vec3 q=aP.xyz*uStep,n=aN;float at=aP.w/500.,w=aK.y,s=sign(q.x);vQ=q;
     q=mix(q,vec3(s*(r.x+1.2),r.y+1.,r.z+8.54),w);n=normalize(mix(n,vec3(m.x*s,m.yz),w));}
   float f=clamp(at/${GAP},0.,${(NS - 2.01).toFixed(2)});int i=int(f);float k=fract(f);vec3 a=uSpine[i],b=uSpine[i+1],c=uSpine[min(i+2,${NS - 1})],o=uSpine[max(i-1,0)],p=mix(a,b,k);vec3 T=normalize(mix(o-b,a-c,k)),U=normalize(mix(uUp[i],uUp[i+1],k)),S=normalize(cross(T,U));U=cross(S,T);
   vP=p+(S*q.x+U*q.y-T*(q.z-at))*uBig;vN=normalize(S*n.x+U*n.y-T*n.z);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
-export const dragonFS = LEAN + `uniform sampler2D tSkin,tSkinN;uniform float uClip,uHit,uFire;varying vec3 vP,vN,vQ;varying vec2 vUV;varying vec4 vI;void main(){if(vP.y<uClip)discard;
+export const dragonFS = LEAN + `uniform sampler2D tSkin,tSkinN;uniform float uClip,uHit,uFire;varying vec3 vP,vN,vQ;varying vec2 vUV;varying vec4 vI;void main(){if(vP.y<uClip||port(vP)<0.)discard;
   vec3 V=normalize(uCam-vP),n=normalize(vN),back=normalize(vec3(.15,.55,-1.)),a;if(!gl_FrontFacing)n=-n;float part=vI.x+.02,wing=vI.z,fl=exp(-max(uTime-uHit,0.)*.7)*step(uHit,uTime),run=pow(.5+.5*sin(vI.y*.42+uTime*2.),5.),sh=live(vP+n*.12),open=1.,gloss=.35;
   vec3 glow=vec3(0.);
   if(part<3.){vec4 m=texture2D(tSkinN,vUV);a=texture2D(tSkin,vUV).rgb;float fine=smoothstep(60.,14.,length(vP-uCam));n=lean(n,vP,vUV,(m.xy*2.-1.)*(gl_FrontFacing?1.35:-1.35));open=m.z*m.z;

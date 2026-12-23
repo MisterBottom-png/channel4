@@ -203,12 +203,12 @@ void main(){int i=int(iS.x+.5);vec4 b=uF[i];float t=uTime-b.w,on=step(0.,t)*step
 const flyFS = C => C + `varying vec3 vP,vC,vN;void main(){gl_FragColor=vec4(air(vC*(.42+.35*abs(vN.y))+vC*vec3(1.,.6,.25)*.25,vP),1.);}`;
 const glowFS = `precision highp float;uniform float uClip;varying vec2 vQ;varying vec3 vC,vP;void main(){float r=dot(vQ,vQ);if(r>1.||vP.y<max(uClip,${Y}))discard;gl_FragColor=vec4(vC*(exp(-r*5.)*.35+exp(-r*60.)*1.6)*(1.-r)*(WORLD==2?smoothstep(${Y},${Y}+2.2,vP.y):1.),1.);}`;                  // under water it fades out toward the sand
 
-export async function build(json, beast, gl, mat, cast, U, COMMON, tTree) {
-  const J = JSON.parse(json), buf = Uint8Array.from(atob(J.b64), c => c.charCodeAt(0)); await MeshoptDecoder.ready;
+export async function build(J, beast, gl, mat, cast, U, COMMON, tTree) {
+  const buf = J.bin; await MeshoptDecoder.ready;
   const solid = new THREE.Scene(), glow = new THREE.Scene(), u = x => ({ value: x }), uMir = u(new THREE.Matrix4()), uWhale = u(new THREE.Matrix4()), uSplash = u(new THREE.Vector4()), uDeep = u(new THREE.Vector3()), uHit = u(-99);
   const HOME = [0, 4];                                   // the floating islands and the flowers belong to the first and the last round
   let LA, LB, JA, JB, lotus, bells, jellyShape;
-  const add = (scene, g, m, order = 0, on) => { const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.renderOrder = order; if (on) o.userData.on = on; scene.add(o); return o; };
+  const add = (scene, g, m, order = 0, on) => { const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.renderOrder = order; if (on) { o.userData.on = on; o.layers.mask = 0; } scene.add(o); return o; };
   const inst = (g, n, sets) => { const o = new THREE.InstancedBufferGeometry(); o.index = g.index; for (const k in g.attributes) o.setAttribute(k, g.attributes[k]); for (const k in sets) o.setAttribute(k, new THREE.InstancedBufferAttribute(new Float32Array(sets[k]), sets[k].length / n)); o.instanceCount = n; return o; };
   const slot = (g, from) => { const o = new THREE.InstancedBufferGeometry(); o.index = g.index; for (const k in g.attributes) o.setAttribute(k, g.attributes[k]); for (const k of ['iM', 'iR', 'iT']) o.setAttribute(k, from.attributes[k]); o.instanceCount = from.instanceCount; return o; };   // other shapes in the same places
   const light = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide };
@@ -307,11 +307,12 @@ export async function build(json, beast, gl, mat, cast, U, COMMON, tTree) {
     // The whale waits under the lake, jumps, and swims over the visitor. ph is where it is on its way, in the same metres as d.
     // Once it has jumped it keeps going by itself, even if the visitor stops scrolling.
     move(d, time) {
-      const dt = Math.min(.1, Math.max(0, time - lastT)); lastT = time; if (d > 93) ph = d; else { ph = Math.min(ph > 93 ? 93 : ph, d); if (ph < 90 && ph > 14) ph -= dt * 4.2; }
+      const gone = time - lastT, dt = Math.min(.1, Math.max(0, gone)); lastT = time; if (d > 118 || gone <= 0 || gone > .5) ph = d; else ph = Math.max(Math.min(ph, d), ph - dt * 15);      // it may hurry to keep up with you, but never faster than a big animal can
+      if (ph < (place === 0 || place === 1 || place === 4 ? 90 : 118) && ph > 14) ph -= dt * 4.2;
       whales.forEach(({ w, o }, i) => { if (!o.visible) return; const [late, x, y, z, k] = POD[place === 2 ? i + 3 : i], a = ph + late; whaleAt(a, pos, WAYS[place]); whaleAt(a - .6, ahead, WAYS[place]); up.set(Math.sin(a * .11 + i) * .20, 1, 0); m.lookAt(pos, ahead, up); w.value.copy(m).scale(up.set(k, k, k)).setPosition(pos.add(up.set(x + world.side * sm(50, 64, a), y, z))); });
-      const t = place === 2 ? -9 : (BREACH - ph) / 4.2; const sx = world.side - (place === 3 ? 2 : 10); uSplash.value.set(sx, NIGHTW, 27, t); ringAt(6, sx, 27, t, 3.2); ringAt(7, sx + 1, 30, t - 2.4, 2.6);
-      uDeep.value.set(world.side - 11, 24, (place === 2 ? 0 : sm(99, 86, ph)) * (1 - sm(BREACH, BREACH - 9, ph))); world.lift = .44 * bump(ph, 67, 8);
-      const cross = at => before > at && ph <= at && before - ph < 14; if (world.event && dt > 0) { const song = place === 3 ? 'roar' : 'whale'; if (cross(92)) world.event(song, place === 3 ? .5 : 1); if (place === 2 ? cross(66) : cross(BREACH)) world.event(place === 2 ? 'whale' : 'splash', 1); if (place === 3 && cross(72)) world.event('roar', 1); if (cross(32)) world.event(song, .55); } before = ph;
+      const t = place === 2 || place === 3 ? -9 : (BREACH - ph) / 4.2; const sx = world.side - 10; uSplash.value.set(sx, NIGHTW, 27, t); ringAt(6, sx, 27, t, 3.2); ringAt(7, sx + 1, 30, t - 2.4, 2.6);
+      uDeep.value.set(world.side - 11, 24, (place === 2 || place === 3 ? 0 : sm(99, 86, ph)) * (1 - sm(BREACH, BREACH - 9, ph))); world.lift = .44 * bump(ph, 67, 8);
+      const cross = at => before > at && ph <= at && before - ph < 14; if (world.event && dt > 0) { const song = place === 3 ? 'roar' : 'whale'; if (cross(92)) world.event(song, place === 3 ? .5 : 1); if (place === 2 ? cross(66) : place !== 3 && cross(BREACH)) world.event(place === 2 ? 'whale' : 'splash', 1); if (place === 3 && cross(72)) world.event('roar', 1); if (cross(32)) world.event(song, .55); } before = ph;
     },
     // What is under the finger? Lights it up, unless we are only looking.
     touch(eye, v, t, look, evening) {
@@ -334,9 +335,9 @@ export async function build(json, beast, gl, mat, cast, U, COMMON, tTree) {
 const BREACH = 85;                                       // the whale breaks the surface when ph gets here
 // where the whale is: [ph, x, y, z]
 const JUMP = [[125, -18, -34, -4], [100, -15, -30, 13], [90, -12.5, -19, 20], [83, -10, -5, 26], [76, -6.5, 8, 34], [69, -2, 15, 47], [62, 3, 17, 63], [54, 11, 16.5, 85], [46, 28, 16, 96], [38, 47, 17, 66], [29, 40, 20, 16], [20, 12, 25, -48], [9, -34, 31, -92], [0, -70, 34, -110]];
-// the other rounds: under the sea a pod comes out of the blue and passes over you, in the fire a dragon rears up in front of you and flies over your head
+// the other rounds: under the sea a pod comes out of the blue and passes over you, in the fire the dragon comes flying out of the dark sun and over your head
 const SEA = [[130, 26, 8, -90], [112, 20, 7, -46], [96, 11, 5, 4], [86, 4, 5, 28], [77, -3, 8, 44], [68, -4, 11, 62], [59, 3, 12, 82], [50, 16, 11, 100], [41, 38, 10, 78], [32, 40, 11, 30], [22, 20, 14, -24], [11, -16, 18, -66], [0, -44, 20, -96]];
-const COIL = [[130, 0, -46, -8], [112, -.5, -38, 6], [100, -1.5, -28, 17], [92, -2, -18, 23], [85, -2, -5, 27], [80, -1.8, 4, 30], [75, -1.4, 10.5, 35], [70, -1, 13, 42], [65, -1, 13.5, 51], [60, -2, 14, 66], [54, -6, 15.5, 86], [46, -28, 17, 98], [38, -44, 18, 70], [30, -34, 17, 32], [22, -8, 19, 4], [13, 24, 22, -34], [0, 60, 30, -90]];
+const COIL = [[134, 34, 74, -130], [120, 27, 62, -96], [108, 19, 48, -62], [98, 11, 36, -30], [90, 4, 26, -3], [83, -1, 17.5, 18], [78, -1.8, 13, 29], [74, -1.4, 12, 36], [70, -1, 13, 42], [65, -1, 13.5, 51], [60, -2, 14, 66], [54, -6, 15.5, 86], [46, -28, 17, 98], [38, -44, 18, 70], [30, -34, 17, 32], [22, -8, 19, 4], [13, 24, 22, -34], [0, 60, 30, -90]];
 export const dragon = (ph, o) => whaleAt(ph, o, COIL);
 function whaleAt(ph, o, WAY) {
   let i = 0; while (i < WAY.length - 2 && ph < WAY[i + 1][0]) i++; const a = WAY[i], b = WAY[i + 1], z = WAY[Math.max(0, i - 1)], c = WAY[Math.min(WAY.length - 1, i + 2)], h = b[0] - a[0], t = Math.min(1, Math.max(0, (ph - a[0]) / h)), t2 = t * t, t3 = t2 * t;

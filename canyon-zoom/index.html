@@ -17,6 +17,8 @@ canvas{display:block;touch-action:manipulation;-webkit-tap-highlight-color:trans
 #load{top:50%;width:min(280px,70vw);margin-top:-24px;transition:opacity .8s}
 #load p{margin:0 0 12px}
 #load div{height:3px;background:#ffffff26;border-radius:2px;overflow:hidden}
+#load.small{top:auto;bottom:max(12px,env(safe-area-inset-bottom));margin:0;width:min(180px,40vw)}
+#load.small p{display:none}
 #bar{display:block;height:100%;width:0;background:#f6b64a}
 #hint{bottom:max(18px,env(safe-area-inset-bottom));margin:0;text-shadow:0 1px 12px #000;opacity:0;transition:opacity .6s;pointer-events:none;white-space:nowrap}
 #sound{position:absolute;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));height:46px;min-width:46px;padding:0 11px;display:flex;align-items:center;border:0;border-radius:23px;background:#0b1424a6;color:#fbf3e4;font:inherit;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
@@ -29,7 +31,21 @@ canvas{display:block;touch-action:manipulation;-webkit-tap-highlight-color:trans
 .on{opacity:1!important;visibility:visible!important}
 .off{opacity:0!important;pointer-events:none}
 </style>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","meshopt":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/meshopt_decoder.module.js"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+<link rel="modulepreload" href="sound.js">
+<link rel="modulepreload" href="night.js">
+<link rel="modulepreload" href="worlds.js">
+<link rel="modulepreload" href="beasts.js">
+<link rel="modulepreload" href="looks.js">
+<link rel="preload" as="fetch" href="data/scene.json" crossorigin>
+<link rel="preload" as="fetch" href="data/layers.json" crossorigin>
+<link rel="preload" as="fetch" href="data/L0.webp" crossorigin>
+<link rel="preload" as="fetch" href="data/L1.webp" crossorigin>
+<link rel="preload" as="fetch" href="data/L2.webp" crossorigin>
+<link rel="preload" as="fetch" href="data/L3.webp" crossorigin>
+<link rel="preload" as="fetch" href="data/L4.webp" crossorigin>
 </head>
 <body>
 <div id="track"></div>
