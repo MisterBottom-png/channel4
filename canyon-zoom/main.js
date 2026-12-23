@@ -12,6 +12,7 @@ import * as dream from './night.js';
 import * as worlds from './worlds.js';
 import * as rocks from './rocks.js';
 import * as real from './real.js';
+import * as fall from './falls.js';
 import { model } from './beasts.js';
 import { MOOD, COAT, GROUND } from './looks.js';
 import * as knife from './blade.js';
@@ -302,6 +303,10 @@ void main(){
   alb*=mix(vec3(.84,.80,.80),vec3(1.16,1.07,1.0),smoothstep(.25,.75,vn(vec2(band*.9,3.))*.65+big*.45));
 #if WORLD==0
   float mouth=0.;if(s>195.){vec2 f=spring(vP);wet=max(wet,f.x*.9);mouth=f.y;}
+#if WORLD==0
+  // the spray wets the rock on both sides, wider towards the foot of each fall
+  if(s>195.){float w=0.,q=(vn(vP.xy*vec2(.8,.35))-.5)*1.6+(vn(vP.xy*vec2(3.1,.9))-.5)*.7;for(int i=0;i<8;i++){vec4 f=uFall[i];float k=clamp((f.z-vP.y)/(f.z+2.6),0.,1.);w=max(w,smoothstep(2.4+3.4*k,1.+1.7*k,abs(vP.x-f.x-f.w*k)/f.y+q)*step(vP.y,f.z));}wet=max(wet,w);}
+#endif
 #endif
   alb*=mix(1.,.45,wet);
   alb=mix(alb,vec3(dot(alb,vec3(.35,.5,.15))),.22*uReal);
@@ -331,7 +336,11 @@ void main(){vec3 p=position;float l=length(p.xz);p.xz+=cameraPosition.xz;p.z=min
 #endif
   vP=p;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`;
 const waterFS = COMMON + `
-`+dream.RIPPLES+`uniform sampler2D tMirror,tW1,tW2,tBed,tPb;varying vec3 vP;varying vec4 vR;varying float vH;
+`+dream.RIPPLES+`uniform sampler2D tMirror,tW1,tW2,tBed,tPb;
+#if WORLD==0
+uniform vec4 uFoot[8];                                  // where the falls land: x, z, how wide
+#endif
+varying vec3 vP;varying vec4 vR;varying float vH;
 `+WAVES+`
 vec2 nrm(sampler2D t,vec2 p){return texture2D(t,p).xy*2.-1.;}
 // waves are carried by the current: two copies slide along and take turns, so they never stretch
@@ -417,6 +426,10 @@ void waves_(){
   // sun sparkle, softer with distance
   vec3 h=normalize(V+uSun);float nh=max(dot(n,h),0.);float gl=mix(900.,190.,smoothstep(4.,70.,l));
   c+=paint(vec3(1.9,1.10,.48))*(1.-uDusk)*(pow(nh,gl)*2.6+pow(nh,gl*.12)*.05)*smoothstep(3.,12.,-vP.z)*mix(.25,1.,sun);
+#if WORLD==0
+  if(p.y<-150.){float fo=0.;for(int i=0;i<8;i++){vec2 d=(p-uFoot[i].xy)/vec2(1.,1.35);float r=length(d)/uFoot[i].z,rg=.5+.5*sin(r*7.-uTime*3.2+vn(p*1.3)*3.);fo=max(fo,smoothstep(3.6,.7,r)*(.62+.38*rg*smoothstep(.6,1.6,r)));}
+    if(fo>0.){float t=vn(p*2.6+w*2.+vec2(0.,uTime*.5))*.55+vn(p*8.+w*3.-vec2(0.,uTime*.9))*.45;c=mix(c,paint(vec3(.74,.76,.80)+vec3(.35,.22,.10)*toSun),smoothstep(1.05-fo,1.45-fo*.9,t+.28)*.85);}}      // the churned water under the falls
+#endif
   // thin broken foam where water meets rock
   float lap=sin(depth*26.-uTime*1.1+vn(p*1.7)*5.)*.5+.5;float ed=1.-smoothstep(.0,.20,depth);
   float lace=smoothstep(.52,.78,vn(p*7.+w*1.5)*.6+vn(p*17.+w*2.)*.4+ed*.16);
@@ -507,6 +520,9 @@ const fallFS = COMMON + `varying vec4 vF;varying vec3 vP,vN;uniform float uClip,
   gl_FragColor=vec4(air(col,vP),clamp(al*1.05,0.,.96));}`;
 const mistVS = `attribute vec4 iM;varying vec2 vQ;varying float vA;varying vec3 vP;uniform float uTime;void main(){
   float k=iM.w<1.?1.:.36,t=fract(uTime*.045/k+iM.w);vec3 c=iM.xyz+vec3(sin(iM.w*40.+uTime*.2)*1.2,t*4.6,t*3.)*k;float z=(2.2+t*5.)*k;vA=smoothstep(0.,.2,t)*(1.-t)*(1.-t);
+#if WORLD==0
+  vA*=iM.w<1.?.8:.4;
+#endif
   vec3 r=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]);c=(modelMatrix*vec4(c,1.)).xyz;vP=c+normalize(cameraPosition-c)*2.2*k+r*position.x*z+vec3(0,1,0)*position.y*z*.8;vQ=position.xy;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
 const mistFS = COMMON + `varying vec2 vQ;varying float vA;varying vec3 vP;void main(){float r=length(vQ);
 #if WORLD==1||WORLD==2||WORLD==4
@@ -514,7 +530,12 @@ const mistFS = COMMON + `varying vec2 vQ;varying float vA;varying vec3 vP;void m
 #elif WORLD==3
   if(uTurn>.5){float a=smoothstep(1.,.0,r)*vA*smoothstep(-2.6,-.9,vP.y)*(.4+.8*fbm(vP.xy*.7+uTime*.12));gl_FragColor=vec4(vec3(.75,.17,.03),a*.5);return;}
 #endif
-  float a=smoothstep(1.,.0,r)*vA*smoothstep(-2.6,-.9,vP.y)*(.55+.6*fbm(vP.xy*.7+uTime*.12));gl_FragColor=vec4(paint(vec3(.98,.76,.55)),a*.42);}`;
+#if WORLD==0
+  float a=smoothstep(1.,.0,r)*vA*smoothstep(-2.6,-.9,vP.y)*(.55+.6*fbm(vP.xy*.7+uTime*.12));vec3 v=normalize(vP-uCam);float back=pow(max(dot(v,uSun),0.),3.);gl_FragColor=vec4(airP(paint(mix(vec3(.60,.64,.74),vec3(1.25,.98,.74),.25+.75*back)),vP),a*.62);
+#else
+  float a=smoothstep(1.,.0,r)*vA*smoothstep(-2.6,-.9,vP.y)*(.55+.6*fbm(vP.xy*.7+uTime*.12));gl_FragColor=vec4(paint(vec3(.98,.76,.55)),a*.42);
+#endif
+}`;
 const skyVS = `varying vec3 vD;void main(){vD=position;vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position=p.xyww;}`;
 const skyFS = COMMON + SKY + `uniform float uDisc;varying vec3 vD;void main(){
   vec3 v=normalize(vD),c0;
@@ -591,12 +612,12 @@ void main(){
     sh=mix(1.,sh,smoothstep(.02,.22,nl)*smoothstep(70.,45.,l));}
   gl_FragColor=vec4(ao,sh,l,1.);}`;
 const softFS = `precision highp float;varying vec2 vUV;uniform sampler2D t;uniform vec2 d;void main(){vec3 c=texture2D(t,vUV).rgb;vec2 s=c.rg;float w=1.;for(int i=-3;i<=3;i++){if(i==0)continue;vec3 q=texture2D(t,vUV+d*float(i)).rgb;float k=exp(-float(i*i)*.10)*max(0.,1.-abs(q.b-c.b)/(.03*c.b+.05));s+=q.rg*k;w+=k;}gl_FragColor=vec4(s/w,c.b,1.);}`;
-const outFS = `precision highp float;varying vec2 vUV;uniform sampler2D t,b1,b2,ray,tClose;uniform vec2 pc;uniform vec4 uClose;uniform float uFx,uRay,uTime,uFast,uDream,uHush;uniform vec2 px,uAt;`+LIN+`
+const outFS = `precision highp float;varying vec2 vUV;uniform sampler2D t,b1,b2,ray,tClose;uniform vec2 pc;uniform vec4 uClose;uniform float uFx,uRay,uTime,uFast,uDream,uHush,uRound;uniform vec2 px,uAt;`+LIN+`
 vec3 film(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 float L(vec3 c){return sqrt(dot(c,vec3(.3,.59,.11)));}
 vec3 glow,dark=vec3(1.);float vig;
-vec3 lens(vec3 c){float m=max(c.r,max(c.g,c.b)),k=smoothstep(.45,1.,uFx);return film(mix(c,vec3(dot(c,vec3(.25,.6,.15))),.5*smoothstep(.6,3.5,m)*k)*mix(1.,1.06,k));}
+vec3 lens(vec3 c){float m=max(c.r,max(c.g,c.b)),k=smoothstep(.45,1.,uFx)*step(uRound,.5);return film(mix(c,vec3(dot(c,vec3(.25,.6,.15))),.5*smoothstep(.6,3.5,m)*k)*mix(1.,1.06,k));}
 vec3 S(vec2 u){vec3 c=texture2D(t,u).rgb;return lens((c*mix(dark,vec3(1.),smoothstep(.9,2.6,max(c.r,max(c.g,c.b))))+glow)*vig);}      // what glows is not darkened
 void main(){
   float z=lin(textureLod(tZ,vUV,0.).r);
@@ -669,7 +690,7 @@ async function buildPicture() {                          // the picture's layers
   ending = finale.build({ mat, COMMON, HALF, phone });
 }
 
-const bay = { rocks: [], falls: [], more: [] };            // the rock towers around the stone ring (rocks.js), and the water that runs down them
+const bay = { rocks: [], falls: [], more: [], feet: Array.from({ length: 8 }, () => new THREE.Vector4(0, 999, 1, 0)) };            // the rock towers around the stone ring (rocks.js), and the water that runs down them
 const hash1 = i => { const x = Math.sin(i * 91.7 + 3.1) * 43758.5453; return x - Math.floor(x); };
 // The canyon of round w: its rock, its trees, where its river runs and how deep it is. Each round has its own (data/way0.json and so on)
 const landOf = w => lands[w] ||= (async () => { const L = await buildLand(w, await pack('way' + w)); L.done = true; return lands[w] = L; })().catch(e => { delete lands[w]; throw e; });
@@ -727,16 +748,20 @@ async function buildCanyon(ground) {                           // everything bet
   [...J.falls, ...bay.more].map(worlds.spring).forEach((F, i) => rockU.uFall.value[i].set(F.x, F.w, F.y[0] + .2, 0));
   { const mist = [];
     const { g: fg, mist: fm } = worlds.cascade(J.falls.map(worlds.spring)); mist.push(...fm);
-    { const o = new THREE.Mesh(fg, mat(fallVS, fallFS, { uPour: u(-99) }, { transparent: true, depthWrite: false, side: THREE.DoubleSide })); o.renderOrder = 6; o.frustumCulled = false; o.userData.on = [0, 2, 3, 4]; world.add(o); falls.push(o); }
+    { const o = new THREE.Mesh(fg, mat(fallVS, fallFS, { uPour: u(-99) }, { transparent: true, depthWrite: false, side: THREE.DoubleSide })); o.renderOrder = 6; o.frustumCulled = false; o.userData.on = [2, 3, 4]; world.add(o); falls.push(o); }
     const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.setAttribute('iM', new THREE.InstancedBufferAttribute(new Float32Array(mist), 4)); g.instanceCount = mist.length / 4;
-    const m = new THREE.Mesh(g, mat(mistVS, mistFS, {}, { transparent: true, depthWrite: false })); m.frustumCulled = false; m.renderOrder = 7; world.add(m); falls.push(m);
+    const m = new THREE.Mesh(g, mat(mistVS, mistFS, {}, { transparent: true, depthWrite: false })); m.frustumCulled = false; m.renderOrder = 7; m.userData.on = [1, 2, 3, 4]; world.add(m); falls.push(m);
     { const { g: f2, mist: m2 } = worlds.cascade(bay.more.map(worlds.spring)), G = g.clone(); G.setAttribute('iM', new THREE.InstancedBufferAttribute(new Float32Array(m2), 4)); G.instanceCount = m2.length / 4;
-      for (const [q, like, on] of [[f2, falls[0], [0, 2, 3]], [G, m, [0, 1, 2, 3]]]) { const o = new THREE.Mesh(q, like.material); o.frustumCulled = false; o.renderOrder = like.renderOrder; o.userData.on = on; world.add(o); falls.push(o); bay.falls.push(o); } } }
+      for (const [q, like, on] of [[f2, falls[0], [2, 3]], [G, m, [1, 2, 3]]]) { const o = new THREE.Mesh(q, like.material); o.frustumCulled = false; o.renderOrder = like.renderOrder; o.userData.on = on; world.add(o); falls.push(o); bay.falls.push(o); } }
+    // the first round has its own, laid over the real rock
+    { const { g: sheet, mist: m3, feet } = fall.drape([...J.falls, ...bay.more].map(worlds.spring), [...lands[0].solid, ...geos.map(q => ({ geometry: q, position: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1, z: 1 } }))]), G = g.clone();
+      feet.forEach(([x, z, w, dx], i) => { rockU.uFall.value[i].w = dx; bay.feet[i].set(x, z, w, 0); }); G.setAttribute('iM', new THREE.InstancedBufferAttribute(new Float32Array(m3), 4)); G.instanceCount = m3.length / 4;
+      const o = new THREE.Mesh(sheet, mat(fall.VS, fall.FS(COMMON), {}, { transparent: true, depthWrite: false, side: THREE.DoubleSide })), k = new THREE.Mesh(G, m.material); for (const [q, n] of [[o, 6], [k, 7]]) { q.renderOrder = n; q.frustumCulled = false; q.userData.on = [0]; world.add(q); bay.falls.push(q); } } }
   // sky and water
   await quiet();
   { const g = new THREE.BufferGeometry(), A = 150, R = 104, v = [], ix = [];                                                 // the water: a fan around the eye, fine close by and wide far off
     for (let j = 0; j <= R; j++) for (let i = 0; i <= A; i++) { const a = (i / A - .5) * 4.4, r = j ? .22 * Math.exp(j / R * 8.6) : 0; v.push(Math.sin(a) * r, 0, -Math.cos(a) * r); }
-    for (let j = 0; j < R; j++) for (let i = 0; i < A; i++) { const a = j * (A + 1) + i, b = a + A + 1; ix.push(a, a + 1, b, a + 1, b + 1, b); } g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(ix); water = new THREE.Mesh(g, mat(waterVS, waterFS, { tMirror: u(RT.mirror.texture), tW1: u(T.wave1), tW2: u(T.wave2), tPb: u(T.pebbles), tBed: bedAt, uMirror }, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 })); water.frustumCulled = false; world.add(water); }
+    for (let j = 0; j < R; j++) for (let i = 0; i < A; i++) { const a = j * (A + 1) + i, b = a + A + 1; ix.push(a, a + 1, b, a + 1, b + 1, b); } g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(ix); water = new THREE.Mesh(g, mat(waterVS, waterFS, { tMirror: u(RT.mirror.texture), tW1: u(T.wave1), tW2: u(T.wave2), tPb: u(T.pebbles), tBed: bedAt, uMirror, uFoot: u(bay.feet) }, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 })); water.frustumCulled = false; world.add(water); }
 
   await quiet(); const [nightData, whale] = await Promise.all([pack('night'), pack('whale').then(model)]);
   night = await dream.build(nightData, whale, gl, mat, cast, U, COMMON, T.trees); world.add(night.paper, night.dusk, night.dayBurst); { const o = new THREE.Mesh(skyDome.geometry, mat(skyVS, skyFS, skyDome.material.uniforms, { side: THREE.BackSide, depthWrite: false })); o.frustumCulled = false; o.renderOrder = 5; night.solid.add(o); }      // the same sky on both sides of the stone ring await quiet();

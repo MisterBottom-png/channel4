@@ -1,0 +1,61 @@
+// The waterfalls of the first round. Each is one unbroken sheet laid over the real rock: it clings where the stone comes forward, falls free below an edge,
+// parts around bumps and turns white where it lands. A second, thinner sheet in front of it is the spray.
+import * as THREE from 'three';
+const WATER = -2.6, STEP = .2, HALF = 11, sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t;
+const rnd = i => { const x = Math.sin(i * 127.1 + 8.3) * 43758.5453; return x - Math.floor(x); }, wob = (x, s) => Math.sin(x * 1.1 + s) * .5 + Math.sin(x * 2.7 + s * 2.3) * .3 + Math.sin(x * 5.9 + s * 1.7) * .2;
+
+// how far forward the rock comes, for every spot on the front of the cliff around x: solids are { geometry, position, scale }
+function front(solids, x0, top) {
+  const W = Math.round(HALF * 2 / STEP) + 1, H = Math.ceil((top - WATER + 1) / STEP) + 1, Z = new Float32Array(W * H).fill(-1e4), X0 = x0 - HALF, Y0 = WATER - .4;
+  for (const { geometry: g, position: o, scale: k } of solids) {
+    const P = g.attributes.aP, I = g.index.array, n = Math.min(I.length, g.drawRange.count), v = new Float32Array(P.count * 3);
+    for (let i = 0; i < P.count; i++) { v[i * 3] = (P.getX(i) * k.x + o.x - X0) / STEP; v[i * 3 + 1] = (P.getY(i) * k.y + o.y - Y0) / STEP; v[i * 3 + 2] = P.getZ(i) * k.z + o.z; }
+    for (let i = 0; i < n; i += 3) {
+      const a = I[i] * 3, b = I[i + 1] * 3, c = I[i + 2] * 3, ax = v[a], ay = v[a + 1], bx = v[b], by = v[b + 1], cx = v[c], cy = v[c + 1]; if (v[a + 2] > -190 || v[a + 2] < -232) continue;
+      const l = Math.max(0, Math.ceil(Math.min(ax, bx, cx))), r = Math.min(W - 1, Math.floor(Math.max(ax, bx, cx))); if (l > r) continue; const d = Math.max(0, Math.ceil(Math.min(ay, by, cy))), u = Math.min(H - 1, Math.floor(Math.max(ay, by, cy)));
+      const D = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay); if (Math.abs(D) < 1e-9) continue;
+      for (let y = d; y <= u; y++) for (let x = l; x <= r; x++) { const p = ((x - ax) * (cy - ay) - (cx - ax) * (y - ay)) / D, q = ((bx - ax) * (y - ay) - (x - ax) * (by - ay)) / D; if (p < 0 || q < 0 || p + q > 1) continue; const z = v[a + 2] + p * (v[b + 2] - v[a + 2]) + q * (v[c + 2] - v[a + 2]), j = y * W + x; if (z > Z[j]) Z[j] = z; }
+    }
+  }
+  return (x, y) => { const p = Math.min(W - 1.001, Math.max(0, (x - X0) / STEP)), q = Math.min(H - 1.001, Math.max(0, (y - Y0) / STEP)), i = p | 0, j = q | 0, f = p - i, g = q - j, k = j * W + i, z = [Z[k], Z[k + 1], Z[k + W], Z[k + W + 1]], m = Math.max(...z); for (let e = 0; e < 4; e++) if (z[e] < m - 6) z[e] = m; return mix(mix(z[0], z[1], f), mix(z[2], z[3], f), g); };
+}
+export function drape(falls, solids) {
+  const p = [], k = [], w = [], ix = [], mist = [], feet = [], EYE = 138, N = 30;                    // EYE: from here on the river a fall should look upright
+  falls.forEach((F, f) => {
+    const top = F.y[0] + .25, rock = front(solids, F.x * .92, top), M = Math.round((top - WATER + .25) / STEP), x0 = F.x, far0 = -rock(x0, top - .8) - EYE;
+    const soft = (x, y) => { let s = 0; for (let i = -2; i <= 2; i++) for (let j = -1; j <= 1; j++) s += rock(x + i * .35, y + j * .4); return s / 15; };
+    let x = x0, vx = 0, v = 2.2, tau = 0, len = 0, z = null, hot = new Float32Array(N + 1); const rows = [];
+    for (let r = 0; r <= M; r++) {
+      const y = top - r * STEP, d = r * STEP, want = x0 * (-soft(x, y) - EYE) / far0, gully = soft(x + .7, y) - soft(x - .7, y); vx = mix(vx, Math.max(-.5, Math.min(.5, -gully * .22 + (want - x) * .55)), .22); x += vx * STEP * 1.4;
+      const half = F.w * mix(.62, 1, sm(.2, 3.5, d)) * (1 + .30 * wob(y * .55, f * 3 + 1)) * mix(1, 1.45, sm(0, top - WATER, d)), at = i => x + (i / N * 2 - 1) * half * (1.25 + .10 * wob(y * .8, f + (i < N / 2 ? 2 : 5))) , R = [], mean = soft(x, y);
+      for (let i = 0; i <= N; i++) { const e = Math.max(.12, half * 1.3 / N); let m = -1e4; for (const q of [-e, 0, e]) for (const t of [-.2, 0, .2]) m = Math.max(m, rock(at(i) + q, y + t)); R.push(m + .14); } const S = R.map((q, i) => Math.max(q, (R[Math.max(0, i - 1)] + 2 * q + R[Math.min(N, i + 1)]) / 4));
+      const old = z; z = S.map((q, i) => old ? Math.max(q, Math.min(old[i] + .012, q + 2.2)) : q); for (let e = 0; e < 2; e++) z = z.map((q, i) => Math.max(S[i], (z[Math.max(0, i - 1)] + 2 * q + z[Math.min(N, i + 1)]) / 4));
+      let touch = 0; const hit = z.map((q, i) => { const on = 1 - sm(.05, .5, q - S[i]), rise = old ? q - old[i] : 0, h = on * sm(.10, .42, rise); touch += on / (N + 1); hot[i] = Math.max(h, hot[i] * .86); return hot[i]; });
+      v = Math.min(11, Math.max(2.4, Math.sqrt(v * v + 2 * 9.8 * STEP * (1 - .93 * touch)) * (1 - .10 * hit.reduce((a, b) => a + b) / (N + 1)))); tau += STEP / v; len += STEP;
+      rows.push({ x, y, half, z: z.slice() }); for (let i = 0; i <= N; i++) { const a = i / N * 2 - 1, bump = z[i] - mean; p.push(at(i), y, z[i]); k.push(a * 1.25, tau, 1 - .85 * sm(.25, 1.1, bump), hit[i]); w.push(at(i) - x, len, f, 1 - sm(.05, .8, z[i] - S[i])); }
+      if (r % 5 === 2 && d > 1.5) { const m = Math.max(...hit); if (m > .55 && rnd(r + f * 50) < .75) { const i = hit.indexOf(m); mist.push(at(i), y + .1, z[i] + .35, 1 + rnd(r * 3 + f) * .999); } }
+    }
+    const first = p.length / 3 - (M + 1) * (N + 1); for (let r = 0; r < M; r++) for (let i = 0; i < N; i++) { const a = first + r * (N + 1) + i, b = a + N + 1; ix.push(a, b, a + 1, a + 1, b, b + 1); }
+    // the spray: a wider, looser sheet a little in front
+    const s0 = p.length / 3, NS = 10; rows.forEach((q, r) => { const d = r * STEP, o = first + r * (N + 1); for (let i = 0; i <= NS; i++) { const a = i / NS * 2 - 1, c = o + Math.round((a * .5 + .5) * N), g = .15 + .55 * sm(0, 9, d); p.push(q.x + a * q.half * (1.5 + .5 * sm(0, 12, d)), q.y, q.z[Math.round((a * .5 + .5) * N)] + g); k.push(a, k[c * 4 + 1], 1, k[c * 4 + 3]); w.push(a * q.half * 1.7, w[c * 4 + 1], f + 100, 0); } });
+    for (let r = 0; r < M; r++) for (let i = 0; i < NS; i++) { const a = s0 + r * (NS + 1) + i, b = a + NS + 1; ix.push(a, b, a + 1, a + 1, b, b + 1); }
+    const e = rows[M], ze = Math.max(...e.z); feet.push([e.x, ze + .2, Math.max(.8, e.half), e.x - x0]); for (let j = 0; j < 10; j++) mist.push(e.x + (rnd(f * 40 + j) - .5) * e.half * 2.6, WATER + .15, ze + .3 + rnd(f * 9 + j) * .8, (j + rnd(f + j)) / 10 * .999);
+  });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('aK', new THREE.Float32BufferAttribute(k, 4)); g.setAttribute('aW', new THREE.Float32BufferAttribute(w, 4)); g.setIndex(ix); return { g, mist, feet };
+}
+export const VS = `attribute vec4 aK,aW;varying vec4 vF,vW;varying vec3 vP;void main(){vF=aK;vW=aW;vP=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`;
+export const FS = C => C + `varying vec4 vF,vW;varying vec3 vP;uniform float uClip;void main(){
+  if(vP.y<uClip||vP.y<-2.62)discard;float a=abs(vF.x),hit=vF.w,cl=vW.w,sd=mod(vW.z,100.)*13.7,l=length(vP-uCam),far_=smoothstep(12.,75.,l),t=(vF.y-uTime)*1.55,x=vW.x+(vn(vec2(t*.8,sd))-.5)*.22;
+  // laid out in falling time, so it stretches by itself as it speeds up. n1 to n4: bunches, ropes, threads, drops
+  float n1=vn(vec2(x*1.25+sd,t*1.3)),n2=vn(vec2(x*3.7+sd,t*2.6)),n3=vn(vec2(x*10.+sd,t*5.)),n4=vn(vec2(x*27.+sd,t*11.));
+  vec3 V=normalize(vP-uCam);float back=pow(max(dot(V,uSun),0.),2.),al,lum;
+  if(vW.z>99.){                                           // spray
+    float e=1.-smoothstep(.15,1.,a+(n1-.5)*.5);al=e*(.05+.30*hit+.16*smoothstep(2.,14.,vW.y))*smoothstep(.25,.75,n1*.6+n2*.4)*smoothstep(0.,1.5,vW.y);al+=e*smoothstep(.80,.93,n4*.6+n3*.4)*.30*(1.-far_);lum=.85;
+  }else{
+    float e=1.-smoothstep(.62,1.06,a+(n2-.5)*.55+(n3-.5)*.25),d=n1*.30+n2*.34+mix(n3,.5,far_*.5)*.23+mix(n4,.5,far_)*.13,rope=smoothstep(.33,.66,d+.10*hit);
+    float thick=vF.z*mix(1.,.62,a*a);al=e*clamp(thick*(.16+.86*rope)+.38*hit*n2,0.,1.)*smoothstep(0.,.35,vW.y);
+    float relief=vn(vec2(x*3.7+sd,t*2.6+.35))-n2;                          // each bunch is bright on top and dark below
+    lum=.44+.46*rope+.34*relief+(n4-.5)*.22*(1.-far_)+.30*hit*(.4+n3*.8)-.10*cl;
+  }
+  vec3 c=vec3(.50,.57,.68)*lum+vec3(.62,.40,.22)*back*(.25+.95*(1.-al))*lum;al*=1.-.55*smoothstep(-1.2,-2.6,vP.y);
+  gl_FragColor=vec4(air(c,vP),clamp(al,0.,.95));}`;

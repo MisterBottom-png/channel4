@@ -13,7 +13,7 @@ vec3 sunlit(vec3 alb,vec3 N,vec3 n,vec3 V,float open,float bounce,float wet,floa
   vec3 c=alb*(vec3(5.9,3.95,2.35)*sun+sky*open*(.62+.38*clamp(dot(n,N),0.,1.))*1.25+vec3(1.6,.98,.58)*bounce*2.+vec3(.046,.042,.044));
   vec3 h=normalize(uSun+V);float f=.04+.96*pow(1.-max(dot(n,V),0.),5.);
   c+=vec3(1.6,1.05,.62)*pow(max(dot(n,h),0.),mix(18.,90.,wet))*sh*max(nl,0.)*mix(.10,1.6,wet);
-  return c+mix(vec3(.30,.36,.50),vec3(1.1,.86,.62),fw)*f*wet*open*.55;}      // wet stone mirrors a little of the sky
+  return c+mix(vec3(.30,.36,.50),vec3(1.1,.86,.62),fw)*(min(f,.30)*.9+.035)*wet*open;}      // wet stone mirrors a little of the sky
 `;
 
 const VS = `attribute vec4 iA,iB;attribute vec3 iC;uniform vec4 uBox;uniform vec3 uSlab;varying vec3 vP,vN;varying vec2 vUV;varying float vH,vS;uniform float uTime,uLeaf,uReach;
