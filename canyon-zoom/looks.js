@@ -72,7 +72,7 @@ vec3 hills(vec3 c,vec3 v,vec3 rock,vec3 snow,vec3 air,float hi){ // mountains fa
 #if WORLD>0
 #if WORLD==2
 uniform sampler2D tWa,tWb;
-#define SEA vec3(.12,.80,-.588)
+#define SEA vec3(.33,.74,-.586)
 #endif
 vec3 mood(vec3 v){                                       // colour of the air, seen along v
   float s=max(dot(v,uSun),0.),up=clamp(v.y,0.,1.);
@@ -179,7 +179,7 @@ float level(vec3 p){return (p.y+.35+.45*(vn(p.xz*.20)-.5)+.10*(vn(p.xz*.9)-.5))/
 #if WORLD==2
 // daylight on something under water. ao: 0 deep in a gap, sh: is it in the light
 vec3 sea(vec3 p,vec3 n,float ao,float sh){float l=length(p-uCam),k=.17;if(l<34.)k=mix(caustic((p.xz-SEA.xz/SEA.y*p.y)*.62),.17,smoothstep(10.,34.,l));float lv=live(p+n*.1);sh*=lv;ao*=mix(.48,1.,lv);
-  vec3 L=mix(vec3(.050,.125,.165),vec3(.21,.47,.56),n.y*.5+.5)*(.18+.82*ao)+vec3(1.30,1.42,1.28)*max(dot(n,SEA),0.)*(.30+2.1*k)*sh*(.35+.65*ao);return L*mix(vec3(1.),vec3(.12,.20,.42),uDark);}
+  vec3 L=mix(vec3(.050,.125,.165),vec3(.17,.40,.50),n.y*.5+.5)*(.18+.82*ao)+vec3(1.95,2.02,1.72)*max(dot(n,SEA),0.)*(.30+2.1*k)*sh*(.35+.65*ao);return L*mix(vec3(1.),vec3(.12,.20,.42),uDark);}
 #endif
 // what solid things are made of. sheet: 1 for cut paper, ao: 0 deep in a gap, sh: is it in the light
 vec3 coat(vec3 p,vec3 n,float sheet,float ao,float sh){
@@ -209,10 +209,10 @@ vec3 coat(vec3 p,vec3 n,float sheet,float ao,float sh){
 #elif WORLD==2
   vec3 r=t3(tM1,p,.34,w);vec4 m=n3(tM1N,p,.34,w);vec3 N=normalize(n+m.xyz*1.5);float g=dot(r,vec3(.3,.5,.2)),j=vn(p.xz*1.3-p.y*1.1+4.)*.55+vn(p.xz*4.1+p.y*3.3)*.30+vn(p.zy*9.+p.x*7.)*.15,k=vn(p.xz*.45+p.y*.4+9.);r=mix(vec3(g),r,.75);
   r=mix(r,g*vec3(1.30,.72,.84),smoothstep(.50,.62,j)*smoothstep(.42,.60,k)*.85);r=mix(r,g*vec3(.88,.80,.45),smoothstep(.50,.36,j)*smoothstep(-.3,.5,n.y)*.6);r*=mix(.55,1.,smoothstep(.10,.55,m.w));                             // pink crusts and green turf on the reef
-  float sd=smoothstep(.80,.95,N.y+(vn(p.xz*2.)-.5)*.3);r=mix(r,texture2D(tM2,p.xz*.5).rgb*vec3(2.3,2.2,2.0),sd*.7);return r*sea(p,N,ao*m.w,.35+.65*sh)*1.75;
+  float sd=smoothstep(.80,.95,N.y+(vn(p.xz*2.)-.5)*.3);r=mix(r,texture2D(tM2,p.xz*.5).rgb*vec3(2.3,2.2,2.0),sd*.7);return r*sea(p,N,ao*m.w,.15+.85*sh)*1.75;
 #elif WORLD==3
   float hot=smoothstep(6.5,-2.8,p.y);vec3 r=t3(tM2,p,.24,w);vec4 m=n3(tM2N,p,.24,w);vec3 N=normalize(n+m.xyz*1.35);r=mix(vec3(dot(r,vec3(.33))),r,.35)*vec3(.62,.56,.54);r=mix(r,vec3(.13,.125,.125),smoothstep(.62,.9,N.y)*.55*(1.-.6*hot));      // black rock with ash on it
-  float fw=.5+.5*dot(N,normalize(vec3(uSun.x,.1,uSun.z)));vec3 L=(vec3(.27,.165,.14)*(.6+.4*N.y)+vec3(1.0,.36,.13)*fw*fw*.80*(1.-.55*uDark))*(.2+.8*ao)*m.w+vec3(3.6,1.35,.52)*max(dot(N,uSun),0.)*sh*(1.-uDark)+vec3(.42,.28,.24)*uDark*max(dot(N,KEY),0.)*sh;
+  float fw=.5+.5*dot(N,normalize(vec3(uSun.x,.1,uSun.z)));vec3 L=(vec3(.40,.245,.205)*(.6+.4*N.y)+vec3(1.0,.36,.13)*fw*fw*.80*(1.-.55*uDark))*(.2+.8*ao)*m.w+vec3(3.6,1.35,.52)*max(dot(N,uSun),0.)*sh*(1.-uDark)+vec3(.42,.28,.24)*uDark*max(dot(N,KEY),0.)*sh;
   L+=vec3(2.7,.52,.070)*exp(-max(p.y+3.,0.)*.34)*(.62-.50*N.y)*(.12+.88*ao)*m.w;                       // light from the lava below
   vec3 c=r*L;float v=smoothstep(.56,.76,vn(p.xz*.23+p.y*.15+3.)*.62+hot*.36);if(v>0.){vec3 a=t3(tM1,p,.16,w);float h=smoothstep(.16,.62,a.r-a.b)*v*(.3+.7*hot);c=mix(c,c*.4,h)+vec3(3.4,.62,.055)*h*h*(.55+.45*vn(p.xz*2.+uTime*.25))*(a.r+.15);}
   return c+vec3(1.4,.5,.2)*spec(N,V,uSun,40.).x*sh*(1.-uDark)*.35;
@@ -252,19 +252,19 @@ vec3 ground(vec3 P,vec4 m,sampler2D mir,vec3 V,float shore){
   vec2 sq=p*.33;vec3 sN=texture2D(tM2N,sq).xyz;float n=fbm(p*mix(vec2(.15,.26),vec2(.12,.15),op)+7.)+(sN.z-.8)*.10+op*(.035+(pl.y-.5)*.16+.13*smoothstep(.13,.02,pl.x)*vn(p*.6)),sn=smoothstep(.50,.60,n+.30*shore),st=smoothstep(.58,.86,vn(vec2(p.x*.45+uTime*1.5+vn(p*.3)*3.,p.y*3.6+uTime*.5)))*.24*(1.-.6*op)*smoothstep(1.5,6.,l);    // drifts, and snow blowing over the ice
   float gn=vn(p*vec2(.6,2.2)+n*5.);vec3 N=normalize(vec3((sN.x*2.-1.)*.55+(vn(p*vec2(.6,2.2)+n*5.+vec2(.2,0.))-gn)*1.6,1.,(sN.y*2.-1.)*.55+(vn(p*vec2(.6,2.2)+n*5.+vec2(0.,.2))-gn)*1.6));
   float fw=max(dot(N,normalize(vec3(uSun.x,.42,uSun.z))),0.);vec3 sc=vec3(.80,.84,.90)*(.86+.35*(texture2D(tM2,sq).r-.35))*mix(vec3(.40,.51,.70)*.9+vec3(1.35,.95,.62)*fw*fw*.62,vec3(.060,.092,.165)+vec3(.23,.30,.42)*max(dot(N,KEY),0.)*.8,uDark);
-  return mix(c,sc,max(sn,st))*mix(mix(vec3(.42,.50,.66),vec3(.24,.30,.46),uDark),vec3(mix(1.,1.18,uDark)),live(P));
+  return mix(c,sc,max(sn,st))*mix(mix(vec3(.42,.50,.66),vec3(.24,.30,.46),uDark),vec3(mix(1.,1.18,uDark)),min(live(P),mix(shade(P+vec3(0.,.05,0.)),1.,uDusk)));
 #elif WORLD==2
   float sm=smoothstep(30.,6.,l),rq=p.y*5.2+p.x*1.1+2.4*vn(p*.55)+.9*vn(p*1.9),h=sin(rq),am=smoothstep(.25,.65,vn(p*.21+5.));vec2 t=texture2D(tM2N,p*.55).xy*2.-1.,t2=texture2D(tM2N,p.yx*.13).xy*2.-1.;
   vec3 n=normalize(vec3(-cos(rq)*.16*sm*am+t.x*.55+t2.x*.5,1.,-cos(rq)*.75*sm*am+t.y*.55+t2.y*.5)),s=texture2D(tM2,p*.55).rgb;s=mix(vec3(dot(s,vec3(.33))),s,.7)*vec3(2.55,2.50,2.35)*(.84+.18*h*sm*am)*(.72+.5*vn(p*.13+2.));
   s*=1.+(vn(p*95.)-.5)*.32*smoothstep(6.,1.5,l);float rb=smoothstep(.56,.66,fbm(p*.42+3.)+.30*shore);if(rb>0.){vec3 q=texture2D(tM1N,p*.40).xyz;s=mix(s,texture2D(tM1,p*.40).rgb*1.35*(.5+.5*q.z),rb);n=normalize(mix(n,vec3((q.x*2.-1.)*1.4,1.,(q.y*2.-1.)*1.4),rb));}       // rippled sand, with rubble from the reef
-  s*=sea(P,n,1.,1.)*1.05;vec3 rip=ripples(p);return s*(1.+max(rip.z,0.)*.8);
+  s*=sea(P,n,1.,.12+.88*shade(P+vec3(0.,.05,0.)))*1.05;vec3 rip=ripples(p);return s*(1.+max(rip.z,0.)*.8);
 #elif WORLD==3
   float t=uTime*.055,f1=fract(t),f2=fract(t+.5),k=abs(f1*2.-1.);vec2 q=p*vec2(.115,.085)+.10*vec2(vn(p*.22),vn(p*.22+7.)),d=vec2(.05*(vn(p*.15)-.5),.34);                                    // the crust slides down the river; two copies take turns
   vec3 A=mix(texture2D(tM1,q+d*(f1-.5)).rgb,texture2D(tM1,q+d*(f2-.5)+.47).rgb,k),NA=mix(texture2D(tM1N,q+d*(f1-.5)).xyz,texture2D(tM1N,q+d*(f2-.5)+.47).xyz,k);
   vec2 q2=p*.37+.2*vn(p*.4);vec3 B=mix(texture2D(tM1,q2+d*3.*(f1-.5)).rgb,texture2D(tM1,q2+d*3.*(f2-.5)+.3).rgb,k);
   float n=fbm(p*.13+vec2(0.,t*1.6)),open=smoothstep(.44,.70,n)+.35*shore,h=smoothstep(.06,.62,A.r-A.b)*(.55+1.2*open)+smoothstep(.14,.7,B.r-B.b)*(.12+.75*open)*smoothstep(40.,8.,l);h+=smoothstep(.62,.80,n)*.55;vec3 rip=ripples(p);h=clamp(h+max(rip.z,0.)*.9,0.,1.6);
   vec3 N=normalize(vec3(NA.x*2.-1.,.9,NA.y*2.-1.));vec3 cr=vec3(.030,.027,.028)*(.35+2.2*dot(A,vec3(.33)))*(vec3(.8,.55,.5)*(.5+.5*N.z)+vec3(3.,1.2,.5)*pow(max(dot(N,normalize(uSun+V)),0.),30.)*(1.-.7*uDark));cr+=vec3(.26,.030,.003)*(.25+open)*.55;
-  float lv=live(P);cr*=mix(.30,1.,lv);h*=mix(.80,1.,lv);return cr*(1.-min(h,1.)*.8)+mix(vec3(1.5,.090,.004),vec3(6.4,2.25,.34),clamp(h*h*.75,0.,1.))*h*(.86+.14*sin(uTime*.9+n*40.));
+  float lv=min(live(P),mix(shade(P+vec3(0.,.05,0.)),1.,uDusk));cr*=mix(.30,1.,lv);h*=mix(.80,1.,lv);return cr*(1.-min(h,1.)*.8)+mix(vec3(1.5,.090,.004),vec3(6.4,2.25,.34),clamp(h*h*.75,0.,1.))*h*(.86+.14*sin(uTime*.9+n*40.));
 #else
   vec3 rip=ripples(p);vec2 w=lap2(p,uTime*1.2)/(1.+l*.030)+rip.xy*1.3;vec2 o=vec2(w.x*.030,w.y*.075);vec3 r=texture2D(mir,clamp(uv+o,.002,.998)).rgb*.6+texture2D(mir,clamp(uv+o*1.7+vec2(0.,.012),.002,.998)).rgb*.4;
   float F=.16+.84*pow(1.-max(dot(normalize(vec3(-w.x*.3,1.,-w.y*.3)),V),0.),3.);return vec3(.0015,.0022,.0050)+r*F*.95+vec3(.10,.14,.22)*max(rip.z,0.)*.5;       // black water

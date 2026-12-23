@@ -28,7 +28,12 @@ Then open http://localhost:8000. It needs an internet connection, because the 3D
 - `worlds.js`: the things that live there: icicles, frozen waterfalls, slabs of ice, fir trees, crystals, corals, kelp, fish, manta rays, flames, lanterns, the dragon, the rings. `cascade` shapes the running waterfalls at the stone ring (water or lava) and `icefall` the frozen ones; both take their ledges from `tiers`.
 - `beasts.js`: reads the models of the dragon and the whale, and moves and colours the dragon. Its body bends along `NS` points, `GAP` apart.
 - `night.js`: the night world. `ISLES` places the islands, `FALLS` the waterfalls, `path` is the way the camera flies, and `JUMP`, `SEA` and `COIL` are the ways of the whale, the whales under the sea and the dragon. `BREACH` is the moment it breaks the surface. `POD` places the extra whales.
-- Live shadows: `cast` (or `throws` in `worlds.js`) makes a thing throw a shadow. `castLive` in `main.js` draws all of them from where the light is, for every picture, into the strip above the canyon's own shadows, and `live(p)` in the shaders tells how much light is left at a spot. The canyon's own shadows never change and are drawn once.
+- Shadows, all in `main.js`. There are three kinds:
+  - The canyon's own: `castStill` draws rock and trees once at the start of each round, from where `FROM` says that round's light is. `shade(p)` in the shaders reads them: sharp close to what throws the shadow, soft far away.
+  - Live ones: `cast` (or `throws` in `worlds.js`) makes a thing throw a shadow. `castLive` draws all of them for every picture into the strip above the canyon's own shadows, and `live(p)` reads them.
+  - Close ones, where things touch and in every fold: `closeFS` works them out from how far away each spot in the picture is, at half size, `softFS` smooths them and the last pass lays them over the picture. `TINT` sets their colour and strength for each round.
+  - Phones look up each soft shadow fewer times (`TAPS`, `LOOK`).
+  - The light under the sea is written down twice: `SEALIGHT` in `main.js` and `SEA` in `looks.js`. Change both.
 - `sound.js`: the sound, off until someone taps the button. `mix` sets how loud each sound is along the ride. `note`, `splash`, `whale`, `crack` and `roar` are the sounds that play once.
 - `data/river`, `lake`, `falls`, `wind`, `birds`, `paper`, `chimes` (`.mp3`): the looping sounds
 - `data/whale.mp3`: the whale's song

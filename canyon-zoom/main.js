@@ -32,7 +32,7 @@ const world = new THREE.Scene(), paper = new THREE.Scene();
 const U = {                                          // values shared by every shader
   uTime: { value: 0 }, uSun: { value: SUN }, uCam: { value: camera.position },
   uRound: { value: 0 }, uReal: { value: 0 }, uCarve: { value: new THREE.Vector2(30, 82) }, uClip: { value: -99 }, uGrow: { value: new THREE.Vector2() }, uFlat: { value: 1 }, uNight: { value: 0 }, uDusk: { value: 0 }, uReach: { value: 0 }, uTurn: { value: 0 }, uDark: { value: 0 }, uRes: { value: new THREE.Vector3(1, 1, 2) }, uUnder: { value: new THREE.Vector4() }, uPort: { value: new THREE.Vector4(0, -221.5, 8, 0) }, uOpen: { value: new THREE.Vector2() }, uRip: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) },
-  uShadow: { value: null }, uShadowM: { value: new THREE.Matrix4() }, uLiveM: { value: new THREE.Matrix4() }, uLive: { value: new THREE.Vector4() }, uLiveL: { value: new THREE.Vector3(0, 1, 0) }
+  uShadow: { value: null }, uShadowM: { value: new THREE.Matrix4() }, uSunK: { value: new THREE.Vector4() }, uLiveM: { value: new THREE.Matrix4() }, uLive: { value: new THREE.Vector4() }, uLiveL: { value: new THREE.Vector3(0, 1, 0) }
 };
 
 const dot1 = (r, g, b, a = 255) => { const t = new THREE.DataTexture(new Uint8Array([r, g, b, a]), 1, 1); t.needsUpdate = true; return t; }, GREY = dot1(90, 90, 92), FLAT = dot1(128, 128, 255), RED = dot1(118, 26, 18), BLACK = dot1(0, 0, 0), CLEAR = dot1(0, 0, 0, 0);     // stand-ins until the real ones are here
@@ -73,6 +73,8 @@ function wear(w) {                                       // put a round's materi
 /* ---------- shader pieces ---------- */
 const COMMON = `
 precision highp float;
+#define TAPS ${phone ? '12.' : '28.'}                 // how often a soft shadow is looked up, and how often to find out how soft it is
+#define LOOK ${phone ? '4.' : '8.'}
 uniform float uTime,uReal,uDusk; uniform vec3 uSun; uniform vec3 uCam; uniform vec4 uPort;
 precision highp int;
 float hi(ivec2 p){uint n=uint(p.x)*1597334677u^uint(p.y)*3812015801u;n=(n^(n>>15))*2246822519u;n=(n^(n>>13))*3266489917u;return float((n^(n>>16))>>8)*5.9604645e-8;}      // whole numbers only: with fractions a phone may round the two sides of a square differently, and the pattern breaks up into blocks
@@ -80,14 +82,23 @@ float hash(vec2 p){return hi(ivec2(floor(p*256.+.5)));}
 float vn(vec2 p){ivec2 i=ivec2(floor(p));vec2 f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hi(i),hi(i+ivec2(1,0)),f.x),mix(hi(i+ivec2(0,1)),hi(i+ivec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float a=.5,r=0.;for(int i=0;i<4;i++){r+=a*vn(p);p=p*2.03+17.1;a*=.5;}return r;}
 uniform highp sampler2DShadow uShadow;uniform mat4 uLiveM;uniform vec4 uLive;uniform vec3 uLiveL;      // uLiveL: where the light for the moving shadows comes from. uLive: on, one metre across and one metre deep in the picture of the shadows, how strong
+uniform mat4 uShadowM;uniform vec4 uSunK;                // the canyon's own shadows. uSunK: one metre across, up and deep in their picture, and is it day
+float shade(vec3 p){                                    // 1 in the sun, 0 in the shadow of the canyon. Sharp close to what throws it, soft far away
+  if(uSunK.w<.5)return 1.;vec3 s=(uShadowM*vec4(p,1.)).xyz;if(s.x<.01||s.x>.99||s.y<.01||s.y>.6566||s.z>1.)return 1.;
+  float a=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2832,l=0.,n=0.,f=0.;
+#define SUNTAP(i,c,r,back) texture(uShadow,vec3(clamp(s.xy+vec2(cos(a+i*2.39996),sin(a+i*2.39996))*sqrt((i+.5)/c)*(r)*uSunK.xy,vec2(.001),vec2(.999,.6656)),s.z-(back)*uSunK.z))
+  for(float i=0.;i<6.;i++)l+=SUNTAP(i,6.,.8,.55);if(l>5.999&&SUNTAP(0.,1.,0.,.33)>.999)return 1.;
+  for(float i=0.;i<LOOK;i++){n+=SUNTAP(i,LOOK,.7,3.);f+=SUNTAP(i,LOOK,.7,14.);}
+  float r=.05+(1.-n/LOOK)*.22+(1.-f/LOOK)*.50;if(l<.001&&f<.001)return 0.;l=0.;for(float i=0.;i<TAPS;i++)l+=SUNTAP(i,TAPS,r,.31+r*.30);
+  return l/TAPS;}
 float live(vec3 p){                                     // 1 in the light, 0 in the shadow of something
   if(uLive.x<.5)return 1.;vec3 s=(uLiveM*vec4(p,1.)).xyz;vec2 e=abs(s.xy-.5);float m=max(e.x,e.y);if(m>.49||s.z<0.)return 1.;
   float z=min(s.z,.9999)-.0006,a=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2832,l=0.,n=0.,f=0.;
 #define TAP(i,c,r,z) texture(uShadow,vec3((clamp(s.xy+vec2(cos(a+i*2.39996),sin(a+i*2.39996))*sqrt((i+.5)/c)*(r)*uLive.y,.002,.998)+vec2(0.,2.))*vec2(.5,.33333),z))
-  for(float i=0.;i<5.;i++)l+=TAP(i,5.,.9,z);if(l>4.999)return 1.;
+  for(float i=0.;i<5.;i++)l+=TAP(i,5.,.9,z);if(l>4.999&&TAP(0.,1.,0.,z)>.999)return 1.;
   for(float i=0.;i<4.;i++){n+=1.-TAP(i,4.,.7,z-3.*uLive.z);f+=1.-TAP(i,4.,.7,z-12.*uLive.z);}      // is the thing close by, or far above? The further, the softer the edge
-  float r=clamp((.5+n*1.2+f*4.)*.05,.06,1.);l=0.;for(float i=0.;i<12.;i++)l+=TAP(i,12.,r,z);
-  return mix(1.,mix(l/12.,1.,smoothstep(.42,.49,m)),uLive.w);}
+  float r=clamp((.5+n*1.2+f*4.)*.05,.06,1.);l=0.;for(float i=0.;i<TAPS;i++)l+=TAP(i,TAPS,r,z);
+  return mix(1.,mix(l/TAPS,1.,smoothstep(.42,.49,m)),uLive.w);}
 `+MOOD+COAT+`
 vec3 haze(vec3 v){                                     // colour of the air, seen along v
   float s=max(dot(v,uSun),0.);float up=clamp(v.y*2.2,0.,1.);
@@ -198,7 +209,7 @@ uniform sampler2D tS1N,tS2N;                              // the other rounds ne
 #define tS1N tAN
 #define tS2N tAN
 #endif
-uniform mat4 uShadowM; uniform float uClip;
+uniform float uClip;
 varying vec3 vP,vN; varying vec2 vUV; varying vec4 vL;
 vec3 triC(sampler2D t,vec3 p,vec3 w){return texture2D(t,p.zy).rgb*w.x+texture2D(t,p.xz).rgb*w.y+texture2D(t,p.xy).rgb*w.z;}
 vec3 triN(sampler2D t,vec3 p,vec3 n,vec3 w){
@@ -209,11 +220,6 @@ vec3 bump(vec3 n,vec3 p,vec2 uv,vec3 m){               // normal map without sto
   vec3 a=dFdx(p),b=dFdy(p);vec2 c=dFdx(uv),d=dFdy(uv);vec3 e=cross(b,n),f=cross(n,a);
   vec3 T=e*c.x+f*d.x,B=e*c.y+f*d.y;float k=inversesqrt(max(max(dot(T,T),dot(B,B)),1e-20));
   return normalize(T*k*m.x+B*k*m.y+n*m.z);
-}
-float shade(vec3 p){
-  vec4 s=uShadowM*vec4(p,1.);if(s.x<0.||s.x>1.||s.y<0.||s.y>.6666)return 1.;
-  float r=0.;for(int i=0;i<5;i++){vec2 o=i==0?vec2(0):vec2(i<3?1:-1,(i==1||i==3)?1:-1)*vec2(.00022,.00030);r+=texture(uShadow,vec3(s.xy+o,s.z-.0011));}
-  return r*.2;
 }
 void main(){
   if(vP.y<uClip)discard;
@@ -365,17 +371,18 @@ void main(){
   float cz=abs(nrm(tW1,bp*.33+vec2(.03,.05)*uTime).x+nrm(tW2,bp*.41-vec2(.04,.02)*uTime).y);float caus=pow(clamp(1.-cz*1.7,0.,1.),5.);
   vec3 peb=mix(texture2D(tPb,bp*.62).rgb,texture2D(tPb,bp.yx*.23+.4).rgb,.35)*vec3(.95,.84,.70);
   vec3 lightIn=vec3(1.0,.74,.50)*(.55+.55*max(dot(-V,uSun),0.));
-  peb*=lightIn*(.85+caus*.7*smoothstep(.05,.4,depth));
+  float sun=mix(shade(vP+vec3(0.,.05,0.)),1.,uDusk);
+  peb*=lightIn*(.85+caus*.7*smoothstep(.05,.4,depth)*sun)*mix(.62,1.,sun);
   float real=smoothstep(26.,80.,-vP.z);
   vec3 absb=exp(-path*mix(vec3(1.9,.62,.60),vec3(1.75,.80,.95),real));
   vec3 deep=mix(vec3(.012,.082,.080),vec3(.016,.046,.040),real)*(.65+.6*max(dot(-V,uSun),0.));
-  vec3 body=peb*absb+deep*(1.-absb);
+  vec3 body=peb*absb+deep*mix(.80,1.,sun)*(1.-absb);
   float toSun=pow(max(dot(reflect(-V,vec3(0.,1.,0.)),uSun),0.),7.);   // the bright path under the sun
-  vec3 teal=mix(vec3(.010,.060,.066),vec3(.035,.125,.125),vn(p*vec2(3.,1.2)))*(.8+.4*lip);teal=mix(teal,vec3(.15,.125,.095),.55*(1.-smoothstep(.0,.35,depth)));
+  vec3 teal=mix(vec3(.010,.060,.066),vec3(.035,.125,.125),vn(p*vec2(3.,1.2)))*(.8+.4*lip);teal=mix(teal,vec3(.15,.125,.095),.55*(1.-smoothstep(.0,.35,depth)));teal*=mix(.75,1.,sun);
   body=mix(body,teal,cut*.94);
   body=paint(body);vec3 c=mix(body,refl,clamp(F,0.,1.)*mix(1.,.62,cut));
   vec3 cream=mix(vec3(.20,.21,.18),vec3(.72,.54,.29),smoothstep(.10,.75,toSun));cream=paint(cream);
-  c=mix(c,cream,min(lip*cut,1.)*(.22+.66*smoothstep(.05,.6,toSun)));c=mix(c,cream*vec3(1.05,.80,.55)*.8,(cut-rk)*.14*smoothstep(.1,.7,toSun));
+  cream*=mix(.45,1.,sun);c=mix(c,cream,min(lip*cut,1.)*(.22+.66*smoothstep(.05,.6,toSun)));c=mix(c,cream*vec3(1.05,.80,.55)*.8,(cut-rk)*.14*smoothstep(.1,.7,toSun));
   c*=1.-rk*edge*.62;
   c+=vec3(1.0,.66,.34)*rip.z*.16;
 #if WORLD==0
@@ -383,7 +390,7 @@ void main(){
 #endif
   // sun sparkle, softer with distance
   vec3 h=normalize(V+uSun);float nh=max(dot(n,h),0.);float gl=mix(900.,190.,smoothstep(4.,70.,l));
-  c+=paint(vec3(1.9,1.10,.48))*(1.-uDusk)*(pow(nh,gl)*2.6+pow(nh,gl*.12)*.05)*smoothstep(3.,12.,-vP.z);
+  c+=paint(vec3(1.9,1.10,.48))*(1.-uDusk)*(pow(nh,gl)*2.6+pow(nh,gl*.12)*.05)*smoothstep(3.,12.,-vP.z)*mix(.25,1.,sun);
   // thin broken foam where water meets rock
   float lap=sin(depth*26.-uTime*1.1+vn(p*1.7)*5.)*.5+.5;float ed=1.-smoothstep(.0,.20,depth);
   float lace=smoothstep(.52,.78,vn(p*7.+w*1.5)*.6+vn(p*17.+w*2.)*.4+ed*.16);
@@ -407,10 +414,10 @@ void main(){
   float k=floor(iT.x+.5);vUV=vec2((q.x+.5+mod(k,2.))*.5,(q.y+(k<1.5?1.:0.))*.5);vP=p;vL=iT.y;vH=q.y;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
 }`;
 const treeFS = COMMON + `
-uniform sampler2D tT;varying vec2 vUV;varying vec3 vP;varying float vL,vH;uniform mat4 uShadowM;uniform vec2 uCarve;uniform float uClip;
+uniform sampler2D tT;varying vec2 vUV;varying vec3 vP;varying float vL,vH;uniform vec2 uCarve;uniform float uClip;
 void main(){
   if(vP.y<uClip)discard;vec4 t=texture2D(tT,vUV);if(t.a<.42)discard;
-  vec4 q=uShadowM*vec4(vP,1.);float sh=texture(uShadow,vec3(q.xy,q.z-.002));
+  vec4 q=uShadowM*vec4(vP,1.);float sh=uSunK.w<.5?1.:texture(uShadow,vec3(q.xy,q.z-.9*uSunK.z));
   vec3 a=t.rgb*vec3(1.05,.95,.62)+.008;
   vec3 V=normalize(vP-uCam);
   vec3 c=a*(vec3(1.0,.66,.40)*vL*1.1*(.45+.55*vH)+.05)+(a+.01)*vec3(2.7,1.65,.55)*sh*(.3+.7*pow(max(dot(V,uSun),0.),3.));
@@ -539,13 +546,34 @@ const quadVS = `varying vec2 vUV;void main(){vUV=uv;gl_Position=vec4(position.xy
 const brightFS = `precision highp float;varying vec2 vUV;uniform sampler2D t;uniform vec2 px;void main(){vec3 c=vec3(0);for(int i=0;i<4;i++){vec2 o=vec2(i<2?-1:1,(i==0||i==2)?-1:1);vec3 s=min(texture2D(t,vUV+o*px).rgb,vec3(14.));c+=s/(1.+.15*max(s.r,max(s.g,s.b)));}c*=.25;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(.75,2.,l),1.);}`;
 const blurFS = `precision highp float;varying vec2 vUV;uniform sampler2D t;uniform vec2 d;void main(){vec3 c=texture2D(t,vUV).rgb*.1964;vec2 a=d*1.411,b=d*3.294,e=d*5.176;c+=(texture2D(t,vUV+a).rgb+texture2D(t,vUV-a).rgb)*.2969+(texture2D(t,vUV+b).rgb+texture2D(t,vUV-b).rgb)*.0945+(texture2D(t,vUV+e).rgb+texture2D(t,vUV-e).rgb)*.0104;gl_FragColor=vec4(c,1.);}`;
 const rayFS = `precision highp float;varying vec2 vUV;uniform sampler2D t;uniform vec2 sun;float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}void main(){vec2 d=(sun-vUV)*.85/28.;vec2 p=vUV+d*h(gl_FragCoord.xy);vec3 c=vec3(0);float w=1.;for(int i=0;i<28;i++){c+=texture2D(t,p).rgb*w;w*=.955;p+=d;}gl_FragColor=vec4(c/16.,1.);}`;
-const outFS = `precision highp float;varying vec2 vUV;uniform sampler2D t,b1,b2,ray;uniform float uFx,uRay,uTime,uFast,uDream;uniform vec2 px,uAt;
+// Close shadows, worked out from how far away every spot in the picture is.
+// red: how open a spot is (dark in corners and under things), green: is something small standing in its light, blue: how far away it is
+const NEAR = .05, FAR = 1500, LIN = `uniform highp sampler2D tZ;float lin(float d){return ${(NEAR * FAR).toFixed(1)}/(${FAR.toFixed(1)}-d*${(FAR - NEAR).toFixed(2)});}`;
+const closeFS = `precision highp float;varying vec2 vUV;uniform vec2 uT,px;uniform vec3 uL;` + LIN + `
+vec3 at(vec2 u){u=(floor(u/px)+.5)*px;float l=lin(textureLod(tZ,u,0.).r);return vec3((u*2.-1.)*uT*l,-l);}
+void main(){
+  vec2 o=vUV-.25*px;vec3 c=at(o);float l=-c.z;if(l>140.){gl_FragColor=vec4(1.,1.,min(l,1e4),1.);return;}
+  vec3 x1=at(o+vec2(px.x,0.))-c,x2=c-at(o-vec2(px.x,0.)),y1=at(o+vec2(0.,px.y))-c,y2=c-at(o-vec2(0.,px.y));
+  vec3 n=normalize(cross(abs(x1.z)<abs(x2.z)?x1:x2,abs(y1.z)<abs(y2.z)?y1:y2));
+  ivec2 g=ivec2(gl_FragCoord.xy)&3;float k=float((g.x*5+g.y*7+((g.x&g.y)<<1))&15)/16.,a=k*6.2832,R=clamp(.55+.055*l,.55,3.4),s=0.;vec2 r=min(R/(l*uT),vec2(.16)*vec2(uT.y/uT.x,1.));
+  for(int i=0;i<TAPS;i++){float q=(float(i)+.3+.7*k)/float(TAPS),b=a+float(i)*2.39996;vec3 v=at(o+vec2(cos(b),sin(b))*r*q)-c;float d=dot(v,v);s+=max(0.,1.-d/(R*R))*max(dot(v,n)/sqrt(d+1e-5)-.10-.0012*l,0.);}
+  float ao=max(0.,1.-s*3.3/float(TAPS)),sh=1.,nl=dot(n,uL);
+  if(nl>.02&&l<70.){float w=clamp(.30+.05*l,.30,2.2);vec3 p=c+n*(.012+.004*l);
+    for(int i=0;i<STEPS;i++){float t=(float(i)+.25+.75*k)/float(STEPS);t*=t;vec3 q=p+uL*w*t;if(q.z>-.06)break;vec2 u=q.xy/(-q.z*uT)*.5+.5;if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)break;float dz=-q.z-lin(textureLod(tZ,u,0.).r);if(dz>.004*l+.006&&dz<.25+.55*w){sh=smoothstep(.35,1.,t);break;}}
+    sh=mix(1.,sh,smoothstep(.02,.22,nl)*smoothstep(70.,45.,l));}
+  gl_FragColor=vec4(ao,sh,l,1.);}`;
+const softFS = `precision highp float;varying vec2 vUV;uniform sampler2D t;uniform vec2 d;void main(){vec3 c=texture2D(t,vUV).rgb;vec2 s=c.rg;float w=1.;for(int i=-3;i<=3;i++){if(i==0)continue;vec3 q=texture2D(t,vUV+d*float(i)).rgb;float k=exp(-float(i*i)*.10)*max(0.,1.-abs(q.b-c.b)/(.03*c.b+.05));s+=q.rg*k;w+=k;}gl_FragColor=vec4(s/w,c.b,1.);}`;
+const outFS = `precision highp float;varying vec2 vUV;uniform sampler2D t,b1,b2,ray,tClose;uniform vec2 pc;uniform vec4 uClose;uniform float uFx,uRay,uTime,uFast,uDream;uniform vec2 px,uAt;`+LIN+`
 vec3 film(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 float L(vec3 c){return sqrt(dot(c,vec3(.3,.59,.11)));}
-vec3 glow;float vig;
-vec3 S(vec2 u){return film((texture2D(t,u).rgb+glow)*vig);}
+vec3 glow,dark=vec3(1.);float vig;
+vec3 S(vec2 u){vec3 c=texture2D(t,u).rgb;return film((c*mix(dark,vec3(1.),smoothstep(.9,2.6,max(c.r,max(c.g,c.b))))+glow)*vig);}      // what glows is not darkened
 void main(){
+  float z=lin(textureLod(tZ,vUV,0.).r);
+  if(uClose.w>0.&&z<140.){vec2 g=vUV/pc-.5,f=fract(g),b=(floor(g)+.5)*pc,s=vec2(0.);float w=0.;
+    for(int i=0;i<4;i++){vec2 o=vec2(i&1,i>>1);vec3 q=texture2D(tClose,b+o*pc).rgb;float k=(mix(1.-f.x,f.x,o.x)*mix(1.-f.y,f.y,o.y)+.01)/(.01+abs(q.b-z)/z);s+=q.rg*k;w+=k;}
+    s=mix(vec2(1.),s/w,uClose.w*exp(-z*.012)*smoothstep(140.,90.,z));dark=pow(vec3(max(s.x,.02)),uClose.xyz)*mix(vec3(.42)*(2.-uClose.xyz),vec3(1.),s.y);}
   vec2 q=vUV-.5;vig=1.-uFx*dot(q,q)*.55;
   glow=uFx*(texture2D(b1,vUV).rgb*.07+texture2D(b2,vUV).rgb*.09+texture2D(ray,vUV).rgb*uRay*.12);
   glow*=1.+uDream*1.1;glow+=texture2D(b1,vUV).rgb*.05*uDream;
@@ -567,16 +595,18 @@ const mat = (vs, fs, uniforms = {}, o = {}) => {
   return made[0] = make(0);
 };
 // what moves and throws a shadow: the same shape once more, drawn from where the light is
-const castDay = new THREE.Scene(), castNight = new THREE.Scene(), liveCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 320), mid = new THREE.Vector3(), MOONLIGHT = new THREE.Vector3(-.550, .550, .628).normalize(), SEALIGHT = new THREE.Vector3(.12, .80, -.588).normalize(), LOWSUN = new THREE.Vector3(.10, .42, -.90).normalize();
+const castSun = new THREE.Scene(), castDay = new THREE.Scene(), castNight = new THREE.Scene(), liveCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 320), mid = new THREE.Vector3(), MOONLIGHT = new THREE.Vector3(-.550, .550, .628).normalize(), SEALIGHT = new THREE.Vector3(.33, .74, -.586).normalize(), LOWSUN = new THREE.Vector3(.21, .44, -.87).normalize(), FIRESUN = new THREE.Vector3(.08, .36, -.93).normalize();
 const cast = (dark, like, fs = 'void main(){gl_FragColor=vec4(1.);}') => { const v = like.material, o = new THREE.Mesh(like.geometry, mat(v.vertexShader, fs, v.uniforms, { side: THREE.DoubleSide })); o.frustumCulled = false; o.userData = { on: like.userData.on, like }; (dark ? castNight : castDay).add(o); return like; };
-const river = {}; let farSide, falls = [], back, night, extra, dayOnly = [], bed, layers = [], wall, water, skyDome, shadowRT;
+const river = {}; let farSide, falls = [], back, night, extra, dayOnly = [], bed, layers = [], wall, water, skyDome, shadowRT, trees;
 const fsq = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), fsScene = new THREE.Scene(), fsCam = new THREE.Camera(); fsq.frustumCulled = false; fsScene.add(fsq);
 const pass = { bright: mat(quadVS, brightFS, { t: { value: null }, px: { value: new THREE.Vector2() } }), blur: mat(quadVS, blurFS, { t: { value: null }, d: { value: new THREE.Vector2() } }),
+  close: mat(quadVS, closeFS.replaceAll('TAPS', phone ? '9' : '14').replaceAll('STEPS', phone ? '7' : '12'), { tZ: { value: null }, uT: { value: new THREE.Vector2() }, px: { value: new THREE.Vector2() }, uL: { value: new THREE.Vector3() } }), soft: mat(quadVS, softFS, { t: { value: null }, d: { value: new THREE.Vector2() } }),
   ray: mat(quadVS, rayFS, { t: { value: null }, sun: { value: new THREE.Vector2() } }),
-  out: mat(quadVS, outFS, { t: { value: null }, b1: { value: null }, b2: { value: null }, ray: { value: null }, uFx: { value: 0 }, uRay: { value: 1 }, uFast: { value: 0 }, uDream: { value: 0 }, uAt: { value: new THREE.Vector2(.5, .5) }, px: { value: new THREE.Vector2() } }) };
+  out: mat(quadVS, outFS, { t: { value: null }, b1: { value: null }, b2: { value: null }, ray: { value: null }, uFx: { value: 0 }, uRay: { value: 1 }, uFast: { value: 0 }, uDream: { value: 0 }, tClose: { value: null }, tZ: { value: null }, pc: { value: new THREE.Vector2() }, uClose: { value: new THREE.Vector4() }, uAt: { value: new THREE.Vector2(.5, .5) }, px: { value: new THREE.Vector2() } }) };
 for (const k in pass) { pass[k].depthTest = pass[k].depthWrite = false; }
 const rt = (w, h, depth) => new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, depthBuffer: !!depth, generateMipmaps: false });
-const RT = { main: rt(4, 4, 1), mirror: rt(4, 4, 1), a: rt(4, 4), a2: rt(4, 4), b: rt(4, 4), b2: rt(4, 4), ray: rt(4, 4) };
+const RT = { close: rt(4, 4), close2: rt(4, 4), main: rt(4, 4, 1), mirror: rt(4, 4, 1), a: rt(4, 4), a2: rt(4, 4), b: rt(4, 4), b2: rt(4, 4), ray: rt(4, 4) };
+RT.main.depthTexture = new THREE.DepthTexture(4, 4, THREE.UnsignedIntType);
 const uMirror = { value: new THREE.Matrix4() };
 const riverAt = (k, s) => { const f = clamp((s + 10) / 2, 0, k.length - 1.001), i = f | 0; return k[i] + (k[i + 1] - k[i]) * (f - i); };
 
@@ -614,7 +644,7 @@ async function build() {
     for (let i = 0; i < n; i++) { p.set(a.subarray(i * 6, i * 6 + 4), i * 4); t.set(a.subarray(i * 6 + 4, i * 6 + 6), i * 2); }
     const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-.5, 0, 0, .5, 0, 0, .5, 1, 0, -.5, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
     g.setAttribute('iP', new THREE.InstancedBufferAttribute(p, 4)); g.setAttribute('iT', new THREE.InstancedBufferAttribute(t, 2)); g.instanceCount = n;
-    const m = new THREE.Mesh(g, mat(treeVS, treeFS, { tT: u(T.trees) }, { side: THREE.DoubleSide })); m.frustumCulled = false; world.add(m); dayOnly.push(m); }
+    const m = new THREE.Mesh(g, mat(treeVS, treeFS, { tT: u(T.trees) }, { side: THREE.DoubleSide })); m.frustumCulled = false; world.add(m); dayOnly.push(m); trees = m; }
   // birds
   { const pos = [], b = [], N = 34; for (let i = 0; i < N; i++) { const q = [i * 1.7 + Math.sin(i * 9) * .8, Math.sin(i * 5.1), Math.cos(i * 7.7)]; for (const t of [[-1, 0, -.12], [0, 0, .16], [0, 0, -.16], [1, 0, -.12], [0, 0, -.16], [0, 0, .16]]) { pos.push(...t); b.push(...q, 0); } }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aB', new THREE.Float32BufferAttribute(b, 4)); const m = new THREE.Mesh(g, mat(birdVS, birdFS, {}, { side: THREE.DoubleSide })); m.frustumCulled = false; m.userData.on = [0, 3, 4]; world.add(m); }
@@ -631,13 +661,11 @@ async function build() {
     for (let j = 0; j <= R; j++) for (let i = 0; i <= A; i++) { const a = (i / A - .5) * 4.4, r = j ? .22 * Math.exp(j / R * 8.6) : 0; v.push(Math.sin(a) * r, 0, -Math.cos(a) * r); }
     for (let j = 0; j < R; j++) for (let i = 0; i < A; i++) { const a = j * (A + 1) + i, b = a + A + 1; ix.push(a, a + 1, b, a + 1, b + 1, b); } g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(ix); water = new THREE.Mesh(g, mat(waterVS, waterFS, { tMirror: u(RT.mirror.texture), tW1: u(T.wave1), tW2: u(T.wave2), tPb: u(T.pebbles), tBed: u(T.bed), uMirror })); water.frustumCulled = false; world.add(water); }
 
-  // sun shadows: the sun and rocks never move, so draw them once. The strip above them is for what moves: see castLive
-  { const S = phone ? 2048 : 4096, c = new THREE.OrthographicCamera(-52, 52, 40, -40, 1, 420), mid = new THREE.Vector3(0, 6, -118); c.position.copy(mid).addScaledVector(SUN, 210); c.lookAt(mid); c.updateMatrixWorld();
-    shadowRT = new THREE.WebGLRenderTarget(S, S * 1.5, { format: THREE.RedFormat, depthTexture: new THREE.DepthTexture(S, S * 1.5, THREE.UnsignedIntType) }); shadowRT.viewport.set(0, 0, S, S); const dt = shadowRT.depthTexture; dt.compareFunction = THREE.LessEqualCompare; dt.minFilter = dt.magFilter = THREE.LinearFilter;
-    const keep = solid.map(m => m.material), dm = solid.map(m => mat(rockVS.replace('grow(-w.z,aL.z>.9?aUV.x:.5)', '1.'), 'void main(){gl_FragColor=vec4(1.);}', { uStep: m.material.uniforms.uStep }, { side: THREE.DoubleSide })), hidden = world.children.filter(o => !solid.includes(o));
-    solid.forEach((m, i) => m.material = dm[i]); hidden.forEach(o => o.visible = false); gl.setRenderTarget(shadowRT); gl.clear(); gl.render(world, c); solid.forEach((m, i) => { m.material = keep[i]; dm[i].dispose(); }); hidden.forEach(o => o.visible = true); gl.setRenderTarget(null);
-    U.uShadow.value = dt; U.uShadowM.value.set(.5, 0, 0, .5, 0, 1 / 3, 0, 1 / 3, 0, 0, .5, .5, 0, 0, 0, 1).multiply(c.projectionMatrix).multiply(c.matrixWorldInverse);
-    shadowRT.viewport.set(0, S, S / 2, S / 2); shadowRT.scissor.copy(shadowRT.viewport); shadowRT.scissorTest = true; }
+  // the canyon's shadows: sun and rocks never move, so draw them once a round. The strip above them is for what moves: see castLive
+  { const S = phone ? 2048 : 4096; shadowRT = new THREE.WebGLRenderTarget(S, S * 1.5, { format: THREE.RedFormat, depthTexture: new THREE.DepthTexture(S, S * 1.5, THREE.UnsignedIntType) }); const dt = shadowRT.depthTexture; dt.compareFunction = THREE.LessEqualCompare; dt.minFilter = dt.magFilter = THREE.LinearFilter; U.uShadow.value = dt; shadowRT.scissorTest = true;
+    const still = (o, vs, fs, uniforms) => { const k = new THREE.Mesh(o.geometry, mat(vs, fs, uniforms, { side: THREE.DoubleSide })); k.position.copy(o.position); k.frustumCulled = false; castSun.add(k); return k; };
+    for (const o of solid) still(o, rockVS.replace('grow(-w.z,aL.z>.9?aUV.x:.5)', '1.'), 'void main(){gl_FragColor=vec4(1.);}', { uStep: o.material.uniforms.uStep });
+    castSun.trees = still(trees, treeVS.replace('grow(-c.z,.5)', '1.'), 'uniform sampler2D tT;varying vec2 vUV;void main(){if(texture2D(tT,vUV).a<.42)discard;gl_FragColor=vec4(1.);}', { tT: u(T.trees) }); }
 
   // the picture's layers, stood up in 3D
   let off = J.lb[0];
@@ -732,18 +760,27 @@ function placeNight(d, a, start) {
 }
 
 /* ---------- drawing ---------- */
+const TINT = [[.95, 1.08, 1.16], [1.22, 1.06, .86], [1.18, 1, .94], [.55, .70, .75], [1.05, 1.05, .95]], toSun = new THREE.Vector3();      // the colour of the close shadows: above 1 takes more of the red, green or blue away
+const FROM = [SUN, LOWSUN, SEALIGHT, FIRESUN, new THREE.Vector3(.1458, .3280, -.9333)];      // where the light comes from by day, one for each round
+let sunFrom = null;
+function castStill() {                                   // the canyon's own shadows, once at the start of each round
+  if (sunFrom === FROM[which]) return; sunFrom = FROM[which]; const S = shadowRT.width, h = Math.max(40, 120 * sunFrom.y + 9), c = new THREE.OrthographicCamera(-52, 52, h, -h, 1, 420), at = new THREE.Vector3(0, 6, -118);
+  c.position.copy(at).addScaledVector(sunFrom, 210); c.lookAt(at); c.updateMatrixWorld(); castSun.trees.visible = which !== 2;
+  shadowRT.viewport.set(0, 0, S, S); shadowRT.scissor.copy(shadowRT.viewport); gl.setRenderTarget(shadowRT); gl.clear(); gl.render(castSun, c); gl.setRenderTarget(null); shadowRT.viewport.set(0, S, S / 2, S / 2); shadowRT.scissor.copy(shadowRT.viewport);
+  U.uShadowM.value.set(.5, 0, 0, .5, 0, 1 / 3, 0, 1 / 3, 0, 0, .5, .5, 0, 0, 0, 1).multiply(c.projectionMatrix).multiply(c.matrixWorldInverse); U.uSunK.value.set(1 / 104, 1 / (3 * h), 1 / 419, 1);
+}
 function castLive(dark, s) {                             // live shadows: everything that throws one is drawn from where the light is, anew for every picture
-  const L = U.uLive.value, d = END - s, ring = !dark && which === 3; let half = dark ? 48 : 44;
+  castStill(); U.uSunK.value.w = dark ? 0 : 1; const L = U.uLive.value, d = END - s, ring = !dark && which === 3; let half = dark ? 48 : 44;
   if (dark) mid.set(dream.path(Math.max(0, d - 30))[0], 0, d - 42); else if (ring) { half = 30; mid.copy(extra.dragon.uSpine.value[15]); } else mid.set(center(s + 30), 0, -s - 36);
   L.set(dark || which > 0 && which < 4 && (!ring || extra.dragon.o.visible) ? 1 : 0, .5 / half, 1 / 320, 1); if (!L.x) return;
-  const dir = dark ? MOONLIGHT : which === 2 ? SEALIGHT : LOWSUN, scene = dark ? castNight : castDay; U.uLiveL.value.copy(dir); for (const o of scene.children) o.visible = o.userData.like.visible;
+  const dir = dark ? MOONLIGHT : FROM[which], scene = dark ? castNight : castDay; U.uLiveL.value.copy(dir); for (const o of scene.children) o.visible = o.userData.like.visible;
   liveCam.left = liveCam.bottom = -half; liveCam.right = liveCam.top = half; liveCam.updateProjectionMatrix(); liveCam.position.copy(mid).addScaledVector(dir, 140); liveCam.up.set(0, 1, 0); liveCam.lookAt(mid); liveCam.updateMatrixWorld();
   U.uLiveM.value.copy(bias).multiply(liveCam.projectionMatrix).multiply(liveCam.matrixWorldInverse); gl.setRenderTarget(shadowRT); gl.clear(false, true, false); gl.render(scene, liveCam);
 }
 const mirrorCam = new THREE.PerspectiveCamera(), bias = new THREE.Matrix4().set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1), flip = new THREE.Matrix4().makeScale(1, -1, 1).setPosition(0, 2 * WATER, 0);
 function size() {
   W = innerWidth; H = innerHeight; gl.setPixelRatio(1); const w = Math.round(W * dpr), h = Math.round(H * dpr); gl.setSize(w, h, false);
-  RT.main.setSize(w, h); RT.mirror.setSize(Math.round(w * .62), Math.round(h * .62)); const q = [w >> 2, h >> 2], e = [w >> 4, h >> 4].map(x => Math.max(x, 8)); RT.a.setSize(...q); RT.a2.setSize(...q); RT.ray.setSize(...q); RT.b.setSize(...e); RT.b2.setSize(...e);
+  RT.main.setSize(w, h); RT.close.setSize(w >> 1, h >> 1); RT.close2.setSize(w >> 1, h >> 1); RT.mirror.setSize(Math.round(w * .62), Math.round(h * .62)); const q = [w >> 2, h >> 2], e = [w >> 4, h >> 4].map(x => Math.max(x, 8)); RT.a.setSize(...q); RT.a2.setSize(...q); RT.ray.setSize(...q); RT.b.setSize(...e); RT.b2.setSize(...e);
 }
 function draw(m, target, set) { for (const k in set) m.uniforms[k].value = set[k]; fsq.material = m; gl.setRenderTarget(target); gl.render(fsScene, fsCam); }
 const v2 = (x, y) => new THREE.Vector2(x, y), sunP = new THREE.Vector3();
@@ -780,6 +817,12 @@ function frame(time) {
   }
   night.weather(dark ? smooth(4, 20, END - s) : smooth(8, 26, s), dark ? 1 : U.uDusk.value); gl.render(night.fall, camera);
   const w = RT.main.width, h = RT.main.height, fx = dark ? smooth(1.5, 24, END - s) : smooth(1.2, 9, s);
+  if (fx > 0) {                                           // the close shadows, at half size, then smoothed
+    const e = camera.projectionMatrix.elements, cw = 1 / RT.close.width, ch = 1 / RT.close.height, z = RT.main.depthTexture; toSun.copy(dark ? MOONLIGHT : FROM[which]).transformDirection(camera.matrixWorldInverse);
+    draw(pass.close, RT.close, { tZ: z, uT: v2(1 / e[0], 1 / e[5]), px: v2(1 / w, 1 / h), uL: toSun }); draw(pass.soft, RT.close2, { t: RT.close.texture, d: v2(cw, 0) }); draw(pass.soft, RT.close, { t: RT.close2.texture, d: v2(0, ch) });
+    pass.out.uniforms.pc.value.set(cw, ch);
+  }
+  pass.out.uniforms.uClose.value.set(...TINT[which], fx); pass.out.uniforms.tClose.value = RT.close.texture; pass.out.uniforms.tZ.value = RT.main.depthTexture;
   draw(pass.bright, RT.a, { t: RT.main.texture, px: v2(1 / w, 1 / h) });
   const sink = which ? 0 : .40 * smooth(0, .8, U.uDusk.value); if (dark) sunP.set(0, .3, -5.2); else sunP.set(SUN.x, SUN.y - sink, SUN.z).multiplyScalar(900).add(camera.position); sunP.project(camera); draw(pass.ray, RT.ray, { t: RT.a.texture, sun: v2(sunP.x * .5 + .5, sunP.y * .5 + .5) });
   const qx = 1 / RT.a.width, qy = 1 / RT.a.height, ex = 1 / RT.b.width, ey = 1 / RT.b.height;

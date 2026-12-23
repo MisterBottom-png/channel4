@@ -231,7 +231,7 @@ export function build({ mat, cast, U, COMMON, GROW, world, river, spots, falls, 
     [[0, 9, -19, 1.5, 90, 1, .2], [1, 10, 22, 2.5, 76, 2, .5], [2, 8, -17, -.5, 62, 4, .8], [3, 12, 24, 4, 48, 5, .1], [0, 11, -23, 3, 28, 3, .4], [2, 12, 22, 2, 14, 1, .9], [1, 24, -44, 8, -26, 2, .3], [3, 26, 40, 9, -44, 5, .6], [2, 7, 13, -2.4, 101, 2, .7]].forEach(I => clip.push([2, I])); }
   { const T = new Shape(); for (let i = 0; i < 46; i++) { const l = i < 22 ? 1 : i < 36 ? .6 : .2, a = i * 2.39996; T.grid(6, 8, (h, v) => [Math.cos(h * TAU) * .05, 0, Math.sin(h * TAU) * .05, [0, .2, .42, .62, .78, .87, .93, .98, 1][Math.round(v * 8)], a, l], true); } const g = T.done(), n = g.attributes.normal, p = g.attributes.position; for (let i = 0; i < p.count; i++) n.setXYZ(i, p.getX(i) * 20, .1, p.getZ(i) * 20); put(S, 2, slotA(g), mat(anemVS, C + anemFS, {}, two)); }
 
-  const bigOne = { value: new THREE.Matrix4() }; throws(world, put(world, 2, ...night.kit.whale(bigOne)));         // by day a whale circles in front of the ring
+  const bigOne = { value: new THREE.Matrix4() }; throws(world, put(world, 2, ...night.kit.whale(bigOne)));         // by day a whale circles in front of the ring, and rises to let you pass below
 
   /* 3: fire */
   const spurts = (scene, list) => { const A = [], B = []; list.forEach(([x, y, z, p], k) => { for (let i = 0; i < 46; i++) { A.push(x, y, z, p); B.push(rnd(k * 50 + i), rnd(k * 51 + i + 9), rnd(k * 53 + i + 19), rnd(k * 57 + i + 29)); } }); put(scene, 3, inst(sq, A.length / 4, { iM: A, iS: B }), mat(spurtVS, C + spurtFS, { uHome }, light), 7); };
@@ -273,7 +273,7 @@ export function build({ mat, cast, U, COMMON, GROW, world, river, spots, falls, 
     move(w, s, ph, time, ways) {
       if (w === 2) { const z = s < 222 ? -s : 342 - s; for (const [scene, e, a, b] of near) { const on = (scene === world) === s < 222 && a < z + 2 && b > z - 78, d = z - b, close = d < 13; e.forEach((o, i) => { o.visible = on && (e.length < 2 || (i === 0) === close); o.renderOrder = Math.max(0, d) * .001; }); } }
       uAt.value = s; uHome.value = s < 222 ? 1 : U.uNight.value ** 2;
-      if (w === 2 && s > 60 && s < 222) { const a = -time * .055 + 2.2, y = 4.5 + Math.sin(time * .1) * 1.5; t1.set(Math.cos(a) * 17, y, -176 + Math.sin(a) * 21); t2.set(Math.cos(a - .05) * 17, y, -176 + Math.sin(a - .05) * 21); t3.set(-.18 * Math.cos(a), 1, 0); bigOne.value.lookAt(t1, t2, t3).scale(t3.set(2.5, 2.5, 2.5)).setPosition(t1); }
+      if (w === 2 && s > 60 && s < 222) { const a = -time * .055 + 2.2, near = Math.min(1, Math.max(0, (s - 118) / 42)), y = 4.5 + Math.sin(time * .1) * 1.5 + 11.5 * near * near * (3 - 2 * near); t1.set(Math.cos(a) * 17, y, -176 + Math.sin(a) * 21); t2.set(Math.cos(a - .05) * 17, y, -176 + Math.sin(a - .05) * 21); t3.set(-.18 * Math.cos(a), 1, 0); bigOne.value.lookAt(t1, t2, t3).scale(t3.set(2.5, 2.5, 2.5)).setPosition(t1); }
       if (w === 3) {
         if (s > 150) {                                    // it comes out of the lava with its wings folded, opens them, breathes fire, and flies over you
           const D = nightDragon, fire = sm(75.5, 73, ph) * (1 - sm(66, 64, ph)); D.uWing.value = sm(86, 78, ph); pose(D, (a, o) => { ways.dragon(a, o); o.x += night.side * 1.5 * sm(52, 60, a); return o; }, ph, .14, time, sky); D.uFire.value = fire * (.86 + .14 * Math.sin(time * 9)); D.uJaw.value = .05 + .04 * Math.sin(time * .9) + .42 * Math.max(fire, sm(79, 76, ph) * (1 - sm(64, 60, ph)) * .7, sm(35, 33, ph) * (1 - sm(30, 28, ph)));
