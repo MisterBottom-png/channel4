@@ -26,44 +26,16 @@ vec3 ripples(vec2 p){                                  // rings running out over
 `;
 const NIGHT = `
 uniform float uNight,uClip;`+TONE+`
-vec3 airN(vec3 v){float up=max(v.y,0.),g=max(dot(normalize(vec3(v.x,0.,v.z)),vec3(.10,0.,-1.)),0.);vec3 c=mix(vec3(.050,.062,.105),vec3(.0045,.0085,.026),smoothstep(0.,.55,up));return c+(vec3(.62,.235,.085)*exp(-up*17.)+vec3(.20,.095,.105)*exp(-up*6.5))*(.08+.92*g*g*g*g)*.27;}      // deep blue, with the last of the sunset at the horizon
 vec3 far(vec3 c,vec3 p){
 #if WORLD>0
   return fog(c,p);
 #endif
-  vec3 d=p-uCam;float l=length(d);return mix(c,airN(d/l),1.-exp(-pow(l*.0050,1.7)));}
+  vec3 d=p-uCam;float l=length(d);return mix(c,airE(d/l),1.-exp(-pow(l*.0050,1.7)));}
 vec3 lit(vec3 c,vec3 n,vec3 p,float ao,float up){
   vec3 v=normalize(uCam-p),q=vec3(0.,0.,-5.2)-p;float r2=dot(q,q);
   vec3 l=vec3(.060,.080,.145)*(.55+.45*n.y)*ao+vec3(.62,.70,.95)*max(dot(n,KEY),0.)*up*live(p+n*.1)+vec3(1.6,.75,.25)*max(dot(n,normalize(q)),0.)*24./(24.+r2);
+  l+=(vec3(.62,.27,.21)*(.6+.4*n.y)*ao+vec3(1.9,.72,.30)*pow(max(dot(n,normalize(vec3(uSun.x,.25,uSun.z))),0.),2.)*up)*(1.-smoothstep(.30,1.,uDark));      // while the last sunlight is there
   return c*l+vec3(.30,.36,.55)*pow(1.-max(dot(n,v),0.),3.5)*.10*ao;
-}`;
-
-/* ---------- sky ---------- */
-const skyVS = `varying vec3 vV;void main(){vV=position;gl_Position=projectionMatrix*viewMatrix*vec4(position*900.+cameraPosition,1.);}`;
-const skyFS = C => C + NIGHT + `varying vec3 vV;
-void main(){
-  vec3 v=normalize(vV);
-#if WORLD>0
-  gl_FragColor=vec4(dome(v),1.);return;
-#endif
-  vec3 c=airN(v)+night(v,.95);float y=max(v.y,0.);
-  c=moon(c,v,normalize(vec3(-.50,.64,-1.)),.040,vec3(1.15,1.13,1.05),normalize(vec3(-.42,.30,.80)));
-  // the planet: Jupiter's clouds, from space probe pictures, with rings of dust and ice around it
-  float dc=dot(v,BIG),R=.235,q=sqrt(max(1.-dc*dc,0.)),aa=fwidth(q)+1e-5,b=(1.-smoothstep(R-aa,R+aa,q))*step(0.,dc),t1=dc-sqrt(max(R*R-q*q,0.));
-  vec3 L=normalize(vec3(-.70,.42,.42)),n=(v*t1-BIG)/R,ax=normalize(vec3(.34,.90,.27)),e1=normalize(cross(ax,vec3(0.,0.,1.))),e2=cross(e1,ax);
-  c+=vec3(.50,.42,.36)*exp(-max(q-R,0.)*13.)*(1.-b)*.10*step(0.,dc);
-  if(b>0.){vec2 g=vec2(atan(dot(n,e1),dot(n,e2))/6.2832+.62+uTime*.0004,.5+asin(clamp(dot(n,ax),-1.,1.))/3.1416);vec3 t=texture2D(tJup,vec2(fract(g.x),g.y)).rgb;t=t*t*.75+t*.45;float nl=dot(n,L),li=smoothstep(-.10,.95,nl),mu=max(dot(n,-v),0.);
-    vec3 pl=t*vec3(1.05,.95,.84)*li*(.35+.65*pow(mu,.55))*1.25+vec3(.10,.16,.30)*pow(1.-mu,3.)*smoothstep(-.35,.35,nl)*.8;
-    float rn=dot(BIG,ax),k=dot(n,ax)/max(dot(L,ax),.05);vec3 sp=n-L*k;float rs=length(sp);if(k<0.)pl*=1.-.55*smoothstep(1.35,1.5,rs)*smoothstep(2.35,2.2,rs);      // the shadow of the rings
-    c=mix(c,pl+airN(v)*.55,b);}
-  { float dn=dot(v,ax),t2=dot(BIG,ax)/dn;vec3 p=v*t2-BIG;float r=length(p)/R,w=fwidth(r);if(t2>0.&&w<.5){
-      float gap=vn(vec2(r*15.,1.))*.45+vn(vec2(r*47.,4.))*.30+vn(vec2(r*140.,7.))*.25,a=smoothstep(1.24,1.36,r)*(1.-smoothstep(2.26,2.36,r))*(.16+.95*smoothstep(.25,.7,gap))*mix(.45,1.,smoothstep(1.4,1.62,r))*(1.-.92*smoothstep(.034,.022,abs(r-1.98)));
-      float front=(b>.5&&t2>t1)?1.-b:1.,bb=dot(p,L),s2=dot(p,p)-bb*bb,shade=bb<0.?smoothstep(R*R*.93,R*R*1.04,s2):1.;
-      vec3 rc=mix(vec3(.60,.50,.39),vec3(.74,.68,.60),gap)*(.55+.55*gap)*(.035+.965*shade);a*=front;c=mix(c,rc*.92,a*.88);}}
-  c=hills(c,v,vec3(.012,.013,.020),vec3(.055,.070,.105),airN(normalize(vec3(v.x,.03,v.z))),1.15);
-  float t=uTime*.15,id=floor(t),f=fract(t)*4.;vec2 z=vec2(atan(v.x,-v.z),asin(clamp(v.y,-1.,1.)))-vec2(hash(vec2(id,1.))-.5,.62+.3*hash(vec2(id,2.))),dr=normalize(vec2(hash(vec2(id,3.))>.5?1.:-1.,-.42));z-=dr*f*.55;float a=dot(z,-dr),e=abs(dot(z,vec2(-dr.y,dr.x)));    // a falling star
-  c+=vec3(1.1,1.1,1.2)*(1.-smoothstep(0.,.0022,e))*step(0.,a)*exp(-a*15.)*(1.-smoothstep(.5,1.,f))*1.5*smoothstep(.1,.3,y);
-  gl_FragColor=vec4(c,1.);
 }`;
 
 /* ---------- lake ---------- */
@@ -270,8 +242,7 @@ export async function build(J, beast, gl, mat, cast, U, COMMON, tTree) {
   const sq = new THREE.BufferGeometry(); sq.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); sq.setIndex([0, 1, 2, 0, 2, 3]);
   add(glow, inst(sq, G.length / 4, { iM: G, iC: GC }), mat(glowVS, glowFS, { uWhale, uSplash }, light));
 
-  // sky and lake
-  add(solid, new THREE.SphereGeometry(1, 48, 24), mat(skyVS, skyFS(COMMON), {}, { side: THREE.BackSide, depthWrite: false }), 5);
+  // lake
   const lg = new THREE.PlaneGeometry(1800, 1300); lg.rotateX(-Math.PI / 2); lg.translate(0, NIGHTW, -480); const tMir = u(null), lake = add(solid, lg, mat(lakeVS, lakeFS(COMMON), { uMir, tMir, uDeep }), 4);
 
   // little bursts of light, one for each touch
