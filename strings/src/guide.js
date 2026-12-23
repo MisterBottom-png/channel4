@@ -8,7 +8,7 @@ const TOUCH = ['move', 'pull', 'turn'];
 
 // Decides what to show. No drawing, so it can be tested.
 export function makeGuide() {
-  const now = { what: null, t: 0, shade: 0 };
+  const now = { what: null, t: 0, shade: 0, finger: 1 };
   let done = {}, next = null, still = 0, lost = 0, rounds = 0;
   function learn(pose) {
     if (Math.max(...pose.curls) > 0.5) done.curl = done.pull = true;
@@ -21,7 +21,7 @@ export function makeGuide() {
     // `on`: it may show anything at all. `camera`: the camera leads. `seen`: it
     // sees a hand. `busy`: a finger is on the screen. `rest`: letting go is fine
     // now, so nobody is asked to raise a hand. `invite`: it always asks again.
-    step(dt, { on, camera, seen, busy, pose, rest = false, invite = false }) {
+    step(dt, { on, camera, seen, busy, pose, rest = false, invite = false, ask = null }) {
       if (on && !invite && (camera ? seen : busy || pose.present)) learn(pose);
       still = busy ? 0 : still + dt;
       lost = seen ? 0 : lost + dt;
@@ -31,6 +31,9 @@ export function makeGuide() {
         if (lost > GUIDE.lost) next = rest ? null : 'raise';
         else if (seen && !done.curl) next = 'curl';
       } else if (still > GUIDE.wait) next = invite ? 'move' : TOUCH.find((k) => !done[k]) ?? null;
+      // The figure waits for this finger.
+      if (on && ask !== null && next !== 'raise') next = 'echo';
+      now.finger = ask ?? now.finger;
       // Fade one out before the next comes in.
       if (now.what !== next) {
         now.shade = Math.max(0, now.shade - dt / 0.5);
@@ -43,7 +46,7 @@ export function makeGuide() {
       if (now.t < GUIDE.lasts) return now;
       now.t -= GUIDE.lasts;
       // Shown often enough: do not nag.
-      if (++rounds >= GUIDE.rounds && next !== 'raise' && !invite) done[next] = true;
+      if (++rounds >= GUIDE.rounds && next !== 'raise' && next !== 'echo' && !invite) done[next] = true;
       return now;
     },
   };
@@ -90,7 +93,7 @@ function drawHand(canvas, curl) {
 // Draws it. `at` answers where things of the big hand are on screen.
 export function showGuide(hand, ring, at) {
   let drawn = null;
-  return function show({ what, t, shade }, calm) {
+  return function show({ what, t, shade, finger: spot }, calm) {
     const u = t / GUIDE.lasts, there = what === 'raise' || what === 'curl';
     hand.style.opacity = there ? shade * 0.8 : 0;
     ring.style.opacity = 0;
@@ -102,8 +105,8 @@ export function showGuide(hand, ring, at) {
       const key = curl.toFixed(2);
       if (key !== drawn) { drawHand(hand, curl); drawn = key; }
     } else if (what) {
-      const { palm, finger, wrist } = at(), go = smooth(clamp((u - 0.18) / 0.6, 0, 1));
-      const [x, y] = what === 'move' ? [palm[0] + Math.sin(go * Math.PI * 2) * 62, palm[1]] : what === 'pull' ? [finger[0], finger[1] + go * 74] : [wrist[0] - 40 + go * 80, wrist[1]];
+      const { palm, finger, wrist } = at(what === 'echo' ? spot : 1), go = smooth(clamp((u - 0.18) / 0.6, 0, 1));
+      const [x, y] = what === 'move' ? [palm[0] + Math.sin(go * Math.PI * 2) * 62, palm[1]] : what === 'pull' || what === 'echo' ? [finger[0], finger[1] + go * 74] : [wrist[0] - 40 + go * 80, wrist[1]];
       ring.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${1.35 - 0.35 * smooth(clamp(u / 0.16, 0, 1))})`;
       ring.style.opacity = shade * 0.9 * clamp(u / 0.12, 0, 1) * clamp((1 - u) / 0.16, 0, 1);
     }

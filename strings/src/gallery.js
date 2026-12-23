@@ -34,7 +34,7 @@ export function makeGallery() {
       to(1, dt, 1.8);
       // While it fights, a lowered hand means letting go: that ending plays out.
       if (stage === 'dark' && s.gone > GALLERY.ended) { s.stage = 'waiting'; s.room = 0; return 'forget'; }
-      if ((stage === 'hanging' || stage === 'waking') && s.gone > GALLERY.leaves) s.stage = 'leaving';
+      if (['hanging', 'waking', 'dancing', 'lifted'].includes(stage) && s.gone > GALLERY.leaves) s.stage = 'leaving';
       return null;
     },
   };

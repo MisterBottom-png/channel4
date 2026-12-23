@@ -25,11 +25,11 @@ export function makeHand(rig, settings = HAND) {
   const wound = [0, 0, 0, 0, 0], winding = [0, 0, 0, 0, 0];
   const local = joints.map(() => NONE), rot = joints.map(() => NONE), pos = joints.map((j) => j.at);
   const post = { x: settings.postX, height: settings.postHeight, lean: 0, yaw: 0, roll: 0 };
-  let ties = [], anchors = [], before = null, drag = [0, 0], bent = [0, 0, 0, 0, 0];      // how far the figure drags the hand and its fingers
+  let lift = 0, ties = [], anchors = [], before = null, drag = [0, 0], bent = [0, 0, 0, 0, 0];      // how far the figure drags the hand and its fingers
 
   function place() {
     const x = now.x + drag[0], y = now.y + drag[1], h = y >= 0 ? y * settings.rise : y * settings.drop;
-    post.height = settings.postHeight + h;
+    post.height = settings.postHeight + h + lift;
     post.lean = -rad(settings.lean) * x;
     post.yaw = rad(settings.yaw) * x + rad(settings.turn) * now.turn;
     post.roll = rad(settings.roll) * now.tilt;
@@ -86,7 +86,8 @@ export function makeHand(rig, settings = HAND) {
     }
   }
 
-  function update(pose, dt, dragged = [0, 0], fingers = [0, 0, 0, 0, 0]) {
+  function update(pose, dt, dragged = [0, 0], fingers = [0, 0, 0, 0, 0], higher = 0) {
+    lift = higher;       // the whole stand grows by this much
     drag = dragged; bent = fingers;
     const old = { ...felt, curls: [...felt.curls] };
     follow(now, speed, pose, dt, pose.quick ? settings.quick : settings);
@@ -116,7 +117,7 @@ export function makeHand(rig, settings = HAND) {
       Object.assign(now, restPose()); Object.assign(felt, restPose());
       wound.fill(0); winding.fill(0);
       Object.assign(speed, still()); Object.assign(feltSpeed, still());
-      drag = [0, 0]; bent = [0, 0, 0, 0, 0]; before = null;
+      drag = [0, 0]; bent = [0, 0, 0, 0, 0]; before = null; lift = 0;
       place();
     },
     setTies(list) { ties = list; anchors = ties.map(skin); return anchors; },

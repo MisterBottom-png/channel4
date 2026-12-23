@@ -14,6 +14,7 @@ import { makeLeader } from './handpose.js';
 import { makeSoundSwitch } from './sound.js';
 import { makeShown } from './shown.js';
 import { makeGuide, showGuide } from './guide.js';
+import { shotFor } from './view.js';
 import { makeGallery, makeScreen } from './gallery.js';
 
 const canvas = document.getElementById('scene'), note = document.getElementById('note');
@@ -113,8 +114,8 @@ async function start() {
   });
   const lead = makeLeader(pointer, restPose()), guide = makeGuide();
   const ends = () => ['setdown', 'broken', 'dark'].includes(story.state.stage);
-  const show = showGuide(document.getElementById('guide'), document.getElementById('ring'), () => {
-    const [arm, wrist, knuckle, tip] = [hand.pos[0], hand.pos[1], hand.pos[5], hand.tips()[1]].map((p) => look.toScreen(p));
+  const show = showGuide(document.getElementById('guide'), document.getElementById('ring'), (f) => {
+    const [arm, wrist, knuckle, tip] = [hand.pos[0], hand.pos[1], hand.pos[5], hand.tips()[f]].map((p) => look.toScreen(p));
     const between = (a, b) => a.map((v, i) => (v + b[i]) / 2);
     return { palm: between(wrist, knuckle), finger: tip, wrist: between(arm, wrist) };
   });
@@ -204,7 +205,7 @@ async function start() {
     else if (guide.now.what === 'raise' && note.textContent !== NO_HAND) say(NO_HAND, 'quiet');
     if (failed() && pointer.touched && !gallery) say('');
     show(guide.step(dt, { on: !ends() && (on || camera.state === 'off' || (failed() && !gallery)), camera: on, seen: on && !!camera.points,
-      busy: pointer.pose.present, pose: on ? camera.pose : pointer.pose, rest: story.state.stage === 'pulling', invite: waiting }), calm.matches);
+      busy: pointer.pose.present, pose: on ? camera.pose : pointer.pose, rest: story.state.stage === 'pulling', invite: waiting, ask: play.duet.ask }), calm.matches);
   }
   // `share`: how far the picture is between the last two steps.
   function draw(time, share = 1) {
@@ -214,6 +215,8 @@ async function start() {
     showHand(now);
     showFigure(now);
     look.setPost(now.post);
+    // In the dark between two rounds the view jumps back, unseen.
+    look.setShot(shotFor(play, calm.matches), calm.matches || story.light() === 0 || (play.story.state.stage === 'hanging' && story.state.time < 0.1));
     look.setWake(story.glow(), story.light() * (gallery?.state.room ?? 1));
     look.moveCamera(time, calm.matches);
     look.drawLines(now.lines);

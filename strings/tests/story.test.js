@@ -22,15 +22,22 @@ test('wake grows only while the hand moves, and never falls', () => {
   assert.equal(s.state.wake, w);
 });
 
-test('it is fully awake after about 45 seconds of play', () => {
+test('it wakes after 20 seconds of play, dances, and is taken up before it fights', () => {
   const s = makeStory();
-  steps(s, 13, { speed: 0.5 });
+  steps(s, 5.8, { speed: 0.5 });
   assert.equal(s.state.stage, 'hanging');
-  steps(s, 1, { speed: 0.5 });
+  steps(s, 0.4, { speed: 0.5 });
   assert.equal(s.state.stage, 'waking');
-  steps(s, 30, { speed: 0.5 });
+  steps(s, 13.4, { speed: 0.5 });
   assert.equal(s.state.stage, 'waking');
-  steps(s, 2, { speed: 0.5 });
+  steps(s, 0.6, { speed: 0.5 });
+  assert.equal(s.state.stage, 'dancing');
+  const glow = s.glow();
+  steps(s, 1, { warm: 0.8 });
+  assert.ok(s.glow() > glow, 'the glow grows with what they do together');
+  steps(s, 0.1, { danced: true });
+  assert.equal(s.state.stage, 'lifted');
+  steps(s, STORY.lifted, {});
   assert.equal(s.state.stage, 'pulling');
 });
 

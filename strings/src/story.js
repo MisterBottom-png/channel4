@@ -1,7 +1,8 @@
 // The story: what stage it is, how awake the figure is, when strings snap and
 // which ending comes. It only counts. It moves and draws nothing.
 //
-//   hanging -> waking -> pulling -> setdown or broken -> dark -> hanging
+//   hanging -> waking -> dancing -> lifted -> pulling -> setdown or broken
+//   -> dark -> hanging
 import { STORY } from './settings.js';
 import { clamp } from './math.js';
 
@@ -10,7 +11,7 @@ const mean = (a) => a.reduce((s, x) => s + x, 0) / a.length;
 export function makeStory(settings = STORY) {
   // What trust changes: see `tune`.
   let own = settings;
-  const s = { stage: 'hanging', time: 0, wake: 0, strain: 0, force: 0, calm: 0, feet: 0, snapped: 0, runs: 0, last: null };
+  const s = { stage: 'hanging', time: 0, wake: 0, strain: 0, force: 0, calm: 0, feet: 0, snapped: 0, warm: 0, runs: 0, last: null };
   function go(stage) { s.stage = stage; s.time = 0; }
 
   // `seen` is what happened this step: { speed, curls, tension, cut, feetDown }.
@@ -21,7 +22,12 @@ export function makeStory(settings = STORY) {
       ? Math.min(1, s.wake + clamp(seen.speed / settings.activeSpeed, 0, 1) * (seen.speed > settings.stillSpeed ? 1 : 0) * dt / own.wakeTime)
       : s.wake;
     if (s.stage === 'hanging' && s.wake >= settings.wakingAt) go('waking');
-    if (s.stage === 'waking' && s.wake >= 1) { go('pulling'); s.calm = s.feet = s.strain = 0; }
+    if (s.stage === 'waking' && s.wake >= 1) { go('dancing'); s.warm = 0; }
+    if (s.stage === 'dancing') {
+      s.warm = Math.max(s.warm, seen.warm ?? 0);
+      if (seen.danced || s.time >= settings.dance) go('lifted');
+    }
+    if (s.stage === 'lifted' && s.time >= settings.lifted) { go('pulling'); s.calm = s.feet = s.strain = 0; }
     if (s.stage === 'pulling') return pulling(seen, dt);
     if (s.stage === 'setdown' && s.time >= settings.lower + settings.stand + settings.look + settings.walk) go('dark');
     if (s.stage === 'broken' && s.time >= settings.fall) go('dark');
@@ -31,7 +37,7 @@ export function makeStory(settings = STORY) {
 
   function restart() {
     go('hanging');
-    Object.assign(s, { wake: 0, strain: 0, force: 0, calm: 0, feet: 0, snapped: 0, runs: s.runs + 1 });
+    Object.assign(s, { wake: 0, strain: 0, force: 0, calm: 0, feet: 0, snapped: 0, warm: 0, runs: s.runs + 1 });
   }
 
   function pulling(seen, dt) {
@@ -65,7 +71,9 @@ export function makeStory(settings = STORY) {
   const light = () => (s.stage === 'dark' ? clamp(1 - s.time / settings.fadeOut, 0, 1)
     : s.stage === 'hanging' && s.runs ? clamp(s.time / settings.fadeIn, 0, 1) : 1);
   // The orange glow follows the wake value, and dies when it breaks.
-  const glow = () => (s.stage === 'broken' ? s.wake * clamp(1 - s.time / 2.5, 0, 1) : s.stage === 'dark' && s.last === 'broken' ? 0 : s.wake);
+  // While it dances the glow grows with what they do together.
+  const glow = () => (s.stage === 'hanging' || s.stage === 'waking' ? s.wake * 0.6 : s.stage === 'dancing' ? 0.6 + 0.3 * s.warm
+    : s.stage === 'lifted' ? 0.6 + 0.3 * s.warm + (0.4 - 0.3 * s.warm) * clamp(s.time / settings.lifted, 0, 1) : s.stage === 'broken' ? s.wake * clamp(1 - s.time / 2.5, 0, 1) : s.stage === 'dark' && s.last === 'broken' ? 0 : s.wake);
 
   return { state: s, update, restart, light, glow, tune(changes) { own = { ...settings, ...changes }; },
     // For tests: start at a chosen stage.

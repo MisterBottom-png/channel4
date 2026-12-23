@@ -25,6 +25,20 @@ camera only on `localhost` or `https`.
 | Mouse or touch | Drag the palm to move, the wrist to turn and tilt. Hold a finger button, or drag a finger down. |
 | Keys | 1 to 5 for the fingers, space for all of them |
 
+Every pulled finger plays a note. Once the figure is awake, the big hand puts it
+on its feet and you work it like a string puppet:
+
+| The big hand | The figure |
+|---|---|
+| Sideways | steps along |
+| Up, down | is lifted off the floor, crouches |
+| Turn, tilt | turns round, bows or leans back |
+| Thumb | lifts its left arm |
+| Index, middle finger | left knee, left foot. Both together: a kick |
+| Ring, little finger | the same on the right |
+
+Then it plays short tunes and waits for you to pull the same fingers.
+
 There are almost no words on screen: a moving ring or a drawn hand shows what to
 do. The buttons in the corner step back when nobody moves.
 
@@ -59,6 +73,8 @@ Pictures from the browser tests land in `tests/pictures/`.
 - `src/play.js`: joins hand, figure, strings and story. No drawing.
 - `src/bond.js`: what it remembers. `src/mind.js`: where it looks, and fear.
 - `src/look.js`, `finish.js`: the scene, and the last touches on each picture.
+- `src/dance.js`: the figure on its feet. `src/duet.js`: the tunes.
+- `src/view.js`: where the view stands in each part of the story.
 - `src/guide.js`: shows what to do without words. `src/gallery.js`: gallery mode.
 - `src/camera.js`, `tracker.js`, `handpose.js`: from the camera to a hand pose.
 - `src/main.js`: starts everything and runs the frame loop.

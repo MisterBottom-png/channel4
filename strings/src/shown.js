@@ -17,7 +17,8 @@ export function makeShown(play) {
   const look = () => ({
     wrist: [...hand.pos[0]], local: hand.local.map((q) => [...q]), post: { ...hand.post },
     bodies: puppet.bodies.map((b) => ({ x: [...b.x], q: [...b.q] })),
-    anchors: play.state.anchors.map((a) => [...a]), pulls: [...play.state.pulls], shine: play.puppet.lines.map((l) => l.tension / (l.tension + SOUND.tight * 3)),
+    anchors: play.state.anchors.map((a) => [...a]), pulls: [...play.state.pulls], shine: play.puppet.lines.map((l, k) => Math.max(l.tension / (l.tension + SOUND.tight * 3), 1.5 * (play.lit[play.strings[k].hand.finger] ?? 0))),
+    straight: play.dancing ? 0.15 : 1,
     grips: new Map(play.grips.map((g) => [g.k, { point: [...g.point], hold: g.hold }])),
     ropes: ropes.list().map((r) => ({ ...r, points: r.points.map((p) => [...p]) })),
   });
@@ -39,7 +40,7 @@ export function makeShown(play) {
         if (l.cut) return [];
         const from = mix(a.anchors[k], b.anchors[k], t), body = bodies[l.part], to = add(body.x, turn(body.q, l.at));
         const g = b.grips.get(k), h = a.grips.get(k) ?? g;
-        return [{ slot: k, from, to, shine: a.shine[k] + (b.shine[k] - a.shine[k]) * t, slack: l.length - (a.pulls[k] + (b.pulls[k] - a.pulls[k]) * t) - length(sub(from, to)),
+        return [{ slot: k, from, to, shine: a.shine[k] + (b.shine[k] - a.shine[k]) * t, slack: b.straight * (l.length - (a.pulls[k] + (b.pulls[k] - a.pulls[k]) * t) - length(sub(from, to))),
           ...(g && { through: mix(h.point, g.point, t), hold: h.hold + (g.hold - h.hold) * t }) }];
       });
       return { bodies, post, wrist: mix(a.wrist, b.wrist, t), local: b.local.map((q, k) => mixTurn(a.local[k], q, t)),

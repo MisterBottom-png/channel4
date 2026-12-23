@@ -30,7 +30,9 @@ will be tuned by playing.
 |---|---|---|
 | Start | The still sculpture in black, with two buttons | A button is pressed |
 | Hanging | The figure is limp and only swings | Hand movement fills a "wake" value from 0 to 1. Hanging ends at 0.3 |
-| Waking | It breathes and a hand closes. Its head follows the big hand, then also looks at the viewer. The orange glow rises with the wake value | Wake reaches 1, after about 45 seconds of active play in total |
+| Waking | It breathes and a hand closes. Its head follows the big hand, then also looks at the viewer. The orange glow rises with the wake value | Wake reaches 1, after about 20 seconds of active play in total |
+| Dancing | The big hand rises and puts it on its feet. See "The dance" | Three tunes were played, or nobody plays along |
+| Lifted | The strings take it up again, back to where it hung | After 3.6 seconds |
 | Pulling back | It acts with purpose, one thing at a time: it looks at a string, reaches, grips it, hauls the big hand down, lets go and looks at the viewer. It also pushes with a leg, and pulls itself up with both arms | One of the two endings below |
 | Set down | The hand lowers, the feet touch the floor, the strings fall off, it looks at the viewer, and it walks out of view with one look back | The walk ends |
 | Broken | The last strings snap, and it falls limp to the floor | 4 seconds pass |
@@ -128,6 +130,28 @@ clearly goes that way. A separate turn goes up to 65 degrees each way. Tilt roll
 lifts what hangs from them. Movement is smoothed, and its speed is
 capped so bad tracking cannot fling the figure.
 
+## The dance
+
+There was too little to do, so the middle of the piece is something to play with.
+
+- **A string puppet.** On its feet it answers every move of the big hand:
+  stepping, lifting, crouching, turning, bowing, and each finger moves a limb.
+  It is placed by hand and not by physics, so it answers at once and does not
+  shake.
+- **An instrument.** From the first second every pulled finger plays a note, A C
+  D E G from thumb to little finger. Quicker is louder and brighter. While it
+  dances there is a slow beat and a bass, which grow with what they do together.
+- **Tunes.** After 10 to 20 seconds of free play it pulls one finger of the big
+  hand itself, then two, then three. Each time it waits for the same fingers, in
+  any order. A ring marks the next one. Answered, it leaps and spins. Not
+  answered, it plays the tune once more, and if there was never an answer it
+  stops asking.
+- **Then the strings take it up again.** That is why it fights.
+
+The view moves too: nearer when it wakes, wide for the dance, low for the
+fight, down to the floor when it breaks, far back when it walks away. With
+reduced motion it only changes between two still views.
+
 ## Gallery mode
 
 For a room with a big screen. One press starts it, full screen where allowed.
@@ -204,6 +228,9 @@ strings/
     bond.js       what it remembers from one time to the next
     play.js       joins hand, puppet and story into one step
     shown.js      blends steps, so movement is even on any screen
+    dance.js      the figure on its feet
+    duet.js       the tunes: whose turn it is
+    view.js       where the view stands in each part
     guide.js      the ring and the drawn hand that show what to do
     gallery.js    gallery mode: who is there, full screen
     look.js       lights, glow, floor and view

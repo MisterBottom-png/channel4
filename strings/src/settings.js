@@ -75,8 +75,10 @@ export const HOLDERS = {
 export const STORY = {
   activeSpeed: 0.25,     // hand speed that counts as full play
   stillSpeed: 0.06,      // below this the hand is calm
-  wakeTime: 45,          // seconds of full play until fully awake
+  wakeTime: 20,          // seconds of full play until fully awake
   wakingAt: 0.3,
+  dance: 80,             // seconds on its feet, at the very most
+  lifted: 3.6,           // seconds for the strings to take it up again
   calmTime: 8,           // calm for this long while it pulls: it is set down
   feetTime: 1.5,         // or feet on the floor for this long
   fastFrom: 1.0,         // hand speed where force begins...
@@ -89,6 +91,34 @@ export const STORY = {
   lower: 2.4, stand: 3.6, look: 2.8, walk: 6,      // parts of being set down
   fall: 4, dark: 3, fadeOut: 1.6, fadeIn: 1.8,
 };
+
+// On its feet, worked like a string puppet. See dance.js.
+export const DANCE = {
+  hand: 2.5,             // how much higher the big hand is while it stands
+  rise: 2.8,             // seconds to get it on its feet
+  spot: [-0.35, 0],      // where it stands, and how far it goes to each side
+  reach: 1.5,
+  faces: 38,             // degrees it is turned to the viewer
+  turn: 130,             // how far it turns round with the big hand
+  lift: 1.5, sink: 1.7,  // how far up and down it goes with the big hand
+  far: 0.42,             // how far a foot falls behind before it steps
+  step: 0.34,            // seconds for one step
+  beat: 1.9,             // seconds for one slow sway
+};
+// First you play with it, then it plays a few notes and waits for them back.
+export const DUET = {
+  free: [10, 20],        // seconds of free play: at least, and at most
+  enough: 4,             // this many different moves found: it goes on sooner
+  // One tune of each length. 0 thumb, 1 index, 2 middle, 3 ring, 4 little.
+  phrases: [[[1], [0], [2]], [[1, 0], [0, 2], [4, 1]], [[1, 2, 0], [0, 1, 4], [4, 2, 1]]],
+  breath: 0.7,           // seconds before its first note
+  note: 0.85, held: 0.5, // seconds from note to note, and how long it pulls
+  waits: 7,              // seconds it waits for an answer
+  tries: 2,              // how often it plays one tune
+  joy: 2.4,              // seconds it is happy about an answer
+};
+// A pulled finger plays its strings.
+export const PLUCK = { on: 0.42, off: 0.24, soft: 0.6, hard: 4.5 };      // curl, and curl per second
 
 // How it pulls back. Each act is a row of moments: [name, seconds].
 export const WILL = {
@@ -142,6 +172,9 @@ export const SOUND = {
   hum: 0.010,
   breath: 0.17,
   creak: 0.5,
+  note: 0.30,            // a plucked string
+  notes: [220, 261.6, 293.7, 329.6, 392],      // thumb to little finger
+  bass: [55, 65.4, 43.65, 49],
   creakEvery: 0.55,      // how much the pull must change for one creak
   creakRest: 0.8,        // shortest time between creaks, seconds
   echo: 0.22,

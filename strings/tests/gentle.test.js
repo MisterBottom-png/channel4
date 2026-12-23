@@ -18,7 +18,7 @@ test('played from the start, then left alone: it stands, walks out and it begins
   p.go(STORY.walk - 0.2);
   assert.ok(head()[0] < x - 6, `walked ${x - head()[0]}`);
   p.go(STORY.dark + 1);
-  assert.deepEqual(p.stages, ['hanging', 'waking', 'pulling', 'setdown', 'dark', 'hanging']);
+  assert.deepEqual(p.stages, ['hanging', 'waking', 'dancing', 'lifted', 'pulling', 'setdown', 'dark', 'hanging']);
   assert.equal(p.puppet.lines.filter((l) => l.cut).length, 0);
   assert.equal(p.story.state.wake, 0);
   assert.equal(p.puppet.resets, 0);

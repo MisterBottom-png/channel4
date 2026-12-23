@@ -167,7 +167,7 @@ export function makeLook(canvas, settings) {
         }
         #include <opaque_fragment>`);
   };
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(160, 60), wood);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(160, 160).translate(0, -50, 0), wood)      // it reaches past the viewer;
   floor.rotation.x = -Math.PI / 2;
   floor.position.z = 4;
   floor.receiveShadow = true;
@@ -350,8 +350,11 @@ export function makeLook(canvas, settings) {
     });
   }
 
-  const focus = new THREE.Vector3(0.15, 3.5, 0), away = new THREE.Vector3(-0.1, 0.13, 1).normalize();
-  let far = 24, pixel = 0.01, ratio = Math.min(globalThis.devicePixelRatio || 1, 1.75), quality = 2;
+  // The view: how near, what it looks at, how high it stands and how far round.
+  const WIDE = { near: 1, x: 0.15, y: 3.5, high: 0.13, side: -0.1 };
+  const focus = new THREE.Vector3(), away = new THREE.Vector3(), shot = { ...WIDE }, turning = {};
+  let goal = WIDE, drawnAt = 0;
+  let full = 24, pixel = 0.01, ratio = Math.min(globalThis.devicePixelRatio || 1, 1.75), quality = 2;
   // `bottom` is how many pixels the controls cover: the sculpture sits above.
   let bottom = 0;
   function resize(covered) {
@@ -361,18 +364,37 @@ export function makeLook(canvas, settings) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     const half = Math.tan(camera.fov * Math.PI / 360);
-    far = Math.max(4.95 / (half * free), 5.1 / (half * camera.aspect));      // fit height and width
-    pixel = 2 * half * far / (h * ratio);
+    full = Math.max(4.95 / (half * free), 5.1 / (half * camera.aspect));      // fit height and width
+    pixel = 2 * half * full / (h * ratio);
     camera.setViewOffset(w, h, 0, bottom / 2, w, h);
     finish.resize(Math.round(w * ratio), Math.round(h * ratio));
     mirror.setSize(Math.max(64, Math.round(w * ratio / (4 - quality))), Math.max(64, Math.round(h * ratio / (4 - quality))));
     dotSize.value = h * ratio / half / 2;
   }
+  // Where the view should go. It glides there, or is there at once.
+  function setShot(to, at_once = false) {
+    goal = { ...WIDE, ...to };
+    if (at_once) for (const k in WIDE) { shot[k] = goal[k]; turning[k] = 0; }
+  }
+  function glide(dt) {
+    const w = 1.5, e = Math.exp(-w * dt);
+    for (const k in WIDE) {
+      const v = turning[k] ?? 0, off = shot[k] - goal[k], t = (v + w * off) * dt;
+      shot[k] = goal[k] + (off + t) * e;
+      turning[k] = (v - w * t) * e;
+    }
+    focus.set(shot.x, shot.y, 0);
+    away.set(shot.side, shot.high, 1).normalize();
+  }
   function moveCamera(time, calm) {
     clock.value = calm ? 0 : time;
+    glide(Math.min(Math.max(time - drawnAt, 0), 0.1));
+    drawnAt = time;
+    key.target.position.y = 3.4 + (shot.y - WIDE.y) * 0.8;      // the light follows it up
+    const far = full * shot.near;
     const a = calm ? 0 : Math.sin(time * 0.11) * 0.035, b = calm ? 0 : Math.sin(time * 0.083) * 0.012;
     camera.position.copy(away).applyAxisAngle(THREE.Object3D.DEFAULT_UP, a).multiplyScalar(far).add(focus);
-    camera.position.y += b * far;
+    camera.position.y = Math.max(0.5, camera.position.y + b * far);
     camera.lookAt(focus);
     backdrop.rotation.y = Math.atan2(camera.position.x - focus.x, camera.position.z - focus.z);
   }
@@ -396,7 +418,7 @@ export function makeLook(canvas, settings) {
     castHow.value = level ? 0 : 0.5;
     if (level || wake.value < 0.005) return;
     caster.position.set(4.2, 4.6, 29 - 8 * wake.value);      // it grows as the figure wakes
-    caster.lookAt(0.2, 4.2, 0);
+    caster.lookAt(0.2, 0.7 + shot.y, 0);
     caster.updateMatrixWorld();
     castBy.value.copy(HALF).multiply(caster.projectionMatrix).multiply(caster.matrixWorldInverse);
     backdrop.visible = dust.visible = false;
@@ -441,7 +463,7 @@ export function makeLook(canvas, settings) {
   }
   resize();
   setWake(0);
-  return { scene, camera, renderer, addModel, makeLines, drawLines, resize, moveCamera, setPost, setWake, setMood, toScreen, easeLoad,
+  return { scene, camera, renderer, addModel, makeLines, drawLines, resize, moveCamera, setShot, setPost, setWake, setMood, toScreen, easeLoad,
     get mood() { return mood; }, get eyes() { return camera.position; },
     render(time = 0) {
       renderer.shadowMap.needsUpdate = true;

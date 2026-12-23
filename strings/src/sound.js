@@ -1,6 +1,6 @@
 // All sound, made in code. No sound files. `makeSound` works with any audio
 // context, so tests can record it faster than real time.
-import { SOUND } from './settings.js';
+import { SOUND, DANCE } from './settings.js';
 import { clamp } from './math.js';
 
 const mix = (a, b, t) => a + (b - a) * t;
@@ -45,13 +45,13 @@ export function makeSound(ctx, out = ctx.destination) {
   low.connect(echo);
   const layers = { root: gain(0.5, lowOpen), body: gain(0.22, lowOpen), fifth: gain(0, lowOpen), third: gain(0, lowOpen), rub: gain(0, lowOpen) };
   const running = [tone('sine', 55, layers.root), tone('sine', 55.19, gain(0.4, layers.root)), tone('triangle', 110.2, layers.body),
-    tone('sine', 82.5, layers.fifth), tone('sine', 165.3, layers.fifth), tone('sine', 138.6, layers.third), tone('sine', 277.6, layers.third),
+    tone('sine', 82.5, layers.fifth), tone('sine', 165.3, layers.fifth), tone('sine', 130.8, layers.third), tone('sine', 262, layers.third),
     tone('sine', 116.8, layers.rub), tone('sine', 58.6, layers.rub)];
   const air = filter('lowpass', 420, 0.3, low);
   running.push(hiss(gain(0.06, air)));
 
   // One quiet hum for the strings of each finger, higher when they are tight.
-  const hums = [220, 261.6, 293.7, 329.6, 392].map((hz) => {
+  const hums = SOUND.notes.map((hz) => {
     const level = gain(0, room), o = tone('sine', hz, level), over = tone('sine', hz * 2.76, gain(0.16, level));
     level.connect(echo);
     running.push(o, over);
@@ -118,17 +118,40 @@ export function makeSound(ctx, out = ctx.destination) {
       o.start(at); o.stop(at + lasts + 0.02);
     },
   };
-  const played = { snap: 0, let: 0, step: 0, fall: 0, creak: 0 };
-  function play(kind, at, x = 0, strength = 1) {
+  // A plucked string: harder is louder and brighter, and rings longer.
+  kinds.note = (at, to, strength, finger) => {
+    const hz = SOUND.notes[finger], open = filter('lowpass', mix(900, 3600, strength), 0.4, to), loud = SOUND.note * mix(0.45, 1, strength);
+    for (const [times, level, lasts] of [[0.5, 0.30, 2.6], [1, 0.62, 2.2], [2.003, 0.26, 1.3], [3.01, 0.13, 0.7], [4.03, 0.07, 0.4]]) {
+      const g = gain(0, open), o = tone('sine', hz * times, g);
+      g.gain.setValueAtTime(0, at);
+      g.gain.linearRampToValueAtTime(level * loud, at + 0.006);
+      g.gain.exponentialRampToValueAtTime(level * loud * 0.001, at + lasts * mix(0.7, 1.15, strength));
+      o.start(at); o.stop(at + lasts * 1.2);
+    }
+    burst(at, 0.03, loud * 0.35 * strength, (g) => filter('bandpass', hz * 5, 1.5, g), to);
+  };
+  // Both feet land.
+  kinds.land = (at, to) => { drop(at, 0.2, 0.16, 'sine', 95, 48, to); burst(at, 0.12, 0.26, (g) => filter('lowpass', 300, 0.7, g), to); };
+  // The slow music under the dance: a deep beat, then a walking bass.
+  kinds.beat = (at, to, strength) => drop(at, 0.34, 0.20 * strength, 'sine', 74, 44, to);
+  kinds.bass = (at, to, strength, k) => {
+    const g = gain(0, filter('lowpass', 420, 0.5, to)), hz = SOUND.bass[k];
+    tone('triangle', hz * 2, g).start(at); const o = tone('sine', hz, gain(0.8, g)); o.start(at);
+    g.gain.setValueAtTime(0, at);
+    g.gain.linearRampToValueAtTime(0.13 * strength, at + 0.25);
+    g.gain.linearRampToValueAtTime(0, at + DANCE.beat * 2.1);
+  };
+  const played = { snap: 0, let: 0, step: 0, fall: 0, creak: 0, note: 0, land: 0, beat: 0, bass: 0 };
+  function play(kind, at, x = 0, strength = 1, finger = 0) {
     played[kind]++;
-    kinds[kind](at, place(x), strength);
+    kinds[kind](at, place(x), strength, finger);
   }
 
-  let next = 0, before = null, rub = 0, rested = 0;
+  let next = 0, before = null, rub = 0, rested = 0, beatAt = 0, beats = 0;
   // `now` is what the piece is doing (play.heard), `events` what just happened.
   function update(now, events, at) {
     // Many strings at once rattle one after another.
-    events.forEach((e, i) => play(e.kind, at + i * 0.035 + (i ? random(0, 0.02) : 0), e.x));
+    events.forEach((e, i) => play(e.kind, at + i * 0.035 + (i ? random(0, 0.02) : 0), e.x, e.strength, e.finger));
     if (at < next) return;
     const dt = next ? Math.min(at - next + PAUSE, 0.2) : PAUSE;
     next = at + PAUSE;
@@ -141,6 +164,15 @@ export function makeSound(ctx, out = ctx.destination) {
     to(layers.third.gain, 0.13 * wake * wake * (1 - strain), 0.5);
     to(layers.rub.gain, 0.24 * strain, 0.15);
 
+    if (stage !== 'dancing') { beatAt = at + 1.5; beats = 0; }
+    else if (at >= beatAt - PAUSE) {
+      const when = Math.max(at, beatAt), warm = now.warm;
+      play('beat', when, 0, 0.55 + 0.45 * warm);
+      if (warm > 0.3) play('beat', when + 0.24, 0, 0.35);
+      if (beats % 4 === 0) play('bass', when, 0, 0.45 + 0.55 * warm, (beats / 4) % SOUND.bass.length);
+      beats++;
+      beatAt = when + DANCE.beat / 2;
+    }
     const tight = now.tight;
     hums.forEach((h, f) => {
       to(h.level.gain, over ? 0 : SOUND.hum * tight[f] ** 1.5, 0.12);

@@ -56,6 +56,7 @@ async function record(browser, base, stage, seconds, check) {
     for (let i = 0; i < length / STEP; i++) {
       const t = i * STEP, pose = restPose();
       if (from === 'pulling') Object.assign(pose, { x: Math.sin(t * 5) > 0 ? 1 : -1, y: Math.sin(t * 3.7) > 0 ? 0.8 : -0.1, curls: pose.curls.map((_, f) => (Math.sin(t * 4 + f) > 0 ? 1 : 0)) });
+      if (from === 'dancing') pose.curls = pose.curls.map((_, f) => (Math.floor(t * 1.5) % 5 === f && t % 0.66 < 0.4 ? 1 : 0));
       play.advance(pose);
       sound.update(play.heard, play.takeEvents(), t);
     }
@@ -284,6 +285,29 @@ const jobs = {
     assert.ok(r.loud[5] > 0.01, `too quiet: ${r.loud[5]}`);
     assert.ok(r.loud.at(-1) < 0.0005, `not silent at the end: ${r.loud.at(-1)}`);
   }),
+  'sound: the dance has music, and every pulled finger plays': (browser, base) => record(browser, base, 'dancing', 16, (r) => {
+    assert.ok(r.played.note > 15 && r.played.beat > 12 && r.played.bass >= 3, JSON.stringify(r.played));
+    assert.ok(r.peak < 0.95 && r.loud[8] > 0.01, JSON.stringify(r));
+  }),
+  async 'dance: it stands, a tune asks for a finger, and the answer makes it leap'(browser, base) {
+    const { page, errors } = await open(browser, base, { viewport: { width: 390, height: 844 } });
+    await loaded(page);
+    await page.evaluate(() => { for (let i = 0; i < 6; i++) strings.look.easeLoad(); });
+    await page.click('#use-touch');
+    await page.evaluate(() => { strings.story.jump('dancing'); strings.play.advance(strings.pointer.pose); strings.play.duet.state.t = 19; });
+    await page.waitForFunction(() => strings.play.duet.ask !== null && strings.guide.now.what === 'echo' && document.getElementById('ring').style.opacity > 0.4, null, { timeout: 60000 });
+    await shot(page, 'dance-asks');
+    // Wherever the view has moved, the button and the finger still work.
+    const f = await page.evaluate(() => strings.play.duet.state.row[0]);
+    const b = await page.locator(`button[data-finger="${f}"]`).boundingBox();
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+    await page.mouse.down();
+    await page.waitForFunction(() => strings.play.duet.state.answered === 1, null, { timeout: 30000 });
+    await page.mouse.up();
+    await page.waitForFunction(() => strings.play.dancer.last.up > 0.4, null, { timeout: 30000 });
+    await shot(page, 'dance-joy');
+    assert.deepEqual(errors, []);
+  },
   'sound: a gentle ending has steps, no snaps, and ends in silence': (browser, base) => record(browser, base, 'setdown', 17.5, (r) => {
     assert.equal(r.played.snap, 0);
     assert.equal(r.played.let, 40);
