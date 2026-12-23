@@ -229,6 +229,7 @@ export const SOUND = {
   chords: [[220, 261.6, 329.6], [196, 261.6, 329.6], [220, 261.6, 349.2], [196, 246.9, 293.7]],   // over each bass note
   pad: 0.035,
   creakEvery: 0.55,      // how much the pull must change for one creak
+  swinging: 7,           // in puppet mode the pull changes all the time: creak less
   creakRest: 0.8,        // shortest time between creaks, seconds
   echo: 0.34,
   tight: 2.5,            // the pull at which a string counts as half tight

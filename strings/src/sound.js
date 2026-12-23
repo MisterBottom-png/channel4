@@ -173,8 +173,9 @@ export function makeSound(ctx, out = ctx.destination) {
     if (before && !over && stage !== 'setdown') {
       rub += tight.reduce((s, x, f) => s + Math.max(0, Math.abs(x - before[f]) - 0.004), 0);
       rested += dt;
-      if (rub > SOUND.creakEvery && rested > SOUND.creakRest) {
-        play('creak', at + random(0, 0.05), now.x + random(-2, 2), clamp(0.35 + rub * 0.5 + strain * 0.4, 0, 1));
+      const rare = stage === 'puppet' ? SOUND.swinging : 1;
+      if (rub > SOUND.creakEvery * rare && rested > SOUND.creakRest * rare) {
+        play('creak', at + random(0, 0.05), now.x + random(-2, 2), clamp(0.35 + rub * 0.5 + strain * 0.4, 0, 1) / Math.sqrt(rare));
         rub = 0;
         rested = random(-0.25, 0.1);
       }
