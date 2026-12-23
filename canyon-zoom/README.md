@@ -55,9 +55,16 @@ Then open http://localhost:8000. It needs an internet connection, because the 3D
   - Phones look up each soft shadow fewer times (`TAPS`, `LOOK`).
   - The light under the sea is written down twice: `SEALIGHT` in `main.js` and `SEA` in `looks.js`. Change both.
 - Under the sea, in `looks.js`: `mood` is the colour of the water, `roof` the waves seen from below, `shafts` the sunbeams and `net` the moving light on the sand. The bubbles are in `weatherVS` in `night.js`.
-- `sound.js`: the sound, off until someone taps the button. `mix` sets how loud each sound is along the ride. `note`, `splash`, `whale`, `crack`, `roar` and `snap` are the sounds that play once, and `carve` is the knife in the wood.
-- `data/river`, `lake`, `falls`, `wind`, `birds`, `paper`, `chimes` (`.mp3`): the looping sounds
-- `data/whale.mp3`: the whale's song
+- `sound.js`: the sound, off until someone taps the button. `mix` sets how loud each sound is along the ride.
+  - Sounds with a place: `spot` makes one come from somewhere (left or right, quieter, duller and with more echo when far away) and follows it while it moves. In `main.js`, `from` turns a spot in the world into right, up and back as the camera sees it, and `pouring` lists the falling water, lava or neon water around you. `source` in `night.js` says where the whale, the dragon and the lotus are.
+  - `OWN` is the recording that belongs to one round only. It is loaded during the round before and thrown away afterwards.
+  - `ROOMS` is the echo of each place: canyon, ice cave, sea, fire, light and the open lake.
+  - `low` is for the deepest tones. A phone can't play those, so it adds overtones and the ear fills in the rest.
+  - `note`, `splash`, `whale`, `crack`, `roar`, `flame` and `snap` are sounds that play once, `carve` is the knife in the wood, `bits` and `birds` are the small ones that come now and then, never twice the same.
+  - `buzz` shakes the phone a little at the biggest moments (Android only, and not with reduced motion).
+- `data/river`, `lake`, `falls`, `wind`, `paper`, `chimes` (`.mp3`): the looping sounds of the whole ride. `pour`: a waterfall close by
+- `data/singing`, `deep`, `lava`, `hum` (`.mp3`): the looping sounds of rounds 2 to 5
+- `data/whale.mp3`: three pieces of a humpback whale's song (`SONGS` in `sound.js` says where each begins). `birds`: swifts, played in short pieces. `drips`: seven drops in a cave
 - `data/music.mp3`: the soft guitar music
 - `data/L0.webp` to `L4.webp`: the picture, cut into depth layers
 - `data/shapes.webp`: the outlines of a whale, a dragon and some fish, carved into the pictures. Drawn from the same models and photos the rounds use. Grey 127 is the edge, brighter is inside.
@@ -98,7 +105,7 @@ Models:
 - Dragon: Red Dragon, grab3d.com (CC0)
 - Whale: Humpback Whale, mint.gg (CC0)
 
-Sounds, all from Freesound (CC0), trimmed and looped:
+Sounds, trimmed, cleaned and looped. From Freesound (CC0):
 
 - River: Ambiance_River_Flow_Medium_Loop_Stereo, Nox_Sound (479322)
 - Waterfalls: Ambiance_Waterfall_Big_Skogafoss_Far_Loop_Stereo_02, Nox_Sound (690223)
@@ -107,5 +114,15 @@ Sounds, all from Freesound (CC0), trimmed and looped:
 - Birds: Isolated Swift Calls, Kinoton (478455)
 - Paper: Paper Flutter, mickdow (320913)
 - Glass chimes: Glass Wind Chimes Jangling in a Soft Breeze, bassimat (867567)
-- Whale: LowWhalesong, RebekahDay (171945), a voice slowed down to sound like a whale
 - Music: Ambient Meditative Guitar Glowin Soundscape, bassimat (880102)
+- Crackle in the lava: kilauea-lava-01, e__ (172630)
+
+Public domain:
+
+- Whale: humpback whale recorded in Alaska, NOAA Pacific Marine Environmental Laboratory, Acoustics Program (akhumphi1x)
+- Singing ice: Yellowstone Lake Sings, National Park Service / Jennifer Jerrett
+- Bubbling lava: Fountain Paint Pot, a mud pot in Yellowstone, slowed down, National Park Service / Jennifer Jerrett
+- Under the sea: Galatas, Crete, underwater, alas23/sala (archive.org, aporee_44518_50613)
+- Waterfall close by: Siklawica waterfall, Zakopane, alas23/sala (archive.org, aporee_70170_81768)
+- Drips: a lava cave in Takapuna, Auckland, eleanor.l.cooper (archive.org, aporee_51675_58977)
+- Electric hum: transformer house in Weißwasser, Peter Cusack (archive.org, aporee_33854_38945)

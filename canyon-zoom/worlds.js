@@ -302,7 +302,7 @@ export function build({ mat, cast, twin, U, COMMON, GROW, world, falls, night })
   const islands = w => { for (let k = 0; k < 4; k++) { const A = [], B = []; clip.forEach(([v, I], i) => { if (v === w && I[0] === k) { A.push(I[2], I[3], I[4], I[1]); B.push(I[5], rnd(i), I[6], 0); } }); if (A.length) night.isles(w, k, A, B); } };
 
   return {
-    rings, get dragon() { return dayDragon; }, make(w, data, land) { ({ spots, river: xs, height, floor, solids } = land); make[w](data); islands(w); },
+    rings, get dragon() { return dayDragon; }, giant: v => v.setFromMatrixPosition(bigOne.value), make(w, data, land) { ({ spots, river: xs, height, floor, solids } = land); make[w](data); islands(w); },
     move(w, s, ph, time, ways, shift) {
       if (w === 2) { const z = s < 222 ? -s : 342 - s; for (const [scene, e, a, b, dim] of near) { const on = (scene === world) === s < 222 && a < z + 2 && b > z - 78, d = z - b; e.forEach((o, i) => { o.visible = on && (e.length < 2 || (i === 0) === d < 13); o.renderOrder = Math.max(0, d) * .001; }); dim.visible = on && d < 48; } }
       uAt.value = s; uHome.value = s < 222 ? 1 : U.uNight.value ** 2;

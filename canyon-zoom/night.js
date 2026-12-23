@@ -232,7 +232,7 @@ const glowFS = `precision highp float;uniform float uClip;varying vec2 vQ;varyin
 export async function build(J, beast, gl, mat, cast, U, COMMON, tTree) {
   const buf = J.bin; await MeshoptDecoder.ready;
   const solid = new THREE.Scene(), glow = new THREE.Scene(), u = x => ({ value: x }), uMir = u(new THREE.Matrix4()), uWhale = u(new THREE.Matrix4()), uSplash = u(new THREE.Vector4()), uDeep = u(new THREE.Vector3()), uHit = u(-99);
-  const HOME = [0];                                      // the floating islands and the flowers belong to the first round
+  const falls = [], HOME = [0];                                      // the floating islands and the flowers belong to the first round
   let LA, LB, JA, JB, lotus, bells, jellyShape;
   const add = (scene, g, m, order = 0, on) => { const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.renderOrder = order; if (on) { o.userData.on = on; o.layers.mask = 0; } scene.add(o); return o; };
   const inst = (g, n, sets) => { const o = new THREE.InstancedBufferGeometry(); o.index = g.index; for (const k in g.attributes) o.setAttribute(k, g.attributes[k]); for (const k in sets) o.setAttribute(k, new THREE.InstancedBufferAttribute(new Float32Array(sets[k]), sets[k].length / n)); o.instanceCount = n; return o; };
@@ -265,6 +265,7 @@ export async function build(J, beast, gl, mat, cast, U, COMMON, tTree) {
   { const pos = [], ix = [], n = 26; for (let i = 0; i <= n; i++) for (let j = 0; j < 5; j++) { pos.push(j / 2 - 1, i / n, 0); if (i < n && j < 4) { const k = i * 5 + j; ix.push(k, k + 5, k + 1, k + 1, k + 5, k + 6); } }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(ix);
     const A = [], B = [], C = []; for (const [i, off] of FALLS) { const I = ISLES[i], q = ((Math.round((off - I[5]) / (2 * Math.PI) * 24) % 24) + 24) % 24, a = q / 24 * 2 * Math.PI, r = shape[I[0]].rim, e = r[q * 2] * .96, p = turn(I, Math.sin(a) * e, r[q * 2 + 1] + .01, Math.cos(a) * e); A.push(...p, Math.min(p[1] - NIGHTW + 1, I[1] * 1.9)); B.push(a + I[5], rnd(i), 0, I[1]); C.push(I[1] * .055 + .12, 0); }
+    for (let i = 0; i < A.length; i += 4) falls.push([A[i], A[i + 1] - A[i + 3] * .7, A[i + 2], C[i / 2] * (A[i + 1] - NIGHTW > B[i + 3] * 1.9 ? .5 : 1)]);      // for the sound: the ones that end in the air are softer
     add(glow, inst(g, A.length / 4, { iM: A, iR: B, iF: C }), mat(fallVS, fallFS(COMMON), {}, light), 0, HOME);
     const P = [], Q = []; for (let i = 0; i < A.length; i += 4) { if (A[i + 1] - NIGHTW > B[i + 3] * 1.9) continue; for (let j = 0; j < 9; j++) { const w = C[i / 2] * (1.8 + 1.4 * rnd(i + j)); P.push(A[i] + Math.sin(B[i]) * 1.35, NIGHTW, A[i + 2] + Math.cos(B[i]) * 1.35, j ? w * 1.5 : w * 7); Q.push(j ? (j - 1) / 8 : -1, rnd(i * 3 + j), rnd(i * 5 + j)); } }
     add(glow, inst(new THREE.PlaneGeometry(2, 2), P.length / 4, { iM: P, iR: Q }), mat(sprayVS, sprayFS(COMMON), {}, light), 0, HOME); }
@@ -338,6 +339,7 @@ export async function build(J, beast, gl, mat, cast, U, COMMON, tTree) {
   const ringAt = (i, x, z, age, power) => { const v = U.uRip.value[i]; if (age > 0 && age < 9) v.set(x, z, U.uTime.value - age, power); else v.w = 0; };
   const jelly = (A, B, i, t, o) => o.set(A[i * 4] + Math.sin(t * .11 + B[i * 2] * 33) * .9, A[i * 4 + 1] + Math.sin(t * .16 + B[i * 2] * 20) * 1.4, A[i * 4 + 2]);
   const world = {
+    falls, source: (name, v) => { const s = world.spine; return name === 'whale' ? v.setFromMatrixPosition(whales[0].w.value) : name === 'splash' ? v.set(uSplash.value.x, NIGHTW, uSplash.value.z) : (name === 'roar' || name === 'flame') && s ? v.copy(s[0]) : v.set(uHeart.value.x, NIGHTW + 3, uHeart.value.z); },      // where a sound of that name comes from
     solid, glow, lake, uMir, tMir, paper, dusk, fall, dayBurst, ph: () => ph,
     isles(w, k, A, B) { cast(true, add(solid, inst(shape[k].g, A.length / 4, { iM: A, iR: B }), mat(isleVS, isleFS(COMMON), { uStep: u(shape[k].st) }), 0, [w])); },
     kit: { inst, shape, sq, LA, JA, light, uSplash, uHit, turn, path, whale: oneMore, slotA: g => slot(g, lotus), slotB: g => slot(g, bells) },
@@ -366,7 +368,7 @@ export async function build(J, beast, gl, mat, cast, U, COMMON, tTree) {
       const cross = at => before > at && ph <= at && before - ph < 14; if (world.event && dt > 0 && come) {
         if (place === 0) { if (cross(90)) world.event('swell', 1); if (cross(79)) world.event('bloom', 1); } if (place === 4 && cross(BREACH)) world.event('rise', 1);
         if (place === 1) { if (cross(BREACH)) world.event('splash', 1); if (cross(82)) world.event('whale', 1); if (cross(32)) world.event('whale', .55); }
-        if (place === 2) { if (cross(97)) world.event('whale', 1); if (cross(66)) world.event('whale', 1); if (cross(32)) world.event('whale', .55); } if (place === 3) { if (cross(80)) world.event('roar', .6); if (cross(72)) world.event('roar', 1); if (cross(32)) world.event('roar', .55); }
+        if (place === 2) { if (cross(97)) world.event('whale', 1); if (cross(66)) world.event('whale', 1); if (cross(32)) world.event('whale', .55); } if (place === 3) { if (cross(80)) world.event('roar', .6); if (cross(72)) world.event('roar', 1); if (cross(75)) world.event('flame', 1); if (cross(32)) world.event('roar', .55); }
       } before = ph;
     },
     // What is under the finger? Lights it up, unless we are only looking.

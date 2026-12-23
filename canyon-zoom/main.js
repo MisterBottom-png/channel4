@@ -787,9 +787,9 @@ async function buildCanyon(ground) {                           // everything bet
 
   await quiet(); const [nightData, whale] = await Promise.all([pack('night'), pack('whale').then(model)]);
   night = await dream.build(nightData, whale, gl, mat, cast, U, COMMON, T.trees); world.add(night.paper, night.dusk, night.dayBurst); { const o = new THREE.Mesh(skyDome.geometry, mat(skyVS, skyFS, skyDome.material.uniforms, { side: THREE.BackSide, depthWrite: false })); o.frustumCulled = false; o.renderOrder = 5; night.solid.add(o); }      // the same sky on both sides of the stone ring await quiet();
-  blade = knife.build({ mat, gl, C: COMMON, U, camera, RT, world, night, worlds, cuts: J.cuts, ways: J.ways, center, calm, phone, sound, ripple, notes: NOTES, shift, path: dream.path, splash: (x, z, k) => { ripple(x, z, 1); night.spark(x, WATER + .3, z, clock, [1.2, 1.5, 1.7], 3 * k); } });
+  blade = knife.build({ mat, gl, C: COMMON, U, camera, RT, world, night, worlds, cuts: J.cuts, ways: J.ways, center, calm, phone, sound, ripple, notes: NOTES, shift, path: dream.path, hear: from, splash: (x, z, k) => { ripple(x, z, 1); night.spark(x, WATER + .3, z, clock, [1.2, 1.5, 1.7], 3 * k); } });
   world.add(cut.alive); extra = worlds.build({ mat, cast, twin, U, COMMON, GROW, world, falls: [...J.falls, ...bay.more], night });
-  night.event = (name, level) => sound[name](level, laps % ROUNDS.length);
+  night.event = (name, level) => sound[name](level, laps % ROUNDS.length, from(v => night.source(name, v), true));
 }
 const DATA = { 2: () => pack('sea'), 3: () => pack('dragon').then(model) };
 // water or lava that runs down the rock in round w: one sheet laid over the real rock (falls.js), the mist at its foot and the drops it throws up. Gives back where it lands
@@ -995,11 +995,18 @@ const readScroll = () => { want = clamp(scrollY / Math.max(1, document.documentE
 let last = 0, slow = 0, laps = 0, clock = 20, tapped = -1e9;
 const say = t => { if ($('hint').textContent !== t) $('hint').textContent = t; };
 let before = 0, chirp = 0;
+// Where a sound comes from: how far right, up and back it is, as the camera sees it. get puts the spot into v. beyond: is it in the numbers of the land behind the stone ring?
+const ear = new THREE.Vector3(), turned = beyond => { const there = along(p) >= RING; if (beyond !== there) beyond ? ear.sub(shift()) : ear.add(shift()); return ear.applyMatrix4(camera.matrixWorldInverse).toArray(); };
+const from = (get, beyond = false) => () => { get(ear); return turned(beyond); };
+function pouring() {                                     // the water, lava or neon water falling around you: where each lands and how wide it is
+  if (!whole || !night || which === 1 || which === 2) return []; const all = []; for (const q of bay.feet) if (q.w > .01 && q.x < 900) { ear.set(q.x, WATER + 1.5, q.y); all.push([...turned(false), q.z * q.w]); }
+  if (!which) for (const [x, y, z, w] of night.falls) { ear.set(x, y, z); all.push([...turned(true), w]); } return all;
+}
 function events(s, was) {                                // things that make a sound when you pass them
   if (s < was || s - was > 30) return; const past = at => was < at && s >= at;
   if (which === 2 && past(2.5)) sound.splash(.8, 0);
-  if (which === 1 && past(6)) sound.crack(.7); if (which === 3 && past(6)) sound.roar(.35);
-  if (which === 2 && past(120)) sound.whale(.8); if (which === 3 && past(140) && night.free) sound.roar(.6);
+  if (which === 1 && past(6)) sound.crack(.9); if (which === 3 && past(6)) sound.roar(.35);
+  if (which === 2 && past(120)) sound.whale(.9, 2, from(extra.giant)); if (which === 3 && past(140) && night.free) sound.roar(1, 3, from(v => night.source('roar', v), true));
   if (which === 4) for (const at of extra.rings) if (past(at)) { const k = chirp++; sound.note('flower', NOTES[[0, 2, 3, 5, 7, 8, 10, 8, 7, 5, 3, 2][k % 12]] * (s > RING ? 1.5 : 1), Math.sin(k)); }
 }
 let pace = 16, settle = 0, tries = 0, stillCalm = false, moving = 0; const top = () => Math.min(devicePixelRatio || 1, phone ? 1.5 : 1.75);
@@ -1020,7 +1027,7 @@ function tick(ms) {
   if (!calm) clock = ms / 1000; else if (ms - tapped < 5000) clock += dt;   // with reduced motion time stands still, except just after a touch
   cut.update(dt, along(p), clock, center, height);
   if (blade && whole) { const k = blade.update(dt, clock, along(p)); if (phase === 'ride') sound.carve(k * .8); }
-  const s = frame(clock); if (whole && phase === 'ride' && !ending.views[which] && s >= finale.VIEW[which] && s < finale.VIEW[which] + 25) snap(); if (blade && whole) blade.seen(); sound.update(s, moved, dt, ms / 1000, which, lit * clamp(cut.share * 7), U.uHush.value); if (whole) events(s, before); before = s;
+  const s = frame(clock); if (whole && phase === 'ride' && !ending.views[which] && s >= finale.VIEW[which] && s < finale.VIEW[which] + 25) snap(); if (blade && whole) blade.seen(); sound.update(s, moved, dt, ms / 1000, which, lit * clamp(cut.share * 7), U.uHush.value, pouring()); if (whole) events(s, before); before = s;
   $('sound').classList.toggle('small', cut.worked > 60 || p > .03 || $('sound').getAttribute('aria-pressed') === 'true');
   const d = END - s, ask = s > RING && d < 108 && d > 62 && !touched && night.hush < .15;
   const missed = s > RING && d < 106 && d > 80 && !night.free ? MISSED[which] : '';
