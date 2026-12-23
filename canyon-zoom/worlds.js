@@ -189,8 +189,8 @@ export function build({ mat, cast, twin, U, COMMON, GROW, world, falls, night })
   let nightDragon, dayDragon, bigOne, whale, uMouth, uAim, pose; const t1 = new THREE.Vector3(), t2 = new THREE.Vector3(), t3 = new THREE.Vector3(), up0 = new THREE.Vector3(0, 1, 0);
   // The dragon's own clock. It never jumps, and it never moves because you scroll: at most it hurries a little to be in time.
   const w1 = new THREE.Vector3(), lean = new THREE.Vector3(), fly = { t: 0, from: null, armed: true, rate: 1, at: -1, s: -99, ph() { return this.from === null ? 200 : 116 - 4.2 * (this.t - this.from); },
-    on(s, time) {                                        // s: where you are. Gives how far it is in its show: 200 not begun, 116 leaves the circle, 74 breathes fire, 60 passes over you
-      const gone = time - this.at, d = 342 - s, new_ = this.at < 0 || gone < 0 || Math.abs(s - this.s) > 40; if (gone === 0 && !new_) return this.ph(); this.at = time; this.s = s;
+    on(s, time) {                                        // it only comes if you let the lava out. s: where you are. Gives how far it is in its show: 200 not begun, 116 leaves the circle, 74 breathes fire, 60 passes over you
+      if (!night.free) { this.t = 0; this.from = null; this.armed = true; this.at = time; this.s = s; return 200; } const gone = time - this.at, d = 342 - s, new_ = this.at < 0 || gone < 0 || Math.abs(s - this.s) > 40; if (gone === 0 && !new_) return this.ph(); this.at = time; this.s = s;
       if (new_) { this.t = s < 14 ? 0 : 30 + time % 33; this.from = d < 116 ? this.t - (116 - d) / 4.2 : null; this.armed = d >= 116; this.rate = 1; return this.ph(); }
       if (s < 14) { this.t = 0; this.from = null; this.armed = true; return 200; }
       const dt = Math.min(.5, gone); let hurry = 1 + 2.4 * Math.min(1, Math.max(0, 18 * sm(16, 105, s) - this.t) / 4);
@@ -312,7 +312,7 @@ export function build({ mat, cast, twin, U, COMMON, GROW, world, falls, night })
         const fire = sm(75.5, 73, ph) * (1 - sm(66, 64, ph)); D.uFire.value = N.uFire.value = fire * (.86 + .14 * Math.sin(time * 9)); D.uJaw.value = N.uJaw.value = .05 + .04 * Math.sin(time * .9) + .42 * Math.max(fire, sm(79, 76, ph) * (1 - sm(64, 60, ph)) * .7, sm(35, 33, ph) * (1 - sm(30, 28, ph)));
         const P = D.uSpine.value; for (let i = 0; i < NS; i++) { N.uSpine.value[i].subVectors(P[i], shift); N.uUp.value[i].copy(D.uUp.value[i]); }
         uAim.value.subVectors(P[0], P[1]).normalize(); uMouth.value.copy(P[0]).addScaledVector(uAim.value, 1.7 * D.big).addScaledVector(D.uUp.value[0], .12 * D.big); uAim.value.y -= .28; uAim.value.x += .42 + .25 * Math.sin(time * .7); uAim.value.normalize(); D.breath.visible = fire > .01;
-        D.o.visible = s >= 222; N.o.visible = s > 8 && s < 222;
+        D.o.visible = night.free && s >= 222; N.o.visible = night.free && s > 8 && s < 222;
       }
     }
   };

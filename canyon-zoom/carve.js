@@ -3,8 +3,10 @@
 //   red: depth, 1 or more is a hole. green: how far from the hole, filled in when it opens. blue: a piece that is falling out
 // The shaders of the picture read it (WOOD). This file also moves the shavings, which come alive once you are through.
 import * as THREE from 'three';
+import { G } from './link.js';
+import { soften } from './end.js';
 
-const N = 256, RIM = .872, KNIFE = .088, ENOUGH = .055; export { ENOUGH };     // RIM: the wooden ring around the picture can't be cut. KNIFE: how wide the knife is. ENOUGH: how much of the picture has to be gone. All measured in picture halves
+const N = 256, RIM = .872, KNIFE = .088, ENOUGH = .055; export { ENOUGH, G };     // RIM: the wooden ring around the picture can't be cut. KNIFE: how wide the knife is. ENOUGH: how much of the picture has to be gone. All measured in picture halves
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 
 // ---- what the cut looks like. I: the spot in the picture, S: how far away this sheet stands ----
@@ -87,7 +89,7 @@ export function build({ mat, U, COMMON, HALF, calm, phone, sound }) {
   let dirty = false, holes = 0, thin = 0, last = null, blade = null, quietFor = 0, trail = 0, speed = 0, drop = null, worked = 0;
   const upload = () => { for (let i = 0, j = 0; i < N * N; i++, j += 4) { half[j] = to(depth[i]); half[j + 1] = to(far[i]); half[j + 2] = loose[i] ? 15360 : 0; } tex.needsUpdate = true; dirty = false; };
   const box = [9, 9, -9, -9], reach = (i, j) => { const x = i / N * 2 - 1, y = j / N * 2 - 1; box[0] = Math.min(box[0], x); box[1] = Math.min(box[1], y); box[2] = Math.max(box[2], x); box[3] = Math.max(box[3], y); };      // box: the part of the picture that has holes in it
-  function reset() { box.splice(0, 4, 9, 9, -9, -9); for (const c of chips) c.on = false; depth.fill(0); far.fill(0); loose.fill(0); holes = thin = worked = 0; last = blade = drop = null; auto.u = auto.want = 0; me.awake = false; upload(); }
+  function reset() { box.splice(0, 4, 9, 9, -9, -9); for (const c of chips) c.on = false; depth.fill(0); far.fill(0); loose.fill(0); holes = thin = worked = 0; last = blade = drop = null; auto.u = auto.want = 0; through = false; me.awake = false; upload(); }
 
   // ---- shavings ----
   const M = phone ? 110 : 190, A = new Float32Array(M * 4), B = new Float32Array(M * 4), C = new Float32Array(M * 4), D = new Float32Array(M * 4), chips = Array.from({ length: M }, () => ({ z: 0, x: 0, y: 0, d: 0, vx: 0, vy: 0, vz: 0, age: 0, spin: 0, m: 0, on: false }));
@@ -95,16 +97,16 @@ export function build({ mat, U, COMMON, HALF, calm, phone, sound }) {
   g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(ix); [['iA', A], ['iB', B], ['iC', C], ['iD', D]].forEach(([n, a]) => { const t = new THREE.InstancedBufferAttribute(a, 4); t.usage = THREE.DynamicDrawUsage; g.setAttribute(n, t); }); g.instanceCount = M;
   const part = k => { const o = new THREE.Mesh(g, mat(chipVS, chipFS(COMMON), { uPart: { value: k } }, { side: THREE.DoubleSide })); o.frustumCulled = false; return o; };
   const front = new THREE.Scene(), chipsHere = part(0), alive = part(1); front.add(chipsHere); alive.userData.z = 50;
-  const PAINT = [[.78, .36, .14], [.86, .52, .22], [.40, .17, .10], [.22, .34, .42], [.62, .25, .12], [.90, .66, .36]]; let next = 0;
+  const PAINTS = [[[.78, .36, .14], [.86, .52, .22], [.40, .17, .10], [.22, .34, .42], [.62, .25, .12], [.90, .66, .36]], [[.62, .78, .92], [.30, .55, .80], [.86, .92, .97], [.10, .28, .48]], [[.10, .55, .60], [.30, .72, .70], [.90, .38, .30], [.86, .78, .55]], [[.90, .32, .06], [.98, .62, .12], [.20, .08, .05], [.42, .16, .08]], [[.40, .14, .50], [.10, .62, .80], [.20, .14, .34], [.85, .25, .62]]]; let next = 0;
   function chip(x, y, big, vx, vy) {                       // x, y in the picture
-    const i = next; next = (next + 1) % M; const c = chips[i], d = 2.9; Object.assign(c, { on: true, x: x * HALF * d, y: -y * HALF * d, d: -d, vx, vy, vz: 0, z: big, age: 0, m: 0, spin: (Math.random() - .5) * 7, held: false }); const q = PAINT[Math.random() * PAINT.length | 0];
+    const i = next; next = (next + 1) % M; const c = chips[i], d = 2.9; Object.assign(c, { on: true, x: x * HALF * d, y: -y * HALF * d, d: -d, vx, vy, vz: 0, z: big, age: 0, m: 0, spin: (Math.random() - .5) * 7, held: false }); const PAINT = PAINTS[world], q = PAINT[Math.random() * PAINT.length | 0];
     C[i * 4] = Math.random(); C[i * 4 + 1] = 2.2 + Math.random() * 5; C[i * 4 + 2] = Math.random() * 6; for (let k = 0; k < 3; k++) D[i * 4 + k] = q[k] * (.8 + .4 * Math.random()); return i;
   }
 
   // ---- the knife ----
   function stamp(x, y, r, a, most = 1.3) {                 // press the knife in at one spot
     const cx = (x + 1) / 2 * N - .5, cy = (y + 1) / 2 * N - .5, R = r / 2 * N, x0 = Math.max(0, Math.ceil(cx - R)), x1 = Math.min(N - 1, Math.floor(cx + R)), y0 = Math.max(0, Math.ceil(cy - R)), y1 = Math.min(N - 1, Math.floor(cy + R)); let out = 0;
-    for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) { const k = j * N + i; if (!inside[k] || loose[k]) continue; const q = ((i - cx) ** 2 + (j - cy) ** 2) / (R * R); if (q >= 1) continue; const h = depth[k]; if (h >= most) continue; const w = 1 - q, n = Math.min(most, h + a * w * (.35 + .65 * w)); depth[k] = n; if (h < 1) out += n - h; if (h < 1 && n >= 1) { holes++; reach(i, j); } }
+    for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) { const k = j * N + i; if (!inside[k] || loose[k] || guide && !guide[k]) continue; const q = ((i - cx) ** 2 + (j - cy) ** 2) / (R * R); if (q >= 1) continue; const h = depth[k]; if (h >= most) continue; const w = 1 - q, n = Math.min(most, h + a * w * (.35 + .65 * w)); depth[k] = n; if (h < 1) out += n - h; if (h < 1 && n >= 1) { holes++; reach(i, j); } }
     if (out) { dirty = true; worked += out; } return out;
   }
   function cut(x, y, r = KNIFE, a = .125, most) {           // move the knife here
@@ -128,13 +130,24 @@ export function build({ mat, U, COMMON, HALF, calm, phone, sound }) {
     for (let i = 0; i < 16; i++) { const a = Math.random() * 6.28; chip(drop.x + Math.cos(a) * drop.r, drop.y + Math.sin(a) * drop.r, .02 + .05 * Math.random(), Math.cos(a) * .5, .3 - Math.sin(a) * .5); }
   }
   // someone who only scrolls or uses the keyboard: the knife works by itself, all the way round, until the middle falls out
+  // On a friend's journey the knife follows the edge of the hole that was cut there before, and can't cut anywhere else (guide).
+  let guide = null, round = [], pace = 0, through = false;
+  function edge(m) {                                       // once round the biggest piece of a hole
+    const seen = new Uint8Array(N * N); let first = -1, most = 0; for (let k = 0; k < N * N; k++) if (m[k] && !seen[k]) { const list = [k]; seen[k] = 1; for (let j = 0; j < list.length; j++) { const q = list[j]; for (const n of [q - 1, q + 1, q - N, q + N]) if (m[n] && !seen[n]) { seen[n] = 1; list.push(n); } } if (list.length > most) { most = list.length; first = k; } }
+    const D = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]], L = []; let x = first % N, y = first / N | 0, d = 6; const x0 = x, y0 = y; for (let i = 0; i < 9000; i++) { L.push([(x + .5) / N * 2 - 1, (y + .5) / N * 2 - 1]); let k = 0; for (; k < 8; k++) { const e = (d + 6 + k) % 8; if (m[(y + D[e][1]) * N + x + D[e][0]]) { x += D[e][0]; y += D[e][1]; d = e; break; } } if (k > 7 || x === x0 && y === y0 && i > 2) break; }
+    const n = L.length, w = 5, S = L.map((_, i) => { let a = 0, b = 0; for (let j = -w; j <= w; j++) { const q = L[((i + j) % n + n) % n]; a += q[0]; b += q[1]; } return [a / (2 * w + 1), b / (2 * w + 1)]; }); return S;
+  }
   const auto = { u: 0, want: 0 }; let show = -1;            // show: the little cut at the start that says what to do
+  function clean() { for (let k = 0; k < N * N; k++) if (guide[k] && inside[k] && depth[k] < 1) { depth[k] = 1.3; holes++; reach(k % N, k / N | 0); } dirty = through = true; }      // now it is exactly the hole that was there
   const m4 = new THREE.Matrix4(), e = new THREE.Euler();
   const me = {
     front, alive, reset, up, box, awake: false, hole: { x: 0, y: 0 }, down: false,
     get holes() { return holes; }, get share() { return holes / all; }, get worked() { return worked; }, get dropping() { return !!drop; },
     cut(x, y) { show = 9; cut(x, y); }, push(x) { auto.want = Math.min(1.04, Math.max(auto.want, auto.u) + x); show = 9; }, demo() { if (show < 0) show = 0; },
-    get ready() { return !drop && (holes / all > .34 || holes / all > ENOUGH && !me.down && quietFor > .45); },
+    guide(m) { guide = m ? soften(m, N) : null; if (!guide) return; for (let k = 0; k < N * N; k++) if (!inside[k]) guide[k] = 0; round = edge(guide); let l = 0; for (let i = 1; i < round.length; i++) l += Math.hypot(round[i][0] - round[i - 1][0], round[i][1] - round[i - 1][1]); pace = clamp(.022 / Math.max(l, .1), .0045, .014); },
+    mask() { const m = new Uint8Array(G * G); for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) { let n = 0, a = 0; for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) { const k = ((y + (j + .5) / 3) * N / G | 0) * N + ((x + (i + .5) / 3) * N / G | 0); n++; if (inside[k] && depth[k] >= 1) a++; } m[y * G + x] = +(a * 2 >= n); } return m; },      // the hole as a small map
+    burst(x, y, r) { for (let i = 0; i < 14; i++) { const a = Math.random() * 6.28; chip(x + Math.cos(a) * r * .5, y + Math.sin(a) * r * .5, .02 + .05 * Math.random(), Math.cos(a) * .8, .5 - Math.sin(a) * .8); } },
+    get ready() { return !drop && guide ? through : !drop && (holes / all > .34 || holes / all > ENOUGH && !me.down && quietFor > .45); },
     open(n = Math.round(M * .6)) {                                          // through! From here the hole tears open, and the shavings go ahead of you
       let sx = 0, sy = 0, m = 0; for (let k = 0; k < N * N; k++) if (inside[k] && depth[k] >= 1) { sx += k % N; sy += k / N | 0; m++; } if (m) { me.hole.x = (sx / m + .5) / N * 2 - 1; me.hole.y = (sy / m + .5) / N * 2 - 1; } else me.hole.x = me.hole.y = 0;
       const W = 1.4; for (let k = 0; k < N * N; k++) far[k] = depth[k] >= 1 ? 0 : 9e3; const near = (k, j, w) => { if (far[j] + w < far[k]) far[k] = far[j] + w; };       // how far every spot is from the hole: once down, once up
@@ -148,11 +161,11 @@ export function build({ mat, U, COMMON, HALF, calm, phone, sound }) {
     update(dt, s, time, way, height) {
       quietFor += dt; speed *= Math.exp(-dt * 9); sound.carve(me.down || auto.u < auto.want || show >= 0 && show < 1 ? speed : 0);
       if (show >= 0 && show < 1 && !me.down) { show += dt / 1.3; const t = clamp(show), a = -2.5 + 1.9 * t; cut(.05 + .46 * Math.cos(a), .20 + .46 * Math.sin(a), KNIFE, .15, .55); if (show >= 1) { let_go(); last = null; } worked = 0; }
-      if (auto.u < auto.want && !me.down) { const n = Math.max(1, Math.ceil(dt * 60)); for (let i = 0; i < n && auto.u < auto.want; i++) { auto.u = Math.min(auto.want, auto.u + .009); const a = -1.2 + auto.u * 6.35; cut(.40 * Math.cos(a), .02 + .40 * Math.sin(a), .066, .42); } if (auto.u >= 1.035) { auto.want = 0; auto.u = 2; up(); } }
+      if (auto.u < auto.want && !me.down) { const n = Math.max(1, Math.ceil(dt * 60)); for (let i = 0; i < n && auto.u < auto.want; i++) { auto.u = Math.min(auto.want, auto.u + .009); if (guide) { auto.u += pace - .009; const q = round[Math.min(round.length * 1.03, auto.u * round.length) % round.length | 0]; cut(q[0], q[1], .078, .46); } else { const a = -1.2 + auto.u * 6.35; cut(.40 * Math.cos(a), .02 + .40 * Math.sin(a), .066, .42); } } if (auto.u >= 1.035) { auto.want = 0; auto.u = 2; up(); if (guide && !drop) clean(); } }
       if (drop) {                                          // the piece jumps in its hole, tips over and falls
         drop.t += dt; const t = drop.t, f = Math.max(0, t - .22), d = 3.1, x = drop.x * HALF * d, y = -drop.y * HALF * d; e.set(1.9 * f * f + .05 * smooth(0, .12, t), 0, drop.side * (.9 * f * f + .03 * smooth(0, .1, t)));
         U.uDrop.value.makeTranslation(x + drop.side * .15 * f, y - 3.4 * f * f, -d + .06 * smooth(0, .15, t) + .9 * f).multiply(m4.makeRotationFromEuler(e)).multiply(m4.makeTranslation(-x, -y, d));
-        if (t > 1.25) { for (const k of drop.bits) { depth[k] = 1.3; loose[k] = 0; } drop = null; dirty = true; quietFor = 0; }
+        if (t > 1.25) { for (const k of drop.bits) { depth[k] = 1.3; loose[k] = 0; } drop = null; dirty = true; quietFor = 0; if (guide) clean(); }
       }
       if (dirty) upload();
       let n = 0; const k6 = 1 - Math.exp(-dt * 2.4), gone = 1 - smooth(74, 112, s);

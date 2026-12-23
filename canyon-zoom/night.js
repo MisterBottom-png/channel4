@@ -1,5 +1,6 @@
 // The night world behind the stone ring: paper islands floating over a mirror lake, a ringed planet,
-// a whale full of stars, lotus flowers that open as you come near, and jellyfish drifting up.
+// lotus flowers that open as you come near, and jellyfish drifting up. Every round has one big moment here (see move):
+// a giant lotus rises and opens, the whale you freed breaks through the ice, a pod passes in the deep, the dragon comes, and pillars shoot up out of a black lake.
 // The carving hangs at the origin (z = -5.2) and the camera comes in from z = +120.
 import * as THREE from 'three';
 import { MeshoptDecoder } from 'meshopt';
@@ -59,6 +60,34 @@ gl_FragColor=vec4(c,1.);
 }`;
 
 /* ---------- islands, and stones that circle the carving ---------- */
+// what the giant lotus lets out: lights that spiral up out of its heart
+const seedVS = `attribute vec4 iS;varying vec2 vQ;varying vec3 vC,vP;uniform vec4 uBloom,uHeart;uniform float uTime,uNight;uniform vec3 uCam;
+void main(){float T=15.,at=uBloom.z/T-iS.y*.8,a=fract(at),t=a*T,on=step(0.,at)*smoothstep(0.,.04,a)*smoothstep(1.,.72,a),an=iS.z*6.2832+t*(.22+.25*iS.w),r=.25+(.5+iS.w)*(.10*t+.016*t*t);
+  vec3 c=vec3(uHeart.x,${Y}+uHeart.w*.16,uHeart.z)+vec3(cos(an)*r,t*(.85+.9*fract(iS.w*7.3))+.2*sin(uTime+iS.y*40.),sin(an)*r);float s=.10+.22*iS.w*iS.w;vec3 k=mix(vec3(1.9,1.05,.42),vec3(1.7,.62,.80),step(.6,fract(iS.z*9.1)))*(.65+.35*sin(uTime*(2.+3.*iS.w)+iS.y*60.));
+  if(iS.x<3.5){c=vec3(uHeart.x,${Y}+uHeart.w*(.12+.05*iS.x),uHeart.z);s=uHeart.w*(.25+.35*iS.x);on=uBloom.y*uBloom.x;k=vec3(1.15,.52,.22)*(.55-.10*iS.x);}      // the glow in the heart itself
+  vec3 vr=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),vu=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);vP=c+(vr*position.x+vu*position.y)*s;vQ=position.xy;float l=length(c-uCam);vC=k*1.5*on*uNight*exp(-l*.010)*smoothstep(.6,3.,l);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
+// the round of light: black pillars that shoot up out of the lake, in a wave that starts at the carving. iM: x, z, height, how wide. iR: how far from the carving, a number of its own
+const pillarVS = `attribute vec3 aK;attribute vec4 iM;attribute vec2 iR;varying vec3 vP,vN,vK;varying vec2 vI;uniform float uRise;void main(){float t=max(uRise-iR.x/24.,0.),k=1.-exp(-3.6*t)*cos(6.5*t),h=iM.z*k;vN=normal;vK=vec3(aK.x*iM.w,aK.y,0.);vI=vec2(iR.y,exp(-t*1.1)*step(.001,t));
+  vP=vec3(iM.x+position.x*iM.w,${Y}-.4+(position.y>.5?h+.35:-1.),iM.y+position.z*iM.w);vK.z=position.y>.5?0.:h+1.35;gl_Position=t<=0.?vec4(2.,2.,2.,1.):projectionMatrix*viewMatrix*vec4(vP,1.);}`;
+const pillarFS = C => C + NIGHT + `varying vec3 vP,vN,vK;varying vec2 vI;void main(){if(vP.y<max(uClip,${Y}))discard;
+#if WORLD==4
+  vec3 n=normalize(vN),V=normalize(uCam-vP);float l=length(vP-uCam),top=step(.5,n.y),e=top>.5?vK.x:min(vK.x,vK.z),px=max(fwidth(e),.002);vec3 a=tube(floor(vI.x*8.)),L=normalize(BIG);
+  float beat=.45+.55*pow(.5+.5*sin(length(vP.xz-vec2(0.,-5.2))*.16-uTime*1.7),3.),w=.030+px*.8,ln=(1.-smoothstep(w*.5,w,e))*clamp(.09/px,0.,1.),fr=pow(1.-max(dot(n,V),0.),4.);
+  float g=vn(vec2(vP.x*3.+vP.z*2.7,vP.y*.8))*.6+vn(vP.xz*4.+vP.y*3.)*.4;vec3 c=vec3(.010,.011,.017)*(.5+g)*(.6+.8*max(n.y,0.))+mood(reflect(-V,n))*fr*2.+vec3(.55,.60,.72)*spec(n,V,L,28.).x*(.25+.6*g);
+  c+=a*(ln*(1.7*beat+4.*vI.y)+exp(-e*5.5)*(.10*beat+.9*vI.y)+.10*vI.y);gl_FragColor=vec4(fog(c,vP),1.);
+#else
+  discard;
+#endif
+}`;
+// the lines you drew in the air, burning in the sky
+const skyLineVS = `attribute vec3 aS;varying vec3 vS,vP;void main(){vS=aS;vP=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`;
+const skyLineFS = C => C + `uniform float uDrawn;varying vec3 vS,vP;void main(){
+#if WORLD==4
+  float a=abs(vS.x),k=smoothstep(0.,2.5,uDrawn-vS.y),hd=exp(-pow((uDrawn-vS.y-1.)*.55,2.));if(k<=0.||vP.y<${Y})discard;vec3 t=tube(vS.z);gl_FragColor=vec4((t*(pow(1.-a,2.4)*.42+exp(-a*a*70.)*2.3)+vec3(1.)*exp(-a*a*260.)*1.4)*k*(.88+.12*sin(uTime*2.-vS.y*.35))*(1.+2.*hd),1.);
+#else
+  discard;
+#endif
+}`;
 const BOB = `float bob(vec4 r,float s){return sin(uTime*.30+r.y*6.28)*.018*s+sin(uTime*.47+r.y*21.)*.008*s;}`;
 const isleVS = `attribute vec3 aP,aN;attribute vec2 aL;attribute vec4 iM,iR;varying vec3 vP,vQ,vN;varying vec3 vL;uniform float uStep,uTime,uNight;${BOB}
 void main(){float a=iR.x+sin(uTime*.05+iR.y*9.)*.05,s=iM.w;vec3 c=iM.xyz;
@@ -86,17 +115,18 @@ void main(){if(vP.y<uClip)discard;vec4 t=texture2D(tT,vUV);if(t.a<.42)discard;fl
   gl_FragColor=vec4(far(c,vP),1.);}`;
 
 /* ---------- lotus ---------- */
-const lotusVS = `attribute vec4 iM;attribute vec2 iR;attribute vec2 aK;attribute float iT;varying float vT;varying vec3 vP,vN;varying vec4 vK;uniform float uTime;uniform vec3 uCam;
+const lotusVS = giant => `attribute vec4 iM;attribute vec2 iR;attribute vec2 aK;attribute float iT;varying float vT;varying vec3 vP,vN;varying vec4 vK;uniform float uTime;uniform vec3 uCam;${giant ? 'uniform vec4 uBloom;' : ''}
 vec3 petal(float u,float v,float ly,float o,float tilt,float t){float L=mix(1.,.66,ly),a=tilt+mix(-.55,.30,v)*mix(.5,1.,o),w=L*.34*sin(3.1416*pow(clamp(v,0.,1.),.68))*(1.-.35*v),r=.07+L*v*cos(a),y=L*v*sin(a)+u*u*w*.55;vec3 d=vec3(cos(t),0.,sin(t)),e=vec3(-d.z,0.,d.x);return d*(r-u*u*w*.15)+e*u*w+vec3(0,1,0)*y;}
 void main(){float u=position.x,v=position.y,ly=aK.y,s=iM.z;vec3 c=vec3(iM.x,${Y}+.03*s+sin(uTime*.6+iM.w*20.)*.03,iM.y);
   float o=1.-smoothstep(9.+iM.w*5.,34.+iM.w*8.,uCam.z-iM.y);o=mix(.16,1.,o)+.03*sin(uTime*.7+iM.w*30.);float t0=max(uTime-iT,0.);vT=exp(-t0*.9)*step(iT,uTime);o=mix(o,1.12,min(1.,t0*3.)*exp(-t0*.35)*step(iT,uTime));s*=1.+.16*vT*sin(t0*8.);
-  float tilt=mix(1.45,mix(.20,1.02,ly),o),t=aK.x+iM.w*6.,v1=clamp(v,.06,.94);vP=c+petal(u,v,ly,o,tilt,t)*s;vN=normalize(cross(petal(u+.1,v1,ly,o,tilt,t)-petal(u-.1,v1,ly,o,tilt,t),petal(u,v1+.04,ly,o,tilt,t)-petal(u,v1-.04,ly,o,tilt,t)));vK=vec4(u,v,ly,iR.x);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
-const lotusFS = C => C + NIGHT + `varying float vT;varying vec3 vP,vN;varying vec4 vK;
+  ${giant ? `o=uBloom.y+.02*sin(uTime*.6);vT=.25*uBloom.y*(1.-uBloom.y)*4.;c.y=${Y}-(1.-uBloom.x)*s*1.15+.10*sin(uTime*.5);` : ''}
+  float tilt=mix(${giant ? '1.52,mix(.13,.74,ly)' : '1.45,mix(.20,1.02,ly)'},o),t=aK.x+iM.w*6.,v1=clamp(v,.06,.94);vP=c+petal(u,v,ly,o,tilt,t)*s;vN=normalize(cross(petal(u+.1,v1,ly,o,tilt,t)-petal(u-.1,v1,ly,o,tilt,t),petal(u,v1+.04,ly,o,tilt,t)-petal(u,v1-.04,ly,o,tilt,t)));vK=vec4(u,v,ly,iR.x);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
+const lotusFS = (C, giant) => C + NIGHT + `${giant ? 'uniform vec4 uBloom;' : ''}varying float vT;varying vec3 vP,vN;varying vec4 vK;
 void main(){if(vP.y<uClip)discard;vec3 n=normalize(vN);vec3 V=normalize(uCam-vP);if(dot(n,V)<0.)n=-n;float v=vK.y;
   vec3 a=vK.w<.55?vec3(.86,.30,.46):vK.w<.8?vec3(.80,.62,.78):vec3(.90,.84,.80),c=mix(vec3(.90,.86,.74),a,smoothstep(.25,1.05,v+.10*(vn(vec2(vK.x*5.,v*3.+vK.w*20.))-.5)));
   float ve=abs(fract(vK.x*(5.+2.*v)+.5)-.5)*2.;c*=.86+.14*smoothstep(.0,.45,ve)*smoothstep(.0,.25,v)+.10*(vn(vec2(vK.x*22.,v*7.))-.5);c=mix(c,c*vec3(1.,.78,.80),smoothstep(.86,1.,abs(vK.x))*.5);      // fine veins
   float thr=max(dot(-n,normalize(vec3(0.,.35,0.)+KEY)),0.);vec3 l=lit(c,n,vP,.35+.65*v,1.)+c*vec3(.42,.36,.40)*thr*.55+c*vec3(1.9,.95,.42)*exp(-v*4.2)*(.55+.45*vK.z);                                    // moonlight, light through the petals, a warm heart
-  l+=vec3(.7,.75,.9)*spec(n,V,KEY,30.).x*.35;c=l*(1.+1.1*vT)+c*vec3(1.3,.75,.45)*exp(-v*2.4)*vT;
+  l+=vec3(.7,.75,.9)*spec(n,V,KEY,30.).x*.35;${giant ? 'l+=c*vec3(2.9,1.35,.55)*(exp(-v*2.6)*1.5+.12)*(.25+.75*uBloom.y);' : ''}c=l*(1.+1.1*vT)+c*vec3(1.3,.75,.45)*exp(-v*2.4)*vT;
   gl_FragColor=vec4(far(c,vP),1.);}`;
 
 /* ---------- whale ---------- */
@@ -182,7 +212,7 @@ const glowFS = `precision highp float;uniform float uClip;varying vec2 vQ;varyin
 export async function build(J, beast, gl, mat, cast, U, COMMON, tTree) {
   const buf = J.bin; await MeshoptDecoder.ready;
   const solid = new THREE.Scene(), glow = new THREE.Scene(), u = x => ({ value: x }), uMir = u(new THREE.Matrix4()), uWhale = u(new THREE.Matrix4()), uSplash = u(new THREE.Vector4()), uDeep = u(new THREE.Vector3()), uHit = u(-99);
-  const HOME = [0, 4];                                   // the floating islands and the flowers belong to the first and the last round
+  const HOME = [0];                                      // the floating islands and the flowers belong to the first round
   let LA, LB, JA, JB, lotus, bells, jellyShape;
   const add = (scene, g, m, order = 0, on) => { const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.renderOrder = order; if (on) { o.userData.on = on; o.layers.mask = 0; } scene.add(o); return o; };
   const inst = (g, n, sets) => { const o = new THREE.InstancedBufferGeometry(); o.index = g.index; for (const k in g.attributes) o.setAttribute(k, g.attributes[k]); for (const k in sets) o.setAttribute(k, new THREE.InstancedBufferAttribute(new Float32Array(sets[k]), sets[k].length / n)); o.instanceCount = n; return o; };
@@ -218,12 +248,22 @@ export async function build(J, beast, gl, mat, cast, U, COMMON, tTree) {
 
   // lotus flowers, close to the way through
   const G = [], GC = [];
-  { const pos = [], K = [], ix = [], nu = 6, nv = 12; let base = 0;
+  const uBloom = u(new THREE.Vector4()), uHeart = u(new THREE.Vector4(path(LOTUSZ)[0], NIGHTW, LOTUSZ, 7.6)), uRise = u(-9), uDrawn = u(-9);
+  const petals = (nu, nv) => { const pos = [], K = [], ix = []; let base = 0;
     [[9, 0], [8, .5], [6, 1]].forEach(([n, ly]) => { for (let q = 0; q < n; q++) { for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { pos.push(i / nu * 2 - 1, j / nv, 0); K.push((q + ly) / n * 6.2832, ly); if (i < nu && j < nv) { const k = base + j * (nu + 1) + i; ix.push(k, k + 1, k + nu + 1, k + 1, k + nu + 2, k + nu + 1); } } base += (nu + 1) * (nv + 1); } });
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aK', new THREE.Float32BufferAttribute(K, 2)); g.setIndex(ix);
-    const A = [], B = [], N = 52; for (let i = 0; i < N; i++) { const z = 8 + 104 * (i + rnd(i)) / N, x = (i % 2 ? 1 : -1) * (2.6 + 17 * rnd(i + 20) ** 1.8), s = .55 + 1.9 * rnd(i + 60) ** 2.2, hue = rnd(i + 90), cx = path(z)[0]; A.push(x + cx, z, s, rnd(i + 7)); B.push(hue, 0);
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aK', new THREE.Float32BufferAttribute(K, 2)); g.setIndex(ix); return g; };
+  { const g = petals(6, 12), A = [], B = [], N = 52; for (let i = 0; i < N; i++) { const z = 8 + 104 * (i + rnd(i)) / N, x = (i % 2 ? 1 : -1) * (2.6 + 17 * rnd(i + 20) ** 1.8), s = (.55 + 1.9 * rnd(i + 60) ** 2.2) * (Math.hypot(x, z - LOTUSZ) < 11 ? .45 : 1), hue = rnd(i + 90), cx = path(z)[0]; A.push(x + cx, z, s, rnd(i + 7)); B.push(hue, 0);
       G.push(x + cx, NIGHTW + .30 * s, z, s * 1.7); GC.push(.80, .42, .20, 0); }
-    LA = A; LB = B; lotus = inst(g, N, { iM: A, iR: B, iT: new Array(N).fill(-99) }); add(solid, lotus, mat(lotusVS, lotusFS(COMMON), {}, { side: THREE.DoubleSide }), 0, HOME); }
+    LA = A; LB = B; lotus = inst(g, N, { iM: A, iR: B, iT: new Array(N).fill(-99) }); add(solid, lotus, mat(lotusVS(false), lotusFS(COMMON), {}, { side: THREE.DoubleSide }), 0, HOME); }
+  // the giant one in the middle of the lake
+  { const h = uHeart.value; cast(true, add(solid, inst(petals(10, 26), 1, { iM: [h.x, h.z, h.w, .4], iR: [.3, 0], iT: [-99] }), mat(lotusVS(true), lotusFS(COMMON, true), { uBloom }, { side: THREE.DoubleSide }), 0, [0])); }
+  // the pillars
+  const uPillars = (() => { const pos = [], nor = [], K = [], c = i => [Math.cos(i / 3 * Math.PI) * .5, Math.sin(i / 3 * Math.PI) * .5], put = (x, y, z, n, e) => { pos.push(x, y, z); nor.push(...n); K.push(e, 0, 0); };
+    for (let i = 0; i < 6; i++) { const [a, b] = c(i), [d, e] = c(i + 1), m = (i + .5) / 3 * Math.PI, n = [Math.cos(m), 0, Math.sin(m)], x = (a + d) / 2, z = (b + e) / 2, up = [0, 1, 0]; for (const [p, q, r2, s2] of [[a, b, x, z], [x, z, d, e]]) { const l = p === a && q === b ? 0 : .25, r = .25 - l; for (const [X, y, Z, k] of [[p, 0, q, l], [p, 1, q, l], [r2, 1, s2, r], [p, 0, q, l], [r2, 1, s2, r], [r2, 0, s2, r]]) put(X, y, Z, n, k); } put(0, 1, 0, up, .433); put(d, 1, e, up, 0); put(a, 1, b, up, 0); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('aK', new THREE.Float32BufferAttribute(K, 3)); g.setIndex([...Array(pos.length / 3).keys()]);
+    const A = [], B = []; for (let j = 0; j < 62; j++) for (let i = -17; i <= 17; i++) { const n = j * 41 + i + 60, z = 108 - j * 3.05, x = (i + (j & 1) * .5) * 3.5 + (z > 0 ? path(z)[0] : 0), off = Math.abs(x - (z > 0 ? path(z)[0] : 0)), far = Math.hypot(x, z + 5.2); if (off < 6.2 && z > -34 || far < 13 || rnd(n + 7000) < .30) continue; const clump = .5 + .5 * Math.sin(x * .23 + 2 * Math.sin(z * .09)) * Math.sin(z * .17 + x * .05); A.push(x, z, (.7 + 1.1 * rnd(n + 7100)) + (.18 + .82 * clump ** 1.6) * (1.2 + .34 * Math.min(off, 34)) * (.55 + .75 * rnd(n + 7200)), 3.1); B.push(far, rnd(n + 7300)); }
+    cast(true, add(solid, inst(g, A.length / 4, { iM: A, iR: B }), mat(pillarVS, pillarFS(COMMON), { uRise }, { side: THREE.DoubleSide }), 0, [4])); })();
+  const skyLines = add(glow, new THREE.BufferGeometry(), mat(skyLineVS, skyLineFS(COMMON), { uDrawn }, light), 3, [4]); let lineLong = 0;
 
   // jellyfish
   { const pos = [], K = [], ix = []; let b = 0; const nu = 32, nv = 10; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { pos.push(i / nu, j / nv, 0); K.push(0, 0, 0); if (i < nu && j < nv) { const k = j * (nu + 1) + i; ix.push(k, k + 1, k + nu + 1, k + 1, k + nu + 2, k + nu + 1); } } b = (nu + 1) * (nv + 1);
@@ -266,41 +306,57 @@ export async function build(J, beast, gl, mat, cast, U, COMMON, tTree) {
   const early = inst(jellyShape, 5, { iM: DA, iR: DB, iT: new Array(5).fill(-99) }), jd = new THREE.Mesh(early, mat(jellyVS, jellyFS(COMMON), { uNight: U.uDusk }, light));
   for (let i = 0; i < 110; i++) { DM.push((rnd(i + 5100) - .5) * 40, -1.8 + 9 * rnd(i + 5200) ** 1.7, -118 - 98 * rnd(i + 5300), .10 + .16 * rnd(i + 5400) ** 2); DC.push(1.6, .95, .45, .01 + .98 * rnd(i + 5500)); }
   const jm = new THREE.Mesh(inst(sq, 110, { iM: DM, iC: DC }), mat(glowVS, glowFS, { uWhale, uSplash, uNight: U.uDusk }, light)); jd.frustumCulled = jm.frustumCulled = false; jd.renderOrder = jm.renderOrder = 8; dusk.add(jd, jm);
+  add(glow, inst(sq, 420, { iS: seeds(1, 420).map((v, i) => i % 4 ? v : i / 4) }), mat(seedVS, glowFS, { uBloom, uHeart }, light), 2, [0]);
   const dayBurst = new THREE.Mesh(burst, mat(burstVS(NB), glowFS, { uB, uBC, uNight: u(1) }, light)); dayBurst.frustumCulled = false; dayBurst.renderOrder = 9;
 
   const pos = new THREE.Vector3(), ahead = new THREE.Vector3(), m = new THREE.Matrix4(), up = new THREE.Vector3(), q = new THREE.Vector3(), inv = new THREE.Matrix4();
-  let ph = 200, before = 200, lastT = 0, place = 0;
+  let ph = 200, before = 200, lastT = 0, place = 0, many = 0;
   const ringAt = (i, x, z, age, power) => { const v = U.uRip.value[i]; if (age > 0 && age < 9) v.set(x, z, U.uTime.value - age, power); else v.w = 0; };
   const jelly = (A, B, i, t, o) => o.set(A[i * 4] + Math.sin(t * .11 + B[i * 2] * 33) * .9, A[i * 4 + 1] + Math.sin(t * .16 + B[i * 2] * 20) * 1.4, A[i * 4 + 2]);
   const world = {
     solid, glow, lake, uMir, tMir, paper, dusk, fall, dayBurst, ph: () => ph,
     isles(w, k, A, B) { cast(true, add(solid, inst(shape[k].g, A.length / 4, { iM: A, iR: B }), mat(isleVS, isleFS(COMMON), { uStep: u(shape[k].st) }), 0, [w])); },
     kit: { inst, shape, sq, LA, JA, light, uSplash, uHit, turn, path, whale: oneMore, slotA: g => slot(g, lotus), slotB: g => slot(g, bells) },
-    round(r, w) { place = w; whales.forEach(({ o }, i) => { o.visible = i < r.whales; }); fallU.uKind.value = r.fall; fall.visible = r.fall > 0; },
-    weather(amount, dark) { fallU.uAmt.value = amount; fallU.uDark.value = dark; }, lift: 0, side: 0, show: 200, spine: null, event: null, spark,
+    round(r, w) { place = w; many = r.whales; world.hush = 0; world.free = false; ph = before = 200; fallU.uKind.value = r.fall; fall.visible = r.fall > 0; },
+    weather(amount, dark) { fallU.uAmt.value = amount; fallU.uDark.value = dark; }, lift: 0, side: 0, show: 200, spine: null, event: null, spark, hush: 0, free: false,      // hush: how quiet it is just now. free: what you cut open in the canyon has come along
+    get comes() { return place !== 1 && place !== 3 || world.free; },                      // no whale if it is still under the ice, no dragon if the lava is still in the rock
     flutter(at, t) { uF.value[nf].set(at.x, at.y, at.z, t); nf = (nf + 1) % NF; paper.visible = true; },
-    // The whale waits under the lake, jumps, and swims over the visitor. ph is where it is on its way, in the same metres as d.
-    // Once it has jumped it keeps going by itself, even if the visitor stops scrolling.
+    // The lines drawn in the canyon, hung up in the sky. strokes: lists of points, as they were on the screen
+    lines(strokes) {
+      const all = strokes.flat(), P = [], S = [], ix = []; lineLong = 0; if (all.length > 1) { const x0 = Math.min(...all.map(q => q[0])), x1 = Math.max(...all.map(q => q[0])), y0 = Math.min(...all.map(q => q[1])), y1 = Math.max(...all.map(q => q[1])), k = Math.min(74 / Math.max(x1 - x0, .05), 31 / Math.max(y1 - y0, .05), 90), X = -10 - (x0 + x1) / 2 * k, Y0 = Math.max(27, 11 + (y1 - y0) * k / 2) - (y0 + y1) / 2 * k;
+        strokes.forEach((L, n) => { const q = L.map(([x, y]) => [x * k + X, y * k + Y0]); q.forEach(([x, y], i) => { const a = q[Math.max(0, i - 1)], b = q[Math.min(q.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l, ny = (b[0] - a[0]) / l; if (i) lineLong += Math.hypot(x - a[0], y - a[1]) * (i < q.length - 1 ? 1 : 1); const o = P.length / 3; for (const e of [-1, 1]) { P.push(x + nx * e * 1.15, y + ny * e * 1.15, -78); S.push(e, lineLong, n % 8); } if (i) ix.push(o - 2, o - 1, o, o - 1, o + 1, o); }); }); }
+      skyLines.geometry.dispose(); const g = skyLines.geometry = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('aS', new THREE.Float32BufferAttribute(S, 3)); g.setIndex(ix); skyLines.visible = ix.length > 0;
+    },
+    // Each round's big moment. ph is how far it has come, in the same metres as d: first it gets quiet, at BREACH it begins.
+    // Once it has begun it keeps going by itself, even if the visitor stops scrolling.
     move(d, time) {
-      const gone = time - lastT, dt = Math.min(.1, Math.max(0, gone)); lastT = time; if (d > 118 || gone <= 0 || gone > .5) ph = d; else ph = Math.max(Math.min(ph, d), ph - dt * 15);      // it may hurry to keep up with you, but never faster than a big animal can
-      if (ph < (place === 0 || place === 1 || place === 4 ? 90 : 118) && ph > 14) ph -= dt * 4.2;
+      const gone = time - lastT, dt = Math.min(.1, Math.max(0, gone)); lastT = time; if (d > 118 || gone <= 0 || gone > .5) ph = d; else ph = Math.max(Math.min(ph, d), ph - dt * (world.hush > .2 ? 8 : 15));      // it may hurry to keep up with you, but never faster than a big animal can
+      if (ph < (place === 2 || place === 3 ? 118 : 108) && ph > 14) ph -= dt * 4.2;
       if (place === 3) ph = world.show;                   // the dragon keeps its own time: see fly in worlds.js
+      const come = world.comes, whale = place === 1 && come, [h0, h1, h2, h3] = QUIET[place]; world.hush = come ? sm(h0, h1, ph) * (1 - sm(h2, h3, ph)) : 0; whales.forEach(({ o }, i) => { o.visible = come && i < many; });
       whales.forEach(({ w, o }, i) => { if (!o.visible) return; const [late, x, y, z, k] = POD[place === 2 ? i + 3 : i], a = ph + late; whaleAt(a, pos, WAYS[place]); whaleAt(a - .6, ahead, WAYS[place]); up.set(Math.sin(a * .11 + i) * .20, 1, 0); m.lookAt(pos, ahead, up); w.value.copy(m).scale(up.set(k, k, k)).setPosition(pos.add(up.set(x + world.side * sm(50, 64, a), y, z))); });
-      const t = place === 2 || place === 3 ? -9 : (BREACH - ph) / 4.2; const sx = world.side - 10; uSplash.value.set(sx, NIGHTW, 27, t); ringAt(6, sx, 27, t, 3.2); ringAt(7, sx + 1, 30, t - 2.4, 2.6);
-      uDeep.value.set(world.side - 11, 24, (place === 2 || place === 3 ? 0 : sm(99, 86, ph)) * (1 - sm(BREACH, BREACH - 9, ph))); world.lift = .44 * bump(ph, 67, 8);
-      const cross = at => before > at && ph <= at && before - ph < 14; if (world.event && dt > 0) { const song = place === 3 ? 'roar' : 'whale'; if (cross(92)) world.event(song, place === 3 ? .5 : 1); if (place === 2 ? cross(66) : place !== 3 && cross(BREACH)) world.event(place === 2 ? 'whale' : 'splash', 1); if (place === 3 && cross(72)) world.event('roar', 1); if (cross(32)) world.event(song, .55); } before = ph;
+      const t = whale ? (BREACH - ph) / 4.2 : -9, t1 = (BREACH - ph) / 4.2, sx = world.side - 10; uSplash.value.set(sx, NIGHTW, 27, t); ringAt(6, sx, 27, t, 3.2); ringAt(7, sx + 1, 30, t - 2.4, 2.6);
+      if (place === 0) { const h = uHeart.value; uBloom.value.set(sm(92, 78, ph), Math.max(sm(82, 63, ph), sm(76, 56, d) * sm(90, 80, ph)), (74 - ph) / 4.2 + Math.max(0, ph < 14.1 ? time - (world.rest ??= time) : (world.rest = undefined, 0))); ringAt(6, h.x, h.z, (90 - ph) / 4.2, 1.7); ringAt(7, h.x, h.z, (85 - ph) / 4.2, 2.2); }
+      if (place === 4) { uRise.value = t1; uDrawn.value = (t1 - 3.2) / 6 * Math.max(30, lineLong); }
+      if (place === 0) uDeep.value.set(uHeart.value.x, uHeart.value.z, sm(103, 86, ph) * (1 - .75 * sm(82, 66, ph))); else uDeep.value.set(world.side - 11, 24, whale ? sm(99, 86, ph) * (1 - sm(BREACH, BREACH - 9, ph)) : 0); world.lift = come ? place === 0 ? .20 * bump(ph, 50, 9) : place === 4 ? .22 * bump(ph, 58, 12) : .44 * bump(ph, 67, 8) : 0;
+      const cross = at => before > at && ph <= at && before - ph < 14; if (world.event && dt > 0 && come) {
+        if (place === 0) { if (cross(90)) world.event('swell', 1); if (cross(79)) world.event('bloom', 1); } if (place === 4 && cross(BREACH)) world.event('rise', 1);
+        if (place === 1) { if (cross(BREACH)) world.event('splash', 1); if (cross(82)) world.event('whale', 1); if (cross(32)) world.event('whale', .55); }
+        if (place === 2) { if (cross(97)) world.event('whale', 1); if (cross(66)) world.event('whale', 1); if (cross(32)) world.event('whale', .55); } if (place === 3) { if (cross(80)) world.event('roar', .6); if (cross(72)) world.event('roar', 1); if (cross(32)) world.event('roar', .55); }
+      } before = ph;
     },
     // What is under the finger? Lights it up, unless we are only looking.
     touch(eye, v, t, look, evening) {
       let best = null, far = 1e9; const test = (c, r, kind, i) => { q.copy(c).sub(eye); const a = q.dot(v); if (a < .5 || a > far) return; const off = Math.sqrt(Math.max(0, q.lengthSq() - a * a)); if (off < r + a * .022) { far = a; best = { kind, i, at: c.clone() }; } };
       if (evening) { for (let i = 0; i < 5; i++) test(jelly(DA, DB, i, t, pos), 1.15 * DA[i * 4 + 3], 'jelly', i); if (best) { early.attributes.iT.setX(best.i, t); early.attributes.iT.needsUpdate = true; best.note = best.i * 2; } return best; }
-      for (let i = 0; i < LA.length / 4; i++) test(pos.set(LA[i * 4], NIGHTW + .35 * LA[i * 4 + 2], LA[i * 4 + 1]), .8 * LA[i * 4 + 2], 'flower', i);
+      if (place !== 4) for (let i = 0; i < LA.length / 4; i++) test(pos.set(LA[i * 4], NIGHTW + .35 * LA[i * 4 + 2], LA[i * 4 + 1]), .8 * LA[i * 4 + 2], 'flower', i);
       for (let i = 0; i < JA.length / 4; i++) test(jelly(JA, JB, i, t, pos), 1.15 * JA[i * 4 + 3], 'jelly', i);
-      if (place === 3) { if (world.spine) for (const i of [2, 9, 16, 24]) test(world.spine[i], 2.6, 'whale', 0); } else for (const z of [-3.6, -1.4, .8, 3]) { pos.set(0, 0, z).applyMatrix4(uWhale.value); if (pos.y > NIGHTW) test(pos, 3.6, 'whale', 0); }
+      if (place === 0) test(pos.set(uHeart.value.x, NIGHTW + 1.6, uHeart.value.z), uBloom.value.x > .5 ? 3.4 : -9, 'lotus', 0); else if (place === 3) { if (world.spine && world.free) for (const i of [2, 9, 16, 24]) test(world.spine[i], 2.6, 'whale', 0); } else if (many && world.comes) for (const z of [-3.6, -1.4, .8, 3]) { pos.set(0, 0, z).applyMatrix4(uWhale.value); if (pos.y > NIGHTW) test(pos, 3.6, 'whale', 0); }
       test(pos.set(0, 0, -5.2), 2.4, 'carving', 0);
       if (!best || look) return best; const { kind, i, at } = best;
       if (kind === 'flower') { const h = LB[i * 2]; lotus.attributes.iT.setX(i, t); lotus.attributes.iT.needsUpdate = true; spark(at.x, at.y + .3, at.z, t, h < .55 ? [1.5, .6, .9] : h < .8 ? [1, .7, 1.6] : [.6, 1.3, 1.5], .8 + .5 * LA[i * 4 + 2]); best.note = 8 - Math.round(LA[i * 4 + 2] * 2.6) + i % 3; }
       if (kind === 'jelly') { const h = JB[i * 2 + 1]; bells.attributes.iT.setX(i, t); bells.attributes.iT.needsUpdate = true; spark(at.x, at.y, at.z, t, h < .4 ? [1.4, .5, 1] : h < .75 ? [.4, .9, 1.6] : [.9, .6, 1.6], 1.5); best.note = (i * 3) % 8; }
+      if (kind === 'lotus') { best.kind = 'flower'; spark(at.x, at.y + 1, at.z, t, [1.8, .9, .7], 4); best.note = 0; }
       if (kind === 'whale') { uHit.value = t; spark(at.x, at.y, at.z, t, [.7, 1.1, 1.8], 4); best.note = 0; }
       if (kind === 'carving') { spark(at.x, at.y, at.z, t, [1.8, 1, .4], 3.2); best.note = 5; }
       return best;
@@ -308,7 +364,8 @@ export async function build(J, beast, gl, mat, cast, U, COMMON, tTree) {
   };
   return world;
 }
-const BREACH = 85;                                       // the whale breaks the surface when ph gets here
+const BREACH = 85, LOTUSZ = 50;                          // BREACH: the big moment begins when ph gets here. LOTUSZ: where the giant lotus grows
+const QUIET = [[108, 102, 90, 84], [108, 102, 88, 84], [119, 114, 100, 93], [112, 106, 83, 78], [108, 102, 87, 84]];      // when it gets quiet, and when that ends
 // where the whale is: [ph, x, y, z]
 const JUMP = [[125, -18, -34, -4], [100, -15, -30, 13], [90, -12.5, -19, 20], [83, -10, -5, 26], [76, -6.5, 8, 34], [69, -2, 15, 47], [62, 3, 17, 63], [54, 11, 16.5, 85], [46, 28, 16, 96], [38, 47, 17, 66], [29, 40, 20, 16], [20, 12, 25, -48], [9, -34, 31, -92], [0, -70, 34, -110]];
 // the other rounds: under the sea a pod comes out of the blue and passes over you, in the fire the dragon leaves its circle above the stone ring, swoops down in front of you, turns, and flies over your head and back to its circle

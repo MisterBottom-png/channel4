@@ -54,3 +54,37 @@ float giveWay(vec2 I,float S){
   if(uGone<=.9)return 1.;float r=length(I/800.-1.),t=S>17.?smoothstep(1.0,2.7,uGone+smoothstep(.45,.85,r)*1.3):S>9.95?smoothstep(1.6,3.3,uGone+smoothstep(.55,.90,r)*1.3):S>5.69?smoothstep(2.0,3.3,uGone+smoothstep(.55,.90,r)*1.5):smoothstep(2.2,3.6,uGone);if(t<=0.)return 1.;
   float n=vn(I*.007)*.55+vn(I*.023+5.)*.30+vn(I*.08)*.15;return 1.-smoothstep(-.16,.16,t*1.5-.25-n*.85-.12*(1.-r));}
 `;
+// The wood shows another picture before every round: the same canyon, still cut out of sheets, but in the colours of the world behind it,
+// with something carved into it that lives there. data/shapes.webp holds a whale, a dragon and a shoal of fish: brighter than the middle is inside
+export const FACE = `
+uniform sampler2D tShapes;uniform float uFace;     // uFace: which round's picture hangs here
+float shape(float k,vec2 u){if(u.x<=0.||u.x>=1.||u.y<=0.||u.y>=1.)return -1.;return (texture2D(tShapes,vec2((clamp(u.x,.004,.996)+k)/3.,1.-u.y)).r-.5)*2.;}
+vec3 sheets(vec3 c,vec3 in_,float d,float up,float w){float k=smoothstep(-w,w,d);vec3 o=mix(c,in_*(.42+.58*smoothstep(.02,.22,up)),k);return o+vec3(.9)*c*smoothstep(w*2.6,0.,abs(d+w*1.6))*(1.-k)*.5;}      // a shape cut out of the top sheet: the sheet below lies in its shadow, and the edge catches the light
+vec3 ramp(vec3 a,vec3 b,float x){return mix(a,b,x)*(.55+.45*smoothstep(0.,.25,x));}
+vec3 face(vec3 c,vec2 I,float S,float sky){
+  if(uFace<.5)return c;vec4 m=texture2D(tMask,vec2(I.x,1600.-I.y)/1600.);float wat=smoothstep(.35,.65,m.r)*(1.-sky),sk=max(sky,smoothstep(.35,.65,m.g));
+  float l=dot(c,vec3(.3,.55,.15)),bush=smoothstep(.30,.62,m.b+(vn(I*.13)-.5)*.45)*smoothstep(.02,.16,c.r-c.b)*(1.-sk)*(1.-wat)*step(S,45.),e=clamp(pow(max(l,0.),.62),0.,1.25),warm=smoothstep(.10,.65,(c.r-c.b)/(l+.05)),r=length(I-vec2(800.,400.));vec2 o2=vec2(-.020,-.026);vec3 o;
+  if(uFace<1.5){                                           // ice: a snow star around the sun, and a dark whale under the frozen river
+    float k=e*e*.55+e*.42;o=mix(ramp(vec3(.012,.040,.095),vec3(.60,.76,.92),k),ramp(vec3(.006,.085,.21),vec3(.26,.66,.92),k),warm);o=mix(o,ramp(vec3(.22,.38,.56),vec3(1.05,1.08,1.10),e),bush);
+    o=mix(o,ramp(vec3(.014,.13,.24),vec3(.50,.84,.96),k),wat);o=mix(o,mix(vec3(.030,.15,.38),vec3(.80,.92,1.),smoothstep(.25,1.12,e)*.9),sk);o=mix(o,vec3(1.1,1.12,1.12),sk*smoothstep(1.5,-1.5,r-104.));
+    if(sk>0.){float a=atan(I.x-800.,I.y-400.),q=abs(mod(a+.5236,1.0472)-.5236);vec2 h=r*vec2(sin(q),cos(q));float d=3.6-h.x;for(int i=0;i<3;i++){float y=78.+42.*float(i),n=34.-7.*float(i);d=max(d,h.x<n?3.-abs(h.y-y-h.x*.62)*.85:-9.);}d=min(d,196.-h.y);o=mix(o,mix(vec3(1.10,1.14,1.18),vec3(.05,.28,.58),smoothstep(106.,103.,r)),smoothstep(-1.2,1.2,d)*sk*.85);}
+    if(wat>0.){vec2 u=(I-vec2(585.,1010.))/390.;float w=.012;o=mix(o,sheets(o,vec3(.004,.045,.085),shape(0.,u),shape(0.,u+o2),w),wat);}
+  }else if(uFace<2.5){                                     // the sea: coral, sand where the river was, and a shoal in front of the sun
+    o=mix(ramp(vec3(.008,.045,.060),vec3(.30,.60,.56),e),ramp(vec3(.0,.11,.18),vec3(.07,.58,.62),e),warm);o=mix(o,ramp(vec3(.30,.030,.060),vec3(1.10,.38,.26),e),bush);
+    o=mix(o,ramp(vec3(.14,.17,.11),vec3(.92,.80,.52),e),wat);float an=atan(I.x-800.,I.y-60.),ry=smoothstep(.45,.80,vn(vec2(an*11.,2.)));o=mix(o,mix(vec3(.0,.13,.27),vec3(.50,1.0,.92),smoothstep(.30,1.15,e))+vec3(.05,.16,.15)*ry*smoothstep(1.,.2,e),sk);
+    if(sk>0.){vec2 u=(I-vec2(505.,205.))/590.;float w=.016,d=shape(2.,u);vec3 f=u.x>.46&&u.y>.30&&u.y<.60?vec3(.02,.10,.20):u.x<.55&&u.y>.28&&u.y<.75?vec3(.90,.22,.16):vec3(.95,.42,.10);o=mix(o,sheets(o,f,d,shape(2.,u+o2*.6)+.10,w),sk);}
+  }else if(uFace<3.5){                                     // fire: burnt sheets, a river of lava, and the dragon in front of the sun
+    o=mix(ramp(vec3(.006,.005,.005),vec3(.24,.175,.150),e),ramp(vec3(.050,.007,.004),vec3(.80,.17,.030),e),warm);o=mix(o,ramp(vec3(.16,.012,.0),vec3(1.5,.46,.05),e),bush);
+    o=mix(o,ramp(vec3(.42,.030,.002),vec3(2.0,.80,.12),e),wat);o=mix(o,mix(vec3(.055,.007,.006),vec3(1.35,.40,.050),smoothstep(.22,1.10,e)),sk);
+    if(sk>0.){vec2 u=(I-vec2(565.,190.))/470.;o=mix(o,sheets(o,vec3(.020,.007,.006),shape(1.,u),shape(1.,u+o2),.013),sk);}
+  }else{                                                   // light: black sheets with bright cuts, and pillars in front of a moon
+    float h=I.y*.011+vn(I*.006)*3.+S*.35,q=fract(h),ln=smoothstep(1.5,.4,min(q,1.-q)/max(fwidth(h),1e-4))*step(.55,hash(vec2(floor(h+.5),3.)));vec3 tint=mix(vec3(.10,.95,1.5),vec3(1.5,.16,1.05),step(.5,hash(vec2(floor(h+.5),8.))));
+    o=mix(ramp(vec3(.007,.006,.020),vec3(.20,.165,.40),e),ramp(vec3(.040,.008,.10),vec3(.56,.10,.56),e),warm);o+=tint*ln*(.10+.75*e);o=mix(o,ramp(vec3(.0,.08,.14),vec3(.16,.90,1.1),e),bush);
+    o=mix(o,ramp(vec3(.008,.014,.055),vec3(.14,.66,1.0),e),wat);
+    if(sk>0.){vec3 s=mix(vec3(.012,.008,.050),vec3(.46,.12,.52),smoothstep(.25,1.05,e)*.65);s=mix(s,vec3(1.05,1.03,1.1)*(.82+.25*vn(I*.035)),smoothstep(1.5,-1.5,r-104.));float g=max(abs(I.x-800.)*.866+abs(I.y-400.)*.5,abs(I.y-400.));s+=vec3(.10,1.1,1.6)*smoothstep(3.6,1.2,abs(g-136.))+vec3(1.6,.16,1.1)*smoothstep(3.,1.,abs(g-166.));
+      for(int i=0;i<2;i++){float w=i<1?44.:62.,x=(I.x+float(i)*23.)/w,n=floor(x),f=abs(fract(x)-.5)*w,z=hash(vec2(n,float(i)*7.+2.)),t=(i<1?500.:585.)-150.*z*z,hx=w*.5-3.5-max(0.,t+9.-I.y)*1.2,in_=min(hx-f,I.y-t);s=mix(s,vec3(.016,.012,.035)*(1.+1.5*float(i))+vec3(.03,.02,.07)*step(0.,fract(x)-.5),smoothstep(-1.,1.,in_));s+=(z>.5?vec3(.10,1.,1.5):vec3(1.5,.18,1.05))*smoothstep(3.,.8,abs(in_-1.))*step(.35,z);}
+      o=mix(o,s,sk);}
+  }
+  return o;
+}
+`;

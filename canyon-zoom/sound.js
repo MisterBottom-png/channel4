@@ -135,16 +135,26 @@ export function carve(k) {                              // the knife in the wood
 export function snap(level) {                           // wood breaking
   if (!live()) return; hiss(.9 * level, 2600, 500, .001, .07, .6); tone('triangle', 210, 70, .07, .5 * level, .001, .16, 0); for (let i = 0; i < 4; i++) setTimeout(() => live() && hiss(.35 * level, 3200 - 500 * i, 900, .001, .03 + .02 * i, 1.2), 40 + i * 55 + Math.random() * 40);
 }
-export function update(s, moved, dt, time, w, open = 0) {
+export function swell(level = 1) {                       // something very big begins to rise under the water
+  if (!live()) return; tone('sine', 55, 82.4, 4, .30 * level, 2.2, 3.6, 0); tone('sine', 110, 164.8, 4, .10 * level, 2.6, 3, 0); hiss(.10 * level, 260, 700, 2.4, 3, .5);
+}
+export function bloom(level = 1) {                       // the giant lotus opens: one chord that unfolds petal by petal
+  if (!live()) return; [110, 164.81, 220, 277.18, 329.63, 440, 554.37, 659.26, 880].forEach((f, i) => setTimeout(() => live() && (tone('sine', f, f, 0, .13 * level / (1 + i * .12), .5, 5.2 - i * .25, (i % 2 ? 1 : -1) * .5), tone('triangle', f * 2, f * 2, 0, .022 * level, .3, 3, i % 2 ? -.6 : .6)), i * 330));
+}
+export function rise(level = 1) {                        // pillars shooting up, one row after the other
+  if (!live()) return; [73.42, 82.41, 92.5, 110, 123.47, 138.59, 164.81, 185, 220, 246.94, 277.18, 329.63].forEach((f, i) => setTimeout(() => live() && (tone('sawtooth', f * .5, f, .16, .055 * level, .01, .9, Math.sin(i * 1.7)), tone('sine', f * 2, f * 2, 0, .10 * level, .01, 1.7, Math.sin(i * 1.7)), hiss(.16 * level, 300 + 90 * i, 120, .01, .30, .7)), i * 380));
+}
+export function update(s, moved, dt, time, w, open = 0, hush = 0) {      // hush: how quiet it should be just now
   world = w;            // called every frame
   if (!on || !ctx || !gain.paper) return;
   const v = Math.min(1, Math.abs(moved) / Math.max(dt, .001) / .11);   // share of the whole ride per second
   pace += (v - pace) * Math.min(1, dt * (v > pace ? 6 : 1.6));
   const now = ctx.currentTime, m = mix(s, pace, w), inside = Math.max(smooth(.3, 4.2, s) * (1 - smooth(END - 20, END - 1, s)), s < 5 ? .55 * open : 0);      // open: how much comes through the hole in the wood
   for (const [at, size] of [[4.4, .45], [214, 1]]) if (was < at && s >= at && s - was < 60 && now - lastBoom > 2) { boom(size); lastBoom = now; } was = s;
+  if (hush) for (const n in m) m[n] *= 1 - (n === 'wind' ? .55 : .94) * hush;
   m.music *= musicAt ? smooth(0, 7, now - musicAt) : 0;   // and fades in slowly
   for (const n of NAMES) if (gain[n]) gain[n].gain.setTargetAtTime(m[n] * (.7 + .3 * inside), now, .12);
-  const under = w === 2 ? smooth(7, 10, s) * (1 - smooth(END - 14, END - 2, s)) : 0; bits(s, now); if (w === 3 || deep) rumble(w === 3 ? 1.5 * smooth(6, 16, s) * (1 - smooth(END - 14, END - 2, s)) : 0);
+  const under = w === 2 ? smooth(7, 10, s) * (1 - smooth(END - 14, END - 2, s)) : 0; if (hush < .3) bits(s, now); if (w === 3 || deep) rumble(w === 3 ? 1.5 * smooth(6, 16, s) * (1 - smooth(END - 14, END - 2, s)) : 0);
   muffle.frequency.setTargetAtTime(1100 * (19000 / 1100) ** (inside * (1 - .62 * under)), now, .12);   // from outside the frame the canyon sounds far away
   if (pan.pan) pan.pan.setTargetAtTime(Math.sin(time * .23) * .7, now, .3);     // birds circle
 }

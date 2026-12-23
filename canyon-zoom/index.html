@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Into the carved canyon</title>
-<meta name="claude:search" content="A 3D journey you cut open yourself. It opens on a round, layered wood carving of a canyon at sunset. Drag to carve it: shavings curl off, and a living world shows through the hole. When it is big enough you are pulled in and scroll down the river. You fly through a stone ring into a night world of floating islands, a ringed planet and lotus flowers, where a whale of stars jumps over you and everything answers to your touch. A new carving hangs in the middle, and cutting through it starts the next round in another world: frozen solid, under the sea, on fire with a dragon, and drawn in lines of light.">
+<meta name="claude:search" content="A 3D journey you cut open yourself. It opens on a round, layered wood carving of a canyon at sunset. Drag to carve it: shavings curl off, and a living world shows through the hole. When it is big enough you are pulled in and scroll down the river. Five worlds follow: sunset, frozen, under the sea, on fire, and drawn in light. What you cut free, a whale, a pearl or a dragon, comes with you. At the end all five of your holes hang together, to save as a picture or send as a link.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#060b16">
 <style>
@@ -25,9 +25,14 @@ canvas{display:block;touch-action:manipulation;-webkit-tap-highlight-color:trans
 #sound svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #sound span{overflow:hidden;white-space:nowrap;max-width:12em;padding:0 6px 0 8px;transition:max-width .5s,padding .5s,opacity .3s}
 #sound.small span{max-width:0;padding:0;opacity:0}
+#end{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(max(18px,env(safe-area-inset-bottom)) + 40px);display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:94vw;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
+#end button{height:46px;padding:0 18px;border:0;border-radius:23px;background:#22314be6;color:#fbf3e4;font:inherit;cursor:pointer}
+#end button:first-child{background:#f6b64a;color:#1c1206}
+#end button:hover{filter:brightness(1.15)}
+@media(max-width:480px){#end{gap:7px;flex-wrap:nowrap;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 66px)}#end button{padding:0 12px;font-size:15px;white-space:nowrap}}
 #sound .waves,#sound[aria-pressed=true] .cross{display:none}
 #sound[aria-pressed=true] .waves{display:inline}
-#sound:focus-visible{outline:3px solid #f6b64a;outline-offset:3px}
+#sound:focus-visible,#end button:focus-visible{outline:3px solid #f6b64a;outline-offset:3px}
 .on{opacity:1!important;visibility:visible!important}
 .off{opacity:0!important;pointer-events:none}
 </style>
@@ -39,6 +44,8 @@ canvas{display:block;touch-action:manipulation;-webkit-tap-highlight-color:trans
 <link rel="modulepreload" href="worlds.js">
 <link rel="modulepreload" href="beasts.js">
 <link rel="modulepreload" href="carve.js">
+<link rel="modulepreload" href="end.js">
+<link rel="modulepreload" href="link.js">
 <link rel="modulepreload" href="alive.js">
 <link rel="modulepreload" href="rocks.js">
 <link rel="modulepreload" href="looks.js">
@@ -57,6 +64,7 @@ canvas{display:block;touch-action:manipulation;-webkit-tap-highlight-color:trans
   <canvas id="view" role="img" aria-label="A round wooden carving of a canyon. Drag to cut through the wood, or scroll or press an arrow key to have it cut for you. Behind it is a living canyon that you travel through by scrolling."></canvas>
   <div id="load"><p id="msg">Loading the canyon</p><div><span id="bar"></span></div></div>
   <p id="hint">Cut the wood</p>
+  <div id="end"><button id="save" type="button">Save as picture</button><button id="link" type="button">Copy link</button><button id="again" type="button">Start again</button></div>
   <button id="sound" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="waves" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="cross" d="M16 9.7l4.6 4.6M20.6 9.7L16 14.3"/></svg><span id="soundText">Turn on sound</span></button>
 </div>
 <script type="module" src="main.js"></script>
