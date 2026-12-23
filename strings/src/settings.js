@@ -48,14 +48,18 @@ export const WOODEN = {
   airDrag: 0.5,
   spinDrag: 0.8,
   jointDrag: 3.2,        // loose joints
+  drags: { abdomen: 25, neck: 25 },      // but waist and neck rub, wood on wood
   floorGrip: 0.8,
   maxSpeed: 40,
   soles: true,
   shove: 3,              // parts that touch are pushed apart this quickly at most
   weights: { foot: 4, hand: 2.2, pelvis: 1.8 },      // lead in the feet, as in a real one
-  limits: {              // back, forward, twist, sideways, in degrees
-    abdomen: [-10, 38, 14, 12], chest: [-8, 24, 10, 8], neck: [-14, 34, 40, 14], head: [-16, 34, 35, 14],
-    upperarm: { to: [0.55, -0.5, 0.6], round: 122, twist: 55 }, forearm: [-30, 110, 20, 4], hand: [-40, 50, 12, 25],
+  // Back, forward, twist, sideways, in degrees. Belly and chest are one block
+  // with one joint at the waist, neck and head are another. Elbows and knees are
+  // hinges: they bend one way.
+  limits: {
+    abdomen: [-6, 20, 10, 8], chest: [0, 0, 0, 0], neck: [-18, 32, 35, 12], head: [0, 0, 0, 0],
+    upperarm: { to: [0.55, -0.5, 0.6], round: 122, twist: 55 }, forearm: [-30, 110, 5, 2], hand: [-40, 50, 12, 25],
     thigh: [-28, 115, 14, 18], shin: [-125, 0, 3, 2], foot: [-34, 18, 4, 5],
   },
   apart: [['forearm', 'pelvis', 0.55], ['forearm', 'abdomen', 0.52], ['forearm', 'chest', 0.55], ['hand', 'pelvis', 0.55], ['hand', 'abdomen', 0.5], ['hand', 'chest', 0.5],

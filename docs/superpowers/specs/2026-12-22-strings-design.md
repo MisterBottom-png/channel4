@@ -205,6 +205,10 @@ gone, and the big hand floats above with its fingers toward the viewer.
   falls and swings nearly four times as strongly as the figure of the story. His
   joints are loose and his feet heavy. Let down, his knees give way and strings
   go loose. Arms, legs and body do not go through each other.
+- **Two blocks.** Belly and chest are one hard block with one joint at the waist,
+  which bends about 20 degrees. Neck and head are another. Waist and neck rub a
+  little, elbows and knees are hinges, and arms and legs hang loose. He bows from
+  the hips with a straight back. The figure of the story stays soft, as a person.
 - **Walking** is up to the visitor: rock the hand, or curl index and ring finger
   in turn. A foot that lands knocks on the floor, louder when it lands harder.
 - Shoulders are ball joints with a round opening. Three separate angles, as in

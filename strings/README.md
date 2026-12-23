@@ -49,7 +49,8 @@ do. The buttons in the corner step back when nobody moves.
 
 Press "String puppet" on the start screen, or open the page with `#puppet` at
 the end. The figure faces you, with no story and no ending. He is a real string
-puppet: nine strings hold him, he has weight, and he does nothing by himself.
+puppet: nine strings hold him, his body and head are hard blocks, his arms and
+legs hang loose, he has weight, and he does nothing by himself.
 
 | Your hand | The puppet |
 |---|---|

@@ -79,6 +79,8 @@ export function makePuppet(rig, strings, start, usual = PUPPET) {
       const limit = made.limits?.[kind(j.name)] ?? LIMITS[kind(j.name)];
       j.ball = limit.round ? { to: unit([limit.to[0] * (j.name.endsWith('.R') ? -1 : 1), limit.to[1], limit.to[2]]), round: rad(limit.round), twist: rad(limit.twist) } : null;
       j.limit = j.ball ? null : limit.map(rad);
+      j.drag = made.drags?.[kind(j.name)] ?? made.jointDrag;
+      j.soft = j.limit?.every((v) => v === 0) ? 0 : made.limitSoftness;       // no room at all: the two are one piece
     });
     const all = (name) => parts.flatMap((p, k) => (p.name === name || kind(p.name) === name ? [k] : []));
     touching = (made.apart ?? []).flatMap(([a, b, gap]) => all(a).flatMap((i) => all(b).map((k) => ({ a: bodies[i], b: bodies[k], gap, near: true, far: gap + 0.3 + reach(bodies[i]) + reach(bodies[k]) }))));
@@ -152,7 +154,7 @@ export function makePuppet(rig, strings, start, usual = PUPPET) {
     const rel = qmul(qinv(a.q), b.q), v = toVector(rel), f = j.frame;
     const at = [dot(v, f[0]), dot(v, f[1]), dot(v, f[2])], [back, fwd, tw, side] = j.limit;
     const to = [clamp(at[0], back, fwd), clamp(at[1], -tw, tw), clamp(at[2], -side, side)];
-    if (to[0] !== at[0] || to[1] !== at[1] || to[2] !== at[2]) turnTo(a, b, rel, f, to, settings.limitSoftness);
+    if (to[0] !== at[0] || to[1] !== at[1] || to[2] !== at[2]) turnTo(a, b, rel, f, to, j.soft);
     if (muscle.strength > 0) {
       const p = muscle.pose[j.name] ?? muscle.pose[kind(j.name)];
       if (p) turnTo(a, b, qmul(qinv(a.q), b.q), f, p.map(rad), 0.02 / muscle.strength);
@@ -237,8 +239,8 @@ export function makePuppet(rig, strings, start, usual = PUPPET) {
         const fast = length(b.v);
         if (fast > settings.maxSpeed) b.v = scale(b.v, settings.maxSpeed / fast);
       }
-      const share = 1 - Math.exp(-(settings.jointDrag + settings.muscleDrag * Math.min(muscle.strength, 1)) * h);
       for (const j of joints) {                 // friction inside the joints
+        const share = 1 - Math.exp(-(j.drag + settings.muscleDrag * Math.min(muscle.strength, 1)) * h);
         const a = bodies[j.a], b = bodies[j.b], d = sub(b.o, a.o), size = length(d);
         if (size < 1e-9) continue;
         const dir = scale(d, 1 / size), ia = spinInv(a, dir), ib = spinInv(b, dir);

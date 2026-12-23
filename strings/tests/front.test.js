@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { piece } from './piece.js';
 import { makeSide } from '../src/front.js';
-import { add, sub, scale, length, turn } from '../src/math.js';
+import { add, sub, scale, length, turn, qmul, qinv } from '../src/math.js';
 import { STEP } from '../src/play.js';
 
 const part = (p, name) => p.puppet.parts.findIndex((q) => q.name === name);
@@ -108,6 +108,22 @@ test('fingers in turn make him walk, and his feet are heard', () => {
   p.takeEvents();
   p.go(5);
   assert.deepEqual(p.takeEvents(), [], 'he stands, and it is quiet');
+});
+
+test('his body and his head are blocks of wood, and elbows and knees bend one way', () => {
+  const p = puppet(), most = { body: 0, block: 0, head: 0, side: 0, back: 0, knee: 0 }, deg = 180 / Math.PI;
+  const bent = (a, b) => 2 * deg * Math.acos(Math.min(1, Math.abs(qmul(qinv(p.puppet.bodies[part(p, a)].q), p.puppet.bodies[part(p, b)].q)[3])));
+  const at = (name) => p.puppet.angles(p.puppet.joints.find((j) => j.name === name)).map((a) => a * deg);
+  const more = (key, ...v) => { most[key] = Math.max(most[key], ...v); };
+  p.go(18, (t) => ({ quick: true, x: Math.sin(t * 3) * 0.8, y: Math.sin(t * 2.5) * 0.8, turn: Math.sin(t * 2) * 0.8, curls: [0, 0, Math.max(0, Math.sin(t * 2)), 0, 0] }), () => {
+    more('body', bent('pelvis', 'chest')); more('block', bent('abdomen', 'chest'), bent('neck', 'head')); more('head', bent('chest', 'head'));
+    for (const s of ['L', 'R']) {
+      const [bend, twist, side] = at(`forearm.${s}`);
+      more('side', Math.abs(twist), Math.abs(side)); more('back', -30 - bend); more('knee', at(`shin.${s}`)[0]);
+    }
+    return false;
+  });
+  assert.ok(most.block < 2 && most.body < 35 && most.head < 55 && most.side < 15 && most.back < 6 && most.knee < 12, JSON.stringify(most));
 });
 
 test('his arms and legs stay out of his body and of each other', () => {
