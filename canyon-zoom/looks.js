@@ -33,22 +33,22 @@ float turned(){                                         // has the air here chan
 #endif
 }
 float spread(vec3 p){                                    // has this spot changed? It starts at the picture and runs down the canyon
-#if WORLD==0
-  return 0.;
-#elif WORLD==2
+#if WORLD==2
   return turned();
 #else
-  if(uReach>400.)return 1.;return clamp((uReach-length(p+vec3(0.,1.,0.))-3.4*vn(p.xz*.55+p.y*.5)-1.3*vn(p.xz*2.3-p.y*1.9))*.9,0.,1.);
+  if(uReach>400.)return 1.;float d=uReach-length(p+vec3(0.,1.,0.));if(d>7.6)return 1.;if(d<=0.)return 0.;return clamp((d-3.4*vn(p.xz*.55+p.y*.5)-1.3*vn(p.xz*2.3-p.y*1.9))*.36,0.,1.);
 #endif
 }
-vec3 front(float k){                                     // the bright edge of the change
-  float e=k*(1.-k)*4.;
-#if WORLD==1
-  return vec3(.55,.80,1.)*e*.7;
+vec3 front(float k,vec3 p){                               // the edge of the change: cracks run ahead of it, then the light breaks through
+  if(k<=0.||k>=1.)return vec3(0.);float e=k*(1.-k)*4.,a=1.-abs(vn(p.xy*1.5+p.z*1.2)*2.-1.),b=1.-abs(vn(p.zy*3.4+p.x*2.7+7.)*2.-1.),n=max(pow(a,mix(26.,5.,k)),.8*pow(b,mix(22.,7.,k)))*smoothstep(0.,.10,k)*smoothstep(1.,.55,k),h=smoothstep(.35,.62,k)*smoothstep(1.,.62,k);
+#if WORLD==0
+  return vec3(5.2,2.0,.38)*n*1.5+vec3(1.5,.52,.07)*h*(.25+.9*vn(p.xy*6.+p.z*5.));
+#elif WORLD==1
+  return vec3(.75,1.25,1.6)*n+vec3(.30,.50,.65)*h*pow(vn(p.xy*vec2(9.,3.)+p.z*8.),2.)*1.6;
 #elif WORLD==3
-  return vec3(5.,1.5,.22)*e;
+  return vec3(7.,1.7,.18)*n*1.6+vec3(2.4,.42,.03)*h*(.2+vn(p.xy*7.+p.z*5.+uTime*.7));
 #elif WORLD==4
-  return vec3(.5,1.6,2.2)*e;
+  float q=p.y*1.6+p.z*.6+.15*sin(p.x*2.+p.z*2.),g=smoothstep(.10,.0,abs(fract(q)-.5));return mix(vec3(.4,1.7,2.4),vec3(2.2,.3,1.9),step(.5,fract(floor(q)*.5)))*e*(g*1.8+.10)+vec3(.5,1.6,2.2)*n*.4;
 #else
   return vec3(0.);
 #endif

@@ -30,7 +30,7 @@ const world = new THREE.Scene(), paper = new THREE.Scene();
 
 const U = {                                          // values shared by every shader
   uTime: { value: 0 }, uSun: { value: SUN }, uCam: { value: camera.position },
-  uFront: { value: 9 }, uReal: { value: 0 }, uCarve: { value: new THREE.Vector2(30, 82) }, uClip: { value: -99 }, uGrow: { value: new THREE.Vector2() }, uFlat: { value: 1 }, uNight: { value: 0 }, uDusk: { value: 0 }, uReach: { value: 0 }, uTurn: { value: 0 }, uDark: { value: 0 }, uRes: { value: new THREE.Vector3(1, 1, 2) }, uUnder: { value: new THREE.Vector4() }, uPort: { value: new THREE.Vector4(0, -221.5, 8, 0) }, uOpen: { value: new THREE.Vector2() }, uRip: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) },
+  uRound: { value: 0 }, uReal: { value: 0 }, uCarve: { value: new THREE.Vector2(30, 82) }, uClip: { value: -99 }, uGrow: { value: new THREE.Vector2() }, uFlat: { value: 1 }, uNight: { value: 0 }, uDusk: { value: 0 }, uReach: { value: 0 }, uTurn: { value: 0 }, uDark: { value: 0 }, uRes: { value: new THREE.Vector3(1, 1, 2) }, uUnder: { value: new THREE.Vector4() }, uPort: { value: new THREE.Vector4(0, -221.5, 8, 0) }, uOpen: { value: new THREE.Vector2() }, uRip: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) },
   uShadow: { value: null }, uShadowM: { value: new THREE.Matrix4() }
 };
 
@@ -163,11 +163,17 @@ float grow(float s,float id){                          // how tall things stand,
 }
 `;
 const rockVS = GROW + `
-uniform float uStep;
+uniform float uStep,uReach,uTime;
 attribute vec4 aP; attribute vec4 aN; attribute vec2 aUV; attribute vec4 aL;
 varying vec3 vP,vN; varying vec2 vUV; varying vec4 vL;
 void main(){
-  vec4 w=modelMatrix*vec4(aP.xyz*uStep,1.);if(w.y>-2.6)w.y=-2.6+(w.y+2.6)*grow(-w.z,aL.z>.9?aUV.x:.5);vP=w.xyz; vN=aN.xyz; vUV=vec2(aUV.x,aUV.y); vL=vec4(aL.xy*aL.xy,aL.z*2.55,aL.w);
+  vec4 w=modelMatrix*vec4(aP.xyz*uStep,1.);if(w.y>-2.6)w.y=-2.6+(w.y+2.6)*grow(-w.z,aL.z>.9?aUV.x:.5);
+  if(uReach>0.&&aL.z>.9){                                 // the sheets bend as the change runs over them, and settle as rough rock
+    float d=uReach-length(w.xyz+vec3(0.,1.,0.)),k=clamp(d*.22,0.,1.),b=exp(-pow(d*.20-.2,2.))*step(uReach,400.),h=smoothstep(-2.7,-1.2,w.y);vec3 q=w.xyz;
+    vec3 o=vec3(sin(q.y*2.3+q.z*1.7)+.6*sin(q.z*5.1+q.y*3.7+1.),.7*sin(q.x*2.9+q.z*2.1+2.)+.4*sin(q.z*6.3),sin(q.x*2.1+q.y*2.7+4.)+.6*sin(q.y*6.1+q.x*4.3));
+    w.xyz+=(o*.10*k+b*.16*vec3(sin(q.y*1.9+uTime*2.1+q.z*.8),.5*sin(q.z*1.7+uTime*1.7),sin(q.y*2.4-uTime*1.9+q.x)))*h*smoothstep(1.2,3.,length(q.xz-cameraPosition.xz));
+  }
+  vP=w.xyz; vN=aN.xyz; vUV=vec2(aUV.x,aUV.y); vL=vec4(aL.xy*aL.xy,aL.z*2.55,aL.w);
   gl_Position=projectionMatrix*viewMatrix*w;
 }`;
 const rockFS = COMMON + `
@@ -203,26 +209,33 @@ void main(){
   float kk=spread(vP);
   if(kk>=1.){float sheet=vL.z>2.25?1.-smoothstep(40.,70.,s+(fbm(vP.xy*.4)-.5)*22.):0.;gl_FragColor=vec4(airP(coat(vP,N,sheet,vL.x,shade(vP+N*.06)),vP),1.);return;}
 #else
-  const float kk=0.;
+  float kk=spread(vP);
 #endif
   vec3 alb,n; float big=fbm(vP.xz*.11+vP.y*.07),wet=1.-smoothstep(.02,.30+.2*big,vP.y-(${WATER.toFixed(1)}));
   if(vL.z>2.25){
     float down=vUV.y*8.,top=smoothstep(.55,.85,N.y);n=N;
     float rock=smoothstep(40.,70.,s+(fbm(vP.xy*.4)-.5)*22.);
+#if WORLD==0
+    rock=max(rock,kk);
+#endif
+    float op=vL.x,sh=shade(vP+N*.06);vec3 c=vec3(0.);
+    if(rock<.999){
     // white card up close, then tan, then the burnt orange of the far cliffs
     float warm=smoothstep(9.,30.,s+vP.y*1.6+(vUV.x-.5)*5.+(fbm(vP.xz*.3)-.5)*6.);
-    vec3 card=mix(vec3(.56,.50,.43),mix(vec3(.42,.25,.12),vec3(.46,.125,.014),smoothstep(.35,1.,warm)),warm);
-    card*=.86+.28*vUV.x;card*=.93+.12*vn(vP.xy*vec2(46.,9.))*vn(vP.xy*vec2(15.,60.))+.05*vn(vP.xy*160.);
+    vec3 card;card=mix(vec3(.56,.50,.43),mix(vec3(.42,.25,.12),vec3(.46,.125,.014),smoothstep(.35,1.,warm)),warm);
+    card*=.86+.28*vUV.x;
+    { float al=vP.x*.7+vP.z*.7+vUV.x*20.,gr=vn(vec2(al*34.+1.2*vn(vec2(al*3.,vP.y*.8)),vP.y*1.3))*.6+vn(vec2(al*90.,vP.y*4.))*.4;card*=1.+(gr-.5)*.42*(1.-smoothstep(6.,22.,length(vP-uCam)));}              // wood grain, running up the sheet
     vec3 key=normalize(vec3(-.62,.55,.56));float kd=.30+.80*clamp(dot(n,key)*1.15,0.,1.);
-    float op=vL.x,deep=mix(.07,1.,pow(op,2.1)),sh=shade(vP+N*.06),nl=max(dot(n,uSun),0.);
+    float deep=mix(.07,1.,pow(op,2.1)),nl=max(dot(n,uSun),0.);
     float side=mix(1.,.36,smoothstep(-1.,4.5,vP.x-uCam.x*.5)*(1.-.5*warm));   // the right bank stands in shade
     vec3 cool=mix(vec3(.90,.94,1.04),vec3(1.05,.92,.76),smoothstep(4.,26.,s));
     float hgt=smoothstep(-2.6,2.5,vP.y);
-    vec3 c=card*cool*kd*deep*side*mix(1.12,.92,warm)*(.80+.35*hgt);
+    c=card*cool*kd*deep*side*mix(1.12,.92,warm)*(.80+.35*hgt);
     c+=card*vec3(1.0,.50,.10)*pow(max(dot(-V,uSun),0.),3.)*.30*op*warm;                      // sunset glow between the sheets
     c+=card*vec3(3.0,1.9,.95)*nl*sh*mix(.50,1.0,warm)*side;
     float fd=fwidth(down);
     c+=card*vec3(1.0,.72,.42)*smoothstep(.022+fd*1.2,.0,down)*(1.-smoothstep(.012,.045,fd))*(1.-top)*.35*op*side;           // the cut edge catches a little light
+    }
     if(rock>.001){
       vec3 a=triC(tA,vP*.2,w),b=triC(tB,vP*.17+3.7,w);float k=smoothstep(.42,.58,fbm(vP.xz*.16+vec2(vP.y*.12,4.)));vec3 al=mix(a*vec3(1.12,1.0,.95),b*vec3(.98,.80,.66),k);al*=mix(1.,.45,wet);
       vec3 nr=normalize(N+triN(tAN,vP*.2,N,w)*1.2);float fw=.5+.5*dot(nr,normalize(vec3(0.,.12,-1.)));
@@ -231,8 +244,11 @@ void main(){
     }
 
 #if WORLD>0
-    if(kk>0.){vec3 k=coat(vP,n,1.-rock,op,sh);gl_FragColor=vec4(airP(mix(paint(c),k,kk)+front(kk),vP),1.);return;}
+    if(kk>0.){vec3 k=coat(vP,n,1.-rock,op,sh);gl_FragColor=vec4(airP(mix(paint(c),k,kk)+front(kk,vP),vP),1.);return;}
 #endif
+    #if WORLD==0
+    c+=front(kk,vP);
+    #endif
     gl_FragColor=vec4(air(c,vP),1.);return;
   }
   if(vL.z<.5){
@@ -263,15 +279,24 @@ void main(){
   real+=vec3(1.6,.95,.5)*pow(max(dot(n,hv),0.),gloss)*sh*max(nl,0.)*mix(.10,1.6,wet);
 
 #if WORLD>0
-  if(kk>0.){gl_FragColor=vec4(airP(mix(paint(real),coat(vP,N,0.,vL.x,sh),kk)+front(kk),vP),1.);return;}
+  if(kk>0.){gl_FragColor=vec4(airP(mix(paint(real),coat(vP,N,0.,vL.x,sh),kk)+front(kk,vP),vP),1.);return;}
 #endif
   gl_FragColor=vec4(air(real,vP),1.);
 }`;
 
 /* ---------- water ---------- */
-const waterVS = `varying vec3 vP;varying vec4 vR;uniform mat4 uMirror;void main(){vP=position;vR=uMirror*vec4(position,1.);gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`;
+// the water's own waves: many small wave trains, each pushing the next. xy: slope, z: height, about 0 to 1
+const WAVES = `vec3 waves(vec2 p,int n){float f=1.25,a=1.,s=1.05,it=0.,h=0.,sum=0.;vec2 g=vec2(0.);for(int i=0;i<n;i++){vec2 d=vec2(sin(it),cos(it)*1.25);float x=dot(d,p)*f+uTime*s,w=exp(sin(x)-1.),k=w*cos(x);p-=d*k*a*.24;h+=w*a;g+=d*k*f*a;sum+=a;a*=.80;f*=1.19;s*=1.075;it+=2.3999;}return vec3(g,h)/sum;}
+const float SWELL=.20;`;
+const waterVS = `varying vec3 vP;varying vec4 vR;varying float vH;uniform mat4 uMirror;uniform float uTime,uReach;uniform sampler2D tBed;${WAVES}
+void main(){vec3 p=position;float l=length(p.xz);p.xz+=cameraPosition.xz;p.z=min(p.z,5.);p.y=${WATER.toFixed(1)};vH=.4;vR=uMirror*vec4(p,1.);
+#if WORLD==0
+  vec2 b=vec2((p.x+60.)/120.,1.+p.z/240.);float dp=b.x>0.&&b.x<1.&&b.y>0.?texture2D(tBed,b).r:1.,k=clamp((uReach-length(p))*.12,0.,1.)*smoothstep(75.,20.,l);if(k>0.){vH=waves(p.xz,7).z;p.y+=(vH-.40)*SWELL*k*(.25+.75*smoothstep(.02,.4,dp));}
+#endif
+  vP=p;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`;
 const waterFS = COMMON + `
-`+dream.RIPPLES+`uniform sampler2D tMirror,tW1,tW2,tBed,tPb;varying vec3 vP;varying vec4 vR;
+`+dream.RIPPLES+`uniform sampler2D tMirror,tW1,tW2,tBed,tPb;varying vec3 vP;varying vec4 vR;varying float vH;
+`+WAVES+`
 vec2 nrm(sampler2D t,vec2 p){return texture2D(t,p).xy*2.-1.;}
 // waves are carried by the current: two copies slide along and take turns, so they never stretch
 vec2 flow(vec2 p,vec2 f,float sc,float spd){
@@ -293,21 +318,28 @@ void main(){
   w+=nrm(tW2,p*.021+vec2(.002,.004)*uTime)*.55;
   float calmer=mix(.55,1.,smoothstep(.02,.35,depth))*(1./(1.+l*.012));
   float sr=-p.y,cut=1.-smoothstep(20.,50.,sr+(fbm(p*.3)-.5)*14.);
+#if WORLD==0
+  float kk=spread(vP);cut*=1.-kk;
+#endif
   // cut-paper water: many short, thin ridges lying across the river
   float rk=0.,lip=0.,edge=0.;
   if(cut>.001){
     float bend=.22*sin(p.x*1.5+sr*.5)+.50*(vn(p*vec2(1.1,.8))-.5)+.24*(vn(p*vec2(3.7,2.4)+9.)-.5)+.07*(vn(p*vec2(11.,5.))-.5),far=smoothstep(5.,11.,l);
     for(int i=0;i<2;i++){                                // fine ridges close by, wider ones farther off
       float k=i==0?1.-far:far;if(k<.01)continue;
-      float rq=(sr+bend-uTime*.035)*(i==0?9.5:4.8),rw=fwidth((sr+bend)*(i==0?9.5:4.8)),f1=fract(rq),id=floor(rq);
+      float rq=(sr+bend-uTime*.035)*(i==0?15.:8.),rw=fwidth((sr+bend)*(i==0?15.:8.)),f1=fract(rq),id=floor(rq);
       float broken=smoothstep(.40,.66,vn(vec2(p.x*(i==0?2.6:1.5)+id*3.7,id*1.3))*.7+.3*vn(vec2(p.x*(i==0?7.:3.)+id,id*2.1)));
       float v=k*(1.-smoothstep(.45,1.2,rw));rk+=v;
-      lip+=v*smoothstep(.34,.64,f1)*(1.-smoothstep(.86,.98,f1))*broken;edge+=v*smoothstep(.84,.95,f1)*broken;
+      lip+=v*smoothstep(.50,.78,f1)*(1.-smoothstep(.86,.98,f1))*broken;edge+=v*smoothstep(.84,.95,f1)*broken;
     }
     rk*=cut;
   }
   w=mix(w,w*.35,cut);vec3 rip=ripples(p);w+=rip.xy*2.6;
-  vec3 n=normalize(vec3(w.x*.155*calmer+rk*.05*(vn(p*3.)-.5),1.,w.y*.155*calmer+rk*(lip*.14-.05)));
+  vec2 sw=vec2(0.);float crest=0.;
+#if WORLD==0
+  { float live=(1.-cut)*calmer;if(live>.01){vec3 wv=waves(p,l<9.?17:l<30.?11:7);sw=wv.xy*SWELL*live*(.30+.70*smoothstep(.02,.4,depth*.6))*1.25;crest=smoothstep(.40,.80,wv.z)*live;w*=1.05;} }
+#endif
+  vec3 n=normalize(vec3(-sw.x+w.x*.155*calmer+rk*.05*(vn(p*3.)-.5),1.,-sw.y+w.y*.155*calmer+rk*(lip*.14-.05)));
   float nv=max(dot(n,V),0.);float F=.02+.98*pow(1.-nv,5.);F=mix(F,F*.82,smoothstep(20.,90.,l));
   // the mirror image, broken up by the ripples and drawn out toward the eye
   vec2 uv=vR.xy/vR.w;vec2 off=vec2(dot(n.xz,vec2(-V.z,V.x))/max(length(V.xz),.05)*.30,dot(n.xz,V.xz)*.95);
@@ -329,9 +361,12 @@ void main(){
   body=mix(body,teal,cut*.94);
   body=paint(body);vec3 c=mix(body,refl,clamp(F,0.,1.)*mix(1.,.62,cut));
   vec3 cream=mix(vec3(.20,.21,.18),vec3(.72,.54,.29),smoothstep(.10,.75,toSun));cream=paint(cream);
-  c=mix(c,cream,min(lip*cut,1.)*(.22+.66*smoothstep(.05,.6,toSun)));c=mix(c,cream*vec3(1.05,.80,.55)*.8,(cut-rk)*.45*smoothstep(.1,.7,toSun));
+  c=mix(c,cream,min(lip*cut,1.)*(.22+.66*smoothstep(.05,.6,toSun)));c=mix(c,cream*vec3(1.05,.80,.55)*.8,(cut-rk)*.14*smoothstep(.1,.7,toSun));
   c*=1.-rk*edge*.62;
   c+=vec3(1.0,.66,.34)*rip.z*.16;
+#if WORLD==0
+  c+=paint(vec3(.030,.085,.060)*(.30+1.5*pow(max(dot(-V,normalize(vec3(uSun.x,0.,uSun.z))),0.),3.))*crest*(1.-F));                    // light shining through the tops of the waves
+#endif
   // sun sparkle, softer with distance
   vec3 h=normalize(V+uSun);float nh=max(dot(n,h),0.);float gl=mix(900.,190.,smoothstep(4.,70.,l));
   c+=paint(vec3(1.9,1.10,.48))*(1.-uDusk)*(pow(nh,gl)*2.6+pow(nh,gl*.12)*.05)*smoothstep(3.,12.,-vP.z);
@@ -340,8 +375,10 @@ void main(){
   float lace=smoothstep(.52,.78,vn(p*7.+w*1.5)*.6+vn(p*17.+w*2.)*.4+ed*.16);
   c=mix(c,paint(vec3(.82,.66,.52)),lace*ed*(.2+.5*lap)*.42*(1.-cut));
 
-#if WORLD>0
-  c=mix(c,ground(vP,vR,tMirror,V,1.-smoothstep(.02,.25,m.r)),kk)+front(kk);
+#if WORLD==0
+  { float q=vn(p*6.+sw*4.)*.6+vn(p*19.)*.4,h=smoothstep(.2,.6,kk)*smoothstep(1.,.6,kk);c+=front(kk,vec3(p.x,0.,p.y)*1.3)*.5+vec3(3.4,1.9,.65)*smoothstep(.62,.80,q)*h;}      // the edge of the change, glittering over the water
+#else
+  c=mix(c,ground(vP,vR,tMirror,V,1.-smoothstep(.02,.25,m.r)),kk)+front(kk,vP);
 #endif
   gl_FragColor=vec4(airP(c,vP),1.);
 }`;
@@ -363,7 +400,11 @@ void main(){
   vec3 a=t.rgb*vec3(1.05,.95,.62)+.008;
   vec3 V=normalize(vP-uCam);
   vec3 c=a*(vec3(1.0,.66,.40)*vL*1.1*(.45+.55*vH)+.05)+(a+.01)*vec3(2.7,1.65,.55)*sh*(.3+.7*pow(max(dot(V,uSun),0.),3.));
-  float carve=1.-smoothstep(uCarve.x,uCarve.y,-vP.z);c=mix(c,mix(vec3(.56,.37,.22),vec3(.62,.20,.05),smoothstep(14.,30.,-vP.z))*(.14+vL*.75)*(.35+dot(t.rgb,vec3(1.9)))*(.6+.5*vH),carve*.92);c=paint(c);
+  float carve=1.-smoothstep(uCarve.x,uCarve.y,-vP.z);
+#if WORLD==0
+  carve*=1.-spread(vP);                                   // the paper trees come alive too
+#endif
+  c=mix(c,mix(vec3(.56,.37,.22),vec3(.62,.20,.05),smoothstep(14.,30.,-vP.z))*(.14+vL*.75)*(.35+dot(t.rgb,vec3(1.9)))*(.6+.5*vH),carve*.92);c=paint(c);
 #if WORLD>0
   float kk=spread(vP),lum=dot(t.rgb,vec3(.4,.5,.1));
 #if WORLD==1
@@ -371,7 +412,7 @@ void main(){
 #elif WORLD==2
   if(kk>.5)discard;
 #elif WORLD==3
-  c=mix(c,vec3(.020,.017,.016)*(.6+lum*3.)+vec3(3.2,.62,.055)*smoothstep(.66,.90,vn(vP.xy*11.+vec2(0.,-uTime*.35)))*smoothstep(.3,.9,vH)*.7+vec3(.30,.06,.01)*lum*(1.-vH),kk)+front(kk);      // burnt, still glowing
+  c=mix(c,vec3(.020,.017,.016)*(.6+lum*3.)+vec3(3.2,.62,.055)*smoothstep(.66,.90,vn(vP.xy*11.+vec2(0.,-uTime*.35)))*smoothstep(.3,.9,vH)*.7+vec3(.30,.06,.01)*lum*(1.-vH),kk)+front(kk,vP);      // burnt, still glowing
 #else
   { vec3 q=vec3(0.);float y=level(vP),i=floor(y);for(int k=-1;k<2;k++){float d=(y-i-.5-float(k))*GAP;q+=tube(i+float(k))/(.3+d*d*2.);}c=mix(c,t.rgb*(q*.55+vec3(.06,.07,.11)),kk); }
 #endif
@@ -442,38 +483,32 @@ const skyFS = COMMON + SKY + `uniform float uDisc;varying vec3 vD;void main(){
   gl_FragColor=vec4(c+(door<20.?portRim(door):vec3(0.)),1.);}`;
 
 /* ---------- the picture ---------- */
-const paperVS = `attribute float aS;varying vec2 vUV;varying float vS,vD;varying vec2 vI;varying vec3 vW;uniform vec4 uRect;uniform float uFlat;
-void main(){vUV=uv;vI=mix(uRect.xy,uRect.zw,vec2(uv.x,1.-uv.y));vS=aS;vec3 q=position;if(uFlat<1.)q*=pow(-q.z/5.2,uFlat-1.);vW=q;vec4 m=viewMatrix*vec4(q,1.);vD=uFlat<1.?9.:-m.z;gl_Position=projectionMatrix*m;}`;
+const paperVS = `attribute float aS;varying vec2 vUV;varying float vS,vD,vA;varying vec2 vI;uniform vec4 uRect;uniform float uFlat,uTime;uniform vec2 uOpen;
+void main(){vUV=uv;vI=mix(uRect.xy,uRect.zw,vec2(uv.x,1.-uv.y));vS=aS;vec3 q=position;vA=0.;if(uFlat<1.)q*=pow(-q.z/5.2,uFlat-1.);
+  else if(uOpen.y>0.){                                    // the sheets wake up: they sway, then bend out of the way, the far ones first
+    float a=clamp((log(aS)-uOpen.x)*.75+.95,0.,1.);a*=a*uOpen.y;vA=a;vec2 d=vI/800.-1.;float r=length(d)+1e-3,z=-q.z;d/=r;d.y=-d.y;
+    float wave=sin(r*13.-uTime*1.7+aS*2.1)+.6*sin(d.x*5.+uTime*1.1+aS*3.7);q.xy+=d*z*(.17*a*a+.0055*wave*a);q.z+=z*(.10*a*a+.010*wave*a);}
+  vec4 m=viewMatrix*vec4(q,1.);vD=uFlat<1.?9.:-m.z;gl_Position=projectionMatrix*m;}`;
 // The last pass applies a film curve; undo it here so the picture keeps its exact colours.
 const paperFS = COMMON + `
-uniform sampler2D tP;uniform float uFront,uKeep,uFlat;uniform vec2 uOpen;varying vec3 vW;varying vec2 vUV,vI;varying float vS,vD;
+uniform sampler2D tP;uniform float uKeep,uFlat;uniform vec2 uOpen;uniform float uRound;varying vec2 vUV,vI;varying float vS,vD,vA;
 vec3 unfilm(vec3 y){y=min(y,vec3(.985));vec3 A=2.51-y*2.43,B=.03-y*.59,C=-y*.14;return (-B+sqrt(max(B*B-4.*A*C,0.)))/(2.*A);}
 void main(){
   if(uFlat<1.&&uKeep<.5&&length(vI/800.-1.)>.9)discard;
-  if(uKeep<.5&&uOpen.x>.001){vec3 v=vW-uCam;if(length(v.xy/-v.z)<uOpen.x+uOpen.y*.5)discard;}
-  vec4 t=texture2D(tP,vUV);float a=t.a;
-  float e=(uFront-log(vS))*2.3+uKeep*50.;                // >0: still picture, <0: already 3D
-  a*=smoothstep(0.,1.,e);
-  a*=mix(smoothstep(1.5,3.1,vD),smoothstep(.2,.9,vD),step(.5,uKeep));
+  vec4 t=texture2D(tP,vUV);float a=t.a;if(a<.004)discard;vec3 c=unfilm(t.rgb);
+  if(uFlat>=1.&&uOpen.y>0.){                              // uOpen.x: how near the opening has come, y: is it awake
+    float g=dot(t.rgb,vec3(.3,.55,.15)),n=vn(vI*.011)*.55+vn(vI*.034)*.30+vn(vI*vec2(.13,.09))*.15,k=uOpen.x-log(vS);
+    k=k+(g-.42)*.95+(n-.5)*1.15;k=min(k,(vD-.50-.8*n)*1.6);float px=fwidth(k)+1e-4;                                  // the dark lines between the sheets split first
+    a*=smoothstep(0.,px*1.6,k);if(a<.004)discard;float e=exp(-max(k,0.)*4.2),e2=exp(-max(k,0.)*17.),seam=smoothstep(.34,.06,g)*vA;
+    if(uRound<.5)c=c*(1.-.35*e2)+vec3(2.6,1.15,.28)*(e2*1.1+seam*.55)+vec3(1.,.42,.08)*e*.28;                          // sunlight breaks through
+    else if(uRound<1.5){float f=smoothstep(.25,.95,e+.45*vn(vI*.09)*e+.2*vn(vI*vec2(.3,.06))*e);c=mix(c,vec3(.40,.62,.78)*(.35+1.1*g),f*.9)+vec3(.45,.85,1.15)*(e2*.9+seam*.5);}                 // it freezes
+    else if(uRound<2.5){c=mix(c,c*vec3(.18,.62,.75),clamp(e*1.2,0.,.9))+vec3(.06,.50,.62)*(e*.35+seam*.5)+vec3(.5,1.1,1.1)*e2*pow(vn(vI*.05+uTime*.6),3.)*2.;}                                   // it gets wet
+    else if(uRound<3.5){float f=smoothstep(.12,.75,e+.25*(vn(vI*.12)-.5));c=mix(c,vec3(.012,.008,.007),f)+vec3(5.,1.25,.14)*e2*(.35+1.1*vn(vI*.07+vec2(0.,uTime*.8)))+vec3(1.4,.28,.03)*seam*.6;}    // it burns
+    else c=c*(1.-.8*e)+mix(vec3(.3,1.3,2.),vec3(1.9,.25,1.5),step(.5,fract(vS*.61)))*(e2*1.6+seam*.8);}               // light runs along its lines
+  else if(uFlat>=1.)a*=mix(smoothstep(1.5,3.1,vD),smoothstep(.2,.9,vD),step(.5,uKeep));
   if(a<.004)discard;
-  vec3 c=unfilm(t.rgb);
   gl_FragColor=vec4(c,a);
 }`;
-// The opening cut into the picture: sheets of paper around a hole, each one a little deeper. uOpen: hole size, width of all sheets
-const cutVS = `varying vec3 vW;uniform mat4 uInv;void main(){vec4 a=uInv*vec4(position.xy*2.,1.,1.);vW=a.xyz/a.w;gl_Position=vec4(position.xy*2.,0.,1.);}`;
-const cutFS = COMMON + `uniform vec2 uOpen;varying vec3 vW;
-float rim(vec2 a,float k,float r){float n=vn(a*2.1+k*5.3)-.5+.55*(vn(a*5.3+k*9.1)-.5)+.22*(vn(a*13.+k*3.7)-.5);return uOpen.x+uOpen.y*k/7.+n*uOpen.y*.62;}
-void main(){
-  vec3 d=vW-uCam;if(d.z>-.01)discard;vec2 q=d.xy/-d.z;float r=length(q),w=max(uOpen.y,.02);vec2 a=q/max(r,1e-4);float px=fwidth(r);
-  if(uOpen.x<.001||r>uOpen.x+w*1.9)discard;
-  float e0=rim(a,0.,r);vec4 c=vec4(0.,0.,0.,.62*exp(-max(e0-r,0.)/(w*.34))*smoothstep(uOpen.x*.2,uOpen.x*.8,r));           // the shadow the paper throws into the canyon
-  for(int i=0;i<7;i++){float k=float(i),e=rim(a,k,r),on=smoothstep(-px,px,r-e);if(on<=0.)continue;
-    float next=rim(a,k+1.,r),f=k/6.;vec3 s=mix(mix(vec3(.60,.20,.035),vec3(.66,.36,.17),smoothstep(0.,.45,f)),vec3(.62,.57,.50),smoothstep(.35,.9,f));
-    s*=.94+.10*vn(q*vec2(60.,190.)+k*9.);s*=.40+.60*(1.-exp(-max(next-r,0.)/(w*.075)));s*=.78+.30*dot(a,normalize(vec2(-.5,-.8)))*-1.*.5+.16;
-    s+=vec3(.55,.36,.16)*(1.-smoothstep(0.,w*.018+px,r-e))*.55;                                                                 // its lit edge
-    c=mix(c,vec4(s,1.),on);}
-  float out_=rim(a,7.,r),o=smoothstep(-px,px,r-out_);c=mix(c,vec4(0.),o);                                                     // past the last sheet the picture itself goes on
-  gl_FragColor=c;}`;
 const wallFS = COMMON + `uniform float uA,uNight;varying vec3 vP;
 vec3 unfilm(vec3 y){vec3 A=2.51-y*2.43,B=.03-y*.59,C=-y*.14;return (-B+sqrt(max(B*B-4.*A*C,0.)))/(2.*A);}
 vec3 wallCol(vec2 p){
@@ -518,7 +553,7 @@ const mat = (vs, fs, uniforms = {}, o = {}) => {
   const all = { ...U, ...uniforms }, made = [], make = w => { const m = new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: fs, defines: { WORLD: w }, ...o }); m.uniforms = all; m.in = v => made[v] = made[v] || make(v); return m; };
   return made[0] = make(0);
 };
-const river = {}; let farSide, falls = [], cut, back, night, extra, dayOnly = [], bed, layers = [], wall, water, skyDome, shadowRT;
+const river = {}; let farSide, falls = [], back, night, extra, dayOnly = [], bed, layers = [], wall, water, skyDome, shadowRT;
 const fsq = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), fsScene = new THREE.Scene(), fsCam = new THREE.Camera(); fsq.frustumCulled = false; fsScene.add(fsq);
 const pass = { bright: mat(quadVS, brightFS, { t: { value: null }, px: { value: new THREE.Vector2() } }), blur: mat(quadVS, blurFS, { t: { value: null }, d: { value: new THREE.Vector2() } }),
   ray: mat(quadVS, rayFS, { t: { value: null }, sun: { value: new THREE.Vector2() } }),
@@ -577,7 +612,9 @@ async function build() {
   dayOnly = world.children.slice();
   // sky and water
   skyDome = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24), mat(skyVS, skyFS, { tSky: u(T.sky), uDisc: u(1), tPic: u(T.L4), uPic: u(1), uPicR: u(new THREE.Vector4(J.layers[4].x0, J.layers[4].y0, J.layers[4].x1, J.layers[4].y1)) }, { side: THREE.BackSide, depthWrite: false, depthFunc: THREE.LessEqualDepth })); skyDome.frustumCulled = false; skyDome.renderOrder = 5; world.add(skyDome);
-  { const g = new THREE.PlaneGeometry(1600, 1010, 1, 1); g.rotateX(-Math.PI / 2); g.translate(0, WATER, -500); water = new THREE.Mesh(g, mat(waterVS, waterFS, { tMirror: u(RT.mirror.texture), tW1: u(T.wave1), tW2: u(T.wave2), tPb: u(T.pebbles), tBed: u(T.bed), uMirror })); water.frustumCulled = false; world.add(water); }
+  { const g = new THREE.BufferGeometry(), A = 150, R = 104, v = [], ix = [];                                                 // the water: a fan around the eye, fine close by and wide far off
+    for (let j = 0; j <= R; j++) for (let i = 0; i <= A; i++) { const a = (i / A - .5) * 4.4, r = j ? .22 * Math.exp(j / R * 8.6) : 0; v.push(Math.sin(a) * r, 0, -Math.cos(a) * r); }
+    for (let j = 0; j < R; j++) for (let i = 0; i < A; i++) { const a = j * (A + 1) + i, b = a + A + 1; ix.push(a, a + 1, b, a + 1, b + 1, b); } g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(ix); water = new THREE.Mesh(g, mat(waterVS, waterFS, { tMirror: u(RT.mirror.texture), tW1: u(T.wave1), tW2: u(T.wave2), tPb: u(T.pebbles), tBed: u(T.bed), uMirror })); water.frustumCulled = false; world.add(water); }
 
   // sun shadows: the sun and rocks never move, so draw them once
   { const S = phone ? 2048 : 4096, c = new THREE.OrthographicCamera(-52, 52, 40, -40, 1, 420), mid = new THREE.Vector3(0, 6, -118); c.position.copy(mid).addScaledVector(SUN, 210); c.lookAt(mid); c.updateMatrixWorld();
@@ -598,7 +635,6 @@ async function build() {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('aS', new THREE.BufferAttribute(S, 1)); g.setIndex(ix);
     const m = new THREE.Mesh(g, mat(paperVS, paperFS, { tP: u(T['L' + i]), uKeep: u(i === 0 ? 1 : 0), uRect: u(new THREE.Vector4(L.x0, L.y0, L.x1, L.y1)) }, { transparent: true, side: THREE.DoubleSide })); m.renderOrder = 10 - i; m.frustumCulled = false; paper.add(m); return m;
   });
-  cut = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat(cutVS, cutFS, { uInv: u(new THREE.Matrix4()) }, { transparent: true, depthTest: false, depthWrite: false })); cut.frustumCulled = false; cut.renderOrder = 9.4; paper.add(cut);
   { const z = 5.2, g = new THREE.PlaneGeometry(1600, 1600); wall = new THREE.Mesh(g, mat(`varying vec3 vP;void main(){vP=position/${(HALF * z).toFixed(4)};gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`, wallFS, { uA: u(1) }, { transparent: true })); wall.position.z = -z; wall.renderOrder = 9.5; paper.add(wall);
     back = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), mat(`varying vec3 vP;uniform float uFlat;void main(){vP=vec3(position.xy,-90.);vec3 q=vP;q*=pow(90./5.2,uFlat-1.);gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}`, backFS, { tSky: u(T.sky), tPic: u(T.L4), uPic: u(1), uPicR: skyDome.material.uniforms.uPicR }, { transparent: true })); back.renderOrder = 1; back.frustumCulled = false; paper.add(back);
     }
@@ -641,8 +677,8 @@ const center = q => { let a = 0; for (const o of [-3, -1.5, 0, 1.5, 3]) a += riv
 const eye = new THREE.Vector3(), look = new THREE.Vector3(), mouse = { x: 0, y: 0, sx: 0, sy: 0 };
 let W = 0, H = 0, dpr = 1, p = 0, want = 0, rush = 0;   // rush: 0 to 1, how fast the visitor is flying
 function stage(s, dark) {                               // what is on show, by day or by night
-  paper.visible = s < 5.6 || dark; wall.visible = s < 3.4 || dark; back.visible = dark; cut.visible = !dark && s > .5;
-  layers.forEach((l, i) => l.visible = i < 4 && (dark || s < [5.6, 3.6, 3.6, 3.6][i]));
+  paper.visible = s < 5.6 || dark; wall.visible = s < 3.4 || dark; back.visible = dark;
+  layers.forEach((l, i) => l.visible = i < 4 && (dark || s < 5.6));
   wall.material.depthTest = wall.material.depthWrite = !dark;
 }
 function place(p) {
@@ -657,12 +693,12 @@ function place(p) {
   camera.position.copy(eye); camera.up.set(Math.sin(lean), Math.cos(lean), 0); camera.lookAt(look);
   const end = a >= 1 ? (a > 1.5 ? .46 : .55) : Math.min(.62, .5 / a), last = a >= 1.25 ? .53 : Math.min(.95, .52 / a), t0 = start + (end - start) * smooth(2, 16, s);
   lens(t0 + (last - t0) * smooth(118, 160, s) + .28 * smooth(180, 214, s), a);
-  U.uFront.value = 5.6 - 5.2 * smooth(1.6, 9.2, s); U.uFlat.value = 1; wall.material.uniforms.uA.value = 1 - smooth(2.2, 3.4, s); U.uNight.value = 0;
-  night.dusk.visible = s > 100 && (which === 0 || which === 2); U.uGrow.value.set(s, smooth(.7, 4.2, s)); dayOnly.forEach(o => o.visible = s > .5); falls.forEach(o => o.visible = s > 5);
-  { const hole = .355 * 5.8 / Math.max(5.8 - s, .5), t = smooth(.55, 3.1, s); U.uOpen.value.set(hole * t * (.80 + .20 * t), hole * .30 * Math.min(1, t * 3)); cut.material.uniforms.uInv.value.copy(camera.matrixWorld).multiply(camera.projectionMatrixInverse); }
+  U.uFlat.value = 1; wall.material.uniforms.uA.value = 1 - smooth(2.2, 3.4, s); U.uNight.value = 0;
+  night.dusk.visible = s > 100 && (which === 0 || which === 2); U.uGrow.value.set(s, smooth(.02, .5, s)); dayOnly.forEach(o => o.visible = s > .5); falls.forEach(o => o.visible = s > 5);
+  U.uOpen.value.set(5.0 - 4.6 * smooth(.3, 5.2, s) ** .72, smooth(.12, .8, s)); U.uRound.value = which;
   farSide.visible = s > 6;
   U.uReal.value = smooth(48, 112, s); U.uDusk.value = smooth(92, 192, s); U.uDark.value = U.uDusk.value; U.uTurn.value = which ? turn : 0;
-  { const go = which === 2 ? smooth(8, 26, s) : smooth(2.6, 21, s); U.uReach.value = !which ? 0 : go >= 1 ? 999 : 340 * go ** 1.5; U.uRes.value.z = which !== 2 || s > 11 ? 2 : -.15 + 1.4 * smooth(6, 11, s); }
+  { const go = smooth(8, 26, s), far = (s - 4) / 22; U.uReach.value = which === 2 ? (go >= 1 ? 999 : 340 * go ** 1.5) : far <= 0 ? 0 : far >= 1 ? 999 : 6 + 2 * (s - 4) + 330 * far ** 3.2; U.uRes.value.z = which !== 2 || s > 11 ? 2 : -.15 + 1.4 * smooth(6, 11, s); }
   { const f = 7.5 + Math.sin(T * .13) * 2.2; U.uUnder.value.set(cx(s + f) + Math.sin(T * .21) * 1.1, -s - f, (cx(s + f + 2) - cx(s + f - 2)) * -.25 + .15 * Math.cos(T * .21), which === 1 ? smooth(20, 40, s) * (1 - smooth(178, 200, s)) : 0); } skyDome.material.uniforms.uPic.value = 1 - smooth(9, 44, s);
   return s;
 }
@@ -676,14 +712,14 @@ function placeNight(d, a, start) {
   look.set((-x * k * .75 + near * .45) * far, (height(f) * .2) * (1 - far) + (y - y * k * .55 + tilt * 9 * smooth(12, 40, d) + night.lift * 9) * far, d - f);
   const lean = -near * .055 * far; camera.position.copy(eye); camera.up.set(Math.sin(lean), Math.cos(lean), 0); camera.lookAt(look);
   const wide = a >= 1 ? .60 : Math.min(.84, .5 / a), door = (a >= 1.25 ? .53 : Math.min(.95, .52 / a)) + .28; lens(start + (wide + (door - wide) * smooth(96, 120, d) - start) * smooth(2, 30, d), a);
-  U.uDusk.value = 0; U.uDark.value = 1; U.uReach.value = 999; U.uTurn.value = 1; U.uRes.value.z = 2; U.uUnder.value.w = 0; U.uFront.value = 9; U.uFlat.value = .02; U.uOpen.value.set(0, 0); wall.material.uniforms.uA.value = 1; U.uNight.value = smooth(1.2, 17, d); U.uReal.value = 0;
+  U.uDusk.value = 0; U.uDark.value = 1; U.uReach.value = 999; U.uTurn.value = 1; U.uRes.value.z = 2; U.uUnder.value.w = 0; U.uFlat.value = .02; U.uOpen.value.set(0, 0); wall.material.uniforms.uA.value = 1; U.uNight.value = smooth(1.2, 17, d); U.uReal.value = 0;
 }
 
 /* ---------- drawing ---------- */
 const mirrorCam = new THREE.PerspectiveCamera(), bias = new THREE.Matrix4().set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1), flip = new THREE.Matrix4().makeScale(1, -1, 1).setPosition(0, 2 * WATER, 0);
 function size() {
   W = innerWidth; H = innerHeight; gl.setPixelRatio(1); const w = Math.round(W * dpr), h = Math.round(H * dpr); gl.setSize(w, h, false);
-  RT.main.setSize(w, h); RT.mirror.setSize(w >> 1, h >> 1); const q = [w >> 2, h >> 2], e = [w >> 4, h >> 4].map(x => Math.max(x, 8)); RT.a.setSize(...q); RT.a2.setSize(...q); RT.ray.setSize(...q); RT.b.setSize(...e); RT.b2.setSize(...e);
+  RT.main.setSize(w, h); RT.mirror.setSize(Math.round(w * .62), Math.round(h * .62)); const q = [w >> 2, h >> 2], e = [w >> 4, h >> 4].map(x => Math.max(x, 8)); RT.a.setSize(...q); RT.a2.setSize(...q); RT.ray.setSize(...q); RT.b.setSize(...e); RT.b2.setSize(...e);
 }
 function draw(m, target, set) { for (const k in set) m.uniforms[k].value = set[k]; fsq.material = m; gl.setRenderTarget(target); gl.render(fsScene, fsCam); }
 const v2 = (x, y) => new THREE.Vector2(x, y), sunP = new THREE.Vector3();
@@ -711,7 +747,7 @@ function frame(time) {
   else {
     U.uPort.value.x = 15.5 * open; U.uPort.value.w = 3 * Math.exp(-(which ? 9 : 3) * open);      // it starts as a spark
     const line = U.uRes.value.z;
-    if (s >= .5 && (round.mirror || U.uReach.value < 400 && line < 1.1 || which === 3 && U.uReach.value < 400)) {
+    if (s >= .2 && (round.mirror || U.uReach.value < 400 && line < 1.1 || which === 3 && U.uReach.value < 400)) {
       U.uRes.value.set(RT.mirror.width, RT.mirror.height, which === 2 ? -1 : line); reflect(WATER); if (open > 0) gl.clearDepth(); else gl.clear(); water.visible = false; skyDome.material.uniforms.uDisc.value = .5; gl.render(world, mirrorCam); water.visible = true; skyDome.material.uniforms.uDisc.value = 1; U.uClip.value = -99;
     }
     U.uRes.value.set(RT.main.width, RT.main.height, line); gl.setRenderTarget(RT.main); if (open > 0) gl.clearDepth(); else gl.clear(); gl.render(world, camera);

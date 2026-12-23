@@ -1,6 +1,6 @@
 # Canyon zoom
 
-A web page that flies into a carved picture of a canyon. As you scroll, the picture opens layer by layer into a canyon built from stacked paper sheets, which slowly turns into real rock. The sun goes down on the way to a giant stone ring, and a doorway into the night opens inside it. Behind it: mossy islands floating over a mirror lake, the Milky Way and a ringed planet, jellyfish, lotus flowers that open as you come near, and a whale that jumps out of the lake and swims over you. The carving hangs in the middle of it. Flying into it starts the next round.
+A web page that flies into a carved picture of a canyon. As you scroll, the carving wakes up: its sheets sway, split along their own lines and bend out of the way. Behind them lies a canyon built from paper, and glowing cracks run down it and turn it into real rock and water, in a different way each round (light, ice, water, fire, neon). The sun goes down on the way to a giant stone ring, and a doorway into the night opens inside it. Behind it: mossy islands floating over a mirror lake, the Milky Way and a ringed planet, jellyfish, lotus flowers that open as you come near, and a whale that jumps out of the lake and swims over you. The carving hangs in the middle of it. Flying into it starts the next round.
 
 There are five rounds, each in another world, then they repeat:
 
