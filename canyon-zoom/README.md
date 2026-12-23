@@ -25,7 +25,7 @@ Then open http://localhost:8000. It needs an internet connection, because the 3D
 - `index.html`: the page
 - `main.js`: camera, drawing and shaders. `KEY` sets how fast the camera moves. `RING` is where day turns into night and `END` is where the ride loops; `sound.js` uses the same two numbers, so change both. `ROUNDS` lists the rounds: the name, the number of whales and what falls from the sky. Every shader is built once per round with `WORLD` set to its number (0 to 4); `mat` makes them and `warm` prepares the next round in advance. `touch` decides what a tap does. The sheets' colours are in the `vL.z>2.25` part of `rockFS`. Where they give way to rock is baked into `canyon.json`.
 - `looks.js`: what the sky, air, rock and water look like in rounds 2 to 5, and the rock of the islands in round 1. `SETS` in `main.js` lists the photographed materials each round wears; `fetchSet` loads the next round's while you are still in this one.
-- `worlds.js`: the things that live there: icicles, fir trees, crystals, coral, kelp, fish, flames, lanterns, the dragon, the rings
+- `worlds.js`: the things that live there: icicles, fir trees, crystals, corals, kelp, fish, manta rays, flames, lanterns, the dragon, the rings
 - `night.js`: the night world. `ISLES` places the islands, `FALLS` the waterfalls, `path` is the way the camera flies, and `JUMP`, `SEA` and `COIL` are the ways of the whale, the whales under the sea and the dragon. `BREACH` is the moment it breaks the surface. `POD` places the extra whales.
 - `sound.js`: the sound, off until someone taps the button. `mix` sets how loud each sound is along the ride. `note`, `splash`, `whale`, `crack` and `roar` are the sounds that play once.
 - `data/river`, `lake`, `falls`, `wind`, `birds`, `paper`, `chimes` (`.mp3`): the looping sounds
@@ -37,6 +37,9 @@ Then open http://localhost:8000. It needs an internet connection, because the 3D
 - `data/bed.png`: river depth and the direction the water flows
 - `data/isle`, `moss`, `ice`, `snow`, `reef`, `sand`, `lava`, `burnt`, `skin` (`.webp`): the materials of the rounds. The ones ending in `N` hold the bumps: red and green say which way the surface leans, blue how open it is.
 - `data/skyIce`, `skyStorm`, `stars`, `moon`, `jupiter` (`.webp`): the skies. The first three cover 4 radians across and 1.5 up from the horizon.
+- `data/coral.webp`, `coralN.webp`: eight scanned corals, their colour and which way their surface points
+- `data/fish.webp`: four fish, cut out of photos
+- `data/sea.json`: the shapes of the corals (one with detail, one light for far away) and how thick the fish are
 - `data/fir.webp`: two snowy fir trees, drawn from a scanned tree
 - the other files in `data/`: rock, pebble, sky, water and tree images
 
@@ -46,8 +49,10 @@ Rock scans, rock and pebble textures, trees and sky: Poly Haven (CC0). Water rip
 
 Materials of the rounds:
 
-- Poly Haven (CC0): aerial_rocks_02, aerial_grass_rock, snow_02, coral_fort_wall_02, sand_03, fir_sapling_medium, and the skies winter_lake_01 and approaching_storm
+- Poly Haven (CC0): aerial_rocks_02, aerial_grass_rock, snow_02, coral_mud_01, sand_03, fir_sapling_medium, and the skies winter_lake_01 and approaching_storm
 - ambientCG (CC0): Ice003, Lava001, Rock030, Leather030
+- Smithsonian Open Access (CC0), 3D scans from the National Museum of Natural History: Acropora palmata (USNM 3968), Madrepora cytherea (USNM 229), Pseudodiploria strigosa (USNM 1137708), Pocillopora meandrina (USNM 89696), Pocillopora damicornis (USNM 46926), Leptoseris gardineri (USNM 93447), Porites compressa divaricans, Madrepora formosa (USNM 292)
+- iNaturalist (CC0) fish photos: Lutjanus kasmira (photos/537379969), Chaetodon auriga (photos/638004925), Abudefduf vaigiensis (photos/479258042), Caranx melampygus (photos/608831849)
 - NASA: the moon (LROC color map, NASA's Scientific Visualization Studio), the Milky Way (Deep Star Maps 2020, NASA/Goddard Space Flight Center Scientific Visualization Studio; Gaia DR2: ESA/Gaia/DPAC) and Jupiter (PIA07782, NASA/JPL/Space Science Institute)
 
 Sounds, all from Freesound (CC0), trimmed and looped:

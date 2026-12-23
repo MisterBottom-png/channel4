@@ -200,7 +200,7 @@ void main(){int i=int(iS.x+.5);vec4 b=uF[i];float t=uTime-b.w,on=step(0.,t)*step
   vec3 p=vec3(sign(position.x)*u*cos(f),u*sin(f),position.z);float h=-an-(iS.z>.5?0.:3.1416);p=vec3(p.x*cos(h)+p.z*sin(h),p.y+p.z*-.35,-p.x*sin(h)+p.z*cos(h));vP=c+p*s;vN=normalize(vec3(-sin(f)*sign(position.x+1e-4),cos(f),0.));
   vC=iS.w<.35?vec3(.80,.70,.58):iS.w<.65?vec3(.85,.36,.10):iS.w<.85?vec3(.75,.55,.30):vec3(.16,.42,.44);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
 const flyFS = C => C + `varying vec3 vP,vC,vN;void main(){gl_FragColor=vec4(air(vC*(.42+.35*abs(vN.y))+vC*vec3(1.,.6,.25)*.25,vP),1.);}`;
-const glowFS = `precision highp float;uniform float uClip;varying vec2 vQ;varying vec3 vC,vP;void main(){float r=dot(vQ,vQ);if(r>1.||vP.y<max(uClip,${Y}))discard;gl_FragColor=vec4(vC*(exp(-r*5.)*.35+exp(-r*60.)*1.6)*(1.-r),1.);}`;
+const glowFS = `precision highp float;uniform float uClip;varying vec2 vQ;varying vec3 vC,vP;void main(){float r=dot(vQ,vQ);if(r>1.||vP.y<max(uClip,${Y}))discard;gl_FragColor=vec4(vC*(exp(-r*5.)*.35+exp(-r*60.)*1.6)*(1.-r)*(WORLD==2?smoothstep(${Y},${Y}+2.2,vP.y):1.),1.);}`;                  // under water it fades out toward the sand
 
 export async function build(json, gl, mat, U, COMMON, tTree) {
   const J = JSON.parse(json), buf = Uint8Array.from(atob(J.b64), c => c.charCodeAt(0)); await MeshoptDecoder.ready;

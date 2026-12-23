@@ -37,13 +37,13 @@ const U = {                                          // values shared by every s
 const dot1 = (r, g, b, a = 255) => { const t = new THREE.DataTexture(new Uint8Array([r, g, b, a]), 1, 1); t.needsUpdate = true; return t; }, GREY = dot1(90, 90, 92), FLAT = dot1(128, 128, 255), BLACK = dot1(0, 0, 0), CLEAR = dot1(0, 0, 0, 0);     // stand-ins until the real ones are here
 for (const k of ['tM1', 'tM2', 'tM3']) { U[k] = { value: GREY }; U[k + 'N'] = { value: FLAT }; }
 for (const k of ['tPan', 'tStars', 'tMoon', 'tJup', 'tWa', 'tWb', 'tSkin']) U[k] = { value: BLACK };
-U.tFir = { value: CLEAR };
+U.tFir = { value: CLEAR }; U.tFish = { value: CLEAR };
 
 /* ---------- loading ---------- */
 const FILES = ['canyon.json', 'L0.webp', 'L1.webp', 'L2.webp', 'L3.webp', 'L4.webp', 'rockA.jpg', 'rockAN.jpg', 'rockB.jpg', 'rockBN.jpg', 'ground.jpg', 'groundN.jpg', 'pebbles.jpg',
-  'scan1.jpg', 'scan1N.jpg', 'scan2.jpg', 'scan2N.jpg', 'sky.jpg', 'wave1.jpg', 'wave2.jpg', 'trees.webp', 'bed.png', 'night.json',
+  'scan1.jpg', 'scan1N.jpg', 'scan2.jpg', 'scan2N.jpg', 'sky.jpg', 'wave1.jpg', 'wave2.jpg', 'trees.webp', 'bed.png', 'night.json', 'sea.json',
   'isle.webp', 'isleN.webp', 'moss.webp', 'mossN.webp', 'stars.webp', 'moon.webp', 'jupiter.webp'];
-const TOTAL = 21533513; let got = 0;
+const TOTAL = 22020200; let got = 0;
 async function grab(name) {
   const r = await fetch('data/' + name); if (!r.ok) throw Error(name + ' ' + r.status);
   const rd = r.body.getReader(), parts = [];
@@ -59,13 +59,13 @@ async function image(blob, { srgb = true, wrap = true, aniso = 8 } = {}) {
 }
 
 // The real materials of each round: three surfaces (each with a second picture for its bumps), a sky, and extras. A round's set is fetched while the one before it is running.
-const SETS = [{ tM1: 'isle', tM2: 'moss' }, { tM1: 'ice', tM2: 'snow', tM3: 'burnt', tPan: 'skyIce', tFir: 'fir' }, { tM1: 'reef', tM2: 'sand' }, { tM1: 'lava', tM2: 'burnt', tPan: 'skyStorm', tSkin: 'skin' }, { tM2: 'burnt' }], T = {};
-const flatSky = /^sky|stars|moon|jupiter/, kind = k => ({ srgb: !/N$|wave|bed|skin/.test(k), wrap: !/^L|^sky|bed|trees|stars|moon|fir/.test(k), aniso: /^isle|^moss/.test(k) ? 2 : 8 });
+const SETS = [{ tM1: 'isle', tM2: 'moss' }, { tM1: 'ice', tM2: 'snow', tM3: 'burnt', tPan: 'skyIce', tFir: 'fir' }, { tM1: 'reef', tM2: 'sand', tM3: 'coral', tFish: 'fish' }, { tM1: 'lava', tM2: 'burnt', tPan: 'skyStorm', tSkin: 'skin' }, { tM2: 'burnt' }], T = {};
+const flatSky = /^sky|stars|moon|jupiter/, kind = k => ({ srgb: !/N$|wave|bed|skin/.test(k), wrap: !/^L|^sky|bed|trees|stars|moon|fir|fish/.test(k), aniso: /^isle|^moss/.test(k) ? 2 : 8 });
 const parts = w => Object.entries(SETS[w]).flatMap(([k, n]) => /^tM/.test(k) ? [[k, n], [k + 'N', n + 'N']] : [[k, n]]), waiting = {};
 const fetchOne = n => T[n] ? Promise.resolve(T[n]) : waiting[n] ||= (async () => { for (let i = 0; ; i++) try { const r = await fetch('data/' + n + '.webp'); if (!r.ok) throw Error(n); const t = await image(await r.blob(), kind(n)); if (flatSky.test(n)) { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; } return T[n] = t; } catch (e) { if (i > 3) { delete waiting[n]; return null; } await new Promise(f => setTimeout(f, 1500 << i)); } })();
 const fetchSet = w => Promise.all(parts(w).map(([, n]) => fetchOne(n)));
 function wear(w) {                                       // put a round's materials on
-  const now = new Set(); for (const [k, n] of parts(w)) { now.add(n); if (T[n]) U[k].value = T[n]; else { U[k].value = /N$/.test(k) ? FLAT : /^tM/.test(k) ? GREY : k === 'tFir' ? CLEAR : BLACK; fetchOne(n).then(t => { if (t && which === w) U[k].value = t; }); } }
+  const now = new Set(); for (const [k, n] of parts(w)) { now.add(n); if (T[n]) U[k].value = T[n]; else { U[k].value = /N$/.test(k) ? FLAT : /^tM/.test(k) ? GREY : k === 'tFir' || k === 'tFish' ? CLEAR : BLACK; fetchOne(n).then(t => { if (t && which === w) U[k].value = t; }); } }
   SETS.forEach((_, v) => v !== w && parts(v).forEach(([, n]) => { if (T[n] && !now.has(n)) T[n].dispose(); }));      // let the graphics card forget the others
 }
 
@@ -73,8 +73,10 @@ function wear(w) {                                       // put a round's materi
 const COMMON = `
 precision highp float;
 uniform float uTime,uReal,uDusk; uniform vec3 uSun; uniform vec3 uCam; uniform vec4 uPort;
-float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
-float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+precision highp int;
+float hi(ivec2 p){uint n=uint(p.x)*1597334677u^uint(p.y)*3812015801u;n=(n^(n>>15))*2246822519u;n=(n^(n>>13))*3266489917u;return float((n^(n>>16))>>8)*5.9604645e-8;}      // whole numbers only: with fractions a phone may round the two sides of a square differently, and the pattern breaks up into blocks
+float hash(vec2 p){return hi(ivec2(floor(p*256.+.5)));}
+float vn(vec2 p){ivec2 i=ivec2(floor(p));vec2 f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hi(i),hi(i+ivec2(1,0)),f.x),mix(hi(i+ivec2(0,1)),hi(i+ivec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float a=.5,r=0.;for(int i=0;i<4;i++){r+=a*vn(p);p=p*2.03+17.1;a*=.5;}return r;}
 `+MOOD+COAT+`
 vec3 haze(vec3 v){                                     // colour of the air, seen along v
@@ -381,16 +383,10 @@ const birdVS = `attribute vec4 aB;uniform float uTime;varying vec3 vP;void main(
   vec3 dir=normalize(vec3(cos(t+aB.x*.35)*15.,0.,-sin(t+aB.x*.35)*17.)),sd=vec3(-dir.z,0.,dir.x);
   float fl=sin(uTime*5.+aB.x*4.)*smoothstep(-.2,.6,sin(uTime*.7+aB.x*2.));
   vec3 p=c+(sd*position.x+dir*position.z+vec3(0,1,0)*abs(position.x)*(.25+.6*fl))*.5;
-#if WORLD==2
-  t=uTime*.05+aB.x*.37;c=vec3(sin(t+aB.x)*13.,1.5+aB.z*3.+sin(t*1.7+aB.x)*1.5,-60.-3.*aB.x*.95+cos(t+aB.x)*14.);dir=normalize(vec3(cos(t+aB.x)*13.,0.,-sin(t+aB.x)*14.));sd=vec3(-dir.z,0.,dir.x);fl=sin(uTime*1.3+aB.x*4.);        // rays
-  p=c+(sd*position.x*1.15+dir*position.z*3.6+vec3(0,1,0)*(position.x*position.x*.55*fl))*1.5*step(2.5,mod(aB.x*1.3,4.));
-#endif
   vP=p;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`;
 const birdFS = COMMON + `varying vec3 vP;void main(){
 #if WORLD==3
   if(uTurn>.5)discard;
-#elif WORLD==2
-  gl_FragColor=vec4(airP(vec3(.03,.09,.12)+vec3(.10,.22,.22)*caustic(vP.xz*.7),vP),1.);return;
 #elif WORLD==4
   gl_FragColor=vec4(airP(glare(vP.x*.05+uTime*.1)*1.4,vP),1.);return;
 #endif
@@ -547,7 +543,7 @@ async function build() {
 
   // canyon chunks
   const rockU = { tA: u(T.rockA), tAN: u(T.rockAN), tB: u(T.rockB), tBN: u(T.rockBN), tG: u(T.ground), tGN: u(T.groundN), tPb: u(T.pebbles), tS1: u(T.scan1), tS1N: u(T.scan1N), tS2: u(T.scan2), tS2N: u(T.scan2N) };
-  const solid = [], spots = { up: [], down: [] };
+  const solid = [], spots = { up: [], down: [], side: [] };
   for (const c of J.chunks) {
     const v = new Uint8Array(c.nv * 20), ix = new Uint8Array(c.ni * 4);
     MeshoptDecoder.decodeGltfBuffer(v, c.nv, 20, new Uint8Array(buf, ...c.v), 'ATTRIBUTES'); MeshoptDecoder.decodeGltfBuffer(ix, c.ni, 4, new Uint8Array(buf, ...c.i), 'TRIANGLES');
@@ -556,7 +552,7 @@ async function build() {
     g.setAttribute('aP', at(i16, 4, 0, 0, false)); g.setAttribute('aN', at(i8, 4, 8, 0, true)); g.setAttribute('aUV', at(i16, 2, 6, 0, true)); g.setAttribute('aL', at(u8, 4, 16, 0, true));
     g.setIndex(new THREE.BufferAttribute(new Uint32Array(ix.buffer), 1));
     const P = new Uint16Array(v.buffer), b = new THREE.Box3(); for (let i = 0; i < c.nv; i++) b.expandByPoint(new THREE.Vector3(P[i * 10], P[i * 10 + 1], P[i * 10 + 2]).multiplyScalar(c.st));
-    if (c.st !== 1 / 16) { const N = new Int8Array(v.buffer), step = 7; for (let i = 0; i < c.nv; i += step) { const ny = N[i * 20 + 9] / 127, up = ny > .72; if (up || ny < -.55) (up ? spots.up : spots.down).push([P[i * 10] * c.st + c.o[0], P[i * 10 + 1] * c.st + c.o[1], P[i * 10 + 2] * c.st + c.o[2], ny]); } }
+    if (c.st !== 1 / 16) { const N = new Int8Array(v.buffer), step = 7; for (let i = 0; i < c.nv; i += step) { const ny = N[i * 20 + 9] / 127, up = ny > .72; if (up || ny < -.55) (up ? spots.up : spots.down).push([P[i * 10] * c.st + c.o[0], P[i * 10 + 1] * c.st + c.o[1], P[i * 10 + 2] * c.st + c.o[2], ny]); else if (ny > -.2) spots.side.push([P[i * 10] * c.st + c.o[0], P[i * 10 + 1] * c.st + c.o[1], P[i * 10 + 2] * c.st + c.o[2], N[i * 20 + 8] / 127, N[i * 20 + 10] / 127]); } }
     g.boundingSphere = b.getBoundingSphere(new THREE.Sphere()); g.boundingBox = b;
     const m = new THREE.Mesh(g, mat(rockVS, rockFS, { ...rockU, uStep: u(c.st) })); m.position.set(...c.o); world.add(m); solid.push(m); if (c.st === 1 / 16) farSide = m;
   }
@@ -568,7 +564,7 @@ async function build() {
     const m = new THREE.Mesh(g, mat(treeVS, treeFS, { tT: u(T.trees) }, { side: THREE.DoubleSide })); m.frustumCulled = false; world.add(m); dayOnly.push(m); }
   // birds
   { const pos = [], b = [], N = 34; for (let i = 0; i < N; i++) { const q = [i * 1.7 + Math.sin(i * 9) * .8, Math.sin(i * 5.1), Math.cos(i * 7.7)]; for (const t of [[-1, 0, -.12], [0, 0, .16], [0, 0, -.16], [1, 0, -.12], [0, 0, -.16], [0, 0, .16]]) { pos.push(...t); b.push(...q, 0); } }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aB', new THREE.Float32BufferAttribute(b, 4)); const m = new THREE.Mesh(g, mat(birdVS, birdFS, {}, { side: THREE.DoubleSide })); m.frustumCulled = false; world.add(m); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aB', new THREE.Float32BufferAttribute(b, 4)); const m = new THREE.Mesh(g, mat(birdVS, birdFS, {}, { side: THREE.DoubleSide })); m.frustumCulled = false; m.userData.on = [0, 1, 3, 4]; world.add(m); }
   // waterfalls beside the ring, with mist where they land
   { const mist = [];
     for (const F of J.falls) { const n = F.y.length, pos = [], f = [], ix = [], H = F.y[0] - WATER;
@@ -607,7 +603,7 @@ async function build() {
     back = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), mat(`varying vec3 vP;uniform float uFlat;void main(){vP=vec3(position.xy,-90.);vec3 q=vP;q*=pow(90./5.2,uFlat-1.);gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}`, backFS, { tSky: u(T.sky), tPic: u(T.L4), uPic: u(1), uPicR: skyDome.material.uniforms.uPicR }, { transparent: true })); back.renderOrder = 1; back.frustumCulled = false; paper.add(back);
     }
   night = await dream.build(await blobs['night.json'].text(), gl, mat, U, COMMON, T.trees); world.add(night.paper, night.dusk, night.dayBurst);
-  extra = worlds.build({ mat, U, COMMON, GROW, world, river: center, spots, night, height }); setRound(0);
+  extra = worlds.build({ mat, U, COMMON, GROW, world, river: center, spots, night, height, sea: JSON.parse(await blobs['sea.json'].text()) }); setRound(0);
   night.event = (name, level) => sound[name](level, laps % ROUNDS.length);
   { const c = document.createElement('canvas'), i = T.bed.image, x = c.getContext('2d', { willReadFrequently: true }); c.width = i.width; c.height = i.height; x.drawImage(i, 0, 0); bed = x.getImageData(0, 0, c.width, c.height); }
   for (const k in T) gl.initTexture(T[k]);
