@@ -9,13 +9,16 @@ It stands on its own and has no link to the Channel 4 game.
 
 ## Run it
 
-From this folder:
+**As one file.** `npm run build` makes `dist/Strings.html`, about 17 MB. Open it
+with a double click in Chrome or Edge. Everything is inside: it needs no server
+and no internet, and the camera works.
+
+**To work on it.** From this folder:
 
     npm start
 
-Then open <http://localhost:8000>. There is no build step. Three.js is loaded
-from a public server (jsDelivr), so you need to be online. Browsers allow the
-camera only on `localhost` or `https`.
+Then open <http://localhost:8000>. There is no build step. Browsers allow the
+camera only on `localhost`, `https` or a file opened from disk.
 
 ## Controls
 
@@ -92,6 +95,7 @@ Pictures from the browser tests land in `tests/pictures/`.
 - `src/front.js`: puppet mode: its strings, and which hand is up.
 - `src/dance.js`: the figure on its feet, in the story and in puppet mode. `src/duet.js`: the tunes.
 - `src/view.js`: where the view stands in each part of the story.
+- `src/files.js`: where the files are. `tools/build_one_file.mjs`: the one-file version.
 - `src/guide.js`: shows what to do without words. `src/gallery.js`: gallery mode.
 - `src/camera.js`, `tracker.js`, `handpose.js`: from the camera to a hand pose.
 - `src/main.js`: starts everything and runs the frame loop.

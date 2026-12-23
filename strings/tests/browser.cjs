@@ -2,21 +2,19 @@
 // input. Needs Playwright and `npm install`. Pictures go to tests/pictures/.
 const { chromium } = require('playwright');
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
 
 const root = path.join(__dirname, '..'), shots = path.join(__dirname, 'pictures');
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json',
   '.mjs': 'text/javascript', '.wasm': 'application/wasm' };
-const CDN = 'https://cdn.jsdelivr.net/npm/three@0.187.0/';
 
 async function open(browser, base, options = {}, before = null) {
   const page = await (await browser.newContext({ viewport: { width: 900, height: 700 }, ...options })).newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !/ReadPixels/.test(m.text())) errors.push(m.text()); });
-  await page.route(`${CDN}**`, (r) => r.fulfill({ path: path.join(root, 'node_modules/three', r.request().url().slice(CDN.length)),
-    contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' } }));
   if (before) await page.addInitScript(before);
-  await page.goto(`${base}/#test`);
+  await page.goto(`${base ?? `file://${path.join(root, 'dist/Strings.html')}`}${base ? '/' : ''}#test`);
   return { page, errors };
 }
 const loaded = (page) => page.waitForFunction(() => window.strings, null, { timeout: 30000 });
@@ -318,7 +316,7 @@ const jobs = {
   async 'camera: a hand in the picture moves the big hand, and nothing leaves the page'(browser, base) {
     const { page, errors } = await open(browser, base, {}, pretendCamera);
     const outside = [];
-    page.context().on('request', (q) => { if (!q.url().startsWith(base) && !q.url().startsWith(CDN)) outside.push(q.url()); });
+    page.context().on('request', (q) => { if (!q.url().startsWith(base)) outside.push(q.url()); });
     await loaded(page);
     // This is about the hand, not the look: draw simply, so a busy machine keeps up.
     await page.evaluate(() => { for (let i = 0; i < 6; i++) strings.look.easeLoad(); filmHand(); });
@@ -476,6 +474,41 @@ const jobs = {
     await shot(page, 'puppet-touch');
     await page.keyboard.press('Escape');
     assert.ok(await page.isVisible('#use-puppet') && await page.isHidden('#controls'));
+  },
+  async 'one file: opened from disk without internet, it finds a hand and moves him'(browser, base) {
+    execFileSync('node', [path.join(root, 'tools/build_one_file.mjs')]);
+    // Pictures of a hand, open and with its index finger curled.
+    const maker = await open(browser, base, {}, pretendCamera);
+    await loaded(maker.page);
+    const pictures = await maker.page.evaluate(async () => {
+      strings.pause();
+      await filmHand();
+      const out = [];
+      for (const curled of [0, 1]) { film.curled = curled; await new Promise((r) => setTimeout(r, 300)); out.push(film.still()); }
+      return out;
+    });
+    await maker.page.close();
+    const { page, errors } = await open(browser, null, { offline: true }, `(${(list) => {
+      const c = Object.assign(document.createElement('canvas'), { width: 640, height: 480 }), film = window.film = { x: 0, curled: 0 };
+      const pictures = list.map((src) => Object.assign(new Image(), { src }));
+      navigator.mediaDevices.getUserMedia = async () => {
+        setInterval(() => { const g = c.getContext('2d'); g.fillStyle = '#dcd9d2'; g.fillRect(0, 0, 640, 480); g.drawImage(pictures[film.curled], film.x, 0); }, 50);
+        return c.captureStream(20);
+      };
+    }})(${JSON.stringify(pictures)})`);
+    const asked = new Set();
+    page.context().on('request', (q) => asked.add(q.url().split(':')[0]));
+    await loaded(page);
+    await page.evaluate(() => { for (let i = 0; i < 6; i++) strings.look.easeLoad(); });
+    await page.click('#use-puppet');
+    await page.waitForFunction(() => strings.camera.state === 'on' && strings.camera.points && strings.side.state.seen, null, { timeout: 60000 });
+    await page.evaluate(() => { let last = null; film.read = 0; const look = () => { const p = strings.camera.points; if (p && p !== last) { last = p; film.read++; } requestAnimationFrame(look); }; look(); });
+    await page.waitForFunction(() => film.read > 13, null, { timeout: 45000 });
+    await page.evaluate(() => { film.x = -110; film.curled = 1; });
+    await page.waitForFunction(() => strings.camera.pose.x > 0.3 && strings.hand.now.curls[1] > 0.6, null, { timeout: 45000 });
+    await shot(page, 'one-file');
+    assert.ok([...asked].every((kind) => ['file', 'blob', 'data'].includes(kind)), [...asked].join());
+    assert.deepEqual(errors.filter((e) => !/^(W\d{4}|INFO|WARNING|I\d{4})/.test(e)), []);
   },
   async 'gallery: it waits, a raised hand begins it, and it can be left'(browser, base) {
     const { page, errors } = await open(browser, base, {}, pretendCamera);

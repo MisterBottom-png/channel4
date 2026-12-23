@@ -2,14 +2,17 @@
 // Pictures come in, 21 points on one hand go out.
 //
 // The library tries to send usage reports to Google. Here it cannot: anything
-// that is not one of this page's own files is refused, before it is loaded.
-const own = new URL('../vendor/', import.meta.url), load = self.fetch.bind(self), WASM = 'vision_wasm_module_internal.wasm';
+// that is not one of the files it was given is refused, before it is loaded.
+const files = {};                     // name -> address
+const load = self.fetch.bind(self), WASM = 'vision_wasm_module_internal.wasm';
+// The library's own way to load its program does not work in every kind of worker.
+self.importScripts = () => { throw new TypeError('use import'); };
 let wasm = null;
 self.fetch = (what, options) => {
-  const url = new URL(what?.url ?? what, own);
-  if (!url.href.startsWith(own.href)) return Promise.reject(new TypeError('not allowed'));
+  const url = String(what?.url ?? what);
+  if (!Object.values(files).includes(url)) return Promise.reject(new TypeError('not allowed'));
   // Loaded already, by `bytes` below, which can tell how far it is.
-  if (wasm && url.pathname.endsWith(WASM)) return Promise.resolve(new Response(wasm, { headers: { 'content-type': 'application/wasm' } }));
+  if (wasm && url === files[WASM]) return Promise.resolve(new Response(wasm, { headers: { 'content-type': 'application/wasm' } }));
   return load(what, options);
 };
 for (const name of ['XMLHttpRequest', 'WebSocket', 'WebSocketStream', 'WebTransport', 'EventSource']) {
@@ -20,7 +23,7 @@ if (self.navigator.sendBeacon) Object.defineProperty(self.navigator, 'sendBeacon
 const BYTES = 22_500_000;           // about how much there is to load
 let got = 0, finder = null;
 async function bytes(name) {
-  const answer = await load(new URL(name, own));
+  const answer = await load(files[name]);
   if (!answer.ok) throw new Error(`${name} did not load`);
   const reader = answer.body.getReader(), parts = [];
   for (;;) {
@@ -35,10 +38,10 @@ async function bytes(name) {
 
 async function begin() {
   const [{ HandLandmarker }, program, model] = await Promise.all([
-    import(new URL('vision_bundle.mjs', own)), bytes(WASM), bytes('hand_landmarker.task')]);
+    import(files['vision_bundle.mjs']), bytes(WASM), bytes('hand_landmarker.task')]);
   wasm = program;
   finder = await HandLandmarker.createFromOptions(
-    { wasmLoaderPath: new URL('vision_wasm_module_internal.js', own).href, wasmBinaryPath: new URL(WASM, own).href },
+    { wasmLoaderPath: files['vision_wasm_module_internal.js'], wasmBinaryPath: files[WASM] },
     { baseOptions: { modelAssetBuffer: model, delegate: 'CPU' }, runningMode: 'VIDEO', numHands: 1 });
   wasm = null;
   postMessage({ ready: true });
@@ -46,7 +49,10 @@ async function begin() {
 
 self.onmessage = async ({ data }) => {
   try {
-    if (data.begin) return await begin();
+    if (data.begin) {
+      for (const [name, at] of Object.entries(data.begin)) files[name] = at instanceof Blob ? URL.createObjectURL(at) : at;
+      return await begin();
+    }
     const { landmarks } = finder.detectForVideo(data.picture, data.time);
     const { width, height } = data.picture;
     data.picture.close();

@@ -1,6 +1,10 @@
 // The visitor's camera. Its picture goes to the worker and nowhere else: it is
 // never shown, saved or sent.
 import { makeHandReader } from './handpose.js';
+import { fileAt, filesFor, startWorker } from './files.js';
+
+// All the worker may load.
+const FILES = ['vision_bundle.mjs', 'vision_wasm_module_internal.js', 'vision_wasm_module_internal.wasm', 'hand_landmarker.task'];
 
 const WHY = {
   NotAllowedError: 'The camera is not allowed here. Use touch or mouse.',
@@ -17,7 +21,7 @@ export async function cameraWorks() {
   if (!globalThis.navigator?.mediaDevices?.getUserMedia || !globalThis.Worker) return false;
   const stop = new AbortController();
   try {
-    return (await fetch(new URL('../vendor/hand_landmarker.task', import.meta.url), { signal: stop.signal })).ok;
+    return (await fetch(fileAt('vendor/hand_landmarker.task'), { signal: stop.signal })).ok;
   } catch { return true; } finally { stop.abort(); }      // a hiccup: let the button try
 }
 
@@ -31,7 +35,7 @@ export function makeCamera(changed, devices = globalThis.navigator?.mediaDevices
 
   function helper() {
     ready ??= new Promise((done, fail) => {
-      worker = new Worker(new URL('./tracker.js', import.meta.url), { type: 'module' });
+      worker = startWorker('src/tracker.js');
       const broken = (why) => { worker?.terminate(); worker = ready = null; busy = false; fail(new Error(why)); if (state === 'on') stop('failed', OTHER); };
       worker.onerror = (e) => broken(e.message || 'the worker did not start');
       worker.onmessage = ({ data }) => {
@@ -44,7 +48,9 @@ export function makeCamera(changed, devices = globalThis.navigator?.mediaDevices
         reader.see(data.hand, performance.now() / 1000);
         look();                             // the next picture at once
       };
-      worker.postMessage({ begin: true });
+      const mine = worker;
+      filesFor(FILES.map((name) => `vendor/${name}`)).then((found) => mine.postMessage({ begin: Object.fromEntries(FILES.map((name, i) => [name, found[i]])) }),
+        (e) => broken(e.message));
     });
     return ready;
   }
@@ -74,7 +80,7 @@ export function makeCamera(changed, devices = globalThis.navigator?.mediaDevices
     } catch (e) {
       if (mine !== run) return;
       console.warn('camera:', e.name, e.message);
-      stop('failed', WHY[e.name] ?? OTHER);
+      stop('failed', (WHY[e.name] ?? OTHER) + (globalThis.location?.protocol === 'file:' && e.name !== 'NotReadableError' ? ' For the camera, open this file in Chrome or Edge.' : ''));
     }
   }
   // Once per drawn frame: hand the newest picture over when the worker is free.

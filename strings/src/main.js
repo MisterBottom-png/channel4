@@ -1,5 +1,6 @@
 // Starts everything and runs the frame loop.
 import { loadModel } from './models.js';
+import { fileAt } from './files.js';
 import { HAND, GALLERY } from './settings.js';
 import { makeBond, storedBond } from './bond.js';
 import { makePlay, STEP } from './play.js';
@@ -45,7 +46,7 @@ async function start() {
     return;
   }
   const [handModel, figureModel, canCamera, rig] = await Promise.all([
-    loadModel('hand'), loadModel('figure'), cameraWorks(), fetch('./models/rig.json').then((r) => {
+    loadModel('hand'), loadModel('figure'), cameraWorks(), fetch(fileAt('models/rig.json')).then((r) => {
       if (!r.ok) throw new Error('rig.json did not load');
       return r.json();
     })]);
