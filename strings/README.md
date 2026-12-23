@@ -123,3 +123,6 @@ hidden for them and they use touch or mouse.
 - Hand and figure: made from the MakeHuman base body, CC0.
 - 3D drawing: [Three.js](https://threejs.org), MIT License.
 - Hand tracking: MediaPipe by Google, Apache License 2.0 (`vendor/LICENSE.txt`).
+- Set to real hands with [HaGRID](https://github.com/hukenovs/hagrid) by
+  A. Kapitanov, A. Makhlyarchuk and K. Kvanchiani, CC BY-SA 4.0. `tests/people.json`
+  holds hand points from it, under the same licence.

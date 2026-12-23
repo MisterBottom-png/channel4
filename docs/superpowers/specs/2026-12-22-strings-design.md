@@ -117,17 +117,36 @@ learned from about 80,000 pictures of our own 3D hand in random poses from all s
 where the right answers are known (`tools/reader/`). Rules by hand were not good
 enough: sideways, fingers hide each other, and the turn used to flip.
 
+**Judge by real hands.** The drawn hand alone misled us: tuned on it, a closed
+ring finger of real people did not pull fully in half of all cases. So the scale
+is now set by 6,400 webcam pictures of 3,100 people (HaGRID), tuned on half of
+them and checked on the other half. The nets count 60 percent, the distance from
+fingertip to wrist 40. Of the people not used for tuning:
+
+| | thumb | index | middle | ring | little |
+|---|---|---|---|---|---|
+| closed, but did not pull fully, before | 15% | 3% | 6% | 50% | 24% |
+| now | 3% | 2% | 3% | 4% | 5% |
+| open, but pulled, now | 2% | 2% | 0% | 0% | 1% |
+
+Smoothing was set on 15,000 pictures from videos of real people signing (NSL23).
+Photos with exactly known joints (FreiHAND, research only, nothing of it is in
+this project) confirmed it, in every view. When the drawn hand and real hands
+disagree, real hands win.
+
+
 - It works from the front, with palm or back to the camera, and turned fully
   sideways. In puppet mode the figure turns as far as the hand.
 - A finger takes its neighbours along, whether one wants it or not. That part is
   taken off, except in a closing fist.
 - **Fingers up and down.** A finger that goes up at its knuckle lifts its string,
   counted from how this visitor holds a loose hand. The angle between finger and
-  palm in the picture shows it best; for the thumb the trained nets do. A finger
+  palm shows it best. While the hand turns no finger lifts, because heights then
+  change by themselves. On real photos this measure is much weaker than closing. A finger
   that goes down counts as closing: seen from the front, the tracker draws a
   straight lowered finger like a half closed one, so the two cannot be told apart.
 - Measured on our filmed 3D hand from 8 sides that were not used for tuning: down
-  was read right in 27 of 40 cases, up in 18 of 40. Up is not seen when the open
+  was read right in 29 of 40 cases, up in 14 of 40. Up is not seen when the open
   palm looks straight at the camera, because the finger then moves away from it.
 - Known limit: fully sideways, middle, ring and little finger cannot always be
   told apart, because the camera does not see them.

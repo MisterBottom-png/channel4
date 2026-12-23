@@ -59,24 +59,49 @@ function run(list) {
   return sum;
 }
 
-// How high the fingers are. The trained nets see a thumb go up, but for the other
-// fingers the picture says more: the angle between a finger and the palm, and
-// how far its tip has moved to where the back of the hand looks.
-function heights(points, width, height, back, knuckles) {
-  const p = points.map((q) => [q.x * width, q.y * height, q.z * width]), from = (a, b) => p[b].map((c, i) => c - p[a][i]);
-  const a = from(0, 5), b = from(0, 17), out = [back[0], back[1], -back[2]];
-  let flat = unit([a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]);
-  if (dot(flat, out) < 0) flat = flat.map((c) => -c);
-  const size = Math.max(...PALM.map((k) => length(...from(0, k).slice(0, 2))), 1.3 * length(...from(5, 17).slice(0, 2))) || 1, deg = 180 / Math.PI;
+// How high the fingers are: the angle between a finger and the palm, and how far
+// its tip has moved to where the back of the hand looks. For the thumb the
+// picture and the 3D points count the same; the nets help a little with the rest.
+function heights(points, world, width, height, back, knuckles) {
+  const out = [back[0], back[1], -back[2]], deg = 180 / Math.PI;
+  const measure = (p) => {
+    const from = (a, b) => p[b].map((c, i) => c - p[a][i]), a = from(0, 5), b = from(0, 17);
+    let flat = unit([a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]);
+    if (dot(flat, out) < 0) flat = flat.map((c) => -c);
+    return { from, over: (f, j) => deg * Math.asin(Math.max(-1, Math.min(1, dot(unit(from(1 + 4 * f, 1 + 4 * f + j)), flat)))) };
+  };
+  const seen = measure(points.map((q) => [q.x * width, q.y * height, q.z * width])), solid = measure(world.map((q) => [q.x, q.y, q.z]));
+  const size = Math.max(...PALM.map((k) => length(...seen.from(0, k).slice(0, 2))), 1.3 * length(...seen.from(5, 17).slice(0, 2))) || 1;
   return knuckles.map((k, f) => {
-    const m = 1 + 4 * f, tip = from(m, m + 3), moved = deg * (tip[0] * out[0] + tip[1] * out[1]) / size;
-    const over = (j) => deg * Math.asin(Math.max(-1, Math.min(1, dot(unit(from(m, m + j)), flat))));
-    return f ? 0.7 * over(1) + 0.3 * over(3) + 0.3 * moved - 0.2 * k : 0.6 * moved - 1.3 * k;
+    if (!f) return 0.7 * (seen.over(0, 3) + solid.over(0, 3));
+    const tip = seen.from(1 + 4 * f, 4 + 4 * f), moved = deg * (tip[0] * out[0] + tip[1] * out[1]) / size;
+    return 0.7 * seen.over(f, 1) + 0.3 * seen.over(f, 3) + 0.3 * moved - 0.2 * k;
   });
 }
 
+// The nets learned from a drawn hand. On real hands they are better together with
+// a plain measure of the tracker's 3D points: how far a fingertip is from the
+// wrist (for the thumb, from the little finger), compared with the palm. For
+// each finger both are given for open hands and for closed fingers, as measured
+// on 3,100 people in front of their webcams. 0 is open, 1 closed.
+const REAL = [[[0.05, 0.80], [1.30, 0.53]], [[0.14, 0.86], [1.78, 0.93]], [[0.11, 0.83], [1.89, 0.90]],
+  [[0.12, 0.70], [1.76, 0.85]], [[0.11, 0.77], [1.52, 0.82]]], PLAIN = 0.4;
+function together(trained, world) {
+  const apart = (a, b) => length(world[a].x - world[b].x, world[a].y - world[b].y, world[a].z - world[b].z), palm = apart(0, 9) || 1;
+  const share = (v, [open, closed]) => (v - open) / (closed - open);
+  return trained.map((t, f) => (1 - PLAIN) * share(t, REAL[f][0]) + PLAIN * share(apart(f ? 0 : 17, 4 + 4 * f) / palm, REAL[f][1]));
+}
+// The same for the directions: mostly trained, partly from the palm's own points.
+const OWN = 0.3;
+function palm(world, back, up) {
+  const w = world.map((q) => [q.x, q.y, q.z]), from = (a, b) => w[b].map((c, i) => c - w[a][i]), a = unit(from(0, 9)), b = from(17, 5);
+  let out = unit([a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]).map((c, i) => (i === 2 ? -c : c));
+  if (dot(out, back) < 0) out = out.map((c) => -c);
+  return { back: unit(back.map((c, i) => c + OWN * out[i])), up: unit(up.map((c, i) => c + OWN * (i === 2 ? -a[2] : a[i]))) };
+}
+
 // `hand`: points (shares of the picture), world (the tracker's 3D guess), width
-// and height. Gives bends (0 straight, 1 closed), heights (how far each finger is
+// and height. Gives bends (0 open, 1 closed), heights (how far each finger is
 // up at its knuckle, toward the back of the hand, in degrees that only count
 // against each other: a held hand has its own zero), and two directions in the picture: `up`, along the hand, and `back`, out of the back of the hand
 // (x to the right, y down, z toward the viewer).
@@ -94,6 +119,6 @@ export function readHand({ points, world, width, height }) {
       sum[at + 2] += out[at + 2];
     }
   }
-  const bends = sum.slice(0, 5), up = unit(sum.slice(5, 8)), back = unit(sum.slice(8, 11));
-  return { bends, heights: heights(points, width, height, back, sum.slice(11).map((v) => v * 90)), up, back };
+  const bends = together(sum.slice(0, 5), world), { back, up } = palm(world, unit(sum.slice(8, 11)), unit(sum.slice(5, 8)));
+  return { bends, heights: heights(points, world, width, height, back, sum.slice(11).map((v) => v * 90)), up, back };
 }

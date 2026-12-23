@@ -25,7 +25,7 @@ export function stance({ points }, { up, back }) {
 // straight one is up (to 1) or down (to -1) at its knuckle.
 export function makeFingers() {
   let straight = null, level = null, loose = null, time = 0;
-  return function read(bends, heights, dt) {
+  return function read(bends, heights, dt, turning = 0) {
     time += dt;
     // Nobody holds all fingers quite straight: learn this visitor's own rest.
     straight = bends.map((b, f) => {
@@ -48,7 +48,7 @@ export function makeFingers() {
     loose ??= [...level];
     const others = (of, f) => Math.max(...of.filter((_, n) => n !== f)), busy = (of, f) => 1 - CAMERA.busy * ramp([0.1, 0.5], others(of, f));
     const pulls = closed.map((c, f) => Math.max(c, ramp(CAMERA.down, loose[f] - level[f]) * busy(closed, f)));
-    const high = level.map((h, f) => ramp(CAMERA.up, h - loose[f]) * (1 - ramp([0.1, 0.4], pulls[f])) * busy(pulls, f));
+    const high = level.map((h, f) => ramp(CAMERA.up, h - loose[f]) * (1 - ramp([0.1, 0.4], pulls[f])) * busy(pulls, f) * (1 - turning));
     // Neighbours again, unless all four go up.
     const single = CAMERA.taken * (1 - ramp([0.2, 0.5], Math.min(...high.slice(1))));
     const lifts = high.map((v, f) => {
@@ -83,8 +83,8 @@ function calm([steady, quick, slack]) {
 // Call `see(hand, time)` for every picture. `hand` is null when there is none.
 export function makeHandReader() {
   const pose = { x: 0, y: 0, tilt: 0, turn: 0, curls: [0, 0, 0, 0, 0], lifts: [0, 0, 0, 0, 0], present: false, quick: true };
-  let start = null, held = null, zero = 0, full = CAMERA.turn[0], samples = 0, filters = null, fingers = makeFingers(), last = 0, seen = -Infinity, missed = 0;
-  function forget() { start = held = null; samples = 0; filters = null; fingers = makeFingers(); }
+  let start = null, held = null, odd = null, moved = 0, zero = 0, full = CAMERA.turn[0], samples = 0, filters = null, fingers = makeFingers(), last = 0, seen = -Infinity, missed = 0;
+  function forget() { start = held = odd = null; moved = 0; samples = 0; filters = null; fingers = makeFingers(); }
   // How far from the middle, -1 to 1. The middle moves along when the hand goes
   // past the full way, so it answers at once on the way back.
   function from(axis, k, value) {
@@ -102,6 +102,12 @@ export function makeHandReader() {
     }
     const dt = clamp(time - last, 1 / 120, 0.2), read = readHand(hand), now = stance(hand, read);
     if (!now.sure && held) { now.tilt = held.tilt; now.turn = held.turn; }
+    // One picture in a thousand shows a hand turned quite another way, and the
+    // next is right again. So a big turn counts once a second picture says so.
+    const leap = held && Math.abs(wrap(now.turn - held.turn)) > CAMERA.leap;
+    if (leap && !(odd !== null && Math.abs(wrap(now.turn - odd)) < CAMERA.leap)) { odd = now.turn; now.tilt = held.tilt; now.turn = held.turn; } else odd = null;
+    // How fast the hand turns, in degrees a second. Then heights change by themselves.
+    if (held) moved += ((Math.abs(wrap(now.turn - held.turn)) + Math.abs(wrap(now.tilt - held.tilt))) / dt - moved) * (1 - Math.exp(-dt / 0.15));
     held = now;
     last = seen = time;
     missed = 0;
@@ -116,7 +122,7 @@ export function makeHandReader() {
       const off = start.turn - flat;
       zero = flat + clamp(off, -CAMERA.off, CAMERA.off) * ramp([60, 35], Math.abs(off));
     }
-    const { curls, lifts } = fingers(read.bends, read.heights, dt);
+    const { curls, lifts } = fingers(read.bends, read.heights, dt, ramp(CAMERA.turning, moved));
     const raw = [from('x', 0, now.x), from('y', 1, now.y),
       clamp(wrap(now.tilt - start.tilt) / CAMERA.tilt, -1, 1), clamp(wrap(now.turn - zero) / full, -1, 1), ...curls, ...lifts];
     filters ??= raw.map((_, i) => calm(CAMERA.calm[i < 2 ? 'place' : i < 4 ? 'turning' : 'fingers']));

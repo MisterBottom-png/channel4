@@ -257,15 +257,17 @@ export const CAMERA = {
   // it: where it begins, and where it is full.
   up: [5, 18],
   down: [20, 50],        // the same for one that goes down, which counts as closing
+  turning: [60, 140],    // a hand that turns this fast, in degrees a second, lifts no finger
   steady: 0.06,          // seconds of smoothing for it
   loose: [5, 12, 100],   // seconds to learn how high a loose finger is held, one that is up, and one while others are closed
   busy: 0.8,             // while others are closed, going up counts this much less
   taken: 0.6,            // how far a finger that goes up takes its neighbours along
+  leap: 40,              // turned more than this from one picture to the next: wait for one more
   flat: 0.35,            // hand this short in the picture points at the camera: lean and turn wait
   learn: 12,             // pictures used to learn how the hand is held
   // Smoothing: how quick when slow, how much quicker when fast, and the
   // trembling that is ignored. Turning trembles most.
-  calm: { place: [3, 5, 0.012], turning: [1.6, 2, 0.1], fingers: [3, 4, 0.04] },
+  calm: { place: [3, 5, 0.012], turning: [1.6, 2, 0.1], fingers: [2, 2, 0.06] },
   hold: 0.5,             // seconds to wait when the hand is lost
   forget: 1.5,           // and until its middle and its straight fingers are learned anew
   touch: 2,              // seconds after a touch until the camera leads again
