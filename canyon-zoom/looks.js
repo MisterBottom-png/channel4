@@ -269,8 +269,9 @@ vec3 coat(vec3 p,vec3 n,float sheet,float ao,float sh){
   float fw=.5+.5*dot(N,normalize(vec3(uSun.x,.1,uSun.z)));vec3 L=(vec3(.40,.245,.205)*(.6+.4*N.y)+vec3(1.0,.36,.13)*fw*fw*.80*(1.-.55*uDark))*(.2+.8*ao)*m.w+vec3(3.6,1.35,.52)*max(dot(N,uSun),0.)*sh*(1.-uDark)+vec3(.42,.28,.24)*uDark*max(dot(N,KEY),0.)*sh;
   L+=vec3(2.7,.52,.070)*exp(-max(p.y+3.,0.)*.34)*(.62-.50*N.y)*(.12+.88*ao)*m.w;                       // light from the lava below
   vec3 c=r*L;float v=smoothstep(.56,.76,vn(p.xz*.23+p.y*.15+3.)*.62+hot*.36);if(v>0.){vec3 a=t3(tM1,p,.16,w);float h=smoothstep(.16,.62,a.r-a.b)*v*(.3+.7*hot);c=mix(c,c*.4,h)+vec3(3.4,.62,.055)*h*h*(.55+.45*vn(p.xz*2.+uTime*.25))*(a.r+.15);}
-  if(gHeat>.01){float up=p.y*1.7,a=vn(vec2(up+uTime*1.1,p.x*1.4))*.6+vn(vec2(up*3.1+uTime*2.6,p.z*3.3))*.4,h=smoothstep(.12,.75,gHeat+(a-.5)*.45);vec3 k=t3(tM1,p+vec3(0.,uTime*.35,0.),.22,w);h*=.38+.95*smoothstep(.06,.55,k.r-k.b);        // it runs, with dark crust floating on it
-    c=mix(c,vec3(.03,.012,.010),smoothstep(.02,.25,gHeat)*.7)+mix(vec3(1.5,.10,.006),vec3(6.0,1.9,.24),clamp(h*h*h*.95,0.,1.))*h;}
+  { vec3 A=vec3(-18.9,1.5,-100.),B=vec3(-18.4,.1,-94.4),q=B-A;float d=length(p-A-q*clamp(dot(p-A,q)/dot(q,q),0.,1.));gHeat=max(gHeat,smoothstep(1.7,.6,d+(vn(p.xz*2.+p.y)-.5)*.6)); }      // where the lava runs over the lip of a ledge
+  if(gHeat>.01){float up=p.y*1.7,a=vn(vec2(up+uTime*1.1,p.x*1.4))*.6+vn(vec2(up*3.1+uTime*2.6,p.z*3.3))*.4,h=smoothstep(.12,.75,gHeat+(a-.5)*.45);vec3 k=t3(tM1,p+vec3(0.,uTime*.35,0.),.22,w);float cr=vn(vec2(p.x*1.1+p.z*.9,p.y*.8+uTime*.5))*.5+vn(vec2(p.x*3.7+p.z*3.1,p.y*2.3+uTime*1.3))*.3+vn(vec2(p.x*9.+p.z*8.,p.y*6.+uTime*2.8))*.2;h*=(.16+1.05*smoothstep(.06,.50,k.r-k.b))*mix(.22,1.25,smoothstep(.34,.62,cr))*mix(.45,1.,smoothstep(.35,.9,gHeat));        // it runs, with dark crust floating on it
+    c=mix(c,vec3(.03,.012,.010)*(.5+k.r*3.),smoothstep(.02,.25,gHeat)*.85)+mix(vec3(1.5,.10,.006),vec3(6.0,1.9,.24),clamp(h*h*h*.95,0.,1.))*h;}
   return c+vec3(1.4,.5,.2)*spec(N,V,uSun,40.).x*sh*(1.-uDark)*.35;
 #else
   vec3 r=t3(tM2,p,.24,w);vec4 m=n3(tM2N,p,.24,w);vec3 N=normalize(n+m.xyz*1.25);r=mix(vec3(dot(r,vec3(.33))),r,.5)*.62;            // wet black rock

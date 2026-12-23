@@ -203,6 +203,11 @@ void main(){
   vP=w.xyz; vN=normalize(mat3(modelMatrix)*aN.xyz); vUV=vec2(aUV.x,aUV.y); vL=vec4(aL.xy*aL.xy,aL.z*2.55,aL.w);
   gl_Position=projectionMatrix*viewMatrix*w;
 }`;
+const NOTNEAR = `if(vP.y<uClip)discard;
+#if WORLD==4
+  if(vP.z<-112.&&vP.z>-204.&&abs(vP.x)<43.+9.*vn(vP.yz*.3))discard;      // the far mountains are coarse: not where you would pass right beside them
+#endif
+`;
 const rockFS = COMMON + `
 uniform sampler2D tA,tAN,tB,tBN,tG,tGN,tPb,tS1,tS2;
 #if WORLD==0
@@ -441,6 +446,7 @@ void main(){
 }`;
 const treeFS = COMMON + `
 uniform sampler2D tT;varying vec2 vUV;varying vec3 vP;varying float vL,vH;uniform vec2 uCarve;uniform float uClip;
+float iem(vec2 e){return 6.28*vn(e*3.);}
 void main(){
   if(vP.y<uClip)discard;vec4 t=texture2D(tT,vUV);if(t.a<.42)discard;
   vec4 q=uShadowM*vec4(vP,1.);float sh=uSunK.w<.5?1.:texture(uShadow,vec3(q.xy,q.z-.9*uSunK.z));
@@ -459,7 +465,9 @@ void main(){
 #elif WORLD==2
   if(kk>.5)discard;
 #elif WORLD==3
-  c=mix(c,vec3(.020,.017,.016)*(.6+lum*3.)+vec3(3.2,.62,.055)*smoothstep(.66,.90,vn(vP.xy*11.+vec2(0.,-uTime*.35)))*smoothstep(.3,.9,vH)*.7+vec3(.30,.06,.01)*lum*(1.-vH),kk)+front(kk,vP);      // burnt, still glowing
+  { vec2 e=vec2(vP.x+vP.z,vP.y);float bare=vn(e*21.)*.55+vn(e*7.)*.45;if(kk>.5&&vH>.22&&bare>.47&&t.a<.995-.25*lum)discard;if(kk>.5&&vH>.30&&bare>.60)discard;      // the leaves are gone in places
+    float em=smoothstep(.60,.78,vn(e*vec2(52.,40.))*.5+vn(e*17.+vec2(0.,-uTime*.3))*.5)*smoothstep(.25,.8,vH),ed=smoothstep(.36,.46,bare);
+    c=mix(c,vec3(.060,.030,.018)*(.12+lum*5.)*(.4+.6*vH)+vec3(3.6,.66,.06)*em*(.35+lum*4.)*(.5+.5*sin(uTime*2.+iem(e)))+vec3(.55,.09,.012)*ed*lum*3.+vec3(.34,.07,.012)*lum*(1.-vH),kk)+front(kk,vP); }      // burnt, still glowing
 #else
   { vec3 q=vec3(0.);float y=level(vP),i=floor(y);for(int k=-1;k<2;k++){float d=(y-i-.5-float(k))*GAP;q+=tube(i+float(k))/(.3+d*d*2.);}c=mix(c,t.rgb*(q*.55+vec3(.06,.07,.11)),kk); }
 #endif
@@ -598,7 +606,7 @@ void main(){
     for(int i=0;i<4;i++){vec2 o=vec2(i&1,i>>1);vec3 q=texture2D(tClose,b+o*pc).rgb;float k=(mix(1.-f.x,f.x,o.x)*mix(1.-f.y,f.y,o.y)+.01)/(.01+abs(q.b-z)/z);s+=q.rg*k;w+=k;}
     s=mix(vec2(1.),s/w,uClose.w*exp(-z*.012)*smoothstep(140.,90.,z));dark=pow(vec3(max(s.x,.02)),uClose.xyz)*mix(vec3(.42)*(2.-uClose.xyz),vec3(1.),s.y);}
   vec2 q=vUV-.5;vig=(1.-uFx*dot(q,q)*.55)*(1.-.34*uHush);
-  glow=uFx*(texture2D(b1,vUV).rgb*.07+texture2D(b2,vUV).rgb*.09+texture2D(ray,vUV).rgb*uRay*.12);
+  glow=uFx*(texture2D(b1,vUV).rgb*.07+texture2D(b2,vUV).rgb*.09+texture2D(ray,vUV).rgb*uRay*.12*mix(.22,1.,smoothstep(25.,170.,z)));      // the rays hang in the air: there is less of it in front of what is near
   glow*=1.+uDream*1.1;glow+=texture2D(b1,vUV).rgb*.05*uDream;
   // light edge smoothing, done on the finished colours so bright edges stay clean
   vec3 m=S(vUV);float a=L(S(vUV+px*vec2(-1,-1))),b=L(S(vUV+px*vec2(1,-1))),c=L(S(vUV+px*vec2(-1,1))),d=L(S(vUV+px)),e=L(m);
@@ -623,8 +631,9 @@ const cast = (dark, like, fs = 'void main(){gl_FragColor=vec4(1.);}') => { const
 const twins = [], light = on => { for (const f of twins) f(on); };                              // things that have a light version, for the mirror in the water
 const twin = (o, thin, at) => { const full = o.geometry; twins.push(on => { o.geometry = on || spot < at ? thin : full; }); };                 // the light version in the mirror, and until you are at metres down the river
 let spot = 0;
-const lands = [], farSide = []; let land = null, bedAt = { value: BLACK };                       // lands: the canyon of each round, land: the one you are in now
-let rocky;  let falls = [], back, night, extra, layers = [], wall, water, skyDome, veil, rockFar, shadowRT;
+const lands = [], farSide = [], farShape = [];      // farShape: the same mountains, only as depth, so that they fade as one
+let land = null, bedAt = { value: BLACK };                       // lands: the canyon of each round, land: the one you are in now
+let rocky, rockHush;  let falls = [], back, night, extra, layers = [], wall, water, skyDome, veil, rockFar, shadowRT;
 const fsq = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), fsScene = new THREE.Scene(), fsCam = new THREE.Camera(); fsq.frustumCulled = false; fsScene.add(fsq);
 const pass = { bright: mat(quadVS, brightFS, { t: { value: null }, px: { value: new THREE.Vector2() } }), blur: mat(quadVS, blurFS, { t: { value: null }, d: { value: new THREE.Vector2() } }),
   close: mat(quadVS, closeFS.replaceAll('TAPS', phone ? '9' : '14').replaceAll('STEPS', phone ? '7' : '12'), { tZ: { value: null }, uT: { value: new THREE.Vector2() }, px: { value: new THREE.Vector2() }, uL: { value: new THREE.Vector3() } }), soft: mat(quadVS, softFS, { t: { value: null }, d: { value: new THREE.Vector2() } }),
@@ -684,7 +693,7 @@ async function buildLand(w, data) {
     const whole = c.cells.reduce((n, q) => n + q[1], 0); g.setDrawRange(0, whole); solid.push({ geometry: g, position: new THREE.Vector3(...c.o), scale: new THREE.Vector3(c.st, c.st, c.st) });
     for (const [at0, n, at1, n1, x, y, z, r] of c.cells) {       // pieces of about 10 by 14 metres, so that only what is in view gets drawn. Each has a light version for the mirror in the water
       const q = new THREE.BufferGeometry(); for (const k in g.attributes) q.setAttribute(k, g.attributes[k]); q.setIndex(g.index); q.boundingSphere = new THREE.Sphere(new THREE.Vector3(x - c.o[0], y - c.o[1], z - c.o[2]).divideScalar(c.st), r / c.st);
-      const m = new THREE.Mesh(q, far ? rockFar : rocky); m.position.set(...c.o); m.scale.setScalar(c.st); m.userData = { z: far ? -999 : z + r * .5, on: [w] }; m.layers.mask = 0; world.add(m); if (far) farSide.push(m); twins.push(on => on ? q.setDrawRange(at1, n1) : q.setDrawRange(at0, n)); q.setDrawRange(at0, n);
+      const m = new THREE.Mesh(q, far ? rockFar : rocky); m.position.set(...c.o); m.scale.setScalar(c.st); m.userData = { z: far ? -999 : z + r * .5, on: [w] }; m.layers.mask = 0; world.add(m); if (far) { farSide.push(m); const k = new THREE.Mesh(q, rockHush); k.position.copy(m.position); k.scale.copy(m.scale); k.userData = { z: -999, on: [w] }; k.layers.mask = 0; k.renderOrder = -4.5; k.visible = false; world.add(k); farShape.push(k); } twins.push(on => on ? q.setDrawRange(at1, n1) : q.setDrawRange(at0, n)); q.setDrawRange(at0, n);
     }
   }
   { const had = new Set(), row = 224; for (let i = 0; i < under.length; i += 7) { const k = under[i + 3]; if (had.has(k)) continue; let n = 1; while (n < 20 && k - n * row >= 0 && !full[k - n * row]) n++; const free = Math.min((n - 1) * .5, under[i + 1] - WATER); if (free >= 1) { had.add(k); let up = 2; while (up < 12 && !full[k + up * row]) up++; spots.drip.push([under[i], under[i + 1], under[i + 2], free, ...under.slice(i + 4, i + 7), up * .5]); } } }
@@ -706,7 +715,7 @@ const SHADE = 'void main(){gl_FragColor=vec4(1.);}', still = (o, vs, fs, uniform
 const castTrees = o => still(o, treeVS.replace('grow(-c.z,.5)', '1.'), 'uniform sampler2D tT;varying vec2 vUV;void main(){if(texture2D(tT,vUV).a<.42)discard;gl_FragColor=vec4(1.);}', { tT: u(T.trees) });
 async function buildCanyon(ground) {                           // everything between the picture and the stone ring
   U.tWa.value = T.wave1; U.tWb.value = T.wave2;
-  const rockU = { tA: u(T.rockA), tAN: u(T.rockAN), tB: u(T.rockB), tBN: u(T.rockBN), tG: u(T.ground), tGN: u(T.groundN), tPb: u(T.pebbles), tS1: u(T.scan1), tS1N: u(T.scan1N), tS2: u(T.scan2), tS2N: u(T.scan2N), uFall: u(Array.from({ length: 8 }, () => new THREE.Vector4(0, 1, -999, 0))) }; rocky = mat(rockVS, rockFS, rockU); rockFar = mat(rockVS, rockFS, rockU, { side: THREE.DoubleSide });
+  const rockU = { tA: u(T.rockA), tAN: u(T.rockAN), tB: u(T.rockB), tBN: u(T.rockBN), tG: u(T.ground), tGN: u(T.groundN), tPb: u(T.pebbles), tS1: u(T.scan1), tS1N: u(T.scan1N), tS2: u(T.scan2), tS2N: u(T.scan2N), uFall: u(Array.from({ length: 8 }, () => new THREE.Vector4(0, 1, -999, 0))) }; rocky = mat(rockVS, rockFS, rockU); rockFar = mat(rockVS, rockFS.replace('if(vP.y<uClip)discard;', NOTNEAR), rockU, { side: THREE.DoubleSide }); rockHush = mat(rockVS, COMMON + `uniform float uClip;varying vec3 vP;void main(){${NOTNEAR}gl_FragColor=vec4(0.);}`, {}, { side: THREE.DoubleSide, transparent: true, colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 });
   { const S = phone ? 2048 : 4096; shadowRT = new THREE.WebGLRenderTarget(S, S * 1.5, { format: THREE.RedFormat, depthTexture: new THREE.DepthTexture(S, S * 1.5, THREE.UnsignedIntType) }); const dt = shadowRT.depthTexture; dt.compareFunction = THREE.LessEqualCompare; dt.minFilter = dt.magFilter = THREE.LinearFilter; U.uShadow.value = dt; shadowRT.scissorTest = true; }      // the canyon's own shadows: sun and rocks never move, so they are drawn once a round. The strip above them is for what moves: see castLive
   await quiet(); const bays = bay.spots = { up: [], side: [] }, geos = rocks.towers(bays); bay.ledges = bays.up; bay.more = [[-71.5, 1.5], [-66, .8], [75, 1.6], [70, .9]].map(([x, w]) => rocks.fall([geos[x < 0 ? 0 : 2]], x, w));
   for (const g of geos) { const o = new THREE.Mesh(g, rocky); o.userData.z = -170; o.userData.on = [0, 1, 2, 3]; world.add(o); bay.rocks.push(o); } castSun.bay = bay.rocks.map(o => still(o, rockVS.replace('grow(-w.z,aL.z>.9?aUV.x:.5)', '1.'), SHADE, {}));
@@ -863,7 +872,7 @@ function drawNight(s, seen) {                            // seen: the canyon is 
 }
 function behind(far) {                                   // far: 0 the land behind the stone ring is lost in the haze, 1 the air is clear. -1: too far away to matter
   const on = far >= 0 && far < 1, cover = (o, order) => { const m = o.material; o.renderOrder = far < 0 ? o === skyDome ? 5 : 0 : order; m.transparent = far >= 0; m.blending = on && o !== water ? THREE.CustomBlending : THREE.NormalBlending; m.blendSrc = THREE.ConstantAlphaFactor; m.blendDst = THREE.OneMinusConstantAlphaFactor; m.blendAlpha = 1 - far; };
-  U.uFar.value = Math.max(0, far); U.uMeet.value = which === 4 ? 1 : 140 * (1 - smooth(172, 220, spot)); skyDome.visible = far < 0; veil.visible = on; cover(veil, -5); for (const o of farSide) { if (far >= 1) o.visible = false; cover(o, -4); } cover(water, -3);
+  U.uFar.value = Math.max(0, far); U.uMeet.value = which === 4 ? 1 : 140 * (1 - smooth(172, 220, spot)); skyDome.visible = far < 0; veil.visible = on; cover(veil, -5); for (const o of farSide) { if (far >= 1) o.visible = false; cover(o, -4); } for (const o of farShape) o.visible = on; cover(water, -3);
 }
 function only(t, x0, y0, x1, y1) { const w = t.width, h = t.height, a = Math.floor(x0 * w), b = Math.floor(y0 * h); t.scissorTest = true; t.scissor.set(a, b, Math.max(1, Math.ceil(x1 * w) - a), Math.max(1, Math.ceil(y1 * h) - b)); }
 const allOf = t => { t.scissorTest = false; t.scissor.set(0, 0, t.width, t.height); };
@@ -914,6 +923,7 @@ function finish(s, dark) {                               // close shadows, glow,
   pass.out.uniforms.uClose.value.set(...TINT[which], fx); pass.out.uniforms.tClose.value = RT.close.texture; pass.out.uniforms.tZ.value = RT.main.depthTexture;
   draw(pass.bright, RT.a, { t: RT.main.texture, px: v2(1 / w, 1 / h) });
   const sink = which ? 0 : .40 * smooth(0, .8, U.uDusk.value); if (dark) sunP.set(0, .3, -5.2); else sunP.set(SUN.x, SUN.y - sink, SUN.z).multiplyScalar(900).add(camera.position); sunP.project(camera); draw(pass.ray, RT.ray, { t: RT.a.texture, sun: v2(sunP.x * .5 + .5, sunP.y * .5 + .5) });
+  for (const k of [1.6, .8]) { draw(pass.blur, RT.a2, { t: RT.ray.texture, d: v2(k / RT.a.width, 0) }); draw(pass.blur, RT.ray, { t: RT.a2.texture, d: v2(0, k / RT.a.height) }); }      // no grain in the rays
   const qx = 1 / RT.a.width, qy = 1 / RT.a.height, ex = 1 / RT.b.width, ey = 1 / RT.b.height;
   draw(pass.blur, RT.a2, { t: RT.a.texture, d: v2(qx, 0) }); draw(pass.blur, RT.a, { t: RT.a2.texture, d: v2(0, qy) });
   draw(pass.blur, RT.b, { t: RT.a.texture, d: v2(ex, 0) }); draw(pass.blur, RT.b2, { t: RT.b.texture, d: v2(0, ey) }); draw(pass.blur, RT.b, { t: RT.b2.texture, d: v2(ex * 2, 0) }); draw(pass.blur, RT.b2, { t: RT.b.texture, d: v2(0, ey * 2) });
