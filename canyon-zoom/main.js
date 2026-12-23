@@ -113,7 +113,7 @@ float live(vec3 p){                                     // 1 in the light, 0 in 
   if(uLite>.5)return mix(1.,TAP(0.,1.,0.,z),uLive.w);float c=floor(clamp(TAPS*14./length(p-uCam),8.,TAPS));
   for(float i=0.;i<5.;i++)l+=TAP(i,5.,.9,z);if(l>4.999&&TAP(0.,1.,0.,z)>.999)return 1.;
   for(float i=0.;i<4.;i++){n+=1.-TAP(i,4.,.7,z-3.*uLive.z);f+=1.-TAP(i,4.,.7,z-12.*uLive.z);}      // is the thing close by, or far above? The further, the softer the edge
-  float r=clamp((.5+n*1.2+f*4.)*.05,.06,1.);l=0.;for(float i=0.;i<c;i++)l+=TAP(i,c,r,z);
+  float r=clamp((.5+n*1.2+f*4.)*.05,.06,1.);if(r>.3)c=max(c,16.);l=0.;for(float i=0.;i<c;i++)l+=TAP(i,c,r,z);
   return mix(1.,mix(l/c,1.,smoothstep(.42,.49,m)),uLive.w);}
 `+MOOD+COAT+`
 vec3 haze(vec3 v){                                     // colour of the air, seen along v
@@ -304,7 +304,7 @@ void main(){
 /* ---------- water ---------- */
 // the water's own waves: many small wave trains, each pushing the next. xy: slope, z: height, about 0 to 1
 const WAVES = `vec3 waves(vec2 p,int n){float f=1.25,a=1.,s=1.05,it=0.,h=0.,sum=0.;vec2 g=vec2(0.);for(int i=0;i<n;i++){vec2 d=vec2(sin(it),cos(it)*1.25);float x=dot(d,p)*f+uTime*s,w=exp(sin(x)-1.),k=w*cos(x);p-=d*k*a*.24;h+=w*a;g+=d*k*f*a;sum+=a;a*=.80;f*=1.19;s*=1.075;it+=2.3999;}return vec3(g,h)/sum;}
-const float SWELL=.20;`;
+const float SWELL=.13;`;
 const waterVS = `varying vec3 vP;varying vec4 vR;varying float vH;uniform mat4 uMirror;uniform float uTime,uReach;uniform sampler2D tBed;${WAVES}
 void main(){vec3 p=position;float l=length(p.xz);p.xz+=cameraPosition.xz;p.z=min(p.z,5.);p.y=${WATER.toFixed(1)};vH=.4;vR=uMirror*vec4(p,1.);
 #if WORLD==0
@@ -336,7 +336,7 @@ void waves_(){
   vec2 f=vec2((m.g-.502)*2.,-m.b);
   float depth=m.r*1.6;
   // three sizes of real ripple: long swell, river chop, fine wrinkles
-  vec2 w=flow(p,f*.55,.050,.10)*.55+flow(p,f*.8,.17,.22)*.62+flow(p+3.,f,.55,.42)*.42*smoothstep(38.,6.,l);
+  vec2 w=flow(p,f*.55,.050,.10)*.50+flow(p,f*.8,.17,.22)*.66+flow(p+3.,f,.55,.42)*.62*smoothstep(38.,6.,l);
   w+=nrm(tW2,p*.021+vec2(.002,.004)*uTime)*.55;
   float calmer=mix(.55,1.,smoothstep(.02,.35,depth))*(1./(1.+l*.012));
   float sr=-p.y,cut=1.-smoothstep(20.,50.,sr+(fbm(p*.3)-.5)*14.);
@@ -359,14 +359,15 @@ void waves_(){
   w=mix(w,w*.35,cut);vec3 rip=ripples(p);w+=rip.xy*2.6;
   vec2 sw=vec2(0.);float crest=0.;
 #if WORLD==0
-  { float live=(1.-cut)*calmer;if(live>.01){vec3 wv=waves(p,l<9.?17:l<30.?11:7);sw=wv.xy*SWELL*live*(.30+.70*smoothstep(.02,.4,depth*.6))*1.25;crest=smoothstep(.40,.80,wv.z)*live;w*=1.05;} }
+  { float live=(1.-cut)*calmer;if(live>.01){vec3 wv=waves(p,l<9.?17:l<30.?11:7);sw=wv.xy*.115*live*(.30+.70*smoothstep(.02,.4,depth*.6));crest=smoothstep(.40,.80,wv.z)*live;w*=1.05;
+    float by=smoothstep(22.,4.,l);if(by>0.){float gust=.35+.65*smoothstep(.30,.70,vn(p*.28+uTime*vec2(.05,.12)));sw+=(waves(mat2(.77,.64,-.64,.77)*p*2.1+wv.xy*.3,6).xy*.085+waves(mat2(.6,-.8,.8,.6)*p*5.3+wv.yx*.4,5).xy*.060)*live*by*gust;}} }
 #endif
   vec3 n=normalize(vec3(-sw.x+w.x*.155*calmer+rk*.05*(vn(p*3.)-.5),1.,-sw.y+w.y*.155*calmer+rk*(lip*.14-.05)));
   float nv=max(dot(n,V),0.);float F=.02+.98*pow(1.-nv,5.);F=mix(F,F*.82,smoothstep(20.,90.,l));
   // the mirror image, broken up by the ripples and drawn out toward the eye
   vec2 uv=vR.xy/vR.w;vec2 off=vec2(dot(n.xz,vec2(-V.z,V.x))/max(length(V.xz),.05)*.30,dot(n.xz,V.xz)*.95);
-  uv+=vec2(-off.x,off.y)*(.35+.65*smoothstep(0.,14.,l));
-  float sm=.0016+.0040*smoothstep(4.,60.,l);
+  uv+=vec2(-off.x,off.y)*(.55+.45*smoothstep(0.,14.,l));
+  float sm=.0024+.0036*smoothstep(4.,60.,l);
   vec3 refl=(texture2D(tMirror,clamp(uv,.002,.998)).rgb*2.+texture2D(tMirror,clamp(uv+vec2(0.,sm*2.),.002,.998)).rgb+texture2D(tMirror,clamp(uv-vec2(0.,sm*2.),.002,.998)).rgb)*.25;
   // looking down into it: pebbles on the bed, bent by the surface, losing red first as it gets deeper
   vec3 rd=refract(-V,n,.75);float path=depth/max(-rd.y,.3);vec2 bp=p+rd.xz*path;

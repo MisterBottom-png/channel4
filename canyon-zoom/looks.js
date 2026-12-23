@@ -100,7 +100,7 @@ vec3 mood(vec3 v){                                       // colour of the air, s
 #if WORLD==1
   float k=1.-(1.-uDark)*(1.-uDark),tw=4.*uDark*(1.-uDark);return mix(mix(vec3(.46,.57,.72),vec3(.27,.40,.62),up)+vec3(.60,.42,.26)*pow(s,10.)*.6,mix(vec3(.024,.046,.080),vec3(.007,.014,.034),up),k)+(vec3(.52,.21,.10)*pow(s,6.)*exp(-up*7.)+vec3(.020,.045,.120)*exp(-up*2.))*tw*.62;
 #elif WORLD==2
-  float y=v.y,b=max(dot(v,SEA),0.);vec3 c=mix(vec3(.0035,.064,.150),vec3(.013,.180,.315),smoothstep(-.02,.65,y));c=mix(c,vec3(.0012,.020,.054),smoothstep(.02,-.55,y));c+=vec3(.03,.20,.22)*b*b*b*b;return c*mix(vec3(1.),vec3(.16,.27,.55),uDark);
+  float y=v.y,b=max(dot(v,SEA),0.);vec3 c=mix(vec3(.0050,.105,.205),vec3(.016,.205,.330),smoothstep(-.05,.70,y));c=mix(c,vec3(.0020,.034,.078),smoothstep(.0,-.60,y));c*=.80+.45*b;c+=vec3(.040,.23,.24)*b*b*b*b;return c*mix(vec3(1.),vec3(.16,.27,.55),uDark);
 #elif WORLD==3
   return mix(vec3(.026,.007,.007),vec3(.010,.005,.008),up)+vec3(.30,.050,.008)*exp(-abs(v.y+.02)*8.)*.50*(1.+.6*pow(s,4.));
 #else
@@ -110,17 +110,25 @@ vec3 mood(vec3 v){                                       // colour of the air, s
 vec3 shafts(vec3 v){                                     // sunlight falling through the water
 #if WORLD==2
   vec3 a=normalize(cross(SEA,vec3(1.,0.,0.))),b=cross(SEA,a);float an=dot(v,SEA);vec2 d=normalize(vec2(dot(v,a),dot(v,b))+1e-5);                    // beams of light, spreading from where the sun is
-  float r=vn(d*5.+vec2(uTime*.10,3.))*.55+vn(d*13.-vec2(uTime*.16,0.))*.45;return vec3(.09,.33,.36)*(pow(r,2.4)*1.5*smoothstep(.999,.90,an)+.05)*smoothstep(-.35,.85,an)*smoothstep(-.35,.85,an)*mix(1.,.30,uDark);
+  float r=vn(d*4.+vec2(uTime*.06,3.))*.40+vn(d*11.-vec2(uTime*.11,0.))*.32+vn(d*27.+vec2(uTime*.17,7.))*.28,dn=smoothstep(-.10,.95,an);return vec3(.085,.30,.32)*(pow(r,2.6)*1.55*smoothstep(.999,.88,an)+.05)*dn*dn*mix(1.,.30,uDark);
 #else
   return vec3(0.);
 #endif
 }
+#if WORLD==2
+vec3 roof(vec3 v,vec3 c){
+  if(v.y>.015){                                          // the waves, seen from below: a mirror, except where you look steeply enough to see out
+    vec2 q=v.xz/v.y*9.;float dist=9./v.y;vec2 w=(texture2D(tWa,q*.021+uTime*vec2(.006,.011)).xy+texture2D(tWb,q.yx*.047+uTime*vec2(-.012,.010)).xy+texture2D(tWa,q*.11-uTime*vec2(.014,.02)).xy*.6)*2.-2.6;
+    float ro=.24+.46*exp(-dist*.025);vec3 n=normalize(vec3(w.x*ro,-1.,w.y*ro)),r=reflect(v,n);float co=dot(v,-n),win=smoothstep(.52,.90,co);vec3 t=refract(v,n,1.33);float s=max(dot(normalize(t+1e-4),normalize(vec3(.10,.62,-.78))),0.);
+    vec3 up=vec3(.07,.34,.50)+vec3(.55,.80,.78)*pow(s,6.)+vec3(3.4,3.5,3.0)*pow(s,70.),k=mix(mood(r)*1.25+vec3(.015,.13,.18)*smoothstep(.20,.62,co)*mix(1.,.10,uDark),up*mix(vec3(1.),vec3(.05,.10,.20),uDark),win);c=mix(k,c,1.-exp(-dist*.0135));}
+  return c;}
+#endif
 vec3 fog(vec3 c,vec3 p){
   vec3 d=p-uCam;float l=length(d);vec3 v=d/max(l,1e-3);
 #if WORLD==1
   return mix(c,mood(v),1.-exp(-pow(l*mix(.0046,.0062,uDark),1.7)));
 #elif WORLD==2
-  c*=exp(-l*vec3(.036,.0085,.0055));return mix(c,mood(v),1.-exp(-pow(l*.0150,1.35)))+shafts(v)*1.1*(1.-exp(-l*.020));
+  c*=exp(-l*vec3(.034,.0062,.0042));c=mix(c,mood(v),1.-exp(-pow(l*.0145,1.45)));float off=smoothstep(27.,40.,abs(p.x)+3.*vn(p.yz*.3))*step(p.z,-186.)*step(-250.,p.z);if(off>0.){c=mix(c,roof(v,mood(v)),off);l+=200.*off;}return c+shafts(v)*1.1*(1.-exp(-l*.020));
 #elif WORLD==3
   return mix(c,mood(v),1.-exp(-pow(l*.0080,1.5)));
 #else
@@ -165,10 +173,7 @@ vec3 dome(vec3 v){                                       // the whole sky
     c=mix(c,q,smoothstep(.28,.95,uDark));}
   c=hills(c,v,mix(vec3(.20,.22,.27),vec3(.010,.016,.030),uDark),mix(vec3(.80,.84,.92),vec3(.075,.115,.18),uDark),mood(vec3(v.x,.02,v.z)),1.);
 #elif WORLD==2
-  if(v.y>.015){                                          // the waves, seen from below: a mirror, except where you look steeply enough to see out
-    vec2 q=v.xz/v.y*9.;float dist=9./v.y;vec2 w=(texture2D(tWa,q*.021+uTime*vec2(.006,.011)).xy+texture2D(tWb,q.yx*.047+uTime*vec2(-.012,.010)).xy+texture2D(tWa,q*.11-uTime*vec2(.014,.02)).xy*.6)*2.-2.6;
-    float ro=.20+.38*exp(-dist*.03);vec3 n=normalize(vec3(w.x*ro,-1.,w.y*ro)),r=reflect(v,n);float co=dot(v,-n),win=smoothstep(.52,.90,co);vec3 t=refract(v,n,1.33);float s=max(dot(normalize(t+1e-4),normalize(vec3(.10,.62,-.78))),0.);
-    vec3 up=vec3(.07,.34,.50)+vec3(.55,.80,.78)*pow(s,6.)+vec3(3.4,3.5,3.0)*pow(s,70.),k=mix(mood(r)*1.25+vec3(.015,.13,.18)*smoothstep(.20,.62,co)*mix(1.,.10,uDark),up*mix(vec3(1.),vec3(.05,.10,.20),uDark),win);c=mix(k,c,1.-exp(-dist*.021));}
+  c=roof(v,c);
   c+=shafts(v)*1.1;
 #elif WORLD==3
   { vec3 d=texture2D(tPan,pu).rgb;float l=dot(d,vec3(.3,.5,.2)),low=exp(-y*3.4);float th=smoothstep(.16,.95,l);                     // storm clouds (photo), lit from below by the fire
@@ -198,8 +203,12 @@ vec3 tube(float i){float h=fract(i*.6180);return h<.34?vec3(1.0,.10,.42):h<.62?v
 float level(vec3 p){return (p.y+.35+.45*(vn(p.xz*.20)-.5)+.10*(vn(p.xz*.9)-.5))/GAP;}
 #endif
 #if WORLD==2
+// the bright net the waves throw on everything. Far away it would shrink to stripes, so there it gives way to wide soft patches, drawn out along the view
+float net(vec3 p,float l){if(l>75.)return .20;vec2 q=p.xz-SEA.xz/SEA.y*p.y;q+=.42*vec2(vn(q*.55+uTime*.13),vn(q*.55+9.-uTime*.11));float a=smoothstep(9.,26.,l),k=0.;
+  if(a<1.)k+=(caustic(q*.66)*1.25+caustic(mat2(.80,.60,-.60,.80)*q*.37+.31)*.75)*(1.-a);
+  if(a>0.)k+=mix(caustic(vec2(q.x*.26,q.y*.085)+.17)*.45+.08+.16*vn(q*vec2(.16,.06)+uTime*.05),.20,smoothstep(38.,75.,l))*a;return k;}
 // daylight on something under water. ao: 0 deep in a gap, sh: is it in the light
-vec3 sea(vec3 p,vec3 n,float ao,float sh){float l=length(p-uCam),k=.17;if(l<90.)k=mix(caustic((p.xz-SEA.xz/SEA.y*p.y)*mix(.62,.31,smoothstep(20.,40.,l))),.17,smoothstep(45.,90.,l));float lv=live(p+n*.1);sh*=lv;ao*=mix(.48,1.,lv);
+vec3 sea(vec3 p,vec3 n,float ao,float sh){float l=length(p-uCam),k=net(p,l);float lv=live(p+n*.1);sh*=lv;ao*=mix(.48,1.,lv);
   vec3 L=mix(vec3(.050,.125,.165),vec3(.17,.40,.50),n.y*.5+.5)*(.18+.82*ao)+vec3(1.95,2.02,1.72)*max(dot(n,SEA),0.)*(.30+2.1*k)*sh*(.35+.65*ao);L+=vec3(.05,.16,.20)*(.3+.7*ao)*max(n.z,0.);return L*mix(vec3(1.),vec3(.20,.34,.60),uDark);}
 #endif
 // what solid things are made of. sheet: 1 for cut paper, ao: 0 deep in a gap, sh: is it in the light
@@ -275,10 +284,10 @@ vec3 ground(vec3 P,vec4 m,sampler2D mir,vec3 V,float shore){
   float fw=max(dot(N,normalize(vec3(uSun.x,.42,uSun.z))),0.);vec3 sc=vec3(.80,.84,.90)*(.86+.35*(texture2D(tM2,sq).r-.35))*mix(vec3(.40,.51,.70)*.9+vec3(1.35,.95,.62)*fw*fw*.62,vec3(.060,.092,.165)+vec3(.23,.30,.42)*max(dot(N,KEY),0.)*.8,uDark);
   return mix(c,sc,max(sn,st))*mix(mix(vec3(.42,.50,.66),vec3(.24,.30,.46),uDark),vec3(mix(1.,1.18,uDark)),min(live(P),mix(shade(P+vec3(0.,.05,0.)),1.,uDusk)));
 #elif WORLD==2
-  float sm=smoothstep(30.,6.,l),rq=p.y*5.2+p.x*1.1+2.4*vn(p*.55)+.9*vn(p*1.9),h=sin(rq),am=smoothstep(.25,.65,vn(p*.21+5.)),fd=smoothstep(26.,6.,l);vec2 t=texture2D(tM2N,p*.55).xy*2.-1.,t2=texture2D(tM2N,p.yx*.13).xy*2.-1.;
-  vec3 n=normalize(vec3(-cos(rq)*.16*sm*am+t.x*.55*fd+t2.x*.5,1.,-cos(rq)*.75*sm*am+t.y*.55*fd+t2.y*.5)),s=mix(texture2D(tM2,p*.13).rgb,texture2D(tM2,p*.55).rgb,.25+.75*fd);s=mix(vec3(dot(s,vec3(.33))),s,.7)*vec3(2.55,2.50,2.35)*(.84+.18*h*sm*am)*(.72+.5*vn(p*.13+2.));
+  vec2 bn=vec2(vn(p*.23+2.),vn(p*.23+8.))-.5;float sm=smoothstep(17.,4.,l),rq=dot(p,vec2(3.1,5.6))+7.*bn.x+2.6*vn(p*.85)+1.1*vn(p*2.3),h=sin(rq),am=smoothstep(.38,.68,vn(p*.31+5.)),fd=smoothstep(24.,5.,l);vec2 t=texture2D(tM2N,p*.55).xy*2.-1.,t2=texture2D(tM2N,p.yx*.13).xy*2.-1.;
+  vec3 n=normalize(vec3(-cos(rq)*.24*sm*am+t.x*.60*fd+t2.x*.42+bn.x*.35,1.,-cos(rq)*.42*sm*am+t.y*.60*fd+t2.y*.42+bn.y*.35)),s=mix(texture2D(tM2,p*.13).rgb,texture2D(tM2,p*.55).rgb,.25+.75*fd);s=mix(vec3(dot(s,vec3(.33))),s,.7)*vec3(2.45,2.34,2.08)*(.88+.12*h*sm*am)*(.66+.6*vn(p*.13+2.));
   s*=1.+(vn(p*95.)-.5)*.32*smoothstep(6.,1.5,l);float rb=smoothstep(.56,.66,fbm(p*.42+3.)+.30*shore);if(rb>0.){vec3 q=texture2D(tM1N,p*.40).xyz;s=mix(s,texture2D(tM1,p*.40).rgb*1.35*(.5+.5*q.z),rb);n=normalize(mix(n,vec3((q.x*2.-1.)*1.4,1.,(q.y*2.-1.)*1.4),rb));}       // rippled sand, with rubble from the reef
-  s*=sea(P,n,1.,.12+.88*shade(P+vec3(0.,.05,0.)))*1.05;vec3 rip=ripples(p);return s*(1.+max(rip.z,0.)*.8);
+  s*=sea(P,n,1.,.30+.70*shade(P+vec3(0.,.05,0.)))*1.05;vec3 rip=ripples(p);s*=1.+max(rip.z,0.)*.8;return mix(s,mood(-V)*1.25,smoothstep(16.,95.,l));       // far off the sand is lost in the blue
 #elif WORLD==3
   float t=uTime*.055,f1=fract(t),f2=fract(t+.5),k=abs(f1*2.-1.);vec2 q=p*vec2(.115,.085)+.10*vec2(vn(p*.22),vn(p*.22+7.)),d=vec2(.05*(vn(p*.15)-.5),.34);                                    // the crust slides down the river; two copies take turns
   vec3 A=mix(texture2D(tM1,q+d*(f1-.5)).rgb,texture2D(tM1,q+d*(f2-.5)+.47).rgb,k),NA=mix(texture2D(tM1N,q+d*(f1-.5)).xyz,texture2D(tM1N,q+d*(f2-.5)+.47).xyz,k);

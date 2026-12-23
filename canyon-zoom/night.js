@@ -159,14 +159,17 @@ void main(){int i=int(iS.x+.5);vec4 b=uB[i],q=uBC[i];float t=uTime-b.w,on=step(0
   float s=(.10+.20*iS.w*iS.w)*(.7+.5*z);vec3 vr=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),vu=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);
   if(iS.w<.022){c=b.xyz;s=z*2.6;}                        // a soft flash in the middle
   vP=c+(vr*position.x+vu*position.y)*s*on;vQ=position.xy;vC=hue(q.rgb)*uNight*on*(iS.w<.022?exp(-t*2.4)*.7:exp(-t*.9)*smoothstep(3.4,2.2,t)*(.65+.5*sin(uTime*9.+iS.y*60.))*1.5);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
-const weatherVS = `attribute vec4 iS;varying vec2 vQ;varying vec4 vC;uniform float uTime,uKind,uAmt,uDark;void main(){
-  vec3 box=vec3(26.,18.,26.),e=cameraPosition,p=iS.xyz*box;float w=iS.w*6.2832,k=uKind,big=iS.w*iS.w*iS.w;
-  p+=k<1.5?vec3(uTime*(1.1+iS.w)+sin(uTime*.5+w)*.6,-uTime*(1.0+.8*iS.w),cos(uTime*.4+w)*.6+uTime*.5):k<2.5?vec3(sin(uTime*1.3+w)*.25,uTime*(.18+1.3*big),cos(uTime*1.1+w)*.25):vec3(sin(uTime*.7+w)*.9+uTime*.3,uTime*(.7+1.1*iS.w),cos(uTime*.6+w)*.9);
-  p=e+mod(p-e,box)-box*.5;float l=length(p-e),s=(k<1.5?.018+.032*iS.w*iS.w:k<2.5?.014+.075*big:.012+.026*iS.w*iS.w)*step(fract(iS.w*71.3),uAmt);
+const weatherVS = `attribute vec4 iS;varying vec2 vQ;varying vec4 vC;varying float vB;uniform float uTime,uKind,uAmt,uDark;void main(){
+  vec3 box=vec3(26.,18.,26.),e=cameraPosition,p=iS.xyz*box;float w=iS.w*6.2832,k=uKind,big=iS.w*iS.w*iS.w;bool sea=k>1.5&&k<2.5;vB=sea&&iS.w>.62?1.:0.;float z=(iS.w-.62)/.38;z*=z;
+  if(vB>.5){                                              // bubbles rise in strings from a few places in the sand, small ones slowly, large ones fast and swaying
+    float c=floor(iS.x*7.),y=iS.y*18.+uTime*(.55+1.1*z);vec2 at=fract(vec2(c*.618+.13,c*.414+.37));p=vec3(at.x*26.+(iS.z-.5)*1.1+sin(y*1.7+w)*(.06+.22*z),y,at.y*26.+(fract(iS.z*7.3)-.5)*1.1+cos(y*1.4+w)*(.06+.22*z));}
+  else p+=k<1.5?vec3(uTime*(1.1+iS.w)+sin(uTime*.5+w)*.6,-uTime*(1.0+.8*iS.w),cos(uTime*.4+w)*.6+uTime*.5):sea?vec3(sin(uTime*.23+w)*.5+uTime*.05,sin(uTime*.31+w*3.)*.3-uTime*.03,cos(uTime*.27+w)*.5):vec3(sin(uTime*.7+w)*.9+uTime*.3,uTime*(.7+1.1*iS.w),cos(uTime*.6+w)*.9);
+  p=e+mod(p-e,box)-box*.5;float l=length(p-e),s=(k<1.5?.018+.032*iS.w*iS.w:vB>.5?.010+.034*z:sea?.006+.012*iS.w:.012+.026*iS.w*iS.w)*step(fract(iS.w*71.3),uAmt);
   vec3 r=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),u=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);vQ=position.xy;
-  float f=smoothstep(.5,2.,l)*smoothstep(13.,8.,l);vC=k<1.5?vec4(mix(vec3(.98),vec3(.60,.72,.98),uDark),.9*f):k<2.5?vec4(vec3(.45,.95,1.)*mix(1.,.6,uDark),f*.8):vec4(iS.w<.35?vec3(.05,.045,.045):vec3(3.4,.90,.13)*(.5+.5*sin(uTime*5.+w*9.)),f);
-  gl_Position=projectionMatrix*viewMatrix*vec4(p+(r*position.x+u*position.y)*s,1.);}`;
-const weatherFS = `precision highp float;varying vec2 vQ;varying vec4 vC;uniform float uKind;void main(){float r=length(vQ);float a=uKind>1.5&&uKind<2.5?smoothstep(1.,.88,r)*(.10+.75*smoothstep(.55,.95,r)+smoothstep(.30,.15,length(vQ-vec2(-.35,.4)))):smoothstep(1.,.1,r);if(a*vC.a<.01)discard;gl_FragColor=vec4(vC.rgb,a*vC.a);}`;
+  float f=smoothstep(.5,2.,l)*smoothstep(13.,8.,l);vC=k<1.5?vec4(mix(vec3(.98),vec3(.60,.72,.98),uDark),.9*f):vB>.5?vec4(vec3(.62,.98,1.)*mix(1.,.5,uDark),f):sea?vec4(vec3(.55,.85,.80)*mix(1.,.6,uDark),.42*f):vec4(iS.w<.35?vec3(.05,.045,.045):vec3(3.4,.90,.13)*(.5+.5*sin(uTime*5.+w*9.)),f);
+  float q=vB>.5?.16*sin(uTime*7.+w*5.)*smoothstep(.1,.6,z)-.10*z:0.;gl_Position=projectionMatrix*viewMatrix*vec4(p+(r*position.x*(1.-q)+u*position.y*(1.+q))*s,1.);}`;
+// a bubble is a mirror for the bright surface above: light on top, a thin rim, nearly nothing in the middle
+const weatherFS = `precision highp float;varying vec2 vQ;varying vec4 vC;varying float vB;void main(){float r=length(vQ);float a=smoothstep(1.,.1,r);if(vB>.5){float in_=smoothstep(1.,.86,r);a=in_*(.05+.34*smoothstep(.62,.97,r)*(.45+.55*vQ.y)+.62*smoothstep(.34,.0,abs(r-.70))*smoothstep(.35,.95,vQ.y/max(r,.01))+.16*smoothstep(.22,.0,abs(r-.72))*smoothstep(-.5,-1.,vQ.y/max(r,.01)));}if(a*vC.a<.01)discard;gl_FragColor=vec4(vC.rgb,a*vC.a);}`;
 const flyVS = n => `attribute vec4 iS;varying vec3 vP,vC,vN;uniform vec4 uF[${n}];uniform float uTime;
 void main(){int i=int(iS.x+.5);vec4 b=uF[i];float t=uTime-b.w,on=step(0.,t)*step(t,6.),a=iS.y*6.2832,e=1.-exp(-t*1.4);
   float an=a+t*(.5+iS.w)*(iS.z>.5?1.:-1.);vec3 c=b.xyz+vec3(cos(a),0.,sin(a))*(.3+1.6*iS.w)*e+vec3(cos(an),0.,sin(an))*.7*e+vec3(0.,t*(.35+.5*iS.z)+.18*sin(t*5.+a*3.),0.);
