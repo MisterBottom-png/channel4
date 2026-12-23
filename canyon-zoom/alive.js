@@ -30,7 +30,7 @@ vec3 live(vec3 c,vec2 I,float S,vec3 P,float sky,float w_){
     vec3 co=mix(vec3(.75,.16,.24),mix(vec3(.85,.45,.12),vec3(.38,.18,.62),step(.5,fract(floor(I.x*.006)*.37))),step(.4,fract(floor(I.y*.0075+I.x*.003)*.61)));rk=mix(rk,co*(.04+leaf*(.15+1.1*e)),bush*.9);
     vec3 sd=rockTex(tM2,R*vec2(.5,.6),S);vec3 wt=vec3(.27,.46,.38)*(.55+.55*vn(vec2(Q.x*2.,Q.y*5.+sin(Q.x*2.))))*(.6+.6*l)*(sd*1.6+.35)+vec3(.35,.6,.5)*(wat>0.?caustic(R*vec2(.9,.7)):0.)*.8;
     float an=atan(I.x-800.,I.y-150.),ry=smoothstep(.42,.9,vn(vec2(an*9.,uTime*.12)))*.6+smoothstep(.5,.9,vn(vec2(an*23.,uTime*.2+5.)))*.4;vec3 s=mix(vec3(.014,.25,.42),vec3(.012,.17,.33),smoothstep(200.,720.,I.y))*(.86+.22*dot(c,vec3(.4,.4,.2)))+vec3(.45,.90,.92)*exp(-r*r*34.)*.75+vec3(.06,.22,.25)*ry;
-    o=mix(mix(rk,wt,wat),s,sk);o=mix(o,vec3(.016,.19,.33),(1.-exp(-max(S-4.,0.)*.040))*.80*(1.-sk));o+=vec3(.05,.17,.18)*ry*(1.-sk)*smoothstep(1100.,300.,I.y);
+    o=mix(mix(rk,wt,wat),s,sk);o=mix(o,vec3(.016,.19,.33),(1.-exp(-max(S-4.,0.)*.040))*.80*(1.-sk));o+=vec3(.05,.17,.18)*ry*(1.-sk)*smoothstep(1100.,500.,I.y)*smoothstep(300.,520.,I.y);
   }else if(w_<3.5){                                        // fire
     float k=(rock?dot(onRock(tM2,I,S),vec3(.33)):0.)/.16;vec3 rk=vec3(.060,.046,.042)*k*(.08+1.0*e)*(1.+tn.x*.7+tn.y*.5);float low=smoothstep(500.,1250.,I.y);rk+=vec3(1.2,.22,.025)*e*e*.13*(.35+low)+vec3(1.0,.19,.025)*warm*e*.22;
     float cr=smoothstep(.030,.0,abs(vn(I*vec2(.022,.013)+vn(I*.045)*.9)-.5))*smoothstep(.50,.75,vn(I*.007+4.));rk+=vec3(2.4,.42,.04)*cr*cr*(.5+.5*vn(I*.02+uTime*.3))*(.3+low);rk=mix(rk,vec3(3.0,.62,.07)*pow(leaf,2.)*(.15+e)*(.4+.9*vn(I*.11+vec2(0.,uTime*1.4))),bush*.85);
@@ -49,6 +49,6 @@ vec3 live(vec3 c,vec2 I,float S,vec3 P,float sky,float w_){
 float noSky(vec2 I,float S){if(S>17.&&I.y<425.||S>5.7&&I.y<455.&&I.x>450.&&I.x<1095.)return 0.;return S<9.?1.:1.-smoothstep(.45,.75,texture2D(tMask,vec2(I.x,1600.-I.y)/1600.).g);}
 // the far sheets give way to the big world first, then the near ones, while you fly through them
 float giveWay(vec2 I,float S){
-  if(uGone<=0.)return 1.;float r=length(I/800.-1.),t=S>17.?smoothstep(1.0,2.7,uGone+smoothstep(.45,.85,r)*1.3):S>9.95?smoothstep(1.6,3.3,uGone):S>5.69?smoothstep(2.3,4.0,uGone):smoothstep(2.6,4.4,uGone+smoothstep(.70,.94,r)*2.0);if(t<=0.)return 1.;
+  if(uGone<=.9)return 1.;float r=length(I/800.-1.),t=S>17.?smoothstep(1.0,2.7,uGone+smoothstep(.45,.85,r)*1.3):S>9.95?smoothstep(1.6,3.3,uGone+smoothstep(.55,.90,r)*1.3):S>5.69?smoothstep(2.1,3.7,uGone+smoothstep(.55,.90,r)*1.5):smoothstep(2.3,4.2,uGone);if(t<=0.)return 1.;
   float n=vn(I*.007)*.55+vn(I*.023+5.)*.30+vn(I*.08)*.15;return 1.-smoothstep(-.16,.16,t*1.5-.25-n*.85-.12*(1.-r));}
 `;

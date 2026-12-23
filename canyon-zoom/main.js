@@ -532,19 +532,15 @@ void main(){
   bool here=cutHere(vI);float go=giveWay(vI,vS)*smoothstep(.25,.9,vD);if(go<.004||here&&uCut.x>.999&&uCut.z>.999&&(go*=noSky(vI,vS))<.004)discard;vec3 al=here?mix(c,live(c,vI,vS,vP,0.,uRound),uCut.z):c;wood(c,a,al,vI,vS,uRound);if(gWood<1.&&(uCut.x<=.999||uCut.z<=.999))a*=mix(1.,noSky(vI,vS),(1.-gWood)*uCut.z);a*=go;if(a<.004)discard;
   gl_FragColor=vec4(c,a);
 }`;
-const wallFS = COMMON + `uniform float uA,uNight,uTear;varying vec3 vP;
+const wallFS = COMMON + `uniform float uA,uNight,uHole;uniform vec3 uSpill;varying vec3 vP;
 vec3 unfilm(vec3 y){vec3 A=2.51-y*2.43,B=.03-y*.59,C=-y*.14;return (-B+sqrt(max(B*B-4.*A*C,0.)))/(2.*A);}
 vec3 wallCol(vec2 p){
   float v=clamp(p.y*.5+.5,0.,1.);
   vec3 c=mix(vec3(.002,.004,.012),vec3(.030,.047,.068),smoothstep(.15,1.05,v));c+=vec3(.10,.135,.155)*exp(-dot((p-vec2(.12,1.02))*vec2(.85,1.25),(p-vec2(.12,1.02))*vec2(.85,1.25))*2.2);
   c+=(hash(gl_FragCoord.xy)-.5)*.0012;return unfilm(max(c,0.));
 }
-void main(){vec2 p=vP.xy;float r=length(p);if(r<.900)discard;
-  if(uTear>0.){                                           // you are being pulled in: the dark board around the picture is wood too, and splits along its grain, from the ring outward
-    float b=vn(p*vec2(1.6,4.))*.5,lo=vn(vec2(p.x*1.5,p.y*7.+b)),mi=vn(vec2(p.x*4.,p.y*26.+b*5.)),hi=vn(vec2(p.x*11.,p.y*120.+b*18.)),k=r-.86-uTear*3.1+((lo-.5)*1.5+(mi-.5)*.55+(hi-.5)*.16)*min(uTear*3.,1.)*(.35+uTear*.5);
-    if(k<0.)discard;float px=fwidth(r)*1.2,band=.030+.045*uTear;
-    vec3 w=mix(vec3(.60,.38,.19),vec3(.95,.70,.42),hi)*(.55+.6*mi);w=pow(w,vec3(1.5))*mix(.35,1.,smoothstep(0.,band*.5,k));vec3 c=mix(unfilm(w),wallCol(p)*(1.-.5*exp(-(k-band)*9.)),smoothstep(band*(.5+hi*.9),band*(.6+hi*.9)+px,k));
-    gl_FragColor=vec4(c,smoothstep(0.,px,k));return;}
+void main(){vec2 p=vP.xy;float r=length(p);if(r<uHole)discard;
+  if(uNight<=0.){gl_FragColor=vec4(wallCol(p)+uSpill*(exp(-(r-uHole)*7.)*.75+exp(-(r-uHole)*2.)*.25),uA);return;}      // the light from inside falls on the wall around the picture
   float edge=.9+(1.-uNight)*17.;                         // coming home, the wall grows out from around the carving
   gl_FragColor=vec4(wallCol(p),uA*(uNight>0.?1.-smoothstep(edge-7.,edge,r):1.));}`;
 const backFS = COMMON + SKY + ALIVE + carve.WOOD + `uniform float uFlat,uRound;varying vec3 vP;void main(){if(length(vP.xy)>40.5)discard;vec3 v=normalize(vP),w=v;float az=atan(v.x,-v.z)/6.2831853,el=max(degrees(asin(clamp(v.y,-1.,1.)))-3.,-.5);
@@ -639,7 +635,7 @@ async function buildPicture() {                          // the picture's layers
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('aS', new THREE.BufferAttribute(S, 1)); g.setIndex(ix);
     const m = new THREE.Mesh(g, mat(paperVS, paperFS, { tP: u(T['L' + i]), uKeep: u(i === 0 ? 1 : 0), uRect: u(new THREE.Vector4(L.x0, L.y0, L.x1, L.y1)) }, { transparent: true, side: THREE.DoubleSide })); m.renderOrder = 10 - i; m.frustumCulled = false; paper.add(m); return m;
   });
-  { const z = 5.2, g = new THREE.PlaneGeometry(1600, 1600); wall = new THREE.Mesh(g, mat(`varying vec3 vP;void main(){vP=position/${(HALF * z).toFixed(4)};gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`, wallFS, { uA: u(1), uTear: u(0) }, { transparent: true })); wall.position.z = -z; wall.renderOrder = 9.5; paper.add(wall);
+  { const z = 5.2, g = new THREE.PlaneGeometry(1600, 1600); wall = new THREE.Mesh(g, mat(`varying vec3 vP;void main(){vP=position/${(HALF * z).toFixed(4)};gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`, wallFS, { uA: u(1), uHole: u(.9), uSpill: u(new THREE.Vector3()) }, { transparent: true })); wall.position.z = -z; wall.renderOrder = 9.5; paper.add(wall);
     back = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), mat(carve.WOODV + `varying vec3 vP;uniform float uFlat;void main(){vP=vec3(position.xy,-90.);vec3 q=vP;q*=pow(90./5.2,uFlat-1.);q=dropped(q);gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}`, backFS, { tSky: u(T.sky), tPic: u(T.L4), uPic: u(1), uPicR: skyDome.material.uniforms.uPicR }, { transparent: true })); back.renderOrder = 1; back.frustumCulled = false; paper.add(back);
     }
   cut = carve.build({ mat, U, COMMON, HALF, calm, phone, sound });
@@ -753,10 +749,12 @@ const height = s => -1.25 * smooth(2, 12, s) + .9 * smooth(38, 62, s) + 1.9 * sm
 const center = q => { let a = 0; for (const o of [-3, -1.5, 0, 1.5, 3]) a += riverAt(river.c, q + o); return a / 5; };
 const eye = new THREE.Vector3(), look = new THREE.Vector3(), mouse = { x: 0, y: 0, sx: 0, sy: 0 };
 let W = 0, H = 0, dpr = 1, p = 0, want = 0, rush = 0;   // rush: 0 to 1, how fast the visitor is flying
+const RIMZ = 5.7, SPILL = [[1.5, .66, .18], [.55, .85, 1.15], [.06, .55, .70], [1.7, .34, .05], [.80, .30, 1.25]];      // how far away the wall around the picture counts as being (as deep as the picture's edge goes), and the light that falls out of the picture in each round
 function stage(s, dark) {                               // what is on show, by day or by night
-  paper.visible = s < 4.4 || dark; wall.visible = s < 2.05 || dark; back.visible = true;
+  paper.visible = s < 4.4 || dark; wall.visible = s < 2.65 || dark; back.visible = true;
   layers.forEach((l, i) => l.visible = i < 4);
-  wall.material.depthTest = wall.material.depthWrite = !dark;
+  wall.material.depthTest = wall.material.depthWrite = false; const z = dark ? 5.2 : RIMZ; wall.position.z = -z; wall.scale.setScalar(z / 5.2); wall.material.uniforms.uHole.value = dark ? .9 : .892;      // by day the wall sits as deep as the picture's edge goes and is drawn over it, so nothing shows between the two while you fly in
+  const k = dark ? 0 : .10 * lit * Math.max(smooth(0, .3, cut.share), smooth(.05, 1, s)); wall.material.uniforms.uSpill.value.set(...SPILL[which]).multiplyScalar(k);
 }
 function place(p) {
   const s = along(p), a = W / H, start = a >= 1 ? .5 : .5 / a, dark = s >= RING;
@@ -764,13 +762,13 @@ function place(p) {
   const on = smooth(4, 13, s), cx = center, turn = smooth(which === 2 ? 7 : 5, 20, s), T = calm ? 0 : U.uTime.value;
   eye.set(cx(s) * on, height(s), -s); const f = 9 + s * .07;
   look.set(cx(s + f) * on * .85, height(s) * .8 + height(s + f) * .2 + .4 * smooth(10, 40, s) + 5.2 * smooth(112, 158, s) - 3.6 * smooth(172, 210, s), -s - f);
-  const m = 1 - .6 * smooth(3, 10, s), into = s * (1 - smooth(3.6, 14, s)) * HALF; eye.x += mouse.sx * .32 * m + cut.hole.x * into; eye.y = Math.max(eye.y + mouse.sy * .22 * m - cut.hole.y * into, -1.9);      // through the middle of the hole, wherever you cut it
+  const m = 1 - .6 * smooth(3, 10, s), into = s * (1 - smooth(3.6, 14, s)) * HALF; eye.x += mouse.sx * .32 * m + .3 * cut.hole.x * into; eye.y = Math.max(eye.y + mouse.sy * .22 * m - .3 * cut.hole.y * into, -1.9);      // a little toward the hole, wherever you cut it
   const lean = (cx(s + f) - cx(s)) * .030 * on + .10 * dip(s, 92, 13) * -1 + .09 * dip(s, 118, 12) + .16 * dip(s, 196, 12)
     + (which === 2 ? .035 * Math.sin(T * .5) * turn : which === 4 && !calm ? .30 * Math.sin(s * .075) * turn * (1 - smooth(160, 200, s)) : 0);   // lean into the turns
   camera.position.copy(eye); camera.up.set(Math.sin(lean), Math.cos(lean), 0); camera.lookAt(look);
   const end = a >= 1 ? (a > 1.5 ? .46 : .55) : Math.min(.62, .5 / a), last = a >= 1.25 ? .53 : Math.min(.95, .52 / a), t0 = start + (end - start) * smooth(2, 16, s);
   lens(t0 + (last - t0) * smooth(118, 160, s) + .28 * smooth(180, 214, s), a);
-  U.uFlat.value = 1; wall.material.uniforms.uA.value = 1; wall.material.uniforms.uTear.value = clamp((s - .45) / 1.6) ** 1.25; U.uNight.value = 0;
+  U.uFlat.value = 1; wall.material.uniforms.uA.value = 1 - smooth(2.2, 2.6, s); U.uNight.value = 0;      // it is gone before the front sheet of the picture dissolves
   if (night) night.dusk.visible = s > 100 && (which === 0 || which === 2); U.uGrow.value.set(999, 1);
   U.uCut.value.set(smooth(.02, 1.1, s), 1, lit, 0); U.uGone.value = s; U.uRound.value = which;
   for (const o of farSide) o.visible = true; for (const o of bay.rocks) o.visible = s > 60; for (const o of bay.falls) o.visible = s > 60;
@@ -789,7 +787,7 @@ function placeNight(d, a, start) {
   look.set((-x * k * .75 + near * .45) * far, (height(f) * .2) * (1 - far) + (y - y * k * .55 + tilt * 9 * smooth(12, 40, d) + night.lift * 9) * far, d - f);
   const lean = -near * .055 * far; camera.position.copy(eye); camera.up.set(Math.sin(lean), Math.cos(lean), 0); camera.lookAt(look);
   const wide = a >= 1 ? .60 : Math.min(.84, .5 / a), door = (a >= 1.25 ? .53 : Math.min(.95, .52 / a)) + .28; lens(start + (wide + (door - wide) * smooth(96, 120, d) - start) * smooth(2, 30, d), a);
-  U.uDusk.value = 0; U.uDark.value = smooth(92, 192, END - d); U.uFar.value = 0; U.uReach.value = 999; U.uTurn.value = 1; U.uRes.value.z = 2; U.uUnder.value.w = 0; U.uFlat.value = .02; U.uCut.value.set(0, 0, 1, 0); U.uGone.value = 0; wall.material.uniforms.uA.value = 1; wall.material.uniforms.uTear.value = 0; U.uNight.value = smooth(1.2, 17, d); U.uReal.value = smooth(10, 40, d); skyDome.material.uniforms.uPic.value = 0;
+  U.uDusk.value = 0; U.uDark.value = smooth(92, 192, END - d); U.uFar.value = 0; U.uReach.value = 999; U.uTurn.value = 1; U.uRes.value.z = 2; U.uUnder.value.w = 0; U.uFlat.value = .02; U.uCut.value.set(0, 0, 1, 0); U.uGone.value = 0; wall.material.uniforms.uA.value = 1; U.uNight.value = smooth(1.2, 17, d); U.uReal.value = smooth(10, 40, d); skyDome.material.uniforms.uPic.value = 0;
 }
 
 /* ---------- drawing ---------- */
@@ -841,8 +839,8 @@ function shoreline() { const m = camera.matrixWorld.elements, e = camera.project
 let shown = -1;
 function frame(time) {
   U.uTime.value = time; const now = along(p), dark = now >= RING; spot = now; light(false);
-  if (!whole || now < .05 && (!cut.holes || !lit) || now < .3 && cut.holes && shown === which) { place(p); U.uRes.value.set(RT.main.width, RT.main.height, 2); gl.setRenderTarget(RT.main); gl.clear(); board(); return finish(now, false); }      // nothing but the picture to see
-  shown = now < .3 ? which : -1;                            // the world behind the picture is drawn once as soon as there is a hole, so that nothing stutters when it comes into view
+  if (!whole || now < .05 && (!cut.holes || !lit) || now < .9 && cut.holes && shown === which) { place(p); U.uRes.value.set(RT.main.width, RT.main.height, 2); gl.setRenderTarget(RT.main); gl.clear(); board(); return finish(now, false); }      // nothing but the picture to see
+  shown = now < .9 ? which : -1;                            // the world behind the picture is drawn once as soon as there is a hole, so that nothing stutters when it comes into view
   if (now < RING) extra.move(which, now, 200, time, dream, shift());
   const joined = !dark && now > 128, far = joined ? smooth(128, 188, now) : -1; if (!dark) behind(far);
   if (joined) {                                           // the canyon first, then the land behind the stone ring wherever the rock leaves it open, then water, haze and spray
