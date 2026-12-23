@@ -97,7 +97,8 @@ Pictures from the browser tests land in `tests/pictures/`.
 - `src/view.js`: where the view stands in each part of the story.
 - `src/files.js`: where the files are. `tools/build_one_file.mjs`: the one-file version.
 - `src/guide.js`: shows what to do without words. `src/gallery.js`: gallery mode.
-- `src/camera.js`, `tracker.js`, `handpose.js`: from the camera to a hand pose.
+- `src/camera.js`, `tracker.js`, `reader.js`, `handpose.js`: from the camera to a
+  hand pose. `tools/reader/`: how the reader was filmed and trained.
 - `src/main.js`: starts everything and runs the frame loop.
 - `models/`: made by `tools/build_models.py` from MakeHuman files. The first
   lines of that script say which files it needs.

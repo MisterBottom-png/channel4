@@ -167,6 +167,7 @@ async function start() {
   function openPuppet() {
     side = makeSide();
     play.puppetMode(true);
+    camera.wide(true);
     shown.take(); shown.take();
     document.body.classList.add('front');
     leave.hidden = false;
@@ -185,6 +186,7 @@ async function start() {
     playing = false;
     if (!['off', 'failed'].includes(camera.state)) camera.stop();
     play.puppetMode(false);
+    camera.wide(false);
     shown.take(); shown.take();
     document.body.classList.remove('front');
     turnRound();

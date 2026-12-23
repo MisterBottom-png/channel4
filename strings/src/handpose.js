@@ -1,52 +1,43 @@
 // 21 points on a real hand -> HandPose. No camera here, so it can be tested.
 import { CAMERA } from './settings.js';
 import { clamp } from './math.js';
+import { readHand } from './reader.js';
 
-const MCP = [5, 9, 13, 17];                 // where the four fingers begin
+const PALM = [0, 5, 9, 13, 17];
 const ramp = ([from, to], v) => clamp((v - from) / (to - from), 0, 1);
-
 const degrees = (a) => a * 180 / Math.PI;
 const wrap = (d) => d - 360 * Math.round(d / 360);
 
-// Where the palm is (0 to 1), how far it leans and how far it is turned about
-// its own length (degrees, 0 when it faces the camera or has its back to it).
-// As in a mirror: right stays right. All of it is read from the picture. The
-// library also guesses the hand in 3D, but that turns when only a finger curls.
-export function stance({ points, width, height }) {
-  const p = (k) => [points[k].x * width, points[k].y * height, points[k].z * width];
-  const mean = (list, axis) => list.reduce((s, k) => s + p(k)[axis], 0) / list.length, palm = [0, ...MCP];
-  const wrist = p(0), right = wrist[0] - mean(MCP, 0), up = wrist[1] - mean(MCP, 1);
-  const a = p(5), b = p(17), size = Math.hypot(right, up) || 1;
-  // Across the palm, in the direction the hand is held.
-  const across = ((b[0] - a[0]) * up + (a[1] - b[1]) * right) / size;
-  return { x: mean(palm, 0) / width, y: mean(palm, 1) / height, tilt: degrees(Math.atan2(right, up)),
-    turn: degrees(Math.atan2((a[2] - b[2]) * (across < 0 ? -1 : 1), Math.abs(across))) };
+// Where the palm is (0 to 1), how far it leans, and how far it is turned about
+// its own length (degrees; 0 when its back faces the camera, 180 when the palm
+// does, 90 from the side). As in a mirror: right stays right. `sure` is false
+// when the fingers point at the camera: then nobody can tell lean and turn.
+export function stance({ points }, { up, back }) {
+  const mean = (axis) => PALM.reduce((s, k) => s + points[k][axis], 0) / PALM.length;
+  // What of "toward the camera" is left across the hand, and the direction beside it.
+  const flat = Math.hypot(up[0], up[1]), ahead = up.map((v, i) => (i === 2 ? 1 : 0) - up[2] * v);
+  const beside = [up[1] * ahead[2] - up[2] * ahead[1], up[2] * ahead[0] - up[0] * ahead[2], up[0] * ahead[1] - up[1] * ahead[0]];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  return { x: mean('x'), y: mean('y'), tilt: degrees(Math.atan2(-up[0], -up[1])), turn: degrees(Math.atan2(dot(back, beside), dot(back, ahead))), sure: flat > CAMERA.flat };
 }
 
-// How far out the thumb and each finger are, in the picture. A curled one is
-// nearer to the wrist.
-export function reaches({ points, width, height }) {
-  const p = (k) => [points[k].x * width, points[k].y * height];
-  const far = (a, b) => { const [ax, ay] = p(a), [bx, by] = p(b); return Math.hypot(ax - bx, ay - by); };
-  const wide = far(5, 17), size = Math.max(far(0, 9), far(0, 5), far(0, 17), wide * 1.2) || 1;
-  return { out: [far(4, 17) / size, ...MCP.map((k) => far(k + 3, 0) / (far(k, 0) || 1))], long: far(0, 9) / (wide || 1) };
-}
-// Judges each finger against the same finger held straight, which it learns
-// from the visitor's own hand and keeps learning as the hand turns.
+// From how far each finger is bent to how far it pulls.
 export function makeFingers() {
-  let straight = null, curls = [0, 0, 0, 0, 0];
-  return function read(hand, dt) {
-    const { out, long } = reaches(hand);
-    if (long < CAMERA.flat) return curls;             // the fingers point at the camera: keep what was
-    const kind = (f) => (f ? 'finger' : 'thumb'), limit = (v, f) => clamp(v, ...CAMERA.straight[kind(f)]);
-    straight = out.map((v, f) => {
-      const now = limit(v, f), old = straight?.[f] ?? now;
-      return old + (now - old) * (1 - Math.exp(-dt / (now > old ? CAMERA.opens : CAMERA.closes)));
+  let straight = null;
+  return function read(bends, dt) {
+    // Nobody holds all fingers quite straight: learn this visitor's own rest.
+    straight = bends.map((b, f) => {
+      const old = straight?.[f] ?? clamp(b, 0, CAMERA.rest / 2), now = b > CAMERA.rest ? old : Math.max(b, 0);   // a pull is no rest
+      return old + (now - old) * (1 - Math.exp(-dt / (now < old ? CAMERA.opens : CAMERA.closes)));
     });
-    curls = out.map((v, f) => ramp(CAMERA[kind(f)], v / straight[f]));
-    // From the side a straight thumb looks curled, so it does not count there.
-    curls[0] *= ramp(CAMERA.thumbSeen, Math.abs(stance(hand).turn));
-    return curls;
+    const curls = bends.map((b, f) => { const [from, to] = CAMERA[f ? 'finger' : 'thumb']; return ramp([straight[f] + from, to], b); });
+    // A finger takes its neighbours along, whether one wants it or not. That
+    // part is not meant, so it does not count. In a closing fist all are meant.
+    const apart = 1 - ramp(CAMERA.fist, Math.min(...curls.slice(1)));
+    return curls.map((c, f) => {
+      const along = apart * CAMERA.along[f].reduce((most, part, n) => Math.max(most, part * curls[n]), 0);
+      return clamp((c - along) / (1 - along), 0, 1);
+    });
   };
 }
 
@@ -68,8 +59,8 @@ function calm([steady, quick, slack]) {
 // Call `see(hand, time)` for every picture. `hand` is null when there is none.
 export function makeHandReader() {
   const pose = { x: 0, y: 0, tilt: 0, turn: 0, curls: [0, 0, 0, 0, 0], present: false, quick: true };
-  let start = null, samples = 0, filters = null, fingers = makeFingers(), last = 0, seen = -Infinity, missed = 0;
-  function forget() { start = null; samples = 0; filters = null; fingers = makeFingers(); }
+  let start = null, held = null, zero = 0, full = CAMERA.turn[0], samples = 0, filters = null, fingers = makeFingers(), last = 0, seen = -Infinity, missed = 0;
+  function forget() { start = held = null; samples = 0; filters = null; fingers = makeFingers(); }
   // How far from the middle, -1 to 1. The middle moves along when the hand goes
   // past the full way, so it answers at once on the way back.
   function from(axis, k, value) {
@@ -85,18 +76,24 @@ export function makeHandReader() {
       if (time - seen > CAMERA.forget && missed > 2) forget();
       return pose;
     }
-    const dt = clamp(time - last, 1 / 120, 0.2), now = stance(hand);
+    const dt = clamp(time - last, 1 / 120, 0.2), read = readHand(hand), now = stance(hand, read);
+    if (!now.sure && held) { now.tilt = held.tilt; now.turn = held.turn; }
+    held = now;
     last = seen = time;
     missed = 0;
-    // However the hand is held when it appears counts as straight.
+    // A hand that shows its palm or its back is straight, give or take how this
+    // visitor holds it. One that appears sideways is a hand turned sideways.
     start ??= { ...now };
     if (samples < CAMERA.learn) {
       samples++;
       for (const k of ['x', 'y']) start[k] += (now[k] - start[k]) / samples;
       for (const k of ['tilt', 'turn']) start[k] += wrap(now[k] - start[k]) / samples;
+      const flat = 180 * Math.round(start.turn / 180);
+      const off = start.turn - flat;
+      zero = flat + clamp(off, -CAMERA.off, CAMERA.off) * ramp([60, 35], Math.abs(off));
     }
     const raw = [from('x', 0, now.x), from('y', 1, now.y),
-      ...['tilt', 'turn'].map((k) => clamp(wrap(now[k] - start[k]) / CAMERA[k], -1, 1)), ...fingers(hand, dt)];
+      clamp(wrap(now.tilt - start.tilt) / CAMERA.tilt, -1, 1), clamp(wrap(now.turn - zero) / full, -1, 1), ...fingers(read.bends, dt)];
     filters ??= raw.map((_, i) => calm(CAMERA.calm[i < 2 ? 'place' : i < 4 ? 'turning' : 'fingers']));
     const out = raw.map((v, i) => filters[i](v, dt));
     [pose.x, pose.y, pose.tilt, pose.turn] = out;
@@ -104,7 +101,8 @@ export function makeHandReader() {
     pose.present = true;
     return pose;
   }
-  return { pose, see, forget };
+  // In puppet mode the hand turns further, and the figure as far as the hand.
+  return { pose, see, forget, wide(on) { full = CAMERA.turn[on ? 1 : 0]; } };
 }
 
 // Who leads the big hand: the camera, or fingers on the screen. Touching takes

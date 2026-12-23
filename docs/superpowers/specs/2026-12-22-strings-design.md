@@ -111,10 +111,18 @@ HandPose {
 **Camera.** MediaPipe Hand Landmarker finds 21 points on one hand, left or
 right. The view is mirrored, so moving right moves the big hand right.
 Distance from the camera is ignored, because one camera judges it badly.
-Place, lean, turn and curls are read from where the points are in the picture,
-not from the library's 3D guess, which turns when only a finger curls. Each
-finger is judged against the visitor's own straight finger. The hand should be
-held with the fingers up: pointing at the camera hides them.
+Place and lean are read from where the points are in the picture. Bends and turn
+come from three very small trained nets that judge together (`reader.js`). They
+learned from 41,600 pictures of our own 3D hand in random poses from all sides,
+where the right answers are known (`tools/reader/`). Rules by hand were not good
+enough: sideways, fingers hide each other, and the turn used to flip.
+
+- It works from the front, with palm or back to the camera, and turned fully
+  sideways. In puppet mode the figure turns as far as the hand.
+- A finger takes its neighbours along, whether one wants it or not. That part is
+  taken off, except in a closing fist.
+- Known limit: fully sideways, middle, ring and little finger cannot always be
+  told apart, because the camera does not see them.
 
 **Touch or mouse.** Drag the palm or empty space to move the hand. Drag the
 wrist sideways to turn it, up or down to tilt it. The slider, the scroll wheel
@@ -235,6 +243,7 @@ strings/
     camera.js     the camera: start, stop, messages
     tracker.js    finds the hand, in a worker
     handpose.js   21 points -> HandPose, and who leads: camera or touch
+    reader.js     the trained nets: bends and directions (reader-data.js: their numbers)
     pointer.js    touch and mouse -> HandPose
     controls.js   finger buttons, turn slider and keys
     handmath.js   HandPose -> big hand, post and string tie points

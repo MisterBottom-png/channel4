@@ -59,9 +59,9 @@ self.onmessage = async ({ data }) => {
       if (colours?.width !== width || colours.height !== height) colours = new ImageData(width, height);
       toColours(picture.format, new Uint8Array(bytes), picture.planes, width, height, colours.data);
     }
-    const { landmarks } = finder.detectForVideo(bytes ? colours : picture, time);
+    const { landmarks, worldLandmarks } = finder.detectForVideo(bytes ? colours : picture, time);
     if (!bytes) picture.close();
-    postMessage({ hand: landmarks.length ? { points: landmarks[0], width, height } : null, room: bytes }, bytes ? [bytes] : []);
+    postMessage({ hand: landmarks.length ? { points: landmarks[0], world: worldLandmarks[0], width, height } : null, room: bytes }, bytes ? [bytes] : []);
   } catch (e) {
     postMessage({ failed: String(e?.message ?? e) });
   }

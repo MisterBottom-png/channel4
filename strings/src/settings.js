@@ -20,7 +20,7 @@ export const HAND = {
   fingerRelease: 3,      // ...and opening again
   maxSpeed: 3.2,         // pose units per second
   // A real hand already moves smoothly, so the big hand can keep right up with it.
-  quick: { follow: 16, fingerPull: 14, fingerRelease: 9, maxSpeed: 7, wind: 6 },
+  quick: { follow: 26, fingerPull: 24, fingerRelease: 18, maxSpeed: 12, wind: 6 },
 };
 
 export const PUPPET = {
@@ -207,20 +207,23 @@ export const SOUND = {
 export const CAMERA = {
   middle: [[0.38, 0.62], [0.4, 0.64]],   // where the hand first shows is its middle, within this part of the picture
   reach: [0.22, 0.2],    // how far from there is the full way
-  turn: 40, tilt: 34,    // degrees of turning for the full way
-  // Fingers: how far a fingertip is from the wrist, in the picture, as a share of
-  // the same finger held straight. Measured by filming the big hand itself from
-  // several sides: straight is 1, half bent about 0.55, closed 0.35 to 0.65.
-  finger: [0.8, 0.57],   // where a pull begins, and where it is full
-  thumb: [0.75, 0.58],
-  thumbSeen: [25, 12],   // degrees of turn where the thumb no longer counts, and where it fully does
-  straight: { finger: [1.55, 2.4], thumb: [1.2, 1.7] },     // what a straight one can measure
+  turn: [45, 80],        // degrees of turning for the full way: in the story, and in puppet mode
+  tilt: 34,              // the same for leaning
+  off: 25,               // a hand this far from flat still counts as straight
+  // Fingers, from 0 (straight) to 1 (closed). Where a pull begins, counted from
+  // how this visitor holds a loose finger, and where it is full.
+  finger: [0.16, 0.76],
+  thumb: [0.16, 0.72],
+  rest: 0.3,             // more bent than this is never a loose finger
   opens: 0.2, closes: 14,          // seconds to learn a straighter finger, and to forget it
-  flat: 0.4,             // palm this short against its width points at the camera: fingers wait
+  // How far each finger is taken along by the others: thumb, index, middle, ring, little.
+  along: [[0, 0, 0, 0, 0], [0, 0, 0.2, 0.1, 0], [0, 0.25, 0, 0.65, 0.25], [0, 0.12, 0.65, 0, 0.72], [0, 0, 0.25, 0.72, 0]],
+  fist: [0.3, 0.6],      // all four bent this far: a fist
+  flat: 0.35,            // hand this short in the picture points at the camera: lean and turn wait
   learn: 12,             // pictures used to learn how the hand is held
   // Smoothing: how quick when slow, how much quicker when fast, and the
   // trembling that is ignored. Turning trembles most.
-  calm: { place: [2, 2.5, 0.02], turning: [1.3, 0.9, 0.1], fingers: [2, 2.5, 0.06] },
+  calm: { place: [3, 5, 0.012], turning: [1.6, 2, 0.1], fingers: [3, 4, 0.04] },
   hold: 0.5,             // seconds to wait when the hand is lost
   forget: 1.5,           // and until its middle and its straight fingers are learned anew
   touch: 2,              // seconds after a touch until the camera leads again

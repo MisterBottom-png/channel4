@@ -1,3 +1,5 @@
 node_modules/
 tests/pictures/
 dist/
+tools/reader/films/
+__pycache__/

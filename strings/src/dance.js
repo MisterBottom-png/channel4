@@ -58,20 +58,21 @@ export function makeDancer(puppet) {
   // 1), `joy` runs from 0 to 1 while it is happy. `eyes`: neck and head angles.
   function step(dt, { now, own, joy = 0, fear = 0, eyes }) {
     time += dt;
-    const go = (name, goal, quick) => follow(s[name], goal, quick, dt);
+    // In puppet mode the visitor leads, so it answers quicker than in the dance.
+    const go = (name, goal, quick, led = quick) => follow(s[name], goal, front ? led : quick, dt);
     const c_ = now.curls.map((v, f) => Math.max(v, own[f]));
     // From the front: thumb and little finger are the arms, index and ring
     // finger the legs, and the middle finger bends it over.
     const c = front ? [c_[0], c_[1], 0, c_[3], 0] : c_, far = front ? c_[4] : 0, u = smooth(time / DANCE.rise), glad = Math.sin(Math.PI * clamp(joy, 0, 1)) ** 2;
     const y = clamp(now.y, -1, 1), high = Math.max(0, y - 0.12) * (front ? FRONT.rise : DANCE.lift), low = Math.max(0, -y - 0.06) * DANCE.sink;
-    const x = front ? go('x', DANCE.spot[1] + clamp(now.x, -1, 1) * FRONT.reach, 7) : go('x', DANCE.spot[0] + clamp(now.x, -1, 1) * DANCE.reach, 6);
+    const x = front ? go('x', DANCE.spot[1] + clamp(now.x, -1, 1) * FRONT.reach, 7, 10) : go('x', DANCE.spot[0] + clamp(now.x, -1, 1) * DANCE.reach, 6);
     const along_ = (v) => (front ? [0, 0, v] : [v, 0, 0]);
     go('cower', fear, 6);
     // Both knees up: the strings carry it.
     const sits = Math.min(Math.max(c[1], c[2]), Math.max(c[3], c[4]));
-    const up = go('y', high + glad * 0.75 + sits * 0.35 - Math.max(low, s.cower.x * 0.7), y > 0.12 || s.y.x > 0.05 ? 9 : 7);
-    const yaw = go('yaw', front ? clamp(now.turn, -1, 1) * FRONT.turn : DANCE.faces + clamp(now.turn, -1, 1) * DANCE.turn, 5) + 360 * smooth(joy), face = qmul(spin(UP, rad(yaw)), UPRIGHT);
-    const bow = go('bow', front ? c_[2] : clamp(now.tilt, -1, 1), front ? 7 : 5), side = go('side', front ? clamp(now.tilt, -1, 1) : 0, 6), air = clamp(up / 0.25, 0, 1), sunk = Math.max(0, -up);
+    const up = go('y', high + glad * 0.75 + sits * 0.35 - Math.max(low, s.cower.x * 0.7), y > 0.12 || s.y.x > 0.05 ? 9 : 7, 10);
+    const yaw = go('yaw', front ? clamp(now.turn, -1, 1) * FRONT.turn : DANCE.faces + clamp(now.turn, -1, 1) * DANCE.turn, 5, 10) + 360 * smooth(joy), face = qmul(spin(UP, rad(yaw)), UPRIGHT);
+    const bow = go('bow', front ? c_[2] : clamp(now.tilt, -1, 1), 5, 10), side = go('side', front ? clamp(now.tilt, -1, 1) : 0, 6, 9), air = clamp(up / 0.25, 0, 1), sunk = Math.max(0, -up);
     const beat = Math.sin(time * 2 * Math.PI / DANCE.beat), breath = Math.sin(time * 1.9);
     const rock = 0.035 * Math.sin(time * Math.PI / DANCE.beat) * (1 - air);
     const hips = front ? [DANCE.spot[0], 0, x + rock] : [x, 0, DANCE.spot[1] + rock];
@@ -82,10 +83,10 @@ export function makeDancer(puppet) {
     dangle.x += dangle.v * dt;
 
     // Trunk and arms.
-    const fold = Math.max(0, bow) * 1, back = Math.max(0, -bow), knees = [go('kneeL', c[1], 9), go('footL', c[2], 9), go('kneeR', c[3], 9), go('footR', c[4], 9)];
-    const raised = go('armL', Math.max(c[0], glad * 0.95), 8);
+    const fold = Math.max(0, bow) * 1, back = Math.max(0, -bow), knees = [go('kneeL', c[1], 9, 13), go('footL', c[2], 9, 13), go('kneeR', c[3], 9, 13), go('footR', c[4], 9, 13)];
+    const raised = go('armL', Math.max(c[0], glad * 0.95), 8, 13);
     // The other arm goes along a little later, and balances the legs.
-    const other = go('armR', front ? Math.max(far, glad * 0.95) : Math.max(c[0] * 0.35, glad * 0.95, Math.max(knees[0], knees[1]) * 0.55), front ? 8 : 4);
+    const other = go('armR', front ? Math.max(far, glad * 0.95) : Math.max(c[0] * 0.35, glad * 0.95, Math.max(knees[0], knees[1]) * 0.55), 4, 13);
     const swing = clamp(s.x.v * 9, -16, 16) * (1 - air), drift = clamp(-s.x.v * 7, -14, 14) * air, cower = s.cower.x;
     const pose = {
       abdomen: [30 * fold - 20 * back + 13 * Math.min(1, sunk) + 14 * cower + 1.2 * breath, 0, 3 * (knees[0] - knees[2])],
@@ -100,7 +101,7 @@ export function makeDancer(puppet) {
     if (front) {
       // Arms go out to the side and up. The lower arm follows a little later.
       for (const [n, a, sign] of [['L', raised, 1], ['R', other, -1]]) {
-        const late = go(`elbow${n}`, a, 5), wide = smooth(a), hang = clamp(dangle.x * 60, -30, 30) * sign;
+        const late = go(`elbow${n}`, a, 5, 8), wide = smooth(a), hang = clamp(dangle.x * 60, -30, 30) * sign;
         pose[`upperarm.${n}`] = arm(n, 4 + 16 * Math.sin(Math.PI * wide) + 14 * Math.min(1, sunk) + 16 * fold * (1 - wide), mix(30, -102, wide) - 10 * air * (1 - wide) - hang * 0.5);
         pose[`forearm.${n}`] = [-24 + 34 * (late - a) + 26 * wide, 0, (26 * (late - a) + 10 * wide) * sign];
         pose[`hand.${n}`] = [-8 + 24 * (late - a), 0, 30 * (late - a) * sign];

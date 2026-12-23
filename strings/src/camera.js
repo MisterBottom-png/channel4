@@ -108,7 +108,7 @@ export function makeCamera(changed, devices = globalThis.navigator?.mediaDevices
       return { bytes, planes: await f.copyTo(bytes), format: f.format, width, height };
     } finally { f.close(); }
   }
-  return { start, stop, look, get state() { return state; }, get points() { return state === 'on' ? points : null; },
+  return { start, stop, look, wide: reader.wide, get state() { return state; }, get points() { return state === 'on' ? points : null; },
     get pose() { return state === 'on' ? reader.pose : null; } };
 }
 
