@@ -1,6 +1,9 @@
 {
-  // The whole site is plain files, so there is no server code.
   "name": "treasure",
+  "main": "dist/worker.js",
   "compatibility_date": "2026-12-01",
-  "assets": {"directory": "./public"}
+  "workers_dev": true,
+  "preview_urls": false,
+  "rules": [{"type": "Data", "globs": ["**/*.bin"], "fallthrough": false}],
+  "kv_namespaces": [{"binding": "TILES", "id": "0e3f65130d9c4728bb9bc3abb71b1ee7"}]
 }

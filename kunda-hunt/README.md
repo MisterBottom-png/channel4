@@ -6,13 +6,14 @@ The places, texts and sources come unchanged from the map "Soldiers in wartime K
 
 ## How it is put together
 
-- `public/` is the website. It is plain files with no build step.
+- `public/` is the website. It is plain files, and any web server can show it.
   - `js/places.js` pins, texts, sources, and the year each walk ends in
   - `js/geo.js` GPS degrees to map metres (Estonian grid, EPSG:3301)
   - `js/routes.js` way finder and turn-by-turn steps. It runs on the phone, so it needs no signal.
   - `js/map.js` draws today's map from shapes and the pre-war map from tiles, inside the torn circle
   - `js/app.js` screens, the walk, position, compass
   - `sw.js` saves everything on the phone. **Raise `V` in it whenever you change any file except the map tiles**, or people keep the old version.
+- `worker.js` serves the site on Cloudflare: the page files are packed into it, the pre-war map tiles come from KV storage
 - `tools/` makes the map files again from the source data:
   - `python3 tools/fetch_etak.py DATA` downloads today's map (also save the settlement borders layer `ehak:asustusyksuste_piirid` as `DATA/ehak.json`)
   - `node tools/build_now.mjs DATA public` makes `now.json` and `roads.json`
@@ -20,6 +21,19 @@ The places, texts and sources come unchanged from the map "Soldiers in wartime K
 - `tests/`
   - `node --test tests/routes.test.mjs` checks positions and routes. `SHOW=toolse-battery node tests/routes.test.mjs` prints the steps to a pin.
   - `node tests/walk.e2e.cjs` walks through the page with a fake GPS. It needs Playwright and `public/` served at `localhost:8123`.
+
+## Putting it online
+
+It runs on Cloudflare as the Worker `treasure`. With a token made from the "Edit Cloudflare Workers" template:
+
+    node tools/make_site.mjs
+    npx wrangler deploy
+    # only when the map tiles changed:
+    npx wrangler kv bulk put dist/tiles.json --binding TILES --remote
+
+In a Claude cloud session the token is a network secret, so wrangler needs a dummy `CLOUDFLARE_API_TOKEN`, and `NODE_USE_ENV_PROXY=1`. Cloudflare's plain static assets do not work from there: their upload sends a second token, which the network secret overwrites.
+
+To try the same thing locally, run `npx wrangler kv bulk put dist/tiles.json --binding TILES --local`, then `npx wrangler dev --port 8123`.
 
 ## Rules the page follows
 

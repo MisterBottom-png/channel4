@@ -1,0 +1,20 @@
+// Serves the walking map. The page files are inside this Worker, the pre-war map tiles come from KV storage.
+import files from './files.js';
+const SAFE = {'X-Content-Type-Options': 'nosniff', 'Permissions-Policy': 'geolocation=(self), accelerometer=(self), gyroscope=(self), magnetometer=(self), screen-wake-lock=(self)'};
+export default {
+  async fetch(req, env) {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Not allowed', {status: 405, headers: {Allow: 'GET, HEAD', ...SAFE}});
+    const path = new URL(req.url).pathname, f = Object.hasOwn(files, path) ? files[path] : null, body = b => req.method === 'HEAD' ? null : b;
+    if (f) {
+      const etag = `"${f[2]}"`, headers = {'Content-Type': f[1], 'Cache-Control': 'public, max-age=0, must-revalidate', ETag: etag, ...SAFE};
+      if ((req.headers.get('If-None-Match') || '').split(',').some(t => t.trim().replace(/^W\//, '') === etag)) return new Response(null, {status: 304, headers});
+      return new Response(body(f[0]), {headers});
+    }
+    if (path === '/index.html') return Response.redirect(new URL('/', req.url), 301);
+    if (/^\/old\/[abc]\/\d{1,2}_\d{1,2}\.webp$/.test(path)) {
+      const t = await env.TILES.get(path.slice(1), {type: 'arrayBuffer', cacheTtl: 86400});
+      if (t) return new Response(body(t), {headers: {'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=31536000, immutable', ...SAFE}});
+    }
+    return new Response('Not found', {status: 404, headers: {'Content-Type': 'text/plain', ...SAFE}});
+  }
+};
