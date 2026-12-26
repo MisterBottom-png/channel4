@@ -1,0 +1,35 @@
+# Walk into wartime Kunda
+
+A walking map in the style of a treasure hunt. You pick one of 21 wartime places in and around Kunda, Estonia, and get walking directions. On the way today's map turns into the pre-war map, the year counts back, and the route becomes a dashed red line to an X.
+
+The places, texts and sources come unchanged from the map "Soldiers in wartime Kunda".
+
+## How it is put together
+
+- `public/` is the website. It is plain files with no build step.
+  - `js/places.js` pins, texts, sources, and the year each walk ends in
+  - `js/geo.js` GPS degrees to map metres (Estonian grid, EPSG:3301)
+  - `js/routes.js` way finder and turn-by-turn steps. It runs on the phone, so it needs no signal.
+  - `js/map.js` draws today's map from shapes and the pre-war map from tiles, inside the torn circle
+  - `js/app.js` screens, the walk, position, compass
+  - `sw.js` saves everything on the phone. **Raise `V` in it whenever you change any file except the map tiles**, or people keep the old version.
+- `tools/` makes the map files again from the source data:
+  - `python3 tools/fetch_etak.py DATA` downloads today's map (also save the settlement borders layer `ehak:asustusyksuste_piirid` as `DATA/ehak.json`)
+  - `node tools/build_now.mjs DATA public` makes `now.json` and `roads.json`
+  - `python3 tools/build_old.py CACHE public` cuts the pre-war map into tiles
+- `tests/`
+  - `node --test tests/routes.test.mjs` checks positions and routes. `SHOW=toolse-battery node tests/routes.test.mjs` prints the steps to a pin.
+  - `node tests/walk.e2e.cjs` walks through the page with a fake GPS. It needs Playwright and `public/` served at `localhost:8123`.
+
+## Rules the page follows
+
+- Big roads count as much longer than they are, so walks keep to paths and small roads.
+- 12 pins have a circle. A walk there ends at the edge of the circle, and being inside counts as found.
+- Three places where people were held prisoner or brought for deportation get a quiet ending, with no X and no stamp.
+- The pre-war map is not exact to the metre. "Today's map" shows the modern map in the middle of a walk.
+
+## Data
+
+Today's map, paths and pre-war maps: Estonian Land and Spatial Development Board (Maa- ja Ruumiamet), open data. The credit must stay visible on the map. Typeface: Jost, SIL Open Font License.
+
+The state map does not say which tracks are private or gated.

@@ -1,0 +1,6 @@
+{
+  // The whole site is plain files, so there is no server code.
+  "name": "kunda-walk",
+  "compatibility_date": "2026-12-01",
+  "assets": {"directory": "./public"}
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Walk into wartime Kunda</title>
+<meta name="claude:search" content="Walking map of Kunda, Estonia, made like a treasure hunt. Pick one of 21 places where Soviet or German troops stayed in the Second World War and get walking directions to it. On the way today's map turns into the pre-war map, the year counts back to the 1940s and the route becomes a dashed red line to an X. Also a WW2 walk, history trail or treasure map.">
+<meta name="description" content="Pick a wartime place in Kunda, Estonia, and walk there. The map turns from today into the war years as you get closer.">
+<meta name="theme-color" content="#a9cfc0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="font/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-mode="browse">
+<header>
+  <h1>Walk into wartime Kunda</h1>
+  <p id="count"></p>
+</header>
+<main>
+  <div id="map" role="application" aria-label="Map of Kunda and the coast around it">
+    <canvas></canvas>
+    <div id="fold" aria-hidden="true"></div>
+    <div id="pins"></div>
+    <div id="step" data-ui aria-live="polite" hidden></div>
+    <div id="tip" data-ui role="status" hidden></div>
+    <div id="base" data-ui role="group" aria-label="Which map">
+      <button data-b="now" aria-pressed="true">Today</button>
+      <button data-b="old" aria-pressed="false">Pre-war</button>
+    </div>
+    <div id="ctl" data-ui>
+      <button id="peek" aria-pressed="false" title="Show today’s map">Today’s map</button>
+      <button id="me" aria-label="Show where I am"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/><circle cx="12" cy="12" r="2" class="dot"/></svg></button>
+      <button id="zin" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button id="zout" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <button id="zfit" aria-label="Show everything"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/></svg></button>
+    </div>
+    <p id="credit">Maps: Maa- ja Ruumiamet</p>
+  </div>
+  <section id="panel" tabindex="-1"><p>Loading the map…</p></section>
+</main>
+<dialog id="more"><div></div><button data-act="close" class="big">Close</button></dialog>
+<noscript>This map needs JavaScript.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
