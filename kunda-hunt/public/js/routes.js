@@ -1,5 +1,5 @@
 // The walking network and the way finder. It all runs on the phone, so it works without signal.
-import {dist, bearing, turn, compass, metres} from './geo.js';
+import {dist, bearing, turn} from './geo.js';
 
 /* kind: 0 main highway, 1 main road, 2 side road, 3 street, 4 other road or track, 5 path, 6 foot and bike path */
 const COST = [9, 4, 1.35, 1.05, 1, 1, .9], CHEAPEST = .9, FORK = 6;   // FORK: metres added for each junction, so that walks have fewer turns
@@ -41,8 +41,9 @@ export class Routes {
     }
     return best;
   }
-  /** Best walk between two points of the map. Returns the line, its pieces and the steps. */
-  find(from, to) {
+  /** Best walk between two points of the map. Returns the line, its pieces and the steps.
+   *  With near, the walk ends where it first passes that close to the goal, instead of looping round to a path a few metres closer. */
+  find(from, to, near = 0) {
     const S = this.nearest(from), T = this.nearest(to); if (!S || !T) return null;
     const cost = e => COST[e.kind], scale = e => e.len / lineLen(e.pts);
     const g = new Map(), via = new Map(), heap = new Heap(), goal = T.p;
@@ -67,46 +68,50 @@ export class Routes {
       for (const [e, prev, n] of chain) legs.push({e, node: n, pts: prev < 0 ? cut(e.pts, S, n === e.a ? 0 : 1) : e.a === prev ? e.pts : [...e.pts].reverse()});
       legs.push({e: T.e, pts: cut(T.e.pts, T, last === T.e.a ? 0 : 1).reverse()});
     }
+    const stop = near ? passes(legs.flatMap((l, i) => i ? l.pts.slice(1) : l.pts), to, near) : Infinity; let gone = 0;
     const pts = [], pieces = [];
-    for (const l of legs) { const len = lineLen(l.pts); if (len < .1) continue; if (!pts.length) pts.push(l.pts[0]); pieces.push({e: l.e, node: l.node, pts: l.pts, len, from: pts.length - 1}); for (const p of l.pts.slice(1)) pts.push(p); }
+    for (const l of legs) { const whole = lineLen(l.pts); if (gone >= stop) break; if (gone + whole > stop) l.pts = upTo(l.pts, stop - gone); gone += whole; const len = lineLen(l.pts); if (len < .1) continue; if (!pts.length) pts.push(l.pts[0]); pieces.push({e: l.e, node: l.node, pts: l.pts, len, from: pts.length - 1}); for (const p of l.pts.slice(1)) pts.push(p); }
     if (!pts.length) pts.push(S.p);
     const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + dist(pts[i - 1], pts[i]));
     const sum = f => pieces.reduce((s, q) => s + (f(q.e) ? q.len : 0), 0);
-    return {pts, cum, len: cum.at(-1), pieces, from, to, before: S.d, after: T.d, big: sum(e => e.kind < 2), soft: sum(e => e.kind > 3), steps: this.#steps(pieces, pts, cum, to, T.d)};
+    return {pts, cum, len: cum.at(-1), pieces, from, to, before: S.d, after: dist(pts.at(-1), to), big: sum(e => e.kind < 2), soft: sum(e => e.kind > 3), steps: this.#steps(pieces, pts, cum, to, dist(pts.at(-1), to))};
   }
   #steps(pieces, pts, cum, to, after) {
     const out = [];
     pieces.forEach((q, i) => {
       const name = label(q.e), at = cum[q.from];
-      if (!i) { out.push({at, turn: 0, icon: 'start', name, text: `Go ${compass(bearing(q.pts[0], ahead(q.pts, 25)))} on ${name}`}); return; }
+      if (!i) { out.push({at, turn: 0, icon: 'start', road: name}); return; }
       const o = pieces[i - 1], node = o.node, forks = node == null ? 0 : this.at[node].length;
       const a = turn(bearing(ahead([...o.pts].reverse(), 14), o.pts.at(-1)), bearing(q.pts[0], ahead(q.pts, 14))), s = Math.abs(a), prev = out.at(-1);
-      const renamed = name !== prev.name;
-      if (forks < 3 || (s < 32 && !(renamed && (s > 16 || q.e.name)))) { if (renamed && s < 32) prev.name = q.len > 40 ? name : prev.name; return; }
-      const side = a > 0 ? 'right' : 'left', word = s > 150 ? 'Turn back' : s > 105 ? `Turn sharp ${side}` : s >= 32 ? `Turn ${side}` : s > 16 ? `Keep ${side}` : 'Go straight on';
-      out.push({at, turn: a, icon: s > 150 ? 'back' : s >= 32 ? side : s > 16 ? 'keep-' + side : 'on', name, text: `${word} ${s <= 16 ? 'along' : renamed ? 'onto' : 'and stay on'} ${name}`});
+      const renamed = name !== prev.road;
+      if (forks < 3 || (s < 32 && !(renamed && (s > 16 || q.e.name)))) { if (renamed && s < 32 && q.len > 40) prev.road = name; return; }
+      const side = a > 0 ? 'right' : 'left';
+      out.push({at, turn: a, icon: s > 150 ? 'back' : s >= 32 ? side : s > 16 ? 'keep-' + side : 'on', road: name});
     });
     // two turns within a few metres are one move for a walker
     for (let i = out.length - 1; i > 1; i--) if (out[i].at - out[i - 1].at < 14 && out[i - 1].icon !== 'start') {
       const a = turn(0, out[i].turn + out[i - 1].turn), s = Math.abs(a), side = a > 0 ? 'right' : 'left';
       if (s > 150) continue;
-      out[i - 1] = {...out[i], at: out[i - 1].at, turn: a, icon: s >= 32 ? side : 'on', text: `${s >= 32 ? 'Turn ' + side : 'Cross over and go on'} ${s >= 32 ? 'onto' : 'along'} ${out[i].name}`}; out.splice(i, 1);
+      out[i - 1] = {...out[i], at: out[i - 1].at, turn: a, icon: s >= 32 ? side : 'on'}; out.splice(i, 1);
     }
-    const end = pts.at(-1);
-    out.push({at: cum.at(-1), turn: 0, icon: 'end', name: '', text: after > 12 ? `Leave the path and go ${metres(after)} ${compass(bearing(end, to))}` : 'You are there', last: true});
+    out.push({at: cum.at(-1), turn: 0, icon: 'end', road: '', last: true, off: after > 12 ? after : 0, dir: bearing(pts.at(-1), to)});
     out.forEach((s, i) => { s.len = (out[i + 1]?.at ?? s.at) - s.at; });
     return out;
   }
 }
 
+/** How far along a line it first comes within `near` of p: the closest point of that pass. Infinity if the line only does so at its end. */
+function passes(pts, p, near) {
+  let s = 0, best = Infinity, at = Infinity;
+  for (let i = 1; i < pts.length; i++) { const L = dist(pts[i - 1], pts[i]), q = onLine([pts[i - 1], pts[i]], p); if (q.d < best) { best = q.d; at = s + q.along; } s += L; if (best <= near && dist(pts[i], p) > best + 15) return at > 30 && lineLen(pts) - at > 60 ? at : Infinity; }
+  return Infinity;
+}
+const upTo = (pts, d) => { const out = [pts[0]]; for (let i = 1; i < pts.length; i++) { const L = dist(pts[i - 1], pts[i]); if (L >= d) { const k = L ? d / L : 0; out.push([pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * k, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * k]); break; } out.push(pts[i]); d -= L; } return out; };
+/** The road as a key: "=Jaama" is a name, "side|17170" a kind and a number. text.js turns it into words. */
 export function label(e) {
-  if (e.kind === 0) return e.ref ? `the main highway, road ${e.ref}` : 'the slip road';
-  if (e.name) return e.name;
-  if (e.kind === 1) return `the main road ${e.ref || ''}`.trim();
-  if (e.kind === 2) return `road ${e.ref || ''}`.trim();
-  if (e.kind === 3) return 'the street';
-  if (e.kind === 4) return ['the small road', 'the gravel road', 'the dirt track'][e.surf];
-  return e.kind === 5 ? 'the path' : 'the foot and bike path';
+  if (e.kind === 0) return e.ref ? 'hw|' + e.ref : 'slip';
+  if (e.name) return '=' + e.name;
+  return e.kind === 1 ? 'main|' + (e.ref || '') : e.kind === 2 ? 'side|' + (e.ref || '') : e.kind === 3 ? 'street' : e.kind === 4 ? ['small', 'gravel', 'dirt'][e.surf] : e.kind === 5 ? 'path' : 'bike';
 }
 const lineLen = p => { let s = 0; for (let i = 1; i < p.length; i++) s += dist(p[i - 1], p[i]); return s || .001; };
 /** The point d metres along a line. */

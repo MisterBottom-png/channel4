@@ -2,12 +2,17 @@
 
 A walking map in the style of a treasure hunt. You pick one of 21 wartime places in and around Kunda, Estonia, and get walking directions. On the way today's map turns into the pre-war map, the year counts back, and the route becomes a dashed red line to an X.
 
-The places, texts and sources come unchanged from the map "Soldiers in wartime Kunda".
+It is in English and Russian. The address is https://treasure.vitautas.eu.
+
+The places, English texts and sources come unchanged from the map "Soldiers in wartime Kunda".
 
 ## How it is put together
 
 - `public/` is the website. It is plain files, and any web server can show it.
-  - `js/places.js` pins, texts, sources, and the year each walk ends in
+  - `js/places.js` pins, full English texts, sources, and the year each walk ends in
+  - `js/stories.js` one short line for every story in both languages, and the full Russian texts
+  - `js/text.js` all other words on the page, in both languages
+  - `js/tokens.js` the small drawings: map tokens, arrows, the X
   - `js/geo.js` GPS degrees to map metres (Estonian grid, EPSG:3301)
   - `js/routes.js` way finder and turn-by-turn steps. It runs on the phone, so it needs no signal.
   - `js/map.js` draws today's map from shapes and the pre-war map from tiles, inside the torn circle
@@ -24,7 +29,7 @@ The places, texts and sources come unchanged from the map "Soldiers in wartime K
 
 ## Putting it online
 
-It runs on Cloudflare as the Worker `treasure`. With a token made from the "Edit Cloudflare Workers" template:
+It runs on Cloudflare as the Worker `treasure`, at treasure.vitautas.eu. The first address, on workers.dev, sends people there. With a token made from the "Edit Cloudflare Workers" template:
 
     node tools/make_site.mjs
     npx wrangler deploy
@@ -38,12 +43,13 @@ To try the same thing locally, run `npx wrangler kv bulk put dist/tiles.json --b
 ## Rules the page follows
 
 - Big roads count as much longer than they are, so walks keep to paths and small roads.
-- 12 pins have a circle. A walk there ends at the edge of the circle, and being inside counts as found.
+- A walk goes along paths as close to the X as they get. A dotted line shows the rest.
+- 12 places are known only roughly. Their X marks the middle of the area, and their token has a broken rim. Nobody has to leave the path there: within 45 m of the X, or at the end of the path, counts as found.
 - Three places where people were held prisoner or brought for deportation get a quiet ending, with no X and no stamp.
 - The pre-war map is not exact to the metre. "Today's map" shows the modern map in the middle of a walk.
 
 ## Data
 
-Today's map, paths and pre-war maps: Estonian Land and Spatial Development Board (Maa- ja Ruumiamet), open data. The credit must stay visible on the map. Typeface: Jost, SIL Open Font License.
+Today's map, paths and pre-war maps: Estonian Land and Spatial Development Board (Maa- ja Ruumiamet), open data. The credit must stay visible on the map. Typefaces: Sofia Sans and Sofia Sans Extra Condensed, SIL Open Font License.
 
 The state map does not say which tracks are private or gated.

@@ -2,11 +2,17 @@
 // The pre-war map lies on top of it and shows only inside a ragged circle, the "old world".
 import {AREA, dist} from './geo.js';
 
+export const FACE = '"Sofia Sans Extra Condensed","Arial Narrow",sans-serif';
 const T = 512, DEEP = 1, TOP = -5;                  // tiles of today's map are drawn at 2^TOP to 2^DEEP pixels a metre
-const C = {land: '#f3f2ea', sea: '#93cbd3', field: '#f8f3df', open: '#e8f0d8', sand: '#f3e6bd', yard: '#ebe7dd', park: '#d6ebc6', wood: '#c3dfb9', bush: '#d5e8c6', bog: '#dbe8e1', water: '#93cbd3', house: '#bfb1a0', shed: '#d6cdbf', ruin: '#e0d9cc'};
+const C = {land: '#f1e8c9', sea: '#4fa7b5', field: '#f3e3a6', open: '#dbe3a4', sand: '#f0d694', yard: '#e9dcbc', park: '#c0d98d', wood: '#97c178', bush: '#b9d48c', bog: '#c3dcc0', water: '#4fa7b5', house: '#8a6a50', shed: '#b89c7c', ruin: '#d9c9a8'};
 const FILLS = ['field', 'open', 'sand', 'yard', 'park', 'bog', 'bush', 'wood', 'sea', 'water', 'ruin', 'shed', 'house'];
 /* width in metres, least width in pixels, colour, edge colour */
-const ROAD = [[13, 2.4, '#f6b94f', '#d08e22'], [9, 2, '#fbd36f', '#d3a138'], [7, 1.7, '#fff', '#aaa493'], [6, .8, '#fff', '#c9c4b7'], [3.6, .7, '#fff', '#c3b9a2'], [1.6, .9, '#a8743c', ''], [2.6, .9, '#7aa86a', '']];
+const ROAD = [[13, 2.6, '#f0962e', '#9c5a12'], [9, 2.2, '#f7b84a', '#a8701c'], [7, 1.8, '#fffdf2', '#8f8468'], [6, .9, '#fffdf2', '#a89a78'], [3.6, .8, '#fffaf0', '#a8946a'], [1.6, 1, '#8a4b22', ''], [2.6, 1, '#5f8f4c', '']];
+
+/* small drawings that repeat over the woods and the sea */
+function stamp(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')); return c; }
+const TREES = stamp(60, 52, g => { for (const [x, y, k] of [[14, 18, 1], [44, 12, .8], [32, 40, 1.05], [2, 44, .8], [62, 44, .8]]) { g.save(); g.translate(x, y); g.scale(k, k); g.fillStyle = 'rgba(58,104,48,.5)'; g.beginPath(); g.moveTo(0, -11); g.lineTo(6.5, 3); g.lineTo(-6.5, 3); g.fill(); g.fillStyle = 'rgba(58,80,40,.5)'; g.fillRect(-1, 3, 2, 4); g.restore(); } });
+const WAVES = stamp(120, 84, g => { g.strokeStyle = 'rgba(235,250,246,.42)'; g.lineWidth = 2.4; g.lineCap = 'round'; for (const [x, y] of [[14, 20], [74, 62]]) { g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 7, y - 9, x + 14, y); g.quadraticCurveTo(x + 21, y - 9, x + 28, y); g.stroke(); } });
 
 export class MapView {
   constructor(el, onMove) {
@@ -116,21 +122,22 @@ export class MapView {
     const box = [x - 12 * px, y - 12 * px, x + m + 12 * px, y + m + 12 * px], L = this.lay;
     for (const f of FILLS) { if ((f === 'shed' || f === 'ruin') && k < -2) continue; if (f === 'house' && k < -4) continue;
       if (f === 'sea' || f === 'ruin') { g.lineWidth = Math.max(2, 1.2 * px); if (f === 'ruin') { this.#ways(g, box, k); } if (f === 'sea') { this.#water(g, box, k, px); } }
-      g.fillStyle = g.strokeStyle = C[f]; g.lineWidth = 1.5 * px; for (const p of L[f].hit(box, 1.2 * px)) { g.fill(p, 'evenodd'); if (f === 'sea' || f === 'water') g.stroke(p); } }
+      g.fillStyle = g.strokeStyle = C[f]; g.lineWidth = 1.5 * px; for (const p of L[f].hit(box, 1.2 * px)) { g.fill(p, 'evenodd'); if (f === 'sea' || f === 'water') g.stroke(p); }
+      const art = f === 'wood' ? TREES : f === 'sea' ? WAVES : null; if (art) { const q = px * Math.max(1, this.dpr * .62), pat = g.createPattern(art, 'repeat'); pat.setTransform(new DOMMatrix([q, 0, 0, q, 0, 0])); g.fillStyle = pat; for (const p of L[f].hit(box, 14 * px)) g.fill(p, 'evenodd'); } }
     return c;
   }
-  #water(g, box, k, px) { const L = this.lay, line = (l, c, mw, mp, min) => { g.strokeStyle = c; g.lineWidth = Math.max(mw, mp * px); for (const p of L[l].hit(box, min)) g.stroke(p); }; if (k >= -2) line('ditch', '#b4d9dc', 1, .8, 0); if (k >= -4) line('stream', C.water, 2.5, .9, 2 * px); if (k >= -1) line('ride', '#d9e8cb', 3, 1, 0); }
+  #water(g, box, k, px) { const L = this.lay, line = (l, c, mw, mp, min) => { g.strokeStyle = c; g.lineWidth = Math.max(mw, mp * px); for (const p of L[l].hit(box, min)) g.stroke(p); }; if (k >= -2) line('ditch', '#8cc4c4', 1, .8, 0); if (k >= -4) line('stream', C.water, 2.5, .9, 2 * px); if (k >= -1) line('ride', '#b9d6a0', 3, 1, 0); }
   #ways(g, box, k) {
     const px = 2 ** -k, L = this.lay, wide = q => Math.max(ROAD[q][0], ROAD[q][1] * px * 1.4), on = q => !(k < -4 && q > 2) && !(k < -3 && q > 3) && !(k < -2 && q > 4);
-    if (k >= -4) { g.strokeStyle = '#8a8478'; g.lineWidth = Math.max(2, 1.6 * px); for (const p of L.rail.hit(box, 0)) g.stroke(p); }
+    if (k >= -4) { g.strokeStyle = '#4b4438'; g.lineWidth = Math.max(2, 1.6 * px); for (const p of L.rail.hit(box, 0)) g.stroke(p); }
     for (const q of [5, 6]) if (on(q)) { g.strokeStyle = ROAD[q][2]; g.lineWidth = wide(q); if (q === 5) { g.lineCap = 'butt'; g.setLineDash([Math.max(5, 5 * px), Math.max(3, 3 * px)]); } for (const p of this.road[q].hit(box, 0)) g.stroke(p); g.setLineDash([]); g.lineCap = 'round'; }
     for (const pass of [0, 1]) for (const q of [4, 3, 2, 1, 0]) { if (!on(q)) continue; if (!pass) { g.strokeStyle = ROAD[q][3]; g.lineWidth = wide(q) + 2 * px; } else { g.strokeStyle = ROAD[q][2]; g.lineWidth = wide(q); } for (const p of this.road[q].hit(box, 0)) g.stroke(p); }
   }
   #labels(cx) {
     if (!this.names) return; const {v, w, h} = this, R = [...this.avoid()]; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.lineJoin = 'round';
-    const put = (t, x, y, font, col, a = 0, hw, hh = 9) => { const W = hw ?? cx.measureText(t).width / 2 + 5, c = Math.abs(Math.cos(a)), s = Math.abs(Math.sin(a)), bx = W * c + hh * s, by = W * s + hh * c; if (x < -bx || y < -by || x > w + bx || y > h + by) return; const r = [x - bx, y - by, x + bx, y + by]; if (R.some(q => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1])) return; R.push(r); cx.save(); cx.translate(x, y); cx.rotate(a); cx.strokeStyle = 'rgba(255,255,252,.9)'; cx.lineWidth = 3.5; cx.strokeText(t, 0, 0); cx.fillStyle = col; cx.fillText(t, 0, 0); cx.restore(); };
-    for (const n of this.names) { if (v.s < [.05, .022, 0][n.big] || (v.s > .9)) continue; cx.font = `${n.big ? 600 : 500} ${n.big === 2 ? 17 : n.big ? 15 : 14}px Jost,sans-serif`; put(n.t, this.X(n.x), this.Y(n.y), 0, n.big ? '#22302f' : '#4a5a55'); }
-    if (v.s >= .4) { cx.font = '500 13px Jost,sans-serif'; for (const q of this.streets) { const X = this.X(q.x), Y = this.Y(q.y); if (X < -80 || Y < -80 || X > w + 80 || Y > h + 80) continue; if (cx.measureText(q.t).width > q.l * v.s * 1.5 + 30) continue; put(q.t, X, Y, 0, '#5a5344', q.a, undefined, 7); } }
+    const put = (t, x, y, font, col, a = 0, hw, hh = 9) => { const W = hw ?? cx.measureText(t).width / 2 + 5, c = Math.abs(Math.cos(a)), s = Math.abs(Math.sin(a)), bx = W * c + hh * s, by = W * s + hh * c; if (x < -bx || y < -by || x > w + bx || y > h + by) return; const r = [x - bx, y - by, x + bx, y + by]; if (R.some(q => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1])) return; R.push(r); cx.save(); cx.translate(x, y); cx.rotate(a); cx.strokeStyle = 'rgba(253,247,224,.92)'; cx.lineWidth = 4; cx.strokeText(t, 0, 0); cx.fillStyle = col; cx.fillText(t, 0, 0); cx.restore(); };
+    for (const n of this.names) { if (v.s < [.05, .022, 0][n.big] || (v.s > .9)) continue; cx.font = `${n.big ? 800 : 600} ${n.big === 2 ? 24 : n.big ? 19 : 17}px ${FACE}`; put(n.t, this.X(n.x), this.Y(n.y), 0, n.big ? '#1f2a18' : '#3d4a30'); }
+    if (v.s >= .4) { cx.font = `600 16px ${FACE}`; for (const q of this.streets) { const X = this.X(q.x), Y = this.Y(q.y); if (X < -80 || Y < -80 || X > w + 80 || Y > h + 80) continue; if (cx.measureText(q.t).width > q.l * v.s * 1.5 + 30) continue; put(q.t, X, Y, 0, '#4a3d28', q.a, undefined, 7); } }
   }
   #before(cx) {
     const {v, w, h, dpr} = this; cx.fillStyle = '#efe6d0'; cx.fillRect(0, 0, w, h); const need = 1 / (v.s * dpr), [x0, y0] = this.at(0, 0), [x1, y1] = this.at(w, h);

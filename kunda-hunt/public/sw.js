@@ -1,6 +1,6 @@
 // Keeps the whole page and both maps on the phone. Raise V when any file but the map pictures changes.
-const V = 'page-1', TILES = 'tiles-1';
-const CORE = ['./', 'css/app.css', 'js/app.js', 'js/map.js', 'js/routes.js', 'js/geo.js', 'js/places.js', 'now.json', 'roads.json', 'old/tiles.json', 'font/jost.woff2', 'manifest.webmanifest', 'img/icon.svg', 'img/icon-180.png', 'img/icon-192.png', 'img/scan-camp.webp', 'img/scan-malla.webp', 'img/scan-toolse.webp'];
+const V = 'page-3', TILES = 'tiles-1';
+const CORE = ['./', 'css/app.css', 'js/app.js', 'js/map.js', 'js/routes.js', 'js/geo.js', 'js/places.js', 'js/stories.js', 'js/text.js', 'js/tokens.js', 'now.json', 'roads.json', 'old/tiles.json', 'font/head-latin.woff2', 'font/head-latin-ext.woff2', 'font/head-cyrillic.woff2', 'font/body-latin.woff2', 'font/body-latin-ext.woff2', 'font/body-cyrillic.woff2', 'manifest.webmanifest', 'img/icon.svg', 'img/icon-180.png', 'img/icon-192.png', 'img/scan-camp.webp', 'img/scan-malla.webp', 'img/scan-toolse.webp'];
 const isTile = u => /\/old\/[abc]\/\d+_\d+\.webp$/.test(u);
 addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(CORE.map(u => new Request(u, {cache: 'reload'})))).then(() => skipWaiting())));
 addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== V && n !== TILES).map(n => caches.delete(n)))).then(() => clients.claim())));

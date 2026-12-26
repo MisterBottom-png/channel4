@@ -17,7 +17,3 @@ export const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 /** Compass bearing from a to b in degrees, 0 = north. */
 export const bearing = (a, b) => (Math.atan2(b[0] - a[0], a[1] - b[1]) / D + 360) % 360;
 export const turn = (from, to) => ((to - from + 540) % 360) - 180;
-const DIR = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
-export const compass = b => DIR[Math.round(b / 45) % 8];
-export const metres = d => d < 20 ? `${Math.max(1, Math.round(d))} m` : d < 950 ? `${Math.round(d / 10) * 10} m` : `${(d / 1000).toFixed(1)} km`;
-export const minutes = d => { const q = Math.max(1, Math.round(d / 75)); return q < 60 ? `${q} min` : `${Math.floor(q / 60)} h ${q % 60 ? q % 60 + ' min' : ''}`.trim(); };

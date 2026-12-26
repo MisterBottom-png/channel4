@@ -2,6 +2,7 @@
   "name": "treasure",
   "main": "dist/worker.js",
   "compatibility_date": "2026-12-01",
+  "routes": [{"pattern": "treasure.vitautas.eu", "custom_domain": true}],
   "workers_dev": true,
   "preview_urls": false,
   "rules": [{"type": "Data", "globs": ["**/*.bin"], "fallthrough": false}],

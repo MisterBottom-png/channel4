@@ -111,12 +111,6 @@ export const PL=[
  stays:[{p:2,s:'g',w:'August 1941 and from February 1944',t:'The German 254th Infantry Division, whose men took Kunda, had its command post here on the evening of 7 August 1941. From February 1944 the German naval commander for Estonia was based here.'}],
  src:[SRC.war,SRC.coast]}
 ];
-export const WHO={s:'Soviet',g:'German',u:'Unknown army'};
-export const SURE={spot:'Spot known',area:'Area known, exact spot not',likely:'Likely, not proven'};
-export const PER=['Kunda changed hands twice. German infantry took it on 7 August 1941, and the German occupation ended on 21 September 1944.',
- 'Soviet border guards took over the coast in July 1940. In July 1941 Kunda became a small naval base. In August the Red Army fell back through the town.',
- 'German infantry took Kunda on 7 August 1941 at 15:30. The occupation lasted until 21 September 1944. Many of the men in German service here were Estonians.',
- 'Soviet marines landed in Kunda harbour on the evening of 21 September 1944. Two days later Soviet units had orders to guard the coast from Kunda to Tallinn. Only the gun battery at Toolse has a known spot.'];
 /* The year a walk to each pin ends in. A question mark means that no source gives the year. */
 export const YEAR={'town-units':1941, 'school':1943, 'harbour':1941, 'kunda-post':1940, 'cement-plant-camp':1942, 'radar-train':1944, 'lontova':1941, 'ojakyla-camp':'19??','toolse-battery':1941, 'toolse-post':1940, 'army-hq':1941, 'malla-barracks':'194?','malla-guns':1941, 'letipea-post':1940, 'kunda-manor':1941, 'vanamoisa-camp':1943, 'sami-trenches':1941, 'pada-manor':1941, 'kalvi-manor':1941, 'unukse-trenches':'194?','haljala':1941};
 /* Places where prisoners or families taken for deportation were held. They get a quiet ending, with no X and no stamp. */

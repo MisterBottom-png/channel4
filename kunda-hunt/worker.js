@@ -1,10 +1,14 @@
 // Serves the walking map. The page files are inside this Worker, the pre-war map tiles come from KV storage.
 import files from './files.js';
 const SAFE = {'X-Content-Type-Options': 'nosniff', 'Permissions-Policy': 'geolocation=(self), accelerometer=(self), gyroscope=(self), magnetometer=(self), screen-wake-lock=(self)'};
+const HOME = 'https://treasure.vitautas.eu';
+/* The first address of this map. It sends people on, and clears the copy that phones saved there. */
+const GONE = `addEventListener('install', () => skipWaiting()); addEventListener('activate', e => e.waitUntil((async () => { for (const k of await caches.keys()) await caches.delete(k); await registration.unregister(); for (const c of await clients.matchAll({type: 'window'})) c.navigate(c.url); })()));`;
 export default {
   async fetch(req, env) {
     if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Not allowed', {status: 405, headers: {Allow: 'GET, HEAD', ...SAFE}});
-    const path = new URL(req.url).pathname, f = Object.hasOwn(files, path) ? files[path] : null, body = b => req.method === 'HEAD' ? null : b;
+    const url = new URL(req.url); if (url.hostname.endsWith('.workers.dev')) return url.pathname === '/sw.js' ? new Response(GONE, {headers: {'Content-Type': 'text/javascript', 'Cache-Control': 'no-store', ...SAFE}}) : Response.redirect(HOME + url.pathname + url.search, 302);
+    const path = url.pathname, f = Object.hasOwn(files, path) ? files[path] : null, body = b => req.method === 'HEAD' ? null : b;
     if (f) {
       const etag = `"${f[2]}"`, headers = {'Content-Type': f[1], 'Cache-Control': 'public, max-age=0, must-revalidate', ETag: etag, ...SAFE};
       if ((req.headers.get('If-None-Match') || '').split(',').some(t => t.trim().replace(/^W\//, '') === etag)) return new Response(null, {status: 304, headers});
