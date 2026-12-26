@@ -14,6 +14,9 @@ function stamp(w, h, draw) { const c = document.createElement('canvas'); c.width
 const TREES = stamp(60, 52, g => { for (const [x, y, k] of [[14, 18, 1], [44, 12, .8], [32, 40, 1.05], [2, 44, .8], [62, 44, .8]]) { g.save(); g.translate(x, y); g.scale(k, k); g.fillStyle = 'rgba(58,104,48,.5)'; g.beginPath(); g.moveTo(0, -11); g.lineTo(6.5, 3); g.lineTo(-6.5, 3); g.fill(); g.fillStyle = 'rgba(58,80,40,.5)'; g.fillRect(-1, 3, 2, 4); g.restore(); } });
 const WAVES = stamp(120, 84, g => { g.strokeStyle = 'rgba(235,250,246,.42)'; g.lineWidth = 2.4; g.lineCap = 'round'; for (const [x, y] of [[14, 20], [74, 62]]) { g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 7, y - 9, x + 14, y); g.quadraticCurveTo(x + 21, y - 9, x + 28, y); g.stroke(); } });
 
+/* red stripes over yards and fenced ground */
+const BAR = 11, STRIPE = d => stamp(BAR * d, BAR * d, g => { g.scale(d, d); g.strokeStyle = 'rgba(196,40,27,.62)'; g.lineWidth = 2.1; for (const o of [-BAR, 0, BAR]) { g.beginPath(); g.moveTo(o - 2, BAR + 2); g.lineTo(o + BAR + 2, -2); g.stroke(); } });
+
 export class MapView {
   constructor(el, onMove) {
     this.el = el; this.cv = el.querySelector('canvas'); this.cx = this.cv.getContext('2d'); this.onMove = onMove;
@@ -37,6 +40,7 @@ export class MapView {
       if (b < 30 || seen.some(q => q.t === e.name && Math.hypot(q.x - x, q.y - y) < 350)) return null; const o = {t: e.name, x, y, a, l: b}; seen.push(o); return o; }).filter(Boolean);
     this.tiles.clear(); this.draw();
   }
+  setLand(L) { this.keep = new Layer(L.areas.map(rs => rs.map(r => r.flat())), true); this.fence = new Layer(L.fences.map(f => [f.flat()]), false); this.draw(); }
   setOld(meta) { this.old = meta; for (const z in meta) meta[z].set = new Set(meta[z].have); this.draw(); }
 
   /* ---------- view ---------- */
@@ -85,11 +89,11 @@ export class MapView {
     const far = Math.hypot(dx, dy), nx = Math.max(0, -this.X(o.x), this.X(o.x) - w), ny = Math.max(0, -this.Y(o.y), this.Y(o.y) - h);
     const near = Math.hypot(nx, ny), full = far < R * EDGE, none = R < 4 || near > R;
     cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.imageSmoothingQuality = 'high'; this.used = [];
-    if (!full) { this.#today(cx); this.#labels(cx); }
-    if (full) this.#before(cx);
+    if (!full) { this.#today(cx); this.#keepOut(cx); this.#labels(cx); }
+    if (full) { this.#before(cx); this.#keepOut(cx); }
     else if (!none) {
       const p = this.#torn(R, near, far); cx.save(); cx.shadowColor = 'rgba(50,28,8,.55)'; cx.shadowBlur = 10 * dpr; cx.fillStyle = '#efe6d0'; cx.fill(p); cx.restore();
-      cx.save(); cx.clip(p); this.#before(cx); cx.lineJoin = 'round'; for (const [w, a] of [[46, .07], [28, .1], [14, .17], [6, .32], [2.4, .75]]) { cx.lineWidth = w; cx.strokeStyle = `rgba(84,48,16,${a})`; cx.stroke(p); } cx.restore();
+      cx.save(); cx.clip(p); this.#before(cx); this.#keepOut(cx); cx.lineJoin = 'round'; for (const [w, a] of [[46, .07], [28, .1], [14, .17], [6, .32], [2.4, .75]]) { cx.lineWidth = w; cx.strokeStyle = `rgba(84,48,16,${a})`; cx.stroke(p); } cx.restore();
     }
     this.over?.(cx); this.onPaint?.();
     if (this.queue.size) this.#work();
@@ -132,6 +136,14 @@ export class MapView {
     if (k >= -4) { g.strokeStyle = '#4b4438'; g.lineWidth = Math.max(2, 1.6 * px); for (const p of L.rail.hit(box, 0)) g.stroke(p); }
     for (const q of [5, 6]) if (on(q)) { g.strokeStyle = ROAD[q][2]; g.lineWidth = wide(q); if (q === 5) { g.lineCap = 'butt'; g.setLineDash([Math.max(5, 5 * px), Math.max(3, 3 * px)]); } for (const p of this.road[q].hit(box, 0)) g.stroke(p); g.setLineDash([]); g.lineCap = 'round'; }
     for (const pass of [0, 1]) for (const q of [4, 3, 2, 1, 0]) { if (!on(q)) continue; if (!pass) { g.strokeStyle = ROAD[q][3]; g.lineWidth = wide(q) + 2 * px; } else { g.strokeStyle = ROAD[q][2]; g.lineWidth = wide(q); } for (const p of this.road[q].hit(box, 0)) g.stroke(p); }
+  }
+  /** Yards and fenced ground, on both maps. */
+  #keepOut(cx) {
+    const {v, w, h, dpr} = this; if (!this.keep || v.s < .11) return; const [x0, y0] = this.at(0, 0), [x1, y1] = this.at(w, h), box = [x0, y0, x1, y1], px = 1 / v.s, ox = this.X(0), oy = this.Y(0);
+    if (this.barAt !== dpr) { this.barAt = dpr; this.bar = STRIPE(dpr); } const pat = cx.createPattern(this.bar, 'repeat'), z = 1 / (v.s * dpr);
+    cx.save(); cx.globalAlpha = Math.min(1, (v.s - .09) / .1); cx.translate(ox, oy); cx.scale(v.s, v.s); pat.setTransform(new DOMMatrix([z, 0, 0, z, 0, 0])); cx.fillStyle = pat; cx.strokeStyle = 'rgba(176,32,20,.75)'; cx.lineWidth = 1.3 * px; cx.lineJoin = 'round';
+    for (const p of this.keep.hit(box, 3 * px)) { cx.fill(p, 'evenodd'); if (v.s > .2) cx.stroke(p); }
+    if (v.s > .3) { cx.strokeStyle = 'rgba(120,20,12,.9)'; cx.lineWidth = 2.2 * px; for (const p of this.fence.hit(box, 3 * px)) cx.stroke(p); } cx.restore();
   }
   #labels(cx) {
     if (!this.names) return; const {v, w, h} = this, R = [...this.avoid()]; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.lineJoin = 'round';

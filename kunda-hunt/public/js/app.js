@@ -1,6 +1,7 @@
 import {AREA, toMap, inArea, dist, bearing, turn} from './geo.js';
 import {Routes, onLine, ahead} from './routes.js';
 import {MapView, FACE} from './map.js';
+import {Land} from './land.js';
 import {PL, SRC, YEAR, QUIET} from './places.js';
 import {STORY, sourceRu} from './stories.js';
 import {t, lang, setLang, compass, metres, minutes, stepText, INFO} from './text.js';
@@ -25,7 +26,7 @@ const sidesOf = p => [...new Set(p.stays.filter(x => !per || x.p === per).map(x 
 const tok = p => token(STORY[p.id].icon, sidesOf(p).length ? sidesOf(p) : p.stays.map(x => x.s), p.sure);
 
 /* mode: browse, place, plan, walk, found */
-let mode = 'browse', per = 0, base = 'now', pin = null, plan = null, walk = null, me = null, roads = null, broken = false, from = 'town';
+let mode = 'browse', per = 0, base = 'now', pin = null, plan = null, walk = null, me = null, roads = null, land = null, broken = false, from = 'town';
 const map = new MapView($('map'), () => { if (walk) { walk.follow = false; ctl(); } });
 
 /* ---------- the card at the bottom ---------- */
@@ -65,7 +66,7 @@ function planCard(note = '') {
   <div class="from"><button data-act="gps" aria-pressed="${from === 'me'}">${sign('me')}${from === 'busy' ? t('looking') : t('me')}</button><button data-act="town" aria-pressed="${from === 'town' || from === 'busy'}">${sign('town')}${t('town')}</button><em>${t('tapMap')}</em></div>
   ${note ? warn(note, true) : ''}
   ${r ? `<div class="side"><button class="big" data-act="go">${QUIET.has(p.id) ? '' : cross()}${t('go')}</button><button class="alt" data-act="sim" aria-label="${t('preview')}" title="${t('preview')}">${sign('play')}</button><button class="alt" data-act="steps" aria-label="${t('steps')}" title="${t('steps')}">${sign('steps')}</button></div>
-  ${p.id === 'harbour' ? warn(t('port'), true) : ''}${r.big > 60 ? warn(t('cars', metres(r.big)), true) : ''}${r.loose ? warn(t('near', metres(r.after))) : r.after > 25 && p.sure !== 'area' ? warn(t('offPath', metres(r.after))) : ''}${warn(t('gates'))}` : ''}`);
+  ${p.id === 'harbour' ? warn(t('port'), true) : ''}${r.big > 60 ? warn(t('cars', metres(r.big)), true) : ''}${r.yard > 15 ? warn(t('startYard', metres(r.yard)), true) : ''}${r.fenced ? warn(t('fenced', metres(r.after)), true) : r.loose ? warn(t('near', metres(r.after))) : r.after > 25 && p.sure !== 'area' ? warn(t('offPath', metres(r.after))) : ''}<p class="warn"><i class="bars"></i><span>${t('stripes')}</span></p>` : ''}`);
 }
 function walkCard() {
   const s = walk.sim;
@@ -76,13 +77,13 @@ function walkCard() {
   playSign();
 }
 function playSign() { const b = document.querySelector('[data-act=play]'); if (b && walk) b.innerHTML = walk.play ? sign('pause') + t('pause') : sign('play') + t('play'); }
-function foundCard(p, sim) {
+function foundCard(p, sim, fenced) {
   const quiet = QUIET.has(p.id), y = YEAR[p.id], i = STORY[p.id].main ?? Math.max(0, p.stays.findIndex(x => x.w.includes(y))), n = Object.keys(mem.found).filter(byId).length;
   const next = sim ? null : PL.filter(q => q !== p && !mem.found[q.id]).sort((a, b) => dist(a.at, p.at) - dist(b.at, p.at))[0];
   card(`<div class="hit">${quiet ? tok(p) : cross('boom')}<div><h2 tabindex="-1">${quiet ? t('quiet') : p.sure === 'area' ? t('hitArea') : t('hit')}</h2><p>${typeof y === 'number' ? t('year', y) : t('noYear')}</p></div>${shut('list')}</div>
   <p style="margin-top:10px;font-size:20px;line-height:1.25"><b>${name(p)}.</b> ${short(p)[i]}</p>
   <div class="side" style="grid-template-columns:minmax(0,1fr)${sim ? ' auto' : ''}"><button class="big" data-act="story">${sign('book')}${t('story')}</button>${sim ? `<button class="alt" data-act="place">${t('close')}</button>` : ''}</div>
-  ${next ? `<button class="alt" style="width:100%;margin-top:9px" data-go="${next.id}">${t('next')}: ${lab(next)}</button>` : ''}${warn(sim ? `${t('wasPreview')}. ${t('dig')}` : `${t('found', n, PL.length)}. ${t('dig')}`)}`);
+  ${next ? `<button class="alt" style="width:100%;margin-top:9px" data-go="${next.id}">${t('next')}: ${lab(next)}</button>` : ''}${fenced ? warn(t('lookOnly'), true) : ''}${warn(sim ? `${t('wasPreview')}. ${t('dig')}` : `${t('found', n, PL.length)}. ${t('dig')}`)}`);
 }
 
 /* ---------- the paper sheet: a story, the steps, good to know ---------- */
@@ -125,18 +126,21 @@ function goPlace(p) { leave(); pin = p; if (per && !p.stays.some(x => x.p === pe
 /** Plan a walk to the chosen pin. It starts where you are if the phone knows that, else in the middle of town. */
 let asked = 0;
 function goPlan() { to('plan'); if (me && Date.now() - me.t < 18e4) return start(me.at, 'me'); start(TOWN, 'busy'); find(); focus(); }
-function find() { const id = ++asked; from = 'busy'; locate(m => { if (id === asked && mode === 'plan') start(m.at, 'me'); }, why => { if (id === asked && mode === 'plan') { from = plan?.from === TOWN || !plan ? 'town' : 'tap'; planCard(why); } }); }
+function find() { const id = ++asked; from = 'busy'; locate(m => { if (id === asked && mode === 'plan') start(m.at, 'me'); }, why => { if (id === asked && mode === 'plan') { from = plan?.from === TOWN || !plan ? 'town' : 'tap'; planCard(why); show(); } }); }
 function start(at, how) {
   from = how; if (how !== 'busy') asked++;
   if (!roads) { plan = null; planCard(broken ? t('broken') : t('loading')); start.wait = [at, how]; return; }
   const r = makeRoute(at, pin); if (!r) { planCard(t('noWay')); return; }
-  plan = r; planCard(); old(0); map.fly(map.fit([...r.pts, pin.at], pad(), .7), 600);
+  plan = r; planCard(); old(0); show();
 }
+/** The whole walk in view, above the card. */
+const show = () => { if (plan) map.fly(map.fit([...plan.pts, pin.at], pad(), .7), 600); };
 /** The way to a pin, as close to it as the paths go. */
 function makeRoute(at, p) {
   const r = roads.find(at, p.at, p.sure === 'area' ? 45 : 0); if (!r) return null;
   // a place known only roughly: the X marks its middle, so nobody has to leave the path for it
-  r.loose = p.sure === 'area' && r.after > 45; if (p.sure === 'area') r.steps.at(-1).off = 0; r.tail = r.loose ? 0 : r.after;
+  // a place inside a yard or a fence: the walk ends on the path outside it
+  r.fenced = p.sure !== 'area' && !!land?.cross(r.pts.at(-1), p.at); r.loose = r.fenced || (p.sure === 'area' && r.after > 45); if (r.fenced || p.sure === 'area') r.steps.at(-1).off = 0; r.tail = r.loose ? 0 : r.after;
   r.dots = []; let s = 0; const step = Math.max(7, r.len / 2600); for (let i = 1; i < r.pts.length; i++) { const a = r.pts[i - 1], b = r.pts[i], L = r.cum[i] - r.cum[i - 1]; while (s <= r.cum[i]) { const k = L ? (s - r.cum[i - 1]) / L : 0; r.dots.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, s]); s += step; } } r.dots.push([...r.pts.at(-1), r.len]);
   r.span = Math.max(250, dist(at, p.at), ...r.pts.map(q => dist(q, p.at))); return r;
 }
@@ -169,11 +173,13 @@ function moved(p, acc, dir) {
   if (!w.sim && w.joined && on.d > near && !(last && toPin < r.after + 80)) { if (++w.off >= 3 && acc < 80) return again(p, acc); } else w.off = 0;
   w.along = on.along; w.leaving = last && r.tail > 25 && pin.sure !== 'area' && on.along > r.len - 18;
   w.q = Math.min(.985, (w.before + w.along) / (w.before + r.len || 1));
-  const here = pin.sure === 'area' ? toPin <= 45 || (r.len - w.along < 20 && on.d < 40) : toPin <= Math.max(25, Math.min(40, acc));
+  const here = r.loose || pin.sure === 'area' ? toPin <= 45 || (r.len - w.along < 20 && on.d < 40) : toPin <= Math.max(25, Math.min(40, acc));
   if (!peek) old(w.q); hud(toPin); facts(p);
   if (w.follow) { cancelAnimationFrame(map.fl); Object.assign(map.v, map.fit([p], pad(0), w.scale || .62)); map.clamp(); } map.draw();
-  if (!w.sim) { if (Date.now() - (w.kept || 0) > 5000) { w.kept = Date.now(); mem.walk = {id: w.id, t: Date.now(), before: w.before + w.along, facts: [...w.facts]}; keep(); } if (here && acc < 120) arrive(); }
+  if (!w.sim) { trespass(p, acc); if (Date.now() - (w.kept || 0) > 5000) { w.kept = Date.now(); mem.walk = {id: w.id, t: Date.now(), before: w.before + w.along, facts: [...w.facts]}; keep(); } if (here && acc < 120) arrive(); }
 }
+/** Two positions in a row inside a yard or a fence, though the walk does not go there: say so. */
+function trespass(p, acc) { const w = walk, e = onLine(w.r.pts, p, w.r.cum); w.inside = land && acc <= 25 && e.d > 8 && land.at(p) ? (w.inside || 0) + 1 : 0; if (w.inside === 2 && Date.now() - (w.told || 0) > 45e3) { w.told = Date.now(); navigator.vibrate?.([200, 100, 200]); note(`<b>${t('inYard')}</b>${t('goBack')}`, 12000); } }
 function again(p, acc) { const w = walk, r = makeRoute(p, pin); w.off = 0; if (!r) return; w.before += w.along; w.along = 0; w.r = r; w.joined = false; plan = r; w.fresh = true; setTimeout(() => { if (walk === w) w.fresh = false; }, 5000); moved(p, acc, null); }
 function hud(toPin) {
   const w = walk, r = w.r, target = typeof YEAR[pin.id] === 'number' ? YEAR[pin.id] : 1941, left = Math.max(0, r.len - w.along) + r.tail;
@@ -198,8 +204,8 @@ function facts(p) {
   if (i >= 0) show('y' + i, `<b>${t('past')[i][0]}</b>${t('past')[i][1]}`);
 }
 function arrive() {
-  const p = pin, sim = walk.sim; if (!sim) { mem.found[p.id] ||= new Date().toISOString(); mem.walk = null; keep(); navigator.vibrate?.([80, 60, 160]); }
-  walk = null; peek = false; stopGps(); lock(false); to('found'); foundCard(p, sim); ctl(); map.spread(...p.at, 60000, 900); age(100); look(p.at, .5, 900); focus();
+  const p = pin, sim = walk.sim, fenced = walk.r.fenced; if (!sim) { mem.found[p.id] ||= new Date().toISOString(); mem.walk = null; keep(); navigator.vibrate?.([80, 60, 160]); }
+  walk = null; peek = false; stopGps(); lock(false); to('found'); foundCard(p, sim, fenced); ctl(); map.spread(...p.at, 60000, 900); age(100); look(p.at, .5, 900); focus();
 }
 
 /* ---------- position, compass, screen ---------- */
@@ -232,7 +238,7 @@ function route(cx, r, done) {
   const line = p => { cx.beginPath(); p.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); };
   for (const q of runs) if (q.key < 2) { cx.lineCap = 'round'; line(q.p); cx.globalAlpha = q.key & 1 ? .5 : 1; cx.strokeStyle = '#fff'; cx.lineWidth = 11; cx.stroke(); cx.strokeStyle = q.key & 1 ? '#7d94ad' : BLUE; cx.lineWidth = 6.8; cx.stroke(); cx.globalAlpha = 1; }
   for (const q of runs) if (q.key > 1) { cx.lineCap = 'butt'; line(q.p); cx.strokeStyle = 'rgba(247,236,208,.78)'; cx.lineWidth = 10; cx.stroke(); cx.globalAlpha = q.key & 1 ? .34 : 1; cx.setLineDash([14, 8]); cx.lineDashOffset = q.from * s; cx.strokeStyle = RED; cx.lineWidth = 6; cx.stroke(); cx.setLineDash([]); cx.globalAlpha = 1; }
-  const e = r.pts.at(-1), a = r.pts[0]; if (r.after > 8) { const go = () => { cx.beginPath(); cx.moveTo(map.X(e[0]), map.Y(e[1])); cx.lineTo(map.X(pin.at[0]), map.Y(pin.at[1])); cx.setLineDash([.1, 11]); cx.stroke(); }; cx.lineCap = 'round'; cx.strokeStyle = 'rgba(247,236,208,.85)'; cx.lineWidth = 9; go(); cx.strokeStyle = RED; cx.lineWidth = 5.6; go(); cx.setLineDash([]); }
+  const e = r.pts.at(-1), a = r.pts[0]; if (r.after > 8 && !r.fenced) { const go = () => { cx.beginPath(); cx.moveTo(map.X(e[0]), map.Y(e[1])); cx.lineTo(map.X(pin.at[0]), map.Y(pin.at[1])); cx.setLineDash([.1, 11]); cx.stroke(); }; cx.lineCap = 'round'; cx.strokeStyle = 'rgba(247,236,208,.85)'; cx.lineWidth = 9; go(); cx.strokeStyle = RED; cx.lineWidth = 5.6; go(); cx.setLineDash([]); }
   if (!walk || walk.before === 0) { cx.beginPath(); cx.arc(map.X(a[0]), map.Y(a[1]), 8, 0, 7); cx.fillStyle = '#fff'; cx.fill(); cx.lineWidth = 5; cx.strokeStyle = DARK; cx.stroke(); }
 }
 const XP = new Path2D(CROSS);
@@ -325,6 +331,6 @@ if (map.w) map.onSize(); first ? goPlace(first) : goList();
 Promise.all(['750 18px ', '850 30px '].map(f => document.fonts?.load(f + FACE, 'Aõ Жя'))).then(() => { measure(); if (mode === 'browse') home(1); map.draw(); });
 const get = f => fetch(f).then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
 get('now.json').then(d => map.setNow(d)).catch(() => note(t('broken'), 0));
-get('roads.json').then(d => { roads = new Routes(d); map.setRoads(roads); measureWalks(); if (mode === 'plan' && start.wait) start(...start.wait); }).catch(() => { broken = true; if (mode === 'plan') planCard(t('broken')); });
+Promise.all([get('roads.json'), get('land.json')]).then(([d, l]) => { land = new Land(l); map.setLand(land); roads = new Routes(d, land); map.setRoads(roads); measureWalks(); if (mode === 'plan' && start.wait) start(...start.wait); }).catch(() => { broken = true; if (mode === 'plan') planCard(t('broken')); });
 get('old/tiles.json').then(m => map.setOld(m)).catch(() => {});
-if (location.hostname === 'localhost') window.T = {map, get walk() { return walk; }, get mode() { return mode; }, get plan() { return plan; }, get roads() { return roads; }, get from() { return from; }, simTo, mem};
+if (location.hostname === 'localhost') window.T = {map, get walk() { return walk; }, get mode() { return mode; }, get plan() { return plan; }, get roads() { return roads; }, get land() { return land; }, get from() { return from; }, simTo, mem};

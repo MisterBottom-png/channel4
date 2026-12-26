@@ -6,7 +6,9 @@ const COST = [9, 4, 1.35, 1.05, 1, 1, .9], CHEAPEST = .9, FORK = 6;   // FORK: m
 const CELL = 250;
 
 export class Routes {
-  constructor(data) {
+  /** land: the ground to keep out of. Paths through it carry a mark (10 added to the surface number). */
+  constructor(data, land = null) {
+    this.land = land;
     const nodes = []; let x = 0, y = 0;
     for (let i = 0; i < data.nodes.length; i += 2) { x += data.nodes[i]; y += data.nodes[i + 1]; nodes.push([x / 2, y / 2]); }
     this.nodes = nodes; this.at = nodes.map(() => []); this.cells = new Map();
@@ -14,7 +16,7 @@ export class Routes {
       const a = q[0], b = q[0] + q[1], pts = [nodes[a]]; let u = Math.round(nodes[a][0] * 2), v = Math.round(nodes[a][1] * 2);
       for (let k = 7; k < q.length; k += 2) { u += q[k]; v += q[k + 1]; pts.push([u / 2, v / 2]); }
       pts.push(nodes[b]);
-      const e = {i, a, b, kind: q[2], surf: q[3], name: data.names[q[4]], ref: q[5], len: Math.max(.5, q[6] / 2), pts};
+      const e = {i, a, b, kind: q[2], surf: q[3] % 10, shut: q[3] >= 10, name: data.names[q[4]], ref: q[5], len: Math.max(.5, q[6] / 2), pts};
       this.at[a].push(e); if (a !== b) this.at[b].push(e);
       for (let k = 1; k < pts.length; k++) this.#cover(pts[k - 1], pts[k], i);
       return e;
@@ -26,15 +28,17 @@ export class Routes {
         const k = cx + '_' + cy; let s = this.cells.get(k); if (!s) this.cells.set(k, s = new Set()); s.add(i);
       }
   }
-  /** Closest point of the network. Big roads count as farther away, so a walk does not start on one by accident. */
-  nearest(p) {
+  /** Closest point of the network. Big roads count as farther away, so a walk does not start on one by accident.
+   *  The same goes for a path in a yard, or one on the far side of a yard or fence. With open, closed paths do not count at all. */
+  nearest(p, open = false) {
     const cx = Math.floor(p[0] / CELL), cy = Math.floor(p[1] / CELL); let best = null;
     for (let r = 0; r < 24; r++) {
       if (best && best.score < (r - 1) * CELL) break;
       for (let i = cx - r; i <= cx + r; i++) for (let j = cy - r; j <= cy + r; j++) {
         if (Math.max(Math.abs(i - cx), Math.abs(j - cy)) !== r) continue;
         for (const id of this.cells.get(i + '_' + j) || []) {
-          const e = this.edges[id], s = onLine(e.pts, p), score = s.d + (e.kind < 2 ? 60 : 0);
+          const e = this.edges[id]; if (open && e.shut) continue; const s = onLine(e.pts, p); let score = s.d + (e.kind < 2 ? 60 : 0) + (e.shut ? 40 : 0);
+          if (best && score >= best.score) continue; if (this.land?.cross(p, s.p)) score += 120;
           if (!best || score < best.score) best = {e, score, d: s.d, p: s.p, along: s.along, k: s.k};
         }
       }
@@ -44,8 +48,9 @@ export class Routes {
   /** Best walk between two points of the map. Returns the line, its pieces and the steps.
    *  With near, the walk ends where it first passes that close to the goal, instead of looping round to a path a few metres closer. */
   find(from, to, near = 0) {
-    const S = this.nearest(from), T = this.nearest(to); if (!S || !T) return null;
-    const cost = e => COST[e.kind], scale = e => e.len / lineLen(e.pts);
+    const S = this.nearest(from), T = this.nearest(to, true); if (!S || !T) return null;
+    const cost = e => COST[e.kind] * (e.shut ? 1000 : 1),   // closed paths only if there is no other way out, as from your own yard
+       scale = e => e.len / lineLen(e.pts);
     const g = new Map(), via = new Map(), heap = new Heap(), goal = T.p;
     const h = n => dist(this.nodes[n], goal) * CHEAPEST;
     const put = (n, c, e, prev) => { if (c < (g.get(n) ?? Infinity)) { g.set(n, c); via.set(n, [e, prev]); heap.push(c + h(n), n); } };
@@ -74,7 +79,7 @@ export class Routes {
     if (!pts.length) pts.push(S.p);
     const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + dist(pts[i - 1], pts[i]));
     const sum = f => pieces.reduce((s, q) => s + (f(q.e) ? q.len : 0), 0);
-    return {pts, cum, len: cum.at(-1), pieces, from, to, before: S.d, after: dist(pts.at(-1), to), big: sum(e => e.kind < 2), soft: sum(e => e.kind > 3), steps: this.#steps(pieces, pts, cum, to, dist(pts.at(-1), to))};
+    return {pts, cum, len: cum.at(-1), pieces, from, to, before: S.d, after: dist(pts.at(-1), to), big: sum(e => e.kind < 2), yard: sum(e => e.shut), soft: sum(e => e.kind > 3), steps: this.#steps(pieces, pts, cum, to, dist(pts.at(-1), to))};
   }
   #steps(pieces, pts, cum, to, after) {
     const out = [];

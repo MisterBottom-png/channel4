@@ -78,7 +78,7 @@ h2{font:850 31px/.98 var(--head)}.hi{font-size:18px;line-height:1.25;margin-top:
 .nums{display:flex;gap:22px;font:850 52px/.95 var(--head);margin:7px 0 10px}
 .from{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font:650 20px/1.1 var(--head)}.from button{min-height:44px;padding:0 13px;border-radius:11px;display:flex;align-items:center;gap:8px;box-shadow:inset 0 0 0 2px rgba(255,244,210,.4);font-weight:750}.from svg{width:20px;height:20px}.from [aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:none}
 .from em{font-style:normal;color:var(--soft)}
-.warn{display:grid;grid-template-columns:20px minmax(0,1fr);gap:9px;align-items:start;margin-top:9px;font-size:16px;line-height:1.25;color:var(--soft)}.warn svg{width:20px;height:20px}.warn.loud{color:#ffd884}
+.warn{display:grid;grid-template-columns:20px minmax(0,1fr);gap:9px;align-items:start;margin-top:9px;font-size:16px;line-height:1.25;color:var(--soft)}.warn svg{width:20px;height:20px}.warn.loud{color:#ffd884}.bars{width:20px;height:18px;border-radius:4px;border:1.5px solid #e0533f;background:repeating-linear-gradient(135deg,#e0533f 0 2.5px,#fff4d2 2.5px 6px)}
 
 /* walk */
 #now{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px}
