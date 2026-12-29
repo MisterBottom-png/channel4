@@ -4,7 +4,7 @@
 
 ## Try two very different rides
 
-Open **Music library** and pick Paper Skies. Press the cover’s play button to watch a preview of the floating gardens. Try a full run, then switch to Iron Tide. The eclipse, volcanic islands and faster water on the second ride come from that recording. The same generator handles local files. The music plays at its original speed.
+Choose **Start ride → Change song** and pick Paper Skies. Press the cover’s play button to hear it. Try a full run, then switch to Iron Tide. The eclipse, volcanic islands and faster water on the second ride come from that recording. The same generator handles local files. The music plays at its original speed.
 
 | | | |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ Open **Music library** and pick Paper Skies. Press the cover’s play button to 
 | ![Frost Drift](assets/scene-3.webp) | ![Violet Spire](assets/scene-4.webp) | ![Copper Heights](assets/scene-5.webp) |
 | Void Signal · Frost Drift | Neon Current · Violet Spire | Wild Horizon · Copper Heights |
 
-The library covers are stills from the live renderer. Select **Riders** to preview a solar flip, fox spin or tidal roll. Sol folds the solar wings into a dive. Nyx moves the ears and three tails independently. Kai leans forward over the jets of a heavier-looking board. All three use the same simulation, contact tolerances and scoring. Trails appear in flight and board spray takes over on contact.
+The library covers are stills from the live renderer. In Setup, select a rider and use **Preview trick** to see a solar flip, fox spin or tidal roll. Sol folds the solar wings into a dive. Nyx moves the ears and three tails independently. Kai leans forward over the jets of a heavier-looking board. All three use the same simulation, contact tolerances and scoring. Trails appear in flight and board spray takes over on contact.
 
 ## What changes with the music
 
@@ -21,7 +21,7 @@ The library covers are stills from the live renderer. Select **Riders** to previ
 - A seed sampled from the source audio bytes sets the arrangement of islands, weather, moons, orbits and landmarks. Common MP3 tags are skipped. This keeps placement stable if you rename a file or two decoders differ slightly. Re-encoding a song can change the layout. Records with similar musical features can share a family of coasts.
 - Each section selects a secondary coast. The blend depends on novelty and launches. The bass, melodic movement, tension, release and brightness alter the view. Cliffs have 3D geometry, moving reflections and breaking water. The shoreline, particles and wildlife occupy different depths.
 - A 3.2-second window combines confident local tempo with transients and energy. The current is sampled every half second and smoothly interpolated. The exact integral drives the displacement of the ocean. Fast music stretches wave faces, so the board travels farther relative to the water as well as over the ground. Phrases and accents still schedule the crests.
-- **Song map → World** shows the secondary coast, mix, energy, current, course pace and lift for each section. The version 4 JSON includes the world parameters and the velocity curve. Exported ride reviews contain derived musical data and input timing. The offline viewer also accepts version 3 ride reviews.
+- Press **D** in Setup for the developer map. **World** shows the secondary coast, mix, energy, current, course pace and lift for each section. The version 4 JSON includes the world parameters and the velocity curve. Exported ride reviews contain derived musical data and input timing. The offline viewer also accepts version 3 ride reviews.
 
 ## What changed when you release
 

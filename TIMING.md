@@ -2,7 +2,7 @@
 
 Listen to how the bolt changes. Gold means the recording supports a regular beat. Mint means the attacks, energy and phrasing are carrying the ride. While the bolt is mint, a charged press works at any time.
 
-Open **Song map → Inspect events → Timing** to see how the two kinds of timing meet. The chart keeps the original pulses available for inspection, even where they have no control over gameplay. A blue tick represents a beat and a mint tick represents an attack. Select a row to inspect the music and terrain together. The Boosts view after a ride shows the grade and signed error for each timed tap. Flow has no timing error.
+In Setup, press **D** and choose **Inspect events → Timing** to see how the two kinds of timing meet. The chart keeps the original pulses available for inspection, even where they have no control over gameplay. A blue tick represents a beat and a mint tick represents an attack. Select a row to inspect the music and terrain together. The Boosts view after a ride shows the grade and signed error for each timed tap. Flow has no timing error.
 
 ## How the clocks agree
 

@@ -1,18 +1,20 @@
-# Sundrift 2.2
+# Sundrift 2.3
 
-[Play online](https://sundrift.vitautas.eu/) · [Living coasts](COASTS.md) · [Pulse and free timing](TIMING.md) · [Handling and worlds](UPDATES.md) · [1.0 verification](VERIFICATION.md) · [Research and reproducibility](RESEARCH.md)
+[Play online](https://sundrift.vitautas.eu/) · [Menu and setup](SETUP.md) · [Living coasts](COASTS.md) · [Pulse and free timing](TIMING.md) · [Handling and worlds](UPDATES.md) · [1.0 verification](VERIFICATION.md) · [Research and reproducibility](RESEARCH.md)
 
 Surf one song at a time through a luminous ocean. A song’s pulse, melody and texture shape the current and coastline. Ride an eclipse past volcanic islands, follow floating gardens into sunset or import a recording to discover its world.
 
 [Download the offline game, Cloudflare build or interactive results](https://github.com/MisterBottom-png/channel4/tree/sundrift/downloads) · [Watch gameplay](https://github.com/MisterBottom-png/channel4/tree/sundrift/footage) · [Original WAV files](https://github.com/MisterBottom-png/channel4/tree/sundrift/soundtrack)
 
-![Coral Strait, the coast generated for Afterglow](assets/scene-0.webp)
+![Sundrift’s main menu](reports/setup/after-desktop-home.webp)
 
 ## A first ride
 
-Press **Start ride** to play Afterglow. To see the world before a ride, select a song in **Music library** and press the play icon on the album cover. Use the arrows beside the song title to switch tracks. The gear opens separate controls for music, surf effects, motion and audio sync.
+Choose **Start ride**. In **Ride setup**, pick a rider and a song, then press **Ride**. The first song is Afterglow. Next time, press Enter twice to play with the same rider and the last bundled song.
 
-Open **Riders** to turn the menu into a 3D showroom. Try a trick and confirm your choice. Sol unfolds solar wings above Corona. Nyx twists into a fox spin on Eclipse. Kai dives low over Riptide for a tidal roll. Each pilot has a distinct silhouette, airborne trail and animation. They share the same board physics.
+Press the song cover to listen. Use the arrows beside it to switch songs, or **Change song** for the full library. **Back** keeps your choices. The first time you ride a song, the game prepares its waves during a loading screen. Back cancels that work and returns to Setup. Restart goes straight into the same ride.
+
+Use **Preview trick** to see how each rider moves. Sol unfolds solar wings above Corona. Nyx twists into a fox spin on Eclipse. Kai dives low over Riptide for a tidal roll. Each pilot has a distinct silhouette, airborne trail and animation. They share the same board physics.
 
 Hold as your board points downhill. Release in the valley to build an arc. As you reach the top of your flight, press again to aim into the next descending face. The large launches happen automatically at selected musical arrivals. Try letting the board glide over the intervening crest before diving.
 
@@ -22,30 +24,32 @@ Smooth landings build a combo up to 8×. Board angle and the part of the slope y
 
 | Action | Keyboard | Pointer or touch |
 | --- | --- | --- |
-| Browse songs | L, arrows and Enter | Music library |
-| Select a rider | R, left / right or 1–3, then Enter | Riders, portrait, then Select |
-| Watch a trick | B in Riders | Preview trick |
-| Choose a menu action | Up / down and Enter | Tap an action |
-| Start | Enter | Start ride |
+| Start a ride | Enter on the main menu and Enter in Setup | Start ride → Ride |
+| Browse songs | L in Setup, arrows and Enter | Change song |
+| Switch song | Left / right on song controls | Arrows by the title |
+| Select a rider | 1–3, or left / right outside the song controls | Rider card or swipe in the showroom |
+| Watch a trick | B in Setup | Preview trick |
+| Choose a menu action | Tab or up / down, then Enter | Tap an action |
+| Go back one screen | Escape | Back or Close |
 | Dive | Hold Space, S or ↓ | Hold the play area |
 | Glide | Release | Release |
 | Boost | Shift, B or ↑ | Right click or tap the bolt |
 | Pause and resume | P or Esc | Pause button |
 | Sound | M | Speaker |
 | Full screen where supported | F | Expand button |
-| How to play and reduce flashes | H on the menu | How to play |
-| Inspect the current chart | D on the menu | Song map |
+| How to play | H on the main menu | Settings → How to play |
+| Reduce motion and flashes | Open Settings and use Tab and Space | Settings → Reduce motion and flashes |
 | Compare your last run | D on the results screen | Review your ride |
 
 ## Adjusting audio sync
 
-Open **Settings → Audio sync** or press **H** on the menu and choose **Audio sync**. Press **Play ticks**. If the light comes first, move the picture later. If the tick comes first, move it earlier. The test plays quiet local ticks even when game sound is muted. It never uses a microphone.
+Open **Settings → Audio sync**. Press **Play ticks**. If the light comes first, move the picture later. If the tick comes first, move it earlier. The test plays quiet local ticks even when game sound is muted. It never uses a microphone.
 
-Use **Save timing** to keep a setting in this browser. Closing the panel discards the adjustment. Use **Reset to auto** and save to remove it. Check again if you change headphones or output devices. This setting moves the presentation and input clocks together. It leaves the music, analysis and course unchanged.
+Use **Save timing** to keep a setting in this browser. Closing the panel discards the adjustment. Either action returns to Settings. Use **Reset to auto** and save to remove it. Check again if you change headphones or output devices. This setting moves the presentation and input clocks together. It leaves the music, analysis and course unchanged.
 
 ## Own music and privacy
 
-Choose **Your music** or **Music library → Load your music**, or drop a local file on the menu. Use a format the browser can decode, such as MP3 or WAV. The full stereo track stays in memory for playback. Sundrift analyzes the complete song locally before enabling Start. It automatically falls back to spectral analysis if the optional neural engine cannot run. **Use quick scan** cancels the neural pass during loading and preserves full-song timing, features, terrain generation and safety checks.
+Choose **Start ride → Change song → Load your music** or drop a local file on the main menu or Setup. Use an audio format the browser can play, such as MP3 or WAV. Previewing a new song needs only the decoded audio. Press **Ride** to analyze it on this device. The estimated BPM becomes available after analysis, or the game reports free or mixed timing. A spectral fallback runs automatically if the neural engine cannot start.
 
 The app has no audio upload endpoint, telemetry service or cloud inference. The hosted version fetches its own static files. Imported audio and file names are not saved to local storage. Preferences and scores may use local storage if available. Reopening the browser requires choosing the local file again. The private packaging tool below creates an exception by embedding a copy of the requested MP3 in a separate file.
 
@@ -53,7 +57,7 @@ If the audio output cannot start, try it again, return to the menu or choose **R
 
 ### Keeping the game offline
 
-On the secure website, open **Music library** and press **Save offline** at the bottom. Wait for **Saved offline** before disconnecting. Reopen the same URL with the same browser and profile. If using a home-screen web app with its own storage, save from that app. The six tracks, riders and both analysis paths are included. The browser may reclaim site storage. The standalone HTML is another way to keep a permanent copy.
+On the secure website, choose **Start ride → Change song** and press **Save offline** at the bottom of the library. Wait for **Saved offline** before disconnecting. Reopen the same URL with the same browser and profile. If using a home-screen web app with its own storage, save from that app. The six tracks, riders and both analysis paths are included. The browser may reclaim site storage. The standalone HTML is another way to keep a permanent copy.
 
 The public site installs its service worker only after this request. A fixed inventory and SHA-256 integrity checks cover the game files. A failed install cannot replace a working set. Saved versions switch once their older tabs close. **Remove** asks for confirmation, removes only this game's offline files and keeps scores. The browser may still keep standard HTTP cache entries. No local recording, song map or review is added to the offline store.
 
@@ -82,9 +86,9 @@ npm run preview
 - WebAssembly SIMD and workers accelerate the local beat model. The mathematical analysis can run without them. Very long files require more memory for the decoded waveform. Full-screen support and speaker latency depend on the device.
 - The build embeds dependency notices in the public and single-file HTML. No CDN is needed.
 
-## Song map
+## Developer view
 
-On the main menu choose a song and open **Song map** or press **D**. Scrub or zoom through form, phrases, bars, beats, the spectrum, estimated pitch, tension, releases, detected events, the course and expected dive holds. The displayed form letters group similar textures. They do not assert official verse and chorus labels. The melody curve follows a dominant pitch and may follow an accompaniment or go unvoiced in dense mixes.
+In Setup, press **D** to open **Song map** for the selected song. It uses the same loading screen and analysis as Ride. Escape returns to Setup. This keyboard shortcut keeps the analysis tools off the player screens. Scrub or zoom through form, phrases, bars, beats, the spectrum, estimated pitch, tension, releases, detected events, the course and expected dive holds. The displayed form letters group similar textures. They do not assert official verse and chorus labels. The melody curve follows a dominant pitch and may follow an accompaniment or go unvoiced in dense mixes.
 
 In **Inspect events → Timing**, blue marks show beats and mint marks show independent note attacks. The continuous curve shows how much the beat steers the ride. The table shows ranges of Flow, Blend and Beat, plus any timing disagreements between the trackers. Select a time to hear it in context.
 
@@ -98,11 +102,11 @@ After a ride, **Export JSON** includes the player's trace plus the unchanged ref
 
 Open **Sundrift-Results.html** and select **Your ride** to compare your actions and the reference on parallel lanes. Drag the exported JSON onto the report or press **Open ride JSON**. Select a landing, dive, launch, missed contact, crossing or boost to inspect its timing. The 8 and 16 second windows follow the selected event. You can also view the whole song. Press **Clear and show example** to discard your data. The example is a scripted browser playthrough of Afterglow with intentionally varied timing.
 
-Use the export from the results screen. An export from the main menu contains the analysis and reference alone. The comparison viewer reads files of up to 128 MB in memory. It never needs the song, an account or a connection.
+Use the export from the results screen. An export from Setup contains the analysis and reference alone. The comparison viewer reads files of up to 128 MB in memory. It never needs the song, an account or a connection.
 
 ## Verification
 
-See [Pulse and free timing](TIMING.md) and `reports/timing/` for 2.1. The [2.0 comparison](UPDATES.md) uses 2.0 and the [1.0 source](https://github.com/MisterBottom-png/channel4/tree/126457e99ec7d577bdd3a89afd0fa8bd5effa620). Those measurements live in `reports/riding/`. The remaining studies in VERIFICATION.md and RESEARCH.md describe the earlier release and its research history. Use separate output paths to keep these results reproducible. The [release notes](scripts/research/output/sync/RELEASE.md) describe the playback update and its scope. The Timing tab of the offline results includes the measured crossing times for each tested audio output.
+The [2.3 menu comparison](SETUP.md) includes desktop and phone screenshots. [Living coasts](COASTS.md) documents the five visual changes in 2.2. See [Pulse and free timing](TIMING.md) and `reports/timing/` for 2.1. The [2.0 comparison](UPDATES.md) uses 2.0 and the [1.0 source](https://github.com/MisterBottom-png/channel4/tree/126457e99ec7d577bdd3a89afd0fa8bd5effa620). Those measurements live in `reports/riding/`. The remaining studies in VERIFICATION.md and RESEARCH.md describe the earlier release and its research history. Use separate output paths to keep these results reproducible. The [release notes](scripts/research/output/sync/RELEASE.md) describe the playback update and its scope. The Timing tab of the offline results includes the measured crossing times for each tested audio output.
 
 The full command-line benchmark runs Chromium offline and invokes the same local-file decoder, production worker and course generator used by gameplay. It loads labels only after simulation. Set CHROMIUM_PATH to an installed executable, use /usr/bin/chromium, or install the matching Playwright browser. The UI checks and video capture also need FFmpeg.
 
@@ -167,7 +171,7 @@ This output **contains the music**. Keep it separate from the public version. Th
 
 ## Capture a gameplay clip
 
-The capture script drives the same application with deterministic keyboard events. It steps rendering, compares the displayed score against a separate Ride, and renders the stereo Web Audio mix at 48 kHz. The preview represents gameplay at the declared sampling rate. It cannot measure GPU frame rate. Set SOFTWARE=1 for software WebGL in an isolated test environment. Choose an empty output folder. The positional arguments are path, width, height, fps, start time, duration, track index and rider index. Indices start at zero.
+The capture script opens Setup and prepares the selected song through Song map before starting the capture clock. It drives the same application with deterministic keyboard events. It steps rendering, compares the displayed score against a separate Ride, and renders the stereo Web Audio mix at 48 kHz. The preview represents gameplay at the declared sampling rate. It cannot measure GPU frame rate. Set SOFTWARE=1 for software WebGL in an isolated test environment. Choose an empty output folder. The positional arguments are path, width, height, fps, start time, duration, track index and rider index. Indices start at zero.
 
 ```sh
 node scripts/capture.cjs ../frames 1280 720 30 10 9 0 0
