@@ -628,7 +628,7 @@ function wireControls() {
       if(mode==='results'&&e.code==='KeyD'){e.preventDefault();openReview();return}
       if(mode==='paused'&&['KeyP','Space','Enter'].includes(e.code)&&!((e.target as Element).closest('button,input'))) {
         e.preventDefault();void run('resume')
-      } else if(mode==='results'&&e.code==='Enter'&&!(e.target as Element).closest('button')) {
+      } else if(mode==='results'&&e.code==='Enter'&&!(e.target as Element).closest('button,summary')) {
         e.preventDefault();void run('start')
       }
       return

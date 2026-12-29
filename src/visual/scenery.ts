@@ -2,7 +2,7 @@ import * as T from 'three'
 import { weather, type Source } from './weather.ts'
 import { coastline, footings } from './shore.ts'
 import { routeFor } from './route.ts'
-import type { Ocean, View } from './ocean.ts'
+import type { Ocean } from './ocean.ts'
 import type { Ride } from '../physics.ts'
 import { fallsIsland, mountainTile, outcrop, shoreIsland } from './landforms.ts'
 import { worldFor } from './world.ts'
@@ -83,7 +83,7 @@ export class Scenery {
     this.stones.length=0
     this.group.clear()
   }
-  update(r:Ride,_view:View) {
+  update(r:Ride) {
     // Match shoreAt() exactly. At long range the parallax gain tapers off
     // around the centre of each band, keeping the skyline stable on boosts.
     for(const stone of this.stones){

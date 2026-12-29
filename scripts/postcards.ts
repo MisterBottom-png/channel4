@@ -15,7 +15,7 @@ document.body.appendChild(canvas)
 async function start(){
   await studio.prepare([0,1,2].map(()=>document.createElement('canvas')))
   studio.active.root.visible=false
-  for(const item of [world.spray,world.trail,world.lights])item.group.removeFromParent()
+  for(const item of [world.spray,world.trail,world.lights,world.liftoff])item.group.removeFromParent()
 }
 let rider:Ride,index=-1
 async function render(i:number,time:number) {

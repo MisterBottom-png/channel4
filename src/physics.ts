@@ -75,6 +75,7 @@ export class Ride {
   liftPoints=0
   liftPrecision=0
   lastLiftLand=-100
+  lastLateLift=-100
   peakSpeed=0
   momentum=0
   private drive=0
@@ -346,7 +347,12 @@ export class Ride {
         this.drop(peak.arc,this.releaseAt-peak.time)
         this.armed=false
         this.opportunity++
-      }else if(offset>LIFT_LATE)this.opportunity++
+      }else if(offset>LIFT_LATE){
+        // A rider still holding through the end of the gold window
+        // should see why the wave passed. A spectator needs no warning.
+        if(this.liftReady)this.lastLateLift=this.time
+        this.opportunity++
+      }
     }
     if(release&&this.grounded&&!this.armed){
       // A new release replaces the previous one. Tapping the same slope

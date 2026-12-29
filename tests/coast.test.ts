@@ -3,7 +3,7 @@ import { strict as assert } from 'node:assert'
 import { rhythm, type Chart } from '../src/analysis.ts'
 import { BANDS } from '../src/spectrum.ts'
 import { Resonance, travelTime } from '../src/visual/resonance.ts'
-import { outcrop, relic, shoreIsland } from '../src/visual/landforms.ts'
+import { outcrop, fallsIsland, shoreIsland } from '../src/visual/landforms.ts'
 import { steady } from './helpers.ts'
 import { Course } from '../src/course.ts'
 import { Mesh, Box3 } from 'three'
@@ -55,8 +55,9 @@ test('Reduced settings suppress every moving front and preserve section colour',
   assert.ok(reduced.contour>.7&&reduced.tone[0]>.4)
 })
 
-test('Petals and fabric have actual three-dimensional hinges on land and in flight',()=>{
-  for(const type of ['garden','sails'] as const)for(const mesh of [shoreIsland(111,type,3,true),relic(924,type)]){
+const headland={height:10,breadth:2.6,mouths:2,peaks:[.6,.24,.68,.44,.81,.2,.17,.6,.47],side:-1}
+test('Petals and fabric have real hinges on the small islands and the waterfall cliffs',()=>{
+  for(const type of ['garden','sails'] as const)for(const mesh of [shoreIsland(111,type,3,true),fallsIsland(924,type,headland)]){
     const folds=mesh.getAttribute('fold'),p=mesh.getAttribute('position')
     assert.equal(folds.count,p.count)
     assert.ok(folds.array.some(x=>x!==0))
@@ -67,8 +68,8 @@ test('Petals and fabric have actual three-dimensional hinges on land and in flig
 })
 
 test('Only open craters and actual lava streams use the molten material',()=>{
-  const has=(geo:ReturnType<typeof relic>,kind:number)=>geo.getAttribute('materialId').array.includes(kind)
-  for(const geo of [relic(755,'caldera'),shoreIsland(916,'caldera',1,true)]){
+  const has=(geo:ReturnType<typeof fallsIsland>,kind:number)=>geo.getAttribute('materialId').array.includes(kind)
+  for(const geo of [fallsIsland(755,'caldera',headland),shoreIsland(916,'caldera',1,true)]){
     assert.ok(has(geo,15))
     assert.ok(has(geo,0))
     assert.equal(has(geo,11),false)

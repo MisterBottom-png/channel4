@@ -34,12 +34,32 @@ function records(dir) {
 }
 const round=x=>Number(x.toFixed(5))
 const stats=xs=>({n:xs.length,mean:round(mean(xs)),p05:round(percentile(xs,.05)),median:round(percentile(xs,.5)),p95:round(percentile(xs,.95))})
+function steering(r) {
+  return r.referenceDive?.()??(r.grounded?r.course.at(r.x).slope<0:r.vy<0)
+}
+// A comparison ride gets the same musical analysis and the same verified
+// geometry. Delaying releases leaves dive starts and steering live.
+function compare(c,late){
+  const r=new Ride(c)
+  let release=-1
+  for(let i=1;i<=Math.floor(c.duration*60);i++) {
+    let dive=late&&steering(r)
+    if(late&&r.diving&&r.grounded&&!dive){
+      if(release<0)release=r.time+.15
+      dive=r.time<release-1e-6
+    }
+    if(!dive||!r.grounded)release=-1
+    r.advance(i/60,dive)
+    r.events.length=0
+  }
+  return {meanSpeedKmh:round(r.worldX*3.6/r.time),score:r.score,landings:r.smoothLandings,misses:r.misses,lifts:r.liftoffs}
+}
 function measure(chart) {
   const c=preflight(chart)
   const r=new Ride(c),delay=[],height=[],speeds=[],contact=[]
   let presses=0,release=-1,flight=0
   for(let i=1;i<=Math.floor(c.duration*60);i++) {
-    const dive=r.referenceDive?.()??(r.grounded?r.course.at(r.x).slope<0:r.vy<0)
+    const dive=steering(r)
     if(dive&&!r.diving)presses++
     if(r.grounded&&!dive&&r.diving)release=r.time
     r.advance(i/60,dive)
@@ -52,7 +72,15 @@ function measure(chart) {
     r.events.length=0
   }
   const {audit,checked,reference,smoothing}=c.plan
-  return {bpm:c.bpm,seconds:r.time,metres:round(r.worldX),relativeMetres:round(r.x),
+  const waves=c.plan.peaks.filter(w=>w.start>=0&&w.end<=c.duration)
+  const gaps=waves.map(w=>w.end-w.start)
+  const profile={
+    crestIntervals:stats(gaps),descentMetres:stats(waves.map(w=>w.height-w.bottom)),
+    meanIntervalChange:round(mean(gaps.slice(1).map((g,j)=>Math.abs(g-gaps[j])))),
+    marked:c.sections.filter(s=>s.launch).length,lifts:r.liftoffs,returns:r.liftLandings,
+    valleys:c.plan.valleys,points:r.breakdown,coast:compare(c,false),late:compare(c,true)
+  }
+  return {bpm:c.bpm,profile,seconds:r.time,metres:round(r.worldX),relativeMetres:round(r.x),
     meanSpeedKmh:round(r.worldX*3.6/r.time),relativeKmh:round(r.x*3.6/r.time),
     speed:stats(speeds),clearance:stats(height),percentFlying:round(flight*100/height.length),
     takeoffMs:stats(delay),landingPhase:stats(contact),
@@ -70,7 +98,7 @@ function reversal(lift) {
     const held=new Ride(chart),released=new Ride(chart)
     let step=0
     while(held.time<20){
-      let diving=held.grounded?held.course.at(held.x).slope<0:held.vy<0
+      let diving=steering(held)
       if(!held.grounded&&(!lift||held.lastDrop>0)&&held.vy<-.01)step++
       if(step>0)diving=true
       const t=held.time+STEP
@@ -82,6 +110,7 @@ function reversal(lift) {
         break
       }
     }
+    if(step!==33)throw Error('Missing reversal at '+bpm+' BPM')
     for(const [ride,input] of [[held,true],[released,false]]){
       for(let j=0;j<1200&&!ride.grounded;j++)ride.advance(ride.time+STEP,input)
       misses.push(ride.misses)
@@ -100,6 +129,6 @@ for(const [song,c] of Object.entries(source)) {
 }
 const reversals={jump:reversal(false),musicalLift:reversal(true)}
 for(const [name,v] of Object.entries(reversals))console.log(name,v.deltaVerticalSpeed100ms.median,v.deltaPitchDegrees100ms.median,v.addedFlightMs.median,v.misses)
-const report={method:'Reference control at 60 Hz. Air reversal after 175 ms of diving at the apex. Positive delta indicates a higher released board than the held board 100 ms later.',tracks,reversals}
+const report={method:'Reference control at 60 Hz, with no boosts. The marked-crest controller holds gold ramps to the lip where supported. Coast uses no inputs. Late delays grounded releases by 150 ms. Complete wave intervals only. Air reversal after 175 ms of diving at the apex. Positive delta indicates a higher released board than the held board 100 ms later.',tracks,reversals}
 const out=opt('--out',null)
 if(out)save(out,JSON.stringify(report,null,2)+'\n')

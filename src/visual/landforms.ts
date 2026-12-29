@@ -104,13 +104,6 @@ class Island {
       this.tube(px,y+size*.74,pz,.28*scale,.13*size,4,.64)
     }
   }
-  minerals(x:number,y:number,z:number,scale:number) {
-    for(let i=0;i<5;i++) {
-      const diamond=scale*(.61+this.rnd()*.7)
-      this.shelf(x+(.39*i-.77)*scale,y,z+this.rnd()*.38*scale,.14*diamond,.84*diamond,
-        (i-1.61)*.134*diamond,2,i%2?6:0)
-    }
-  }
   arch(origin:number,length:number,height:number,z:number) {
     const count=21
     let last:V[]=[]
@@ -187,22 +180,6 @@ class Island {
     }
     this.tube(x,y+h,z,h*.028,.045*h,2,.4)
   }
-  gate(x:number,y:number,z:number,r:number,offset:number,full:boolean) {
-    const count=54
-    const point=(k:number,radius:number,depth:number):V=>{
-      const a=offset+k*TAU/count
-      return [x+radius*Math.cos(a),y+radius*Math.sin(a),z+depth+.21*radius*Math.cos(a)]
-    }
-    for(let j=0;j<count;j++){
-      if(!full&&((j+2)%18>14||j%9===1))continue
-      const a=point(j,r,0),b=point(j+1,r,0)
-      const c=point(j,r*.88,0),d=point(j+1,r*.88,0)
-      this.quad(a,b,d,c,j%9===0?2:4)
-      this.quad(c,d,point(j+1,r*.88,-r*.145),point(j,r*.88,-r*.145),j%9===0?1:0)
-      this.quad(point(j,r*1.03,0),point(j+1,r*1.03,0),a,b,2)
-      if(!full)this.quad(point(j,r*.816,0),point(j+1,r*.816,0),point(j+1,r*.79,0),point(j,r*.79,0),10)
-    }
-  }
   city(x:number,y:number,z:number,h:number,w:number){
     const block=(scale:number,level:number):V[]=>[[-1,-1],[-1,1],[1,1],[1,-1]].map(([i,j])=>
       [x+i*w*scale,y+level*h,z+j*w*.84*scale])
@@ -246,7 +223,7 @@ class Island {
   /** A closed shelf, a thin overhanging lip and a curved sheet of water.
    * Store a local cross-stream coordinate and fall time with the vertices
    * so the strands and falling foam stay attached through every deformation. */
-  cataract(x:number,h:number,z:number,radius:number,voice:number){
+  cataract(x:number,h:number,z:number,radius:number,voice:number,fan:number,bend:number){
     const w=radius*1.28
     const base=(y:number,r:number,front:number):V[]=>[
       [x-w*r,y,z+front],[x+w*r,y,z+front],[x+(w+1)*r,y,z-4.2],[x-(w+1)*r,y,z-4.2]]
@@ -257,14 +234,18 @@ class Island {
     this.join(ledge,foot,0)
     this.quad(lip[0],lip[1],lip[2],lip[3])
     const start=this.pos.length
+    const spill=(t:number)=>bend*(t*t+.14*Math.sin(Math.PI*t))
     const strip=(a:number,b:number):V=>{
       const t=b/15,u=a/12*2-1
-      const edge=radius*(.94+.23*t*t+.029*Math.sin(8*t+a))
-      return [x+u*edge,h+.072-(h+.68)*t*t,z+.026+2.55*t+.09*t*Math.sin(2.35*a+t*7.3)]
+      const edge=radius*(.93+fan*t*t+.041*Math.sin(8*t+a))
+      return [x+u*edge+spill(t),h+.072-(h+.68)*t*t,z+.026+2.55*t+.18*t*Math.sin(2.35*a+t*7.3)]
     }
     for(let b=0;b<15;b++)for(let a=0;a<12;a++)
       this.quad(strip(a,b),strip(a+1,b),strip(a+1,b+1),strip(a,b+1),16)
-    this.rig(start,(xx,yy)=>[(xx-x)*3.9/radius,Math.sqrt(Math.max(0,(h+.072-yy)/(h+.68)))*5,voice])
+    this.rig(start,(xx,yy)=>{
+      const t=Math.sqrt(Math.max(0,(h+.072-yy)/(h+.68)))
+      return [(xx-x-spill(t))*3.9/(radius*(.93+fan*t*t)),t*5,voice]
+    })
   }
   finish(){
     const geo=new T.BufferGeometry()
@@ -339,53 +320,6 @@ export function mountainTile(tile:number,width:number,count:number,far:boolean,w
     prev=path
   }
   return mesh.finish()
-}
-
-export function relic(seed:number,mode:Coast) {
-  const m=new Island(seed),r=m.rnd
-  if(mode==='city'||mode==='arches'){
-    m.gate(0,0,0,3.8,r()*TAU,false)
-    for(let i=0;i<5;i++){
-      const a=i/5*TAU
-      m.shelf(4.4*Math.cos(a),4.4*Math.sin(a)-.3,1,.29,.74,.1,2,6)
-    }
-  }else if(mode==='sails'){
-    m.sail(0,-2,0,5.6,1)
-    m.sail(-1,-1.7,-.76,3.7,1)
-    m.shelf(0,-1.62,0,1.3,-1.44,.2,2,4)
-    m.shelf(.74,-1.81,0,.49,1.21,.94,2,4)
-    for(let i=0;i<3;i++)m.tube(-.86+.74*i,-2.36,0,.26,-.98,2,.03)
-  }else if(mode==='garden'||mode==='reef'){
-    const a=mode==='garden'
-    m.bloom(0,-2.9,0,5.7,11)
-    for(let i=0;i<14;i++){
-      const t=TAU*i/14
-      const x=Math.cos(t),z=Math.sin(t)
-      m.shelf(x*.75,-1.49,z*.66,.46,1.1,x*.46,1,a?5:6)
-      m.branch([x,-1.24,z],[x*.74,-r()*3.6-2,z],.05,.011,2)
-    }
-  }else{
-    // A cliff cut at the sea plane has no underside. In the air build an
-    // inverted, fractured keel and its crown as overlapping closed masses.
-    const frost=mode==='glacier',mineral=frost?14:15
-    const lean=r()>.5?1:-1
-    m.shelf(0,.29,0,1.93,-3.15,-.54*lean,2,mineral)
-    m.shelf(-.47*lean,-.28,0,.92,2.38+.58*r(),-.48*lean,2,0)
-    m.shelf(.55*lean,-.48,.09,.86,1.87,.58*lean,2,mineral)
-    for(let j=0;j<10;j++){
-      const a=TAU*(j+r()*.37)/10
-      const x=Math.cos(a),z=Math.sin(a)
-      const length=.88+r()*1.36
-      m.shelf(1.34*x,.25+r()*.28,1.12*z,.46+.43*r(),-length,-.19*lean+.31*x,2,j%4?0:mineral)
-      if(j%2)m.shelf(1.42*x,-.23,1.09*z,.52+.11*r(),.65+.86*r(),.58*x,2,j%3?mineral:0)
-    }
-    for(let j=0;j<7;j++){
-      const a=j*2.39,y=-1.52-r()*1.99,w=.1+r()*.21
-      const x=(1.68+.72*r())*Math.cos(a)-.61*lean
-      m.shelf(x,y,1.47*Math.sin(a),w,-1.7*w,.15*lean,2,j%3?0:mineral)
-    }
-  }
-  return m.finish()
 }
 
 export function shoreIsland(seed:number,mode:Coast,feature:number,major:boolean){
@@ -467,19 +401,23 @@ export function shoreIsland(seed:number,mode:Coast,feature:number,major:boolean)
 
 /** A refrain's melodic outline is carved into its columns, including the
  * gaps between them. The waterfalls, shoals and their spray are generated
- * together. The hands of the clock never move the mouths along the coast. */
+ * together so the mouths and the mist stay registered through every pass. */
 export function fallsIsland(seed:number,mode:Coast,form:Headland){
   const m=new Island(seed),rand=m.rnd
   const {height:h,peaks,breadth:w,mouths,side}=form
   const outlets:V[]=[]
   const crystal=mode==='glacier',ember=mode==='caldera'
+  const grove=mode==='garden'||mode==='reef',arch=mode==='arches',port=mode==='city'
   const formId=crystal?14:ember?15:0
+  const gap=arch?6.6+1.6*peaks[0]:0
   for(let i=0;i<peaks.length;i++){
     const u=i/(peaks.length-1)
     const note=peaks[i]
     const x=(u-.5)*29
     const z=-3.29-rand()*3.5
-    const height=h*(.37+1.23*note)*(.77+.35*Math.sin(Math.PI*u))
+    if(arch&&Math.abs(x*side+11.1)<gap)continue
+    const skyline=ember?.72+.52*Math.abs(2*u-1):crystal?.78+.44*u:grove?.71:mode==='sails'?.54:1
+    const height=h*(.37+1.23*note)*(.77+.35*Math.sin(Math.PI*u))*skyline
     const lean=side*(.8+note)*(crystal?2.45:.73)
     m.shelf(x,-.97,z,2.19+rand()*1.34,height+1.4,lean,crystal||ember?2:1,crystal?14:0)
     for(let n=0;n<3;n++){
@@ -487,29 +425,58 @@ export function fallsIsland(seed:number,mode:Coast,form:Headland){
       const size=height*(.45+.73*rand())
       m.shelf(dx,-.86,z+rand()*3,1.11+rand()*.78,size+1.04,lean*.86,2,n===1?formId:0)
     }
-    if(mode==='city'){
+    if(port){
       for(let j=0;j<3;j++)m.city(x+lean+(rand()-.5)*2.77,.53*height,z,3.5+.81*height*rand(),.59+rand()*.28)
-    }else if(mode==='garden'||mode==='reef'){
-      m.bloom(x+lean,.95*height,z+.17,1.8+4.3*rand(),6+Math.floor(rand()*5))
-    }else if(mode==='sails'&&i%3===1)m.sail(x+lean,.81*height,z,3.7+4.4*note,side)
+    }else if(grove){
+      m.bloom(x+lean,.83*height,z+.17,3.4+5.9*rand(),7+Math.floor(rand()*6))
+      if(note>.39)m.bloom(x+lean+1.42,.82*height,z-.75,2.1+3.1*rand(),7)
+    }else if(mode==='sails'&&i%3===1)m.sail(x+lean,.64*height,z,6.7+8.4*note,side)
   }
-  if(mode==='arches')m.arch(-side*10.6,6.34+.63*w,7.8+4.55*rand(),-.92)
-  const mouth=(x:number,height:number,z:number,r:number,voice:number)=>{
-    m.cataract(x,height,z,r,voice)
+  if(arch)m.arch(-side*11.1,gap,9.3+2.74*peaks[2],.22)
+  const mouth=(x:number,height:number,z:number,r:number,voice:number,fan:number,bend:number)=>{
+    m.cataract(x,height,z,r,voice,fan,bend)
     for(const dir of [-1,1]){
       const px=x+dir*1.53*r
-      m.shelf(px,-1,z-.51,1.47+.61*rand(),height*(.91+.49*rand()),.68*dir,1)
+      const mass=(.63+.26*rand()+.41*r)*Math.min(1.15,r)
+      m.shelf(px,-1,z-.51,mass,height*(.91+.49*rand()),.68*dir,crystal||ember?2:1,crystal?14:0)
       for(let j=0;j<4;j++)m.shelf(px+dir*rand()*1.6,-.84,z+rand()*1.95,.49+.47*rand(),
         height*(.24+.61*rand()),.72*dir,2,j===1?formId:0)
     }
-    outlets.push([x,r,z+2.56])
+    outlets.push([x+bend,r*(1+fan*.67),z+2.56])
   }
-  mouth(1.6*side,h,2.6,w,1)
-  if(mouths>1)mouth(9.1*side,h*(.45+.36*peaks[6]),1.25,w*.51,2)
-  if(mouths>2)mouth(-5.8*side,h*(.53+.32*peaks[2]),.72,w*.48,3)
+  // The flow follows the local geology. One river fans out over ice,
+  // another divides around a lava channel or drops from a city spillway.
+  if(arch){
+    mouth(2.37*side,h*(.78+.3*peaks[4]),2.6,.69*w,1,.43,side*.77)
+    if(mouths>1)mouth(9.8*side,h*(.43+.46*peaks[6]),1.25,w*.43,2,.37,side*1.34)
+    if(mouths>2)mouth(-2.51*side,h*(.39+.31*peaks[2]),.72,w*.28,3,.29,-side*.43)
+  }else if(port){
+    const length=h*(.81+.47*peaks[5])
+    for(let i=0;i<3;i++){
+      const x=(i-1)*4.67
+      const height=length*(i===1?1:.72)
+      mouth(x,height,2.43+Number(i===1)*.86,w*(i===1?.44:.26),i+1,.05,0)
+      m.branch([x-2.22,height-.04,2.47],[x+2.22,height-.04,2.47],.112,.112,10)
+    }
+    for(const dir of [-1,1])m.city(dir*8.01,-.51,2.41,length*(1.12+.26*dir*side),1.01)
+  }else if(ember||crystal){
+    const n=mouths+1
+    for(let i=0;i<n;i++){
+      const u=i/(n-1)
+      const x=side*(u-.5)*(ember?11.2:18.3)
+      const height=h*(ember?.66+.55*peaks[i*2]:.46+.75*u)
+      mouth(x,height,2.67+Math.sin(Math.PI*u),w*(.19+.23*peaks[i*2]),1+i%3,
+        ember?.74:.33,ember?(u-.5)*3.8:-side*2.35)
+    }
+  }else{
+    mouth(-6.19*side,h*(.49+.42*peaks[3]),1.42,w*.63,1,.69,-side*.77)
+    mouth(2.37*side,h*(.36+.44*peaks[6]),3.23,w*.88,2,.27,side*.48)
+    if(mouths>=2)mouth(9.44*side,h*(.23+.45*peaks[7]),1.031,w*.37,3,.45,side*1.56)
+  }
   for(let i=0;i<41;i++){
     const x=(rand()-.5)*37.5
     const z=rand()*6.6-1.6
+    if(arch&&Math.abs(x*side+11)<gap*.77)continue
     m.shelf(x,-1.2,z,.79+rand()*1.42,1.46+rand()**2*4.68,side*(rand()-.5)*1.8,i%2,i%7?0:formId)
   }
   const geo=m.finish()

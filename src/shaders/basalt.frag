@@ -160,6 +160,10 @@ void main(){
     c=mix(c,vec3(.87,.968,1.),clamp(.54*white+.63*plume+.08*foam,.0,1.));
     c+=silk*(.05+.19*energyWave)*(.47+lace);
     c+=vec3(.39,.7,.79)*exp(-t*14.)*(.44+.4*white);
+    float lava=smoothstep(.22,.62,surf.r-surf.b);
+    vec3 channel=mix(vec3(.58,.062,.032),vec3(1.6,.58,.033),.33*foam+.49*lace+.18*current);
+    channel+=vec3(.63,.49,.11)*white*(.38+.75*energyWave);
+    c=mix(c,channel,lava);
   }
   c=mix(c,far,clamp(haze+mist,.0,.887));
   c+=mix(glint,sunshine,.62)*(.032+nearSun*.065)*smoothstep(180.,387.,dist);

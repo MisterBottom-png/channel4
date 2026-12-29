@@ -118,6 +118,8 @@ async function runFile(quick=false,exportChart=false){
     if(test==='boost'&&duration>39&&r.boosts<3)throw Error('Could not boost')
     policiesDetail[test]={grades,score:r.score,smooth:r.smoothLandings,miss:r.misses,perfect:r.perfect,
       best:r.bestChain,boosts:r.boosts,boostRequests,presses:buttons,heldSeconds:held,
+      scoreCard:r.breakdown,liftoffs:r.liftoffs,returns:r.liftLandings,
+      metres:r.worldX,meanSpeedKmh:r.worldX*3.6/r.time,topSpeedKmh:r.peakSpeed*3.6,
       crossings,airborne,landings,completed:duration-r.time<STEP+.00001}
     play[test]=r.smoothLandings+'/'+r.contacts
   }

@@ -4,7 +4,7 @@ import * as T from 'three'
 import { scenerySeed } from '../src/music/identity.ts'
 import { coasts,worldFor } from '../src/visual/world.ts'
 import { coastBands,coastline } from '../src/visual/shore.ts'
-import { mountainTile,shoreIsland,relic } from '../src/visual/landforms.ts'
+import { mountainTile,shoreIsland,fallsIsland } from '../src/visual/landforms.ts'
 import { impulseSequence,steady } from './helpers.ts'
 
 test('A renamed or replayed recording draws the same world, while another performance changes it',()=>{
@@ -77,7 +77,11 @@ test('All seven coasts have distinct 3D terrain with real shore spray at the wat
     shape.add(pos.count+'-'+new Set(island.getAttribute('materialId').array).size)
     assert.deepEqual(pos.array,shoreIsland(233,coast,0,true).getAttribute('position').array)
     assert.notDeepEqual(pos.array,shoreIsland(575,coast,0,true).getAttribute('position').array)
-    for(const g of [island,relic(579,coast)]){
+    const form={height:13,breadth:3.1,mouths:2,peaks:[.1,.4,.7,.25,.3,.85,.23,.7,.9],side:1}
+    const falls=fallsIsland(579,coast,form)
+    const flows=falls.getAttribute('materialId').array
+    assert.ok(flows.includes(16)&&falls.userData.outlets.length>0)
+    for(const g of [island,falls]){
       const ps=g.getAttribute('position')
       assert.ok(ps.count>90&&ps.array.every(Number.isFinite))
       g.computeBoundingBox()

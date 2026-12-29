@@ -228,7 +228,7 @@ void main() {
     // position is shared with the marker, even when the ride speeds up.
     if(ramp.z>.0){
       float a=vSurface.x-ramp.x;
-      float section=smoothstep(-ramp.y-1.,-ramp.y*.68,a)*(1.-smoothstep(.0,1.3,a));
+      float section=smoothstep(-ramp.y-1.,-ramp.y*.68,a)*(1.-smoothstep(-.23,1.78+1.28*depth,a+depth*.41*(.5+n2)));
       float beacon=exp(-abs(a)*.56);
       float veinLight=exp(-abs(z)*.86);
       float fleck=smoothstep(.54,.84,foamBody*.46+ripples*.54+.24*strands);

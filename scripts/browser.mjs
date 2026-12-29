@@ -347,6 +347,19 @@ async function check(kind){
     assert.equal(await p.textContent('#modal-heading'),'Ride complete')
     await snap('results')
     const initialScore=await p.innerText('.final-score')
+    const details='.score-detail summary'
+    if(kind==='desktop'){
+      await p.focus(details)
+      await p.keyboard.press('Enter')
+    }else await pick(details)
+    await shown('.score-detail[open]')
+    const points=await p.locator('.score-detail b').allTextContents()
+    assert.equal(points.length,7)
+    assert.equal(points.reduce((sum,n)=>sum+Number(n.replace(/\D/g,'')),0),
+      Number((await p.textContent('.final-score strong')).replace(/\D/g,'')))
+    await snap('score-detail')
+    await pick(details)
+    await shown('.score-detail:not([open])')
     if(kind==='desktop')await p.keyboard.press('d')
     else await pick('#review')
     await shown('#run-summary')
@@ -367,6 +380,8 @@ async function check(kind){
       assert.equal(data.world.name,await p.textContent('#destination strong'))
       assert.ok(data.player)
       assert.equal(data.player.totals.score,0)
+      assert.deepEqual(Object.values(data.player.totals.breakdown),[0,0,0,0,0,0,0])
+      assert.ok(Array.isArray(data.player.flights))
       assert.equal(data.player.totals.presses,0)
       assert.equal(data.player.passes.length,local.passes)
       assert.ok(data.analysis.plan.reference.holds.length>0)

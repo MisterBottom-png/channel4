@@ -32,7 +32,8 @@ const reviewView=(()=>{
       }
       return items
     }
-    const waves=list(p.peaks,65000,start,x=>between(x.bottom,-200,200)&&between(x.height,x.bottom,200)&&between(x.end,x.start+.002,d+181))
+    const waves=list(p.peaks,65000,start,x=>between(x.bottom,-200,200)&&between(x.height,x.bottom,200)&&between(x.end,x.start+.002,d+181)&&
+      between(x.split??.5,.01,.99)&&between(x.downCurve??0,-1,1)&&between(x.upCurve??0,-1,1))
     const peaks=waves.filter(x=>x.start>=0&&x.start<d)
     if(!peaks.length||peaks[0].start!==0)invalid()
     const sections=list(a.sections,65000,start),phrases=list(a.phrases,130000,start)
@@ -59,11 +60,16 @@ const reviewView=(()=>{
       (between(x.beat,-10,d+30)&&between(x.offset,-d-30,d+30)||
         ['flow','repeat','charging'].includes(x.grade)&&x.beat===null&&x.offset===null))
     const lifts=sections.filter(x=>x.launch&&x.start>=0&&x.start<d)
+    const flights=r.flights===undefined?null:list(r.flights,65000,x=>x.peak,x=>
+      ['passed','aloft','perfect','smooth','miss'].includes(x.result)&&
+      (x.result==='passed'?x.takeoffAt===null&&x.offset===null:
+        between(x.takeoffAt,x.peak-.01,x.peak+.26)&&between(x.offset,-.26,.26))&&
+      ['takeoff','airtime','landing'].every(k=>Number.isSafeInteger(x[k])&&between(x[k],0,1e8)))
     // The optional route augments the existing format. A prior export
     // needs neither landmarks nor a generated world to remain usable.
     const cues=obj.world?.route?.landmarks
     const reveals=Array.isArray(cues)?cues.filter(q=>between(q?.time,0,d)&&between(q.drive,0,1)).length:null
-    return {duration:d,gridAt,timing,notes,reveals,title:obj.title.slice(0,130)||'Local song',beats,bars,phrases,lifts,peaks,waves,player,guide,boosts}
+    return {duration:d,gridAt,timing,notes,reveals,title:obj.title.slice(0,130)||'Local song',beats,bars,phrases,lifts,peaks,waves,player,guide,boosts,flights}
   }
   function near(list,t,at=point){
     if(!list.length)return
@@ -83,7 +89,9 @@ const reviewView=(()=>{
     $('rideName').textContent=run.title
     $('origin').textContent=local?'Local ride · in memory':'Scripted example · try the controls'
     $('sampleRide').hidden=!local
-    $('runInfo').textContent=clockShort(d)+' · '+peaks.length+' crests · '+lifts.length+' launches · '+a.holds.length+' dive presses'+(run.reveals===null?'':' · '+run.reveals+' staged arrivals')
+    $('runInfo').textContent=clockShort(d)+' · '+peaks.length+' crests · '+
+      (run.flights?run.flights.filter(x=>x.takeoffAt!==null).length+' / '+run.flights.length+' liftoffs':lifts.length+' launches')+
+      ' · '+a.holds.length+' dive presses'+(run.reveals===null?'':' · '+run.reveals+' staged arrivals')
     const boostMs=boosts.filter(x=>x.offset!==null&&x.grade!=='charging'&&x.grade!=='repeat').map(x=>Math.abs(1000*x.offset))
     const good=boosts.filter(x=>x.accepted).length
     stats('runStats',[
@@ -114,7 +122,10 @@ const reviewView=(()=>{
       ['landing','Landings','Down the face','Reference',a.contacts.map(contact)],
       ['miss','Misses','Down the face','Reference',a.contacts.filter(x=>x.kind==='miss').map(contact)],
       ['boost','Boost attempts','Beat timing','Nearest beat',boosts.map(x=>({at:x.time,kind:x.grade?titleOf(x.grade):x.accepted?'Fired':'Unused',main:x.offset===null?'No grade':dt(1000*x.offset),other:x.beat===null?'—':clock(x.beat)}))],
-      ['lift','Launches','Crest timing','Next landing',lifts.map(lift)],
+      run.flights?['lift','Gold crests','Release timing','Lift points',run.flights.map(x=>({
+        at:x.peak,kind:titleOf(x.result),main:x.offset===null?'—':dt(1000*x.offset),
+        other:num(x.takeoff+x.airtime+x.landing,0)
+      }))]:['lift','Launches','Crest timing','Next landing',lifts.map(lift)],
       ['dive','Dive presses','Held for','Vs. reference',a.holds.map(dive)],
       ['cross','Crossings','Crest timing','Reference',a.passes.map(passed)],
       ['wave','Scheduled crests','Wave length','Nearest beat',peaks.map(x=>{
@@ -241,8 +252,11 @@ const reviewView=(()=>{
         const a=selected[j],b=selected[j+1]||run.waves[run.waves.indexOf(a)+1]||a
         const n=Math.max(2,Math.min(128,Math.ceil(width*(a.end-a.start)/span*.5)))
         for(let i=1;i<=n;i++){
-          const frac=i/n,k=.5+.5*Math.cos(Math.PI*2*frac)
-          path.lineTo(X(a.start+frac*(a.end-a.start)),y(a.bottom+k*((frac<.5?a.height:b.height)-a.bottom)))
+          const frac=i/n,split=a.split??.5,down=frac<split
+          const u=down?frac/split:(frac-split)/(1-split)
+          const skew=(down?a.downCurve:a.upCurve)??0
+          const k=.5+(down?.5:-.5)*Math.cos(Math.PI*(u+skew*u*(1-u)))
+          path.lineTo(X(a.start+frac*(a.end-a.start)),y(a.bottom+k*((down?a.height:b.height)-a.bottom)))
         }
       }
       const floor=h*.562

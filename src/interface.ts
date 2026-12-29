@@ -309,6 +309,8 @@ function liftPrompt(r:Ride){
     heading=!r.lifting?'Lift landed':'Liftoff'
     detail=r.lifting?'+'+number(r.liftPoints)+' · '+r.air.toFixed(1)+' s':number(r.liftPoints)+' lift points'
     fill=1
+  }else if(r.time-r.lastLateLift<.94){
+    state='early';heading='Crest passed';detail='Release earlier'
   }else if(ahead<=duration&&ahead>=-LIFT_LATE){
     fill=clamp(1-ahead/duration)
     if(r.primed){

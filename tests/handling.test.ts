@@ -26,7 +26,15 @@ test('Fast rides travel farther through the water and past the shore without mor
   const [a,b]=rides
   assert.ok(b.worldX>a.worldX*1.38)
   assert.ok(b.x>a.x*1.21)
-  assert.deepEqual(b.course.arcs.map(p=>p.start),a.course.arcs.map(p=>p.start))
+  // Crests must keep their schedule. The trough moves independently to
+  // align the actual release at each speed with the same beat grid.
+  const crests=(r:Ride)=>r.course.arcs.filter(p=>p.dy<0).map(p=>p.start)
+  assert.deepEqual(crests(b),crests(a))
+  assert.equal(b.course.arcs.length,a.course.arcs.length)
+  for(const ride of rides){
+    const fit=ride.chart.plan!.valleys!
+    assert.ok(fit.after70ms>=fit.syncable-1&&fit.after70ms>fit.before70ms)
+  }
   assert.ok(b.course.worldPosition(60)>a.course.worldPosition(60)+250)
 })
 test('Changing tempo increases current gradually and distance integrates to the displayed rate',()=>{
