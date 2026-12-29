@@ -116,7 +116,7 @@ export class Sky {
     const w=clamp(aspect/1.76,.24,1.18)
     const t=v.time
     const orbit=v.reduced?0:t
-    const center=(.343-.138*(1-clamp((aspect-.59)/.71)))*Math.min(1,1.96/aspect)
+    const center=v.heading
     const o=world.orbit
     const u=this.ocean.uniforms
     // On a narrow display leave a clear arc for the two suns and
@@ -125,7 +125,10 @@ export class Sky {
     const azimuth=center+o.side*(o.sunYaw+.082*Math.cos(.035*orbit+o.phase))*Math.pow(w,.79)
     const el=o.sunHeight+.014*Math.sin(orbit*.088+o.phase)+.034*(u.weather.value.x-.5)
     u.sunDirection.value.set(Math.sin(azimuth),Math.tan(el),-Math.cos(azimuth)).normalize()
-    const angle=center-o.side*(o.yaw+.073*Math.sin(orbit*.042+o.phase))*Math.pow(w,.84)
+    // Keep the low planet outside the airborne rider's line. Its orbit
+    // remains anchored to the coast, independent of steering and dives.
+    const spacing=o.side>0?.11:0
+    const angle=center-o.side*(o.yaw+spacing+.073*Math.sin(orbit*.042+o.phase))*Math.pow(w,.84)
     const distance=1500
     const elevation=o.height+.028*Math.sin(orbit*.054+o.phase)
     this.system.position.set(distance*Math.sin(angle),distance*elevation,-distance*Math.cos(angle))

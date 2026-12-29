@@ -68,6 +68,10 @@ export interface View {
   flight:number
   pulse:number
   time:number
+  tangent:number
+  heading:number
+  left:number
+  right:number
   yaw:number
   pitch:number
 }
@@ -126,10 +130,11 @@ export class Ocean {
     const floor=this.floor
     const vertices=[],groups=[],faces=[]
     const rows=143
-    const front=48
+    const front=54
     for(let row=-front;row<=rows;row++){
       const u=row/rows
-      const depth=u<0?-17.6*(-row/front)**1.62:u*(5.2+20.4/(1.043-u))
+      // The near rows use a fraction of the eye distance in sea.vert.
+      const depth=u<0?-Math.pow(-row/front,1.62):u*(5.2+20.4/(1.043-u))
       for(let x=0;x<=X_COUNT;x++) {
         vertices.push(2.44*(x/X_COUNT-.5),0,0)
         groups.push(depth)
@@ -251,7 +256,7 @@ export class Ocean {
       this.spray.update(r,frame,beat)
     }
     u.profile.value.set(this.center-STEP*SAMPLES*.5-r.x,STEP,SAMPLES-1,w)
-    u.frustum.value.set(.445*w/frame.height,frame.yaw,ys)
+    u.frustum.value.set(frame.tangent*w/frame.height,frame.yaw,ys)
   }
 
   /** Render the actual islands and sky from a second viewpoint mirrored below

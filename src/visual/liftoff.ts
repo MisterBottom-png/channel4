@@ -78,7 +78,11 @@ export class Liftoff {
       const strength=smooth(-.98,.19,r.time-next.from)
       const ready=r.primed?1:r.liftReady?1-smooth(LIFT_EARLY,LIFT_EARLY+.23,left):0
       u.ramp.value.set(x,width,strength,ready)
-      const scale=clamp(v.height*.125,2.68,4.35)
+      // Keep the gold chevrons circular as the wave recedes in perspective.
+      const distance=1+2*v.tangent/v.height*((x-v.offset)*Math.sin(v.yaw)*Math.cos(v.pitch)
+        +(v.cameraY-peak.y*v.vertical)*Math.sin(v.pitch))
+      const scale=clamp(v.height*.125,2.68,4.35)*clamp(distance,.92,1.56)
+      this.marker.rotation.set(-v.pitch,-v.yaw,0,'YXZ')
       // Tuck the marker into the crest once the board itself reaches it.
       // Keep the remaining signal under the board and on the controls.
       const show=smooth(1.05,3.8,x)

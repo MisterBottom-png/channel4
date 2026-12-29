@@ -1,3 +1,4 @@
+import { frameLane, surfLens } from './camera.ts'
 import { direct } from './staging.ts'
 import { routeFor } from './route.ts'
 import { worldFor, type World } from './world.ts'
@@ -98,8 +99,8 @@ class Lights {
     p.needsUpdate=d.needsUpdate=true
     const l=this.motes.getAttribute('position'),m=this.motes.getAttribute('details')
     let k=0
-    const start=r.x+(frame.offset-frame.width*.55)/r.waveScale
-    const marks=r.course.markers(start,start+frame.width*1.1/r.waveScale)
+    const start=r.x+(frame.left-3)/r.waveScale
+    const marks=r.course.markers(start,r.x+(frame.right+3)/r.waveScale)
     for(const a of marks) {
       if(k>=50) break
       const pulse=frame.pulse
@@ -116,7 +117,7 @@ class Lights {
 
 export class RideWorld {
   scene=new T.Scene()
-  camera=new T.PerspectiveCamera(48,1,.23,4500)
+  camera=new T.PerspectiveCamera(54,1,.23,4500)
   ocean=new Ocean()
   sky=new Sky(this.ocean)
   scenery?:Scenery
@@ -129,6 +130,7 @@ export class RideWorld {
   spray=new Spray()
   lights=new Lights(this.ocean)
   private drift=0
+  private flightFrame=0
   private follow=0
   private field=0
   private thrust=0
@@ -143,14 +145,14 @@ export class RideWorld {
     this.scene.add(this.sky.group,this.ocean.group,this.liftoff.group,this.fauna.group,this.drifters.group,this.wind,this.trail.group,this.spray.group,this.lights.group)
     this.sky.group.traverse(m=>m.layers.enable(1))
   }
-  view(r:Ride,beat:Rhythm,reduced:boolean,dt:number):View {
+  view(r:Ride,beat:Rhythm,reduced:boolean,dt:number,preview=false):View {
     const {ratio,height:h}=this.studio
     const stage=direct(routeFor(r.chart,r.course),r.section,r.time,reduced)
     const above=Math.max(0,r.y-7)
     const portrait=1-smooth(.59,1.3,ratio)
     const flight=flightState(r,reduced)
     const targetHeight=clamp(22.5+stage.frame+.43*above-.145*clamp(r.worldSpeed-16,0,18),20.15,30.3)
-    const baseH=Math.max(reduced?22.2:targetHeight,28.3/ratio)+flight*(3.25+1.8*portrait)
+    const baseH=Math.max((reduced?22.2:targetHeight)*1.038,29.3/ratio)+flight*(3.25+1.8*portrait)
     const ys=1+.43*portrait
     const b=r.height
     const look=ys*(6.35+.125*(r.y-2.5)+(.46+.195*flight)*above+.053*clamp(r.vy,-10,16))
@@ -159,20 +161,26 @@ export class RideWorld {
     this.follow=same?damp(this.follow,y,4.35,dt):y
     this.field=same?damp(this.field,baseH,3.8,dt):baseH
     // Keep sudden lift events and viewport changes clear of the HUD.
-    this.field= Math.max(this.field,Math.min(baseH,28.3/ratio))
+    this.field= Math.max(this.field,Math.min(baseH,29.3/ratio))
     const cameraY=Math.max(this.follow,r.y*ys+3.46+1.91*portrait-this.field*(.315-.121*portrait))
     const pulse=scenePulse(beat,reduced)
     this.tucked=damp(this.tucked,r.diving?1:0,r.diving?32:42,dt)
     this.thrust=damp(this.thrust,smooth(.0,.93,b),14,dt)
     this.bend=damp(this.bend,Math.exp(-8*(r.time-r.lastLand)),19,dt)
     const width=this.field*ratio
-    const offset=(.19-.007*portrait+.008*stage.frame-.062*flight)*width
+    // Ease toward the centre as the wings open. On phones the long
+    // feathers need more room, then the landing face needs it back.
+    this.flightFrame=same&&!reduced?damp(this.flightFrame,flight,4.6,dt):flight
+    const lead=preview?-.13:.229+.017*portrait+.006*stage.frame-(.058+.066*portrait)*this.flightFrame
     const speed=clamp((r.worldSpeed-21)/16,-.72,1.08)
     this.drift=same?damp(this.drift,speed,2.25,dt):speed
-    const yaw=(.343-.138*portrait+(reduced?0:stage.turn+.039*this.drift)*(1-.71*portrait))*Math.min(1,1.96/ratio)
-    const pitch=.147-.031*portrait+stage.rise*(1-.59*portrait)-.068*flight
-    const horizon=.5+Math.tan(pitch)/.89
-    return {yaw,pitch,stage,flight,height:this.field,width,vertical:ys,offset,cameraY,horizon,
+    const lens=surfLens(ratio,stage.turn,this.drift,this.flightFrame,reduced)
+    const {tangent,yaw,heading}=lens
+    this.camera.fov=lens.degrees
+    const pitch=lens.pitch+stage.rise*(1-.59*portrait)
+    const horizon=.5+Math.tan(pitch)/(2*tangent)
+    const lane=frameLane(width,this.field,yaw,pitch,tangent,lead,cameraY)
+    return {yaw,pitch,heading,tangent,stage,flight,height:this.field,width,vertical:ys,...lane,horizon,
       worldPerPixel:this.field/h,reduced,boost:Math.exp(-(r.time-r.lastBoost)*1.84),pulse,time:r.time}
   }
   draw(r:Ride,beat:Rhythm,dt:number,reduced=false,fx:RideEvent[]=[],preview=false) {
@@ -192,14 +200,13 @@ export class RideWorld {
       this.lights.clear()
       this.bend=this.thrust=this.tucked=0
     }
-    const view=this.view(r,beat,reduced,dt)
-    if(preview&&window.innerWidth>window.innerHeight)view.offset=-view.width*.138
+    const view=this.view(r,beat,reduced,dt,preview&&window.innerWidth>window.innerHeight)
     this.previous=r
     this.lastView=view
     const root=studio.active.root
     const {cameraY,offset,height,pulse,vertical:ys}=view
     if(root.parent!==scene)scene.add(root)
-    const dist=height/(2*Math.tan(camera.fov*Math.PI/360))
+    const dist=height/(2*view.tangent)
     camera.aspect=studio.ratio
     camera.rotation.set(-view.pitch,-view.yaw,0,'YXZ')
     camera.position.set(0,0,dist).applyQuaternion(camera.quaternion)
@@ -211,10 +218,10 @@ export class RideWorld {
     this.ocean.update(r,view,beat)
     this.sky.update(view,habitat)
     this.scenery.update(r)
-    this.fauna.update(r,view,dist)
+    this.fauna.update(r,view,camera.position)
     const ratio=studio.renderer.getPixelRatio()
     const pix=ratio/view.worldPerPixel
-    this.drifters.update(r,view,dist,pix)
+    this.drifters.update(r,view,camera.position,pix)
     this.wind.visible=!reduced&&(this.ocean.uniforms.wind.value>.065||view.boost>.035)
     if(!reduced)for(const evt of fx)this.lights.add(evt)
     this.lights.update(r,view,pix)

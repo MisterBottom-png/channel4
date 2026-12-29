@@ -7,7 +7,6 @@ uniform sampler2D refraction;
 uniform vec2 screen;
 uniform float riderHeight;
 uniform float boost;
-uniform float horizon;
 uniform float frequencies[16];
 uniform vec3 deep;
 uniform vec3 surf;
@@ -63,6 +62,16 @@ void main() {
   float glitterFall=1.-smoothstep(88.,326.,distanceToSea);
   normal.x+=((n1-.5)*.069+.033*caustic)*glitterFall;
   normal.z+=((n2-.5)*.20+.075*caustic)*glitterFall;
+  // Stretch small wind ripples along the swell. Both the reflected
+  // image and the sun respond to these normals, including under the board.
+  vec2 comb=world*vec2(.71,7.27)+vec2(-.87,1.92)*time;
+  comb.y+=1.46*n1+.57*caustic;
+  float silk=wave(comb);
+  float tooth=wave(2.17*comb+vec2(.26*time,1.67*silk));
+  float ridges=.72*silk+.28*tooth;
+  float crestlets=smoothstep(.57,.87,ridges+.09*caustic);
+  normal.x+=.052*(tooth-.5)*glitterFall;
+  normal.z+=.28*(ridges-.5)*glitterFall;
   vec3 N=normalize(normal+vec3(n1-.5,0.,n2-.5)*(.082+.214*swell)*fadeSwells);
   float facing=clamp(dot(N,eye),.0,1.);
   float fresnel=.14+.86*pow(1.-facing,3.);
@@ -85,6 +94,9 @@ void main() {
   sea+=sunlight*sunZone*(.067+.36*glitter)*(.88+.21*beat)*scattering;
   sea+=sunlight*shimmer*(.41+.72*n3);
   sea+=sunlight*sunZone*.57*pow(glitter,5.);
+  float skimming=crestlets*(.23+.72*n1+.15*n3)*(.5+.29*wind+.17*treble);
+  vec3 sheen=mix(mix(surf,glint,.43),sunlight,.79*sunZone);
+  sea+=sheen*(.19+.38*sunZone+.11*vLip.x)*skimming*glitterFall;
   float crest=smoothstep(.17,.62,vHeight)*glitter;
   sea+=mix(glint,surf,.27)*crest*.42;
   sea+=mix(surf,glint,.43)*smoothstep(.56,.8,glitter)*(.123+.22*treble);
@@ -99,21 +111,21 @@ void main() {
   // Backlit spray and refraction on the same long ridges the player rides.
   float roller=smoothstep(.51,1.,vLip.x);
   float cap=smoothstep(.81,.985,vLip.x);
-  float disk=smoothstep(-1.,2.,distanceToSea)*(1.-smoothstep(27.,146.,distanceToSea));
+  float disk=1.-smoothstep(45.,158.,distanceToSea);
   float edge=pow(1.-clamp(facing,.0,1.),2.);
   float sideLight=smoothstep(-.4,.51,vLip.y);
   vec3 lipColor=mix(surf,mix(glint,sunlight,.51),.18+.41*sideLight+.31*sunZone);
   vec3 shade=mix(deep*1.35,vec3(.122,.061,.274),.47);
   vec3 reflectedSwell=mix(shade,sea,.57+.31*sideLight);
-  reflectedSwell+=lipColor*(.127+.22*glitter)*roller;
+  reflectedSwell+=lipColor*(.084+.169*glitter)*roller;
   reflectedSwell+=surf*(.065+.18*glitter)*roller*edge;
   float foamNoise=wave(vec2(world.x*3.1+time*.27,world.y*4.8-time*.34)+vec2(n1,n2)*2.71);
   float foamLace=wave(vec2(world.x*7.7,world.y*9.3)+n2*3.13-vec2(time*.31,time*1.72));
   float whitecap=smoothstep(.39,.91,foamNoise*.51+glitter*.42+min(.64,vHeight)*.15+.12);
   whitecap*=.27+.68*smoothstep(.22,.74,foamLace+.27*n2);
   // Long shallow ridges collect strands of aerated foam on the lee side.
-  float lipWash=cap*whitecap*step(.19,distanceToSea);
-  reflectedSwell+=mix(lipColor,vec3(1.,.94,1.),.43)*cap*whitecap*(.43+.22*beat+.25*treble);
+  float lipWash=cap*whitecap;
+  reflectedSwell+=mix(lipColor,vec3(1.,.94,1.),.43)*cap*whitecap*(.32+.116*beat+.16*treble);
   reflectedSwell*=.76+.18*roller+.21*sideLight+.23*edge;
   float shadow=penumbra(vSurface,.00091);
   reflectedSwell+=vec3(.27,.29,.34)*pow(whitecap,3.)*cap*disk;
@@ -143,87 +155,56 @@ void main() {
     sea+=surf*wash*(.071+.18*wavelet);
     sea=mix(sea,white*(.72+.48*froth+.12*lift),foam*(1.-.53*farSea));
   }
-  // The crest is a shallow sheet catching the sky behind the board. The
-  // shoulder rolls down toward us and becomes a translucent wall of water.
+  // One optical surface from the horizon right to the camera. The
+  // near face sees the same sky, glints, roughness and breaking caps.
   float z=vSurface.z;
-  float reach=smoothstep(-3.,.0,z);
-  if(reach>0.){
+  float footprint=min(.78,fwidth(z));
+  if(z>-23.){
     float depth=max(.0,z);
-    float absorb=exp(-.39*depth);
-    float slopeLight=smoothstep(-.73,.63,-vNormal.x);
+    float absorb=exp(-.18*depth);
+    float face=smoothstep(-.5,8.,z);
     float curl=vRoll*(.52+.48*cap);
     float sheet=sin(.91*world.x-2.19*time+z*.87);
-    vec2 lap=vec2(world.x*.69-time*1.28,z*3.59-time*2.83);
-    lap+=vec2(.37*sheet,.36*curl+.45*sheet);
-    lap.y+=(n1-.5)*1.44+.36*caustic;
-    float ripple0=wave(lap);
-    float ripple1=wave(lap*2.35+vec2(.4*time,1.56*ripple0));
-    float ripple2=wave(lap*5.79+vec2(-.21*time,1.77*ripple1));
-    float ripples=.48*ripple0+.35*ripple1+.17*ripple2;
-    float light=glitter*.45+.36*ripples+.13*caustic;
-    // On the steep face, low grazing rays pick up the horizon rather than the
-    // zenith. Sample the same moving reflection as the surrounding swell.
-    float angle=gl_FragCoord.x/screen.x;
-    vec2 at=vec2(angle+.052*N.x+.061*(n1-.5)+.013*caustic,
-        1.-horizon+.063+.29*(ripples-.5)+.04*caustic+.041*N.x+.016*depth);
-    vec3 gleam=texture2D(reflection,clamp(at,vec2(.0),vec2(1.))).rgb;
-    float ray=clamp(.24+.27*slopeLight+.44*sunZone,.0,.93);
-    vec3 cyan=mix(surf,vec3(.113,.693,.934),.24);
-    vec3 top=mix(cyan,glint,.19+.48*ray);
-    vec3 base=mix(deep,vec3(.049,.041,.164),.29);
-    vec3 water=base*(.71+.61*absorb)+cyan*(.081+.23*absorb)*(.23+.73*light);
-    water+=top*pow(n1,3.)*absorb*.23;
-    water+=mix(glint,sunlight,.57)*sunZone*(.093+.15*light)*absorb;
-    float bright=smoothstep(.35,.76,ripples+.11*caustic);
-    float fractal=wave(vec2(.84*world.x+time*.37,2.1*z-time*1.21)+vec2(n2,n1)*.92);
-    float focus=1.-smoothstep(.0,.051,abs(fractal+.13*caustic-.52));
-    water+=cyan*focus*(.054+.11*light)*(.21+.74*absorb)*bright;
-    water=mix(water,.87*gleam+.21*sea,(.084+.44*absorb+.078*fresnel)*(.63+.65*bright));
-    water+=mix(gleam,glint,.33)*bright*absorb*.21;
-    float glaze=(1.-smoothstep(.0,.063,abs(ripple0+.18*ripple1-.78)))*ripple1;
-    water+=mix(top,sunlight,sunZone*.69)*glaze*(.11+.22*n1)*(.37+.85*absorb);
-    float edgeLight=exp(-depth*.68);
-    water+=top*edgeLight*pow(glitter,2.)*.52;
-    water+=.104*beat*surf*edgeLight;
-    water+=sunlight*sunZone*pow(smoothstep(.43,.88,ripples),2.)*absorb*.44;
-    // Capillary streamers stretch with surface velocity. World space
-    // provides near-field flow even at very high BPM on long swells.
-    float floss=wave(vec2(world.x*.245-time*.67,z*18.7+1.16*ripple0));
-    water+=top*wind*smoothstep(.76,.958,floss)*(.12+.26*n3)*(.5+absorb);
-    // Broad ribbons of bioluminescence travel under the cap. The swell
-    // remains legible over a bass hit. Upper partials break the light into foam.
-    float vein=depth+.33*sheet+.55*sin(.28*world.x-time*1.41+coastalPhrase)+.33*fractal;
-    float bassFlow=coastalTone.x+.37*coastalFront.x;
-    float arc=abs(vein-(1.26+1.11*bassFlow));
-    float glow=exp(-arc*1.07)*(.29+.43*ripple0+.35*light);
-    float threads=exp(-abs(fract(.71*vein+light*.37)-.5)*22.)*glow;
-    vec3 current=mix(cyan,glint,.45+.37*coastalPhrase);
-    water+=current*(glow*.21+threads*.43)*(.23+.88*bassFlow)*intensity;
-    float race=exp(-abs(vein-.19-2.85*(1.-coastalFront.x))*.8);
-    water+=cyan*race*coastalFront.x*(.08+.21*bright)*intensity;
-    water*=.83+.28*light;
-    // Gentle refraction displaces the lanternfish and the columns of bubbles.
+    float slopeLight=smoothstep(-.73,.63,-vNormal.x);
+    vec3 cyan=mix(surf,vec3(.113,.693,.934),.19);
+    vec3 top=mix(cyan,glint,.24+.31*slopeLight);
+    float bright=smoothstep(.35,.76,glitter+.11*caustic);
+    float spray=wave(world*vec2(12.,17.)+vec2(-time,time*3.1));
+    float wash=smoothstep(.67,.89,ridges+.17*glitter);
+    float strands=1.-smoothstep(.0,.076,abs(foamNoise+.18*foamLace-.68));
+    // The rolling sheet thickens towards the viewer. Keep the mirrored
+    // coast and the path of the sun visible all the way down its face.
+    float air=smoothstep(-23.,-2.,z);
+    sea=mix(sea,mix(deep*1.1,sea,.74)+top*(.038+.055*glitter),face);
     vec2 bend=(vec2(n2,n1)-.5)*.0032+vec2(.0008,.0018)*caustic;
     vec3 life=texture2D(refraction,gl_FragCoord.xy/screen+bend).rgb;
-    water+=life*(.56+.21*absorb)*smoothstep(.28,1.48,depth);
-    sea=mix(sea,water,reach);
-    float spray=wave(world*vec2(12.,17.)+vec2(-time,time*3.1));
-    // Falling streaks from the aerated cap disperse into bubbles.
-    vec2 streak=vec2(world.x*1.9-time*3.31-z*.73,z*1.54-time*2.72);
-    float lace=wave(streak+.72*vec2(sheet,n2));
-    float foamBody=wave(streak*vec2(1.84,2.65)+vec2(.71*lace,ripples));
-    float strands=1.-smoothstep(.0,.076,abs(lace+.18*foamBody-.68));
-    float aeration=smoothstep(.34,.86,.54*lace+.18*n3+.28*foamBody);
-    float spill=exp(-abs(z)*(.47+.75*n1))*cap*(.27+.94*curl)*(.54+.3*beat+.34*treble);
-    sea+=mix(top,vec3(.81,.89,1.),.65)*spill*(.31*aeration+.32*strands+.18*spray);
-    float trail=exp(-abs(z)*(2.35-1.23*n1-.43*curl));
-    float foam=smoothstep(.42,.89,spray)*trail*(.3+.7*n3);
+    sea+=life*(.56+.21*absorb)*smoothstep(.28,1.48,depth);
+    // Bass travels below the sheet. High notes break up the same
+    // foam that catches along the offshore ridges and over the board.
+    float vein=z+.33*sheet+.55*sin(.28*world.x-time*1.41+coastalPhrase)+.33*n2;
+    float bassFlow=coastalTone.x+.37*coastalFront.x;
+    float arc=abs(vein-(1.26+1.11*bassFlow));
+    float glow=exp(-arc*.74)*(.24+.43*n1+.35*glitter);
+    float threads=exp(-abs(fract(.71*vein+glitter*.37)-.5)*22.)*glow;
+    vec3 current=mix(cyan,glint,.45+.37*coastalPhrase);
+    sea+=current*(glow*.23+threads*.29)*(.2+.82*bassFlow)*intensity;
+    float race=exp(-abs(vein-.19-2.85*(1.-coastalFront.x))*.8);
+    sea+=cyan*race*coastalFront.x*(.08+.21*bright)*intensity;
+    float floss=wave(vec2(world.x*.245-time*.67,z*18.7+1.16*n1));
+    sea+=top*wind*smoothstep(.76,.958,floss)*(.067+.24*n3)*(.5+absorb)*air;
+    float spill=exp(-abs(z)*(.28+.38*n1))*cap*(.27+.94*curl)*(.54+.3*beat+.34*treble);
+    sea+=mix(top,vec3(.81,.89,1.),.65)*spill*(.32*whitecap+.23*strands+.16*spray+.19*wash);
+    float trail=exp(-abs(z)*(2.04-1.11*n1-.43*curl));
+    float sprayWake=exp(-abs(z)*(.44+.78*n2))*(.34+.63*beat*intensity);
+    sea+=mix(top,whitecap*vec3(.86,.95,1.),.43)*sprayWake*(.14+.35*strands+.38*wash);
+    float foam=smoothstep(.39,.89,spray)*trail*(.3+.7*n3);
     vec3 tip=mix(mix(cyan,glint,.36*slopeLight),sunlight,sunZone*.51);
     float band=frequencies[int(mod(floor(world.x*.61),16.))];
-    sea+=tip*trail*(.32+.091*beat+.17*band+.28*n2);
-    sea+=vec3(.79,.85,.94)*foam*(.92+.43*treble);
-    float rim=1.-smoothstep(.034,.15+.17*spray,abs(z));
-    sea=mix(sea,mix(vec3(.87,.968,1.),vec3(1.,.945,.84),sunZone),rim*.96);
+    sea+=tip*trail*(.25+.075*beat+.15*band+.24*n2);
+    sea+=vec3(.79,.85,.94)*foam*(.84+.37*treble);
+    // Preserve a fine foam edge even when a slope points directly at us.
+    float rim=1.-smoothstep(.034+.39*footprint,.16+.15*spray+.93*footprint,abs(z));
+    sea=mix(sea,mix(vec3(.87,.968,1.),vec3(1.,.945,.84),sunZone),rim*.89);
     // Gold lives on the actual upslope only. The live crest's current
     // position is shared with the marker, even when the ride speeds up.
     if(ramp.z>.0){
@@ -231,8 +212,8 @@ void main() {
       float section=smoothstep(-ramp.y-1.,-ramp.y*.68,a)*(1.-smoothstep(-.23,1.78+1.28*depth,a+depth*.41*(.5+n2)));
       float beacon=exp(-abs(a)*.56);
       float veinLight=exp(-abs(z)*.86);
-      float fleck=smoothstep(.54,.84,foamBody*.46+ripples*.54+.24*strands);
-      float stripe=section*ramp.z*mix(.68,1.,ramp.w);
+      float fleck=smoothstep(.54,.84,foamLace*.46+glitter*.54+.24*strands);
+      float stripe=section*ramp.z*mix(.68,1.,ramp.w)*(1.-smoothstep(.0,4.7,abs(z)));
       vec3 amber=mix(vec3(1.,.386,.047),vec3(1.,.854,.233),fleck*.55+.41*beacon);
       sea=mix(sea,amber,clamp(stripe*(.82*veinLight+.45*absorb*fleck+.22*beacon),.0,.95));
       sea+=vec3(.99,.74,.34)*stripe*(.47*rim+.41*fleck*veinLight+.18*beacon*absorb);

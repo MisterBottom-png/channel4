@@ -158,7 +158,7 @@ export class Fauna {
     this.rays.layers.enable(1)
     this.fish.layers.set(2)
   }
-  update(r:Ride,v:View,cameraZ:number) {
+  update(r:Ride,v:View,eye:T.Vector3) {
     const {width:w,offset,cameraY,height:h,vertical:ys,time:t}=v
     const seed=this.seeds
     const fish=this.fish
@@ -168,24 +168,25 @@ export class Fauna {
     // Lanternfish swimming between the face of the glass wave and the viewer.
     // Back-project their screen-space habitat to account for the curved glass.
     const spacing=15
+    const left=v.left-offset,right=v.right-offset
     const visibleBottom=cameraY-.5*h
-    for(let i=0;i<8;i++){
+    for(let i=0;i<12;i++){
       const direction=i%3?1:-1
       const center=wrap(i*spacing+(.66*seed[i]-.33)*spacing+direction*t*(1.56+.9*seed[2*i])*factor
-        -r.worldX*(.72+.1*seed[i+4])+3,8*spacing)
-      if(Math.abs(center)>.5*w+8)continue
+        -r.worldX*(.72+.1*seed[i+4])+3,12*spacing)
+      if(center<left-8||center>right+8)continue
       const level=-.54+(.13+.63*seed[(i+3)*3])*Math.min(-3.1,visibleBottom)
       const n=7+Math.floor(seed[4+i]*7)
       for(let j=0;j<n && used<90;j++) {
         const a=seed[(j*7+5*i)%64],b=seed[(j*13+2*i+6)%64],c=seed[(j*21+i*3+9)%64]
         const phase=t*1.89+i*3.11-a*.8-j*.41
         const x=center+direction*(2.44-.48*j+1.23*(b-.5)+.57*Math.cos(phase))
-        if(Math.abs(x)>.5*w+1)continue
+        if(x<left-1||x>right+1)continue
         const contact=r.course.at(r.x+(x+offset)/r.waveScale)
         const y=Math.min(contact.y*ys-1.52,level+.89*Math.sin(phase*.42)+.47*Math.sin(phase)+1.55*(c-.5)+.31*contact.y)
         if(y<visibleBottom-.34)continue
-        const scale=1-(2.25+.9*b)/cameraZ
-        temp.position.set(offset+x*scale,cameraY+(y-cameraY)*scale,cameraZ*(1-scale))
+        const z=2.25+.9*b,scale=1-z/eye.z
+        temp.position.set(eye.x+(offset+x-eye.x)*scale,eye.y+(y-eye.y)*scale,z)
         temp.rotation.set(-.37+.58*b,direction>0?.51:Math.PI-.46,.21*Math.cos(phase)+.1*contact.slope,'YXZ')
         temp.scale.setScalar((.32+.41*a)*scale)
         temp.updateMatrix()
@@ -201,9 +202,9 @@ export class Fauna {
     const marks=rays.geometry.getAttribute('style')
     let count=0
     const ray=(x:number,elev:number,z:number,size:number,phase:number,roll:number,bank:number,pitch:number,clarity:number)=>{
-      if(Math.abs(x)>.5*w+5 || count>=16)return
-      const f=1-z/cameraZ
-      temp.position.set(offset-z*.165+x*f,elev,z)
+      if(x<left-5||x>right+5||count>=16)return
+      const f=1-z/eye.z
+      temp.position.set(eye.x+(offset+x-eye.x)*f,elev,z)
       temp.rotation.set(roll,bank,pitch,'ZYX')
       temp.scale.setScalar(size*f)
       temp.updateMatrix()

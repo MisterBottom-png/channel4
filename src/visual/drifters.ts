@@ -68,8 +68,8 @@ export class Drifters {
     this.spec.setXYZ(this.used,size,alpha,kind)
     this.used++
   }
-  update(r:Ride,v:View,cameraZ:number,pix:number) {
-    const {width:w,offset,cameraY,horizon,height:h,vertical:ys,time:t}=v
+  update(r:Ride,v:View,eye:T.Vector3,pix:number) {
+    const {offset,cameraY,horizon,height:h,vertical:ys,time:t}=v
     const base=(horizon-.5)*h
     this.px.value=pix
     this.used=0
@@ -87,16 +87,16 @@ export class Drifters {
       const u=age-Math.floor(age)
       const phase=2.3*t+312*d
       const drift=underwater?.86+.24*c:.24+.46*b
-      const x=wrap(a*82-r.worldX*drift+.31*Math.sin(t*1.87+d*35)+.14*quiet*t,82)
-      if(Math.abs(x)>w*.5+1)continue
+      const x=wrap(a*122-r.worldX*drift+.31*Math.sin(t*1.87+d*35)+.14*quiet*t,122)+16
+      if(x+offset<v.left-1||x+offset>v.right+1)continue
       const z=underwater?2.45+1.6*c:-7.1-c*14
-      const f=1-z/cameraZ
+      const f=1-z/eye.z
       const y=underwater?r.course.at(r.x+(offset+x)/r.waveScale).y*ys-.61-(1-u)*Math.max(9.8,h*.47)
         :cameraY+base-2.58+u*12.98+Math.sin(phase*.54)*.6
       if(y<cameraY-.5*h-.92) continue
       const fade=smooth(0,.15,u)*(1-smooth(.88,1,u))
       const shimmer=.67+.31*Math.sin(phase)
-      this.dot(offset+x*f,cameraY+(y-cameraY)*f,z,(.049+.19*d*d)*(underwater?1:1.55),
+      this.dot(eye.x+(offset+x-eye.x)*f,eye.y+(y-eye.y)*f,z,(.049+.19*d*d)*(underwater?1:1.55),
         quiet*fade*shimmer*(.38+.53*e),underwater?0:1)
     }
     this.geometry.setDrawRange(0,this.split)

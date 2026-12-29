@@ -41,8 +41,8 @@ export class Spindrift {
   }
   update(r:Ride,v:View,b:Rhythm){
     const c=r.course,d=this.dice
-    const first=c.arcAt(r.x+(v.offset-.76*v.width-8)/r.waveScale).index
-    const last=c.arcAt(r.x+(v.offset+.81*v.width+8)/r.waveScale).index
+    const first=c.arcAt(r.x+(v.left-8)/r.waveScale).index
+    const last=c.arcAt(r.x+(v.right+8)/r.waveScale).index
     this.pixels.value=1.28/v.worldPerPixel
     let used=0
     for(let i=first-first%2;i<=last&&used<count;i+=2){
