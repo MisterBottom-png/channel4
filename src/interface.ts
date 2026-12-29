@@ -9,7 +9,7 @@ import scene4 from '../assets/scene-4.webp?url'
 import scene5 from '../assets/scene-5.webp?url'
 import { tempoSummary } from './music/timing.ts'
 import { songs } from './catalog.ts'
-import type { Track } from './sound.ts'
+import type { Clip, Track } from './sound.ts'
 import { asTime, clamp } from './math.ts'
 import { average, type Rhythm } from './analysis.ts'
 import { boostTitle, boostGrade, type Ride, type RideEvent } from './physics.ts'
@@ -38,7 +38,11 @@ export function escape(text:string) {
 
 const covers=[scene0,scene1,scene2,scene3,scene4,scene5]
 // Never store a user's cover, title or samples in the web cache.
-const fileCover='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="#121642"/><circle cx="50" cy="50" r="36" fill="#5499e9"/></svg>')
+const fileCover='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">'+
+  '<defs><linearGradient id="sky" x2="65%" y2="100%"><stop stop-color="#152465"/><stop offset=".6" stop-color="#a44b99"/><stop offset="1" stop-color="#f38a4a"/></linearGradient></defs>'+
+  '<rect width="100" height="100" fill="url(#sky)"/><circle cx="64" cy="38" r="22" fill="#ffce76"/>'+
+  '<path fill="#411861" d="M0 50 Q26 31 51 60 T100 52 V100 H0Z"/><path fill="#081637" stroke="#77eaff" stroke-width="2" d="M-3 72 Q24 44 58 71 T104 60 V110 H-3Z"/></svg>')
 function localCover(track:Track){
   // Use only the generated world and the wave heights, never embedded album
   // art or metadata. This small, in-memory cover changes with the input.
@@ -63,31 +67,48 @@ export function notifyUser(message:string) {
   noticeId=window.setTimeout(()=>notice.hidden=true,4400)
 }
 
-export function paintTrack(track:Track|undefined,index:number,pending?:string) {
-  byId<HTMLImageElement>('cover').src=track?.local?localCover(track):covers[index]??fileCover
-  if(track){
-    const w=worldFor(track.chart)
-    byId('destination').querySelector('strong')!.textContent=w.name
-    byId('game').style.setProperty('--atmosphere',biomes[w.coast].swatch[2])
-    byId('game').dataset.coast=w.coast
+export function paintTrack(track:Track|Clip|undefined,index:number,pending?:string) {
+  const song=songs[index], card=coversMeta[index]
+  const chart=track&&'chart' in track?track.chart:undefined
+  const world=chart?worldFor(chart):undefined
+  const title=pending ?? track?.title ?? song?.title ?? 'Choose a song'
+  const cover=track?.local&&'chart' in track?localCover(track):covers[index]??fileCover
+  const name=world?.name??card?.name??''
+  byId<HTMLImageElement>('cover').src=cover
+  byId<HTMLImageElement>('loading-cover').src=cover
+  // These are in-game postcards, so browsing never has to build a course.
+  const scene=byId<HTMLImageElement>('setup-scene')
+  scene.hidden=cover===fileCover
+  if(!scene.hidden)scene.src=cover
+  scene.classList.toggle('local',index===-1)
+  byId('destination').querySelector('strong')!.textContent=name
+  const game=byId('game')
+  const coast=world?.coast??card?.coast as keyof typeof biomes|undefined
+  if(coast){
+    game.dataset.coast=coast
+    game.style.setProperty('--atmosphere',biomes[coast].swatch[2])
+  }else{
+    delete game.dataset.coast
+    game.style.removeProperty('--atmosphere')
   }
-  const title=pending ?? track?.title ?? songs[index]?.title ?? 'Choose music'
-  byId('track-title').textContent=title
-  button('current-track').setAttribute('aria-label','Browse tracks. Current track is '+title)
-  const summary=track?tempoSummary(track.chart):null
+  byId('track-title').title=byId('track-title').textContent=title
+  byId('loading-title').textContent=title
+  const summary=chart?tempoSummary(chart):null
   const low=Math.round(summary?.low??0),high=Math.round(summary?.high??0)
-  const speed=!summary?.bpm||summary.fraction<.23?'Free timing':summary.fraction<.68?'Mixed timing':
+  const speed=!summary?(card?card.bpm+' BPM':''):
+    !summary.bpm||summary.fraction<.23?'Free timing':summary.fraction<.68?'Mixed timing':
     (high-low>7?low+'–'+high:Math.round(summary.bpm))+' BPM'
+  const duration=track?.audio.duration??song?.length
   const details=byId('track-details')
-  details.textContent=pending?'Analyzing audio…':'Browse soundtracks'
-  if(!pending&&track){
-    const genre=document.createElement('i')
-    genre.textContent=track.genre+'  ·  '
-    details.replaceChildren(genre,speed+'  ·  '+asTime(track.audio.duration))
-    details.title=details.textContent||''
-    button('listen').title='Preview '+worldFor(track.chart).name
-  }else details.title=''
-  button('listen').disabled=!!pending || !track
+  const info=pending?'Opening song…':[track?.genre??song?.genre,speed,duration&&asTime(duration)].filter(Boolean).join(' · ')
+  details.textContent=details.title=byId('loading-meta').textContent=info
+  button('listen').title='Preview '+title+(chart?' in '+name:'')
+  button('listen').setAttribute('aria-label','Preview song, '+title)
+}
+
+export function paintLoading(label:string,progress:number) {
+  byId('loading-label').textContent=label
+  byId<HTMLProgressElement>('loading-progress').value=progress
 }
 
 export type DialogKind='settings'|'sync'|'device'|'map'|'music'|'help'|'paused'|'results'|'error'
@@ -101,13 +122,14 @@ export function hideDialog() {
   dialog.dispatchEvent(new Event('dismiss'))
   overlay.hidden=true
   content.replaceChildren()
-  for(const id of ['home','home-actions','tools','hud'])byId(id).inert=false
+  for(const id of ['home','tools','hud'])byId(id).inert=false
   if(priorFocus?.isConnected && !priorFocus.closest('[hidden]')) priorFocus.focus({preventScroll:true})
   priorFocus=undefined
 }
 export function showDialog(kind:DialogKind,title:string,html:string,canClose=true) {
   if(overlay.hidden) priorFocus=document.activeElement as HTMLElement
-  for(const id of ['home','home-actions','tools','hud'])byId(id).inert=true
+  else dialog.dispatchEvent(new Event('dismiss'))
+  for(const id of ['home','tools','hud'])byId(id).inert=true
   byId('modal-heading').textContent=title
   byId('close').hidden=!canClose
   overlay.dataset.type=kind
@@ -125,7 +147,7 @@ export function trapTab(e:KeyboardEvent) {
   else if(!e.shiftKey && document.activeElement===b){e.preventDefault();a.focus()}
 }
 
-export function musicPicker(active:number,local:Track|undefined,onChoose:(index:number)=>void) {
+export function musicPicker(active:number,local:Clip|Track|undefined,onChoose:(index:number)=>void) {
   const list=songs.map((s,i)=>{
     const selected=i===active
     const meta=coversMeta[i]
@@ -151,7 +173,7 @@ export function musicPicker(active:number,local:Track|undefined,onChoose:(index:
   button('browse').onclick=()=>byId('audio-file').click()
 }
 
-export function settingsPanel(sound:Sound,reduced:boolean,onToggle:(flag:boolean)=>void,sync:string,onSync:()=>void) {
+export function settingsPanel(sound:Sound,reduced:boolean,onToggle:(flag:boolean)=>void,sync:string,onSync:()=>void,onHelp:()=>void) {
   function fader(name:'music'|'effects',label:string) {
     const n=Math.round(100*sound.levels[name])
     return '<label class="volume"><span>'+label+'</span><output id="'+name+'-level">'+n+'%</output>'+
@@ -159,7 +181,8 @@ export function settingsPanel(sound:Sound,reduced:boolean,onToggle:(flag:boolean
   }
   showDialog('settings','Settings','<div class="settings-grid">'+fader('music','Music')+fader('effects','Surf and effects')+
     '<label class="motion"><span>Reduce motion and flashes</span><input id="reduced" type="checkbox" '+(reduced?'checked':'')+'></label>'+
-    '<button type="button" id="sync-open">'+icon('sound')+'Audio sync<span>'+escape(sync)+'</span>'+icon('next')+'</button>'+
+    '<button type="button" id="sync-open" class="setting-link">'+icon('sound')+'Audio sync<span>'+escape(sync)+'</span>'+icon('next')+'</button>'+
+    '<button type="button" id="help" class="setting-link">'+icon('pad')+'How to play'+icon('next')+'</button>'+
     '<button type="button" class="primary" id="settings-done">Done</button></div>')
   for(const name of ['music','effects'] as const){
     const input=byId<HTMLInputElement>(name+'-volume')
@@ -170,23 +193,22 @@ export function settingsPanel(sound:Sound,reduced:boolean,onToggle:(flag:boolean
     }
   }
   button('sync-open').onclick=onSync
+  button('help').onclick=onHelp
   byId<HTMLInputElement>('reduced').onchange=e=>onToggle((e.target as HTMLInputElement).checked)
   button('settings-done').onclick=hideDialog
 }
 
-export function howTo(reduced:boolean,onToggle:(flag:boolean)=>void,sync:string,onSync:()=>void) {
+export function howTo(back:()=>void) {
   showDialog('help','How to play',
     '<div class="steps">'+
+      '<div>'+icon('list')+'<div><h3>Set up a ride</h3><p>Choose Start ride, then pick a rider and song. Play the cover to preview. Change song opens the library for your own music.</p></div></div>'+
       '<div>'+icon('dive')+'<div><h3>Dive downhill</h3><p>Hold <kbd>Space</kbd>, the left mouse button, or the screen to dive. Build speed down the slope.</p></div></div>'+
       '<div>'+icon('wave')+'<div><h3>Release to glide</h3><p>Let go in the valley. Dive again at the top of your flight and land on the downhill face. Chain smooth landings for up to 8× points.</p></div></div>'+
       '<div>'+icon('bolt')+'<div><h3>Beat &amp; flow boosts</h3><p>Press <kbd>Shift</kbd>, right-click or tap the bolt. On a beat, earn Good, Great or Perfect for closer timing. In Flow, boost whenever charged. Both add speed and a trick, then recharge over one wave.</p></div></div>'+
       '<div>'+icon('sound')+'<div><h3>Read the coast</h3><p>Light travels toward the mountains on the beat. In Flow, follow the notes. Gathering clouds can signal a big arrival. Keep your eyes on the slope.</p></div></div>'+
-    '</div><label class="motion"><span>Reduce motion and flashes</span><input id="reduced" type="checkbox" '+(reduced?'checked':'')+'></label>'+
-    '<button type="button" id="sync-open">'+icon('sound')+'Audio sync<span>'+escape(sync)+'</span>'+icon('next')+'</button>'+
-    '<button type="button" class="primary" id="got-it">Got it</button>')
-  button('sync-open').onclick=onSync
-  byId<HTMLInputElement>('reduced').onchange=e=>onToggle((e.target as HTMLInputElement).checked)
-  button('got-it').onclick=hideDialog
+    '</div><p class="fine shortcuts">In Setup, press <kbd>L</kbd> to choose a song or <kbd>B</kbd> to preview a trick.</p>'+
+    '<button type="button" class="primary" id="got-it">Back to settings</button>')
+  button('got-it').onclick=back
 }
 
 export function deviceChoice(retry:()=>void,quiet:()=>void,back:()=>void) {

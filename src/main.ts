@@ -9,12 +9,12 @@ import { songMap } from './song-map.ts'
 import { Studio } from './visual/studio.ts'
 import { RideWorld } from './visual/ride-world.ts'
 import { songs } from './catalog.ts'
-import { Sound, decodeFile, decodeSong, type Track } from './sound.ts'
+import { Sound, openFile, openSong, makeTrack, type Clip, type Track } from './sound.ts'
 import { rhythm } from './analysis.ts'
 import { Ride } from './physics.ts'
 import { observe, type RideReview } from './ride-log.ts'
 import {
-  byId,button,paintTrack,bindHud,paintHud,settingsPanel,howTo,pauseScreen,results,readPref,savePref,setIcon,
+  byId,button,paintTrack,paintLoading,bindHud,paintHud,settingsPanel,howTo,pauseScreen,results,readPref,savePref,setIcon,
   deviceChoice,hideDialog,showDialog,dialogOpen,musicPicker,flash,trapTab,notifyUser,
 } from './interface.ts'
 
@@ -23,8 +23,9 @@ const game=byId('game')
 const canvas=byId<HTMLCanvasElement>('world')
 const input=byId<HTMLInputElement>('audio-file')
 const start=button('start')
+const launch=button('ride')
+const setup=byId('setup')
 const listen=button('listen')
-const quick=button('quick')
 const playPause=button('pause')
 const riderButtons=Array.from(document.querySelectorAll<HTMLButtonElement>('.rider'))
 const reducedDefault=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -43,15 +44,19 @@ let showResults:(()=>void)|undefined
 let reviewing=false,quietRide=false,reconnecting=false
 let mode:Mode='home'
 let selected:Track|undefined
-let local:Track|undefined
-let selectedIndex=0, loadingId=0
+let clip:Clip|Track|undefined
+let local:Clip|Track|undefined
+const savedSong=Number(readPref('song'))
+let selectedIndex=Number.isInteger(savedSong)&&songs[savedSong]?savedSong:0
+let building:AbortController|undefined
+let previewRequest:AbortController|undefined
 let request:AbortController|undefined
 let loading=false, engineReady=false, preparing=false,preview=false
 let renderDirty=true
 let prevFrame=0,lastPaint=0
 let heading=0
 let demo:Ride|undefined,demoStep=0
-let hangar=false,chosen=0
+
 const diveKeys=new Set<string>()
 let ratio=1,slowTime=0,fastTime=0
 const divePointers=new Set<number>()
@@ -74,69 +79,60 @@ function hold<T>(held:Set<T>,id:T,down:boolean){
 }
 
 function setMode(m:Mode) {
+  if(!setup.hidden)showSetup(false)
   mode=m
   const home=m==='home'
   game.classList.toggle('is-home',home)
   game.classList.toggle('in-ride',!home)
-  byId('home').hidden=byId('home-actions').hidden=!home
+  byId('home').hidden=!home
   byId('hud').hidden=home
   playPause.hidden=home
-  button('settings').hidden=!home
-  if(home&&hangar)closeHangar(false)
   renderDirty=true
   resetInputs()
   hideDialog()
 }
 
 function updateReady() {
-  const ready=!!selected && !loading && engineReady && !preparing
-  start.disabled=!ready
-  start.setAttribute('aria-busy',String(loading||!engineReady||preparing))
+  const busy=loading||!!building||preparing||!engineReady
+  const ready=!busy
+  launch.disabled=!ready
+  launch.setAttribute('aria-busy',String(busy))
+  launch.querySelector('span')!.textContent=preparing?'Starting…':!engineReady&&!loading?'Loading rider…':'Ride'
+  button('try-trick').disabled=!engineReady||preparing
   listen.disabled=!ready
-  button('song-map').disabled=!ready
-  start.querySelector('span')!.textContent=ready?'Start ride':loading?'Analyzing…':preparing?'Get ready…':engineReady?'Choose music':'Loading…'
+  // Only move the initial focus. Browsing the controls while a song loads
+  // must not lose the player's place when the worker replies.
+  if(ready&&!setup.hidden&&!dialogOpen()&&document.activeElement===byId('setup-heading'))
+    launch.focus({preventScroll:true})
 }
 function selectRider(i:number) {
-  if(!studio||mode!=='home')return
+  if(!studio||mode!=='home'||preparing)return
   game.dataset.rider=String(i)
   studio.choose(i)
-  if(!hangar){
-    chosen=i
-    savePref('rider',String(i))
-  }
+  savePref('rider',String(i))
   const who=cast[i]
-  byId('pilot-name').textContent=byId('rider-name').textContent=who.name
-  byId('pilot-board').textContent=byId('board-name').textContent=who.board
-  byId('rider-type').textContent='0'+(i+1)+' / 03  ·  '+who.type
-  byId('trick-name').textContent=who.trick
-  byId('rider-bio').textContent=who.bio
-  button('choose-rider').querySelector('span')!.textContent='Select '+who.name
+  button('try-trick').title=who.trick+' on '+who.board+' (B)'
+  button('try-trick').setAttribute('aria-label','Preview trick, '+who.name+'’s '+who.trick)
   renderDirty=true
-  for(let n=0;n<3;n++)riderButtons[n].setAttribute('aria-pressed',String(n===i))
-  if(hangar&&document.activeElement?.closest('.rider'))riderButtons[i].focus({preventScroll:true})
+  riderButtons.forEach((card,n)=>{
+    const rider=cast[n]
+    card.setAttribute('aria-pressed',String(n===i))
+    card.title=rider.name+' · '+rider.type+' · '+rider.board+'\n'+rider.bio
+    card.setAttribute('aria-description',rider.type+' on '+rider.board+'. '+rider.bio)
+  })
 }
-function switchHangar(active:boolean){
-  hangar=active
-  studio.inspect(active)
-  heading=0
-  game.classList.toggle('choosing',active)
-  byId('hangar').hidden=!active
-  byId('main-menu').hidden=byId('home-actions').hidden=active
-  button('rider-open').setAttribute('aria-expanded',String(active))
-  renderDirty=true
-}
-function openHangar(){
-  if(mode!=='home'||preparing||dialogOpen())return
+function showSetup(open:boolean) {
+  if(mode!=='home'||setup.hidden!==open)return
+  if(open&&(preparing||dialogOpen()))return
   endPreview()
-  switchHangar(true)
-  riderButtons[studio.selected].focus({preventScroll:true})
-}
-function closeHangar(save:boolean){
-  if(!hangar)return
-  const i=save?studio.selected:chosen
-  switchHangar(false)
-  selectRider(i)
-  button('rider-open').focus({preventScroll:true})
+  studio.inspect(open)
+  heading=0
+  game.classList.toggle('choosing',open)
+  setup.hidden=!open
+  byId('main-menu').hidden=open
+  renderDirty=true
+  const focus=open?(launch.disabled?byId('setup-heading'):launch):start
+  focus.focus({preventScroll:true})
 }
 function speaker(){
   const silent=quietRide&&mode==='playing'
@@ -165,6 +161,8 @@ async function toggleSound(){
   finally{reconnecting=false}
 }
 function endPreview() {
+  previewRequest?.abort()
+  previewRequest=undefined
   if(preview)sound.stop()
   if(demo){
     demo=undefined
@@ -174,84 +172,153 @@ function endPreview() {
     renderDirty=true
   }
   preview=false
-  setIcon(listen,'play','Preview track',' and course')
+  listen.removeAttribute('aria-busy')
+  const title=byId('track-title').textContent
+  setIcon(listen,'play','Preview song, '+title)
+  if(selected)listen.title='Preview '+title+' in '+byId('destination').textContent
   byId('listen-progress').style.width='0'
 }
+
 async function togglePreview() {
-  if(!selected||loading||!engineReady||mode!=='home')return
-  if(preview) {endPreview();return}
+  if(loading||building||!engineReady||mode!=='home'||setup.hidden||preparing)return
+  if(previewRequest) {endPreview();return}
+  previewRequest=new AbortController()
+  const {signal}=previewRequest
+  listen.setAttribute('aria-busy','true')
   try {
-    const requestId=loadingId
-    await sound.ready()
-    if(mode!=='home'||requestId!==loadingId||preview||loading||preparing||hangar||document.hidden||dialogOpen())return
+    const [,source]=await Promise.all([sound.ready(),clip??openSong(songs[selectedIndex],selectedIndex,signal)])
+    if(signal.aborted||document.hidden||dialogOpen())return
+    clip=source
     if(sound.muted)mute(false)
-    demo=new Ride(selected.chart)
-    demoStep=0
-    studio.preview(true)
-    game.classList.add('preview')
-    byId('destination').hidden=false
-    world.draw(demo,rhythm(selected.chart,0),0,reduced,[],true)
+    // An unplayed song can be heard without waiting for any analysis.
+    // Once a course exists we can also show the reference rider surfing it.
+    if(selected){
+      demo=new Ride(selected.chart)
+      demoStep=0
+      studio.preview(true)
+      game.classList.add('preview')
+      byId('destination').hidden=false
+      world.draw(demo,rhythm(selected.chart,0),0,reduced,[],true)
+    }
     preview=true
     setIcon(listen,'pause','Stop preview')
-    sound.start(selected,0,true)
-  } catch { endPreview();notifyUser('Enable audio in your browser to hear the preview.') }
+    sound.start(source,0,true)
+  } catch {
+    if(!signal.aborted){endPreview();notifyUser('This song couldn’t play. Try another song or check your sound.')}
+  } finally {
+    if(!signal.aborted){
+      listen.removeAttribute('aria-busy')
+      if(!preview)endPreview()
+    }
+  }
 }
 
-async function changeTrack(index:number,file?: File) {
-  if(mode!=='home'||preparing)return
-  const previous=selected
-  const id=++loadingId
+function changeTrack(index:number) {
+  if(mode!=='home'||preparing||building||(index===-1&&!local))return
   request?.abort()
-  request=new AbortController()
-  const {signal}=request
-  const scan=new AbortController()
-  const offerQuick=(offer:boolean)=>{
-    button('song-map').hidden=offer
-    quick.hidden=!offer
-  }
-  offerQuick(false)
-  quick.onclick=()=>{scan.abort();offerQuick(false)}
+  request=undefined
+  loading=false
   endPreview()
-  selectedIndex=index
-  loading=true
-  updateReady()
-  paintTrack(undefined,index,file?.name ?? (index===-1?local?.title:songs[index].title))
-  try {
-    const progress=(message:string)=>{
-      if(id!==loadingId)return
-      byId('track-details').textContent=message
-      offerQuick(message.startsWith('Reading rhythm')&&!scan.signal.aborted)
-    }
-    const next=await (file?decodeFile(file,signal,progress,scan.signal):index===-1?local:decodeSong(songs[index],index,signal))
-    if(id!==loadingId||!next)return
-    selected=next
-    if(next.local)local=next
-  } catch(e) {
-    if(id!==loadingId)return
-    selected=previous
-    selectedIndex=selected?.index ?? 0
-    notifyUser((e instanceof Error && !/fetch|failed/i.test(e.message))?e.message:'Couldn’t load that track. Try another file.')
-  } finally {
-    if(id===loadingId) {
-      loading=false
-      offerQuick(false)
-      quick.onclick=null
-      paintTrack(selected,selectedIndex)
-      updateReady()
-      renderDirty=true
-    }
+  if(index!==selectedIndex||index===-1){
+    selectedIndex=index
+    clip=index===-1?local:undefined
+    selected=clip&&'chart' in clip?clip:undefined
   }
+  if(index>=0)savePref('song',String(index))
+  paintTrack(clip,index)
+  updateReady()
+  renderDirty=true
 }
 function nextTrack(delta:number) {
   const count=songs.length+Number(!!local)
   const i=((selectedIndex<0?count-1:selectedIndex)+count+delta)%count
-  void changeTrack(i===songs.length?-1:i)
+  changeTrack(i===songs.length?-1:i)
 }
-function upload(file:File|undefined) {
+
+async function upload(file:File|undefined) {
   if(!file || mode!=='home' || preparing)return
   hideDialog()
-  if(hangar)closeHangar(false)
-  void changeTrack(-1,file)
+  cancelLoading()
+  endPreview()
+  request?.abort()
+  request=new AbortController()
+  const {signal}=request
+  loading=true
+  updateReady()
+  paintTrack(undefined,-1,file.name)
+  showSetup(true)
+  try {
+    const source=await openFile(file,signal)
+    if(signal.aborted)return
+    local=source
+    changeTrack(-1)
+  } catch {
+    if(signal.aborted)return
+    changeTrack(selectedIndex)
+    notifyUser('This file couldn’t play. Try a different MP3 or WAV.')
+  }
+}
+
+function loadingScreen(active:boolean) {
+  byId('selection').hidden=byId('showcase').hidden=active
+  byId('loading').hidden=!active
+  setup.setAttribute('aria-labelledby',active?'loading-title':'setup-heading')
+  if(active)paintLoading('Getting ready…',.06)
+  updateReady()
+  if(!setup.hidden)(active?byId('loading-title'):launch).focus({preventScroll:true})
+}
+function cancelLoading() {
+  if(!building)return
+  building.abort()
+  building=undefined
+  loadingScreen(false)
+}
+
+async function begin(action:'ride'|'map') {
+  if(launch.disabled||setup.hidden||dialogOpen()||mode!=='home'||preparing||building)return
+  endPreview()
+  if(!selected){
+    building=new AbortController()
+    const {signal}=building
+    loadingScreen(true)
+    // Unlock Web Audio inside the gesture, before yielding to a worker.
+    const unlocked=action==='ride'?sound.ready().then(()=>true,()=>false):true
+    try {
+      const source=clip??await openSong(songs[selectedIndex],selectedIndex,signal)
+      if(signal.aborted)return
+      clip=source
+      paintLoading('Listening to the song…',.16)
+      const next='chart' in source?source:await makeTrack(source,signal,message=>{
+        if(signal.aborted)return
+        const part=message.match(/(\d+) \/ (\d+)/)
+        if(part)paintLoading('Finding the rhythm…',.22+.48*Number(part[1])/Number(part[2]))
+        else if(message.startsWith('Shaping'))paintLoading('Making waves…',.74)
+        else paintLoading('Finding the rhythm…',.22)
+      })
+      if(signal.aborted)return
+      selected=clip=next
+      if(next.local)local=next
+      paintTrack(next,selectedIndex)
+      paintLoading('Ready to ride',1)
+      const hasAudio=await unlocked
+      if(signal.aborted)return
+      building=undefined
+      loadingScreen(false)
+      if(document.hidden)return
+      if(!hasAudio){
+        deviceChoice(()=>void run('start',false),()=>void run('start',true),startHome)
+        return
+      }
+    } catch {
+      if(signal.aborted)return
+      building=undefined
+      loadingScreen(false)
+      notifyUser('Couldn’t get this song ready. Try again or choose another song.')
+      return
+    }
+  }
+  if(action==='map')songMap(selected,sound,()=>mute(false))
+  else await run('start')
 }
 
 function startHome() {
@@ -264,10 +331,11 @@ function startHome() {
   ratio=1
   studio.setRatio(1)
   updateReady()
+  start.focus({preventScroll:true})
 }
 
 async function run(action:'resume'|'start',quiet=action==='resume'&&quietRide) {
-  if(loading || !engineReady || !selected || preparing || hangar) return
+  if(loading || !engineReady || !selected || preparing || (mode==='home'&&setup.hidden)) return
   preparing=true
   const pending=Array.from(document.querySelectorAll<HTMLButtonElement>('#dialog [data-action]:not(:disabled)'))
   for(const item of pending)item.disabled=true
@@ -351,14 +419,21 @@ function openReview(){
 }
 function cancel() {
   if(preparing)return
+  if(building){cancelLoading();return}
   if(dialogOpen()&&byId('overlay').dataset.type==='device'){
     if(mode==='paused'&&ride&&selected)pauseScreen(ride,selected,handleAction)
     else if(mode==='results')showResults?.()
     else hideDialog()
     return
   }
-  if(hangar&&!dialogOpen()){closeHangar(false);return}
-  if(preview&&!dialogOpen()){endPreview();return}
+  if(mode==='home'){
+    if(dialogOpen()){
+      const layer=byId('overlay').dataset.type
+      if(layer==='help'||layer==='sync')openSettings(layer==='help'?'help':'sync-open')
+      else if(layer!=='error')hideDialog()
+    }else if(!setup.hidden)showSetup(false)
+    return
+  }
   if(reviewing)hideDialog()
   else if(mode==='playing')pause()
   else if(mode==='paused')void run('resume')
@@ -412,8 +487,12 @@ function update(now:number) {
   const dt=Math.max(.001,Math.min(.18,(now-prevFrame)/1000))
   prevFrame=now
   if(mode==='home') {
-    if(dialogOpen()&&['sync','map'].includes(byId('overlay').dataset.type||''))return
+    if(dialogOpen()&&!renderDirty)return
     if(!renderDirty && now-lastPaint<(reduced&&!preview?240:30))return
+    if(preview&&clip){
+      byId('listen-progress').style.width=(sound.time/clip.audio.duration*100)+'%'
+      if(sound.finished){endPreview();return}
+    }
     if(preview&&selected&&demo){
       // Play the validated controller's holds against the real audio clock.
       // No scores, profile changes or player logs are made in preview mode.
@@ -428,8 +507,6 @@ function update(now:number) {
       }
       demo.advance(t,false)
       world.draw(demo,rhythm(demo.chart,t),dt,reduced,demo.events.splice(0),true)
-      byId('listen-progress').style.width=(t/selected.audio.duration*100)+'%'
-      if(sound.finished){endPreview();return}
     }else studio.home(Math.min(.15,(now-lastPaint)/1000),0,reduced,heading)
   }else if(mode==='playing') {
     scaleToDevice(dt)
@@ -446,13 +523,17 @@ function triggerBoost() {
   const accepted=ride.boost(t)
   logger?.boost(t,accepted)
 }
-function openHelp(settings=false) {
-  const panel=settings?settingsPanel.bind(null,sound):howTo
-  panel(reduced,flag=>{
+function openHelp() {
+  howTo(()=>openSettings('help'))
+}
+function openSettings(returnTo?:'help'|'sync-open') {
+  settingsPanel(sound,reduced,flag=>{
     reduced=flag
     savePref('reduced',String(reduced))
     game.classList.toggle('reduced',flag)
-  },syncLabel(sound.syncMs),()=>{endPreview();syncPanel(sound,reduced)})
+    renderDirty=true
+  },syncLabel(sound.syncMs),()=>syncPanel(sound,reduced,()=>openSettings('sync-open')),openHelp)
+  if(returnTo)button(returnTo).focus({preventScroll:true})
 }
 function wireControls() {
   button('mute').onclick=()=>void toggleSound()
@@ -462,15 +543,15 @@ function wireControls() {
     const full=!!document.fullscreenElement
     setIcon(button('fullscreen'),full?'exit':'full',full?'Exit fullscreen':'Fullscreen',' (F)')
   })
-  button('help').onclick=()=>openHelp()
-  button('settings').onclick=()=>openHelp(true)
-  button('rider-open').onclick=button('pilot').onclick=openHangar
-  button('prev-pilot').onclick=()=>selectRider((studio.selected+2)%3)
-  button('next-pilot').onclick=()=>selectRider((studio.selected+1)%3)
-  button('rider-back').onclick=()=>closeHangar(false)
-  button('choose-rider').onclick=()=>closeHangar(true)
-  button('try-trick').onclick=()=>{studio.demonstrate();renderDirty=true}
-  button('current-track').onclick=()=>button('library').click()
+  button('settings').onclick=()=>openSettings()
+  start.onclick=()=>showSetup(true)
+  button('back').onclick=cancel
+  button('try-trick').onclick=()=>{
+    endPreview()
+    studio.demonstrate()
+    renderDirty=true
+  }
+  launch.onclick=()=>void begin('ride')
   const rnd=randomStream(93272)
   for(let i=0;i<64;i++){
     const star=document.createElement('i')
@@ -479,25 +560,19 @@ function wireControls() {
       (2+5*rnd())+'s;--onset:'+(-6*rnd())+'s'
     byId('stardust').append(star)
   }
-  button('song-map').onclick=()=>{
-    if(!selected||loading||preparing||mode!=='home')return
-    endPreview()
-    songMap(selected,sound,()=>mute(false))
-  }
   button('library').onclick=()=>{
+    if(preparing||mode!=='home'||setup.hidden||dialogOpen())return
     endPreview()
-    musicPicker(selectedIndex,local,i=>{if(i!==selected?.index||loading)void changeTrack(i)})
+    musicPicker(selectedIndex,local,changeTrack)
   }
-  button('your-music').onclick=()=>input.click()
   input.onchange=()=>{upload(input.files?.[0]);input.value=''}
   button('prev').onclick=()=>nextTrack(-1)
   button('next').onclick=()=>nextTrack(1)
   listen.onclick=togglePreview
   button('close').onclick=cancel
-  byId('overlay').onclick=e=>{if(e.target===byId('overlay')&&mode==='home'&&!preparing)hideDialog()}
+  byId('overlay').onclick=e=>{if(e.target===byId('overlay')&&mode==='home')cancel()}
   riderButtons.forEach((b,i)=>b.onclick=()=>selectRider(i))
   playPause.onclick=pause
-  start.onclick=()=>void run('start')
   game.classList.toggle('touch',matchMedia('(any-pointer:coarse)').matches)
   game.classList.toggle('reduced',reduced)
   window.addEventListener('pointermove',e=>{
@@ -526,12 +601,12 @@ function wireControls() {
   game.oncontextmenu=e=>{if(mode==='playing')e.preventDefault()}
   let swipe:{x:number,id:number}|undefined
   game.addEventListener('pointerdown',e=>{
-    if(hangar&&!dialogOpen()&&!(e.target as Element).closest('button'))swipe={x:e.clientX,id:e.pointerId}
+    if(!setup.hidden&&!building&&!dialogOpen()&&!(e.target as Element).closest('button,#song-choice'))swipe={x:e.clientX,id:e.pointerId}
   })
   window.addEventListener('pointercancel',e=>{if(swipe?.id===e.pointerId)swipe=undefined})
   window.addEventListener('pointerup',e=>{
     if(swipe?.id!==e.pointerId)return
-    if(hangar&&!dialogOpen()&&Math.abs(e.clientX-swipe.x)>45)
+    if(!setup.hidden&&!building&&!dialogOpen()&&Math.abs(e.clientX-swipe.x)>45)
       selectRider((studio.selected+(e.clientX>swipe.x?2:1))%3)
     swipe=undefined
   })
@@ -561,29 +636,35 @@ function wireControls() {
     if(e.code==='KeyM') {void toggleSound();return}
     if(e.code==='KeyF'&&document.fullscreenEnabled) {void fullscreen();return}
     if(mode==='home') {
+      if(preparing||building)return
+      const target=e.target as Element
       if(e.code==='ArrowUp'||e.code==='ArrowDown'){
         e.preventDefault()
-        const items=hangar?[riderButtons[studio.selected],button('try-trick'),button('choose-rider'),button('rider-back')]:
-          Array.from(document.querySelectorAll<HTMLButtonElement>('#choices button:not(:disabled)'))
+        const items=setup.hidden?[start,button('settings')]:
+          [riderButtons[studio.selected],button('try-trick'),listen,button('library'),
+            launch,button('back')].filter(b=>!b.disabled)
         const i=items.findIndex(b=>b===document.activeElement)
-        items[i<0?0:(i+(e.code==='ArrowUp'?-1:1)+items.length)%items.length].focus()
+        items[i<0?0:(i+(e.code==='ArrowUp'?-1:1)+items.length)%items.length].focus({preventScroll:true})
+      }else if(e.code==='Enter'&& !target.closest('button,input')){
+        e.preventDefault()
+        if(setup.hidden)showSetup(true)
+        else launch.click()
+      }else if(setup.hidden){
+        if(e.code==='KeyH')openHelp()
       }else if(e.code==='ArrowLeft'||e.code==='ArrowRight'){
         e.preventDefault()
-        if(!hangar&&(e.target as Element).closest('.music-box'))nextTrack(e.code==='ArrowRight'?1:-1)
+        const direction=e.code==='ArrowRight'?1:-1
+        if(target.closest('#song-choice'))nextTrack(direction)
         else {
-          selectRider((studio.selected+(e.code==='ArrowRight'?1:2))%3)
-          if(hangar)riderButtons[studio.selected].focus({preventScroll:true})
+          selectRider((studio.selected+direction+riderButtons.length)%riderButtons.length)
+          riderButtons[studio.selected].focus({preventScroll:true})
         }
-      }
-      else if(/^Digit[123]$/.test(e.code)) selectRider(+e.code.slice(-1)-1)
-      else if(hangar&&e.code==='Enter'&&(e.target as Element).closest('.rider')){e.preventDefault();closeHangar(true)}
-      else if(hangar&&e.code==='KeyB')studio.demonstrate()
-      else if(hangar)return
-      else if(e.code==='KeyR')openHangar()
+      }else if(/^Digit[123]$/.test(e.code)){
+        selectRider(+e.code.slice(-1)-1)
+        riderButtons[studio.selected].focus({preventScroll:true})
+      }else if(e.code==='KeyB')button('try-trick').click()
       else if(e.code==='KeyL')button('library').click()
-      else if(e.code==='KeyH')openHelp()
-      else if(e.code==='KeyD')button('song-map').click()
-      else if(e.code==='Enter'&&!(e.target as Element).closest('button,input')){e.preventDefault();void run('start')}
+      else if(e.code==='KeyD')void begin('map')
     }else if(mode==='playing') {
       if(['Space','ArrowDown','KeyS'].includes(e.code)){
         e.preventDefault()
@@ -631,14 +712,13 @@ async function boot() {
   wireControls()
   const saved=Number(readPref('rider'))
   selectRider([0,1,2].includes(saved)?saved:0)
-  const decodes=changeTrack(0)
-  // The hangar can come alive before the first track finishes analyzing.
+  start.focus({preventScroll:true})
+  changeTrack(selectedIndex)
   await studio.prepare(riderButtons.map(b=>b.querySelector('canvas')!))
   engineReady=true
   updateReady()
   prevFrame=performance.now()
   requestAnimationFrame(update)
-  await decodes
 }
 boot().catch(error=>{
   console.error(error)

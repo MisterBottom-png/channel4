@@ -1,12 +1,12 @@
 import { adjustment, earliest, latest, step } from './output-clock.ts'
-import { button, byId, hideDialog, icon, savePref, showDialog } from './interface.ts'
+import { button, byId, icon, savePref, showDialog } from './interface.ts'
 import type { Sound } from './sound.ts'
 
 export const syncLabel=(v:number)=>v===0?'Auto':Math.abs(v)+' ms '+(v>0?'later':'earlier')
 
 /** A local listening test. Nothing is recorded. Keep the candidate setting
  * separate from the active game clock until the player chooses Save. */
-export function syncPanel(sound:Sound,reduced:boolean) {
+export function syncPanel(sound:Sound,reduced:boolean,back:()=>void) {
   showDialog('sync','Audio sync',
     '<p class="sync-lead">Play the ticks. The sun should light up as you hear each one.</p>'+
     '<div id="sync-view" aria-hidden="true">'+
@@ -95,7 +95,7 @@ export function syncPanel(sound:Sound,reduced:boolean) {
   button('sync-save').onclick=()=>{
     sound.syncMs=ms
     savePref('syncMs',String(ms))
-    hideDialog()
+    back()
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()},{signal:controller.signal})
   window.addEventListener('pagehide',stop,{signal:controller.signal})

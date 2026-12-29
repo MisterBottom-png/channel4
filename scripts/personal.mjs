@@ -30,9 +30,9 @@ try{
   await build({logLevel:'error',plugins:[{
     name:'personal-copy',enforce:'pre',transform(code,id){
       if(!id.endsWith('/src/main.ts'))return null
-      const mark='const decodes=changeTrack(0)'
+      const mark='  changeTrack(selectedIndex)\n  await studio.prepare'
       if(!code.includes(mark))throw Error('Cannot find library initialization')
-      return "import { decodeAudio } from './music/mp3.ts'\n"+code.replace(mark,loadPersonal)
+      return "import { decodeAudio } from './music/mp3.ts'\n"+code.replace(mark,()=>loadPersonal+'\n  await studio.prepare')
     }
   }],build:{outDir,emptyOutDir:true}})
   await standalone(outDir)

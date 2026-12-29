@@ -1,4 +1,3 @@
-#song-map:disabled {opacity:.57}
 .veil[data-type=map] #dialog {
   --pad:clamp(16px,2.1vw,30px);
   width:min(1150px,96vw); max-height:96svh;

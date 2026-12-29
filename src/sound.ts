@@ -26,7 +26,12 @@ export interface Track {
   index:number
 }
 
-async function parseAudio(data:ArrayBuffer,signal:AbortSignal,bundled:boolean,progress?:Progress,quick?:AbortSignal) {
+/** The preview needs decoded audio, but never a beat grid or a course. */
+export type Clip=Pick<Track,'title'|'genre'|'index'|'local'|'audio'> & {
+  entry:Awaited<ReturnType<typeof cacheEntry>>
+  layout:number
+}
+async function openAudio(data:ArrayBuffer,signal:AbortSignal,bundled:boolean) {
   signal.throwIfAborted()
   // A fixed decode rate keeps local charts reproducible across audio devices.
   const entry=bundled?await cacheEntry(data):undefined
@@ -36,6 +41,12 @@ async function parseAudio(data:ArrayBuffer,signal:AbortSignal,bundled:boolean,pr
   catch { throw new Error('Can’t decode this file. Try an MP3 or WAV that plays in this browser.') }
   if(audio.duration<1 || !Number.isFinite(audio.duration)) throw new Error('Choose an audio file at least one second long.')
   signal.throwIfAborted()
+  return {audio,entry,layout}
+}
+
+export async function makeTrack(clip:Clip,signal:AbortSignal,progress?:Progress,quick?:AbortSignal):Promise<Track> {
+  signal.throwIfAborted()
+  const {audio,entry,layout,title,genre,local,index}=clip
   // The optional quick scan skips only the neural pass. The entire song
   // still goes through spectral analysis, segmentation and simulation.
   const scan=new AbortController()
@@ -73,21 +84,30 @@ async function parseAudio(data:ArrayBuffer,signal:AbortSignal,bundled:boolean,pr
     chart=prepare(mono(),rate,evidence)
   }
   chart.scenerySeed=layout
-  return {audio,chart}
+  const id=local?'local'+chart.seed+'-'+audio.length:'track'+index
+  return {audio,chart,id,title,genre,local,index}
 }
 
-export async function decodeSong(song:SongInfo,index:number,signal:AbortSignal): Promise<Track> {
+export async function openSong(song:SongInfo,index:number,signal:AbortSignal):Promise<Clip> {
   const response=await fetch(song.url,{signal})
-  if (!response.ok) throw new Error('Track unavailable. Try another track or load your own file.')
-  const {audio,chart}=await parseAudio(await response.arrayBuffer(),signal,true)
-  return {audio,chart,id:'track'+index,title:song.title,genre:song.genre,local:false,index}
+  if (!response.ok) throw new Error('Song unavailable. Choose another song or load your own music.')
+  const source=await openAudio(await response.arrayBuffer(),signal,true)
+  return {...source,title:song.title,genre:song.genre,local:false,index}
 }
 
-export async function decodeFile(file:File,signal:AbortSignal,progress?:Progress,quick?:AbortSignal): Promise<Track> {
-  const {audio,chart}=await parseAudio(await file.arrayBuffer(),signal,false,progress,quick)
+export async function openFile(file:File,signal:AbortSignal):Promise<Clip> {
+  const source=await openAudio(await file.arrayBuffer(),signal,false)
   const title=file.name.replace(/\.[a-z0-9]{1,6}$/i,'').trim() || 'My track'
   // No local file names, audio samples, or object URLs go to persistent storage.
-  return {audio,chart,id:'local'+chart.seed+'-'+audio.length,title,genre:'Local file',local:true,index:-1}
+  return {...source,title,genre:'Local file',local:true,index:-1}
+}
+
+// The benchmark, cover generator and browser game all build the same track.
+export async function decodeSong(song:SongInfo,index:number,signal:AbortSignal) {
+  return makeTrack(await openSong(song,index,signal),signal)
+}
+export async function decodeFile(file:File,signal:AbortSignal,progress?:Progress,quick?:AbortSignal) {
+  return makeTrack(await openFile(file,signal),signal,progress,quick)
 }
 
 export class Sound {
@@ -190,7 +210,7 @@ export class Sound {
   resume(track:Track, offset:number, preview=false){
     this.start(track,offset,preview,this.nextSample??offset)
   }
-  start(track:Track, offset=0, preview=false, source=offset) {
+  start(track:Pick<Track,'audio'>, offset=0, preview=false, source=offset) {
     const ctx=this.ctx!
     this.stop()
     this.quiet=false

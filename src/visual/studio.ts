@@ -60,15 +60,16 @@ export class Studio {
   }
   resize() {
     this.width=Math.max(1,window.innerWidth)
-    this.height=Math.max(1,Math.round(window.innerHeight*(this.playing&&window.innerWidth<=window.innerHeight?.579:1)))
+    this.height=Math.max(1,Math.round(window.innerHeight*(this.playing&&window.innerWidth<=window.innerHeight?.465:1)))
     this.ratio=this.width/this.height
     this.dpr=Math.min(window.devicePixelRatio || 1,2.0,Math.sqrt(2950000/(this.width*this.height)))
     this.setRatio(1)
     const w=this.width,h=this.height
     const portrait=w<=h
-    this.field=portrait?Math.max(4.54/this.ratio,this.inspecting?10.16:9.55):Math.max(this.inspecting?5.85:5.35,8.44/this.ratio)
-    const x=portrait?.507:this.inspecting?.714:.724
-    const y=portrait?(this.inspecting?.414:.421):(this.inspecting?.68:.656)
+    this.field=portrait?Math.max(4.54/this.ratio,this.inspecting?11.2:8.75):
+      Math.max(this.inspecting?5.96:5.35,(this.inspecting?9.28:8.44)/this.ratio)
+    const x=portrait?.507:this.inspecting?.732:.724
+    const y=portrait?(this.inspecting?.374:.537):(this.inspecting?.669:.656)
     this.cam.aspect=w/h
     this.cam.setViewOffset(w,h,Math.round((.5-x)*w),Math.round((.5-y)*h),w,h)
     this.cam.position.z=this.field/(2*Math.tan(T.MathUtils.degToRad(this.cam.fov/2)))
