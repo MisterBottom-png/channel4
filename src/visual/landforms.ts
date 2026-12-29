@@ -516,3 +516,28 @@ export function shoreIsland(seed:number,mode:Coast,feature:number,major:boolean)
   }
   return m.finish()
 }
+
+/** Narrow stacks in the mist and occasional fractured rock in the shallows.
+ * Even the nearest outcrop stands completely behind the surfing plane. */
+export function outcrop(seed:number,close:boolean,variant:number){
+  const m=new Island(seed),r=m.rnd
+  const side=r()>.5?1:-1
+  const arch=variant===0||variant===4
+  const width=close?4.7:10.1
+  const count=close?13:19
+  if(arch)m.arch(0,width*.77,close?4.25:10.7,0)
+  for(let i=0;i<count;i++){
+    const u=(i+r())/count,x=(2*u-1)*width
+    if(arch&&Math.abs(x)<.51*width)continue
+    const peak=Math.max(0,1.1-Math.abs(x/width-side*.28)*1.78)
+    const z=(r()-.5)*(close?2.1:6.5)
+    const y=arch?.07:peak
+    const size=close?.54+.56*r():1.3+r()*1.46
+    const h=1.36+(close?.61+2.94*y:1.84+11.7*y)*(.49+.64*r())
+    m.shelf(x,-.95,z,size,h,side*h*(.13+.17*r()),i%4?2:1,0)
+    if(i%4===0){
+      m.shelf(x+size*.22,-1.16,z+size*.54,size*.14,h*.76,side*h*.24,2,6)
+    }
+  }
+  return m.finish()
+}

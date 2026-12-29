@@ -203,6 +203,7 @@ export class RideWorld {
     camera.position.y+=cameraY
     camera.updateProjectionMatrix()
     camera.updateMatrixWorld()
+    this.ocean.setDetail(studio.resolution)
     this.ocean.update(r,view,beat)
     this.sky.update(view,habitat)
     this.scenery.update(r,view)

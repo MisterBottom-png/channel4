@@ -23,8 +23,8 @@ export class SunShadows {
   private last=-10
   uniforms={rocksDepth:{value:this.depth},rocksToLight:{value:new T.Matrix4()},rocksDrift:{value:0}}
   invalidate(){this.origin=-500}
-  update(renderer:T.WebGLRenderer,scene:T.Scene,x:number,t:number,sun:T.Vector3) {
-    if(Math.abs(x-this.origin)>2||t<this.last||t-this.last>1/18){
+  update(renderer:T.WebGLRenderer,scene:T.Scene,x:number,t:number,sun:T.Vector3,quality:number) {
+    if(Math.abs(x-this.origin)>2/quality||t<this.last||t-this.last>1/(18*quality)){
       this.origin=x
       this.last=t
       const cam=this.cam

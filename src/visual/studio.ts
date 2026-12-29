@@ -18,6 +18,7 @@ export class Studio {
   private pulse=0
   private tilt=0
   private dpr=1
+  resolution=1
   private field=5
   private inspecting=false
   private demonstration=-100
@@ -74,6 +75,7 @@ export class Studio {
     this.cam.updateProjectionMatrix()
   }
   setRatio(factor:number) {
+    this.resolution=factor
     this.renderer.setPixelRatio(this.dpr*factor)
     this.renderer.setSize(this.width,this.height,false)
   }

@@ -20,7 +20,7 @@ export interface IslandSite {
   x:number; crossing:number; t:number; section:number; depth:number
   coast:Coast; variant:number; seed:number; yaw:number; scale:number
   height:number; breadth:number; sharpness:number; melody:number; altitude:number
-  layer:'near'|'offshore'|'air'
+  layer:'foreshore'|'near'|'offshore'|'stacks'|'air'
 }
 
 function localSpacing(c:Chart,start:number,end:number){
@@ -131,6 +131,28 @@ function design(c:Chart,course:Course) {
       }
     }
     for(let d=length+63;d<length+660;d+=factor*93)put(d,sections.length-1,-1)
+  }
+  // Two independent depth lanes. A small outcrop might frame one phrase
+  // in four. Offshore stacks cast longer silhouettes through the sea mist.
+  for(const layer of ['foreshore','stacks'] as const){
+    const close=layer==='foreshore'
+    const rand=randomStream(w.seed^(close?0x641661:0x7ffc012))
+    let i=0
+    for(let d=(close?112:-116)+rand()*74;d<length+(close?101:356);){
+      while(i+1<sections.length&&sections[i+1].start<=d)i++
+      const part=sections[i],t=timeAt(d)
+      const depth=close?14+rand()*5.1:119+rand()*18
+      const crossing=d
+      const coast=part.blend>rand()?part.coast:w.coast
+      const variant=Math.floor(rand()*7)
+      const seed=(w.seed^Math.imul((close?5231:9284)+variant,0x243f6a89))>>>0
+      const sharpness=part.sharpness
+      const scale=close?.68+rand()*.21:1.04+rand()*.53
+      sites.push({x:d+8+.365*depth,crossing,t,depth,coast,section:i,layer,variant,
+        seed,scale,yaw:(rand()-.5)*.51,sharpness,melody:part.melody,altitude:0,
+        height:clamp(part.height,.72,1.18),breadth:1.14-.35*sharpness})
+      d+=part.spacing*(close?2.45+rand()*1.7:1.27+.79*rand())
+    }
   }
   return {length,ranges,sections,sites,ridge:{x,times,height:ridge}}
 }

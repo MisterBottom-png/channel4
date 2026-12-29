@@ -5,8 +5,9 @@ import { coastline, footings } from './shore.ts'
 import { routeFor } from './route.ts'
 import type { Ocean, View } from './ocean.ts'
 import type { Ride } from '../physics.ts'
-import { aerie, mountainTile, relic, shoreIsland } from './landforms.ts'
+import { aerie, mountainTile, outcrop, relic, shoreIsland } from './landforms.ts'
 import { worldFor, type Coast } from './world.ts'
+import mist from '../shaders/mist.glsl?raw'
 import lighting from '../shaders/light.glsl?raw'
 import resonance from '../shaders/resonance.glsl?raw'
 import rockVertex from '../shaders/basalt.vert?raw'
@@ -28,7 +29,7 @@ export class Scenery {
     const rand=randomStream(world.seed^0x487b71d)
     const seed=()=>Math.floor(rand()*0x100000000)
     const mat=this.material=new T.ShaderMaterial({
-      vertexShader:resonance+rockVertex,fragmentShader:lighting+rockFragment,uniforms:ocean.uniforms,side:T.DoubleSide
+      vertexShader:resonance+rockVertex,fragmentShader:lighting+mist+rockFragment,uniforms:ocean.uniforms,side:T.DoubleSide
     })
     Object.assign(mat.defaultAttributeValues,{fold:[0,0,0],fixedBase:[0]})
     const add=(geo:T.BufferGeometry,x:number,y:number,z:number,scale:number,span:number,air=false,arrival=-1,rotor=false)=>{
@@ -61,9 +62,10 @@ export class Scenery {
     for(const site of route.sites){
       const {seed:shape,coast,variant,layer,depth,x,scale,altitude}=site
       const air=layer==='air'
+      const rock=layer==='stacks'||layer==='foreshore'
       let geo=specimensBySeed.get(shape)
       if(!geo){
-        geo=air?(variant===3?relic(shape,coast):aerie(shape,variant)):shoreIsland(shape,coast,variant,layer==='offshore')
+        geo=rock?outcrop(shape,layer==='foreshore',variant):air?(variant===3?relic(shape,coast):aerie(shape,variant)):shoreIsland(shape,coast,variant,layer==='offshore')
         specimensBySeed.set(shape,geo)
       }
       const mesh=add(geo,x,altitude,-depth,scale,span,air,-1,air&&variant===3&&coast==='city')
@@ -71,7 +73,7 @@ export class Scenery {
         mesh.scale.x*=site.breadth
         mesh.scale.y*=site.height
         mesh.rotation.y=site.yaw
-        sources.push({mesh,coast,span,vent:coast==='caldera'&&variant%3===0})
+        if(!rock)sources.push({mesh,coast,span,vent:coast==='caldera'&&variant%3===0})
       }
     }
     this.atmosphere=weather(world,sources,ocean)

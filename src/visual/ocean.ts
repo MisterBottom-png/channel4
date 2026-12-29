@@ -3,6 +3,7 @@ import { clamp, randomStream, lerp, smooth } from '../math.ts'
 import { worldFor, biomes, type World } from './world.ts'
 import { Resonance } from './resonance.ts'
 import { SunShadows } from './shadow.ts'
+import mist from '../shaders/mist.glsl?raw'
 import lighting from '../shaders/light.glsl?raw'
 import { BANDS, readSpectrum } from '../spectrum.ts'
 import type { Ride } from '../physics.ts'
@@ -70,6 +71,10 @@ export interface View {
 
 export class Ocean {
   group=new T.Group()
+  private floor=new T.BufferGeometry()
+  private full=0
+  private light=0
+  private quality=1
   private profile=new Float32Array(SAMPLES*4)
   private track?:Ride
   private sampled=-1
@@ -113,7 +118,7 @@ export class Ocean {
 
   constructor() {
     this.curve.needsUpdate=true
-    const floor=new T.BufferGeometry()
+    const floor=this.floor
     const vertices=[],groups=[],faces=[]
     const rows=143
     const front=48
@@ -127,15 +132,34 @@ export class Ocean {
         if(row<rows && x<X_COUNT)faces.push(i,i+1,j,j,i+1,j+1)
       }
     }
+    // Switch between two ranges of the same index buffer. Preserve every
+    // profile sample at the surfing plane in both ranges. No hot allocations.
+    this.full=faces.length
+    for(let row=0;row<rows+front;){
+      const step=Math.abs(row-front)<12?1:Math.min(2,rows+front-row)
+      for(let x=0;x<X_COUNT;x++){
+        const a=row*(X_COUNT+1)+x, b=a+step*(X_COUNT+1)
+        faces.push(a,a+1,b,b,a+1,b+1)
+      }
+      row+=step
+    }
+    this.light=faces.length-this.full
     floor.setIndex(faces)
+    floor.setDrawRange(0,this.full)
     floor.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
     floor.setAttribute('row',new T.Float32BufferAttribute(groups,1))
     const sea=new T.Mesh(floor,new T.ShaderMaterial({
-      vertexShader:shore+swell+seaVert,fragmentShader:lighting+shore+seaFrag,uniforms:this.uniforms,side:T.DoubleSide
+      vertexShader:shore+swell+seaVert,fragmentShader:lighting+mist+shore+seaFrag,uniforms:this.uniforms,side:T.DoubleSide
     }))
     sea.frustumCulled=false
     sea.renderOrder=10
     this.group.add(sea,this.spray.points)
+  }
+
+  setDetail(ratio:number){
+    this.quality=ratio>=.96?1:ratio>=.76?.78:.6
+    if(this.quality<.76)this.floor.setDrawRange(this.full,this.light)
+    else this.floor.setDrawRange(0,this.full)
   }
 
   setShore(map:ReturnType<typeof coastline>){
@@ -219,10 +243,10 @@ export class Ocean {
   /** Render the actual islands and sky from a second viewpoint mirrored below
    * the mean sea level. The surface shader then distorts the image with swell. */
   reflect(renderer:T.WebGLRenderer,camera:T.PerspectiveCamera,scene:T.Scene) {
-    this.shadows.update(renderer,scene,this.uniforms.travel.value,this.uniforms.time.value,this.uniforms.sunDirection.value)
+    this.shadows.update(renderer,scene,this.uniforms.travel.value,this.uniforms.time.value,this.uniforms.sunDirection.value,this.quality)
     const target=this.mirror
     const w=renderer.domElement.width,h=renderer.domElement.height
-    const scale=Math.min(.43,790/Math.max(w,h))
+    const scale=Math.min(.43,790/Math.max(w,h))*this.quality
     const width=Math.max(16,Math.round(w*scale)),height=Math.max(16,Math.round(h*scale))
     if(width!==target.width||height!==target.height)target.setSize(width,height)
     this.uniforms.pixel.value=Math.min(2.5,h/670)
@@ -240,7 +264,7 @@ export class Ocean {
     // Only the creatures and air bubbles below the crest contribute to this
     // pass. Looking through the water bends their outlines with its normals.
     const subsurface=this.refraction
-    const k=Math.min(.71,1190/Math.max(w,h))
+    const k=Math.min(.71,1190/Math.max(w,h))*this.quality
     const sw=Math.max(16,Math.round(w*k)),sh=Math.max(16,Math.round(h*k))
     if(sw!==subsurface.width||sh!==subsurface.height)subsurface.setSize(sw,sh)
     this.uniforms.screen.value.set(w,h)

@@ -61,7 +61,7 @@ function coastStrip(c:Chart,route:Route){
     const base=78,peak=base-(8+20*s.height)*s.scale
     if(s.layer==='air')return '<circle cx="'+x+'" cy="'+(22-.44*s.altitude)+'" r="2" fill="#ffe5ac"/>'
     return '<path d="M'+(x-w)+' 78 L'+(x+s.yaw*w)+' '+peak+' L'+(x+w)+' 78Z" fill="'+
-      (s.layer==='near'?'#ffbf72':'#60d5cd')+'"/>'
+      (s.layer==='near'||s.layer==='foreshore'?'#ffbf72':s.layer==='stacks'?'#569bba':'#60d5cd')+'"/>'
   }).join('')
   return '<svg class="coast-strip" role="img" aria-label="World by time. Purple mountain contour, teal offshore islands, amber near islands and gold airborne formations." viewBox="0 0 1000 80" preserveAspectRatio="none">'+
     '<polygon points="0,78 '+ridge.join(' ')+' 1000,78" fill="#574684"/>'+islands+

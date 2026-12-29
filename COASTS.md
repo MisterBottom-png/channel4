@@ -24,6 +24,12 @@ Three depth ranges store sliced coast contours in horizontal strips with one nei
 
 In Song map, open Inspect events and choose World. Scrub along the skyline, compare the section table and open the exported JSON for the actual site inventory. Version 4 exports retain all prior fields. The new route is additive, and the offline review reader still accepts earlier ride files.
 
+## Depth and device load
+
+Occasional outcrops and small arches at 14–19 m and stacks at 119–137 m stand on their own waterline slices. Even the nearest face stays behind the rider, markers and riding surface. HUD elements remain in a separate layer. A shared, world-coordinate mist field passes across the sea and cliffs. Sun-facing rock, cool gullies and weathered ledges stay visible through the more distant banks.
+
+The existing adaptive resolution controller now also lowers reflection, refraction and shadow costs. In the lowest tier the ocean omits alternate depth rows far from the board using a prebuilt range of indices. Both tiers share every wave sample in the riding lane and the same physics, timing and scoring code.
+
 ## Measurements
 
 The [capture procedure](scripts/research/coast/README.md) runs the production Ride and Three.js renderer from full preflight charts. Measurements cover all six tracks on desktop and a phone-shaped viewport. The latter is a virtual viewport. No physical phone was available. Software rendering and timing a blocking readback make these frame times much slower than interactive graphics on typical hardware. Compare stages on the same machine and read geometry counts alongside timing. CPU competition varied during the measurements.

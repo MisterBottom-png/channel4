@@ -3,9 +3,10 @@ import { strict as assert } from 'node:assert'
 import { rhythm, type Chart } from '../src/analysis.ts'
 import { BANDS } from '../src/spectrum.ts'
 import { Resonance, travelTime } from '../src/visual/resonance.ts'
-import { relic, shoreIsland } from '../src/visual/landforms.ts'
+import { outcrop, relic, shoreIsland } from '../src/visual/landforms.ts'
 import { steady } from './helpers.ts'
 import { Course } from '../src/course.ts'
+import { Mesh, Box3 } from 'three'
 import { routeFor,skyline } from '../src/visual/route.ts'
 import { footings, datum } from '../src/visual/shore.ts'
 
@@ -130,4 +131,22 @@ test('Even long sloping faces touching the waterline stay fully pinned',()=>{
     cuts++
   }
   assert.ok(cuts>12)
+})
+
+test('The closest solids and their back faces leave a clear lane in cinemascope and portrait',()=>{
+  const chart=steady(135,163)
+  const route=routeFor(chart,new Course(chart))
+  const close=route.sites.filter(x=>x.layer==='foreshore'),middle=route.sites.filter(x=>x.layer==='stacks')
+  assert.ok(close.length>3&&middle.length>5)
+  for(const a of [...close,...middle]){
+    const rock=new Mesh(outcrop(a.seed,a.layer==='foreshore',a.variant))
+    rock.rotation.y=a.yaw
+    rock.position.set(a.x,0,-a.depth)
+    rock.scale.set(a.breadth*a.scale,a.height*a.scale,a.scale)
+    const b=new Box3().setFromObject(rock)
+    assert.ok(b.max.z< -7)
+    assert.ok(b.min.y<0&&b.max.y>0)
+    if(a.layer==='stacks')assert.ok(a.depth>108&&a.depth<160)
+    else assert.ok(a.depth<23)
+  }
 })

@@ -8,6 +8,7 @@ uniform float beat;
 uniform float energy;
 uniform float frequencies[16];
 uniform float time;
+uniform float travel;
 uniform float night;
 uniform float intensity;
 uniform vec3 glint;
@@ -39,6 +40,8 @@ void main(){
   float shadow=kind<7.5?penumbra(vWorld,.00189):.0;
   float rim=1.-clamp(dot(n,-normalize(ray)),.0,1.);
   vec2 folded=vec2(vStone.x*.86+vStone.z*.672,vStone.y);
+  vec2 world=vWorld.xz+vec2(travel,0.);
+  if(kind>7.5&&kind<8.5)folded=vec2(dot(world,vec2(.26,.17)),h*.31);
   vec2 cliff=folded*vec2(4.5,.51);
   float fracture=noise2(cliff-.41*cliff.yy);
   float geology=noise2(vec2(.73,6.52)*folded+fracture*.34);
@@ -67,15 +70,26 @@ void main(){
   if(kind>7.5&&kind<8.5)c+=vec3(.113,.041,.086);
   vec3 far=mix(horizonColor,midSky,.32);
   far+=sunshine*nearSun*.191;
-  float haze=.71*(1.-exp(-dist*.00354));
-  float mist=(.16+.42*smoothstep(83.,352.,dist))*exp(-max(.0,h)*.159);
+  float fog=bank(noiseMap,world,h,time*intensity);
+  float haze=.61*(1.-exp(-dist*.00333));
+  float mist=.127*exp(-max(.0,h)*.159)+fog;
   if(kind>7.5&&kind<8.5) {
-    // At distance broad shapes and the light on the ridges replace fine grain.
-    c=zenith*.59+midSky*.11+.355*lit*sunshine+sunshine*.125*nearSun;
-    c+=sunshine*.18*pow(rim,2.)*max(.0,light);
-    c*=.81+.22*up+.073*grain;
-    haze=.7*smoothstep(100.,360.,dist)+.07;
-    mist=(.33+.36*nearSun)*exp(-max(.0,h)*.13);
+    // At sunset the warm ridge faces separate from cool gullies. Use
+    // world-aligned striations and broad facets before adding the air.
+    float distant=smoothstep(245.,387.,-vWorld.z);
+    float rock=smoothstep(2.,31.,h);
+    float west=dot(n,normalize(vec3(-.72,.44,.33)));
+    float albedo=.5+.32*west+.22*up+.15*(striation-.5);
+    float ridgeSun=smoothstep(-.21,.68,light+.16*west+.22*(geology-.5));
+    float ledge=smoothstep(.53,.86,up)*smoothstep(.48,.78,geology);
+    vec3 blue=zenith*.59+midSky*.11+vec3(.049,.018,.062);
+    vec3 pink=mix(midSky,horizonColor,.49)*.53+vec3(.07,.015,.05);
+    c=mix(blue*.69,pink,.49*albedo);
+    c+=sunshine*(.04*nearSun+(.22+.22*rock)*ridgeSun+.112*ledge);
+    c+=sunshine*rim*rim*(.049+.2*ridgeSun);
+    c*=.81+.22*striation+.094*up+.09*rock;
+    haze=.19+.245*distant+.052*nearSun;
+    mist=(.13+.14*nearSun)*exp(-max(.0,h)*.19)+fog*(.88+.32*distant);
   }
   if(kind>8.5&&kind<9.5){
     float edgeLight=pow(abs(dot(n,normalize(ray))),.69);
@@ -123,7 +137,7 @@ void main(){
     c=coal+hot*(vec3(1.69,.42,.061)*seam+vec3(.32,.048,.009)*halo);
   }
   c=mix(c,far,clamp(haze+mist,.0,.887));
-  c+=mix(glint,sunshine,.62)*(.068+nearSun*.11)*smoothstep(180.,387.,dist);
+  c+=mix(glint,sunshine,.62)*(.032+nearSun*.065)*smoothstep(180.,387.,dist);
   c+=surf*.095*(1.-smoothstep(.15,.43,abs(h)));
   // Light winds up through the facets, first at shore then on each ridge.
   // Localized accents stay narrow. Broad reflected light follows level.
@@ -134,9 +148,9 @@ void main(){
   vec3 mineral=mix(surf,glint,.42+.27*coastalPhrase);
   vec3 gleam=mix(mineral,sunshine,.37+.31*ridge+.23*power);
   float soft=(.5*volume+.23*power+.27*note)*(.22+.78*motion);
-  c*=.93+soft*.075;
-  c+=gleam*(.086*soft+.056*resonance*(slash+flute)+.047*volume*intensity*crown);
-  c+=mix(mineral,sunshine,.39)*front*(.024+.146*slash+.133*flute);
+  c*=.958+soft*.036;
+  c+=gleam*(.042*soft+.049*resonance*(slash+flute)+.029*volume*intensity*crown);
+  c+=mix(mineral,sunshine,.39)*front*(.015+.095*slash+.12*flute);
   if(kind>.5&&kind<3.5){
     vec3 lamp=kind>1.5?kind>2.5?vec3(1.,.336,.118):surf+.28:vec3(1.,.762,.399);
     float blink=kind>2.5?.6+.57*pow(.5+.5*cos(time*5.79+vStone.y),6.):.85+.36*front+.23*resonance;

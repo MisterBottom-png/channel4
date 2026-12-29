@@ -85,7 +85,8 @@ void main() {
   float gap=smoothstep(13.,118.,distanceToSea);
   // A veil of salt spray softens the transition from ocean to the distant shelf.
   vec3 haze=horizonColor*.85+.18*sunZone*sunlight;
-  sea=mix(sea,haze,.31*smoothstep(37.,228.,distanceToSea));
+  float seaMist=bank(noiseMap,world,vSurface.y,time*intensity);
+  sea=mix(sea,haze,.17*smoothstep(37.,228.,distanceToSea)+.91*seaMist);
   sea+=pow(sunZone,3.8)*(.15+.34*max(0.,caustic))*sunlight*gap;
   sea*=mix(.96,1.02,glitter);
   // Backlit spray and refraction on the same long ridges the player rides.
