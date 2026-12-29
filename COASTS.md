@@ -1,4 +1,6 @@
-# The song and its coastline
+# The song and its coastline in 2.2
+
+For the current terrain, phrase-shaped waterfalls, returning landmarks and earned flights, see [Sundrift 3.0](RIDE.md). The measurements and images below describe the earlier build.
 
 Sundrift renders the islands, eroded ridges, creatures and water in the same Three.js scene. The soundtrack stays on the device. Only the analysed chart, the verified course and a seed derived from audio affect the world. File names, titles, artists, genres and library positions never select scenery.
 

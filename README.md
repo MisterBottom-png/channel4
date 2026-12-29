@@ -1,12 +1,12 @@
-# Sundrift 2.3
+# Sundrift 3.0
 
-[Play online](https://sundrift.vitautas.eu/) · [Menu and setup](SETUP.md) · [Living coasts](COASTS.md) · [Pulse and free timing](TIMING.md) · [Handling and worlds](UPDATES.md) · [1.0 verification](VERIFICATION.md) · [Research and reproducibility](RESEARCH.md)
+[Play online](https://sundrift.vitautas.eu/) · [Speed, waves and scoring](RIDE.md) · [Menu and setup](SETUP.md) · [Living coasts](COASTS.md) · [Pulse and free timing](TIMING.md) · [Handling and worlds](UPDATES.md) · [1.0 verification](VERIFICATION.md) · [Research and reproducibility](RESEARCH.md)
 
-Surf one song at a time through a luminous ocean. A song’s pulse, melody and texture shape the current and coastline. Ride an eclipse past volcanic islands, follow floating gardens into sunset or import a recording to discover its world.
+Surf one song at a time through a luminous ocean. A song’s pulse, melody and texture shape the current and coastline. Ride an eclipse past volcanic islands, skim past garden waterfalls at sunset or import a recording to discover its world.
 
 [Download the offline game, Cloudflare build or interactive results](https://github.com/MisterBottom-png/channel4/tree/sundrift/downloads) · [Watch gameplay](https://github.com/MisterBottom-png/channel4/tree/sundrift/footage) · [Original WAV files](https://github.com/MisterBottom-png/channel4/tree/sundrift/soundtrack)
 
-![Sundrift’s main menu](reports/setup/after-desktop-home.webp)
+![Flying past the falls on a marked crest in Afterglow](reports/ride/flight.webp)
 
 ## A first ride
 
@@ -16,11 +16,15 @@ Press the song cover to listen. Use the arrows beside it to switch songs, or **C
 
 Use **Preview trick** to see how each rider moves. Sol unfolds solar wings above Corona. Nyx twists into a fox spin on Eclipse. Kai dives low over Riptide for a tidal roll. Each pilot has a distinct silhouette, airborne trail and animation. They share the same board physics.
 
-Hold as your board points downhill. Release in the valley to build an arc. As you reach the top of your flight, press again to aim into the next descending face. The large launches happen automatically at selected musical arrivals. Try letting the board glide over the intervening crest before diving.
+**Ordinary wave**  Hold as your board points downhill. Let go in the valley to build speed and arc over the next crest. Press again at the top of your flight to aim into the descending face. The blue bar below your score shows the speed you’ve built up.
+
+**Gold wave**  Look for two gold chevrons. Hold past the valley, ride up the gold face and let go when **Release!** appears. Follow the rising meter to anticipate it. You earn points at takeoff, every tenth of a second in the air, and again for a clean landing. An early release still lets you glide. Try the first gold crest in Afterglow at about 15 seconds.
 
 For a relaxed ride, let smaller waves pass and dive on the longer slopes. If the board is already lifting off, you can skip a quick tap. Try Paper Skies and then Iron Tide to feel the difference between gentle swells and fast currents.
 
-Smooth landings build a combo up to 8×. Board angle and the part of the slope you hit determine the perfect bonus. A poor contact costs speed and breaks the combo. The song keeps playing. When the gold bolt is charged, tap on a beat. Perfect, Great and Good give the same kick with different timing bonuses. A mint **Flow boost** works whenever charged. Follow the notes, swells and phrases until the regular pulse returns. The end screen shows your score, best combo, smooth landings, boosts and longest flight. Restart plays the same chart again.
+Every three clean landings or earned liftoffs raise the multiplier by one, up to 6×. A precise release, a good line and sustained speed all count. A rough landing costs speed and breaks the streak. Music keeps playing. Tap the charged gold bolt on a beat. Perfect, Great and Good give the same kick with different timing bonuses. A mint **Flow boost** works whenever charged. Follow the notes, swells and phrases until the regular pulse returns.
+
+Open **How you scored** at the finish to see all seven categories, your boosts and longest flight. Previous high scores stay on your device and appear there separately. Restart plays the same chart again.
 
 | Action | Keyboard | Pointer or touch |
 | --- | --- | --- |
@@ -33,6 +37,7 @@ Smooth landings build a combo up to 8×. Board angle and the part of the slope y
 | Go back one screen | Escape | Back or Close |
 | Dive | Hold Space, S or ↓ | Hold the play area |
 | Glide | Release | Release |
+| Liftoff | Keep holding, release on gold | Keep holding, release on gold |
 | Boost | Shift, B or ↑ | Right click or tap the bolt |
 | Pause and resume | P or Esc | Pause button |
 | Sound | M | Speaker |
@@ -92,11 +97,11 @@ In Setup, press **D** to open **Song map** for the selected song. It uses the sa
 
 In **Inspect events → Timing**, blue marks show beats and mint marks show independent note attacks. The continuous curve shows how much the beat steers the ride. The table shows ranges of Flow, Blend and Beat, plus any timing disagreements between the trackers. Select a time to hear it in context.
 
-The **World** view follows the full route. Scrub across the purple skyline to see when nearby rocks, offshore islands, floating formations and musical reveals appear. Energy changes height, melodic contours lift the ridges and local rhythm sets spacing. In Flow, land follows attacks and phrasing. Look for gathering clouds before strong arrivals. Reduced motion keeps a stable camera angle and suppresses travelling flashes. Open the detail table for musical events, geometry limits and the reference rider. Jump to a row to inspect a moment. The displayed reference uses the same moving course, 120 Hz physics and 60 Hz downhill/apex control rule as preflight. It is a simulated run, separate from the human player's inputs. Download the JSON for timing arrays, marker distances, safety decisions, the reference contacts and the generated terrain. Version 4 exports also include scenery parameters and half-second current speeds with their interpolation method. Current exports add timing spans, attack and expression data, clock decisions and boost verdicts. Exported maps can contain the track title and derived musical data.
+The **World** view follows the full route. Scrub across the purple skyline to see when nearby rocks, offshore islands, carved waterfalls and musical arrivals appear. Energy changes height, melodic contours lift the ridges and local rhythm sets spacing. In Flow, land follows attacks and phrasing. Look for gathering clouds before strong arrivals. Reduced motion keeps a stable camera angle and suppresses travelling flashes. Open the detail table for musical events, geometry limits and the reference rider. Jump to a row to inspect a moment. The displayed reference uses the same moving course, 120 Hz physics and 60 Hz reference inputs including releases at marked crests as preflight. It is a simulated run, separate from the human player's inputs. Download the JSON for timing arrays, marker distances, safety decisions, the reference contacts and the generated terrain. Version 4 exports also include scenery parameters and half-second current speeds with their interpolation method. Current exports add timing spans, attack and expression data, clock decisions and boost verdicts. Exported maps can contain the track title and derived musical data.
 
 ### Reviewing your run
 
-Select **Review your ride** after a song. **Your ride** uses the actual fixed-step physics trace, including dive holds, accepted and missed boost attempts, landing grades and crossings in the air. Switch to **Reference** to compare timings on the same waves. The Boosts table shows timing grades and signed errors. A Flow boost has no beat error. The Rider table reports signed crossing offsets and the point on the wave where a landing took place. Green holds, white clean landings, pink misses and gold boosts share the music timeline. A harmonic marker indicates a phrase supported by the learned change detector.
+Select **Review your ride** after a song. **Your ride** uses the actual fixed-step physics trace, including dive holds, accepted and missed boost attempts, landing grades and crossings in the air. Switch to **Reference** to compare timings on the same waves. The Liftoffs table shows which gold crests you took, release offsets, airtime and return points. The Boosts table shows timing grades and signed errors. A Flow boost has no beat error. The Rider table reports signed crossing offsets and the point on the wave where a landing took place. Green holds, white clean landings, pink misses and gold boosts share the music timeline. A harmonic marker indicates a phrase supported by the learned change detector.
 
 After a ride, **Export JSON** includes the player's trace plus the unchanged reference, even if the reference is selected. Export before restarting or returning to the main menu. The trace is kept in memory only. Closing the review returns to the original results.
 
@@ -106,7 +111,7 @@ Use the export from the results screen. An export from Setup contains the analys
 
 ## Verification
 
-The [2.3 menu comparison](SETUP.md) includes desktop and phone screenshots. [Living coasts](COASTS.md) documents the five visual changes in 2.2. See [Pulse and free timing](TIMING.md) and `reports/timing/` for 2.1. The [2.0 comparison](UPDATES.md) uses 2.0 and the [1.0 source](https://github.com/MisterBottom-png/channel4/tree/126457e99ec7d577bdd3a89afd0fa8bd5effa620). Those measurements live in `reports/riding/`. The remaining studies in VERIFICATION.md and RESEARCH.md describe the earlier release and its research history. Use separate output paths to keep these results reproducible. The [release notes](scripts/research/output/sync/RELEASE.md) describe the playback update and its scope. The Timing tab of the offline results includes the measured crossing times for each tested audio output.
+See [the 3.0 comparison](RIDE.md) for momentum, spacing, release timing and the new point system. The [2.3 menu comparison](SETUP.md) includes desktop and phone screenshots. [Living coasts](COASTS.md) documents the five visual changes in 2.2. See [Pulse and free timing](TIMING.md) and `reports/timing/` for 2.1. The [2.0 comparison](UPDATES.md) uses 2.0 and the [1.0 source](https://github.com/MisterBottom-png/channel4/tree/126457e99ec7d577bdd3a89afd0fa8bd5effa620). Those measurements live in `reports/riding/`. The remaining studies in VERIFICATION.md and RESEARCH.md describe the earlier release and its research history. Use separate output paths to keep these results reproducible. The [release notes](scripts/research/output/sync/RELEASE.md) describe the playback update and its scope. The Timing tab of the offline results includes the measured crossing times for each tested audio output.
 
 The full command-line benchmark runs Chromium offline and invokes the same local-file decoder, production worker and course generator used by gameplay. It loads labels only after simulation. Set CHROMIUM_PATH to an installed executable, use /usr/bin/chromium, or install the matching Playwright browser. The UI checks and video capture also need FFmpeg.
 

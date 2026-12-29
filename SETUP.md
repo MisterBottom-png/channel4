@@ -1,5 +1,7 @@
 # Sundrift 2.3 · From the menu to the water
 
+These comparison images and tests document the 2.3 menu update. For current controls, liftoff and scoring, see [Sundrift 3.0](RIDE.md).
+
 [Play online](https://sundrift.vitautas.eu/) · [All controls](README.md) · [Living coasts](COASTS.md) · [Timing](TIMING.md)
 
 Select **Start ride**, choose a rider and a song together, then select **Ride**. The first visit starts with Sol and Afterglow. Press Enter twice on a later visit to ride again with the saved choices.
