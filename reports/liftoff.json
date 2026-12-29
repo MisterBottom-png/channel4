@@ -1,0 +1,313 @@
+{
+  "count": 100,
+  "seed": 87931,
+  "requested": 294,
+  "definitions": {
+    "early": "Press after 650 ms, hold through contact",
+    "apex": "Press on descent",
+    "late": "Press below −6 m/s",
+    "none": "Do not dive in flight",
+    "held": "Hold throughout flight",
+    "taps": "Random flips, p=.13 at 60 Hz",
+    "boost": "Try on-beat boost after .48 s, otherwise apex",
+    "lateboost": "Try after 2.9 s, otherwise apex"
+  },
+  "top": "within 18% of the adjacent face on either side of the crest",
+  "middle": "18% to 82% down the descending face",
+  "paired": {
+    "early": {
+      "count": 294,
+      "previous": {
+        "top": 139,
+        "uphill": 287,
+        "middle": 0
+      },
+      "current": {
+        "top": 0,
+        "uphill": 0,
+        "middle": 294
+      }
+    },
+    "apex": {
+      "count": 294,
+      "previous": {
+        "top": 1,
+        "uphill": 0,
+        "middle": 293
+      },
+      "current": {
+        "top": 0,
+        "uphill": 0,
+        "middle": 294
+      }
+    },
+    "late": {
+      "count": 294,
+      "previous": {
+        "top": 0,
+        "uphill": 1,
+        "middle": 216
+      },
+      "current": {
+        "top": 0,
+        "uphill": 0,
+        "middle": 294
+      }
+    },
+    "none": {
+      "count": 294,
+      "previous": {
+        "top": 0,
+        "uphill": 272,
+        "middle": 0
+      },
+      "current": {
+        "top": 0,
+        "uphill": 0,
+        "middle": 294
+      }
+    },
+    "held": {
+      "count": 294,
+      "previous": {
+        "top": 0,
+        "uphill": 294,
+        "middle": 0
+      },
+      "current": {
+        "top": 0,
+        "uphill": 0,
+        "middle": 294
+      }
+    },
+    "taps": {
+      "count": 294,
+      "previous": {
+        "top": 127,
+        "uphill": 243,
+        "middle": 8
+      },
+      "current": {
+        "top": 0,
+        "uphill": 0,
+        "middle": 294
+      }
+    },
+    "boost": {
+      "count": 294,
+      "previous": {
+        "top": 0,
+        "uphill": 0,
+        "middle": 294
+      },
+      "current": {
+        "top": 0,
+        "uphill": 0,
+        "middle": 294
+      }
+    },
+    "lateboost": {
+      "count": 294,
+      "previous": {
+        "top": 1,
+        "uphill": 0,
+        "middle": 293
+      },
+      "current": {
+        "top": 0,
+        "uphill": 0,
+        "middle": 294
+      }
+    }
+  },
+  "previous": {
+    "failed": [],
+    "suppressed": [],
+    "smoothed": [],
+    "stats": {
+      "early": {
+        "triggered": 294,
+        "completed": 294,
+        "top": 139,
+        "uphill": 287,
+        "middle": 0,
+        "flatOrUphill": 290,
+        "boosts": 0,
+        "unfinished": 0,
+        "maxClearance": 20.193200241916987
+      },
+      "apex": {
+        "triggered": 294,
+        "completed": 294,
+        "top": 1,
+        "uphill": 0,
+        "middle": 293,
+        "flatOrUphill": 0,
+        "boosts": 0,
+        "unfinished": 0,
+        "maxClearance": 22.859704670648245
+      },
+      "late": {
+        "triggered": 294,
+        "completed": 294,
+        "top": 0,
+        "uphill": 1,
+        "middle": 216,
+        "flatOrUphill": 2,
+        "boosts": 0,
+        "unfinished": 0,
+        "maxClearance": 22.860895785242963
+      },
+      "none": {
+        "triggered": 294,
+        "completed": 294,
+        "top": 0,
+        "uphill": 272,
+        "middle": 0,
+        "flatOrUphill": 281,
+        "boosts": 0,
+        "unfinished": 0,
+        "maxClearance": 22.858981040247038
+      },
+      "held": {
+        "triggered": 294,
+        "completed": 294,
+        "top": 0,
+        "uphill": 294,
+        "middle": 0,
+        "flatOrUphill": 294,
+        "boosts": 0,
+        "unfinished": 0,
+        "maxClearance": 16.471210477862233
+      },
+      "taps": {
+        "triggered": 294,
+        "completed": 294,
+        "top": 127,
+        "uphill": 243,
+        "middle": 8,
+        "flatOrUphill": 260,
+        "boosts": 0,
+        "unfinished": 0,
+        "maxClearance": 19.762026913523684
+      },
+      "boost": {
+        "triggered": 294,
+        "completed": 294,
+        "top": 0,
+        "uphill": 0,
+        "middle": 294,
+        "flatOrUphill": 0,
+        "boosts": 294,
+        "unfinished": 0,
+        "maxClearance": 22.25317542977264
+      },
+      "lateboost": {
+        "triggered": 294,
+        "completed": 294,
+        "top": 1,
+        "uphill": 0,
+        "middle": 293,
+        "flatOrUphill": 0,
+        "boosts": 0,
+        "unfinished": 0,
+        "maxClearance": 22.859704670648245
+      }
+    }
+  },
+  "current": {
+    "failed": [],
+    "suppressed": [],
+    "smoothed": [],
+    "stats": {
+      "early": {
+        "triggered": 294,
+        "completed": 294,
+        "top": 0,
+        "uphill": 0,
+        "middle": 294,
+        "flatOrUphill": 0,
+        "boosts": 0,
+        "unfinished": 0,
+        "maxClearance": 23.58990022946974
+      },
+      "apex": {
+        "triggered": 294,
+        "completed": 294,
+        "top": 0,
+        "uphill": 0,
+        "middle": 294,
+        "flatOrUphill": 0,
+        "boosts": 0,
+        "unfinished": 0,
+        "maxClearance": 24.293817995276676
+      },
+      "late": {
+        "triggered": 294,
+        "completed": 294,
+        "top": 0,
+        "uphill": 0,
+        "middle": 294,
+        "flatOrUphill": 0,
+        "boosts": 0,
+        "unfinished": 0,
+        "maxClearance": 24.293817995276676
+      },
+      "none": {
+        "triggered": 294,
+        "completed": 294,
+        "top": 0,
+        "uphill": 0,
+        "middle": 294,
+        "flatOrUphill": 0,
+        "boosts": 0,
+        "unfinished": 0,
+        "maxClearance": 24.293817995276676
+      },
+      "held": {
+        "triggered": 294,
+        "completed": 294,
+        "top": 0,
+        "uphill": 0,
+        "middle": 294,
+        "flatOrUphill": 0,
+        "boosts": 0,
+        "unfinished": 0,
+        "maxClearance": 23.229840864868216
+      },
+      "taps": {
+        "triggered": 294,
+        "completed": 294,
+        "top": 0,
+        "uphill": 0,
+        "middle": 294,
+        "flatOrUphill": 0,
+        "boosts": 0,
+        "unfinished": 0,
+        "maxClearance": 23.245870909293895
+      },
+      "boost": {
+        "triggered": 294,
+        "completed": 294,
+        "top": 0,
+        "uphill": 0,
+        "middle": 294,
+        "flatOrUphill": 0,
+        "boosts": 294,
+        "unfinished": 0,
+        "maxClearance": 24.06986777651467
+      },
+      "lateboost": {
+        "triggered": 294,
+        "completed": 294,
+        "top": 0,
+        "uphill": 0,
+        "middle": 294,
+        "flatOrUphill": 0,
+        "boosts": 294,
+        "unfinished": 0,
+        "maxClearance": 24.293818177570436
+      }
+    }
+  }
+}

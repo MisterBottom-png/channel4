@@ -1,0 +1,74 @@
+{
+  "846.dez": {
+    "url": "https://gitlab.com/algomus.fr/algomus-data/-/raw/master/fugues/bach-wtc-i/01-bwv846-ref.dez",
+    "sha256": "4e233371e913b4b0a8c8a5c3ac48f2763411d55e856807750a77db2be562f24c"
+  },
+  "847.dez": {
+    "url": "https://gitlab.com/algomus.fr/algomus-data/-/raw/master/fugues/bach-wtc-i/02-bwv847-ref.dez",
+    "sha256": "e500222a9ff9354aa9aa9b80b2f166b2a394219e794ead7bb6afb82bf038f67f"
+  },
+  "848.dez": {
+    "url": "https://gitlab.com/algomus.fr/algomus-data/-/raw/master/fugues/bach-wtc-i/03-bwv848-ref.dez",
+    "sha256": "a996b468fdbf244ed278034ddf81884b8030b358c9fc31b9ca76120c6a6363fb"
+  },
+  "849.dez": {
+    "url": "https://gitlab.com/algomus.fr/algomus-data/-/raw/master/fugues/bach-wtc-i/04-bwv849-ref.dez",
+    "sha256": "15596a3472ef955ad2ebe2bc161b81692994fb3fc6e4a6fa3a84d64f7ec1eb11"
+  },
+  "850.dez": {
+    "url": "https://gitlab.com/algomus.fr/algomus-data/-/raw/master/fugues/bach-wtc-i/05-bwv850-ref.dez",
+    "sha256": "0594edaa3ebc62cdd4435cdc4fad3b096e9a9e401ddded0d411fc895db6ce5a0"
+  },
+  "851.dez": {
+    "url": "https://gitlab.com/algomus.fr/algomus-data/-/raw/master/fugues/bach-wtc-i/06-bwv851-ref.dez",
+    "sha256": "cc38a56a32749b8ad833992b9ecf8216a721001b10b3347ed08e2c5ff30a59a9"
+  },
+  "852.dez": {
+    "url": "https://gitlab.com/algomus.fr/algomus-data/-/raw/master/fugues/bach-wtc-i/07-bwv852-ref.dez",
+    "sha256": "e93f679fd03b5f9c952d1fad40e314b27446e4e1068955b0e693d8eba1815d53"
+  },
+  "854.dez": {
+    "url": "https://gitlab.com/algomus.fr/algomus-data/-/raw/master/fugues/bach-wtc-i/09-bwv854-ref.dez",
+    "sha256": "679f1cd0e7dde0ce2fd756de8c0526948b51fdd04715639aa8b38cde3b774608"
+  },
+  "855.dez": {
+    "url": "https://gitlab.com/algomus.fr/algomus-data/-/raw/master/fugues/bach-wtc-i/10-bwv855-ref.dez",
+    "sha256": "375befb281873b5a7a12035117779e6bbba6b22ac7fb56965b0f19ba5c36dcff"
+  },
+  "857.dez": {
+    "url": "https://gitlab.com/algomus.fr/algomus-data/-/raw/master/fugues/bach-wtc-i/12-bwv857-ref.dez",
+    "sha256": "a5f371bc0511438f73e1c4beecda52de91740216b0b1d9a66dd3c315d024b00e"
+  },
+  "859.dez": {
+    "url": "https://gitlab.com/algomus.fr/algomus-data/-/raw/master/fugues/bach-wtc-i/14-bwv859-ref.dez",
+    "sha256": "d289398e0177d43a94f0102864fb958101b83f2c08007332d59e5f715ee7037a"
+  },
+  "861.dez": {
+    "url": "https://gitlab.com/algomus.fr/algomus-data/-/raw/master/fugues/bach-wtc-i/16-bwv861-ref.dez",
+    "sha256": "565e86db002ebd47e29692ae3220ea109381c5e685d8f754bc6742b0aca33daf"
+  },
+  "862.dez": {
+    "url": "https://gitlab.com/algomus.fr/algomus-data/-/raw/master/fugues/bach-wtc-i/17-bwv862-ref.dez",
+    "sha256": "3c1d81238e550e0998a29137fe5eaf763d7418609d036f3d8c76e29df5f936a6"
+  },
+  "863.dez": {
+    "url": "https://gitlab.com/algomus.fr/algomus-data/-/raw/master/fugues/bach-wtc-i/18-bwv863-ref.dez",
+    "sha256": "c7475c62a350454d567919562676058c44c0e37dfb933a9e0c8f7240298a8866"
+  },
+  "865.dez": {
+    "url": "https://gitlab.com/algomus.fr/algomus-data/-/raw/master/fugues/bach-wtc-i/20-bwv865-ref.dez",
+    "sha256": "bcda722635359a657529dee4dc1d0aaaa51b4c444d94ddcd262fb5c7696a3681"
+  },
+  "866.dez": {
+    "url": "https://gitlab.com/algomus.fr/algomus-data/-/raw/master/fugues/bach-wtc-i/21-bwv866-ref.dez",
+    "sha256": "1eb97a531d3bbb24bdea19b97b26721d5f983092afa35aa734875685fb101890"
+  },
+  "867.dez": {
+    "url": "https://gitlab.com/algomus.fr/algomus-data/-/raw/master/fugues/bach-wtc-i/22-bwv867-ref.dez",
+    "sha256": "63b65f7990fe8f190aee40e582544f0edfb19e57cae29acd1ddb28ab8b12fe8a"
+  },
+  "868.dez": {
+    "url": "https://gitlab.com/algomus.fr/algomus-data/-/raw/master/fugues/bach-wtc-i/23-bwv868-ref.dez",
+    "sha256": "1a46b23577dddb252b7ca5f025ccb32f58cc6b755bdb33c0f6ae2efd63a37123"
+  }
+}

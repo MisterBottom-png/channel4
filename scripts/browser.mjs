@@ -1,0 +1,257 @@
+/** Exercise a production build on an isolated loopback origin. No network
+ * request is permitted to leave Playwright's local route handler. */
+import { chromium,firefox,webkit } from 'playwright'
+import { existsSync,readFileSync as file,mkdirSync,writeFileSync } from 'node:fs'
+import { join,extname } from 'node:path'
+import { strict as assert } from 'node:assert'
+import { execFileSync } from 'node:child_process'
+const index=process.argv.indexOf('--out'),out=index>0?process.argv[index+1]:null
+if(out)mkdirSync(out,{recursive:true})
+const engine=process.env.TEST_ENGINE||'chromium'
+const type={chromium,firefox,webkit}[engine]
+assert.ok(type,'TEST_ENGINE must be chromium, firefox, or webkit')
+const executablePath=engine==='chromium'?(process.env.CHROMIUM_PATH||(existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)):type.executablePath()
+const args=engine==='chromium'?['--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-dev-shm-usage']:[]
+const prefs=engine==='firefox'?{firefoxUserPrefs:{'webgl.force-enabled':true,'gfx.webrender.software':true}}:{}
+const b=await type.launch({headless:!process.env.HEADFUL,executablePath,args,timeout:180000,...prefs})
+const origin='http://127.0.0.1:8438'
+const headers=Object.fromEntries(file('_headers','utf8').split('\n').filter(l=>l.startsWith('  ')&&!l.includes('Cache-Control')).map(l=>[l.slice(2,l.indexOf(':')),l.slice(l.indexOf(':')+2)]))
+const types={'.png':'image/png','.webmanifest':'application/manifest+json','.html':'text/html;charset=UTF-8','.css':'text/css','.js':'text/javascript','.glb':'model/gltf-binary','.mp3':'audio/mpeg','.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2','.bin':'application/octet-stream','.wasm':'application/wasm'}
+const samples=execFileSync('ffmpeg',['-v','error','-i','assets/afterglow.mp3','-t','5.1','-ar','44100','-ac','2','-f','wav','-'],{maxBuffer:2000000})
+// The WAV is written through a pipe, so close its RIFF chunks here.
+// Some stricter decoders reject an unknown chunk size even for PCM.
+samples.writeUInt32LE(samples.length-8,4)
+const offset=samples.indexOf('data',36)
+assert.ok(offset>0)
+samples.writeUInt32LE(samples.length-offset-8,offset+4)
+const report=[]
+async function check(kind){
+  const single=kind==='offline',touch=kind==='touch',unavailable=kind==='unavailable'
+  const context=await b.newContext({hasTouch:touch,isMobile:touch&&engine!=='firefox',viewport:touch?{width:390,height:844}:{width:864,height:540}})
+  const p=await context.newPage()
+  const activity=[],faults=[],rejected=[]
+  p.setDefaultTimeout(245000)
+  await context.route('**/*',async r=>{
+    const url=new URL(r.request().url()),path=url.pathname
+    // WPE WebKit intercepts the same-origin Blob URLs used for inline
+    // worker code. Other engines handle these in memory before routing.
+    if(url.origin===origin&&url.protocol==='blob:'&&r.request().method()==='GET')return r.continue()
+    if(url.origin!==origin||!/^\/(?:assets\/[a-zA-Z0-9._-]+)?$/.test(path)||r.request().method()!=='GET'){
+      rejected.push(url.origin+path.slice(0,40));await r.abort();return
+    }
+    const target=path==='/'?single?'play.html':'index.html':path.slice(1)
+    activity.push(path)
+    await r.fulfill({status:200,body:file('dist/'+target),contentType:types[extname(target)],headers:single?{}:headers})
+  })
+  p.on('pageerror',err=>{faults.push(err.message.slice(0,300))})
+  p.on('console',m=>{if(m.type()==='error')faults.push(m.text().slice(0,300))})
+  p.on('request',req=>{if(/^https?:/.test(req.url())&&new URL(req.url()).origin!==origin)rejected.push(req.url().slice(0,64))})
+  await p.addInitScript(()=>{
+    window.charts=[]
+    window.Worker=class extends Worker{
+      constructor(...params){
+        super(...params)
+        this.addEventListener('message',e=>{
+          const c=e.data
+          if(c?.beats)window.charts.push({bpm:c.bpm,passes:c.plan.reference.passes.length,neural:c.tracking.neural,
+            path:c.tracking.path,bar:c.bars.length,seconds:c.duration,attempts:c.plan.audit.attempts})
+        })
+      }
+    }
+  })
+  const pick=async css=>p.locator(css)[touch?'tap':'click']()
+  const shown=async css=>p.waitForSelector(css,{state:'visible'})
+  const snap=async name=>{if(out)await p.screenshot({path:join(out,kind+'-'+name+'.png'),animations:'disabled'})}
+  const named=async title=>p.waitForFunction(title=>document.getElementById('track-title').textContent===title&&!document.getElementById('start').disabled,title)
+  const chart=()=>p.evaluate(()=>window.charts.at(-1))
+  const send=async(sound,name='Local take')=>p.setInputFiles('#audio-file',{name:name+'.wav',mimeType:'audio/wav',buffer:sound})
+  const done=async()=>p.waitForSelector('#overlay[hidden]',{state:'attached'})
+  try{
+    console.log(kind,'loading')
+    await p.goto(origin+'/',{waitUntil:'domcontentloaded'})
+    await named('Afterglow')
+    if(single){
+      // WebKit's offline emulation also denies local Blob and File reads.
+      // The one-request local allowlist remains active in every engine.
+      if(engine!=='webkit')await context.setOffline(true)
+    }
+    const home=await chart()
+    assert.equal(home.bpm,128)
+    assert.equal(home.neural,true)
+    await snap('home')
+    await pick('.rider[data-index="2"]')
+    assert.equal(await p.getAttribute('#game','data-rider'),'2')
+    console.log(kind,'library',home)
+    if(kind==='desktop'){
+      await p.keyboard.press('m')
+      assert.equal(await p.getAttribute('#mute','aria-label'),'Unmute')
+      await p.keyboard.press('m')
+      await pick('#library')
+      assert.equal(await p.locator('[data-song]').count(),6)
+      await pick('[data-song="2"]')
+      await named('Iron Tide')
+      assert.equal((await chart()).bpm,168)
+      await p.keyboard.press('d')
+      await shown('#song-plot')
+      await pick('[data-zoom="20"]')
+      await pick('#map-next')
+      await pick('#map-more')
+      await pick('[data-view="board"]')
+      await p.locator('[data-jump]').first().scrollIntoViewIfNeeded()
+      await snap('inspector')
+      const [download]=await Promise.all([p.waitForEvent('download'),pick('#map-save')])
+      const data=JSON.parse(file(await download.path()))
+      assert.equal(data.title,'Iron Tide')
+      assert.equal(data.analysis.plan.reference.passes.length,(await chart()).passes)
+      await p.keyboard.press('Escape')
+      await done()
+      await pick('#start')
+      await shown('#hud')
+      await p.keyboard.down('Space')
+      await p.keyboard.press('Shift')
+      await p.keyboard.up('Space')
+      await p.mouse.move(260,305)
+      await p.mouse.down()
+      await p.mouse.up()
+      await p.keyboard.press('p')
+      await shown('[data-action="resume"]')
+      await pick('[data-action="resume"]')
+      await done()
+      await p.keyboard.press('Escape')
+      await pick('[data-action="home"]')
+      await done()
+      console.log(kind,'keyboard/mouse/pause')
+      await send(Buffer.from('invalid audio'),'Broken')
+      await named('Iron Tide')
+      // Cancel neural work during a real file selection. Expect a verified,
+      // full-length spectral chart and no stale chart from the cancelled job.
+      await p.setInputFiles('#audio-file','tests/recordings/foundry.mp3')
+      await shown('#quick')
+      await p.evaluate(()=>document.querySelector('#quick').click())
+      await named('foundry')
+      assert.equal((await chart()).neural,false)
+      assert.ok((await chart()).seconds>30)
+      console.log(kind,'quick',await chart())
+    }
+    if(touch){
+      await pick('#help')
+      await shown('#dialog')
+      await pick('#close')
+      await done()
+      await p.setViewportSize({width:844,height:390})
+      await snap('landscape')
+      await pick('#start')
+      await shown('#hud')
+      // Locator actionability checks wait for several WebGL frames. On a
+      // software-rendered test machine those can outlast an entire song.
+      // Locate the stable HUD buttons together and send real touch events.
+      const pads=await p.evaluate(()=>['#dive','#boost','#pause'].map(s=>{
+        const {x,y,width,height}=document.querySelector(s).getBoundingClientRect()
+        return [x+width/2,y+height/2]
+      }))
+      for (const [x,y] of pads)await p.touchscreen.tap(x,y)
+      await shown('[data-action="resume"]')
+      await pick('[data-action="home"]')
+      await done()
+      // Simulate an older browser with no WASM, without changing Web Audio.
+      await p.evaluate(()=>Object.defineProperty(window,'WebAssembly',{value:undefined}))
+      console.log(kind,'pads')
+    }
+    if(single){
+      const f=await p.evaluateHandle(([body])=>{
+        const dt=new DataTransfer()
+        const bytes=Uint8Array.from(atob(body),c=>c.charCodeAt(0))
+        dt.items.add(new File([bytes],'Local take.wav',{type:'audio/wav'}))
+        return dt
+      },[samples.toString('base64')])
+      await p.dispatchEvent('body','dragover',{dataTransfer:f})
+      await shown('#drag')
+      await p.dispatchEvent('body','drop',{dataTransfer:f})
+      await f.dispose()
+    }else await send(samples)
+    await named('Local take')
+    const local=await chart()
+    assert.equal(local.neural,!touch)
+    assert.ok(Math.abs(local.seconds-5.1)<.01)
+    console.log(kind,'local',local)
+    if(unavailable)await p.evaluate(()=>{
+      window.realAudioContext=AudioContext
+      window.AudioContext=class extends window.realAudioContext{
+        get state(){return 'suspended'}
+        resume(){return new Promise(()=>{})}
+      }
+    })
+    await pick('#start')
+    if(unavailable){
+      await shown('[data-action="quiet"]')
+      await snap('device')
+      await pick('[data-action="quiet"]')
+      await p.evaluate(()=>{window.AudioContext=window.realAudioContext})
+      assert.equal(await p.getAttribute('#mute','aria-label'),'Reconnect audio')
+    }
+    await shown('#overlay[data-type="results"]')
+    assert.equal(await p.textContent('#modal-heading'),'Ride complete')
+    await snap('results')
+    const initialScore=await p.innerText('.final-score')
+    if(kind==='desktop')await p.keyboard.press('d')
+    else await pick('#review')
+    await shown('#run-summary')
+    assert.equal(await p.textContent('#modal-heading'),'Ride review')
+    assert.equal(await p.getAttribute('[data-trace="player"]','aria-pressed'),'true')
+    await snap('review')
+    await pick('#map-more')
+    assert.equal(await p.getAttribute('[data-view="board"]','aria-pressed'),'true')
+    assert.equal(await p.locator('#map-table tbody tr').count(),local.passes)
+    await pick('[data-trace="test"]')
+    assert.equal(await p.getAttribute('[data-trace="test"]','aria-pressed'),'true')
+    if(!touch){
+      const [download]=await Promise.all([p.waitForEvent('download'),pick('#map-save')])
+      const data=JSON.parse(file(await download.path()))
+      assert.equal(data.version,3)
+      assert.ok(data.player)
+      assert.equal(data.player.totals.score,0)
+      assert.equal(data.player.totals.presses,0)
+      assert.equal(data.player.passes.length,local.passes)
+      assert.ok(data.analysis.plan.reference.holds.length>0)
+      assert.equal(data.player.holds.length,0)
+    }
+    await pick('[data-trace="player"]')
+    await snap('review-detail')
+    if(touch)await pick('#close')
+    else await p.keyboard.press('Escape')
+    await shown('#overlay[data-type="results"]')
+    assert.equal(await p.innerText('.final-score'),initialScore)
+    console.log(kind,'review checked')
+
+    await p.evaluate(()=>{
+      const overlay=document.querySelector('#overlay')
+      window.restarted=false
+      new MutationObserver((changes,observer)=>{
+        if (changes.some(c=>c.oldValue==null&&c.attributeName==='hidden')){
+          window.restarted=true
+          observer.disconnect()
+        }
+      }).observe(overlay,{attributes:true,attributeOldValue:true,attributeFilter:['hidden']})
+    })
+    await pick('[data-action="restart"]')
+    await p.waitForFunction(()=>window.restarted)
+    await shown('#overlay[data-type="results"]')
+    await pick('[data-action="home"]')
+    await named('Local take')
+    assert.equal(await p.evaluate(()=>JSON.stringify(localStorage).includes('Local take')),false)
+    if(single)assert.deepEqual(activity,['/'])
+    if(kind==='desktop')assert.ok(activity.some(p=>p.endsWith('.wasm'))&&activity.some(p=>p.includes('small0-a'))&&activity.some(p=>p.includes('small0-b')))
+    assert.deepEqual(rejected,[])
+    assert.deepEqual(faults,[])
+    report.push({kind,home,local,review:true,offlineEmulation:single&&engine!=='webkit',requests:activity.length,errors:faults,rejected})
+    console.log(kind,'passed')
+  }catch(e){console.error(kind,faults,rejected);await snap('failure').catch(()=>{});throw e}
+  finally{await context.close()}
+}
+try{
+  const args=process.argv.slice(2)
+  const profiles=['desktop','offline','touch','unavailable']
+  const cases=profiles.filter(x=>args.includes(x))
+  for(const name of cases.length?cases:profiles)await check(name)
+  if(out)writeFileSync(join(out,'browser.json'),JSON.stringify({engine,browser:b.version(),report},null,2))
+}finally{await b.close()}

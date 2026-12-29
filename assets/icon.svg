@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<defs><linearGradient id="sun" x1="0" x2="0.35" y1="0" y2="1"><stop stop-color="#ffe358"/><stop offset=".48" stop-color="#ff9326"/><stop offset=".99" stop-color="#ff385f"/></linearGradient></defs>
+<rect width="128" height="128" rx="31" fill="#060d2a"/>
+<path transform="translate(-2 21) scale(.91)" fill="url(#sun)" d="M37 39A46 46 0 0 1 127.5 46L7 56L21 42ZM2 67L126.8 51Q126 58 122 65L13 75ZM29 84L119.5 71Q114 79 105 85L42 90ZM63 94L97 89Q81 99 63 94Z"/>
+</svg>

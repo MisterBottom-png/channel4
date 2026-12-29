@@ -1,0 +1,17 @@
+const decodes=(async()=>{
+  const data=byId('private-soundtrack')
+  const {name,track,chart}=JSON.parse(data.textContent!)
+  data.remove()
+  const src=atob(track),bytes=new Uint8Array(src.length)
+  for(let i=0;i<bytes.length;i++)bytes[i]=src.charCodeAt(i)
+  for(const key of Object.keys(chart)){
+    if(Array.isArray(chart[key])&&typeof chart[key][0]==='number')chart[key]=Float32Array.from(chart[key])
+  }
+  for(const key of ['supportedBeats','supportedBars'])chart.tracking[key]=Float32Array.from(chart.tracking[key])
+  const audio=await decodeAudio(bytes.buffer.slice(0))
+  if(Math.abs(audio.duration-chart.duration)>.001){
+    return changeTrack(-1,new File([bytes],name+'.mp3',{type:'audio/mpeg'}))
+  }
+  local={id:'local'+chart.seed+'-'+audio.length,title:name,genre:'Local file',local:true,index:-1,chart,audio}
+  await changeTrack(-1)
+})()

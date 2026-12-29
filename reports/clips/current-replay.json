@@ -1,0 +1,74 @@
+{
+  "song": "afterglow",
+  "sha256": "cddbdd9fe2984dbe1ecb4030836324a633bd191ea6bd9f54649066683c845d8e",
+  "fps": 30,
+  "from": 10,
+  "duration": 9,
+  "rider": "Sol",
+  "capturedFrames": 270,
+  "verifiedFrames": 270,
+  "correctScore": 270,
+  "correctGround": 270,
+  "correctControl": 270,
+  "maxDx": 0,
+  "maxDy": 0,
+  "maxHeightError": 0,
+  "events": [
+    {
+      "time": 0.01666666666673855,
+      "kind": "jump"
+    },
+    {
+      "time": 1.9916666666666263,
+      "kind": "perfect"
+    },
+    {
+      "time": 4.008333333333178,
+      "kind": "jump"
+    },
+    {
+      "time": 5.024999999999787,
+      "kind": "drop"
+    },
+    {
+      "time": 5.949999999999735,
+      "kind": "boost"
+    }
+  ],
+  "contacts": [
+    {
+      "time": 11.991666666666626,
+      "kind": "perfect",
+      "phase": 0.3572339549173275
+    }
+  ],
+  "passes": [
+    {
+      "expected": 11.266830444335938,
+      "time": 11.265840313808024,
+      "height": 3.0917235258661524,
+      "airborne": true
+    },
+    {
+      "expected": 15.017611503601074,
+      "time": 15.017407793356004,
+      "height": 1.4824228117159244,
+      "airborne": true
+    },
+    {
+      "expected": 18.768531799316406,
+      "time": 18.764822386266644,
+      "height": 6.103380610093217,
+      "airborne": true
+    }
+  ],
+  "boosts": [
+    {
+      "time": 15.95,
+      "beat": 15.960000038146973,
+      "offset": -0.010000038146973367,
+      "accepted": true
+    }
+  ],
+  "match": true
+}

@@ -1,0 +1,211 @@
+{
+  "units": "ms",
+  "output": "Isolated Linux PulseAudio null sink, stereo, 48 kHz",
+  "signal": "Silent Web Audio constant source. One run per engine and latency hint. Sample once per poll while currentTime changes.",
+  "notes": [
+    "The application requests interactive latency. The playback run is a control.",
+    "base and estimate refer to baseLatency and outputLatency. age is performance.now() minus the stamp time.",
+    "gap measures the graph clock minus the extrapolated output clock only for accepted stamps. Zero can reflect clock quantization.",
+    "No physical latency or acoustic measurement. Browser scheduling and host load affect the sample counts."
+  ],
+  "trials": [
+    {
+      "browser": "156.0.8078.79",
+      "engine": "chromium",
+      "trials": [
+        {
+          "hint": "interactive",
+          "sampleRate": 44100,
+          "count": 165,
+          "graphUpdates": 167,
+          "base": {
+            "valid": 165,
+            "median": 11.609977324263038,
+            "p05": 11.609977324263038,
+            "p95": 11.609977324263038
+          },
+          "estimate": {
+            "valid": 165,
+            "median": 32,
+            "p05": 8,
+            "p95": 32
+          },
+          "age": {
+            "valid": 165,
+            "median": 8.199999999254942,
+            "p05": 1.0200000002980234,
+            "p95": 29.340000002086157
+          },
+          "gap": {
+            "valid": 163,
+            "median": 33.29397732128281,
+            "p05": 10.676777326349418,
+            "p95": 43.14697732471011
+          }
+        },
+        {
+          "hint": "playback",
+          "sampleRate": 44100,
+          "count": 166,
+          "graphUpdates": 178,
+          "base": {
+            "valid": 166,
+            "median": 23.219954648526077,
+            "p05": 23.219954648526077,
+            "p95": 23.219954648526077
+          },
+          "estimate": {
+            "valid": 166,
+            "median": 64,
+            "p05": 48,
+            "p95": 72.00000000000001
+          },
+          "age": {
+            "valid": 166,
+            "median": 10.399999998509884,
+            "p05": 1.4250000016763806,
+            "p95": 32.39999999944121
+          },
+          "gap": {
+            "valid": 165,
+            "median": 77.80395464703548,
+            "p05": 50.69655464912195,
+            "p95": 91.5663546492718
+          }
+        }
+      ]
+    },
+    {
+      "browser": "153.0",
+      "engine": "firefox",
+      "trials": [
+        {
+          "hint": "interactive",
+          "sampleRate": 48000,
+          "count": 169,
+          "graphUpdates": 179,
+          "base": {
+            "valid": 169,
+            "median": 0,
+            "p05": 0,
+            "p95": 0
+          },
+          "estimate": {
+            "valid": 169,
+            "median": 62.5,
+            "p05": 62.5,
+            "p95": 62.5
+          },
+          "age": {
+            "valid": 169,
+            "median": 62.5,
+            "p05": 62.5,
+            "p95": 62.5
+          },
+          "gap": {
+            "valid": 169,
+            "median": 0,
+            "p05": 0,
+            "p95": 0
+          }
+        },
+        {
+          "hint": "playback",
+          "sampleRate": 48000,
+          "count": 188,
+          "graphUpdates": 204,
+          "base": {
+            "valid": 188,
+            "median": 0,
+            "p05": 0,
+            "p95": 0
+          },
+          "estimate": {
+            "valid": 188,
+            "median": 62.5,
+            "p05": 62.5,
+            "p95": 62.5
+          },
+          "age": {
+            "valid": 188,
+            "median": 62.5,
+            "p05": 62.5,
+            "p95": 62.5
+          },
+          "gap": {
+            "valid": 188,
+            "median": 0,
+            "p05": 0,
+            "p95": 0
+          }
+        }
+      ]
+    },
+    {
+      "browser": "26.5",
+      "engine": "webkit",
+      "trials": [
+        {
+          "hint": "interactive",
+          "sampleRate": 44100,
+          "count": 203,
+          "graphUpdates": 221,
+          "base": {
+            "valid": 203,
+            "median": 2.9024943310657596,
+            "p05": 2.9024943310657596,
+            "p95": 2.9024943310657596
+          },
+          "estimate": {
+            "valid": 203,
+            "median": 0,
+            "p05": 0,
+            "p95": 0
+          },
+          "age": {
+            "valid": 203,
+            "median": -3137,
+            "p05": -5491.7,
+            "p95": -809.6000000000004
+          },
+          "gap": {
+            "valid": 0,
+            "median": null,
+            "p05": null,
+            "p95": null
+          }
+        },
+        {
+          "hint": "playback",
+          "sampleRate": 44100,
+          "count": 205,
+          "graphUpdates": 222,
+          "base": {
+            "valid": 205,
+            "median": 2.9024943310657596,
+            "p05": 2.9024943310657596,
+            "p95": 2.9024943310657596
+          },
+          "estimate": {
+            "valid": 205,
+            "median": 0,
+            "p05": 0,
+            "p95": 0
+          },
+          "age": {
+            "valid": 205,
+            "median": -3164,
+            "p05": -5477.6,
+            "p95": -766.0000000000002
+          },
+          "gap": {
+            "valid": 0,
+            "median": null,
+            "p05": null,
+            "p95": null
+          }
+        }
+      ]
+    }
+  ]
+}

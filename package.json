@@ -1,0 +1,30 @@
+{
+  "name": "sundrift",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test --test-isolation=none tests/*.test.ts",
+    "build": "npm run typecheck && vite build && node scripts/standalone.mjs && node scripts/offline.mjs",
+    "preview": "vite preview",
+    "benchmark": "node scripts/benchmark.mjs",
+    "browser": "node scripts/browser.mjs",
+    "test:offline": "node scripts/offline-test.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/outfit": "^6.0.0",
+    "@fontsource/saira": "^6.0.1",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.188.0",
+    "playwright": "^1.62.1",
+    "typescript": "6.0.3",
+    "vite": "8.4.6"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

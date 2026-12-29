@@ -1,0 +1,11 @@
+/*
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-Content-Type-Options: nosniff
+  Content-Security-Policy: default-src 'self'; connect-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; worker-src 'self' blob: data:; script-src 'self' 'wasm-unsafe-eval' blob: data:; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/sundrift-sw.js
+  Cache-Control: no-cache, no-transform

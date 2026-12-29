@@ -1,0 +1,15 @@
+# Investigating contradictory bar phase
+
+This is a follow-up experiment. The release called "shipping hybrid" in the first round has already been measured. Two unpitched, 4/4 test signals with swing or silence had good pulse accuracy and the correct meter but zero correct downbeats. The estimated bar began on the following beat. Part of the simultaneous meter and speed change failed similarly. Quick scan without neural evidence preserved the bar starts. Those cases and the existing evaluation sets are diagnostic. Do not select parameters from subsequent tests.
+
+Complementary features in [Durand et al., ICASSP 2015](https://perso.telecom-paristech.fr/grichard/Publications/2015-durand-icassp.pdf) and the separate drum and harmonic cues of the [DBDR MIREX submission](https://www.music-ir.org/mirex/abstracts/2016/DBDR2.pdf) motivate checking phase ambiguity across sources. A lone loud beat is a poor indicator. A true backbeat can be louder than a downbeat. Strong and consistent support across multiple features is required to challenge an otherwise confident network.
+
+## Proposed mechanism
+
+Use the existing windows and the winning neural pulse count. There is no new time signature prior. For a change in phase, require one rival phase with at least 3 dB of median contrast in both broadband and bass level against every other position. Require at least five complete cycles, at least three quarters of which show a simultaneous maximum at the rival position in both channels. A third check requires the unreinforced acoustic model to prefer that same phase. In that case withhold the neural phase preference for this length in this window. Preserve the peak score across phases so the neural information about length is retained. The final dynamic program, musical context, terrain and riding code are unchanged. A competing pulse count, including an alternate octave, is outside this rule. Keep the spectral-only path unchanged.
+
+## Independent tests
+
+Freeze this variant before implementing a second, distinct synthetic generator. That generator must exercise both conventional accents and counterexamples. Include multiple signatures, pickups, several pulse rates, opposed bright and low accents, stronger backbeats and half-cycle syncopations. Use different, unpitched test sounds. A second ambiguous class must place an even louder low and wide accent away from the written first beat. Include it in the main score as a guard against assuming dynamics always indicate meter. Preserve the underlying label definitions. Report each class separately, including neutral and negative results. The signals do not substitute for music.
+
+For any deployment, require independent support beyond the initial cases. The new synthetic aggregate should improve, without a drop of more than two percentage points in any counterexample class. Check the original 21 tracks and the full-song jazz, blues, piano, and quartet tests for an adverse change. Any course failure rejects the change. Discarding an experiment keeps its scores in the report. Do not make a release decision from an improved value on the motivating 18 signals alone.

@@ -1,0 +1,38 @@
+{
+  "k465.1": {
+    "musicnet": "1788",
+    "url": "https://gitlab.com/algomus.fr/algomus-data/-/raw/master/quartets/mozart/k465.1-ref.dez",
+    "analyst": "Laurent Feisthauer",
+    "sha256": "c62df3dd5b58ecd747f7b515c84d098ddef6326129b11ac55ec469bb3f767d66"
+  },
+  "k465.2": {
+    "musicnet": "1789",
+    "url": "https://gitlab.com/algomus.fr/algomus-data/-/raw/master/quartets/mozart/k465.2-ref.dez",
+    "analyst": "Laurent Feisthauer",
+    "sha256": null
+  },
+  "k465.3": {
+    "musicnet": "1790",
+    "url": "https://gitlab.com/algomus.fr/algomus-data/-/raw/master/quartets/mozart/k465.3-ref.dez",
+    "analyst": "Laurent Feisthauer",
+    "sha256": null
+  },
+  "k465.4": {
+    "musicnet": "1791",
+    "url": "https://gitlab.com/algomus.fr/algomus-data/-/raw/master/quartets/mozart/k465.4-ref.dez",
+    "analyst": "Laurent Feisthauer",
+    "sha256": "9260dbf3188373cc7e10e82d1e70f742ceef506bee9d7a17750939c068397aaa"
+  },
+  "k421.1": {
+    "musicnet": "1822",
+    "url": "https://gitlab.com/algomus.fr/algomus-data/-/raw/master/quartets/mozart/k421.1-ref.dez",
+    "analyst": "Laurent Feisthauer",
+    "sha256": "8c58811741f0a55fb266baf9925e583fea619da2de3407a2df29bbf40c9ef58e"
+  },
+  "k421.3": {
+    "musicnet": "1824",
+    "url": "https://gitlab.com/algomus.fr/algomus-data/-/raw/master/quartets/mozart/k421.3-ref.dez",
+    "analyst": "Laurent Feisthauer",
+    "sha256": null
+  }
+}

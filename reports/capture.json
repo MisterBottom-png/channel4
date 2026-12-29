@@ -1,0 +1,408 @@
+{
+  "reelSha256": "c6ab715edc47b577e7636cb3f8653cefc0a1216e26170c8c413de9b92a60cfcb",
+  "frames": 1620,
+  "seconds": 54,
+  "layout": "1280x720 H.264, stereo 48 kHz AAC",
+  "audio": "Maximum normalized correlation near zero against raw stereo Web Audio before gain, fades and AAC. First and last 0.4 seconds excluded for audio.",
+  "picture": "All 1620 frame pairs at 160x90 grayscale. Caption rectangle excluded. Errors in 8-bit levels.",
+  "clips": [
+    {
+      "chapter": "Synthwave \u00b7 Afterglow / Sol",
+      "at": 0,
+      "videoInputSha256": "a5889fde54948e35f21ccb3a25056ff938742e5c07b35de8beaeff04d289bf76",
+      "telemetry": {
+        "song": "afterglow",
+        "sha256": "cddbdd9fe2984dbe1ecb4030836324a633bd191ea6bd9f54649066683c845d8e",
+        "fps": 30,
+        "from": 10,
+        "duration": 9,
+        "rider": "Sol",
+        "capturedFrames": 270,
+        "verifiedFrames": 270,
+        "correctScore": 270,
+        "correctGround": 270,
+        "correctControl": 270,
+        "maxDx": 0,
+        "maxDy": 0,
+        "maxHeightError": 0,
+        "events": [
+          {
+            "time": 0.01666666666673855,
+            "kind": "jump"
+          },
+          {
+            "time": 1.9916666666666263,
+            "kind": "perfect"
+          },
+          {
+            "time": 4.008333333333178,
+            "kind": "jump"
+          },
+          {
+            "time": 5.024999999999787,
+            "kind": "drop"
+          },
+          {
+            "time": 5.949999999999735,
+            "kind": "boost"
+          }
+        ],
+        "match": true
+      },
+      "channelCheck": [
+        {
+          "lagSamples": 0,
+          "correlation": 0.998353
+        },
+        {
+          "lagSamples": 0,
+          "correlation": 0.998325
+        }
+      ],
+      "meanFrameError": 0.5061,
+      "worstFrameError": 0.6661,
+      "errorsByFrameOffset": {
+        "-3": 9.8688,
+        "-2": 7.8973,
+        "-1": 4.9933,
+        "0": 0.5058,
+        "1": 4.9929,
+        "2": 7.911,
+        "3": 9.9064
+      }
+    },
+    {
+      "chapter": "Metal \u00b7 Iron Tide / Kai",
+      "at": 9,
+      "videoInputSha256": "cb99b34955c3623be5987e57a152ea4f1a926e01d3c4bce121b5d621311c4c78",
+      "telemetry": {
+        "song": "iron-tide",
+        "sha256": "db6a67b1ef857f988a1f927bdf02d3fc5358e9b9f811d60f76680ff9154535a8",
+        "fps": 30,
+        "from": 6,
+        "duration": 9,
+        "rider": "Kai",
+        "capturedFrames": 270,
+        "verifiedFrames": 270,
+        "correctScore": 270,
+        "correctGround": 270,
+        "correctControl": 270,
+        "maxDx": 0,
+        "maxDy": 0,
+        "maxHeightError": 0,
+        "events": [
+          {
+            "time": 0.4333333333334428,
+            "kind": "boost"
+          },
+          {
+            "time": 0.44166666666677656,
+            "kind": "perfect"
+          },
+          {
+            "time": 1.6750000000001712,
+            "kind": "jump"
+          },
+          {
+            "time": 3.2000000000001183,
+            "kind": "perfect"
+          },
+          {
+            "time": 4.558333333333374,
+            "kind": "jump"
+          },
+          {
+            "time": 5.4416666666666575,
+            "kind": "drop"
+          },
+          {
+            "time": 6.149999999999951,
+            "kind": "boost"
+          },
+          {
+            "time": 8.966666666666457,
+            "kind": "perfect"
+          }
+        ],
+        "match": true
+      },
+      "channelCheck": [
+        {
+          "lagSamples": 0,
+          "correlation": 0.998557
+        },
+        {
+          "lagSamples": 0,
+          "correlation": 0.99869
+        }
+      ],
+      "meanFrameError": 0.515,
+      "worstFrameError": 0.6298,
+      "errorsByFrameOffset": {
+        "-3": 11.1474,
+        "-2": 9.0516,
+        "-1": 5.8868,
+        "0": 0.5149,
+        "1": 5.881,
+        "2": 9.0542,
+        "3": 11.1566
+      }
+    },
+    {
+      "chapter": "Pop \u00b7 Paper Skies / Nyx",
+      "at": 18,
+      "videoInputSha256": "950cafe951b204c5ad33e314f568bfc63ef171fef32d5ba4d0d7ff618da81a9d",
+      "telemetry": {
+        "song": "paper-skies",
+        "sha256": "bd70e7cd9377b3c4f13271974de52ffdc0f090ce688d155240aaad4291a76b18",
+        "fps": 30,
+        "from": 5,
+        "duration": 9,
+        "rider": "Nyx",
+        "capturedFrames": 270,
+        "verifiedFrames": 270,
+        "correctScore": 270,
+        "correctGround": 270,
+        "correctControl": 270,
+        "maxDx": 0,
+        "maxDy": 0,
+        "maxHeightError": 0,
+        "events": [
+          {
+            "time": 0.27500000000005187,
+            "kind": "jump"
+          },
+          {
+            "time": 2.3750000000001563,
+            "kind": "smooth"
+          },
+          {
+            "time": 2.5000000000001625,
+            "kind": "boost"
+          },
+          {
+            "time": 3.858333333333471,
+            "kind": "jump"
+          },
+          {
+            "time": 5.008333333333406,
+            "kind": "drop"
+          }
+        ],
+        "match": true
+      },
+      "channelCheck": [
+        {
+          "lagSamples": 0,
+          "correlation": 0.999495
+        },
+        {
+          "lagSamples": 0,
+          "correlation": 0.998731
+        }
+      ],
+      "meanFrameError": 0.4942,
+      "worstFrameError": 0.6486,
+      "errorsByFrameOffset": {
+        "-3": 8.1442,
+        "-2": 6.4564,
+        "-1": 4.0594,
+        "0": 0.4944,
+        "1": 4.0475,
+        "2": 6.4469,
+        "3": 8.1413
+      }
+    },
+    {
+      "chapter": "Rock \u00b7 Wild Horizon / Kai",
+      "at": 27,
+      "videoInputSha256": "da04353d28876f7241064f52862c9f83b5350d8f66af452596d9ab7031187f1b",
+      "telemetry": {
+        "song": "wild-horizon",
+        "sha256": "4e271307e4ddcb7afd7b6c044030d580786f6b69a1e6decb7c790315a3985ce8",
+        "fps": 30,
+        "from": 2,
+        "duration": 9,
+        "rider": "Kai",
+        "capturedFrames": 270,
+        "verifiedFrames": 270,
+        "correctScore": 270,
+        "correctGround": 270,
+        "correctControl": 270,
+        "maxDx": 0,
+        "maxDy": 0,
+        "maxHeightError": 0,
+        "events": [
+          {
+            "time": 2.0999999999999934,
+            "kind": "smooth"
+          },
+          {
+            "time": 3.541666666666732,
+            "kind": "jump"
+          },
+          {
+            "time": 4.550000000000115,
+            "kind": "drop"
+          },
+          {
+            "time": 5.6333333333335025,
+            "kind": "boost"
+          }
+        ],
+        "match": true
+      },
+      "channelCheck": [
+        {
+          "lagSamples": 0,
+          "correlation": 0.997948
+        },
+        {
+          "lagSamples": 0,
+          "correlation": 0.997847
+        }
+      ],
+      "meanFrameError": 0.4969,
+      "worstFrameError": 0.6647,
+      "errorsByFrameOffset": {
+        "-3": 8.1219,
+        "-2": 6.44,
+        "-1": 4.0397,
+        "0": 0.4964,
+        "1": 4.0357,
+        "2": 6.4435,
+        "3": 8.1343
+      }
+    },
+    {
+      "chapter": "Techno \u00b7 Void Signal / Sol",
+      "at": 36,
+      "videoInputSha256": "f232cd68f9a6c426f5dec33a12f9ec01a82388a04e3e05dfd62ae94b7b571836",
+      "telemetry": {
+        "song": "void-signal",
+        "sha256": "243cab5ecdc2cd7ef8d947aac7a0e3b1b0cc93cc3d6cb0ca76589abce373ba17",
+        "fps": 30,
+        "from": 51,
+        "duration": 9,
+        "rider": "Sol",
+        "capturedFrames": 270,
+        "verifiedFrames": 270,
+        "correctScore": 270,
+        "correctGround": 270,
+        "correctControl": 270,
+        "maxDx": 0,
+        "maxDy": 0,
+        "maxHeightError": 0,
+        "events": [
+          {
+            "time": 0.02499999999774616,
+            "kind": "jump"
+          },
+          {
+            "time": 1.991666666664301,
+            "kind": "smooth"
+          },
+          {
+            "time": 3.783333333330866,
+            "kind": "jump"
+          },
+          {
+            "time": 4.649999999997483,
+            "kind": "drop"
+          },
+          {
+            "time": 5.516666666664101,
+            "kind": "boost"
+          }
+        ],
+        "match": true
+      },
+      "channelCheck": [
+        {
+          "lagSamples": 0,
+          "correlation": 0.9999
+        },
+        {
+          "lagSamples": 0,
+          "correlation": 0.999883
+        }
+      ],
+      "meanFrameError": 0.4996,
+      "worstFrameError": 0.6127,
+      "errorsByFrameOffset": {
+        "-3": 9.4697,
+        "-2": 7.5246,
+        "-1": 4.7347,
+        "0": 0.4999,
+        "1": 4.7368,
+        "2": 7.542,
+        "3": 9.5089
+      }
+    },
+    {
+      "chapter": "Electro House \u00b7 Neon Current / Nyx",
+      "at": 45,
+      "videoInputSha256": "fe033d0511d8f15f67d507f59595d8e064f508507cd7f061e1b9051165c18863",
+      "telemetry": {
+        "song": "neon-current",
+        "sha256": "91926920fadc58bae212354ee9ddf81af82990438468c0276a0663ac6d26e476",
+        "fps": 30,
+        "from": 10,
+        "duration": 9,
+        "rider": "Nyx",
+        "capturedFrames": 270,
+        "verifiedFrames": 270,
+        "correctScore": 270,
+        "correctGround": 270,
+        "correctControl": 270,
+        "maxDx": 0,
+        "maxDy": 0,
+        "maxHeightError": 0,
+        "events": [
+          {
+            "time": 0.36666666666671865,
+            "kind": "jump"
+          },
+          {
+            "time": 2.491666666666598,
+            "kind": "perfect"
+          },
+          {
+            "time": 4.33333333333316,
+            "kind": "jump"
+          },
+          {
+            "time": 5.491666666666427,
+            "kind": "drop"
+          },
+          {
+            "time": 6.449999999999708,
+            "kind": "boost"
+          }
+        ],
+        "match": true
+      },
+      "channelCheck": [
+        {
+          "lagSamples": 0,
+          "correlation": 0.989007
+        },
+        {
+          "lagSamples": 0,
+          "correlation": 0.988499
+        }
+      ],
+      "meanFrameError": 0.5011,
+      "worstFrameError": 0.6454,
+      "errorsByFrameOffset": {
+        "-3": 9.2025,
+        "-2": 7.3773,
+        "-1": 4.6635,
+        "0": 0.501,
+        "1": 4.6563,
+        "2": 7.3679,
+        "3": 9.1874
+      }
+    }
+  ]
+}

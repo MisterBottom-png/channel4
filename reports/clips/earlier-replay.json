@@ -1,0 +1,17 @@
+{
+  "song": "afterglow",
+  "sha256": "cddbdd9fe2984dbe1ecb4030836324a633bd191ea6bd9f54649066683c845d8e",
+  "fps": 30,
+  "from": 10,
+  "duration": 9,
+  "rider": "Sol",
+  "capturedFrames": 270,
+  "verifiedFrames": 270,
+  "correctScore": 270,
+  "correctControl": 270,
+  "correctGround": 270,
+  "maxDx": 0,
+  "maxDy": 0,
+  "maxHeightError": 0,
+  "match": true
+}

@@ -1,0 +1,5365 @@
+{
+  "source": "Jazz Audio-Aligned Harmony (MTG), numeric features and top-level human boundaries",
+  "hash": "bcc4184c4218d7a453d3c2b5b21492b7c230a84d0d51e1fc92d70b34ece8a40d",
+  "count": 113,
+  "tolerance": [
+    0.5,
+    3
+  ],
+  "centre": 0.18575963718820862,
+  "total": {
+    "base": [
+      {
+        "reference": 676,
+        "detected": 1596,
+        "matched": 80,
+        "precision": 0.05012531328320802,
+        "recall": 0.11834319526627218,
+        "f1": 0.07042253521126761,
+        "macro": 0.07095245298081836
+      },
+      {
+        "reference": 676,
+        "detected": 1596,
+        "matched": 268,
+        "precision": 0.16791979949874686,
+        "recall": 0.39644970414201186,
+        "f1": 0.23591549295774647,
+        "macro": 0.22972228900809447
+      }
+    ],
+    "combined": [
+      {
+        "reference": 676,
+        "detected": 2087,
+        "matched": 123,
+        "precision": 0.058936272160996644,
+        "recall": 0.1819526627218935,
+        "f1": 0.08903365906623235,
+        "macro": 0.08957213006658268
+      },
+      {
+        "reference": 676,
+        "detected": 2087,
+        "matched": 397,
+        "precision": 0.1902252036415908,
+        "recall": 0.5872781065088757,
+        "f1": 0.2873688020267825,
+        "macro": 0.27980038923956363
+      }
+    ]
+  },
+  "scores": [
+    {
+      "id": "airegin",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 13,
+          "reference": 7,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 2,
+          "detected": 13,
+          "reference": 7,
+          "precision": 0.15384615384615385,
+          "recall": 0.2857142857142857,
+          "f1": 0.2,
+          "mae": 2139.999999999991,
+          "median": 2975.75963718819
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 24,
+          "reference": 7,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 4,
+          "detected": 24,
+          "reference": 7,
+          "precision": 0.16666666666666666,
+          "recall": 0.5714285714285714,
+          "f1": 0.25806451612903225,
+          "mae": 1804.9999999999957,
+          "median": 2945.7596371882087
+        }
+      ]
+    },
+    {
+      "id": "all_alone",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 9,
+          "reference": 3,
+          "precision": 0.1111111111111111,
+          "recall": 0.3333333333333333,
+          "f1": 0.16666666666666666,
+          "mae": 4.240362811785303,
+          "median": 4.240362811785303
+        },
+        {
+          "tp": 2,
+          "detected": 9,
+          "reference": 3,
+          "precision": 0.2222222222222222,
+          "recall": 0.6666666666666666,
+          "f1": 0.3333333333333333,
+          "mae": 1454.2403628117881,
+          "median": 2904.240362811791
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 12,
+          "reference": 3,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 1,
+          "detected": 12,
+          "reference": 3,
+          "precision": 0.08333333333333333,
+          "recall": 0.3333333333333333,
+          "f1": 0.13333333333333333,
+          "mae": 2904.240362811791,
+          "median": 2904.240362811791
+        }
+      ]
+    },
+    {
+      "id": "bags_groove",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 12,
+          "reference": 8,
+          "precision": 0.08333333333333333,
+          "recall": 0.125,
+          "f1": 0.1,
+          "mae": 55.75963718821697,
+          "median": 55.75963718821697
+        },
+        {
+          "tp": 5,
+          "detected": 12,
+          "reference": 8,
+          "precision": 0.4166666666666667,
+          "recall": 0.625,
+          "f1": 0.5,
+          "mae": 949.4557823129278,
+          "median": 645.7596371882062
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 15,
+          "reference": 8,
+          "precision": 0.06666666666666667,
+          "recall": 0.125,
+          "f1": 0.08695652173913043,
+          "mae": 194.24036281178303,
+          "median": 194.24036281178303
+        },
+        {
+          "tp": 5,
+          "detected": 15,
+          "reference": 8,
+          "precision": 0.3333333333333333,
+          "recall": 0.625,
+          "f1": 0.43478260869565216,
+          "mae": 977.1519274376409,
+          "median": 645.7596371882062
+        }
+      ]
+    },
+    {
+      "id": "big_butter_and_eggman",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 16,
+          "reference": 4,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 0,
+          "detected": 16,
+          "reference": 4,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 16,
+          "reference": 4,
+          "precision": 0.0625,
+          "recall": 0.25,
+          "f1": 0.1,
+          "mae": 74.24036281179269,
+          "median": 74.24036281179269
+        },
+        {
+          "tp": 2,
+          "detected": 16,
+          "reference": 4,
+          "precision": 0.125,
+          "recall": 0.5,
+          "f1": 0.2,
+          "mae": 1294.2403628117916,
+          "median": 2514.2403628117904
+        }
+      ]
+    },
+    {
+      "id": "bikini",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 17,
+          "reference": 4,
+          "precision": 0.058823529411764705,
+          "recall": 0.25,
+          "f1": 0.09523809523809523,
+          "mae": 395.7596371882097,
+          "median": 395.7596371882097
+        },
+        {
+          "tp": 2,
+          "detected": 17,
+          "reference": 4,
+          "precision": 0.11764705882352941,
+          "recall": 0.5,
+          "f1": 0.19047619047619047,
+          "mae": 1290.000000000001,
+          "median": 2184.2403628117922
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 19,
+          "reference": 4,
+          "precision": 0.05263157894736842,
+          "recall": 0.25,
+          "f1": 0.08695652173913043,
+          "mae": 145.75963718820972,
+          "median": 145.75963718820972
+        },
+        {
+          "tp": 3,
+          "detected": 19,
+          "reference": 4,
+          "precision": 0.15789473684210525,
+          "recall": 0.75,
+          "f1": 0.2608695652173913,
+          "mae": 1034.7467876039373,
+          "median": 774.2403628118097
+        }
+      ]
+    },
+    {
+      "id": "black_and_tan_fantasy",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 14,
+          "reference": 6,
+          "precision": 0.07142857142857142,
+          "recall": 0.16666666666666666,
+          "f1": 0.1,
+          "mae": 55.75963718820276,
+          "median": 55.75963718820276
+        },
+        {
+          "tp": 2,
+          "detected": 14,
+          "reference": 6,
+          "precision": 0.14285714285714285,
+          "recall": 0.3333333333333333,
+          "f1": 0.2,
+          "mae": 775.0000000000057,
+          "median": 1494.2403628118086
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 17,
+          "reference": 6,
+          "precision": 0.058823529411764705,
+          "recall": 0.16666666666666666,
+          "f1": 0.08695652173913043,
+          "mae": 15.759637188210718,
+          "median": 15.759637188210718
+        },
+        {
+          "tp": 5,
+          "detected": 17,
+          "reference": 6,
+          "precision": 0.29411764705882354,
+          "recall": 0.8333333333333334,
+          "f1": 0.43478260869565216,
+          "mae": 1168.8480725623606,
+          "median": 1444.2403628117972
+        }
+      ]
+    },
+    {
+      "id": "black_bottom_stomp",
+      "base": [
+        {
+          "tp": 2,
+          "detected": 13,
+          "reference": 9,
+          "precision": 0.15384615384615385,
+          "recall": 0.2222222222222222,
+          "f1": 0.18181818181818182,
+          "mae": 35.000000000003695,
+          "median": 65.75963718820788
+        },
+        {
+          "tp": 4,
+          "detected": 13,
+          "reference": 9,
+          "precision": 0.3076923076923077,
+          "recall": 0.4444444444444444,
+          "f1": 0.36363636363636365,
+          "mae": 775.0000000000031,
+          "median": 615.7596371882086
+        }
+      ],
+      "combined": [
+        {
+          "tp": 3,
+          "detected": 16,
+          "reference": 9,
+          "precision": 0.1875,
+          "recall": 0.3333333333333333,
+          "f1": 0.24,
+          "mae": 68.58654572939689,
+          "median": 65.75963718820788
+        },
+        {
+          "tp": 6,
+          "detected": 16,
+          "reference": 9,
+          "precision": 0.375,
+          "recall": 0.6666666666666666,
+          "f1": 0.48,
+          "mae": 779.9999999999982,
+          "median": 725.7596371882187
+        }
+      ]
+    },
+    {
+      "id": "black_water_blues",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 13,
+          "reference": 4,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 0,
+          "detected": 13,
+          "reference": 4,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 19,
+          "reference": 4,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 2,
+          "detected": 19,
+          "reference": 4,
+          "precision": 0.10526315789473684,
+          "recall": 0.5,
+          "f1": 0.17391304347826086,
+          "mae": 1649.2403628118027,
+          "median": 2394.2403628118145
+        }
+      ]
+    },
+    {
+      "id": "blue_7",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 43,
+          "reference": 10,
+          "precision": 0.023255813953488372,
+          "recall": 0.1,
+          "f1": 0.03773584905660377,
+          "mae": 45.759637188211855,
+          "median": 45.759637188211855
+        },
+        {
+          "tp": 5,
+          "detected": 43,
+          "reference": 10,
+          "precision": 0.11627906976744186,
+          "recall": 0.5,
+          "f1": 0.18867924528301888,
+          "mae": 1281.1519274376465,
+          "median": 814.2403628118018
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 52,
+          "reference": 10,
+          "precision": 0.019230769230769232,
+          "recall": 0.1,
+          "f1": 0.03225806451612903,
+          "mae": 274.2403628117813,
+          "median": 274.2403628117813
+        },
+        {
+          "tp": 7,
+          "detected": 52,
+          "reference": 10,
+          "precision": 0.1346153846153846,
+          "recall": 0.7,
+          "f1": 0.22580645161290322,
+          "mae": 1671.8172983479067,
+          "median": 2134.240362811795
+        }
+      ]
+    },
+    {
+      "id": "blue_horizon",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 20,
+          "reference": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 0,
+          "detected": 20,
+          "reference": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 25,
+          "reference": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 0,
+          "detected": 25,
+          "reference": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        }
+      ]
+    },
+    {
+      "id": "blue_serge",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 15,
+          "reference": 7,
+          "precision": 0.06666666666666667,
+          "recall": 0.14285714285714285,
+          "f1": 0.09090909090909091,
+          "mae": 74.24036281179269,
+          "median": 74.24036281179269
+        },
+        {
+          "tp": 5,
+          "detected": 15,
+          "reference": 7,
+          "precision": 0.3333333333333333,
+          "recall": 0.7142857142857143,
+          "f1": 0.45454545454545453,
+          "mae": 1762.240362811798,
+          "median": 2114.240362811792
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 19,
+          "reference": 7,
+          "precision": 0.05263157894736842,
+          "recall": 0.14285714285714285,
+          "f1": 0.07692307692307693,
+          "mae": 74.24036281179269,
+          "median": 74.24036281179269
+        },
+        {
+          "tp": 5,
+          "detected": 19,
+          "reference": 7,
+          "precision": 0.2631578947368421,
+          "recall": 0.7142857142857143,
+          "f1": 0.38461538461538464,
+          "mae": 1166.5442176870813,
+          "median": 885.7596371882082
+        }
+      ]
+    },
+    {
+      "id": "blues_for_alice",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 10,
+          "reference": 6,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 4,
+          "detected": 10,
+          "reference": 6,
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "f1": 0.5,
+          "mae": 1620.0000000000066,
+          "median": 1524.2403628118097
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 13,
+          "reference": 6,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 3,
+          "detected": 13,
+          "reference": 6,
+          "precision": 0.23076923076923078,
+          "recall": 0.5,
+          "f1": 0.3157894736842105,
+          "mae": 1041.919879062744,
+          "median": 965.7596371882136
+        }
+      ]
+    },
+    {
+      "id": "blues_in_the_closet",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 31,
+          "reference": 4,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 2,
+          "detected": 31,
+          "reference": 4,
+          "precision": 0.06451612903225806,
+          "recall": 0.5,
+          "f1": 0.11428571428571428,
+          "mae": 1039.2403628117995,
+          "median": 1464.2403628118075
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 42,
+          "reference": 4,
+          "precision": 0.023809523809523808,
+          "recall": 0.25,
+          "f1": 0.043478260869565216,
+          "mae": 65.75963718819366,
+          "median": 65.75963718819366
+        },
+        {
+          "tp": 3,
+          "detected": 42,
+          "reference": 4,
+          "precision": 0.07142857142857142,
+          "recall": 0.75,
+          "f1": 0.13043478260869565,
+          "mae": 798.0801209372643,
+          "median": 614.2403628117918
+        }
+      ]
+    },
+    {
+      "id": "body_and_soul(goodman)",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 13,
+          "reference": 2,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 1,
+          "detected": 13,
+          "reference": 2,
+          "precision": 0.07692307692307693,
+          "recall": 0.5,
+          "f1": 0.13333333333333333,
+          "mae": 2474.240362811798,
+          "median": 2474.240362811798
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 18,
+          "reference": 2,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 2,
+          "detected": 18,
+          "reference": 2,
+          "precision": 0.1111111111111111,
+          "recall": 1,
+          "f1": 0.2,
+          "mae": 1439.2403628117945,
+          "median": 1654.2403628117909
+        }
+      ]
+    },
+    {
+      "id": "body_and_soul(hawkins)",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 12,
+          "reference": 2,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 0,
+          "detected": 12,
+          "reference": 2,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 16,
+          "reference": 2,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 2,
+          "detected": 16,
+          "reference": 2,
+          "precision": 0.125,
+          "recall": 1,
+          "f1": 0.2222222222222222,
+          "mae": 1785.0000000000045,
+          "median": 2844.2403628117904
+        }
+      ]
+    },
+    {
+      "id": "boplicity",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 11,
+          "reference": 2,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 2,
+          "detected": 11,
+          "reference": 2,
+          "precision": 0.18181818181818182,
+          "recall": 1,
+          "f1": 0.3076923076923077,
+          "mae": 1980.0000000000005,
+          "median": 2364.240362811792
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 14,
+          "reference": 2,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 2,
+          "detected": 14,
+          "reference": 2,
+          "precision": 0.14285714285714285,
+          "recall": 1,
+          "f1": 0.25,
+          "mae": 1980.0000000000005,
+          "median": 2364.240362811792
+        }
+      ]
+    },
+    {
+      "id": "breakfast_feud",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 8,
+          "reference": 9,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 1,
+          "detected": 8,
+          "reference": 9,
+          "precision": 0.125,
+          "recall": 0.1111111111111111,
+          "f1": 0.11764705882352941,
+          "mae": 2655.7596371882114,
+          "median": 2655.7596371882114
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 10,
+          "reference": 9,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 5,
+          "detected": 10,
+          "reference": 9,
+          "precision": 0.5,
+          "recall": 0.5555555555555556,
+          "f1": 0.5263157894736842,
+          "mae": 2493.151927437643,
+          "median": 2455.759637188208
+        }
+      ]
+    },
+    {
+      "id": "concerto_for_cootie",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 12,
+          "reference": 4,
+          "precision": 0.08333333333333333,
+          "recall": 0.25,
+          "f1": 0.125,
+          "mae": 84.2403628117836,
+          "median": 84.2403628117836
+        },
+        {
+          "tp": 3,
+          "detected": 12,
+          "reference": 4,
+          "precision": 0.25,
+          "recall": 0.75,
+          "f1": 0.375,
+          "mae": 1378.0801209372567,
+          "median": 1144.2403628117895
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 17,
+          "reference": 4,
+          "precision": 0.058823529411764705,
+          "recall": 0.25,
+          "f1": 0.09523809523809523,
+          "mae": 165.7596371882164,
+          "median": 165.7596371882164
+        },
+        {
+          "tp": 3,
+          "detected": 17,
+          "reference": 4,
+          "precision": 0.17647058823529413,
+          "recall": 0.75,
+          "f1": 0.2857142857142857,
+          "mae": 1238.586545729401,
+          "median": 894.2403628117894
+        }
+      ]
+    },
+    {
+      "id": "cotton_tail",
+      "base": [
+        {
+          "tp": 2,
+          "detected": 9,
+          "reference": 5,
+          "precision": 0.2222222222222222,
+          "recall": 0.4,
+          "f1": 0.2857142857142857,
+          "mae": 415.7596371882093,
+          "median": 425.7596371882073
+        },
+        {
+          "tp": 2,
+          "detected": 9,
+          "reference": 5,
+          "precision": 0.2222222222222222,
+          "recall": 0.4,
+          "f1": 0.2857142857142857,
+          "mae": 415.7596371882093,
+          "median": 425.7596371882073
+        }
+      ],
+      "combined": [
+        {
+          "tp": 3,
+          "detected": 14,
+          "reference": 5,
+          "precision": 0.21428571428571427,
+          "recall": 0.6,
+          "f1": 0.3157894736842105,
+          "mae": 245.2532123960746,
+          "median": 175.7596371882073
+        },
+        {
+          "tp": 3,
+          "detected": 14,
+          "reference": 5,
+          "precision": 0.21428571428571427,
+          "recall": 0.6,
+          "f1": 0.3157894736842105,
+          "mae": 245.2532123960746,
+          "median": 175.7596371882073
+        }
+      ]
+    },
+    {
+      "id": "cotton_tail_fitzgerald",
+      "base": [
+        {
+          "tp": 3,
+          "detected": 15,
+          "reference": 8,
+          "precision": 0.2,
+          "recall": 0.375,
+          "f1": 0.2608695652173913,
+          "mae": 305.253212396065,
+          "median": 275.7596371882087
+        },
+        {
+          "tp": 5,
+          "detected": 15,
+          "reference": 8,
+          "precision": 0.3333333333333333,
+          "recall": 0.625,
+          "f1": 0.43478260869565216,
+          "mae": 815.1519274376412,
+          "median": 415.759637188188
+        }
+      ],
+      "combined": [
+        {
+          "tp": 2,
+          "detected": 17,
+          "reference": 8,
+          "precision": 0.11764705882352941,
+          "recall": 0.25,
+          "f1": 0.16,
+          "mae": 250.00000000000355,
+          "median": 275.7596371882087
+        },
+        {
+          "tp": 3,
+          "detected": 17,
+          "reference": 8,
+          "precision": 0.17647058823529413,
+          "recall": 0.375,
+          "f1": 0.24,
+          "mae": 858.0801209372667,
+          "median": 275.7596371882087
+        }
+      ]
+    },
+    {
+      "id": "crazeology",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 13,
+          "reference": 5,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 1,
+          "detected": 13,
+          "reference": 5,
+          "precision": 0.07692307692307693,
+          "recall": 0.2,
+          "f1": 0.1111111111111111,
+          "mae": 2535.7596371881928,
+          "median": 2535.7596371881928
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 14,
+          "reference": 5,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 2,
+          "detected": 14,
+          "reference": 5,
+          "precision": 0.14285714285714285,
+          "recall": 0.4,
+          "f1": 0.21052631578947367,
+          "mae": 864.9999999999914,
+          "median": 1194.2403628117902
+        }
+      ]
+    },
+    {
+      "id": "daahoud",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 14,
+          "reference": 8,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 2,
+          "detected": 14,
+          "reference": 8,
+          "precision": 0.14285714285714285,
+          "recall": 0.25,
+          "f1": 0.18181818181818182,
+          "mae": 2094.999999999999,
+          "median": 2164.2403628117963
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 19,
+          "reference": 8,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 3,
+          "detected": 19,
+          "reference": 8,
+          "precision": 0.15789473684210525,
+          "recall": 0.375,
+          "f1": 0.2222222222222222,
+          "mae": 2577.5736961451303,
+          "median": 2594.240362811796
+        }
+      ]
+    },
+    {
+      "id": "dead_man_blues",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 13,
+          "reference": 6,
+          "precision": 0.07692307692307693,
+          "recall": 0.16666666666666666,
+          "f1": 0.10526315789473684,
+          "mae": 25.75963718820873,
+          "median": 25.75963718820873
+        },
+        {
+          "tp": 2,
+          "detected": 13,
+          "reference": 6,
+          "precision": 0.15384615384615385,
+          "recall": 0.3333333333333333,
+          "f1": 0.21052631578947367,
+          "mae": 355.00000000000045,
+          "median": 684.2403628117921
+        }
+      ],
+      "combined": [
+        {
+          "tp": 2,
+          "detected": 16,
+          "reference": 6,
+          "precision": 0.125,
+          "recall": 0.3333333333333333,
+          "f1": 0.18181818181818182,
+          "mae": 44.99999999999815,
+          "median": 64.24036281178758
+        },
+        {
+          "tp": 5,
+          "detected": 16,
+          "reference": 6,
+          "precision": 0.3125,
+          "recall": 0.8333333333333334,
+          "f1": 0.45454545454545453,
+          "mae": 812.5442176870777,
+          "median": 684.2403628117921
+        }
+      ]
+    },
+    {
+      "id": "dexter_rides_again",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 11,
+          "reference": 4,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 2,
+          "detected": 11,
+          "reference": 4,
+          "precision": 0.18181818181818182,
+          "recall": 0.5,
+          "f1": 0.26666666666666666,
+          "mae": 1360.000000000003,
+          "median": 2154.240362811798
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 18,
+          "reference": 4,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 3,
+          "detected": 18,
+          "reference": 4,
+          "precision": 0.16666666666666666,
+          "recall": 0.75,
+          "f1": 0.2727272727272727,
+          "mae": 1411.919879062739,
+          "median": 1265.7596371882107
+        }
+      ]
+    },
+    {
+      "id": "diminuendo_and_crescendo_in_blue",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 25,
+          "reference": 24,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 7,
+          "detected": 25,
+          "reference": 24,
+          "precision": 0.28,
+          "recall": 0.2916666666666667,
+          "f1": 0.2857142857142857,
+          "mae": 1959.1771946874032,
+          "median": 2455.759637188208
+        }
+      ],
+      "combined": [
+        {
+          "tp": 2,
+          "detected": 29,
+          "reference": 24,
+          "precision": 0.06896551724137931,
+          "recall": 0.08333333333333333,
+          "f1": 0.07547169811320754,
+          "mae": 100.75963718821157,
+          "median": 175.7596371882073
+        },
+        {
+          "tp": 11,
+          "detected": 29,
+          "reference": 24,
+          "precision": 0.3793103448275862,
+          "recall": 0.4583333333333333,
+          "f1": 0.41509433962264153,
+          "mae": 1759.7526283240563,
+          "median": 2365.759637188205
+        }
+      ]
+    },
+    {
+      "id": "dinah",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 10,
+          "reference": 5,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 1,
+          "detected": 10,
+          "reference": 5,
+          "precision": 0.1,
+          "recall": 0.2,
+          "f1": 0.13333333333333333,
+          "mae": 2684.2403628118063,
+          "median": 2684.2403628118063
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 14,
+          "reference": 5,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 0,
+          "detected": 14,
+          "reference": 5,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        }
+      ]
+    },
+    {
+      "id": "dinah_fats_waller",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 14,
+          "reference": 5,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 1,
+          "detected": 14,
+          "reference": 5,
+          "precision": 0.07142857142857142,
+          "recall": 0.2,
+          "f1": 0.10526315789473684,
+          "mae": 924.240362811787,
+          "median": 924.240362811787
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 17,
+          "reference": 5,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 3,
+          "detected": 17,
+          "reference": 5,
+          "precision": 0.17647058823529413,
+          "recall": 0.6,
+          "f1": 0.2727272727272727,
+          "mae": 1635.253212396067,
+          "median": 1115.7596371882087
+        }
+      ]
+    },
+    {
+      "id": "dinah_red_nichols",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 11,
+          "reference": 3,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 1,
+          "detected": 11,
+          "reference": 3,
+          "precision": 0.09090909090909091,
+          "recall": 0.3333333333333333,
+          "f1": 0.14285714285714285,
+          "mae": 1984.2403628117893,
+          "median": 1984.2403628117893
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 15,
+          "reference": 3,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 1,
+          "detected": 15,
+          "reference": 3,
+          "precision": 0.06666666666666667,
+          "recall": 0.3333333333333333,
+          "f1": 0.1111111111111111,
+          "mae": 1935.759637188209,
+          "median": 1935.759637188209
+        }
+      ]
+    },
+    {
+      "id": "dippermouth_blues",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 11,
+          "reference": 5,
+          "precision": 0.09090909090909091,
+          "recall": 0.2,
+          "f1": 0.125,
+          "mae": 414.2403628117819,
+          "median": 414.2403628117819
+        },
+        {
+          "tp": 3,
+          "detected": 11,
+          "reference": 5,
+          "precision": 0.2727272727272727,
+          "recall": 0.6,
+          "f1": 0.375,
+          "mae": 1380.907029478456,
+          "median": 1734.2403628117916
+        }
+      ],
+      "combined": [
+        {
+          "tp": 2,
+          "detected": 13,
+          "reference": 5,
+          "precision": 0.15384615384615385,
+          "recall": 0.4,
+          "f1": 0.2222222222222222,
+          "mae": 339.99999999999545,
+          "median": 414.2403628117819
+        },
+        {
+          "tp": 4,
+          "detected": 13,
+          "reference": 5,
+          "precision": 0.3076923076923077,
+          "recall": 0.8,
+          "f1": 0.4444444444444444,
+          "mae": 794.6201814058927,
+          "median": 504.2403628117853
+        }
+      ]
+    },
+    {
+      "id": "django",
+      "base": [
+        {
+          "tp": 4,
+          "detected": 28,
+          "reference": 15,
+          "precision": 0.14285714285714285,
+          "recall": 0.26666666666666666,
+          "f1": 0.18604651162790697,
+          "mae": 148.2596371882039,
+          "median": 175.7596371882073
+        },
+        {
+          "tp": 8,
+          "detected": 28,
+          "reference": 15,
+          "precision": 0.2857142857142857,
+          "recall": 0.5333333333333333,
+          "f1": 0.37209302325581395,
+          "mae": 1134.1298185941007,
+          "median": 1264.2403628117904
+        }
+      ],
+      "combined": [
+        {
+          "tp": 6,
+          "detected": 37,
+          "reference": 15,
+          "precision": 0.16216216216216217,
+          "recall": 0.4,
+          "f1": 0.23076923076923078,
+          "mae": 238.58654572940335,
+          "median": 295.75963718821185
+        },
+        {
+          "tp": 13,
+          "detected": 37,
+          "reference": 15,
+          "precision": 0.35135135135135137,
+          "recall": 0.8666666666666667,
+          "f1": 0.5,
+          "mae": 1218.1353567067843,
+          "median": 1014.2403628117904
+        }
+      ]
+    },
+    {
+      "id": "doggin_around",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 10,
+          "reference": 7,
+          "precision": 0.1,
+          "recall": 0.14285714285714285,
+          "f1": 0.11764705882352941,
+          "mae": 245.75963718820847,
+          "median": 245.75963718820847
+        },
+        {
+          "tp": 3,
+          "detected": 10,
+          "reference": 7,
+          "precision": 0.3,
+          "recall": 0.42857142857142855,
+          "f1": 0.35294117647058826,
+          "mae": 721.919879062732,
+          "median": 595.7596371881948
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 15,
+          "reference": 7,
+          "precision": 0.06666666666666667,
+          "recall": 0.14285714285714285,
+          "f1": 0.09090909090909091,
+          "mae": 95.7596371881948,
+          "median": 95.7596371881948
+        },
+        {
+          "tp": 4,
+          "detected": 15,
+          "reference": 7,
+          "precision": 0.26666666666666666,
+          "recall": 0.5714285714285714,
+          "f1": 0.36363636363636365,
+          "mae": 975.3798185941014,
+          "median": 1324.2403628117927
+        }
+      ]
+    },
+    {
+      "id": "east_st_louis",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 12,
+          "reference": 6,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 3,
+          "detected": 12,
+          "reference": 6,
+          "precision": 0.25,
+          "recall": 0.5,
+          "f1": 0.3333333333333333,
+          "mae": 961.9198790627289,
+          "median": 825.7596371881846
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 17,
+          "reference": 6,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 6,
+          "detected": 17,
+          "reference": 6,
+          "precision": 0.35294117647058826,
+          "recall": 1,
+          "f1": 0.5217391304347826,
+          "mae": 1343.3333333333333,
+          "median": 1314.2403628117877
+        }
+      ]
+    },
+    {
+      "id": "embraceable_you",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 16,
+          "reference": 2,
+          "precision": 0.0625,
+          "recall": 0.5,
+          "f1": 0.1111111111111111,
+          "mae": 94.24036281179049,
+          "median": 94.24036281179049
+        },
+        {
+          "tp": 1,
+          "detected": 16,
+          "reference": 2,
+          "precision": 0.0625,
+          "recall": 0.5,
+          "f1": 0.1111111111111111,
+          "mae": 94.24036281179049,
+          "median": 94.24036281179049
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 19,
+          "reference": 2,
+          "precision": 0.05263157894736842,
+          "recall": 0.5,
+          "f1": 0.09523809523809523,
+          "mae": 344.2403628117905,
+          "median": 344.2403628117905
+        },
+        {
+          "tp": 1,
+          "detected": 19,
+          "reference": 2,
+          "precision": 0.05263157894736842,
+          "recall": 0.5,
+          "f1": 0.09523809523809523,
+          "mae": 344.2403628117905,
+          "median": 344.2403628117905
+        }
+      ]
+    },
+    {
+      "id": "everybody_loves_my_baby",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 9,
+          "reference": 7,
+          "precision": 0.1111111111111111,
+          "recall": 0.14285714285714285,
+          "f1": 0.125,
+          "mae": 55.75963718821697,
+          "median": 55.75963718821697
+        },
+        {
+          "tp": 2,
+          "detected": 9,
+          "reference": 7,
+          "precision": 0.2222222222222222,
+          "recall": 0.2857142857142857,
+          "f1": 0.25,
+          "mae": 1255.0000000000061,
+          "median": 2454.2403628117954
+        }
+      ],
+      "combined": [
+        {
+          "tp": 2,
+          "detected": 12,
+          "reference": 7,
+          "precision": 0.16666666666666666,
+          "recall": 0.2857142857142857,
+          "f1": 0.21052631578947367,
+          "mae": 60.75963718820887,
+          "median": 95.75963718820901
+        },
+        {
+          "tp": 4,
+          "detected": 12,
+          "reference": 7,
+          "precision": 0.3333333333333333,
+          "recall": 0.5714285714285714,
+          "f1": 0.42105263157894735,
+          "mae": 1115.379818594107,
+          "median": 1885.7596371882153
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 10,
+          "reference": 3,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 2,
+          "detected": 10,
+          "reference": 3,
+          "precision": 0.2,
+          "recall": 0.6666666666666666,
+          "f1": 0.3076923076923077,
+          "mae": 1070.7596371882069,
+          "median": 1405.7596371882041
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 14,
+          "reference": 3,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 3,
+          "detected": 14,
+          "reference": 3,
+          "precision": 0.21428571428571427,
+          "recall": 1,
+          "f1": 0.35294117647058826,
+          "mae": 1504.7467876039325,
+          "median": 1844.2403628117959
+        }
+      ]
+    },
+    {
+      "id": "for_dancers_only",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 7,
+          "reference": 6,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 4,
+          "detected": 7,
+          "reference": 6,
+          "precision": 0.5714285714285714,
+          "recall": 0.6666666666666666,
+          "f1": 0.6153846153846154,
+          "mae": 1715.0000000000023,
+          "median": 2274.240362811791
+        }
+      ],
+      "combined": [
+        {
+          "tp": 2,
+          "detected": 13,
+          "reference": 6,
+          "precision": 0.15384615384615385,
+          "recall": 0.3333333333333333,
+          "f1": 0.21052631578947367,
+          "mae": 255.00000000000966,
+          "median": 415.7596371882164
+        },
+        {
+          "tp": 5,
+          "detected": 13,
+          "reference": 6,
+          "precision": 0.38461538461538464,
+          "recall": 0.8333333333333334,
+          "f1": 0.5263157894736842,
+          "mae": 1440.8480725623624,
+          "median": 1405.7596371882041
+        }
+      ]
+    },
+    {
+      "id": "four_brothers",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 8,
+          "reference": 5,
+          "precision": 0.125,
+          "recall": 0.2,
+          "f1": 0.15384615384615385,
+          "mae": 104.24036281179383,
+          "median": 104.24036281179383
+        },
+        {
+          "tp": 1,
+          "detected": 8,
+          "reference": 5,
+          "precision": 0.125,
+          "recall": 0.2,
+          "f1": 0.15384615384615385,
+          "mae": 104.24036281179383,
+          "median": 104.24036281179383
+        }
+      ],
+      "combined": [
+        {
+          "tp": 2,
+          "detected": 18,
+          "reference": 5,
+          "precision": 0.1111111111111111,
+          "recall": 0.4,
+          "f1": 0.17391304347826086,
+          "mae": 174.99999999999716,
+          "median": 245.7596371882005
+        },
+        {
+          "tp": 5,
+          "detected": 18,
+          "reference": 5,
+          "precision": 0.2777777777777778,
+          "recall": 1,
+          "f1": 0.43478260869565216,
+          "mae": 486.54421768707437,
+          "median": 574.2403628117927
+        }
+      ]
+    },
+    {
+      "id": "four_or_five_times",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 13,
+          "reference": 6,
+          "precision": 0.07692307692307693,
+          "recall": 0.16666666666666666,
+          "f1": 0.10526315789473684,
+          "mae": 5.759637188191391,
+          "median": 5.759637188191391
+        },
+        {
+          "tp": 2,
+          "detected": 13,
+          "reference": 6,
+          "precision": 0.15384615384615385,
+          "recall": 0.3333333333333333,
+          "f1": 0.21052631578947367,
+          "mae": 709.9999999999866,
+          "median": 1414.2403628117818
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 16,
+          "reference": 6,
+          "precision": 0.0625,
+          "recall": 0.16666666666666666,
+          "f1": 0.09090909090909091,
+          "mae": 5.759637188191391,
+          "median": 5.759637188191391
+        },
+        {
+          "tp": 2,
+          "detected": 16,
+          "reference": 6,
+          "precision": 0.125,
+          "recall": 0.3333333333333333,
+          "f1": 0.18181818181818182,
+          "mae": 709.9999999999866,
+          "median": 1414.2403628117818
+        }
+      ]
+    },
+    {
+      "id": "from_monday_on",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 12,
+          "reference": 7,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 4,
+          "detected": 12,
+          "reference": 7,
+          "precision": 0.3333333333333333,
+          "recall": 0.5714285714285714,
+          "f1": 0.42105263157894735,
+          "mae": 1859.6201814058963,
+          "median": 2254.2403628117922
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 15,
+          "reference": 7,
+          "precision": 0.06666666666666667,
+          "recall": 0.14285714285714285,
+          "f1": 0.09090909090909091,
+          "mae": 274.24036281180975,
+          "median": 274.24036281180975
+        },
+        {
+          "tp": 4,
+          "detected": 15,
+          "reference": 7,
+          "precision": 0.26666666666666666,
+          "recall": 0.5714285714285714,
+          "f1": 0.36363636363636365,
+          "mae": 1266.7403628117954,
+          "median": 1504.2403628117854
+        }
+      ]
+    },
+    {
+      "id": "giant_steps",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 14,
+          "reference": 10,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 1,
+          "detected": 14,
+          "reference": 10,
+          "precision": 0.07142857142857142,
+          "recall": 0.1,
+          "f1": 0.08333333333333333,
+          "mae": 595.759637188209,
+          "median": 595.759637188209
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 22,
+          "reference": 10,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 4,
+          "detected": 22,
+          "reference": 10,
+          "precision": 0.18181818181818182,
+          "recall": 0.4,
+          "f1": 0.25,
+          "mae": 937.4999999999973,
+          "median": 935.7596371881982
+        }
+      ]
+    },
+    {
+      "id": "girl_from_ipanema",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 15,
+          "reference": 4,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 0,
+          "detected": 15,
+          "reference": 4,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 30,
+          "reference": 4,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 2,
+          "detected": 30,
+          "reference": 4,
+          "precision": 0.06666666666666667,
+          "recall": 0.5,
+          "f1": 0.11764705882352941,
+          "mae": 1345.7596371882019,
+          "median": 1565.7596371882078
+        }
+      ]
+    },
+    {
+      "id": "grandpas_spells",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 13,
+          "reference": 10,
+          "precision": 0.07692307692307693,
+          "recall": 0.1,
+          "f1": 0.08695652173913043,
+          "mae": 14.240362811791307,
+          "median": 14.240362811791307
+        },
+        {
+          "tp": 6,
+          "detected": 13,
+          "reference": 10,
+          "precision": 0.46153846153846156,
+          "recall": 0.6,
+          "f1": 0.5217391304347826,
+          "mae": 1708.3333333333337,
+          "median": 2235.7596371882096
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 16,
+          "reference": 10,
+          "precision": 0.0625,
+          "recall": 0.1,
+          "f1": 0.07692307692307693,
+          "mae": 14.240362811791307,
+          "median": 14.240362811791307
+        },
+        {
+          "tp": 7,
+          "detected": 16,
+          "reference": 10,
+          "precision": 0.4375,
+          "recall": 0.7,
+          "f1": 0.5384615384615384,
+          "mae": 1351.8172983479105,
+          "median": 1485.7596371882096
+        }
+      ]
+    },
+    {
+      "id": "haig_and_haig",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 14,
+          "reference": 10,
+          "precision": 0.07142857142857142,
+          "recall": 0.1,
+          "f1": 0.08333333333333333,
+          "mae": 114.24036281179184,
+          "median": 114.24036281179184
+        },
+        {
+          "tp": 3,
+          "detected": 14,
+          "reference": 10,
+          "precision": 0.21428571428571427,
+          "recall": 0.3,
+          "f1": 0.25,
+          "mae": 878.5865457293991,
+          "median": 865.7596371882086
+        }
+      ],
+      "combined": [
+        {
+          "tp": 3,
+          "detected": 19,
+          "reference": 10,
+          "precision": 0.15789473684210525,
+          "recall": 0.3,
+          "f1": 0.20689655172413793,
+          "mae": 108.0801209372678,
+          "median": 114.24036281179184
+        },
+        {
+          "tp": 6,
+          "detected": 19,
+          "reference": 10,
+          "precision": 0.3157894736842105,
+          "recall": 0.6,
+          "f1": 0.41379310344827586,
+          "mae": 668.3333333333325,
+          "median": 654.2403628117981
+        }
+      ]
+    },
+    {
+      "id": "handful_of_riffs",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 15,
+          "reference": 4,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 3,
+          "detected": 15,
+          "reference": 4,
+          "precision": 0.2,
+          "recall": 0.75,
+          "f1": 0.3157894736842105,
+          "mae": 1434.2403628117993,
+          "median": 1174.240362811794
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 16,
+          "reference": 4,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 3,
+          "detected": 16,
+          "reference": 4,
+          "precision": 0.1875,
+          "recall": 0.75,
+          "f1": 0.3,
+          "mae": 1267.5736961451325,
+          "median": 1174.240362811794
+        }
+      ]
+    },
+    {
+      "id": "harlem_congo",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 11,
+          "reference": 8,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 0,
+          "detected": 11,
+          "reference": 8,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        }
+      ],
+      "combined": [
+        {
+          "tp": 2,
+          "detected": 15,
+          "reference": 8,
+          "precision": 0.13333333333333333,
+          "recall": 0.25,
+          "f1": 0.17391304347826086,
+          "mae": 114.99999999999844,
+          "median": 154.240362811791
+        },
+        {
+          "tp": 3,
+          "detected": 15,
+          "reference": 8,
+          "precision": 0.2,
+          "recall": 0.375,
+          "f1": 0.2608695652173913,
+          "mae": 488.58654572940213,
+          "median": 154.240362811791
+        }
+      ]
+    },
+    {
+      "id": "he_s_funny_that_way",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 11,
+          "reference": 2,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 0,
+          "detected": 11,
+          "reference": 2,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 14,
+          "reference": 2,
+          "precision": 0.07142857142857142,
+          "recall": 0.5,
+          "f1": 0.125,
+          "mae": 404.240362811791,
+          "median": 404.240362811791
+        },
+        {
+          "tp": 1,
+          "detected": 14,
+          "reference": 2,
+          "precision": 0.07142857142857142,
+          "recall": 0.5,
+          "f1": 0.125,
+          "mae": 404.240362811791,
+          "median": 404.240362811791
+        }
+      ]
+    },
+    {
+      "id": "honeysuckle_rose",
+      "base": [
+        {
+          "tp": 2,
+          "detected": 12,
+          "reference": 5,
+          "precision": 0.16666666666666666,
+          "recall": 0.4,
+          "f1": 0.23529411764705882,
+          "mae": 99.24036281179838,
+          "median": 164.2403628117961
+        },
+        {
+          "tp": 2,
+          "detected": 12,
+          "reference": 5,
+          "precision": 0.16666666666666666,
+          "recall": 0.4,
+          "f1": 0.23529411764705882,
+          "mae": 99.24036281179838,
+          "median": 164.2403628117961
+        }
+      ],
+      "combined": [
+        {
+          "tp": 3,
+          "detected": 17,
+          "reference": 5,
+          "precision": 0.17647058823529413,
+          "recall": 0.6,
+          "f1": 0.2727272727272727,
+          "mae": 98.08012093726859,
+          "median": 95.75963718820901
+        },
+        {
+          "tp": 3,
+          "detected": 17,
+          "reference": 5,
+          "precision": 0.17647058823529413,
+          "recall": 0.6,
+          "f1": 0.2727272727272727,
+          "mae": 98.08012093726859,
+          "median": 95.75963718820901
+        }
+      ]
+    },
+    {
+      "id": "honky_tonk_train",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 13,
+          "reference": 10,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 1,
+          "detected": 13,
+          "reference": 10,
+          "precision": 0.07692307692307693,
+          "recall": 0.1,
+          "f1": 0.08695652173913043,
+          "mae": 2884.2403628117913,
+          "median": 2884.2403628117913
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 19,
+          "reference": 10,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 5,
+          "detected": 19,
+          "reference": 10,
+          "precision": 0.2631578947368421,
+          "recall": 0.5,
+          "f1": 0.3448275862068966,
+          "mae": 2948.2403628117972,
+          "median": 2944.2403628117972
+        }
+      ]
+    },
+    {
+      "id": "hotter_than_that",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 13,
+          "reference": 7,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 2,
+          "detected": 13,
+          "reference": 7,
+          "precision": 0.15384615384615385,
+          "recall": 0.2857142857142857,
+          "f1": 0.2,
+          "mae": 2189.240362811802,
+          "median": 2324.2403628117927
+        }
+      ],
+      "combined": [
+        {
+          "tp": 2,
+          "detected": 15,
+          "reference": 7,
+          "precision": 0.13333333333333333,
+          "recall": 0.2857142857142857,
+          "f1": 0.18181818181818182,
+          "mae": 79.24036281178815,
+          "median": 84.2403628117836
+        },
+        {
+          "tp": 4,
+          "detected": 15,
+          "reference": 7,
+          "precision": 0.26666666666666666,
+          "recall": 0.5714285714285714,
+          "f1": 0.36363636363636365,
+          "mae": 1086.7403628117945,
+          "median": 1554.2403628118109
+        }
+      ]
+    },
+    {
+      "id": "i_cant_believe_you_are_in_love_with_me",
+      "base": [
+        {
+          "tp": 2,
+          "detected": 16,
+          "reference": 6,
+          "precision": 0.125,
+          "recall": 0.3333333333333333,
+          "f1": 0.18181818181818182,
+          "mae": 45.00000000000881,
+          "median": 84.24036281181202
+        },
+        {
+          "tp": 4,
+          "detected": 16,
+          "reference": 6,
+          "precision": 0.25,
+          "recall": 0.6666666666666666,
+          "f1": 0.36363636363636365,
+          "mae": 1084.6201814059027,
+          "median": 2034.2403628117863
+        }
+      ],
+      "combined": [
+        {
+          "tp": 2,
+          "detected": 18,
+          "reference": 6,
+          "precision": 0.1111111111111111,
+          "recall": 0.3333333333333333,
+          "f1": 0.16666666666666666,
+          "mae": 45.00000000000881,
+          "median": 84.24036281181202
+        },
+        {
+          "tp": 5,
+          "detected": 18,
+          "reference": 6,
+          "precision": 0.2777777777777778,
+          "recall": 0.8333333333333334,
+          "f1": 0.4166666666666667,
+          "mae": 1430.5442176870797,
+          "median": 2034.2403628117863
+        }
+      ]
+    },
+    {
+      "id": "i_cant_get_started",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 11,
+          "reference": 1,
+          "precision": 0.09090909090909091,
+          "recall": 1,
+          "f1": 0.16666666666666666,
+          "mae": 34.240362811793545,
+          "median": 34.240362811793545
+        },
+        {
+          "tp": 1,
+          "detected": 11,
+          "reference": 1,
+          "precision": 0.09090909090909091,
+          "recall": 1,
+          "f1": 0.16666666666666666,
+          "mae": 34.240362811793545,
+          "median": 34.240362811793545
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 17,
+          "reference": 1,
+          "precision": 0.058823529411764705,
+          "recall": 1,
+          "f1": 0.1111111111111111,
+          "mae": 215.75963718820645,
+          "median": 215.75963718820645
+        },
+        {
+          "tp": 1,
+          "detected": 17,
+          "reference": 1,
+          "precision": 0.058823529411764705,
+          "recall": 1,
+          "f1": 0.1111111111111111,
+          "mae": 215.75963718820645,
+          "median": 215.75963718820645
+        }
+      ]
+    },
+    {
+      "id": "i_found_a_new_baby",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 13,
+          "reference": 5,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 2,
+          "detected": 13,
+          "reference": 5,
+          "precision": 0.15384615384615385,
+          "recall": 0.4,
+          "f1": 0.2222222222222222,
+          "mae": 714.2403628117933,
+          "median": 794.2403628117916
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 18,
+          "reference": 5,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 3,
+          "detected": 18,
+          "reference": 5,
+          "precision": 0.16666666666666666,
+          "recall": 0.6,
+          "f1": 0.2608695652173913,
+          "mae": 670.9070294784614,
+          "median": 634.240362811795
+        }
+      ]
+    },
+    {
+      "id": "i_got_rhythm",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 18,
+          "reference": 14,
+          "precision": 0.05555555555555555,
+          "recall": 0.07142857142857142,
+          "f1": 0.0625,
+          "mae": 384.24036281179497,
+          "median": 384.24036281179497
+        },
+        {
+          "tp": 4,
+          "detected": 18,
+          "reference": 14,
+          "precision": 0.2222222222222222,
+          "recall": 0.2857142857142857,
+          "f1": 0.25,
+          "mae": 964.6201814058986,
+          "median": 965.7596371881993
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 22,
+          "reference": 14,
+          "precision": 0.045454545454545456,
+          "recall": 0.07142857142857142,
+          "f1": 0.05555555555555555,
+          "mae": 384.24036281179497,
+          "median": 384.24036281179497
+        },
+        {
+          "tp": 8,
+          "detected": 22,
+          "reference": 14,
+          "precision": 0.36363636363636365,
+          "recall": 0.5714285714285714,
+          "f1": 0.4444444444444444,
+          "mae": 1343.3701814058936,
+          "median": 1594.2403628117886
+        }
+      ]
+    },
+    {
+      "id": "i_gotta_right_to_sing_the_blues",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 11,
+          "reference": 3,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 0,
+          "detected": 11,
+          "reference": 3,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 14,
+          "reference": 3,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 0,
+          "detected": 14,
+          "reference": 3,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        }
+      ]
+    },
+    {
+      "id": "in_a_mellotone",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 14,
+          "reference": 3,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 1,
+          "detected": 14,
+          "reference": 3,
+          "precision": 0.07142857142857142,
+          "recall": 0.3333333333333333,
+          "f1": 0.11764705882352941,
+          "mae": 2854.2403628117904,
+          "median": 2854.2403628117904
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 16,
+          "reference": 3,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 1,
+          "detected": 16,
+          "reference": 3,
+          "precision": 0.0625,
+          "recall": 0.3333333333333333,
+          "f1": 0.10526315789473684,
+          "mae": 1785.7596371882069,
+          "median": 1785.7596371882069
+        }
+      ]
+    },
+    {
+      "id": "in_gloryland",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 12,
+          "reference": 7,
+          "precision": 0.08333333333333333,
+          "recall": 0.14285714285714285,
+          "f1": 0.10526315789473684,
+          "mae": 255.75963718820915,
+          "median": 255.75963718820915
+        },
+        {
+          "tp": 2,
+          "detected": 12,
+          "reference": 7,
+          "precision": 0.16666666666666666,
+          "recall": 0.2857142857142857,
+          "f1": 0.21052631578947367,
+          "mae": 575.7596371882076,
+          "median": 895.7596371882062
+        }
+      ],
+      "combined": [
+        {
+          "tp": 2,
+          "detected": 16,
+          "reference": 7,
+          "precision": 0.125,
+          "recall": 0.2857142857142857,
+          "f1": 0.17391304347826086,
+          "mae": 180.00000000000148,
+          "median": 255.75963718820915
+        },
+        {
+          "tp": 3,
+          "detected": 16,
+          "reference": 7,
+          "precision": 0.1875,
+          "recall": 0.42857142857142855,
+          "f1": 0.2608695652173913,
+          "mae": 384.7467876039315,
+          "median": 255.75963718820915
+        }
+      ]
+    },
+    {
+      "id": "indiana",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 12,
+          "reference": 6,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 4,
+          "detected": 12,
+          "reference": 6,
+          "precision": 0.3333333333333333,
+          "recall": 0.6666666666666666,
+          "f1": 0.4444444444444444,
+          "mae": 1407.4999999999989,
+          "median": 1564.2403628117877
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 14,
+          "reference": 6,
+          "precision": 0.07142857142857142,
+          "recall": 0.16666666666666666,
+          "f1": 0.1,
+          "mae": 185.75963718821242,
+          "median": 185.75963718821242
+        },
+        {
+          "tp": 4,
+          "detected": 14,
+          "reference": 6,
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666,
+          "f1": 0.4,
+          "mae": 1532.5000000000023,
+          "median": 2314.2403628117877
+        }
+      ]
+    },
+    {
+      "id": "isfahan",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 21,
+          "reference": 3,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 1,
+          "detected": 21,
+          "reference": 3,
+          "precision": 0.047619047619047616,
+          "recall": 0.3333333333333333,
+          "f1": 0.08333333333333333,
+          "mae": 1094.240362811803,
+          "median": 1094.240362811803
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 24,
+          "reference": 3,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 2,
+          "detected": 24,
+          "reference": 3,
+          "precision": 0.08333333333333333,
+          "recall": 0.6666666666666666,
+          "f1": 0.14814814814814814,
+          "mae": 695.0000000000074,
+          "median": 795.7596371882119
+        }
+      ]
+    },
+    {
+      "id": "king_porter_stomp",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 10,
+          "reference": 7,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 2,
+          "detected": 10,
+          "reference": 7,
+          "precision": 0.2,
+          "recall": 0.2857142857142857,
+          "f1": 0.23529411764705882,
+          "mae": 2080.0000000000014,
+          "median": 2805.759637188209
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 14,
+          "reference": 7,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 3,
+          "detected": 14,
+          "reference": 7,
+          "precision": 0.21428571428571427,
+          "recall": 0.42857142857142855,
+          "f1": 0.2857142857142857,
+          "mae": 915.2532123960688,
+          "median": 1055.759637188209
+        }
+      ]
+    },
+    {
+      "id": "ko-ko(ellington)",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 11,
+          "reference": 6,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 1,
+          "detected": 11,
+          "reference": 6,
+          "precision": 0.09090909090909091,
+          "recall": 0.16666666666666666,
+          "f1": 0.11764705882352941,
+          "mae": 1284.2403628117918,
+          "median": 1284.2403628117918
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 17,
+          "reference": 6,
+          "precision": 0.058823529411764705,
+          "recall": 0.16666666666666666,
+          "f1": 0.08695652173913043,
+          "mae": 284.2403628117918,
+          "median": 284.2403628117918
+        },
+        {
+          "tp": 4,
+          "detected": 17,
+          "reference": 6,
+          "precision": 0.23529411764705882,
+          "recall": 0.6666666666666666,
+          "f1": 0.34782608695652173,
+          "mae": 1379.6201814058882,
+          "median": 1665.759637188188
+        }
+      ]
+    },
+    {
+      "id": "lady_bird",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 13,
+          "reference": 6,
+          "precision": 0.07692307692307693,
+          "recall": 0.16666666666666666,
+          "f1": 0.10526315789473684,
+          "mae": 445.7596371881891,
+          "median": 445.7596371881891
+        },
+        {
+          "tp": 2,
+          "detected": 13,
+          "reference": 6,
+          "precision": 0.15384615384615385,
+          "recall": 0.3333333333333333,
+          "f1": 0.21052631578947367,
+          "mae": 1680.7596371882028,
+          "median": 2915.7596371882164
+        }
+      ],
+      "combined": [
+        {
+          "tp": 2,
+          "detected": 15,
+          "reference": 6,
+          "precision": 0.13333333333333333,
+          "recall": 0.3333333333333333,
+          "f1": 0.19047619047619047,
+          "mae": 284.9999999999895,
+          "median": 445.7596371881891
+        },
+        {
+          "tp": 4,
+          "detected": 15,
+          "reference": 6,
+          "precision": 0.26666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.38095238095238093,
+          "mae": 1487.4999999999964,
+          "median": 2464.2403628117895
+        }
+      ]
+    },
+    {
+      "id": "lester_leaps_in",
+      "base": [
+        {
+          "tp": 3,
+          "detected": 16,
+          "reference": 6,
+          "precision": 0.1875,
+          "recall": 0.5,
+          "f1": 0.2727272727272727,
+          "mae": 215.25321239607376,
+          "median": 124.24036281179073
+        },
+        {
+          "tp": 4,
+          "detected": 16,
+          "reference": 6,
+          "precision": 0.25,
+          "recall": 0.6666666666666666,
+          "f1": 0.36363636363636365,
+          "mae": 787.8798185941032,
+          "median": 475.7596371882187
+        }
+      ],
+      "combined": [
+        {
+          "tp": 3,
+          "detected": 17,
+          "reference": 6,
+          "precision": 0.17647058823529413,
+          "recall": 0.5,
+          "f1": 0.2608695652173913,
+          "mae": 215.25321239607376,
+          "median": 124.24036281179073
+        },
+        {
+          "tp": 4,
+          "detected": 17,
+          "reference": 6,
+          "precision": 0.23529411764705882,
+          "recall": 0.6666666666666666,
+          "f1": 0.34782608695652173,
+          "mae": 787.8798185941032,
+          "median": 475.7596371882187
+        }
+      ]
+    },
+    {
+      "id": "livery_stable_blues",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 13,
+          "reference": 10,
+          "precision": 0.07692307692307693,
+          "recall": 0.1,
+          "f1": 0.08695652173913043,
+          "mae": 235.7596371882087,
+          "median": 235.7596371882087
+        },
+        {
+          "tp": 4,
+          "detected": 13,
+          "reference": 10,
+          "precision": 0.3076923076923077,
+          "recall": 0.4,
+          "f1": 0.34782608695652173,
+          "mae": 1380.7596371882055,
+          "median": 2025.759637188216
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 16,
+          "reference": 10,
+          "precision": 0.0625,
+          "recall": 0.1,
+          "f1": 0.07692307692307693,
+          "mae": 235.7596371882087,
+          "median": 235.7596371882087
+        },
+        {
+          "tp": 4,
+          "detected": 16,
+          "reference": 10,
+          "precision": 0.25,
+          "recall": 0.4,
+          "f1": 0.3076923076923077,
+          "mae": 1322.8798185940993,
+          "median": 1544.2403628117916
+        }
+      ]
+    },
+    {
+      "id": "lost_your_head_blues",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 11,
+          "reference": 5,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 2,
+          "detected": 11,
+          "reference": 5,
+          "precision": 0.18181818181818182,
+          "recall": 0.4,
+          "f1": 0.25,
+          "mae": 2634.240362811792,
+          "median": 2974.2403628117913
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 15,
+          "reference": 5,
+          "precision": 0.06666666666666667,
+          "recall": 0.2,
+          "f1": 0.1,
+          "mae": 25.759637188201623,
+          "median": 25.759637188201623
+        },
+        {
+          "tp": 4,
+          "detected": 15,
+          "reference": 5,
+          "precision": 0.26666666666666666,
+          "recall": 0.8,
+          "f1": 0.4,
+          "mae": 1717.1201814058945,
+          "median": 2544.240362811792
+        }
+      ]
+    },
+    {
+      "id": "manteca",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 11,
+          "reference": 4,
+          "precision": 0.09090909090909091,
+          "recall": 0.25,
+          "f1": 0.13333333333333333,
+          "mae": 34.24036281180065,
+          "median": 34.24036281180065
+        },
+        {
+          "tp": 1,
+          "detected": 11,
+          "reference": 4,
+          "precision": 0.09090909090909091,
+          "recall": 0.25,
+          "f1": 0.13333333333333333,
+          "mae": 34.24036281180065,
+          "median": 34.24036281180065
+        }
+      ],
+      "combined": [
+        {
+          "tp": 3,
+          "detected": 16,
+          "reference": 4,
+          "precision": 0.1875,
+          "recall": 0.75,
+          "f1": 0.3,
+          "mae": 84.7467876039379,
+          "median": 104.24036281179383
+        },
+        {
+          "tp": 3,
+          "detected": 16,
+          "reference": 4,
+          "precision": 0.1875,
+          "recall": 0.75,
+          "f1": 0.3,
+          "mae": 84.7467876039379,
+          "median": 104.24036281179383
+        }
+      ]
+    },
+    {
+      "id": "maple_leaf_rag(bechet)",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 10,
+          "reference": 6,
+          "precision": 0.1,
+          "recall": 0.16666666666666666,
+          "f1": 0.125,
+          "mae": 34.24036281178999,
+          "median": 34.24036281178999
+        },
+        {
+          "tp": 3,
+          "detected": 10,
+          "reference": 6,
+          "precision": 0.3,
+          "recall": 0.5,
+          "f1": 0.375,
+          "mae": 690.9070294784539,
+          "median": 704.2403628117881
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 15,
+          "reference": 6,
+          "precision": 0.06666666666666667,
+          "recall": 0.16666666666666666,
+          "f1": 0.09523809523809523,
+          "mae": 334.2403628117836,
+          "median": 334.2403628117836
+        },
+        {
+          "tp": 5,
+          "detected": 15,
+          "reference": 6,
+          "precision": 0.3333333333333333,
+          "recall": 0.8333333333333334,
+          "f1": 0.47619047619047616,
+          "mae": 1368.5442176870733,
+          "median": 925.7596371882087
+        }
+      ]
+    },
+    {
+      "id": "maple_leaf_rag(braxton)",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 14,
+          "reference": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 1,
+          "detected": 14,
+          "reference": 1,
+          "precision": 0.07142857142857142,
+          "recall": 1,
+          "f1": 0.13333333333333333,
+          "mae": 1605.7596371881857,
+          "median": 1605.7596371881857
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 18,
+          "reference": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 1,
+          "detected": 18,
+          "reference": 1,
+          "precision": 0.05555555555555555,
+          "recall": 1,
+          "f1": 0.10526315789473684,
+          "mae": 1605.7596371881857,
+          "median": 1605.7596371881857
+        }
+      ]
+    },
+    {
+      "id": "maple_leaf_rag(hyman)",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 10,
+          "reference": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 0,
+          "detected": 10,
+          "reference": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 13,
+          "reference": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 0,
+          "detected": 13,
+          "reference": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        }
+      ]
+    },
+    {
+      "id": "mean_to_me",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 14,
+          "reference": 3,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 0,
+          "detected": 14,
+          "reference": 3,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 18,
+          "reference": 3,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 2,
+          "detected": 18,
+          "reference": 3,
+          "precision": 0.1111111111111111,
+          "recall": 0.6666666666666666,
+          "f1": 0.19047619047619047,
+          "mae": 1639.9999999999864,
+          "median": 1915.759637188188
+        }
+      ]
+    },
+    {
+      "id": "minor_swing",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 17,
+          "reference": 9,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 9,
+          "detected": 17,
+          "reference": 9,
+          "precision": 0.5294117647058824,
+          "recall": 1,
+          "f1": 0.6923076923076923,
+          "mae": 2318.7553539934447,
+          "median": 2424.2403628117872
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 17,
+          "reference": 9,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 5,
+          "detected": 17,
+          "reference": 9,
+          "precision": 0.29411764705882354,
+          "recall": 0.5555555555555556,
+          "f1": 0.38461538461538464,
+          "mae": 1873.151927437637,
+          "median": 2225.75963718819
+        }
+      ]
+    },
+    {
+      "id": "misterioso",
+      "base": [
+        {
+          "tp": 2,
+          "detected": 15,
+          "reference": 5,
+          "precision": 0.13333333333333333,
+          "recall": 0.4,
+          "f1": 0.2,
+          "mae": 260.759637188209,
+          "median": 345.759637188209
+        },
+        {
+          "tp": 4,
+          "detected": 15,
+          "reference": 5,
+          "precision": 0.26666666666666666,
+          "recall": 0.8,
+          "f1": 0.4,
+          "mae": 1035.3798185941039,
+          "median": 865.759637188205
+        }
+      ],
+      "combined": [
+        {
+          "tp": 2,
+          "detected": 18,
+          "reference": 5,
+          "precision": 0.1111111111111111,
+          "recall": 0.4,
+          "f1": 0.17391304347826086,
+          "mae": 270.7596371882071,
+          "median": 365.75963718820503
+        },
+        {
+          "tp": 4,
+          "detected": 18,
+          "reference": 5,
+          "precision": 0.2222222222222222,
+          "recall": 0.8,
+          "f1": 0.34782608695652173,
+          "mae": 1167.8798185941023,
+          "median": 1345.7596371882091
+        }
+      ]
+    },
+    {
+      "id": "moanin",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 32,
+          "reference": 10,
+          "precision": 0.03125,
+          "recall": 0.1,
+          "f1": 0.047619047619047616,
+          "mae": 35.75963718822095,
+          "median": 35.75963718822095
+        },
+        {
+          "tp": 5,
+          "detected": 32,
+          "reference": 10,
+          "precision": 0.15625,
+          "recall": 0.5,
+          "f1": 0.23809523809523808,
+          "mae": 1177.4557823129285,
+          "median": 1245.7596371882005
+        }
+      ],
+      "combined": [
+        {
+          "tp": 2,
+          "detected": 49,
+          "reference": 10,
+          "precision": 0.04081632653061224,
+          "recall": 0.2,
+          "f1": 0.06779661016949153,
+          "mae": 140.75963718821072,
+          "median": 245.7596371882005
+        },
+        {
+          "tp": 6,
+          "detected": 49,
+          "reference": 10,
+          "precision": 0.12244897959183673,
+          "recall": 0.6,
+          "f1": 0.2033898305084746,
+          "mae": 1058.5865457294037,
+          "median": 1035.7596371881925
+        }
+      ]
+    },
+    {
+      "id": "moten_swing",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 12,
+          "reference": 5,
+          "precision": 0.08333333333333333,
+          "recall": 0.2,
+          "f1": 0.11764705882352941,
+          "mae": 5.759637188191391,
+          "median": 5.759637188191391
+        },
+        {
+          "tp": 3,
+          "detected": 12,
+          "reference": 5,
+          "precision": 0.25,
+          "recall": 0.6,
+          "f1": 0.35294117647058826,
+          "mae": 1529.0929705215367,
+          "median": 2285.759637188207
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 16,
+          "reference": 5,
+          "precision": 0.0625,
+          "recall": 0.2,
+          "f1": 0.09523809523809523,
+          "mae": 14.240362811790419,
+          "median": 14.240362811790419
+        },
+        {
+          "tp": 3,
+          "detected": 16,
+          "reference": 5,
+          "precision": 0.1875,
+          "recall": 0.6,
+          "f1": 0.2857142857142857,
+          "mae": 1531.9198790627363,
+          "median": 2285.759637188207
+        }
+      ]
+    },
+    {
+      "id": "my_favorite_things",
+      "base": [
+        {
+          "tp": 3,
+          "detected": 11,
+          "reference": 9,
+          "precision": 0.2727272727272727,
+          "recall": 0.3333333333333333,
+          "f1": 0.3,
+          "mae": 131.41345427059647,
+          "median": 115.75963718820859
+        },
+        {
+          "tp": 4,
+          "detected": 11,
+          "reference": 9,
+          "precision": 0.36363636363636365,
+          "recall": 0.4444444444444444,
+          "f1": 0.4,
+          "mae": 304.6201814058951,
+          "median": 274.24036281179553
+        }
+      ],
+      "combined": [
+        {
+          "tp": 4,
+          "detected": 14,
+          "reference": 9,
+          "precision": 0.2857142857142857,
+          "recall": 0.4444444444444444,
+          "f1": 0.34782608695652173,
+          "mae": 192.87981859410183,
+          "median": 225.75963718820447
+        },
+        {
+          "tp": 5,
+          "detected": 14,
+          "reference": 9,
+          "precision": 0.35714285714285715,
+          "recall": 0.5555555555555556,
+          "f1": 0.43478260869565216,
+          "mae": 397.4557823129242,
+          "median": 225.75963718820447
+        }
+      ]
+    },
+    {
+      "id": "new_east_st_louis",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 16,
+          "reference": 2,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 1,
+          "detected": 16,
+          "reference": 2,
+          "precision": 0.0625,
+          "recall": 0.5,
+          "f1": 0.1111111111111111,
+          "mae": 2395.7596371882096,
+          "median": 2395.7596371882096
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 17,
+          "reference": 2,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 0,
+          "detected": 17,
+          "reference": 2,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        }
+      ]
+    },
+    {
+      "id": "night_in_tunisia",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 12,
+          "reference": 7,
+          "precision": 0.08333333333333333,
+          "recall": 0.14285714285714285,
+          "f1": 0.10526315789473684,
+          "mae": 34.24036281180065,
+          "median": 34.24036281180065
+        },
+        {
+          "tp": 1,
+          "detected": 12,
+          "reference": 7,
+          "precision": 0.08333333333333333,
+          "recall": 0.14285714285714285,
+          "f1": 0.10526315789473684,
+          "mae": 34.24036281180065,
+          "median": 34.24036281180065
+        }
+      ],
+      "combined": [
+        {
+          "tp": 2,
+          "detected": 18,
+          "reference": 7,
+          "precision": 0.1111111111111111,
+          "recall": 0.2857142857142857,
+          "f1": 0.16,
+          "mae": 49.240362811794114,
+          "median": 64.24036281178758
+        },
+        {
+          "tp": 6,
+          "detected": 18,
+          "reference": 7,
+          "precision": 0.3333333333333333,
+          "recall": 0.8571428571428571,
+          "f1": 0.48,
+          "mae": 1568.080120937265,
+          "median": 2565.7596371882078
+        }
+      ]
+    },
+    {
+      "id": "oh_lady_be_good",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 9,
+          "reference": 3,
+          "precision": 0.1111111111111111,
+          "recall": 0.3333333333333333,
+          "f1": 0.16666666666666666,
+          "mae": 65.75963718820788,
+          "median": 65.75963718820788
+        },
+        {
+          "tp": 1,
+          "detected": 9,
+          "reference": 3,
+          "precision": 0.1111111111111111,
+          "recall": 0.3333333333333333,
+          "f1": 0.16666666666666666,
+          "mae": 65.75963718820788,
+          "median": 65.75963718820788
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 13,
+          "reference": 3,
+          "precision": 0.07692307692307693,
+          "recall": 0.3333333333333333,
+          "f1": 0.125,
+          "mae": 65.75963718820788,
+          "median": 65.75963718820788
+        },
+        {
+          "tp": 1,
+          "detected": 13,
+          "reference": 3,
+          "precision": 0.07692307692307693,
+          "recall": 0.3333333333333333,
+          "f1": 0.125,
+          "mae": 65.75963718820788,
+          "median": 65.75963718820788
+        }
+      ]
+    },
+    {
+      "id": "one_by_one",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 23,
+          "reference": 7,
+          "precision": 0.043478260869565216,
+          "recall": 0.14285714285714285,
+          "f1": 0.06666666666666667,
+          "mae": 54.240362811789566,
+          "median": 54.240362811789566
+        },
+        {
+          "tp": 2,
+          "detected": 23,
+          "reference": 7,
+          "precision": 0.08695652173913043,
+          "recall": 0.2857142857142857,
+          "f1": 0.13333333333333333,
+          "mae": 304.99999999999613,
+          "median": 555.7596371882028
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 35,
+          "reference": 7,
+          "precision": 0.02857142857142857,
+          "recall": 0.14285714285714285,
+          "f1": 0.047619047619047616,
+          "mae": 325.759637188213,
+          "median": 325.759637188213
+        },
+        {
+          "tp": 4,
+          "detected": 35,
+          "reference": 7,
+          "precision": 0.11428571428571428,
+          "recall": 0.5714285714285714,
+          "f1": 0.19047619047619047,
+          "mae": 855.3798185941073,
+          "median": 955.7596371882084
+        }
+      ]
+    },
+    {
+      "id": "one_oclock_jump",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 8,
+          "reference": 5,
+          "precision": 0.125,
+          "recall": 0.2,
+          "f1": 0.15384615384615385,
+          "mae": 145.75963718820617,
+          "median": 145.75963718820617
+        },
+        {
+          "tp": 3,
+          "detected": 8,
+          "reference": 5,
+          "precision": 0.375,
+          "recall": 0.6,
+          "f1": 0.46153846153846156,
+          "mae": 642.4263038548783,
+          "median": 615.7596371882192
+        }
+      ],
+      "combined": [
+        {
+          "tp": 2,
+          "detected": 15,
+          "reference": 5,
+          "precision": 0.13333333333333333,
+          "recall": 0.4,
+          "f1": 0.2,
+          "mae": 65.00000000000483,
+          "median": 115.75963718821924
+        },
+        {
+          "tp": 4,
+          "detected": 15,
+          "reference": 5,
+          "precision": 0.26666666666666666,
+          "recall": 0.8,
+          "f1": 0.4,
+          "mae": 579.6201814058985,
+          "median": 604.2403628117938
+        }
+      ]
+    },
+    {
+      "id": "organ_grinders_swing",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 11,
+          "reference": 5,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 2,
+          "detected": 11,
+          "reference": 5,
+          "precision": 0.18181818181818182,
+          "recall": 0.4,
+          "f1": 0.25,
+          "mae": 1219.2403628117888,
+          "median": 1634.2403628117809
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 13,
+          "reference": 5,
+          "precision": 0.07692307692307693,
+          "recall": 0.2,
+          "f1": 0.1111111111111111,
+          "mae": 104.24036281179383,
+          "median": 104.24036281179383
+        },
+        {
+          "tp": 3,
+          "detected": 13,
+          "reference": 5,
+          "precision": 0.23076923076923078,
+          "recall": 0.6,
+          "f1": 0.3333333333333333,
+          "mae": 764.2403628117904,
+          "median": 554.2403628117967
+        }
+      ]
+    },
+    {
+      "id": "parkers_mood",
+      "base": [
+        {
+          "tp": 2,
+          "detected": 12,
+          "reference": 4,
+          "precision": 0.16666666666666666,
+          "recall": 0.5,
+          "f1": 0.25,
+          "mae": 130.7596371881985,
+          "median": 195.75963718818912
+        },
+        {
+          "tp": 3,
+          "detected": 12,
+          "reference": 4,
+          "precision": 0.25,
+          "recall": 0.75,
+          "f1": 0.375,
+          "mae": 1042.426303854872,
+          "median": 195.75963718818912
+        }
+      ],
+      "combined": [
+        {
+          "tp": 2,
+          "detected": 14,
+          "reference": 4,
+          "precision": 0.14285714285714285,
+          "recall": 0.5,
+          "f1": 0.2222222222222222,
+          "mae": 255.7596371881985,
+          "median": 445.7596371881891
+        },
+        {
+          "tp": 3,
+          "detected": 14,
+          "reference": 4,
+          "precision": 0.21428571428571427,
+          "recall": 0.75,
+          "f1": 0.3333333333333333,
+          "mae": 1125.7596371882053,
+          "median": 445.7596371881891
+        }
+      ]
+    },
+    {
+      "id": "pentup_house",
+      "base": [
+        {
+          "tp": 3,
+          "detected": 31,
+          "reference": 25,
+          "precision": 0.0967741935483871,
+          "recall": 0.12,
+          "f1": 0.10714285714285714,
+          "mae": 311.9198790627327,
+          "median": 385.75963718818684
+        },
+        {
+          "tp": 12,
+          "detected": 31,
+          "reference": 25,
+          "precision": 0.3870967741935484,
+          "recall": 0.48,
+          "f1": 0.42857142857142855,
+          "mae": 1403.9134542705972,
+          "median": 1314.2403628118018
+        }
+      ],
+      "combined": [
+        {
+          "tp": 6,
+          "detected": 43,
+          "reference": 25,
+          "precision": 0.13953488372093023,
+          "recall": 0.24,
+          "f1": 0.17647058823529413,
+          "mae": 114.74678760393313,
+          "median": 144.2403628118143
+        },
+        {
+          "tp": 18,
+          "detected": 43,
+          "reference": 25,
+          "precision": 0.4186046511627907,
+          "recall": 0.72,
+          "f1": 0.5294117647058824,
+          "mae": 1205.3023431594852,
+          "median": 1264.2403628117904
+        }
+      ]
+    },
+    {
+      "id": "potato_head_blues",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 12,
+          "reference": 5,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 1,
+          "detected": 12,
+          "reference": 5,
+          "precision": 0.08333333333333333,
+          "recall": 0.2,
+          "f1": 0.11764705882352941,
+          "mae": 1365.7596371882191,
+          "median": 1365.7596371882191
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 15,
+          "reference": 5,
+          "precision": 0.06666666666666667,
+          "recall": 0.2,
+          "f1": 0.1,
+          "mae": 184.24036281179212,
+          "median": 184.24036281179212
+        },
+        {
+          "tp": 1,
+          "detected": 15,
+          "reference": 5,
+          "precision": 0.06666666666666667,
+          "recall": 0.2,
+          "f1": 0.1,
+          "mae": 184.24036281179212,
+          "median": 184.24036281179212
+        }
+      ]
+    },
+    {
+      "id": "riverboat_shuffle",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 13,
+          "reference": 5,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 2,
+          "detected": 13,
+          "reference": 5,
+          "precision": 0.15384615384615385,
+          "recall": 0.4,
+          "f1": 0.2222222222222222,
+          "mae": 784.24036281179,
+          "median": 984.2403628117893
+        }
+      ],
+      "combined": [
+        {
+          "tp": 2,
+          "detected": 16,
+          "reference": 5,
+          "precision": 0.125,
+          "recall": 0.4,
+          "f1": 0.19047619047619047,
+          "mae": 284.24036281178996,
+          "median": 334.2403628117907
+        },
+        {
+          "tp": 3,
+          "detected": 16,
+          "reference": 5,
+          "precision": 0.1875,
+          "recall": 0.6,
+          "f1": 0.2857142857142857,
+          "mae": 687.5736961451295,
+          "median": 334.2403628117907
+        }
+      ]
+    },
+    {
+      "id": "rockin_chair",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 13,
+          "reference": 3,
+          "precision": 0.07692307692307693,
+          "recall": 0.3333333333333333,
+          "f1": 0.125,
+          "mae": 15.759637188210718,
+          "median": 15.759637188210718
+        },
+        {
+          "tp": 1,
+          "detected": 13,
+          "reference": 3,
+          "precision": 0.07692307692307693,
+          "recall": 0.3333333333333333,
+          "f1": 0.125,
+          "mae": 15.759637188210718,
+          "median": 15.759637188210718
+        }
+      ],
+      "combined": [
+        {
+          "tp": 2,
+          "detected": 15,
+          "reference": 3,
+          "precision": 0.13333333333333333,
+          "recall": 0.6666666666666666,
+          "f1": 0.2222222222222222,
+          "mae": 110.00000000000121,
+          "median": 204.2403628117917
+        },
+        {
+          "tp": 3,
+          "detected": 15,
+          "reference": 3,
+          "precision": 0.2,
+          "recall": 1,
+          "f1": 0.3333333333333333,
+          "mae": 978.0801209372698,
+          "median": 204.2403628117917
+        }
+      ]
+    },
+    {
+      "id": "september_in_the_rain",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 15,
+          "reference": 3,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 2,
+          "detected": 15,
+          "reference": 3,
+          "precision": 0.13333333333333333,
+          "recall": 0.6666666666666666,
+          "f1": 0.2222222222222222,
+          "mae": 1869.240362811805,
+          "median": 1894.2403628118143
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 15,
+          "reference": 3,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 1,
+          "detected": 15,
+          "reference": 3,
+          "precision": 0.06666666666666667,
+          "recall": 0.3333333333333333,
+          "f1": 0.1111111111111111,
+          "mae": 1844.2403628117959,
+          "median": 1844.2403628117959
+        }
+      ]
+    },
+    {
+      "id": "shaw_nuff",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 10,
+          "reference": 6,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 2,
+          "detected": 10,
+          "reference": 6,
+          "precision": 0.2,
+          "recall": 0.3333333333333333,
+          "f1": 0.25,
+          "mae": 1265.0000000000005,
+          "median": 1714.2403628118075
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 14,
+          "reference": 6,
+          "precision": 0.07142857142857142,
+          "recall": 0.16666666666666666,
+          "f1": 0.1,
+          "mae": 305.75963718820276,
+          "median": 305.75963718820276
+        },
+        {
+          "tp": 3,
+          "detected": 14,
+          "reference": 6,
+          "precision": 0.21428571428571427,
+          "recall": 0.5,
+          "f1": 0.3,
+          "mae": 945.2532123960679,
+          "median": 815.7596371881937
+        }
+      ]
+    },
+    {
+      "id": "singin_the_blues",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 12,
+          "reference": 3,
+          "precision": 0.08333333333333333,
+          "recall": 0.3333333333333333,
+          "f1": 0.13333333333333333,
+          "mae": 214.24036281179326,
+          "median": 214.24036281179326
+        },
+        {
+          "tp": 1,
+          "detected": 12,
+          "reference": 3,
+          "precision": 0.08333333333333333,
+          "recall": 0.3333333333333333,
+          "f1": 0.13333333333333333,
+          "mae": 214.24036281179326,
+          "median": 214.24036281179326
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 15,
+          "reference": 3,
+          "precision": 0.06666666666666667,
+          "recall": 0.3333333333333333,
+          "f1": 0.1111111111111111,
+          "mae": 214.24036281179326,
+          "median": 214.24036281179326
+        },
+        {
+          "tp": 1,
+          "detected": 15,
+          "reference": 3,
+          "precision": 0.06666666666666667,
+          "recall": 0.3333333333333333,
+          "f1": 0.1111111111111111,
+          "mae": 214.24036281179326,
+          "median": 214.24036281179326
+        }
+      ]
+    },
+    {
+      "id": "st_louis_blues",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 15,
+          "reference": 4,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 2,
+          "detected": 15,
+          "reference": 4,
+          "precision": 0.13333333333333333,
+          "recall": 0.5,
+          "f1": 0.21052631578947367,
+          "mae": 1420.0000000000027,
+          "median": 1914.240362811796
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 17,
+          "reference": 4,
+          "precision": 0.058823529411764705,
+          "recall": 0.25,
+          "f1": 0.09523809523809523,
+          "mae": 335.7596371882039,
+          "median": 335.7596371882039
+        },
+        {
+          "tp": 2,
+          "detected": 17,
+          "reference": 4,
+          "precision": 0.11764705882352941,
+          "recall": 0.5,
+          "f1": 0.19047619047619047,
+          "mae": 454.9999999999976,
+          "median": 574.2403628117913
+        }
+      ]
+    },
+    {
+      "id": "st_thomas",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 21,
+          "reference": 11,
+          "precision": 0.047619047619047616,
+          "recall": 0.09090909090909091,
+          "f1": 0.0625,
+          "mae": 295.75963718820833,
+          "median": 295.75963718820833
+        },
+        {
+          "tp": 5,
+          "detected": 21,
+          "reference": 11,
+          "precision": 0.23809523809523808,
+          "recall": 0.45454545454545453,
+          "f1": 0.3125,
+          "mae": 1359.15192743765,
+          "median": 1294.24036281182
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 32,
+          "reference": 11,
+          "precision": 0.03125,
+          "recall": 0.09090909090909091,
+          "f1": 0.046511627906976744,
+          "mae": 295.75963718820833,
+          "median": 295.75963718820833
+        },
+        {
+          "tp": 6,
+          "detected": 32,
+          "reference": 11,
+          "precision": 0.1875,
+          "recall": 0.5454545454545454,
+          "f1": 0.27906976744186046,
+          "mae": 1701.9198790627397,
+          "median": 2164.2403628118245
+        }
+      ]
+    },
+    {
+      "id": "stompin_at_the_savoy",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 22,
+          "reference": 8,
+          "precision": 0.045454545454545456,
+          "recall": 0.125,
+          "f1": 0.06666666666666667,
+          "mae": 334.2403628117836,
+          "median": 334.2403628117836
+        },
+        {
+          "tp": 2,
+          "detected": 22,
+          "reference": 8,
+          "precision": 0.09090909090909091,
+          "recall": 0.25,
+          "f1": 0.13333333333333333,
+          "mae": 464.9999999999963,
+          "median": 595.759637188209
+        }
+      ],
+      "combined": [
+        {
+          "tp": 3,
+          "detected": 28,
+          "reference": 8,
+          "precision": 0.10714285714285714,
+          "recall": 0.375,
+          "f1": 0.16666666666666666,
+          "mae": 258.08012093725097,
+          "median": 334.2403628117836
+        },
+        {
+          "tp": 6,
+          "detected": 28,
+          "reference": 8,
+          "precision": 0.21428571428571427,
+          "recall": 0.75,
+          "f1": 0.3333333333333333,
+          "mae": 881.6666666666606,
+          "median": 535.7596371882067
+        }
+      ]
+    },
+    {
+      "id": "struttin_with_some_barbecue",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 14,
+          "reference": 5,
+          "precision": 0.07142857142857142,
+          "recall": 0.2,
+          "f1": 0.10526315789473684,
+          "mae": 114.24036281179184,
+          "median": 114.24036281179184
+        },
+        {
+          "tp": 1,
+          "detected": 14,
+          "reference": 5,
+          "precision": 0.07142857142857142,
+          "recall": 0.2,
+          "f1": 0.10526315789473684,
+          "mae": 114.24036281179184,
+          "median": 114.24036281179184
+        }
+      ],
+      "combined": [
+        {
+          "tp": 2,
+          "detected": 17,
+          "reference": 5,
+          "precision": 0.11764705882352941,
+          "recall": 0.4,
+          "f1": 0.18181818181818182,
+          "mae": 214.99999999999986,
+          "median": 385.75963718820816
+        },
+        {
+          "tp": 2,
+          "detected": 17,
+          "reference": 5,
+          "precision": 0.11764705882352941,
+          "recall": 0.4,
+          "f1": 0.18181818181818182,
+          "mae": 214.99999999999986,
+          "median": 385.75963718820816
+        }
+      ]
+    },
+    {
+      "id": "subconscious_lee",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 9,
+          "reference": 5,
+          "precision": 0.1111111111111111,
+          "recall": 0.2,
+          "f1": 0.14285714285714285,
+          "mae": 144.24036281179298,
+          "median": 144.24036281179298
+        },
+        {
+          "tp": 2,
+          "detected": 9,
+          "reference": 5,
+          "precision": 0.2222222222222222,
+          "recall": 0.4,
+          "f1": 0.2857142857142857,
+          "mae": 1364.2403628117884,
+          "median": 2584.2403628117836
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 12,
+          "reference": 5,
+          "precision": 0.08333333333333333,
+          "recall": 0.2,
+          "f1": 0.11764705882352941,
+          "mae": 144.24036281179298,
+          "median": 144.24036281179298
+        },
+        {
+          "tp": 2,
+          "detected": 12,
+          "reference": 5,
+          "precision": 0.16666666666666666,
+          "recall": 0.4,
+          "f1": 0.23529411764705882,
+          "mae": 1364.2403628117884,
+          "median": 2584.2403628117836
+        }
+      ]
+    },
+    {
+      "id": "summertime",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 16,
+          "reference": 5,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 1,
+          "detected": 16,
+          "reference": 5,
+          "precision": 0.0625,
+          "recall": 0.2,
+          "f1": 0.09523809523809523,
+          "mae": 1705.7596371882084,
+          "median": 1705.7596371882084
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 20,
+          "reference": 5,
+          "precision": 0.05,
+          "recall": 0.2,
+          "f1": 0.08,
+          "mae": 65.75963718820788,
+          "median": 65.75963718820788
+        },
+        {
+          "tp": 4,
+          "detected": 20,
+          "reference": 5,
+          "precision": 0.2,
+          "recall": 0.8,
+          "f1": 0.32,
+          "mae": 1320.3798185941018,
+          "median": 1705.7596371882084
+        }
+      ]
+    },
+    {
+      "id": "sweethearts_on_parade",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 13,
+          "reference": 4,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 1,
+          "detected": 13,
+          "reference": 4,
+          "precision": 0.07692307692307693,
+          "recall": 0.25,
+          "f1": 0.11764705882352941,
+          "mae": 2294.2403628117986,
+          "median": 2294.2403628117986
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 19,
+          "reference": 4,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 0,
+          "detected": 19,
+          "reference": 4,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        }
+      ]
+    },
+    {
+      "id": "swing_that_music",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 13,
+          "reference": 6,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 0,
+          "detected": 13,
+          "reference": 6,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 16,
+          "reference": 6,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 1,
+          "detected": 16,
+          "reference": 6,
+          "precision": 0.0625,
+          "recall": 0.16666666666666666,
+          "f1": 0.09090909090909091,
+          "mae": 2965.75963718821,
+          "median": 2965.75963718821
+        }
+      ]
+    },
+    {
+      "id": "thats_a_serious_thing",
+      "base": [
+        {
+          "tp": 4,
+          "detected": 13,
+          "reference": 7,
+          "precision": 0.3076923076923077,
+          "recall": 0.5714285714285714,
+          "f1": 0.4,
+          "mae": 157.4999999999962,
+          "median": 165.75963718818798
+        },
+        {
+          "tp": 4,
+          "detected": 13,
+          "reference": 7,
+          "precision": 0.3076923076923077,
+          "recall": 0.5714285714285714,
+          "f1": 0.4,
+          "mae": 157.4999999999962,
+          "median": 165.75963718818798
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 15,
+          "reference": 7,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 1,
+          "detected": 15,
+          "reference": 7,
+          "precision": 0.06666666666666667,
+          "recall": 0.14285714285714285,
+          "f1": 0.09090909090909091,
+          "mae": 2774.240362811792,
+          "median": 2774.240362811792
+        }
+      ]
+    },
+    {
+      "id": "the_golden_bullet",
+      "base": [
+        {
+          "tp": 3,
+          "detected": 11,
+          "reference": 10,
+          "precision": 0.2727272727272727,
+          "recall": 0.3,
+          "f1": 0.2857142857142857,
+          "mae": 244.74678760393923,
+          "median": 295.75963718821185
+        },
+        {
+          "tp": 6,
+          "detected": 11,
+          "reference": 10,
+          "precision": 0.5454545454545454,
+          "recall": 0.6,
+          "f1": 0.5714285714285714,
+          "mae": 991.4134542706009,
+          "median": 1084.2403628117906
+        }
+      ],
+      "combined": [
+        {
+          "tp": 2,
+          "detected": 11,
+          "reference": 10,
+          "precision": 0.18181818181818182,
+          "recall": 0.2,
+          "f1": 0.19047619047619047,
+          "mae": 375.75963718821015,
+          "median": 455.75963718820844
+        },
+        {
+          "tp": 8,
+          "detected": 11,
+          "reference": 10,
+          "precision": 0.7272727272727273,
+          "recall": 0.8,
+          "f1": 0.7619047619047619,
+          "mae": 1441.0600907029486,
+          "median": 1815.7596371882096
+        }
+      ]
+    },
+    {
+      "id": "the_man_i_love",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 21,
+          "reference": 4,
+          "precision": 0.047619047619047616,
+          "recall": 0.25,
+          "f1": 0.08,
+          "mae": 434.24036281180634,
+          "median": 434.24036281180634
+        },
+        {
+          "tp": 2,
+          "detected": 21,
+          "reference": 4,
+          "precision": 0.09523809523809523,
+          "recall": 0.5,
+          "f1": 0.16,
+          "mae": 745.0000000000072,
+          "median": 1055.759637188208
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 25,
+          "reference": 4,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 2,
+          "detected": 25,
+          "reference": 4,
+          "precision": 0.08,
+          "recall": 0.5,
+          "f1": 0.13793103448275862,
+          "mae": 870.0000000000072,
+          "median": 1055.759637188208
+        }
+      ]
+    },
+    {
+      "id": "the_preacher",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 16,
+          "reference": 11,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 6,
+          "detected": 16,
+          "reference": 11,
+          "precision": 0.375,
+          "recall": 0.5454545454545454,
+          "f1": 0.4444444444444444,
+          "mae": 2151.160241874533,
+          "median": 2454.240362811788
+        }
+      ],
+      "combined": [
+        {
+          "tp": 2,
+          "detected": 22,
+          "reference": 11,
+          "precision": 0.09090909090909091,
+          "recall": 0.18181818181818182,
+          "f1": 0.12121212121212122,
+          "mae": 119.99999999999744,
+          "median": 225.75963718820447
+        },
+        {
+          "tp": 5,
+          "detected": 22,
+          "reference": 11,
+          "precision": 0.22727272727272727,
+          "recall": 0.45454545454545453,
+          "f1": 0.30303030303030304,
+          "mae": 1160.5442176870752,
+          "median": 1554.2403628117825
+        }
+      ]
+    },
+    {
+      "id": "the_stampede",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 15,
+          "reference": 7,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 0,
+          "detected": 15,
+          "reference": 7,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 18,
+          "reference": 7,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 2,
+          "detected": 18,
+          "reference": 7,
+          "precision": 0.1111111111111111,
+          "recall": 0.2857142857142857,
+          "f1": 0.16,
+          "mae": 1254.2403628117906,
+          "median": 1764.2403628117904
+        }
+      ]
+    },
+    {
+      "id": "these_foolish_things",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 15,
+          "reference": 2,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 1,
+          "detected": 15,
+          "reference": 2,
+          "precision": 0.06666666666666667,
+          "recall": 0.5,
+          "f1": 0.11764705882352941,
+          "mae": 1014.2403628117904,
+          "median": 1014.2403628117904
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 17,
+          "reference": 2,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 1,
+          "detected": 17,
+          "reference": 2,
+          "precision": 0.058823529411764705,
+          "recall": 0.5,
+          "f1": 0.10526315789473684,
+          "mae": 1014.2403628117904,
+          "median": 1014.2403628117904
+        }
+      ]
+    },
+    {
+      "id": "tricroism",
+      "base": [
+        {
+          "tp": 2,
+          "detected": 16,
+          "reference": 6,
+          "precision": 0.125,
+          "recall": 0.3333333333333333,
+          "f1": 0.18181818181818182,
+          "mae": 365.000000000002,
+          "median": 465.75963718821356
+        },
+        {
+          "tp": 3,
+          "detected": 16,
+          "reference": 6,
+          "precision": 0.1875,
+          "recall": 0.5,
+          "f1": 0.2727272727272727,
+          "mae": 1128.0801209372698,
+          "median": 465.75963718821356
+        }
+      ],
+      "combined": [
+        {
+          "tp": 2,
+          "detected": 21,
+          "reference": 6,
+          "precision": 0.09523809523809523,
+          "recall": 0.3333333333333333,
+          "f1": 0.14814814814814814,
+          "mae": 384.999999999998,
+          "median": 485.7596371882096
+        },
+        {
+          "tp": 4,
+          "detected": 21,
+          "reference": 6,
+          "precision": 0.19047619047619047,
+          "recall": 0.6666666666666666,
+          "f1": 0.2962962962962963,
+          "mae": 1117.5000000000016,
+          "median": 1045.7596371882048
+        }
+      ]
+    },
+    {
+      "id": "walkin_shoes",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 15,
+          "reference": 4,
+          "precision": 0.06666666666666667,
+          "recall": 0.25,
+          "f1": 0.10526315789473684,
+          "mae": 175.7596371882073,
+          "median": 175.7596371882073
+        },
+        {
+          "tp": 2,
+          "detected": 15,
+          "reference": 4,
+          "precision": 0.13333333333333333,
+          "recall": 0.5,
+          "f1": 0.21052631578947367,
+          "mae": 1315.759637188208,
+          "median": 2455.7596371882087
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 15,
+          "reference": 4,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 1,
+          "detected": 15,
+          "reference": 4,
+          "precision": 0.06666666666666667,
+          "recall": 0.25,
+          "f1": 0.10526315789473684,
+          "mae": 1675.7596371882073,
+          "median": 1675.7596371882073
+        }
+      ]
+    },
+    {
+      "id": "watermelon_man",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 19,
+          "reference": 5,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 0,
+          "detected": 19,
+          "reference": 5,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 30,
+          "reference": 5,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 1,
+          "detected": 30,
+          "reference": 5,
+          "precision": 0.03333333333333333,
+          "recall": 0.2,
+          "f1": 0.05714285714285714,
+          "mae": 2365.759637188205,
+          "median": 2365.759637188205
+        }
+      ]
+    },
+    {
+      "id": "weather_bird",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 10,
+          "reference": 9,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 3,
+          "detected": 10,
+          "reference": 9,
+          "precision": 0.3,
+          "recall": 0.3333333333333333,
+          "f1": 0.3157894736842105,
+          "mae": 1711.4134542705915,
+          "median": 1834.240362811791
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 14,
+          "reference": 9,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 7,
+          "detected": 14,
+          "reference": 9,
+          "precision": 0.5,
+          "recall": 0.7777777777777778,
+          "f1": 0.6086956521739131,
+          "mae": 1659.1771946873948,
+          "median": 1694.2403628117831
+        }
+      ]
+    },
+    {
+      "id": "west_coast_blues",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 25,
+          "reference": 11,
+          "precision": 0.04,
+          "recall": 0.09090909090909091,
+          "f1": 0.05555555555555555,
+          "mae": 294.24036281179156,
+          "median": 294.24036281179156
+        },
+        {
+          "tp": 2,
+          "detected": 25,
+          "reference": 11,
+          "precision": 0.08,
+          "recall": 0.18181818181818182,
+          "f1": 0.1111111111111111,
+          "mae": 619.9999999999903,
+          "median": 945.7596371881891
+        }
+      ],
+      "combined": [
+        {
+          "tp": 2,
+          "detected": 30,
+          "reference": 11,
+          "precision": 0.06666666666666667,
+          "recall": 0.18181818181818182,
+          "f1": 0.0975609756097561,
+          "mae": 299.2403628118012,
+          "median": 304.2403628118109
+        },
+        {
+          "tp": 6,
+          "detected": 30,
+          "reference": 11,
+          "precision": 0.2,
+          "recall": 0.5454545454545454,
+          "f1": 0.2926829268292683,
+          "mae": 1163.0801209372646,
+          "median": 814.2403628117911
+        }
+      ]
+    },
+    {
+      "id": "west_end_blues",
+      "base": [
+        {
+          "tp": 2,
+          "detected": 14,
+          "reference": 5,
+          "precision": 0.14285714285714285,
+          "recall": 0.4,
+          "f1": 0.21052631578947367,
+          "mae": 30.759637188200628,
+          "median": 55.759637188209865
+        },
+        {
+          "tp": 3,
+          "detected": 14,
+          "reference": 5,
+          "precision": 0.21428571428571427,
+          "recall": 0.6,
+          "f1": 0.3157894736842105,
+          "mae": 835.7596371882015,
+          "median": 55.759637188209865
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 17,
+          "reference": 5,
+          "precision": 0.058823529411764705,
+          "recall": 0.2,
+          "f1": 0.09090909090909091,
+          "mae": 255.7596371881914,
+          "median": 255.7596371881914
+        },
+        {
+          "tp": 5,
+          "detected": 17,
+          "reference": 5,
+          "precision": 0.29411764705882354,
+          "recall": 1,
+          "f1": 0.45454545454545453,
+          "mae": 1353.455782312922,
+          "median": 874.2403628117899
+        }
+      ]
+    },
+    {
+      "id": "when_lights_are_low",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 7,
+          "reference": 3,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 2,
+          "detected": 7,
+          "reference": 3,
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666,
+          "f1": 0.4,
+          "mae": 869.2403628117873,
+          "median": 1134.2403628117809
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 12,
+          "reference": 3,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 3,
+          "detected": 12,
+          "reference": 3,
+          "precision": 0.25,
+          "recall": 1,
+          "f1": 0.4,
+          "mae": 687.5736961451224,
+          "median": 604.2403628117938
+        }
+      ]
+    },
+    {
+      "id": "work_song",
+      "base": [
+        {
+          "tp": 0,
+          "detected": 17,
+          "reference": 5,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 3,
+          "detected": 17,
+          "reference": 5,
+          "precision": 0.17647058823529413,
+          "recall": 0.6,
+          "f1": 0.2727272727272727,
+          "mae": 1764.7467876039307,
+          "median": 1544.2403628117916
+        }
+      ],
+      "combined": [
+        {
+          "tp": 0,
+          "detected": 25,
+          "reference": 5,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "mae": null,
+          "median": null
+        },
+        {
+          "tp": 3,
+          "detected": 25,
+          "reference": 5,
+          "precision": 0.12,
+          "recall": 0.6,
+          "f1": 0.2,
+          "mae": 1764.7467876039307,
+          "median": 1544.2403628117916
+        }
+      ]
+    },
+    {
+      "id": "wrap_your_troubles_in_dreams",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 9,
+          "reference": 4,
+          "precision": 0.1111111111111111,
+          "recall": 0.25,
+          "f1": 0.15384615384615385,
+          "mae": 365.75963718821924,
+          "median": 365.75963718821924
+        },
+        {
+          "tp": 1,
+          "detected": 9,
+          "reference": 4,
+          "precision": 0.1111111111111111,
+          "recall": 0.25,
+          "f1": 0.15384615384615385,
+          "mae": 365.75963718821924,
+          "median": 365.75963718821924
+        }
+      ],
+      "combined": [
+        {
+          "tp": 2,
+          "detected": 13,
+          "reference": 4,
+          "precision": 0.15384615384615385,
+          "recall": 0.5,
+          "f1": 0.23529411764705882,
+          "mae": 235.00000000000654,
+          "median": 365.75963718821924
+        },
+        {
+          "tp": 3,
+          "detected": 13,
+          "reference": 4,
+          "precision": 0.23076923076923078,
+          "recall": 0.75,
+          "f1": 0.35294117647058826,
+          "mae": 1061.9198790627374,
+          "median": 365.75963718821924
+        }
+      ]
+    },
+    {
+      "id": "wrappin_it_up",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 10,
+          "reference": 4,
+          "precision": 0.1,
+          "recall": 0.25,
+          "f1": 0.14285714285714285,
+          "mae": 435.7596371882089,
+          "median": 435.7596371882089
+        },
+        {
+          "tp": 1,
+          "detected": 10,
+          "reference": 4,
+          "precision": 0.1,
+          "recall": 0.25,
+          "f1": 0.14285714285714285,
+          "mae": 435.7596371882089,
+          "median": 435.7596371882089
+        }
+      ],
+      "combined": [
+        {
+          "tp": 2,
+          "detected": 13,
+          "reference": 4,
+          "precision": 0.15384615384615385,
+          "recall": 0.5,
+          "f1": 0.23529411764705882,
+          "mae": 59.240362811786795,
+          "median": 64.24036281179113
+        },
+        {
+          "tp": 2,
+          "detected": 13,
+          "reference": 4,
+          "precision": 0.15384615384615385,
+          "recall": 0.5,
+          "f1": 0.23529411764705882,
+          "mae": 59.240362811786795,
+          "median": 64.24036281179113
+        }
+      ]
+    },
+    {
+      "id": "you_d_be_so_nice_to_come_home_to",
+      "base": [
+        {
+          "tp": 1,
+          "detected": 11,
+          "reference": 4,
+          "precision": 0.09090909090909091,
+          "recall": 0.25,
+          "f1": 0.13333333333333333,
+          "mae": 14.240362811790419,
+          "median": 14.240362811790419
+        },
+        {
+          "tp": 2,
+          "detected": 11,
+          "reference": 4,
+          "precision": 0.18181818181818182,
+          "recall": 0.5,
+          "f1": 0.26666666666666666,
+          "mae": 609.9999999999994,
+          "median": 1205.7596371882084
+        }
+      ],
+      "combined": [
+        {
+          "tp": 1,
+          "detected": 14,
+          "reference": 4,
+          "precision": 0.07142857142857142,
+          "recall": 0.25,
+          "f1": 0.1111111111111111,
+          "mae": 264.2403628117904,
+          "median": 264.2403628117904
+        },
+        {
+          "tp": 2,
+          "detected": 14,
+          "reference": 4,
+          "precision": 0.14285714285714285,
+          "recall": 0.5,
+          "f1": 0.2222222222222222,
+          "mae": 734.9999999999994,
+          "median": 1205.7596371882084
+        }
+      ]
+    }
+  ]
+}

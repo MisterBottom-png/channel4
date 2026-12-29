@@ -1,0 +1,263 @@
+[
+  {
+    "engine": "chromium",
+    "browser": "156.0.8078.79",
+    "sampleRate": 48000,
+    "tracks": {
+      "afterglow.mp3": {
+        "native": {
+          "duration": 105,
+          "frames": 5040000,
+          "offset": {
+            "samples": 0,
+            "ms": 0,
+            "correlation": 0.9999999999996384
+          }
+        },
+        "game": {
+          "duration": 105,
+          "frames": 5040000,
+          "offset": {
+            "samples": 0,
+            "ms": 0,
+            "correlation": 0.9999999999996384
+          }
+        }
+      },
+      "ember.mp3": {
+        "native": {
+          "duration": 52,
+          "frames": 2496000,
+          "offset": {
+            "samples": 0,
+            "ms": 0,
+            "correlation": 0.9999999999996079
+          }
+        },
+        "game": {
+          "duration": 52,
+          "frames": 2496000,
+          "offset": {
+            "samples": 0,
+            "ms": 0,
+            "correlation": 0.9999999999996079
+          }
+        }
+      },
+      "lag44.mp3": {
+        "native": {
+          "duration": 7.582979166666667,
+          "frames": 363983,
+          "offset": {
+            "samples": 0,
+            "ms": 0,
+            "correlation": 0.9999998950352086
+          }
+        },
+        "game": {
+          "duration": 7.582979166666667,
+          "frames": 363983,
+          "offset": {
+            "samples": 0,
+            "ms": 0,
+            "correlation": 0.9999998950352086
+          }
+        }
+      },
+      "lag48.mp3": {
+        "native": {
+          "duration": 7.583,
+          "frames": 363984,
+          "offset": {
+            "samples": 0,
+            "ms": 0,
+            "correlation": 0.9999999999994439
+          }
+        },
+        "game": {
+          "duration": 7.583,
+          "frames": 363984,
+          "offset": {
+            "samples": 0,
+            "ms": 0,
+            "correlation": 0.9999999999994439
+          }
+        }
+      }
+    }
+  },
+  {
+    "engine": "firefox",
+    "browser": "153.0",
+    "sampleRate": 48000,
+    "tracks": {
+      "afterglow.mp3": {
+        "native": {
+          "duration": 105,
+          "frames": 5040000,
+          "offset": {
+            "samples": 0,
+            "ms": 0,
+            "correlation": 0.9999999929894074
+          }
+        },
+        "game": {
+          "duration": 105,
+          "frames": 5040000,
+          "offset": {
+            "samples": 0,
+            "ms": 0,
+            "correlation": 0.9999999929894074
+          }
+        }
+      },
+      "ember.mp3": {
+        "native": {
+          "duration": 52,
+          "frames": 2496000,
+          "offset": {
+            "samples": 0,
+            "ms": 0,
+            "correlation": 0.9999999948585622
+          }
+        },
+        "game": {
+          "duration": 52,
+          "frames": 2496000,
+          "offset": {
+            "samples": 0,
+            "ms": 0,
+            "correlation": 0.9999999948585622
+          }
+        }
+      },
+      "lag44.mp3": {
+        "native": {
+          "duration": 7.583,
+          "frames": 363984,
+          "offset": {
+            "samples": 0,
+            "ms": 0,
+            "correlation": 0.9999998986056532
+          }
+        },
+        "game": {
+          "duration": 7.583,
+          "frames": 363984,
+          "offset": {
+            "samples": 0,
+            "ms": 0,
+            "correlation": 0.9999998986056532
+          }
+        }
+      },
+      "lag48.mp3": {
+        "native": {
+          "duration": 7.583,
+          "frames": 363984,
+          "offset": {
+            "samples": 0,
+            "ms": 0,
+            "correlation": 0.9999998888527964
+          }
+        },
+        "game": {
+          "duration": 7.583,
+          "frames": 363984,
+          "offset": {
+            "samples": 0,
+            "ms": 0,
+            "correlation": 0.9999998888527964
+          }
+        }
+      }
+    }
+  },
+  {
+    "engine": "webkit",
+    "browser": "26.5",
+    "sampleRate": 48000,
+    "tracks": {
+      "afterglow.mp3": {
+        "native": {
+          "duration": 105.024,
+          "frames": 5041152,
+          "offset": {
+            "samples": 1105,
+            "ms": 23.020833333333332,
+            "correlation": 0.9999999965710645
+          }
+        },
+        "game": {
+          "duration": 105,
+          "frames": 5040000,
+          "offset": {
+            "samples": 0,
+            "ms": 0,
+            "correlation": 0.9999999965710645
+          }
+        }
+      },
+      "ember.mp3": {
+        "native": {
+          "duration": 52.032,
+          "frames": 2497536,
+          "offset": {
+            "samples": 1105,
+            "ms": 23.020833333333332,
+            "correlation": 0.9999999974800471
+          }
+        },
+        "game": {
+          "duration": 52,
+          "frames": 2496000,
+          "offset": {
+            "samples": 0,
+            "ms": 0,
+            "correlation": 0.9999999974800471
+          }
+        }
+      },
+      "lag44.mp3": {
+        "native": {
+          "duration": 7.62775,
+          "frames": 366132,
+          "offset": {
+            "samples": 1203,
+            "ms": 25.0625,
+            "correlation": 0.9971384961232033
+          }
+        },
+        "game": {
+          "duration": 7.583,
+          "frames": 363984,
+          "offset": {
+            "samples": 0,
+            "ms": 0,
+            "correlation": 0.9971384961232033
+          }
+        }
+      },
+      "lag48.mp3": {
+        "native": {
+          "duration": 7.608,
+          "frames": 365184,
+          "offset": {
+            "samples": 1105,
+            "ms": 23.020833333333332,
+            "correlation": 0.9999999479879623
+          }
+        },
+        "game": {
+          "duration": 7.583,
+          "frames": 363984,
+          "offset": {
+            "samples": 0,
+            "ms": 0,
+            "correlation": 0.9999999479879623
+          }
+        }
+      }
+    }
+  }
+]

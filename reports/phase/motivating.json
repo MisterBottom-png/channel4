@@ -1,0 +1,1915 @@
+{
+  "set": "development",
+  "sha": "68df59f7fe7b2a856b5b72481fba524c440fd3885d8c4b4920a939a0ff7eaf0e",
+  "browser": "156.0.8078.79",
+  "source": {
+    "src/analysis.ts": "be34230933ec923fa807bcb642958999e899811f3d32012736af94e029d807c5",
+    "src/analyzer.worker.ts": "7fc5dee2aceebbb50286ac353ebd0380d4b10b48644b73cbedc088271734b0e8",
+    "src/audit.ts": "c9d75d2c59ad63bba7d7ccec540263b4e5b25c3f29f0a598ad315e52742cb178",
+    "src/beat.worker.ts": "99a9e1a2b5dbbd121132850105889f70fe4f8caba60efab3d92447351349f4f2",
+    "src/catalog.ts": "5d7342adc3f684c6c8530277601a2077ee658e4f38449d6fb670aaa65c9e49c4",
+    "src/course.ts": "a257782e15f2ebf532927c5afb34bd3667ea449bcd68d218c9e28b40a5fbc9ae",
+    "src/interface.ts": "820bd99d9cfc7fbdf110be7478d3534f9faec6bcbc7a5db8ddf042b27e32314f",
+    "src/main.ts": "c7beaa4af2d8c1ae0147714a9b16c11a5131143f62154ac543d916a6ab9539ab",
+    "src/math.ts": "a1e8d1925ca49d4a6ef2eaa72c8e4d474415225615990aa8249251c3bc235f29",
+    "src/motion.ts": "65739fde8e4e2929208df2edee735901a957e5f6d2f33eb9d44ae8b93036acc8",
+    "src/physics.ts": "92d8789fd51c2a9942b5e31f139f57f2b9dfc73a31ac433fd20d3f49ee71a960",
+    "src/prepare.ts": "841c131f783dd14dc9683cd5300371c09ce1c7e421c3c59e02889f3189631b9f",
+    "src/ride-log.ts": "4d9ebc3b6a634ac165c7807bb70effa9e27891debd82d0b9b082c211985d822d",
+    "src/song-map.ts": "f3a638b8f30e518038795fd8c9831f88e0675b3363862bcdceb3e48c29ea6571",
+    "src/song-plot.ts": "9db87c8b4ed5af09771b0b347d997d124ea0488aa56d7c364eb2268bc8efc97d",
+    "src/sound.ts": "b338ace10ce35acc0d5f85c9b3aaaa697a1fc83395272cfb9e04d189993d2e54",
+    "src/spectrum.ts": "d59c94c6519c31eaef4fce9284393e6bed1bb0504db54db5992260d2c7494c40",
+    "src/swell.ts": "9bcd6784231b332d9dd665817709911e26ce1a8fcf7d65873eacf1a34654bae3",
+    "src/terrain.ts": "d812b63d240b0d2000408c69f25a24fba5fb54bd841f98ab9e31be39b2682649",
+    "src/music/beat-model.ts": "b6d1139366f479522db9d3450a1e9940a5a74bd9951246cb02ea5512b8b2504d",
+    "src/music/boundary.json": "199a5da421bcc3f7c186ed4016304ba76705ac77ccd07268c82f8bfb00794a96",
+    "src/music/context.ts": "d2dc9469770b5790297c2348f1ff990770b812ab3d2a6f54045f953e41321ef2",
+    "src/music/curves.ts": "d129761ca5a9ec0290ae3ba7c7c0c1db6acae9c5dc7d2cde30e147bb10bcaafe",
+    "src/music/features.ts": "4b7c611ba1cd8a8aa313f4be6eef85239351baf998ca3552b545542e1b50dad7",
+    "src/music/form-input.ts": "43493287871b0a4d0b3789ded63840d796730ac26c6caea11b25c69a1d8cd080",
+    "src/music/form-model.ts": "5a40b083b0b1674ec292f723922e1866a6100eeeda15b045d60963d655d862fb",
+    "src/music/form.ts": "1af71ecbce1f3ea09b46e4deee13609074e3618dbbe08c3e8662076d91e5b54f",
+    "src/music/inference.ts": "67e5217e5236b8730489f858625c8649405e9f37e97bdc3ecee00bbc1b2bb9e7",
+    "src/music/infill.ts": "00e4b334d25b686530d548eca729422475c9dc7e47747fdb0d844585a06d4e04",
+    "src/music/input.ts": "fe7c76b8ccb8559d828e81f6b5586243b1b8ac4ccb2d257d2bfb1eb3cbd2a2d3",
+    "src/music/locking.ts": "9ac364fada45a692e65d671a5758badd36602a42a20288a7b12d9a2fa3a2bd4c",
+    "src/music/measure.ts": "fbf4c7c287f43aabbbc08ed5416cd760a3d673ddc62d19b066b92c0af30f7e2e",
+    "src/music/mel.ts": "3ef2bbbc17e768da1da9155bbbf0b8343dac4185fb70fb59f83d4301c8b8984c",
+    "src/music/mp3.ts": "d9f13c1771af94c976ca818d5ca91470dbf08ef930bb88c42a0b96a50a10da11",
+    "src/music/pulse.ts": "c03132604e88a799b416dc37b4e3eb6f0440779286554ca970e4ced5d1c302cf",
+    "src/music/recurrence.ts": "bcc4184c4218d7a453d3c2b5b21492b7c230a84d0d51e1fc92d70b34ece8a40d",
+    "src/music/structure.ts": "db6a590a65835f310b6e204676d10d5ddccd32798601fb2ac80f71c69afb33c8",
+    "src/music/tracker.ts": "e8de78bda444171c34bb0190d2c4843a5cbc6509982da4d86bd5c920ba6b64c7",
+    "engine/beat.wasm": "66bc13cb6c84138bb09c060a8c5fd6e205861fd98d8302f59b8ddfe4101a0430",
+    "engine/filter.bin": "65387722598d206ba1bd739c79bf8b9821592558b53875d85c5d0abac7079f63",
+    "engine/library.bin": "8b8c768d19f513b22f2948e667965debda4fd6655f281f18d3bd1ae5fa066871",
+    "engine/library.json": "6becc1b5bdddf3279a2d60409ff7ce0b1b48c4ef436e5c37ee9ec507a9610e98",
+    "engine/small0-a.bin": "f137f5f5aae98ce10bef096e2422848ee550ae26605eec9b121dbdef4bdae2d1",
+    "engine/small0-b.bin": "6f65abdd8e311a517107c485fb1d5cfbd69e7ca2ba569f0980a143708cf8a973"
+  },
+  "changes": [
+    "src/music/measure.ts"
+  ],
+  "tested": 18,
+  "changedBars": [
+    "both",
+    "swing",
+    "space"
+  ],
+  "changedCrests": [
+    "both",
+    "swing",
+    "space"
+  ],
+  "systems": {
+    "before": {
+      "total": {
+        "n": 18,
+        "beat": {
+          "tp": 2240,
+          "detected": 2307,
+          "reference": 2263,
+          "precision": 0.9709579540528825,
+          "recall": 0.9898365002209456,
+          "f1": 0.9803063457330415,
+          "mae": 2.8020171907286824,
+          "median": 2.108843537413918
+        },
+        "bar": {
+          "tp": 407,
+          "detected": 492,
+          "reference": 527,
+          "precision": 0.8272357723577236,
+          "recall": 0.7722960151802657,
+          "f1": 0.7988223748773308,
+          "mae": 3.0208641068632867,
+          "median": 2.52411874783931
+        },
+        "board": {
+          "tp": 189,
+          "detected": 273,
+          "reference": 527,
+          "precision": 0.6923076923076923,
+          "recall": 0.3586337760910816,
+          "f1": 0.4725,
+          "mae": 3.4886049716682885,
+          "median": 3.0313923385811847
+        },
+        "meter": 0.8852132477091241
+      },
+      "groups": {
+        "Tempo": {
+          "n": 5,
+          "beat": {
+            "tp": 556,
+            "detected": 611,
+            "reference": 579,
+            "precision": 0.9099836333878887,
+            "recall": 0.9602763385146805,
+            "f1": 0.934453781512605,
+            "mae": 4.006832459695781,
+            "median": 2.4602617179958486
+          },
+          "bar": {
+            "tp": 130,
+            "detected": 141,
+            "reference": 154,
+            "precision": 0.9219858156028369,
+            "recall": 0.8441558441558441,
+            "f1": 0.8813559322033898,
+            "mae": 3.381279913288993,
+            "median": 2.857865314091157
+          },
+          "board": {
+            "tp": 64,
+            "detected": 89,
+            "reference": 154,
+            "precision": 0.7191011235955056,
+            "recall": 0.4155844155844156,
+            "f1": 0.5267489711934157,
+            "mae": 3.4947522736161263,
+            "median": 2.286053472197125
+          },
+          "meter": 0.8347762545240479
+        },
+        "Meter change": {
+          "n": 3,
+          "beat": {
+            "tp": 476,
+            "detected": 478,
+            "reference": 476,
+            "precision": 0.99581589958159,
+            "recall": 1,
+            "f1": 0.9979035639412998,
+            "mae": 2.1511678963673413,
+            "median": 1.9016895972292502
+          },
+          "bar": {
+            "tp": 78,
+            "detected": 101,
+            "reference": 106,
+            "precision": 0.7722772277227723,
+            "recall": 0.7358490566037735,
+            "f1": 0.7536231884057971,
+            "mae": 2.0147679256721607,
+            "median": 1.816364037473761
+          },
+          "board": {
+            "tp": 34,
+            "detected": 56,
+            "reference": 106,
+            "precision": 0.6071428571428571,
+            "recall": 0.32075471698113206,
+            "f1": 0.41975308641975306,
+            "mae": 3.2615744214061375,
+            "median": 3.254612867252149
+          },
+          "meter": 0.8735876314513873
+        },
+        "Odd": {
+          "n": 4,
+          "beat": {
+            "tp": 664,
+            "detected": 668,
+            "reference": 664,
+            "precision": 0.9940119760479041,
+            "recall": 1,
+            "f1": 0.996996996996997,
+            "mae": 2.1922276133117977,
+            "median": 1.9117273205822016
+          },
+          "bar": {
+            "tp": 100,
+            "detected": 100,
+            "reference": 100,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 2.2478509274471317,
+            "median": 2.1854004459846976
+          },
+          "board": {
+            "tp": 47,
+            "detected": 58,
+            "reference": 100,
+            "precision": 0.8103448275862069,
+            "recall": 0.47,
+            "f1": 0.5949367088607594,
+            "mae": 3.243350102889184,
+            "median": 3.256644494175731
+          },
+          "meter": 0.999807822496849
+        },
+        "Subdivision": {
+          "n": 3,
+          "beat": {
+            "tp": 231,
+            "detected": 234,
+            "reference": 231,
+            "precision": 0.9871794871794872,
+            "recall": 1,
+            "f1": 0.9935483870967742,
+            "mae": 3.4005518447875454,
+            "median": 3.3954648526055564
+          },
+          "bar": {
+            "tp": 57,
+            "detected": 80,
+            "reference": 80,
+            "precision": 0.7125,
+            "recall": 0.7125,
+            "f1": 0.7125,
+            "mae": 5.088239326090576,
+            "median": 5.606541795796005
+          },
+          "board": {
+            "tp": 22,
+            "detected": 33,
+            "reference": 80,
+            "precision": 0.6666666666666666,
+            "recall": 0.275,
+            "f1": 0.3893805309734513,
+            "mae": 5.022446726783485,
+            "median": 5.956894041982963
+          },
+          "meter": 0.9963196510153053
+        },
+        "Texture": {
+          "n": 3,
+          "beat": {
+            "tp": 313,
+            "detected": 316,
+            "reference": 313,
+            "precision": 0.990506329113924,
+            "recall": 1,
+            "f1": 0.9952305246422893,
+            "mae": 2.503505206343749,
+            "median": 1.87965998858175
+          },
+          "bar": {
+            "tp": 42,
+            "detected": 70,
+            "reference": 87,
+            "precision": 0.6,
+            "recall": 0.4827586206896552,
+            "f1": 0.535031847133758,
+            "mae": 2.8085397674162578,
+            "median": 2.5847669847962607
+          },
+          "board": {
+            "tp": 22,
+            "detected": 37,
+            "reference": 87,
+            "precision": 0.5945945945945946,
+            "recall": 0.25287356321839083,
+            "f1": 0.3548387096774194,
+            "mae": 2.8116991355017116,
+            "median": 2.779019173994257
+          },
+          "meter": 0.7394759462514341
+        }
+      },
+      "items": {
+        "rise": {
+          "n": 1,
+          "beat": {
+            "tp": 108,
+            "detected": 108,
+            "reference": 108,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 3.081690058882037,
+            "median": 1.9674107931919593
+          },
+          "bar": {
+            "tp": 27,
+            "detected": 27,
+            "reference": 27,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 2.569078307633858,
+            "median": 1.6873293506876053
+          },
+          "board": {
+            "tp": 13,
+            "detected": 18,
+            "reference": 27,
+            "precision": 0.7222222222222222,
+            "recall": 0.48148148148148145,
+            "f1": 0.5777777777777777,
+            "mae": 3.238906831732037,
+            "median": 2.4400427664588165
+          },
+          "meter": 0.9999998867534361
+        },
+        "fall": {
+          "n": 1,
+          "beat": {
+            "tp": 105,
+            "detected": 106,
+            "reference": 105,
+            "precision": 0.9905660377358491,
+            "recall": 1,
+            "f1": 0.995260663507109,
+            "mae": 4.3605038137264085,
+            "median": 3.854875283447079
+          },
+          "bar": {
+            "tp": 35,
+            "detected": 35,
+            "reference": 35,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 4.3420453409876005,
+            "median": 4.136662212900433
+          },
+          "board": {
+            "tp": 12,
+            "detected": 14,
+            "reference": 35,
+            "precision": 0.8571428571428571,
+            "recall": 0.34285714285714286,
+            "f1": 0.4897959183673469,
+            "mae": 2.994782170252249,
+            "median": 2.976327559174763
+          },
+          "meter": 0.9998239359665565
+        },
+        "steps": {
+          "n": 1,
+          "beat": {
+            "tp": 150,
+            "detected": 151,
+            "reference": 150,
+            "precision": 0.9933774834437086,
+            "recall": 1,
+            "f1": 0.9966777408637874,
+            "mae": 2.344857175295417,
+            "median": 2.1559931064842885
+          },
+          "bar": {
+            "tp": 30,
+            "detected": 30,
+            "reference": 30,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 2.358545014285915,
+            "median": 1.7522048085183428
+          },
+          "board": {
+            "tp": 23,
+            "detected": 25,
+            "reference": 30,
+            "precision": 0.92,
+            "recall": 0.7666666666666667,
+            "f1": 0.8363636363636363,
+            "mae": 2.686263233543441,
+            "median": 1.7908395788737153
+          },
+          "meter": 0.9999656434253286
+        },
+        "flex": {
+          "n": 1,
+          "beat": {
+            "tp": 73,
+            "detected": 126,
+            "reference": 96,
+            "precision": 0.5793650793650794,
+            "recall": 0.7604166666666666,
+            "f1": 0.6576576576576577,
+            "mae": 11.672340972619427,
+            "median": 9.252158443944225
+          },
+          "bar": {
+            "tp": 8,
+            "detected": 19,
+            "reference": 32,
+            "precision": 0.42105263157894735,
+            "recall": 0.25,
+            "f1": 0.3137254901960784,
+            "mae": 9.098420110689066,
+            "median": 10.950549897692952
+          },
+          "board": {
+            "tp": 6,
+            "detected": 14,
+            "reference": 32,
+            "precision": 0.42857142857142855,
+            "recall": 0.1875,
+            "f1": 0.2608695652173913,
+            "mae": 9.21865052562243,
+            "median": 9.745831605066257
+          },
+          "meter": 0
+        },
+        "tempo": {
+          "n": 1,
+          "beat": {
+            "tp": 120,
+            "detected": 120,
+            "reference": 120,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 1.9442829457899165,
+            "median": 1.7401360544226918
+          },
+          "bar": {
+            "tp": 30,
+            "detected": 30,
+            "reference": 30,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 2.4895325390933025,
+            "median": 3.309140367569796
+          },
+          "board": {
+            "tp": 10,
+            "detected": 18,
+            "reference": 30,
+            "precision": 0.5555555555555556,
+            "recall": 0.3333333333333333,
+            "f1": 0.4166666666666667,
+            "mae": 2.852501313065492,
+            "median": 2.286053472197125
+          },
+          "meter": 0.9999998979591836
+        },
+        "meter": {
+          "n": 1,
+          "beat": {
+            "tp": 143,
+            "detected": 144,
+            "reference": 143,
+            "precision": 0.9930555555555556,
+            "recall": 1,
+            "f1": 0.9965156794425087,
+            "mae": 1.5374335103929697,
+            "median": 1.3394880605943627
+          },
+          "bar": {
+            "tp": 38,
+            "detected": 41,
+            "reference": 39,
+            "precision": 0.926829268292683,
+            "recall": 0.9743589743589743,
+            "f1": 0.95,
+            "mae": 1.5439402037720653,
+            "median": 1.4742766918764971
+          },
+          "board": {
+            "tp": 16,
+            "detected": 21,
+            "reference": 39,
+            "precision": 0.7619047619047619,
+            "recall": 0.41025641025641024,
+            "f1": 0.5333333333333333,
+            "mae": 2.9127748188015614,
+            "median": 3.254612867252149
+          },
+          "meter": 0.9230319150039977
+        },
+        "short": {
+          "n": 1,
+          "beat": {
+            "tp": 209,
+            "detected": 210,
+            "reference": 209,
+            "precision": 0.9952380952380953,
+            "recall": 1,
+            "f1": 0.9976133651551312,
+            "mae": 2.112280284714031,
+            "median": 1.9497372768597643
+          },
+          "bar": {
+            "tp": 33,
+            "detected": 33,
+            "reference": 33,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 2.521233232227834,
+            "median": 2.108095476145877
+          },
+          "board": {
+            "tp": 12,
+            "detected": 19,
+            "reference": 33,
+            "precision": 0.631578947368421,
+            "recall": 0.36363636363636365,
+            "f1": 0.46153846153846156,
+            "mae": 3.1210111091308037,
+            "median": 2.9764198383475104
+          },
+          "meter": 0.9998718432845045
+        },
+        "both": {
+          "n": 1,
+          "beat": {
+            "tp": 124,
+            "detected": 124,
+            "reference": 124,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 2.924486670801831,
+            "median": 2.5679322960243667
+          },
+          "bar": {
+            "tp": 7,
+            "detected": 27,
+            "reference": 34,
+            "precision": 0.25925925925925924,
+            "recall": 0.20588235294117646,
+            "f1": 0.22950819672131148,
+            "mae": 2.183067685081649,
+            "median": 1.4236996882068809
+          },
+          "board": {
+            "tp": 6,
+            "detected": 16,
+            "reference": 34,
+            "precision": 0.375,
+            "recall": 0.17647058823529413,
+            "f1": 0.24,
+            "mae": 4.47283331956901,
+            "median": 4.618770908084713
+          },
+          "meter": 0.6754478266553918
+        },
+        "asym": {
+          "n": 1,
+          "beat": {
+            "tp": 160,
+            "detected": 161,
+            "reference": 160,
+            "precision": 0.9937888198757764,
+            "recall": 1,
+            "f1": 0.9968847352024922,
+            "mae": 1.7345581847575589,
+            "median": 1.6053576132861735
+          },
+          "bar": {
+            "tp": 32,
+            "detected": 32,
+            "reference": 32,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 1.8373266291173116,
+            "median": 2.1854004459846976
+          },
+          "board": {
+            "tp": 14,
+            "detected": 15,
+            "reference": 32,
+            "precision": 0.9333333333333333,
+            "recall": 0.4375,
+            "f1": 0.5957446808510638,
+            "mae": 2.873054024596731,
+            "median": 3.2100332244668905
+          },
+          "meter": 0.9998366865340163
+        },
+        "switch": {
+          "n": 1,
+          "beat": {
+            "tp": 210,
+            "detected": 211,
+            "reference": 210,
+            "precision": 0.995260663507109,
+            "recall": 1,
+            "f1": 0.997624703087886,
+            "mae": 2.5233920828547043,
+            "median": 2.337104639110521
+          },
+          "bar": {
+            "tp": 30,
+            "detected": 30,
+            "reference": 30,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 2.959752418106551,
+            "median": 2.665786916164592
+          },
+          "board": {
+            "tp": 12,
+            "detected": 15,
+            "reference": 30,
+            "precision": 0.8,
+            "recall": 0.4,
+            "f1": 0.5333333333333333,
+            "mae": 3.146945053243829,
+            "median": 2.8936537618591274
+          },
+          "meter": 0.9998315953337302
+        },
+        "eleven": {
+          "n": 1,
+          "beat": {
+            "tp": 187,
+            "detected": 188,
+            "reference": 187,
+            "precision": 0.9946808510638298,
+            "recall": 1,
+            "f1": 0.9973333333333333,
+            "mae": 2.2236438396412215,
+            "median": 1.8820520226334736
+          },
+          "bar": {
+            "tp": 17,
+            "detected": 17,
+            "reference": 17,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 2.852910772886553,
+            "median": 2.9512193467908787
+          },
+          "board": {
+            "tp": 16,
+            "detected": 16,
+            "reference": 17,
+            "precision": 1,
+            "recall": 0.9411764705882353,
+            "f1": 0.9696969696969697,
+            "mae": 4.12339286682728,
+            "median": 4.231280070946752
+          },
+          "meter": 0.9997501817548154
+        },
+        "pickup": {
+          "n": 1,
+          "beat": {
+            "tp": 107,
+            "detected": 108,
+            "reference": 107,
+            "precision": 0.9907407407407407,
+            "recall": 1,
+            "f1": 0.9953488372093023,
+            "mae": 2.171739161359126,
+            "median": 1.6515481594296944
+          },
+          "bar": {
+            "tp": 21,
+            "detected": 21,
+            "reference": 21,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 1.3665992824138729,
+            "median": 1.2849806874228875
+          },
+          "board": {
+            "tp": 5,
+            "detected": 12,
+            "reference": 21,
+            "precision": 0.4166666666666667,
+            "recall": 0.23809523809523808,
+            "f1": 0.30303030303030304,
+            "mae": 1.6954143966549928,
+            "median": 1.9785052976857287
+          },
+          "meter": 0.9998104407174527
+        },
+        "compound": {
+          "n": 1,
+          "beat": {
+            "tp": 64,
+            "detected": 65,
+            "reference": 64,
+            "precision": 0.9846153846153847,
+            "recall": 1,
+            "f1": 0.9922480620155039,
+            "mae": 4.523008786847532,
+            "median": 5.606802721086268
+          },
+          "bar": {
+            "tp": 32,
+            "detected": 32,
+            "reference": 32,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 5.650575658445592,
+            "median": 5.60701863295332
+          },
+          "board": {
+            "tp": 10,
+            "detected": 10,
+            "reference": 32,
+            "precision": 1,
+            "recall": 0.3125,
+            "f1": 0.47619047619047616,
+            "mae": 6.105510638880629,
+            "median": 6.149058235962457
+          },
+          "meter": 0.9998248604495508
+        },
+        "nine": {
+          "n": 1,
+          "beat": {
+            "tp": 75,
+            "detected": 76,
+            "reference": 75,
+            "precision": 0.9868421052631579,
+            "recall": 1,
+            "f1": 0.9933774834437086,
+            "mae": 3.9919939531366997,
+            "median": 3.9229024943310264
+          },
+          "bar": {
+            "tp": 25,
+            "detected": 25,
+            "reference": 25,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 4.368448820676157,
+            "median": 5.011290184764761
+          },
+          "board": {
+            "tp": 12,
+            "detected": 12,
+            "reference": 25,
+            "precision": 1,
+            "recall": 0.48,
+            "f1": 0.6486486486486487,
+            "mae": 4.119893466702533,
+            "median": 4.088105135849673
+          },
+          "meter": 0.9998472645431442
+        },
+        "swing": {
+          "n": 1,
+          "beat": {
+            "tp": 92,
+            "detected": 93,
+            "reference": 92,
+            "precision": 0.989247311827957,
+            "recall": 1,
+            "f1": 0.9945945945945946,
+            "mae": 2.137558340243787,
+            "median": 1.9210309444375184
+          },
+          "bar": {
+            "tp": 0,
+            "detected": 23,
+            "reference": 23,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "mae": null,
+            "median": null
+          },
+          "board": {
+            "tp": 0,
+            "detected": 11,
+            "reference": 23,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "mae": null,
+            "median": null
+          },
+          "meter": 0.9891434518355763
+        },
+        "space": {
+          "n": 1,
+          "beat": {
+            "tp": 112,
+            "detected": 113,
+            "reference": 112,
+            "precision": 0.9911504424778761,
+            "recall": 1,
+            "f1": 0.9955555555555555,
+            "mae": 2.549393944490467,
+            "median": 1.5988993726345768
+          },
+          "bar": {
+            "tp": 0,
+            "detected": 28,
+            "reference": 28,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "mae": null,
+            "median": null
+          },
+          "board": {
+            "tp": 1,
+            "detected": 15,
+            "reference": 28,
+            "precision": 0.06666666666666667,
+            "recall": 0.03571428571428571,
+            "f1": 0.046511627906976744,
+            "mae": 1.3559558569440355,
+            "median": 1.3559558569440355
+          },
+          "meter": 0.9910263022672322
+        },
+        "counter": {
+          "n": 1,
+          "beat": {
+            "tp": 96,
+            "detected": 97,
+            "reference": 96,
+            "precision": 0.9896907216494846,
+            "recall": 1,
+            "f1": 0.9948186528497409,
+            "mae": 2.8240096939298227,
+            "median": 2.738515460837476
+          },
+          "bar": {
+            "tp": 24,
+            "detected": 24,
+            "reference": 24,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 3.1688889021997553,
+            "median": 2.7637099354720362
+          },
+          "board": {
+            "tp": 11,
+            "detected": 12,
+            "reference": 24,
+            "precision": 0.9166666666666666,
+            "recall": 0.4583333333333333,
+            "f1": 0.6111111111111112,
+            "mae": 3.461678184175925,
+            "median": 3.0642743340942857
+          },
+          "meter": 0.9999911178892347
+        },
+        "drift": {
+          "n": 1,
+          "beat": {
+            "tp": 105,
+            "detected": 106,
+            "reference": 105,
+            "precision": 0.9905660377358491,
+            "recall": 1,
+            "f1": 0.995260663507109,
+            "mae": 2.161524544622843,
+            "median": 1.8011231012859952
+          },
+          "bar": {
+            "tp": 18,
+            "detected": 18,
+            "reference": 35,
+            "precision": 1,
+            "recall": 0.5142857142857142,
+            "f1": 0.6792452830188679,
+            "mae": 2.3280742543715944,
+            "median": 2.473148683300508
+          },
+          "board": {
+            "tp": 10,
+            "detected": 10,
+            "reference": 35,
+            "precision": 1,
+            "recall": 0.2857142857142857,
+            "f1": 0.4444444444444444,
+            "mae": 2.2422965098158443,
+            "median": 2.672714546072541
+          },
+          "meter": 0
+        }
+      },
+      "controller": {
+        "completed": 18,
+        "smooth": 272,
+        "miss": 0,
+        "perfect": 79,
+        "points": 340350,
+        "rate": 17.265761620581923,
+        "boostRate": 0,
+        "hold": 0.4201895690308668,
+        "presses": 291,
+        "boosts": 0,
+        "boostRequests": 0,
+        "contacts": {
+          "count": 272,
+          "top": 0,
+          "uphill": 0,
+          "phase": 0.44162124852753576
+        },
+        "lifts": {
+          "count": 0,
+          "top": 0,
+          "uphill": 0,
+          "phase": null
+        },
+        "regular": {
+          "count": 272,
+          "top": 0,
+          "uphill": 0,
+          "phase": 0.44162124852753576
+        },
+        "clock": {
+          "measured": 273,
+          "early": 267,
+          "onTime": 273,
+          "median": -0.7757587191434823,
+          "medianAbsolute": 0.7757587191434823,
+          "average": -0.8795313875955283,
+          "mae": 0.8940871105040379,
+          "p95": 2.004962447929159,
+          "max": 3.1850588350295084
+        },
+        "targets": 273,
+        "missing": 0
+      },
+      "finished": 180,
+      "required": 180,
+      "safeguards": {
+        "guards": {
+          "slope": 65,
+          "width": 56,
+          "pace": 1
+        },
+        "guardedCharts": 17,
+        "guardedWaves": 89,
+        "regularGrid": 0,
+        "smoothing": [
+          18,
+          0,
+          0
+        ],
+        "fallback": 0,
+        "suppressed": 0,
+        "retried": 0,
+        "attempts": 18
+      },
+      "decisions": {
+        "bar": {
+          "total": 492,
+          "aligned": 217,
+          "shifted": 13,
+          "unpaired": 262,
+          "sacrificed": 0
+        },
+        "phrase": {
+          "total": 159,
+          "aligned": 110,
+          "shifted": 0,
+          "unpaired": 49,
+          "sacrificed": 0
+        },
+        "release": {
+          "total": 6,
+          "aligned": 6,
+          "shifted": 0,
+          "unpaired": 0,
+          "sacrificed": 0
+        },
+        "section": {
+          "total": 14,
+          "aligned": 14,
+          "shifted": 0,
+          "unpaired": 0,
+          "sacrificed": 0
+        },
+        "arrival": {
+          "total": 10,
+          "aligned": 10,
+          "shifted": 0,
+          "unpaired": 0,
+          "sacrificed": 0
+        }
+      }
+    },
+    "candidate": {
+      "total": {
+        "n": 18,
+        "beat": {
+          "tp": 2240,
+          "detected": 2307,
+          "reference": 2263,
+          "precision": 0.9709579540528825,
+          "recall": 0.9898365002209456,
+          "f1": 0.9803063457330415,
+          "mae": 2.8020171907286824,
+          "median": 2.108843537413918
+        },
+        "bar": {
+          "tp": 482,
+          "detected": 496,
+          "reference": 527,
+          "precision": 0.9717741935483871,
+          "recall": 0.9146110056925996,
+          "f1": 0.9423264907135875,
+          "mae": 2.9431227834077,
+          "median": 2.4381178252568247
+        },
+        "board": {
+          "tp": 214,
+          "detected": 273,
+          "reference": 527,
+          "precision": 0.7838827838827839,
+          "recall": 0.4060721062618596,
+          "f1": 0.535,
+          "mae": 3.329720197275513,
+          "median": 2.9675331359300117
+        },
+        "meter": 0.900312083240356
+      },
+      "groups": {
+        "Tempo": {
+          "n": 5,
+          "beat": {
+            "tp": 556,
+            "detected": 611,
+            "reference": 579,
+            "precision": 0.9099836333878887,
+            "recall": 0.9602763385146805,
+            "f1": 0.934453781512605,
+            "mae": 4.006832459695781,
+            "median": 2.4602617179958486
+          },
+          "bar": {
+            "tp": 130,
+            "detected": 141,
+            "reference": 154,
+            "precision": 0.9219858156028369,
+            "recall": 0.8441558441558441,
+            "f1": 0.8813559322033898,
+            "mae": 3.381279913288993,
+            "median": 2.857865314091157
+          },
+          "board": {
+            "tp": 64,
+            "detected": 89,
+            "reference": 154,
+            "precision": 0.7191011235955056,
+            "recall": 0.4155844155844156,
+            "f1": 0.5267489711934157,
+            "mae": 3.4947522736161263,
+            "median": 2.286053472197125
+          },
+          "meter": 0.8347762545240479
+        },
+        "Meter change": {
+          "n": 3,
+          "beat": {
+            "tp": 476,
+            "detected": 478,
+            "reference": 476,
+            "precision": 0.99581589958159,
+            "recall": 1,
+            "f1": 0.9979035639412998,
+            "mae": 2.1511678963673413,
+            "median": 1.9016895972292502
+          },
+          "bar": {
+            "tp": 105,
+            "detected": 108,
+            "reference": 106,
+            "precision": 0.9722222222222222,
+            "recall": 0.9905660377358491,
+            "f1": 0.9813084112149533,
+            "mae": 2.3228002725879353,
+            "median": 1.9229963306912623
+          },
+          "board": {
+            "tp": 40,
+            "detected": 56,
+            "reference": 106,
+            "precision": 0.7142857142857143,
+            "recall": 0.37735849056603776,
+            "f1": 0.49382716049382713,
+            "mae": 3.2569834626622436,
+            "median": 2.9764198383475104
+          },
+          "meter": 0.9725659708340259
+        },
+        "Odd": {
+          "n": 4,
+          "beat": {
+            "tp": 664,
+            "detected": 668,
+            "reference": 664,
+            "precision": 0.9940119760479041,
+            "recall": 1,
+            "f1": 0.996996996996997,
+            "mae": 2.1922276133117977,
+            "median": 1.9117273205822016
+          },
+          "bar": {
+            "tp": 100,
+            "detected": 100,
+            "reference": 100,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 2.2478509274471317,
+            "median": 2.1854004459846976
+          },
+          "board": {
+            "tp": 47,
+            "detected": 58,
+            "reference": 100,
+            "precision": 0.8103448275862069,
+            "recall": 0.47,
+            "f1": 0.5949367088607594,
+            "mae": 3.243350102889184,
+            "median": 3.256644494175731
+          },
+          "meter": 0.999807822496849
+        },
+        "Subdivision": {
+          "n": 3,
+          "beat": {
+            "tp": 231,
+            "detected": 234,
+            "reference": 231,
+            "precision": 0.9871794871794872,
+            "recall": 1,
+            "f1": 0.9935483870967742,
+            "mae": 3.4005518447875454,
+            "median": 3.3954648526055564
+          },
+          "bar": {
+            "tp": 80,
+            "detected": 80,
+            "reference": 80,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 4.09473539236688,
+            "median": 5.605588121476046
+          },
+          "board": {
+            "tp": 32,
+            "detected": 33,
+            "reference": 80,
+            "precision": 0.9696969696969697,
+            "recall": 0.4,
+            "f1": 0.5663716814159292,
+            "mae": 4.025691473859352,
+            "median": 4.088105135849673
+          },
+          "meter": 0.999714877957012
+        },
+        "Texture": {
+          "n": 3,
+          "beat": {
+            "tp": 313,
+            "detected": 316,
+            "reference": 313,
+            "precision": 0.990506329113924,
+            "recall": 1,
+            "f1": 0.9952305246422893,
+            "mae": 2.503505206343749,
+            "median": 1.87965998858175
+          },
+          "bar": {
+            "tp": 67,
+            "detected": 67,
+            "reference": 87,
+            "precision": 1,
+            "recall": 0.7701149425287356,
+            "f1": 0.8701298701298701,
+            "mae": 2.727773733121569,
+            "median": 2.297543506233346
+          },
+          "board": {
+            "tp": 31,
+            "detected": 37,
+            "reference": 87,
+            "precision": 0.8378378378378378,
+            "recall": 0.3563218390804598,
+            "f1": 0.5,
+            "mae": 2.4953889096692645,
+            "median": 2.617235693605835
+          },
+          "meter": 0.7017328580152713
+        }
+      },
+      "items": {
+        "rise": {
+          "n": 1,
+          "beat": {
+            "tp": 108,
+            "detected": 108,
+            "reference": 108,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 3.081690058882037,
+            "median": 1.9674107931919593
+          },
+          "bar": {
+            "tp": 27,
+            "detected": 27,
+            "reference": 27,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 2.569078307633858,
+            "median": 1.6873293506876053
+          },
+          "board": {
+            "tp": 13,
+            "detected": 18,
+            "reference": 27,
+            "precision": 0.7222222222222222,
+            "recall": 0.48148148148148145,
+            "f1": 0.5777777777777777,
+            "mae": 3.238906831732037,
+            "median": 2.4400427664588165
+          },
+          "meter": 0.9999998867534361
+        },
+        "fall": {
+          "n": 1,
+          "beat": {
+            "tp": 105,
+            "detected": 106,
+            "reference": 105,
+            "precision": 0.9905660377358491,
+            "recall": 1,
+            "f1": 0.995260663507109,
+            "mae": 4.3605038137264085,
+            "median": 3.854875283447079
+          },
+          "bar": {
+            "tp": 35,
+            "detected": 35,
+            "reference": 35,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 4.3420453409876005,
+            "median": 4.136662212900433
+          },
+          "board": {
+            "tp": 12,
+            "detected": 14,
+            "reference": 35,
+            "precision": 0.8571428571428571,
+            "recall": 0.34285714285714286,
+            "f1": 0.4897959183673469,
+            "mae": 2.994782170252249,
+            "median": 2.976327559174763
+          },
+          "meter": 0.9998239359665565
+        },
+        "steps": {
+          "n": 1,
+          "beat": {
+            "tp": 150,
+            "detected": 151,
+            "reference": 150,
+            "precision": 0.9933774834437086,
+            "recall": 1,
+            "f1": 0.9966777408637874,
+            "mae": 2.344857175295417,
+            "median": 2.1559931064842885
+          },
+          "bar": {
+            "tp": 30,
+            "detected": 30,
+            "reference": 30,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 2.358545014285915,
+            "median": 1.7522048085183428
+          },
+          "board": {
+            "tp": 23,
+            "detected": 25,
+            "reference": 30,
+            "precision": 0.92,
+            "recall": 0.7666666666666667,
+            "f1": 0.8363636363636363,
+            "mae": 2.686263233543441,
+            "median": 1.7908395788737153
+          },
+          "meter": 0.9999656434253286
+        },
+        "flex": {
+          "n": 1,
+          "beat": {
+            "tp": 73,
+            "detected": 126,
+            "reference": 96,
+            "precision": 0.5793650793650794,
+            "recall": 0.7604166666666666,
+            "f1": 0.6576576576576577,
+            "mae": 11.672340972619427,
+            "median": 9.252158443944225
+          },
+          "bar": {
+            "tp": 8,
+            "detected": 19,
+            "reference": 32,
+            "precision": 0.42105263157894735,
+            "recall": 0.25,
+            "f1": 0.3137254901960784,
+            "mae": 9.098420110689066,
+            "median": 10.950549897692952
+          },
+          "board": {
+            "tp": 6,
+            "detected": 14,
+            "reference": 32,
+            "precision": 0.42857142857142855,
+            "recall": 0.1875,
+            "f1": 0.2608695652173913,
+            "mae": 9.21865052562243,
+            "median": 9.745831605066257
+          },
+          "meter": 0
+        },
+        "tempo": {
+          "n": 1,
+          "beat": {
+            "tp": 120,
+            "detected": 120,
+            "reference": 120,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 1.9442829457899165,
+            "median": 1.7401360544226918
+          },
+          "bar": {
+            "tp": 30,
+            "detected": 30,
+            "reference": 30,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 2.4895325390933025,
+            "median": 3.309140367569796
+          },
+          "board": {
+            "tp": 10,
+            "detected": 18,
+            "reference": 30,
+            "precision": 0.5555555555555556,
+            "recall": 0.3333333333333333,
+            "f1": 0.4166666666666667,
+            "mae": 2.852501313065492,
+            "median": 2.286053472197125
+          },
+          "meter": 0.9999998979591836
+        },
+        "meter": {
+          "n": 1,
+          "beat": {
+            "tp": 143,
+            "detected": 144,
+            "reference": 143,
+            "precision": 0.9930555555555556,
+            "recall": 1,
+            "f1": 0.9965156794425087,
+            "mae": 1.5374335103929697,
+            "median": 1.3394880605943627
+          },
+          "bar": {
+            "tp": 38,
+            "detected": 41,
+            "reference": 39,
+            "precision": 0.926829268292683,
+            "recall": 0.9743589743589743,
+            "f1": 0.95,
+            "mae": 1.5439402037720653,
+            "median": 1.4742766918764971
+          },
+          "board": {
+            "tp": 16,
+            "detected": 21,
+            "reference": 39,
+            "precision": 0.7619047619047619,
+            "recall": 0.41025641025641024,
+            "f1": 0.5333333333333333,
+            "mae": 2.9127748188015614,
+            "median": 3.254612867252149
+          },
+          "meter": 0.9230319150039977
+        },
+        "short": {
+          "n": 1,
+          "beat": {
+            "tp": 209,
+            "detected": 210,
+            "reference": 209,
+            "precision": 0.9952380952380953,
+            "recall": 1,
+            "f1": 0.9976133651551312,
+            "mae": 2.112280284714031,
+            "median": 1.9497372768597643
+          },
+          "bar": {
+            "tp": 33,
+            "detected": 33,
+            "reference": 33,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 2.521233232227834,
+            "median": 2.108095476145877
+          },
+          "board": {
+            "tp": 12,
+            "detected": 19,
+            "reference": 33,
+            "precision": 0.631578947368421,
+            "recall": 0.36363636363636365,
+            "f1": 0.46153846153846156,
+            "mae": 3.1210111091308037,
+            "median": 2.9764198383475104
+          },
+          "meter": 0.9998718432845045
+        },
+        "both": {
+          "n": 1,
+          "beat": {
+            "tp": 124,
+            "detected": 124,
+            "reference": 124,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 2.924486670801831,
+            "median": 2.5679322960243667
+          },
+          "bar": {
+            "tp": 34,
+            "detected": 34,
+            "reference": 34,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 3.000694241614007,
+            "median": 2.83541378791341
+          },
+          "board": {
+            "tp": 12,
+            "detected": 16,
+            "reference": 34,
+            "precision": 0.75,
+            "recall": 0.35294117647058826,
+            "f1": 0.48,
+            "mae": 3.8519006746745945,
+            "median": 4.329659596180591
+          },
+          "meter": 0.9998659998274086
+        },
+        "asym": {
+          "n": 1,
+          "beat": {
+            "tp": 160,
+            "detected": 161,
+            "reference": 160,
+            "precision": 0.9937888198757764,
+            "recall": 1,
+            "f1": 0.9968847352024922,
+            "mae": 1.7345581847575589,
+            "median": 1.6053576132861735
+          },
+          "bar": {
+            "tp": 32,
+            "detected": 32,
+            "reference": 32,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 1.8373266291173116,
+            "median": 2.1854004459846976
+          },
+          "board": {
+            "tp": 14,
+            "detected": 15,
+            "reference": 32,
+            "precision": 0.9333333333333333,
+            "recall": 0.4375,
+            "f1": 0.5957446808510638,
+            "mae": 2.873054024596731,
+            "median": 3.2100332244668905
+          },
+          "meter": 0.9998366865340163
+        },
+        "switch": {
+          "n": 1,
+          "beat": {
+            "tp": 210,
+            "detected": 211,
+            "reference": 210,
+            "precision": 0.995260663507109,
+            "recall": 1,
+            "f1": 0.997624703087886,
+            "mae": 2.5233920828547043,
+            "median": 2.337104639110521
+          },
+          "bar": {
+            "tp": 30,
+            "detected": 30,
+            "reference": 30,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 2.959752418106551,
+            "median": 2.665786916164592
+          },
+          "board": {
+            "tp": 12,
+            "detected": 15,
+            "reference": 30,
+            "precision": 0.8,
+            "recall": 0.4,
+            "f1": 0.5333333333333333,
+            "mae": 3.146945053243829,
+            "median": 2.8936537618591274
+          },
+          "meter": 0.9998315953337302
+        },
+        "eleven": {
+          "n": 1,
+          "beat": {
+            "tp": 187,
+            "detected": 188,
+            "reference": 187,
+            "precision": 0.9946808510638298,
+            "recall": 1,
+            "f1": 0.9973333333333333,
+            "mae": 2.2236438396412215,
+            "median": 1.8820520226334736
+          },
+          "bar": {
+            "tp": 17,
+            "detected": 17,
+            "reference": 17,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 2.852910772886553,
+            "median": 2.9512193467908787
+          },
+          "board": {
+            "tp": 16,
+            "detected": 16,
+            "reference": 17,
+            "precision": 1,
+            "recall": 0.9411764705882353,
+            "f1": 0.9696969696969697,
+            "mae": 4.12339286682728,
+            "median": 4.231280070946752
+          },
+          "meter": 0.9997501817548154
+        },
+        "pickup": {
+          "n": 1,
+          "beat": {
+            "tp": 107,
+            "detected": 108,
+            "reference": 107,
+            "precision": 0.9907407407407407,
+            "recall": 1,
+            "f1": 0.9953488372093023,
+            "mae": 2.171739161359126,
+            "median": 1.6515481594296944
+          },
+          "bar": {
+            "tp": 21,
+            "detected": 21,
+            "reference": 21,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 1.3665992824138729,
+            "median": 1.2849806874228875
+          },
+          "board": {
+            "tp": 5,
+            "detected": 12,
+            "reference": 21,
+            "precision": 0.4166666666666667,
+            "recall": 0.23809523809523808,
+            "f1": 0.30303030303030304,
+            "mae": 1.6954143966549928,
+            "median": 1.9785052976857287
+          },
+          "meter": 0.9998104407174527
+        },
+        "compound": {
+          "n": 1,
+          "beat": {
+            "tp": 64,
+            "detected": 65,
+            "reference": 64,
+            "precision": 0.9846153846153847,
+            "recall": 1,
+            "f1": 0.9922480620155039,
+            "mae": 4.523008786847532,
+            "median": 5.606802721086268
+          },
+          "bar": {
+            "tp": 32,
+            "detected": 32,
+            "reference": 32,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 5.650575658445592,
+            "median": 5.60701863295332
+          },
+          "board": {
+            "tp": 10,
+            "detected": 10,
+            "reference": 32,
+            "precision": 1,
+            "recall": 0.3125,
+            "f1": 0.47619047619047616,
+            "mae": 6.105510638880629,
+            "median": 6.149058235962457
+          },
+          "meter": 0.9998248604495508
+        },
+        "nine": {
+          "n": 1,
+          "beat": {
+            "tp": 75,
+            "detected": 76,
+            "reference": 75,
+            "precision": 0.9868421052631579,
+            "recall": 1,
+            "f1": 0.9933774834437086,
+            "mae": 3.9919939531366997,
+            "median": 3.9229024943310264
+          },
+          "bar": {
+            "tp": 25,
+            "detected": 25,
+            "reference": 25,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 4.368448820676157,
+            "median": 5.011290184764761
+          },
+          "board": {
+            "tp": 12,
+            "detected": 12,
+            "reference": 25,
+            "precision": 1,
+            "recall": 0.48,
+            "f1": 0.6486486486486487,
+            "mae": 4.119893466702533,
+            "median": 4.088105135849673
+          },
+          "meter": 0.9998472645431442
+        },
+        "swing": {
+          "n": 1,
+          "beat": {
+            "tp": 92,
+            "detected": 93,
+            "reference": 92,
+            "precision": 0.989247311827957,
+            "recall": 1,
+            "f1": 0.9945945945945946,
+            "mae": 2.137558340243787,
+            "median": 1.9210309444375184
+          },
+          "bar": {
+            "tp": 23,
+            "detected": 23,
+            "reference": 23,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 1.6325734696603258,
+            "median": 1.4200929395187245
+          },
+          "board": {
+            "tp": 10,
+            "detected": 11,
+            "reference": 23,
+            "precision": 0.9090909090909091,
+            "recall": 0.43478260869565216,
+            "f1": 0.5882352941176471,
+            "mae": 1.8328299174262597,
+            "median": 1.9913534680657818
+          },
+          "meter": 0.999465236516212
+        },
+        "space": {
+          "n": 1,
+          "beat": {
+            "tp": 112,
+            "detected": 113,
+            "reference": 112,
+            "precision": 0.9911504424778761,
+            "recall": 1,
+            "f1": 0.9955555555555555,
+            "mae": 2.549393944490467,
+            "median": 1.5988993726345768
+          },
+          "bar": {
+            "tp": 25,
+            "detected": 25,
+            "reference": 28,
+            "precision": 1,
+            "recall": 0.8928571428571429,
+            "f1": 0.9433962264150944,
+            "mae": 2.5920867955064932,
+            "median": 1.543448311942086
+          },
+          "board": {
+            "tp": 10,
+            "detected": 15,
+            "reference": 28,
+            "precision": 0.6666666666666666,
+            "recall": 0.35714285714285715,
+            "f1": 0.46511627906976744,
+            "mae": 1.6855631075653577,
+            "median": 1.3178357050769307
+          },
+          "meter": 0.892436842608972
+        },
+        "counter": {
+          "n": 1,
+          "beat": {
+            "tp": 96,
+            "detected": 97,
+            "reference": 96,
+            "precision": 0.9896907216494846,
+            "recall": 1,
+            "f1": 0.9948186528497409,
+            "mae": 2.8240096939298227,
+            "median": 2.738515460837476
+          },
+          "bar": {
+            "tp": 24,
+            "detected": 24,
+            "reference": 24,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 3.1688889021997553,
+            "median": 2.7637099354720362
+          },
+          "board": {
+            "tp": 11,
+            "detected": 12,
+            "reference": 24,
+            "precision": 0.9166666666666666,
+            "recall": 0.4583333333333333,
+            "f1": 0.6111111111111112,
+            "mae": 3.461678184175925,
+            "median": 3.0642743340942857
+          },
+          "meter": 0.9999911178892347
+        },
+        "drift": {
+          "n": 1,
+          "beat": {
+            "tp": 105,
+            "detected": 106,
+            "reference": 105,
+            "precision": 0.9905660377358491,
+            "recall": 1,
+            "f1": 0.995260663507109,
+            "mae": 2.161524544622843,
+            "median": 1.8011231012859952
+          },
+          "bar": {
+            "tp": 18,
+            "detected": 18,
+            "reference": 35,
+            "precision": 1,
+            "recall": 0.5142857142857142,
+            "f1": 0.6792452830188679,
+            "mae": 2.3280742543715944,
+            "median": 2.473148683300508
+          },
+          "board": {
+            "tp": 10,
+            "detected": 10,
+            "reference": 35,
+            "precision": 1,
+            "recall": 0.2857142857142857,
+            "f1": 0.4444444444444444,
+            "mae": 2.2422965098158443,
+            "median": 2.672714546072541
+          },
+          "meter": 0
+        }
+      },
+      "controller": {
+        "completed": 18,
+        "smooth": 272,
+        "miss": 0,
+        "perfect": 81,
+        "points": 341775,
+        "rate": 17.265761620581923,
+        "boostRate": 0,
+        "hold": 0.41969513141286624,
+        "presses": 291,
+        "boosts": 0,
+        "boostRequests": 0,
+        "contacts": {
+          "count": 272,
+          "top": 0,
+          "uphill": 0,
+          "phase": 0.44162124852753576
+        },
+        "lifts": {
+          "count": 0,
+          "top": 0,
+          "uphill": 0,
+          "phase": null
+        },
+        "regular": {
+          "count": 272,
+          "top": 0,
+          "uphill": 0,
+          "phase": 0.44162124852753576
+        },
+        "clock": {
+          "measured": 273,
+          "early": 267,
+          "onTime": 273,
+          "median": -0.7783474718383587,
+          "medianAbsolute": 0.7783474718383587,
+          "average": -0.8927316895569388,
+          "mae": 0.9072874124654484,
+          "p95": 2.0137766632188914,
+          "max": 3.1850588350295084
+        },
+        "targets": 273,
+        "missing": 0
+      },
+      "finished": 180,
+      "required": 180,
+      "safeguards": {
+        "guards": {
+          "slope": 65,
+          "width": 59,
+          "pace": 1
+        },
+        "guardedCharts": 17,
+        "guardedWaves": 91,
+        "regularGrid": 0,
+        "smoothing": [
+          18,
+          0,
+          0
+        ],
+        "fallback": 0,
+        "suppressed": 0,
+        "retried": 0,
+        "attempts": 18
+      },
+      "decisions": {
+        "bar": {
+          "total": 496,
+          "aligned": 218,
+          "shifted": 16,
+          "unpaired": 262,
+          "sacrificed": 0
+        },
+        "phrase": {
+          "total": 159,
+          "aligned": 116,
+          "shifted": 0,
+          "unpaired": 43,
+          "sacrificed": 0
+        },
+        "release": {
+          "total": 6,
+          "aligned": 6,
+          "shifted": 0,
+          "unpaired": 0,
+          "sacrificed": 0
+        },
+        "section": {
+          "total": 13,
+          "aligned": 13,
+          "shifted": 0,
+          "unpaired": 0,
+          "sacrificed": 0
+        },
+        "arrival": {
+          "total": 10,
+          "aligned": 9,
+          "shifted": 0,
+          "unpaired": 1,
+          "sacrificed": 0
+        }
+      }
+    }
+  }
+}

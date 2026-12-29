@@ -1,0 +1,325 @@
+{
+  "source": "9f5c970fc9fd2dc3083100b91015b4471280dc69ccb34b660bf0ade6ebac72a1",
+  "protocol": "f984e5fb4e4a7e33e682acfac451941d5418de6dd91cf223ff4aaf9113892dd5",
+  "audio": [
+    {
+      "key": "011396",
+      "artist": "Daniel Veesey",
+      "meter": 3,
+      "values": {
+        "previous": null,
+        "game": 3,
+        "small0": 3,
+        "final0": 3,
+        "allin1": 4,
+        "barpointer": 5
+      },
+      "details": {
+        "small0": {
+          "hash": "a08475a540c28bb68d7bc17c3f0547071519ab19ad3d9c2018c38462cb19a27d",
+          "pulses": 107,
+          "bars": 36,
+          "meter": null,
+          "segments": null
+        },
+        "final0": {
+          "hash": "1845619fe1d8f070693919ba5c4635d7d1b73895d440f229da83cb39671e3345",
+          "pulses": 106,
+          "bars": 36,
+          "meter": null,
+          "segments": null
+        },
+        "allin1": {
+          "hash": "fe6d35254b8865f283eb1a05253ce01390a703737929e3804a4201d62095f881",
+          "pulses": 30,
+          "bars": 7,
+          "meter": null,
+          "segments": 2
+        },
+        "barpointer": {
+          "hash": "d7cda424b8d4ec54a821301aa34b37bdeaa1ba0498f00583d1da42c3086c1311",
+          "pulses": 106,
+          "bars": 21,
+          "meter": "5/8",
+          "segments": null
+        }
+      }
+    },
+    {
+      "key": "011737",
+      "artist": "Free Tim",
+      "meter": 3,
+      "values": {
+        "previous": 6,
+        "game": 3,
+        "small0": 3,
+        "final0": 3,
+        "allin1": null,
+        "barpointer": 3
+      },
+      "details": {
+        "small0": {
+          "hash": "2da4c673f83126f5160176821623fe37dc6b664ae560420b6f7fb0511aab004e",
+          "pulses": 81,
+          "bars": 27,
+          "meter": null,
+          "segments": null
+        },
+        "final0": {
+          "hash": "cb81ea0ff2efc917f48d07999e73599e6f427ed7d0fea97f1049fbcc9e3bea1b",
+          "pulses": 80,
+          "bars": 26,
+          "meter": null,
+          "segments": null
+        },
+        "allin1": {
+          "hash": "c5eff22e43f0579e69a7e0000997172731799aea021a46e8b72261b38dab5900",
+          "pulses": 0,
+          "bars": 0,
+          "meter": null,
+          "segments": 3
+        },
+        "barpointer": {
+          "hash": "549c88f3b92b8d5e8de3a518cd71dfc0b208b8d171eafc35e0266b6923b03ffb",
+          "pulses": 81,
+          "bars": 27,
+          "meter": "3/4",
+          "segments": null
+        }
+      }
+    },
+    {
+      "key": "015488",
+      "artist": "Veena Kinhal",
+      "meter": 5,
+      "values": {
+        "previous": 4,
+        "game": 4,
+        "small0": 4,
+        "final0": 4,
+        "allin1": 4,
+        "barpointer": 2
+      },
+      "details": {
+        "small0": {
+          "hash": "fa9acc88d9409839f49502084a416c0a70aefbbce4adb76ee841541c613a91c9",
+          "pulses": 74,
+          "bars": 21,
+          "meter": null,
+          "segments": null
+        },
+        "final0": {
+          "hash": "4f04046d8343195a4af3c67b92881560976f0e165540764e39f987d3ce5585e4",
+          "pulses": 81,
+          "bars": 26,
+          "meter": null,
+          "segments": null
+        },
+        "allin1": {
+          "hash": "9872a18ee6474af77179e07b0ddc89f7d118550782ea615a37242d6a50739726",
+          "pulses": 77,
+          "bars": 20,
+          "meter": null,
+          "segments": 3
+        },
+        "barpointer": {
+          "hash": "4c4cdb9f9c5fe35dc01ac283f96b2cac0ae8edf7a1c4715e2067b32c4c6252d5",
+          "pulses": 77,
+          "bars": 39,
+          "meter": "2/4",
+          "segments": null
+        }
+      }
+    },
+    {
+      "key": "021999",
+      "artist": "Katapulto",
+      "meter": 3,
+      "values": {
+        "previous": 6,
+        "game": 6,
+        "small0": 6,
+        "final0": 6,
+        "allin1": 3,
+        "barpointer": 3
+      },
+      "details": {
+        "small0": {
+          "hash": "4d09977a47a56db11ba5e50d001ce13c8ce901315f34dff6de71644671f1b37c",
+          "pulses": 91,
+          "bars": 17,
+          "meter": null,
+          "segments": null
+        },
+        "final0": {
+          "hash": "ebb5fb7a0a3f403c43e5ea869ea7462d69c0e4a0d1b4da5f0c5bcc8c6fdf6d53",
+          "pulses": 94,
+          "bars": 16,
+          "meter": null,
+          "segments": null
+        },
+        "allin1": {
+          "hash": "8533722320c0917cc59a775376dfdb89528f39a1f8588a5f68e3044a65df744c",
+          "pulses": 47,
+          "bars": 16,
+          "meter": null,
+          "segments": 3
+        },
+        "barpointer": {
+          "hash": "1c9727828519d077d0360cfd1243e001cd1b645d32cceecce57c2f17b788b5c3",
+          "pulses": 94,
+          "bars": 32,
+          "meter": "3/4",
+          "segments": null
+        }
+      }
+    },
+    {
+      "key": "133431",
+      "artist": "TRG Banks",
+      "meter": 3,
+      "values": {
+        "previous": 12,
+        "game": 6,
+        "small0": 3,
+        "final0": 3,
+        "allin1": 3,
+        "barpointer": 2
+      },
+      "details": {
+        "small0": {
+          "hash": "b0c9813a4c26e0a04259e7ab27245731defe8dbfd57ee29ef229eb28f39fee41",
+          "pulses": 48,
+          "bars": 13,
+          "meter": null,
+          "segments": null
+        },
+        "final0": {
+          "hash": "ba658a01d1e7954cb95ea9e58786b5c2aee00d25c3a1c4882be32835fba50975",
+          "pulses": 63,
+          "bars": 19,
+          "meter": null,
+          "segments": null
+        },
+        "allin1": {
+          "hash": "b1c4e73ce2047a101fdb930771ba254788f5edd65fb342061b1c6df9d9e67a72",
+          "pulses": 40,
+          "bars": 13,
+          "meter": null,
+          "segments": 4
+        },
+        "barpointer": {
+          "hash": "63339e652ce7e05089d94f810bcb3567efcc1b062e38b5574e8d1d6d2aa61214",
+          "pulses": 85,
+          "bars": 43,
+          "meter": "2/4",
+          "segments": null
+        }
+      }
+    },
+    {
+      "key": "143239",
+      "artist": "TRG Banks",
+      "meter": 3,
+      "values": {
+        "previous": 4,
+        "game": 2,
+        "small0": 3,
+        "final0": 5,
+        "allin1": 3,
+        "barpointer": 3
+      },
+      "details": {
+        "small0": {
+          "hash": "8c98847483555c9d4409dc468525946f97addc3017e4ca3bc5729ca76e682757",
+          "pulses": 96,
+          "bars": 35,
+          "meter": null,
+          "segments": null
+        },
+        "final0": {
+          "hash": "027924867a9da3649f6a93859937c7f642a9ffd714713b34d5f3d94b89408c98",
+          "pulses": 170,
+          "bars": 54,
+          "meter": null,
+          "segments": null
+        },
+        "allin1": {
+          "hash": "d1942f0051f50f5f99c4acc27397c05d884022a098177a0a89bcfb307d85464d",
+          "pulses": 85,
+          "bars": 29,
+          "meter": null,
+          "segments": 2
+        },
+        "barpointer": {
+          "hash": "4bd9d83738321fcecebba4f2ca8c2d7809ff95d927b71c2873003112346a4b4d",
+          "pulses": 86,
+          "bars": 29,
+          "meter": "3/4",
+          "segments": null
+        }
+      }
+    }
+  ],
+  "accuracy": {
+    "previous": {
+      "correct": 0,
+      "family": 2,
+      "three": 0,
+      "five": 0,
+      "balanced": 0,
+      "abstain": 1
+    },
+    "game": {
+      "correct": 2,
+      "family": 4,
+      "three": 2,
+      "five": 0,
+      "balanced": 0.2,
+      "abstain": 0
+    },
+    "small0": {
+      "correct": 4,
+      "family": 5,
+      "three": 4,
+      "five": 0,
+      "balanced": 0.4,
+      "abstain": 0
+    },
+    "final0": {
+      "correct": 3,
+      "family": 4,
+      "three": 3,
+      "five": 0,
+      "balanced": 0.3,
+      "abstain": 0
+    },
+    "allin1": {
+      "correct": 3,
+      "family": 3,
+      "three": 3,
+      "five": 0,
+      "balanced": 0.3,
+      "abstain": 1
+    },
+    "barpointer": {
+      "correct": 3,
+      "family": 3,
+      "three": 3,
+      "five": 0,
+      "balanced": 0.3,
+      "abstain": 0
+    }
+  },
+  "explicit": {
+    "barpointer": [
+      "5/8",
+      "3/4",
+      "2/4",
+      "3/4",
+      "2/4",
+      "3/4"
+    ],
+    "correct": 3
+  }
+}

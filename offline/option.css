@@ -1,0 +1,14 @@
+#offline-copy:not([hidden]){display:flex;align-items:center;gap:12px;padding-top:16px;margin-top:18px;border-top:1px solid #d3ddff26}
+#offline-copy>div{flex:1}
+#offline-copy strong,#offline-copy small{display:block;text-wrap:pretty;line-height:1.28}
+#offline-copy strong{font-weight:600;font-size:15px}
+#offline-copy small{font-size:13px;color:var(--soft);margin-top:3px}
+#offline-copy button{color:var(--blue);font-size:14px;font-weight:600;min-height:40px;padding:4px 11px;background:#88d0ff0c;border:1px solid #88d0ff46;border-radius:12px}
+#offline-copy button:hover{background:#88d0ff18;border-color:#88d0ff99}
+#offline-copy[data-state=saved] strong{color:#7df8d3}
+#offline-copy[data-state=saved] button{border:0;padding:4px;color:#c1ceec;background:none}
+#offline-copy[data-state=confirm]{flex-wrap:wrap}
+#offline-copy[data-state=confirm]>div{flex-basis:100%}
+#offline-copy[data-state=confirm] #offline-button{color:#ffb19a;border-color:#ffb19a66}
+#offline-copy[data-state=pending] button{opacity:.7;cursor:progress}
+@media (max-width:365px){#offline-copy:not([hidden]){gap:8px}#offline-copy button{font-size:13px;padding:4px 8px}#offline-copy small{font-size:12px}}

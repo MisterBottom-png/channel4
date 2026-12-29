@@ -1,0 +1,803 @@
+{
+  "protocol": "069089ab65c41850850c94bc0cec86ad991383d77415967868c2d4dc32e6f5f5",
+  "catalog": "d1770a40a1b0823a78ffe1cd544bcdb5c325726264f4fab370b39fb68c198642",
+  "reference": {
+    "test": "ce32b3f10210ed12c076f1c9c22ab7627dead7955a265ea25590ab783024226a",
+    "train": "281cd57ed88cd8ab6cb8988d33cfd8ed12d391545d063146b3705c9fdb937f19",
+    "val": "f80545dfa9f386800b96b5caef3d662feb369a3356b87c37dcd46af3b2fad804"
+  },
+  "browser": "156.0.8078.79",
+  "n": 6,
+  "experiment": "Full six FMA public-domain clips with Meter2800 listening labels. Numerator and grouping separately. The labels contain no timestamps.",
+  "recordings": [
+    {
+      "key": "011396",
+      "artist": "Daniel Veesey",
+      "genre": "Classical",
+      "meter": 3,
+      "previous": {
+        "signature": null,
+        "numerator": null,
+        "observed": null,
+        "complete": 0,
+        "coverage": 0,
+        "time": 0,
+        "bpm": 209,
+        "ride": {
+          "key": "011396",
+          "seconds": 29.9765,
+          "crests": 16,
+          "presses": 16,
+          "rate": 32.02508631761546,
+          "landings": 15,
+          "misses": 0,
+          "perfect": 5,
+          "lifts": 0,
+          "hold": 0.41421335601776943,
+          "guardedWaves": 2,
+          "smoothing": 0,
+          "regularGrid": false,
+          "fallback": false,
+          "actual": {
+            "measured": 15,
+            "early": 15,
+            "onTime": 0,
+            "median": -195.73796181976988,
+            "medianAbsolute": 195.73796181976988,
+            "average": -197.66895311387142,
+            "mae": 197.66895311387142,
+            "p95": 270.21435597653357,
+            "max": 271.78383457975383
+          }
+        }
+      },
+      "game": {
+        "signature": "3/4",
+        "numerator": 3,
+        "observed": 3,
+        "complete": 19,
+        "coverage": 0.5684792582864227,
+        "time": 17.04101848602295,
+        "bpm": 209,
+        "ride": {
+          "key": "011396",
+          "seconds": 29.9765,
+          "crests": 9,
+          "presses": 9,
+          "rate": 18.0141110536587,
+          "landings": 8,
+          "misses": 0,
+          "perfect": 6,
+          "lifts": 0,
+          "hold": 0.4320050706386669,
+          "guardedWaves": 2,
+          "smoothing": 0,
+          "regularGrid": false,
+          "fallback": false,
+          "actual": {
+            "measured": 8,
+            "early": 7,
+            "onTime": 8,
+            "median": -0.7222016379309082,
+            "medianAbsolute": 0.7222016379309082,
+            "average": -0.8590980230059331,
+            "mae": 0.8618027017109342,
+            "p95": 2.303782786344843,
+            "max": 2.508455042487867
+          }
+        }
+      }
+    },
+    {
+      "key": "011737",
+      "artist": "Free Tim",
+      "genre": "Classical",
+      "meter": 3,
+      "previous": {
+        "signature": "6/8",
+        "numerator": 6,
+        "observed": 6,
+        "complete": 12,
+        "coverage": 0,
+        "time": 0,
+        "bpm": 160.4,
+        "ride": {
+          "key": "011737",
+          "seconds": 30.002666666666666,
+          "crests": 14,
+          "presses": 14,
+          "rate": 27.997511332326017,
+          "landings": 13,
+          "misses": 0,
+          "perfect": 0,
+          "lifts": 0,
+          "hold": 0.4044084970224869,
+          "guardedWaves": 6,
+          "smoothing": 0,
+          "regularGrid": false,
+          "fallback": false,
+          "actual": {
+            "measured": 13,
+            "early": 13,
+            "onTime": 0,
+            "median": -166.1531600638746,
+            "medianAbsolute": 166.1531600638746,
+            "average": -159.47157653769744,
+            "mae": 159.47157653769744,
+            "p95": 214.18053354618323,
+            "max": 217.50038261016692
+          }
+        }
+      },
+      "game": {
+        "signature": "3/4",
+        "numerator": 3,
+        "observed": 3,
+        "complete": 26,
+        "coverage": 0.9851845052520727,
+        "time": 29.558162316242854,
+        "bpm": 160.4,
+        "ride": {
+          "key": "011737",
+          "seconds": 30.002666666666666,
+          "crests": 7,
+          "presses": 7,
+          "rate": 13.998755666163008,
+          "landings": 6,
+          "misses": 0,
+          "perfect": 5,
+          "lifts": 0,
+          "hold": 0.43329481823837884,
+          "guardedWaves": 2,
+          "smoothing": 0,
+          "regularGrid": false,
+          "fallback": false,
+          "actual": {
+            "measured": 6,
+            "early": 3,
+            "onTime": 6,
+            "median": -0.02522168247010015,
+            "medianAbsolute": 0.5224575390077035,
+            "average": -0.002076437420672761,
+            "mae": 0.5076163191521191,
+            "p95": 0.869884503779339,
+            "max": 0.9156348760228639
+          }
+        }
+      }
+    },
+    {
+      "key": "015488",
+      "artist": "Veena Kinhal",
+      "genre": "International",
+      "meter": 5,
+      "previous": {
+        "signature": "4/4",
+        "numerator": 4,
+        "observed": 4,
+        "complete": 18,
+        "coverage": 0,
+        "time": 0,
+        "bpm": 154,
+        "ride": {
+          "key": "015488",
+          "seconds": 30.002666666666666,
+          "crests": 19,
+          "presses": 19,
+          "rate": 37.99662252244245,
+          "landings": 18,
+          "misses": 0,
+          "perfect": 5,
+          "lifts": 0,
+          "hold": 0.42051817616211895,
+          "guardedWaves": 1,
+          "smoothing": 0,
+          "regularGrid": false,
+          "fallback": false,
+          "actual": {
+            "measured": 18,
+            "early": 18,
+            "onTime": 0,
+            "median": -177.51976976468154,
+            "medianAbsolute": 177.51976976468154,
+            "average": -179.3029026099747,
+            "mae": 179.3029026099747,
+            "p95": 230.67923159655732,
+            "max": 245.90937895891685
+          }
+        }
+      },
+      "game": {
+        "signature": "4/4",
+        "numerator": 4,
+        "observed": 4,
+        "complete": 19,
+        "coverage": 0,
+        "time": 0,
+        "bpm": 154,
+        "ride": {
+          "key": "015488",
+          "seconds": 30.002666666666666,
+          "crests": 9,
+          "presses": 9,
+          "rate": 17.998400142209583,
+          "landings": 8,
+          "misses": 0,
+          "perfect": 6,
+          "lifts": 0,
+          "hold": 0.4371833614789797,
+          "guardedWaves": 1,
+          "smoothing": 0,
+          "regularGrid": false,
+          "fallback": false,
+          "actual": {
+            "measured": 8,
+            "early": 8,
+            "onTime": 8,
+            "median": -0.9308844313906661,
+            "medianAbsolute": 0.9308844313906661,
+            "average": -0.9763515020655422,
+            "mae": 0.9763515020655422,
+            "p95": 1.8100282103347352,
+            "max": 1.9758172449293454
+          }
+        }
+      }
+    },
+    {
+      "key": "021999",
+      "artist": "Katapulto",
+      "genre": "Pop",
+      "meter": 3,
+      "previous": {
+        "signature": "6/8",
+        "numerator": 6,
+        "observed": 6,
+        "complete": 15,
+        "coverage": 0,
+        "time": 0,
+        "bpm": 188,
+        "ride": {
+          "key": "021999",
+          "seconds": 29.9765,
+          "crests": 16,
+          "presses": 16,
+          "rate": 32.02508631761546,
+          "landings": 15,
+          "misses": 0,
+          "perfect": 15,
+          "lifts": 0,
+          "hold": 0.41198939169015725,
+          "guardedWaves": 1,
+          "smoothing": 0,
+          "regularGrid": false,
+          "fallback": false,
+          "actual": {
+            "measured": 15,
+            "early": 15,
+            "onTime": 1,
+            "median": -169.5069861150884,
+            "medianAbsolute": 169.5069861150884,
+            "average": -163.0851018359687,
+            "mae": 163.0851018359687,
+            "p95": 194.68272408325794,
+            "max": 199.1871317503069
+          }
+        }
+      },
+      "game": {
+        "signature": "6/8",
+        "numerator": 6,
+        "observed": 6,
+        "complete": 15,
+        "coverage": 0,
+        "time": 0,
+        "bpm": 188,
+        "ride": {
+          "key": "021999",
+          "seconds": 29.9765,
+          "crests": 8,
+          "presses": 8,
+          "rate": 16.01254315880773,
+          "landings": 7,
+          "misses": 0,
+          "perfect": 6,
+          "lifts": 0,
+          "hold": 0.43478502604818214,
+          "guardedWaves": 6,
+          "smoothing": 0,
+          "regularGrid": false,
+          "fallback": false,
+          "actual": {
+            "measured": 7,
+            "early": 6,
+            "onTime": 7,
+            "median": -0.10822038150237745,
+            "medianAbsolute": 0.1305319258282367,
+            "average": -0.08803172562218567,
+            "mae": 0.15643382873945352,
+            "p95": 0.25924975978268705,
+            "max": 0.2642595234103595
+          }
+        }
+      }
+    },
+    {
+      "key": "133431",
+      "artist": "TRG Banks",
+      "genre": "Instrumental",
+      "meter": 3,
+      "previous": {
+        "signature": "12/8",
+        "numerator": 12,
+        "observed": 12,
+        "complete": 6,
+        "coverage": 0,
+        "time": 0,
+        "bpm": 170,
+        "ride": {
+          "key": "133431",
+          "seconds": 29.9765,
+          "crests": 16,
+          "presses": 16,
+          "rate": 32.02508631761546,
+          "landings": 14,
+          "misses": 0,
+          "perfect": 8,
+          "lifts": 1,
+          "hold": 0.4019815522159025,
+          "guardedWaves": 2,
+          "smoothing": 0,
+          "regularGrid": false,
+          "fallback": false,
+          "actual": {
+            "measured": 15,
+            "early": 15,
+            "onTime": 0,
+            "median": -155.19906679740103,
+            "medianAbsolute": 155.19906679740103,
+            "average": -151.72123203693627,
+            "mae": 151.72123203693627,
+            "p95": 182.19717762594632,
+            "max": 185.0106124817934
+          }
+        }
+      },
+      "game": {
+        "signature": "6/8",
+        "numerator": 6,
+        "observed": 6,
+        "complete": 13,
+        "coverage": 0,
+        "time": 0,
+        "bpm": 170,
+        "ride": {
+          "key": "133431",
+          "seconds": 29.9765,
+          "crests": 9,
+          "presses": 8,
+          "rate": 16.01254315880773,
+          "landings": 7,
+          "misses": 0,
+          "perfect": 6,
+          "lifts": 1,
+          "hold": 0.4470168298500492,
+          "guardedWaves": 5,
+          "smoothing": 0,
+          "regularGrid": false,
+          "fallback": false,
+          "actual": {
+            "measured": 8,
+            "early": 8,
+            "onTime": 8,
+            "median": -0.8994532633721519,
+            "medianAbsolute": 0.8994532633721519,
+            "average": -0.8793682429945604,
+            "mae": 0.8793682429945604,
+            "p95": 1.4691909975802497,
+            "max": 1.533859958378514
+          }
+        }
+      }
+    },
+    {
+      "key": "143239",
+      "artist": "TRG Banks",
+      "genre": "Instrumental",
+      "meter": 3,
+      "previous": {
+        "signature": "4/4",
+        "numerator": 4,
+        "observed": 4,
+        "complete": 13,
+        "coverage": 0,
+        "time": 0,
+        "bpm": 115,
+        "ride": {
+          "key": "143239",
+          "seconds": 30.002666666666666,
+          "crests": 15,
+          "presses": 15,
+          "rate": 29.9973335703493,
+          "landings": 14,
+          "misses": 0,
+          "perfect": 5,
+          "lifts": 0,
+          "hold": 0.4110745711492312,
+          "guardedWaves": 1,
+          "smoothing": 0,
+          "regularGrid": false,
+          "fallback": false,
+          "actual": {
+            "measured": 14,
+            "early": 14,
+            "onTime": 0,
+            "median": -138.9847448928767,
+            "medianAbsolute": 138.9847448928767,
+            "average": -139.94232758267498,
+            "mae": 139.94232758267498,
+            "p95": 167.34112498768434,
+            "max": 187.53951101922615
+          }
+        }
+      },
+      "game": {
+        "signature": "2/4",
+        "numerator": 2,
+        "observed": 2,
+        "complete": 28,
+        "coverage": 0,
+        "time": 0,
+        "bpm": 115,
+        "ride": {
+          "key": "143239",
+          "seconds": 30.002666666666666,
+          "crests": 9,
+          "presses": 9,
+          "rate": 17.998400142209583,
+          "landings": 8,
+          "misses": 0,
+          "perfect": 7,
+          "lifts": 0,
+          "hold": 0.43662785530175097,
+          "guardedWaves": 1,
+          "smoothing": 0,
+          "regularGrid": false,
+          "fallback": false,
+          "actual": {
+            "measured": 8,
+            "early": 7,
+            "onTime": 8,
+            "median": -0.6081281422880558,
+            "medianAbsolute": 0.6081281422880558,
+            "average": -0.5158177786667162,
+            "mae": 0.5159180375736705,
+            "p95": 0.8419748380403824,
+            "max": 0.8809097751143469
+          }
+        }
+      }
+    }
+  ],
+  "constant": {
+    "correct": 5,
+    "family": 5,
+    "rate": 0.8333333333333334,
+    "balanced": 0.5,
+    "byClass": {
+      "3": {
+        "correct": 5,
+        "n": 5,
+        "rate": 1
+      },
+      "5": {
+        "correct": 0,
+        "n": 1,
+        "rate": 0
+      }
+    }
+  },
+  "previous": {
+    "n": 6,
+    "seconds": 179.9375,
+    "crests": 96,
+    "apex": {
+      "completed": 6,
+      "smooth": 89,
+      "miss": 0,
+      "perfect": 38,
+      "points": 114316,
+      "rate": 32.01111497047586,
+      "boostRate": 0,
+      "hold": 0.4106981590830149,
+      "presses": 96,
+      "boosts": 0,
+      "boostRequests": 0,
+      "contacts": {
+        "count": 89,
+        "top": 0,
+        "uphill": 0,
+        "phase": 0.39143746169853266
+      },
+      "lifts": {
+        "count": 1,
+        "top": 0,
+        "uphill": 0,
+        "phase": 0.3889632709352943
+      },
+      "regular": {
+        "count": 88,
+        "top": 0,
+        "uphill": 0,
+        "phase": 0.3922322470920814
+      },
+      "clock": {
+        "measured": 90,
+        "early": 90,
+        "onTime": 1,
+        "median": -166.23384500196536,
+        "medianAbsolute": 166.23384500196536,
+        "average": -166.07671814365224,
+        "mae": 166.07671814365224,
+        "p95": 242.44913133222337,
+        "max": 271.78383457975383
+      },
+      "targets": 90,
+      "missing": 0
+    },
+    "safeguards": {
+      "guards": {
+        "pace": 6,
+        "width": 3,
+        "heightChange": 4,
+        "slope": 2
+      },
+      "guardedCharts": 6,
+      "guardedWaves": 13,
+      "regularGrid": 0,
+      "smoothing": [
+        6,
+        0,
+        0
+      ],
+      "fallback": 0,
+      "suppressed": 0,
+      "retried": 0,
+      "attempts": 6
+    },
+    "byType": {
+      "bar": {
+        "total": 69,
+        "aligned": 64,
+        "shifted": 0,
+        "unpaired": 5,
+        "sacrificed": 0
+      },
+      "phrase": {
+        "total": 28,
+        "aligned": 26,
+        "shifted": 0,
+        "unpaired": 2,
+        "sacrificed": 0
+      },
+      "arrival": {
+        "total": 9,
+        "aligned": 9,
+        "shifted": 0,
+        "unpaired": 0,
+        "sacrificed": 0
+      },
+      "section": {
+        "total": 9,
+        "aligned": 9,
+        "shifted": 0,
+        "unpaired": 0,
+        "sacrificed": 0
+      },
+      "lift": {
+        "total": 1,
+        "aligned": 1,
+        "shifted": 0,
+        "unpaired": 0,
+        "sacrificed": 0
+      },
+      "release": {
+        "total": 4,
+        "aligned": 4,
+        "shifted": 0,
+        "unpaired": 0,
+        "sacrificed": 0
+      }
+    },
+    "completed": 60,
+    "trials": 60,
+    "numerator": {
+      "correct": 0,
+      "family": 2,
+      "rate": 0,
+      "balanced": 0,
+      "byClass": {
+        "3": {
+          "correct": 0,
+          "n": 5,
+          "rate": 0
+        },
+        "5": {
+          "correct": 0,
+          "n": 1,
+          "rate": 0
+        }
+      }
+    },
+    "observed": {
+      "correct": 0,
+      "family": 2,
+      "rate": 0,
+      "balanced": 0,
+      "byClass": {
+        "3": {
+          "correct": 0,
+          "n": 5,
+          "rate": 0
+        },
+        "5": {
+          "correct": 0,
+          "n": 1,
+          "rate": 0
+        }
+      }
+    },
+    "coverage": 0
+  },
+  "game": {
+    "n": 6,
+    "seconds": 179.9375,
+    "crests": 51,
+    "apex": {
+      "completed": 6,
+      "smooth": 44,
+      "miss": 0,
+      "perfect": 36,
+      "points": 47247,
+      "rate": 16.67245571378951,
+      "boostRate": 0,
+      "hold": 0.43681833970128514,
+      "presses": 50,
+      "boosts": 0,
+      "boostRequests": 0,
+      "contacts": {
+        "count": 44,
+        "top": 0,
+        "uphill": 0,
+        "phase": 0.40049432552834374
+      },
+      "lifts": {
+        "count": 1,
+        "top": 0,
+        "uphill": 0,
+        "phase": 0.42809010335277886
+      },
+      "regular": {
+        "count": 43,
+        "top": 0,
+        "uphill": 0,
+        "phase": 0.3986546567112048
+      },
+      "clock": {
+        "measured": 45,
+        "early": 39,
+        "onTime": 45,
+        "median": -0.560438534277452,
+        "medianAbsolute": 0.641776447473319,
+        "average": -0.5883058906164744,
+        "mae": 0.666850190907701,
+        "p95": 1.8457137259105127,
+        "max": 2.508455042487867
+      },
+      "targets": 45,
+      "missing": 0
+    },
+    "safeguards": {
+      "guards": {
+        "width": 12,
+        "pace": 4,
+        "heightChange": 7
+      },
+      "guardedCharts": 6,
+      "guardedWaves": 17,
+      "regularGrid": 0,
+      "smoothing": [
+        6,
+        0,
+        0
+      ],
+      "fallback": 0,
+      "suppressed": 0,
+      "retried": 0,
+      "attempts": 6
+    },
+    "byType": {
+      "bar": {
+        "total": 126,
+        "aligned": 39,
+        "shifted": 2,
+        "unpaired": 85,
+        "sacrificed": 0
+      },
+      "phrase": {
+        "total": 32,
+        "aligned": 26,
+        "shifted": 0,
+        "unpaired": 6,
+        "sacrificed": 0
+      },
+      "arrival": {
+        "total": 10,
+        "aligned": 9,
+        "shifted": 0,
+        "unpaired": 1,
+        "sacrificed": 0
+      },
+      "section": {
+        "total": 10,
+        "aligned": 10,
+        "shifted": 0,
+        "unpaired": 0,
+        "sacrificed": 0
+      },
+      "lift": {
+        "total": 1,
+        "aligned": 1,
+        "shifted": 0,
+        "unpaired": 0,
+        "sacrificed": 0
+      },
+      "release": {
+        "total": 4,
+        "aligned": 4,
+        "shifted": 0,
+        "unpaired": 0,
+        "sacrificed": 0
+      }
+    },
+    "completed": 60,
+    "trials": 60,
+    "numerator": {
+      "correct": 2,
+      "family": 4,
+      "rate": 0.3333333333333333,
+      "balanced": 0.2,
+      "byClass": {
+        "3": {
+          "correct": 2,
+          "n": 5,
+          "rate": 0.4
+        },
+        "5": {
+          "correct": 0,
+          "n": 1,
+          "rate": 0
+        }
+      }
+    },
+    "observed": {
+      "correct": 2,
+      "family": 4,
+      "rate": 0.3333333333333333,
+      "balanced": 0.2,
+      "byClass": {
+        "3": {
+          "correct": 2,
+          "n": 5,
+          "rate": 0.4
+        },
+        "5": {
+          "correct": 0,
+          "n": 1,
+          "rate": 0
+        }
+      }
+    },
+    "coverage": 0.25897425940821567
+  }
+}

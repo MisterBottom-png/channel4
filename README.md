@@ -1,0 +1,208 @@
+# Sundrift
+
+[Play online](https://sundrift.vitautas.eu/) · [Verification and limitations](VERIFICATION.md) · [Research and reproducibility](RESEARCH.md)
+
+Surf one song at a time through a luminous ocean. Sol, Nyx and Kai have individual boards, trails, poses and tricks, and share the same simulation.
+
+## A first ride
+
+Choose a rider and a track, then start. Hold as your board points downhill. Release in the valley to build an arc. As you reach the top of your flight, press again to aim into the next descending face. The large launches happen automatically at selected musical arrivals. Try letting the board glide over the intervening crest before diving.
+
+For a relaxed ride, let smaller waves pass and dive on the longer slopes. If the board is already lifting off, you can skip a quick tap. In [98 scripted replays](VERIFICATION.md#do-the-fastest-presses-contribute), removing every brief hold that overlapped an automatic launch cost no points. Spacing the remaining presses at least four seconds apart kept 92.3% of the total score, with seven misses in 5,922 contacts. Your timing and score will vary.
+
+Smooth landings build a combo up to 8×. Board angle and the part of the slope you hit determine the perfect bonus. A poor contact costs speed and breaks the combo. The song keeps playing. Tap boost on a beat when the bolt is charged. The end screen shows your score, best combo, smooth landings, boosts and longest flight. Restart plays the same chart again.
+
+| Action | Keyboard | Pointer or touch |
+| --- | --- | --- |
+| Select a rider | Left / right or 1–3 | Choose a portrait |
+| Start | Enter | Start ride |
+| Dive | Hold Space, S or ↓ | Hold the play area |
+| Glide | Release | Release |
+| Boost | Shift, B or ↑ | Right click or tap the bolt |
+| Pause and resume | P or Esc | Pause button |
+| Sound | M | Speaker |
+| Full screen where supported | F | Expand button |
+| How to play and reduce flashes | H on the menu | Help button |
+| Inspect the current chart | D on the menu | Song map |
+| Compare your last run | D on the results screen | Review your ride |
+
+## Own music and privacy
+
+Open **Choose track → Load your music**, or drop a local file on the menu. Use a format the browser can decode, such as MP3 or WAV. The full stereo track stays in memory for playback. Sundrift analyzes the complete song locally before enabling Start. It automatically falls back to spectral analysis if the optional neural engine cannot run. **Use quick scan** cancels the neural pass during loading and preserves full-song timing, features, terrain generation and safety checks.
+
+The app has no audio upload endpoint, telemetry service or cloud inference. The hosted version fetches its own static files. Imported audio and file names are not saved to local storage. Preferences and scores may use local storage if available. Reopening the browser requires choosing the local file again. The private packaging tool below creates an exception by embedding a copy of the requested MP3 in a separate file.
+
+If the audio output cannot start, try it again, return to the menu or choose **Ride muted**. While riding silently, use the speaker button or **M** to reconnect at the current position. Starting a muted ride this way leaves your saved sound preference unchanged.
+
+### Keeping the game offline
+
+On the secure website, select the current track name to open **Choose track** and press **Save offline** at the bottom. Wait for **Saved offline** before disconnecting. Reopen the same URL with the same browser and profile. If using a home-screen web app with its own storage, save from that app. The six tracks, riders and both analysis paths are included. The browser may reclaim site storage. The standalone HTML is another way to keep a permanent copy.
+
+The public site installs its service worker only after this request. A fixed inventory and SHA-256 integrity checks cover the game files. A failed install cannot replace a working set. Saved versions switch once their older tabs close. **Remove** asks for confirmation, removes only this game's offline files and keeps scores. The browser may still keep standard HTTP cache entries. No local recording, song map or review is added to the offline store.
+
+| Built-in track | Genre | Menu position |
+| --- | --- | --- |
+| Afterglow | Synthwave | 1 |
+| Paper Skies | Pop | 2 |
+| Iron Tide | Metal | 3 |
+| Void Signal | Techno | 4 |
+| Neon Current | Electro house | 5 |
+| Wild Horizon | Rock | 6 |
+
+## Run and build
+
+Use Node.js 24 and npm. The package lock pins the build and test dependencies. Compiled analysis binaries, model parameters, packaged song data and exported riders are included. A normal build requires neither Python nor Blender.
+
+```sh
+npm ci
+npm run dev
+npm run build
+npm run preview
+```
+
+- **dist/index.html**, **dist/sundrift-sw.js** and **dist/assets/** form the public static build. Include the supplied **_headers** at the hosting root on Cloudflare Pages. The relative base also works in a subdirectory. Keep the public HTML byte-for-byte unchanged for offline integrity checks. Exclude the standalone file, repository and scratch recordings from public hosting.
+- **dist/play.html** is the self-contained build. Keep it as a single file for offline play. Use a WebGL 2 browser with Web Audio. Some managed browsers and mobile file viewers restrict JavaScript or local HTML. Use a local static server on those devices.
+- WebAssembly SIMD and workers accelerate the local beat model. The mathematical analysis can run without them. Very long files require more memory for the decoded waveform. Full-screen support and speaker latency depend on the device.
+- The build embeds dependency notices in the public and single-file HTML. No CDN is needed.
+
+## Song map
+
+On the main menu choose a song and open **Song map** or press **D**. Scrub or zoom through form, phrases, bars, beats, the spectrum, estimated pitch, tension, releases, detected events, the course and expected dive holds. The displayed form letters group similar textures. They do not assert official verse and chorus labels. The melody curve follows a dominant pitch and may follow an accompaniment or go unvoiced in dense mixes.
+
+Open the detail table for musical events, geometry limits and the reference rider. Jump to a row to inspect a moment. The displayed reference uses the same moving course, 120 Hz physics and 60 Hz downhill/apex control rule as preflight. It is a simulated run, separate from the human player's inputs. Download the JSON for timing arrays, marker distances, safety decisions, the reference contacts and the generated terrain. Exported maps can contain the track title and derived musical data.
+
+### Reviewing your run
+
+Select **Review your ride** after a song. **Your ride** uses the actual fixed-step physics trace, including dive holds, accepted and missed boost attempts, landing grades and crossings in the air. Switch to **Reference** to compare timings on the same waves. The Rider table reports signed crossing offsets and the point on the wave where a landing took place. Green holds, white clean landings, pink misses and gold boosts share the music timeline. A harmonic marker indicates a phrase supported by the learned change detector.
+
+After a ride, **Export JSON** includes the player's trace plus the unchanged reference, even if the reference is selected. Export before restarting or returning to the main menu. The trace is kept in memory only. Closing the review returns to the original results.
+
+Open **Sundrift-Results.html** and select **Your ride** to compare your actions and the reference on parallel lanes. Drag the exported JSON onto the report or press **Open ride JSON**. Select a landing, dive, launch, missed contact, crossing or boost to inspect its timing. The 8 and 16 second windows follow the selected event. You can also view the whole song. Press **Clear and show example** to discard your data. The example is a scripted browser playthrough of Afterglow with intentionally varied timing.
+
+Use the export from the results screen. An export from the main menu contains the analysis and reference alone. The comparison viewer reads files of up to 128 MB in memory. It never needs the song, an account or a connection.
+
+## Verification
+
+The full command-line benchmark runs Chromium offline and invokes the same local-file decoder, production worker and course generator used by gameplay. It loads labels only after simulation. Set CHROMIUM_PATH to an installed executable, use /usr/bin/chromium, or install the matching Playwright browser. The UI checks and video capture also need FFmpeg.
+
+```sh
+npm test
+npm run build
+npm run browser -- --out ../checks
+npm run test:offline -- dist ../offline-check --break-first
+npm run benchmark -- --baseline --save reports/previous.json
+npm run benchmark -- --quick --save reports/quick.json
+npm run benchmark -- --save reports/game.json
+node scripts/research/compare.mjs reports/predictions reports/models.json reports/game.json
+node scripts/liftoff.mjs 100 reports/liftoff.json
+node scripts/stress.mjs 3000 reports/stress.json
+node scripts/verification.mjs
+node scripts/report/build.mjs ../Sundrift-Results.html
+node scripts/report/test.mjs ../Sundrift-Results.html
+```
+
+The previous release is hash-checked and built in a temporary directory. The regular run verifies that the neural path ran. Add **--allow-fallback** for hardware without SIMD. A run with **--report** regenerates VERIFICATION.md and reports/validation.json against the other result files already present. The optional analyses described in RESEARCH.md have separate inputs and test scopes.
+
+The interactive report works as an offline file. In Timing, compare an individual rider policy and track, then scrub through actual crossing errors. In Music, switch among the independent references, controls and diagnostic recordings. Course lists adjustments and the events without their own crest. The report embeds numeric measurements and artwork. It contains no recording. The example for **Your ride** can be regenerated with `node scripts/report/example.mjs reports/afterglow-ride.json ../example-export.json` after building the game. The second argument is optional and saves the complete example for testing the file picker.
+
+The browser tests can also target Firefox and WebKit through TEST_ENGINE. Use a graphical session with HEADFUL=1 if the headless graphics backend does not support WebGL 2. Playback requires an audio output, which may be a virtual sink in CI. The hosted offline test opens and closes an ephemeral loopback server and checks a new local file in a fresh tab. The **--break-first** test intentionally damages an analysis-model response during the initial offline installation.
+
+To inspect one local file, use separate output paths outside the public directory.
+
+```sh
+npm run benchmark -- --recording "../my-song.mp3" --chart ../chart.json --save ../run.json
+npm run benchmark -- --recording "../my-song.mp3" --labels ../human.json --save ../scored.json
+npm run benchmark -- --corpus ../recordings --save ../batch.json --resume
+```
+
+For external annotations, give strictly increasing seconds measured from the first decoded sample. Include any subset of the fields below. The optional audioSha256 field checks the exact file transfer. Start and end select a half-open scoring interval. Meter accepts a string or non-overlapping intervals. Structural boundaries exclude the recording start. No automatic tempo multiple, offset or bar rotation is fitted to improve a result.
+
+```json
+{
+  "start": 0,
+  "end": 18,
+  "beats": [0.2, 0.8, 1.4, 2.0, 2.6, 3.2],
+  "downbeats": [0.2, 2.0],
+  "meter": [{"start": 0, "end": 18, "meter": "3/4"}],
+  "sections": [9.2],
+  "phrases": [5.6, 9.2, 12.8],
+  "events": [5.6, 12.8],
+  "launches": [12.8]
+}
+```
+
+These example times illustrate the schema. Use complete lists for every field being scored, or narrow the evaluation interval to the marked excerpt. The machine-readable audit distinguishes musical accuracy from board timing, input workload and safety. See [the report](VERIFICATION.md) for definitions, effect sizes and weak results.
+
+## Personal copy
+
+To build an offline-only version with a particular MP3 already selected, first run the full single-file benchmark above and then package the original audio with its chart. Use a private path outside this project. The tool verifies the recording hash, duration, preflight result and crest times.
+
+```sh
+node scripts/personal.mjs "../my-song.mp3" ../chart.json ../run.json ../personal.html
+```
+
+This output **contains the music**. Keep it separate from the public version. The supplied web and source packages omit private uploads.
+
+## Capture a gameplay clip
+
+The capture script drives the same application with deterministic keyboard events. It steps rendering, compares the displayed score against a separate Ride, and renders the stereo Web Audio mix at 48 kHz. The preview represents gameplay at the declared sampling rate. It cannot measure GPU frame rate. Set SOFTWARE=1 for software WebGL in an isolated test environment. Choose an empty output folder. The positional arguments are path, width, height, fps, start time, duration, track index and rider index. Indices start at zero.
+
+```sh
+node scripts/capture.cjs ../frames 1280 720 30 10 9 0 0
+ffmpeg -framerate 30 -i ../frames/frame%05d.jpg -f f32le -ar 48000 -ac 2 -i ../frames/sound.f32 -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart -shortest ../sample.mp4
+```
+
+The output includes inputs.json with the button changes and telemetry, and timing.json with clip metadata. Set PERSONAL to a private file made by the packaging tool to capture that version offline. Use track index zero in that case. The captured files also contain the soundtrack.
+
+To check a 30 fps capture of a bundled song against the current simulation, export the matching 48 kHz stereo samples with the Chromium decoder. Replay all inputs and compare every frame’s position, height, contact state, dive state and score. For the Afterglow example, run
+
+```sh
+node scripts/research/pcm.mjs ../stereo assets/afterglow.mp3
+node scripts/check-capture.mjs ../stereo ../frames ../clip-check.json
+```
+
+For a private capture set `PERSONAL` to the same personal HTML during verification. The checker reads the embedded chart and the recording digest directly from the file. The report includes the local track name and timing, so keep it private.
+
+```sh
+PERSONAL=../personal.html node scripts/check-capture.mjs . ../frames ../private-check.json
+```
+
+The side-by-side film compares the same nine seconds of Afterglow. The two sets of 60 Hz decisions and 30 Hz telemetry are included in `reports/clips`. To verify them without rendering any pictures, use the Afterglow PCM export from above and run
+
+```sh
+node scripts/research/camera/legacy.mjs ../stereo reports/clips/earlier ../previous-replay.json
+node scripts/check-capture.mjs ../stereo reports/clips/surf-0 ../current-replay.json
+```
+
+The original edit also uses both sets of frame images, the current Web Audio mix and the two typefaces. If you have those raw captures, place them with the logs in a separate folder. Its `earlier` and `surf-0` subfolders should include `frame00000.jpg` through `frame00269.jpg`. The latter also needs `sound.f32`. Put `outfit.ttf` and `saira.ttf` in its `edit` subfolder. Use FFmpeg with drawtext, Python, NumPy and SciPy.
+
+```sh
+python3 scripts/research/camera/compare.py ../clips ../comparison.mp4
+python3 scripts/research/camera/verify.py ../clips ../comparison.mp4 ../camera.json
+```
+
+Frame images and mixed audio are excluded from the source archive. The event logs, checksums and film verification results are included. A single tap can fall between consecutive pictures. The ribbon counts the press, while the caption reports the state on the displayed frame.
+
+## Code map
+
+| Area | Files |
+| --- | --- |
+| Playback, input, menus | src/main.ts, src/sound.ts, src/interface.ts |
+| Whole-song analysis | src/analysis.ts, src/music/, src/analyzer.worker.ts, src/beat.worker.ts |
+| Optional neural inference | engine/, src/music/beat-model.ts, src/music/mel.ts, src/music/inference.ts |
+| Terrain and motion | src/terrain.ts, src/swell.ts, src/course.ts |
+| Controller, contacts and preflight | src/physics.ts, src/prepare.ts, src/audit.ts |
+| Developer view and ride review | src/song-map.ts, src/song-plot.ts, src/ride-log.ts |
+| Optional hosted offline support | offline/, scripts/offline.mjs, scripts/offline-test.mjs |
+| Ocean, wildlife, islands and particles | src/visual/, src/shaders/ |
+| Test code and data | tests/, scripts/, reports/ |
+
+The three Blender riders have articulated board, torso, limb and helmet pivots. Open **blender/Sundrift.blend** to inspect them. Running the following command rebuilds the GLBs from the procedural source. It overwrites the exported models. Omit the final flag to regenerate the .blend file too.
+
+```sh
+blender -b --factory-startup --python blender/riders.py -- --web-only
+```
+
+## Credits
+
+The original instrumental soundtrack and test recordings were generated for this project with Sound. Three.js renders the game. Outfit and Saira are distributed through Fontsource. Beat This! is credited to the Institute of Computational Perception, JKU Linz. See [the model license](engine/Beat-This-LICENSE.txt) and [the research notes](RESEARCH.md) for data sources, methods, scope and acknowledgments.

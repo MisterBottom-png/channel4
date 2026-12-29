@@ -1,0 +1,2998 @@
+{
+  "hashes": {
+    "src/music/features.ts": "4b7c611ba1cd8a8aa313f4be6eef85239351baf998ca3552b545542e1b50dad7",
+    "src/music/input.ts": "fe7c76b8ccb8559d828e81f6b5586243b1b8ac4ccb2d257d2bfb1eb3cbd2a2d3",
+    "src/math.ts": "a1e8d1925ca49d4a6ef2eaa72c8e4d474415225615990aa8249251c3bc235f29",
+    "src/music/curves.ts": "d129761ca5a9ec0290ae3ba7c7c0c1db6acae9c5dc7d2cde30e147bb10bcaafe",
+    "scripts/research/contour/PROTOCOL.md": "6702e63fe0ec8d7a821bad319313aa24a48eff2b6ccdc7b09695f8e412c72657",
+    "scripts/research/contour/evaluate.mjs": "e5ba5bea037e89d3201c0c84d8d0bbf68296c8f72286c05c06451d9674396bb8",
+    "reports/tactus/initial.json": "85931cc1394f55049f2631ee0a8858416a7cc425666972353f99ee6569b92f91"
+  },
+  "items": [
+    {
+      "id": "2194",
+      "pcm": "1e20871a7f4276f9f38f965fb82eed3c9c8fea52d92d0f28b2d0cfca79123a4d",
+      "frames": 2503,
+      "classes": {
+        "all": {
+          "frames": 2420,
+          "correct": 2232,
+          "classes": 4425,
+          "rotated": 513
+        },
+        "single": {
+          "frames": 117,
+          "correct": 82,
+          "classes": 117,
+          "rotated": 10.75
+        },
+        "multiple": {
+          "frames": 2303,
+          "correct": 2150,
+          "classes": 4308,
+          "rotated": 502.25
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 774,
+            "down": 814,
+            "upHit": 459,
+            "downHit": 413,
+            "answers": 1386
+          },
+          "rotated": {
+            "up": 3096,
+            "down": 3256,
+            "upHit": 1210,
+            "downHit": 1232,
+            "answers": 5219
+          },
+          "centroid": {
+            "up": 774,
+            "down": 814,
+            "upHit": 478,
+            "downHit": 534,
+            "answers": 1588
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 9,
+            "down": 9,
+            "upHit": 9,
+            "downHit": 0,
+            "answers": 11
+          },
+          "rotated": {
+            "up": 36,
+            "down": 36,
+            "upHit": 11,
+            "downHit": 17,
+            "answers": 54
+          },
+          "centroid": {
+            "up": 9,
+            "down": 9,
+            "upHit": 8,
+            "downHit": 0,
+            "answers": 18
+          }
+        }
+      }
+    },
+    {
+      "id": "2195",
+      "pcm": "01ddd5a47770034a088de74bae089e4556648c2e9218d91ef5fe43f79d0d5e30",
+      "frames": 3878,
+      "classes": {
+        "all": {
+          "frames": 3653,
+          "correct": 3199,
+          "classes": 8234,
+          "rotated": 1070.5
+        },
+        "single": {
+          "frames": 223,
+          "correct": 168,
+          "classes": 223,
+          "rotated": 30.5
+        },
+        "multiple": {
+          "frames": 3430,
+          "correct": 3031,
+          "classes": 8011,
+          "rotated": 1040
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 1212,
+            "down": 1549,
+            "upHit": 665,
+            "downHit": 908,
+            "answers": 2384
+          },
+          "rotated": {
+            "up": 4848,
+            "down": 6196,
+            "upHit": 1678,
+            "downHit": 2630,
+            "answers": 8681
+          },
+          "centroid": {
+            "up": 1212,
+            "down": 1549,
+            "upHit": 729,
+            "downHit": 906,
+            "answers": 2761
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 41,
+            "down": 47,
+            "upHit": 22,
+            "downHit": 40,
+            "answers": 73
+          },
+          "rotated": {
+            "up": 164,
+            "down": 188,
+            "upHit": 55,
+            "downHit": 80,
+            "answers": 292
+          },
+          "centroid": {
+            "up": 41,
+            "down": 47,
+            "upHit": 27,
+            "downHit": 40,
+            "answers": 88
+          }
+        }
+      }
+    },
+    {
+      "id": "2196",
+      "pcm": "88bb88bc0f68905c97c7557ed480c3d2c167978da45739bed2f57b6b687178d5",
+      "frames": 1887,
+      "classes": {
+        "all": {
+          "frames": 1831,
+          "correct": 1500,
+          "classes": 3252,
+          "rotated": 396.5
+        },
+        "single": {
+          "frames": 272,
+          "correct": 138,
+          "classes": 272,
+          "rotated": 31.25
+        },
+        "multiple": {
+          "frames": 1559,
+          "correct": 1362,
+          "classes": 2980,
+          "rotated": 365.25
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 533,
+            "down": 577,
+            "upHit": 301,
+            "downHit": 343,
+            "answers": 944
+          },
+          "rotated": {
+            "up": 2132,
+            "down": 2308,
+            "upHit": 757,
+            "downHit": 1018,
+            "answers": 3471
+          },
+          "centroid": {
+            "up": 533,
+            "down": 577,
+            "upHit": 342,
+            "downHit": 410,
+            "answers": 1110
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 4,
+            "down": 10,
+            "upHit": 4,
+            "downHit": 9,
+            "answers": 13
+          },
+          "rotated": {
+            "up": 16,
+            "down": 40,
+            "upHit": 8,
+            "downHit": 18,
+            "answers": 55
+          },
+          "centroid": {
+            "up": 4,
+            "down": 10,
+            "upHit": 4,
+            "downHit": 9,
+            "answers": 14
+          }
+        }
+      }
+    },
+    {
+      "id": "2198",
+      "pcm": "fba5fc14e8c87d8e8f049d1085c3634fff233fba0a1f39715f09d96f7f2e06f5",
+      "frames": 4949,
+      "classes": {
+        "all": {
+          "frames": 4816,
+          "correct": 4516,
+          "classes": 14869,
+          "rotated": 1786.25
+        },
+        "single": {
+          "frames": 158,
+          "correct": 130,
+          "classes": 158,
+          "rotated": 31.5
+        },
+        "multiple": {
+          "frames": 4658,
+          "correct": 4386,
+          "classes": 14711,
+          "rotated": 1754.75
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 770,
+            "down": 1151,
+            "upHit": 371,
+            "downHit": 537,
+            "answers": 1722
+          },
+          "rotated": {
+            "up": 3080,
+            "down": 4604,
+            "upHit": 1318,
+            "downHit": 2008,
+            "answers": 6280
+          },
+          "centroid": {
+            "up": 770,
+            "down": 1151,
+            "upHit": 521,
+            "downHit": 552,
+            "answers": 1921
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 0,
+            "down": 39,
+            "upHit": 0,
+            "downHit": 36,
+            "answers": 36
+          },
+          "rotated": {
+            "up": 0,
+            "down": 156,
+            "upHit": 0,
+            "downHit": 39,
+            "answers": 137
+          },
+          "centroid": {
+            "up": 0,
+            "down": 39,
+            "upHit": 0,
+            "downHit": 33,
+            "answers": 39
+          }
+        }
+      }
+    },
+    {
+      "id": "2200",
+      "pcm": "86b56fdc5dff91a83d32fe1bc581ef856638e0f1aaed0c8c6e5a333e4250cbdd",
+      "frames": 2839,
+      "classes": {
+        "all": {
+          "frames": 2727,
+          "correct": 2507,
+          "classes": 6985,
+          "rotated": 803.5
+        },
+        "single": {
+          "frames": 229,
+          "correct": 188,
+          "classes": 229,
+          "rotated": 19.75
+        },
+        "multiple": {
+          "frames": 2498,
+          "correct": 2319,
+          "classes": 6756,
+          "rotated": 783.75
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 863,
+            "down": 802,
+            "upHit": 505,
+            "downHit": 458,
+            "answers": 1487
+          },
+          "rotated": {
+            "up": 3452,
+            "down": 3208,
+            "upHit": 1254,
+            "downHit": 1288,
+            "answers": 5094
+          },
+          "centroid": {
+            "up": 863,
+            "down": 802,
+            "upHit": 565,
+            "downHit": 453,
+            "answers": 1665
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 0,
+            "down": 37,
+            "upHit": 0,
+            "downHit": 27,
+            "answers": 36
+          },
+          "rotated": {
+            "up": 0,
+            "down": 148,
+            "upHit": 0,
+            "downHit": 75,
+            "answers": 114
+          },
+          "centroid": {
+            "up": 0,
+            "down": 37,
+            "upHit": 0,
+            "downHit": 2,
+            "answers": 37
+          }
+        }
+      }
+    },
+    {
+      "id": "2201",
+      "pcm": "01335c86081082df7bf8082e5afdc2deee0f8e35470a2dced4bfec4008f8e04e",
+      "frames": 3357,
+      "classes": {
+        "all": {
+          "frames": 3172,
+          "correct": 2854,
+          "classes": 8354,
+          "rotated": 931
+        },
+        "single": {
+          "frames": 11,
+          "correct": 10,
+          "classes": 11,
+          "rotated": 1.75
+        },
+        "multiple": {
+          "frames": 3161,
+          "correct": 2844,
+          "classes": 8343,
+          "rotated": 929.25
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 671,
+            "down": 849,
+            "upHit": 388,
+            "downHit": 456,
+            "answers": 1342
+          },
+          "rotated": {
+            "up": 2684,
+            "down": 3396,
+            "upHit": 923,
+            "downHit": 1428,
+            "answers": 4574
+          },
+          "centroid": {
+            "up": 671,
+            "down": 849,
+            "upHit": 451,
+            "downHit": 498,
+            "answers": 1520
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          },
+          "rotated": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          },
+          "centroid": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "2207",
+      "pcm": "112f117a24ddfe48039a9432f9afc7a2fa133aa01584aa2b9bb1ba8699f7f81a",
+      "frames": 2241,
+      "classes": {
+        "all": {
+          "frames": 2109,
+          "correct": 1762,
+          "classes": 3755,
+          "rotated": 380.25
+        },
+        "single": {
+          "frames": 194,
+          "correct": 121,
+          "classes": 194,
+          "rotated": 18
+        },
+        "multiple": {
+          "frames": 1915,
+          "correct": 1641,
+          "classes": 3561,
+          "rotated": 362.25
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 646,
+            "down": 909,
+            "upHit": 362,
+            "downHit": 539,
+            "answers": 1397
+          },
+          "rotated": {
+            "up": 2584,
+            "down": 3636,
+            "upHit": 1107,
+            "downHit": 1718,
+            "answers": 5062
+          },
+          "centroid": {
+            "up": 646,
+            "down": 909,
+            "upHit": 485,
+            "downHit": 629,
+            "answers": 1555
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 30,
+            "down": 36,
+            "upHit": 28,
+            "downHit": 35,
+            "answers": 63
+          },
+          "rotated": {
+            "up": 120,
+            "down": 144,
+            "upHit": 52,
+            "downHit": 61,
+            "answers": 223
+          },
+          "centroid": {
+            "up": 30,
+            "down": 36,
+            "upHit": 14,
+            "downHit": 27,
+            "answers": 66
+          }
+        }
+      }
+    },
+    {
+      "id": "2208",
+      "pcm": "3f329856c76f3af8b25fdc4494c216e76bee77ca1b915706944c0abf35f80791",
+      "frames": 3020,
+      "classes": {
+        "all": {
+          "frames": 2960,
+          "correct": 2441,
+          "classes": 6653,
+          "rotated": 799.75
+        },
+        "single": {
+          "frames": 67,
+          "correct": 25,
+          "classes": 67,
+          "rotated": 8.5
+        },
+        "multiple": {
+          "frames": 2893,
+          "correct": 2416,
+          "classes": 6586,
+          "rotated": 791.25
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 624,
+            "down": 684,
+            "upHit": 350,
+            "downHit": 304,
+            "answers": 1150
+          },
+          "rotated": {
+            "up": 2496,
+            "down": 2736,
+            "upHit": 966,
+            "downHit": 1134,
+            "answers": 4081
+          },
+          "centroid": {
+            "up": 624,
+            "down": 684,
+            "upHit": 424,
+            "downHit": 341,
+            "answers": 1308
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          },
+          "rotated": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          },
+          "centroid": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "2209",
+      "pcm": "8646b4159f37910ed6827b37dcac9c2f6f84ee83cbc28b9021b1c52225f1e7fc",
+      "frames": 4020,
+      "classes": {
+        "all": {
+          "frames": 3892,
+          "correct": 3583,
+          "classes": 11699,
+          "rotated": 1303.25
+        },
+        "single": {
+          "frames": 130,
+          "correct": 112,
+          "classes": 130,
+          "rotated": 18.5
+        },
+        "multiple": {
+          "frames": 3762,
+          "correct": 3471,
+          "classes": 11569,
+          "rotated": 1284.75
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 895,
+            "down": 868,
+            "upHit": 416,
+            "downHit": 388,
+            "answers": 1469
+          },
+          "rotated": {
+            "up": 3580,
+            "down": 3472,
+            "upHit": 1244,
+            "downHit": 1455,
+            "answers": 5265
+          },
+          "centroid": {
+            "up": 895,
+            "down": 868,
+            "upHit": 646,
+            "downHit": 479,
+            "answers": 1763
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 19,
+            "down": 0,
+            "upHit": 2,
+            "downHit": 0,
+            "answers": 18
+          },
+          "rotated": {
+            "up": 76,
+            "down": 0,
+            "upHit": 16,
+            "downHit": 0,
+            "answers": 53
+          },
+          "centroid": {
+            "up": 19,
+            "down": 0,
+            "upHit": 19,
+            "downHit": 0,
+            "answers": 19
+          }
+        }
+      }
+    },
+    {
+      "id": "2210",
+      "pcm": "59afe1f80a1e73115089d847ffacbef909b811bd9298f96af2e227e035a64b4f",
+      "frames": 4459,
+      "classes": {
+        "all": {
+          "frames": 4331,
+          "correct": 3990,
+          "classes": 12193,
+          "rotated": 1342.25
+        },
+        "single": {
+          "frames": 2,
+          "correct": 1,
+          "classes": 2,
+          "rotated": 0
+        },
+        "multiple": {
+          "frames": 4329,
+          "correct": 3989,
+          "classes": 12191,
+          "rotated": 1342.25
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 901,
+            "down": 1329,
+            "upHit": 567,
+            "downHit": 760,
+            "answers": 2041
+          },
+          "rotated": {
+            "up": 3604,
+            "down": 5316,
+            "upHit": 1268,
+            "downHit": 2250,
+            "answers": 7275
+          },
+          "centroid": {
+            "up": 901,
+            "down": 1329,
+            "upHit": 543,
+            "downHit": 595,
+            "answers": 2230
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          },
+          "rotated": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          },
+          "centroid": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "2211",
+      "pcm": "5591237da79b26a746ecf6fe28d51d938c97e0a96f9483d73c9dea2e65bccc87",
+      "frames": 5931,
+      "classes": {
+        "all": {
+          "frames": 5809,
+          "correct": 5305,
+          "classes": 15544,
+          "rotated": 1623.5
+        },
+        "single": {
+          "frames": 446,
+          "correct": 390,
+          "classes": 446,
+          "rotated": 38
+        },
+        "multiple": {
+          "frames": 5363,
+          "correct": 4915,
+          "classes": 15098,
+          "rotated": 1585.5
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 1412,
+            "down": 1503,
+            "upHit": 798,
+            "downHit": 626,
+            "answers": 2563
+          },
+          "rotated": {
+            "up": 5648,
+            "down": 6012,
+            "upHit": 2359,
+            "downHit": 2322,
+            "answers": 9334
+          },
+          "centroid": {
+            "up": 1412,
+            "down": 1503,
+            "upHit": 843,
+            "downHit": 835,
+            "answers": 2915
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 24,
+            "down": 37,
+            "upHit": 24,
+            "downHit": 27,
+            "answers": 51
+          },
+          "rotated": {
+            "up": 96,
+            "down": 148,
+            "upHit": 72,
+            "downHit": 44,
+            "answers": 227
+          },
+          "centroid": {
+            "up": 24,
+            "down": 37,
+            "upHit": 24,
+            "downHit": 31,
+            "answers": 61
+          }
+        }
+      }
+    },
+    {
+      "id": "2212",
+      "pcm": "f4d404d8cd73ff5c16b6b60707c2eed937a3d296144c18cf3efcad3070cb406b",
+      "frames": 4326,
+      "classes": {
+        "all": {
+          "frames": 4205,
+          "correct": 3952,
+          "classes": 12161,
+          "rotated": 1396.75
+        },
+        "single": {
+          "frames": 7,
+          "correct": 5,
+          "classes": 7,
+          "rotated": 0.25
+        },
+        "multiple": {
+          "frames": 4198,
+          "correct": 3947,
+          "classes": 12154,
+          "rotated": 1396.5
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 979,
+            "down": 1081,
+            "upHit": 618,
+            "downHit": 623,
+            "answers": 1860
+          },
+          "rotated": {
+            "up": 3916,
+            "down": 4324,
+            "upHit": 1648,
+            "downHit": 1619,
+            "answers": 6702
+          },
+          "centroid": {
+            "up": 979,
+            "down": 1081,
+            "upHit": 629,
+            "downHit": 563,
+            "answers": 2060
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          },
+          "rotated": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          },
+          "centroid": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "2213",
+      "pcm": "76dfd743cfbc1f68d2762be56749504d20300e97447130e28c5060ad29df83aa",
+      "frames": 2900,
+      "classes": {
+        "all": {
+          "frames": 2700,
+          "correct": 2418,
+          "classes": 6164,
+          "rotated": 739
+        },
+        "single": {
+          "frames": 228,
+          "correct": 172,
+          "classes": 228,
+          "rotated": 28.75
+        },
+        "multiple": {
+          "frames": 2472,
+          "correct": 2246,
+          "classes": 5936,
+          "rotated": 710.25
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 1001,
+            "down": 1053,
+            "upHit": 625,
+            "downHit": 625,
+            "answers": 1855
+          },
+          "rotated": {
+            "up": 4004,
+            "down": 4212,
+            "upHit": 1630,
+            "downHit": 1575,
+            "answers": 6670
+          },
+          "centroid": {
+            "up": 1001,
+            "down": 1053,
+            "upHit": 678,
+            "downHit": 685,
+            "answers": 2054
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 60,
+            "down": 54,
+            "upHit": 60,
+            "downHit": 53,
+            "answers": 113
+          },
+          "rotated": {
+            "up": 240,
+            "down": 216,
+            "upHit": 78,
+            "downHit": 67,
+            "answers": 339
+          },
+          "centroid": {
+            "up": 60,
+            "down": 54,
+            "upHit": 48,
+            "downHit": 51,
+            "answers": 114
+          }
+        }
+      }
+    },
+    {
+      "id": "2214",
+      "pcm": "9e77d4b9fbf96f1bdbb28271c74a28209cc75c21390a525cd2189637f19e0d99",
+      "frames": 2684,
+      "classes": {
+        "all": {
+          "frames": 2605,
+          "correct": 2113,
+          "classes": 5280,
+          "rotated": 654.25
+        },
+        "single": {
+          "frames": 416,
+          "correct": 310,
+          "classes": 416,
+          "rotated": 53.75
+        },
+        "multiple": {
+          "frames": 2189,
+          "correct": 1803,
+          "classes": 4864,
+          "rotated": 600.5
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 889,
+            "down": 1018,
+            "upHit": 432,
+            "downHit": 490,
+            "answers": 1208
+          },
+          "rotated": {
+            "up": 3556,
+            "down": 4072,
+            "upHit": 1099,
+            "downHit": 1262,
+            "answers": 4493
+          },
+          "centroid": {
+            "up": 889,
+            "down": 1018,
+            "upHit": 605,
+            "downHit": 715,
+            "answers": 1907
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 107,
+            "down": 135,
+            "upHit": 67,
+            "downHit": 80,
+            "answers": 208
+          },
+          "rotated": {
+            "up": 428,
+            "down": 540,
+            "upHit": 84,
+            "downHit": 163,
+            "answers": 414
+          },
+          "centroid": {
+            "up": 107,
+            "down": 135,
+            "upHit": 64,
+            "downHit": 81,
+            "answers": 242
+          }
+        }
+      }
+    },
+    {
+      "id": "2215",
+      "pcm": "3328aaad6d0719f507eb8b8570d1c7f163b4e6d2f64ec232c3da85b63d3f6307",
+      "frames": 2911,
+      "classes": {
+        "all": {
+          "frames": 2858,
+          "correct": 2610,
+          "classes": 7883,
+          "rotated": 1015.25
+        },
+        "single": {
+          "frames": 198,
+          "correct": 170,
+          "classes": 198,
+          "rotated": 36.5
+        },
+        "multiple": {
+          "frames": 2660,
+          "correct": 2440,
+          "classes": 7685,
+          "rotated": 978.75
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 978,
+            "down": 802,
+            "upHit": 476,
+            "downHit": 312,
+            "answers": 1550
+          },
+          "rotated": {
+            "up": 3912,
+            "down": 3208,
+            "upHit": 1534,
+            "downHit": 1154,
+            "answers": 5552
+          },
+          "centroid": {
+            "up": 978,
+            "down": 802,
+            "upHit": 606,
+            "downHit": 429,
+            "answers": 1780
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 67,
+            "down": 31,
+            "upHit": 67,
+            "downHit": 31,
+            "answers": 98
+          },
+          "rotated": {
+            "up": 268,
+            "down": 124,
+            "upHit": 84,
+            "downHit": 41,
+            "answers": 349
+          },
+          "centroid": {
+            "up": 67,
+            "down": 31,
+            "upHit": 40,
+            "downHit": 18,
+            "answers": 98
+          }
+        }
+      }
+    },
+    {
+      "id": "2224",
+      "pcm": "0e1f67717a5fb310e5fc54b5a17286998c0ec47087c7b1120b70db9956325563",
+      "frames": 2720,
+      "classes": {
+        "all": {
+          "frames": 2596,
+          "correct": 2258,
+          "classes": 5896,
+          "rotated": 761
+        },
+        "single": {
+          "frames": 209,
+          "correct": 157,
+          "classes": 209,
+          "rotated": 23
+        },
+        "multiple": {
+          "frames": 2387,
+          "correct": 2101,
+          "classes": 5687,
+          "rotated": 738
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 800,
+            "down": 942,
+            "upHit": 447,
+            "downHit": 498,
+            "answers": 1602
+          },
+          "rotated": {
+            "up": 3200,
+            "down": 3768,
+            "upHit": 1307,
+            "downHit": 1606,
+            "answers": 5727
+          },
+          "centroid": {
+            "up": 800,
+            "down": 942,
+            "upHit": 495,
+            "downHit": 552,
+            "answers": 1742
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 23,
+            "down": 26,
+            "upHit": 21,
+            "downHit": 23,
+            "answers": 44
+          },
+          "rotated": {
+            "up": 92,
+            "down": 104,
+            "upHit": 58,
+            "downHit": 42,
+            "answers": 184
+          },
+          "centroid": {
+            "up": 23,
+            "down": 26,
+            "upHit": 22,
+            "downHit": 21,
+            "answers": 49
+          }
+        }
+      }
+    },
+    {
+      "id": "2225",
+      "pcm": "f3bee25993a6c010dc9560c8d1155ce193f0accab3ed894f1bf581defe6c28e0",
+      "frames": 5343,
+      "classes": {
+        "all": {
+          "frames": 5215,
+          "correct": 4701,
+          "classes": 15532,
+          "rotated": 1872.75
+        },
+        "single": {
+          "frames": 73,
+          "correct": 52,
+          "classes": 73,
+          "rotated": 8.25
+        },
+        "multiple": {
+          "frames": 5142,
+          "correct": 4649,
+          "classes": 15459,
+          "rotated": 1864.5
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 1331,
+            "down": 1384,
+            "upHit": 596,
+            "downHit": 713,
+            "answers": 2460
+          },
+          "rotated": {
+            "up": 5324,
+            "down": 5536,
+            "upHit": 2303,
+            "downHit": 2620,
+            "answers": 9249
+          },
+          "centroid": {
+            "up": 1331,
+            "down": 1384,
+            "upHit": 709,
+            "downHit": 680,
+            "answers": 2715
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          },
+          "rotated": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          },
+          "centroid": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "2227",
+      "pcm": "f6e04c3e555c011cc4dc0d54a800da3041107a1d8fea8b61cc402a5d416a505f",
+      "frames": 3236,
+      "classes": {
+        "all": {
+          "frames": 3118,
+          "correct": 2712,
+          "classes": 7388,
+          "rotated": 890.5
+        },
+        "single": {
+          "frames": 235,
+          "correct": 184,
+          "classes": 235,
+          "rotated": 25
+        },
+        "multiple": {
+          "frames": 2883,
+          "correct": 2528,
+          "classes": 7153,
+          "rotated": 865.5
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 805,
+            "down": 987,
+            "upHit": 464,
+            "downHit": 472,
+            "answers": 1599
+          },
+          "rotated": {
+            "up": 3220,
+            "down": 3948,
+            "upHit": 1207,
+            "downHit": 1537,
+            "answers": 5555
+          },
+          "centroid": {
+            "up": 805,
+            "down": 987,
+            "upHit": 422,
+            "downHit": 460,
+            "answers": 1792
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 50,
+            "down": 29,
+            "upHit": 50,
+            "downHit": 29,
+            "answers": 79
+          },
+          "rotated": {
+            "up": 200,
+            "down": 116,
+            "upHit": 108,
+            "downHit": 44,
+            "answers": 274
+          },
+          "centroid": {
+            "up": 50,
+            "down": 29,
+            "upHit": 40,
+            "downHit": 17,
+            "answers": 79
+          }
+        }
+      }
+    },
+    {
+      "id": "2228",
+      "pcm": "9a021b4f6f88f0026c9d170110edeae2ef572ef7907edf417347c26241e40383",
+      "frames": 2453,
+      "classes": {
+        "all": {
+          "frames": 2362,
+          "correct": 2047,
+          "classes": 4703,
+          "rotated": 555
+        },
+        "single": {
+          "frames": 268,
+          "correct": 183,
+          "classes": 268,
+          "rotated": 36.75
+        },
+        "multiple": {
+          "frames": 2094,
+          "correct": 1864,
+          "classes": 4435,
+          "rotated": 518.25
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 695,
+            "down": 690,
+            "upHit": 418,
+            "downHit": 400,
+            "answers": 1146
+          },
+          "rotated": {
+            "up": 2780,
+            "down": 2760,
+            "upHit": 962,
+            "downHit": 1096,
+            "answers": 4258
+          },
+          "centroid": {
+            "up": 695,
+            "down": 690,
+            "upHit": 521,
+            "downHit": 533,
+            "answers": 1385
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 18,
+            "down": 46,
+            "upHit": 11,
+            "downHit": 26,
+            "answers": 45
+          },
+          "rotated": {
+            "up": 72,
+            "down": 184,
+            "upHit": 38,
+            "downHit": 83,
+            "answers": 228
+          },
+          "centroid": {
+            "up": 18,
+            "down": 46,
+            "upHit": 13,
+            "downHit": 33,
+            "answers": 64
+          }
+        }
+      }
+    },
+    {
+      "id": "2229",
+      "pcm": "5d2049aff6ac354ba7507a42b2a5dbe49fb7f9164302ac6f0f0d7acd2d0e4fa4",
+      "frames": 6115,
+      "classes": {
+        "all": {
+          "frames": 5938,
+          "correct": 5304,
+          "classes": 16657,
+          "rotated": 1927.75
+        },
+        "single": {
+          "frames": 268,
+          "correct": 207,
+          "classes": 268,
+          "rotated": 34.25
+        },
+        "multiple": {
+          "frames": 5670,
+          "correct": 5097,
+          "classes": 16389,
+          "rotated": 1893.5
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 1817,
+            "down": 1873,
+            "upHit": 1048,
+            "downHit": 890,
+            "answers": 3263
+          },
+          "rotated": {
+            "up": 7268,
+            "down": 7492,
+            "upHit": 3036,
+            "downHit": 2845,
+            "answers": 12161
+          },
+          "centroid": {
+            "up": 1817,
+            "down": 1873,
+            "upHit": 1112,
+            "downHit": 1137,
+            "answers": 3690
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 82,
+            "down": 22,
+            "upHit": 77,
+            "downHit": 22,
+            "answers": 99
+          },
+          "rotated": {
+            "up": 328,
+            "down": 88,
+            "upHit": 90,
+            "downHit": 58,
+            "answers": 371
+          },
+          "centroid": {
+            "up": 82,
+            "down": 22,
+            "upHit": 55,
+            "downHit": 22,
+            "answers": 104
+          }
+        }
+      }
+    },
+    {
+      "id": "2230",
+      "pcm": "f1829539eb60c059f1c3e89afa22f4b7bf3dfa5e52b8143a7a0490e6e9934351",
+      "frames": 2115,
+      "classes": {
+        "all": {
+          "frames": 2066,
+          "correct": 1829,
+          "classes": 4549,
+          "rotated": 506
+        },
+        "single": {
+          "frames": 103,
+          "correct": 72,
+          "classes": 103,
+          "rotated": 11.25
+        },
+        "multiple": {
+          "frames": 1963,
+          "correct": 1757,
+          "classes": 4446,
+          "rotated": 494.75
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 637,
+            "down": 654,
+            "upHit": 395,
+            "downHit": 470,
+            "answers": 1172
+          },
+          "rotated": {
+            "up": 2548,
+            "down": 2616,
+            "upHit": 1129,
+            "downHit": 1095,
+            "answers": 4266
+          },
+          "centroid": {
+            "up": 637,
+            "down": 654,
+            "upHit": 407,
+            "downHit": 366,
+            "answers": 1291
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 13,
+            "down": 19,
+            "upHit": 13,
+            "downHit": 18,
+            "answers": 31
+          },
+          "rotated": {
+            "up": 52,
+            "down": 76,
+            "upHit": 28,
+            "downHit": 34,
+            "answers": 97
+          },
+          "centroid": {
+            "up": 13,
+            "down": 19,
+            "upHit": 10,
+            "downHit": 19,
+            "answers": 32
+          }
+        }
+      }
+    },
+    {
+      "id": "2231",
+      "pcm": "879d5427f32a7eda270c72e9bf98e3cd58ff17a299f875d97cb64f34f275e790",
+      "frames": 2892,
+      "classes": {
+        "all": {
+          "frames": 2776,
+          "correct": 2453,
+          "classes": 6290,
+          "rotated": 815.25
+        },
+        "single": {
+          "frames": 249,
+          "correct": 196,
+          "classes": 249,
+          "rotated": 30.25
+        },
+        "multiple": {
+          "frames": 2527,
+          "correct": 2257,
+          "classes": 6041,
+          "rotated": 785
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 979,
+            "down": 909,
+            "upHit": 545,
+            "downHit": 427,
+            "answers": 1701
+          },
+          "rotated": {
+            "up": 3916,
+            "down": 3636,
+            "upHit": 1582,
+            "downHit": 1275,
+            "answers": 5959
+          },
+          "centroid": {
+            "up": 979,
+            "down": 909,
+            "upHit": 577,
+            "downHit": 469,
+            "answers": 1888
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 98,
+            "down": 60,
+            "upHit": 87,
+            "downHit": 59,
+            "answers": 147
+          },
+          "rotated": {
+            "up": 392,
+            "down": 240,
+            "upHit": 156,
+            "downHit": 73,
+            "answers": 553
+          },
+          "centroid": {
+            "up": 98,
+            "down": 60,
+            "upHit": 77,
+            "downHit": 40,
+            "answers": 158
+          }
+        }
+      }
+    },
+    {
+      "id": "2232",
+      "pcm": "5f617d391be48d1490f12c4ac88beee774642eb2aa3d416834dd51fe1e7a7900",
+      "frames": 1965,
+      "classes": {
+        "all": {
+          "frames": 1840,
+          "correct": 1340,
+          "classes": 3479,
+          "rotated": 429.75
+        },
+        "single": {
+          "frames": 976,
+          "correct": 596,
+          "classes": 976,
+          "rotated": 111.5
+        },
+        "multiple": {
+          "frames": 864,
+          "correct": 744,
+          "classes": 2503,
+          "rotated": 318.25
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 610,
+            "down": 659,
+            "upHit": 406,
+            "downHit": 405,
+            "answers": 1068
+          },
+          "rotated": {
+            "up": 2440,
+            "down": 2636,
+            "upHit": 994,
+            "downHit": 1147,
+            "answers": 3958
+          },
+          "centroid": {
+            "up": 610,
+            "down": 659,
+            "upHit": 468,
+            "downHit": 483,
+            "answers": 1269
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 223,
+            "down": 263,
+            "upHit": 181,
+            "downHit": 200,
+            "answers": 444
+          },
+          "rotated": {
+            "up": 892,
+            "down": 1052,
+            "upHit": 327,
+            "downHit": 488,
+            "answers": 1485
+          },
+          "centroid": {
+            "up": 223,
+            "down": 263,
+            "upHit": 213,
+            "downHit": 179,
+            "answers": 486
+          }
+        }
+      }
+    },
+    {
+      "id": "2234",
+      "pcm": "ff7780f78e0cbb6c1e94f530c169d9ab0e70133244ad4c623534601248089380",
+      "frames": 1602,
+      "classes": {
+        "all": {
+          "frames": 1502,
+          "correct": 1188,
+          "classes": 2828,
+          "rotated": 281.25
+        },
+        "single": {
+          "frames": 65,
+          "correct": 54,
+          "classes": 65,
+          "rotated": 5.75
+        },
+        "multiple": {
+          "frames": 1437,
+          "correct": 1134,
+          "classes": 2763,
+          "rotated": 275.5
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 545,
+            "down": 592,
+            "upHit": 397,
+            "downHit": 361,
+            "answers": 1017
+          },
+          "rotated": {
+            "up": 2180,
+            "down": 2368,
+            "upHit": 978,
+            "downHit": 998,
+            "answers": 3676
+          },
+          "centroid": {
+            "up": 545,
+            "down": 592,
+            "upHit": 352,
+            "downHit": 380,
+            "answers": 1137
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          },
+          "rotated": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          },
+          "centroid": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "2237",
+      "pcm": "96e5f2fd2fe8a6304ec0ebd4a2fb2bc0ef711f9d794ae16c0ea774335e065f8f",
+      "frames": 2730,
+      "classes": {
+        "all": {
+          "frames": 2668,
+          "correct": 2434,
+          "classes": 7091,
+          "rotated": 964
+        },
+        "single": {
+          "frames": 184,
+          "correct": 142,
+          "classes": 184,
+          "rotated": 19.25
+        },
+        "multiple": {
+          "frames": 2484,
+          "correct": 2292,
+          "classes": 6907,
+          "rotated": 944.75
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 897,
+            "down": 787,
+            "upHit": 484,
+            "downHit": 397,
+            "answers": 1543
+          },
+          "rotated": {
+            "up": 3588,
+            "down": 3148,
+            "upHit": 1631,
+            "downHit": 1405,
+            "answers": 5731
+          },
+          "centroid": {
+            "up": 897,
+            "down": 787,
+            "upHit": 577,
+            "downHit": 408,
+            "answers": 1684
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 53,
+            "down": 23,
+            "upHit": 41,
+            "downHit": 7,
+            "answers": 73
+          },
+          "rotated": {
+            "up": 212,
+            "down": 92,
+            "upHit": 102,
+            "downHit": 33,
+            "answers": 261
+          },
+          "centroid": {
+            "up": 53,
+            "down": 23,
+            "upHit": 38,
+            "downHit": 11,
+            "answers": 76
+          }
+        }
+      }
+    },
+    {
+      "id": "2238",
+      "pcm": "f08a4d8f52819a4074c2195e53a9ee92c95889f713cdc6da691ff2de3b50f80c",
+      "frames": 1501,
+      "classes": {
+        "all": {
+          "frames": 1453,
+          "correct": 1329,
+          "classes": 4165,
+          "rotated": 518.5
+        },
+        "single": {
+          "frames": 0,
+          "correct": 0,
+          "classes": 0,
+          "rotated": 0
+        },
+        "multiple": {
+          "frames": 1453,
+          "correct": 1329,
+          "classes": 4165,
+          "rotated": 518.5
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 285,
+            "down": 314,
+            "upHit": 122,
+            "downHit": 177,
+            "answers": 505
+          },
+          "rotated": {
+            "up": 1140,
+            "down": 1256,
+            "upHit": 315,
+            "downHit": 544,
+            "answers": 1668
+          },
+          "centroid": {
+            "up": 285,
+            "down": 314,
+            "upHit": 178,
+            "downHit": 197,
+            "answers": 599
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          },
+          "rotated": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          },
+          "centroid": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "2239",
+      "pcm": "e8a9ca490abf99c6296bc28c5da3bd59864ac2811210e7486f98baa638ea6455",
+      "frames": 3001,
+      "classes": {
+        "all": {
+          "frames": 2850,
+          "correct": 2553,
+          "classes": 7546,
+          "rotated": 917.25
+        },
+        "single": {
+          "frames": 98,
+          "correct": 93,
+          "classes": 98,
+          "rotated": 13
+        },
+        "multiple": {
+          "frames": 2752,
+          "correct": 2460,
+          "classes": 7448,
+          "rotated": 904.25
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 753,
+            "down": 801,
+            "upHit": 352,
+            "downHit": 355,
+            "answers": 1413
+          },
+          "rotated": {
+            "up": 3012,
+            "down": 3204,
+            "upHit": 1209,
+            "downHit": 1212,
+            "answers": 5028
+          },
+          "centroid": {
+            "up": 753,
+            "down": 801,
+            "upHit": 417,
+            "downHit": 437,
+            "answers": 1554
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 30,
+            "down": 18,
+            "upHit": 30,
+            "downHit": 18,
+            "answers": 48
+          },
+          "rotated": {
+            "up": 120,
+            "down": 72,
+            "upHit": 52,
+            "downHit": 29,
+            "answers": 175
+          },
+          "centroid": {
+            "up": 30,
+            "down": 18,
+            "upHit": 22,
+            "downHit": 3,
+            "answers": 48
+          }
+        }
+      }
+    },
+    {
+      "id": "2240",
+      "pcm": "aabc0c0620abef440083ceccf55ca94cbfc7427c098819c5214067846c7e8cc0",
+      "frames": 2315,
+      "classes": {
+        "all": {
+          "frames": 2233,
+          "correct": 1871,
+          "classes": 4510,
+          "rotated": 640.75
+        },
+        "single": {
+          "frames": 285,
+          "correct": 210,
+          "classes": 285,
+          "rotated": 31.75
+        },
+        "multiple": {
+          "frames": 1948,
+          "correct": 1661,
+          "classes": 4225,
+          "rotated": 609
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 782,
+            "down": 868,
+            "upHit": 466,
+            "downHit": 543,
+            "answers": 1468
+          },
+          "rotated": {
+            "up": 3128,
+            "down": 3472,
+            "upHit": 1219,
+            "downHit": 1547,
+            "answers": 5316
+          },
+          "centroid": {
+            "up": 782,
+            "down": 868,
+            "upHit": 510,
+            "downHit": 578,
+            "answers": 1650
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 6,
+            "down": 17,
+            "upHit": 6,
+            "downHit": 10,
+            "answers": 23
+          },
+          "rotated": {
+            "up": 24,
+            "down": 68,
+            "upHit": 12,
+            "downHit": 56,
+            "answers": 89
+          },
+          "centroid": {
+            "up": 6,
+            "down": 17,
+            "upHit": 6,
+            "downHit": 10,
+            "answers": 23
+          }
+        }
+      }
+    },
+    {
+      "id": "2247",
+      "pcm": "acf15394e1c9b563326643801bb299883affcc9bcb7dbc41653c5f9cf7214798",
+      "frames": 2032,
+      "classes": {
+        "all": {
+          "frames": 1902,
+          "correct": 1664,
+          "classes": 4447,
+          "rotated": 594.25
+        },
+        "single": {
+          "frames": 93,
+          "correct": 68,
+          "classes": 93,
+          "rotated": 8.25
+        },
+        "multiple": {
+          "frames": 1809,
+          "correct": 1596,
+          "classes": 4354,
+          "rotated": 586
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 602,
+            "down": 589,
+            "upHit": 323,
+            "downHit": 330,
+            "answers": 1030
+          },
+          "rotated": {
+            "up": 2408,
+            "down": 2356,
+            "upHit": 916,
+            "downHit": 958,
+            "answers": 3382
+          },
+          "centroid": {
+            "up": 602,
+            "down": 589,
+            "upHit": 410,
+            "downHit": 354,
+            "answers": 1191
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 27,
+            "down": 1,
+            "upHit": 27,
+            "downHit": 1,
+            "answers": 28
+          },
+          "rotated": {
+            "up": 108,
+            "down": 4,
+            "upHit": 30,
+            "downHit": 2,
+            "answers": 74
+          },
+          "centroid": {
+            "up": 27,
+            "down": 1,
+            "upHit": 21,
+            "downHit": 1,
+            "answers": 28
+          }
+        }
+      }
+    },
+    {
+      "id": "2248",
+      "pcm": "0991b1a7b785908231830de597d56b5861b7144bbf97f07a23ebd7cc8accfa9e",
+      "frames": 2617,
+      "classes": {
+        "all": {
+          "frames": 2552,
+          "correct": 2371,
+          "classes": 6488,
+          "rotated": 725
+        },
+        "single": {
+          "frames": 16,
+          "correct": 12,
+          "classes": 16,
+          "rotated": 2.75
+        },
+        "multiple": {
+          "frames": 2536,
+          "correct": 2359,
+          "classes": 6472,
+          "rotated": 722.25
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 679,
+            "down": 815,
+            "upHit": 398,
+            "downHit": 432,
+            "answers": 1366
+          },
+          "rotated": {
+            "up": 2716,
+            "down": 3260,
+            "upHit": 1130,
+            "downHit": 1350,
+            "answers": 4800
+          },
+          "centroid": {
+            "up": 679,
+            "down": 815,
+            "upHit": 431,
+            "downHit": 489,
+            "answers": 1494
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          },
+          "rotated": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          },
+          "centroid": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "2292",
+      "pcm": "a941de344c1183b98643b50ff1e3c8a744ff720d987fde0555b79aefcc7479a8",
+      "frames": 2284,
+      "classes": {
+        "all": {
+          "frames": 2213,
+          "correct": 2016,
+          "classes": 4987,
+          "rotated": 584.25
+        },
+        "single": {
+          "frames": 108,
+          "correct": 83,
+          "classes": 108,
+          "rotated": 7.5
+        },
+        "multiple": {
+          "frames": 2105,
+          "correct": 1933,
+          "classes": 4879,
+          "rotated": 576.75
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 756,
+            "down": 734,
+            "upHit": 485,
+            "downHit": 500,
+            "answers": 1332
+          },
+          "rotated": {
+            "up": 3024,
+            "down": 2936,
+            "upHit": 1021,
+            "downHit": 1055,
+            "answers": 4682
+          },
+          "centroid": {
+            "up": 756,
+            "down": 734,
+            "upHit": 497,
+            "downHit": 464,
+            "answers": 1490
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          },
+          "rotated": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          },
+          "centroid": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "2300",
+      "pcm": "0294d56fe96763fc0e697339c418fa3a398780be7392e941fec7e60002c3c444",
+      "frames": 5955,
+      "classes": {
+        "all": {
+          "frames": 5668,
+          "correct": 5275,
+          "classes": 16991,
+          "rotated": 1752
+        },
+        "single": {
+          "frames": 592,
+          "correct": 455,
+          "classes": 592,
+          "rotated": 64.75
+        },
+        "multiple": {
+          "frames": 5076,
+          "correct": 4820,
+          "classes": 16399,
+          "rotated": 1687.25
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 1196,
+            "down": 1325,
+            "upHit": 683,
+            "downHit": 636,
+            "answers": 2027
+          },
+          "rotated": {
+            "up": 4784,
+            "down": 5300,
+            "upHit": 1525,
+            "downHit": 1879,
+            "answers": 6326
+          },
+          "centroid": {
+            "up": 1196,
+            "down": 1325,
+            "upHit": 760,
+            "downHit": 677,
+            "answers": 2521
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 104,
+            "down": 69,
+            "upHit": 97,
+            "downHit": 63,
+            "answers": 162
+          },
+          "rotated": {
+            "up": 416,
+            "down": 276,
+            "upHit": 127,
+            "downHit": 85,
+            "answers": 444
+          },
+          "centroid": {
+            "up": 104,
+            "down": 69,
+            "upHit": 81,
+            "downHit": 32,
+            "answers": 173
+          }
+        }
+      }
+    },
+    {
+      "id": "2302",
+      "pcm": "5958e320adfeffb97a82a5396bbfc5182a0a70d0dfe9aa878be9c04c26ade6c6",
+      "frames": 2709,
+      "classes": {
+        "all": {
+          "frames": 2600,
+          "correct": 2253,
+          "classes": 6933,
+          "rotated": 894.25
+        },
+        "single": {
+          "frames": 171,
+          "correct": 124,
+          "classes": 171,
+          "rotated": 18.75
+        },
+        "multiple": {
+          "frames": 2429,
+          "correct": 2129,
+          "classes": 6762,
+          "rotated": 875.5
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 772,
+            "down": 877,
+            "upHit": 462,
+            "downHit": 532,
+            "answers": 1530
+          },
+          "rotated": {
+            "up": 3088,
+            "down": 3508,
+            "upHit": 1183,
+            "downHit": 1498,
+            "answers": 5498
+          },
+          "centroid": {
+            "up": 772,
+            "down": 877,
+            "upHit": 491,
+            "downHit": 581,
+            "answers": 1649
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 24,
+            "down": 38,
+            "upHit": 0,
+            "downHit": 16,
+            "answers": 59
+          },
+          "rotated": {
+            "up": 96,
+            "down": 152,
+            "upHit": 47,
+            "downHit": 47,
+            "answers": 215
+          },
+          "centroid": {
+            "up": 24,
+            "down": 38,
+            "upHit": 6,
+            "downHit": 17,
+            "answers": 62
+          }
+        }
+      }
+    },
+    {
+      "id": "2303",
+      "pcm": "c7f7c19a3416e39714dd93ae152b7d31877a928525f5dd31e6a67bb8e8c79011",
+      "frames": 2317,
+      "classes": {
+        "all": {
+          "frames": 2234,
+          "correct": 1836,
+          "classes": 4233,
+          "rotated": 509.5
+        },
+        "single": {
+          "frames": 788,
+          "correct": 557,
+          "classes": 788,
+          "rotated": 103.5
+        },
+        "multiple": {
+          "frames": 1446,
+          "correct": 1279,
+          "classes": 3445,
+          "rotated": 406
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 780,
+            "down": 768,
+            "upHit": 551,
+            "downHit": 610,
+            "answers": 1385
+          },
+          "rotated": {
+            "up": 3120,
+            "down": 3072,
+            "upHit": 1139,
+            "downHit": 1150,
+            "answers": 4715
+          },
+          "centroid": {
+            "up": 780,
+            "down": 768,
+            "upHit": 519,
+            "downHit": 509,
+            "answers": 1548
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 18,
+            "down": 15,
+            "upHit": 17,
+            "downHit": 10,
+            "answers": 29
+          },
+          "rotated": {
+            "up": 72,
+            "down": 60,
+            "upHit": 47,
+            "downHit": 11,
+            "answers": 114
+          },
+          "centroid": {
+            "up": 18,
+            "down": 15,
+            "upHit": 18,
+            "downHit": 9,
+            "answers": 33
+          }
+        }
+      }
+    },
+    {
+      "id": "2304",
+      "pcm": "37eeb10ce3a2312df2722cd244e59effd720ddca2e793dbf8e3da3f74a75bb61",
+      "frames": 4910,
+      "classes": {
+        "all": {
+          "frames": 4718,
+          "correct": 4389,
+          "classes": 12779,
+          "rotated": 1637
+        },
+        "single": {
+          "frames": 382,
+          "correct": 344,
+          "classes": 382,
+          "rotated": 47.75
+        },
+        "multiple": {
+          "frames": 4336,
+          "correct": 4045,
+          "classes": 12397,
+          "rotated": 1589.25
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 977,
+            "down": 949,
+            "upHit": 613,
+            "downHit": 456,
+            "answers": 1715
+          },
+          "rotated": {
+            "up": 3908,
+            "down": 3796,
+            "upHit": 1421,
+            "downHit": 1490,
+            "answers": 5989
+          },
+          "centroid": {
+            "up": 977,
+            "down": 949,
+            "upHit": 702,
+            "downHit": 487,
+            "answers": 1926
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 66,
+            "down": 60,
+            "upHit": 46,
+            "downHit": 46,
+            "answers": 120
+          },
+          "rotated": {
+            "up": 264,
+            "down": 240,
+            "upHit": 103,
+            "downHit": 119,
+            "answers": 434
+          },
+          "centroid": {
+            "up": 66,
+            "down": 60,
+            "upHit": 34,
+            "downHit": 23,
+            "answers": 126
+          }
+        }
+      }
+    },
+    {
+      "id": "2305",
+      "pcm": "b414d6372b01aa3c9a22d361d6f5e67be78edd60536221ca73e796ec8386c986",
+      "frames": 1629,
+      "classes": {
+        "all": {
+          "frames": 1553,
+          "correct": 1308,
+          "classes": 3176,
+          "rotated": 407.75
+        },
+        "single": {
+          "frames": 110,
+          "correct": 67,
+          "classes": 110,
+          "rotated": 7.75
+        },
+        "multiple": {
+          "frames": 1443,
+          "correct": 1241,
+          "classes": 3066,
+          "rotated": 400
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 495,
+            "down": 607,
+            "upHit": 340,
+            "downHit": 404,
+            "answers": 998
+          },
+          "rotated": {
+            "up": 1980,
+            "down": 2428,
+            "upHit": 582,
+            "downHit": 1058,
+            "answers": 3432
+          },
+          "centroid": {
+            "up": 495,
+            "down": 607,
+            "upHit": 320,
+            "downHit": 351,
+            "answers": 1102
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          },
+          "rotated": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          },
+          "centroid": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "2307",
+      "pcm": "fe7e273a0a16c8250ad292e4fc4703c98bc6e1981315e9e84df773dc235b38e9",
+      "frames": 3430,
+      "classes": {
+        "all": {
+          "frames": 3259,
+          "correct": 3012,
+          "classes": 8529,
+          "rotated": 887
+        },
+        "single": {
+          "frames": 281,
+          "correct": 251,
+          "classes": 281,
+          "rotated": 32.25
+        },
+        "multiple": {
+          "frames": 2978,
+          "correct": 2761,
+          "classes": 8248,
+          "rotated": 854.75
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 1101,
+            "down": 985,
+            "upHit": 638,
+            "downHit": 478,
+            "answers": 1849
+          },
+          "rotated": {
+            "up": 4404,
+            "down": 3940,
+            "upHit": 1819,
+            "downHit": 1374,
+            "answers": 6783
+          },
+          "centroid": {
+            "up": 1101,
+            "down": 985,
+            "upHit": 652,
+            "downHit": 522,
+            "answers": 2086
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 57,
+            "down": 45,
+            "upHit": 49,
+            "downHit": 13,
+            "answers": 93
+          },
+          "rotated": {
+            "up": 228,
+            "down": 180,
+            "upHit": 120,
+            "downHit": 89,
+            "answers": 369
+          },
+          "centroid": {
+            "up": 57,
+            "down": 45,
+            "upHit": 30,
+            "downHit": 34,
+            "answers": 102
+          }
+        }
+      }
+    },
+    {
+      "id": "2308",
+      "pcm": "05a20cc3868be50720cf400cceb99e67ef5e88b7838964984787c93e1da64ad8",
+      "frames": 3046,
+      "classes": {
+        "all": {
+          "frames": 3003,
+          "correct": 2785,
+          "classes": 7729,
+          "rotated": 862.5
+        },
+        "single": {
+          "frames": 17,
+          "correct": 8,
+          "classes": 17,
+          "rotated": 1.5
+        },
+        "multiple": {
+          "frames": 2986,
+          "correct": 2777,
+          "classes": 7712,
+          "rotated": 861
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 742,
+            "down": 757,
+            "upHit": 395,
+            "downHit": 435,
+            "answers": 1302
+          },
+          "rotated": {
+            "up": 2968,
+            "down": 3028,
+            "upHit": 1061,
+            "downHit": 1315,
+            "answers": 4659
+          },
+          "centroid": {
+            "up": 742,
+            "down": 757,
+            "upHit": 455,
+            "downHit": 419,
+            "answers": 1499
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          },
+          "rotated": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          },
+          "centroid": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "2310",
+      "pcm": "d76737388bbe7ea71b1877b67033932dce0ec14184aa67de9356038752da1f40",
+      "frames": 1382,
+      "classes": {
+        "all": {
+          "frames": 1307,
+          "correct": 1093,
+          "classes": 2357,
+          "rotated": 251.75
+        },
+        "single": {
+          "frames": 137,
+          "correct": 92,
+          "classes": 137,
+          "rotated": 13.5
+        },
+        "multiple": {
+          "frames": 1170,
+          "correct": 1001,
+          "classes": 2220,
+          "rotated": 238.25
+        }
+      },
+      "contour": {
+        "all": {
+          "signal": {
+            "up": 483,
+            "down": 517,
+            "upHit": 260,
+            "downHit": 302,
+            "answers": 805
+          },
+          "rotated": {
+            "up": 1932,
+            "down": 2068,
+            "upHit": 691,
+            "downHit": 686,
+            "answers": 2774
+          },
+          "centroid": {
+            "up": 483,
+            "down": 517,
+            "upHit": 239,
+            "downHit": 285,
+            "answers": 1000
+          }
+        },
+        "single": {
+          "signal": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          },
+          "rotated": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          },
+          "centroid": {
+            "up": 0,
+            "down": 0,
+            "upHit": 0,
+            "downHit": 0,
+            "answers": 0
+          }
+        }
+      }
+    }
+  ],
+  "classes": {
+    "all": {
+      "frames": 117714,
+      "correct": 105003,
+      "classes": 296734,
+      "rotated": 34940,
+      "accuracy": 0.8920179417911208,
+      "chance": 0.21006705517893653,
+      "control": 0.296821108789099
+    },
+    "single": {
+      "frames": 8406,
+      "correct": 6229,
+      "classes": 8406,
+      "rotated": 986,
+      "accuracy": 0.7410183202474423,
+      "chance": 0.08333333333333333,
+      "control": 0.11729716868903164
+    },
+    "multiple": {
+      "frames": 109308,
+      "correct": 98774,
+      "classes": 288328,
+      "rotated": 33954,
+      "accuracy": 0.9036301094155963,
+      "chance": 0.21981312743196593,
+      "control": 0.31062685256339884
+    }
+  },
+  "contour": {
+    "all": {
+      "signal": {
+        "total": 68039,
+        "hits": 37626,
+        "coverage": 0.8767618571701524,
+        "recall": 0.5530063639971193,
+        "answered": 0.6307372514835552,
+        "balanced": 0.5536570885484956,
+        "counts": {
+          "up": 32667,
+          "down": 35372,
+          "upHit": 18621,
+          "downHit": 19005,
+          "answers": 59654
+        },
+        "macro": 0.5599089594186787,
+        "pieces": 39
+      },
+      "rotated": {
+        "total": 272156,
+        "hits": 107188,
+        "coverage": 0.7839070239127559,
+        "recall": 0.393847646202913,
+        "answered": 0.5024162741100097,
+        "balanced": 0.3935233367789845,
+        "counts": {
+          "up": 130668,
+          "down": 141488,
+          "upHit": 50355,
+          "downHit": 56833,
+          "answers": 213345
+        },
+        "macro": 0.3921706605277728,
+        "pieces": 39
+      },
+      "centroid": {
+        "total": 68039,
+        "hits": 41208,
+        "coverage": 1,
+        "recall": 0.6056526403974192,
+        "answered": 0.6056526403974192,
+        "balanced": 0.6068010628817455,
+        "counts": {
+          "up": 32667,
+          "down": 35372,
+          "upHit": 20766,
+          "downHit": 20442,
+          "answers": 68039
+        },
+        "macro": 0.6131588395661068,
+        "pieces": 39
+      }
+    },
+    "single": {
+      "signal": {
+        "total": 2439,
+        "hits": 1935,
+        "coverage": 0.9200492004920049,
+        "recall": 0.7933579335793358,
+        "answered": 0.8622994652406417,
+        "balanced": 0.7924128802509727,
+        "counts": {
+          "up": 1253,
+          "down": 1186,
+          "upHit": 1036,
+          "downHit": 899,
+          "answers": 2244
+        },
+        "macro": 0.8038125580769074,
+        "pieces": 24
+      },
+      "rotated": {
+        "total": 9756,
+        "hits": 3803,
+        "coverage": 0.7814678146781467,
+        "recall": 0.38981139811398113,
+        "answered": 0.4988195173137461,
+        "balanced": 0.3900860531688534,
+        "counts": {
+          "up": 5012,
+          "down": 4744,
+          "upHit": 1905,
+          "downHit": 1898,
+          "answers": 7624
+        },
+        "macro": 0.42680859990903075,
+        "pieces": 24
+      },
+      "centroid": {
+        "total": 2439,
+        "hits": 1697,
+        "coverage": 1,
+        "recall": 0.6957769577695777,
+        "answered": 0.6957769577695777,
+        "balanced": 0.6943749840181204,
+        "counts": {
+          "up": 1253,
+          "down": 1186,
+          "upHit": 934,
+          "downHit": 763,
+          "answers": 2439
+        },
+        "macro": 0.7036034656923306,
+        "pieces": 24
+      }
+    }
+  },
+  "note": "25 Hz. Rotated contour pools four time shifts. Pitch-class rotations are averaged. Direction of highest active note is a proxy. No time shift fitting or acoustic offset correction."
+}

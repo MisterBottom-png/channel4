@@ -1,0 +1,44 @@
+{
+  "011396": {
+    "artist": "Daniel Veesey",
+    "genre": "Classical",
+    "license": "Public Domain",
+    "url": "https://freemusicarchive.org/music/Daniel_Veesey/Beethovens_Sonata_No_5_in_C_Minor/Sonata_No_05_in_C_Minor_Op_10_No_1_-_I_Allegro_molto_e_con_brio/",
+    "sha256": "fa8ca7028ca522379344b12c8e715227685566b89d143ea4f617b32a0c6e38c3"
+  },
+  "011737": {
+    "artist": "Free Tim",
+    "genre": "Classical",
+    "license": "Public Domain",
+    "url": "https://freemusicarchive.org/music/Free_Tim/Edvard_Griegs_Anitras_Dance_Peer_Gint_Suite/Griegs_Anitras_Dance/",
+    "sha256": "0cd2c25b74ee0dc4f855a2a361fcde4985c5495cd5b9caa60316c97bc4a70ef1"
+  },
+  "015488": {
+    "artist": "Veena Kinhal",
+    "genre": "International",
+    "license": "Public Domain",
+    "url": "https://freemusicarchive.org/music/Veena_Kinhal/Tribute_to_Veena_Raja_Rao/Haratanaya_Sree/",
+    "sha256": "560788051b17e71864ae9ef1abb4a8c300c8478021f1043419ab2627c78ded9f"
+  },
+  "021999": {
+    "artist": "Katapulto",
+    "genre": "Pop",
+    "license": "Public Domain",
+    "url": "https://freemusicarchive.org/music/Katapulto/Purity_and_Danger/3danse_macabre/",
+    "sha256": "d44338142675bbc1da11140bbdc25b35bd141616b528b98b1ca031b9ee99c28a"
+  },
+  "133431": {
+    "artist": "TRG Banks",
+    "genre": "Instrumental",
+    "license": "CC0 1.0 Universal",
+    "url": "https://freemusicarchive.org/music/TRG_Banks/Instrumentals_1914/TRG_Banks_-_Instrumentals_No_Copyright_-_01_David_Hemmings/",
+    "sha256": "708d0d9b0c996860da4c8fe47919aa2faf44621fc8ed100eadf4f4aa81f2a611"
+  },
+  "143239": {
+    "artist": "TRG Banks",
+    "genre": "Instrumental",
+    "license": "CC0 1.0 Universal",
+    "url": "https://freemusicarchive.org/music/TRG_Banks/Dreamland/Swanhead/",
+    "sha256": "b032feab948023e8fa3b198d2ab10ac950e75bbe48dbd1ef91696fbc8be88e00"
+  }
+}

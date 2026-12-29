@@ -1,0 +1,73 @@
+{
+  "seed": 371536,
+  "total": 3000,
+  "attempts": [
+    3000,
+    0,
+    0,
+    0,
+    0
+  ],
+  "failed": [],
+  "fallback": 0,
+  "suppressed": 0,
+  "regularGrid": 0,
+  "maxSlope": 0.9744893605805247,
+  "maxDrift": 3.5992677840948772,
+  "maxHeight": 28.187344411971292,
+  "maxError": 0.00900024215431161,
+  "crossings": 42751,
+  "landings": 34088,
+  "guards": {
+    "width": 8154,
+    "slope": 7109,
+    "heightChange": 7776,
+    "pace": 942
+  },
+  "guardedCharts": 2626,
+  "distinctAdjustedWaves": 19313,
+  "waves": 45754,
+  "smoothing": [
+    3000,
+    0,
+    0
+  ],
+  "links": {
+    "bar": {
+      "total": 63627,
+      "aligned": 8100,
+      "shifted": 7639,
+      "unpaired": 47888,
+      "sacrificed": 0
+    },
+    "release": {
+      "total": 36407,
+      "aligned": 10320,
+      "shifted": 3978,
+      "unpaired": 22109,
+      "sacrificed": 0
+    },
+    "arrival": {
+      "total": 36354,
+      "aligned": 13696,
+      "shifted": 3345,
+      "unpaired": 19313,
+      "sacrificed": 0
+    },
+    "section": {
+      "total": 8018,
+      "aligned": 8018,
+      "shifted": 0,
+      "unpaired": 0,
+      "sacrificed": 0
+    },
+    "lift": {
+      "total": 8018,
+      "aligned": 8018,
+      "shifted": 0,
+      "unpaired": 0,
+      "sacrificed": 0
+    }
+  },
+  "retries": []
+}

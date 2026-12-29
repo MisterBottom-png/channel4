@@ -1,0 +1,53 @@
+/** Draw the offline interactive report from gameplay evidence only.
+ * No recording data, user filenames or absolute paths are embedded. */
+import { readFileSync as file,writeFileSync as save,readdirSync as ls } from 'node:fs'
+import { strict as assert } from 'node:assert'
+import { resolve } from 'node:path'
+const out=process.argv[2]||'../Sundrift-Results.html'
+const src='scripts/report/'
+const read=p=>file(p,'utf8')
+const report=k=>JSON.parse(read('reports/'+k+'.json'))
+const dataset=report('validation')
+const example=report('afterglow-ride')
+assert.equal(example.title,'Afterglow')
+assert.equal(example.recording,report('game').data.tracks.afterglow.audioSha256)
+assert.equal(example.analysis.duration,105)
+const pack={systems:dataset.systems,piano:dataset.piano,jazz:dataset.jazz,activation:dataset.activation,sensitivity:dataset.sensitivity,
+  blues:dataset.blues,quartet:dataset.quartet,subdivision:dataset.subdivision,measures:dataset.measures,stages:dataset.stages,continuity:dataset.continuity,
+  signals:dataset.signals,odd:dataset.odd,fugue:dataset.fugue,sonata:dataset.sonata,decoders:dataset.decoders,browsers:dataset.browsers,offline:dataset.offline,piecewise:dataset.piecewise,
+  clocks:dataset.clocks,endpoint:dataset.endpoint,phase:dataset.phase,contour:dataset.contour,schubert:dataset.schubert,
+  detector:dataset.detector,comparisons:dataset.comparisons,launches:dataset.launches,courses:dataset.courses,press:dataset.press,
+  launchNames:report('liftoff').definitions,stress:dataset.stress,traces:{},missing:{},example}
+for(const system of ['previous','game','quick']){
+  const rows=report(system).data.tracks
+  const summary=dataset.systems[system]
+  assert.equal(summary.gameplay.count,21)
+  const details=pack.traces[system]={}
+  const missing=pack.missing[system]=[]
+  const round=d=>+d.toFixed(7)
+  for(const sample of summary.gameplay.perSong){
+    const row=rows[sample.key]
+    assert.ok(/^[-a-z]+$/.test(sample.key))
+    assert.ok(row.path.startsWith('tests/')||row.path.startsWith('assets/'))
+    assert.equal(sample.crests,row.crests.length)
+    const goals=row.crests.slice(1).map(round)
+    const runs={}
+    for(const [name,r] of Object.entries(row.policies)){
+      const crossed=r.crossings.slice(1).map(round)
+      assert.ok(crossed.length<=goals.length&&crossed.length>0)
+      runs[name]=crossed
+    }
+    details[sample.key]={goals,runs,seconds:row.duration}
+    for(const p of row.links)if(Math.abs(p.delta)>.07)missing.push([sample.key,p.type,round(p.time),round(p.delta),p.removed])
+  }
+}
+const data=(name,type)=>'data:'+type+';base64,'+file(name).toString('base64')
+const font=prefix=>data('dist/assets/'+ls('dist/assets').find(k=>k.startsWith(prefix)),'font/woff2')
+const license=['@fontsource-variable/outfit','@fontsource/saira'].map(x=>read('node_modules/'+x+'/LICENSE')).join('\n')
+const inserts={FONTMAIN:font('outfit-'),FONTIMPACT:font('saira-'),LOGOTYPE:data('assets/sundrift.svg','image/svg+xml'),
+  HEROART:data('assets/dusk.webp','image/webp'),RUNDATA:JSON.stringify(pack).replaceAll('<','\\u003c')}
+const html=read(src+'index.html').replace('INLINEJS',()=>read(src+'ui.js')+'\n'+read(src+'review.js')).replace('INLINECSS',()=>read(src+'style.css'))
+  .replace(new RegExp(Object.keys(inserts).join('|'),'g'),s=>inserts[s])
+assert.ok(!html.includes('/workspace/')&&!html.includes('audio/mpeg'))
+save(out,html+'\n<!--\n'+license+'\n-->')
+console.log('Wrote '+resolve(out)+' · '+Buffer.byteLength(html)+' bytes')

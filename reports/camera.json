@@ -1,0 +1,61 @@
+{
+  "sha256": "4edbccae6ac4100714da4ae3b4242d8599e59f7b7152ef3dcbf1e5b30fb69385",
+  "frames": 270,
+  "fps": 30,
+  "seconds": 9,
+  "fromSecond": 10,
+  "toSecond": 19,
+  "picture": "All 1280 by 720 game pixels reduced to 160 by 90 grayscale. MAE in 8-bit levels.",
+  "labels": "GLIDE and DIVE templates at first and last frame, compared with every 30 Hz game state. Button totals use 60 Hz input edges.",
+  "panels": [
+    {
+      "version": "previous",
+      "inputSha256": "d4d394b13b3769bb752d601ebab1823958ebd04589b45d883a4486e3a24d1209",
+      "verifiedFrames": 270,
+      "presses": 5,
+      "matchingCaptions": 270,
+      "minCaptionMargin": 21.003534226190474,
+      "maxCursorErrorPx": 0.9925925925925867,
+      "errorsByFrameOffset": {
+        "-3": 12.385746955871582,
+        "-2": 9.922822952270508,
+        "-1": 6.395663738250732,
+        "0": 0.4205681085586548,
+        "1": 6.411858081817627,
+        "2": 9.952939987182617,
+        "3": 12.432190895080566
+      },
+      "worstFrameMAE": 0.5308257341384888
+    },
+    {
+      "version": "current",
+      "inputSha256": "a5889fde54948e35f21ccb3a25056ff938742e5c07b35de8beaeff04d289bf76",
+      "verifiedFrames": 270,
+      "presses": 2,
+      "matchingCaptions": 270,
+      "minCaptionMargin": 21.75,
+      "maxCursorErrorPx": 0.9925925925925867,
+      "errorsByFrameOffset": {
+        "-3": 10.388164520263672,
+        "-2": 8.331510543823242,
+        "-1": 5.2997870445251465,
+        "0": 0.41287076473236084,
+        "1": 5.314907550811768,
+        "2": 8.366528511047363,
+        "3": 10.451251029968262
+      },
+      "worstFrameMAE": 0.5167350172996521
+    }
+  ],
+  "audio": "Current capture stereo Web Audio compared to AAC between seconds 1 and 8",
+  "channels": [
+    {
+      "lagSamples": 0,
+      "correlation": 0.9981207081191766
+    },
+    {
+      "lagSamples": 0,
+      "correlation": 0.9979254023007201
+    }
+  ]
+}

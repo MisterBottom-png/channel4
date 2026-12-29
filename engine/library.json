@@ -1,0 +1,56 @@
+{
+  "entries": [
+    {
+      "name": "afterglow.mp3",
+      "bytes": 2366156,
+      "sha256": "cddbdd9fe2984dbe1ecb4030836324a633bd191ea6bd9f54649066683c845d8e",
+      "index": 0,
+      "length": 5251
+    },
+    {
+      "name": "iron-tide.mp3",
+      "bytes": 2546084,
+      "sha256": "db6a67b1ef857f988a1f927bdf02d3fc5358e9b9f811d60f76680ff9154535a8",
+      "index": 10502,
+      "length": 4951
+    },
+    {
+      "name": "neon-current.mp3",
+      "bytes": 2270396,
+      "sha256": "91926920fadc58bae212354ee9ddf81af82990438468c0276a0663ac6d26e476",
+      "index": 20404,
+      "length": 4538
+    },
+    {
+      "name": "paper-skies.mp3",
+      "bytes": 2157332,
+      "sha256": "bd70e7cd9377b3c4f13271974de52ffdc0f090ce688d155240aaad4291a76b18",
+      "index": 29480,
+      "length": 4921
+    },
+    {
+      "name": "void-signal.mp3",
+      "bytes": 2054300,
+      "sha256": "243cab5ecdc2cd7ef8d947aac7a0e3b1b0cc93cc3d6cb0ca76589abce373ba17",
+      "index": 39322,
+      "length": 4811
+    },
+    {
+      "name": "wild-horizon.mp3",
+      "bytes": 2382044,
+      "sha256": "4e271307e4ddcb7afd7b6c044030d580786f6b69a1e6decb7c790315a3985ce8",
+      "index": 48944,
+      "length": 5101
+    }
+  ],
+  "engine": {
+    "engine/beat.wasm": "66bc13cb6c84138bb09c060a8c5fd6e205861fd98d8302f59b8ddfe4101a0430",
+    "engine/small0-a.bin": "f137f5f5aae98ce10bef096e2422848ee550ae26605eec9b121dbdef4bdae2d1",
+    "engine/small0-b.bin": "6f65abdd8e311a517107c485fb1d5cfbd69e7ca2ba569f0980a143708cf8a973",
+    "engine/filter.bin": "65387722598d206ba1bd739c79bf8b9821592558b53875d85c5d0abac7079f63",
+    "src/music/mel.ts": "3ef2bbbc17e768da1da9155bbbf0b8343dac4185fb70fb59f83d4301c8b8984c",
+    "src/music/beat-model.ts": "b6d1139366f479522db9d3450a1e9940a5a74bd9951246cb02ea5512b8b2504d",
+    "src/music/input.ts": "fe7c76b8ccb8559d828e81f6b5586243b1b8ac4ccb2d257d2bfb1eb3cbd2a2d3"
+  },
+  "hash": "8b8c768d19f513b22f2948e667965debda4fd6655f281f18d3bd1ae5fa066871"
+}

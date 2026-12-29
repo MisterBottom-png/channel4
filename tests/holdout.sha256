@@ -1,0 +1,5 @@
+aad19b8c0ccfa97862aa6402370ceac14fe3fd04c333299d5f0c250b5c53b275  tests/holdout-labels/azul.json
+3e41cd2043f9afde2b9765fb2ed9d84ac40c086798af0356d59f85aef12d20ed  tests/holdout-labels/canopy.json
+e316ff33374f2473f8f8b7f18d32d6b26afa4ccf4fa3e8c7960a261b1c2e284e  tests/holdout-labels/clay.json
+fa67f9f20a6789f2674e98472ba2dfeb63dd0936731ba3d42a96014e8233b113  tests/holdout-labels/ember.json
+dc906c45f5aca341d10b20629c4373769004260ce61315be6627a38361eec22f  tests/holdout-labels/parallax.json

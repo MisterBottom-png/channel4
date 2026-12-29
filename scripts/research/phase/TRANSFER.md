@@ -1,0 +1,9 @@
+# Recorded music check for the bar phase trial
+
+The extra signals have now been scored. The candidate passed the signal criterion, changing just one of 36 examples. The change and all parameters remain frozen. I wrote this note at the start of the recorded music replays, before comparing the two outputs on any recording.
+
+Test all 21 project performances, both accepted archival transfers, all 39 Bach performances, all 16 string-quartet movements and the 20 Schubert performances. Use both trackers in the production browser with their usual cold analysis. Check that the only changed pipeline source is the measure module and that each audio digest and every beat timestamp agree. Compare complete bar and downbeat arrays, musical cues, sections, launch decisions, scheduled crests, actual board motion and all ten play policies. Any failure to finish, new safety fallback, extra launch removal, missed crest or change to the pulse sequence rules out promotion.
+
+Identify changes in the original five diagnostic recordings and the six development examples using their frozen references. Keep these separate from real performance evidence. Use the same independently timed downbeat targets, windows and tolerances as the existing archival and Bach tests. The string quartet and Schubert collections have no independently verified bar targets here. Report their changes and use only score quarter notes for checking the alignment of the board. Do not treat agreement with a quarter-note grid as bar detection.
+
+Changing a tested release on the basis of an improvement on a single new signal would be premature. Look for an independent downbeat improvement on real music without a decrease in any independently targeted recording or a material cost to ride alignment. If the experiment changes no relevant recordings, keep it as a research result for a future, independently replicated comparison. Do not alter the rule to fit these observations.

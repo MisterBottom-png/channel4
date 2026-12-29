@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:">
+<meta name="theme-color" content="#070f27">
+<title>Sundrift · Ride report</title>
+<style>
+@font-face{font-family:Outfit;src:url(FONTMAIN);font-weight:100 900}
+@font-face{font-family:Saira;src:url(FONTIMPACT);font-weight:800;font-style:italic}
+INLINECSS
+</style>
+</head>
+<body>
+<header><img alt="Sundrift" src="LOGOTYPE"><span class="over">Ride report</span><span class="done">Offline report</span></header>
+<main>
+<section class="hero">
+<div class="over">Gameplay comparison</div>
+<h1>Finding the rhythm</h1>
+<p>Explore how the music changes the ride. Compare crest timing, dive frequency and musical accuracy on the same recordings.</p>
+</section>
+<nav aria-label="Report sections">
+<button data-go="timing" aria-pressed="true"><span>Ride </span>timing</button>
+<button data-go="listening" aria-pressed="false">Music<span> accuracy</span></button>
+<button data-go="course" aria-pressed="false">Course<span> safety</span></button>
+<button data-go="personal" aria-pressed="false">Your ride</button>
+</nav>
+<article id="timing">
+<div class="row lead"><div><h2>Riding the full song</h2><p>21 recordings · 10 simulated riding styles</p></div>
+<div class="pair"><label>Compare with<select class="system"><option value="game">Hybrid</option><option value="quick">Quick scan</option></select></label>
+<label>Riding style<select id="rider"></select></label></div></div>
+<div class="stats" id="riding"></div>
+<section class="panel">
+<div class="row toolbar"><div><h3>Crest crossing error in milliseconds</h3><div class="legend"><span class="old">Previous</span><span class="now replace">Hybrid</span><span class="band">Within 70 ms</span></div></div>
+<div class="pair"><label>Recording<select id="track"></select></label><label>Scale<select id="scale"><option value="all">Full range</option><option value="close">±10 ms</option></select></label></div></div>
+<div class="viz"><canvas id="chart" aria-label="Signed time error in milliseconds across the selected song. Use the slider to inspect each crossing."></canvas></div>
+<div class="detail" id="inspect" aria-live="polite"></div>
+<div class="scrub"><button id="back" aria-label="Previous crest">‹</button><input id="pick" type="range" min="0" max="10" value="0" aria-label="Select a crossing"><button id="next" aria-label="Next crest">›</button></div>
+</section>
+<div class="explain"><div><h3>Reading the dots</h3><p>A dot below zero means the board crossed early. Each dot compares the board against its own scheduled crest. The new waves travel, rise and fall. A crossing can happen in midair, before the next landing.</p></div><div><h3>What a player feels</h3><p>Press counts describe each simulated strategy. They exclude optional boosts. A song can finish without input. The reference rider holds on descents and dives again at the top of a jump. These tests exclude speaker and display latency.</p></div></div>
+<div class="row"><h3>Results by riding style</h3><span class="over replace">Hybrid</span></div>
+<div id="allriders" class="table"></div>
+<details id="interactions"><summary>Early, late and skipped presses</summary>
+<p id="replayNote"></p>
+<div class="row"><div><h3>Replaying the same gestures</h3><p>Previous release → Hybrid · no boost</p></div>
+<label>Input change<select id="perturbation"></select></label></div>
+<div class="stats" id="inputStats"></div>
+<p>The replay keeps each version’s original dive times and varies both press and release times or skips complete holds. It never reacts to a changed landing. Retained points compare with the unchanged controls in that version. Random variation uses the mean of four seeded trials. Press counts describe a scoring strategy.</p>
+<div id="inputs" class="table"></div></details>
+<details id="presentation"><summary>When does the crossing reach the screen?</summary>
+<p>The first sampled frame with the board beyond each crest is compared with the song on a simulated audio output. These use the actual playback and movement code. Negative numbers mean early. Each cell compares the previous release → hybrid.</p>
+<div id="display" class="table"></div>
+<p>A valid output timestamp lets the game follow the audible clock. The fallback graph clock can be ahead of the sound when timestamps are stale or unavailable. The stall case adds 180 ms every hundred frames. This test excludes actual speakers, graphics throughput and display latency.</p>
+</details>
+<details id="outputCheck"><summary>When does the audio reach the output?</summary>
+<p>Each browser analyzed six whole songs. During the first 42 seconds of each ride, short test signals replaced the playback audio at the scheduled crest times. A separate virtual output recorded their arrival. The comparison uses the first browser callback where the board crossed each crest. Negative means early.</p>
+<div id="fifo" class="table"></div>
+<p>These are real browser callbacks and a Linux software output. The test draws a small indicator in place of the scene. The results exclude GPU rendering cost, screen scanout, Bluetooth and physical speaker delays. Only complete sequences contribute matched pairs.</p></details>
+</article>
+<article id="listening" hidden>
+<div class="row lead"><div><h2>Following the music</h2><p>Musical timing and board timing are scored separately.</p></div></div>
+<div class="row"><div><h3 id="recordTitle">Independent listening references</h3><p id="recordIntro"></p></div>
+<label>Choose a reference<select id="reference"></select></label></div>
+<div id="human" class="table"></div>
+<div class="explain" aria-live="polite"><div><h3 id="refLeft"></h3><p id="clockNote"></p></div><div><h3 id="refRight"></h3><p id="written"></p></div></div>
+<details id="recordDetails"><summary id="expandRecord">Compare rider outcomes</summary><div id="refExtra" class="table"></div></details>
+<details id="phaseCheck"><summary>Which pulse starts the bar?</summary>
+<p>The release placed entire bar grids one pulse late on two controlled signals. A separate experiment let consistent bass and broadband emphasis challenge the neural bar estimate. The 36 new signals include counterexamples where the loudest pulse falls elsewhere. Both versions use identical beats.</p>
+<div id="phaseScores" class="table"></div>
+<p id="phaseDecision"></p>
+<div id="phaseRecordings" hidden><h3>Recorded music</h3>
+<p>The rider columns count crossings within 70 ms of a reference pulse or score quarter. A dash means that the group lacks these targets. The two project rows use diagnostic annotations.</p>
+<div id="phasePerformance" class="table"></div></div></details>
+<details id="contourCheck"><summary>Does the pitch trace follow the score?</summary>
+<p>On 39 piano recordings, a match means the strongest estimated pitch class is one of the active score notes in any octave. The uniform control guesses one of twelve classes. The rotation control moves the estimate by a fifth, two fifths, three fifths or four fifths of the recording.</p>
+<div id="pitchScores" class="table"></div>
+<p>These windows measure direction when the upper part of the score changes by at least one semitone. Coverage counts responses. Balanced recall counts abstentions as misses and gives equal weight to rising and falling. The highest active note is only a proxy for the melody a listener may hear.</p>
+<div id="curveScores" class="table"></div></details>
+<div class="row"><h3>Per-genre timing checks</h3><span class="over">Decoder only</span></div>
+<p>Human beat positions for 999 clips are compared with the JavaScript decoder using published MD-BeatThis activations. These measure the last timing step in isolation. They do not measure Sundrift’s full audio analysis.</p>
+<div id="genre" class="table"></div>
+<details id="groupCheck"><summary>How often does the decoder get a whole bar right?</summary>
+<p id="groupsNote"></p>
+<div id="clipGroups" class="table"></div>
+<p>The grid requires all the annotated pulses in order. Bar edges require two successive downbeats. Both checks use a 70 ms tolerance including the endpoints. These are counts of individual measures, regardless of the most common group size in the clip.</p>
+<div id="wholeGroups" class="table"></div>
+<p id="groupsChange"></p></details>
+<details id="labelCheck"><summary>Do two human references count the same pulses?</summary>
+<p id="meterWhy"></p><div id="meterMatch" class="table"></div>
+<p id="meterOdd"></p><div id="meterSplit" class="table"></div>
+<p id="meterScope"></p></details>
+<details id="fmaCheck"><summary>Six more recordings with human meter labels</summary>
+<p id="fmaHelp"></p><div id="fmaRecord" class="table"></div>
+<p id="fmaNote"></p><div id="fmaResults" class="table"></div>
+<p id="fmaContext"></p>
+<div id="fmaExternal"><p id="fmaCompare"></p><div id="fmaGroups" class="table"></div></div>
+<p id="fmaLimit"></p><div id="fmaRide" class="table"></div>
+</details>
+<h3>Does the harmony point to a new section?</h3>
+<p>These results concern boundary candidates on published numerical features. The 111 recordings from reserved artist groups were kept out of training and selection. Jazz is a separate transfer test. Turning every extra change into a new section can lower accuracy in the game.</p>
+<div id="form" class="table"></div>
+<div class="row"><div><h3>Project recordings</h3><p>Diagnostic tests · machine references reviewed with separate analysis and listening</p></div>
+<label>Test set<select id="set"><option value="holdout">5 diagnostic songs</option><option value="reference">6 development songs</option></select></label></div>
+<div id="models" class="table"></div>
+<p>The bar-pointer comparison adapts <i>Tracking the Odd</i> with song-specific observation estimates. The original fitted models were unavailable. Grouping counts the most common number of pulses per bar. It cannot determine the denominator.</p>
+<div id="songs" class="table"></div>
+<p id="events"></p>
+<aside><h3>Scoring rules</h3><p>F1 balances precision and recall. Matching pairs are unique and ordered. Beats and downbeats use ±70 ms. Form uses ±0.5 s and ±3 s. Event coverage requires the simulated rider to pass a crest within 150 ms of the independently labelled event. Each row states which stage is being tested.</p></aside>
+</article>
+<article id="course" hidden>
+<div class="row lead"><div><h2>Choosing the waves</h2><p>First-pass limits, safety retries and fallback generation</p></div><label>Analysis<select class="system"><option value="game">Hybrid</option><option value="quick">Quick scan</option></select></label></div>
+<div class="stats" id="checks"></div>
+<div id="safety" class="table"></div>
+<p id="adjust"></p>
+<h3>Which events get a crest?</h3>
+<p>Nearby cues can share a crest. Each row counts internal detections and checks whether a final crest is close. Shorter gestures still animate the water, lights and spray.</p>
+<section class="panel distances">
+<div class="legend"><span class="now">Within 70 ms</span><span class="gold">70–320 ms</span><span class="far">Farther away</span></div>
+<div id="distances"></div>
+</section>
+<div class="row"><div><h3>Inspect the trade-offs</h3><p>Events more than 70 ms from their nearest crest</p></div><label>Event type<select id="kind"><option value="major">Major cues</option><option value="phrase">Phrases</option><option value="bar">Bars</option><option value="all">All events</option></select></label></div>
+<div class="table scroll" id="decisions"></div>
+<h3>Controlled launch test</h3>
+<p>Each row pairs the same synthetic musical transition across two releases. Near the crest means less than 18% of the face length in either direction. A landing can be both uphill and near a crest.</p>
+<div id="launches" class="table"></div>
+<details id="wholeCourse"><summary>Course and input checks across all recordings</summary>
+<p id="allCourseText"></p>
+<div id="allCoursePlay" class="table"></div>
+<p>Crossings compare the actual board with the generated crest schedule. These timings can be accurate even where musical detection is poor. Most recorded minutes come from the classical performances.</p>
+<div id="allCourseGuards" class="table"></div>
+<p id="allCourseEarly"></p>
+<div id="allCourseDecisions" class="table"></div>
+<p>Many small events affect the surface and lighting without creating a new wave. Lost events are cues dropped or displaced by a subsequent safety pass.</p></details>
+<details id="pressCheck" hidden><summary>What happens if I skip the quickest taps?</summary>
+<p id="pressIntro"></p>
+<div id="pressDetail" class="table"></div>
+<p id="pressMethod"></p>
+<div id="pressScore" class="table"></div>
+<p id="pressCold"></p>
+<div id="pressRide" class="table"></div>
+<p>Contacts include unscored landings. The clock compares the board against the planned wave time. The score percentiles give each recording equal weight.</p>
+</details>
+<details id="devices"><summary>Browser and audio decoder tests</summary>
+<p>Each offline test opens the entire game from one HTML file, adds a new local recording, rides it, reviews the result and replays it. The mobile profile emulates touch. These Linux browsers run with software graphics.</p>
+<div id="tested" class="table"></div>
+<p>MP3 decoders can retain silent samples inserted by the encoder. The game checks padding metadata and decoded duration before trimming. These results compare samples with FFmpeg on the 48 kHz clock. Speaker and display latency remain unmeasured.</p>
+<div id="decoder" class="table"></div>
+<section id="apiCheck">
+<h3>Output timestamp availability</h3>
+<p>A separate test played silence through each browser. These are clock readings in milliseconds. An implausible timestamp is ignored. Zero graph gap does not establish zero speaker delay.</p>
+<div id="api" class="table"></div></section>
+<section id="storage">
+<h3>Reopen without a connection</h3>
+<p>Each test rejected a damaged model file and retried the download. With the server shut down, a fresh tab loaded the game, switched tracks, imported a local song and finished a ride. The final checks looked for the upload in the offline cache and removed the saved game.</p>
+<div id="pwa" class="table"></div></section></details>
+</article>
+<article id="personal" hidden>
+<div class="row lead"><div class="localTitle"><div id="origin" class="over">Scripted example</div><h2 id="rideName">Afterglow</h2><p id="runInfo"></p></div>
+<div class="loadArea"><input id="rideFile" hidden type="file" accept=".json,application/json">
+<button id="loadRide" type="button">Open ride JSON</button>
+<button id="sampleRide" type="button" hidden>Clear and show example</button></div></div>
+<p id="rideWarning" role="status" hidden></p>
+<div class="stats" id="runStats"></div>
+<section class="panel" id="runPanel">
+<div class="row toolbar"><div><h3>Where you dived and landed</h3>
+<div class="legend"><span class="now">Dive</span><span class="clean">Clean</span><span class="fault">Miss</span><span class="gold">Launch</span></div></div>
+<div class="pair"><label>Follow<select id="observe"></select></label><label>Window<select id="extent"><option value="16">16 seconds</option><option value="8">8 seconds</option><option value="0">Full song</option></select></label></div></div>
+<div class="viz"><canvas id="runGraph" aria-label="The recorded and reference inputs on two lanes, with scheduled waves, phrase starts, bar lines, individual beats and boost attempts. Select an event below to read its timing."></canvas></div>
+<div class="detail" id="runFocus" aria-live="polite"></div>
+<div class="scrub"><button id="prevEvent" aria-label="Previous event">‹</button><input id="ridePick" type="range" min="0" max="0" value="0" aria-label="Select an event"><button id="nextEvent" aria-label="Next event">›</button></div>
+</section>
+<div class="explain"><div><h3>Open a ride from Sundrift</h3><p>Finish a song. Choose <b>Review your ride</b>, then save the JSON from the details view. Open it above or drop it anywhere on this page. Everything stays in memory on this device. No song file is needed.</p></div>
+<div><h3>Reading the two lanes</h3><p>The upper lane follows the recorded inputs. The reference dives on descents and at the top of a jump. The curve shows the scheduled profile. A crest crossing can happen in the air. Landing position measures how far down the moving face you touched water.</p></div></div>
+<div class="row"><h3 id="ledgerTitle">Landing details</h3><span class="over" id="ledgerNote"></span></div>
+<div class="table scroll" id="logbook"></div>
+<aside><h3>What the game can measure</h3><p>Boost offsets compare a button press with the nearest detected beat. Charge also affects whether a boost fires. Crossing times use the simulation clock. They cannot reveal a delay in your speakers or display.</p></aside>
+</article>
+<footer>Primary ride measurements in Chromium <span id="chromium"></span>. The source package includes VERIFICATION.md, RESEARCH.md and the raw results. This page works offline and contains no music.</footer>
+</main>
+<script>const D=RUNDATA
+INLINEJS
+</script>
+</body></html>

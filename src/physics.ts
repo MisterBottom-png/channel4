@@ -1,0 +1,436 @@
+import { rhythm, type Chart } from './analysis.ts'
+import { CURRENT } from './swell.ts'
+import { Course } from './course.ts'
+import { MotionHistory } from './motion.ts'
+import { clamp, damp, lerp, smooth } from './math.ts'
+
+export const STEP = 1 / 120
+// Calibrate hang time in seconds, independent of tempo or time signature.
+const DIVE_PULL=2.12
+const liftScale=(span:number)=>clamp(2.18/span,.46,1.26)
+export const MAX_MULTIPLIER = 8
+export const hitWindow = (period:number) => Math.min(.145,period*.298)
+export type Feedback = 'smooth' | 'perfect' | 'miss' | 'boost' | 'offbeat' | 'drop' | 'jump'
+export interface RideEvent {
+  type: Feedback
+  x: number
+  y: number
+  at: number
+  points: number
+}
+
+type Timeline=ReturnType<Course['timeline']>
+/** The free part of a wave retains the board's momentum. Into each lip,
+ * gradually wash out excess thrust and correct the accumulated *position*
+ * error. Evaluate error at the beginning of the integration step. The old
+ * constant position feedback settled at a permanent positive phase lead. */
+function currentSpeed(x:number,vx:number,grid:Timeline){
+  const {pace,remaining,elapsed,span}=grid
+  const free=smooth(.03,Math.min(1.38,.42*span),remaining)*smooth(.02,.58,elapsed)
+  const error=x-(grid.x-pace*STEP)
+  const relative=(vx-pace)*free-error*lerp(6.6,1.05,free)
+  return pace+clamp(relative,-.44*pace,.61*pace)
+}
+
+export class Ride {
+  readonly chart: Chart
+  readonly course: Course
+  readonly history=new MotionHistory()
+  time=0
+  x=0
+  y=0
+  vx=0
+  vy=0
+  angle=0
+  distance=0
+  grounded=true
+  diving=false
+  pump=0
+  air=0
+  longestAir=0
+  section=0
+  score=0
+  chain=0
+  bestChain=0
+  smoothLandings=0
+  perfect=0
+  misses=0
+  boosts=0
+  nextBoostBeat=0
+  chargeBeats=1
+  lastBoost=-100
+  lastTrick=-100
+  lastDrop=-100
+  lastLand=-100
+  lastJump=-100
+  lastMiss=-100
+  lastSmooth=-100
+  private lastDive=-100
+  private lastChange=-100
+  private lastAttempt=-100
+  private groundSpeed=0
+  private gScale=1
+  private dropGravity=0
+  private glideGravity=0
+  private safeUntil=0
+  private safeHeight=0
+  private envelope=new Float64Array(1024)
+  private face=-1
+  private charge=0
+  private targetArc=-1
+  private dropSpan=0
+  private dropProgress=0
+  private replan=false
+  private currentV=0
+  private diveLatch=false
+  private impulse=0
+  private forced=false
+  readonly events:RideEvent[]=[]
+
+  constructor(chart:Chart) {
+    this.chart=chart
+    this.course=new Course(chart)
+    this.course.setTime(0)
+    this.y=this.course.at(0).y
+    this.vx=this.groundSpeed=this.course.timeline(0).pace
+    this.currentV=this.vx
+    this.gScale=liftScale(this.course.timeline(0).span)
+    this.history.record(this)
+  }
+
+  /** The board and contact curve share a frame moving with the tide. */
+  get worldX(){ return this.x+CURRENT*this.time }
+  get worldSpeed(){ return this.currentV+CURRENT }
+  get multiplier() { return clamp(this.chain,1,MAX_MULTIPLIER) }
+  get contacts() { return this.smoothLandings+this.misses }
+  get trickTime() { return this.time-this.lastTrick }
+  get height() { return this.y-this.course.at(this.x).y }
+
+  private notify(type:Feedback, points=0) {
+    this.events.push({type,x:this.x,y:this.y,at:this.time,points})
+  }
+  private points(value:number) {
+    const amount=Math.round(value)
+    this.score+=amount
+    return amount
+  }
+
+  /** A short buffer rewards a tap just before the beat as well as a tap just after it. */
+  boost(at=this.time) {
+    if (at-this.lastAttempt<.15) return false
+    this.lastAttempt=at
+    const r=rhythm(this.chart,at)
+    if (r.nearest<this.nextBoostBeat) return false
+    if (r.distance > hitWindow(r.period)) {
+      this.notify('offbeat')
+      return false
+    }
+    this.boosts++
+    this.chargeBeats=this.course.recharge(r.nearest)
+    this.nextBoostBeat=r.nearest+this.chargeBeats
+    this.lastBoost=this.time
+    this.impulse=1
+    // A horizontal kick preserves the player's landing line. A boost from the
+    // surface (or late in a flight) banks the aerial trick for the next ascent.
+    if(this.grounded) {
+      this.groundSpeed=Math.min(25,this.groundSpeed+5.8)
+      this.pump=Math.max(this.pump,.64)
+    } else {
+      this.vx=Math.min(25,this.vx+4.4)
+      if(this.targetArc>=0||this.face>=0)this.replan=true
+      this.forced=true
+      if(this.vy>5.9*this.gScale && this.air<.42 && this.trickTime>.9) {
+        this.lastTrick=this.time
+        this.vy+=1.3
+      }
+    }
+    this.notify('boost',this.points(70+Math.min(70,10*this.chain)))
+    return true
+  }
+  private fly(vy:number,vx:number) {
+    if (this.grounded) this.air=0
+    this.grounded=false
+    this.pump=0
+    this.lastJump=this.time
+    // Trick clearance follows expected flight time. Absolute velocity
+    // alone would suppress spins on the long, low-gravity swells.
+    if(this.lastBoost>this.lastTrick && this.time-this.lastBoost<this.course.timeline(this.time).span && vy>9.9*this.gScale) {
+      this.lastTrick=this.time
+    }
+    this.vx=vx
+    this.vy=clamp(vy,-33,21)
+  }
+  /** Integrate the same horizontal current used at runtime up to the
+   * moving downhill face. This forecast does not touch the clock, the
+   * player's input state or the vertical trajectory. */
+  private intercept(index:number,progress:number,vx:number,impulse:number,gravity=0,probe=false){
+    const target=this.course.arcs[index]
+    let t=this.time-STEP,x=this.x
+    const cap=Math.ceil((target.end-t+.4)/STEP)
+    let aim=this.course.forecast(index,progress,target.start),clearance=0
+    for(let i=1;i<=cap;i++){
+      t+=STEP
+      const grid=this.course.timeline(t)
+      impulse=damp(impulse,0,1.84,STEP)
+      vx=damp(vx,grid.pace*(1.015+.25*impulse),.66,STEP)
+      x+=currentSpeed(x,vx,grid)*STEP
+      if(gravity>0&&x<target.x){
+        // A steep, growing face can catch the board from underneath even
+        // after a valid release. Predict the minimum speed needed to clear
+        // its uphill arc under gravity, not just its instantaneous tangent.
+        const arc=this.course.arc(index-1,t)
+        const phase=clamp((x-arc.x)/arc.dx)
+        const y=arc.y+.5*arc.dy*(1-Math.cos(phase*Math.PI))
+        const dt=i*STEP
+        clearance=Math.max(clearance,(y-this.y+Math.min(.13,dt*.57))/dt+.5*gravity*(dt+STEP))
+      }
+      if(probe){
+        const edge=this.course.arc(index,t)
+        const arc=x<edge.x?this.course.arc(index-1,t):edge
+        const phase=clamp((x-arc.x)/arc.dx)
+        this.envelope[i]=arc.y+.5*arc.dy*(1-Math.cos(phase*Math.PI))
+      }
+      if(x<target.x-1.6)continue
+      aim=this.course.forecast(index,progress,t)
+      if(x>=aim.x)return {duration:i*STEP,y:aim.y,clearance}
+    }
+    return {duration:Math.max(STEP,cap*STEP),y:aim.y,clearance}
+  }
+
+  private drop() {
+    this.impulse=1.35
+    this.lastDrop=this.time
+    const grid=this.course.timeline(this.chart.sections[this.section].start)
+    // Only a musical lift spans another crest. Give a released board room
+    // to glide down the following face. A dive lands higher on this face.
+    this.face=-1
+    this.targetArc=grid.index+2
+    const vx=Math.min(22,Math.max(grid.pace*1.12,this.vx+2.6))
+    this.dropProgress=.61
+    const aim=this.intercept(this.targetArc,this.dropProgress,vx,this.impulse)
+    this.dropSpan=aim.duration
+    const vy=clamp(39/aim.duration,10.75,18.3)
+    this.fly(vy,vx)
+    this.air=0
+    this.replan=false
+    this.dropGravity=this.gravityFor(aim)
+    this.notify('drop')
+  }
+  private gravityFor(aim:{y:number;duration:number}){
+    // Solve the semi-implicit Euler displacement, including its half-step.
+    const t=aim.duration
+    return clamp(2*(this.y-aim.y+this.vy*t)/(t*(t+STEP)),1.9,26)
+  }
+  /** A pumped takeoff should let the player choose *where* to land.
+   * Estimate a range on the next moving face. Glide can reach the lower
+   * end. The upper end bounds how quickly a dive can pull the board down
+   * through the rising lip, even if pressed early. No board position,
+   * tilt, velocity or input timing is overridden by these bounds. */
+  private glideRange(index:number,strength:number){
+    this.face=index
+    this.charge=strength
+    this.replan=false
+    const base=20.8*this.gScale**2
+    const lower=this.intercept(index,.755,this.vx,this.impulse)
+    const upper=this.intercept(index,.19+.081*strength,this.vx,this.impulse,0,true)
+    const benefit=smooth(.08,.51,strength)
+    const n=Math.min(this.envelope.length-1,Math.round(upper.duration/STEP))
+    const y0=this.y,L=lower.duration
+    // On a steep *growing* lip the clearance constraint can come before
+    // the intended landing. Solve both bounds of the ballistic family:
+    // constant gravity, and the parabola passing through the lower point.
+    let minimum=this.vy
+    for(let i=1;i<=n;i++){
+      const t=i*STEP
+      const reserve=Math.min(.235,.75*t)
+      const delta=this.envelope[i]+reserve-y0
+      const k=(t+STEP)/(L+STEP)
+      if(k<.98)minimum=Math.max(minimum,delta/t+.5*base*(t+STEP),
+        (delta/t-k*(lower.y-y0)/L)/(1-k))
+    }
+    if(this.lastJump===this.time)this.vy=Math.min(21,lerp(this.vy,minimum,benefit))
+    const minG=this.gravityFor(lower)
+    this.glideGravity=lerp(base,Math.max(base,minG),benefit)
+    let ceiling=this.glideGravity*DIVE_PULL
+    for(let i=1;i<=n;i++){
+      const t=i*STEP
+      const reserve=Math.min(.11,.39*t,.25*(upper.duration-t))
+      ceiling=Math.min(ceiling,2*(y0+this.vy*t-this.envelope[i]-reserve)/(t*(t+STEP)))
+    }
+    const t=upper.duration
+    this.safeUntil=this.time-STEP+t
+    this.safeHeight=y0+this.vy*t-.5*ceiling*t*(t+STEP)
+  }
+  private fall(acceleration:number){
+    const t=this.safeUntil-this.time+STEP
+    if(t<STEP*.75||this.charge<=.08)return acceleration
+    const limit=2*(this.y-this.safeHeight+this.vy*t)/(t*(t+STEP))
+    const pull=Math.min(acceleration,Math.max(this.glideGravity,limit))
+    return lerp(acceleration,pull,smooth(.08,.51,this.charge))
+  }
+  private steerLift(dive:boolean){
+    const firstDive=dive&&this.dropProgress>.6
+    if(!this.replan&&!firstDive)return
+    this.replan=false
+    if(firstDive)this.dropProgress=.305+.28*smooth(.06,.91,this.air/this.dropSpan)
+    const aim=this.intercept(this.targetArc,this.dropProgress,this.vx,this.impulse)
+    // Freeze the final approach to allow normal contact and late player
+    // inputs. No position or vertical velocity changes during correction.
+    if(aim.duration>.53)this.dropGravity=this.gravityFor(aim)
+  }
+
+  private touch(slope:number, pace:number,waterV:number,phase:number) {
+    const tangent=Math.atan(slope)
+    const speed=this.vx*Math.cos(tangent)+(this.vy-waterV)*Math.sin(tangent)
+    const downAngle=Math.atan2(this.vy-waterV,this.vx)
+    const mismatch=.76*Math.abs(tangent-downAngle)+.24*Math.abs(this.angle-tangent)
+    // A musical lift launches a board even when the player never releases
+    // the dive key. Only reward a recent takeoff or an input in this flight.
+    // A held dive still steers the board and gets a safe landing.
+    const active=this.targetArc<0 || Math.max(this.lastChange,this.lastBoost)>=this.lastDrop-1.6
+    const controlled=active && (this.diveLatch || this.time-this.lastDive < 1.25 || this.forced)
+    this.lastLand=this.time
+    this.dropGravity=0
+    this.face=-1
+    this.targetArc=-1
+    this.longestAir=Math.max(this.air,this.longestAir)
+    this.grounded=true
+    this.groundSpeed=clamp(speed,pace*.73,pace*1.52)
+    if(this.air>.21 && controlled) {
+      // A downhill contact is always playable. Matching the travel direction earns more.
+      if(slope<-.085 && this.vy-waterV<2.1) {
+        this.chain++
+        this.bestChain=Math.max(this.bestChain,this.chain)
+        this.smoothLandings++
+        // Timing matters even on assisted descents. Sweeping through the
+        // steep centre of the face at its tangent earns the full bonus.
+        const perfect=slope<-.32 && mismatch<.49 && phase>.315 && phase<.655
+        if(perfect) this.perfect++
+        const points=this.points((perfect?260:165)*this.multiplier+35*Math.min(2,this.air))
+        this.notify(perfect?'perfect':'smooth',points)
+        this.groundSpeed=clamp(Math.max(pace*1.10,this.groundSpeed)+(perfect?1.7:.6),pace,pace*1.56)
+        this.lastSmooth=this.time
+      } else {
+        this.chain=0
+        this.misses++
+        this.lastMiss=this.time
+        this.groundSpeed=clamp(speed*.61,pace*.57,pace*.86)
+        this.impulse=0
+        this.notify('miss')
+      }
+    } else if(this.air>.21 && this.chain && slope>=-.085) {
+      this.chain=0
+      this.misses++
+      this.lastMiss=this.time
+      this.groundSpeed=pace*.76
+      this.notify('miss')
+    }
+    this.diveLatch=false
+    this.forced=false
+    this.air=0
+    this.vx=this.groundSpeed*Math.cos(tangent)
+    this.vy=this.groundSpeed*Math.sin(tangent)+waterV
+  }
+
+  /** A read-only observer can record completed simulation steps. */
+  observeStep?: (firstEvent:number)=>void
+
+  /** Fixed 120 Hz physics runs on the audio clock, independent of render frame rate. */
+  advance(until:number, dive:boolean) {
+    const target=Math.min(this.chart.duration,until)
+    while(this.time+STEP<=target+1e-8){
+      const first=this.events.length
+      this.step(dive)
+      this.observeStep?.(first)
+    }
+  }
+  private step(dive:boolean) {
+    const dt=STEP
+    this.time+=dt
+    if(dive!==this.diving)this.lastChange=this.time
+    this.diving=dive
+    if (dive) this.lastDive=this.time
+    while (this.section+1<this.chart.sections.length && this.chart.sections[this.section+1].start<=this.time) {
+      this.section++
+      if (this.chart.sections[this.section].launch) this.drop()
+    }
+    const timeline=this.course.timeline(this.time)
+    const pace=timeline.pace
+    const pos=this.course.at(this.x)
+    const slope=pos.slope
+    const scale=1/Math.sqrt(1+slope*slope)
+    if(this.targetArc>=0)this.steerLift(dive)
+    else if(this.replan&&this.face>=0){
+      this.replan=false
+      if(this.safeUntil-this.time>.24)this.glideRange(this.face,this.charge)
+    }
+    this.impulse=damp(this.impulse,0,1.84,dt)
+    if(this.grounded) {
+      // Preserve the original launch calibration, with the local swell
+      // duration replacing a fixed beat count. Never change it in mid-air.
+      this.gScale=liftScale(timeline.span)
+      if(dive && slope<.045) this.pump=clamp(this.pump+dt*(.95+1.91*Math.max(0,-slope)))
+      if(!dive && slope<-.2) this.pump*=Math.exp(-dt*.68)
+      // Tangential gravity, board drag, and propulsion. Staying tucked on an ascent
+      // pins the deck down and trades most of the downhill gain for lost speed.
+      const gravity=(dive ? 40 : 14)*this.gScale
+      const thrust=(pace + this.impulse*5.2-this.groundSpeed)*1.48
+      this.groundSpeed=clamp(this.groundSpeed+dt*(-gravity*slope*scale+thrust),pace*.55,pace*1.62)
+      this.vx=this.groundSpeed*scale
+      this.vy=this.vx*slope+pos.velocity
+      const rise=pos.arc.dy>0
+      const velocityFactor=clamp(this.groundSpeed/pace-.84)
+      const normal=gravity*scale + this.vx*this.vx*pos.curvature*scale
+      const pop=rise && pos.progress>.50 && (this.pump>.09 || normal<0 || pos.progress>.82)
+      if(!dive && pop && this.time-this.lastLand>.078) {
+        const strength=clamp(this.pump+.22*velocityFactor)
+        // Longer waves need a higher launch. Estimate the time to the next
+        // downhill face, allowing for the moving current. Only a charged dive
+        // gets the full effect of the lip. Gravity and later input stay live.
+        const target=this.course.arcs[pos.arc.index+1] ?? pos.arc
+        const vx=Math.max(this.vx,pace*.94)
+        const aim=this.intercept(target.index,.47,vx,this.impulse,20.8*this.gScale**2)
+        const flight=clamp(aim.duration,.74,2.95)
+        const dy=aim.y-this.y
+        const lift=clamp(13.55*flight*this.gScale**2+.54*dy/flight,6.15,20)
+        const low=clamp(this.vy+1.9,5.18,lift*.86)
+        const clearLip=currentSpeed(this.x,vx,timeline)*slope+pos.velocity+1.75*this.gScale
+        const vy=Math.max(aim.clearance,clearLip,lerp(low,lift,clamp(strength*1.17)))
+        this.diveLatch=this.pump>.1
+        this.fly(vy,vx)
+        this.glideRange(target.index,strength)
+        this.notify('jump')
+      }
+    }
+    if(!this.grounded) {
+      this.air+=dt
+      this.longestAir=Math.max(this.air,this.longestAir)
+      const control=smooth(.04,.18,this.time-this.lastJump)*smooth(.26,.46,this.trickTime)*smooth(.19,.42,this.time-this.lastDrop)
+      const gravity=this.dropGravity || this.fall(this.glideGravity*lerp(1,DIVE_PULL,dive?control:0))
+      this.vy=Math.max(-36,this.vy-dt*gravity)
+      this.vx=damp(this.vx,pace*(1.015+.25*this.impulse),.66,dt)
+      if(dive && control>.5) this.diveLatch=true
+    }
+
+    this.currentV=currentSpeed(this.x,this.vx,timeline)
+    this.x+=this.currentV*dt
+    this.distance+=this.worldSpeed*dt
+    this.course.setTime(this.time)
+    const next=this.course.at(this.x)
+    if(!this.grounded) {
+      this.y+=this.vy*dt
+      if (this.y<=next.y) { this.y=next.y; this.touch(next.slope,pace,next.velocity,next.progress) }
+    }
+    if(this.grounded) this.y=next.y
+
+    let desired=Math.atan(next.slope)
+    if(!this.grounded) {
+      const pitch=Math.atan2(this.vy,this.vx)*(dive?.82:.61)
+      const approach=1-smooth(.06,1.9,this.y-next.y)
+      desired=lerp(pitch,desired,approach*(this.vy<0?.85:.35))
+    }
+    this.angle=damp(this.angle,desired,this.grounded?26:10,dt)
+    if(!Number.isFinite(this.y)) throw new Error('Invalid board state')
+    this.history.record(this)
+  }
+}

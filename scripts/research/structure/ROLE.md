@@ -1,0 +1,9 @@
+# Roles of harmonic change in a ride
+
+The first end-to-end attempt inserted an extra section with every accepted harmonic change. It preserved the eleven sets of launch times but introduced five section proposals without gaining another strict match. On the verified jazz transfer it matched two additional formal boundaries at ±0.5 s, and five more at ±3 s. This result is mixed. The training and test partitions, feature definitions and trained model stay frozen.
+
+Test one alternative for the same proposals. Treat them as possible phrase starts between major changes. Leave sections, meter, tempo, arrivals, releases and launch decisions unchanged by construction. Use the existing section-change coefficient when scoring a phrase candidate. Give the selected phrase the same maximum additional wave weight as an established cadence, taking the stronger of the two. The original course planner must remain free to pass over any weak harmonic proposal. Avoid double counting a cadence and a harmonic score at the same time.
+
+Before using this approach in play, check that it improves phrase or rider alignment on the verified independent jazz performance without dropping any significant launch or losing total reference event matches in the labelled original recordings. Compare all 21 songs with the full safety checks. Exclude final selection if there are new rejected courses, missed reference landings or any extra tap burden above one dive per minute. Show the previous and proposed results and first-pass changes, even if the proposal is not selected. Do not select by scores on a personal upload. Keep the new string quartet transfers away from development until the candidates are frozen.
+
+The jazz transfer is now a diagnostic for this choice. It does not become an unseen test simply because another model was used. This is a new post hoc hypothesis. It is not the first experiment's held-out estimate.

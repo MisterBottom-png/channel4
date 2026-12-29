@@ -1,0 +1,1229 @@
+{
+  "results": {
+    "original-reference": {
+      "count": 6,
+      "beats": {
+        "tp": 588,
+        "detected": 595,
+        "reference": 591,
+        "precision": 0.9882352941176471,
+        "recall": 0.9949238578680203,
+        "f1": 0.9915682967959528,
+        "mae": 9.261224489795836,
+        "median": 7.000000000000561
+      },
+      "downbeats": {
+        "tp": 147,
+        "detected": 150,
+        "reference": 150,
+        "precision": 0.98,
+        "recall": 0.98,
+        "f1": 0.98,
+        "mae": 8.171528263562331,
+        "median": 5.800094604492045
+      },
+      "sections": {
+        "tp": 16,
+        "detected": 17,
+        "reference": 16,
+        "precision": 0.9411764705882353,
+        "recall": 1,
+        "f1": 0.9696969696969697,
+        "mae": 9.787314176559399,
+        "median": 4.800331115722756
+      },
+      "loose": {
+        "tp": 16,
+        "detected": 17,
+        "reference": 16,
+        "precision": 0.9411764705882353,
+        "recall": 1,
+        "f1": 0.9696969696969697,
+        "mae": 9.787314176559399,
+        "median": 4.800331115722756
+      },
+      "trimmed": {
+        "tp": 16,
+        "detected": 17,
+        "reference": 16,
+        "precision": 0.9411764705882353,
+        "recall": 1,
+        "f1": 0.9696969696969697,
+        "mae": 9.787314176559399,
+        "median": 4.800331115722756
+      },
+      "wide": {
+        "tp": 16,
+        "detected": 17,
+        "reference": 16,
+        "precision": 0.9411764705882353,
+        "recall": 1,
+        "f1": 0.9696969696969697,
+        "mae": 9.787314176559399,
+        "median": 4.800331115722756
+      },
+      "matchedCycle": 6,
+      "ms": 9445
+    },
+    "original-holdout": {
+      "count": 5,
+      "beats": {
+        "tp": 389,
+        "detected": 463,
+        "reference": 649,
+        "precision": 0.8401727861771058,
+        "recall": 0.5993836671802774,
+        "f1": 0.6996402877697842,
+        "mae": 9.584061696658019,
+        "median": 8.599999999999497
+      },
+      "downbeats": {
+        "tp": 65,
+        "detected": 117,
+        "reference": 174,
+        "precision": 0.5555555555555556,
+        "recall": 0.3735632183908046,
+        "f1": 0.44673539518900346,
+        "mae": 8.661438768872795,
+        "median": 8.599166870116193
+      },
+      "sections": {
+        "tp": 9,
+        "detected": 13,
+        "reference": 16,
+        "precision": 0.6923076923076923,
+        "recall": 0.5625,
+        "f1": 0.6206896551724138,
+        "mae": 71.73322889539946,
+        "median": 30.000000000001137
+      },
+      "loose": {
+        "tp": 13,
+        "detected": 13,
+        "reference": 16,
+        "precision": 1,
+        "recall": 0.8125,
+        "f1": 0.896551724137931,
+        "mae": 523.1384547306942,
+        "median": 60.000000000002274
+      },
+      "trimmed": {
+        "tp": 9,
+        "detected": 13,
+        "reference": 16,
+        "precision": 0.6923076923076923,
+        "recall": 0.5625,
+        "f1": 0.6206896551724138,
+        "mae": 71.73322889539946,
+        "median": 30.000000000001137
+      },
+      "wide": {
+        "tp": 13,
+        "detected": 13,
+        "reference": 16,
+        "precision": 1,
+        "recall": 0.8125,
+        "f1": 0.896551724137931,
+        "mae": 523.1384547306942,
+        "median": 60.000000000002274
+      },
+      "matchedCycle": 2,
+      "ms": 4681
+    },
+    "small0-reference": {
+      "count": 6,
+      "beats": {
+        "tp": 489,
+        "detected": 538,
+        "reference": 591,
+        "precision": 0.9089219330855018,
+        "recall": 0.8274111675126904,
+        "f1": 0.8662533215234721,
+        "mae": 17.460122699386485,
+        "median": 12.9999999999999
+      },
+      "downbeats": {
+        "tp": 136,
+        "detected": 187,
+        "reference": 150,
+        "precision": 0.7272727272727273,
+        "recall": 0.9066666666666666,
+        "f1": 0.8071216617210683,
+        "mae": 15.397058823529294,
+        "median": 10.000000000005116
+      },
+      "sections": null,
+      "loose": null,
+      "trimmed": null,
+      "wide": null,
+      "matchedCycle": 4,
+      "ms": 50474
+    },
+    "small0-holdout": {
+      "count": 5,
+      "beats": {
+        "tp": 473,
+        "detected": 540,
+        "reference": 649,
+        "precision": 0.8759259259259259,
+        "recall": 0.7288135593220338,
+        "f1": 0.7956265769554247,
+        "mae": 12.300211416490479,
+        "median": 9.999999999999787
+      },
+      "downbeats": {
+        "tp": 126,
+        "detected": 177,
+        "reference": 174,
+        "precision": 0.711864406779661,
+        "recall": 0.7241379310344828,
+        "f1": 0.717948717948718,
+        "mae": 12.619047619047402,
+        "median": 10.000000000000231
+      },
+      "sections": null,
+      "loose": null,
+      "trimmed": null,
+      "wide": null,
+      "matchedCycle": 4,
+      "ms": 34632
+    },
+    "final0-reference": {
+      "count": 6,
+      "beats": {
+        "tp": 518,
+        "detected": 555,
+        "reference": 591,
+        "precision": 0.9333333333333333,
+        "recall": 0.8764805414551607,
+        "f1": 0.9040139616055847,
+        "mae": 10.129343629343483,
+        "median": 9.99999999999801
+      },
+      "downbeats": {
+        "tp": 143,
+        "detected": 200,
+        "reference": 150,
+        "precision": 0.715,
+        "recall": 0.9533333333333334,
+        "f1": 0.8171428571428572,
+        "mae": 11.307692307692124,
+        "median": 9.999999999999787
+      },
+      "sections": null,
+      "loose": null,
+      "trimmed": null,
+      "wide": null,
+      "matchedCycle": 4,
+      "ms": 61290
+    },
+    "final0-holdout": {
+      "count": 5,
+      "beats": {
+        "tp": 486,
+        "detected": 558,
+        "reference": 649,
+        "precision": 0.8709677419354839,
+        "recall": 0.74884437596302,
+        "f1": 0.8053024026512013,
+        "mae": 11.469135802469028,
+        "median": 9.999999999999787
+      },
+      "downbeats": {
+        "tp": 138,
+        "detected": 214,
+        "reference": 174,
+        "precision": 0.6448598130841121,
+        "recall": 0.7931034482758621,
+        "f1": 0.711340206185567,
+        "mae": 11.81159420289846,
+        "median": 10.000000000000002
+      },
+      "sections": null,
+      "loose": null,
+      "trimmed": null,
+      "wide": null,
+      "matchedCycle": 4,
+      "ms": 57036
+    },
+    "allin1-reference": {
+      "count": 6,
+      "beats": {
+        "tp": 335,
+        "detected": 422,
+        "reference": 591,
+        "precision": 0.7938388625592417,
+        "recall": 0.5668358714043993,
+        "f1": 0.6614017769002961,
+        "mae": 4.9791044776118545,
+        "median": 0
+      },
+      "downbeats": {
+        "tp": 93,
+        "detected": 110,
+        "reference": 150,
+        "precision": 0.8454545454545455,
+        "recall": 0.62,
+        "f1": 0.7153846153846154,
+        "mae": 3.27956989247315,
+        "median": 0
+      },
+      "sections": {
+        "tp": 4,
+        "detected": 18,
+        "reference": 16,
+        "precision": 0.2222222222222222,
+        "recall": 0.25,
+        "f1": 0.23529411764705882,
+        "mae": 6.999999999999229,
+        "median": 9.999999999999787
+      },
+      "loose": {
+        "tp": 6,
+        "detected": 18,
+        "reference": 16,
+        "precision": 0.3333333333333333,
+        "recall": 0.375,
+        "f1": 0.35294117647058826,
+        "mae": 389.3333333333322,
+        "median": 15.999999999998238
+      },
+      "trimmed": {
+        "tp": 4,
+        "detected": 9,
+        "reference": 16,
+        "precision": 0.4444444444444444,
+        "recall": 0.25,
+        "f1": 0.32,
+        "mae": 6.999999999999229,
+        "median": 9.999999999999787
+      },
+      "wide": {
+        "tp": 6,
+        "detected": 9,
+        "reference": 16,
+        "precision": 0.6666666666666666,
+        "recall": 0.375,
+        "f1": 0.48,
+        "mae": 389.3333333333322,
+        "median": 15.999999999998238
+      },
+      "matchedCycle": 4,
+      "ms": 2911018
+    },
+    "allin1-holdout": {
+      "count": 5,
+      "beats": {
+        "tp": 345,
+        "detected": 362,
+        "reference": 649,
+        "precision": 0.9530386740331491,
+        "recall": 0.5315870570107858,
+        "f1": 0.6824925816023739,
+        "mae": 3.892753623188361,
+        "median": 0
+      },
+      "downbeats": {
+        "tp": 58,
+        "detected": 93,
+        "reference": 174,
+        "precision": 0.6236559139784946,
+        "recall": 0.3333333333333333,
+        "f1": 0.4344569288389513,
+        "mae": 4.1379310344825315,
+        "median": 0
+      },
+      "sections": {
+        "tp": 5,
+        "detected": 15,
+        "reference": 16,
+        "precision": 0.3333333333333333,
+        "recall": 0.3125,
+        "f1": 0.3225806451612903,
+        "mae": 8.399999999999608,
+        "median": 7.999999999999119
+      },
+      "loose": {
+        "tp": 7,
+        "detected": 15,
+        "reference": 16,
+        "precision": 0.4666666666666667,
+        "recall": 0.4375,
+        "f1": 0.45161290322580644,
+        "mae": 730,
+        "median": 9.99999999999801
+      },
+      "trimmed": {
+        "tp": 5,
+        "detected": 7,
+        "reference": 16,
+        "precision": 0.7142857142857143,
+        "recall": 0.3125,
+        "f1": 0.43478260869565216,
+        "mae": 8.399999999999608,
+        "median": 7.999999999999119
+      },
+      "wide": {
+        "tp": 5,
+        "detected": 7,
+        "reference": 16,
+        "precision": 0.7142857142857143,
+        "recall": 0.3125,
+        "f1": 0.43478260869565216,
+        "mae": 8.399999999999608,
+        "median": 7.999999999999119
+      },
+      "matchedCycle": 3,
+      "ms": 2227618
+    },
+    "barpointer-reference": {
+      "count": 6,
+      "beats": {
+        "tp": 386,
+        "detected": 680,
+        "reference": 591,
+        "precision": 0.5676470588235294,
+        "recall": 0.6531302876480541,
+        "f1": 0.6073957513768686,
+        "mae": 14.747953367875608,
+        "median": 10.740000000000194
+      },
+      "downbeats": {
+        "tp": 68,
+        "detected": 304,
+        "reference": 150,
+        "precision": 0.2236842105263158,
+        "recall": 0.4533333333333333,
+        "f1": 0.29955947136563876,
+        "mae": 15.150294117646942,
+        "median": 13.330000000003395
+      },
+      "sections": null,
+      "loose": null,
+      "trimmed": null,
+      "wide": null,
+      "matchedCycle": 1,
+      "ms": 32338
+    },
+    "barpointer-holdout": {
+      "count": 5,
+      "beats": {
+        "tp": 530,
+        "detected": 622,
+        "reference": 649,
+        "precision": 0.8520900321543409,
+        "recall": 0.8166409861325116,
+        "f1": 0.8339889850511408,
+        "mae": 12.571207547169841,
+        "median": 10.710000000000441
+      },
+      "downbeats": {
+        "tp": 126,
+        "detected": 312,
+        "reference": 174,
+        "precision": 0.40384615384615385,
+        "recall": 0.7241379310344828,
+        "f1": 0.5185185185185185,
+        "mae": 14.522539682539971,
+        "median": 11.67000000000229
+      },
+      "sections": null,
+      "loose": null,
+      "trimmed": null,
+      "wide": null,
+      "matchedCycle": 1,
+      "ms": 41941
+    },
+    "current-reference": {
+      "count": 6,
+      "beats": {
+        "tp": 589,
+        "detected": 595,
+        "reference": 591,
+        "precision": 0.9899159663865547,
+        "recall": 0.9966159052453468,
+        "f1": 0.9932546374367622,
+        "mae": 10.369053299374714,
+        "median": 8.565073116056254
+      },
+      "downbeats": {
+        "tp": 148,
+        "detected": 150,
+        "reference": 150,
+        "precision": 0.9866666666666667,
+        "recall": 0.9866666666666667,
+        "f1": 0.9866666666666667,
+        "mae": 9.175733687809059,
+        "median": 7.866363525387499
+      },
+      "sections": {
+        "tp": 16,
+        "detected": 17,
+        "reference": 16,
+        "precision": 0.9411764705882353,
+        "recall": 1,
+        "f1": 0.9696969696969697,
+        "mae": 40.697375535964945,
+        "median": 6.793106079101108
+      },
+      "loose": {
+        "tp": 16,
+        "detected": 17,
+        "reference": 16,
+        "precision": 0.9411764705882353,
+        "recall": 1,
+        "f1": 0.9696969696969697,
+        "mae": 40.697375535964945,
+        "median": 6.793106079101108
+      },
+      "trimmed": {
+        "tp": 16,
+        "detected": 17,
+        "reference": 16,
+        "precision": 0.9411764705882353,
+        "recall": 1,
+        "f1": 0.9696969696969697,
+        "mae": 40.697375535964945,
+        "median": 6.793106079101108
+      },
+      "wide": {
+        "tp": 16,
+        "detected": 17,
+        "reference": 16,
+        "precision": 0.9411764705882353,
+        "recall": 1,
+        "f1": 0.9696969696969697,
+        "mae": 40.697375535964945,
+        "median": 6.793106079101108
+      },
+      "matchedCycle": 6,
+      "ms": 297507
+    },
+    "current-holdout": {
+      "count": 5,
+      "beats": {
+        "tp": 626,
+        "detected": 651,
+        "reference": 649,
+        "precision": 0.9615975422427036,
+        "recall": 0.9645608628659477,
+        "f1": 0.963076923076923,
+        "mae": 9.789738498428422,
+        "median": 8.719981268182408
+      },
+      "downbeats": {
+        "tp": 169,
+        "detected": 175,
+        "reference": 174,
+        "precision": 0.9657142857142857,
+        "recall": 0.9712643678160919,
+        "f1": 0.9684813753581661,
+        "mae": 10.306507710080668,
+        "median": 9.999389648434942
+      },
+      "sections": {
+        "tp": 13,
+        "detected": 15,
+        "reference": 16,
+        "precision": 0.8666666666666667,
+        "recall": 0.8125,
+        "f1": 0.8387096774193549,
+        "mae": 24.630158351018228,
+        "median": 11.779754638673978
+      },
+      "loose": {
+        "tp": 15,
+        "detected": 15,
+        "reference": 16,
+        "precision": 1,
+        "recall": 0.9375,
+        "f1": 0.967741935483871,
+        "mae": 208.00985488891638,
+        "median": 12.860549926756448
+      },
+      "trimmed": {
+        "tp": 13,
+        "detected": 15,
+        "reference": 16,
+        "precision": 0.8666666666666667,
+        "recall": 0.8125,
+        "f1": 0.8387096774193549,
+        "mae": 24.630158351018228,
+        "median": 11.779754638673978
+      },
+      "wide": {
+        "tp": 15,
+        "detected": 15,
+        "reference": 16,
+        "precision": 1,
+        "recall": 0.9375,
+        "f1": 0.967741935483871,
+        "mae": 208.00985488891638,
+        "median": 12.860549926756448
+      },
+      "matchedCycle": 5,
+      "ms": 187351
+    }
+  },
+  "details": [
+    {
+      "model": "original",
+      "key": "crossing",
+      "ms": 2072,
+      "beats": "0.996",
+      "downbeats": "1.000",
+      "group": 5,
+      "meter": "5/4",
+      "sections": "1.000"
+    },
+    {
+      "model": "original",
+      "key": "current",
+      "ms": 2107,
+      "beats": "1.000",
+      "downbeats": "1.000",
+      "group": 4,
+      "meter": "4/4",
+      "sections": "1.000"
+    },
+    {
+      "model": "original",
+      "key": "foundry",
+      "ms": 1297,
+      "beats": "0.979",
+      "downbeats": "0.967",
+      "group": 4,
+      "meter": "4/4",
+      "sections": "1.000"
+    },
+    {
+      "model": "original",
+      "key": "haze",
+      "ms": 1521,
+      "beats": "0.994",
+      "downbeats": "0.978",
+      "group": 4,
+      "meter": "4/4",
+      "sections": "1.000"
+    },
+    {
+      "model": "original",
+      "key": "ion",
+      "ms": 1404,
+      "beats": "1.000",
+      "downbeats": "0.981",
+      "group": 4,
+      "meter": "4/4",
+      "sections": "1.000"
+    },
+    {
+      "model": "original",
+      "key": "lantern",
+      "ms": 1044,
+      "beats": "0.982",
+      "downbeats": "0.964",
+      "group": 3,
+      "meter": "3/4",
+      "sections": "0.857"
+    },
+    {
+      "model": "original",
+      "key": "azul",
+      "ms": 911,
+      "beats": "0.725",
+      "downbeats": "0.000",
+      "group": 4,
+      "meter": "4/4",
+      "sections": "0.400"
+    },
+    {
+      "model": "original",
+      "key": "canopy",
+      "ms": 961,
+      "beats": "0.210",
+      "downbeats": "0.028",
+      "group": 2,
+      "meter": "2/4",
+      "sections": "1.000"
+    },
+    {
+      "model": "original",
+      "key": "clay",
+      "ms": 896,
+      "beats": "0.985",
+      "downbeats": "0.667",
+      "group": 4,
+      "meter": "4/4",
+      "sections": "0.667"
+    },
+    {
+      "model": "original",
+      "key": "ember",
+      "ms": 998,
+      "beats": "1.000",
+      "downbeats": "1.000",
+      "group": 4,
+      "meter": "4/4",
+      "sections": "0.286"
+    },
+    {
+      "model": "original",
+      "key": "parallax",
+      "ms": 915,
+      "beats": "0.631",
+      "downbeats": "0.385",
+      "group": 2,
+      "meter": "7/8",
+      "sections": "0.800"
+    },
+    {
+      "model": "small0",
+      "key": "crossing",
+      "ms": 8885,
+      "beats": "0.531",
+      "downbeats": "0.609",
+      "group": 1,
+      "meter": "—",
+      "sections": ""
+    },
+    {
+      "model": "small0",
+      "key": "current",
+      "ms": 11267,
+      "beats": "0.870",
+      "downbeats": "0.522",
+      "group": 2,
+      "meter": "—",
+      "sections": ""
+    },
+    {
+      "model": "small0",
+      "key": "foundry",
+      "ms": 8570,
+      "beats": "0.900",
+      "downbeats": "0.889",
+      "group": 4,
+      "meter": "—",
+      "sections": ""
+    },
+    {
+      "model": "small0",
+      "key": "haze",
+      "ms": 7529,
+      "beats": "1.000",
+      "downbeats": "0.978",
+      "group": 4,
+      "meter": "—",
+      "sections": ""
+    },
+    {
+      "model": "small0",
+      "key": "ion",
+      "ms": 6948,
+      "beats": "0.922",
+      "downbeats": "0.877",
+      "group": 4,
+      "meter": "—",
+      "sections": ""
+    },
+    {
+      "model": "small0",
+      "key": "lantern",
+      "ms": 7275,
+      "beats": "0.988",
+      "downbeats": "0.982",
+      "group": 3,
+      "meter": "—",
+      "sections": ""
+    },
+    {
+      "model": "small0",
+      "key": "azul",
+      "ms": 5730,
+      "beats": "0.256",
+      "downbeats": "0.000",
+      "group": 4,
+      "meter": "—",
+      "sections": ""
+    },
+    {
+      "model": "small0",
+      "key": "canopy",
+      "ms": 7524,
+      "beats": "0.997",
+      "downbeats": "1.000",
+      "group": 3,
+      "meter": "—",
+      "sections": ""
+    },
+    {
+      "model": "small0",
+      "key": "clay",
+      "ms": 8794,
+      "beats": "0.985",
+      "downbeats": "0.807",
+      "group": 2,
+      "meter": "—",
+      "sections": ""
+    },
+    {
+      "model": "small0",
+      "key": "ember",
+      "ms": 5468,
+      "beats": "0.908",
+      "downbeats": "0.914",
+      "group": 4,
+      "meter": "—",
+      "sections": ""
+    },
+    {
+      "model": "small0",
+      "key": "parallax",
+      "ms": 7116,
+      "beats": "0.677",
+      "downbeats": "0.431",
+      "group": 1,
+      "meter": "—",
+      "sections": ""
+    },
+    {
+      "model": "final0",
+      "key": "crossing",
+      "ms": 6766,
+      "beats": "0.761",
+      "downbeats": "0.382",
+      "group": 1,
+      "meter": "—",
+      "sections": ""
+    },
+    {
+      "model": "final0",
+      "key": "current",
+      "ms": 9986,
+      "beats": "0.678",
+      "downbeats": "0.974",
+      "group": 2,
+      "meter": "—",
+      "sections": ""
+    },
+    {
+      "model": "final0",
+      "key": "foundry",
+      "ms": 12738,
+      "beats": "0.947",
+      "downbeats": "0.952",
+      "group": 4,
+      "meter": "—",
+      "sections": ""
+    },
+    {
+      "model": "final0",
+      "key": "haze",
+      "ms": 10535,
+      "beats": "1.000",
+      "downbeats": "0.978",
+      "group": 4,
+      "meter": "—",
+      "sections": ""
+    },
+    {
+      "model": "final0",
+      "key": "ion",
+      "ms": 10987,
+      "beats": "1.000",
+      "downbeats": "0.982",
+      "group": 4,
+      "meter": "—",
+      "sections": ""
+    },
+    {
+      "model": "final0",
+      "key": "lantern",
+      "ms": 10278,
+      "beats": "0.976",
+      "downbeats": "0.949",
+      "group": 3,
+      "meter": "—",
+      "sections": ""
+    },
+    {
+      "model": "final0",
+      "key": "azul",
+      "ms": 12520,
+      "beats": "0.400",
+      "downbeats": "0.000",
+      "group": 4,
+      "meter": "—",
+      "sections": ""
+    },
+    {
+      "model": "final0",
+      "key": "canopy",
+      "ms": 12705,
+      "beats": "1.000",
+      "downbeats": "1.000",
+      "group": 3,
+      "meter": "—",
+      "sections": ""
+    },
+    {
+      "model": "final0",
+      "key": "clay",
+      "ms": 11401,
+      "beats": "0.978",
+      "downbeats": "0.806",
+      "group": 2,
+      "meter": "—",
+      "sections": ""
+    },
+    {
+      "model": "final0",
+      "key": "ember",
+      "ms": 9823,
+      "beats": "0.904",
+      "downbeats": "1.000",
+      "group": 4,
+      "meter": "—",
+      "sections": ""
+    },
+    {
+      "model": "final0",
+      "key": "parallax",
+      "ms": 10587,
+      "beats": "0.657",
+      "downbeats": "0.370",
+      "group": 1,
+      "meter": "—",
+      "sections": ""
+    },
+    {
+      "model": "allin1",
+      "key": "crossing",
+      "ms": 407396,
+      "beats": "0.286",
+      "downbeats": "0.667",
+      "group": 4,
+      "meter": "—",
+      "sections": "0.000"
+    },
+    {
+      "model": "allin1",
+      "key": "current",
+      "ms": 413824,
+      "beats": "0.000",
+      "downbeats": "0.000",
+      "meter": "—",
+      "sections": "0.000"
+    },
+    {
+      "model": "allin1",
+      "key": "foundry",
+      "ms": 349658,
+      "beats": "0.899",
+      "downbeats": "0.857",
+      "group": 4,
+      "meter": "—",
+      "sections": "0.286"
+    },
+    {
+      "model": "allin1",
+      "key": "haze",
+      "ms": 619726,
+      "beats": "0.994",
+      "downbeats": "0.977",
+      "group": 4,
+      "meter": "—",
+      "sections": "0.333"
+    },
+    {
+      "model": "allin1",
+      "key": "ion",
+      "ms": 561134,
+      "beats": "0.425",
+      "downbeats": "0.385",
+      "group": 4,
+      "meter": "—",
+      "sections": "0.333"
+    },
+    {
+      "model": "allin1",
+      "key": "lantern",
+      "ms": 559280,
+      "beats": "0.975",
+      "downbeats": "0.963",
+      "group": 3,
+      "meter": "—",
+      "sections": "0.333"
+    },
+    {
+      "model": "allin1",
+      "key": "azul",
+      "ms": 492167,
+      "beats": "0.764",
+      "downbeats": "0.780",
+      "group": 4,
+      "meter": "—",
+      "sections": "0.333"
+    },
+    {
+      "model": "allin1",
+      "key": "canopy",
+      "ms": 517267,
+      "beats": "0.273",
+      "downbeats": "0.273",
+      "group": 3,
+      "meter": "—",
+      "sections": "0.286"
+    },
+    {
+      "model": "allin1",
+      "key": "clay",
+      "ms": 449382,
+      "beats": "0.736",
+      "downbeats": "0.455",
+      "group": 4,
+      "meter": "—",
+      "sections": "0.400"
+    },
+    {
+      "model": "allin1",
+      "key": "ember",
+      "ms": 338807,
+      "beats": "0.630",
+      "downbeats": "0.630",
+      "group": 4,
+      "meter": "—",
+      "sections": "0.000"
+    },
+    {
+      "model": "allin1",
+      "key": "parallax",
+      "ms": 429995,
+      "beats": "0.908",
+      "downbeats": "0.194",
+      "group": 4,
+      "meter": "—",
+      "sections": "0.571"
+    },
+    {
+      "model": "barpointer",
+      "key": "crossing",
+      "ms": 5229,
+      "beats": "0.000",
+      "downbeats": "0.000",
+      "group": 5,
+      "meter": "5/4",
+      "sections": ""
+    },
+    {
+      "model": "barpointer",
+      "key": "current",
+      "ms": 5583,
+      "beats": "0.921",
+      "downbeats": "0.596",
+      "group": 2,
+      "meter": "2/4",
+      "sections": ""
+    },
+    {
+      "model": "barpointer",
+      "key": "foundry",
+      "ms": 4892,
+      "beats": "0.883",
+      "downbeats": "0.578",
+      "group": 2,
+      "meter": "2/4",
+      "sections": ""
+    },
+    {
+      "model": "barpointer",
+      "key": "haze",
+      "ms": 5191,
+      "beats": "0.664",
+      "downbeats": "0.000",
+      "group": 2,
+      "meter": "2/4",
+      "sections": ""
+    },
+    {
+      "model": "barpointer",
+      "key": "ion",
+      "ms": 4786,
+      "beats": "0.392",
+      "downbeats": "0.253",
+      "group": 2,
+      "meter": "6/8",
+      "sections": ""
+    },
+    {
+      "model": "barpointer",
+      "key": "lantern",
+      "ms": 6657,
+      "beats": "0.982",
+      "downbeats": "0.429",
+      "group": 2,
+      "meter": "2/4",
+      "sections": ""
+    },
+    {
+      "model": "barpointer",
+      "key": "azul",
+      "ms": 11000,
+      "beats": "0.648",
+      "downbeats": "0.299",
+      "group": 2,
+      "meter": "2/4",
+      "sections": ""
+    },
+    {
+      "model": "barpointer",
+      "key": "canopy",
+      "ms": 5694,
+      "beats": "0.480",
+      "downbeats": "0.628",
+      "group": 2,
+      "meter": "6/8",
+      "sections": ""
+    },
+    {
+      "model": "barpointer",
+      "key": "clay",
+      "ms": 4515,
+      "beats": "0.985",
+      "downbeats": "1.000",
+      "group": 2,
+      "meter": "6/8",
+      "sections": ""
+    },
+    {
+      "model": "barpointer",
+      "key": "ember",
+      "ms": 5818,
+      "beats": "1.000",
+      "downbeats": "0.667",
+      "group": 2,
+      "meter": "2/4",
+      "sections": ""
+    },
+    {
+      "model": "barpointer",
+      "key": "parallax",
+      "ms": 14914,
+      "beats": "1.000",
+      "downbeats": "0.211",
+      "group": 2,
+      "meter": "2/4",
+      "sections": ""
+    },
+    {
+      "model": "current",
+      "key": "crossing",
+      "ms": 43561,
+      "beats": "0.996",
+      "downbeats": "1.000",
+      "group": 5,
+      "meter": "5/4",
+      "sections": "1.000"
+    },
+    {
+      "model": "current",
+      "key": "current",
+      "ms": 48638,
+      "beats": "1.000",
+      "downbeats": "1.000",
+      "group": 4,
+      "meter": "4/4",
+      "sections": "1.000"
+    },
+    {
+      "model": "current",
+      "key": "foundry",
+      "ms": 54893,
+      "beats": "0.988",
+      "downbeats": "1.000",
+      "group": 4,
+      "meter": "4/4",
+      "sections": "1.000"
+    },
+    {
+      "model": "current",
+      "key": "haze",
+      "ms": 70987,
+      "beats": "0.994",
+      "downbeats": "0.978",
+      "group": 4,
+      "meter": "4/4",
+      "sections": "1.000"
+    },
+    {
+      "model": "current",
+      "key": "ion",
+      "ms": 37823,
+      "beats": "1.000",
+      "downbeats": "0.981",
+      "group": 4,
+      "meter": "4/4",
+      "sections": "1.000"
+    },
+    {
+      "model": "current",
+      "key": "lantern",
+      "ms": 41605,
+      "beats": "0.982",
+      "downbeats": "0.964",
+      "group": 3,
+      "meter": "3/4",
+      "sections": "0.857"
+    },
+    {
+      "model": "current",
+      "key": "azul",
+      "ms": 48139,
+      "beats": "0.725",
+      "downbeats": "0.762",
+      "group": 4,
+      "meter": "4/4",
+      "sections": "0.667"
+    },
+    {
+      "model": "current",
+      "key": "canopy",
+      "ms": 42287,
+      "beats": "1.000",
+      "downbeats": "1.000",
+      "group": 3,
+      "meter": "3/4",
+      "sections": "1.000"
+    },
+    {
+      "model": "current",
+      "key": "clay",
+      "ms": 22447,
+      "beats": "1.000",
+      "downbeats": "1.000",
+      "group": 2,
+      "meter": "6/8",
+      "sections": "0.667"
+    },
+    {
+      "model": "current",
+      "key": "ember",
+      "ms": 33275,
+      "beats": "1.000",
+      "downbeats": "1.000",
+      "group": 4,
+      "meter": "4/4",
+      "sections": "0.857"
+    },
+    {
+      "model": "current",
+      "key": "parallax",
+      "ms": 41203,
+      "beats": "0.997",
+      "downbeats": "0.980",
+      "group": 7,
+      "meter": "7/8",
+      "sections": "1.000"
+    }
+  ]
+}
