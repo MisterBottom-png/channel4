@@ -1,4 +1,4 @@
-# Sundrift 3.0
+# Sundrift 3.1
 
 [Play online](https://sundrift.vitautas.eu/) · [Speed, waves and scoring](RIDE.md) · [Menu and setup](SETUP.md) · [Living coasts](COASTS.md) · [Pulse and free timing](TIMING.md) · [Handling and worlds](UPDATES.md) · [1.0 verification](VERIFICATION.md) · [Research and reproducibility](RESEARCH.md)
 
@@ -6,7 +6,9 @@ Surf one song at a time through a luminous ocean. A song’s pulse, melody and t
 
 [Download the offline game, Cloudflare build or interactive results](https://github.com/MisterBottom-png/channel4/tree/sundrift/downloads) · [Watch gameplay](https://github.com/MisterBottom-png/channel4/tree/sundrift/footage) · [Original WAV files](https://github.com/MisterBottom-png/channel4/tree/sundrift/soundtrack)
 
-![Flying past the falls on a marked crest in Afterglow](reports/ride/flight.webp)
+![Flying past the falls on a marked crest in Afterglow](reports/ride/view31.webp)
+
+The [closer camera](RIDE.md#reading-the-next-wave) shows more of the next slope. Watch the foam beneath the board to judge your landing. Hold through the valley when you see the gold chevrons, then release at the crest.
 
 ## A first ride
 

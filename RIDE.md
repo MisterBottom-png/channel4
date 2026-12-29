@@ -1,10 +1,18 @@
-# Sundrift 3.0 • Riding the music
+# Sundrift 3.1 • Riding the music
 
 [Play online](https://sundrift.vitautas.eu/) · [Controls and offline play](README.md) · [Earlier handling](UPDATES.md)
 
 **Try Afterglow first.** Hold downhill, release in the dip and dive again as the board starts to fall. Look for two gold arrows above the wave near 15 seconds. Stay down through the dip on that wave. Follow the gold meter and release at the crest. On the way down, aim for the sloping water.
 
-![Earned flight over a headland in Afterglow](reports/ride/flight.webp)
+![The gold ramp and the next downhill as seen from the 3.1 camera](reports/ride/slope31.webp)
+
+## Reading the next wave
+
+The 3.1 camera sits closer to the rider and looks farther along the wave. The board stays near the left third of the screen. On a marked liftoff the camera eases back toward the rider, then opens the view of the landing again. Reduced motion keeps the lens steady. Gold arrows face the camera so the release signal stays round even on the next ridge.
+
+The crest under the board bends out to sea and rolls toward the camera. One water surface carries the sky reflection, wind ripples, travelling swell and breaking foam across the riding line. The narrow bright edge tracks contact. The gold section marks a liftoff opportunity. No camera movement or extra ripple changes the collision surface, timing or scoring.
+
+For a level view at rest, the distance you can see along the riding line increases from about 37 to 57 metres at 16∶9 and from 20 to 30 metres at 412 × 851. Those are model measurements through the focus plane. Speed, height, pitch and waves change the visible distance during a ride. [Camera tests](tests/camera.test.ts) project the rider, showroom and visible water through Three.js across ten aspect ratios.
 
 ## How the ride changes
 
