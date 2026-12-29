@@ -3,6 +3,7 @@ import { reviewStats, type RideReview } from './ride-log.ts'
 import { HZ, sample, type Chart } from './analysis.ts'
 import { alignment, type Link } from './audit.ts'
 import { worldFor } from './visual/world.ts'
+import { routeFor, type Route } from './visual/route.ts'
 import { Tide } from './flow.ts'
 import { Course } from './course.ts'
 import { byId, button, escape, hideDialog, icon, notifyUser, setIcon, showDialog } from './interface.ts'
@@ -31,7 +32,9 @@ function exportMap(track:Track,links:Link[],player?:RideReview){
     times:'seconds from decoded start',offsets:'crest time minus detected time, seconds'}
   const {beats,accent,...analysis}=c
   const tide=new Tide(c)
-  const payload={version:4,title:track.title,grid,world:worldFor(c),
+  const world={...worldFor(c),route:routeFor(c,new Course(c)),
+    units:'Route sections start and end in metres. From, to and site t are seconds. Positive depth extends away from the rider.'}
+  const payload={version:4,title:track.title,grid,world,
     tide:{intervalSeconds:tide.interval,metersPerSecond:tide.speeds,interpolation:'smoothstep'},
     player:player?{...player,sampling:'Fixed 120 Hz gameplay. Graded offsets are input minus nearest beat in seconds. Free and transition presses have null offsets.'}:undefined,
     reference:c.plan?.reference?{policy:'Dive on descents and at the apex, sampled at 60 Hz',
@@ -45,6 +48,24 @@ function exportMap(track:Track,links:Link[],player?:RideReview){
   a.download='sundrift-'+track.title.replace(/[^\p{L}\p{N}-]/gu,'-').slice(0,55)+'-map.json'
   a.click()
   setTimeout(()=>URL.revokeObjectURL(blob),10000)
+}
+
+/** Draw the real route inventory. The horizontal axis is song time, so
+ * scrubbing the map and changing the rider trace do not move a landmark. */
+function coastStrip(c:Chart,route:Route){
+  const u=(t:number)=>(t*1000/c.duration).toFixed(2)
+  const ridge=route.ridge.height.map((v,i)=>u(route.ridge.times[i])+','+(76-43*v).toFixed(1))
+  const islands=route.sites.filter(s=>s.crossing>=0&&s.crossing<=route.length).map(s=>{
+    const x=+u(s.t)
+    const w=2.9*s.breadth+s.scale
+    const base=78,peak=base-(8+20*s.height)*s.scale
+    if(s.layer==='air')return '<circle cx="'+x+'" cy="'+(22-.44*s.altitude)+'" r="2" fill="#ffe5ac"/>'
+    return '<path d="M'+(x-w)+' 78 L'+(x+s.yaw*w)+' '+peak+' L'+(x+w)+' 78Z" fill="'+
+      (s.layer==='near'?'#ffbf72':'#60d5cd')+'"/>'
+  }).join('')
+  return '<svg class="coast-strip" role="img" aria-label="World by time. Purple mountain contour, teal offshore islands, amber near islands and gold airborne formations." viewBox="0 0 1000 80" preserveAspectRatio="none">'+
+    '<polygon points="0,78 '+ridge.join(' ')+' 1000,78" fill="#574684"/>'+islands+
+    '<path d="M0 78H1000" stroke="#6bd8fb" stroke-width="2"/><path id="coast-now" d="M0 0V80" stroke="white" stroke-width="2"/></svg>'
 }
 
 function initialStats(c:Chart){
@@ -66,7 +87,7 @@ function table(c:Chart,course:Course,links:Link[],what:string,player?:RideReview
   const board=what==='board'
   const world=what==='world'
   const timing=what==='timing',boosts=what==='boosts'
-  const columns=timing?['Start','End','Timing','Evidence']:boosts?['Input','Grade','Beat','Offset']:world?['Section','Secondary coast','Blend','Energy','Current','Course pace','Lift']:board?['Crest','Source','Rider time','Offset','Air above lip','Landing'] : guards?['Time','Limit','Requested','Applied','Change']:['Time','Event','First crest offset','Final offset','Result']
+  const columns=timing?['Start','End','Timing','Evidence']:boosts?['Input','Grade','Beat','Offset']:world?['Section','Coast','Distance','Energy','Height','Sharpness','Spacing','Current','Course pace','Lift']:board?['Crest','Source','Rider time','Offset','Air above lip','Landing'] : guards?['Time','Limit','Requested','Applied','Change']:['Time','Event','First crest offset','Final offset','Result']
   const ref=c.plan!.reference!
   const sources=new Map(c.plan!.peaks.map(w=>[w.start,w.source]))
   const periods=c.timing.map(s=>[s.start,clock(s.end),s.mode==='beat'?'Beat':s.mode==='free'?'Flow':'Blend',
@@ -79,7 +100,9 @@ function table(c:Chart,course:Course,links:Link[],what:string,player?:RideReview
     world?worldFor(c).passages.map((p,i)=>{
     const v=(course.tide.displacement(p.end)-course.tide.displacement(p.start))/Math.max(.001,p.end-p.start)
     const pace=(course.timeline(p.end).x-course.timeline(p.start).x)/Math.max(.001,p.end-p.start)
-    return [p.start,title(p.habitat),percent(p.blend),percent(c.sections[i].energy),v.toFixed(1)+' m/s',
+    const s=routeFor(c,course).sections[i]
+    return [p.start,title(p.habitat)+' '+percent(p.blend),Math.round(s.start)+'–'+Math.round(s.end)+' m',
+      percent(c.sections[i].energy),s.height.toFixed(2)+'×',percent(s.sharpness),Math.round(s.spacing)+' m',v.toFixed(1)+' m/s',
       ((v+pace)*3.6).toFixed(1)+' km/h',p.launch?'Yes':'—'] as const
   }):board?ref.passes.map((p,i)=>{
     const end=ref.passes[i+1]?.time??c.duration
@@ -143,6 +166,7 @@ export function songMap(track:Track,sound:Sound,unmute:()=>void,player?:RideRevi
   const phrases=Float32Array.from(c.phrases,p=>p.start)
   let t=0,zoom=0,playing=false,disposed=false,scrub=false,again=false,frame=0,version=0
   let nearest:Link|undefined
+  let coastCursor:Element|null=null
   function redraw(){
     const span=zoom?Math.min(zoom,total):total
     const a=clamp(t-.35*span,0,total-span)
@@ -151,6 +175,7 @@ export function songMap(track:Track,sound:Sound,unmute:()=>void,player?:RideRevi
   function display(){
     if(!plot.end||t<plot.start||t>plot.end)redraw()
     cursor.style.left=plot.x(t)+'px'
+    coastCursor?.setAttribute('transform','translate('+(t*1000/total)+' 0)')
     const k=Math.min(c.tempo.length-1,indexAt(c.beats,t))
     const b=c.tempo[k]
     const bar=indexAt(c.downbeats,t)
@@ -271,14 +296,16 @@ export function songMap(track:Track,sound:Sound,unmute:()=>void,player?:RideRevi
     const detailText=ref===player?' Gold dots show beat boosts and mint dots show Flow. Rings mark unused presses.':''
     const about=choice==='timing'?'Blue ticks show beats. Mint ticks show note attacks used during Flow. The thin line traces beat influence. The table also shows disagreements between the acoustic and neural clocks.':
       choice==='boosts'?'Perfect, Great and Good grant the same kick with different points. Flow works whenever charged and has no timing error. A negative offset means early.':
-      choice==='world'?world.name+' · '+title(world.coast)+'. Each section borrows a second coastline. Blend measures its influence. Current is water movement. Course pace includes the distance between waves and the current, averaged over that section. Your speed changes with your inputs.':
+      choice==='world'?world.name+' · '+title(world.coast)+'. Purple traces the melody-shaped skyline. Teal marks offshore islands, amber marks near islands and gold dots mark airborne formations. The table shows each section’s secondary coast, height multiplier and target spacing. Course pace includes the current.':
       choice==='board'?(who+rate+' dive presses per minute. Offsets measure board passage over each moving crest, including in the air. Landing position is measured along the descending face. Only scored contacts are shown.'+detailText):
       choice==='limits'?'Wave limits keep neighboring hills rideable. Pace is in metres per second. Width, height and slope corrections are in metres.':
       'Offsets measure the time from the detected event to its nearest crest. Aligned is within 70 ms. A dashed link shows a larger offset. The first and final columns reveal changes made during safety checks.'
     const describe=choice==='meter'&&c.phrases.some(p=>p.harmonicConfidence)?
       ' Mint brackets mark phrases supported by a change in harmony. Percentages are model scores.':''
     byId('map-about').textContent=about+describe
-    byId('map-table').innerHTML=table(c,course,links,choice,player)
+    byId('map-table').innerHTML=(choice==='world'?coastStrip(c,routeFor(c,course)):'')+table(c,course,links,choice,player)
+    coastCursor=document.getElementById('coast-now')
+    coastCursor?.setAttribute('transform','translate('+(t*1000/total)+' 0)')
   }
   if(player){
     const choices=Array.from(document.querySelectorAll<HTMLButtonElement>('[data-trace]'))

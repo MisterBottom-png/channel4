@@ -95,7 +95,7 @@ export class Ocean {
   uniforms={
     ...this.shadows.uniforms,...this.rockLights,
     shoreMap:{value:null as T.Texture|null},shoreRadius:{value:12},waterline:{value:datum},
-    shoreBand:{value:[] as T.Vector4[]},barAccent:{value:0},tension:{value:0},lift:{value:0},
+    shorePages:{value:[] as T.Vector2[]},shoreBand:{value:[] as T.Vector4[]},barAccent:{value:0},tension:{value:0},lift:{value:0},
     anticipation:{value:0},melodic:{value:0},
     frequencies:{value:new Float32Array(BANDS.length)},
     refraction:{value:this.refraction.texture},screen:{value:new T.Vector2()},
@@ -149,6 +149,7 @@ export class Ocean {
     this.uniforms.shoreMap.value=map.texture
     this.uniforms.shoreRadius.value=map.maxDist
     this.uniforms.shoreBand.value=map.ranges
+    this.uniforms.shorePages.value=map.pages
     this.group.add(this.jets=breakers(map.jets,this))
   }
 
@@ -161,6 +162,7 @@ export class Ocean {
     u.coastalTime.value=frame.time
     readSpectrum(r.chart.spectrum,frame.time,u.frequencies.value)
     u.travel.value=r.worldX
+    this.jets?.follow(r.worldX)
     u.beat.value=frame.pulse
     u.bass.value=beat.bass
     u.energy.value=beat.energy

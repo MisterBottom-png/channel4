@@ -17,7 +17,7 @@ export class SunShadows {
           gl_Position=projectionMatrix*modelViewMatrix*vec4(playStone(position,sound),1.);
         }`,
       fragmentShader:'void main(){gl_FragColor=vec4(0.);}'})
-    Object.assign(this.mat.defaultAttributeValues,{fold:[0,0,0]})
+    Object.assign(this.mat.defaultAttributeValues,{fold:[0,0,0],fixedBase:[0]})
   }
   private origin=-500
   private last=-10

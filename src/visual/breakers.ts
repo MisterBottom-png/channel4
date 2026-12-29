@@ -31,5 +31,18 @@ export function breakers(jets:Jet[],ocean:Ocean){
   const spray=new T.Points(geo,mat)
   spray.frustumCulled=false
   spray.renderOrder=-2
-  return spray
+  const anchors=geo.getAttribute('position')
+  const lower=(x:number)=>{
+    let a=0,b=anchors.count
+    while(a<b){
+      const k=(a+b)>>1
+      if(anchors.getX(k)<x)a=k+1
+      else b=k
+    }
+    return a
+  }
+  return Object.assign(spray,{follow(x:number){
+    const first=lower(x-650)
+    geo.setDrawRange(first,lower(x+1560)-first)
+  }})
 }

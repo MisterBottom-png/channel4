@@ -1,5 +1,6 @@
 attribute float materialId;
 attribute vec3 fold;
+attribute float fixedBase;
 uniform float coastalBands[16];
 uniform vec4 coastalTone;
 uniform vec4 coastalFront;
@@ -25,7 +26,7 @@ vec3 playStone(vec3 p, out vec4 sound) {
   float level=coastalTone.w;
   float drive=.48*local+.29*level+.23*body;
   sound=vec4(local,pulse,level,coastalMotion);
-  if(coastalMotion<.5)return p;
+  if(coastalMotion<.5||fixedBase>.5)return p;
   // No changes to the intersecting shore. Neighbouring ridge tiles use
   // exactly the same deformation at the two copies of a seam vertex.
   if(ridge>.5){

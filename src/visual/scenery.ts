@@ -1,7 +1,8 @@
 import * as T from 'three'
 import { lerp, randomStream, smooth } from '../math.ts'
 import { weather, type Source } from './weather.ts'
-import { coastBands, coastline } from './shore.ts'
+import { coastline, footings } from './shore.ts'
+import { routeFor } from './route.ts'
 import type { Ocean, View } from './ocean.ts'
 import type { Ride } from '../physics.ts'
 import { aerie, mountainTile, relic, shoreIsland } from './landforms.ts'
@@ -14,9 +15,8 @@ import rockFragment from '../shaders/basalt.frag?raw'
 type Land={mesh:T.Mesh;span:number;absolute:number;phase:number;air:boolean;y:number;
   tilt:number;arrival:number;scale:number;rotor:boolean}
 
-/** Independent coast bands share the same world clock, with different
- * circumferences. A landmark generated at a musical event has exactly one
- * crossing, even if a long track takes us around the archipelago again. */
+/** Every site has one position for the whole recording, including the
+ * margins visible ahead of and behind the ride. Only the camera travels. */
 export class Scenery {
   group=new T.Group()
   private stones:Land[]=[]
@@ -24,24 +24,15 @@ export class Scenery {
   private atmosphere:ReturnType<typeof weather>
   constructor(ocean:Ocean,r:Ride) {
     const world=worldFor(r.chart)
+    const route=routeFor(r.chart,r.course)
     const rand=randomStream(world.seed^0x487b71d)
     const seed=()=>Math.floor(rand()*0x100000000)
     const mat=this.material=new T.ShaderMaterial({
       vertexShader:resonance+rockVertex,fragmentShader:lighting+rockFragment,uniforms:ocean.uniforms,side:T.DoubleSide
     })
-    Object.assign(mat.defaultAttributeValues,{fold:[0,0,0]})
+    Object.assign(mat.defaultAttributeValues,{fold:[0,0,0],fixedBase:[0]})
     const add=(geo:T.BufferGeometry,x:number,y:number,z:number,scale:number,span:number,air=false,arrival=-1,rotor=false)=>{
-      if(!air&&z>-152){
-        // Extend footings below low water. Coast distances, shadows and
-        // visible cliffs are calculated from exactly the same geometry.
-        const position=geo.getAttribute('position')
-        for(let i=0;i<position.count;i++){
-          const y=position.getY(i)
-          if(y<-.21)position.setY(i,y-1.65)
-        }
-        geo.computeVertexNormals()
-        geo.computeBoundingSphere()
-      }
+      if(!air&&!geo.userData.padded)footings(geo)
       if(geo.boundingSphere&&!geo.userData.padded){
         geo.boundingSphere.radius*=z< -175?1.09:1.35
         geo.userData.padded=true
@@ -56,69 +47,36 @@ export class Scenery {
       return mesh
     }
     for(const far of [false,true]){
-      const count=far?19:20
-      const span=coastBands[far?2:1].span,width=span/count
+      const {span,left}=route.ranges[far?2:1]
+      const count=Math.ceil(span/(far?193:132))
+      const width=span/count
       for(let j=0;j<count;j++){
-        add(mountainTile(j,width,count,far,world),width*(j+(far?.31:.58)),0,far?-348:-194,1,span)
+        add(mountainTile(j,width,count,far,world,route),width*(j+.5)-left,0,far?-348:-194,1,span)
       }
     }
-    const span=coastBands[0].span
-    const length=r.course.worldPosition(r.chart.duration)
-    const habitats=world.passages.map(p=>({x:r.course.worldPosition(p.start),...p}))
-    const terrainAt=(x:number):Coast=>{
-      const at=x%length
-      let k=0
-      while(k+1<habitats.length&&habitats[k+1].x<at)k++
-      const part=habitats[k]
-      return rand()<part.blend*.73?part.habitat:world.coast
-    }
+    const span=route.ranges[0].span
+    const habitats=world.passages.map((p,i)=>({x:route.sections[i].start,...p}))
     const sources:Source[]=[]
-    let lastPortal=-999, lastVolcano=-999, previous:Coast|undefined
-    for(const near of [false,true]){
-      const count=near?15+Math.round(6*world.signature.rhythm):24+Math.round(6*world.signature.heat)
-      for(let i=0;i<count;i++){
-        const px=(i+(near?.48:.12)+(rand()-.5)*.51)*span/count
-        const z=near?-24-rand()*18:-64-rand()*44
-        let key=terrainAt(px)
-        const size=near?.57+.41*rand():.92+rand()*.83
-        let variant=Math.floor(rand()*31)
-        const gap=(anchor:number)=>Math.abs(px-anchor)
-        if(previous===key&&rand()<.4)key=world.order[1+Math.floor(rand()*2)]
-        if(key==='arches'&&variant%4===0){
-          if(near||gap(lastPortal)<332)variant+=1
-          else lastPortal=px
-        }
-        if(key==='city'){
-          if(!near&&gap(lastPortal)>276){variant=4;lastPortal=px}
-          else variant=3
-        }
-        if(key==='caldera'){
-          if(!near&&gap(lastVolcano)>193){variant=3;lastVolcano=px}
-          else variant=1
-        }
-        const mesh=add(shoreIsland(seed(),key,variant,!near),px,0,z,size,span)
-        sources.push({mesh,coast:key,span,vent:key==='caldera'&&variant%3===0})
-        previous=key
-        mesh.scale.y*=.82+.31*rand()
-        mesh.rotation.y=.56*(rand()-.45)
+    const specimensBySeed=new Map<number,T.BufferGeometry>()
+    for(const site of route.sites){
+      const {seed:shape,coast,variant,layer,depth,x,scale,altitude}=site
+      const air=layer==='air'
+      let geo=specimensBySeed.get(shape)
+      if(!geo){
+        geo=air?(variant===3?relic(shape,coast):aerie(shape,variant)):shoreIsland(shape,coast,variant,layer==='offshore')
+        specimensBySeed.set(shape,geo)
+      }
+      const mesh=add(geo,x,altitude,-depth,scale,span,air,-1,air&&variant===3&&coast==='city')
+      if(!air){
+        mesh.scale.x*=site.breadth
+        mesh.scale.y*=site.height
+        mesh.rotation.y=site.yaw
+        sources.push({mesh,coast,span,vent:coast==='caldera'&&variant%3===0})
       }
     }
     this.atmosphere=weather(world,sources,ocean)
     this.group.add(this.atmosphere)
-    ocean.setShore(coastline(this.stones))
-    // High altitudes have their own route. Changing the ocean current does
-    // not cause a pop at a section boundary, or reset already visible islands.
-    const count=15+Math.round(8*world.signature.voice)
-    for(let i=0;i<count;i++) {
-      const px=(i+rand()*.65)*2393/count
-      const z=-(i%3===0?43+rand()*22:79+rand()*83)
-      const y=7.1+(.05+.107*rand())*(24-z)
-      const size=i%3===0?.73+.54*rand():.96+rand()*1.23
-      const kind=terrainAt(px)
-      const special=rand()<(kind==='arches'||kind==='city'?.11:.53)
-      const shape=special?relic(seed(),kind):aerie(seed(),Math.floor(rand()*3))
-      add(shape,px,y,z,size,2393,true,-1,special&&kind==='city')
-    }
+    ocean.setShore(coastline(this.stones,route.ranges))
     // A rotating ruin, flowering island or lantern formation approaches on
     // the build and crosses the field on a section change. Reuse geometries
     // for long tracks. Most stages are outside the frustum on every frame.
@@ -147,10 +105,10 @@ export class Scenery {
     const {time:t,offset,yaw}=v
     const dance=v.reduced?.12:1
     for(const stone of this.stones) {
-      const {mesh,span,phase,air,absolute,arrival}=stone
+      const {mesh,phase,air,absolute,arrival}=stone
       const ref=offset-Math.tan(yaw)*mesh.position.z
       const x=absolute-r.worldX
-      mesh.position.x=Number.isFinite(span)?x-span*Math.floor((x-ref)/span+.5):x
+      mesh.position.x=x
       if(air){
         mesh.visible=Math.abs(mesh.position.x-ref)<Math.max(v.width*2.7,66-3.1*mesh.position.z)
         if(!mesh.visible)continue

@@ -14,6 +14,16 @@ Bass raises rock spires. Midrange moves sewn sails between their stays. High fre
 
 Floating basalt and thin fins have a dark crust with two scales of intersecting fractures. Bass and the local instrument heat the seams while their edges stay attached to the original surface. Only the crater interior and narrow downhill streams use the liquid material. The glow remains narrow even on a small screen.
 
+## One continuous route
+
+The section endpoints use the verified Course and its current displacement. The generator samples that distance curve every half second and at exact section boundaries. It places each island once in world coordinates. A forward offset for its depth lets the camera look towards it at the intended passage. Player input can change the moment it crosses the screen.
+
+Energy changes height, roughness narrows and sharpens rock, and melody lifts the ridgeline. Trusted tempo and attack density set target spacing in metres. In free time, attacks and expression take over. Each placement has a deterministic seed, heading, height and width. A bounded group of three-dimensional specimens can share a mesh across a long recording. The same section returning later gets a fresh arrangement.
+
+Three depth ranges store sliced coast contours in horizontal strips with one neighbouring texel copied to each edge. Long routes use more rows, up to 11 per range, then use a coarser scale. The shoreline shader uses the same metre positions and span. Foam jets are sorted along the route, so the GPU draws a moving range. The static waterline includes every vertex of a face which can intersect it.
+
+In Song map, open Inspect events and choose World. Scrub along the skyline, compare the section table and open the exported JSON for the actual site inventory. Version 4 exports retain all prior fields. The new route is additive, and the offline review reader still accepts earlier ride files.
+
 ## Measurements
 
 The [capture procedure](scripts/research/coast/README.md) runs the production Ride and Three.js renderer from full preflight charts. Measurements cover all six tracks on desktop and a phone-shaped viewport. The latter is a virtual viewport. No physical phone was available. Software rendering and timing a blocking readback make these frame times much slower than interactive graphics on typical hardware. Compare stages on the same machine and read geometry counts alongside timing. CPU competition varied during the measurements.

@@ -34,8 +34,11 @@ void main(){
     p.x+=coastalMotion*summit*(.028*coastalPhrase+.024*coastalTone.y*sin(.76*time-position.z*1.6));
     p.y=summit;
   }
-  // Wrapping before animating keeps the origin fixed in the world.
-  p.x=mod(p.x-travel+.5*span,span)-.5*span;
+  // Only free atmospheric motes recycle. Crater and island sources
+  // stay at their one absolute position for the entire recording.
+  p.x-=travel;
+  if(span<180.)p.x=mod(p.x+.5*span,span)-.5*span;
+  if(abs(p.x)>790.){gl_Position=vec4(3.,3.,3.,1.);gl_PointSize=1.;return;}
   float period=kind<.5?6.4:kind<1.5?1.66:kind<2.5?5.7:kind<3.5?6.7:8.5;
   float tau=time*(.72+.28*intensity);
   float q=fract(source.w+tau*(.81+.42*c)/period);

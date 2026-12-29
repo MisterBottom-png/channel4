@@ -5,6 +5,9 @@ import { BANDS } from '../src/spectrum.ts'
 import { Resonance, travelTime } from '../src/visual/resonance.ts'
 import { relic, shoreIsland } from '../src/visual/landforms.ts'
 import { steady } from './helpers.ts'
+import { Course } from '../src/course.ts'
+import { routeFor,skyline } from '../src/visual/route.ts'
+import { footings, datum } from '../src/visual/shore.ts'
 
 function snapshot(c:Chart,t:number,reduced=false,field=new Resonance()){
   const {bands,tone,front,contour}=field.read(c,t,rhythm(c,t),reduced)
@@ -70,4 +73,61 @@ test('Only open craters and actual lava streams use the molten material',()=>{
   }
   const vent=shoreIsland(872,'caldera',0,true)
   assert.ok(has(vent,11)&&has(vent,15))
+})
+
+test('The route covers later sections exactly once, including a reprise beyond five minutes',()=>{
+  const c=steady(135,372)
+  const times=[0,63,134,229,312,372]
+  c.sections=times.slice(1).map((end,i)=>({...c.sections[0],start:times[i],end,label:i%2?'B':'A'}))
+  c.energy.fill(.94,13400,22900)
+  c.roughness.fill(.88,13400,22900)
+  c.contour.fill(.8,31200)
+  const course=new Course(c)
+  const route=routeFor(c,course)
+  const copy=structuredClone(c)
+  assert.deepEqual(route,routeFor(copy,new Course(copy)))
+  assert.ok(route.length>3*1984)
+  assert.ok(route.sections[2].height>route.sections[1].height)
+  assert.ok(route.sections[2].sharpness>route.sections[1].sharpness)
+  assert.ok(skyline(route,course.worldPosition(341))>skyline(route,course.worldPosition(295)))
+  for(const s of route.sections){
+    assert.equal(s.start,course.worldPosition(s.from))
+    assert.equal(s.end,course.worldPosition(s.to))
+    const sites=route.sites.filter(a=>a.layer==='offshore'&&a.crossing>=s.start&&a.crossing<s.end)
+    assert.ok(sites.length>1)
+    for(const a of sites){
+      assert.equal(a.section,s.index)
+      assert.ok(a.t>=s.from&&a.t<s.to)
+      assert.ok(Math.abs(course.worldPosition(a.t)-a.crossing)<1.9)
+    }
+  }
+  const inSong=route.sites.filter(a=>a.crossing>0&&a.crossing<route.length)
+  assert.equal(new Set(inSong.map(a=>[a.seed,a.height,a.depth,a.yaw].join('/'))).size,inSong.length)
+  assert.ok(!inSong.some(a=>inSong.some(b=>a.depth===b.depth&&Math.abs(a.x-b.x-1984)<.001)))
+})
+
+test('Spacing depends on tempo only under a trusted grid',()=>{
+  const tracks=[steady(71),steady(171)]
+  const spacing=(c:Chart)=>routeFor(c,new Course(c)).sections[0].spacing
+  for(const c of tracks){
+    c.onset.fill(.07)
+    c.energy.fill(.5)
+  }
+  assert.ok(spacing(tracks[1])<spacing(tracks[0]))
+  const free=tracks.map(c=>({...c,beatWeight:c.beatWeight.map(()=>0)}))
+  assert.equal(spacing(free[1]),spacing(free[0]))
+})
+
+test('Even long sloping faces touching the waterline stay fully pinned',()=>{
+  const g=shoreIsland(501,'glacier',2,true)
+  footings(g)
+  const p=g.getAttribute('position'),anchor=g.getAttribute('fixedBase')
+  let cuts=0
+  for(let i=0;i<p.count;i+=3){
+    const y=[0,1,2].map(k=>p.getY(i+k)*.28)
+    if(Math.min(...y)>datum||Math.max(...y)<datum)continue
+    for(let k=0;k<3;k++)assert.equal(anchor.getX(i+k),1)
+    cuts++
+  }
+  assert.ok(cuts>12)
 })

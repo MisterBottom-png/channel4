@@ -176,6 +176,8 @@ async function check(kind){
       assert.equal(data.title,'Iron Tide')
       assert.equal(data.world.coast,'caldera')
       assert.equal(data.world.passages.length,data.analysis.sections.length)
+      assert.equal(data.world.route.sections.length,data.world.passages.length)
+      assert.ok(data.world.route.sites.some(x=>x.crossing>1984&&x.crossing<data.world.route.length))
       assert.equal(data.analysis.plan.reference.passes.length,(await chart()).passes)
       await p.keyboard.press('Escape')
       await done()

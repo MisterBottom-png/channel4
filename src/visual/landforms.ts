@@ -1,4 +1,5 @@
 import type { World, Coast } from './world.ts'
+import { skyline, type Route } from './route.ts'
 import * as T from 'three'
 import { randomStream, TAU, clamp } from '../math.ts'
 
@@ -276,11 +277,18 @@ function ridgeNoise(x:number,z:number,cycles:number,seed:number){
     tz*((1-tx)*lattice(seed,a,j+1)+tx*lattice(seed,b,j+1))
 }
 
-export function mountainTile(tile:number,width:number,count:number,far:boolean,world:World){
+export function mountainTile(tile:number,width:number,count:number,far:boolean,world:World,route?:Route){
   const {ridge}=world
   const seed=world.seed^(far?13729:22509)
   const mesh=new Island(seed+tile*31)
-  const nx=far?99:102,nz=far?13:18
+  const nx=route?(far?59:78):(far?99:102),nz=route?(far?8:12):(far?13:18)
+  const scale=route?count/(far?19:20):1
+  const whole=(n:number)=>Math.max(1,Math.round(n*scale))
+  // Match musical position at the centre of the playing view. The extra
+  // approach behind and ahead of the song stays outside the playable path.
+  const layer=route?.ranges[far?2:1]
+  const contour=Array.from({length:nx+1},(_,i)=>route&&layer?
+    skyline(route,(tile+i/nx)*width-layer.left-8-.365*(far?348:194)):1)
   let prev:V[]=[]
   for(let k=0;k<=nz;k++){
     const u=k/nz
@@ -288,17 +296,17 @@ export function mountainTile(tile:number,width:number,count:number,far:boolean,w
     for(let i=0;i<=nx;i++){
       const x=(i/nx+tile)/count
       const z=(u-.5)*.57/count
-      const bend=ridgeNoise(x,z,15,seed+7)
-      const twist=ridgeNoise(x,z,44,seed+27)
-      const v=x+.0047*twist+.011*bend+.0031*u
-      const w=z+.0037*twist+.0031*bend
-      const mass=ridgeNoise(v,w,ridge.ridges-7,seed+103)*.48+ridgeNoise(v,w,ridge.ridges+15,seed+13)*.29
+      const bend=ridgeNoise(x,z,whole(15),seed+7)
+      const twist=ridgeNoise(x,z,whole(44),seed+27)
+      const v=x+(.0047*twist+.011*bend+.0031*u)/scale
+      const w=z+(.0037*twist+.0031*bend)/scale
+      const mass=ridgeNoise(v,w,whole(ridge.ridges-7),seed+103)*.48+ridgeNoise(v,w,whole(ridge.ridges+15),seed+13)*.29
       const shoulder=Math.max(.0,1-Math.abs(2*u-1+.35*bend+.14*twist))
-      const cliff=1-Math.abs(ridgeNoise(v,w,2*ridge.ridges,seed+17))
-      const ravine=1-Math.abs(ridgeNoise(v,w,107,seed+21))
-      const talus=ridgeNoise(x,z,253,seed+39)
-      const silt=ridgeNoise(x,z,692,seed+51)
-      const height=(far?51:32)*ridge.scale*clamp(.29+mass+.3*cliff**2+ridge.rough*(.235*ravine+.133*talus+.039*silt),0,1.3)
+      const cliff=1-Math.abs(ridgeNoise(v,w,whole(2*ridge.ridges),seed+17))
+      const ravine=1-Math.abs(ridgeNoise(v,w,whole(107),seed+21))
+      const talus=ridgeNoise(x,z,whole(253),seed+39)
+      const silt=ridgeNoise(x,z,whole(692),seed+51)
+      const height=contour[i]*(far?51:32)*ridge.scale*clamp(.29+mass+.3*cliff**2+ridge.rough*(.235*ravine+.133*talus+.039*silt),0,1.3)
       const base=height*shoulder**(1.34+.42*twist)+1.29*talus+.44*silt
       const h=(base-ridge.terrace*2.7*(base/2.7-Math.floor(base/2.7)))*Math.min(1,u*7,(1-u)*7)-2.5
       const px=(i/nx-.5)*width+ridge.tilt*h+.053*width*bend

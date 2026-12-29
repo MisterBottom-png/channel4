@@ -160,3 +160,5 @@
   #map-details .map-tabs {display:grid;grid-template-columns:repeat(3,1fr);height:auto;width:100%;gap:3px}
   #map-details .map-tabs button{min-height:31px;padding:0 3px}
 }
+
+.coast-strip{display:block;width:100%;height:clamp(54px,8svh,85px);background:linear-gradient(#251c55,#844170);border-radius:8px;overflow:hidden}

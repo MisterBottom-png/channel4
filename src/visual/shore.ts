@@ -1,29 +1,58 @@
 import * as T from 'three'
 import { clamp, randomStream } from '../math.ts'
+import { depthRanges } from './route.ts'
 
-/** One atlas holds the waterline in three depth ranges. Each strip wraps at
- * the same world distance as the meshes it came from. Its texels encode
- * signed distance (metres), the direction to open water and wave exposure. */
-export const coastBands=[
-  {span:1984,start:0,end:138},
-  {span:2792,start:138,end:260},
-  {span:3738,start:260,end:430},
-]
-const width=3840
+/** The atlas holds the complete route, including the approaches beyond both
+ * ends. Split long strips across rows with a copied texel at either edge.
+ * Linear filtering at a row transition sees the original adjacent samples. */
+export const coastBands=depthRanges(820)
+const width=2048
+const portion=width-2
 export const datum=.09
 const maxDist=12
 const pad=42
 export type Foothold={mesh:T.Mesh;span:number;air:boolean}
+/** Freeze every vertex touching an edge that could intersect the datum.
+ * Include the duplicates of a vertex on adjacent flat-shaded triangles.
+ * Even a tall triangle extending from a submerged root cannot slide the shore. */
+export function footings(geometry:T.BufferGeometry){
+  const pos=geometry.getAttribute('position')
+  const n=pos.count
+  const key=(i:number)=>Math.round(pos.getX(i)*500)*1e9+Math.round(pos.getZ(i)*500)*1e5+Math.round(pos.getY(i)*500)
+  const wet=new Set<number>()
+  for(let i=0;i<n;i+=3){
+    if(Math.min(pos.getY(i),pos.getY(i+1),pos.getY(i+2))<.38){
+      wet.add(key(i));wet.add(key(i+1));wet.add(key(i+2))
+    }
+  }
+  const pin=new Uint8Array(n)
+  for(let i=0;i<n;i++){
+    if(wet.has(key(i)))pin[i]=1
+    const y=pos.getY(i)
+    if(y<-.21)pos.setY(i,y-1.65)
+  }
+  geometry.setAttribute('fixedBase',new T.Uint8BufferAttribute(pin,1))
+  geometry.computeVertexNormals()
+  geometry.computeBoundingSphere()
+}
+
 export type Jet={x:number;z:number;nx:number;nz:number;span:number;exposure:number}
 
 function slice(geo:T.BufferGeometry,matrix:T.Matrix4,draw:(x:number,z:number,X:number,Z:number)=>void){
   const pos=geo.getAttribute('position')
   const points=[new T.Vector3(),new T.Vector3(),new T.Vector3()]
   const a=new T.Vector3(),b=new T.Vector3()
-  for(let i=0;i<pos.count;i+=3){
+  const ids=geo.index
+  const get=(i:number)=>ids?ids.getX(i):i
+  // Scenery on the sea floor only turns about Y. Cull triangles wholly
+  // above/below the cut plane before applying the full world transform.
+  const level=(datum-matrix.elements[13])/matrix.elements[5]
+  for(let i=0;i<(ids?.count??pos.count);i+=3){
+    const first=pos.getY(get(i))>=level
+    if(first===(pos.getY(get(i+1))>=level)&&first===(pos.getY(get(i+2))>=level))continue
     let high=0
     for(let k=0;k<3;k++){
-      const point=points[k].fromBufferAttribute(pos,i+k).applyMatrix4(matrix)
+      const point=points[k].fromBufferAttribute(pos,get(i+k)).applyMatrix4(matrix)
       if(point.y>=datum)high++
     }
     if(!high||high===3)continue
@@ -43,7 +72,9 @@ function slice(geo:T.BufferGeometry,matrix:T.Matrix4,draw:(x:number,z:number,X:n
  * measures the closest exterior edge, including across the periodic seam. */
 function strip(band:typeof coastBands[number],land:Foothold[],jets:Jet[]){
   const {span,start,end}=band
-  const factor=width/span,w=width+2*pad,h=Math.round((end-start)*factor)
+  const pages=clamp(Math.round(span*band.density/portion),1,11)
+  const width=portion*pages
+  const factor=width/span,w=width+2*pad,h=Math.max(9,Math.round((end-start)*factor))
   const mask=new Uint8Array(w*h)
   const line=(x:number,z:number,X:number,Z:number)=>{
     const dx=(X-x)*factor,dz=(Z-z)*factor
@@ -122,27 +153,40 @@ function strip(band:typeof coastBands[number],land:Foothold[],jets:Jet[]){
     const spacing=start===0?(start+y/factor<54?2:3):4
     const skip=Math.floor(spacing+rng()*1.7)
     for(let j=0;j<=skip;j++)active.fill(1,i+j*w-skip,i+j*w+skip+1)
-    jets.push({x:(x+.5)/factor,z:-(start+(y+.5)/factor),nx,nz,exposure,span})
+    const pos=(x+.5)/factor
+    jets.push({x:pos>span-band.left?pos-span:pos,z:-(start+(y+.5)/factor),nx,nz,exposure,span})
   }
-  return {bytes,h}
+  return {bytes,h,pages,factor}
 }
 
-export function coastline(land:Foothold[]){
+export function coastline(land:Foothold[],bands=coastBands) {
   const jets:Jet[]=[]
-  const strips=coastBands.map(band=>strip(band,land,jets))
-  const height=strips.reduce((n,a)=>n+a.h,0)
+  const strips=bands.map(band=>strip(band,land,jets))
+  const height=strips.reduce((n,a)=>n+a.pages*a.h,0)
   const bytes=new Uint8Array(width*height*4)
+  const pages:T.Vector2[]=[]
   let offset=0
-  const ranges=strips.map(({bytes:src,h},i)=>{
-    bytes.set(src,offset*width*4)
-    const {span,start}=coastBands[i]
-    const uv=new T.Vector4(span,start,offset/height,width/span/height)
-    offset+=h
+  const ranges=strips.map(({bytes:src,h,pages:n,factor},i)=>{
+    const stride=n*portion
+    for(let page=0;page<n;page++){
+      for(let y=0;y<h;y++){
+        const dest=(offset+page*h+y)*width*4
+        const base=(y*stride+page*portion)*4
+        if(page===0)bytes.set(src.subarray(base+(stride-1)*4,base+stride*4),dest)
+        if(page===n-1)bytes.set(src.subarray(y*stride*4,y*stride*4+4),dest+(width-1)*4)
+        const left=page===0?0:4,right=page===n-1?0:4
+        bytes.set(src.subarray(base-left,base+portion*4+right),dest+4-left)
+      }
+    }
+    const {span,start}=bands[i]
+    const uv=new T.Vector4(span,start,offset/height,factor/height)
+    pages.push(new T.Vector2(n,h/height))
+    offset+=n*h
     return uv
   })
   const texture=new T.DataTexture(bytes,width,height,T.RGBAFormat)
   texture.magFilter=texture.minFilter=T.LinearFilter
-  texture.wrapS=T.RepeatWrapping
   texture.needsUpdate=true
-  return {texture,ranges,jets,width,height,maxDist}
+  jets.sort((a,b)=>a.x-b.x)
+  return {texture,ranges,jets,width,height,maxDist,pages}
 }
