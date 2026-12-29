@@ -1,0 +1,33 @@
+{
+  "engine": "firefox",
+  "browser": "153.0",
+  "report": [
+    {
+      "kind": "offline",
+      "syncMs": 90,
+      "home": {
+        "bpm": 128,
+        "passes": 27,
+        "neural": true,
+        "path": "fusion",
+        "bar": 56,
+        "seconds": 105,
+        "attempts": 1
+      },
+      "local": {
+        "bpm": 127.7,
+        "passes": 1,
+        "neural": true,
+        "path": "fusion",
+        "bar": 0,
+        "seconds": 5.1,
+        "attempts": 1
+      },
+      "review": true,
+      "offlineEmulation": true,
+      "requests": 1,
+      "errors": [],
+      "rejected": []
+    }
+  ]
+}

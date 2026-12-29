@@ -1,0 +1,31 @@
+{
+  "engine": "webkit",
+  "version": "26.5",
+  "standalone": "aca70d7ce7662c562740baf02e329fe2a42b822d975ed68b64dd81e648fdb8c5",
+  "checks": [
+    {
+      "width": 320,
+      "height": 568,
+      "scrollHeight": 0
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "scrollHeight": 0
+    },
+    {
+      "width": 740,
+      "height": 650,
+      "scrollHeight": 0
+    }
+  ],
+  "requests": 1,
+  "tick": true,
+  "save": true,
+  "discard": true,
+  "mute": true,
+  "reset": true,
+  "keyboard": true,
+  "reduced": true,
+  "errors": []
+}

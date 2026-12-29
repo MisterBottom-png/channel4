@@ -1,3 +1,4 @@
+import { adjustment, outputClock, playbackPlan, PlaybackPosition, playTicks } from './output-clock.ts'
 import { decodeAudio } from './music/mp3.ts'
 import AnalysisWorker from './analyzer.worker?worker&inline'
 import type { Chart } from './analysis.ts'
@@ -94,10 +95,19 @@ export class Sound {
   private air?:GainNode
   private filter?:BiquadFilterNode
   private hiss?:AudioBuffer
-  private output=0
+  private position=new PlaybackPosition()
+  private shift=0
+  get syncMs(){return Math.round(this.shift*1000)}
+  set syncMs(ms:number){this.shift=adjustment(ms)*.001}
+  get finished(){return this.position.complete}
+  testClicks(){
+    if(!this.ctx||this.ctx.state!=='running'||this.playing)throw Error('Playback not ready')
+    return playTicks(this.ctx)
+  }
   private started=0
   private held=0
-  private length=0
+  private firstSample=0
+  private nextSample?:number
   private quietStart=0
   private quiet=false
   get silentRide(){return this.playing&&this.quiet}
@@ -151,64 +161,51 @@ export class Sound {
     if(this.ctx) this.master.gain.setTargetAtTime(mute?0:.88,this.ctx.currentTime,.018)
   }
   get time() {
-    if(this.silentRide){
-      this.output=clamp(performance.now()*.001-this.quietStart,this.output,this.length)
-      return this.output
-    }
-    if(this.playing&&this.ctx){
-      // currentTime is the render head, which may be ahead of the sound at
-      // the speakers. Prefer an actual output timestamp where available.
-      const ctx=this.ctx
-      const now=ctx.currentTime
-      let audible=now
-      const stamp=ctx.getOutputTimestamp?.()
-      if(stamp?.performanceTime&&stamp.contextTime!==undefined){
-        const dt=(performance.now()-stamp.performanceTime)*.001
-        const at=stamp.contextTime+Math.max(0,dt)
-        if(dt>=-.05&&dt<.5&&at>=now-.8&&at<=now+.05)audible=Math.min(now,at)
-      }
-      // Never rewind the simulation while the output device recalibrates.
-      this.output=clamp(audible-this.started,this.output,this.length)
-      return this.output
-    }
+    if(this.silentRide)return this.position.advance(performance.now()*.001-this.quietStart,0)
+    if(this.playing&&this.ctx)return this.position.advance(outputClock(this.ctx)-this.started,this.shift)
     return this.held
   }
   startQuiet(track:Track,offset=0){
     this.stop()
-    this.length=track.audio.duration
+    this.position.begin(track.audio.duration,offset)
     this.quietStart=performance.now()*.001-offset
-    this.output=offset
     this.playing=this.quiet=true
   }
-  start(track:Track, offset=0, preview=false) {
+  resume(track:Track, offset:number, preview=false){
+    this.start(track,offset,preview,this.nextSample??offset)
+  }
+  start(track:Track, offset=0, preview=false, source=offset) {
     const ctx=this.ctx!
     this.stop()
     this.quiet=false
     this.source=ctx.createBufferSource()
     this.source.buffer=track.audio
     this.source.connect(this.music)
-    this.length=track.audio.duration
+    this.position.begin(track.audio.duration,offset)
     const now=ctx.currentTime
     this.music.gain.cancelScheduledValues(now)
     this.music.gain.setValueAtTime(offset>0?0:.9,now)
     this.music.gain.linearRampToValueAtTime(preview?.76:.91,now+.048)
-    this.output=offset
-    this.started=now+.018-offset
-    this.source.start(now+.018,offset)
+    const {at,origin}=playbackPlan(now,offset,source,this.shift)
+    this.started=origin
+    this.firstSample=source
+    this.source.start(at,source)
     this.playing=true
   }
   pause() {
     this.held=this.time
     this.playing=false
     if(this.source) {
-      this.source.stop()
+      const cut=this.ctx!.currentTime
+      this.nextSample=clamp(cut-this.started,this.firstSample,this.position.length)
+      this.source.stop(cut)
       this.source.disconnect()
       this.source=undefined
     }
     if(this.air && this.ctx) this.air.gain.setTargetAtTime(0,this.ctx.currentTime,.022)
     return this.held
   }
-  stop() { this.pause(); this.held=0 }
+  stop() { this.pause(); this.held=0; this.nextSample=undefined }
   /** Continuous board hiss follows velocity and ground contact. One-shot sounds
    * are short filtered-noise accents so they cannot clash with the player's music. */
   surf(speed:number,ground:boolean,dive:boolean) {

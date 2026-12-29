@@ -56,7 +56,18 @@ INLINECSS
 <details id="outputCheck"><summary>When does the audio reach the output?</summary>
 <p>Each browser analyzed six whole songs. During the first 42 seconds of each ride, short test signals replaced the playback audio at the scheduled crest times. A separate virtual output recorded their arrival. The comparison uses the first browser callback where the board crossed each crest. Negative means early.</p>
 <div id="fifo" class="table"></div>
-<p>These are real browser callbacks and a Linux software output. The test draws a small indicator in place of the scene. The results exclude GPU rendering cost, screen scanout, Bluetooth and physical speaker delays. Only complete sequences contribute matched pairs.</p></details>
+<p>These are real browser callbacks and a Linux software output. The test draws a small indicator in place of the scene. The results exclude GPU rendering cost, screen scanout, Bluetooth and physical speaker delays. Only complete sequences contribute matched pairs.</p>
+<section id="syncCheck" hidden>
+<h3>Automatic timing and a manual adjustment</h3>
+<p>For this follow-up, each browser used the updated clock. In a separate trial a virtual listener matched twelve clicks to visual pulses. It chose one adjustment per browser and used it for all six songs. The numbers below are specific to this machine. In the game, use How to play → Audio sync to check your own output.</p>
+<div id="clockSummary" class="table"></div>
+<div class="row lead"><h3>Inspect each crossing</h3><div class="pair">
+<label>Browser<select id="outputEngine"></select></label>
+<label>Recording<select id="outputSong"></select></label></div></div>
+<p id="clockSample"></p>
+<div class="table scroll" id="clockCrests"></div>
+<p>Negative values mean the first crossing frame came before the output marker. When a recording lost a marker, the entire run was left unpaired.</p>
+</section></details>
 </article>
 <article id="listening" hidden>
 <div class="row lead"><div><h2>Following the music</h2><p>Musical timing and board timing are scored separately.</p></div></div>

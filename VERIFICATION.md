@@ -868,11 +868,11 @@ The same application playback clock and physics ran against a controlled virtual
 | 60 Hz · 120 ms, no stamp | -270.80 → -105.79 | 345.91 → 112.66 | 0/707 → 0/371 | 0/28 → 0/22 |
 | 60 Hz · 120 ms, stale stamp | -270.80 → -105.79 | 345.91 → 112.66 | 0/707 → 0/371 | 0/28 → 0/22 |
 
-Times are milliseconds. Simulation step crossings can be closer than the first frame showing them. A missing or stale output timestamp forces the game to use the graph clock. This can leave the board early by the audio queue length. These are engineering simulations. Physical speaker delay, browser timestamp error, compositor latency and device frame rates remain unmeasured. [Protocol](scripts/research/input/PROTOCOL.md) · [Results](reports/input.json).
+Times are milliseconds. Simulation step crossings can be closer than the first frame showing them. In this initial test a missing or stale timestamp left the game using the graph clock. The board could appear early by the audio queue length. These are engineering simulations. Physical speaker delay, browser timestamp error, compositor latency and device frame rates remain unmeasured. [Protocol](scripts/research/input/PROTOCOL.md) · [Results](reports/input.json).
 
 ### What the browsers reported
 
-A second test ran an actual Web Audio context with a silent source on an isolated Linux virtual output. Each row represents one run. The game requests interactive mode. Playback is a comparison. The graph gap is the median difference between the context clock and the estimated output time after the same validity checks used in Sundrift. Times are milliseconds.
+A second test ran an actual Web Audio context with a silent source on an isolated Linux virtual output. Each row represents one run. The game requests interactive mode. Playback is a comparison. The graph gap is the median difference between the context clock and the estimated output time after the same validity checks used in the original hybrid. Times are milliseconds.
 
 | Engine | Request | Sample rate | Accepted stamps | Base latency | Output latency | Stamp age | Graph gap |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -883,9 +883,9 @@ A second test ran an actual Web Audio context with a silent source on an isolate
 | webkit 26.5 | interactive | 44100 | 0/203 | 2.90 | 0.00 | -3137.00 | — |
 | webkit 26.5 | playback | 44100 | 0/205 | 2.90 | 0.00 | -3164.00 | — |
 
-These APIs can disagree. Firefox reported a nonzero output latency and no median gap. WebKit returned times far enough in the future to trip the validity check. In that case the release uses the graph clock. A shared correction for all engines would have no basis in these readings. The test did not time a loudspeaker. [Clock observations](reports/clock-probe.json).
+These APIs can disagree. Firefox reported a nonzero output latency and no median gap. WebKit returned times far enough in the future to trip the validity check. In that case the initial hybrid used the graph clock. A shared correction for all engines would have no basis in these readings. The test did not time a loudspeaker. [Clock observations](reports/clock-probe.json).
 
-### Crossing time against an independent audio output
+### Crossing time against an independent audio output before device adjustment
 
 A second test followed the first 42 seconds of each bundled course at browser animation-frame cadence. Both versions first loaded the complete recording normally. Only the playback buffer was then replaced with brief test signals at the scheduled crest times. A separate 48 kHz consumer timed the signals as they arrived through a private PulseAudio FIFO. The comparison uses the first browser callback at or beyond each crest. Negative means early. All times are milliseconds.
 
@@ -910,6 +910,42 @@ The test counts missing and surplus signals separately. It scores only complete 
 | webkit | Hybrid | 80/81 | 5/5 | 39.55 | 323.40 | 1591.72 | 0.03 |
 
 ¹ Difference of host real-time and monotonic elapsed time at the separate consumer. A small indicator replaces the 3D scene so software rendering speed does not dominate the clock test. This is a measurement of browser and virtual output behavior on one host. It cannot determine physical sound or display latency, actual GPU performance or a universal device correction. [Procedure](scripts/research/output/PROTOCOL.md) · [Per-crest measurements](reports/output.json).
+
+### Device timing and the optional adjustment
+
+The automatic clock checks whether the browser subtracted the same output latency from both coordinates of its timestamp. Projecting such a pair to the current frame would cancel the reported delay. If a pair is unusable, the game accepts a credible explicit output latency. Otherwise it keeps the graph clock. There are no browser names or device-specific corrections in the game.
+
+Before any song trials, the virtual listener compared separate test clicks with the first callback showing each flash. It applied the negative median to the nearest 5 ms, exactly once per browser. The adjustment stayed fixed for six recordings. Only the player can save a setting in the game. A positive value delays the picture. The listed values belong to this test machine only.
+
+| Engine | Attempts | Incomplete onsets | Complete pairs | Test median | Adjustment | Earlier median | Auto median | Adjusted median |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| chromium | 1 | — | 12 | +11.64 | -10.00 | +11.82 | +10.65 | -0.20 |
+| firefox | 1 | — | 12 | -4.41 | +5.00 | -32.35 | +7.46 | +7.98 |
+| webkit | 2 | 11/12 | 12 | -99.90 | +100.00 | -92.48 | -91.54 | +4.50 |
+
+| Engine | Clock | Complete runs | Matched / scheduled | Median | Absolute p95 | Within 70 ms | Early | Typical callback interval | Worst p95 interval |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| chromium | Automatic | 6/6 | 69/69 | +10.65 | 32.37 | 69/69 | 5 | 16.70 | 19.40 |
+| chromium | From clicks | 6/6 | 69/69 | -0.20 | 24.51 | 69/69 | 35 | 16.70 | 19.59 |
+| firefox | Automatic | 6/6 | 69/69 | +7.46 | 35.25 | 67/69 | 16 | 17.00 | 21.00 |
+| firefox | From clicks | 6/6 | 69/69 | +7.98 | 31.28 | 68/69 | 20 | 17.00 | 23.00 |
+| webkit | Automatic | 5/6 | 55/69 | -91.54 | 106.37 | 14/55 | 54 | 16.00 | 25.00 |
+| webkit | From clicks | 5/6 | 58/69 | +4.50 | 16.85 | 56/58 | 13 | 16.00 | 29.00 |
+
+| Engine | Clock | All onsets | Cold crests ±1 ms | Clock span error | Sample error | Accumulated stalls | Timer discrepancy |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| chromium | Automatic | 81/81 | 6/6 | 490.70 | 490.67 | 1575.69 | 0.00 |
+| chromium | From clicks | 81/81 | 6/6 | 810.68 | 810.67 | 1387.97 | 0.03 |
+| firefox | Automatic | 81/81 | 6/6 | 1212.78 | 1216.00 | 1823.58 | 0.07 |
+| firefox | From clicks | 81/81 | 6/6 | 1194.64 | 1194.67 | 2166.43 | 0.03 |
+| webkit | Automatic | 80/81 | 5/5 | 31.19 | 474.42 | 2506.45 | 0.00 |
+| webkit | From clicks | 77/81 | 5/5 | 40.68 | 40.17 | 2527.84 | 0.00 |
+
+Times are milliseconds. As above, each condition has one playback per recording. A missing or extra onset disqualifies that entire playback for matching. No latency is fitted to any song. The timing goals fixed before the new runs were met. These estimates use an independent software endpoint and a small visual indicator. No listener was asked to tune the game. Actual displays and speakers can behave differently. [Plan](scripts/research/output/sync/PROTOCOL.md) · [Test clicks](scripts/research/output/sync/CALIBRATION.md) · [Full timing results](reports/sync/output.json).
+
+### Scope of the playback update
+
+The original recording studies use their measured game version. During the release check, both builds emitted 6920474 bytes for the unminified browser benchmark. Moving one unchanged 564-byte block of math definitions to the start made the code identical. This includes file analysis, course generation, the simulation and its workers. The last update changes playback and the interface. We did not repeat the full 98-recording study and the six meter excerpts for this update. See the [release notes](scripts/research/output/sync/RELEASE.md) and [code comparison](reports/sync/bundle.json).
 
 ### Gameplay footage
 
@@ -1107,18 +1143,28 @@ This measures the decoded file clock. It excludes speaker delay, display latency
 
 Playwright exercised the production and single-file builds. Touch checks use a phone viewport with emulated touch and software WebGL. They do not measure physical handset performance or speaker latency.
 
-| Engine | Mode | Requests¹ | Library path | Local path | Review | Errors | Rejected requests |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| chromium 156.0.8078.79 | desktop | 24 | fusion | fusion | Passed | 0 | 0 |
-| chromium 156.0.8078.79 | offline | 1 | fusion | fusion | Passed | 0 | 0 |
-| chromium 156.0.8078.79 | touch | 14 | fusion | spectral | Passed | 0 | 0 |
-| chromium 156.0.8078.79 | unavailable | 18 | fusion | fusion | Passed | 0 | 0 |
-| firefox 153.0 | offline | 1 | fusion | fusion | Passed | 0 | 0 |
-| webkit 26.5 | offline | 1 | fusion | fusion | Passed | 0 | 0 |
+| Engine | Mode | Adjustment in ms | Requests¹ | Library path | Local path | Review | Errors | Rejected requests |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| chromium 156.0.8078.79 | desktop | -200 | 25 | fusion | fusion | Passed | 0 | 0 |
+| chromium 156.0.8078.79 | offline | 90 | 1 | fusion | fusion | Passed | 0 | 0 |
+| chromium 156.0.8078.79 | touch | 400 | 15 | fusion | spectral | Passed | 0 | 0 |
+| chromium 156.0.8078.79 | unavailable | 0 | 19 | fusion | fusion | Passed | 0 | 0 |
+| firefox 153.0 | offline | 90 | 1 | fusion | fusion | Passed | 0 | 0 |
+| webkit 26.5 | offline | 90 | 1 | fusion | fusion | Passed | 0 | 0 |
 
 ¹ HTTP requests seen by the isolated local route handler, including the page. Standalone checks allow no external traffic. Chromium and Firefox also disable the network after loading the HTML. Playwright’s WebKit offline switch disables local file and Blob reads as well, so WebKit uses the route restriction alone. Firefox and WebKit use a local virtual audio output. These Linux builds are distinct from the native iOS browser.
 
 The touch test disables WebAssembly for the local upload to verify the spectral fallback. The unavailable-output test holds audio startup in a suspended state, exercises the voluntary muted ride and then replays with audio available. The review test checks the actual ride trace, the independent reference, and return to the same score. Desktop profiles check exported data.
+
+### The listening control
+
+The single-file game opens the sync panel from Help. The test starts and stops the local signal with the game muted, saves a change, cancels another, resets to automatic timing and checks reduced motion. Widths include portrait and landscape phone sizes.
+
+| Engine | Sizes | Requests | Test clicks | Save | Cancel | Mute retained | Reset | Keys | Reduced motion | Errors |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| chromium 156.0.8078.79 | 6 | 1 | Passed | Passed | Passed | Passed | Passed | Passed | Passed | 0 |
+| firefox 153.0 | 3 | 1 | Passed | Passed | Passed | Passed | Passed | Passed | Passed | 0 |
+| webkit 26.5 | 3 | 1 | Passed | Passed | Passed | Passed | Passed | Passed | Passed | 0 |
 
 ### Save offline and reopen
 

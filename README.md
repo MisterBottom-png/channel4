@@ -4,6 +4,8 @@
 
 Surf one song at a time through a luminous ocean. Sol, Nyx and Kai have individual boards, trails, poses and tricks, and share the same simulation.
 
+[Download the offline game, Cloudflare build or interactive results](https://github.com/MisterBottom-png/channel4/tree/sundrift/downloads) · [Watch gameplay](https://github.com/MisterBottom-png/channel4/tree/sundrift/footage) · [Original WAV files](https://github.com/MisterBottom-png/channel4/tree/sundrift/soundtrack)
+
 ## A first ride
 
 Choose a rider and a track, then start. Hold as your board points downhill. Release in the valley to build an arc. As you reach the top of your flight, press again to aim into the next descending face. The large launches happen automatically at selected musical arrivals. Try letting the board glide over the intervening crest before diving.
@@ -25,6 +27,12 @@ Smooth landings build a combo up to 8×. Board angle and the part of the slope y
 | How to play and reduce flashes | H on the menu | Help button |
 | Inspect the current chart | D on the menu | Song map |
 | Compare your last run | D on the results screen | Review your ride |
+
+## Adjusting audio sync
+
+Open **How to play → Audio sync** or press **H** on the menu and choose **Audio sync**. Press **Play ticks**. If the light comes first, move the picture later. If the tick comes first, move it earlier. The test plays quiet local ticks even when game sound is muted. It never uses a microphone.
+
+Use **Save timing** to keep a setting in this browser. Closing the panel discards the adjustment. Use **Reset to auto** and save to remove it. Check again if you change headphones or output devices. This setting moves the presentation and input clocks together. It leaves the music, analysis and course unchanged.
 
 ## Own music and privacy
 
@@ -83,16 +91,18 @@ Use the export from the results screen. An export from the main menu contains th
 
 ## Verification
 
+The historical song and course measurements have a fixed source manifest. Use separate output paths to keep these results reproducible. The [release notes](scripts/research/output/sync/RELEASE.md) describe the playback update and its scope. The Timing tab of the offline results includes the measured crossing times for each tested audio output.
+
 The full command-line benchmark runs Chromium offline and invokes the same local-file decoder, production worker and course generator used by gameplay. It loads labels only after simulation. Set CHROMIUM_PATH to an installed executable, use /usr/bin/chromium, or install the matching Playwright browser. The UI checks and video capture also need FFmpeg.
 
 ```sh
 npm test
 npm run build
-npm run browser -- --out ../checks
+npm run browser -- --out ../checks --sync
 npm run test:offline -- dist ../offline-check --break-first
-npm run benchmark -- --baseline --save reports/previous.json
-npm run benchmark -- --quick --save reports/quick.json
-npm run benchmark -- --save reports/game.json
+npm run benchmark -- --baseline --save ../previous-run.json
+npm run benchmark -- --quick --save ../quick-run.json
+npm run benchmark -- --save ../game-run.json
 node scripts/research/compare.mjs reports/predictions reports/models.json reports/game.json
 node scripts/liftoff.mjs 100 reports/liftoff.json
 node scripts/stress.mjs 3000 reports/stress.json

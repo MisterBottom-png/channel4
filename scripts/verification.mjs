@@ -43,10 +43,10 @@ function check(before,after){
   }
   assert.deepEqual(before.labelled.map(x=>x.ref),after.labelled.map(x=>x.ref))
 }
-export function writeReport(saved=read('game')){
+export function writeReport(saved=optional('sync/game')||read('game')){
   assert.equal(saved.data.baseline,false,'For the main report use a full run')
   assert.equal(saved.data.quick,false,'For the main report use a full run')
-  const runs={previous:read('previous'),quick:read('quick'),game:saved}
+  const runs={previous:read('previous'),quick:optional('sync/quick')||read('quick'),game:saved}
   check(runs.previous,saved)
   check(runs.quick,saved)
   const S=Object.fromEntries(Object.entries(runs).map(([k,z])=>[k,snapshot(z)]))
@@ -56,7 +56,7 @@ export function writeReport(saved=read('game')){
   const data={units:{seconds:'s',clock:'ms',rate:'presses per minute',hold:'fraction of song'},
     systems:S,pipeline:saved.data.pipeline,referenceSets:{development:'reference',diagnostic:'holdout'}}
   const models=optional('models'),arch=optional('archival'),piano=optional('piano'),activation=optional('activations'),chroma=optional('chroma')
-  const stress=optional('stress'),flights=optional('liftoff'),browser=optional('browser')
+  const stress=optional('stress'),flights=optional('liftoff'),browser=optional('sync/browser')||optional('browser')
   const sections=[]
   const say=(...xs)=>sections.push(...xs)
   say('# Sundrift verification',
@@ -644,22 +644,22 @@ export function writeReport(saved=read('game')){
           const x=old.frames[k],y=current.frames[k],both=fmt=>fmt(x)+' → '+fmt(y)
           return [name,both(z=>delta(z.first.median)),both(z=>round(z.first.p95,2)),both(z=>fraction(z.first.onTime,z.targets)),both(z=>fraction(z.lifts.onTime,z.arrivals))]
         })),
-      'Times are milliseconds. Simulation step crossings can be closer than the first frame showing them. A missing or stale output timestamp forces the game to use the graph clock. This can leave the board early by the audio queue length. These are engineering simulations. Physical speaker delay, browser timestamp error, compositor latency and device frame rates remain unmeasured. '+link('Protocol','scripts/research/input/PROTOCOL.md')+' · '+link('Results','reports/input.json')+'.')
+      'Times are milliseconds. Simulation step crossings can be closer than the first frame showing them. In this initial test a missing or stale timestamp left the game using the graph clock. The board could appear early by the audio queue length. These are engineering simulations. Physical speaker delay, browser timestamp error, compositor latency and device frame rates remain unmeasured. '+link('Protocol','scripts/research/input/PROTOCOL.md')+' · '+link('Results','reports/input.json')+'.')
     data.sensitivity={controls,modes,previous:old,game:current}
   }
   const clocks=optional('clock-probe')
   if(clocks){
     say('### What the browsers reported',
-      'A second test ran an actual Web Audio context with a silent source on an isolated Linux virtual output. Each row represents one run. The game requests interactive mode. Playback is a comparison. The graph gap is the median difference between the context clock and the estimated output time after the same validity checks used in Sundrift. Times are milliseconds.',
+      'A second test ran an actual Web Audio context with a silent source on an isolated Linux virtual output. Each row represents one run. The game requests interactive mode. Playback is a comparison. The graph gap is the median difference between the context clock and the estimated output time after the same validity checks used in the original hybrid. Times are milliseconds.',
       table(['Engine','Request','Sample rate','Accepted stamps','Base latency','Output latency','Stamp age','Graph gap'],
         clocks.trials.flatMap(x=>x.trials.map(t=>[x.engine+' '+x.browser,t.hint,t.sampleRate,fraction(t.gap.valid,t.count),...[t.base,t.estimate,t.age,t.gap].map(y=>round(y.median,2))]))),
-      'These APIs can disagree. Firefox reported a nonzero output latency and no median gap. WebKit returned times far enough in the future to trip the validity check. In that case the release uses the graph clock. A shared correction for all engines would have no basis in these readings. The test did not time a loudspeaker. '+link('Clock observations','reports/clock-probe.json')+'.')
+      'These APIs can disagree. Firefox reported a nonzero output latency and no median gap. WebKit returned times far enough in the future to trip the validity check. In that case the initial hybrid used the graph clock. A shared correction for all engines would have no basis in these readings. The test did not time a loudspeaker. '+link('Clock observations','reports/clock-probe.json')+'.')
     data.clocks=clocks
   }
   const endpoint=optional('output')
   if(endpoint){
     const rows=Object.entries(endpoint.engines).flatMap(([engine,s])=>['previous','game'].map(name=>({engine,name,...s[name]})))
-    say('### Crossing time against an independent audio output',
+    say('### Crossing time against an independent audio output before device adjustment',
       'A second test followed the first 42 seconds of each bundled course at browser animation-frame cadence. Both versions first loaded the complete recording normally. Only the playback buffer was then replaced with brief test signals at the scheduled crest times. A separate 48 kHz consumer timed the signals as they arrived through a private PulseAudio FIFO. The comparison uses the first browser callback at or beyond each crest. Negative means early. All times are milliseconds.',
       table(['Browser','System','Complete tracks','Matched / scheduled','Median','p95 absolute','Within 70 ms','Early','Typical callback interval','Worst p95 interval'],
         rows.map(({engine,name,verified,trials,scheduled,observed:x,medianFrame,worstP95})=>[engine,label[name],fraction(verified,trials),fraction(x.measured,scheduled),delta(x.median),round(x.p95,2),fraction(x.onTime,x.measured),x.early,round(medianFrame,2),round(worstP95,2)])),
@@ -668,6 +668,46 @@ export function writeReport(saved=read('game')){
         rows.map(x=>[x.engine,label[x.name],fraction(x.pulses,x.signals),fraction(x.within1msOfCold,x.verified),round(x.drift,2),round(x.sampleDrift,2),round(x.virtualStall,2),round(x.hostWallChange,2)])),
       '¹ Difference of host real-time and monotonic elapsed time at the separate consumer. A small indicator replaces the 3D scene so software rendering speed does not dominate the clock test. This is a measurement of browser and virtual output behavior on one host. It cannot determine physical sound or display latency, actual GPU performance or a universal device correction. '+link('Procedure','scripts/research/output/PROTOCOL.md')+' · '+link('Per-crest measurements','reports/output.json')+'.')
     data.endpoint=rows.map(({recordings,...r})=>r)
+  }
+  const follow=optional('sync/output')
+  if(follow&&endpoint){
+    const labels={auto:'Automatic',adjusted:'From clicks'}
+    const rows=Object.entries(follow.engines).flatMap(([engine,s])=>['auto','adjusted'].map(name=>({
+      engine,name,setting:name==='auto'?0:s.setting,...s[name]})))
+    const evidence=Object.entries(follow.engines).map(([engine,s])=>{
+      const trace=s.calibration.at(-1),estimated=trace.residual.slice().sort((a,b)=>a-b)
+      const mid=(estimated[5]+estimated[6])/2
+      return {engine,tries:s.calibration.length,discarded:s.calibration.slice(0,-1).map(z=>fraction(z.markers.length,12)),
+        pairs:estimated.length,median:mid,setting:s.setting,before:s.motivating.median,now:s.auto.observed.median,withSetting:s.adjusted.observed.median}
+    })
+    say('### Device timing and the optional adjustment',
+      'The automatic clock checks whether the browser subtracted the same output latency from both coordinates of its timestamp. Projecting such a pair to the current frame would cancel the reported delay. If a pair is unusable, the game accepts a credible explicit output latency. Otherwise it keeps the graph clock. There are no browser names or device-specific corrections in the game.',
+      'Before any song trials, the virtual listener compared separate test clicks with the first callback showing each flash. It applied the negative median to the nearest 5 ms, exactly once per browser. The adjustment stayed fixed for six recordings. Only the player can save a setting in the game. A positive value delays the picture. The listed values belong to this test machine only.',
+      table(['Engine','Attempts','Incomplete onsets','Complete pairs','Test median','Adjustment','Earlier median','Auto median','Adjusted median'],
+        evidence.map(z=>[z.engine,z.tries,z.discarded.join(' · ')||'—',z.pairs,...[z.median,z.setting,z.before,z.now,z.withSetting].map(delta)])),
+      table(['Engine','Clock','Complete runs','Matched / scheduled','Median','Absolute p95','Within 70 ms','Early','Typical callback interval','Worst p95 interval'],
+        rows.map(({engine,name,verified,trials,scheduled,observed:x,medianFrame,worstP95})=>[engine,labels[name],fraction(verified,trials),fraction(x.measured,scheduled),delta(x.median),round(x.p95,2),fraction(x.onTime,x.measured),x.early,round(medianFrame,2),round(worstP95,2)])),
+      table(['Engine','Clock','All onsets','Cold crests ±1 ms','Clock span error','Sample error','Accumulated stalls','Timer discrepancy'],
+        rows.map(x=>[x.engine,labels[x.name],fraction(x.pulses,x.signals),fraction(x.within1msOfCold,x.verified),round(x.drift,2),round(x.sampleDrift,2),round(x.virtualStall,2),round(x.hostWallChange,2)])),
+      'Times are milliseconds. As above, each condition has one playback per recording. A missing or extra onset disqualifies that entire playback for matching. No latency is fitted to any song. '+(follow.timingPassed?'The timing goals fixed before the new runs were met.':'At least one timing goal was missed.')+' These estimates use an independent software endpoint and a small visual indicator. No listener was asked to tune the game. Actual displays and speakers can behave differently. '+link('Plan','scripts/research/output/sync/PROTOCOL.md')+' · '+link('Test clicks','scripts/research/output/sync/CALIBRATION.md')+' · '+link('Full timing results','reports/sync/output.json')+'.')
+    data.deviceSync={rows:rows.map(({recordings,...r})=>r),evidence,checks:follow.checks,timingPassed:follow.timingPassed}
+  }
+  const compiled=optional('sync/bundle')
+  if(compiled){
+    assert.ok(compiled.sameAfterMovingPureMathDefinitions)
+    say('### Scope of the playback update',
+      'The original recording studies use their measured game version. During the release check, both builds emitted '+compiled.old.size+' bytes for the unminified browser benchmark. Moving one unchanged '+compiled.movedMathBlock.size+'-byte block of math definitions to the start made the code identical. This includes file analysis, course generation, the simulation and its workers. The last update changes playback and the interface. We did not repeat the full 98-recording study and the six meter excerpts for this update. See the '+link('release notes','scripts/research/output/sync/RELEASE.md')+' and '+link('code comparison','reports/sync/bundle.json')+'.')
+    data.compiled=compiled
+  }
+  const repeated=optional('sync/equivalence')
+  if(repeated){
+    const sets={'latest-game':'Project recordings','quick':'Quick scan on the same recordings','archival-latest':'Archival jazz','stlouis-latest':'Archival blues','piano-final':'Bach piano','quartet-final':'String quartets','schubert-game':'Schubert','meter-game':'Meter excerpts'}
+    const overview=Object.entries(repeated.collections).map(([k,t])=>[sets[k],t.tracks,round(t.seconds,2),t.crests,t.launches,fraction(t.completed,t.simulations)])
+    say('### Do timing changes affect the music or course?',
+      'The new browser release reanalyzed '+repeated.matched+' recordings and repeated '+repeated.quick+' with quick scan. Each recording went through the local file picker pipeline, preflight and ten scripted playthroughs. Every stored recording field except processing duration agreed exactly, including audio hashes, control times, courses, event labels, crest crossings, contacts and scores. The earlier metrics remain applicable to the new engine. The wall-clock tests above measure a different quantity.',
+      table(['Collection','Agreements','Seconds','Crests','Lifts','Completed'],overview),
+      link('Per-recording checksums','reports/sync/equivalence.json')+' · '+link('Comparison code','scripts/research/output/sync/equivalence.mjs')+'.')
+    data.equivalence={matched:repeated.matched,quick:repeated.quick,overview,completed:repeated.completed}
   }
   const capture=optional('capture')
   if(capture){
@@ -779,17 +819,26 @@ export function writeReport(saved=read('game')){
     data.decoders=decoders
   }
   if(browser){
-    const engines=[browser,optional('browser-firefox'),optional('browser-webkit')].filter(Boolean)
+    const engines=[browser,optional('sync/browser-firefox')||optional('browser-firefox'),optional('sync/browser-webkit')||optional('browser-webkit')].filter(Boolean)
     say('## Browser checks',
       'Playwright exercised the production and single-file builds. Touch checks use a phone viewport with emulated touch and software WebGL. They do not measure physical handset performance or speaker latency.',
-      table(['Engine','Mode','Requests¹','Library path','Local path','Review','Errors','Rejected requests'],
-        engines.flatMap(x=>x.report.map(r=>[(x.engine||'chromium')+' '+x.browser,r.kind,r.requests,r.home.path,r.local.path,r.review?'Passed':'—',r.errors.length,r.rejected.length]))),
+      table(['Engine','Mode','Adjustment in ms','Requests¹','Library path','Local path','Review','Errors','Rejected requests'],
+        engines.flatMap(x=>x.report.map(r=>[(x.engine||'chromium')+' '+x.browser,r.kind,r.syncMs??0,r.requests,r.home.path,r.local.path,r.review?'Passed':'—',r.errors.length,r.rejected.length]))),
       '¹ HTTP requests seen by the isolated local route handler, including the page. Standalone checks allow no external traffic. Chromium and Firefox also disable the network after loading the HTML. Playwright’s WebKit offline switch disables local file and Blob reads as well, so WebKit uses the route restriction alone. Firefox and WebKit use a local virtual audio output. These Linux builds are distinct from the native iOS browser.',
       'The touch test disables WebAssembly for the local upload to verify the spectral fallback. The unavailable-output test holds audio startup in a suspended state, exercises the voluntary muted ride and then replays with audio available. The review test checks the actual ride trace, the independent reference, and return to the same score. Desktop profiles check exported data.')
     data.browser=browser
     data.browsers=engines
   }
-  const offline=['chromium','firefox','webkit'].map(k=>optional('offline-'+k)).filter(Boolean)
+  const panels=['chromium','firefox','webkit'].map(k=>optional('sync/panel-'+k)).filter(Boolean)
+  if(panels.length){
+    data.panels=panels
+    const yn=b=>b?'Passed':'Failed'
+    say('### The listening control',
+      'The single-file game opens the sync panel from Help. The test starts and stops the local signal with the game muted, saves a change, cancels another, resets to automatic timing and checks reduced motion. Widths include portrait and landscape phone sizes.',
+      table(['Engine','Sizes','Requests','Test clicks','Save','Cancel','Mute retained','Reset','Keys','Reduced motion','Errors'],
+        panels.map(z=>[z.engine+' '+z.version,z.checks.length,z.requests,...[z.tick,z.save,z.discard,z.mute,z.reset,z.keyboard,z.reduced].map(yn),z.errors.length])))
+  }
+  const offline=['chromium','firefox','webkit'].map(k=>optional('sync/offline-'+k)||optional('offline-'+k)).filter(Boolean)
   if(offline.length){
     const yes=x=>x?'Yes':'No'
     say('### Save offline and reopen',

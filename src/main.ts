@@ -1,5 +1,7 @@
 import './sundrift.css'
 import './song-map.css'
+import './sync.css'
+import { syncLabel, syncPanel } from './sync-panel.ts'
 import { songMap } from './song-map.ts'
 import { Studio } from './visual/studio.ts'
 import { RideWorld } from './visual/ride-world.ts'
@@ -25,6 +27,7 @@ const riderButtons=Array.from(document.querySelectorAll<HTMLButtonElement>('.rid
 const reducedDefault=matchMedia('(prefers-reduced-motion: reduce)').matches
 let reduced=readPref('reduced')===null?reducedDefault:readPref('reduced')==='true'
 const sound=new Sound()
+sound.syncMs=Number(readPref('syncMs'))
 let studio:Studio, world:RideWorld
 let ride:Ride|undefined
 let logger:ReturnType<typeof observe>|undefined
@@ -218,7 +221,8 @@ async function run(action:'resume'|'start',quiet=action==='resume'&&quietRide) {
     paintHud(current,beat,reduced)
     quietRide=quiet
     if(quiet)sound.startQuiet(selected,beginAt)
-    else sound.start(selected,beginAt)
+    else if(reset)sound.start(selected,beginAt)
+    else sound.resume(selected,beginAt)
     speaker()
     prevFrame=performance.now()
   } catch(err) {
@@ -305,7 +309,7 @@ function renderRide(dt:number) {
       flash(cue,anchor.x,anchor.y,ride.multiplier,reduced)
     }
     sound.surf(ride.worldSpeed,ride.grounded,ride.diving)
-    if(t>=selected.audio.duration-.001)finish()
+    if(sound.finished)finish()
   }
 }
 
@@ -328,13 +332,13 @@ function update(now:number) {
   const dt=Math.max(.001,Math.min(.18,(now-prevFrame)/1000))
   prevFrame=now
   if(mode==='home') {
-    if(dialogOpen()&&byId('overlay').dataset.type==='map')return
+    if(dialogOpen()&&['sync','map'].includes(byId('overlay').dataset.type||''))return
     if(!renderDirty && now-lastPaint<(reduced&&!preview?240:30))return
     const pulse=preview && selected ? rhythm(selected.chart,sound.time).pulse:0
     if(preview && selected) {
       const t=sound.time
       byId('listen-progress').style.width=(t/selected.audio.duration*100)+'%'
-      if(t>=selected.audio.duration-.001)endPreview()
+      if(sound.finished)endPreview()
     }
     studio.home(Math.min(.15,(now-lastPaint)/1000),pulse,reduced,heading)
   }else if(mode==='playing') {
@@ -357,7 +361,7 @@ function openHelp() {
     reduced=flag
     savePref('reduced',String(reduced))
     game.classList.toggle('reduced',flag)
-  })
+  },syncLabel(sound.syncMs),()=>{endPreview();syncPanel(sound,reduced)})
 }
 function wireControls() {
   button('mute').onclick=()=>void toggleSound()

@@ -145,6 +145,8 @@ The [protocol](scripts/research/fugue/PROTOCOL.md) describes the exact inclusion
 
 ## Reproducing the external comparisons
 
+To reproduce the earlier research against its exact source manifest, start from the [restored measurement version](#playback-timing-for-the-release). Use the current project for the follow-up device timing commands.
+
 Run the commands in [README.md](README.md) to reproduce all gameplay measurements on the included songs. The package also contains external-model predictions on the eleven labelled project recordings. **scripts/research/compare.mjs** can rescore them without installing the scientific software. For a fresh model run use an isolated research directory outside the web root. Paths below assume the shell starts in the project directory and keeps the same exported variables. Create a clean workspace for a different version of a recording because intermediate results are cached by file stem.
 
 ```sh
@@ -576,6 +578,31 @@ node "$O/evaluate.mjs" "$R/device-run" reports/output.json
 ```
 
 The entire song goes through the library loader. After analysis, the output receives a short signal at each scheduled crest during the first 42 seconds and two extra signals to check elapsed time. The measured rider uses the browser clock, game physics and the standard dive rule. A minimal indicator replaces the scene to isolate the timing of the first frame callback at or beyond each crest. A marker mismatch invalidates the pairing for that run. The report retains the counts, stalls, consumer drift, decoding differences and missing cases. The result cannot predict GPU draw time, display latency, speaker latency or a player's response on a different device.
+
+### Playback timing for the release
+
+The [follow-up](scripts/research/output/sync/PROTOCOL.md) compares automatic timing with a single optional adjustment per browser obtained from a separate series of clicks. See the [release scope](scripts/research/output/sync/RELEASE.md) for what changed, the tests that ran and how to repeat the code comparison.
+
+Scripts that check the source manifest of **reports/game.json**, including the initial output test above, should run in the restored measurement project. From the current project, choose a new directory outside the source tree. The restoration command verifies each file and refuses to replace an existing directory.
+
+```sh
+node scripts/research/output/sync/restore.mjs ../sundrift-measured
+(cd ../sundrift-measured && npm ci && npm test && npm run build)
+node scripts/research/output/sync/bundle.mjs ../sundrift-measured ../comparison.json
+```
+
+For the new output test, use the current build on Linux with the same dependencies as the earlier virtual-output check. Choose an existing output directory for R. Use a separate directory for each repetition.
+
+```sh
+O=scripts/research/output
+sha256sum -c reports/sync/protocol.sha256
+sha256sum -c reports/sync/transport.sha256
+bash "$O/isolated-sync.sh" chromium "$R/device-compare-chromium.json"
+HEADFUL=1 xvfb-run -a bash "$O/isolated-sync.sh" firefox "$R/device-compare-firefox.json"
+bash "$O/isolated-sync.sh" webkit "$R/device-compare-webkit.json"
+node "$O/sync/evaluate.mjs" "$R/device-compare" "$R/output.json"
+node "$O/sync/panel.mjs" chromium "$R/panel"
+```
 
 ### Interpretation
 

@@ -28769,6 +28769,319 @@
       "signals": 81
     }
   ],
+  "deviceSync": {
+    "rows": [
+      {
+        "engine": "chromium",
+        "name": "auto",
+        "setting": 0,
+        "seconds": 42,
+        "observed": {
+          "measured": 69,
+          "early": 5,
+          "onTime": 69,
+          "median": 10.65234375,
+          "medianAbsolute": 11.0439453125,
+          "average": 11.832314311594203,
+          "mae": 12.90387935914855,
+          "p95": 32.36503906249993,
+          "max": 50.88037109375
+        },
+        "drift": 490.69873046875,
+        "sampleDrift": 490.66666666666424,
+        "hostWallChange": 0.00026836246252059937,
+        "virtualStall": 1575.693499999994,
+        "maxBlock": 240.6322,
+        "above1ms": 16430,
+        "frames": 15518,
+        "medianFrame": 16.69999999552965,
+        "worstP95": 19.400000005960464,
+        "within1msOfCold": 6,
+        "timingAgreement": 6,
+        "trials": 6,
+        "verified": 6,
+        "scheduled": 69,
+        "pulses": 81,
+        "signals": 81
+      },
+      {
+        "engine": "chromium",
+        "name": "adjusted",
+        "setting": -10,
+        "seconds": 42,
+        "observed": {
+          "measured": 69,
+          "early": 35,
+          "onTime": 69,
+          "median": -0.196533203125,
+          "medianAbsolute": 6.636474609375,
+          "average": 0.2982301573822464,
+          "mae": 8.663139011548912,
+          "p95": 24.51162109375,
+          "max": 44.65869140625
+        },
+        "drift": 810.677490234375,
+        "sampleDrift": 810.6666666666642,
+        "hostWallChange": 0.029105469584465027,
+        "virtualStall": 1387.9671000000017,
+        "maxBlock": 108.9186,
+        "above1ms": 16486,
+        "frames": 15568,
+        "medianFrame": 16.69999999552965,
+        "worstP95": 19.58999999463559,
+        "within1msOfCold": 6,
+        "timingAgreement": 6,
+        "trials": 6,
+        "verified": 6,
+        "scheduled": 69,
+        "pulses": 81,
+        "signals": 81
+      },
+      {
+        "engine": "firefox",
+        "name": "auto",
+        "setting": 0,
+        "seconds": 42,
+        "observed": {
+          "measured": 69,
+          "early": 16,
+          "onTime": 67,
+          "median": 7.45654296875,
+          "medianAbsolute": 14.785400390625,
+          "average": 4.413330078125,
+          "mae": 17.615804036458332,
+          "p95": 35.252880859375,
+          "max": 128.1708984375
+        },
+        "drift": 1212.777587890625,
+        "sampleDrift": 1216,
+        "hostWallChange": 0.06781211495399475,
+        "virtualStall": 1823.5782999999992,
+        "maxBlock": 118.819,
+        "above1ms": 22925,
+        "frames": 15152,
+        "medianFrame": 17,
+        "worstP95": 21,
+        "within1msOfCold": 6,
+        "timingAgreement": 4,
+        "trials": 6,
+        "verified": 6,
+        "scheduled": 69,
+        "pulses": 81,
+        "signals": 81
+      },
+      {
+        "engine": "firefox",
+        "name": "adjusted",
+        "setting": 5,
+        "seconds": 42,
+        "observed": {
+          "measured": 69,
+          "early": 20,
+          "onTime": 68,
+          "median": 7.97705078125,
+          "medianAbsolute": 14.870849609375,
+          "average": 8.35495216259058,
+          "mae": 15.964610224184783,
+          "p95": 31.276757812499987,
+          "max": 113.36962890625
+        },
+        "drift": 1194.637451171875,
+        "sampleDrift": 1194.6666666666642,
+        "hostWallChange": 0.02887929230928421,
+        "virtualStall": 2166.426499999994,
+        "maxBlock": 153.1884,
+        "above1ms": 23398,
+        "frames": 15067,
+        "medianFrame": 17,
+        "worstP95": 23,
+        "within1msOfCold": 6,
+        "timingAgreement": 4,
+        "trials": 6,
+        "verified": 6,
+        "scheduled": 69,
+        "pulses": 81,
+        "signals": 81
+      },
+      {
+        "engine": "webkit",
+        "name": "auto",
+        "setting": 0,
+        "seconds": 42,
+        "observed": {
+          "measured": 55,
+          "early": 54,
+          "onTime": 14,
+          "median": -91.535400390625,
+          "medianAbsolute": 91.535400390625,
+          "average": -83.7937899502841,
+          "mae": 84.73407759232954,
+          "p95": 106.36696777343747,
+          "max": 175.565185546875
+        },
+        "drift": 31.18505859375,
+        "sampleDrift": 474.41666666666424,
+        "hostWallChange": 0.00024140626192092896,
+        "virtualStall": 2506.4523000000045,
+        "maxBlock": 443.3378,
+        "above1ms": 54034,
+        "frames": 12359,
+        "medianFrame": 16,
+        "worstP95": 25,
+        "within1msOfCold": 5,
+        "timingAgreement": 5,
+        "trials": 6,
+        "verified": 5,
+        "scheduled": 69,
+        "pulses": 80,
+        "signals": 81
+      },
+      {
+        "engine": "webkit",
+        "name": "adjusted",
+        "setting": 100,
+        "seconds": 42,
+        "observed": {
+          "measured": 58,
+          "early": 13,
+          "onTime": 56,
+          "median": 4.5010986328125,
+          "medianAbsolute": 5.736572265625,
+          "average": 6.790758856411638,
+          "mae": 8.86443881330819,
+          "p95": 16.85361328124999,
+          "max": 79.08984375
+        },
+        "drift": 40.677978515625,
+        "sampleDrift": 40.16666666666424,
+        "hostWallChange": 0.0016785189509391785,
+        "virtualStall": 2527.8413,
+        "maxBlock": 180.3922,
+        "above1ms": 53023,
+        "frames": 12322,
+        "medianFrame": 16,
+        "worstP95": 29,
+        "within1msOfCold": 5,
+        "timingAgreement": 5,
+        "trials": 6,
+        "verified": 5,
+        "scheduled": 69,
+        "pulses": 77,
+        "signals": 81
+      }
+    ],
+    "evidence": [
+      {
+        "engine": "chromium",
+        "tries": 1,
+        "discarded": [],
+        "pairs": 12,
+        "median": 11.638671875,
+        "setting": -10,
+        "before": 11.817626953125,
+        "now": 10.65234375,
+        "withSetting": -0.196533203125
+      },
+      {
+        "engine": "firefox",
+        "tries": 1,
+        "discarded": [],
+        "pairs": 12,
+        "median": -4.412841796875,
+        "setting": 5,
+        "before": -32.345703125,
+        "now": 7.45654296875,
+        "withSetting": 7.97705078125
+      },
+      {
+        "engine": "webkit",
+        "tries": 2,
+        "discarded": [
+          "11/12"
+        ],
+        "pairs": 12,
+        "median": -99.896728515625,
+        "setting": 100,
+        "before": -92.48291015625,
+        "now": -91.535400390625,
+        "withSetting": 4.5010986328125
+      }
+    ],
+    "checks": {
+      "pairedLatency": true,
+      "lowBias": true,
+      "reduction": true,
+      "chromium": true,
+      "firefox": true,
+      "webkit": true
+    },
+    "timingPassed": true
+  },
+  "compiled": {
+    "node": "v24.22.3",
+    "identical": {
+      "package-lock.json": "da499718fc39521f9df6b7d61d99ae0b75c8d2981f8180231a5e82c93733f977",
+      "vite.config.mjs": "fd33ed42b9b60410bca17c703e27c9dabb997a74ca212d8b8d34f6ec2d370153",
+      "scripts/benchmark.mjs": "d8acbdba16ecfdb01f61ccbb35f5ab7156843801856008db366312e7676e3f7b",
+      "scripts/benchmark-entry.ts": "9b7f0dda22771e4ce9d4fec06988b74495265f0ddb640feddae9c5c10ca4aa10",
+      "scripts/benchmark-bundle.mjs": "17d7582507db65bdbbb6d7dd042a00e7afa92806e2b9989467fb1ec88b1d0772",
+      "scripts/score.mjs": "03b00c8233824e402fcb3f6be44eb7d3665f056000374638983f941b43ab816e",
+      "scripts/annotations.mjs": "1ab5a0adc68725a3112801cb76c94541da638f7967fc264bf21e1180760abb5e",
+      "src/analysis.ts": "be34230933ec923fa807bcb642958999e899811f3d32012736af94e029d807c5",
+      "src/analyzer.worker.ts": "7fc5dee2aceebbb50286ac353ebd0380d4b10b48644b73cbedc088271734b0e8",
+      "src/audit.ts": "c9d75d2c59ad63bba7d7ccec540263b4e5b25c3f29f0a598ad315e52742cb178",
+      "src/beat.worker.ts": "99a9e1a2b5dbbd121132850105889f70fe4f8caba60efab3d92447351349f4f2",
+      "src/catalog.ts": "5d7342adc3f684c6c8530277601a2077ee658e4f38449d6fb670aaa65c9e49c4",
+      "src/course.ts": "a257782e15f2ebf532927c5afb34bd3667ea449bcd68d218c9e28b40a5fbc9ae",
+      "src/math.ts": "a1e8d1925ca49d4a6ef2eaa72c8e4d474415225615990aa8249251c3bc235f29",
+      "src/motion.ts": "65739fde8e4e2929208df2edee735901a957e5f6d2f33eb9d44ae8b93036acc8",
+      "src/physics.ts": "92d8789fd51c2a9942b5e31f139f57f2b9dfc73a31ac433fd20d3f49ee71a960",
+      "src/prepare.ts": "841c131f783dd14dc9683cd5300371c09ce1c7e421c3c59e02889f3189631b9f",
+      "src/ride-log.ts": "4d9ebc3b6a634ac165c7807bb70effa9e27891debd82d0b9b082c211985d822d",
+      "src/song-plot.ts": "9db87c8b4ed5af09771b0b347d997d124ea0488aa56d7c364eb2268bc8efc97d",
+      "src/spectrum.ts": "d59c94c6519c31eaef4fce9284393e6bed1bb0504db54db5992260d2c7494c40",
+      "src/swell.ts": "9bcd6784231b332d9dd665817709911e26ce1a8fcf7d65873eacf1a34654bae3",
+      "src/terrain.ts": "d812b63d240b0d2000408c69f25a24fba5fb54bd841f98ab9e31be39b2682649",
+      "src/music/beat-model.ts": "b6d1139366f479522db9d3450a1e9940a5a74bd9951246cb02ea5512b8b2504d",
+      "src/music/boundary.json": "199a5da421bcc3f7c186ed4016304ba76705ac77ccd07268c82f8bfb00794a96",
+      "src/music/context.ts": "d2dc9469770b5790297c2348f1ff990770b812ab3d2a6f54045f953e41321ef2",
+      "src/music/curves.ts": "d129761ca5a9ec0290ae3ba7c7c0c1db6acae9c5dc7d2cde30e147bb10bcaafe",
+      "src/music/features.ts": "4b7c611ba1cd8a8aa313f4be6eef85239351baf998ca3552b545542e1b50dad7",
+      "src/music/form-input.ts": "43493287871b0a4d0b3789ded63840d796730ac26c6caea11b25c69a1d8cd080",
+      "src/music/form-model.ts": "5a40b083b0b1674ec292f723922e1866a6100eeeda15b045d60963d655d862fb",
+      "src/music/form.ts": "1af71ecbce1f3ea09b46e4deee13609074e3618dbbe08c3e8662076d91e5b54f",
+      "src/music/inference.ts": "67e5217e5236b8730489f858625c8649405e9f37e97bdc3ecee00bbc1b2bb9e7",
+      "src/music/infill.ts": "00e4b334d25b686530d548eca729422475c9dc7e47747fdb0d844585a06d4e04",
+      "src/music/input.ts": "fe7c76b8ccb8559d828e81f6b5586243b1b8ac4ccb2d257d2bfb1eb3cbd2a2d3",
+      "src/music/locking.ts": "9ac364fada45a692e65d671a5758badd36602a42a20288a7b12d9a2fa3a2bd4c",
+      "src/music/measure.ts": "fbf4c7c287f43aabbbc08ed5416cd760a3d673ddc62d19b066b92c0af30f7e2e",
+      "src/music/mel.ts": "3ef2bbbc17e768da1da9155bbbf0b8343dac4185fb70fb59f83d4301c8b8984c",
+      "src/music/mp3.ts": "d9f13c1771af94c976ca818d5ca91470dbf08ef930bb88c42a0b96a50a10da11",
+      "src/music/pulse.ts": "c03132604e88a799b416dc37b4e3eb6f0440779286554ca970e4ced5d1c302cf",
+      "src/music/recurrence.ts": "bcc4184c4218d7a453d3c2b5b21492b7c230a84d0d51e1fc92d70b34ece8a40d",
+      "src/music/structure.ts": "db6a590a65835f310b6e204676d10d5ddccd32798601fb2ac80f71c69afb33c8",
+      "src/music/tracker.ts": "e8de78bda444171c34bb0190d2c4843a5cbc6509982da4d86bd5c920ba6b64c7",
+      "engine/beat.wasm": "66bc13cb6c84138bb09c060a8c5fd6e205861fd98d8302f59b8ddfe4101a0430",
+      "engine/filter.bin": "65387722598d206ba1bd739c79bf8b9821592558b53875d85c5d0abac7079f63",
+      "engine/library.bin": "8b8c768d19f513b22f2948e667965debda4fd6655f281f18d3bd1ae5fa066871",
+      "engine/library.json": "6becc1b5bdddf3279a2d60409ff7ce0b1b48c4ef436e5c37ee9ec507a9610e98",
+      "engine/small0-a.bin": "f137f5f5aae98ce10bef096e2422848ee550ae26605eec9b121dbdef4bdae2d1",
+      "engine/small0-b.bin": "6f65abdd8e311a517107c485fb1d5cfbd69e7ca2ba569f0980a143708cf8a973"
+    },
+    "old": {
+      "size": 6920474,
+      "sha256": "2c7562e2f381748ecf9138be0ae3526110cd2867d7373954328b5421622083a9"
+    },
+    "build": {
+      "size": 6920474,
+      "sha256": "3a8c0ff6b7c9273071411eb7df180448aacae76329ea5ed79f17a86af11ce979"
+    },
+    "movedMathBlock": {
+      "size": 564,
+      "sha256": "4403576fb1dec423c2f706ef36c7b2c3cc48fadc2cd8674379dbdcd72e2fa5b3"
+    },
+    "sameAfterMovingPureMathDefinitions": true
+  },
   "capture": {
     "frames": 1620,
     "seconds": 54,
@@ -29806,6 +30119,7 @@
     "report": [
       {
         "kind": "desktop",
+        "syncMs": -200,
         "home": {
           "bpm": 128,
           "passes": 27,
@@ -29826,12 +30140,13 @@
         },
         "review": true,
         "offlineEmulation": false,
-        "requests": 24,
+        "requests": 25,
         "errors": [],
         "rejected": []
       },
       {
         "kind": "offline",
+        "syncMs": 90,
         "home": {
           "bpm": 128,
           "passes": 27,
@@ -29858,6 +30173,7 @@
       },
       {
         "kind": "touch",
+        "syncMs": 400,
         "home": {
           "bpm": 128,
           "passes": 27,
@@ -29878,12 +30194,13 @@
         },
         "review": true,
         "offlineEmulation": false,
-        "requests": 14,
+        "requests": 15,
         "errors": [],
         "rejected": []
       },
       {
         "kind": "unavailable",
+        "syncMs": 0,
         "home": {
           "bpm": 128,
           "passes": 27,
@@ -29904,7 +30221,7 @@
         },
         "review": true,
         "offlineEmulation": false,
-        "requests": 18,
+        "requests": 19,
         "errors": [],
         "rejected": []
       }
@@ -29917,6 +30234,7 @@
       "report": [
         {
           "kind": "desktop",
+          "syncMs": -200,
           "home": {
             "bpm": 128,
             "passes": 27,
@@ -29937,12 +30255,13 @@
           },
           "review": true,
           "offlineEmulation": false,
-          "requests": 24,
+          "requests": 25,
           "errors": [],
           "rejected": []
         },
         {
           "kind": "offline",
+          "syncMs": 90,
           "home": {
             "bpm": 128,
             "passes": 27,
@@ -29969,6 +30288,7 @@
         },
         {
           "kind": "touch",
+          "syncMs": 400,
           "home": {
             "bpm": 128,
             "passes": 27,
@@ -29989,12 +30309,13 @@
           },
           "review": true,
           "offlineEmulation": false,
-          "requests": 14,
+          "requests": 15,
           "errors": [],
           "rejected": []
         },
         {
           "kind": "unavailable",
+          "syncMs": 0,
           "home": {
             "bpm": 128,
             "passes": 27,
@@ -30015,7 +30336,7 @@
           },
           "review": true,
           "offlineEmulation": false,
-          "requests": 18,
+          "requests": 19,
           "errors": [],
           "rejected": []
         }
@@ -30027,6 +30348,7 @@
       "report": [
         {
           "kind": "offline",
+          "syncMs": 90,
           "home": {
             "bpm": 128,
             "passes": 27,
@@ -30059,6 +30381,7 @@
       "report": [
         {
           "kind": "offline",
+          "syncMs": 90,
           "home": {
             "bpm": 128,
             "passes": 27,
@@ -30084,6 +30407,116 @@
           "rejected": []
         }
       ]
+    }
+  ],
+  "panels": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.79",
+      "standalone": "aca70d7ce7662c562740baf02e329fe2a42b822d975ed68b64dd81e648fdb8c5",
+      "checks": [
+        {
+          "width": 320,
+          "height": 568,
+          "scrollHeight": 0
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "scrollHeight": 0
+        },
+        {
+          "width": 568,
+          "height": 320,
+          "scrollHeight": 0
+        },
+        {
+          "width": 620,
+          "height": 416,
+          "scrollHeight": 0
+        },
+        {
+          "width": 844,
+          "height": 390,
+          "scrollHeight": 0
+        },
+        {
+          "width": 980,
+          "height": 700,
+          "scrollHeight": 0
+        }
+      ],
+      "requests": 1,
+      "tick": true,
+      "save": true,
+      "discard": true,
+      "mute": true,
+      "reset": true,
+      "keyboard": true,
+      "reduced": true,
+      "errors": []
+    },
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "standalone": "aca70d7ce7662c562740baf02e329fe2a42b822d975ed68b64dd81e648fdb8c5",
+      "checks": [
+        {
+          "width": 320,
+          "height": 568,
+          "scrollHeight": 0
+        },
+        {
+          "width": 844,
+          "height": 390,
+          "scrollHeight": 0
+        },
+        {
+          "width": 740,
+          "height": 650,
+          "scrollHeight": 0
+        }
+      ],
+      "requests": 1,
+      "tick": true,
+      "save": true,
+      "discard": true,
+      "mute": true,
+      "reset": true,
+      "keyboard": true,
+      "reduced": true,
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "standalone": "aca70d7ce7662c562740baf02e329fe2a42b822d975ed68b64dd81e648fdb8c5",
+      "checks": [
+        {
+          "width": 320,
+          "height": 568,
+          "scrollHeight": 0
+        },
+        {
+          "width": 844,
+          "height": 390,
+          "scrollHeight": 0
+        },
+        {
+          "width": 740,
+          "height": 650,
+          "scrollHeight": 0
+        }
+      ],
+      "requests": 1,
+      "tick": true,
+      "save": true,
+      "discard": true,
+      "mute": true,
+      "reset": true,
+      "keyboard": true,
+      "reduced": true,
+      "errors": []
     }
   ],
   "offline": [

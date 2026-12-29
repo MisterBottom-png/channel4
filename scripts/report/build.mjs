@@ -19,7 +19,7 @@ const pack={systems:dataset.systems,piano:dataset.piano,jazz:dataset.jazz,activa
   detector:dataset.detector,comparisons:dataset.comparisons,launches:dataset.launches,courses:dataset.courses,press:dataset.press,
   launchNames:report('liftoff').definitions,stress:dataset.stress,traces:{},missing:{},example}
 for(const system of ['previous','game','quick']){
-  const rows=report(system).data.tracks
+  const rows=report(system!=='previous'&&dataset.equivalence?'sync/'+system:system).data.tracks
   const summary=dataset.systems[system]
   assert.equal(summary.gameplay.count,21)
   const details=pack.traces[system]={}
@@ -41,12 +41,29 @@ for(const system of ['previous','game','quick']){
     for(const p of row.links)if(Math.abs(p.delta)>.07)missing.push([sample.key,p.type,round(p.time),round(p.delta),p.removed])
   }
 }
+if(dataset.deviceSync){
+  const init=report('output').engines,next=report('sync/output').engines
+  const samples={}
+  for(const [browser,old] of Object.entries(init)){
+    const current=next[browser]
+    samples[browser]=[old.previous,old.game,current.auto,current.adjusted].map(r=>{
+      assert.equal(r.recordings.length,6)
+      const series=r.recordings.map(s=>{
+        assert.equal(s.err.length,s.full?s.schedule.length:0)
+        return {key:s.key,full:s.full,times:s.schedule,errors:s.err.map(x=>+x.toFixed(5))}
+      })
+      assert.equal(series.reduce((a,x)=>a+x.errors.length,0),r.observed.measured)
+      return series
+    })
+  }
+  pack.sync={...dataset.deviceSync,samples,panels:dataset.panels,agreement:dataset.equivalence}
+}
 const data=(name,type)=>'data:'+type+';base64,'+file(name).toString('base64')
 const font=prefix=>data('dist/assets/'+ls('dist/assets').find(k=>k.startsWith(prefix)),'font/woff2')
 const license=['@fontsource-variable/outfit','@fontsource/saira'].map(x=>read('node_modules/'+x+'/LICENSE')).join('\n')
 const inserts={FONTMAIN:font('outfit-'),FONTIMPACT:font('saira-'),LOGOTYPE:data('assets/sundrift.svg','image/svg+xml'),
   HEROART:data('assets/dusk.webp','image/webp'),RUNDATA:JSON.stringify(pack).replaceAll('<','\\u003c')}
-const html=read(src+'index.html').replace('INLINEJS',()=>read(src+'ui.js')+'\n'+read(src+'review.js')).replace('INLINECSS',()=>read(src+'style.css'))
+const html=read(src+'index.html').replace('INLINEJS',()=>read(src+'output.js')+'\n'+read(src+'ui.js')+'\n'+read(src+'review.js')).replace('INLINECSS',()=>read(src+'style.css'))
   .replace(new RegExp(Object.keys(inserts).join('|'),'g'),s=>inserts[s])
 assert.ok(!html.includes('/workspace/')&&!html.includes('audio/mpeg'))
 save(out,html+'\n<!--\n'+license+'\n-->')

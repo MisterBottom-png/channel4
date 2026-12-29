@@ -86,6 +86,20 @@ const executablePath=process.env.CHROMIUM_PATH||(existsSync('/usr/bin/chromium')
     await p.locator('#outputCheck summary').click()
     assert.equal(await p.locator('#fifo tbody tr').count(),6)
     assert.doesNotMatch(await p.locator('#fifo').innerText(),/NaN|undefined|Infinity/)
+    if(await p.locator('#syncCheck').isVisible()){
+      assert.equal(await p.locator('#clockSummary tbody tr').count(),6)
+      const songs=await p.locator('#outputSong option').evaluateAll(a=>a.map(e=>e.value))
+      assert.equal(songs.length,6)
+      for(const b of ['chromium','firefox','webkit']){
+        await p.locator('#outputEngine').selectOption(b)
+        for(const s of songs){
+          await p.locator('#outputSong').selectOption(s)
+          assert.ok(await p.locator('#clockCrests tbody tr').count()>0)
+          assert.doesNotMatch(await p.locator('#syncCheck').innerText(),/NaN|undefined|Infinity/)
+        }
+      }
+      await shot('audio-sync','#syncCheck')
+    }
     await shot('output','#outputCheck')
   }
   await p.locator('[data-go=listening]').click()

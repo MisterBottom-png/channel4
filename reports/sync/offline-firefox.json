@@ -1,0 +1,15 @@
+{
+  "engine": "firefox",
+  "browser": "153.0",
+  "cached": 27,
+  "tracks": 6,
+  "damagedRejected": true,
+  "serverClosed": true,
+  "uploadCached": false,
+  "completed": true,
+  "review": true,
+  "removed": true,
+  "faults": [],
+  "denied": [],
+  "external": []
+}

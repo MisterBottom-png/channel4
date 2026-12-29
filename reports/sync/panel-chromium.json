@@ -1,0 +1,46 @@
+{
+  "engine": "chromium",
+  "version": "156.0.8078.79",
+  "standalone": "aca70d7ce7662c562740baf02e329fe2a42b822d975ed68b64dd81e648fdb8c5",
+  "checks": [
+    {
+      "width": 320,
+      "height": 568,
+      "scrollHeight": 0
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollHeight": 0
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "scrollHeight": 0
+    },
+    {
+      "width": 620,
+      "height": 416,
+      "scrollHeight": 0
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "scrollHeight": 0
+    },
+    {
+      "width": 980,
+      "height": 700,
+      "scrollHeight": 0
+    }
+  ],
+  "requests": 1,
+  "tick": true,
+  "save": true,
+  "discard": true,
+  "mute": true,
+  "reset": true,
+  "keyboard": true,
+  "reduced": true,
+  "errors": []
+}

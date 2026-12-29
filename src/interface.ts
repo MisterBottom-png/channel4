@@ -103,7 +103,7 @@ export function paintTrack(track:Track|undefined,index:number,pending?:string) {
   button('listen').disabled=!!pending || !track
 }
 
-export type DialogKind='device'|'map'|'music'|'help'|'paused'|'results'|'error'
+export type DialogKind='sync'|'device'|'map'|'music'|'help'|'paused'|'results'|'error'
 const overlay=byId('overlay')
 const content=byId('content')
 const dialog=byId('dialog')
@@ -152,14 +152,16 @@ export function musicPicker(active:number,local:Track|undefined,onChoose:(index:
   button('browse').onclick=()=>byId('audio-file').click()
 }
 
-export function howTo(reduced:boolean,onToggle:(flag:boolean)=>void) {
+export function howTo(reduced:boolean,onToggle:(flag:boolean)=>void,sync:string,onSync:()=>void) {
   showDialog('help','How to play',
     '<div class="steps">'+
       '<div>'+icon('dive')+'<div><h3>Dive downhill</h3><p>Hold <kbd>Space</kbd>, the left mouse button, or the screen to dive. Build speed down the slope.</p></div></div>'+
       '<div>'+icon('wave')+'<div><h3>Release to glide</h3><p>Let go in the valley. Dive again at the top of your flight and land on the downhill face. Chain smooth landings for up to 8× points.</p></div></div>'+
       '<div>'+icon('bolt')+'<div><h3>Boost on the beat</h3><p>Tap <kbd>Shift</kbd>, right-click, or tap the bolt as its ring flashes. A boost adds speed and a trick on takeoff. It recharges in about one wave.</p></div></div>'+
     '</div><label class="motion"><span>Reduce motion and flashes</span><input id="reduced" type="checkbox" '+(reduced?'checked':'')+'></label>'+
+    '<button type="button" id="sync-open">'+icon('sound')+'Audio sync<span>'+escape(sync)+'</span>'+icon('next')+'</button>'+
     '<button type="button" class="primary" id="got-it">Got it</button>')
+  button('sync-open').onclick=onSync
   byId<HTMLInputElement>('reduced').onchange=e=>onToggle((e.target as HTMLInputElement).checked)
   button('got-it').onclick=hideDialog
 }

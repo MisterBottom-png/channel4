@@ -241,6 +241,7 @@ function showRecord(){
   }
 }
 function deviceReport(){
+  outputDetails(D.sync)
   $('pressCheck').hidden=!D.press
   if(D.press){
     const {overview,rule,correct,scores,riding,details}=D.press
@@ -289,8 +290,8 @@ function deviceReport(){
       D.clocks.trials.flatMap(r=>r.trials.map(t=>[words(r.engine),t.hint,pair(t.gap.valid,t.count),
         ...[t.gap,t.age,t.base,t.estimate].map(x=>num(x.median,2))])))
   }
-  table('tested',['Browser','Test','Requests','Song path','Review','Errors','Rejected'],D.browsers.flatMap(x=>x.report.map(v=>[
-    words(x.engine||'chromium')+' '+x.browser,v.kind,v.requests,v.local.path,v.review?'Passed':'—',v.errors.length,v.rejected.length])))
+  table('tested',['Browser','Test','Picture offset','Requests','Song path','Review','Errors','Rejected'],D.browsers.flatMap(x=>x.report.map(v=>[
+    words(x.engine||'chromium')+' '+x.browser,v.kind,(v.syncMs??0)+' ms',v.requests,v.local.path,v.review?'Passed':'—',v.errors.length,v.rejected.length])))
   table('decoder',['Browser','MP3','Native offset','Game offset','Correlation'],D.decoders.flatMap(x=>Object.entries(x.tracks).map(([name,z])=>[
     words(x.engine),name,num(z.native.offset.ms,2)+' ms',num(z.game.offset.ms,2)+' ms',num(z.game.offset.correlation,5)])))
   $('storage').hidden=!D.offline

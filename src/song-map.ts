@@ -160,9 +160,17 @@ export function songMap(track:Track,sound:Sound,unmute:()=>void,player?:RideRevi
     range.style.setProperty('--pos',(t/total*100)+'%')
     range.setAttribute('aria-valuetext',clock(t))
   }
-  function stop(){
+  let paused=false
+  function stop(keepPlace=false){
     ++version
-    if(playing)sound.stop()
+    if(playing&&keepPlace){
+      t=Math.min(total,sound.pause())
+      paused=true
+      display()
+    }else if(!keepPlace){
+      if(playing||paused)sound.stop()
+      paused=false
+    }
     playing=false
     setIcon(play,'play','Play track')
     cancelAnimationFrame(frame)
@@ -171,7 +179,7 @@ export function songMap(track:Track,sound:Sound,unmute:()=>void,player?:RideRevi
     if(disposed||!playing)return
     t=Math.min(total,sound.time)
     display()
-    if(t>=total-.001){stop();return}
+    if(sound.finished){stop();return}
     frame=requestAnimationFrame(tick)
   }
   async function begin(){
@@ -179,23 +187,25 @@ export function songMap(track:Track,sound:Sound,unmute:()=>void,player?:RideRevi
     try{
       await sound.ready()
       if(disposed||token!==version||document.hidden)return
-      if(t>=total-.001)t=0
+      if(!paused&&t>=total-.001)t=0
       if(sound.muted)unmute()
       playing=true
-      sound.start(track,t,true)
+      if(paused)sound.resume(track,t,true)
+      else sound.start(track,t,true)
+      paused=false
       setIcon(play,'pause','Pause track')
       tick()
     }catch{stop();notifyUser('This browser could not start audio playback.')}
   }
   function seek(next:number,center=false){
     const wasPlaying=playing
-    if(wasPlaying)stop()
+    if(wasPlaying||paused)stop()
     t=clamp(next,0,total)
     if(center)redraw()
     display()
     if(wasPlaying&&t<total-.001)void begin()
   }
-  play.onclick=()=>{if(playing)stop();else void begin()}
+  play.onclick=()=>{if(playing)stop(true);else void begin()}
   button('map-save').onclick=()=>exportMap(track,links,player)
   button('map-prev').onclick=()=>seek(moments.filter(v=>v<t-.047).at(-1)??0,true)
   button('map-next').onclick=()=>seek(moments.find(v=>v>t+.047)??total,true)
@@ -281,7 +291,7 @@ export function songMap(track:Track,sound:Sound,unmute:()=>void,player?:RideRevi
       seek(c.beats[next]??0)
     }
   }
-  const visibility=()=>{if(document.hidden){again=false;stop()}}
+  const visibility=()=>{if(document.hidden){again=false;stop(true)}}
   const resize=new ResizeObserver(()=>{redraw();display()})
   resize.observe(plotWrap)
   document.addEventListener('keydown',shortcuts)

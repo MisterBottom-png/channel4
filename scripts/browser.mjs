@@ -28,6 +28,8 @@ const report=[]
 async function check(kind){
   const single=kind==='offline',touch=kind==='touch',unavailable=kind==='unavailable'
   const context=await b.newContext({hasTouch:touch,isMobile:touch&&engine!=='firefox',viewport:touch?{width:390,height:844}:{width:864,height:540}})
+  const syncMs=process.argv.includes('--sync')?({desktop:-200,offline:90,touch:400,unavailable:0})[kind]:0
+  if(syncMs)await context.addInitScript(v=>localStorage.setItem('sundrift.1.syncMs',String(v)),syncMs)
   const p=await context.newPage()
   const activity=[],faults=[],rejected=[]
   p.setDefaultTimeout(245000)
@@ -243,7 +245,7 @@ async function check(kind){
     if(kind==='desktop')assert.ok(activity.some(p=>p.endsWith('.wasm'))&&activity.some(p=>p.includes('small0-a'))&&activity.some(p=>p.includes('small0-b')))
     assert.deepEqual(rejected,[])
     assert.deepEqual(faults,[])
-    report.push({kind,home,local,review:true,offlineEmulation:single&&engine!=='webkit',requests:activity.length,errors:faults,rejected})
+    report.push({kind,syncMs,home,local,review:true,offlineEmulation:single&&engine!=='webkit',requests:activity.length,errors:faults,rejected})
     console.log(kind,'passed')
   }catch(e){console.error(kind,faults,rejected);await snap('failure').catch(()=>{});throw e}
   finally{await context.close()}
