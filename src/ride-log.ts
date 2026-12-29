@@ -1,4 +1,4 @@
-import type { Ride } from './physics.ts'
+import type { Ride, BoostVerdict } from './physics.ts'
 import type { Plan } from './terrain.ts'
 import { rhythm } from './analysis.ts'
 import { clamp } from './math.ts'
@@ -6,8 +6,9 @@ import { clamp } from './math.ts'
 export type BoardTrace=NonNullable<Plan['reference']>
 export interface BoostPress {
   time:number
-  beat:number
-  offset:number
+  beat:number|null
+  offset:number|null
+  grade:BoostVerdict
   accepted:boolean
 }
 export type RideReview=BoardTrace & {
@@ -18,6 +19,7 @@ export type RideReview=BoardTrace & {
     holdSeconds:number
     attempts:number
     boosts:number
+    grades:Record<BoostVerdict,number>
     perfect:number
     smooth:number
     misses:number
@@ -69,8 +71,8 @@ export function observe(ride:Ride){
   return {
     boost(at:number,accepted:boolean){
       const b=rhythm(chart,at)
-      const beat=chart.beats[b.nearest]
-      boosts.push({time:at,beat,offset:at-beat,accepted})
+      const beat=b.mode==='beat'?chart.beats[b.nearest]:null
+      boosts.push({time:at,beat,offset:beat===null?null:at-beat,accepted,grade:ride.boostVerdict})
     },
     complete():RideReview{
       ride.observeStep=undefined
@@ -78,7 +80,9 @@ export function observe(ride:Ride){
       const errors=passes.map(p=>(p.time-p.expected)*1000).sort((a,b)=>a-b)
       const half=Math.floor(errors.length/2)
       const median=errors.length?(errors.length%2?errors[half]:(errors[half-1]+errors[half])/2):null
-      const totals={presses:holds.length,pressesPerMinute:60*holds.length/chart.duration,
+      const grades:Record<BoostVerdict,number>={perfect:0,great:0,good:0,flow:0,offbeat:0,repeat:0,charging:0}
+      for(const b of boosts)grades[b.grade]++
+      const totals={grades,presses:holds.length,pressesPerMinute:60*holds.length/chart.duration,
         holdSeconds:holds.reduce((n,h)=>n+h.end-h.start,0),
         attempts:boosts.length,boosts:ride.boosts,perfect:ride.perfect,
         smooth:ride.smoothLandings,misses:ride.misses,score:ride.score,scheduled:peaks.length,

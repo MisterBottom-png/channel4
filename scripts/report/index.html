@@ -16,12 +16,13 @@ INLINECSS
 <header><img alt="Sundrift" src="LOGOTYPE"><span class="over">Ride report</span><span class="done">Offline report</span></header>
 <main>
 <section class="hero">
-<div class="over">Sundrift 2.0 · Ride comparison</div>
+<div class="over">Sundrift · Ride comparison</div>
 <h1>Riding the music</h1>
-<p>Choose a song to compare the two rides. Explore the original timing study or load a ride from your game.</p>
+<p>Compare the rides, explore how boost timing works or open your own ride.</p>
 </section>
 <nav aria-label="Report sections">
 <button data-go="handling" aria-pressed="true">Handling</button>
+<button data-go="pulse" aria-pressed="false">Pulse</button>
 <button data-go="timing" aria-pressed="false">Timing</button>
 <button data-go="listening" aria-pressed="false">Music<span> accuracy</span></button>
 <button data-go="course" aria-pressed="false">Course<span> safety</span></button>
@@ -38,6 +39,31 @@ INLINECSS
 <div class="explain"><div><h3>Releasing a dive</h3><p>The first measure starts at the release in the valley and ends when the board leaves the water. It includes the ride up the face. The simulation makes decisions 60 times a second and excludes any delay from a screen or controller.</p></div>
 <div><h3>Speed and rhythm</h3><p>Ground speed includes the moving tide. Speed over water counts only the rider’s movement along the horizontal course. A faster song can stretch the distance between waves while the music plays at its original speed.</p></div></div>
 <aside><h3>How we compared the rides</h3><p id="method"></p><p id="air-control"></p></aside>
+</article>
+<article id="pulse" hidden>
+<p class="history">Sundrift 2.1 study · Beat and free timing</p>
+<div class="row lead"><div><h2>When to boost</h2><p>Change the tempo to see how much time you have for a charged tap.</p></div>
+<label>Timing<select id="pulse-state"><option value="beat">Steady beat</option><option value="free">Flow</option></select></label></div>
+<div class="panel" id="pulse-lab">
+<label for="pulse-bpm"><span>Tempo <output id="pulse-rate"></output></span><input id="pulse-bpm" type="range" min="28" max="224" step="1" value="155"></label>
+<div id="pulse-bands" aria-hidden="true"><i></i><i></i><i></i></div><div class="row" id="pulse-axis"><span>Early</span><strong>Beat</strong><span>Late</span></div>
+<div id="pulse-values" role="status" class="stats"></div>
+<p id="pulse-copy"></p>
+</div>
+<h3>What changed in the tracker</h3>
+<p>Higher F1 means better precision and recall together. A prediction must be within 70 ms of a reference and can match only once.</p>
+<div id="pulse-accuracy" class="table"></div>
+<p id="pulse-crossings"></p>
+<div class="row lead"><div><h3>Compare full recordings</h3><p id="pulse-styles"></p></div>
+<label>Collection<select id="pulse-set">
+<option value="project">Project</option><option value="bach">Bach piano</option><option value="quartets">String quartets</option><option value="schubert">Schubert piano</option><option value="archival">Livery Stable Blues</option><option value="blues">St. Louis Blues</option></select></label></div>
+<p id="pulse-reference" aria-live="polite"></p>
+<div id="pulse-transfer" class="table"></div>
+<p id="pulse-changes"></p>
+<h3>What the rider experienced</h3>
+<p>The simulated rider follows the same course and controls as the game. A clean landing checks the physics. Crossing a crest on schedule checks synchronization with the course.</p>
+<div id="pulse-courses" class="table"></div>
+<aside><h3>Reading the evidence</h3><p>The 11 project recordings have independent musical labels. The 38 piano performances use beat and bar times derived from independent note annotations. All three groups have been examined during development. The six playable songs have course checks and no human beat labels.</p></aside>
 </article>
 <article id="timing" hidden>
 <p class="history">Sundrift 1.0 study · Timing against the original prototype</p>
@@ -201,9 +227,9 @@ INLINECSS
 <div><h3>Reading the two lanes</h3><p>The upper lane follows the recorded inputs. The reference dives on descents and at the top of a jump. The curve shows the scheduled profile. A crest crossing can happen in the air. Landing position measures how far down the moving face you touched water.</p></div></div>
 <div class="row"><h3 id="ledgerTitle">Landing details</h3><span class="over" id="ledgerNote"></span></div>
 <div class="table scroll" id="logbook"></div>
-<aside><h3>What the game can measure</h3><p>Boost offsets compare a button press with the nearest detected beat. Charge also affects whether a boost fires. Crossing times use the simulation clock. They cannot reveal a delay in your speakers or display.</p></aside>
+<aside><h3>What the game can measure</h3><p>Boost offsets compare a timed press with the nearest detected beat. Flow uses the music without assigning a beat error. Charge also affects whether a boost fires. Crossing times use the simulation clock. They cannot reveal a delay in your speakers or display.</p></aside>
 </article>
-<footer>Original study in Chromium <span id="chromium"></span>. The source package includes UPDATES.md, VERIFICATION.md, RESEARCH.md and the raw results. This page works offline and contains no music.</footer>
+<footer>Original study in Chromium <span id="chromium"></span>. The source package includes TIMING.md, UPDATES.md, VERIFICATION.md, RESEARCH.md and the raw results. This page works offline and contains no music.</footer>
 </main>
 <script>const D=RUNDATA
 INLINEJS

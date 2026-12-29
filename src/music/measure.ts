@@ -464,7 +464,74 @@ function reinforce(windows:Cycle[][],p:Pulse,whole:number[][],f:Features,e?:Evid
   }
 }
 
-export function measures(f:Features,p:Pulse,c:Context=context(f),evidence?:Evidence):Measures {
+/** A locally corrected pulse can still carry the same written rhythm.
+ * Require agreement in actual seconds across a run of whole bars, including
+ * both boundaries. Only keep a finer reading if its accent evidence is
+ * stronger. Pulse counts, pickup indices and times stay on the new clock. */
+function reconcile(bars:Bar[],beats:Float32Array,reference:Measures,evidence?:Evidence){
+  // If grouping on the new clock abstains, a bar can still be heard in
+  // the subdivisions. Require both endpoints on the chosen pulse and
+  // support from an independent bar channel before keeping such a run.
+  if(!bars.length&&evidence){
+    const matches:Bar[]=[]
+    for(const old of reference.bars){
+      const pulses=old.meter.pulses/2
+      if(pulses<1||!Number.isInteger(pulses))continue
+      const beat=indexAt(beats,old.start+.085)
+      const start=beats[beat],end=beats[beat+pulses]
+      if(end===undefined||Math.abs(start-old.start)>.085||Math.abs(end-old.end)>.085||
+        matches.length&&start<matches.at(-1)!.end)continue
+      matches.push({start,end,beat,meter:{...old.meter,pulses}})
+    }
+    if(matches.length>=5&&matches.length>=.68*reference.bars.length&&
+      mean(matches.map(m=>m.meter.confidence))>=.5&&
+      mean(matches.map(m=>localProbability(evidence.bar,m.start)))>=.5){
+      for(const row of matches)if(row.meter.confidence>=.35)bars.push(row)
+    }
+    return
+  }
+  const starts=Float32Array.from(bars,b=>b.start)
+  if(starts.length<5)return
+  const aligned=(t:number)=>{
+    const i=indexAt(starts,t)
+    return i+1<starts.length&&Math.abs(t-starts[i])>Math.abs(t-starts[i+1])?i+1:i
+  }
+  const adjacent=(t:number,u:number)=>Math.abs(t-u)<.085
+  const additions:Bar[]=[]
+  for(let i=0;i<reference.bars.length;){
+    const first=i,prior=reference.bars[i].meter
+    while(++i<reference.bars.length){
+      const b=reference.bars[i]
+      if(b.meter.pulses!==prior.pulses||b.meter.numerator!==prior.numerator||
+         b.meter.denominator!==prior.denominator||!adjacent(reference.bars[i-1].end,b.start))break
+    }
+    const run=reference.bars.slice(first,i)
+    const pairs=run.map(old=>({old,now:bars[aligned(old.start)]})).filter(({old,now})=>
+      now.meter.pulses*2===old.meter.pulses&&adjacent(old.start,now.start)&&adjacent(old.end,now.end))
+    if(pairs.length<5||pairs.length<.68*run.length)continue
+    const support=mean(pairs.map(x=>x.old.meter.confidence))
+    if(support<.50||support<mean(pairs.map(x=>x.now.meter.confidence)))continue
+    const notation=(m:Meter)=>({...m,numerator:prior.numerator,denominator:prior.denominator,groups:prior.groups})
+    for(const {now} of pairs)now.meter=notation(now.meter)
+    // Keep corroborated leading or trailing bar lines in a gap when they
+    // land exactly on the new pulse. Never overwrite a competing bar.
+    for(const b of run){
+      if(b.meter.confidence<.35)continue
+      const j=indexAt(beats,b.start+.085)
+      const pulses=prior.pulses/2,end=beats[j+pulses]
+      if(!Number.isInteger(pulses)||!adjacent(beats[j],b.start)||!adjacent(end,b.end))continue
+      const idx=indexAt(starts,beats[j]+.085)
+      if(bars[idx].start<end-.085&&bars[idx].end>beats[j]+.085||starts[idx+1]<end-.085)continue
+      additions.push({start:beats[j],end,beat:j,meter:{...b.meter,pulses}})
+    }
+  }
+  if(additions.length){
+    bars.push(...additions)
+    bars.sort((a,b)=>a.start-b.start)
+  }
+}
+
+export function measures(f:Features,p:Pulse,c:Context=context(f),evidence?:Evidence,fineClock?:Pulse):Measures {
   const {beats,tempo}=p
   const whole:number[][]=[],halves:number[][]=[]
   for(let i=0;i<tempo.length;i++){
@@ -489,7 +556,6 @@ export function measures(f:Features,p:Pulse,c:Context=context(f),evidence?:Evide
   hierarchy(windows,p)
   reinforce(windows,p,whole,f,evidence)
   const path=solve(windows)
-  const tally=new Map<string,Meter[]>()
   for(let u=0;u<whole.length*2;u++){
     const at=(u:number)=>path[Math.min(path.length-1,Math.round(u/(STRIDE*2)))]
     let row=at(u)
@@ -538,6 +604,11 @@ export function measures(f:Features,p:Pulse,c:Context=context(f),evidence?:Evide
     }
     const meter:Meter={numerator,denominator,groups,pulses:row.units/2,confidence}
     bars.push({start,end:Math.min(end,f.duration),beat:u/2,meter})
+  }
+  if(fineClock)reconcile(bars,beats,measures(f,fineClock,c,evidence),evidence)
+  const tally=new Map<string,Meter[]>()
+  for(const {meter} of bars){
+    const {numerator,denominator}=meter
     const key=numerator+'/'+denominator+'@'+meter.pulses
     if(!tally.has(key))tally.set(key,[])
     tally.get(key)!.push(meter)

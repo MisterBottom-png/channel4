@@ -1,3 +1,4 @@
+import { beatMix, lockAt } from './music/timing.ts'
 import { Tide } from './flow.ts'
 import { average, sample, type Chart } from './analysis.ts'
 import { clamp, lerp, randomStream } from './math.ts'
@@ -8,8 +9,15 @@ import { RISE_MARGIN, RUN_MARGIN } from './swell.ts'
 export const FAST=2.30
 export const SLOW=4.62
 export const CRUISE=3.42
+export const CROSSING_LIMIT=.07
+// Leave the full crossing tolerance and one 120 Hz physics step before
+// audio stops. The boundary can shape the last face without scheduling
+// another crest that the rider cannot reach before the final update.
+const FINISH_MARGIN=CROSSING_LIMIT+.01
 
+export type CrestSource='beat'|'bar'|'attack'|'phrase'|'arrival'|'release'|'section'|'lift'|'spacing'
 export interface Swell {
+  source?:CrestSource
   start:number
   end:number
   height:number
@@ -54,42 +62,60 @@ interface Point {
  * candidates can compete at a single beat. Unmetered passages may instead
  * follow a phrase boundary, and a neutral path always spans the recording. */
 function schedule(c:Chart,smoothing:number) {
+  const lastPlayable=c.duration-FINISH_MARGIN
+  const finish=(t:number)=>t>lastPlayable&&t<c.duration?c.duration:t
   const events=new Map<number,number>()
-  function add(t:number,weight:number) {
+  const source=new Map<number,CrestSource>()
+  function add(t:number,weight:number,kind:CrestSource='spacing') {
     if(t<FAST||t>c.duration+SLOW)return
-    events.set(t,Math.max(events.get(t)??-Infinity,weight))
+    t=finish(t)
+    if(!(Number.isFinite(t)&&weight>(events.get(t)??-Infinity)))return
+    events.set(t,weight)
+    source.set(t,kind)
   }
   for(const [i,t] of c.beats.entries()){
     if(t>c.duration+SLOW)break
+    const w=lockAt(c,t)
+    if(w<=.14)continue
     const conf=c.tempo[Math.min(i,c.tempo.length-1)].confidence
     // Do not make a wave out of every hi-hat. Only rhythmic outliers
     // should compete with phrase and orchestration evidence.
     const impact=clamp(.65*(c.accent[i]||0)+.35*sample(c.onset,t))
-    add(t,.018+conf*(.041+.42*impact**3))
+    add(t,w*(.018+conf*(.041+.42*impact**3)),'beat')
+  }
+  for(const {time:t,strength} of c.attacks??[]){
+    const free=1-lockAt(c,t)
+    if(free<=.14)continue
+    const rise=average(c.energy,t,t+.45)-average(c.energy,t-.49,t)
+    add(t,free*(.26+.89*strength**1.5+.32*Math.max(0,rise)),'attack')
   }
   for(const bar of c.bars) {
-    add(bar.start,.21+.27*bar.meter.confidence+.18*sample(c.onset,bar.start))
+    const w=lockAt(c,bar.start)
+    if(w<=.14)continue
+    add(bar.start,w*(.21+.27*bar.meter.confidence+.18*sample(c.onset,bar.start)),'bar')
     let offset=0
     for(const n of bar.meter.groups.slice(0,-1)){
       offset+=n
       const beat=bar.beat+bar.meter.pulses*(offset/bar.meter.numerator)
       const i=Math.floor(beat)
-      add(lerp(c.beats[i],c.beats[i+1],beat-i),.1+.12*bar.meter.confidence)
+      const t=lerp(c.beats[i],c.beats[i+1],beat-i)
+      const confidence=Math.min(w,lockAt(c,t))
+      if(confidence>.14)add(t,confidence*(.1+.12*bar.meter.confidence),'bar')
     }
   }
   for(const [i,phrase] of c.phrases.entries()){
     const close=Math.max(c.phrases[i-1]?.cadence??0,phrase.harmonicConfidence??0)
-    add(phrase.start,1.21+.53*close+.23*sample(c.onset,phrase.start))
+    add(phrase.start,1.21+.53*close+.23*sample(c.onset,phrase.start),'phrase')
   }
-  for(const cue of c.cues)add(cue.time,1.44+1.18*cue.strength)
-  for(const s of c.sections)add(s.start,s.launch?3.12:2.08+.68*s.novelty)
+  for(const cue of c.cues)add(cue.time,1.44+1.18*cue.strength,cue.kind)
+  for(const s of c.sections)add(s.start,s.launch?3.12:2.08+.68*s.novelty,s.launch?'lift':'section')
   // Lifts have first priority. Reserve a crest for an arrival or release
   // whenever enough room remains for *whole* safe swells on both sides.
   // Pairs closer than FAST still drive effects at their original timestamps.
   const mandatory:number[]=[0]
   const fits=(gap:number)=>gap>=FAST&&Math.ceil(gap/SLOW)<=Math.floor(gap/FAST)
   for(const s of c.sections){
-    if(s.launch&&s.start<c.duration&&fits(s.start-mandatory[mandatory.length-1]))mandatory.push(s.start)
+    if(s.launch&&s.start<=lastPlayable&&fits(s.start-mandatory[mandatory.length-1]))mandatory.push(s.start)
   }
   if(smoothing===0){
     const sections=new Set(c.sections.map(s=>s.start))
@@ -102,7 +128,7 @@ function schedule(c:Chart,smoothing:number) {
       e.strength+(e.kind==='arrival'?.25:0)+(sections.has(e.time)?.6:0)
     for(const cue of anchors.sort((a,b)=>priority(b)-priority(a))){
       const t=cue.time
-      if(t<FAST||t>=c.duration||!sections.has(t)&&cue.strength<.31)continue
+      if(t<FAST||t>lastPlayable||!sections.has(t)&&cue.strength<.31)continue
       let lo=0,hi=mandatory.length
       while(hi-lo>1){
         const mid=(lo+hi)>>1
@@ -126,7 +152,8 @@ function schedule(c:Chart,smoothing:number) {
   }
   for(let t=mandatory[mandatory.length-1]+CRUISE;t<c.duration+CRUISE;t+=CRUISE){
     add(t,-.013)
-    neutral.push(t)
+    neutral.push(finish(t))
+    if(t>lastPlayable)break
   }
   const point=(t:number,w:number):Point=>({t,weight:w,previous:-1,cost:Infinity,span:CRUISE})
   const grid=[point(0,0),...Array.from(events,([t,w])=>point(t,w)).sort((a,b)=>a.t-b.t)]
@@ -161,13 +188,13 @@ function schedule(c:Chart,smoothing:number) {
     for(const t of neutral)route.push(t)
   }
   route.unshift(0)
-  return {route,regularGrid:best<0||smoothing>=2}
+  return {route,source,regularGrid:best<0||smoothing>=2}
 }
 
 export function crestTimes(c:Chart,smoothing=0) {return schedule(c,smoothing).route}
 
 export function terrain(c:Chart,smoothing=0):Plan {
-  const {route,regularGrid}=schedule(c,smoothing)
+  const {route,source,regularGrid}=schedule(c,smoothing)
   const guards:Adjustment[]=[]
   const guard=(time:number,parameter:Adjustment['parameter'],requested:number,applied:number)=>{
     if(time>=0&&time<c.duration&&Math.abs(applied-requested)>1e-7){
@@ -199,7 +226,9 @@ export function terrain(c:Chart,smoothing=0):Plan {
     const tension=average(c.tension,start,end)
     const lead=average(c.anticipation,start,end)
     const resolve=sample(c.release,start)
-    const speed=clamp((c.tempo[beat].bpm/128)**.21,.94,1.08)
+    const lock=beatMix(lockAt(c,start))
+    const expression=c.expression?average(c.expression,start,end):e
+    const speed=lerp(.94+.14*expression,clamp((c.tempo[beat].bpm/128)**.21,.94,1.08),lock)
     let pace=(9.5+3.4*passage.energy+1.6*passage.sparkle+1.7*e+1.1*bass+.7*lead+.33*rise)*speed
     const drive=tide.drive((start+end)*.5)*(1-soften)
     pace=lerp(.755*pace,10.48,soften)*(1+.405*drive)
@@ -213,7 +242,7 @@ export function terrain(c:Chart,smoothing=0):Plan {
     const height=lerp((2.58+2.52*e+1.43*bass+.5*top+random()*.63+emphasis+
       .49*rise+.48*tension+.75*lead-.19*resolve+.87*drive)*clamp(dx/34,.82,1),5.24,soften)
     const bottom=lerp(.54*(random()*2-1)+.52*(1-e)-.3*lead,.13,soften)
-    peaks.push({start,end,dx,split,height,bottom})
+    peaks.push({start,end,dx,split,height,bottom,source:source.get(start)??'spacing'})
   }
   // C1 cosine joins give a maximum slope pi * height / (2 * run). Limit a
   // crest from both sides, including the uphill face of the previous swell.

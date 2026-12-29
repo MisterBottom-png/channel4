@@ -1,3 +1,4 @@
+import { beatMix, lockAt } from './music/timing.ts'
 import type { Chart } from './analysis.ts'
 import { average, indexAt } from './music/curves.ts'
 import { clamp, lerp, smooth } from './math.ts'
@@ -15,17 +16,17 @@ function propulsion(c:Chart,t:number) {
   let weight=0,bpm=0
   for(let i=indexAt(c.beats,a);i<c.tempo.length&&c.tempo[i].time<=b;i++){
     const p=c.tempo[i]
-    const w=(.05+p.confidence)*(1-.48*clamp(Math.abs(t-p.time)/1.6))
+    const w=beatMix(lockAt(c,p.time))*(.05+p.confidence)*(1-.48*clamp(Math.abs(t-p.time)/1.6))
     weight+=w
-    bpm+=w*clamp(p.bpm,52,216)
+    bpm+=w*clamp(p.bpm,28,216)
   }
-  const pace=lerp(c.bpm,bpm/Math.max(.001,weight),clamp(weight/.58))
+  const pace=bpm/Math.max(.001,weight)
   const activity=average(c.energy,a,b)
   const detail=average(c.sparkle,a,b)
   const events=average(c.onset,a,b)
   const drums=average(c.flux,a,b)
   const density=clamp(.65*smooth(.054,.254,events)+.35*smooth(.125,.52,drums))
-  const certainty=smooth(.04,.48,c.pulseConfidence)
+  const certainty=beatMix(lockAt(c,t))*clamp(weight/.4)
   const pulse=lerp(density,smooth(78,182,pace),certainty)
   const drive=.64*pulse+.19*density+.12*activity+.05*detail
   // Keep rests quiet, while allowing a quick return when the part comes in.

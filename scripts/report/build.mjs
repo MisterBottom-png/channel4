@@ -3,12 +3,13 @@
 import { readFileSync as file,writeFileSync as save,readdirSync as ls } from 'node:fs'
 import { strict as assert } from 'node:assert'
 import { resolve } from 'node:path'
+import { boostGrade } from '../../src/physics.ts'
 const out=process.argv[2]||'../Sundrift-Results.html'
 const src='scripts/report/'
 const read=p=>file(p,'utf8')
 const report=k=>JSON.parse(read('reports/'+k+'.json'))
 const dataset=report('validation')
-const example=report('afterglow-ride')
+const example=report('timing/example')
 assert.equal(example.title,'Afterglow')
 assert.equal(example.recording,report('game').data.tracks.afterglow.audioSha256)
 assert.equal(example.analysis.duration,105)
@@ -67,11 +68,44 @@ pack.handling={
     return {...w,id,image:data('assets/scene-'+i+'.webp','image/webp')}
   })
 }
+// Sample the shipped grading function rather than maintaining a second
+// set of window constants in the report. Values are fractions of a beat.
+const windows={}
+for(let bpm=28;bpm<=224;bpm++){
+  const period=60/bpm
+  const grades=['perfect','great','good','offbeat']
+  windows[bpm]=Object.fromEntries(grades.slice(0,3).map((grade,index)=>{
+    let low=0,high=.5
+    for(let i=0;i<32;i++){
+      const mid=(low+high)*.5
+      const result=boostGrade({mode:'beat',period,lock:1,distance:period*mid})
+      if(grades.indexOf(result)<=index)low=mid
+      else high=mid
+    }
+    return [grade,Number(low.toFixed(8))]
+  }))
+}
+const project=report('timing/project')
+const extended=ls('reports/timing').includes('benchmark.json')?report('timing/benchmark'):project
+for(const part of ['development','diagnostic','builtIn','project'])assert.deepEqual(extended.groups[part],project.groups[part])
+const pulseSets=extended===project?['project']:['project','archival','blues','bach','quartets','schubert']
+const pulseRuns=pulseSets.map(k=>extended.groups[k].after)
+assert.equal(pulseRuns.reduce((n,x)=>n+x.songs,0),extended===project?21:98)
+assert.equal(pulseRuns.reduce((n,x)=>n+x.controllers,0),extended===project?210:980)
+const transfers=Object.fromEntries(pulseSets.map(k=>{
+  const rows=Object.values(extended.tracks).filter(r=>r.group===k&&r.new.match)
+  const diff=rows.map(r=>r.new.match.beat.f1-r.old.match.beat.f1)
+  const better=diff.filter(x=>x>1e-9).length,worse=diff.filter(x=>x< -1e-9).length
+  assert.equal(extended.groups[k].after.scored,diff.length)
+  return [k,{better,worse,same:diff.length-better-worse}]
+}))
+pack.pulse={windows,transfers,groups:extended.groups,steps:report('timing/steps').steps,
+  tracks:Object.fromEntries(pack.handling.worlds.map(w=>[w.id,project.tracks[w.id].new]))}
 const font=prefix=>data('dist/assets/'+ls('dist/assets').find(k=>k.startsWith(prefix)),'font/woff2')
 const license=['@fontsource-variable/outfit','@fontsource/saira'].map(x=>read('node_modules/'+x+'/LICENSE')).join('\n')
 const inserts={FONTMAIN:font('outfit-'),FONTIMPACT:font('saira-'),LOGOTYPE:data('assets/sundrift.svg','image/svg+xml'),
   HEROART:data('assets/dusk.webp','image/webp'),RUNDATA:JSON.stringify(pack).replaceAll('<','\\u003c')}
-const html=read(src+'index.html').replace('INLINEJS',()=>read(src+'output.js')+'\n'+read(src+'ui.js')+'\n'+read(src+'review.js')+'\n'+read(src+'handling.js')).replace('INLINECSS',()=>read(src+'style.css'))
+const html=read(src+'index.html').replace('INLINEJS',()=>read(src+'output.js')+'\n'+read(src+'ui.js')+'\n'+read(src+'review.js')+'\n'+read(src+'handling.js')+'\n'+read(src+'pulse.js')).replace('INLINECSS',()=>read(src+'style.css'))
   .replace(new RegExp(Object.keys(inserts).join('|'),'g'),s=>inserts[s])
 assert.ok(!html.includes('/workspace/')&&!html.includes('audio/mpeg'))
 save(out,html+'\n<!--\n'+license+'\n-->')

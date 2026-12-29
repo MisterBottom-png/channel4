@@ -1,11 +1,13 @@
 import { type Chart, HZ, sample } from './analysis.ts'
+import { lockAt } from './music/timing.ts'
+import type { BoostPress } from './ride-log.ts'
 import type { Link } from './audit.ts'
 import type { Course } from './course.ts'
 import { asTime, clamp, lerp } from './math.ts'
 import { BANDS, SPECTRA_PER_SECOND } from './spectrum.ts'
 
 const peach='#ffc068',mint='#56eedc',cyan='#73dffe',rose='#ff7096',purple='#b59cff'
-const anchors=['Time','Form','Phrases','Bars','Beats','Spectrum','Melody','Tension','Release','Events','Terrain','Dives']
+const anchors=['Time','Form','Phrases','Bars','Timing','Spectrum','Melody','Tension','Release','Events','Terrain','Dives']
 const strips=[.055,.123,.18,.238,.308,.426,.545,.63,.717,.79,.943,1]
 const ticks=strips.map((v,i)=>(v+(strips[i-1]??0))/2)
 const heat=Array.from({length:96},(_,i)=>{
@@ -30,7 +32,7 @@ export class SongPlot {
   private course:Course
   private links:Link[]
   private pitches:number[]
-  boostMarks:{time:number;accepted:boolean}[]=[]
+  boostMarks:BoostPress[]=[]
   private left=0
   private pixels=1
   start=0
@@ -125,8 +127,15 @@ export class SongPlot {
       const w=Math.min(right,b)-Math.max(left,a)
       if(w>16)label((w>38?'P':'')+(i+1),(Math.min(b,right)+Math.max(a,left))/2,ticks[2]*height,'#cfccff',small?10:11)
     }
+    for(const window of c.timing??[]){
+      if(window.end<start||window.start>end||window.mode==='beat')continue
+      const u=x(Math.max(start,window.start)),v=x(Math.min(end,window.end))
+      pen.fillStyle=window.mode==='free'?'#38e6c11f':'#9f97ff23'
+      pen.fillRect(u,edge(2),v-u,edge(4)-edge(2))
+      if(v-u>42)label(window.mode==='free'?'Flow':'Blend',(u+v)*.5,ticks[3]*height,mint,10)
+    }
     for(const [i,b] of c.bars.entries()){
-      if(b.end<start||b.start>end)continue
+      if(b.end<start||b.start>end||lockAt(c,b.start)<.86)continue
       const a=x(b.start),b2=x(b.end)
       line(a,edge(2)+3,a,edge(4)-1,peach,1.4)
       line(a,edge(4),a,height,'#ffd78d1b')
@@ -138,16 +147,34 @@ export class SongPlot {
         line(t,edge(3)-3,t,edge(3),peach)
       }
     }
-    if(!c.bars.length)label('No confident meter',left+widthPx*.5,ticks[3]*height,'#98aacc')
+    if(!c.bars.length&&c.timing.every(w=>w.mode==='beat'))label('No confident meter',left+widthPx*.5,ticks[3]*height,'#98aacc')
     for(let i=0;i<c.tempo.length;i++){
       const b=c.tempo[i]
       if(b.time<start||b.time>=end||b.confidence===0)continue
       const a=x(b.time),strength=c.accent[i]||0
-      pen.globalAlpha=.46+b.confidence*.54
+      pen.globalAlpha=(.46+b.confidence*.54)*lockAt(c,b.time)
       line(a,edge(4)-3,a,lerp(edge(4)-3,edge(3)+2,.29+.71*strength),cyan,widthPx/span>48?2.45:1.28)
     }
+    for(const {time,strength} of c.attacks??[]){
+      if(time<start||time>=end)continue
+      const free=1-lockAt(c,time)
+      if(free<=.008)continue
+      pen.globalAlpha=free*(.47+.53*strength)
+      line(x(time),edge(4)-3,x(time),lerp(edge(4)-3,edge(3)+3,.26+.74*strength),mint,widthPx/span>48?2.45:1.28)
+    }
     pen.globalAlpha=1
-    if(!c.pulseConfidence)label('Free timing',left+widthPx*.5,ticks[4]*height,'#98aacc')
+    // Continuous clock contribution above the events. In an unmetered
+    // passage the green line rests at the bottom of the lane.
+    pen.beginPath()
+    for(let i=0;i<=widthPx;i++){
+      const weight=lockAt(c,lerp(start,end,i/widthPx))
+      const y=lerp(edge(4)-1,edge(3)+1,weight)
+      if(i)pen.lineTo(left+i,y)
+      else pen.moveTo(left,y)
+    }
+    pen.strokeStyle='#9ff9dd99'
+    pen.lineWidth=1.1
+    pen.stroke()
     const bandH=(edge(5)-edge(4)-4)/BANDS.length
     const columns=Math.min(widthPx,Math.ceil(span*SPECTRA_PER_SECOND))
     const dx=widthPx/columns
@@ -255,8 +282,9 @@ export class SongPlot {
         if(b.time<start||b.time>end)continue
         const u=x(b.time)
         pen.beginPath();pen.arc(u,y,3.8,0,Math.PI*2)
-        pen.fillStyle=b.accepted?peach:'#192341'
-        pen.fill();pen.lineWidth=1.15;pen.strokeStyle=peach;pen.stroke()
+        const tint=b.grade==='flow'?mint:peach
+        pen.fillStyle=b.accepted?tint:'#192341'
+        pen.fill();pen.lineWidth=1.15;pen.strokeStyle=tint;pen.stroke()
       }
     }
     pen.restore()

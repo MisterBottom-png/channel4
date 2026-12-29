@@ -1,3 +1,4 @@
+import { tempoSummary } from '../music/timing.ts'
 import type { Chart } from '../analysis.ts'
 import { mean, average } from '../music/curves.ts'
 import { clamp, lerp, randomStream, smooth } from '../math.ts'
@@ -30,8 +31,9 @@ function signature(c:Chart){
   const high=mean(c.sparkle),low=mean(c.bass),volume=mean(c.energy)
   const edge=mean(c.roughness),light=mean(c.centroid)
   const voice=mean(c.voicing),pulse=mean(c.onset)
-  const speed=smooth(79,180,c.bpm)
+  const summary=tempoSummary(c)
   const rhythm=clamp(.65*smooth(.06,.232,pulse)+.35*smooth(.1,.48,mean(c.flux)))
+  const speed=lerp(rhythm,smooth(79,180,summary.bpm),summary.fraction)
   const balance=clamp(.5+(low-high)*1.31)
   const sharpness=clamp(.61*edge+.39*light)
   const heat=clamp(.37*speed+.29*rhythm+.34*volume)

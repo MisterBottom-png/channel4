@@ -1,8 +1,9 @@
+import { lockAt } from './music/timing.ts'
 import type { Chart } from './analysis.ts'
 
 export const DIRECT=.070
 export const SHIFTED=.320
-export type Target='bar'|'phrase'|'section'|'arrival'|'release'|'lift'
+export type Target='attack'|'bar'|'phrase'|'section'|'arrival'|'release'|'lift'
 export interface Link {
   type:Target
   time:number
@@ -37,7 +38,8 @@ export function alignment(c:Chart) {
     result.push({type,time,delta:d,initial:delta(audit.initial,time),removed,
       status:removed?'unpaired':Math.abs(d)<=DIRECT?'aligned':Math.abs(d)<=SHIFTED?'shifted':'unpaired'})
   }
-  for(const t of c.downbeats)mark('bar',t)
+  for(const t of c.downbeats)if(lockAt(c,t)>.14)mark('bar',t)
+  for(const a of c.attacks??[])if(lockAt(c,a.time)<.86&&a.strength>.48)mark('attack',a.time)
   for(const phrase of c.phrases)if(phrase.start>0)mark('phrase',phrase.start)
   for(const cue of c.cues)mark(cue.kind,cue.time)
   for(const s of c.sections){

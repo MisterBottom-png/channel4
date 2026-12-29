@@ -1,0 +1,2683 @@
+{
+  "method": "Same full-song decoder features and raw network logits. Recomputed timing and meter. Absolute one-to-one pairing within 70 ms. Recorded before the course test. See TIMING.md.",
+  "steps": [
+    {
+      "stage": "baseline",
+      "development": {
+        "songs": 6,
+        "beat": {
+          "tp": 589,
+          "reference": 591,
+          "detected": 595,
+          "f1": 0.9932546374367622
+        },
+        "bar": {
+          "tp": 148,
+          "reference": 150,
+          "detected": 150,
+          "f1": 0.9866666666666667
+        }
+      },
+      "diagnostic": {
+        "songs": 5,
+        "beat": {
+          "tp": 626,
+          "reference": 649,
+          "detected": 651,
+          "f1": 0.963076923076923
+        },
+        "bar": {
+          "tp": 169,
+          "reference": 174,
+          "detected": 175,
+          "f1": 0.9684813753581661
+        }
+      },
+      "piano": {
+        "songs": 38,
+        "beat": {
+          "tp": 4058,
+          "reference": 5194,
+          "detected": 8044,
+          "f1": 0.6130835473636501
+        },
+        "bar": {
+          "tp": 867,
+          "reference": 1540,
+          "detected": 2100,
+          "f1": 0.47637362637362635
+        }
+      },
+      "beatGains": [],
+      "beatLosses": []
+    },
+    {
+      "stage": "slow1",
+      "development": {
+        "songs": 6,
+        "beat": {
+          "tp": 589,
+          "reference": 591,
+          "detected": 595,
+          "f1": 0.9932546374367622
+        },
+        "bar": {
+          "tp": 148,
+          "reference": 150,
+          "detected": 150,
+          "f1": 0.9866666666666667
+        }
+      },
+      "diagnostic": {
+        "songs": 5,
+        "beat": {
+          "tp": 626,
+          "reference": 649,
+          "detected": 651,
+          "f1": 0.963076923076923
+        },
+        "bar": {
+          "tp": 169,
+          "reference": 174,
+          "detected": 175,
+          "f1": 0.9684813753581661
+        }
+      },
+      "piano": {
+        "songs": 38,
+        "beat": {
+          "tp": 4058,
+          "reference": 5194,
+          "detected": 8044,
+          "f1": 0.6130835473636501
+        },
+        "bar": {
+          "tp": 867,
+          "reference": 1540,
+          "detected": 2100,
+          "f1": 0.47637362637362635
+        }
+      },
+      "beatGains": [],
+      "beatLosses": [],
+      "changedFromLast": [],
+      "details": []
+    },
+    {
+      "stage": "slow2",
+      "development": {
+        "songs": 6,
+        "beat": {
+          "tp": 589,
+          "reference": 591,
+          "detected": 595,
+          "f1": 0.9932546374367622
+        },
+        "bar": {
+          "tp": 148,
+          "reference": 150,
+          "detected": 150,
+          "f1": 0.9866666666666667
+        }
+      },
+      "diagnostic": {
+        "songs": 5,
+        "beat": {
+          "tp": 626,
+          "reference": 649,
+          "detected": 651,
+          "f1": 0.963076923076923
+        },
+        "bar": {
+          "tp": 169,
+          "reference": 174,
+          "detected": 175,
+          "f1": 0.9684813753581661
+        }
+      },
+      "piano": {
+        "songs": 38,
+        "beat": {
+          "tp": 4058,
+          "reference": 5194,
+          "detected": 8044,
+          "f1": 0.6130835473636501
+        },
+        "bar": {
+          "tp": 867,
+          "reference": 1540,
+          "detected": 2100,
+          "f1": 0.47637362637362635
+        }
+      },
+      "beatGains": [],
+      "beatLosses": [],
+      "changedFromLast": [],
+      "details": []
+    },
+    {
+      "stage": "slow3",
+      "development": {
+        "songs": 6,
+        "beat": {
+          "tp": 589,
+          "reference": 591,
+          "detected": 595,
+          "f1": 0.9932546374367622
+        },
+        "bar": {
+          "tp": 148,
+          "reference": 150,
+          "detected": 150,
+          "f1": 0.9866666666666667
+        }
+      },
+      "diagnostic": {
+        "songs": 5,
+        "beat": {
+          "tp": 626,
+          "reference": 649,
+          "detected": 651,
+          "f1": 0.963076923076923
+        },
+        "bar": {
+          "tp": 169,
+          "reference": 174,
+          "detected": 175,
+          "f1": 0.9684813753581661
+        }
+      },
+      "piano": {
+        "songs": 38,
+        "beat": {
+          "tp": 4058,
+          "reference": 5194,
+          "detected": 8044,
+          "f1": 0.6130835473636501
+        },
+        "bar": {
+          "tp": 867,
+          "reference": 1540,
+          "detected": 2100,
+          "f1": 0.47637362637362635
+        }
+      },
+      "beatGains": [],
+      "beatLosses": [],
+      "changedFromLast": [],
+      "details": []
+    },
+    {
+      "stage": "phase",
+      "development": {
+        "songs": 6,
+        "beat": {
+          "tp": 589,
+          "reference": 591,
+          "detected": 595,
+          "f1": 0.9932546374367622
+        },
+        "bar": {
+          "tp": 148,
+          "reference": 150,
+          "detected": 150,
+          "f1": 0.9866666666666667
+        }
+      },
+      "diagnostic": {
+        "songs": 5,
+        "beat": {
+          "tp": 626,
+          "reference": 649,
+          "detected": 651,
+          "f1": 0.963076923076923
+        },
+        "bar": {
+          "tp": 169,
+          "reference": 174,
+          "detected": 175,
+          "f1": 0.9684813753581661
+        }
+      },
+      "piano": {
+        "songs": 38,
+        "beat": {
+          "tp": 4073,
+          "reference": 5194,
+          "detected": 8512,
+          "f1": 0.5943382460236393
+        },
+        "bar": {
+          "tp": 897,
+          "reference": 1540,
+          "detected": 2134,
+          "f1": 0.48829613500272184
+        }
+      },
+      "beatGains": [
+        "2228"
+      ],
+      "beatLosses": [
+        "2225",
+        "2237",
+        "2240"
+      ],
+      "changedFromLast": [
+        "2225",
+        "2228",
+        "2237",
+        "2240"
+      ],
+      "details": [
+        {
+          "key": "2225",
+          "beat": {
+            "tp": 129,
+            "detected": 503,
+            "reference": 277,
+            "precision": 0.25646123260437376,
+            "recall": 0.4657039711191336,
+            "f1": 0.33076923076923076,
+            "mae": 32.721166925061404,
+            "median": 31.369434428498266
+          },
+          "bar": {
+            "tp": 9,
+            "detected": 67,
+            "reference": 70,
+            "precision": 0.13432835820895522,
+            "recall": 0.12857142857142856,
+            "f1": 0.13138686131386862,
+            "mae": 48.1875277711709,
+            "median": 49.12773422583072
+          },
+          "meter": "4/4"
+        },
+        {
+          "key": "2228",
+          "beat": {
+            "tp": 96,
+            "detected": 210,
+            "reference": 103,
+            "precision": 0.45714285714285713,
+            "recall": 0.9320388349514563,
+            "f1": 0.6134185303514377,
+            "mae": 21.34863524875958,
+            "median": 17.508218828147903
+          },
+          "bar": {
+            "tp": 23,
+            "detected": 64,
+            "reference": 26,
+            "precision": 0.359375,
+            "recall": 0.8846153846153846,
+            "f1": 0.5111111111111111,
+            "mae": 16.96935457829078,
+            "median": 15.082386388797886
+          },
+          "meter": "4/4"
+        },
+        {
+          "key": "2237",
+          "beat": {
+            "tp": 123,
+            "detected": 266,
+            "reference": 132,
+            "precision": 0.462406015037594,
+            "recall": 0.9318181818181818,
+            "f1": 0.6180904522613065,
+            "mae": 23.448871549957943,
+            "median": 23.008222556882174
+          },
+          "bar": {
+            "tp": 30,
+            "detected": 67,
+            "reference": 33,
+            "precision": 0.44776119402985076,
+            "recall": 0.9090909090909091,
+            "f1": 0.6,
+            "mae": 20.971475921528167,
+            "median": 20.316849965894335
+          },
+          "meter": "4/4"
+        },
+        {
+          "key": "2240",
+          "beat": {
+            "tp": 122,
+            "detected": 262,
+            "reference": 130,
+            "precision": 0.46564885496183206,
+            "recall": 0.9384615384615385,
+            "f1": 0.6224489795918368,
+            "mae": 21.893591318793177,
+            "median": 20.18132869250877
+          },
+          "bar": {
+            "tp": 36,
+            "detected": 44,
+            "reference": 44,
+            "precision": 0.8181818181818182,
+            "recall": 0.8181818181818182,
+            "f1": 0.8181818181818182,
+            "mae": 21.902879967609604,
+            "median": 19.50259461695225
+          },
+          "meter": "6/8"
+        }
+      ]
+    },
+    {
+      "stage": "level",
+      "development": {
+        "songs": 6,
+        "beat": {
+          "tp": 589,
+          "reference": 591,
+          "detected": 595,
+          "f1": 0.9932546374367622
+        },
+        "bar": {
+          "tp": 148,
+          "reference": 150,
+          "detected": 150,
+          "f1": 0.9866666666666667
+        }
+      },
+      "diagnostic": {
+        "songs": 5,
+        "beat": {
+          "tp": 626,
+          "reference": 649,
+          "detected": 651,
+          "f1": 0.963076923076923
+        },
+        "bar": {
+          "tp": 169,
+          "reference": 174,
+          "detected": 175,
+          "f1": 0.9684813753581661
+        }
+      },
+      "piano": {
+        "songs": 38,
+        "beat": {
+          "tp": 4073,
+          "reference": 5194,
+          "detected": 8512,
+          "f1": 0.5943382460236393
+        },
+        "bar": {
+          "tp": 897,
+          "reference": 1540,
+          "detected": 2134,
+          "f1": 0.48829613500272184
+        }
+      },
+      "beatGains": [
+        "2228"
+      ],
+      "beatLosses": [
+        "2225",
+        "2237",
+        "2240"
+      ],
+      "changedFromLast": [],
+      "details": []
+    },
+    {
+      "stage": "subdivision",
+      "development": {
+        "songs": 6,
+        "beat": {
+          "tp": 589,
+          "reference": 591,
+          "detected": 595,
+          "f1": 0.9932546374367622
+        },
+        "bar": {
+          "tp": 148,
+          "reference": 150,
+          "detected": 150,
+          "f1": 0.9866666666666667
+        }
+      },
+      "diagnostic": {
+        "songs": 5,
+        "beat": {
+          "tp": 626,
+          "reference": 649,
+          "detected": 651,
+          "f1": 0.963076923076923
+        },
+        "bar": {
+          "tp": 169,
+          "reference": 174,
+          "detected": 175,
+          "f1": 0.9684813753581661
+        }
+      },
+      "piano": {
+        "songs": 38,
+        "beat": {
+          "tp": 4073,
+          "reference": 5194,
+          "detected": 8512,
+          "f1": 0.5943382460236393
+        },
+        "bar": {
+          "tp": 897,
+          "reference": 1540,
+          "detected": 2134,
+          "f1": 0.48829613500272184
+        }
+      },
+      "beatGains": [
+        "2228"
+      ],
+      "beatLosses": [
+        "2225",
+        "2237",
+        "2240"
+      ],
+      "changedFromLast": [],
+      "details": []
+    },
+    {
+      "stage": "cadence",
+      "development": {
+        "songs": 6,
+        "beat": {
+          "tp": 589,
+          "reference": 591,
+          "detected": 595,
+          "f1": 0.9932546374367622
+        },
+        "bar": {
+          "tp": 148,
+          "reference": 150,
+          "detected": 150,
+          "f1": 0.9866666666666667
+        }
+      },
+      "diagnostic": {
+        "songs": 5,
+        "beat": {
+          "tp": 626,
+          "reference": 649,
+          "detected": 651,
+          "f1": 0.963076923076923
+        },
+        "bar": {
+          "tp": 169,
+          "reference": 174,
+          "detected": 175,
+          "f1": 0.9684813753581661
+        }
+      },
+      "piano": {
+        "songs": 38,
+        "beat": {
+          "tp": 4103,
+          "reference": 5194,
+          "detected": 8326,
+          "f1": 0.6069526627218935
+        },
+        "bar": {
+          "tp": 927,
+          "reference": 1540,
+          "detected": 2172,
+          "f1": 0.4994612068965517
+        }
+      },
+      "beatGains": [
+        "2200",
+        "2207",
+        "2213",
+        "2215",
+        "2227",
+        "2228"
+      ],
+      "beatLosses": [
+        "2225",
+        "2237",
+        "2240"
+      ],
+      "changedFromLast": [
+        "2200",
+        "2207",
+        "2213",
+        "2215",
+        "2227"
+      ],
+      "details": [
+        {
+          "key": "2200",
+          "beat": {
+            "tp": 123,
+            "detected": 135,
+            "reference": 134,
+            "precision": 0.9111111111111111,
+            "recall": 0.917910447761194,
+            "f1": 0.9144981412639405,
+            "mae": 23.588136164560872,
+            "median": 20.20667054600267
+          },
+          "bar": {
+            "tp": 7,
+            "detected": 17,
+            "reference": 33,
+            "precision": 0.4117647058823529,
+            "recall": 0.21212121212121213,
+            "f1": 0.28,
+            "mae": 21.857282690185848,
+            "median": 18.321067942693503
+          },
+          "meter": "2/4"
+        },
+        {
+          "key": "2207",
+          "beat": {
+            "tp": 121,
+            "detected": 124,
+            "reference": 124,
+            "precision": 0.9758064516129032,
+            "recall": 0.9758064516129032,
+            "f1": 0.9758064516129032,
+            "mae": 18.626795662112457,
+            "median": 15.916688880139418
+          },
+          "bar": {
+            "tp": 41,
+            "detected": 42,
+            "reference": 42,
+            "precision": 0.9761904761904762,
+            "recall": 0.9761904761904762,
+            "f1": 0.9761904761904762,
+            "mae": 23.62763718676289,
+            "median": 21.948892675560217
+          },
+          "meter": "3/4"
+        },
+        {
+          "key": "2213",
+          "beat": {
+            "tp": 113,
+            "detected": 124,
+            "reference": 122,
+            "precision": 0.9112903225806451,
+            "recall": 0.9262295081967213,
+            "f1": 0.9186991869918699,
+            "mae": 26.797161928231493,
+            "median": 25.21549579507898
+          },
+          "bar": {
+            "tp": 25,
+            "detected": 53,
+            "reference": 30,
+            "precision": 0.4716981132075472,
+            "recall": 0.8333333333333334,
+            "f1": 0.6024096385542169,
+            "mae": 30.416664420872657,
+            "median": 29.657117363541374
+          },
+          "meter": "2/4"
+        },
+        {
+          "key": "2215",
+          "beat": {
+            "tp": 90,
+            "detected": 107,
+            "reference": 106,
+            "precision": 0.8411214953271028,
+            "recall": 0.8490566037735849,
+            "f1": 0.8450704225352113,
+            "mae": 29.039767233250153,
+            "median": 27.268888212311992
+          },
+          "bar": {
+            "tp": 22,
+            "detected": 54,
+            "reference": 26,
+            "precision": 0.4074074074074074,
+            "recall": 0.8461538461538461,
+            "f1": 0.55,
+            "mae": 22.70090351735877,
+            "median": 17.392347469892044
+          },
+          "meter": "2/4"
+        },
+        {
+          "key": "2227",
+          "beat": {
+            "tp": 62,
+            "detected": 131,
+            "reference": 129,
+            "precision": 0.4732824427480916,
+            "recall": 0.4806201550387597,
+            "f1": 0.47692307692307695,
+            "mae": 29.470229490985783,
+            "median": 25.98647085176875
+          },
+          "bar": {
+            "tp": 0,
+            "detected": 0,
+            "reference": 43,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "mae": null,
+            "median": null
+          },
+          "meter": null
+        }
+      ]
+    },
+    {
+      "stage": "bars",
+      "development": {
+        "songs": 6,
+        "beat": {
+          "tp": 589,
+          "reference": 591,
+          "detected": 595,
+          "f1": 0.9932546374367622
+        },
+        "bar": {
+          "tp": 148,
+          "reference": 150,
+          "detected": 150,
+          "f1": 0.9866666666666667
+        }
+      },
+      "diagnostic": {
+        "songs": 5,
+        "beat": {
+          "tp": 626,
+          "reference": 649,
+          "detected": 651,
+          "f1": 0.963076923076923
+        },
+        "bar": {
+          "tp": 169,
+          "reference": 174,
+          "detected": 175,
+          "f1": 0.9684813753581661
+        }
+      },
+      "piano": {
+        "songs": 38,
+        "beat": {
+          "tp": 4103,
+          "reference": 5194,
+          "detected": 8326,
+          "f1": 0.6069526627218935
+        },
+        "bar": {
+          "tp": 929,
+          "reference": 1540,
+          "detected": 2175,
+          "f1": 0.5001345895020188
+        }
+      },
+      "beatGains": [
+        "2200",
+        "2207",
+        "2213",
+        "2215",
+        "2227",
+        "2228"
+      ],
+      "beatLosses": [
+        "2225",
+        "2237",
+        "2240"
+      ],
+      "changedFromLast": [
+        "2200"
+      ],
+      "details": [
+        {
+          "key": "2200",
+          "beat": {
+            "tp": 123,
+            "detected": 135,
+            "reference": 134,
+            "precision": 0.9111111111111111,
+            "recall": 0.917910447761194,
+            "f1": 0.9144981412639405,
+            "mae": 23.588136164560872,
+            "median": 20.20667054600267
+          },
+          "bar": {
+            "tp": 9,
+            "detected": 20,
+            "reference": 33,
+            "precision": 0.45,
+            "recall": 0.2727272727272727,
+            "f1": 0.33962264150943394,
+            "mae": 20.02153791174837,
+            "median": 15.770524559101773
+          },
+          "meter": "4/4"
+        }
+      ]
+    },
+    {
+      "stage": "timing",
+      "development": {
+        "songs": 6,
+        "beat": {
+          "tp": 589,
+          "reference": 591,
+          "detected": 595,
+          "f1": 0.9932546374367622
+        },
+        "bar": {
+          "tp": 148,
+          "reference": 150,
+          "detected": 150,
+          "f1": 0.9866666666666667
+        }
+      },
+      "diagnostic": {
+        "songs": 5,
+        "beat": {
+          "tp": 626,
+          "reference": 649,
+          "detected": 651,
+          "f1": 0.963076923076923
+        },
+        "bar": {
+          "tp": 169,
+          "reference": 174,
+          "detected": 175,
+          "f1": 0.9684813753581661
+        }
+      },
+      "piano": {
+        "songs": 38,
+        "beat": {
+          "tp": 4103,
+          "reference": 5194,
+          "detected": 8326,
+          "f1": 0.6069526627218935
+        },
+        "bar": {
+          "tp": 929,
+          "reference": 1540,
+          "detected": 2175,
+          "f1": 0.5001345895020188
+        }
+      },
+      "beatGains": [
+        "2200",
+        "2207",
+        "2213",
+        "2215",
+        "2227",
+        "2228"
+      ],
+      "beatLosses": [
+        "2225",
+        "2237",
+        "2240"
+      ],
+      "changedFromLast": [],
+      "details": []
+    },
+    {
+      "stage": "landmarks",
+      "development": {
+        "songs": 6,
+        "beat": {
+          "tp": 589,
+          "reference": 591,
+          "detected": 595,
+          "f1": 0.9932546374367622
+        },
+        "bar": {
+          "tp": 148,
+          "reference": 150,
+          "detected": 150,
+          "f1": 0.9866666666666667
+        }
+      },
+      "diagnostic": {
+        "songs": 5,
+        "beat": {
+          "tp": 626,
+          "reference": 649,
+          "detected": 651,
+          "f1": 0.963076923076923
+        },
+        "bar": {
+          "tp": 169,
+          "reference": 174,
+          "detected": 175,
+          "f1": 0.9684813753581661
+        }
+      },
+      "piano": {
+        "songs": 38,
+        "beat": {
+          "tp": 4103,
+          "reference": 5194,
+          "detected": 8326,
+          "f1": 0.6069526627218935
+        },
+        "bar": {
+          "tp": 929,
+          "reference": 1540,
+          "detected": 2175,
+          "f1": 0.5001345895020188
+        }
+      },
+      "beatGains": [
+        "2200",
+        "2207",
+        "2213",
+        "2215",
+        "2227",
+        "2228"
+      ],
+      "beatLosses": [
+        "2225",
+        "2237",
+        "2240"
+      ],
+      "changedFromLast": [],
+      "details": []
+    },
+    {
+      "stage": "grade",
+      "development": {
+        "songs": 6,
+        "beat": {
+          "tp": 589,
+          "reference": 591,
+          "detected": 595,
+          "f1": 0.9932546374367622
+        },
+        "bar": {
+          "tp": 148,
+          "reference": 150,
+          "detected": 150,
+          "f1": 0.9866666666666667
+        }
+      },
+      "diagnostic": {
+        "songs": 5,
+        "beat": {
+          "tp": 626,
+          "reference": 649,
+          "detected": 651,
+          "f1": 0.963076923076923
+        },
+        "bar": {
+          "tp": 169,
+          "reference": 174,
+          "detected": 175,
+          "f1": 0.9684813753581661
+        }
+      },
+      "piano": {
+        "songs": 38,
+        "beat": {
+          "tp": 4103,
+          "reference": 5194,
+          "detected": 8326,
+          "f1": 0.6069526627218935
+        },
+        "bar": {
+          "tp": 929,
+          "reference": 1540,
+          "detected": 2175,
+          "f1": 0.5001345895020188
+        }
+      },
+      "beatGains": [
+        "2200",
+        "2207",
+        "2213",
+        "2215",
+        "2227",
+        "2228"
+      ],
+      "beatLosses": [
+        "2225",
+        "2237",
+        "2240"
+      ],
+      "changedFromLast": [],
+      "details": []
+    },
+    {
+      "stage": "complete",
+      "development": {
+        "songs": 6,
+        "beat": {
+          "tp": 589,
+          "reference": 591,
+          "detected": 595,
+          "f1": 0.9932546374367622
+        },
+        "bar": {
+          "tp": 148,
+          "reference": 150,
+          "detected": 150,
+          "f1": 0.9866666666666667
+        }
+      },
+      "diagnostic": {
+        "songs": 5,
+        "beat": {
+          "tp": 626,
+          "reference": 649,
+          "detected": 651,
+          "f1": 0.963076923076923
+        },
+        "bar": {
+          "tp": 169,
+          "reference": 174,
+          "detected": 175,
+          "f1": 0.9684813753581661
+        }
+      },
+      "piano": {
+        "songs": 38,
+        "beat": {
+          "tp": 4103,
+          "reference": 5194,
+          "detected": 8326,
+          "f1": 0.6069526627218935
+        },
+        "bar": {
+          "tp": 929,
+          "reference": 1540,
+          "detected": 2175,
+          "f1": 0.5001345895020188
+        }
+      },
+      "beatGains": [
+        "2200",
+        "2207",
+        "2213",
+        "2215",
+        "2227",
+        "2228"
+      ],
+      "beatLosses": [
+        "2225",
+        "2237",
+        "2240"
+      ],
+      "changedFromLast": [],
+      "details": []
+    },
+    {
+      "stage": "pair",
+      "development": {
+        "songs": 6,
+        "beat": {
+          "tp": 589,
+          "reference": 591,
+          "detected": 595,
+          "f1": 0.9932546374367622
+        },
+        "bar": {
+          "tp": 148,
+          "reference": 150,
+          "detected": 150,
+          "f1": 0.9866666666666667
+        }
+      },
+      "diagnostic": {
+        "songs": 5,
+        "beat": {
+          "tp": 626,
+          "reference": 649,
+          "detected": 651,
+          "f1": 0.963076923076923
+        },
+        "bar": {
+          "tp": 169,
+          "reference": 174,
+          "detected": 175,
+          "f1": 0.9684813753581661
+        }
+      },
+      "piano": {
+        "songs": 38,
+        "beat": {
+          "tp": 4097,
+          "reference": 5194,
+          "detected": 7552,
+          "f1": 0.6428683508551702
+        },
+        "bar": {
+          "tp": 901,
+          "reference": 1540,
+          "detected": 2023,
+          "f1": 0.5057535784451305
+        }
+      },
+      "beatGains": [
+        "2198",
+        "2200",
+        "2207",
+        "2213",
+        "2215",
+        "2225",
+        "2227",
+        "2228",
+        "2237",
+        "2239",
+        "2240"
+      ],
+      "beatLosses": [],
+      "changedFromLast": [
+        "2198",
+        "2225",
+        "2237",
+        "2239",
+        "2240"
+      ],
+      "details": [
+        {
+          "key": "2198",
+          "beat": {
+            "tp": 129,
+            "detected": 149,
+            "reference": 149,
+            "precision": 0.8657718120805369,
+            "recall": 0.8657718120805369,
+            "f1": 0.8657718120805369,
+            "mae": 22.42166877257207,
+            "median": 17.66435041864156
+          },
+          "bar": {
+            "tp": 49,
+            "detected": 59,
+            "reference": 75,
+            "precision": 0.8305084745762712,
+            "recall": 0.6533333333333333,
+            "f1": 0.7313432835820896,
+            "mae": 25.704516728101726,
+            "median": 22.73115854414698
+          },
+          "meter": "2/4"
+        },
+        {
+          "key": "2225",
+          "beat": {
+            "tp": 124,
+            "detected": 283,
+            "reference": 277,
+            "precision": 0.4381625441696113,
+            "recall": 0.44765342960288806,
+            "f1": 0.44285714285714284,
+            "mae": 33.41414716197316,
+            "median": 33.905105795284385
+          },
+          "bar": {
+            "tp": 17,
+            "detected": 87,
+            "reference": 70,
+            "precision": 0.19540229885057472,
+            "recall": 0.24285714285714285,
+            "f1": 0.21656050955414013,
+            "mae": 35.029586871171716,
+            "median": 32.28765447016002
+          },
+          "meter": "2/4"
+        },
+        {
+          "key": "2237",
+          "beat": {
+            "tp": 123,
+            "detected": 131,
+            "reference": 132,
+            "precision": 0.9389312977099237,
+            "recall": 0.9318181818181818,
+            "f1": 0.935361216730038,
+            "mae": 22.996360646625924,
+            "median": 20.857808608695905
+          },
+          "bar": {
+            "tp": 30,
+            "detected": 66,
+            "reference": 33,
+            "precision": 0.45454545454545453,
+            "recall": 0.9090909090909091,
+            "f1": 0.6060606060606061,
+            "mae": 20.342554190719724,
+            "median": 20.316849965894335
+          },
+          "meter": "2/4"
+        },
+        {
+          "key": "2239",
+          "beat": {
+            "tp": 135,
+            "detected": 138,
+            "reference": 138,
+            "precision": 0.9782608695652174,
+            "recall": 0.9782608695652174,
+            "f1": 0.9782608695652174,
+            "mae": 22.73538066991564,
+            "median": 18.266213066695514
+          },
+          "bar": {
+            "tp": 0,
+            "detected": 0,
+            "reference": 34,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "mae": null,
+            "median": null
+          },
+          "meter": null
+        },
+        {
+          "key": "2240",
+          "beat": {
+            "tp": 122,
+            "detected": 131,
+            "reference": 130,
+            "precision": 0.9312977099236641,
+            "recall": 0.9384615384615385,
+            "f1": 0.9348659003831418,
+            "mae": 21.736345677887567,
+            "median": 19.50259461695225
+          },
+          "bar": {
+            "tp": 40,
+            "detected": 44,
+            "reference": 44,
+            "precision": 0.9090909090909091,
+            "recall": 0.9090909090909091,
+            "f1": 0.9090909090909091,
+            "mae": 21.788860965467507,
+            "median": 18.40690180287652
+          },
+          "meter": "3/4"
+        }
+      ]
+    },
+    {
+      "stage": "aligned",
+      "development": {
+        "songs": 6,
+        "beat": {
+          "tp": 589,
+          "reference": 591,
+          "detected": 595,
+          "f1": 0.9932546374367622
+        },
+        "bar": {
+          "tp": 148,
+          "reference": 150,
+          "detected": 150,
+          "f1": 0.9866666666666667
+        }
+      },
+      "diagnostic": {
+        "songs": 5,
+        "beat": {
+          "tp": 626,
+          "reference": 649,
+          "detected": 651,
+          "f1": 0.963076923076923
+        },
+        "bar": {
+          "tp": 169,
+          "reference": 174,
+          "detected": 175,
+          "f1": 0.9684813753581661
+        }
+      },
+      "piano": {
+        "songs": 38,
+        "beat": {
+          "tp": 4097,
+          "reference": 5194,
+          "detected": 7552,
+          "f1": 0.6428683508551702
+        },
+        "bar": {
+          "tp": 934,
+          "reference": 1540,
+          "detected": 2155,
+          "f1": 0.5055480378890392
+        }
+      },
+      "beatGains": [
+        "2198",
+        "2200",
+        "2207",
+        "2213",
+        "2215",
+        "2225",
+        "2227",
+        "2228",
+        "2237",
+        "2239",
+        "2240"
+      ],
+      "beatLosses": [],
+      "changedFromLast": [
+        "2225",
+        "2239"
+      ],
+      "details": [
+        {
+          "key": "2225",
+          "beat": {
+            "tp": 124,
+            "detected": 283,
+            "reference": 277,
+            "precision": 0.4381625441696113,
+            "recall": 0.44765342960288806,
+            "f1": 0.44285714285714284,
+            "mae": 33.41414716197316,
+            "median": 33.905105795284385
+          },
+          "bar": {
+            "tp": 18,
+            "detected": 88,
+            "reference": 70,
+            "precision": 0.20454545454545456,
+            "recall": 0.2571428571428571,
+            "f1": 0.22784810126582278,
+            "mae": 35.63501000166059,
+            "median": 38.884858244244924
+          },
+          "meter": "2/4"
+        },
+        {
+          "key": "2239",
+          "beat": {
+            "tp": 135,
+            "detected": 138,
+            "reference": 138,
+            "precision": 0.9782608695652174,
+            "recall": 0.9782608695652174,
+            "f1": 0.9782608695652174,
+            "mae": 22.73538066991564,
+            "median": 18.266213066695514
+          },
+          "bar": {
+            "tp": 32,
+            "detected": 131,
+            "reference": 34,
+            "precision": 0.24427480916030533,
+            "recall": 0.9411764705882353,
+            "f1": 0.3878787878787879,
+            "mae": 18.495360973605823,
+            "median": 14.54609116188621
+          },
+          "meter": "2/4"
+        }
+      ]
+    },
+    {
+      "stage": "supported",
+      "development": {
+        "songs": 6,
+        "beat": {
+          "tp": 589,
+          "reference": 591,
+          "detected": 595,
+          "f1": 0.9932546374367622
+        },
+        "bar": {
+          "tp": 148,
+          "reference": 150,
+          "detected": 150,
+          "f1": 0.9866666666666667
+        }
+      },
+      "diagnostic": {
+        "songs": 5,
+        "beat": {
+          "tp": 626,
+          "reference": 649,
+          "detected": 651,
+          "f1": 0.963076923076923
+        },
+        "bar": {
+          "tp": 169,
+          "reference": 174,
+          "detected": 175,
+          "f1": 0.9684813753581661
+        }
+      },
+      "piano": {
+        "songs": 38,
+        "beat": {
+          "tp": 4096,
+          "reference": 5194,
+          "detected": 7552,
+          "f1": 0.6427114388827868
+        },
+        "bar": {
+          "tp": 934,
+          "reference": 1540,
+          "detected": 2155,
+          "f1": 0.5055480378890392
+        }
+      },
+      "beatGains": [
+        "2198",
+        "2200",
+        "2207",
+        "2213",
+        "2215",
+        "2225",
+        "2227",
+        "2237",
+        "2239",
+        "2240"
+      ],
+      "beatLosses": [],
+      "changedFromLast": [
+        "2228"
+      ],
+      "details": [
+        {
+          "key": "2228",
+          "beat": {
+            "tp": 95,
+            "detected": 210,
+            "reference": 103,
+            "precision": 0.4523809523809524,
+            "recall": 0.9223300970873787,
+            "f1": 0.6070287539936102,
+            "mae": 20.72354333482879,
+            "median": 17.470417817808226
+          },
+          "bar": {
+            "tp": 23,
+            "detected": 64,
+            "reference": 26,
+            "precision": 0.359375,
+            "recall": 0.8846153846153846,
+            "f1": 0.5111111111111111,
+            "mae": 17.61928362492164,
+            "median": 14.08637879386987
+          },
+          "meter": "4/4"
+        }
+      ]
+    },
+    {
+      "stage": "relay",
+      "development": {
+        "songs": 6,
+        "beat": {
+          "tp": 589,
+          "reference": 591,
+          "detected": 595,
+          "f1": 0.9932546374367622
+        },
+        "bar": {
+          "tp": 148,
+          "reference": 150,
+          "detected": 150,
+          "f1": 0.9866666666666667
+        }
+      },
+      "diagnostic": {
+        "songs": 5,
+        "beat": {
+          "tp": 626,
+          "reference": 649,
+          "detected": 651,
+          "f1": 0.963076923076923
+        },
+        "bar": {
+          "tp": 169,
+          "reference": 174,
+          "detected": 175,
+          "f1": 0.9684813753581661
+        }
+      },
+      "piano": {
+        "songs": 38,
+        "beat": {
+          "tp": 4096,
+          "reference": 5194,
+          "detected": 7552,
+          "f1": 0.6427114388827868
+        },
+        "bar": {
+          "tp": 934,
+          "reference": 1540,
+          "detected": 2155,
+          "f1": 0.5055480378890392
+        }
+      },
+      "beatGains": [
+        "2198",
+        "2200",
+        "2207",
+        "2213",
+        "2215",
+        "2225",
+        "2227",
+        "2237",
+        "2239",
+        "2240"
+      ],
+      "beatLosses": [],
+      "changedFromLast": [],
+      "details": []
+    },
+    {
+      "stage": "bridge",
+      "development": {
+        "songs": 6,
+        "beat": {
+          "tp": 589,
+          "reference": 591,
+          "detected": 595,
+          "f1": 0.9932546374367622
+        },
+        "bar": {
+          "tp": 148,
+          "reference": 150,
+          "detected": 150,
+          "f1": 0.9866666666666667
+        }
+      },
+      "diagnostic": {
+        "songs": 5,
+        "beat": {
+          "tp": 626,
+          "reference": 649,
+          "detected": 651,
+          "f1": 0.963076923076923
+        },
+        "bar": {
+          "tp": 169,
+          "reference": 174,
+          "detected": 175,
+          "f1": 0.9684813753581661
+        }
+      },
+      "piano": {
+        "songs": 38,
+        "beat": {
+          "tp": 4096,
+          "reference": 5194,
+          "detected": 7552,
+          "f1": 0.6427114388827868
+        },
+        "bar": {
+          "tp": 934,
+          "reference": 1540,
+          "detected": 2155,
+          "f1": 0.5055480378890392
+        }
+      },
+      "beatGains": [
+        "2198",
+        "2200",
+        "2207",
+        "2213",
+        "2215",
+        "2225",
+        "2227",
+        "2237",
+        "2239",
+        "2240"
+      ],
+      "beatLosses": [],
+      "changedFromLast": [],
+      "details": []
+    },
+    {
+      "stage": "observed",
+      "development": {
+        "songs": 6,
+        "beat": {
+          "tp": 589,
+          "reference": 591,
+          "detected": 595,
+          "f1": 0.9932546374367622
+        },
+        "bar": {
+          "tp": 148,
+          "reference": 150,
+          "detected": 150,
+          "f1": 0.9866666666666667
+        }
+      },
+      "diagnostic": {
+        "songs": 5,
+        "beat": {
+          "tp": 626,
+          "reference": 649,
+          "detected": 651,
+          "f1": 0.963076923076923
+        },
+        "bar": {
+          "tp": 169,
+          "reference": 174,
+          "detected": 175,
+          "f1": 0.9684813753581661
+        }
+      },
+      "piano": {
+        "songs": 38,
+        "beat": {
+          "tp": 4096,
+          "reference": 5194,
+          "detected": 7552,
+          "f1": 0.6427114388827868
+        },
+        "bar": {
+          "tp": 934,
+          "reference": 1540,
+          "detected": 2155,
+          "f1": 0.5055480378890392
+        }
+      },
+      "beatGains": [
+        "2198",
+        "2200",
+        "2207",
+        "2213",
+        "2215",
+        "2225",
+        "2227",
+        "2237",
+        "2239",
+        "2240"
+      ],
+      "beatLosses": [],
+      "changedFromLast": [],
+      "details": []
+    },
+    {
+      "stage": "unison",
+      "development": {
+        "songs": 6,
+        "beat": {
+          "tp": 589,
+          "reference": 591,
+          "detected": 595,
+          "f1": 0.9932546374367622
+        },
+        "bar": {
+          "tp": 148,
+          "reference": 150,
+          "detected": 150,
+          "f1": 0.9866666666666667
+        }
+      },
+      "diagnostic": {
+        "songs": 5,
+        "beat": {
+          "tp": 626,
+          "reference": 649,
+          "detected": 651,
+          "f1": 0.963076923076923
+        },
+        "bar": {
+          "tp": 169,
+          "reference": 174,
+          "detected": 175,
+          "f1": 0.9684813753581661
+        }
+      },
+      "piano": {
+        "songs": 38,
+        "beat": {
+          "tp": 4096,
+          "reference": 5194,
+          "detected": 7552,
+          "f1": 0.6427114388827868
+        },
+        "bar": {
+          "tp": 934,
+          "reference": 1540,
+          "detected": 2155,
+          "f1": 0.5055480378890392
+        }
+      },
+      "beatGains": [
+        "2198",
+        "2200",
+        "2207",
+        "2213",
+        "2215",
+        "2225",
+        "2227",
+        "2237",
+        "2239",
+        "2240"
+      ],
+      "beatLosses": [],
+      "changedFromLast": [],
+      "details": []
+    },
+    {
+      "stage": "guarded",
+      "development": {
+        "songs": 6,
+        "beat": {
+          "tp": 589,
+          "reference": 591,
+          "detected": 595,
+          "f1": 0.9932546374367622
+        },
+        "bar": {
+          "tp": 148,
+          "reference": 150,
+          "detected": 150,
+          "f1": 0.9866666666666667
+        }
+      },
+      "diagnostic": {
+        "songs": 5,
+        "beat": {
+          "tp": 626,
+          "reference": 649,
+          "detected": 651,
+          "f1": 0.963076923076923
+        },
+        "bar": {
+          "tp": 169,
+          "reference": 174,
+          "detected": 175,
+          "f1": 0.9684813753581661
+        }
+      },
+      "piano": {
+        "songs": 38,
+        "beat": {
+          "tp": 4096,
+          "reference": 5194,
+          "detected": 7552,
+          "f1": 0.6427114388827868
+        },
+        "bar": {
+          "tp": 934,
+          "reference": 1540,
+          "detected": 2155,
+          "f1": 0.5055480378890392
+        }
+      },
+      "beatGains": [
+        "2198",
+        "2200",
+        "2207",
+        "2213",
+        "2215",
+        "2225",
+        "2227",
+        "2237",
+        "2239",
+        "2240"
+      ],
+      "beatLosses": [],
+      "changedFromLast": [],
+      "details": []
+    },
+    {
+      "stage": "voiced",
+      "development": {
+        "songs": 6,
+        "beat": {
+          "tp": 589,
+          "reference": 591,
+          "detected": 595,
+          "f1": 0.9932546374367622
+        },
+        "bar": {
+          "tp": 148,
+          "reference": 150,
+          "detected": 150,
+          "f1": 0.9866666666666667
+        }
+      },
+      "diagnostic": {
+        "songs": 5,
+        "beat": {
+          "tp": 626,
+          "reference": 649,
+          "detected": 651,
+          "f1": 0.963076923076923
+        },
+        "bar": {
+          "tp": 169,
+          "reference": 174,
+          "detected": 175,
+          "f1": 0.9684813753581661
+        }
+      },
+      "piano": {
+        "songs": 38,
+        "beat": {
+          "tp": 4096,
+          "reference": 5194,
+          "detected": 7552,
+          "f1": 0.6427114388827868
+        },
+        "bar": {
+          "tp": 934,
+          "reference": 1540,
+          "detected": 2155,
+          "f1": 0.5055480378890392
+        }
+      },
+      "beatGains": [
+        "2198",
+        "2200",
+        "2207",
+        "2213",
+        "2215",
+        "2225",
+        "2227",
+        "2237",
+        "2239",
+        "2240"
+      ],
+      "beatLosses": [],
+      "changedFromLast": [],
+      "details": []
+    },
+    {
+      "stage": "accent",
+      "development": {
+        "songs": 6,
+        "beat": {
+          "tp": 589,
+          "reference": 591,
+          "detected": 595,
+          "f1": 0.9932546374367622
+        },
+        "bar": {
+          "tp": 148,
+          "reference": 150,
+          "detected": 150,
+          "f1": 0.9866666666666667
+        }
+      },
+      "diagnostic": {
+        "songs": 5,
+        "beat": {
+          "tp": 626,
+          "reference": 649,
+          "detected": 651,
+          "f1": 0.963076923076923
+        },
+        "bar": {
+          "tp": 169,
+          "reference": 174,
+          "detected": 175,
+          "f1": 0.9684813753581661
+        }
+      },
+      "piano": {
+        "songs": 38,
+        "beat": {
+          "tp": 4096,
+          "reference": 5194,
+          "detected": 7552,
+          "f1": 0.6427114388827868
+        },
+        "bar": {
+          "tp": 934,
+          "reference": 1540,
+          "detected": 2155,
+          "f1": 0.5055480378890392
+        }
+      },
+      "beatGains": [
+        "2198",
+        "2200",
+        "2207",
+        "2213",
+        "2215",
+        "2225",
+        "2227",
+        "2237",
+        "2239",
+        "2240"
+      ],
+      "beatLosses": [],
+      "changedFromLast": [],
+      "details": []
+    },
+    {
+      "stage": "anchor",
+      "development": {
+        "songs": 6,
+        "beat": {
+          "tp": 589,
+          "reference": 591,
+          "detected": 595,
+          "f1": 0.9932546374367622
+        },
+        "bar": {
+          "tp": 148,
+          "reference": 150,
+          "detected": 150,
+          "f1": 0.9866666666666667
+        }
+      },
+      "diagnostic": {
+        "songs": 5,
+        "beat": {
+          "tp": 626,
+          "reference": 649,
+          "detected": 651,
+          "f1": 0.963076923076923
+        },
+        "bar": {
+          "tp": 169,
+          "reference": 174,
+          "detected": 175,
+          "f1": 0.9684813753581661
+        }
+      },
+      "piano": {
+        "songs": 38,
+        "beat": {
+          "tp": 4096,
+          "reference": 5194,
+          "detected": 7552,
+          "f1": 0.6427114388827868
+        },
+        "bar": {
+          "tp": 934,
+          "reference": 1540,
+          "detected": 2155,
+          "f1": 0.5055480378890392
+        }
+      },
+      "beatGains": [
+        "2198",
+        "2200",
+        "2207",
+        "2213",
+        "2215",
+        "2225",
+        "2227",
+        "2237",
+        "2239",
+        "2240"
+      ],
+      "beatLosses": [],
+      "changedFromLast": [],
+      "details": []
+    },
+    {
+      "stage": "bracket",
+      "development": {
+        "songs": 6,
+        "beat": {
+          "tp": 589,
+          "reference": 591,
+          "detected": 595,
+          "f1": 0.9932546374367622
+        },
+        "bar": {
+          "tp": 148,
+          "reference": 150,
+          "detected": 150,
+          "f1": 0.9866666666666667
+        }
+      },
+      "diagnostic": {
+        "songs": 5,
+        "beat": {
+          "tp": 626,
+          "reference": 649,
+          "detected": 651,
+          "f1": 0.963076923076923
+        },
+        "bar": {
+          "tp": 169,
+          "reference": 174,
+          "detected": 175,
+          "f1": 0.9684813753581661
+        }
+      },
+      "piano": {
+        "songs": 38,
+        "beat": {
+          "tp": 4096,
+          "reference": 5194,
+          "detected": 7552,
+          "f1": 0.6427114388827868
+        },
+        "bar": {
+          "tp": 934,
+          "reference": 1540,
+          "detected": 2155,
+          "f1": 0.5055480378890392
+        }
+      },
+      "beatGains": [
+        "2198",
+        "2200",
+        "2207",
+        "2213",
+        "2215",
+        "2225",
+        "2227",
+        "2237",
+        "2239",
+        "2240"
+      ],
+      "beatLosses": [],
+      "changedFromLast": [],
+      "details": []
+    },
+    {
+      "stage": "joint",
+      "development": {
+        "songs": 6,
+        "beat": {
+          "tp": 589,
+          "reference": 591,
+          "detected": 595,
+          "f1": 0.9932546374367622
+        },
+        "bar": {
+          "tp": 148,
+          "reference": 150,
+          "detected": 150,
+          "f1": 0.9866666666666667
+        }
+      },
+      "diagnostic": {
+        "songs": 5,
+        "beat": {
+          "tp": 626,
+          "reference": 649,
+          "detected": 651,
+          "f1": 0.963076923076923
+        },
+        "bar": {
+          "tp": 169,
+          "reference": 174,
+          "detected": 175,
+          "f1": 0.9684813753581661
+        }
+      },
+      "piano": {
+        "songs": 38,
+        "beat": {
+          "tp": 4096,
+          "reference": 5194,
+          "detected": 7552,
+          "f1": 0.6427114388827868
+        },
+        "bar": {
+          "tp": 934,
+          "reference": 1540,
+          "detected": 2155,
+          "f1": 0.5055480378890392
+        }
+      },
+      "beatGains": [
+        "2198",
+        "2200",
+        "2207",
+        "2213",
+        "2215",
+        "2225",
+        "2227",
+        "2237",
+        "2239",
+        "2240"
+      ],
+      "beatLosses": [],
+      "changedFromLast": [],
+      "details": []
+    },
+    {
+      "stage": "prior",
+      "development": {
+        "songs": 6,
+        "beat": {
+          "tp": 589,
+          "reference": 591,
+          "detected": 595,
+          "f1": 0.9932546374367622
+        },
+        "bar": {
+          "tp": 148,
+          "reference": 150,
+          "detected": 150,
+          "f1": 0.9866666666666667
+        }
+      },
+      "diagnostic": {
+        "songs": 5,
+        "beat": {
+          "tp": 626,
+          "reference": 649,
+          "detected": 651,
+          "f1": 0.963076923076923
+        },
+        "bar": {
+          "tp": 169,
+          "reference": 174,
+          "detected": 175,
+          "f1": 0.9684813753581661
+        }
+      },
+      "piano": {
+        "songs": 38,
+        "beat": {
+          "tp": 4096,
+          "reference": 5194,
+          "detected": 7552,
+          "f1": 0.6427114388827868
+        },
+        "bar": {
+          "tp": 934,
+          "reference": 1540,
+          "detected": 2155,
+          "f1": 0.5055480378890392
+        }
+      },
+      "beatGains": [
+        "2198",
+        "2200",
+        "2207",
+        "2213",
+        "2215",
+        "2225",
+        "2227",
+        "2237",
+        "2239",
+        "2240"
+      ],
+      "beatLosses": [],
+      "changedFromLast": [],
+      "details": []
+    }
+  ],
+  "slow": [
+    {
+      "before": {
+        "requested": 30,
+        "layer": "plain",
+        "bpm": 60,
+        "intervals": 45,
+        "confidence": 0.6,
+        "landings": 11,
+        "misses": 0,
+        "windowPercent": 14.5
+      },
+      "after": {
+        "requested": 30,
+        "layer": "plain",
+        "bpm": 30,
+        "intervals": 23,
+        "confidence": 0.98,
+        "landings": 11,
+        "misses": 0,
+        "windowPercent": 12.5
+      }
+    },
+    {
+      "before": {
+        "requested": 30,
+        "layer": "layer",
+        "bpm": 60,
+        "intervals": 45,
+        "confidence": 0.97,
+        "landings": 12,
+        "misses": 0,
+        "windowPercent": 14.5
+      },
+      "after": {
+        "requested": 30,
+        "layer": "layer",
+        "bpm": 30,
+        "intervals": 23,
+        "confidence": 1,
+        "landings": 12,
+        "misses": 0,
+        "windowPercent": 12.5
+      }
+    },
+    {
+      "before": {
+        "requested": 33,
+        "layer": "plain",
+        "bpm": 66,
+        "intervals": 50,
+        "confidence": 0.58,
+        "landings": 12,
+        "misses": 0,
+        "windowPercent": 15.95
+      },
+      "after": {
+        "requested": 33,
+        "layer": "plain",
+        "bpm": 33,
+        "intervals": 25,
+        "confidence": 0.98,
+        "landings": 12,
+        "misses": 0,
+        "windowPercent": 13.75
+      }
+    },
+    {
+      "before": {
+        "requested": 33,
+        "layer": "layer",
+        "bpm": 66,
+        "intervals": 50,
+        "confidence": 0.95,
+        "landings": 11,
+        "misses": 0,
+        "windowPercent": 15.95
+      },
+      "after": {
+        "requested": 33,
+        "layer": "layer",
+        "bpm": 33,
+        "intervals": 25,
+        "confidence": 1,
+        "landings": 13,
+        "misses": 0,
+        "windowPercent": 13.75
+      }
+    },
+    {
+      "before": {
+        "requested": 36,
+        "layer": "plain",
+        "bpm": 72,
+        "intervals": 54,
+        "confidence": 0.58,
+        "landings": 13,
+        "misses": 0,
+        "windowPercent": 17.4
+      },
+      "after": {
+        "requested": 36,
+        "layer": "plain",
+        "bpm": 36,
+        "intervals": 28,
+        "confidence": 0.96,
+        "landings": 13,
+        "misses": 0,
+        "windowPercent": 15
+      }
+    },
+    {
+      "before": {
+        "requested": 36,
+        "layer": "layer",
+        "bpm": 72,
+        "intervals": 54,
+        "confidence": 0.95,
+        "landings": 13,
+        "misses": 0,
+        "windowPercent": 17.4
+      },
+      "after": {
+        "requested": 36,
+        "layer": "layer",
+        "bpm": 36,
+        "intervals": 27,
+        "confidence": 1,
+        "landings": 12,
+        "misses": 0,
+        "windowPercent": 15
+      }
+    },
+    {
+      "before": {
+        "requested": 40,
+        "layer": "plain",
+        "bpm": 80,
+        "intervals": 60,
+        "confidence": 0.6,
+        "landings": 13,
+        "misses": 0,
+        "windowPercent": 19.33
+      },
+      "after": {
+        "requested": 40,
+        "layer": "plain",
+        "bpm": 40,
+        "intervals": 30,
+        "confidence": 0.92,
+        "landings": 13,
+        "misses": 0,
+        "windowPercent": 16.67
+      }
+    },
+    {
+      "before": {
+        "requested": 40,
+        "layer": "layer",
+        "bpm": 80,
+        "intervals": 60,
+        "confidence": 0.96,
+        "landings": 12,
+        "misses": 0,
+        "windowPercent": 19.33
+      },
+      "after": {
+        "requested": 40,
+        "layer": "layer",
+        "bpm": 40,
+        "intervals": 30,
+        "confidence": 1,
+        "landings": 11,
+        "misses": 0,
+        "windowPercent": 16.67
+      }
+    },
+    {
+      "before": {
+        "requested": 44,
+        "layer": "plain",
+        "bpm": 88,
+        "intervals": 66,
+        "confidence": 0.59,
+        "landings": 13,
+        "misses": 0,
+        "windowPercent": 21.27
+      },
+      "after": {
+        "requested": 44,
+        "layer": "plain",
+        "bpm": 44,
+        "intervals": 33,
+        "confidence": 1,
+        "landings": 12,
+        "misses": 0,
+        "windowPercent": 18.33
+      }
+    },
+    {
+      "before": {
+        "requested": 44,
+        "layer": "layer",
+        "bpm": 88,
+        "intervals": 66,
+        "confidence": 0.94,
+        "landings": 10,
+        "misses": 0,
+        "windowPercent": 21.27
+      },
+      "after": {
+        "requested": 44,
+        "layer": "layer",
+        "bpm": 44,
+        "intervals": 33,
+        "confidence": 1,
+        "landings": 11,
+        "misses": 0,
+        "windowPercent": 18.33
+      }
+    },
+    {
+      "before": {
+        "requested": 48,
+        "layer": "plain",
+        "bpm": 96,
+        "intervals": 72,
+        "confidence": 0.61,
+        "landings": 11,
+        "misses": 0,
+        "windowPercent": 23.2
+      },
+      "after": {
+        "requested": 48,
+        "layer": "plain",
+        "bpm": 48,
+        "intervals": 36,
+        "confidence": 1,
+        "landings": 12,
+        "misses": 0,
+        "windowPercent": 20
+      }
+    },
+    {
+      "before": {
+        "requested": 48,
+        "layer": "layer",
+        "bpm": 96,
+        "intervals": 72,
+        "confidence": 0.94,
+        "landings": 11,
+        "misses": 0,
+        "windowPercent": 23.2
+      },
+      "after": {
+        "requested": 48,
+        "layer": "layer",
+        "bpm": 48,
+        "intervals": 36,
+        "confidence": 1,
+        "landings": 12,
+        "misses": 0,
+        "windowPercent": 20
+      }
+    },
+    {
+      "before": {
+        "requested": 52,
+        "layer": "plain",
+        "bpm": 104,
+        "intervals": 78,
+        "confidence": 0.57,
+        "landings": 13,
+        "misses": 0,
+        "windowPercent": 25.13
+      },
+      "after": {
+        "requested": 52,
+        "layer": "plain",
+        "bpm": 52,
+        "intervals": 39,
+        "confidence": 1,
+        "landings": 12,
+        "misses": 0,
+        "windowPercent": 21.67
+      }
+    },
+    {
+      "before": {
+        "requested": 52,
+        "layer": "layer",
+        "bpm": 104,
+        "intervals": 78,
+        "confidence": 0.93,
+        "landings": 12,
+        "misses": 0,
+        "windowPercent": 25.13
+      },
+      "after": {
+        "requested": 52,
+        "layer": "layer",
+        "bpm": 52,
+        "intervals": 39,
+        "confidence": 1,
+        "landings": 11,
+        "misses": 0,
+        "windowPercent": 21.67
+      }
+    },
+    {
+      "before": {
+        "requested": 54,
+        "layer": "plain",
+        "bpm": 54,
+        "intervals": 41,
+        "confidence": 1,
+        "landings": 13,
+        "misses": 0,
+        "windowPercent": 26.1
+      },
+      "after": {
+        "requested": 54,
+        "layer": "plain",
+        "bpm": 54,
+        "intervals": 41,
+        "confidence": 1,
+        "landings": 13,
+        "misses": 0,
+        "windowPercent": 22.5
+      }
+    },
+    {
+      "before": {
+        "requested": 54,
+        "layer": "layer",
+        "bpm": 54,
+        "intervals": 41,
+        "confidence": 1,
+        "landings": 11,
+        "misses": 0,
+        "windowPercent": 26.1
+      },
+      "after": {
+        "requested": 54,
+        "layer": "layer",
+        "bpm": 54,
+        "intervals": 41,
+        "confidence": 1,
+        "landings": 11,
+        "misses": 0,
+        "windowPercent": 22.5
+      }
+    },
+    {
+      "before": {
+        "requested": 60,
+        "layer": "plain",
+        "bpm": 60,
+        "intervals": 45,
+        "confidence": 1,
+        "landings": 13,
+        "misses": 0,
+        "windowPercent": 29
+      },
+      "after": {
+        "requested": 60,
+        "layer": "plain",
+        "bpm": 60,
+        "intervals": 45,
+        "confidence": 1,
+        "landings": 13,
+        "misses": 0,
+        "windowPercent": 25
+      }
+    },
+    {
+      "before": {
+        "requested": 60,
+        "layer": "layer",
+        "bpm": 60,
+        "intervals": 45,
+        "confidence": 1,
+        "landings": 12,
+        "misses": 0,
+        "windowPercent": 29
+      },
+      "after": {
+        "requested": 60,
+        "layer": "layer",
+        "bpm": 60,
+        "intervals": 45,
+        "confidence": 1,
+        "landings": 12,
+        "misses": 0,
+        "windowPercent": 25
+      }
+    },
+    {
+      "before": {
+        "requested": 78,
+        "layer": "plain",
+        "bpm": 78,
+        "intervals": 59,
+        "confidence": 0.99,
+        "landings": 12,
+        "misses": 0,
+        "windowPercent": 37.7
+      },
+      "after": {
+        "requested": 78,
+        "layer": "plain",
+        "bpm": 78,
+        "intervals": 59,
+        "confidence": 0.99,
+        "landings": 12,
+        "misses": 0,
+        "windowPercent": 32.5
+      }
+    },
+    {
+      "before": {
+        "requested": 78,
+        "layer": "layer",
+        "bpm": 78,
+        "intervals": 59,
+        "confidence": 0.99,
+        "landings": 10,
+        "misses": 0,
+        "windowPercent": 37.7
+      },
+      "after": {
+        "requested": 78,
+        "layer": "layer",
+        "bpm": 78,
+        "intervals": 59,
+        "confidence": 0.99,
+        "landings": 10,
+        "misses": 0,
+        "windowPercent": 32.5
+      }
+    },
+    {
+      "before": {
+        "requested": 120,
+        "layer": "plain",
+        "bpm": 120,
+        "intervals": 90,
+        "confidence": 0.91,
+        "landings": 10,
+        "misses": 0,
+        "windowPercent": 58
+      },
+      "after": {
+        "requested": 120,
+        "layer": "plain",
+        "bpm": 120,
+        "intervals": 90,
+        "confidence": 0.91,
+        "landings": 10,
+        "misses": 0,
+        "windowPercent": 39
+      }
+    },
+    {
+      "before": {
+        "requested": 120,
+        "layer": "layer",
+        "bpm": 120,
+        "intervals": 90,
+        "confidence": 0.92,
+        "landings": 10,
+        "misses": 0,
+        "windowPercent": 58
+      },
+      "after": {
+        "requested": 120,
+        "layer": "layer",
+        "bpm": 120,
+        "intervals": 90,
+        "confidence": 0.92,
+        "landings": 10,
+        "misses": 0,
+        "windowPercent": 39
+      }
+    },
+    {
+      "before": {
+        "requested": 155,
+        "layer": "plain",
+        "bpm": 155,
+        "intervals": 117,
+        "confidence": 0.92,
+        "landings": 12,
+        "misses": 0,
+        "windowPercent": 59.6
+      },
+      "after": {
+        "requested": 155,
+        "layer": "plain",
+        "bpm": 155,
+        "intervals": 117,
+        "confidence": 0.92,
+        "landings": 12,
+        "misses": 0,
+        "windowPercent": 39
+      }
+    },
+    {
+      "before": {
+        "requested": 155,
+        "layer": "layer",
+        "bpm": 155,
+        "intervals": 117,
+        "confidence": 0.92,
+        "landings": 12,
+        "misses": 0,
+        "windowPercent": 59.6
+      },
+      "after": {
+        "requested": 155,
+        "layer": "layer",
+        "bpm": 155,
+        "intervals": 117,
+        "confidence": 0.92,
+        "landings": 12,
+        "misses": 0,
+        "windowPercent": 39
+      }
+    },
+    {
+      "before": {
+        "requested": 204,
+        "layer": "plain",
+        "bpm": 102,
+        "intervals": 77,
+        "confidence": 0.91,
+        "landings": 12,
+        "misses": 0,
+        "windowPercent": 59.6
+      },
+      "after": {
+        "requested": 204,
+        "layer": "plain",
+        "bpm": 102,
+        "intervals": 77,
+        "confidence": 0.91,
+        "landings": 12,
+        "misses": 0,
+        "windowPercent": 39
+      }
+    },
+    {
+      "before": {
+        "requested": 204,
+        "layer": "layer",
+        "bpm": 102,
+        "intervals": 77,
+        "confidence": 0.91,
+        "landings": 12,
+        "misses": 0,
+        "windowPercent": 59.6
+      },
+      "after": {
+        "requested": 204,
+        "layer": "layer",
+        "bpm": 102,
+        "intervals": 77,
+        "confidence": 0.91,
+        "landings": 12,
+        "misses": 0,
+        "windowPercent": 39
+      }
+    }
+  ]
+}

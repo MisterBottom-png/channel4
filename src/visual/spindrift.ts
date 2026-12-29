@@ -68,7 +68,7 @@ export class Spindrift {
         const py=h.y+age*(vy-9.54*age)
         const alpha=clamp((.69-age)*2.65)*strength*(mist?.22:.78)*clamp(.31+.48*Math.abs(px))
         this.vertices.setXYZ(used,px,py*v.vertical,.13-d[s+6]*.91)
-        this.detail.setXYZ(used,(mist?.27:.04)*(1+1.21*d[s+5]),alpha*(1+.33*b.strong),d[s+7])
+        this.detail.setXYZ(used,(mist?.27:.04)*(1+1.21*d[s+5]),alpha*(1+.25*v.pulse+(v.reduced?0:.15*b.strong)),d[s+7])
         used++
       }
     }

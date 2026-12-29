@@ -192,3 +192,22 @@ nav{gap:15px;justify-content:space-between}
 nav{gap:3px}
 nav button{font-size:clamp(11px,3.3vw,15px)}
 }
+
+#pulse-lab {padding:clamp(14px,3vw,30px)}
+#pulse-bpm {width:100%;margin:12px 0 16px;accent-color:var(--blue)}
+#pulse-rate {font-size:1.08rem;color:var(--blue);margin-left:.5em}
+#pulse-bands {background:#263656;height:28px;position:relative;border-radius:7px;overflow:hidden}
+#pulse-bands i {position:absolute;inset:0;margin:auto;background:#a26947}
+#pulse-bands i+i {background:#f89853}
+#pulse-bands i+i+i {background:#ffdf87}
+#pulse-bands:not(.free):after{content:'';position:absolute;inset:0;margin:auto;background:#fff;width:3px}
+#pulse-bands.free {background:var(--teal)}
+#pulse-bands.free i,#pulse-lab [hidden] {display:none}
+#pulse-axis{font-size:.87rem;color:var(--muted);margin:7px 0}
+#pulse-axis strong{color:var(--hot)}
+#pulse-values b{font-size:clamp(19px,3vw,34px)}
+#pulse-copy{margin:12px 0 0}
+@media(max-width:440px){
+  nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  nav button{min-height:40px;font-size:14px}
+}

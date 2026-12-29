@@ -51,7 +51,21 @@ try{
   await p.locator('#sync-range').press('ArrowRight')
   assert.equal(await range(),'10')
   await click('#sync-less')
-  await click('#sync-test')
+  // Screenshots and accessibility checks can outlast the 24-tick test
+  // on a software renderer. Exercise an actual running → stopped edge,
+  // even when the previous run already stopped on its own.
+  if(!await p.locator('#sync-view.running').count()){
+    assert.equal((await p.locator('#sync-test').textContent()).trim(),'Play ticks')
+    await click('#sync-test')
+    await p.waitForSelector('#sync-view.running')
+  }
+  const stopped=await p.locator('#sync-test').evaluate(button=>{
+    const view=document.getElementById('sync-view')
+    if(!view.classList.contains('running')||button.textContent.trim()!=='Stop ticks')return false
+    button.click()
+    return !view.classList.contains('running')&&!view.hasAttribute('data-tick')
+  })
+  assert.equal(stopped,true)
   assert.equal((await p.locator('#sync-test').textContent()).trim(),'Play ticks')
   assert.equal(await saved(),null)
   const setValue=v=>p.locator('#sync-range').evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))},v)

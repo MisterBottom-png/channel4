@@ -1,0 +1,192 @@
+{
+  "before": {
+    "quick": {
+      "songs": 21,
+      "controllers": 210,
+      "attempts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "fallback": 0,
+      "maxErrorMs": 15.065781853749627,
+      "scores": {
+        "reference": {
+          "beats": 0.9915682967959528,
+          "downbeats": 0.98
+        },
+        "holdout": {
+          "beats": 0.8053917438921652,
+          "downbeats": 0.6408450704225352
+        }
+      }
+    },
+    "controls": {
+      "songs": 6,
+      "controllers": 60,
+      "attempts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "fallback": 0,
+      "maxErrorMs": 7.173607735198928,
+      "clips": [
+        {
+          "key": "011396",
+          "expected": 3,
+          "numerator": 3,
+          "group": 3
+        },
+        {
+          "key": "011737",
+          "expected": 3,
+          "numerator": 3,
+          "group": 3
+        },
+        {
+          "key": "015488",
+          "expected": 5,
+          "numerator": 4,
+          "group": 4
+        },
+        {
+          "key": "021999",
+          "expected": 3,
+          "numerator": 6,
+          "group": 6
+        },
+        {
+          "key": "133431",
+          "expected": 3,
+          "numerator": 6,
+          "group": 6
+        },
+        {
+          "key": "143239",
+          "expected": 3,
+          "numerator": 2,
+          "group": 2
+        }
+      ],
+      "correctNumerators": 2,
+      "matchingPulses": 2
+    }
+  },
+  "after": {
+    "quick": {
+      "songs": 21,
+      "controllers": 210,
+      "attempts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "fallback": 0,
+      "maxErrorMs": 10.5149476302131,
+      "scores": {
+        "reference": {
+          "beats": 0.9915682967959528,
+          "downbeats": 0.98
+        },
+        "holdout": {
+          "beats": 0.8053917438921652,
+          "downbeats": 0.6408450704225352
+        }
+      }
+    },
+    "controls": {
+      "songs": 6,
+      "controllers": 60,
+      "attempts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "fallback": 0,
+      "maxErrorMs": 6.9474839631560315,
+      "clips": [
+        {
+          "key": "011396",
+          "expected": 3,
+          "numerator": 3,
+          "group": 3
+        },
+        {
+          "key": "011737",
+          "expected": 3,
+          "numerator": 3,
+          "group": 3
+        },
+        {
+          "key": "015488",
+          "expected": 5,
+          "numerator": 4,
+          "group": 4
+        },
+        {
+          "key": "021999",
+          "expected": 3,
+          "numerator": 6,
+          "group": 6
+        },
+        {
+          "key": "133431",
+          "expected": 3,
+          "numerator": 6,
+          "group": 6
+        },
+        {
+          "key": "143239",
+          "expected": 3,
+          "numerator": 2,
+          "group": 2
+        }
+      ],
+      "correctNumerators": 2,
+      "matchingPulses": 2
+    }
+  }
+}

@@ -1,6 +1,6 @@
-# Sundrift 2.0
+# Sundrift 2.1
 
-[Play online](https://sundrift.vitautas.eu/) · [What changed and how we tested it](UPDATES.md) · [1.0 verification](VERIFICATION.md) · [Research and reproducibility](RESEARCH.md)
+[Play online](https://sundrift.vitautas.eu/) · [Pulse and free timing](TIMING.md) · [Handling and worlds](UPDATES.md) · [1.0 verification](VERIFICATION.md) · [Research and reproducibility](RESEARCH.md)
 
 Surf one song at a time through a luminous ocean. A song’s pulse, melody and texture shape the current and coastline. Ride an eclipse past volcanic islands, follow floating gardens into sunset or import a recording to discover its world.
 
@@ -18,7 +18,7 @@ Hold as your board points downhill. Release in the valley to build an arc. As yo
 
 For a relaxed ride, let smaller waves pass and dive on the longer slopes. If the board is already lifting off, you can skip a quick tap. Try Paper Skies and then Iron Tide to feel the difference between gentle swells and fast currents.
 
-Smooth landings build a combo up to 8×. Board angle and the part of the slope you hit determine the perfect bonus. A poor contact costs speed and breaks the combo. The song keeps playing. Tap boost on a beat when the bolt is charged. The end screen shows your score, best combo, smooth landings, boosts and longest flight. Restart plays the same chart again.
+Smooth landings build a combo up to 8×. Board angle and the part of the slope you hit determine the perfect bonus. A poor contact costs speed and breaks the combo. The song keeps playing. When the gold bolt is charged, tap on a beat. Perfect, Great and Good give the same kick with different timing bonuses. A mint **Flow boost** works whenever charged. Follow the notes, swells and phrases until the regular pulse returns. The end screen shows your score, best combo, smooth landings, boosts and longest flight. Restart plays the same chart again.
 
 | Action | Keyboard | Pointer or touch |
 | --- | --- | --- |
@@ -86,11 +86,13 @@ npm run preview
 
 On the main menu choose a song and open **Song map** or press **D**. Scrub or zoom through form, phrases, bars, beats, the spectrum, estimated pitch, tension, releases, detected events, the course and expected dive holds. The displayed form letters group similar textures. They do not assert official verse and chorus labels. The melody curve follows a dominant pitch and may follow an accompaniment or go unvoiced in dense mixes.
 
-The **World** view shows how the current, energy and coast change with each section. Open the detail table for musical events, geometry limits and the reference rider. Jump to a row to inspect a moment. The displayed reference uses the same moving course, 120 Hz physics and 60 Hz downhill/apex control rule as preflight. It is a simulated run, separate from the human player's inputs. Download the JSON for timing arrays, marker distances, safety decisions, the reference contacts and the generated terrain. Version 4 exports also contain scenery parameters and half-second current speeds with their interpolation method. Exported maps can contain the track title and derived musical data.
+In **Inspect events → Timing**, blue marks show beats and mint marks show independent note attacks. The continuous curve shows how much the beat steers the ride. The table shows ranges of Flow, Blend and Beat, plus any timing disagreements between the trackers. Select a time to hear it in context.
+
+The **World** view shows how the current, energy and coast change with each section. Open the detail table for musical events, geometry limits and the reference rider. Jump to a row to inspect a moment. The displayed reference uses the same moving course, 120 Hz physics and 60 Hz downhill/apex control rule as preflight. It is a simulated run, separate from the human player's inputs. Download the JSON for timing arrays, marker distances, safety decisions, the reference contacts and the generated terrain. Version 4 exports also include scenery parameters and half-second current speeds with their interpolation method. Current exports add timing spans, attack and expression data, clock decisions and boost verdicts. Exported maps can contain the track title and derived musical data.
 
 ### Reviewing your run
 
-Select **Review your ride** after a song. **Your ride** uses the actual fixed-step physics trace, including dive holds, accepted and missed boost attempts, landing grades and crossings in the air. Switch to **Reference** to compare timings on the same waves. The Rider table reports signed crossing offsets and the point on the wave where a landing took place. Green holds, white clean landings, pink misses and gold boosts share the music timeline. A harmonic marker indicates a phrase supported by the learned change detector.
+Select **Review your ride** after a song. **Your ride** uses the actual fixed-step physics trace, including dive holds, accepted and missed boost attempts, landing grades and crossings in the air. Switch to **Reference** to compare timings on the same waves. The Boosts table shows timing grades and signed errors. A Flow boost has no beat error. The Rider table reports signed crossing offsets and the point on the wave where a landing took place. Green holds, white clean landings, pink misses and gold boosts share the music timeline. A harmonic marker indicates a phrase supported by the learned change detector.
 
 After a ride, **Export JSON** includes the player's trace plus the unchanged reference, even if the reference is selected. Export before restarting or returning to the main menu. The trace is kept in memory only. Closing the review returns to the original results.
 
@@ -100,7 +102,7 @@ Use the export from the results screen. An export from the main menu contains th
 
 ## Verification
 
-The [2.0 comparison](UPDATES.md) uses the current release and the [1.0 source](https://github.com/MisterBottom-png/channel4/tree/126457e99ec7d577bdd3a89afd0fa8bd5effa620). Current measurements live in `reports/riding/`. The remaining studies in VERIFICATION.md and RESEARCH.md describe the earlier release and its research history. Use separate output paths to keep these results reproducible. The [release notes](scripts/research/output/sync/RELEASE.md) describe the playback update and its scope. The Timing tab of the offline results includes the measured crossing times for each tested audio output.
+See [Pulse and free timing](TIMING.md) and `reports/timing/` for 2.1. The [2.0 comparison](UPDATES.md) uses 2.0 and the [1.0 source](https://github.com/MisterBottom-png/channel4/tree/126457e99ec7d577bdd3a89afd0fa8bd5effa620). Those measurements live in `reports/riding/`. The remaining studies in VERIFICATION.md and RESEARCH.md describe the earlier release and its research history. Use separate output paths to keep these results reproducible. The [release notes](scripts/research/output/sync/RELEASE.md) describe the playback update and its scope. The Timing tab of the offline results includes the measured crossing times for each tested audio output.
 
 The full command-line benchmark runs Chromium offline and invokes the same local-file decoder, production worker and course generator used by gameplay. It loads labels only after simulation. Set CHROMIUM_PATH to an installed executable, use /usr/bin/chromium, or install the matching Playwright browser. The UI checks and video capture also need FFmpeg.
 
@@ -115,14 +117,15 @@ npm run benchmark -- --cadence --save ../game-run.json
 node scripts/research/compare.mjs reports/predictions ../models.json reports/game.json
 node scripts/liftoff.mjs 100 ../liftoff.json
 node scripts/stress.mjs 3000 ../stress.json
+node scripts/stress.mjs 1500 ../stress-mixed.json --timing
 node scripts/verification.mjs
 node scripts/report/build.mjs ../Sundrift-Results.html
 node scripts/report/test.mjs ../Sundrift-Results.html
 ```
 
-The **--baseline** switch rebuilds the historical prototype from its frozen files. Use the 1.0 checkout above to reproduce the first release. Add **--cadence** to the full 2.0 benchmark for additional replays with skipped dives. The regular run verifies that the neural path ran. Add **--allow-fallback** for hardware without SIMD. A run with **--report** regenerates VERIFICATION.md and reports/validation.json against the other result files already present. The optional analyses described in RESEARCH.md have separate inputs and test scopes.
+The **--baseline** switch rebuilds the historical prototype from its frozen files. Use the 1.0 checkout above to reproduce the first release. Add **--cadence** to the full benchmark for additional replays with skipped dives. The regular run verifies that the neural path ran. Add **--allow-fallback** for hardware without SIMD. A run with **--report** regenerates VERIFICATION.md and reports/validation.json against the other result files already present. The optional analyses described in RESEARCH.md have separate inputs and test scopes.
 
-The interactive report works as an offline file. **Handling** shows the current speed and release measurements. Timing, Music and Course show the original 1.0 study. In Timing, compare an individual rider policy and track, then scrub through actual crossing errors. In Music, switch among the independent references, controls and diagnostic recordings. Course lists adjustments and the events without their own crest. The report embeds numeric measurements and artwork. It contains no recording. The example for **Your ride** can be regenerated with `node scripts/report/example.mjs ../example-ride.json ../example-export.json` after building the game. The second argument is optional and saves the complete example for testing the file picker.
+The interactive report works as an offline file. **Pulse** shows the 2.1 timing study. Adjust the BPM to try the boost windows or choose Flow. **Handling** shows 2.0 speed and release measurements. Timing, Music and Course show the original 1.0 study. In Timing, compare an individual rider policy and track, then scrub through actual crossing errors. In Music, switch among the independent references, controls and diagnostic recordings. Course lists adjustments and the events without their own crest. The report embeds numeric measurements and artwork. It contains no recording. The example for **Your ride** can be regenerated with `node scripts/report/example.mjs ../example-ride.json ../example-export.json` after building the game. The second argument is optional and saves the complete example for testing the file picker.
 
 The browser tests can also target Firefox and WebKit through TEST_ENGINE. Use a graphical session with HEADFUL=1 if the headless graphics backend does not support WebGL 2. Playback requires an audio output, which may be a virtual sink in CI. The hosted offline test opens and closes an ephemeral loopback server and checks a new local file in a fresh tab. The **--break-first** test intentionally damages an analysis-model response during the initial offline installation.
 

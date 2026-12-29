@@ -7,12 +7,12 @@ import scene2 from '../assets/scene-2.webp?url'
 import scene3 from '../assets/scene-3.webp?url'
 import scene4 from '../assets/scene-4.webp?url'
 import scene5 from '../assets/scene-5.webp?url'
-import { percentile } from './music/curves.ts'
+import { tempoSummary } from './music/timing.ts'
 import { songs } from './catalog.ts'
 import type { Track } from './sound.ts'
 import { asTime, clamp } from './math.ts'
 import { average, type Rhythm } from './analysis.ts'
-import { hitWindow, type Ride, type RideEvent } from './physics.ts'
+import { boostTitle, boostGrade, type Ride, type RideEvent } from './physics.ts'
 import { cast } from './visual/rider.ts'
 
 export const byId=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T
@@ -74,9 +74,10 @@ export function paintTrack(track:Track|undefined,index:number,pending?:string) {
   const title=pending ?? track?.title ?? songs[index]?.title ?? 'Choose music'
   byId('track-title').textContent=title
   button('current-track').setAttribute('aria-label','Browse tracks. Current track is '+title)
-  const tempo=track?.chart.tempo.filter(t=>t.confidence>.12).map(t=>t.bpm)??[]
-  const low=Math.round(percentile(tempo,.10)),high=Math.round(percentile(tempo,.90))
-  const speed=!tempo.length?'Free timing':(high-low>7?low+'–'+high:Math.round(track!.chart.bpm))+' BPM'
+  const summary=track?tempoSummary(track.chart):null
+  const low=Math.round(summary?.low??0),high=Math.round(summary?.high??0)
+  const speed=!summary?.bpm||summary.fraction<.23?'Free timing':summary.fraction<.68?'Mixed timing':
+    (high-low>7?low+'–'+high:Math.round(summary.bpm))+' BPM'
   const details=byId('track-details')
   details.textContent=pending?'Analyzing audio…':'Browse soundtracks'
   if(!pending&&track){
@@ -178,7 +179,7 @@ export function howTo(reduced:boolean,onToggle:(flag:boolean)=>void,sync:string,
     '<div class="steps">'+
       '<div>'+icon('dive')+'<div><h3>Dive downhill</h3><p>Hold <kbd>Space</kbd>, the left mouse button, or the screen to dive. Build speed down the slope.</p></div></div>'+
       '<div>'+icon('wave')+'<div><h3>Release to glide</h3><p>Let go in the valley. Dive again at the top of your flight and land on the downhill face. Chain smooth landings for up to 8× points.</p></div></div>'+
-      '<div>'+icon('bolt')+'<div><h3>Boost on the beat</h3><p>Tap <kbd>Shift</kbd>, right-click, or tap the bolt as its ring flashes. A boost adds speed and a trick on takeoff. It recharges in about one wave.</p></div></div>'+
+      '<div>'+icon('bolt')+'<div><h3>Beat &amp; flow boosts</h3><p>Press <kbd>Shift</kbd>, right-click or tap the bolt. On a beat, earn Good, Great or Perfect for closer timing. In Flow, boost whenever charged. Both add speed and a trick, then recharge over one wave.</p></div></div>'+
     '</div><label class="motion"><span>Reduce motion and flashes</span><input id="reduced" type="checkbox" '+(reduced?'checked':'')+'></label>'+
     '<button type="button" id="sync-open">'+icon('sound')+'Audio sync<span>'+escape(sync)+'</span>'+icon('next')+'</button>'+
     '<button type="button" class="primary" id="got-it">Got it</button>')
@@ -214,7 +215,7 @@ export function results(r:Ride,track:Track,rider:number,handler:(id:string)=>voi
   const saved=Number(readPref(key))||0
   const record=Math.max(saved,r.score)
   if(r.score>saved) savePref(key,String(record))
-  const metrics=[['Smooth landings',r.smoothLandings],['Best combo',r.bestChain+'×'],['Beat boosts',r.boosts],['Longest flight',r.longestAir.toFixed(1)+' s']]
+  const metrics=[['Smooth landings',r.smoothLandings],['Best combo',r.bestChain+'×'],['Boosts',r.boosts],['Longest flight',r.longestAir.toFixed(1)+' s']]
   const html=
     '<p class="sub">'+escape(track.title)+' · '+cast[rider].name+'</p>'+
     '<div class="final-score"><span class="overline">'+(r.score>saved?'New best':'Score')+'</span><strong>'+number(r.score)+'</strong><small>Track best  '+number(record)+'</small></div>'+
@@ -235,6 +236,7 @@ const combo=byId('combo')
 const pace=byId('pace')
 const transport=byId('play-time')
 const bolt=byId('boost')
+const boostLabel=bolt.querySelector('b')!
 const guide=byId('guide')
 const feedback=byId('feedback')
 
@@ -266,24 +268,34 @@ export function paintHud(r:Ride,b:Rhythm,reduced:boolean) {
   const remaining=asTime(r.time)+' / '+asTime(r.chart.duration)
   if(transport.textContent!==remaining)transport.textContent=remaining
   pulseBar.parentElement!.style.setProperty('--pos',(r.time/r.chart.duration*100).toFixed(2)+'%')
-  const active=b.nearest>=r.nextBoostBeat
-  const charge=clamp(1-(r.nextBoostBeat-b.index-b.phase)/r.chargeBeats)
+  const active=r.boostReady(),charge=r.boostFill()
+  const flow=b.mode!=='beat'
+  const label=flow?'Flow boost':'Beat boost'
+  if(label!==boostLabel.textContent){
+    boostLabel.textContent=label
+    bolt.setAttribute('aria-label',label)
+    bolt.title=label+' (Shift)'+(flow?' · use whenever charged':'')
+  }
   bolt.style.setProperty('--charge',(charge*360).toFixed(1)+'deg')
   bolt.style.setProperty('--pulse',String(!active||reduced?0:b.pulse))
+  bolt.style.setProperty('--free',String(1-b.lock))
   bolt.classList.toggle('available',active)
-  bolt.classList.toggle('on-beat',active && b.distance<=hitWindow(b.period))
+  bolt.classList.toggle('flow',flow)
+  bolt.classList.toggle('on-beat',active&&!flow&&!reduced&&boostGrade(b)!=='offbeat')
   let tip=''
   const touch=byId('game').classList.contains('touch')
   if(r.time<6.7 && r.smoothLandings<2) {
     tip=r.diving?'Release in the valley to glide':!r.grounded?'Dive onto the downhill slope':
       touch?'Hold the screen to dive':'Hold Space or click to dive'
-  } else if(r.time<10.5 && r.boosts===0) tip=touch?'Tap the bolt on a beat':'Press Shift on a beat to boost'
+  } else if(r.time<10.5 && r.boosts===0) tip=flow?
+    (touch?'Tap the bolt whenever charged':'Press Shift whenever charged'):
+    (touch?'Tap the bolt on a beat':'Press Shift on a beat to boost')
   if(guide.textContent!==tip)guide.textContent=tip
   guide.hidden=!tip
 }
 export function flash(e:RideEvent,x:number,y:number,combo:number,reduced:boolean) {
   if(e.type==='jump')return
-  const words={perfect:'Perfect',smooth:'Smooth',boost:'Beat boost',drop:'Liftoff',miss:'Rough landing',offbeat:'Off beat'}
+  const words={perfect:'Perfect',smooth:'Smooth',boost:e.grade?boostTitle[e.grade]:'Boost',drop:'Liftoff',miss:'Rough landing',offbeat:'Off beat'}
   const pivot=document.createElement('div')
   pivot.className='callout '+e.type
   const upper=e.type==='drop'||e.type==='boost'

@@ -1,3 +1,4 @@
+import { lockAt, type Timing } from './timing.ts'
 import { harmonicChanges } from './infill.ts'
 import { clamp, lerp } from '../math.ts'
 import { average, HZ, indexAt, mean, peak, percentile } from './curves.ts'
@@ -223,7 +224,7 @@ function phrasesFor(section:Passage,idx:number,f:Features,c:Context,p:Pulse,m:Me
 /** A phrase can repeat over the same backing, and a loud note can decay for
  * several seconds. Compare the sustained context to the short-lived change
  * before promoting any local novelty maximum to a new section. */
-function arrangement(f:Features,c:Context,p:Pulse,m:Measures,pattern:Form){
+function arrangement(f:Features,c:Context,p:Pulse,m:Measures,pattern:Form,timing?:Timing){
   const local=changes(f,c,p,m,pattern)
   const detail:Cue[]=[]
   const borders=[local[0]]
@@ -232,7 +233,9 @@ function arrangement(f:Features,c:Context,p:Pulse,m:Measures,pattern:Form){
     const j=indexAt(p.beats,t)
     const b=indexAt(m.downbeats,t)
     const span=m.bars[b]?m.bars[b].end-m.bars[b].start:0
-    const window=clamp(span*1.38||t-p.beats[Math.max(0,j-5)],1.86,3.98)
+    const bars=clamp(span*1.38||t-p.beats[Math.max(0,j-5)],1.86,3.98)
+    const breath=clamp(t-p.beats[Math.max(0,j-4)],1.86,3.98)
+    const window=timing?lerp(breath,bars,lockAt(timing,t)):bars
     detail.push({time:t,prepare:Math.max(0,t-window),strength:clamp(strength),kind})
   }
   for(let i=1;i<local.length;i++){
@@ -280,7 +283,8 @@ function arrangement(f:Features,c:Context,p:Pulse,m:Measures,pattern:Form){
       }
     }
     const idx=indexAt(p.beats,t+.045)
-    const period=p.beats[idx+1]-p.beats[idx]
+    const gapTime=p.beats[idx+1]-p.beats[idx]
+    const period=timing?lerp(clamp(gapTime,.31,1.08),gapTime,lockAt(timing,t)):gapTime
     const before=average(f.energy,t-1.7*period,t-period)
     const gap=average(f.energy,t-.93*period,t-.04)
     const after=average(f.energy,t,t+.84*period)
@@ -321,9 +325,41 @@ function arrangement(f:Features,c:Context,p:Pulse,m:Measures,pattern:Form){
   return {borders,cues}
 }
 
-export function structure(f:Features,c:Context,p:Pulse,m:Measures,learned=false) {
+/** Structure evidence is made of the actual musical landmarks. During
+ * free playing, neither a nominal beat nor its dependent bars take part
+ * in novelty refinement, grouping, cue discovery or phrase estimation. */
+function landmarks(p:Pulse,m:Measures,timing:Timing,duration:number){
+  const tempo=p.tempo.flatMap(point=>{
+    const w=lockAt(timing,point.time)
+    return w>.36?[{...point,confidence:point.confidence*w}]:[]
+  })
+  for(const a of timing.attacks){
+    const w=1-lockAt(timing,a.time)
+    if(w>.36)tempo.push({time:a.time,bpm:0,confidence:a.strength*w})
+  }
+  tempo.sort((a,b)=>a.time-b.time||b.confidence-a.confidence)
+  const keep:Pulse['tempo']=[]
+  for(const x of tempo){
+    const last=keep.at(-1)
+    if(!last||x.time-last.time>.117)keep.push(x)
+    else if(x.confidence>last.confidence)keep[keep.length-1]=x
+  }
+  const last=keep.at(-1)?.time??duration
+  const beats=Float32Array.from([...keep.map(t=>t.time),last+.54,last+1.08])
+  const bars=m.bars.flatMap(b=>{
+    const w=lockAt(timing,b.start)
+    return w>=.55?[{...b,meter:{...b.meter,confidence:b.meter.confidence*w}}]:[]
+  })
+  return {p:{...p,beats,tempo:keep},m:{...m,bars,downbeats:Float32Array.from(bars,b=>b.start)}}
+}
+export function structure(f:Features,c:Context,p:Pulse,m:Measures,learned=false,timing?:Timing) {
+  if(timing&&timing.beatWeight.some(v=>v<.999)){
+    const timeline=landmarks(p,m,timing,f.duration)
+    p=timeline.p
+    m=timeline.m
+  }
   const pattern=form(f,c,m)
-  const {borders,cues}=arrangement(f,c,p,m,pattern)
+  const {borders,cues}=arrangement(f,c,p,m,pattern,timing)
   const eligible:number[]=[]
   const sections:Passage[]=borders.map((entry,i)=>{
     const start=entry.start,end=borders[i+1]?.start??f.duration

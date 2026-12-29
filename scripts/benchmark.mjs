@@ -35,7 +35,8 @@ const pipeline=baseline?Object.fromEntries(lines('tests/pipeline.sha256').map(([
     ...readdirSync('engine').filter(x=>/\.(?:bin|wasm|json)$/.test(x)).map(x=>'engine/'+x)].map(file=>[file,hash(file)]))
 const changed=lines('tests/pipeline.sha256').filter(([sum,file])=>pipeline[file]!==sum).map(([,file])=>file)
 if(changed.length)console.log('Changed since original holdout freeze:',changed)
-const data={version:4,baseline,quick,pipeline,changed,tracks:{}}
+const data={version:4,baseline,quick,pipeline,changed,tracks:{},
+  harness:hash('scripts/benchmark-entry.ts')}
 if(evidence)data.ablation={logits:hash(evidence),filename:basename(evidence)}
 const cadence=argv.includes('--cadence')
 if(cadence&&(baseline||quick||evidence))throw Error('Run --cadence with the normal production path.')
@@ -47,7 +48,7 @@ data.browser=browser.version()
 try {
   if(corpus&&argv.includes('--resume')&&existsSync(save)){
     const saved=JSON.parse(readFileSync(save,'utf8')).data
-    for(const key of ['quick','baseline','browser','version','pipeline','cadence'])assert.deepEqual(saved[key],data[key])
+    for(const key of ['quick','baseline','browser','version','pipeline','cadence','harness'])assert.deepEqual(saved[key],data[key])
     for(const path of inputs){
       const name=basename(path,extname(path))
       if(saved.tracks[name]?.audioSha256===hash(path))data.tracks[name]=saved.tracks[name]

@@ -57,7 +57,10 @@ function tonalClock(f:Features,field:Float32Array):Evidence|undefined {
   })
   const tonal=centered(values,20)
   const flux=centered(f.flux,80)
-  const main=tune(tonal,54,208,rate)
+  // Search the slow octave separately. Keep the resolution of the main
+  // scan and demand stronger evidence than a long harmonic of the pulse.
+  const fast=tune(tonal,54,208,rate),slow=tune(tonal,28,54,rate)
+  const main=slow.level>1.14*fast.level?slow:fast
   if(main.level<.143)return
   const support=tune(flux,main.bpm-1.6,main.bpm+1.6)
   if(support.level<.132)return

@@ -9,7 +9,7 @@ import { mono12k } from '../src/music/input.ts'
 import { prepare } from '../src/prepare.ts'
 import { Ride } from '../src/physics.ts'
 import { observe } from '../src/ride-log.ts'
-import { rhythm } from '../src/analysis.ts'
+import { demonstration } from './showcase.ts'
 const [pcmDir,dir,out]=process.argv.slice(2)
 const read=p=>JSON.parse(file(p))
 const meta=read(join(dir,'timing.json'))
@@ -55,15 +55,13 @@ const detail=observe(ride)
 const log={song,sha256,fps,from,duration,rider:['Sol','Nyx','Kai'][meta.character],
   capturedFrames:recorded.telemetry.length,verifiedFrames:0,correctScore:0,correctGround:0,correctControl:0,
   maxDx:0,maxDy:0,maxHeightError:0,events:[]}
-let diving=false,nextBeat=2
+let diving=false
 for(let i=0;i<2*(from+duration)*fps-1;i++){
   const t=i/60
   ride.advance(t,diving)
   diving=ride.grounded?ride.course.at(ride.x).slope<0:ride.vy<0
-  const beat=rhythm(chart,t)
-  if(beat.nearest===nextBeat&&beat.distance<=.012){
+  if(demonstration(ride,t)){
     detail.boost(t,ride.boost(t))
-    nextBeat+=Math.max(4,2*ride.chargeBeats)
   }
   for(const event of ride.events.splice(0)){
     if(event.at>=from)log.events.push({time:event.at-from,kind:event.type})

@@ -1,7 +1,7 @@
 import { worldFor, type World } from './world.ts'
 import * as T from 'three'
 import { clamp, damp, lerp, randomStream, smooth } from '../math.ts'
-import type { Rhythm } from '../analysis.ts'
+import { scenePulse, type Rhythm } from '../analysis.ts'
 import type { Ride, RideEvent } from '../physics.ts'
 import type { Studio } from './studio.ts'
 import { Ocean, type View } from './ocean.ts'
@@ -101,8 +101,10 @@ class Lights {
     for(const a of marks) {
       if(k>=50) break
       const pulse=frame.pulse
-      l.setXYZ(k,a.x-r.x,a.y*frame.vertical+(a.strong?.57:.406),.015)
-      m.setXYZ(k,(a.strong?.99:.55)+.35*pulse,.66+.33*pulse,a.strong?3:2)
+      const note=a.beat===null
+      const lift=note?.29+.16*pulse:a.strong?.57:.406
+      l.setXYZ(k,a.x-r.x,a.y*frame.vertical+lift,.015)
+      m.setXYZ(k,(note?.35:a.strong?.99:.55)+.35*pulse,(.66+.33*pulse)*a.opacity,note?.09:a.strong?3:2)
       k++
     }
     this.motes.setDrawRange(0,k)
@@ -155,7 +157,7 @@ export class RideWorld {
     // Keep sudden lift events and viewport changes clear of the HUD.
     this.field= Math.max(this.field,Math.min(baseH,28.3/ratio))
     const cameraY=Math.max(this.follow,r.y*ys+2.99-this.field*.35)
-    const pulse=clamp((.26+.26*beat.confidence)*beat.pulse+.38*beat.hit+.29*beat.strong+.105*beat.release)*(reduced?.26:1)
+    const pulse=scenePulse(beat,reduced)
     this.tucked=damp(this.tucked,r.diving?1:0,r.diving?32:42,dt)
     this.thrust=damp(this.thrust,smooth(.0,.93,b),14,dt)
     this.bend=damp(this.bend,Math.exp(-8*(r.time-r.lastLand)),19,dt)
@@ -210,7 +212,7 @@ export class RideWorld {
     const pix=ratio/view.worldPerPixel
     this.drifters.update(r,view,dist,pix)
     this.wind.visible=!reduced&&(this.ocean.uniforms.wind.value>.065||view.boost>.035)
-    for(const evt of fx)if(!reduced||evt.type==='perfect')this.lights.add(evt)
+    if(!reduced)for(const evt of fx)this.lights.add(evt)
     this.lights.update(r,view,pix)
     const size=1.008+clamp((1.41-studio.ratio)*.65,0,.62)
     const angle=Math.atan(Math.tan(r.angle)*ys)

@@ -1,0 +1,377 @@
+{
+  "step": 0.002,
+  "method": "Charged press. The 2.0 tolerance and 2.1 grades use the same final clock. Fast means at least 123 BPM at full lock. Return includes either direction of a partial lock inside Beat. Inspect the response on both sides of each mode edge. Sample charge deadlines every 50 ms and at edges.",
+  "songs": [
+    {
+      "seconds": 105,
+      "stats": {
+        "fast": {
+          "samples": 51076,
+          "formerWindow": 30429,
+          "perfect": 7326,
+          "great": 6353,
+          "good": 6220,
+          "offbeat": 31177,
+          "flow": 0
+        },
+        "other": {
+          "samples": 0,
+          "formerWindow": 0,
+          "perfect": 0,
+          "great": 0,
+          "good": 0,
+          "offbeat": 0,
+          "flow": 0
+        },
+        "return": {
+          "samples": 530,
+          "formerWindow": 341,
+          "perfect": 101,
+          "great": 85,
+          "good": 105,
+          "offbeat": 239,
+          "flow": 0
+        },
+        "transition": {
+          "samples": 894,
+          "formerWindow": 522,
+          "perfect": 0,
+          "great": 0,
+          "good": 0,
+          "offbeat": 0,
+          "flow": 894
+        },
+        "free": {
+          "samples": 0,
+          "formerWindow": 0,
+          "perfect": 0,
+          "great": 0,
+          "good": 0,
+          "offbeat": 0,
+          "flow": 0
+        }
+      },
+      "edges": 1,
+      "maxChange": 0.003789234593625679,
+      "maxReduced": 0.00006552280000023808,
+      "recharges": 2101
+    },
+    {
+      "seconds": 99,
+      "stats": {
+        "fast": {
+          "samples": 47411,
+          "formerWindow": 28263,
+          "perfect": 6826,
+          "great": 5884,
+          "good": 5760,
+          "offbeat": 28941,
+          "flow": 0
+        },
+        "other": {
+          "samples": 0,
+          "formerWindow": 0,
+          "perfect": 0,
+          "great": 0,
+          "good": 0,
+          "offbeat": 0,
+          "flow": 0
+        },
+        "return": {
+          "samples": 542,
+          "formerWindow": 319,
+          "perfect": 77,
+          "great": 66,
+          "good": 150,
+          "offbeat": 249,
+          "flow": 0
+        },
+        "transition": {
+          "samples": 748,
+          "formerWindow": 428,
+          "perfect": 0,
+          "great": 0,
+          "good": 0,
+          "offbeat": 0,
+          "flow": 748
+        },
+        "free": {
+          "samples": 799,
+          "formerWindow": 511,
+          "perfect": 0,
+          "great": 0,
+          "good": 0,
+          "offbeat": 0,
+          "flow": 799
+        }
+      },
+      "edges": 2,
+      "maxChange": 0.000482102261015957,
+      "maxReduced": 0.00001743280000006224,
+      "recharges": 1982
+    },
+    {
+      "seconds": 90.75,
+      "stats": {
+        "fast": {
+          "samples": 36369,
+          "formerWindow": 21666,
+          "perfect": 5232,
+          "great": 4497,
+          "good": 4434,
+          "offbeat": 22206,
+          "flow": 0
+        },
+        "other": {
+          "samples": 7382,
+          "formerWindow": 4353,
+          "perfect": 1066,
+          "great": 911,
+          "good": 900,
+          "offbeat": 4505,
+          "flow": 0
+        },
+        "return": {
+          "samples": 463,
+          "formerWindow": 269,
+          "perfect": 69,
+          "great": 59,
+          "good": 161,
+          "offbeat": 174,
+          "flow": 0
+        },
+        "transition": {
+          "samples": 734,
+          "formerWindow": 437,
+          "perfect": 0,
+          "great": 0,
+          "good": 0,
+          "offbeat": 0,
+          "flow": 734
+        },
+        "free": {
+          "samples": 427,
+          "formerWindow": 276,
+          "perfect": 0,
+          "great": 0,
+          "good": 0,
+          "offbeat": 0,
+          "flow": 427
+        }
+      },
+      "edges": 2,
+      "maxChange": 0.0001652915408434201,
+      "maxReduced": 0.00001923879999989747,
+      "recharges": 1817
+    },
+    {
+      "seconds": 98.4,
+      "stats": {
+        "fast": {
+          "samples": 0,
+          "formerWindow": 0,
+          "perfect": 0,
+          "great": 0,
+          "good": 0,
+          "offbeat": 0,
+          "flow": 0
+        },
+        "other": {
+          "samples": 47306,
+          "formerWindow": 21974,
+          "perfect": 6823,
+          "great": 5748,
+          "good": 5892,
+          "offbeat": 28843,
+          "flow": 0
+        },
+        "return": {
+          "samples": 353,
+          "formerWindow": 145,
+          "perfect": 46,
+          "great": 37,
+          "good": 136,
+          "offbeat": 134,
+          "flow": 0
+        },
+        "transition": {
+          "samples": 708,
+          "formerWindow": 290,
+          "perfect": 0,
+          "great": 0,
+          "good": 0,
+          "offbeat": 0,
+          "flow": 708
+        },
+        "free": {
+          "samples": 833,
+          "formerWindow": 435,
+          "perfect": 0,
+          "great": 0,
+          "good": 0,
+          "offbeat": 0,
+          "flow": 833
+        }
+      },
+      "edges": 2,
+      "maxChange": 0.0014265684825855163,
+      "maxReduced": 0.00012904359999928866,
+      "recharges": 1970
+    },
+    {
+      "seconds": 96.2,
+      "stats": {
+        "fast": {
+          "samples": 42381,
+          "formerWindow": 25259,
+          "perfect": 6120,
+          "great": 5239,
+          "good": 5165,
+          "offbeat": 25857,
+          "flow": 0
+        },
+        "other": {
+          "samples": 0,
+          "formerWindow": 0,
+          "perfect": 0,
+          "great": 0,
+          "good": 0,
+          "offbeat": 0,
+          "flow": 0
+        },
+        "return": {
+          "samples": 1058,
+          "formerWindow": 643,
+          "perfect": 160,
+          "great": 132,
+          "good": 283,
+          "offbeat": 483,
+          "flow": 0
+        },
+        "transition": {
+          "samples": 1419,
+          "formerWindow": 870,
+          "perfect": 0,
+          "great": 0,
+          "good": 0,
+          "offbeat": 0,
+          "flow": 1419
+        },
+        "free": {
+          "samples": 3242,
+          "formerWindow": 1917,
+          "perfect": 0,
+          "great": 0,
+          "good": 0,
+          "offbeat": 0,
+          "flow": 3242
+        }
+      },
+      "edges": 4,
+      "maxChange": 0.0014828130198542289,
+      "maxReduced": 0.00005356399999995043,
+      "recharges": 1928
+    },
+    {
+      "seconds": 102,
+      "stats": {
+        "fast": {
+          "samples": 0,
+          "formerWindow": 0,
+          "perfect": 0,
+          "great": 0,
+          "good": 0,
+          "offbeat": 0,
+          "flow": 0
+        },
+        "other": {
+          "samples": 50136,
+          "formerWindow": 26639,
+          "perfect": 7220,
+          "great": 6189,
+          "good": 6126,
+          "offbeat": 30601,
+          "flow": 0
+        },
+        "return": {
+          "samples": 864,
+          "formerWindow": 485,
+          "perfect": 140,
+          "great": 117,
+          "good": 151,
+          "offbeat": 456,
+          "flow": 0
+        },
+        "transition": {
+          "samples": 0,
+          "formerWindow": 0,
+          "perfect": 0,
+          "great": 0,
+          "good": 0,
+          "offbeat": 0,
+          "flow": 0
+        },
+        "free": {
+          "samples": 0,
+          "formerWindow": 0,
+          "perfect": 0,
+          "great": 0,
+          "good": 0,
+          "offbeat": 0,
+          "flow": 0
+        }
+      },
+      "edges": 0,
+      "maxChange": 0,
+      "maxReduced": 0,
+      "recharges": 2040
+    }
+  ],
+  "totals": {
+    "fast": {
+      "samples": 177237,
+      "formerWindow": 105617,
+      "perfect": 25504,
+      "great": 21973,
+      "good": 21579,
+      "offbeat": 108181,
+      "flow": 0
+    },
+    "other": {
+      "samples": 104824,
+      "formerWindow": 52966,
+      "perfect": 15109,
+      "great": 12848,
+      "good": 12918,
+      "offbeat": 63949,
+      "flow": 0
+    },
+    "return": {
+      "samples": 3810,
+      "formerWindow": 2202,
+      "perfect": 593,
+      "great": 496,
+      "good": 986,
+      "offbeat": 1735,
+      "flow": 0
+    },
+    "transition": {
+      "samples": 4503,
+      "formerWindow": 2547,
+      "perfect": 0,
+      "great": 0,
+      "good": 0,
+      "offbeat": 0,
+      "flow": 4503
+    },
+    "free": {
+      "samples": 5301,
+      "formerWindow": 3139,
+      "perfect": 0,
+      "great": 0,
+      "good": 0,
+      "offbeat": 0,
+      "flow": 5301
+    }
+  }
+}

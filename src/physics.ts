@@ -1,4 +1,4 @@
-import { rhythm, type Chart } from './analysis.ts'
+import { rhythm, type Chart, type Rhythm } from './analysis.ts'
 import { Course } from './course.ts'
 import { MotionHistory } from './motion.ts'
 import { clamp, damp, lerp, smooth } from './math.ts'
@@ -8,7 +8,21 @@ export const STEP = 1 / 120
 const DIVE_PULL=2.24
 const liftScale=(span:number)=>clamp(2.18/span,.46,1.26)
 export const MAX_MULTIPLIER = 8
-export const hitWindow = (period:number) => Math.min(.145,period*.298)
+export type BoostGrade='perfect'|'great'|'good'|'flow'
+export type BoostVerdict=BoostGrade|'offbeat'|'charging'|'repeat'
+// A 39% total window on a steady fast track, with independent inner
+// grades. The cap keeps an extremely slow beat meaningful. During the
+// return from free timing, narrow the outer window gradually.
+export const hitWindow=(period:number,lock=1)=>
+  lerp(period*.501,Math.min(.125,period*.195),smooth(.86,1,lock))
+export function boostGrade(b:Pick<Rhythm,'mode'|'period'|'lock'|'distance'>):BoostGrade|'offbeat'{
+  if(b.mode!=='beat')return 'flow'
+  if(b.distance<=Math.min(.046,b.period*.072))return 'perfect'
+  if(b.distance<=Math.min(.083,b.period*.134))return 'great'
+  return b.distance<=hitWindow(b.period,b.lock)?'good':'offbeat'
+}
+export const boostTitle={perfect:'Perfect boost',great:'Great boost',good:'Good boost',flow:'Flow boost'}
+const bonus={perfect:36,great:18,good:0,flow:18}
 export type Feedback = 'smooth' | 'perfect' | 'miss' | 'boost' | 'offbeat' | 'drop' | 'jump'
 export interface RideEvent {
   type: Feedback
@@ -16,6 +30,7 @@ export interface RideEvent {
   y: number
   at: number
   points: number
+  grade?:BoostGrade
 }
 
 type Timeline=ReturnType<Course['timeline']>
@@ -57,6 +72,9 @@ export class Ride {
   boosts=0
   nextBoostBeat=0
   chargeBeats=1
+  readyAt=0
+  private chargedFrom=0
+  boostVerdict:BoostVerdict='charging'
   lastBoost=-100
   lastTrick=-100
   lastDrop=-100
@@ -108,8 +126,8 @@ export class Ride {
   get trickTime() { return this.time-this.lastTrick }
   get height() { return this.y-this.course.at(this.x).y }
 
-  private notify(type:Feedback, points=0) {
-    this.events.push({type,x:this.x,y:this.y,at:this.time,points})
+  private notify(type:Feedback,points=0,grade?:BoostGrade) {
+    this.events.push({type,x:this.x,y:this.y,at:this.time,points,grade})
   }
   private points(value:number) {
     const amount=Math.round(value)
@@ -117,19 +135,30 @@ export class Ride {
     return amount
   }
 
-  /** A short buffer rewards a tap just before the beat as well as a tap just after it. */
+  boostReady(at=this.time){return at+1e-6>=this.readyAt}
+  boostFill(at=this.time){
+    return this.boostReady(at)?1:clamp((at-this.chargedFrom)/Math.max(.001,this.readyAt-this.chargedFrom))
+  }
+  /** Use the sync-adjusted audio clock for both the tap and charge.
+   * In free timing a charged press succeeds anywhere on the wave. */
   boost(at=this.time) {
-    if (at-this.lastAttempt<.15) return false
+    if(!this.boostReady(at)){this.boostVerdict='charging';return false}
+    if(at-this.lastAttempt<.075){this.boostVerdict='repeat';return false}
     this.lastAttempt=at
-    const r=rhythm(this.chart,at)
-    if (r.nearest<this.nextBoostBeat) return false
-    if (r.distance > hitWindow(r.period)) {
+    const b=rhythm(this.chart,at)
+    const grade=boostGrade(b)
+    this.boostVerdict=grade
+    if(grade==='offbeat'){
       this.notify('offbeat')
       return false
     }
     this.boosts++
-    this.chargeBeats=this.course.recharge(r.nearest)
-    this.nextBoostBeat=r.nearest+this.chargeBeats
+    const next=this.course.chargeFrom(at,b.nearest)
+    this.chargeBeats=next.blend>0?next.count:0
+    this.nextBoostBeat=next.blend>0?next.beat:0
+    this.chargedFrom=at
+    const early=next.blend*hitWindow(rhythm(this.chart,next.time).period)
+    this.readyAt=Math.max(at+.25,next.time-early)
     this.lastBoost=this.time
     this.impulse=1
     // A horizontal kick preserves the player's landing line. A boost from the
@@ -146,7 +175,7 @@ export class Ride {
         this.vy+=1.3
       }
     }
-    this.notify('boost',this.points(70+Math.min(70,10*this.chain)))
+    this.notify('boost',this.points(70+bonus[grade]+Math.min(70,10*this.chain)),grade)
     return true
   }
   private fly(vy:number,vx:number) {

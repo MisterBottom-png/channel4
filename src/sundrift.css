@@ -236,7 +236,11 @@ h1,h2,h3, strong, b { line-height:1.12; }
 .pad b {font-weight:650;font-size:.81em;letter-spacing:.11em;text-transform:uppercase;text-shadow:0 1px 4px #040921;}
 kbd {font-family:inherit;font-weight:600; color:white; padding:.13em .48em .18em; border-radius:.4em; border:1px solid #b7c8e468; box-shadow:0 1px 0 #939fbd57; background:#253457a6;font-size:.85em;}
 .pad kbd {font-size:.79em; text-transform:uppercase; letter-spacing:.058em;}
-#boost span { color:#ffffff86;}
+#boost {min-width:6.96em;}
+#boost span {color:#ffffff86; transition:background-color .19s,border-color .22s,color .17s,box-shadow .16s;}
+#boost.available.flow span {color:#afffff; background-color:#103550d4; border-color:#85edf2aa;}
+#boost.flow.available i {border-color:#b5ffff;opacity:calc(var(--pulse) * .64 * var(--free));}
+#boost.flow span::before {filter:hue-rotate(133deg);}
 #boost span:before {content:"";position:absolute;inset:-.24em;background:conic-gradient(#ffbd43 var(--charge),#ffffff05 0deg);border-radius:50%;mask:radial-gradient(closest-side,transparent calc(100% - .26em),#000 calc(100% - .21em));}
 #boost.available span {color:#ffcb54; border-color:#ffb84560;}
 #boost.on-beat span {background:#572e37bd; color:#fff2aa; box-shadow:0 0 calc(.31em + var(--pulse) * 1.35em) #ffa5208c;}

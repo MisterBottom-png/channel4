@@ -36,7 +36,15 @@ const reviewView=(()=>{
     const peaks=waves.filter(x=>x.start>=0&&x.start<d)
     if(!peaks.length||peaks[0].start!==0)invalid()
     const sections=list(a.sections,65000,start),phrases=list(a.phrases,130000,start)
-    const beats=list(a.beats,950000,x=>x),bars=list(a.downbeats,250000,x=>x)
+    const timing=list(a.timing??[],250000,start,x=>['beat','free','transition'].includes(x.mode)&&between(x.end,x.start,d+.01))
+    const attacks=list(a.attacks??[],450000,point,x=>between(x.strength,0,1))
+    const gridAt=t=>{
+      let lo=0,hi=timing.length
+      while(hi-lo>1){let i=(lo+hi)>>1;if(timing[i].start<=t)lo=i;else hi=i}
+      return !timing.length||timing[lo].mode==='beat'
+    }
+    const beats=list(a.beats,950000,x=>x).filter(gridAt),bars=list(a.downbeats,250000,x=>x).filter(gridAt)
+    const notes=attacks.filter(a=>!gridAt(a.time))
     const check=log=>{
       const holds=list(log.holds,450000,start,x=>between(x.start,0,d+.1)&&between(x.end,x.start-.001,d+.1))
       const contacts=list(log.contacts,130000,point,x=>between(x.phase,-1.01,1.01)&&['perfect','smooth','miss'].includes(x.kind))
@@ -45,9 +53,13 @@ const reviewView=(()=>{
       return {holds,contacts,passes,clean,rate:holds.length*60/d,hold:holds.reduce((n,h)=>n+h.end-h.start,0),perfect:contacts.filter(x=>x.kind==='perfect').length}
     }
     const player=check(r),guide=check(p.reference)
-    const boosts=list(r.boosts,450000,point,x=>between(x.beat,-10,d+30)&&between(x.offset,-d-30,d+30)&&typeof x.accepted==='boolean')
+    const grades=['perfect','great','good','offbeat','flow','repeat','charging']
+    const boosts=list(r.boosts,450000,point,x=>typeof x.accepted==='boolean'&&
+      (!Object.hasOwn(x,'grade')||grades.includes(x.grade))&&
+      (between(x.beat,-10,d+30)&&between(x.offset,-d-30,d+30)||
+        ['flow','repeat','charging'].includes(x.grade)&&x.beat===null&&x.offset===null))
     const lifts=sections.filter(x=>x.launch&&x.start>=0&&x.start<d)
-    return {duration:d,title:obj.title.slice(0,130)||'Local song',beats,bars,phrases,lifts,peaks,waves,player,guide,boosts}
+    return {duration:d,gridAt,timing,notes,title:obj.title.slice(0,130)||'Local song',beats,bars,phrases,lifts,peaks,waves,player,guide,boosts}
   }
   function near(list,t,at=point){
     if(!list.length)return
@@ -68,13 +80,13 @@ const reviewView=(()=>{
     $('origin').textContent=local?'Local ride · in memory':'Scripted example · try the controls'
     $('sampleRide').hidden=!local
     $('runInfo').textContent=clockShort(d)+' · '+peaks.length+' crests · '+lifts.length+' launches · '+a.holds.length+' dive presses'
-    const boostMs=boosts.map(x=>Math.abs(1000*x.offset))
+    const boostMs=boosts.filter(x=>x.offset!==null&&x.grade!=='charging'&&x.grade!=='repeat').map(x=>Math.abs(1000*x.offset))
     const good=boosts.filter(x=>x.accepted).length
     stats('runStats',[
       ['Dives / min',num(a.rate),'Reference '+num(b.rate)],
       ['Clean landings',pair(a.clean,a.contacts.length),a.perfect+' perfect'],
       ['Hold time',pct(a.hold/d,0),'Reference '+pct(b.hold/d,0)],
-      ['Boosts fired',boosts.length?pair(good,boosts.length):'0',boosts.length?num(median(boostMs),0)+' ms median beat error':'No attempts']])
+      ['Boosts fired',boosts.length?pair(good,boosts.length):'0',boostMs.length?num(median(boostMs),0)+' ms median beat error':boosts.length?'No graded taps':'No attempts']])
     const contact=x=>({at:x.time,kind:titleOf(x.kind),main:ratioText(x.phase),other:(()=>{
       const v=near(b.contacts,x.time)
       return v&&Math.abs(v.time-x.time)<1.1?ratioText(v.phase):'—'
@@ -97,12 +109,12 @@ const reviewView=(()=>{
     const definitions=[
       ['landing','Landings','Down the face','Reference',a.contacts.map(contact)],
       ['miss','Misses','Down the face','Reference',a.contacts.filter(x=>x.kind==='miss').map(contact)],
-      ['boost','Boost attempts','Beat timing','Nearest beat',boosts.map(x=>({at:x.time,kind:x.accepted?'Fired':'Unused',main:dt(1000*x.offset),other:clock(x.beat)}))],
+      ['boost','Boost attempts','Beat timing','Nearest beat',boosts.map(x=>({at:x.time,kind:x.grade?titleOf(x.grade):x.accepted?'Fired':'Unused',main:x.offset===null?'No grade':dt(1000*x.offset),other:x.beat===null?'—':clock(x.beat)}))],
       ['lift','Launches','Crest timing','Next landing',lifts.map(lift)],
       ['dive','Dive presses','Held for','Vs. reference',a.holds.map(dive)],
       ['cross','Crossings','Crest timing','Reference',a.passes.map(passed)],
       ['wave','Scheduled crests','Wave length','Nearest beat',peaks.map(x=>{
-        const beat=near(run.beats,x.start,z=>z)
+        const beat=run.gridAt(x.start)?near(run.beats,x.start,z=>z):undefined
         return {at:x.start,kind:'Crest',main:num(x.end-x.start,2)+' s',other:beat===undefined?'—':dt(1000*(x.start-beat))}
       })]
     ]
@@ -203,6 +215,11 @@ const reviewView=(()=>{
       ctx.fillStyle=i%2?'#9c7ee858':'#615baf64';ctx.fillRect(a,h*.11,Math.max(1,b-a-1),h*.08)
       if(b-a>27)text((a+b)*.5,h*.15,String(i+1),'#ddd5ff','center')
     }
+    for(const s of run.timing)if(s.mode!=='beat'&&s.end>=t0&&s.start<=t1){
+      ctx.fillStyle=s.mode==='free'?'#38e6c11f':'#9f97ff23'
+      ctx.fillRect(X(s.start),h*.204,X(s.end)-X(s.start),h*.09)
+    }
+    for(const n of run.notes)if(inView(n.time))line(X(n.time),(.275-.049*n.strength)*h,X(n.time),.285*h,mint,1.3)
     for(const t of run.beats)if(inView(t)){
       const x=X(t);line(x,.24*h,x,.283*h,'#91abcd7d',Math.min(1.7,width/span*.04))
     }
@@ -244,7 +261,7 @@ const reviewView=(()=>{
       }
       for(const x of log.contacts)if(inView(x.time))disc(X(x.time),y0,x.kind==='miss'?'#ff84a9':'#f6fbff',small?3.6:4.65)
     }
-    for(const x of run.boosts)if(inView(x.time))disc(X(x.time),.92*h,x.accepted?gold:'#768ab1',4)
+    for(const x of run.boosts)if(inView(x.time))disc(X(x.time),.92*h,x.accepted?x.grade==='flow'?mint:gold:'#768ab1',4)
     const x=X(entry.at)
     line(x,h*.092,x,h*.982,'#ffffffdb',1.35)
     ctx.restore()

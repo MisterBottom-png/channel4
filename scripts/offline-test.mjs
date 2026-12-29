@@ -110,6 +110,11 @@ try{
  assert.match(map,/neural|hybrid|fusion/i)
  await pick(p,'#close')
  await pick(p,'#start')
+ await p.waitForSelector('#overlay[data-type="results"], #overlay [data-action="quiet"]')
+ if(await p.locator('[data-action="quiet"]').isVisible()){
+   await snap(p,'offline-audio-error')
+   throw Error('No audio output for the offline ride. Check the browser audio device.')
+ }
  await p.waitForSelector('#overlay[data-type="results"]')
  await pick(p,'#review')
  await p.waitForSelector('#run-summary')

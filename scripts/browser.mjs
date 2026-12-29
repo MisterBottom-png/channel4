@@ -239,12 +239,24 @@ async function check(kind){
       // Locator actionability checks wait for several WebGL frames. On a
       // software-rendered test machine those can outlast an entire song.
       // Locate the stable HUD buttons together and send real touch events.
-      const pads=await p.evaluate(()=>['#dive','#boost','#pause'].map(s=>{
-        const {x,y,width,height}=document.querySelector(s).getBoundingClientRect()
-        return [x+width/2,y+height/2]
-      }))
-      for (const [x,y] of pads){await p.touchscreen.tap(x,y);await inputs(false)}
+      const pads=await p.evaluate(()=>{
+        // Capture the state at each release, after the game's own handler.
+        // Round trips between taps can cost several rendered frames.
+        window.padEvents=[]
+        const record=event=>{
+          if(event.pointerType!=='touch')return
+          window.padEvents.push(document.getElementById('dive').getAttribute('aria-pressed'))
+          if(window.padEvents.length===3)removeEventListener('pointerup',record)
+        }
+        addEventListener('pointerup',record)
+        return ['#dive','#boost','#pause'].map(s=>{
+          const {x,y,width,height}=document.querySelector(s).getBoundingClientRect()
+          return [x+width/2,y+height/2]
+        })
+      })
+      for(const [x,y] of pads)await p.touchscreen.tap(x,y)
       await shown('[data-action="resume"]')
+      assert.deepEqual(await p.evaluate(()=>window.padEvents),['false','false','false'])
       await pick('[data-action="home"]')
       await done()
       // Simulate an older browser with no WASM, without changing Web Audio.

@@ -6,7 +6,7 @@ const fs=require('node:fs')
 const personal=process.env.PERSONAL
 const src='../src/'
 const {Ride}=require(src+'physics.ts')
-const {rhythm}=require(src+'analysis.ts')
+const {demonstration}=require('./showcase.ts')
 const opt=process.argv.slice(2)
 const [name,...args]=opt, [width=960,height=540,fps=30,from=0,duration=8,trackIndex=0,character=0,skip=1]=args.map(Number)
 const dir=name
@@ -48,7 +48,7 @@ fixture(async(p)=>{
   })
   await p.waitForSelector('#hud:visible')
   await p.evaluate(()=>new Promise(r=>window.originalFrame(()=>window.originalFrame(r))))
-  let nextBeat=2, diving=false
+  let diving=false
   const queue=[]
   const inputs=[],telemetry=[]
   let lastFrame=-1
@@ -62,11 +62,9 @@ fixture(async(p)=>{
       if(want!==diving) {
         queue.push([before,'Space',want]);inputs.push({at:before,hold:want}); diving=want
       }
-      const beat=rhythm(data,before)
-      if(beat.nearest===nextBeat&&beat.distance<=.012){
+      if(demonstration(ride,before)){
         queue.push([before,'ShiftLeft',true],[before,'ShiftLeft',false])
         ride.boost(before)
-        nextBeat+=Math.max(4,2*ride.chargeBeats)
       }
       lastFrame=i
     }

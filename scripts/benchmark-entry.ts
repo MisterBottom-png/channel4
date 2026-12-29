@@ -51,6 +51,7 @@ async function runFile(quick=false,exportChart=false){
     const r=new Ride(chart)
     const frames=Math.ceil(duration*60)
     const peaks=r.course.arcs.filter(a=>a.dy<0&&a.start>=0&&a.start<duration)
+    const grades:Record<string,number>={}
     let target=0,lastPress=false,buttons=0,held=0,boostRequests=0,lift=false
     const crossings:number[]=test==='apex'?passes:[]
     const airborne:number[]=[]
@@ -59,18 +60,25 @@ async function runFile(quick=false,exportChart=false){
     for(let i=0;i<frames;i++) {
       const t=i/60
       const beat=rhythm(chart,t)
-      if(test==='boost'&&beat.nearest>=r.nextBoostBeat&&beat.distance<.009){r.boost(t);boostRequests++}
-      if(test==='random'&&rng()<.023){r.boost(t);boostRequests++}
+      const ready=r.boostReady?.(t)??(beat.nearest>=r.nextBoostBeat)
+      const untimed=beat.mode&&beat.mode!=='beat'
+      if(test==='boost'&&ready&&(untimed||beat.distance<.009)||test==='random'&&rng()<.023){
+        r.boost(t)
+        boostRequests++
+        if(r.boostVerdict)grades[r.boostVerdict]=(grades[r.boostVerdict]||0)+1
+        if(untimed&&r.boostVerdict==='offbeat')throw Error('Free tap graded against the grid')
+      }
       const old=r.x,oldTime=r.time,oldAir=r.air
       const delta=target<peaks.length?(r.course.arc?.(peaks[target].index)??peaks[target]).x-r.x:0
-      const press=policy(r)
-      if(press)held++
-      if(press!==lastPress){
-        if(press)buttons++
-        if(test==='apex')(press?presses:releases).push(r.time)
-        lastPress=press
+      r.advance((i+1)/60,policy(r))
+      // Only a processed physics step can add a hold. The recording can
+      // end partway through a frame, before the next 120 Hz update.
+      if(r.diving)held+=r.time-oldTime
+      if(r.diving!==lastPress){
+        if(r.diving)buttons++
+        if(test==='apex')(r.diving?presses:releases).push(oldTime)
+        lastPress=r.diving
       }
-      r.advance((i+1)/60,press)
       for(const e of r.events)if(e.type==='drop'){
         if(test==='apex')triggers.push(e.at)
         lift=true
@@ -99,18 +107,25 @@ async function runFile(quick=false,exportChart=false){
       r.events.length=0
     }
     if(Math.abs(r.time-duration)>=STEP+.00001||drift>=26||air>=43)throw Error('Run outside limits')
+    if(test==='apex'&&plan.reference?.holds){
+      const recorded=plan.reference.holds
+      if(presses.length!==recorded.length||recorded.some((h,i)=>h.start!==presses[i]||h.end!==(releases[i]??duration)))
+        throw Error('Preflight and board inputs diverged')
+    }
     if(test==='apex'&&(r.smoothLandings!==plan.checked.landings||r.misses))throw Error('Reference route failed')
     if((test==='idle'||test==='held') && chart.tracking && r.score!==0)
       throw Error('Unexpected passive score at '+duration+' seconds with '+test+': '+r.score)
     if(test==='boost'&&duration>39&&r.boosts<3)throw Error('Could not boost')
-    policiesDetail[test]={score:r.score,smooth:r.smoothLandings,miss:r.misses,perfect:r.perfect,
-      best:r.bestChain,boosts:r.boosts,boostRequests,presses:buttons,heldSeconds:held/60,
+    policiesDetail[test]={grades,score:r.score,smooth:r.smoothLandings,miss:r.misses,perfect:r.perfect,
+      best:r.bestChain,boosts:r.boosts,boostRequests,presses:buttons,heldSeconds:held,
       crossings,airborne,landings,completed:duration-r.time<STEP+.00001}
     play[test]=r.smoothLandings+'/'+r.contacts
   }
   return {
     tracking:chart.tracking?{path:chart.tracking.path,neural:chart.tracking.neural,
-      quality:chart.tracking.quality,agreement:chart.tracking.agreement}:null,
+      quality:chart.tracking.quality,agreement:chart.tracking.agreement,decisions:chart.tracking.decisions}:null,
+    timing:chart.timing,attacks:chart.attacks,
+    sources:plan.peaks.filter(w=>w.start>=0&&w.start<duration).map(w=>w.source),
     duration,bpm,ms,tempo:[percentile(tempi,.1),percentile(tempi,.9)],pulse:chart.pulseConfidence,
     beats:tempo.map(t=>t.time),downbeats:[...chart.downbeats],meter:meter?meter.numerator+'/'+meter.denominator:null,
     bars:chart.bars.map(b=>[b.start,b.end,b.meter.numerator+'/'+b.meter.denominator]),

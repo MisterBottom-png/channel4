@@ -3,6 +3,7 @@ import { beatIndex, type Chart } from './analysis.ts'
 import { clamp, lerp, randomStream, TAU } from './math.ts'
 import { knot, move, type Knot } from './swell.ts'
 import { terrain } from './terrain.ts'
+import { beatMix, lockAt } from './music/timing.ts'
 import { indexAt } from './music/curves.ts'
 
 /** One continuous cosine arc from a peak to a trough, or a trough to a peak. */
@@ -41,7 +42,10 @@ function shape(arc: Arc, x: number): Contact {
   return {y:arc.y+arc.dy*a,slope,velocity,curvature:.5*arc.dy*k*k*c,progress:phase,arc}
 }
 
+type Light={time:number;x:number;strong:boolean;beat:number|null;opacity:number}
+
 export class Course {
+  private lights:Light[]=[]
   readonly arcs: Arc[] = []
   readonly chart: Chart
   readonly tide:Tide
@@ -79,6 +83,7 @@ export class Course {
     }
     const last=this.arcs[this.arcs.length-1]
     add(last.x+last.dx,last.y+last.dy,last.end,true)
+    this.placeLights()
   }
 
   /** No per-frame pass over the entire song. Only evaluate the arcs a
@@ -141,28 +146,58 @@ export class Course {
     return Math.max(1,(until-beats[i]<beats[i+1]-until?i:i+1)-beat)
   }
 
-  /** Beat positions are used to place the little navigation lights on the lip. */
+  /** One local swell between boosts. Only a confident pulse at both
+   * ends may snap the charge to a beat. Once earned it cannot drain when
+   * the music changes mode or tempo. */
+  chargeFrom(t:number,nearest:number){
+    const c=this.chart
+    const until=t+this.timeline(t).span
+    if(Math.min(lockAt(c,t),lockAt(c,until))<.86)return {time:until,blend:0,count:0,beat:0}
+    const count=this.recharge(nearest),i=nearest+count
+    const agree=Math.min(lockAt(c,t),lockAt(c,until),lockAt(c,c.beats[i]))
+    const blend=agree<=.86?0:clamp((agree-.86)/.14)
+    const time=lerp(until,c.beats[i],blend)
+    return {time,blend,count,beat:i}
+  }
+
+  private placeLights(){
+    const c=this.chart
+    const place=(time:number,strong:boolean,beat:number|null,opacity:number)=>{
+      if(opacity<.012||time>=c.duration)return
+      this.lights.push({time,x:this.timeline(time).x,strong,beat,opacity})
+    }
+    for(let i=0;i<c.tempo.length;i++){
+      const t=c.beats[i],k=indexAt(c.downbeats,t+.014)
+      const strong=c.downbeats.length>0&&Math.abs(c.downbeats[k]-t)<.015
+      const w=beatMix(lockAt(c,t))
+      place(t,strong,i,w*w)
+    }
+    // A group can start between two pulses in asymmetric meter.
+    for(const bar of c.bars)if(!Number.isInteger(bar.beat)){
+      const w=beatMix(lockAt(c,bar.start))
+      place(bar.start,true,bar.beat,w*w)
+    }
+    // Dim, round motes at independent entrances replace the diamonds.
+    for(const a of c.attacks??[]){
+      const w=1-beatMix(lockAt(c,a.time))
+      place(a.time,false,null,w*w*(.33+.52*a.strength))
+    }
+    this.lights.sort((a,b)=>a.x-b.x)
+    this.lastTimingArc=0
+  }
   markers(from:number,to:number) {
-    const arc=this.arcAt(from)
-    const beats=this.chart.beats
-    const result:{x:number;y:number;strong:boolean;beat:number}[]=[]
-    for(let i=beatIndex(beats,arc.start); i<beats.length; i++) {
-      const x=this.timeline(beats[i]).x
-      if(x>to) break
-      if(x>=from){
-        const {downbeats}=this.chart
-        const k=indexAt(downbeats,beats[i]+.014)
-        const strong=downbeats.length>0&&Math.abs(downbeats[k]-beats[i])<.015
-        result.push({x,y:this.at(x).y,strong,beat:i})
-      }
+    const lights=this.lights
+    let a=0,b=lights.length
+    while(a<b){
+      const k=(a+b)>>1
+      if(lights[k].x<from)a=k+1
+      else b=k
     }
-    // Odd groupings can put the first accent halfway between pulses.
-    for(const bar of this.chart.bars){
-      if(Number.isInteger(bar.beat)||bar.start<arc.start)continue
-      const x=this.timeline(bar.start).x
-      if(x>to)break
-      if(x>=from)result.push({x,y:this.at(x).y,strong:true,beat:bar.beat})
+    const result:(Light&{y:number})[]=[]
+    for(let i=a;i<lights.length&&lights[i].x<=to;i++){
+      const m=lights[i]
+      result.push({...m,y:this.at(m.x).y})
     }
-    return result.sort((a,b)=>a.x-b.x)
+    return result
   }
 }

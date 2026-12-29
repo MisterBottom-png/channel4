@@ -97,7 +97,7 @@ export class Ocean {
     zenith:{value:new T.Color()},midSky:{value:new T.Color()},horizonColor:{value:new T.Color()},
     keyLight:{value:new T.Color()},climate:{value:new T.Vector4()},orbit:{value:new T.Vector4()},
     weather:{value:new T.Vector4()},tideProgress:{value:0},wind:{value:0},
-    tint:{value:0},meter:{value:6},intensity:{value:1},boost:{value:0},
+    tint:{value:0},intensity:{value:1},boost:{value:0},
     surf:{value:new T.Color()},deep:{value:new T.Color()},glint:{value:new T.Color()},
   }
 
@@ -153,14 +153,13 @@ export class Ocean {
     u.energy.value=beat.energy
     u.treble.value=beat.sparkle
     u.intensity.value=frame.reduced?.32:1
-    u.barAccent.value=beat.strong*u.intensity.value
+    u.barAccent.value=frame.reduced?0:beat.strong
     u.tension.value=beat.tension
     u.lift.value=beat.release
     u.anticipation.value=beat.anticipation
     u.melodic.value=beat.contour
     u.bloom.value=frame.reduced?0:Math.max(.45*beat.release,Math.exp(-2.6*(r.time-r.lastDrop)))
     u.boost.value=frame.boost
-    u.meter.value=beat.period*r.course.timeline(r.time).pace
     u.aspect.value=w/frame.height
     u.horizon.value=frame.horizon
     u.riderHeight.value=r.height

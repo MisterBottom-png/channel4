@@ -1,6 +1,7 @@
+import { lockAt } from './music/timing.ts'
 import { analyze, type Chart } from './analysis.ts'
 import { Ride, STEP } from './physics.ts'
-import { terrain, type Plan } from './terrain.ts'
+import { CROSSING_LIMIT, terrain, type Plan } from './terrain.ts'
 
 /** Run the same 120 Hz integrator used by the game. The reference rider
  * presses on the downhill face and dives again at the apex. No corrective
@@ -8,6 +9,12 @@ import { terrain, type Plan } from './terrain.ts'
 function verify(chart:Chart,plan:Plan) {
   const ride=new Ride({...chart,plan})
   const arcs=ride.course.arcs
+  for(const w of plan.peaks){
+    if(w.start<0||w.start>=chart.duration)continue
+    const q=lockAt(chart,w.start)
+    if((w.source==='bar'||w.source==='beat')&&q<=.14)return 'Untrusted clock in a free passage'
+    if(w.source==='attack'&&q>=.86)return 'Free note in a locked passage'
+  }
   for(let i=0;i<arcs.length;i++){
     const a=arcs[i]
     if(!(a.dx>7&&a.end>a.start&&Math.abs(a.dy/a.dx)<.695))return 'Unsafe crest geometry'
@@ -25,12 +32,15 @@ function verify(chart:Chart,plan:Plan) {
   for(let frame=1;frame<=Math.ceil(chart.duration*60);frame++){
     const dive=ride.grounded?ride.course.at(ride.x).slope<0:ride.vy<0
     const target=peaks[crossings],prevTime=ride.time
-    if(dive!==ride.diving){
-      if(dive)reference.holds.push({start:prevTime,end:chart.duration})
-      else reference.holds.at(-1)!.end=prevTime
-    }
+    const wasDiving=ride.diving
     const before=target?ride.course.arc(target.index).x-ride.x:0
     ride.advance(frame/60,dive)
+    // The final fraction of an audio frame may contain no physics step.
+    // Log the input the board processed, using the start of that step.
+    if(ride.diving!==wasDiving){
+      if(ride.diving)reference.holds.push({start:prevTime,end:chart.duration})
+      else reference.holds.at(-1)!.end=prevTime
+    }
     if(target){
       const after=ride.x-ride.course.arc(target.index).x
       if(after>=0){
@@ -61,7 +71,7 @@ function verify(chart:Chart,plan:Plan) {
   plan.reference=reference
   plan.checked={landings,misses,maxDrift,maxHeight,crossings,maxError,maxSlope,opportunities}
   if(chart.duration-ride.time>STEP+.00001)return 'Incomplete run'
-  if(maxError>.07||crossings<peaks.length&&peaks[crossings].start<chart.duration-.07)return 'Crest timing outside tolerance'
+  if(maxError>CROSSING_LIMIT||crossings!==peaks.length)return 'Crest timing outside tolerance'
   if(maxSlope>1.075)return 'Excessive moving slope'
   // A musical lift deliberately skips one face. Check every other
   // completed descent instead of imposing a minimum tap rate.
@@ -92,7 +102,7 @@ export function preflight(chart:Chart):Chart {
   }
   // An extremely dense or unusual series of lifts may fail the reference
   // route. Keep the detection results and visual cues while taking out
-  // compulsory jumps. Navigation still follows the measured pulse.
+  // compulsory jumps. Keep the same confidence and attack curves.
   const safe={...chart,sections:chart.sections.map(s=>({...s,launch:false}))}
   for(const smoothing of [1,2]){
     const result=accepted(safe,terrain(safe,smoothing),true)

@@ -3,7 +3,9 @@ import { corroborate } from './locking.ts'
 import type { Features } from './features.ts'
 import { HZ, blur, mean, percentile, peak } from './curves.ts'
 
-const LOW=54, HIGH=224, STATES=HIGH-LOW+1
+// Include long two-second beats in the same tempo path as faster music.
+// At 28 BPM even a 9.3 s window can still see four coherent attacks.
+const LOW=28, HIGH=224, STATES=HIGH-LOW+1
 const HOP=Math.round(HZ*1.25)
 const period=(bpm:number)=>60*HZ/bpm
 export interface TempoPoint {
@@ -72,7 +74,11 @@ function localScores(signal:Float32Array,center:number){
     const parity=clamp((halfway-.69*Math.max(.065,fundamental))/.11)
     evidence-=.84*parity*Math.max(0,halfway)*clamp((p-49)/15)
     const prior=Math.abs(Math.log(bpm/119))
-    scores[j]=evidence*(1-.17*prior)-.04*prior
+    // At very long lags a whole bar can dominate a short, busy window.
+    // Penalise weak long-period coincidences. Strong sparse attacks can
+    // overcome this prior and the slow-level check handles quiet divisions.
+    const longLag=clamp((p-period(54))/33)
+    scores[j]=evidence*(1-.17*prior)-.04*prior-.24*longLag*clamp(1.48-fundamental*1.35)
   }
   return scores
 }
@@ -159,6 +165,32 @@ function align(support:Float32Array,map:ReturnType<typeof tempogram>) {
   })
 }
 
+/** A quiet subdivision in a very slow passage can reach almost the same
+ * peak as the main attack after onset whitening. Ask the unwhitened
+ * envelopes whether alternate pulses consistently carry the energy.
+ * Require agreement in both halves, including during a gradual ritardando. */
+function slowLevel(f:Features,frames:number[]) {
+  if(frames.length<18)return frames
+  const gap=60*(frames.length-1)*HZ/(frames.at(-1)!-frames[0])
+  if(gap<56||gap>=108)return frames
+  const size=frames.map(k=>{
+    const t=k/HZ
+    return .55*peak(f.loudness,t,.04,.08)+.30*peak(f.energy,t,.04,.13)+.15*peak(f.bass,t,.05,.09)
+  })
+  let first=0,last=0,all=0
+  for(let i=1;i<size.length-1;i+=2){
+    const base=frames[i+1]-frames[i-1]
+    if(Math.abs((frames[i]-frames[i-1])/base-.5)>.09)return frames
+    const even=Math.min(size[i-1],size[i+1]),odd=size[i]
+    const direction=even>.16&&odd<.47*even?1:odd>.16&&Math.max(size[i-1],size[i+1])<.47*odd?-1:0
+    if(i*2<frames.length)first+=direction
+    else last+=direction
+    all++
+  }
+  if(Math.abs(first+last)<.8*all||first*last<=0||Math.min(Math.abs(first),Math.abs(last))<.32*all)return frames
+  return frames.filter((_,i)=>i%2===Number(first<0))
+}
+
 export function pulses(f:Features):Pulse {
   const {white,support}=attacks(f)
   const start={map:tempogram(white),support}
@@ -166,12 +198,13 @@ export function pulses(f:Features):Pulse {
   const enhanced=corroborate(f,base,start)
   const map=enhanced.map
   let frames=enhanced===start?base:align(enhanced.support,map)
+  frames=slowLevel(f,frames)
   const onsetStrength=frames.map(t=>peak(f.onset,t/HZ,.03,.046))
   const level=mean(onsetStrength)
   let confidence=frames.map((t,i)=>map.certainty(t)*(.43+.57*clamp(onsetStrength[i]/Math.max(.09,level))))
   if(mean(confidence)<.042||f.duration<1.6){
-    // No reliable pulse. Use a neutral time grid only for navigation and
-    // boost timing. Its zero confidence prevents it inventing bars or accents.
+    // No reliable pulse. Use a neutral time grid for navigation.
+    // Its zero confidence prevents it inventing bars or accents.
     frames=Array.from({length:Math.max(1,Math.ceil(f.duration*2))},(_,i)=>i*HZ/2)
     confidence=frames.map(()=>0)
   }

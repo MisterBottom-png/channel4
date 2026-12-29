@@ -1,0 +1,3715 @@
+{
+  "method": "One-to-one matching in audio seconds. No level, phase or time adjustment. See TIMING.md for cohorts and tolerances.",
+  "before": {
+    "pipeline": {
+      "src/analysis.ts": "b810f6c3aa4e0f0802cae3e72b93a43397830095931267d9dcf382e8efed384c",
+      "src/analyzer.worker.ts": "7fc5dee2aceebbb50286ac353ebd0380d4b10b48644b73cbedc088271734b0e8",
+      "src/audit.ts": "c9d75d2c59ad63bba7d7ccec540263b4e5b25c3f29f0a598ad315e52742cb178",
+      "src/beat.worker.ts": "99a9e1a2b5dbbd121132850105889f70fe4f8caba60efab3d92447351349f4f2",
+      "src/catalog.ts": "5d7342adc3f684c6c8530277601a2077ee658e4f38449d6fb670aaa65c9e49c4",
+      "src/course.ts": "433c4c444c875046dd74686cfb71a09d3b9dd9247c9c3e825210b210a9cc96ca",
+      "src/flow.ts": "1f39bd092271841c3a07a17d6ae7a055cad741886048fa18b2bbfd3be02868bb",
+      "src/interface.ts": "070e0cd057ba0253dba2dd7533c6a22ab09d9b53782dee245e3f71dce6eb906d",
+      "src/main.ts": "d527dcf27895a818a8ff9a714bb76d0f4e51163a62fb0f7461651e5c9345ba41",
+      "src/math.ts": "a1e8d1925ca49d4a6ef2eaa72c8e4d474415225615990aa8249251c3bc235f29",
+      "src/motion.ts": "65739fde8e4e2929208df2edee735901a957e5f6d2f33eb9d44ae8b93036acc8",
+      "src/output-clock.ts": "96943960c9b6f68214e17df2a6896ab048d6b59a310d09a03cd4c7e7784a52d7",
+      "src/physics.ts": "9597be643e11a4e07fa8e95ffb362e655c7325ea3dbd830b36411d44d49b49f5",
+      "src/prepare.ts": "841c131f783dd14dc9683cd5300371c09ce1c7e421c3c59e02889f3189631b9f",
+      "src/ride-log.ts": "4d9ebc3b6a634ac165c7807bb70effa9e27891debd82d0b9b082c211985d822d",
+      "src/song-map.ts": "f75953f5398f1c7d80a0e9f5c4a8c916b69362e0413725362d323f43cae827b0",
+      "src/song-plot.ts": "9db87c8b4ed5af09771b0b347d997d124ea0488aa56d7c364eb2268bc8efc97d",
+      "src/sound.ts": "8dd90edc40a20145daa731cd3a19d2e0e8920404e83e939b9cff02abcb8e2181",
+      "src/spectrum.ts": "d59c94c6519c31eaef4fce9284393e6bed1bb0504db54db5992260d2c7494c40",
+      "src/swell.ts": "5a5c3a0e5da9f54fbb51add041adc9ac27fd1b010a502d95ce88a081510cb902",
+      "src/sync-panel.ts": "38d6849b83e8e538091c4c708852d2c62a5a8e59479a981ded154fcd43613322",
+      "src/terrain.ts": "d26a7bf32263b70389b03f921d88d4e7c9ca5d2f5cdee7352a08b2fd7a5d01a2",
+      "src/music/beat-model.ts": "b6d1139366f479522db9d3450a1e9940a5a74bd9951246cb02ea5512b8b2504d",
+      "src/music/boundary.json": "199a5da421bcc3f7c186ed4016304ba76705ac77ccd07268c82f8bfb00794a96",
+      "src/music/context.ts": "d2dc9469770b5790297c2348f1ff990770b812ab3d2a6f54045f953e41321ef2",
+      "src/music/curves.ts": "d129761ca5a9ec0290ae3ba7c7c0c1db6acae9c5dc7d2cde30e147bb10bcaafe",
+      "src/music/features.ts": "4b7c611ba1cd8a8aa313f4be6eef85239351baf998ca3552b545542e1b50dad7",
+      "src/music/form-input.ts": "43493287871b0a4d0b3789ded63840d796730ac26c6caea11b25c69a1d8cd080",
+      "src/music/form-model.ts": "5a40b083b0b1674ec292f723922e1866a6100eeeda15b045d60963d655d862fb",
+      "src/music/form.ts": "1af71ecbce1f3ea09b46e4deee13609074e3618dbbe08c3e8662076d91e5b54f",
+      "src/music/identity.ts": "a6543da798c194c7251a658beffc1125a345cc6467ef6d7396849b210de90091",
+      "src/music/inference.ts": "67e5217e5236b8730489f858625c8649405e9f37e97bdc3ecee00bbc1b2bb9e7",
+      "src/music/infill.ts": "00e4b334d25b686530d548eca729422475c9dc7e47747fdb0d844585a06d4e04",
+      "src/music/input.ts": "fe7c76b8ccb8559d828e81f6b5586243b1b8ac4ccb2d257d2bfb1eb3cbd2a2d3",
+      "src/music/locking.ts": "9ac364fada45a692e65d671a5758badd36602a42a20288a7b12d9a2fa3a2bd4c",
+      "src/music/measure.ts": "fbf4c7c287f43aabbbc08ed5416cd760a3d673ddc62d19b066b92c0af30f7e2e",
+      "src/music/mel.ts": "3ef2bbbc17e768da1da9155bbbf0b8343dac4185fb70fb59f83d4301c8b8984c",
+      "src/music/mp3.ts": "d9f13c1771af94c976ca818d5ca91470dbf08ef930bb88c42a0b96a50a10da11",
+      "src/music/pulse.ts": "c03132604e88a799b416dc37b4e3eb6f0440779286554ca970e4ced5d1c302cf",
+      "src/music/recurrence.ts": "bcc4184c4218d7a453d3c2b5b21492b7c230a84d0d51e1fc92d70b34ece8a40d",
+      "src/music/structure.ts": "db6a590a65835f310b6e204676d10d5ddccd32798601fb2ac80f71c69afb33c8",
+      "src/music/tracker.ts": "e8de78bda444171c34bb0190d2c4843a5cbc6509982da4d86bd5c920ba6b64c7",
+      "engine/beat.wasm": "66bc13cb6c84138bb09c060a8c5fd6e205861fd98d8302f59b8ddfe4101a0430",
+      "engine/filter.bin": "65387722598d206ba1bd739c79bf8b9821592558b53875d85c5d0abac7079f63",
+      "engine/library.bin": "8b8c768d19f513b22f2948e667965debda4fd6655f281f18d3bd1ae5fa066871",
+      "engine/library.json": "6becc1b5bdddf3279a2d60409ff7ce0b1b48c4ef436e5c37ee9ec507a9610e98",
+      "engine/small0-a.bin": "f137f5f5aae98ce10bef096e2422848ee550ae26605eec9b121dbdef4bdae2d1",
+      "engine/small0-b.bin": "6f65abdd8e311a517107c485fb1d5cfbd69e7ca2ba569f0980a143708cf8a973"
+    },
+    "browser": "156.0.8078.79"
+  },
+  "after": {
+    "pipeline": {
+      "src/analysis.ts": "bfc0582a2ab3c2898c9075b5f6b74b769118addc6acb8a2314d7b1f16561a38a",
+      "src/analyzer.worker.ts": "7fc5dee2aceebbb50286ac353ebd0380d4b10b48644b73cbedc088271734b0e8",
+      "src/audit.ts": "f79d0f764cb5a693708686dab28f6adca86d09114838d1953f06c06176348ec6",
+      "src/beat.worker.ts": "99a9e1a2b5dbbd121132850105889f70fe4f8caba60efab3d92447351349f4f2",
+      "src/catalog.ts": "5d7342adc3f684c6c8530277601a2077ee658e4f38449d6fb670aaa65c9e49c4",
+      "src/course.ts": "80e76a23292f064ad88f48f6c8b7ab38f0f951fd2d8d9a0086b4c110f3690d11",
+      "src/flow.ts": "2204589d93722663deedb7bc8b0154833e6ce4de00efdfccae428f5f939ba368",
+      "src/interface.ts": "9a014ab19e616a9fec1aab8295ddc3c347f9a3c8496e3c07dfa57f1f7f4495ba",
+      "src/main.ts": "d527dcf27895a818a8ff9a714bb76d0f4e51163a62fb0f7461651e5c9345ba41",
+      "src/math.ts": "a1e8d1925ca49d4a6ef2eaa72c8e4d474415225615990aa8249251c3bc235f29",
+      "src/motion.ts": "65739fde8e4e2929208df2edee735901a957e5f6d2f33eb9d44ae8b93036acc8",
+      "src/output-clock.ts": "96943960c9b6f68214e17df2a6896ab048d6b59a310d09a03cd4c7e7784a52d7",
+      "src/physics.ts": "3643fe997678b75607cdb78af855523a4e4922b420222aaf126abc8fccd8af07",
+      "src/prepare.ts": "84234689fa85a72b9d961134f7e134318987a197e0ae307483e1e2d520dbef9a",
+      "src/ride-log.ts": "e13daed81e0313027cf37cf473d686d384fea07b0c083902a980b15b4df54f89",
+      "src/song-map.ts": "a4adca3d9f45915d1bcd93a764c5e83d1bfa084a831e1b50ee12a46f46836340",
+      "src/song-plot.ts": "8ad4d08093a4dbc07b8503eee7bceee9d2ca4d94af717402f4d0c3ec19bb01f1",
+      "src/sound.ts": "8dd90edc40a20145daa731cd3a19d2e0e8920404e83e939b9cff02abcb8e2181",
+      "src/spectrum.ts": "d59c94c6519c31eaef4fce9284393e6bed1bb0504db54db5992260d2c7494c40",
+      "src/swell.ts": "5a5c3a0e5da9f54fbb51add041adc9ac27fd1b010a502d95ce88a081510cb902",
+      "src/sync-panel.ts": "38d6849b83e8e538091c4c708852d2c62a5a8e59479a981ded154fcd43613322",
+      "src/terrain.ts": "7058500bb74e8b4b8a52540b43632ba0af1efda336198d23c0f21fe2d249066d",
+      "src/music/beat-model.ts": "b6d1139366f479522db9d3450a1e9940a5a74bd9951246cb02ea5512b8b2504d",
+      "src/music/boundary.json": "199a5da421bcc3f7c186ed4016304ba76705ac77ccd07268c82f8bfb00794a96",
+      "src/music/contested.ts": "2ac92fb0bf34a7454b0180910a1292cd331793f1f9ef525f04f6821593242d67",
+      "src/music/context.ts": "d2dc9469770b5790297c2348f1ff990770b812ab3d2a6f54045f953e41321ef2",
+      "src/music/curves.ts": "d129761ca5a9ec0290ae3ba7c7c0c1db6acae9c5dc7d2cde30e147bb10bcaafe",
+      "src/music/excursion.ts": "809d350ac640d999399de3e7853add485036173929777753dbc26501286cdb25",
+      "src/music/features.ts": "4b7c611ba1cd8a8aa313f4be6eef85239351baf998ca3552b545542e1b50dad7",
+      "src/music/form-input.ts": "43493287871b0a4d0b3789ded63840d796730ac26c6caea11b25c69a1d8cd080",
+      "src/music/form-model.ts": "5a40b083b0b1674ec292f723922e1866a6100eeeda15b045d60963d655d862fb",
+      "src/music/form.ts": "1af71ecbce1f3ea09b46e4deee13609074e3618dbbe08c3e8662076d91e5b54f",
+      "src/music/identity.ts": "a6543da798c194c7251a658beffc1125a345cc6467ef6d7396849b210de90091",
+      "src/music/inference.ts": "67e5217e5236b8730489f858625c8649405e9f37e97bdc3ecee00bbc1b2bb9e7",
+      "src/music/infill.ts": "00e4b334d25b686530d548eca729422475c9dc7e47747fdb0d844585a06d4e04",
+      "src/music/input.ts": "fe7c76b8ccb8559d828e81f6b5586243b1b8ac4ccb2d257d2bfb1eb3cbd2a2d3",
+      "src/music/level.ts": "a4113b9abe365a67aad27cb8577b0953ba0dfab1104e4d9a2e613f695854d648",
+      "src/music/locking.ts": "b258bcb87cdfa318ed0e450f0245c5dee98f3c8e78491b7a51382e136eb638db",
+      "src/music/measure.ts": "66154317ad08a96b6ec7ed116bc085ba1a5c278c0e803f96b76842fea3f1e0f9",
+      "src/music/mel.ts": "3ef2bbbc17e768da1da9155bbbf0b8343dac4185fb70fb59f83d4301c8b8984c",
+      "src/music/mp3.ts": "d9f13c1771af94c976ca818d5ca91470dbf08ef930bb88c42a0b96a50a10da11",
+      "src/music/pulse.ts": "87d57d781b22cab78b5b2f991ee1a52747075e56bcef8539c44c190bc7cf702b",
+      "src/music/recurrence.ts": "bcc4184c4218d7a453d3c2b5b21492b7c230a84d0d51e1fc92d70b34ece8a40d",
+      "src/music/structure.ts": "40a41fb998098cd3c9631771c830ae33f9ee0c923ff7ff8738ee8047cf6b77bb",
+      "src/music/timing.ts": "120d75f7c5ca77fbbbd50745a4cdd78a4edcbb802804c63acd36695f50a2be6e",
+      "src/music/tracker.ts": "141c6909ede65e9ebdfcee5cb9cfd8203cfc10da488fde700839f0144d895f10",
+      "engine/beat.wasm": "66bc13cb6c84138bb09c060a8c5fd6e205861fd98d8302f59b8ddfe4101a0430",
+      "engine/filter.bin": "65387722598d206ba1bd739c79bf8b9821592558b53875d85c5d0abac7079f63",
+      "engine/library.bin": "8b8c768d19f513b22f2948e667965debda4fd6655f281f18d3bd1ae5fa066871",
+      "engine/library.json": "6becc1b5bdddf3279a2d60409ff7ce0b1b48c4ef436e5c37ee9ec507a9610e98",
+      "engine/small0-a.bin": "f137f5f5aae98ce10bef096e2422848ee550ae26605eec9b121dbdef4bdae2d1",
+      "engine/small0-b.bin": "6f65abdd8e311a517107c485fb1d5cfbd69e7ca2ba569f0980a143708cf8a973"
+    },
+    "browser": "156.0.8078.79",
+    "harness": "577a5dd04f501c93d8224ac83345d54ad8af8a4bb080459324d0f05dfb71ca16"
+  },
+  "groups": {
+    "project": {
+      "before": {
+        "scored": 11,
+        "beat": {
+          "tp": 1215,
+          "detected": 1246,
+          "reference": 1240,
+          "precision": 0.9751203852327448,
+          "recall": 0.9798387096774194,
+          "f1": 0.9774738535800482,
+          "mae": 10.070575056253423,
+          "median": 8.600000000001273
+        },
+        "riderBeat": {
+          "tp": 139,
+          "detected": 145,
+          "reference": 1240,
+          "precision": 0.9586206896551724,
+          "recall": 0.11209677419354838,
+          "f1": 0.2007220216606498,
+          "mae": 8.031231121538145,
+          "median": 5.545101220036486
+        },
+        "downbeat": {
+          "tp": 317,
+          "detected": 325,
+          "reference": 324,
+          "precision": 0.9753846153846154,
+          "recall": 0.9783950617283951,
+          "f1": 0.9768875192604006,
+          "mae": 9.778575358988563,
+          "median": 8.837585449221308
+        },
+        "riderBar": {
+          "tp": 107,
+          "detected": 145,
+          "reference": 324,
+          "precision": 0.7379310344827587,
+          "recall": 0.33024691358024694,
+          "f1": 0.4562899786780384,
+          "mae": 7.219429653631912,
+          "median": 5.118280305751455
+        },
+        "structure": {
+          "tp": 29,
+          "detected": 32,
+          "reference": 32,
+          "precision": 0.90625,
+          "recall": 0.90625,
+          "f1": 0.90625,
+          "mae": 33.49482990133366,
+          "median": 6.793106079101108
+        },
+        "cue": {
+          "tp": 32,
+          "detected": 37,
+          "reference": 39,
+          "precision": 0.8648648648648649,
+          "recall": 0.8205128205128205,
+          "f1": 0.8421052631578947,
+          "mae": 17.360853075981314,
+          "median": 7.257972717285011
+        },
+        "riderEvent": {
+          "tp": 32,
+          "detected": 159,
+          "reference": 39,
+          "precision": 0.20125786163522014,
+          "recall": 0.8205128205128205,
+          "f1": 0.32323232323232326,
+          "mae": 10.597775061498586,
+          "median": 5.00345670294422
+        },
+        "signatures": 11,
+        "complete": 305,
+        "available": 313,
+        "songs": 21,
+        "attempts": {
+          "guards": {
+            "pace": 56,
+            "width": 41,
+            "heightChange": 39,
+            "slope": 41
+          },
+          "guardedCharts": 21,
+          "guardedWaves": 126,
+          "regularGrid": 0,
+          "smoothing": [
+            21,
+            0,
+            0
+          ],
+          "fallback": 0,
+          "suppressed": 0,
+          "retried": 0,
+          "attempts": 21
+        },
+        "pressesPerMin": 16.85160257576309,
+        "missed": 0,
+        "sacrificed": 0,
+        "maxErrorMs": 15.20055134935916,
+        "crossings": 371,
+        "controllers": 210
+      },
+      "after": {
+        "scored": 11,
+        "beat": {
+          "tp": 1215,
+          "detected": 1246,
+          "reference": 1240,
+          "precision": 0.9751203852327448,
+          "recall": 0.9798387096774194,
+          "f1": 0.9774738535800482,
+          "mae": 10.106802967068848,
+          "median": 8.600000000001273
+        },
+        "riderBeat": {
+          "tp": 138,
+          "detected": 143,
+          "reference": 1240,
+          "precision": 0.965034965034965,
+          "recall": 0.11129032258064517,
+          "f1": 0.19956616052060738,
+          "mae": 8.04155834754677,
+          "median": 5.801456249010073
+        },
+        "downbeat": {
+          "tp": 317,
+          "detected": 325,
+          "reference": 324,
+          "precision": 0.9753846153846154,
+          "recall": 0.9783950617283951,
+          "f1": 0.9768875192604006,
+          "mae": 9.763719489803673,
+          "median": 8.837585449221308
+        },
+        "riderBar": {
+          "tp": 105,
+          "detected": 143,
+          "reference": 324,
+          "precision": 0.7342657342657343,
+          "recall": 0.32407407407407407,
+          "f1": 0.44967880085653106,
+          "mae": 7.153649771107948,
+          "median": 5.11710153457301
+        },
+        "structure": {
+          "tp": 29,
+          "detected": 31,
+          "reference": 32,
+          "precision": 0.9354838709677419,
+          "recall": 0.90625,
+          "f1": 0.9206349206349206,
+          "mae": 33.93245131393973,
+          "median": 7.257972717285011
+        },
+        "cue": {
+          "tp": 32,
+          "detected": 36,
+          "reference": 39,
+          "precision": 0.8888888888888888,
+          "recall": 0.8205128205128205,
+          "f1": 0.8533333333333334,
+          "mae": 17.762156248092825,
+          "median": 8.23875427246179
+        },
+        "riderEvent": {
+          "tp": 32,
+          "detected": 158,
+          "reference": 39,
+          "precision": 0.20253164556962025,
+          "recall": 0.8205128205128205,
+          "f1": 0.3248730964467005,
+          "mae": 11.336083333160218,
+          "median": 5.183600706775593
+        },
+        "signatures": 11,
+        "complete": 305,
+        "available": 313,
+        "songs": 21,
+        "attempts": {
+          "guards": {
+            "pace": 57,
+            "width": 42,
+            "heightChange": 39,
+            "slope": 45
+          },
+          "guardedCharts": 21,
+          "guardedWaves": 129,
+          "regularGrid": 0,
+          "smoothing": [
+            21,
+            0,
+            0
+          ],
+          "fallback": 0,
+          "suppressed": 0,
+          "retried": 0,
+          "attempts": 21
+        },
+        "pressesPerMin": 17.026230581729546,
+        "missed": 0,
+        "sacrificed": 0,
+        "maxErrorMs": 10.529363742463715,
+        "crossings": 374,
+        "controllers": 210
+      }
+    },
+    "builtIn": {
+      "before": {
+        "scored": 0,
+        "signatures": 0,
+        "complete": 0,
+        "available": 0,
+        "songs": 6,
+        "attempts": {
+          "guards": {
+            "pace": 30,
+            "width": 22,
+            "heightChange": 19,
+            "slope": 15
+          },
+          "guardedCharts": 6,
+          "guardedWaves": 57,
+          "regularGrid": 0,
+          "smoothing": [
+            6,
+            0,
+            0
+          ],
+          "fallback": 0,
+          "suppressed": 0,
+          "retried": 0,
+          "attempts": 6
+        },
+        "pressesPerMin": 16.74135452777543,
+        "missed": 0,
+        "sacrificed": 0,
+        "maxErrorMs": 8.06876072761753,
+        "crossings": 163,
+        "controllers": 60
+      },
+      "after": {
+        "scored": 0,
+        "signatures": 0,
+        "complete": 0,
+        "available": 0,
+        "songs": 6,
+        "attempts": {
+          "guards": {
+            "pace": 31,
+            "width": 20,
+            "heightChange": 20,
+            "slope": 17
+          },
+          "guardedCharts": 6,
+          "guardedWaves": 58,
+          "regularGrid": 0,
+          "smoothing": [
+            6,
+            0,
+            0
+          ],
+          "fallback": 0,
+          "suppressed": 0,
+          "retried": 0,
+          "attempts": 6
+        },
+        "pressesPerMin": 16.94428003720301,
+        "missed": 0,
+        "sacrificed": 0,
+        "maxErrorMs": 6.857896325143997,
+        "crossings": 165,
+        "controllers": 60
+      }
+    },
+    "development": {
+      "before": {
+        "scored": 6,
+        "beat": {
+          "tp": 589,
+          "detected": 595,
+          "reference": 591,
+          "precision": 0.9899159663865547,
+          "recall": 0.9966159052453468,
+          "f1": 0.9932546374367622,
+          "mae": 10.369053299374714,
+          "median": 8.565073116056254
+        },
+        "riderBeat": {
+          "tp": 78,
+          "detected": 79,
+          "reference": 591,
+          "precision": 0.9873417721518988,
+          "recall": 0.1319796954314721,
+          "f1": 0.23283582089552238,
+          "mae": 7.856964643709279,
+          "median": 5.942695345535043
+        },
+        "downbeat": {
+          "tp": 148,
+          "detected": 150,
+          "reference": 150,
+          "precision": 0.9866666666666667,
+          "recall": 0.9866666666666667,
+          "f1": 0.9866666666666667,
+          "mae": 9.175733687809059,
+          "median": 7.866363525387499
+        },
+        "riderBar": {
+          "tp": 57,
+          "detected": 79,
+          "reference": 150,
+          "precision": 0.7215189873417721,
+          "recall": 0.38,
+          "f1": 0.4978165938864629,
+          "mae": 7.1901767777591745,
+          "median": 5.054073713694152
+        },
+        "structure": {
+          "tp": 16,
+          "detected": 17,
+          "reference": 16,
+          "precision": 0.9411764705882353,
+          "recall": 1,
+          "f1": 0.9696969696969697,
+          "mae": 40.697375535964945,
+          "median": 6.793106079101108
+        },
+        "cue": {
+          "tp": 19,
+          "detected": 21,
+          "reference": 20,
+          "precision": 0.9047619047619048,
+          "recall": 0.95,
+          "f1": 0.926829268292683,
+          "mae": 12.387117887798162,
+          "median": 6.793106079101108
+        },
+        "riderEvent": {
+          "tp": 18,
+          "detected": 87,
+          "reference": 20,
+          "precision": 0.20689655172413793,
+          "recall": 0.9,
+          "f1": 0.3364485981308411,
+          "mae": 11.044143122632663,
+          "median": 3.5983462168189817
+        },
+        "signatures": 6,
+        "complete": 141,
+        "available": 144,
+        "songs": 6,
+        "attempts": {
+          "guards": {
+            "pace": 10,
+            "width": 11,
+            "slope": 11,
+            "heightChange": 6
+          },
+          "guardedCharts": 6,
+          "guardedWaves": 29,
+          "regularGrid": 0,
+          "smoothing": [
+            6,
+            0,
+            0
+          ],
+          "fallback": 0,
+          "suppressed": 0,
+          "retried": 0,
+          "attempts": 6
+        },
+        "pressesPerMin": 17.28476821192053,
+        "missed": 0,
+        "sacrificed": 0,
+        "maxErrorMs": 15.20055134935916,
+        "crossings": 81,
+        "controllers": 60
+      },
+      "after": {
+        "scored": 6,
+        "beat": {
+          "tp": 589,
+          "detected": 595,
+          "reference": 591,
+          "precision": 0.9899159663865547,
+          "recall": 0.9966159052453468,
+          "f1": 0.9932546374367622,
+          "mae": 10.550819626809284,
+          "median": 8.599999999994168
+        },
+        "riderBeat": {
+          "tp": 77,
+          "detected": 78,
+          "reference": 591,
+          "precision": 0.9871794871794872,
+          "recall": 0.13028764805414553,
+          "f1": 0.23019431988041852,
+          "mae": 8.013269919183484,
+          "median": 5.814894651981817
+        },
+        "downbeat": {
+          "tp": 148,
+          "detected": 150,
+          "reference": 150,
+          "precision": 0.9866666666666667,
+          "recall": 0.9866666666666667,
+          "f1": 0.9866666666666667,
+          "mae": 9.28142641595476,
+          "median": 8.23875427246179
+        },
+        "riderBar": {
+          "tp": 55,
+          "detected": 78,
+          "reference": 150,
+          "precision": 0.7051282051282052,
+          "recall": 0.36666666666666664,
+          "f1": 0.4824561403508772,
+          "mae": 7.110272862674313,
+          "median": 5.054073713694152
+        },
+        "structure": {
+          "tp": 16,
+          "detected": 16,
+          "reference": 16,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "mae": 41.405746936798074,
+          "median": 7.257972717285011
+        },
+        "cue": {
+          "tp": 19,
+          "detected": 20,
+          "reference": 20,
+          "precision": 0.95,
+          "recall": 0.95,
+          "f1": 0.95,
+          "mae": 12.991571727551966,
+          "median": 7.257972717285011
+        },
+        "riderEvent": {
+          "tp": 18,
+          "detected": 87,
+          "reference": 20,
+          "precision": 0.20689655172413793,
+          "recall": 0.9,
+          "f1": 0.3364485981308411,
+          "mae": 12.25942020585179,
+          "median": 5.054073713694152
+        },
+        "signatures": 6,
+        "complete": 141,
+        "available": 144,
+        "songs": 6,
+        "attempts": {
+          "guards": {
+            "pace": 9,
+            "width": 12,
+            "slope": 12,
+            "heightChange": 6
+          },
+          "guardedCharts": 6,
+          "guardedWaves": 29,
+          "regularGrid": 0,
+          "smoothing": [
+            6,
+            0,
+            0
+          ],
+          "fallback": 0,
+          "suppressed": 0,
+          "retried": 0,
+          "attempts": 6
+        },
+        "pressesPerMin": 17.28476821192053,
+        "missed": 0,
+        "sacrificed": 0,
+        "maxErrorMs": 7.29183968780589,
+        "crossings": 81,
+        "controllers": 60
+      }
+    },
+    "diagnostic": {
+      "before": {
+        "scored": 5,
+        "beat": {
+          "tp": 626,
+          "detected": 651,
+          "reference": 649,
+          "precision": 0.9615975422427036,
+          "recall": 0.9645608628659477,
+          "f1": 0.963076923076923,
+          "mae": 9.789738498428422,
+          "median": 8.719981268182408
+        },
+        "riderBeat": {
+          "tp": 61,
+          "detected": 66,
+          "reference": 649,
+          "precision": 0.9242424242424242,
+          "recall": 0.09399075500770417,
+          "f1": 0.17062937062937064,
+          "mae": 8.254063666958661,
+          "median": 5.118280305751455
+        },
+        "downbeat": {
+          "tp": 169,
+          "detected": 175,
+          "reference": 174,
+          "precision": 0.9657142857142857,
+          "recall": 0.9712643678160919,
+          "f1": 0.9684813753581661,
+          "mae": 10.306507710080668,
+          "median": 9.999389648434942
+        },
+        "riderBar": {
+          "tp": 50,
+          "detected": 66,
+          "reference": 174,
+          "precision": 0.7575757575757576,
+          "recall": 0.28735632183908044,
+          "f1": 0.4166666666666667,
+          "mae": 7.252777932126833,
+          "median": 5.801456249010073
+        },
+        "structure": {
+          "tp": 13,
+          "detected": 15,
+          "reference": 16,
+          "precision": 0.8666666666666667,
+          "recall": 0.8125,
+          "f1": 0.8387096774193549,
+          "mae": 24.630158351018228,
+          "median": 11.779754638673978
+        },
+        "cue": {
+          "tp": 13,
+          "detected": 16,
+          "reference": 19,
+          "precision": 0.8125,
+          "recall": 0.6842105263157895,
+          "f1": 0.7428571428571429,
+          "mae": 24.630158351018228,
+          "median": 11.779754638673978
+        },
+        "riderEvent": {
+          "tp": 14,
+          "detected": 72,
+          "reference": 19,
+          "precision": 0.19444444444444445,
+          "recall": 0.7368421052631579,
+          "f1": 0.3076923076923077,
+          "mae": 10.02387326861192,
+          "median": 9.939803130279756
+        },
+        "signatures": 5,
+        "complete": 164,
+        "available": 169,
+        "songs": 5,
+        "attempts": {
+          "guards": {
+            "width": 7,
+            "heightChange": 8,
+            "slope": 10,
+            "pace": 10
+          },
+          "guardedCharts": 5,
+          "guardedWaves": 28,
+          "regularGrid": 0,
+          "smoothing": [
+            5,
+            0,
+            0
+          ],
+          "fallback": 0,
+          "suppressed": 0,
+          "retried": 0,
+          "attempts": 5
+        },
+        "pressesPerMin": 17.07509881422925,
+        "missed": 0,
+        "sacrificed": 0,
+        "maxErrorMs": 9.670167666449903,
+        "crossings": 67,
+        "controllers": 50
+      },
+      "after": {
+        "scored": 5,
+        "beat": {
+          "tp": 626,
+          "detected": 651,
+          "reference": 649,
+          "precision": 0.9615975422427036,
+          "recall": 0.9645608628659477,
+          "f1": 0.963076923076923,
+          "mae": 9.689030103511147,
+          "median": 8.71987872214497
+        },
+        "riderBeat": {
+          "tp": 61,
+          "detected": 65,
+          "reference": 649,
+          "precision": 0.9384615384615385,
+          "recall": 0.09399075500770417,
+          "f1": 0.17086834733893558,
+          "mae": 8.07726669154633,
+          "median": 5.11710153457301
+        },
+        "downbeat": {
+          "tp": 169,
+          "detected": 175,
+          "reference": 174,
+          "precision": 0.9657142857142857,
+          "recall": 0.9712643678160919,
+          "f1": 0.9684813753581661,
+          "mae": 10.18608265506781,
+          "median": 9.998779296871874
+        },
+        "riderBar": {
+          "tp": 50,
+          "detected": 65,
+          "reference": 174,
+          "precision": 0.7692307692307693,
+          "recall": 0.28735632183908044,
+          "f1": 0.41841004184100417,
+          "mae": 7.201364370384945,
+          "median": 5.801456249010073
+        },
+        "structure": {
+          "tp": 13,
+          "detected": 15,
+          "reference": 16,
+          "precision": 0.8666666666666667,
+          "recall": 0.8125,
+          "f1": 0.8387096774193549,
+          "mae": 24.734549008883313,
+          "median": 11.779754638673978
+        },
+        "cue": {
+          "tp": 13,
+          "detected": 16,
+          "reference": 19,
+          "precision": 0.8125,
+          "recall": 0.6842105263157895,
+          "f1": 0.7428571428571429,
+          "mae": 24.734549008883313,
+          "median": 11.779754638673978
+        },
+        "riderEvent": {
+          "tp": 14,
+          "detected": 71,
+          "reference": 19,
+          "precision": 0.19718309859154928,
+          "recall": 0.7368421052631579,
+          "f1": 0.3111111111111111,
+          "mae": 10.148935925413914,
+          "median": 9.939803130279756
+        },
+        "signatures": 5,
+        "complete": 164,
+        "available": 169,
+        "songs": 5,
+        "attempts": {
+          "guards": {
+            "width": 8,
+            "heightChange": 8,
+            "slope": 10,
+            "pace": 10
+          },
+          "guardedCharts": 5,
+          "guardedWaves": 28,
+          "regularGrid": 0,
+          "smoothing": [
+            5,
+            0,
+            0
+          ],
+          "fallback": 0,
+          "suppressed": 0,
+          "retried": 0,
+          "attempts": 5
+        },
+        "pressesPerMin": 17.07509881422925,
+        "missed": 0,
+        "sacrificed": 0,
+        "maxErrorMs": 9.604360223353758,
+        "crossings": 66,
+        "controllers": 50
+      }
+    }
+  },
+  "tracks": {
+    "afterglow": {
+      "group": "project",
+      "old": {
+        "bpm": 128,
+        "meter": "4/4",
+        "beats": 225,
+        "bars": 56,
+        "seconds": 105,
+        "crossings": 27,
+        "misses": 0,
+        "presses": 27,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 26,
+        "sacrificed": [],
+        "maxErrorMs": 2.850651651144176,
+        "free": 0,
+        "transition": 0,
+        "locked": 0
+      },
+      "new": {
+        "bpm": 128,
+        "meter": "4/4",
+        "beats": 225,
+        "bars": 56,
+        "seconds": 105,
+        "crossings": 27,
+        "misses": 0,
+        "presses": 27,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 26,
+        "sacrificed": [],
+        "maxErrorMs": 2.860005552754785,
+        "free": 0,
+        "transition": 1.7800000000000011,
+        "locked": 103.22
+      },
+      "decisions": [],
+      "sha256": "cddbdd9fe2984dbe1ecb4030836324a633bd191ea6bd9f54649066683c845d8e",
+      "sources": {
+        "spacing": 1,
+        "bar": 12,
+        "phrase": 10,
+        "lift": 1,
+        "section": 4
+      },
+      "boosts": {
+        "perfect": 28
+      }
+    },
+    "iron-tide": {
+      "group": "project",
+      "old": {
+        "bpm": 168,
+        "meter": "4/4",
+        "beats": 278,
+        "bars": 70,
+        "seconds": 99,
+        "crossings": 34,
+        "misses": 0,
+        "presses": 35,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 33,
+        "sacrificed": [],
+        "maxErrorMs": 6.1657899878717615,
+        "free": 0,
+        "transition": 0,
+        "locked": 0
+      },
+      "new": {
+        "bpm": 168,
+        "meter": "4/4",
+        "beats": 278,
+        "bars": 70,
+        "seconds": 99,
+        "crossings": 34,
+        "misses": 0,
+        "presses": 35,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 33,
+        "sacrificed": [],
+        "maxErrorMs": 6.1657899878717615,
+        "free": 1.5900000000000034,
+        "transition": 1.5,
+        "locked": 95.91
+      },
+      "decisions": [
+        {
+          "reason": "offbeat",
+          "start": 12.335000038146973,
+          "end": 32.68429946899414
+        }
+      ],
+      "sha256": "db6a67b1ef857f988a1f927bdf02d3fc5358e9b9f811d60f76680ff9154535a8",
+      "sources": {
+        "spacing": 2,
+        "bar": 16,
+        "section": 4,
+        "lift": 1,
+        "phrase": 12
+      },
+      "boosts": {
+        "perfect": 34,
+        "flow": 1
+      }
+    },
+    "neon-current": {
+      "group": "project",
+      "old": {
+        "bpm": 124,
+        "meter": "4/4",
+        "beats": 188,
+        "bars": 47,
+        "seconds": 90.75,
+        "crossings": 23,
+        "misses": 0,
+        "presses": 23,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 21,
+        "sacrificed": [],
+        "maxErrorMs": 6.953650381419152,
+        "free": 0,
+        "transition": 0,
+        "locked": 0
+      },
+      "new": {
+        "bpm": 124,
+        "meter": "4/4",
+        "beats": 188,
+        "bars": 47,
+        "seconds": 90.75,
+        "crossings": 24,
+        "misses": 0,
+        "presses": 24,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 21,
+        "sacrificed": [],
+        "maxErrorMs": 6.856482991196344,
+        "free": 0.8499999999999943,
+        "transition": 1.4699999999999989,
+        "locked": 88.43
+      },
+      "decisions": [],
+      "sha256": "91926920fadc58bae212354ee9ddf81af82990438468c0276a0663ac6d26e476",
+      "sources": {
+        "spacing": 2,
+        "section": 4,
+        "phrase": 7,
+        "bar": 9,
+        "lift": 2,
+        "arrival": 1
+      },
+      "boosts": {
+        "perfect": 24,
+        "flow": 1
+      }
+    },
+    "paper-skies": {
+      "group": "project",
+      "old": {
+        "bpm": 96,
+        "meter": "4/4",
+        "beats": 158,
+        "bars": 40,
+        "seconds": 98.4,
+        "crossings": 28,
+        "misses": 0,
+        "presses": 28,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 25,
+        "sacrificed": [],
+        "maxErrorMs": 8.06876072761753,
+        "free": 0,
+        "transition": 0,
+        "locked": 0
+      },
+      "new": {
+        "bpm": 96,
+        "meter": "4/4",
+        "beats": 158,
+        "bars": 40,
+        "seconds": 98.4,
+        "crossings": 29,
+        "misses": 0,
+        "presses": 29,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 26,
+        "sacrificed": [],
+        "maxErrorMs": 6.857896325143997,
+        "free": 1.6600000000000108,
+        "transition": 1.4200000000000017,
+        "locked": 95.32
+      },
+      "decisions": [],
+      "sha256": "bd70e7cd9377b3c4f13271974de52ffdc0f090ce688d155240aaad4291a76b18",
+      "sources": {
+        "spacing": 1,
+        "beat": 10,
+        "bar": 9,
+        "lift": 3,
+        "phrase": 3,
+        "section": 3,
+        "attack": 1
+      },
+      "boosts": {
+        "perfect": 29,
+        "flow": 1
+      }
+    },
+    "void-signal": {
+      "group": "project",
+      "old": {
+        "bpm": 138,
+        "meter": "4/4",
+        "beats": 222,
+        "bars": 56,
+        "seconds": 96.2,
+        "crossings": 27,
+        "misses": 0,
+        "presses": 28,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 26,
+        "sacrificed": [],
+        "maxErrorMs": 4.73925682749865,
+        "free": 0,
+        "transition": 0,
+        "locked": 0
+      },
+      "new": {
+        "bpm": 138,
+        "meter": "4/4",
+        "beats": 222,
+        "bars": 56,
+        "seconds": 96.2,
+        "crossings": 27,
+        "misses": 0,
+        "presses": 28,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 26,
+        "sacrificed": [],
+        "maxErrorMs": 4.774969304861543,
+        "free": 6.490000000000002,
+        "transition": 2.8400000000000034,
+        "locked": 86.87
+      },
+      "decisions": [],
+      "sha256": "243cab5ecdc2cd7ef8d947aac7a0e3b1b0cc93cc3d6cb0ca76589abce373ba17",
+      "sources": {
+        "spacing": 3,
+        "bar": 17,
+        "phrase": 5,
+        "section": 2,
+        "lift": 1
+      },
+      "boosts": {
+        "perfect": 26,
+        "flow": 2
+      }
+    },
+    "wild-horizon": {
+      "group": "project",
+      "old": {
+        "bpm": 110,
+        "meter": "4/4",
+        "beats": 188,
+        "bars": 47,
+        "seconds": 102,
+        "crossings": 24,
+        "misses": 0,
+        "presses": 24,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 23,
+        "sacrificed": [],
+        "maxErrorMs": 4.843056926717715,
+        "free": 0,
+        "transition": 0,
+        "locked": 0
+      },
+      "new": {
+        "bpm": 110,
+        "meter": "4/4",
+        "beats": 188,
+        "bars": 47,
+        "seconds": 102,
+        "crossings": 24,
+        "misses": 0,
+        "presses": 24,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 23,
+        "sacrificed": [],
+        "maxErrorMs": 4.910612341170406,
+        "free": 0,
+        "transition": 0,
+        "locked": 102
+      },
+      "decisions": [],
+      "sha256": "4e271307e4ddcb7afd7b6c044030d580786f6b69a1e6decb7c790315a3985ce8",
+      "sources": {
+        "spacing": 1,
+        "bar": 3,
+        "lift": 1,
+        "phrase": 16,
+        "section": 4
+      },
+      "boosts": {
+        "perfect": 25
+      }
+    },
+    "acoustic": {
+      "group": "project",
+      "old": {
+        "bpm": 108,
+        "meter": "3/4",
+        "beats": 98,
+        "bars": 33,
+        "seconds": 55,
+        "crossings": 15,
+        "misses": 0,
+        "presses": 15,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 13,
+        "sacrificed": [],
+        "maxErrorMs": 4.890592841213959,
+        "free": 0,
+        "transition": 0,
+        "locked": 0
+      },
+      "new": {
+        "bpm": 108,
+        "meter": "3/4",
+        "beats": 98,
+        "bars": 33,
+        "seconds": 55,
+        "crossings": 16,
+        "misses": 0,
+        "presses": 16,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 13,
+        "sacrificed": [],
+        "maxErrorMs": 4.8881087058738615,
+        "free": 5.159999999999997,
+        "transition": 1.4200000000000017,
+        "locked": 48.42
+      },
+      "decisions": [],
+      "sha256": "9e28f82b4ad9fa4044e1dcf4e05a2fc423dc0ec65004580158b1e54b98f1d5a0",
+      "sources": {
+        "spacing": 2,
+        "phrase": 3,
+        "bar": 7,
+        "lift": 2,
+        "arrival": 1,
+        "section": 2
+      },
+      "boosts": {
+        "perfect": 15,
+        "flow": 1
+      }
+    },
+    "complex": {
+      "group": "project",
+      "old": {
+        "bpm": 122,
+        "meter": "4/4",
+        "beats": 114,
+        "bars": 29,
+        "seconds": 56,
+        "crossings": 14,
+        "misses": 0,
+        "presses": 15,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 13,
+        "sacrificed": [],
+        "maxErrorMs": 3.635094176630105,
+        "free": 0,
+        "transition": 0,
+        "locked": 0
+      },
+      "new": {
+        "bpm": 122,
+        "meter": "4/4",
+        "beats": 114,
+        "bars": 29,
+        "seconds": 56,
+        "crossings": 14,
+        "misses": 0,
+        "presses": 15,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 13,
+        "sacrificed": [],
+        "maxErrorMs": 3.635345894111186,
+        "free": 0,
+        "transition": 0.32,
+        "locked": 55.68
+      },
+      "decisions": [
+        {
+          "reason": "unstable guide",
+          "start": 0,
+          "end": 56,
+          "before": 0,
+          "after": 6
+        }
+      ],
+      "sha256": "d828b63df627f2b6da2f80c55942ca5355338d92a9622fdec49f4d4c381b6f32",
+      "sources": {
+        "spacing": 1,
+        "bar": 3,
+        "lift": 1,
+        "phrase": 9,
+        "section": 1
+      },
+      "boosts": {
+        "flow": 1,
+        "perfect": 14
+      }
+    },
+    "irregular": {
+      "group": "project",
+      "old": {
+        "bpm": 110,
+        "meter": "7/8",
+        "beats": 96,
+        "bars": 27,
+        "seconds": 52,
+        "crossings": 14,
+        "misses": 0,
+        "presses": 15,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 13,
+        "sacrificed": [],
+        "maxErrorMs": 10.529363742463715,
+        "free": 0,
+        "transition": 0,
+        "locked": 0
+      },
+      "new": {
+        "bpm": 110,
+        "meter": "7/8",
+        "beats": 96,
+        "bars": 27,
+        "seconds": 52,
+        "crossings": 14,
+        "misses": 0,
+        "presses": 15,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 13,
+        "sacrificed": [],
+        "maxErrorMs": 10.529363742463715,
+        "free": 0,
+        "transition": 0,
+        "locked": 52
+      },
+      "decisions": [
+        {
+          "reason": "unstable guide",
+          "start": 0,
+          "end": 52,
+          "before": 0,
+          "after": 2
+        }
+      ],
+      "sha256": "1f03ca51450feea1a6c0f0a31256f7f61a6fa1149beb595d10cff927b53391b6",
+      "sources": {
+        "spacing": 1,
+        "phrase": 7,
+        "beat": 2,
+        "section": 2,
+        "bar": 2,
+        "lift": 1
+      },
+      "boosts": {
+        "perfect": 15
+      }
+    },
+    "orchestral": {
+      "group": "project",
+      "old": {
+        "bpm": 134,
+        "meter": null,
+        "beats": 135,
+        "bars": 0,
+        "seconds": 65,
+        "crossings": 17,
+        "misses": 0,
+        "presses": 17,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 16,
+        "sacrificed": [],
+        "maxErrorMs": 6.517638103538559,
+        "free": 0,
+        "transition": 0,
+        "locked": 0
+      },
+      "new": {
+        "bpm": 134,
+        "meter": null,
+        "beats": 135,
+        "bars": 0,
+        "seconds": 65,
+        "crossings": 18,
+        "misses": 0,
+        "presses": 18,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 17,
+        "sacrificed": [],
+        "maxErrorMs": 6.552259984211162,
+        "free": 51.949999999999996,
+        "transition": 2.8400000000000034,
+        "locked": 10.21
+      },
+      "decisions": [
+        {
+          "reason": "unstable guide",
+          "start": 0,
+          "end": 65,
+          "before": 0,
+          "after": 1
+        }
+      ],
+      "sha256": "f3e2f76af883b1a48aff65bc45cb2fa9f55d96e6751d456ca513bd266a9dc783",
+      "sources": {
+        "spacing": 1,
+        "attack": 9,
+        "phrase": 4,
+        "section": 2,
+        "lift": 1,
+        "beat": 2
+      },
+      "boosts": {
+        "flow": 17,
+        "perfect": 2
+      }
+    },
+    "crossing": {
+      "group": "project",
+      "old": {
+        "bpm": 144,
+        "meter": "5/4",
+        "beats": 121,
+        "bars": 24,
+        "seconds": 50,
+        "crossings": 11,
+        "misses": 0,
+        "presses": 12,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 10,
+        "sacrificed": [],
+        "maxErrorMs": 3.061478505696158,
+        "free": 0,
+        "transition": 0,
+        "locked": 0,
+        "match": {
+          "correctMeter": true,
+          "complete": 23,
+          "available": 23,
+          "beat": {
+            "tp": 120,
+            "detected": 121,
+            "reference": 120,
+            "precision": 0.9917355371900827,
+            "recall": 1,
+            "f1": 0.995850622406639,
+            "mae": 9.80999999999969,
+            "median": 8.600000000000385
+          },
+          "riderBeat": {
+            "tp": 11,
+            "detected": 11,
+            "reference": 120,
+            "precision": 1,
+            "recall": 0.09166666666666666,
+            "f1": 0.16793893129770993,
+            "mae": 5.74485481864162,
+            "median": 3.0578100125140395
+          },
+          "downbeat": {
+            "tp": 24,
+            "detected": 24,
+            "reference": 24,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 5.567094910268307,
+            "median": 4.200744628903408
+          },
+          "riderBar": {
+            "tp": 11,
+            "detected": 11,
+            "reference": 24,
+            "precision": 1,
+            "recall": 0.4583333333333333,
+            "f1": 0.6285714285714286,
+            "mae": 5.74485481864162,
+            "median": 3.0578100125140395
+          },
+          "structure": {
+            "tp": 2,
+            "detected": 2,
+            "reference": 2,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 2.2003631591784867,
+            "median": 4.201049804684942
+          },
+          "cue": {
+            "tp": 4,
+            "detected": 4,
+            "reference": 4,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 18.300312042236033,
+            "median": 20.000305175781108
+          },
+          "riderEvent": {
+            "tp": 4,
+            "detected": 12,
+            "reference": 4,
+            "precision": 0.3333333333333333,
+            "recall": 1,
+            "f1": 0.5,
+            "mae": 18.348405156133563,
+            "median": 17.99137297547304
+          }
+        }
+      },
+      "new": {
+        "bpm": 144,
+        "meter": "5/4",
+        "beats": 121,
+        "bars": 24,
+        "seconds": 50,
+        "crossings": 11,
+        "misses": 0,
+        "presses": 12,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 10,
+        "sacrificed": [],
+        "maxErrorMs": 2.906142219561758,
+        "free": 7.670000000000002,
+        "transition": 1.4200000000000017,
+        "locked": 40.91,
+        "match": {
+          "correctMeter": true,
+          "complete": 23,
+          "available": 23,
+          "beat": {
+            "tp": 120,
+            "detected": 121,
+            "reference": 120,
+            "precision": 0.9917355371900827,
+            "recall": 1,
+            "f1": 0.995850622406639,
+            "mae": 9.80999999999969,
+            "median": 8.600000000000385
+          },
+          "riderBeat": {
+            "tp": 11,
+            "detected": 11,
+            "reference": 120,
+            "precision": 1,
+            "recall": 0.09166666666666666,
+            "f1": 0.16793893129770993,
+            "mae": 4.054233593966798,
+            "median": 2.917166783488412
+          },
+          "downbeat": {
+            "tp": 24,
+            "detected": 24,
+            "reference": 24,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 5.567094910268307,
+            "median": 4.200744628903408
+          },
+          "riderBar": {
+            "tp": 10,
+            "detected": 11,
+            "reference": 24,
+            "precision": 0.9090909090909091,
+            "recall": 0.4166666666666667,
+            "f1": 0.5714285714285714,
+            "mae": 4.272443874315357,
+            "median": 2.970392032089819
+          },
+          "structure": {
+            "tp": 2,
+            "detected": 2,
+            "reference": 2,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 2.2003631591784867,
+            "median": 4.201049804684942
+          },
+          "cue": {
+            "tp": 4,
+            "detected": 4,
+            "reference": 4,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 18.300312042236033,
+            "median": 20.000305175781108
+          },
+          "riderEvent": {
+            "tp": 4,
+            "detected": 12,
+            "reference": 4,
+            "precision": 0.3333333333333333,
+            "recall": 1,
+            "f1": 0.5,
+            "mae": 18.405641817163865,
+            "median": 18.187508223832083
+          }
+        }
+      },
+      "decisions": [
+        {
+          "reason": "unstable guide",
+          "start": 0,
+          "end": 50,
+          "before": 0,
+          "after": 2
+        }
+      ],
+      "sha256": "00c43b9fe725f04d0a4d8dd9a68c2ab2a1540a22d897795645a6014de37b5e36",
+      "sources": {
+        "spacing": 1,
+        "phrase": 6,
+        "lift": 1,
+        "arrival": 2,
+        "section": 1,
+        "attack": 1
+      },
+      "boosts": {
+        "perfect": 10,
+        "flow": 2
+      }
+    },
+    "current": {
+      "group": "project",
+      "old": {
+        "bpm": 87.5,
+        "meter": "4/4",
+        "beats": 81,
+        "bars": 21,
+        "seconds": 55,
+        "crossings": 14,
+        "misses": 0,
+        "presses": 15,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 13,
+        "sacrificed": [],
+        "maxErrorMs": 4.902819550288484,
+        "free": 0,
+        "transition": 0,
+        "locked": 0,
+        "match": {
+          "correctMeter": true,
+          "complete": 18,
+          "available": 18,
+          "beat": {
+            "tp": 76,
+            "detected": 76,
+            "reference": 76,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 17.758616726157708,
+            "median": 14.771696104567411
+          },
+          "riderBeat": {
+            "tp": 12,
+            "detected": 13,
+            "reference": 76,
+            "precision": 0.9230769230769231,
+            "recall": 0.15789473684210525,
+            "f1": 0.2696629213483146,
+            "mae": 18.643506360354092,
+            "median": 18.095233524093146
+          },
+          "downbeat": {
+            "tp": 19,
+            "detected": 19,
+            "reference": 19,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 16.01122719127927,
+            "median": 9.999389648438495
+          },
+          "riderBar": {
+            "tp": 5,
+            "detected": 13,
+            "reference": 19,
+            "precision": 0.38461538461538464,
+            "recall": 0.2631578947368421,
+            "f1": 0.3125,
+            "mae": 21.327149436128323,
+            "median": 23.61907683874165
+          },
+          "structure": {
+            "tp": 2,
+            "detected": 2,
+            "reference": 2,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 41.75833892822389,
+            "median": 64.28845214843903
+          },
+          "cue": {
+            "tp": 3,
+            "detected": 3,
+            "reference": 3,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 30.655929565430284,
+            "median": 19.22822570800875
+          },
+          "riderEvent": {
+            "tp": 3,
+            "detected": 15,
+            "reference": 3,
+            "precision": 0.2,
+            "recall": 1,
+            "f1": 0.3333333333333333,
+            "mae": 32.191753051804994,
+            "median": 23.685878353738588
+          }
+        }
+      },
+      "new": {
+        "bpm": 87.5,
+        "meter": "4/4",
+        "beats": 81,
+        "bars": 21,
+        "seconds": 55,
+        "crossings": 14,
+        "misses": 0,
+        "presses": 15,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 13,
+        "sacrificed": [],
+        "maxErrorMs": 4.909410569297279,
+        "free": 0,
+        "transition": 0,
+        "locked": 55,
+        "match": {
+          "correctMeter": true,
+          "complete": 18,
+          "available": 18,
+          "beat": {
+            "tp": 76,
+            "detected": 76,
+            "reference": 76,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 17.758616726157708,
+            "median": 14.771696104567411
+          },
+          "riderBeat": {
+            "tp": 12,
+            "detected": 13,
+            "reference": 76,
+            "precision": 0.9230769230769231,
+            "recall": 0.15789473684210525,
+            "f1": 0.2696629213483146,
+            "mae": 18.642412739247643,
+            "median": 18.094736997007033
+          },
+          "downbeat": {
+            "tp": 19,
+            "detected": 19,
+            "reference": 19,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 16.01122719127927,
+            "median": 9.999389648438495
+          },
+          "riderBar": {
+            "tp": 5,
+            "detected": 13,
+            "reference": 19,
+            "precision": 0.38461538461538464,
+            "recall": 0.2631578947368421,
+            "f1": 0.3125,
+            "mae": 21.326512340502646,
+            "median": 23.61775466502536
+          },
+          "structure": {
+            "tp": 2,
+            "detected": 2,
+            "reference": 2,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 41.75833892822389,
+            "median": 64.28845214843903
+          },
+          "cue": {
+            "tp": 3,
+            "detected": 3,
+            "reference": 3,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 30.655929565430284,
+            "median": 19.22822570800875
+          },
+          "riderEvent": {
+            "tp": 3,
+            "detected": 15,
+            "reference": 3,
+            "precision": 0.2,
+            "recall": 1,
+            "f1": 0.3333333333333333,
+            "mae": 32.19038171515246,
+            "median": 23.686374549921396
+          }
+        }
+      },
+      "decisions": [
+        {
+          "reason": "unstable guide",
+          "start": 0,
+          "end": 55,
+          "before": 0,
+          "after": 2
+        }
+      ],
+      "sha256": "5821f12655603f9b190fc7439fc8ef50eae10f99b7a906ffea5f3afe359bcb39",
+      "sources": {
+        "spacing": 1,
+        "beat": 2,
+        "bar": 4,
+        "phrase": 5,
+        "lift": 1,
+        "arrival": 1,
+        "section": 1
+      },
+      "boosts": {
+        "perfect": 15
+      }
+    },
+    "foundry": {
+      "group": "project",
+      "old": {
+        "bpm": 148,
+        "meter": "4/4",
+        "beats": 121,
+        "bars": 30,
+        "seconds": 49,
+        "crossings": 14,
+        "misses": 0,
+        "presses": 15,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 13,
+        "sacrificed": [],
+        "maxErrorMs": 5.761925562005388,
+        "free": 0,
+        "transition": 0,
+        "locked": 0,
+        "match": {
+          "correctMeter": true,
+          "complete": 28,
+          "available": 29,
+          "beat": {
+            "tp": 119,
+            "detected": 121,
+            "reference": 120,
+            "precision": 0.9834710743801653,
+            "recall": 0.9916666666666667,
+            "f1": 0.9875518672199171,
+            "mae": 8.090075577567466,
+            "median": 3.952093105823451
+          },
+          "riderBeat": {
+            "tp": 14,
+            "detected": 14,
+            "reference": 120,
+            "precision": 1,
+            "recall": 0.11666666666666667,
+            "f1": 0.208955223880597,
+            "mae": 5.900510474550647,
+            "median": 3.9623885688016003
+          },
+          "downbeat": {
+            "tp": 30,
+            "detected": 30,
+            "reference": 30,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 7.71296684741974,
+            "median": 2.9620361328142053
+          },
+          "riderBar": {
+            "tp": 11,
+            "detected": 14,
+            "reference": 30,
+            "precision": 0.7857142857142857,
+            "recall": 0.36666666666666664,
+            "f1": 0.5,
+            "mae": 5.413284937116377,
+            "median": 2.855345191626668
+          },
+          "structure": {
+            "tp": 3,
+            "detected": 3,
+            "reference": 3,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 4.6709213256835485,
+            "median": 5.800209045410121
+          },
+          "cue": {
+            "tp": 3,
+            "detected": 3,
+            "reference": 3,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 4.6709213256835485,
+            "median": 5.800209045410121
+          },
+          "riderEvent": {
+            "tp": 3,
+            "detected": 15,
+            "reference": 3,
+            "precision": 0.2,
+            "recall": 1,
+            "f1": 0.3333333333333333,
+            "mae": 1.4503462065572255,
+            "median": 1.4869112237168025
+          }
+        }
+      },
+      "new": {
+        "bpm": 148,
+        "meter": "4/4",
+        "beats": 121,
+        "bars": 30,
+        "seconds": 49,
+        "crossings": 14,
+        "misses": 0,
+        "presses": 15,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 13,
+        "sacrificed": [],
+        "maxErrorMs": 5.761872918448319,
+        "free": 4.739999999999998,
+        "transition": 4.26,
+        "locked": 40,
+        "match": {
+          "correctMeter": true,
+          "complete": 28,
+          "available": 29,
+          "beat": {
+            "tp": 119,
+            "detected": 121,
+            "reference": 120,
+            "precision": 0.9834710743801653,
+            "recall": 0.9916666666666667,
+            "f1": 0.9875518672199171,
+            "mae": 8.090075577567466,
+            "median": 3.952093105823451
+          },
+          "riderBeat": {
+            "tp": 14,
+            "detected": 14,
+            "reference": 120,
+            "precision": 1,
+            "recall": 0.11666666666666667,
+            "f1": 0.208955223880597,
+            "mae": 6.765024515324854,
+            "median": 4.386182695213847
+          },
+          "downbeat": {
+            "tp": 30,
+            "detected": 30,
+            "reference": 30,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 7.71296684741974,
+            "median": 2.9620361328142053
+          },
+          "riderBar": {
+            "tp": 11,
+            "detected": 14,
+            "reference": 30,
+            "precision": 0.7857142857142857,
+            "recall": 0.36666666666666664,
+            "f1": 0.5,
+            "mae": 6.513660237617014,
+            "median": 3.947663528403922
+          },
+          "structure": {
+            "tp": 3,
+            "detected": 3,
+            "reference": 3,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 9.404165903727169,
+            "median": 6.793106079101108
+          },
+          "cue": {
+            "tp": 3,
+            "detected": 3,
+            "reference": 3,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 9.404165903727169,
+            "median": 6.793106079101108
+          },
+          "riderEvent": {
+            "tp": 3,
+            "detected": 15,
+            "reference": 3,
+            "precision": 0.2,
+            "recall": 1,
+            "f1": 0.3333333333333333,
+            "mae": 6.428908618667369,
+            "median": 1.500104670300928
+          }
+        }
+      },
+      "decisions": [
+        {
+          "reason": "offbeat",
+          "start": 6.039200067520142,
+          "end": 10.289299964904785
+        }
+      ],
+      "sha256": "cb52d4163dba58141e24e763a02d67770b8b18cc31d34b79ffa2de8713f7cb64",
+      "sources": {
+        "spacing": 1,
+        "bar": 6,
+        "section": 2,
+        "attack": 1,
+        "lift": 1,
+        "phrase": 3,
+        "beat": 1
+      },
+      "boosts": {
+        "flow": 4,
+        "perfect": 11
+      }
+    },
+    "haze": {
+      "group": "project",
+      "old": {
+        "bpm": 102,
+        "meter": "4/4",
+        "beats": 89,
+        "bars": 23,
+        "seconds": 52,
+        "crossings": 15,
+        "misses": 0,
+        "presses": 16,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 14,
+        "sacrificed": [],
+        "maxErrorMs": 7.293592434716167,
+        "free": 0,
+        "transition": 0,
+        "locked": 0,
+        "match": {
+          "correctMeter": true,
+          "complete": 21,
+          "available": 21,
+          "beat": {
+            "tp": 88,
+            "detected": 89,
+            "reference": 88,
+            "precision": 0.9887640449438202,
+            "recall": 1,
+            "f1": 0.9943502824858758,
+            "mae": 9.676787078210696,
+            "median": 7.430081476847761
+          },
+          "riderBeat": {
+            "tp": 15,
+            "detected": 15,
+            "reference": 88,
+            "precision": 1,
+            "recall": 0.17045454545454544,
+            "f1": 0.2912621359223301,
+            "mae": 5.12326206878179,
+            "median": 3.1031588231869023
+          },
+          "downbeat": {
+            "tp": 22,
+            "detected": 23,
+            "reference": 22,
+            "precision": 0.9565217391304348,
+            "recall": 1,
+            "f1": 0.9777777777777777,
+            "mae": 7.489509333263249,
+            "median": 6.276473999022869
+          },
+          "riderBar": {
+            "tp": 5,
+            "detected": 15,
+            "reference": 22,
+            "precision": 0.3333333333333333,
+            "recall": 0.22727272727272727,
+            "f1": 0.2702702702702703,
+            "mae": 3.1446104882789427,
+            "median": 3.1031588231869023
+          },
+          "structure": {
+            "tp": 3,
+            "detected": 3,
+            "reference": 3,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 3.6587524414060844,
+            "median": 1.6165161132803973
+          },
+          "cue": {
+            "tp": 3,
+            "detected": 3,
+            "reference": 3,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 3.6587524414060844,
+            "median": 1.6165161132803973
+          },
+          "riderEvent": {
+            "tp": 3,
+            "detected": 16,
+            "reference": 3,
+            "precision": 0.1875,
+            "recall": 1,
+            "f1": 0.3157894736842105,
+            "mae": 3.283801970004774,
+            "median": 2.921204948981071
+          }
+        }
+      },
+      "new": {
+        "bpm": 102,
+        "meter": "4/4",
+        "beats": 89,
+        "bars": 23,
+        "seconds": 52,
+        "crossings": 15,
+        "misses": 0,
+        "presses": 16,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 14,
+        "sacrificed": [],
+        "maxErrorMs": 7.29183968780589,
+        "free": 0,
+        "transition": 0,
+        "locked": 52,
+        "match": {
+          "correctMeter": true,
+          "complete": 21,
+          "available": 21,
+          "beat": {
+            "tp": 88,
+            "detected": 89,
+            "reference": 88,
+            "precision": 0.9887640449438202,
+            "recall": 1,
+            "f1": 0.9943502824858758,
+            "mae": 10.20862344150293,
+            "median": 7.958740908229345
+          },
+          "riderBeat": {
+            "tp": 15,
+            "detected": 15,
+            "reference": 88,
+            "precision": 1,
+            "recall": 0.17045454545454544,
+            "f1": 0.2912621359223301,
+            "mae": 5.30741844228159,
+            "median": 1.6993988265348037
+          },
+          "downbeat": {
+            "tp": 22,
+            "detected": 23,
+            "reference": 22,
+            "precision": 0.9565217391304348,
+            "recall": 1,
+            "f1": 0.9777777777777777,
+            "mae": 7.914338729597812,
+            "median": 7.139549255370525
+          },
+          "riderBar": {
+            "tp": 5,
+            "detected": 15,
+            "reference": 22,
+            "precision": 0.3333333333333333,
+            "recall": 0.22727272727272727,
+            "f1": 0.2702702702702703,
+            "mae": 3.4704495809158686,
+            "median": 4.098238512302288
+          },
+          "structure": {
+            "tp": 3,
+            "detected": 3,
+            "reference": 3,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 4.046262105305824,
+            "median": 1.6573791503908808
+          },
+          "cue": {
+            "tp": 3,
+            "detected": 3,
+            "reference": 3,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 4.046262105305824,
+            "median": 1.6573791503908808
+          },
+          "riderEvent": {
+            "tp": 3,
+            "detected": 16,
+            "reference": 3,
+            "precision": 0.1875,
+            "recall": 1,
+            "f1": 0.3157894736842105,
+            "mae": 3.273657753859164,
+            "median": 3.6993988265354716
+          }
+        }
+      },
+      "decisions": [],
+      "sha256": "438c58d744f7c1344e45a1d5c9e5af31d96647da01c1a2e21d13eced5e8c6d81",
+      "sources": {
+        "spacing": 1,
+        "beat": 4,
+        "bar": 7,
+        "lift": 1,
+        "section": 2,
+        "phrase": 1
+      },
+      "boosts": {
+        "perfect": 16
+      }
+    },
+    "ion": {
+      "group": "project",
+      "old": {
+        "bpm": 130,
+        "meter": "4/4",
+        "beats": 105,
+        "bars": 26,
+        "seconds": 48,
+        "crossings": 12,
+        "misses": 0,
+        "presses": 13,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 12,
+        "sacrificed": [],
+        "maxErrorMs": 3.6651546921078193,
+        "free": 0,
+        "transition": 0,
+        "locked": 0,
+        "match": {
+          "correctMeter": true,
+          "complete": 25,
+          "available": 26,
+          "beat": {
+            "tp": 105,
+            "detected": 105,
+            "reference": 105,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 8.85847199576212,
+            "median": 7.999999999995566
+          },
+          "riderBeat": {
+            "tp": 12,
+            "detected": 12,
+            "reference": 105,
+            "precision": 1,
+            "recall": 0.11428571428571428,
+            "f1": 0.20512820512820512,
+            "mae": 5.116012409601393,
+            "median": 5.054073713694152
+          },
+          "downbeat": {
+            "tp": 26,
+            "detected": 26,
+            "reference": 27,
+            "precision": 1,
+            "recall": 0.9629629629629629,
+            "f1": 0.9811320754716981,
+            "mae": 7.868561807159758,
+            "median": 8.29180908203142
+          },
+          "riderBar": {
+            "tp": 12,
+            "detected": 12,
+            "reference": 27,
+            "precision": 1,
+            "recall": 0.4444444444444444,
+            "f1": 0.6153846153846154,
+            "mae": 5.116012409601393,
+            "median": 5.054073713694152
+          },
+          "structure": {
+            "tp": 3,
+            "detected": 3,
+            "reference": 3,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 6.268221537271727,
+            "median": 6.254882812498863
+          },
+          "cue": {
+            "tp": 4,
+            "detected": 4,
+            "reference": 4,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 5.732870101928689,
+            "median": 6.254882812498863
+          },
+          "riderEvent": {
+            "tp": 3,
+            "detected": 13,
+            "reference": 4,
+            "precision": 0.23076923076923078,
+            "recall": 0.75,
+            "f1": 0.35294117647058826,
+            "mae": 3.9722380460946263,
+            "median": 3.5983462168189817
+          }
+        }
+      },
+      "new": {
+        "bpm": 130,
+        "meter": "4/4",
+        "beats": 105,
+        "bars": 26,
+        "seconds": 48,
+        "crossings": 12,
+        "misses": 0,
+        "presses": 14,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 12,
+        "sacrificed": [],
+        "maxErrorMs": 3.6864524242901098,
+        "free": 0,
+        "transition": 0,
+        "locked": 48,
+        "match": {
+          "correctMeter": true,
+          "complete": 25,
+          "available": 26,
+          "beat": {
+            "tp": 105,
+            "detected": 105,
+            "reference": 105,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 9.354579380792666,
+            "median": 8.282370046060805
+          },
+          "riderBeat": {
+            "tp": 12,
+            "detected": 12,
+            "reference": 105,
+            "precision": 1,
+            "recall": 0.11428571428571428,
+            "f1": 0.20512820512820512,
+            "mae": 5.301861736382252,
+            "median": 5.054073713694152
+          },
+          "downbeat": {
+            "tp": 26,
+            "detected": 26,
+            "reference": 27,
+            "precision": 1,
+            "recall": 0.9629629629629629,
+            "f1": 0.9811320754716981,
+            "mae": 8.128694816850263,
+            "median": 8.630310058592272
+          },
+          "riderBar": {
+            "tp": 12,
+            "detected": 12,
+            "reference": 27,
+            "precision": 1,
+            "recall": 0.4444444444444444,
+            "f1": 0.6153846153846154,
+            "mae": 5.301861736382252,
+            "median": 5.054073713694152
+          },
+          "structure": {
+            "tp": 3,
+            "detected": 3,
+            "reference": 3,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 6.268221537271727,
+            "median": 6.254882812498863
+          },
+          "cue": {
+            "tp": 4,
+            "detected": 4,
+            "reference": 4,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 5.770540237426736,
+            "median": 6.254882812498863
+          },
+          "riderEvent": {
+            "tp": 3,
+            "detected": 13,
+            "reference": 4,
+            "precision": 0.23076923076923078,
+            "recall": 0.75,
+            "f1": 0.35294117647058826,
+            "mae": 3.972301513202344,
+            "median": 3.5985123882653625
+          }
+        }
+      },
+      "decisions": [],
+      "sha256": "2484cbd6db7e14c77b509d7d7df9ee0634e3b463d528b1ba642a4e475334381f",
+      "sources": {
+        "spacing": 1,
+        "section": 3,
+        "phrase": 7,
+        "bar": 2
+      },
+      "boosts": {
+        "perfect": 14
+      }
+    },
+    "lantern": {
+      "group": "project",
+      "old": {
+        "bpm": 121.6,
+        "meter": "3/4",
+        "beats": 95,
+        "bars": 32,
+        "seconds": 48,
+        "crossings": 15,
+        "misses": 0,
+        "presses": 16,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 13,
+        "sacrificed": [],
+        "maxErrorMs": 15.20055134935916,
+        "free": 0,
+        "transition": 0,
+        "locked": 0,
+        "match": {
+          "correctMeter": true,
+          "complete": 26,
+          "available": 27,
+          "beat": {
+            "tp": 81,
+            "detected": 83,
+            "reference": 82,
+            "precision": 0.9759036144578314,
+            "recall": 0.9878048780487805,
+            "f1": 0.9818181818181818,
+            "mae": 10.322243283650181,
+            "median": 9.82164026851251
+          },
+          "riderBeat": {
+            "tp": 14,
+            "detected": 14,
+            "reference": 82,
+            "precision": 1,
+            "recall": 0.17073170731707318,
+            "f1": 0.2916666666666667,
+            "mae": 7.505681163525996,
+            "median": 7.434100519503772
+          },
+          "downbeat": {
+            "tp": 27,
+            "detected": 28,
+            "reference": 28,
+            "precision": 0.9642857142857143,
+            "recall": 0.9642857142857143,
+            "f1": 0.9642857142857143,
+            "mae": 11.83126568794288,
+            "median": 12.412242889404013
+          },
+          "riderBar": {
+            "tp": 13,
+            "detected": 14,
+            "reference": 28,
+            "precision": 0.9285714285714286,
+            "recall": 0.4642857142857143,
+            "f1": 0.6190476190476191,
+            "mae": 7.949968498590915,
+            "median": 7.434100519503772
+          },
+          "structure": {
+            "tp": 3,
+            "detected": 4,
+            "reference": 3,
+            "precision": 0.75,
+            "recall": 1,
+            "f1": 0.8571428571428571,
+            "mae": 173.14897282918344,
+            "median": 14.198608398437784
+          },
+          "cue": {
+            "tp": 2,
+            "detected": 4,
+            "reference": 3,
+            "precision": 0.5,
+            "recall": 0.6666666666666666,
+            "f1": 0.5714285714285714,
+            "mae": 11.132850646973225,
+            "median": 14.198608398437784
+          },
+          "riderEvent": {
+            "tp": 2,
+            "detected": 16,
+            "reference": 3,
+            "precision": 0.125,
+            "recall": 0.6666666666666666,
+            "f1": 0.21052631578947367,
+            "mae": 1.353268879734415,
+            "median": 1.704594808547455
+          }
+        }
+      },
+      "new": {
+        "bpm": 121.6,
+        "meter": "3/4",
+        "beats": 95,
+        "bars": 32,
+        "seconds": 48,
+        "crossings": 15,
+        "misses": 0,
+        "presses": 15,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 12,
+        "sacrificed": [],
+        "maxErrorMs": 6.717713275623538,
+        "free": 6.469999999999999,
+        "transition": 1.4200000000000017,
+        "locked": 40.11,
+        "match": {
+          "correctMeter": true,
+          "complete": 26,
+          "available": 27,
+          "beat": {
+            "tp": 81,
+            "detected": 83,
+            "reference": 82,
+            "precision": 0.9759036144578314,
+            "recall": 0.9878048780487805,
+            "f1": 0.9818181818181818,
+            "mae": 10.423076511564188,
+            "median": 9.99993662163945
+          },
+          "riderBeat": {
+            "tp": 13,
+            "detected": 13,
+            "reference": 82,
+            "precision": 1,
+            "recall": 0.15853658536585366,
+            "f1": 0.2736842105263158,
+            "mae": 8.52094620670485,
+            "median": 7.511980778097893
+          },
+          "downbeat": {
+            "tp": 27,
+            "detected": 28,
+            "reference": 28,
+            "precision": 0.9642857142857143,
+            "recall": 0.9642857142857143,
+            "f1": 0.9642857142857143,
+            "mae": 11.813962680322527,
+            "median": 12.412242889404013
+          },
+          "riderBar": {
+            "tp": 12,
+            "detected": 13,
+            "reference": 28,
+            "precision": 0.9230769230769231,
+            "recall": 0.42857142857142855,
+            "f1": 0.5853658536585366,
+            "mae": 7.4235963038722375,
+            "median": 7.511980778097893
+          },
+          "structure": {
+            "tp": 3,
+            "detected": 3,
+            "reference": 3,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 171.80619939168344,
+            "median": 9.99862670898466
+          },
+          "cue": {
+            "tp": 2,
+            "detected": 3,
+            "reference": 3,
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666,
+            "mae": 9.118690490723225,
+            "median": 9.99862670898466
+          },
+          "riderEvent": {
+            "tp": 2,
+            "detected": 16,
+            "reference": 3,
+            "precision": 0.125,
+            "recall": 0.6666666666666666,
+            "f1": 0.21052631578947367,
+            "mae": 4.725623817016356,
+            "median": 7.511980778097893
+          }
+        }
+      },
+      "decisions": [],
+      "sha256": "3e29f783ab0ad9ce92b284e2055fda3b78ac0bf2d3481a1a1e843c95d70b56d4",
+      "sources": {
+        "spacing": 3,
+        "bar": 6,
+        "lift": 2,
+        "phrase": 3,
+        "beat": 1,
+        "section": 1
+      },
+      "boosts": {
+        "perfect": 13,
+        "flow": 3
+      }
+    },
+    "azul": {
+      "group": "project",
+      "old": {
+        "bpm": 107.4,
+        "meter": "4/4",
+        "beats": 86,
+        "bars": 21,
+        "seconds": 48,
+        "crossings": 13,
+        "misses": 0,
+        "presses": 14,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 11,
+        "sacrificed": [],
+        "maxErrorMs": 9.670167666449903,
+        "free": 0,
+        "transition": 0,
+        "locked": 0,
+        "match": {
+          "correctMeter": true,
+          "complete": 15,
+          "available": 20,
+          "beat": {
+            "tp": 62,
+            "detected": 86,
+            "reference": 85,
+            "precision": 0.7209302325581395,
+            "recall": 0.7294117647058823,
+            "f1": 0.7251461988304093,
+            "mae": 12.477419354838911,
+            "median": 8.600000000001273
+          },
+          "riderBeat": {
+            "tp": 8,
+            "detected": 13,
+            "reference": 85,
+            "precision": 0.6153846153846154,
+            "recall": 0.09411764705882353,
+            "f1": 0.16326530612244897,
+            "mae": 11.72187149932813,
+            "median": 4.106027830612646
+          },
+          "downbeat": {
+            "tp": 16,
+            "detected": 21,
+            "reference": 21,
+            "precision": 0.7619047619047619,
+            "recall": 0.7619047619047619,
+            "f1": 0.7619047619047619,
+            "mae": 7.387545108794247,
+            "median": 5.800170898439205
+          },
+          "riderBar": {
+            "tp": 5,
+            "detected": 13,
+            "reference": 21,
+            "precision": 0.38461538461538464,
+            "recall": 0.23809523809523808,
+            "f1": 0.29411764705882354,
+            "mae": 6.516281081108843,
+            "median": 2.936978874338081
+          },
+          "structure": {
+            "tp": 2,
+            "detected": 3,
+            "reference": 3,
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666,
+            "mae": 83.49991798400879,
+            "median": 164.8000450134277
+          },
+          "cue": {
+            "tp": 2,
+            "detected": 4,
+            "reference": 4,
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "mae": 83.49991798400879,
+            "median": 164.8000450134277
+          },
+          "riderEvent": {
+            "tp": 1,
+            "detected": 14,
+            "reference": 4,
+            "precision": 0.07142857142857142,
+            "recall": 0.25,
+            "f1": 0.1111111111111111,
+            "mae": 5.183111571620103,
+            "median": 5.183111571620103
+          }
+        }
+      },
+      "new": {
+        "bpm": 107.4,
+        "meter": "4/4",
+        "beats": 86,
+        "bars": 21,
+        "seconds": 48,
+        "crossings": 12,
+        "misses": 0,
+        "presses": 14,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 11,
+        "sacrificed": [],
+        "maxErrorMs": 9.604360223353758,
+        "free": 0.99,
+        "transition": 1.4200000000000002,
+        "locked": 45.59,
+        "match": {
+          "correctMeter": true,
+          "complete": 15,
+          "available": 20,
+          "beat": {
+            "tp": 62,
+            "detected": 86,
+            "reference": 85,
+            "precision": 0.7209302325581395,
+            "recall": 0.7294117647058823,
+            "f1": 0.7251461988304093,
+            "mae": 12.477419354838911,
+            "median": 8.600000000001273
+          },
+          "riderBeat": {
+            "tp": 8,
+            "detected": 12,
+            "reference": 85,
+            "precision": 0.6666666666666666,
+            "recall": 0.09411764705882353,
+            "f1": 0.16494845360824742,
+            "mae": 11.725089173731273,
+            "median": 4.105993124404961
+          },
+          "downbeat": {
+            "tp": 16,
+            "detected": 21,
+            "reference": 21,
+            "precision": 0.7619047619047619,
+            "recall": 0.7619047619047619,
+            "f1": 0.7619047619047619,
+            "mae": 7.387545108794247,
+            "median": 5.800170898439205
+          },
+          "riderBar": {
+            "tp": 5,
+            "detected": 12,
+            "reference": 21,
+            "precision": 0.4166666666666667,
+            "recall": 0.23809523809523808,
+            "f1": 0.30303030303030304,
+            "mae": 6.521123314529831,
+            "median": 2.937681442645612
+          },
+          "structure": {
+            "tp": 2,
+            "detected": 3,
+            "reference": 3,
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666,
+            "mae": 83.49991798400879,
+            "median": 164.8000450134277
+          },
+          "cue": {
+            "tp": 2,
+            "detected": 4,
+            "reference": 4,
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "mae": 83.49991798400879,
+            "median": 164.8000450134277
+          },
+          "riderEvent": {
+            "tp": 1,
+            "detected": 13,
+            "reference": 4,
+            "precision": 0.07692307692307693,
+            "recall": 0.25,
+            "f1": 0.11764705882352941,
+            "mae": 5.183600706775593,
+            "median": 5.183600706775593
+          }
+        }
+      },
+      "decisions": [
+        {
+          "reason": "offbeat",
+          "start": 5.217899799346924,
+          "end": 10.235000133514404
+        }
+      ],
+      "sha256": "6278a9e62680c43c809ee6067bb5f22eb64bca1cd6e50fa03e1ab682cbbbffb5",
+      "sources": {
+        "spacing": 1,
+        "section": 2,
+        "beat": 2,
+        "lift": 1,
+        "bar": 1,
+        "arrival": 1,
+        "phrase": 5
+      },
+      "boosts": {
+        "flow": 1,
+        "perfect": 13
+      }
+    },
+    "canopy": {
+      "group": "project",
+      "old": {
+        "bpm": 182,
+        "meter": "3/4",
+        "beats": 171,
+        "bars": 57,
+        "seconds": 56,
+        "crossings": 16,
+        "misses": 0,
+        "presses": 17,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 16,
+        "sacrificed": [],
+        "maxErrorMs": 7.784270613692357,
+        "free": 0,
+        "transition": 0,
+        "locked": 0,
+        "match": {
+          "correctMeter": true,
+          "complete": 56,
+          "available": 56,
+          "beat": {
+            "tp": 171,
+            "detected": 171,
+            "reference": 171,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 14.783711122490427,
+            "median": 10.001831054687216
+          },
+          "riderBeat": {
+            "tp": 16,
+            "detected": 16,
+            "reference": 171,
+            "precision": 1,
+            "recall": 0.0935672514619883,
+            "f1": 0.1711229946524064,
+            "mae": 11.096179548229362,
+            "median": 7.144769892004632
+          },
+          "downbeat": {
+            "tp": 57,
+            "detected": 57,
+            "reference": 57,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 14.386186244194699,
+            "median": 10.000610351561079
+          },
+          "riderBar": {
+            "tp": 16,
+            "detected": 16,
+            "reference": 57,
+            "precision": 1,
+            "recall": 0.2807017543859649,
+            "f1": 0.4383561643835616,
+            "mae": 11.096179548229362,
+            "median": 7.144769892004632
+          },
+          "structure": {
+            "tp": 3,
+            "detected": 3,
+            "reference": 3,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 31.33269755045613,
+            "median": 29.99977111816321
+          },
+          "cue": {
+            "tp": 3,
+            "detected": 3,
+            "reference": 4,
+            "precision": 1,
+            "recall": 0.75,
+            "f1": 0.8571428571428571,
+            "mae": 31.33269755045613,
+            "median": 29.99977111816321
+          },
+          "riderEvent": {
+            "tp": 3,
+            "detected": 17,
+            "reference": 4,
+            "precision": 0.17647058823529413,
+            "recall": 0.75,
+            "f1": 0.2857142857142857,
+            "mae": 26.248007499398557,
+            "median": 23.700902222227427
+          }
+        }
+      },
+      "new": {
+        "bpm": 182,
+        "meter": "3/4",
+        "beats": 171,
+        "bars": 57,
+        "seconds": 56,
+        "crossings": 16,
+        "misses": 0,
+        "presses": 17,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 16,
+        "sacrificed": [],
+        "maxErrorMs": 7.784270613692357,
+        "free": 0,
+        "transition": 0,
+        "locked": 56,
+        "match": {
+          "correctMeter": true,
+          "complete": 56,
+          "available": 56,
+          "beat": {
+            "tp": 171,
+            "detected": 171,
+            "reference": 171,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 14.783711122490427,
+            "median": 10.001831054687216
+          },
+          "riderBeat": {
+            "tp": 16,
+            "detected": 16,
+            "reference": 171,
+            "precision": 1,
+            "recall": 0.0935672514619883,
+            "f1": 0.1711229946524064,
+            "mae": 11.096179548229362,
+            "median": 7.144769892004632
+          },
+          "downbeat": {
+            "tp": 57,
+            "detected": 57,
+            "reference": 57,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 14.386186244194699,
+            "median": 10.000610351561079
+          },
+          "riderBar": {
+            "tp": 16,
+            "detected": 16,
+            "reference": 57,
+            "precision": 1,
+            "recall": 0.2807017543859649,
+            "f1": 0.4383561643835616,
+            "mae": 11.096179548229362,
+            "median": 7.144769892004632
+          },
+          "structure": {
+            "tp": 3,
+            "detected": 3,
+            "reference": 3,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 31.33269755045613,
+            "median": 29.99977111816321
+          },
+          "cue": {
+            "tp": 3,
+            "detected": 3,
+            "reference": 4,
+            "precision": 1,
+            "recall": 0.75,
+            "f1": 0.8571428571428571,
+            "mae": 31.33269755045613,
+            "median": 29.99977111816321
+          },
+          "riderEvent": {
+            "tp": 3,
+            "detected": 17,
+            "reference": 4,
+            "precision": 0.17647058823529413,
+            "recall": 0.75,
+            "f1": 0.2857142857142857,
+            "mae": 26.248007499398557,
+            "median": 23.700902222227427
+          }
+        }
+      },
+      "decisions": [],
+      "sha256": "94d44cfb6ecb58146b3cdefdfad04b18378b7abfd7a21b8cbccb5224adbfe7e0",
+      "sources": {
+        "spacing": 1,
+        "bar": 7,
+        "section": 3,
+        "phrase": 6
+      },
+      "boosts": {
+        "perfect": 17
+      }
+    },
+    "clay": {
+      "group": "project",
+      "old": {
+        "bpm": 94.5,
+        "meter": "6/8",
+        "beats": 73,
+        "bars": 37,
+        "seconds": 47,
+        "crossings": 13,
+        "misses": 0,
+        "presses": 14,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 13,
+        "sacrificed": [],
+        "maxErrorMs": 5.497385886057415,
+        "free": 0,
+        "transition": 0,
+        "locked": 0,
+        "match": {
+          "correctMeter": true,
+          "complete": 33,
+          "available": 33,
+          "beat": {
+            "tp": 67,
+            "detected": 67,
+            "reference": 67,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 14.682056894952915,
+            "median": 12.48126624445689
+          },
+          "riderBeat": {
+            "tp": 12,
+            "detected": 12,
+            "reference": 67,
+            "precision": 1,
+            "recall": 0.1791044776119403,
+            "f1": 0.3037974683544304,
+            "mae": 10.991221613298833,
+            "median": 11.172937823765494
+          },
+          "downbeat": {
+            "tp": 34,
+            "detected": 34,
+            "reference": 34,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 11.92833056125558,
+            "median": 11.75483703613267
+          },
+          "riderBar": {
+            "tp": 8,
+            "detected": 12,
+            "reference": 34,
+            "precision": 0.6666666666666666,
+            "recall": 0.23529411764705882,
+            "f1": 0.34782608695652173,
+            "mae": 7.74653729738517,
+            "median": 7.864805711168543
+          },
+          "structure": {
+            "tp": 2,
+            "detected": 3,
+            "reference": 3,
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666,
+            "mae": 10.892375946045085,
+            "median": 15.095848083495511
+          },
+          "cue": {
+            "tp": 2,
+            "detected": 3,
+            "reference": 4,
+            "precision": 0.6666666666666666,
+            "recall": 0.5,
+            "f1": 0.5714285714285714,
+            "mae": 10.892375946045085,
+            "median": 15.095848083495511
+          },
+          "riderEvent": {
+            "tp": 3,
+            "detected": 14,
+            "reference": 4,
+            "precision": 0.21428571428571427,
+            "recall": 0.75,
+            "f1": 0.3333333333333333,
+            "mae": 7.930442573398366,
+            "median": 10.178434406199699
+          }
+        }
+      },
+      "new": {
+        "bpm": 94.5,
+        "meter": "6/8",
+        "beats": 73,
+        "bars": 37,
+        "seconds": 47,
+        "crossings": 13,
+        "misses": 0,
+        "presses": 14,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 13,
+        "sacrificed": [],
+        "maxErrorMs": 5.661477453269725,
+        "free": 4.740000000000002,
+        "transition": 1.4199999999999946,
+        "locked": 40.84,
+        "match": {
+          "correctMeter": true,
+          "complete": 33,
+          "available": 33,
+          "beat": {
+            "tp": 67,
+            "detected": 67,
+            "reference": 67,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 13.741109802143788,
+            "median": 11.900888690845601
+          },
+          "riderBeat": {
+            "tp": 12,
+            "detected": 12,
+            "reference": 67,
+            "precision": 1,
+            "recall": 0.1791044776119403,
+            "f1": 0.3037974683544304,
+            "mae": 10.090358538684045,
+            "median": 10.303880834001689
+          },
+          "downbeat": {
+            "tp": 34,
+            "detected": 34,
+            "reference": 34,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 11.329747199574012,
+            "median": 11.4428615570068
+          },
+          "riderBar": {
+            "tp": 8,
+            "detected": 12,
+            "reference": 34,
+            "precision": 0.6666666666666666,
+            "recall": 0.23529411764705882,
+            "f1": 0.34782608695652173,
+            "mae": 7.422176140610248,
+            "median": 7.518193303788223
+          },
+          "structure": {
+            "tp": 2,
+            "detected": 3,
+            "reference": 3,
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666,
+            "mae": 11.570915222168132,
+            "median": 16.788619995116605
+          },
+          "cue": {
+            "tp": 2,
+            "detected": 3,
+            "reference": 4,
+            "precision": 0.6666666666666666,
+            "recall": 0.5,
+            "f1": 0.5714285714285714,
+            "mae": 11.570915222168132,
+            "median": 16.788619995116605
+          },
+          "riderEvent": {
+            "tp": 3,
+            "detected": 14,
+            "reference": 4,
+            "precision": 0.21428571428571427,
+            "recall": 0.75,
+            "f1": 0.3333333333333333,
+            "mae": 8.51390526008918,
+            "median": 10.833600389766218
+          }
+        }
+      },
+      "decisions": [],
+      "sha256": "fb5004553f6a419198b9d55fd8b6d6a1e27b2f7af1bf85046e6cc428a7fcd474",
+      "sources": {
+        "spacing": 2,
+        "beat": 1,
+        "bar": 5,
+        "section": 3,
+        "phrase": 3
+      },
+      "boosts": {
+        "perfect": 12,
+        "flow": 2
+      }
+    },
+    "ember": {
+      "group": "project",
+      "old": {
+        "bpm": 173,
+        "meter": "4/4",
+        "beats": 150,
+        "bars": 37,
+        "seconds": 52,
+        "crossings": 13,
+        "misses": 0,
+        "presses": 14,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 13,
+        "sacrificed": [],
+        "maxErrorMs": 1.981026551225895,
+        "free": 0,
+        "transition": 0,
+        "locked": 0,
+        "match": {
+          "correctMeter": true,
+          "complete": 36,
+          "available": 36,
+          "beat": {
+            "tp": 148,
+            "detected": 148,
+            "reference": 148,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 5.403723771926743,
+            "median": 4.319081816838377
+          },
+          "riderBeat": {
+            "tp": 13,
+            "detected": 13,
+            "reference": 148,
+            "precision": 1,
+            "recall": 0.08783783783783784,
+            "f1": 0.16149068322981366,
+            "mae": 4.785443354724186,
+            "median": 4.637319230138104
+          },
+          "downbeat": {
+            "tp": 37,
+            "detected": 37,
+            "reference": 37,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 7.07050626342357,
+            "median": 8.778457641600568
+          },
+          "riderBar": {
+            "tp": 9,
+            "detected": 13,
+            "reference": 37,
+            "precision": 0.6923076923076923,
+            "recall": 0.24324324324324326,
+            "f1": 0.36,
+            "mae": 5.829744900318129,
+            "median": 7.054176348660235
+          },
+          "structure": {
+            "tp": 3,
+            "detected": 3,
+            "reference": 4,
+            "precision": 1,
+            "recall": 0.75,
+            "f1": 0.8571428571428571,
+            "mae": 10.306292215983484,
+            "median": 11.779754638673978
+          },
+          "cue": {
+            "tp": 3,
+            "detected": 3,
+            "reference": 4,
+            "precision": 1,
+            "recall": 0.75,
+            "f1": 0.8571428571428571,
+            "mae": 10.306292215983484,
+            "median": 11.779754638673978
+          },
+          "riderEvent": {
+            "tp": 4,
+            "detected": 14,
+            "reference": 4,
+            "precision": 0.2857142857142857,
+            "recall": 1,
+            "f1": 0.4444444444444444,
+            "mae": 6.6963104202448775,
+            "median": 9.939803130279756
+          }
+        }
+      },
+      "new": {
+        "bpm": 173,
+        "meter": "4/4",
+        "beats": 150,
+        "bars": 37,
+        "seconds": 52,
+        "crossings": 13,
+        "misses": 0,
+        "presses": 14,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 13,
+        "sacrificed": [],
+        "maxErrorMs": 1.981026551225895,
+        "free": 0,
+        "transition": 0,
+        "locked": 52,
+        "match": {
+          "correctMeter": true,
+          "complete": 36,
+          "available": 36,
+          "beat": {
+            "tp": 148,
+            "detected": 148,
+            "reference": 148,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 5.403723771926743,
+            "median": 4.319081816838377
+          },
+          "riderBeat": {
+            "tp": 13,
+            "detected": 13,
+            "reference": 148,
+            "precision": 1,
+            "recall": 0.08783783783783784,
+            "f1": 0.16149068322981366,
+            "mae": 4.785443354724186,
+            "median": 4.637319230138104
+          },
+          "downbeat": {
+            "tp": 37,
+            "detected": 37,
+            "reference": 37,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 7.07050626342357,
+            "median": 8.778457641600568
+          },
+          "riderBar": {
+            "tp": 9,
+            "detected": 13,
+            "reference": 37,
+            "precision": 0.6923076923076923,
+            "recall": 0.24324324324324326,
+            "f1": 0.36,
+            "mae": 5.829744900318129,
+            "median": 7.054176348660235
+          },
+          "structure": {
+            "tp": 3,
+            "detected": 3,
+            "reference": 4,
+            "precision": 1,
+            "recall": 0.75,
+            "f1": 0.8571428571428571,
+            "mae": 10.306292215983484,
+            "median": 11.779754638673978
+          },
+          "cue": {
+            "tp": 3,
+            "detected": 3,
+            "reference": 4,
+            "precision": 1,
+            "recall": 0.75,
+            "f1": 0.8571428571428571,
+            "mae": 10.306292215983484,
+            "median": 11.779754638673978
+          },
+          "riderEvent": {
+            "tp": 4,
+            "detected": 14,
+            "reference": 4,
+            "precision": 0.2857142857142857,
+            "recall": 1,
+            "f1": 0.4444444444444444,
+            "mae": 6.6963104202448775,
+            "median": 9.939803130279756
+          }
+        }
+      },
+      "decisions": [
+        {
+          "reason": "unstable guide",
+          "start": 0,
+          "end": 52,
+          "before": 0,
+          "after": 2
+        }
+      ],
+      "sha256": "e010026b393501f107b49a6951d485005d5005803c1d98c969da929517d63be8",
+      "sources": {
+        "spacing": 1,
+        "bar": 9,
+        "section": 3,
+        "phrase": 1
+      },
+      "boosts": {
+        "perfect": 14
+      }
+    },
+    "parallax": {
+      "group": "project",
+      "old": {
+        "bpm": 214,
+        "meter": "7/8",
+        "beats": 179,
+        "bars": 26,
+        "seconds": 50,
+        "crossings": 12,
+        "misses": 0,
+        "presses": 13,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 11,
+        "sacrificed": [],
+        "maxErrorMs": 2.694425316091653,
+        "free": 0,
+        "transition": 0,
+        "locked": 0,
+        "match": {
+          "correctMeter": true,
+          "complete": 24,
+          "available": 24,
+          "beat": {
+            "tp": 178,
+            "detected": 179,
+            "reference": 178,
+            "precision": 0.994413407821229,
+            "recall": 1,
+            "f1": 0.9971988795518207,
+            "mae": 5.861307684625368,
+            "median": 7.2241747752102015
+          },
+          "riderBeat": {
+            "tp": 12,
+            "detected": 12,
+            "reference": 178,
+            "precision": 1,
+            "recall": 0.06741573033707865,
+            "f1": 0.12631578947368421,
+            "mae": 3.1732179955985913,
+            "median": 2.1936700060329883
+          },
+          "downbeat": {
+            "tp": 25,
+            "detected": 26,
+            "reference": 25,
+            "precision": 0.9615384615384616,
+            "recall": 1,
+            "f1": 0.9803921568627451,
+            "mae": 5.4565797805786165,
+            "median": 3.4991455078134948
+          },
+          "riderBar": {
+            "tp": 12,
+            "detected": 12,
+            "reference": 25,
+            "precision": 1,
+            "recall": 0.48,
+            "f1": 0.6486486486486487,
+            "mae": 3.1732179955985913,
+            "median": 2.1936700060329883
+          },
+          "structure": {
+            "tp": 3,
+            "detected": 3,
+            "reference": 3,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 2.1635004679367853,
+            "median": 1.5904235839840908
+          },
+          "cue": {
+            "tp": 3,
+            "detected": 3,
+            "reference": 3,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 2.1635004679367853,
+            "median": 1.5904235839840908
+          },
+          "riderEvent": {
+            "tp": 3,
+            "detected": 13,
+            "reference": 3,
+            "precision": 0.23076923076923078,
+            "recall": 1,
+            "f1": 0.375,
+            "mae": 1.9435074298588262,
+            "median": 1.313522483872731
+          }
+        }
+      },
+      "new": {
+        "bpm": 214,
+        "meter": "7/8",
+        "beats": 179,
+        "bars": 26,
+        "seconds": 50,
+        "crossings": 12,
+        "misses": 0,
+        "presses": 13,
+        "smooth": 0,
+        "fallback": false,
+        "attempts": 1,
+        "regular": false,
+        "landings": 11,
+        "sacrificed": [],
+        "maxErrorMs": 2.694425316091653,
+        "free": 0,
+        "transition": 0,
+        "locked": 50,
+        "match": {
+          "correctMeter": true,
+          "complete": 24,
+          "available": 24,
+          "beat": {
+            "tp": 178,
+            "detected": 179,
+            "reference": 178,
+            "precision": 0.994413407821229,
+            "recall": 1,
+            "f1": 0.9971988795518207,
+            "mae": 5.861307684625368,
+            "median": 7.2241747752102015
+          },
+          "riderBeat": {
+            "tp": 12,
+            "detected": 12,
+            "reference": 178,
+            "precision": 1,
+            "recall": 0.06741573033707865,
+            "f1": 0.12631578947368421,
+            "mae": 3.1732179955985913,
+            "median": 2.1936700060329883
+          },
+          "downbeat": {
+            "tp": 25,
+            "detected": 26,
+            "reference": 25,
+            "precision": 0.9615384615384616,
+            "recall": 1,
+            "f1": 0.9803921568627451,
+            "mae": 5.4565797805786165,
+            "median": 3.4991455078134948
+          },
+          "riderBar": {
+            "tp": 12,
+            "detected": 12,
+            "reference": 25,
+            "precision": 1,
+            "recall": 0.48,
+            "f1": 0.6486486486486487,
+            "mae": 3.1732179955985913,
+            "median": 2.1936700060329883
+          },
+          "structure": {
+            "tp": 3,
+            "detected": 3,
+            "reference": 3,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 2.1635004679367853,
+            "median": 1.5904235839840908
+          },
+          "cue": {
+            "tp": 3,
+            "detected": 3,
+            "reference": 3,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "mae": 2.1635004679367853,
+            "median": 1.5904235839840908
+          },
+          "riderEvent": {
+            "tp": 3,
+            "detected": 13,
+            "reference": 3,
+            "precision": 0.23076923076923078,
+            "recall": 1,
+            "f1": 0.375,
+            "mae": 1.9435074298588262,
+            "median": 1.313522483872731
+          }
+        }
+      },
+      "decisions": [
+        {
+          "reason": "unstable guide",
+          "start": 0,
+          "end": 50,
+          "before": 0,
+          "after": 2
+        }
+      ],
+      "sha256": "241d3a2238b60107595f63b3c31cc15eaf039ea46b56757105d447a0aa9bae4b",
+      "sources": {
+        "spacing": 1,
+        "bar": 3,
+        "lift": 1,
+        "phrase": 6,
+        "section": 2
+      },
+      "boosts": {
+        "perfect": 13
+      }
+    }
+  },
+  "beatLosses": [],
+  "beatCountChanged": []
+}

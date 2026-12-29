@@ -2,17 +2,19 @@
  * more quickly than any recording in the corpus. No musical scoring here. */
 import { writeFileSync } from 'node:fs'
 import { steady } from '../tests/helpers.ts'
-import { randomStream } from '../src/math.ts'
+import { timingSpans } from '../src/music/timing.ts'
+import { smooth, randomStream } from '../src/math.ts'
 import { preflight } from '../src/prepare.ts'
 import { alignment,DIRECT } from '../src/audit.ts'
 const seed=371536
+const mixedTiming=process.argv.includes('--timing')
 const rand=randomStream(seed)
 const total=Number(process.argv[2]||1500)
 const results={seed,total,attempts:[0,0,0,0,0],failed:[],fallback:0,suppressed:0,regularGrid:0,
   maxSlope:0,maxDrift:0,maxHeight:0,maxError:0,crossings:0,landings:0,
   guards:{},guardedCharts:0,distinctAdjustedWaves:0,waves:0,smoothing:[0,0,0],links:{},retries:[]}
 for(let k=0;k<total;k++){
-  const bpm=50+rand()*172
+  const bpm=mixedTiming?28+rand()*196:50+rand()*172
   const d=1+rand()**1.5*116
   const c=steady(bpm,d,Math.floor(2+rand()*10))
   c.seed=k*479
@@ -27,12 +29,24 @@ for(let k=0;k<total;k++){
   for(let t=1.36+rand();t<d;t+=.2+rand()**2*5.13){
     c.cues.push({time:t,prepare:Math.max(0,t-1.6),strength:rand(),kind:rand()<.5?'arrival':'release'})
   }
+  if(mixedTiming){
+    // Exercise the playback side independently from the detectors. Insert
+    // transitions at arbitrary locations, including either side of lifts.
+    const extra=randomStream(77191+k)
+    const freeOnly=k%5===0,offset=extra()*12,period=4+extra()*11
+    c.beatWeight=c.beatWeight.map((v,i)=>freeOnly?0:v*smooth(-.32,.32,Math.sin((i/100+offset)*Math.PI/period)))
+    c.timing=timingSpans(c.beatWeight,c.duration)
+    c.expression=c.energy.slice()
+    for(let t=extra();t<c.duration;t+=.32+extra()**2*1.68)c.attacks.push({time:t,strength:extra()})
+  }
   try{
     const verified=preflight(c)
     const {audit,smoothing,guards,regularGrid,checked,peaks}=verified.plan
     const links=alignment(verified)
     if(links.some(x=>x.type==='lift'&&!x.removed&&Math.abs(x.delta)>.001))throw Error('Missing scheduled lift')
     if(checked.misses)throw Error('Reference rider missed a landing')
+    const scheduled=peaks.filter(x=>x.start>0&&x.start<verified.duration)
+    if(checked.crossings!==scheduled.length)throw Error('Reference rider missed a scheduled crest')
     results.attempts[audit.attempts-1]++
     results.smoothing[smoothing]++
     if(audit.fallback)results.fallback++
