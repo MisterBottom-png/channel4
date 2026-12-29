@@ -97,7 +97,8 @@ export class Drifters {
   private px={value:32}
   private used=0
   private ships
-  private seeds=Array.from({length:2400},randomStream(456943))
+  private seeds:number[]=[]
+  seed(value:number){this.seeds=Array.from({length:2400},randomStream(value^456943))}
   constructor(ocean:Ocean) {
     this.ships=fleet(ocean)
     this.ships.layers.enable(1)

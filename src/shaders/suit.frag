@@ -6,6 +6,7 @@ uniform float time;
 uniform float pulse;
 uniform float closeup;
 uniform vec3 edge;
+uniform float style;
 
 float spec(vec3 r, vec3 l, float power) {
   return pow(max(0.,dot(r,normalize(l))),power);
@@ -51,8 +52,9 @@ void main() {
     glass+=vec3(.21,.56,.98)*band(studio,.634,.009)*(1.-smoothstep(-.4,.1,r.x));
     glass+=vec3(.55,.79,.99)*spec(r,vec3(-.8,.51,-.47),74.);
     c=glass+rim*mix(blue,gold,n.x*.5+.5)*.8;
+    if(style>.5)c=c*.66+edge*.21*rim;
   } else if ((finish>2.5 && finish<3.5) || finish>6.5) {
-    c=base*1.3+vec3(.08+.17*pulse);
+    c=base*1.24+vec3(.048+.152*pulse);
     if(finish>6.5) c+=.09;
   } else {
     float cloth=step(.5,finish)*(1.-step(1.5,finish));
@@ -70,7 +72,16 @@ void main() {
     c+=rim*mix(blue,vec3(1.,.46,.11),smoothstep(-.35,.72,n.x+n.y*.21))*.82;
     c+=gold*.39*pow(max(0.,dot(n,normalize(vec3(.9,.22,-.13)))),6.);
     c+=.13*edge*max(0.,-n.y)*rim;
-    c=mix(c,base*1.15,.13*(1.-closeup));
+    c=mix(c,base*1.13,.185*(1.-closeup));
+    c-=.074*base*key;
+  }
+  // A cool edge picks out the smaller figure against a bright sunset.
+  // Leave the large, studio-lit portrait and the dark visor unchanged.
+  if(closeup<.5&&(finish<1.5||finish>2.5)){
+    float trim=1.-smoothstep(.085,.44,face);
+    float fox=1.-step(.45,abs(style-1.));
+    c+=trim*vec3(.11,.24,.31)*(.65+.62*fox);
+    c+=fox*vec3(.052,.073,.085)*max(.0,n.y+.16);
   }
   gl_FragColor=vec4(clamp(c,0.,1.),1.);
 }

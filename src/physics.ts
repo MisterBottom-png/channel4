@@ -1,12 +1,11 @@
 import { rhythm, type Chart } from './analysis.ts'
-import { CURRENT } from './swell.ts'
 import { Course } from './course.ts'
 import { MotionHistory } from './motion.ts'
 import { clamp, damp, lerp, smooth } from './math.ts'
 
 export const STEP = 1 / 120
 // Calibrate hang time in seconds, independent of tempo or time signature.
-const DIVE_PULL=2.12
+const DIVE_PULL=2.24
 const liftScale=(span:number)=>clamp(2.18/span,.46,1.26)
 export const MAX_MULTIPLIER = 8
 export const hitWindow = (period:number) => Math.min(.145,period*.298)
@@ -79,7 +78,10 @@ export class Ride {
   private charge=0
   private targetArc=-1
   private dropSpan=0
-  private dropProgress=0
+  private liftHeld=false
+  private settleLift=0
+  private feather=0
+  private pressure=0
   private replan=false
   private currentV=0
   private diveLatch=false
@@ -99,8 +101,8 @@ export class Ride {
   }
 
   /** The board and contact curve share a frame moving with the tide. */
-  get worldX(){ return this.x+CURRENT*this.time }
-  get worldSpeed(){ return this.currentV+CURRENT }
+  get worldX(){ return this.x+this.course.tide.displacement(this.time) }
+  get worldSpeed(){ return this.currentV+this.course.tide.speed(this.time) }
   get multiplier() { return clamp(this.chain,1,MAX_MULTIPLIER) }
   get contacts() { return this.smoothLandings+this.misses }
   get trickTime() { return this.time-this.lastTrick }
@@ -206,12 +208,15 @@ export class Ride {
     this.face=-1
     this.targetArc=grid.index+2
     const vx=Math.min(22,Math.max(grid.pace*1.12,this.vx+2.6))
-    this.dropProgress=.61
-    const aim=this.intercept(this.targetArc,this.dropProgress,vx,this.impulse)
+    this.liftHeld=false
+    this.settleLift=0
+    const aim=this.intercept(this.targetArc,.61,vx,this.impulse)
     this.dropSpan=aim.duration
     const vy=clamp(39/aim.duration,10.75,18.3)
     this.fly(vy,vx)
     this.air=0
+    this.feather=0
+    this.pressure=0
     this.replan=false
     this.dropGravity=this.gravityFor(aim)
     this.notify('drop')
@@ -232,8 +237,8 @@ export class Ride {
     this.replan=false
     const base=20.8*this.gScale**2
     const lower=this.intercept(index,.755,this.vx,this.impulse)
-    const upper=this.intercept(index,.19+.081*strength,this.vx,this.impulse,0,true)
-    const benefit=smooth(.08,.51,strength)
+    const upper=this.intercept(index,.225+.112*strength,this.vx,this.impulse,0,true)
+    const benefit=smooth(.19,.62,strength)
     const n=Math.min(this.envelope.length-1,Math.round(upper.duration/STEP))
     const y0=this.y,L=lower.duration
     // On a steep *growing* lip the clearance constraint can come before
@@ -266,17 +271,29 @@ export class Ride {
     if(t<STEP*.75||this.charge<=.08)return acceleration
     const limit=2*(this.y-this.safeHeight+this.vy*t)/(t*(t+STEP))
     const pull=Math.min(acceleration,Math.max(this.glideGravity,limit))
-    return lerp(acceleration,pull,smooth(.08,.51,this.charge))
+    return lerp(acceleration,pull,smooth(.19,.62,this.charge))
   }
   private steerLift(dive:boolean){
-    const firstDive=dive&&this.dropProgress>.6
-    if(!this.replan&&!firstDive)return
+    // Re-evaluate the *current* input on both edges. A brief press near the
+    // top of a musical launch no longer locks in the rest of the descent.
+    const changed=dive!==this.liftHeld
+    if(!this.replan&&!changed&&(!this.settleLift||this.time<this.settleLift))return
+    this.settleLift=0
     this.replan=false
-    if(firstDive)this.dropProgress=.305+.28*smooth(.06,.91,this.air/this.dropSpan)
-    const aim=this.intercept(this.targetArc,this.dropProgress,this.vx,this.impulse)
-    // Freeze the final approach to allow normal contact and late player
-    // inputs. No position or vertical velocity changes during correction.
-    if(aim.duration>.53)this.dropGravity=this.gravityFor(aim)
+    this.liftHeld=dive
+    const late=smooth(.08,.98,this.air/this.dropSpan)
+    const phase=dive?.291+.175*late:.61
+    const aim=this.intercept(this.targetArc,phase,this.vx,this.impulse)
+    // Bounded aerodynamic force only. Never teleport the rider or rotate
+    // their velocity to the face, even when the remaining window is short.
+    if(aim.duration>STEP){
+      const t=aim.duration
+      const g=2*(this.y-aim.y+this.vy*t)/(t*(t+STEP))
+      // Pitch into the turn immediately, then trim for the longer glide.
+      const turn=changed?smooth(.52,1.43,t)*smooth(.14,.43,this.air):0
+      this.dropGravity=clamp(g+(dive?12:-12)*turn,dive?2:-8,25)
+      if(turn)this.settleLift=this.time+.108
+    }
   }
 
   private touch(slope:number, pace:number,waterV:number,phase:number) {
@@ -291,6 +308,7 @@ export class Ride {
     const controlled=active && (this.diveLatch || this.time-this.lastDive < 1.25 || this.forced)
     this.lastLand=this.time
     this.dropGravity=0
+    this.pressure=this.feather=0
     this.face=-1
     this.targetArc=-1
     this.longestAir=Math.max(this.air,this.longestAir)
@@ -304,7 +322,7 @@ export class Ride {
         this.smoothLandings++
         // Timing matters even on assisted descents. Sweeping through the
         // steep centre of the face at its tangent earns the full bonus.
-        const perfect=slope<-.32 && mismatch<.49 && phase>.315 && phase<.655
+        const perfect=slope<-.225 && mismatch<.44 && phase>.315 && phase<.655
         if(perfect) this.perfect++
         const points=this.points((perfect?260:165)*this.multiplier+35*Math.min(2,this.air))
         this.notify(perfect?'perfect':'smooth',points)
@@ -347,7 +365,10 @@ export class Ride {
   private step(dive:boolean) {
     const dt=STEP
     this.time+=dt
-    if(dive!==this.diving)this.lastChange=this.time
+    if(dive!==this.diving){
+      this.lastChange=this.time
+      if(!dive&&!this.grounded)this.feather=this.pressure
+    }
     this.diving=dive
     if (dive) this.lastDive=this.time
     while (this.section+1<this.chart.sections.length && this.chart.sections[this.section+1].start<=this.time) {
@@ -381,18 +402,22 @@ export class Ride {
       const rise=pos.arc.dy>0
       const velocityFactor=clamp(this.groundSpeed/pace-.84)
       const normal=gravity*scale + this.vx*this.vx*pos.curvature*scale
-      const pop=rise && pos.progress>.50 && (this.pump>.09 || normal<0 || pos.progress>.82)
+      // Charged rails unweight just past the trough. A skim with no
+      // deliberate pump still needs to reach the convex part of the lip.
+      const rail=.105+.42*(1-smooth(.16,.88,this.pump))
+      const pop=rise && (this.pump>.09?pos.progress>rail:pos.progress>.5&&(normal<0||pos.progress>.82))
       if(!dive && pop && this.time-this.lastLand>.078) {
-        const strength=clamp(this.pump+.22*velocityFactor)
+        const strength=clamp(this.pump+.16*velocityFactor)
         // Longer waves need a higher launch. Estimate the time to the next
         // downhill face, allowing for the moving current. Only a charged dive
         // gets the full effect of the lip. Gravity and later input stay live.
         const target=this.course.arcs[pos.arc.index+1] ?? pos.arc
         const vx=Math.max(this.vx,pace*.94)
+        this.gScale*=lerp(.871,1,smooth(.09,.52,pos.progress))
         const aim=this.intercept(target.index,.47,vx,this.impulse,20.8*this.gScale**2)
         const flight=clamp(aim.duration,.74,2.95)
         const dy=aim.y-this.y
-        const lift=clamp(13.55*flight*this.gScale**2+.54*dy/flight,6.15,20)
+        const lift=clamp(13.2*flight*this.gScale**2+.93*dy/flight,5.25,20)
         const low=clamp(this.vy+1.9,5.18,lift*.86)
         const clearLip=currentSpeed(this.x,vx,timeline)*slope+pos.velocity+1.75*this.gScale
         const vy=Math.max(aim.clearance,clearLip,lerp(low,lift,clamp(strength*1.17)))
@@ -405,16 +430,21 @@ export class Ride {
     if(!this.grounded) {
       this.air+=dt
       this.longestAir=Math.max(this.air,this.longestAir)
-      const control=smooth(.04,.18,this.time-this.lastJump)*smooth(.26,.46,this.trickTime)*smooth(.19,.42,this.time-this.lastDrop)
-      const gravity=this.dropGravity || this.fall(this.glideGravity*lerp(1,DIVE_PULL,dive?control:0))
+      // A board changes trim on the next 120 Hz tick. Hand back a
+      // bounded fraction of the downward impulse as lift on release.
+      this.pressure=damp(this.pressure,dive?1:0,dive?16:21,dt)
+      this.feather=dive?0:damp(this.feather,0,6.8,dt)
+      const glide=this.glideGravity*(1-this.feather*1.72)
+      const gravity=this.targetArc>=0?this.dropGravity:
+        this.fall(dive?this.glideGravity*(DIVE_PULL+1.53*(1-this.pressure)):glide)
       this.vy=Math.max(-36,this.vy-dt*gravity)
       this.vx=damp(this.vx,pace*(1.015+.25*this.impulse),.66,dt)
-      if(dive && control>.5) this.diveLatch=true
+      if(dive && this.pressure>.24) this.diveLatch=true
     }
 
     this.currentV=currentSpeed(this.x,this.vx,timeline)
     this.x+=this.currentV*dt
-    this.distance+=this.worldSpeed*dt
+    this.distance=this.worldX
     this.course.setTime(this.time)
     const next=this.course.at(this.x)
     if(!this.grounded) {
@@ -425,11 +455,11 @@ export class Ride {
 
     let desired=Math.atan(next.slope)
     if(!this.grounded) {
-      const pitch=Math.atan2(this.vy,this.vx)*(dive?.82:.61)
+      const pitch=Math.atan2(this.vy,this.vx)*(dive?.8:.52)+(dive?-.265:.087)
       const approach=1-smooth(.06,1.9,this.y-next.y)
       desired=lerp(pitch,desired,approach*(this.vy<0?.85:.35))
     }
-    this.angle=damp(this.angle,desired,this.grounded?26:10,dt)
+    this.angle=damp(this.angle,desired,this.grounded?32:22,dt)
     if(!Number.isFinite(this.y)) throw new Error('Invalid board state')
     this.history.record(this)
   }

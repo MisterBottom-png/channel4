@@ -1,18 +1,20 @@
 /** Test the deployed game build. Fulfill only local, known files. Do not start
  * a network listener or permit browser requests to reach the Internet. */
-const {chromium}=require('playwright')
+const {chromium,firefox}=require('playwright')
 const {readFileSync:file,existsSync}=require('node:fs')
 const {extname}=require('node:path')
 const assert=require('node:assert/strict')
 async function fixture(fn,opts){
   const executablePath=process.env.CHROMIUM_PATH||(existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)
   const args=process.env.SOFTWARE==='1'?['--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-dev-shm-usage']:[]
-  const browser=await chromium.launch({executablePath,args})
+  const browser=process.env.TEST_ENGINE==='firefox'?
+    await firefox.launch({headless:!process.env.HEADFUL,firefoxUserPrefs:{'webgl.force-enabled':true,'gfx.webrender.software':true}}):
+    await chromium.launch({executablePath,args})
   const origin='http://127.0.0.1:8438'
   const types={'.png':'image/png','.webmanifest':'application/manifest+json','.html':'text/html;charset=UTF-8','.css':'text/css','.js':'text/javascript','.glb':'model/gltf-binary','.mp3':'audio/mpeg','.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2','.bin':'application/octet-stream','.wasm':'application/wasm'}
   const headers=Object.fromEntries(file('_headers','utf8').split('\n').filter(l=>l.startsWith('  ')&&!l.includes('Cache-Control')).map(l=>[l.slice(2,l.indexOf(':')),l.slice(l.indexOf(':')+2)]))
   try{
-    const p=await browser.newPage({viewport:opts.viewport,hasTouch:opts.touch,isMobile:opts.touch})
+    const p=await browser.newPage({viewport:opts.viewport,hasTouch:opts.touch,isMobile:opts.touch&&process.env.TEST_ENGINE!=='firefox'})
     p.setDefaultTimeout(220000)
     const faults=[],paths=[]
     await p.context().route('**/*',async r=>{

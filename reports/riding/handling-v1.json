@@ -1,0 +1,429 @@
+{
+  "method": "Reference control at 60 Hz. Air reversal after 175 ms of diving at the apex. Positive delta indicates a higher released board than the held board 100 ms later.",
+  "tracks": {
+    "afterglow": {
+      "bpm": 128,
+      "seconds": 105.00000000002963,
+      "metres": 1634.6495,
+      "relativeMetres": 1146.3995,
+      "meanSpeedKmh": 56.04513,
+      "relativeKmh": 39.30513,
+      "speed": {
+        "n": 6300,
+        "mean": 15.56817,
+        "p05": 12.44819,
+        "median": 15.61828,
+        "p95": 19.3454
+      },
+      "clearance": {
+        "n": 6300,
+        "mean": 1.1542,
+        "p05": 0,
+        "median": 0.11416,
+        "p95": 2.74049
+      },
+      "percentFlying": 50.96825,
+      "takeoffMs": {
+        "n": 27,
+        "mean": 1005.55556,
+        "p05": 883.33331,
+        "median": 1016.66669,
+        "p95": 1125
+      },
+      "landingPhase": {
+        "n": 26,
+        "mean": 0.38896,
+        "p05": 0.3354,
+        "median": 0.40632,
+        "p95": 0.4402
+      },
+      "signedCrestErrorMs": {
+        "n": 27,
+        "mean": -0.32503,
+        "p05": -0.48711,
+        "median": -0.27529,
+        "p95": -0.08395
+      },
+      "divePressesPerMin": 15.42857,
+      "presses": 27,
+      "score": 47098,
+      "perfect": 24,
+      "smoothing": 0,
+      "attempts": 1,
+      "fallback": false,
+      "removedLifts": 0,
+      "landings": 26,
+      "misses": 0,
+      "maxDrift": 3.015024827440641,
+      "maxHeight": 19.94805957546557,
+      "crossings": 27,
+      "maxError": 0.0011351696078136797,
+      "maxSlope": 0.7421411257504626,
+      "opportunities": 26
+    },
+    "iron-tide": {
+      "bpm": 168,
+      "seconds": 99.00000000002485,
+      "metres": 1631.03097,
+      "relativeMetres": 1170.68097,
+      "meanSpeedKmh": 59.31022,
+      "relativeKmh": 42.57022,
+      "speed": {
+        "n": 5940,
+        "mean": 16.47573,
+        "p05": 12.35404,
+        "median": 16.32676,
+        "p95": 21.05233
+      },
+      "clearance": {
+        "n": 5940,
+        "mean": 1.31472,
+        "p05": 0,
+        "median": 0.44584,
+        "p95": 3.38688
+      },
+      "percentFlying": 53.67003,
+      "takeoffMs": {
+        "n": 33,
+        "mean": 727.77778,
+        "p05": 650,
+        "median": 733.33331,
+        "p95": 800
+      },
+      "landingPhase": {
+        "n": 33,
+        "mean": 0.38898,
+        "p05": 0.30218,
+        "median": 0.38416,
+        "p95": 0.43884
+      },
+      "signedCrestErrorMs": {
+        "n": 34,
+        "mean": -1.51632,
+        "p05": -1.91681,
+        "median": -1.4769,
+        "p95": -1.16477
+      },
+      "divePressesPerMin": 20.60606,
+      "presses": 34,
+      "score": 59627,
+      "perfect": 27,
+      "smoothing": 0,
+      "attempts": 1,
+      "fallback": false,
+      "removedLifts": 0,
+      "landings": 33,
+      "misses": 0,
+      "maxDrift": 3.1421805419707596,
+      "maxHeight": 18.695423703423838,
+      "crossings": 34,
+      "maxError": 0.0023534595624568055,
+      "maxSlope": 0.8161918794812967,
+      "opportunities": 32
+    },
+    "neon-current": {
+      "bpm": 124,
+      "seconds": 90.75000000001829,
+      "metres": 1342.04349,
+      "relativeMetres": 920.05599,
+      "meanSpeedKmh": 53.23809,
+      "relativeKmh": 36.49809,
+      "speed": {
+        "n": 5445,
+        "mean": 14.78923,
+        "p05": 11.81506,
+        "median": 14.66208,
+        "p95": 18.72582
+      },
+      "clearance": {
+        "n": 5445,
+        "mean": 2.12422,
+        "p05": 0,
+        "median": 0.59378,
+        "p95": 13.50328
+      },
+      "percentFlying": 54.98623,
+      "takeoffMs": {
+        "n": 22,
+        "mean": 986.36364,
+        "p05": 641.66669,
+        "median": 1000,
+        "p95": 1150
+      },
+      "landingPhase": {
+        "n": 21,
+        "mean": 0.40369,
+        "p05": 0.33529,
+        "median": 0.40976,
+        "p95": 0.46485
+      },
+      "signedCrestErrorMs": {
+        "n": 23,
+        "mean": -0.60929,
+        "p05": -1.52967,
+        "median": -0.31958,
+        "p95": -0.12606
+      },
+      "divePressesPerMin": 14.54545,
+      "presses": 22,
+      "score": 35446,
+      "perfect": 17,
+      "smoothing": 0,
+      "attempts": 1,
+      "fallback": false,
+      "removedLifts": 0,
+      "landings": 21,
+      "misses": 0,
+      "maxDrift": 3.0366548220192726,
+      "maxHeight": 21.12228790778985,
+      "crossings": 23,
+      "maxError": 0.0020562623667075286,
+      "maxSlope": 0.5836336771681148,
+      "opportunities": 21
+    },
+    "paper-skies": {
+      "bpm": 96,
+      "seconds": 98.40000000002438,
+      "metres": 1362.41751,
+      "relativeMetres": 904.85751,
+      "meanSpeedKmh": 49.84454,
+      "relativeKmh": 33.10454,
+      "speed": {
+        "n": 5904,
+        "mean": 13.84611,
+        "p05": 10.62806,
+        "median": 13.53456,
+        "p95": 18.29181
+      },
+      "clearance": {
+        "n": 5904,
+        "mean": 2.41194,
+        "p05": 0,
+        "median": 0.81246,
+        "p95": 13.00524
+      },
+      "percentFlying": 57.58808,
+      "takeoffMs": {
+        "n": 26,
+        "mean": 894.87179,
+        "p05": 700,
+        "median": 866.66669,
+        "p95": 1216.66663
+      },
+      "landingPhase": {
+        "n": 25,
+        "mean": 0.4353,
+        "p05": 0.31924,
+        "median": 0.44233,
+        "p95": 0.50589
+      },
+      "signedCrestErrorMs": {
+        "n": 28,
+        "mean": -0.82083,
+        "p05": -1.85995,
+        "median": -0.78912,
+        "p95": 0.68419
+      },
+      "divePressesPerMin": 16.46341,
+      "presses": 27,
+      "score": 38927,
+      "perfect": 13,
+      "smoothing": 0,
+      "attempts": 1,
+      "fallback": false,
+      "removedLifts": 0,
+      "landings": 25,
+      "misses": 0,
+      "maxDrift": 2.9854650442847515,
+      "maxHeight": 19.288913634067733,
+      "crossings": 28,
+      "maxError": 0.0021296120353895276,
+      "maxSlope": 0.7608533881632902,
+      "opportunities": 25
+    },
+    "void-signal": {
+      "bpm": 138,
+      "seconds": 96.20000000002263,
+      "metres": 1541.33788,
+      "relativeMetres": 1094.00788,
+      "meanSpeedKmh": 57.68,
+      "relativeKmh": 40.94,
+      "speed": {
+        "n": 5772,
+        "mean": 16.02112,
+        "p05": 12.22935,
+        "median": 16.19311,
+        "p95": 20.36024
+      },
+      "clearance": {
+        "n": 5772,
+        "mean": 1.29213,
+        "p05": 0,
+        "median": 0.11624,
+        "p95": 4.53978
+      },
+      "percentFlying": 50.9009,
+      "takeoffMs": {
+        "n": 26,
+        "mean": 908.01282,
+        "p05": 825,
+        "median": 891.66669,
+        "p95": 1041.66663
+      },
+      "landingPhase": {
+        "n": 26,
+        "mean": 0.36597,
+        "p05": 0.29418,
+        "median": 0.36174,
+        "p95": 0.44266
+      },
+      "signedCrestErrorMs": {
+        "n": 27,
+        "mean": -0.56206,
+        "p05": -1.4407,
+        "median": -0.48687,
+        "p95": 0.16409
+      },
+      "divePressesPerMin": 16.83992,
+      "presses": 27,
+      "score": 43467,
+      "perfect": 19,
+      "smoothing": 0,
+      "attempts": 1,
+      "fallback": false,
+      "removedLifts": 0,
+      "landings": 26,
+      "misses": 0,
+      "maxDrift": 3.3447511436726813,
+      "maxHeight": 19.244236146591682,
+      "crossings": 27,
+      "maxError": 0.0023878501745713265,
+      "maxSlope": 0.7873409476032467,
+      "opportunities": 26
+    },
+    "wild-horizon": {
+      "bpm": 110,
+      "seconds": 102.00000000002724,
+      "metres": 1548.5033,
+      "relativeMetres": 1074.2033,
+      "meanSpeedKmh": 54.65306,
+      "relativeKmh": 37.91306,
+      "speed": {
+        "n": 6120,
+        "mean": 15.18196,
+        "p05": 12.64199,
+        "median": 15.33123,
+        "p95": 18.18404
+      },
+      "clearance": {
+        "n": 6120,
+        "mean": 1.31737,
+        "p05": 0,
+        "median": 0,
+        "p95": 5.27656
+      },
+      "percentFlying": 49.90196,
+      "takeoffMs": {
+        "n": 23,
+        "mean": 1115.57971,
+        "p05": 800,
+        "median": 1125,
+        "p95": 1266.66663
+      },
+      "landingPhase": {
+        "n": 23,
+        "mean": 0.37191,
+        "p05": 0.28076,
+        "median": 0.36066,
+        "p95": 0.4626
+      },
+      "signedCrestErrorMs": {
+        "n": 24,
+        "mean": -0.07916,
+        "p05": -1.63263,
+        "median": 0.0663,
+        "p95": 0.67051
+      },
+      "divePressesPerMin": 14.11765,
+      "presses": 24,
+      "score": 39191,
+      "perfect": 18,
+      "smoothing": 0,
+      "attempts": 1,
+      "fallback": false,
+      "removedLifts": 0,
+      "landings": 23,
+      "misses": 0,
+      "maxDrift": 2.853518504104386,
+      "maxHeight": 24.796116084377974,
+      "crossings": 24,
+      "maxError": 0.001698648574572914,
+      "maxSlope": 0.6613418804194172,
+      "opportunities": 22
+    }
+  },
+  "reversals": {
+    "jump": {
+      "deltaVerticalSpeed100ms": {
+        "n": 8,
+        "mean": 1.13984,
+        "p05": 0.76688,
+        "median": 1.13951,
+        "p95": 1.51392
+      },
+      "deltaPitchDegrees100ms": {
+        "n": 8,
+        "mean": 4.43445,
+        "p05": 3.21149,
+        "median": 4.41548,
+        "p95": 5.95364
+      },
+      "deltaHeight100ms": {
+        "n": 8,
+        "mean": 0.06174,
+        "p05": 0.04154,
+        "median": 0.06172,
+        "p95": 0.082
+      },
+      "addedFlightMs": {
+        "n": 8,
+        "mean": 308.33333,
+        "p05": 233.33333,
+        "median": 316.66666,
+        "p95": 391.66666
+      },
+      "misses": 0
+    },
+    "musicalLift": {
+      "deltaVerticalSpeed100ms": {
+        "n": 8,
+        "mean": 0,
+        "p05": 0,
+        "median": 0,
+        "p95": 0
+      },
+      "deltaPitchDegrees100ms": {
+        "n": 8,
+        "mean": 0.97601,
+        "p05": 0.87006,
+        "median": 0.98869,
+        "p95": 1.04768
+      },
+      "deltaHeight100ms": {
+        "n": 8,
+        "mean": 0,
+        "p05": 0,
+        "median": 0,
+        "p95": 0
+      },
+      "addedFlightMs": {
+        "n": 8,
+        "mean": 0,
+        "p05": 0,
+        "median": 0,
+        "p95": 0
+      },
+      "misses": 0
+    }
+  }
+}

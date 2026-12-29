@@ -1,4 +1,5 @@
 import { adjustment, outputClock, playbackPlan, PlaybackPosition, playTicks } from './output-clock.ts'
+import { scenerySeed } from './music/identity.ts'
 import { decodeAudio } from './music/mp3.ts'
 import AnalysisWorker from './analyzer.worker?worker&inline'
 import type { Chart } from './analysis.ts'
@@ -29,6 +30,7 @@ async function parseAudio(data:ArrayBuffer,signal:AbortSignal,bundled:boolean,pr
   signal.throwIfAborted()
   // A fixed decode rate keeps local charts reproducible across audio devices.
   const entry=bundled?await cacheEntry(data):undefined
+  const layout=scenerySeed(new Uint8Array(data))
   let audio:AudioBuffer
   try { audio = await decodeAudio(data) }
   catch { throw new Error('Can’t decode this file. Try an MP3 or WAV that plays in this browser.') }
@@ -70,6 +72,7 @@ async function parseAudio(data:ArrayBuffer,signal:AbortSignal,bundled:boolean,pr
     signal.throwIfAborted()
     chart=prepare(mono(),rate,evidence)
   }
+  chart.scenerySeed=layout
   return {audio,chart}
 }
 
@@ -91,6 +94,14 @@ export class Sound {
   private ctx?:AudioContext
   private master!:GainNode
   private music!:GainNode
+  private musicBus!:GainNode
+  private effectsBus!:GainNode
+  readonly levels={music:1,effects:1}
+  setLevel(channel:keyof Sound['levels'],amount:number){
+    const level=Number.isFinite(amount)?clamp(amount):1
+    this.levels[channel]=level
+    if(this.ctx)(channel==='music'?this.musicBus:this.effectsBus).gain.setTargetAtTime(level,this.ctx.currentTime,.018)
+  }
   private source?:AudioBufferSourceNode
   private air?:GainNode
   private filter?:BiquadFilterNode
@@ -122,7 +133,12 @@ export class Sound {
       this.master.connect(ctx.destination)
       this.music=ctx.createGain()
       this.music.gain.value=.91
-      this.music.connect(this.master)
+      this.musicBus=ctx.createGain()
+      this.effectsBus=ctx.createGain()
+      this.musicBus.gain.value=this.levels.music
+      this.effectsBus.gain.value=this.levels.effects
+      this.music.connect(this.musicBus).connect(this.master)
+      this.effectsBus.connect(this.master)
       const hiss=this.hiss=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate)
       const array=hiss.getChannelData(0)
       for(let i=0;i<array.length;i++) array[i]=Math.random()*2-1
@@ -134,7 +150,7 @@ export class Sound {
       this.filter=ctx.createBiquadFilter()
       this.filter.type='bandpass'
       this.filter.Q.value=1.22
-      loop.connect(this.filter).connect(this.air).connect(this.master)
+      loop.connect(this.filter).connect(this.air).connect(this.effectsBus)
       loop.start()
     }
     if(this.ctx.state!=='running'){
@@ -226,7 +242,7 @@ export class Sound {
     const src=ctx.createBufferSource()
     const f=ctx.createBiquadFilter(), env=ctx.createGain()
     src.buffer=this.hiss
-    src.connect(f).connect(env).connect(this.master)
+    src.connect(f).connect(env).connect(this.effectsBus)
     f.type='bandpass'
     f.Q.value=boost?2.45:.73
     f.frequency.setValueAtTime(boost?340:hit?540:jump?420:2560,now)

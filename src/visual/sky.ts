@@ -1,3 +1,4 @@
+import type { World } from './world.ts'
 import * as T from 'three'
 import { clamp, randomStream } from '../math.ts'
 import type { Ocean, View } from './ocean.ts'
@@ -91,7 +92,8 @@ function rings(ocean:Ocean) {
 export class Sky {
   group=new T.Group()
   private globe
-  private moon
+  private moons
+  private belt
   private system=new T.Group()
   private field
   private ocean:Ocean
@@ -103,29 +105,42 @@ export class Sky {
     dome.renderOrder=-1000
     this.field=stars(ocean)
     this.globe=globe(ocean)
-    this.moon=globe(ocean,true)
-    this.system.add(this.globe,rings(ocean))
+    this.moons=Array.from({length:3},()=>globe(ocean,true))
+    this.belt=rings(ocean)
+    this.system.add(this.globe,this.belt)
     this.system.rotation.set(.013,-.27,.262,'ZXY')
-    this.group.add(dome,this.field,this.system,this.moon)
+    this.group.add(dome,this.field,this.system,...this.moons)
   }
-  update(v:View) {
+  update(v:View,world:World) {
     const aspect=v.width/v.height
     const w=clamp(aspect/1.76,.24,1.18)
     const t=v.time
     const orbit=v.reduced?0:t
     const center=(.343-.138*(1-clamp((aspect-.59)/.71)))*Math.min(1,1.96/aspect)
-    const azimuth=center+.349*w+.009*Math.cos(.029*orbit)
-    const el=.038+.008*Math.sin(orbit*.088)
-    this.ocean.uniforms.sunDirection.value.set(Math.sin(azimuth),Math.tan(el),-Math.cos(azimuth)).normalize()
-    const angle=center-.334*w+.025*Math.sin(orbit*.036)
+    const o=world.orbit
+    const u=this.ocean.uniforms
+    const azimuth=center+o.side*(o.sunYaw+.078*Math.cos(.035*orbit+o.phase))*w
+    const el=o.sunHeight+.014*Math.sin(orbit*.088+o.phase)+.034*(u.weather.value.x-.5)
+    u.sunDirection.value.set(Math.sin(azimuth),Math.tan(el),-Math.cos(azimuth)).normalize()
+    const angle=center-o.side*(o.yaw+.073*Math.sin(orbit*.042+o.phase))*w
     const distance=1500
-    this.system.position.set(distance*Math.sin(angle),distance*(.144+.012*Math.sin(orbit*.047)), -distance*Math.cos(angle))
-    this.system.scale.setScalar(109*(.37+.63*Math.sqrt(w)))
-    this.globe.rotation.y=t*.009
-    this.field.rotation.y=.0012*orbit
-    const yaw=angle-.24*w-.083*(1-w)+.031*Math.sin(orbit*.045)
-    this.moon.position.set(1050*Math.sin(yaw),113+Math.cos(orbit*.088)*24,-1050*Math.cos(yaw))
-    this.moon.scale.setScalar(24*(.55+.45*w))
-    this.moon.rotation.y=orbit*.013
+    const elevation=o.height+.028*Math.sin(orbit*.054+o.phase)
+    this.system.position.set(distance*Math.sin(angle),distance*elevation,-distance*Math.cos(angle))
+    this.system.scale.setScalar(distance*o.scale*(.34+.66*Math.sqrt(w)))
+    this.system.rotation.set(.13*Math.sin(o.phase+.017*orbit),-.18+angle*.32,o.tilt,'ZXY')
+    this.belt.visible=o.rings
+    this.belt.rotation.x=Math.PI*(.455+.034*Math.cos(o.phase))
+    this.globe.rotation.y=orbit*.045+o.phase
+    this.field.rotation.y=.0012*orbit+.2*Math.sin(o.phase)
+    this.field.rotation.z=.036*Math.cos(o.phase)
+    for(const [i,moon] of this.moons.entries()){
+      moon.visible=i<o.satellites
+      const phase=o.phase+2.35*i+orbit*(.029+.011*i)
+      const yaw=angle+o.side*((i%2?.215:-.178)+.042*Math.sin(phase))*w
+      const height=(.115+.068*Math.cos(phase))*(1+.136*i)
+      moon.position.set(1050*Math.sin(yaw),1050*height,-1050*Math.cos(yaw))
+      moon.scale.setScalar((31-7.5*i)*(.55+.45*w))
+      moon.rotation.y=orbit*.032+phase
+    }
   }
 }

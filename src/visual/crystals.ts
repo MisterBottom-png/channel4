@@ -1,4 +1,3 @@
-import { CURRENT } from '../swell.ts'
 import * as T from 'three'
 import { TAU, randomStream } from '../math.ts'
 import type { Ride } from '../physics.ts'
@@ -94,11 +93,11 @@ export class Crystals {
       const {phrases,sections}=r.chart
       // Anticipate a change in the arrangement by at most one beat.
       for(let i=1;i<sections.length;i++){
-        this.locations.push(r.course.timeline(sections[i].start).x+CURRENT*sections[i].start+4.4)
+        this.locations.push(r.course.worldPosition(sections[i].start)+4.4)
       }
       for(const phrase of phrases){
         if(phrase.start<3.6)continue
-        const x=r.course.timeline(phrase.start).x+CURRENT*phrase.start
+        const x=r.course.worldPosition(phrase.start)
         if(this.locations.every(loc=>Math.abs(x-loc)>65))this.locations.push(x)
       }
       this.locations.sort((a,b)=>a-b)

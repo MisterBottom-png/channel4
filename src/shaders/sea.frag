@@ -1,3 +1,6 @@
+uniform vec3 horizonColor;
+uniform vec3 keyLight;
+uniform float wind;
 uniform sampler2D noiseMap;
 uniform sampler2D reflection;
 uniform sampler2D refraction;
@@ -70,7 +73,7 @@ void main() {
   vec3 body=mix(deep*1.19,mix(vec3(.187,.136,.401),deep,.37),.29+.48*glitter);
   body+=mix(glint,surf,.22+.71*swell)*(.067+.21*glitter)*(.62+.42*energy);
   vec3 sea=mix(body,mirror,.22+.476*fresnel);
-  vec3 sunlight=mix(vec3(1.,.492,.193),vec3(.39,.75,.98),night);
+  vec3 sunlight=keyLight;
   float scattering=pow(max(.0,1.-facing),3.)*glitter;
   sea+=sunlight*sunZone*(.067+.36*glitter)*(.88+.21*beat)*scattering;
   sea+=sunlight*shimmer*(.41+.72*n3);
@@ -78,10 +81,10 @@ void main() {
   float crest=smoothstep(.17,.62,vHeight)*glitter;
   sea+=mix(glint,surf,.27)*crest*.42;
   sea+=mix(surf,glint,.43)*smoothstep(.56,.8,glitter)*(.123+.22*treble);
-  sea=mix(sea,mix(vec3(.843,.378,.535),vec3(.205,.246,.515),night),.87*farSea);
+  sea=mix(sea,horizonColor*.86,.87*farSea);
   float gap=smoothstep(13.,118.,distanceToSea);
   // A veil of salt spray softens the transition from ocean to the distant shelf.
-  vec3 haze=mix(vec3(.838,.283,.447),vec3(.216,.229,.49),night)+.18*sunZone*sunlight;
+  vec3 haze=horizonColor*.85+.18*sunZone*sunlight;
   sea=mix(sea,haze,.31*smoothstep(37.,228.,distanceToSea));
   sea+=pow(sunZone,3.8)*(.15+.34*max(0.,caustic))*sunlight*gap;
   sea*=mix(.96,1.02,glitter);
@@ -111,7 +114,7 @@ void main() {
   reflectedSwell=reflectedSwell/(1.+.21*max(vec3(0.),reflectedSwell-.88));
   sea=mix(sea,reflectedSwell,disk);
   sea=mix(sea,sea*.46+deep*.27,disk*shadow*.76);
-  sea=mix(sea,mix(vec3(.783,.286,.384),vec3(.155,.225,.47),night),.46*smoothstep(61.,209.,distanceToSea));
+  sea=mix(sea,horizonColor*.82,.46*smoothstep(61.,209.,distanceToSea));
   if(shore.x<7.2){
     float rock=max(.0,shore.x);
     float size=1.+smoothstep(46.,189.,distanceToSea);
@@ -157,9 +160,9 @@ void main() {
         1.-horizon+.063+.29*(ripples-.5)+.04*caustic+.041*N.x+.016*depth);
     vec3 gleam=texture2D(reflection,clamp(at,vec2(.0),vec2(1.))).rgb;
     float ray=clamp(.24+.27*slopeLight+.44*sunZone,.0,.93);
-    vec3 cyan=mix(surf,vec3(.113,.693,.934),.37);
+    vec3 cyan=mix(surf,vec3(.113,.693,.934),.24);
     vec3 top=mix(cyan,glint,.19+.48*ray);
-    vec3 base=mix(deep,vec3(.068,.045,.198),.49);
+    vec3 base=mix(deep,vec3(.049,.041,.164),.29);
     vec3 water=base*(.71+.61*absorb)+cyan*(.081+.23*absorb)*(.23+.73*light);
     water+=top*pow(n1,3.)*absorb*.23;
     water+=mix(glint,sunlight,.57)*sunZone*(.093+.15*light)*absorb;
@@ -175,6 +178,10 @@ void main() {
     water+=top*edgeLight*pow(glitter,2.)*.52;
     water+=.104*beat*surf*edgeLight;
     water+=sunlight*sunZone*pow(smoothstep(.43,.88,ripples),2.)*absorb*.44;
+    // Capillary streamers stretch with surface velocity. World space
+    // provides near-field flow even at very high BPM on long swells.
+    float floss=wave(vec2(world.x*.245-time*.67,z*18.7+1.16*ripple0));
+    water+=top*wind*smoothstep(.76,.958,floss)*(.12+.26*n3)*(.5+absorb);
     water*=.83+.28*light;
     // Gentle refraction displaces the lanternfish and the columns of bubbles.
     vec2 bend=(vec2(n2,n1)-.5)*.0032+vec2(.0008,.0018)*caustic;

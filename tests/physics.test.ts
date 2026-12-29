@@ -83,24 +83,30 @@ test('Off-beat taps have no reward and boosts recharge with the local wave',()=>
   assert.ok(r.lastTrick>0)
 })
 test('A missed approach breaks the combo and costs speed while the clock keeps advancing',()=>{
-  const c=steady(123,36), r=new Ride(c)
-  let missed=false
+  const c=steady(123,36)
   const rng=randomStream(7615)
-  let dive=false
-  for(let i=0;i<36*120;i++){
-    if(r.bestChain<3)dive=ideal(r)
-    else if(i%53===0)dive=rng()>.5
-    r.advance((i+1)*STEP,dive)
-    if(r.events.some(e=>e.type==='miss')){
-      assert.equal(r.chain,0)
-      assert.ok(r.vx<r.course.timeline(r.time).pace)
-      missed=true
+  let missed=0,roughRuns=0
+  // A single clumsy ride may now recover cleanly. Include its exact input
+  // schedule first and then continue the same seeded stream across riders.
+  for(let trial=0;trial<16;trial++){
+    const r=new Ride(c)
+    let dive=false
+    for(let i=0;i<36*120;i++){
+      if(r.bestChain<3)dive=ideal(r)
+      else if(i%53===0)dive=rng()>.5
+      r.advance((i+1)*STEP,dive)
+      if(r.events.some(e=>e.type==='miss')){
+        assert.equal(r.chain,0)
+        assert.ok(r.vx<r.course.timeline(r.time).pace)
+        missed++
+      }
+      r.events.length=0
     }
-    r.events.length=0
+    if(r.misses)roughRuns++
+    assert.ok(r.bestChain>=3)
+    assert.ok(Math.abs(r.time-c.duration)<.01)
   }
-  assert.equal(missed,true)
-  assert.ok(r.bestChain>=3)
-  assert.ok(Math.abs(r.time-c.duration)<.01)
+  assert.ok(missed>0&&roughRuns>0&&roughRuns<16)
 })
 test('Fixed-step simulation is identical across render frame rates given the same input timeline',()=>{
   const c=steady(148,39)

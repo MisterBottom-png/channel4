@@ -1,5 +1,6 @@
 import * as T from 'three'
-import { clamp, randomStream } from '../math.ts'
+import { clamp, randomStream, lerp, smooth } from '../math.ts'
+import { worldFor, biomes, type World } from './world.ts'
 import { SunShadows } from './shadow.ts'
 import lighting from '../shaders/light.glsl?raw'
 import { BANDS, readSpectrum } from '../spectrum.ts'
@@ -13,20 +14,25 @@ import swell from '../shaders/swell.glsl?raw'
 import seaVert from '../shaders/sea.vert?raw'
 import seaFrag from '../shaders/sea.frag?raw'
 
-const colors=(deep:string,surf:string,glint:string,tint:number,night:number) => ({
-  deep:new T.Color(deep).convertLinearToSRGB(),
-  surf:new T.Color(surf).convertLinearToSRGB(),
-  glint:new T.Color(glint).convertLinearToSRGB(),tint,night,
-})
-// In order: dusk, violet, starlight, blue hour, ember, lagoon.
-const zones=[
-  colors('#041443','#09dbea','#ff6695',0,.01),
-  colors('#120e45','#5cabff','#ff45ab',-.45,.22),
-  colors('#21124e','#cd70ff','#ff875b',-.9,.43),
-  colors('#040d37','#1bdfee','#b565ff',-1.42,.84),
-  colors('#260e40','#ff7795','#ffd35d',.13,.14),
-  colors('#051d43','#3cfae9','#ff94ce',.48,.21),
-]
+function illumination(world:World) {
+  const basis=biomes[world.coast].swatch
+  return world.passages.map(p=>{
+    const alt=biomes[p.habitat].swatch
+    const light=basis.map((v,i)=>{
+      const color=new T.Color(v).convertLinearToSRGB()
+      const pigment=new T.Color(alt[i]).convertLinearToSRGB()
+      // Let a second habitat tint the scene without washing a cold night
+      // sky into a warm sunset halfway through the route.
+      const distance=Math.abs(biomes[world.coast].night-biomes[p.habitat].night)
+      const depth=i===5?.47:i===2||i===3?.73:.64
+      return color.lerp(pigment,p.blend*depth*(1-.63*distance))
+        .offsetHSL(world.hue*.24+p.tint*.11,0,0)
+        .multiplyScalar(clamp(.93+p.bright*.16+.083*Number(p.launch)+(i<3?.24*(p.bright-.5):0),.67,1.21))
+    })
+    const [zenith,midSky,horizonColor,keyLight,surf,deep,glint]=light
+    return {...p,zenith,midSky,horizonColor,keyLight,deep,surf,glint}
+  })
+}
 
 function noiseTexture() {
   const gen=randomStream(902247)
@@ -66,6 +72,9 @@ export class Ocean {
   private profile=new Float32Array(SAMPLES*4)
   private track?:Ride
   private sampled=-1
+  private skies?:ReturnType<typeof illumination>
+  private habitat?:World
+  private jets?:ReturnType<typeof breakers>
   private spray=new Spindrift()
   private center=0
   private curve=new T.DataTexture(this.profile,SAMPLES,1,T.RGBAFormat,T.FloatType)
@@ -85,6 +94,9 @@ export class Ocean {
     profile:{value:new T.Vector4()},frustum:{value:new T.Vector3()},
     time:{value:0},travel:{value:0},aspect:{value:1},horizon:{value:.49},energy:{value:.6},bass:{value:0},
     beat:{value:0},treble:{value:0},bloom:{value:0},riderHeight:{value:0},night:{value:0},
+    zenith:{value:new T.Color()},midSky:{value:new T.Color()},horizonColor:{value:new T.Color()},
+    keyLight:{value:new T.Color()},climate:{value:new T.Vector4()},orbit:{value:new T.Vector4()},
+    weather:{value:new T.Vector4()},tideProgress:{value:0},wind:{value:0},
     tint:{value:0},meter:{value:6},intensity:{value:1},boost:{value:0},
     surf:{value:new T.Color()},deep:{value:new T.Color()},glint:{value:new T.Color()},
   }
@@ -117,10 +129,17 @@ export class Ocean {
   }
 
   setShore(map:ReturnType<typeof coastline>){
+    if(this.jets){
+      this.jets.removeFromParent()
+      this.jets.geometry.dispose()
+      this.jets.material.dispose()
+      this.uniforms.shoreMap.value?.dispose()
+    }
+    this.shadows.invalidate()
     this.uniforms.shoreMap.value=map.texture
     this.uniforms.shoreRadius.value=map.maxDist
     this.uniforms.shoreBand.value=map.ranges
-    this.group.add(breakers(map.jets,this))
+    this.group.add(this.jets=breakers(map.jets,this))
   }
 
   update(r:Ride,frame:View,beat:Rhythm) {
@@ -145,18 +164,23 @@ export class Ocean {
     u.aspect.value=w/frame.height
     u.horizon.value=frame.horizon
     u.riderHeight.value=r.height
-    const choose=(k:number) => {
-      if(k<=0)return zones[0]
-      const entry=r.chart.sections[k]
-      if(entry.energy<.38 || entry.bass<.17) return zones[3]
-      return zones[1+(k+Math.abs(r.chart.seed%5)+Number(entry.launch))%5]
+    const habitat=worldFor(r.chart)
+    if(this.habitat!==habitat){
+      this.habitat=habitat
+      this.skies=illumination(habitat)
+      const {sunRadius,eclipse,twin,aurora}=habitat.orbit
+      u.climate.value.set(habitat.cloud,habitat.shear,(habitat.seed%3271)*.067,habitat.shape)
+      u.orbit.value.set(sunRadius,Number(eclipse),Number(twin),aurora)
     }
-    const a=choose(r.section-1),b=choose(r.section)
-    const q=clamp((r.time-r.chart.sections[r.section].start)/1.52)
-    const mix=q*q*(3-2*q)
-    u.night.value=T.MathUtils.lerp(a.night,b.night,mix)
-    u.tint.value=T.MathUtils.lerp(a.tint,b.tint,mix)+u.intensity.value*(beat.contour*.075-beat.tension*.098+beat.anticipation*.12)
-    for (const key of ['surf','deep','glint'] as const) u[key].value.lerpColors(a[key],b[key],mix)
+    const a=this.skies![Math.max(0,r.section-1)],b=this.skies![r.section]
+    const mix=smooth(0,Math.min(3.2,(b.end-b.start)*.52),r.time-b.start)
+    u.night.value=lerp(a.shade,b.shade,mix)
+    u.tint.value=lerp(a.tint,b.tint,mix)+u.intensity.value*(beat.contour*.075-beat.tension*.098+beat.anticipation*.12)
+    u.weather.value.set(lerp(a.level,b.level,mix),lerp(a.bright,b.bright,mix),habitat.signature.sharpness,habitat.signature.balance)
+    u.tideProgress.value=r.time/r.chart.duration
+    u.wind.value=frame.reduced?0:smooth(14,32,r.worldSpeed)
+    for (const key of ['surf','deep','glint','zenith','midSky','keyLight','horizonColor'] as const)
+      u[key].value.lerpColors(a[key],b[key],mix)
     // Sample the same moving knots used for collisions. The profile lives
     // in the tide frame while reflection, shore and chop live in world space.
     if(r!==this.track||this.sampled!==r.time) {
@@ -181,7 +205,7 @@ export class Ocean {
   /** Render the actual islands and sky from a second viewpoint mirrored below
    * the mean sea level. The surface shader then distorts the image with swell. */
   reflect(renderer:T.WebGLRenderer,camera:T.PerspectiveCamera,scene:T.Scene) {
-    this.shadows.update(renderer,scene,this.uniforms.travel.value,this.uniforms.time.value)
+    this.shadows.update(renderer,scene,this.uniforms.travel.value,this.uniforms.time.value,this.uniforms.sunDirection.value)
     const target=this.mirror
     const w=renderer.domElement.width,h=renderer.domElement.height
     const scale=Math.min(.43,790/Math.max(w,h))

@@ -71,10 +71,10 @@ flame = color('Fuel • LED','ff6920',LAMP)
 teams = [
     dict(name='Sol', primary='fff7e6', secondary='ff580f', tertiary='ffad19', dark='293451',
          visor='132144', light='ff8524', eye='64ffff', fabric='FF4915', label='Corona'),
-    dict(name='Nyx', primary='6234b2', secondary='ff328b', tertiary='d996ff', dark='211938',
+    dict(name='Nyx', primary='6924b2', secondary='ff247c', tertiary='c787ff', dark='211938',
          visor='241440', light='ff49c6', eye='ffacef', fabric='ff2286', label='Eclipse'),
-    dict(name='Kai', primary='0acccd', secondary='1d4882', tertiary='c6ff3e', dark='142d4a',
-         visor='092E4d', light='23faff', eye='8bfffd', fabric='08e8d8', label='Riptide'),
+    dict(name='Kai', primary='04cfc0', secondary='1d4882', tertiary='c6ff3e', dark='142d4a',
+         visor='092E4d', light='23faff', eye='bfff58', fabric='08e8d8', label='Riptide'),
 ]
 class Style:
     def __init__(self, team):
@@ -178,7 +178,122 @@ class Part:
         obj.rotation_quaternion=(TO_BLENDER@r@TO_BLENDER.transposed()).to_quaternion()
         return obj
 
+def fox_mask(t):
+    # A segmented kabuto shell with a white angular fox mask. The lower
+    # cheek blades project out of the round visor in profile.
+    p=Part('Helmet')
+    lilac=color('Nyx • moon enamel','ede3ff')
+    rose=color('Nyx • ink','411369')
+    p.bulb(t.dark,(0,-.076,-.049),(.502,.427,.464),.83,32,14)
+    p.bulb(t.primary,(0,.081,-.047),(.553,.5,.518),.88,36,19)
+    p.bulb(black,(0,-.045,.066),(.539,.374,.509),.88,34,14)
+    p.bulb(t.visor,(0,-.035,.112),(.52,.338,.492),.89,40,17)
+    def face(x,y,offset=.0):
+        v=max(.019,1-(abs(x)/.512)**2.20-(abs(y+.036)/.337)**2.22)
+        return V((x,y,.121+.497*v**.445+offset))
+    def plate(material,points,origin,offset=.022):
+        for i in range(len(points)):
+            a,b=points[i-1],points[i]
+            p.add([face(*a,offset),face(*b,offset),face(*origin,offset+.046)],[(0,1,2)],material,False)
+    for s in (-1,1):
+        def side(points):
+            return [(x*s,y) for x,y in points]
+        # Crescent shaped eyes follow the curvature of the black lens.
+        p.pipe(t.eye,[face(x*s,y,.014) for x,y in [(.085,-.04),(.157,.005),(.231,.05),(.306,.087),(.361,.105)]],
+               [.009,.027,.039,.028,.004],10)
+        p.pipe(t.eye,[face(x*s,y,.021) for x,y in [(.181,.005),(.225,-.042),(.251,.038)]],[.015,.031,.019])
+        p.pipe(t.secondary,[face(x*s,y,.017) for x,y in [(.25,-.085),(.327,-.048),(.413,-.062)]],[.009,.015,.006])
+        p.pipe(t.secondary,[face(x*s,y,.018) for x,y in [(.273,-.115),(.372,-.103),(.426,-.13)]],[.006,.011,.002])
+        plate(lilac,side([(.0,.251),(.239,.288),(.416,.241),(.502,.136),(.45,.019),(.412,.164),(.273,.143),(.093,.08),(.0,.015)]),(.225*s,.204))
+        plate(lilac,side([(.0,-.141),(.103,-.211),(.218,-.193),(.403,-.146),(.473,-.056),(.497,-.135),(.426,-.217),(.318,-.283),(.0,-.383)]),(.229*s,-.244),.024)
+        p.pipe(t.secondary,[face(x*s,y,.073) for x,y in [(.322,.183),(.083,.103),(.026,.066)]],[.023,.014,.004])
+        # Cat-like cheek tufts and lacquer fins on the sides.
+        for j in range(3):
+            loc=V((s*(.473-.014*j),-.148+.095*j,.06-.035*j))
+            m=rot(-.16,s*pi/2,-.25*s)
+            poly=[(-.175,.028),(-.157,-.063),(.235,-.186),(.525+j*.062,.122+j*.042),(.151,.085)]
+            p.panel(lilac if j==0 else rose if j==1 else t.primary,poly,.079,m,loc,.13)
+            p.panel(t.light,[(-.095,-.022),(.428,.083+j*.035),(.154,.009)],.017,m,loc+m@V((0,0,.043)),.13)
+        p.disc(t.dark,(.531*s,.027,-.11),(s,0,0),.186,.104,12)
+        p.disc(t.secondary,(.583*s,.027,-.11),(s,0,0),.155,.017,12)
+        p.disc(rose,(.597*s,.027,-.11),(s,0,0),.121,.017,12)
+        p.panel(t.eye,[(0,.102),(.041,.0),(0,-.093),(-.043,0)],.015,rot(0,s*pi/2),(.611*s,.027,-.11))
+        for j in range(2):
+            p.pipe(t.tertiary,[(.19*s,.492,.122-.11*j),(.33*s,.438,.073-.11*j),(.457*s,.26,-.063-.11*j)],.012)
+    p.panel(t.secondary,[(0,.181),(.144,0),(0,-.193),(-.144,0)],.04,rot(-.82),(0,.277,.481),.14)
+    p.panel(t.light,[(0,.123),(.062,0),(0,-.124),(-.062,0)],.029,rot(-.82),(0,.286,.51),.21)
+    p.panel(t.dark,[(-.062,.018),(0,-.054),(.062,.018),(0,.03)],.035,rot(.41),(0,-.129,.624),.18)
+    p.box(t.secondary,(0,-.354,.192),(.192,.067,.137),rot(.51),.38)
+    return p
+
+def ear(t,s):
+    p=Part('Ear'+('L' if s>0 else 'R'))
+    edge=[(-.209,.011),(-.171,.244),(-.041,.51),(.104,.642),(.176,.429),(.197,.021)]
+    for mat,k,z,w in [(t.dark,1,0,.197),(t.primary,.914,.085,.076),(t.secondary,.735,.119,.037),(t.tertiary,.526,.142,.017),(t.light,.33,.15,.014)]:
+        p.panel(mat,[(x*k*s,y*k+.119*(1-k)) for x,y in edge],w,off=(0,0,z),bevel=.134)
+    p.box(t.light,(s*.133,.28,.126),(.024,.121,.014),rot(0,0,.07*s))
+    return p
+
+def shark(t):
+    # A chunky reef-diver helmet with a toothy illuminated grin, a dorsal
+    # crest, swept gills, and pressure couplings instead of a racing visor.
+    p=Part('Helmet')
+    top=color('Kai • ocean blue','018ac7')
+    bone=color('Kai • sea glass','cdffef')
+    sun=color('Kai • anemone','ff6d28')
+    p.bulb(t.secondary,(0,-.04,-.015),(.593,.483,.523),.89,32,16)
+    p.bulb(t.primary,(0,.117,-.027),(.592,.461,.543),.85,36,18)
+    p.bulb(bone,(0,-.239,.066),(.54,.273,.51),.83,32,14)
+    p.bulb(t.dark,(0,-.021,.239),(.548,.347,.395),.77,34,16)
+    p.bulb(t.visor,(0,-.014,.263),(.531,.314,.392),.77,40,17)
+    # Large fin with a phosphor seam.
+    shape=[(-.274,-.055),(-.23,.116),(-.039,.365),(.243,.544),(.407,.563),(.298,.261),(.325,.004)]
+    p.panel(top,shape,.161,rot(0,pi/2),(0,.477,-.095),.18)
+    for s in (-1,1):
+        p.panel(t.tertiary,[(-.118,.163),(.132,.411),(.347,.516),(.148,.32)],.019,rot(0,pi/2),(s*.084,.477,-.095),.07)
+        p.panel(t.light,[(.082,.041),(.266,.287),(.226,.111)],.012,rot(0,pi/2),(s*.084,.477,-.095),.06)
+        p.bulb(t.eye,(s*.214,.067,.641),(.054,.078,.024),.86,16,10,rot(0,s*.276,s*.14))
+        p.bulb(bone,(s*.227,.099,.666),(.014,.019,.012),1,10,6)
+        for j in range(3):
+            p.box(t.light,(s*(.337+j*.034),-.021,.615-j*.019),(.018,.049,.019),rot(0,s*.64,.21),.37)
+        # Gill covers and large side fins.
+        p.disc(top,(s*.538,.0,-.046),(s,0,0),.272,.156,24)
+        p.disc(t.dark,(s*.618,.0,-.046),(s,0,0),.214,.068,20)
+        p.disc(t.tertiary,(s*.655,.0,-.046),(s,0,0),.173,.029,20)
+        p.disc(top,(s*.677,.0,-.046),(s,0,0),.126,.04,20)
+        for i in range(-1,2):
+            p.box(t.dark,(s*.702,.056*i,-.046),(.034,.025,.165-.035*abs(i)),rot(.3),.15)
+        fin=[(-.11,.055),(.16,.103),(.643,.281),(.441,-.069),(.186,-.197)]
+        p.panel(t.primary,fin,.111,rot(0,s*1.14,-s*.057),(s*.508,.014,-.146),.161)
+        p.panel(t.tertiary,[(.082,.011),(.461,.143),(.229,-.037)],.022,rot(0,s*1.14),(s*.56,.012,-.122),.1)
+        p.box(sun,(s*.273,-.36,.41),(.148,.061,.038),rot(.44,s*.43,s*.25),.26)
+    grin=[]
+    for i in range(9):
+        x=i-4
+        grin.append((x*.077,-.114 if i%2==0 else -.191,.662-.055*(x/4)**2))
+    p.pipe(t.eye,grin,.016,8)
+    for i in (-1,1):
+        p.box(t.secondary,(.084*i,.327,.438),(.062,.031,.064),rot(-.56,.31*i,.05),.41)
+    return p
+
+def wing(t,s):
+    # Segmented solar cells fold in behind the flight jacket.
+    p=Part('Wing'+('L' if s>0 else 'R'))
+    for i in range(3):
+        q=rot(0,.29*s,-.28+.242*i)
+        a=V((0,-.09*i,.023*s*i))
+        l=1.1-.114*i
+        p.panel(t.primary,[(.053,.066),(-.341,.14),(-l,.077),(-l-.225,.025),(-.47,-.101),(-.045,-.089)],.071,q,a,.12)
+        p.panel(t.secondary,[(-.27,.065),(-l,.039),(-l+.11,-.014),(-.331,-.061)],.077,q,a,.09)
+        p.panel(t.light,[(-.43,.017),(-l,.033),(-.701,-.016)],.083,q,a,.07)
+    p.disc(t.dark,(0,-.096,0),(0,0,1),.167,.203)
+    p.disc(amber,(0,-.096,.114*s),(0,0,1),.129,.039)
+    p.disc(t.light,(0,-.096,.138*s),(0,0,1),.079,.024)
+    return p
+
 def helmet(t):
+    if t.cat: return fox_mask(t)
+    if t.ocean: return shark(t)
     p=Part('Helmet')
     base = t.primary
     p.bulb(t.dark,(0,-.145,0),(.454,.332,.436),.82,n=28,m=14)
@@ -212,17 +327,9 @@ def helmet(t):
         for j in range(3):
             u=s*(.646+j*.085)
             p.box(t.dark,(.44*sin(u),-.30+.014*j,.428*cos(u)+.036),(.021,.070,.027),rot(0,u,s*-.46),.08)
-        # Eye displays are set into the glass. Small changes of angle distinguish the riders.
-        if t.white:
-            u=s*.34
-            p.bulb(t.eye,lens(u,.49,.038),(.035,.087,.015),.86,12,8,rot(0,u,-s*.095))
-        elif t.cat:
-            u=s*.37
-            p.pipe(t.eye,[lens(u-s*.136,.42,.045),lens(u,.53,.045),lens(u+s*.136,.415,.045)], [.012,.024,.012],8)
-        else:
-            u=s*.338
-            p.box(t.eye,lens(u,.472,.044),(.124,.041,.016),rot(0,u,s*.18),.78)
-            p.box(t.eye,lens(u+s*.19,.441,.044),(.018,.04,.016),rot(0,u,s*.18),.34)
+        # Paired luminous flight instruments on the inner visor.
+        u=s*.34
+        p.bulb(t.eye,lens(u,.49,.038),(.047,.101,.017),.86,14,10,rot(0,u,-s*.095))
         for j in range(3):
             u=s*(.68+j*.079)
             p.box(t.light,lens(u,.295,.042),(.016,.043,.012),rot(0,u,-.27),.1)
@@ -241,32 +348,17 @@ def helmet(t):
                 rows.append([(.495*sp(sin(s*u),.88),.026+.468*sp(cos(s*u)*sin(v),.88),-.036+.485*sp(cos(s*u)*cos(v),.88)) for u in (a,b)])
             if s==-1: rows=[list(reversed(x)) for x in rows]
             p.grid(rows,mat,closed=False)
-        if t.cat:
-            # Swept feline sensor fins with luminous inserts.
-            ear=[(-.166,-.05),(-.109,.192),(.032,.356),(.094,.309),(.146,.008)]
-            pos=V((s*.30,.308,-.095))
-            r=rot(-.34,.14*s,-s*.42)
-            p.panel(t.dark,ear,.19,r,pos,bevel=.12)
-            p.panel(t.secondary,[(x*.71,y*.69+.033) for x,y in ear],.023,r,pos+r@V((0,0,.1)),bevel=.16)
-            p.panel(t.eye,[(x*.38,y*.48+.048) for x,y in ear],.01,r,pos+r@V((0,0,.115)),bevel=.12)
-        elif t.ocean:
-            p.box(black,(s*.445,.256,-.23),(.098,.31,.16),rot(-.64,0,s*.14))
-            p.pipe(t.tertiary,[(s*.43,.302,-.20),(s*.445,.47,-.4),(s*.442,.55,-.496)],[.035,.03,.008])
-        else:
-            p.panel(base,[(-.18,-.045),(-.195,.049),(-.07,.116),(.25,.135),(.344,.094),(.108,-.023)],.091,rot(0,s*pi/2,-s*.28),(s*.438,.146,-.15),.17)
-            p.panel(t.secondary,[(-.15,.016),(-.132,.052),(.26,.113),(.094,.041)],.012,rot(0,s*pi/2,-s*.28),(s*.484,.146,-.15))
-    # Forehead racing crest and three tiny aerodynamic ribs.
-    if t.ocean:
-        for i in (-1,0,1):
-            p.panel(t.tertiary if i==0 else t.dark,[(-.25,-.085),(-.15,.061),(.302,.281-.072*abs(i)),(.199,.012),(.20,-.085)],.059,rot(0,pi/2),(i*.12,.43-.014*abs(i),-.13),.14)
-    elif t.white:
-        r=rot(-.83)
-        p.panel(t.secondary,[(-.111,.061),(0,-.041),(.111,.061),(.041,.061),(0,.023),(-.041,.061)],.014,r,(0,.342,.325))
-        p.box(t.tertiary,(0,.397,.258),(.116,.018,.016),rot(-.95))
-        for x in (-.097,0,.097):
-            p.bulb(t.dark,(x,.458,-.14),(.023,.026,.097),.8,10,6,rot(.37))
-    else:
-        p.panel(t.tertiary,[(0,.091),(.073,.008),(0,-.063),(-.073,.008)],.018,rot(-.83),(0,.343,.337))
+        # Swept avian temples and a bright winged crest.
+        turn=rot(0,s*pi/2,-s*.32)
+        for j in range(2):
+            pos=(s*(.47+.034*j),.162-.073*j,-.145)
+            p.panel(base,[(-.181,-.041),(-.116,.104),(.265,.193),(.586,.25),(.457,.091),(.103,-.026)],.081,turn,pos,.075)
+            p.panel(t.secondary,[(-.109,.023),(.176,.125),(.503,.215),(.33,.096),(.053,.03)],.016,turn,(pos[0]+s*.048,pos[1],pos[2]))
+    r=rot(-.83)
+    p.panel(t.secondary,[(-.111,.061),(0,-.041),(.111,.061),(.041,.061),(0,.023),(-.041,.061)],.014,r,(0,.342,.325))
+    p.box(t.tertiary,(0,.397,.258),(.116,.018,.016),rot(-.95))
+    for j in range(-1,2):
+        p.panel(t.secondary if j==0 else t.dark,[(-.238,.002),(-.071,.103),(.259,.177-.078*abs(j)),(.165,-.081)],.041,rot(0,pi/2),(j*.114,.451-.021*abs(j),-.115),.17)
     p.box(t.dark,(0,0,-.511),(.32,.096,.043),bevel=.47)
     p.box(t.light,(0,0,-.536),(.221,.022,.013))
     return p
@@ -311,14 +403,52 @@ def torso(t):
                      (.802,.282,.242,-.021),(.86,.274,.221),(.878,.198,.18)],.96,24,rot(.05,0,.077))
     p.loft(t.fabric if t.white else t.tertiary,[(.657,.268,.24),(.696,.28,.266),(.733,.273,.257)],.95,22,rot(.022,0,-.1))
     p.bulb(t.fabric,(-.218,.782,-.072),(.13,.104,.125),.8,14,9)
+    if t.cat:
+        # Cropped kimono tails, pearl sash belt and the crescent badge.
+        p.loft(t.primary,[(-.191,.387,.287),(-.118,.372,.256),(.068,.267,.218),(.177,.224,.183)],.91,18)
+        p.loft(t.secondary,[(.079,.268,.224),(.12,.273,.226),(.189,.282,.242)],.92,16)
+        p.box(t.tertiary,(.061,.127,.241),(.119,.119,.024),rot(0,0,.785),.23)
+        p.box(t.eye,(.061,.127,.257),(.065,.065,.019),rot(0,0,.785),.19)
+        p.disc(t.tertiary,(0,.693,.28),(0,0,1),.093,.025,12)
+        p.disc(t.dark,(0,.716,.3),(0,0,1),.065,.024,12)
+    if t.ocean:
+        # Compressor harness with paired diving tanks and a pressure gauge.
+        p.loft(t.primary,[(.15,.282,.256),(.271,.348,.277),(.48,.367,.284),(.613,.328,.271)],.79,22)
+        p.disc(t.dark,(0,.39,.272),(0,0,1),.141,.053,16)
+        p.disc(t.tertiary,(0,.39,.302),(0,0,1),.113,.029,16)
+        p.disc(t.secondary,(0,.39,.322),(0,0,1),.079,.021,16)
+        for s in (-1,1):
+            p.bulb(t.secondary,(s*.221,.446,-.369),(.149,.439,.163),.81,14,12)
+            for y in [.22,.636]:
+                p.disc(t.tertiary,(s*.221,y,-.37),(0,1,0),.165,.049,14)
+            p.pipe(t.tertiary,[(s*.22,.77,-.38),(s*.332,.86,-.27),(s*.29,.871,-.04),(s*.185,.738,.12)],.038)
     return p
 
 def sash(t):
     p=Part('Scarf')
-    tails = 1 if t.ocean else 2
+    if t.cat:
+        # Three aerodynamic tails, with faceted tips. Flexible in the wind.
+        for j in range(-1,2):
+            def P(u):
+                return V((-u*(1.72-.217*abs(j)),.16*u+.358*sin(1.42*pi*u+j*.52)+(.37+.386*j)*u**2,
+                          -.12+.22*j*sin(pi*.73*u)+.178*sin(4.6*u+j)*u))
+            for k,(a,b,mat) in enumerate([(0,.34,t.dark),(.34,.72,t.primary),(.72,.79,t.secondary),(.79,.836,t.light),(.836,1,t.tertiary)]):
+                pts=[a+(b-a)*i/7 for i in range(8)]
+                rr=[max(.008,(.026+.11*sin(pi*u)**.84+.023*sin(pi*u*1.72)**2)*(1-.26*abs(j))) for u in pts]
+                if b==1: rr[-1]=.004
+                p.pipe(mat,[P(u) for u in pts],rr,8)
+            p.pipe(t.light,[P(u)+V((0,.038,.071)) for u in [.43,.56,.67,.83,.94]], [.009,.014,.013,.008,.002])
+        return p
+    if t.ocean:
+        for i in (-1,1):
+            pts=[(-.08,.04,.012*i),(-.38,.007,.137*i),(-.747,-.248,.226*i),(-.93,-.107,.203*i)]
+            p.pipe(t.secondary,pts,[.096,.088,.08,.019],8)
+            p.pipe(t.tertiary,pts[-2:],[.081,.029],8)
+        return p
+    tails = 2
     for k in range(tails):
-        length= (1.51 if t.white else (1.64 if t.cat else 1.07)) * (1 if k==0 else .78)
-        width=(.114 if t.white else (.066 if t.cat else .119)) * (1 if k==0 else .63)
+        length= 1.74 * (1 if k==0 else .78)
+        width=.129 * (1 if k==0 else .63)
         def point(u,v):
             y=(.195 if k==0 else -.085)*sin(u*pi*.93)+.174*sin(u*6.2+(.18 if not k else 1.) )*u + (.19 if k==0 else -.18)*u
             z=(.1 if k==0 else -.19)*u + .165*sin(u*4.34)*u
@@ -362,6 +492,17 @@ def arms(t, s):
         h.pipe(black,[(x,-.143,0),(x*1.14,-.143-tip*.52,-.003),(x*1.22,-.143-tip*.91,-.028),(x*1.24,-.143-tip,-.045)],[.026,.024,.021,.014],8)
         h.bulb(steel,(x,-.165,.024),(.02,.028,.012),.8,8,5)
     h.pipe(black,[(-s*.049,-.056,-.014),(-s*.109,-.081,-.022),(-s*.145,-.143,-.06),(-s*.145,-.16,-.075)],[.047,.042,.034,.022],9)
+    if t.ocean:
+        p.bulb(t.primary,(s*.067,-.072,.013),(.231,.237,.221),.79,16,10)
+        p.disc(t.secondary,(.231*s,-.067,.096),(s,0,0),.136,.09,14)
+        q.loft(t.secondary,[(-.349,.131,.141),(-.322,.186,.173),(-.167,.187,.178),(-.04,.138,.152)],.78)
+        q.loft(t.tertiary,[(-.298,.183,.182),(-.264,.189,.184)])
+        q.box(t.light,(0,-.153,.184),(.141,.077,.041),rot(.06),.35)
+        h.bulb(t.primary,(0,-.091,.019),(.134,.127,.082),.84,14,8)
+    if t.cat:
+        q.panel(t.light,[(-.34,.034),(.098,.021),(.223,.103),(-.169,.087)],.042,rot(0,s*pi/2,1.42),(.039*s,-.08,.059),.17)
+        p.loft(t.primary,[(-.39,.182,.191),(-.33,.183,.188),(-.24,.148,.156)],.86,16)
+        p.loft(t.tertiary,[(-.401,.184,.198),(-.358,.19,.201)],.86,16)
     return p,q,h
 
 def pants(t):
@@ -455,6 +596,21 @@ def board(t):
         p.panel(t.light,[(-1.701,.149),(-1.354,.063),(-1.52,.053)],.015,rot(.50*s),off=(0,0,.272*s))
         if t.ocean:
             p.panel(t.tertiary,[(-1.911,.292),(-1.78,.241),(-1.479,.068),(-1.676,.095)],.038,rot(.75*s),off=(0,0,.25*s))
+        if t.cat:
+            p.panel(t.dark,[(-2.11,.61),(-1.302,.104),(-.95,.016),(-1.529,.041),(-2.013,.29)],.063,rot(.37*s),off=(0,0,s*.269),bevel=.18)
+            p.panel(t.light,[(-2.013,.504),(-1.352,.083),(-1.941,.334)],.018,rot(.37*s),off=(0,0,s*.314))
+            p.panel(t.light,[(1.113,-.043),(1.916,.22),(1.617,.033),(.932,-.126)],.021,rot(.12*s),off=(0,0,s*.318))
+        elif t.ocean:
+            # Wraparound water jet housings and folding side planes.
+            p.bulb(t.primary,(-1.17,.003,.34*s),(.484,.201,.172),.78,18,8)
+            p.disc(t.secondary,(-1.49,.033,.361*s),(-1,0,0),.173,.232)
+            p.disc(t.light,(-1.607,.033,.361*s),(-1,0,0),.154,.063)
+            p.disc(led,(-1.649,.033,.361*s),(-1,0,0),.086,.026)
+            p.panel(t.tertiary,[(-1.93,.74),(-1.471,.447),(-1.249,.106),(-1.594,.138)],.043,rot(.476*s),off=(0,0,.353*s),bevel=.15)
+            p.panel(t.primary,[(.817,-.104),(1.208,.067),(1.727,.316),(1.586,.06),(1.28,-.091)],.123,rot(.71*s),off=(0,0,.318*s),bevel=.16)
+        else:
+            p.panel(t.tertiary,[(-1.562,.045),(-2.076,.276),(-1.714,.041),(-1.258,-.007)],.051,rot(.25*s),off=(0,0,.289*s))
+            p.panel(t.secondary,[(1.13,.027),(1.624,.172),(2.093,.431),(1.739,.11)],.066,rot(.61*s),off=(0,0,.201*s))
     p.box(t.tertiary,(.042,.035,0),(.221,.022,.28),rot(0,.368),.42)
     p.box(black,(.042,.05,0),(.119,.017,.127),rot(0,.368),.42)
     p.box(t.light,(.008,-.199,0),(1.34,.016,.093))
@@ -484,7 +640,12 @@ def build(t,i):
     pants(t).make(root,hip,rot(0,.25))
     lean=rot(.2,.15,-.55)
     chest=torso(t).make(root,hip,lean)
-    helmet(t).make(chest,(.08,1.228,.038),lean.transposed()@rot(.051,.84,-.16))
+    head=helmet(t).make(chest,(.08,1.249 if t.ocean else 1.228,.038),lean.transposed()@rot(.051,.84,-.16))
+    for s in [-1,1]:
+        if t.cat:
+            ear(t,s).make(head,(s*.341,.342,-.086),rot(-.218,.094*s,-.276*s))
+        if t.white:
+            wing(t,s).make(root,(-.29,1.44,.18*s),rot(0,.19*s,-.18))
     sash(t).make(root,hip+lean@V((-.241,.769,-.086)),rot(0,.05,.024))
     for s in (-1,1):
         a,b,h=arms(t,s)
@@ -589,6 +750,7 @@ for i,preset in enumerate(teams):
 stage()
 bpy.context.view_layer.update()
 if '--web-only' not in ARGS:
+    bpy.context.preferences.filepaths.save_version=0
     bpy.ops.wm.save_as_mainfile(filepath=str(BASE/'blender'/'Sundrift.blend'),compress=True)
 if '--preview' in ARGS:
     bpy.ops.render.render(write_still=True)

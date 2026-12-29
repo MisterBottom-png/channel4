@@ -15,6 +15,7 @@ const trailFragment=/* glsl */`
   uniform vec3 tint;
   uniform vec3 core;
   uniform float t;
+  uniform float style;
   uniform float intensity;
   void main(){
     float u=coord.x;
@@ -32,6 +33,19 @@ const trailFragment=/* glsl */`
     vec3 light=mix(tint,col,tail*.45+.55);
     light+=vec3(.62,.67,.68)*exp(-strand*20.)*tail;
     float a=(mainJet+lip*.28+fil)*fade*intensity;
+    if(style>.5&&style<1.5){
+      float split=.31*sin(14.*u-5.7*t)*smoothstep(0.,.26,u);
+      float braid=exp(-abs(abs(y)-abs(split))*24.);
+      float stars=pow(max(0.,sin(46.*u-3.*t)),18.);
+      a=(.41*mainJet+.89*braid+stars*exp(-abs(y)*6.))*fade*intensity;
+      light=mix(tint,core,clamp(.4+.4*sin(9.*u-4.*t)+stars,.0,1.));
+    }else if(style>1.5){
+      float wake=abs(y)-(.25+.063*sin(flow));
+      float ripples=exp(-31.*abs(wake));
+      float comb=pow(.5+.5*cos(flow*1.7+.3),4.)*exp(-2.87*abs(y));
+      light=mix(tint,core,ripples+.17*comb);
+      a=(.42*mainJet+.88*ripples+.5*comb)*fade*intensity;
+    }
     gl_FragColor=vec4(light, clamp(a,0.,1.));
   }`
 
@@ -50,6 +64,7 @@ export class AirTrail {
   private core={value:new T.Color()}
   private clock={value:0}
   private power={value:1}
+  private style={value:0}
   private flare:T.Mesh
   private rider=-1
   private geo=new T.BufferGeometry()
@@ -66,7 +81,7 @@ export class AirTrail {
     const material=new T.ShaderMaterial({
       vertexShader:trailVertex,fragmentShader:trailFragment,
       transparent:true,blending:T.AdditiveBlending,side:T.DoubleSide,depthWrite:false,
-      uniforms:{t:this.clock,tint:this.tint,core:this.core,intensity:this.power}
+      uniforms:{t:this.clock,style:this.style,tint:this.tint,core:this.core,intensity:this.power}
     })
     material.forceSinglePass=true
     const wake=new T.Mesh(geo,material)
@@ -89,7 +104,7 @@ export class AirTrail {
   }
   color(i:number) {
     if(this.rider===i)return
-    this.rider=i
+    this.rider=this.style.value=i
     this.tint.value.copy(toDisplay(cast[i].trail))
     this.core.value.copy(toDisplay(cast[i].core))
   }

@@ -19,7 +19,10 @@ const list=Object.entries(data.files)
 assert.equal(list.length,data.count)
 const load=([name,item])=>{
   assert.ok(!isAbsolute(name)&&!name.split(/[\\/]/).some(s=>s==='.'||s==='..'||s===''))
-  const contents=item.text===undefined?file(join(root,name)):Buffer.from(item.text,'utf8')
+  // Historical Blender rigs and board meshes can differ in newer releases.
+  // Check decoded bytes with the original digest just like unchanged files.
+  const contents=item.base64!==undefined?Buffer.from(item.base64,'base64'):
+    item.text===undefined?file(join(root,name)):Buffer.from(item.text,'utf8')
   assert.equal(digest(contents),item.sha256,name)
   return contents
 }

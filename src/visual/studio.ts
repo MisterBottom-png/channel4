@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { cast, Rider } from './rider.ts'
 import { Spray } from './spray.ts'
-import { damp } from '../math.ts'
+import { clamp,damp } from '../math.ts'
 
 /** One shared WebGL context drives the rider portraits, hangar and the course. */
 export class Studio {
@@ -19,6 +19,9 @@ export class Studio {
   private tilt=0
   private dpr=1
   private field=5
+  private inspecting=false
+  private demonstration=-100
+  private playing=false
   private spray=new Spray()
   constructor(canvas:HTMLCanvasElement) {
     this.renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'})
@@ -37,20 +40,34 @@ export class Studio {
   choose(i:number) {
     if(this.active) this.active.root.removeFromParent()
     this.selected=i
+    this.demonstration=-100
     this.lastChange=this.elapsed
     if(this.active) this.scene.add(this.active.root)
   }
+  inspect(active:boolean){
+    this.inspecting=active
+    this.demonstration=-100
+    this.resize()
+  }
+  demonstrate(){
+    if(!this.inspecting||this.elapsed-this.demonstration<1.6)return
+    this.demonstration=this.elapsed
+  }
+  preview(active:boolean){
+    this.playing=active
+    this.resize()
+  }
   resize() {
     this.width=Math.max(1,window.innerWidth)
-    this.height=Math.max(1,window.innerHeight)
+    this.height=Math.max(1,Math.round(window.innerHeight*(this.playing&&window.innerWidth<=window.innerHeight?.579:1)))
     this.ratio=this.width/this.height
     this.dpr=Math.min(window.devicePixelRatio || 1,2.0,Math.sqrt(2950000/(this.width*this.height)))
     this.setRatio(1)
     const w=this.width,h=this.height
     const portrait=w<=h
-    this.field=portrait?Math.max(4.4/this.ratio,7.06):Math.max(4.98,7.83/this.ratio)
-    const x=portrait?.51:.727
-    const y=portrait?.425:.643
+    this.field=portrait?Math.max(4.54/this.ratio,this.inspecting?10.16:9.55):Math.max(this.inspecting?5.85:5.35,8.44/this.ratio)
+    const x=portrait?.507:this.inspecting?.714:.724
+    const y=portrait?(this.inspecting?.414:.421):(this.inspecting?.68:.656)
     this.cam.aspect=w/h
     this.cam.setViewOffset(w,h,Math.round((.5-x)*w),Math.round((.5-y)*h),w,h)
     this.cam.position.z=this.field/(2*Math.tan(T.MathUtils.degToRad(this.cam.fov/2)))
@@ -69,11 +86,17 @@ export class Studio {
     this.pulse=damp(this.pulse,pulse,17,dt)
     this.tilt=damp(this.tilt,turn,5.1,dt)
     const entry=Math.exp(-9*(t-this.lastChange))*wobble
-    this.active.pose({time:reduced?.65:t,showcase:true,tuck:0,fly:0,speed:.43,pulse:this.pulse,pitch:.16,hit:0,trick:0})
+    const elapsed=t-this.demonstration
+    const example=clamp(elapsed/1.53)
+    const leap=Math.sin(example*Math.PI)*(reduced?.26:1)
+    const turnTime=clamp((elapsed-.19)/1.15)
+    const spin=turnTime>0&&turnTime<1?turnTime:0
+    this.active.pose({time:reduced?.65:t,showcase:!spin||reduced,tuck:leap*.34,fly:leap,speed:.43,pulse:this.pulse,pitch:.16,hit:0,trick:reduced?0:spin})
     const root=this.active.root
-    root.position.set(-.37*entry,(.061*rise+.025*Math.cos(t*3.1)*wobble+.04*this.pulse)-entry*.18,0)
-    root.rotation.set(-.065,this.tilt*.24+.42*entry,(this.ratio<=1?.16:.205)+.022*rise+entry*.13,'ZXY')
-    root.scale.setScalar(1-.12*entry)
+    root.position.set(-.37*entry,(.061*rise+.025*Math.cos(t*3.1)*wobble+.04*this.pulse)-entry*.18+.41*leap,0)
+    root.rotation.set(-.065,this.tilt*(this.inspecting?.89:.24)+.36*entry,(this.ratio<=1?.16:.205)+.022*rise+entry*.13,'ZXY')
+    root.scale.setScalar((1-.12*entry-.11*leap)*(this.selected===1?.93:this.selected===2?.94:1))
+    this.spray.group.visible=!this.inspecting&&leap<.15
     this.spray.showcase(root,reduced?.6:t,this.height*this.dpr/this.field,this.pulse)
     this.renderer.setClearColor(0,0)
     this.renderer.render(this.scene,this.cam)

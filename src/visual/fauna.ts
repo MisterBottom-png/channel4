@@ -147,7 +147,8 @@ export class Fauna {
   group=new T.Group()
   private fish
   private rays
-  private seeds=Array.from({length:64},randomStream(625695))
+  private seeds:number[]=[]
+  seed(value:number){this.seeds=Array.from({length:64},randomStream(value^625695))}
   constructor(ocean:Ocean) {
     this.fish=school(ocean,false,90)
     this.rays=school(ocean,true,16)
@@ -210,10 +211,10 @@ export class Fauna {
     }
     // A pod skims the wind above the far shelf, banking on a long slow arc.
     for(let i=0;i<3;i++) {
-      const flow=wrap(-5+i*41-r.worldX*.46+t*(2.27+.33*i)*factor,123)
+      const flow=wrap(-5+seed[7]*123+i*41-r.worldX*.46+t*(2.27+.33*i)*factor,123)
       const air=3.56+1.53*Math.sin(t*.43+i*7.54)+2.21*seed[3*i+6]
       const tilt=.16*Math.cos(t*.43+i*7.54)
-      for(let j=0;j<4;j++) {
+      for(let j=0;j<2+Math.floor(seed[i+12]*4);j++) {
         const phase=i*19.26+j*2.52
         const dz=seed[i+j+5]
         const x=flow-j*1.27+.39*Math.sin(phase+t)
@@ -223,17 +224,18 @@ export class Fauna {
     }
     // Musical lifts bring a much closer pair up through the distant surf.
     // Elevation and perspective increase independently as the creatures breach.
-    const last=Math.max(r.lastDrop,1.44)
-    const cycle=t-last
-    const age=cycle>6?(cycle-6)%16-7:cycle
+    const opener=2.3+seed[18]*16.9
+    const cycle=t-(r.lastDrop>0?r.lastDrop:opener)
+    const gap=18+12*seed[46]
+    const age=cycle>6?(cycle-6)%gap-gap*.46:cycle
     if(!v.reduced&&age>-.12&&age<5.7) {
       for(let i=0;i<2;i++){
         const s=clamp((age-.52*i)/4.78)
         if(s===0||s===1)continue
         const arc=Math.sin(s*Math.PI)
         const z=-18.7+14.2*arc-i*2.4
-        const x=(.355-.392*s)*w+1.51*Math.sin(TAU*s)-2.17*i
-        const y=-2.7+(17.41-2.87*i)*arc
+        const x=(.31+.128*seed[9]-.48*s)*w+1.51*Math.sin(TAU*s)-2.17*i
+        const y=-2.7+(13.1+4.31*seed[26]-2.87*i)*arc
         ray(x,y,z,1.64-.67*i,i*2.28+.58,-.59+.47*Math.sin(5.5*s),-.79+.38*Math.cos(TAU*s),.93*Math.cos(s*Math.PI),.97)
       }
     }

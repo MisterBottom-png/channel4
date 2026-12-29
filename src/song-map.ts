@@ -1,7 +1,8 @@
 import { reviewStats, type RideReview } from './ride-log.ts'
 import { HZ, sample, type Chart } from './analysis.ts'
 import { alignment, type Link } from './audit.ts'
-import { CURRENT } from './swell.ts'
+import { worldFor } from './visual/world.ts'
+import { Tide } from './flow.ts'
 import { Course } from './course.ts'
 import { byId, button, escape, hideDialog, icon, notifyUser, setIcon, showDialog } from './interface.ts'
 import { asTime, clamp } from './math.ts'
@@ -27,7 +28,9 @@ function exportMap(track:Track,links:Link[],player?:RideReview){
     chroma:'12 pitch classes from C, 25 frames per second',register:'MIDI pitch, zero if unvoiced',
     times:'seconds from decoded start',offsets:'crest time minus detected time, seconds'}
   const {beats,accent,...analysis}=c
-  const payload={version:player?3:2,title:track.title,grid,currentMetersPerSecond:CURRENT,
+  const tide=new Tide(c)
+  const payload={version:4,title:track.title,grid,world:worldFor(c),
+    tide:{intervalSeconds:tide.interval,metersPerSecond:tide.speeds,interpolation:'smoothstep'},
     player:player?{...player,sampling:'Fixed 120 Hz gameplay. Boost offsets are input time minus nearest beat, in seconds.'}:undefined,
     reference:c.plan?.reference?{policy:'Dive on descents and at the apex, sampled at 60 Hz',
       phase:'0 to 1 down the face, negative on approach',
@@ -52,16 +55,22 @@ function initialStats(c:Chart){
     ' adjusted · '+(attempts>1?attempts+' attempts · ':'')+plan.checked!.landings+' reference landings'
 }
 
-function table(c:Chart,links:Link[],what:string){
+function table(c:Chart,course:Course,links:Link[],what:string){
   const harmonic=new Map(c.phrases.filter(p=>p.harmonicConfidence).map(p=>[p.start,p.harmonicConfidence!]))
   const eventLabel=(l:Link)=>l.type==='phrase'&&harmonic.has(l.time)?
     'Phrase · harmony '+percent(harmonic.get(l.time)!):title(l.type)
   const linkRows=links.filter(l=>what==='cues'?['arrival','release','lift'].includes(l.type):['bar','phrase','section'].includes(l.type))
   const guards=what==='limits'
   const board=what==='board'
-  const columns=board?['Crest','Rider time','Offset','Air above lip','Landing'] : guards?['Time','Limit','Requested','Applied','Change']:['Time','Event','First crest offset','Final offset','Result']
+  const world=what==='world'
+  const columns=world?['Section','Secondary coast','Blend','Energy','Current','Course pace','Lift']:board?['Crest','Rider time','Offset','Air above lip','Landing'] : guards?['Time','Limit','Requested','Applied','Change']:['Time','Event','First crest offset','Final offset','Result']
   const ref=c.plan!.reference!
-  const rows=board?ref.passes.map((p,i)=>{
+  const rows=world?worldFor(c).passages.map((p,i)=>{
+    const v=(course.tide.displacement(p.end)-course.tide.displacement(p.start))/Math.max(.001,p.end-p.start)
+    const pace=(course.timeline(p.end).x-course.timeline(p.start).x)/Math.max(.001,p.end-p.start)
+    return [p.start,title(p.habitat),percent(p.blend),percent(c.sections[i].energy),v.toFixed(1)+' m/s',
+      ((v+pace)*3.6).toFixed(1)+' km/h',p.launch?'Yes':'—'] as const
+  }):board?ref.passes.map((p,i)=>{
     const end=ref.passes[i+1]?.time??c.duration
     const contact=ref.contacts.find(x=>x.time>=p.time&&x.time<end)
     const error=(p.time-p.expected)*1000
@@ -83,6 +92,7 @@ export function songMap(track:Track,sound:Sound,unmute:()=>void,player?:RideRevi
   const c:Chart={...track.chart,plan:{...track.chart.plan!,reference:player??reference}}
   const links=alignment(c)
   const course=new Course(c)
+  const world=worldFor(c)
   const total=c.duration
   const events=links.filter(l=>l.type==='arrival'||l.type==='release')
   const moments=[0,...new Set([...c.sections.map(s=>s.start),...events.map(e=>e.time)].filter(t=>t>0)),total].sort((a,b)=>a-b)
@@ -92,7 +102,7 @@ export function songMap(track:Track,sound:Sound,unmute:()=>void,player?:RideRevi
     '<button type="button" data-trace="player" aria-pressed="true">Your ride</button>'+
     '<button type="button" data-trace="test" aria-pressed="false">Reference</button></div><div id="run-summary" aria-live="polite"></div></div>':''
   showDialog('map',player?'Ride review':'Song map',
-    '<div class="map-head"><div class="map-name">'+icon('wave')+'<strong>'+escape(track.title)+'</strong><span>'+escape(track.genre)+'</span></div>'+
+    '<div class="map-head"><div class="map-name">'+icon('wave')+'<strong>'+escape(track.title)+'</strong><span>'+escape(track.genre)+' · '+escape(world.name)+'</span></div>'+
     '<button type="button" id="map-save" title="Download the complete analysis and course as JSON">'+icon('upload')+'Export JSON</button></div>'+
     compare+'<div class="map-ctl"><div class="map-media">'+jumpButton('map-prev','Previous event','prev')+
     jumpButton('map-play','Play track','play')+jumpButton('map-next','Next event','next')+'</div>'+
@@ -105,7 +115,7 @@ export function songMap(track:Track,sound:Sound,unmute:()=>void,player?:RideRevi
     '<div class="map-foot"><span>'+(player?'Green holds · White landings · Pink misses · Gold boosts':initialStats(c))+
     '</span><button type="button" id="map-more" aria-expanded="false" aria-controls="map-details">'+(player?'Inspect ride':'Inspect events')+' '+icon('next')+'</button></div>'+
     '<div id="map-details" hidden><div class="map-tabs" role="group" aria-label="Event details">'+
-    '<button type="button" data-view="cues">Cues &amp; lifts</button><button type="button" data-view="meter">Form &amp; bars</button><button type="button" data-view="limits">Wave limits</button><button type="button" data-view="board">Rider</button></div>'+
+    '<button type="button" data-view="cues">Cues &amp; lifts</button><button type="button" data-view="meter">Form &amp; bars</button><button type="button" data-view="limits">Wave limits</button><button type="button" data-view="board">Rider</button><button type="button" data-view="world">World</button></div>'+
     '<p class="audit-copy" id="map-about"></p><div id="map-table"></div></div>')
   byId('overlay').classList.toggle('has-review',!!player)
   const plot=new SongPlot(byId<HTMLCanvasElement>('song-plot'),c,course,links)
@@ -243,13 +253,14 @@ export function songMap(track:Track,sound:Sound,unmute:()=>void,player?:RideRevi
     const rate=(60*ref.holds.length/total).toFixed(1)
     const who=ref===player?'You made ':'The reference rider makes '
     const detailText=ref===player?' Solid gold dots mark successful boosts. Rings mark unsuccessful attempts.':''
-    const about=choice==='board'?(who+rate+' dive presses per minute. Offsets measure board passage over each moving crest, including in the air. Landing position is measured along the descending face. Only scored contacts are shown.'+detailText):
+    const about=choice==='world'?world.name+' · '+title(world.coast)+'. Each section borrows a second coastline. Blend measures its influence. Current is water movement. Course pace includes the distance between waves and the current, averaged over that section. Your speed changes with your inputs.':
+      choice==='board'?(who+rate+' dive presses per minute. Offsets measure board passage over each moving crest, including in the air. Landing position is measured along the descending face. Only scored contacts are shown.'+detailText):
       choice==='limits'?'Wave limits keep neighboring hills rideable. Pace is in metres per second. Width, height and slope corrections are in metres.':
       'Offsets measure the time from the detected event to its nearest crest. Aligned is within 70 ms. A dashed link shows a larger offset. The first and final columns reveal changes made during safety checks.'
     const describe=choice==='meter'&&c.phrases.some(p=>p.harmonicConfidence)?
       ' Mint brackets mark phrases supported by a change in harmony. Percentages are model scores.':''
     byId('map-about').textContent=about+describe
-    byId('map-table').innerHTML=table(c,links,choice)
+    byId('map-table').innerHTML=table(c,course,links,choice)
   }
   if(player){
     const choices=Array.from(document.querySelectorAll<HTMLButtonElement>('[data-trace]'))

@@ -1,3 +1,4 @@
+import { worldFor, type World } from './world.ts'
 import * as T from 'three'
 import { clamp, damp, lerp, randomStream, smooth } from '../math.ts'
 import type { Rhythm } from '../analysis.ts'
@@ -7,6 +8,7 @@ import { Ocean, type View } from './ocean.ts'
 import { Sky } from './sky.ts'
 import { Scenery } from './scenery.ts'
 import { Fauna } from './fauna.ts'
+import { wind } from './weather.ts'
 import { Drifters } from './drifters.ts'
 import { AirTrail } from './wake.ts'
 import { Spray } from './spray.ts'
@@ -113,10 +115,12 @@ export class RideWorld {
   camera=new T.PerspectiveCamera(48,1,.23,4500)
   ocean=new Ocean()
   sky=new Sky(this.ocean)
-  scenery=new Scenery(this.ocean)
+  scenery?:Scenery
+  private habitat?:World
   fauna=new Fauna(this.ocean)
   crystals=new Crystals(this.ocean)
   drifters=new Drifters(this.ocean)
+  wind=wind(this.ocean)
   trail=new AirTrail()
   spray=new Spray()
   lights=new Lights(this.ocean)
@@ -132,14 +136,14 @@ export class RideWorld {
   constructor(studio:Studio) {
     this.studio=studio
     this.scene.background=new T.Color('#0d1248')
-    this.scene.add(this.sky.group,this.ocean.group,this.scenery.group,this.crystals.group,this.fauna.group,this.drifters.group,this.trail.group,this.spray.group,this.lights.group)
-    for(const g of [this.sky.group,this.scenery.group])g.traverse(m=>m.layers.enable(1))
+    this.scene.add(this.sky.group,this.ocean.group,this.crystals.group,this.fauna.group,this.drifters.group,this.wind,this.trail.group,this.spray.group,this.lights.group)
+    this.sky.group.traverse(m=>m.layers.enable(1))
   }
   view(r:Ride,beat:Rhythm,reduced:boolean,dt:number):View {
     const {ratio,height:h}=this.studio
     const above=Math.max(0,r.y-7)
     const portrait=1-smooth(.59,1.3,ratio)
-    const targetHeight=clamp(21.3+.43*above+.075*(r.worldSpeed-14),20.8,29.3)
+    const targetHeight=clamp(21.3+.46*above-.076*clamp(r.worldSpeed-14,0,12),20.35,29.3)
     const baseH=Math.max((reduced?22.2:targetHeight),28.3/ratio)
     const ys=1+.43*portrait
     const b=r.height
@@ -152,8 +156,8 @@ export class RideWorld {
     this.field= Math.max(this.field,Math.min(baseH,28.3/ratio))
     const cameraY=Math.max(this.follow,r.y*ys+2.99-this.field*.35)
     const pulse=clamp((.26+.26*beat.confidence)*beat.pulse+.38*beat.hit+.29*beat.strong+.105*beat.release)*(reduced?.26:1)
-    this.tucked=damp(this.tucked,r.diving?1:0,10.6,dt)
-    this.thrust=damp(this.thrust,smooth(.0,1.28,b),9.2,dt)
+    this.tucked=damp(this.tucked,r.diving?1:0,r.diving?32:42,dt)
+    this.thrust=damp(this.thrust,smooth(.0,.93,b),14,dt)
     this.bend=damp(this.bend,Math.exp(-8*(r.time-r.lastLand)),19,dt)
     const width=this.field*ratio
     const offset=(.19-.007*portrait)*width
@@ -165,14 +169,25 @@ export class RideWorld {
     return {yaw,pitch,height:this.field,width,vertical:ys,offset,cameraY,horizon,
       worldPerPixel:this.field/h,reduced,boost:Math.exp(-(r.time-r.lastBoost)*1.84),pulse,time:r.time}
   }
-  draw(r:Ride,beat:Rhythm,dt:number,reduced=false,fx:RideEvent[]=[]) {
+  draw(r:Ride,beat:Rhythm,dt:number,reduced=false,fx:RideEvent[]=[],preview=false) {
     const {studio,scene,camera}=this
     if(!studio.active)return
+    const habitat=worldFor(r.chart)
+    if(!this.scenery||this.habitat!==habitat){
+      this.scenery?.dispose()
+      this.scenery=new Scenery(this.ocean,r)
+      this.scenery.group.traverse(m=>m.layers.enable(1))
+      this.scene.add(this.scenery.group)
+      this.fauna.seed(habitat.seed)
+      this.drifters.seed(habitat.seed)
+      this.habitat=habitat
+    }
     if(this.previous!==r){
       this.lights.clear()
       this.bend=this.thrust=this.tucked=0
     }
     const view=this.view(r,beat,reduced,dt)
+    if(preview&&window.innerWidth>window.innerHeight)view.offset=-view.width*.138
     this.previous=r
     this.lastView=view
     const root=studio.active.root
@@ -187,16 +202,17 @@ export class RideWorld {
     camera.updateProjectionMatrix()
     camera.updateMatrixWorld()
     this.ocean.update(r,view,beat)
-    this.sky.update(view)
+    this.sky.update(view,habitat)
     this.scenery.update(r,view)
     this.crystals.update(r,view)
     this.fauna.update(r,view,dist)
     const ratio=studio.renderer.getPixelRatio()
     const pix=ratio/view.worldPerPixel
     this.drifters.update(r,view,dist,pix)
+    this.wind.visible=!reduced&&(this.ocean.uniforms.wind.value>.065||view.boost>.035)
     for(const evt of fx)if(!reduced||evt.type==='perfect')this.lights.add(evt)
     this.lights.update(r,view,pix)
-    const size=.93+clamp((1.41-studio.ratio)*.65,0,.62)
+    const size=1.008+clamp((1.41-studio.ratio)*.65,0,.62)
     const angle=Math.atan(Math.tan(r.angle)*ys)
     const trick=r.trickTime<.72 && !r.grounded ? clamp(r.trickTime/.72):0
     studio.active.pose({

@@ -37,14 +37,17 @@ const changed=lines('tests/pipeline.sha256').filter(([sum,file])=>pipeline[file]
 if(changed.length)console.log('Changed since original holdout freeze:',changed)
 const data={version:4,baseline,quick,pipeline,changed,tracks:{}}
 if(evidence)data.ablation={logits:hash(evidence),filename:basename(evidence)}
-const code=await bundle(baseline,!!evidence)
+const cadence=argv.includes('--cadence')
+if(cadence&&(baseline||quick||evidence))throw Error('Run --cadence with the normal production path.')
+if(cadence)data.cadence=hash('scripts/research/cadence.ts')
+const code=await bundle(baseline,!!evidence,cadence?'scripts/research/cadence.ts':undefined)
 const executablePath=process.env.CHROMIUM_PATH||(existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)
 const browser=await chromium.launch({executablePath,args:['--disable-dev-shm-usage']})
 data.browser=browser.version()
 try {
   if(corpus&&argv.includes('--resume')&&existsSync(save)){
     const saved=JSON.parse(readFileSync(save,'utf8')).data
-    for(const key of ['quick','baseline','browser','version','pipeline'])assert.deepEqual(saved[key],data[key])
+    for(const key of ['quick','baseline','browser','version','pipeline','cadence'])assert.deepEqual(saved[key],data[key])
     for(const path of inputs){
       const name=basename(path,extname(path))
       if(saved.tracks[name]?.audioSha256===hash(path))data.tracks[name]=saved.tracks[name]
