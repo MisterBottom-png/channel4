@@ -1,5 +1,5 @@
 {
-  "method": "Retrospective check on the whole score-alignment collection. Replay the features extracted from the 48 kHz browser decode and raw local model outputs through each candidate. Same audio checksums as the primary run. Count sustained changes by the two-sided interval test. Mean here weights every recording equally.",
+  "method": "Retrospective check on the whole score-alignment collection. Replay the features extracted from the 48 kHz browser decode and raw local model outputs through each candidate. Same audio checksums as the primary run. Count sustained changes by the two-sided interval test. Mean here weights every recording equally. See benchmark.json for pooled counts and the independent full course runs.",
   "stages": [
     "old",
     "supported",
