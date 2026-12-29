@@ -1,4 +1,14 @@
-# Sundrift 3.0 gameplay
+# Sundrift 3.1 gameplay
+
+[Watch the latest ride](https://raw.githubusercontent.com/MisterBottom-png/channel4/sundrift/footage/3.1/Sundrift-3.1.mp4) · [Compare the two views](https://raw.githubusercontent.com/MisterBottom-png/channel4/sundrift/footage/3.1/Sundrift-Camera.mp4) · [Play](https://sundrift.vitautas.eu/) · [Camera and scoring guide](../RIDE.md)
+
+Sol rides **Afterglow** from 0:12 to 0:20. Look past the gold marker to the following downhill, then follow the sunlight back across the water. In the comparison video the upper image shows 3.0. The lower image shows [3.1](https://github.com/MisterBottom-png/channel4/tree/47411f8b6bd05997d28c19208b8468533ed081fd), with the camera closer and the same swell extending on both sides of the board.
+
+Both captures used the same keyboard sequence, recording and 30 fps capture clock. The [3.0](3.0/afterglow/inputs.json) and [3.1](3.1/afterglow/inputs.json) frame logs match byte for byte. The game generates new mono surf noise on each run. Subtracting the right channel from the left cancels that noise and leaves the same stereo difference signal within rounding error. The browser score and the [reference replay](3.1/afterglow/verification.json) agree for all 240 frames. Each view is 800 × 450. The comparison stacks the two views, labels them and plays the 3.1 game audio. Both videos have short audio fades at their endpoints.
+
+The [touch check](3.1/browser.json) uses Chromium phone emulation. The [offline check](3.1/offline.json) plays a local import after the test server shuts down. These captures demonstrate the game with controlled inputs. Rendering time on physical phones varies.
+
+## Sundrift 3.0 gameplay
 
 [Watch or download the 23-second clip](https://raw.githubusercontent.com/MisterBottom-png/channel4/sundrift/footage/3.0/Sundrift-3-Gameplay.mp4) · [Play](https://sundrift.vitautas.eu/) · [Ride guide and measurements](../RIDE.md)
 
