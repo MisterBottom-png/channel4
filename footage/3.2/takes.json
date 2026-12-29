@@ -1,0 +1,4339 @@
+{
+  "source": "a498801fd23155b6647ea0c0c0c13333f7fd59fb",
+  "method": "Decoded in the browser, driven at 60 Hz with the verified dive holds and captured at 30 fps. For each clip the song time, score and contact state were checked separately with the reference rider from the analysis used for the screenshots. The film uses the songs with brief audio fades and has no gameplay sound effects.",
+  "clips": [
+    {
+      "name": "Meridian",
+      "sky": "Coral sunset",
+      "coast": "arches",
+      "world": "Coral Strait",
+      "title": "Afterglow",
+      "from": 13.5,
+      "duration": 4,
+      "pilot": 0,
+      "rate": 48000,
+      "width": 832,
+      "height": 468,
+      "fps": 30,
+      "song": "Afterglow",
+      "movieStart": 0,
+      "matchFrames": 120,
+      "frames": [
+        {
+          "t": 13.5,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 13.533333333333333,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 13.566666666666666,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 13.6,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 13.633333333333333,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 13.666666666666666,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 13.7,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 13.733333333333333,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 13.766666666666667,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 13.8,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 13.833333333333334,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 13.866666666666667,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 13.9,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 13.933333333333334,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 13.966666666666667,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14.033333333333333,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14.066666666666666,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14.1,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14.133333333333333,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14.166666666666666,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14.2,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14.233333333333333,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14.266666666666667,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14.3,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14.333333333333334,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14.366666666666667,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14.4,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14.433333333333334,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14.466666666666667,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14.5,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14.533333333333333,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14.566666666666666,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14.6,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14.633333333333333,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14.666666666666666,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14.7,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14.733333333333334,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14.766666666666666,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14.8,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14.833333333333334,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14.866666666666667,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14.9,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14.933333333333334,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 14.966666666666667,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 15,
+          "score": 2149,
+          "grounded": true
+        },
+        {
+          "t": 15.033333333333333,
+          "score": 4049,
+          "grounded": false
+        },
+        {
+          "t": 15.066666666666666,
+          "score": 4049,
+          "grounded": false
+        },
+        {
+          "t": 15.1,
+          "score": 4049,
+          "grounded": false
+        },
+        {
+          "t": 15.133333333333333,
+          "score": 4077,
+          "grounded": false
+        },
+        {
+          "t": 15.166666666666666,
+          "score": 4077,
+          "grounded": false
+        },
+        {
+          "t": 15.2,
+          "score": 4077,
+          "grounded": false
+        },
+        {
+          "t": 15.233333333333334,
+          "score": 4105,
+          "grounded": false
+        },
+        {
+          "t": 15.266666666666666,
+          "score": 4105,
+          "grounded": false
+        },
+        {
+          "t": 15.3,
+          "score": 4105,
+          "grounded": false
+        },
+        {
+          "t": 15.333333333333334,
+          "score": 4133,
+          "grounded": false
+        },
+        {
+          "t": 15.366666666666667,
+          "score": 4133,
+          "grounded": false
+        },
+        {
+          "t": 15.4,
+          "score": 4133,
+          "grounded": false
+        },
+        {
+          "t": 15.433333333333334,
+          "score": 4161,
+          "grounded": false
+        },
+        {
+          "t": 15.466666666666667,
+          "score": 4161,
+          "grounded": false
+        },
+        {
+          "t": 15.5,
+          "score": 4161,
+          "grounded": false
+        },
+        {
+          "t": 15.533333333333333,
+          "score": 4189,
+          "grounded": false
+        },
+        {
+          "t": 15.566666666666666,
+          "score": 4189,
+          "grounded": false
+        },
+        {
+          "t": 15.6,
+          "score": 4189,
+          "grounded": false
+        },
+        {
+          "t": 15.633333333333333,
+          "score": 4217,
+          "grounded": false
+        },
+        {
+          "t": 15.666666666666666,
+          "score": 4217,
+          "grounded": false
+        },
+        {
+          "t": 15.7,
+          "score": 4217,
+          "grounded": false
+        },
+        {
+          "t": 15.733333333333334,
+          "score": 4245,
+          "grounded": false
+        },
+        {
+          "t": 15.766666666666666,
+          "score": 4245,
+          "grounded": false
+        },
+        {
+          "t": 15.8,
+          "score": 4245,
+          "grounded": false
+        },
+        {
+          "t": 15.833333333333334,
+          "score": 4273,
+          "grounded": false
+        },
+        {
+          "t": 15.866666666666667,
+          "score": 4273,
+          "grounded": false
+        },
+        {
+          "t": 15.9,
+          "score": 4273,
+          "grounded": false
+        },
+        {
+          "t": 15.933333333333334,
+          "score": 4301,
+          "grounded": false
+        },
+        {
+          "t": 15.966666666666667,
+          "score": 4301,
+          "grounded": false
+        },
+        {
+          "t": 16,
+          "score": 4301,
+          "grounded": false
+        },
+        {
+          "t": 16.03333333333333,
+          "score": 4329,
+          "grounded": false
+        },
+        {
+          "t": 16.066666666666666,
+          "score": 4329,
+          "grounded": false
+        },
+        {
+          "t": 16.1,
+          "score": 4329,
+          "grounded": false
+        },
+        {
+          "t": 16.133333333333333,
+          "score": 4357,
+          "grounded": false
+        },
+        {
+          "t": 16.166666666666668,
+          "score": 4357,
+          "grounded": false
+        },
+        {
+          "t": 16.2,
+          "score": 4357,
+          "grounded": false
+        },
+        {
+          "t": 16.233333333333334,
+          "score": 4385,
+          "grounded": false
+        },
+        {
+          "t": 16.266666666666666,
+          "score": 4385,
+          "grounded": false
+        },
+        {
+          "t": 16.3,
+          "score": 4385,
+          "grounded": false
+        },
+        {
+          "t": 16.333333333333332,
+          "score": 4413,
+          "grounded": false
+        },
+        {
+          "t": 16.366666666666667,
+          "score": 4413,
+          "grounded": false
+        },
+        {
+          "t": 16.4,
+          "score": 4413,
+          "grounded": false
+        },
+        {
+          "t": 16.433333333333334,
+          "score": 4441,
+          "grounded": false
+        },
+        {
+          "t": 16.46666666666667,
+          "score": 4441,
+          "grounded": false
+        },
+        {
+          "t": 16.5,
+          "score": 4441,
+          "grounded": false
+        },
+        {
+          "t": 16.53333333333333,
+          "score": 4469,
+          "grounded": false
+        },
+        {
+          "t": 16.566666666666666,
+          "score": 4469,
+          "grounded": false
+        },
+        {
+          "t": 16.6,
+          "score": 4469,
+          "grounded": false
+        },
+        {
+          "t": 16.633333333333333,
+          "score": 4497,
+          "grounded": false
+        },
+        {
+          "t": 16.666666666666668,
+          "score": 4497,
+          "grounded": false
+        },
+        {
+          "t": 16.7,
+          "score": 4497,
+          "grounded": false
+        },
+        {
+          "t": 16.733333333333334,
+          "score": 4525,
+          "grounded": false
+        },
+        {
+          "t": 16.766666666666666,
+          "score": 4525,
+          "grounded": false
+        },
+        {
+          "t": 16.8,
+          "score": 4525,
+          "grounded": false
+        },
+        {
+          "t": 16.833333333333332,
+          "score": 4553,
+          "grounded": false
+        },
+        {
+          "t": 16.866666666666667,
+          "score": 4553,
+          "grounded": false
+        },
+        {
+          "t": 16.9,
+          "score": 4553,
+          "grounded": false
+        },
+        {
+          "t": 16.933333333333334,
+          "score": 4581,
+          "grounded": false
+        },
+        {
+          "t": 16.96666666666667,
+          "score": 4581,
+          "grounded": false
+        },
+        {
+          "t": 17,
+          "score": 4581,
+          "grounded": false
+        },
+        {
+          "t": 17.03333333333333,
+          "score": 4609,
+          "grounded": false
+        },
+        {
+          "t": 17.066666666666666,
+          "score": 4609,
+          "grounded": false
+        },
+        {
+          "t": 17.1,
+          "score": 4609,
+          "grounded": false
+        },
+        {
+          "t": 17.133333333333333,
+          "score": 4637,
+          "grounded": false
+        },
+        {
+          "t": 17.166666666666668,
+          "score": 4637,
+          "grounded": false
+        },
+        {
+          "t": 17.2,
+          "score": 4637,
+          "grounded": false
+        },
+        {
+          "t": 17.233333333333334,
+          "score": 4665,
+          "grounded": false
+        },
+        {
+          "t": 17.266666666666666,
+          "score": 4665,
+          "grounded": false
+        },
+        {
+          "t": 17.3,
+          "score": 4665,
+          "grounded": false
+        },
+        {
+          "t": 17.333333333333332,
+          "score": 4693,
+          "grounded": false
+        },
+        {
+          "t": 17.366666666666667,
+          "score": 4693,
+          "grounded": false
+        },
+        {
+          "t": 17.4,
+          "score": 4693,
+          "grounded": false
+        },
+        {
+          "t": 17.433333333333334,
+          "score": 4721,
+          "grounded": false
+        },
+        {
+          "t": 17.46666666666667,
+          "score": 4721,
+          "grounded": false
+        }
+      ]
+    },
+    {
+      "name": "The Blue Vault",
+      "sky": "Polar night",
+      "coast": "glacier",
+      "world": "Frost Drift",
+      "title": "Void Signal",
+      "from": 4.5,
+      "duration": 4,
+      "pilot": 1,
+      "rate": 48000,
+      "width": 832,
+      "height": 468,
+      "fps": 30,
+      "song": "Void Signal",
+      "movieStart": 4,
+      "matchFrames": 120,
+      "frames": [
+        {
+          "t": 4.5,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 4.533333333333333,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 4.566666666666666,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 4.6,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 4.633333333333334,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 4.666666666666667,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 4.7,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 4.733333333333333,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 4.766666666666667,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 4.8,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 4.833333333333333,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 4.866666666666666,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 4.9,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 4.933333333333334,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 4.966666666666667,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 5,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 5.033333333333333,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 5.066666666666666,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 5.1,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 5.133333333333333,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 5.166666666666667,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 5.2,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 5.233333333333333,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 5.266666666666667,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 5.3,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 5.333333333333333,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 5.366666666666667,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 5.4,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 5.433333333333334,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 5.466666666666667,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 5.5,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 5.533333333333333,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 5.566666666666666,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 5.6,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 5.633333333333333,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 5.666666666666667,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 5.7,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 5.733333333333333,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 5.766666666666667,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 5.8,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 5.833333333333333,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 5.866666666666667,
+          "score": 543,
+          "grounded": false
+        },
+        {
+          "t": 5.9,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 5.933333333333334,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 5.966666666666667,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6.033333333333333,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6.066666666666666,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6.1,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6.133333333333333,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6.166666666666667,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6.2,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6.233333333333333,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6.266666666666667,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6.3,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6.333333333333333,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6.366666666666667,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6.4,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6.433333333333334,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6.466666666666667,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6.5,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6.533333333333333,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6.566666666666666,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6.6,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6.633333333333333,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6.666666666666666,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6.7,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6.733333333333333,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6.766666666666667,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6.8,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6.833333333333334,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6.866666666666667,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6.9,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6.933333333333334,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 6.966666666666667,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 7,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 7.033333333333333,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 7.066666666666666,
+          "score": 1110,
+          "grounded": true
+        },
+        {
+          "t": 7.1,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 7.133333333333333,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 7.166666666666666,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 7.2,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 7.233333333333333,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 7.266666666666667,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 7.3,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 7.333333333333334,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 7.366666666666667,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 7.4,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 7.433333333333334,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 7.466666666666667,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 7.5,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 7.533333333333333,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 7.566666666666666,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 7.6,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 7.633333333333333,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 7.666666666666666,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 7.7,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 7.733333333333333,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 7.766666666666667,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 7.8,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 7.833333333333334,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 7.866666666666667,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 7.9,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 7.933333333333334,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 7.966666666666667,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 8,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 8.033333333333333,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 8.066666666666666,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 8.1,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 8.133333333333333,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 8.166666666666666,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 8.2,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 8.233333333333334,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 8.266666666666666,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 8.3,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 8.333333333333334,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 8.366666666666667,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 8.4,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 8.433333333333334,
+          "score": 1110,
+          "grounded": false
+        },
+        {
+          "t": 8.466666666666667,
+          "score": 1110,
+          "grounded": false
+        }
+      ]
+    },
+    {
+      "name": "The Crucible",
+      "sky": "Solar eclipse",
+      "coast": "caldera",
+      "world": "Ember Reaches",
+      "title": "Iron Tide",
+      "from": 10,
+      "duration": 4,
+      "pilot": 2,
+      "rate": 48000,
+      "width": 832,
+      "height": 468,
+      "fps": 30,
+      "song": "Iron Tide",
+      "movieStart": 8,
+      "matchFrames": 120,
+      "frames": [
+        {
+          "t": 10,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 10.033333333333333,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 10.066666666666666,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 10.1,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 10.133333333333333,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 10.166666666666666,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 10.2,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 10.233333333333333,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 10.266666666666667,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 10.3,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 10.333333333333334,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 10.366666666666667,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 10.4,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 10.433333333333334,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 10.466666666666667,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 10.5,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 10.533333333333333,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 10.566666666666666,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 10.6,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 10.633333333333333,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 10.666666666666666,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 10.7,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 10.733333333333333,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 10.766666666666667,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 10.8,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 10.833333333333334,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 10.866666666666667,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 10.9,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 10.933333333333334,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 10.966666666666667,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 11,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 11.033333333333333,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 11.066666666666666,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 11.1,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 11.133333333333333,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 11.166666666666666,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 11.2,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 11.233333333333334,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 11.266666666666666,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 11.3,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 11.333333333333334,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 11.366666666666667,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 11.4,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 11.433333333333334,
+          "score": 972,
+          "grounded": true
+        },
+        {
+          "t": 11.466666666666667,
+          "score": 2872,
+          "grounded": false
+        },
+        {
+          "t": 11.5,
+          "score": 2872,
+          "grounded": false
+        },
+        {
+          "t": 11.533333333333333,
+          "score": 2900,
+          "grounded": false
+        },
+        {
+          "t": 11.566666666666666,
+          "score": 2900,
+          "grounded": false
+        },
+        {
+          "t": 11.6,
+          "score": 2900,
+          "grounded": false
+        },
+        {
+          "t": 11.633333333333333,
+          "score": 2928,
+          "grounded": false
+        },
+        {
+          "t": 11.666666666666666,
+          "score": 2928,
+          "grounded": false
+        },
+        {
+          "t": 11.7,
+          "score": 2928,
+          "grounded": false
+        },
+        {
+          "t": 11.733333333333334,
+          "score": 2956,
+          "grounded": false
+        },
+        {
+          "t": 11.766666666666666,
+          "score": 2956,
+          "grounded": false
+        },
+        {
+          "t": 11.8,
+          "score": 2956,
+          "grounded": false
+        },
+        {
+          "t": 11.833333333333334,
+          "score": 2984,
+          "grounded": false
+        },
+        {
+          "t": 11.866666666666667,
+          "score": 2984,
+          "grounded": false
+        },
+        {
+          "t": 11.9,
+          "score": 2984,
+          "grounded": false
+        },
+        {
+          "t": 11.933333333333334,
+          "score": 3012,
+          "grounded": false
+        },
+        {
+          "t": 11.966666666666667,
+          "score": 3012,
+          "grounded": false
+        },
+        {
+          "t": 12,
+          "score": 3012,
+          "grounded": false
+        },
+        {
+          "t": 12.033333333333333,
+          "score": 3040,
+          "grounded": false
+        },
+        {
+          "t": 12.066666666666666,
+          "score": 3040,
+          "grounded": false
+        },
+        {
+          "t": 12.1,
+          "score": 3040,
+          "grounded": false
+        },
+        {
+          "t": 12.133333333333333,
+          "score": 3068,
+          "grounded": false
+        },
+        {
+          "t": 12.166666666666666,
+          "score": 3068,
+          "grounded": false
+        },
+        {
+          "t": 12.2,
+          "score": 3068,
+          "grounded": false
+        },
+        {
+          "t": 12.233333333333334,
+          "score": 3096,
+          "grounded": false
+        },
+        {
+          "t": 12.266666666666666,
+          "score": 3096,
+          "grounded": false
+        },
+        {
+          "t": 12.3,
+          "score": 3096,
+          "grounded": false
+        },
+        {
+          "t": 12.333333333333334,
+          "score": 3124,
+          "grounded": false
+        },
+        {
+          "t": 12.366666666666667,
+          "score": 3124,
+          "grounded": false
+        },
+        {
+          "t": 12.4,
+          "score": 3124,
+          "grounded": false
+        },
+        {
+          "t": 12.433333333333334,
+          "score": 3152,
+          "grounded": false
+        },
+        {
+          "t": 12.466666666666667,
+          "score": 3152,
+          "grounded": false
+        },
+        {
+          "t": 12.5,
+          "score": 3152,
+          "grounded": false
+        },
+        {
+          "t": 12.533333333333333,
+          "score": 3180,
+          "grounded": false
+        },
+        {
+          "t": 12.566666666666666,
+          "score": 3180,
+          "grounded": false
+        },
+        {
+          "t": 12.6,
+          "score": 3180,
+          "grounded": false
+        },
+        {
+          "t": 12.633333333333333,
+          "score": 3208,
+          "grounded": false
+        },
+        {
+          "t": 12.666666666666666,
+          "score": 3208,
+          "grounded": false
+        },
+        {
+          "t": 12.7,
+          "score": 3208,
+          "grounded": false
+        },
+        {
+          "t": 12.733333333333334,
+          "score": 3236,
+          "grounded": false
+        },
+        {
+          "t": 12.766666666666666,
+          "score": 3236,
+          "grounded": false
+        },
+        {
+          "t": 12.8,
+          "score": 3236,
+          "grounded": false
+        },
+        {
+          "t": 12.833333333333334,
+          "score": 3264,
+          "grounded": false
+        },
+        {
+          "t": 12.866666666666667,
+          "score": 3264,
+          "grounded": false
+        },
+        {
+          "t": 12.9,
+          "score": 3264,
+          "grounded": false
+        },
+        {
+          "t": 12.933333333333334,
+          "score": 3292,
+          "grounded": false
+        },
+        {
+          "t": 12.966666666666667,
+          "score": 3292,
+          "grounded": false
+        },
+        {
+          "t": 13,
+          "score": 3292,
+          "grounded": false
+        },
+        {
+          "t": 13.033333333333333,
+          "score": 3320,
+          "grounded": false
+        },
+        {
+          "t": 13.066666666666666,
+          "score": 3320,
+          "grounded": false
+        },
+        {
+          "t": 13.1,
+          "score": 3320,
+          "grounded": false
+        },
+        {
+          "t": 13.133333333333333,
+          "score": 3348,
+          "grounded": false
+        },
+        {
+          "t": 13.166666666666666,
+          "score": 3348,
+          "grounded": false
+        },
+        {
+          "t": 13.2,
+          "score": 3348,
+          "grounded": false
+        },
+        {
+          "t": 13.233333333333334,
+          "score": 3376,
+          "grounded": false
+        },
+        {
+          "t": 13.266666666666666,
+          "score": 3376,
+          "grounded": false
+        },
+        {
+          "t": 13.3,
+          "score": 3376,
+          "grounded": false
+        },
+        {
+          "t": 13.333333333333334,
+          "score": 3404,
+          "grounded": false
+        },
+        {
+          "t": 13.366666666666667,
+          "score": 3404,
+          "grounded": false
+        },
+        {
+          "t": 13.4,
+          "score": 3404,
+          "grounded": false
+        },
+        {
+          "t": 13.433333333333334,
+          "score": 3432,
+          "grounded": false
+        },
+        {
+          "t": 13.466666666666667,
+          "score": 3432,
+          "grounded": false
+        },
+        {
+          "t": 13.5,
+          "score": 3432,
+          "grounded": false
+        },
+        {
+          "t": 13.533333333333333,
+          "score": 3460,
+          "grounded": false
+        },
+        {
+          "t": 13.566666666666666,
+          "score": 3460,
+          "grounded": false
+        },
+        {
+          "t": 13.6,
+          "score": 3460,
+          "grounded": false
+        },
+        {
+          "t": 13.633333333333333,
+          "score": 3488,
+          "grounded": false
+        },
+        {
+          "t": 13.666666666666666,
+          "score": 3488,
+          "grounded": false
+        },
+        {
+          "t": 13.7,
+          "score": 3488,
+          "grounded": false
+        },
+        {
+          "t": 13.733333333333334,
+          "score": 3516,
+          "grounded": false
+        },
+        {
+          "t": 13.766666666666666,
+          "score": 3516,
+          "grounded": false
+        },
+        {
+          "t": 13.8,
+          "score": 3516,
+          "grounded": false
+        },
+        {
+          "t": 13.833333333333334,
+          "score": 3544,
+          "grounded": false
+        },
+        {
+          "t": 13.866666666666667,
+          "score": 3544,
+          "grounded": false
+        },
+        {
+          "t": 13.9,
+          "score": 3544,
+          "grounded": false
+        },
+        {
+          "t": 13.933333333333334,
+          "score": 3572,
+          "grounded": false
+        },
+        {
+          "t": 13.966666666666667,
+          "score": 3572,
+          "grounded": false
+        }
+      ]
+    },
+    {
+      "name": "The Everflower",
+      "sky": "Rose dawn",
+      "coast": "garden",
+      "world": "Bloom Gardens",
+      "title": "Paper Skies",
+      "from": 4.5,
+      "duration": 4,
+      "pilot": 1,
+      "rate": 48000,
+      "width": 832,
+      "height": 468,
+      "fps": 30,
+      "song": "Paper Skies",
+      "movieStart": 12,
+      "matchFrames": 120,
+      "frames": [
+        {
+          "t": 4.5,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 4.533333333333333,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 4.566666666666666,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 4.6,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 4.633333333333334,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 4.666666666666667,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 4.7,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 4.733333333333333,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 4.766666666666667,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 4.8,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 4.833333333333333,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 4.866666666666666,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 4.9,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 4.933333333333334,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 4.966666666666667,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 5,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 5.033333333333333,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 5.066666666666666,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 5.1,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 5.133333333333333,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 5.166666666666667,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 5.2,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 5.233333333333333,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 5.266666666666667,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 5.3,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 5.333333333333333,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 5.366666666666667,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 5.4,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 5.433333333333334,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 5.466666666666667,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 5.5,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 5.533333333333333,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 5.566666666666666,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 5.6,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 5.633333333333333,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 5.666666666666667,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 5.7,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 5.733333333333333,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 5.766666666666667,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 5.8,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 5.833333333333333,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 5.866666666666667,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 5.9,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 5.933333333333334,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 5.966666666666667,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6.033333333333333,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6.066666666666666,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6.1,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6.133333333333333,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6.166666666666667,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6.2,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6.233333333333333,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6.266666666666667,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6.3,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6.333333333333333,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6.366666666666667,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6.4,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6.433333333333334,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6.466666666666667,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6.5,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6.533333333333333,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6.566666666666666,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6.6,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6.633333333333333,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6.666666666666666,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6.7,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6.733333333333333,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6.766666666666667,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6.8,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6.833333333333334,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6.866666666666667,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6.9,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6.933333333333334,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 6.966666666666667,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7.033333333333333,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7.066666666666666,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7.1,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7.133333333333333,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7.166666666666666,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7.2,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7.233333333333333,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7.266666666666667,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7.3,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7.333333333333334,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7.366666666666667,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7.4,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7.433333333333334,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7.466666666666667,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7.5,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7.533333333333333,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7.566666666666666,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7.6,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7.633333333333333,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7.666666666666666,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7.7,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7.733333333333333,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7.766666666666667,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7.8,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7.833333333333334,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7.866666666666667,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7.9,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7.933333333333334,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 7.966666666666667,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 8,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 8.033333333333333,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 8.066666666666666,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 8.1,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 8.133333333333333,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 8.166666666666666,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 8.2,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 8.233333333333334,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 8.266666666666666,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 8.3,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 8.333333333333334,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 8.366666666666667,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 8.4,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 8.433333333333334,
+          "score": 529,
+          "grounded": true
+        },
+        {
+          "t": 8.466666666666667,
+          "score": 529,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "name": "The Zenith",
+      "sky": "Electric twilight",
+      "coast": "city",
+      "world": "Violet Spire",
+      "title": "Neon Current",
+      "from": 60.5,
+      "duration": 4,
+      "pilot": 1,
+      "rate": 48000,
+      "width": 832,
+      "height": 468,
+      "fps": 30,
+      "song": "Neon Current",
+      "movieStart": 16,
+      "matchFrames": 120,
+      "frames": [
+        {
+          "t": 60.5,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 60.53333333333333,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 60.56666666666667,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 60.6,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 60.63333333333333,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 60.666666666666664,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 60.7,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 60.733333333333334,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 60.766666666666666,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 60.8,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 60.833333333333336,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 60.86666666666667,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 60.9,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 60.93333333333333,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 60.96666666666667,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61.03333333333333,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61.06666666666667,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61.1,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61.13333333333333,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61.166666666666664,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61.2,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61.233333333333334,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61.266666666666666,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61.3,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61.333333333333336,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61.36666666666667,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61.4,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61.43333333333333,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61.46666666666667,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61.5,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61.53333333333333,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61.56666666666667,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61.6,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61.63333333333333,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61.666666666666664,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61.7,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61.733333333333334,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61.766666666666666,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61.8,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61.833333333333336,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61.86666666666667,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61.9,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61.93333333333333,
+          "score": 33221,
+          "grounded": true
+        },
+        {
+          "t": 61.96666666666667,
+          "score": 38921,
+          "grounded": false
+        },
+        {
+          "t": 62,
+          "score": 38921,
+          "grounded": false
+        },
+        {
+          "t": 62.03333333333333,
+          "score": 39005,
+          "grounded": false
+        },
+        {
+          "t": 62.06666666666667,
+          "score": 39005,
+          "grounded": false
+        },
+        {
+          "t": 62.1,
+          "score": 39005,
+          "grounded": false
+        },
+        {
+          "t": 62.13333333333333,
+          "score": 39089,
+          "grounded": false
+        },
+        {
+          "t": 62.166666666666664,
+          "score": 39089,
+          "grounded": false
+        },
+        {
+          "t": 62.2,
+          "score": 39089,
+          "grounded": false
+        },
+        {
+          "t": 62.233333333333334,
+          "score": 39173,
+          "grounded": false
+        },
+        {
+          "t": 62.266666666666666,
+          "score": 39173,
+          "grounded": false
+        },
+        {
+          "t": 62.3,
+          "score": 39173,
+          "grounded": false
+        },
+        {
+          "t": 62.333333333333336,
+          "score": 39257,
+          "grounded": false
+        },
+        {
+          "t": 62.36666666666667,
+          "score": 39257,
+          "grounded": false
+        },
+        {
+          "t": 62.4,
+          "score": 39257,
+          "grounded": false
+        },
+        {
+          "t": 62.43333333333333,
+          "score": 39341,
+          "grounded": false
+        },
+        {
+          "t": 62.46666666666667,
+          "score": 39341,
+          "grounded": false
+        },
+        {
+          "t": 62.5,
+          "score": 39341,
+          "grounded": false
+        },
+        {
+          "t": 62.53333333333333,
+          "score": 39425,
+          "grounded": false
+        },
+        {
+          "t": 62.56666666666667,
+          "score": 39425,
+          "grounded": false
+        },
+        {
+          "t": 62.6,
+          "score": 39425,
+          "grounded": false
+        },
+        {
+          "t": 62.63333333333333,
+          "score": 39509,
+          "grounded": false
+        },
+        {
+          "t": 62.666666666666664,
+          "score": 39509,
+          "grounded": false
+        },
+        {
+          "t": 62.7,
+          "score": 39509,
+          "grounded": false
+        },
+        {
+          "t": 62.733333333333334,
+          "score": 39593,
+          "grounded": false
+        },
+        {
+          "t": 62.766666666666666,
+          "score": 39593,
+          "grounded": false
+        },
+        {
+          "t": 62.8,
+          "score": 39593,
+          "grounded": false
+        },
+        {
+          "t": 62.833333333333336,
+          "score": 39677,
+          "grounded": false
+        },
+        {
+          "t": 62.86666666666667,
+          "score": 39677,
+          "grounded": false
+        },
+        {
+          "t": 62.9,
+          "score": 39677,
+          "grounded": false
+        },
+        {
+          "t": 62.93333333333333,
+          "score": 39761,
+          "grounded": false
+        },
+        {
+          "t": 62.96666666666667,
+          "score": 39761,
+          "grounded": false
+        },
+        {
+          "t": 63,
+          "score": 39761,
+          "grounded": false
+        },
+        {
+          "t": 63.03333333333333,
+          "score": 39845,
+          "grounded": false
+        },
+        {
+          "t": 63.06666666666667,
+          "score": 39845,
+          "grounded": false
+        },
+        {
+          "t": 63.1,
+          "score": 39845,
+          "grounded": false
+        },
+        {
+          "t": 63.13333333333333,
+          "score": 39929,
+          "grounded": false
+        },
+        {
+          "t": 63.166666666666664,
+          "score": 39929,
+          "grounded": false
+        },
+        {
+          "t": 63.2,
+          "score": 39929,
+          "grounded": false
+        },
+        {
+          "t": 63.233333333333334,
+          "score": 40013,
+          "grounded": false
+        },
+        {
+          "t": 63.266666666666666,
+          "score": 40013,
+          "grounded": false
+        },
+        {
+          "t": 63.3,
+          "score": 40013,
+          "grounded": false
+        },
+        {
+          "t": 63.333333333333336,
+          "score": 40097,
+          "grounded": false
+        },
+        {
+          "t": 63.36666666666667,
+          "score": 40097,
+          "grounded": false
+        },
+        {
+          "t": 63.4,
+          "score": 40097,
+          "grounded": false
+        },
+        {
+          "t": 63.43333333333333,
+          "score": 40181,
+          "grounded": false
+        },
+        {
+          "t": 63.46666666666667,
+          "score": 40181,
+          "grounded": false
+        },
+        {
+          "t": 63.5,
+          "score": 40181,
+          "grounded": false
+        },
+        {
+          "t": 63.53333333333333,
+          "score": 40265,
+          "grounded": false
+        },
+        {
+          "t": 63.56666666666667,
+          "score": 40265,
+          "grounded": false
+        },
+        {
+          "t": 63.6,
+          "score": 40265,
+          "grounded": false
+        },
+        {
+          "t": 63.63333333333333,
+          "score": 40349,
+          "grounded": false
+        },
+        {
+          "t": 63.666666666666664,
+          "score": 40349,
+          "grounded": false
+        },
+        {
+          "t": 63.7,
+          "score": 40349,
+          "grounded": false
+        },
+        {
+          "t": 63.733333333333334,
+          "score": 40433,
+          "grounded": false
+        },
+        {
+          "t": 63.766666666666666,
+          "score": 40433,
+          "grounded": false
+        },
+        {
+          "t": 63.8,
+          "score": 40433,
+          "grounded": false
+        },
+        {
+          "t": 63.833333333333336,
+          "score": 40517,
+          "grounded": false
+        },
+        {
+          "t": 63.86666666666667,
+          "score": 40517,
+          "grounded": false
+        },
+        {
+          "t": 63.9,
+          "score": 40517,
+          "grounded": false
+        },
+        {
+          "t": 63.93333333333333,
+          "score": 40601,
+          "grounded": false
+        },
+        {
+          "t": 63.96666666666667,
+          "score": 40601,
+          "grounded": false
+        },
+        {
+          "t": 64,
+          "score": 40601,
+          "grounded": false
+        },
+        {
+          "t": 64.03333333333333,
+          "score": 40685,
+          "grounded": false
+        },
+        {
+          "t": 64.06666666666666,
+          "score": 40685,
+          "grounded": false
+        },
+        {
+          "t": 64.1,
+          "score": 40685,
+          "grounded": false
+        },
+        {
+          "t": 64.13333333333334,
+          "score": 40769,
+          "grounded": false
+        },
+        {
+          "t": 64.16666666666667,
+          "score": 40769,
+          "grounded": false
+        },
+        {
+          "t": 64.2,
+          "score": 40769,
+          "grounded": false
+        },
+        {
+          "t": 64.23333333333333,
+          "score": 40853,
+          "grounded": false
+        },
+        {
+          "t": 64.26666666666667,
+          "score": 40853,
+          "grounded": false
+        },
+        {
+          "t": 64.3,
+          "score": 40853,
+          "grounded": false
+        },
+        {
+          "t": 64.33333333333333,
+          "score": 40937,
+          "grounded": false
+        },
+        {
+          "t": 64.36666666666666,
+          "score": 40937,
+          "grounded": false
+        },
+        {
+          "t": 64.4,
+          "score": 40937,
+          "grounded": false
+        },
+        {
+          "t": 64.43333333333334,
+          "score": 41021,
+          "grounded": false
+        },
+        {
+          "t": 64.46666666666667,
+          "score": 41021,
+          "grounded": false
+        }
+      ]
+    },
+    {
+      "name": "The Wind Harp",
+      "sky": "Twin suns",
+      "coast": "sails",
+      "world": "Copper Heights",
+      "title": "Wild Horizon",
+      "from": 18,
+      "duration": 4,
+      "pilot": 0,
+      "rate": 48000,
+      "width": 832,
+      "height": 468,
+      "fps": 30,
+      "song": "Wild Horizon",
+      "movieStart": 20,
+      "matchFrames": 120,
+      "frames": [
+        {
+          "t": 18,
+          "score": 4678,
+          "grounded": false
+        },
+        {
+          "t": 18.033333333333335,
+          "score": 4678,
+          "grounded": false
+        },
+        {
+          "t": 18.066666666666666,
+          "score": 4678,
+          "grounded": false
+        },
+        {
+          "t": 18.1,
+          "score": 4678,
+          "grounded": false
+        },
+        {
+          "t": 18.133333333333333,
+          "score": 4678,
+          "grounded": false
+        },
+        {
+          "t": 18.166666666666668,
+          "score": 4678,
+          "grounded": false
+        },
+        {
+          "t": 18.2,
+          "score": 4678,
+          "grounded": false
+        },
+        {
+          "t": 18.233333333333334,
+          "score": 4678,
+          "grounded": false
+        },
+        {
+          "t": 18.266666666666666,
+          "score": 4678,
+          "grounded": false
+        },
+        {
+          "t": 18.3,
+          "score": 4678,
+          "grounded": false
+        },
+        {
+          "t": 18.333333333333332,
+          "score": 4678,
+          "grounded": false
+        },
+        {
+          "t": 18.366666666666667,
+          "score": 4678,
+          "grounded": false
+        },
+        {
+          "t": 18.4,
+          "score": 4678,
+          "grounded": false
+        },
+        {
+          "t": 18.433333333333334,
+          "score": 4678,
+          "grounded": false
+        },
+        {
+          "t": 18.466666666666665,
+          "score": 4678,
+          "grounded": false
+        },
+        {
+          "t": 18.5,
+          "score": 4678,
+          "grounded": false
+        },
+        {
+          "t": 18.533333333333335,
+          "score": 4678,
+          "grounded": false
+        },
+        {
+          "t": 18.566666666666666,
+          "score": 4678,
+          "grounded": false
+        },
+        {
+          "t": 18.6,
+          "score": 4678,
+          "grounded": false
+        },
+        {
+          "t": 18.633333333333333,
+          "score": 4678,
+          "grounded": false
+        },
+        {
+          "t": 18.666666666666668,
+          "score": 4678,
+          "grounded": false
+        },
+        {
+          "t": 18.7,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 18.733333333333334,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 18.766666666666666,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 18.8,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 18.833333333333332,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 18.866666666666667,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 18.9,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 18.933333333333334,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 18.966666666666665,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 19,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 19.033333333333335,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 19.066666666666666,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 19.1,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 19.133333333333333,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 19.166666666666668,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 19.2,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 19.233333333333334,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 19.266666666666666,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 19.3,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 19.333333333333332,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 19.366666666666667,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 19.4,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 19.433333333333334,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 19.466666666666665,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 19.5,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 19.533333333333335,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 19.566666666666666,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 19.6,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 19.633333333333333,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 19.666666666666668,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 19.7,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 19.733333333333334,
+          "score": 5526,
+          "grounded": true
+        },
+        {
+          "t": 19.766666666666666,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 19.8,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 19.833333333333332,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 19.866666666666667,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 19.9,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 19.933333333333334,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 19.966666666666665,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20.03333333333333,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20.066666666666666,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20.1,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20.133333333333333,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20.166666666666668,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20.2,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20.233333333333334,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20.266666666666666,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20.3,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20.333333333333332,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20.366666666666667,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20.4,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20.433333333333334,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20.46666666666667,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20.5,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20.53333333333333,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20.566666666666666,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20.6,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20.633333333333333,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20.666666666666668,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20.7,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20.733333333333334,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20.766666666666666,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20.8,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20.833333333333332,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20.866666666666667,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20.9,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20.933333333333334,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 20.96666666666667,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 21,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 21.03333333333333,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 21.066666666666666,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 21.1,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 21.133333333333333,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 21.166666666666668,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 21.2,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 21.233333333333334,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 21.266666666666666,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 21.3,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 21.333333333333332,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 21.366666666666667,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 21.4,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 21.433333333333334,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 21.46666666666667,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 21.5,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 21.53333333333333,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 21.566666666666666,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 21.6,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 21.633333333333333,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 21.666666666666668,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 21.7,
+          "score": 5526,
+          "grounded": false
+        },
+        {
+          "t": 21.733333333333334,
+          "score": 7428,
+          "grounded": true
+        },
+        {
+          "t": 21.766666666666666,
+          "score": 7428,
+          "grounded": true
+        },
+        {
+          "t": 21.8,
+          "score": 7428,
+          "grounded": true
+        },
+        {
+          "t": 21.833333333333332,
+          "score": 7428,
+          "grounded": true
+        },
+        {
+          "t": 21.866666666666667,
+          "score": 7428,
+          "grounded": true
+        },
+        {
+          "t": 21.9,
+          "score": 7428,
+          "grounded": true
+        },
+        {
+          "t": 21.933333333333334,
+          "score": 7428,
+          "grounded": true
+        },
+        {
+          "t": 21.96666666666667,
+          "score": 7428,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "name": "Pearl Cathedral",
+      "sky": "Moonlit lagoon",
+      "coast": "reef",
+      "world": "Tidal Shallows",
+      "title": "canopy",
+      "from": 4.5,
+      "duration": 4,
+      "pilot": 2,
+      "rate": 48000,
+      "width": 832,
+      "height": 468,
+      "fps": 30,
+      "song": "Canopy",
+      "movieStart": 24,
+      "matchFrames": 120,
+      "frames": [
+        {
+          "t": 4.5,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 4.533333333333333,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 4.566666666666666,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 4.6,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 4.633333333333334,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 4.666666666666667,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 4.7,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 4.733333333333333,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 4.766666666666667,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 4.8,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 4.833333333333333,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 4.866666666666666,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 4.9,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 4.933333333333334,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 4.966666666666667,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 5,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 5.033333333333333,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 5.066666666666666,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 5.1,
+          "score": 0,
+          "grounded": false
+        },
+        {
+          "t": 5.133333333333333,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 5.166666666666667,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 5.2,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 5.233333333333333,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 5.266666666666667,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 5.3,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 5.333333333333333,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 5.366666666666667,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 5.4,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 5.433333333333334,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 5.466666666666667,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 5.5,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 5.533333333333333,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 5.566666666666666,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 5.6,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 5.633333333333333,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 5.666666666666667,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 5.7,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 5.733333333333333,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 5.766666666666667,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 5.8,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 5.833333333333333,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 5.866666666666667,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 5.9,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 5.933333333333334,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 5.966666666666667,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 6,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 6.033333333333333,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 6.066666666666666,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 6.1,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 6.133333333333333,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 6.166666666666667,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 6.2,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 6.233333333333333,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 6.266666666666667,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 6.3,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 6.333333333333333,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 6.366666666666667,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 6.4,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 6.433333333333334,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 6.466666666666667,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 6.5,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 6.533333333333333,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 6.566666666666666,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 6.6,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 6.633333333333333,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 6.666666666666666,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 6.7,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 6.733333333333333,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 6.766666666666667,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 6.8,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 6.833333333333334,
+          "score": 525,
+          "grounded": true
+        },
+        {
+          "t": 6.866666666666667,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 6.9,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 6.933333333333334,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 6.966666666666667,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7.033333333333333,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7.066666666666666,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7.1,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7.133333333333333,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7.166666666666666,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7.2,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7.233333333333333,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7.266666666666667,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7.3,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7.333333333333334,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7.366666666666667,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7.4,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7.433333333333334,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7.466666666666667,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7.5,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7.533333333333333,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7.566666666666666,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7.6,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7.633333333333333,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7.666666666666666,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7.7,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7.733333333333333,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7.766666666666667,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7.8,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7.833333333333334,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7.866666666666667,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7.9,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7.933333333333334,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 7.966666666666667,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 8,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 8.033333333333333,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 8.066666666666666,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 8.1,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 8.133333333333333,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 8.166666666666666,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 8.2,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 8.233333333333334,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 8.266666666666666,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 8.3,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 8.333333333333334,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 8.366666666666667,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 8.4,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 8.433333333333334,
+          "score": 525,
+          "grounded": false
+        },
+        {
+          "t": 8.466666666666667,
+          "score": 525,
+          "grounded": false
+        }
+      ]
+    }
+  ]
+}

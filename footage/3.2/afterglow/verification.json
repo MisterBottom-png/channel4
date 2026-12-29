@@ -1,0 +1,213 @@
+{
+  "song": "afterglow",
+  "sha256": "cddbdd9fe2984dbe1ecb4030836324a633bd191ea6bd9f54649066683c845d8e",
+  "fps": 30,
+  "from": 6,
+  "duration": 12,
+  "rider": "Sol",
+  "capturedFrames": 360,
+  "verifiedFrames": 360,
+  "correctScore": 360,
+  "correctGround": 360,
+  "correctControl": 360,
+  "maxDx": 0,
+  "maxDy": 0,
+  "maxHeightError": 0,
+  "events": [
+    {
+      "time": 1.8916666666668487,
+      "kind": "smooth"
+    },
+    {
+      "time": 2.916666666666801,
+      "kind": "boost"
+    },
+    {
+      "time": 3.091666666666791,
+      "kind": "jump"
+    },
+    {
+      "time": 5.999999999999959,
+      "kind": "perfect"
+    },
+    {
+      "time": 9.024999999999787,
+      "kind": "drop"
+    },
+    {
+      "time": 9.116666666666449,
+      "kind": "airtime"
+    },
+    {
+      "time": 9.216666666666443,
+      "kind": "airtime"
+    },
+    {
+      "time": 9.316666666666437,
+      "kind": "airtime"
+    },
+    {
+      "time": 9.416666666666432,
+      "kind": "airtime"
+    },
+    {
+      "time": 9.483333333333094,
+      "kind": "boost"
+    },
+    {
+      "time": 9.516666666666426,
+      "kind": "airtime"
+    },
+    {
+      "time": 9.61666666666642,
+      "kind": "airtime"
+    },
+    {
+      "time": 9.716666666666415,
+      "kind": "airtime"
+    },
+    {
+      "time": 9.816666666666409,
+      "kind": "airtime"
+    },
+    {
+      "time": 9.916666666666403,
+      "kind": "airtime"
+    },
+    {
+      "time": 10.0166666666664,
+      "kind": "airtime"
+    },
+    {
+      "time": 10.116666666666394,
+      "kind": "airtime"
+    },
+    {
+      "time": 10.216666666666388,
+      "kind": "airtime"
+    },
+    {
+      "time": 10.316666666666382,
+      "kind": "airtime"
+    },
+    {
+      "time": 10.416666666666377,
+      "kind": "airtime"
+    },
+    {
+      "time": 10.51666666666637,
+      "kind": "airtime"
+    },
+    {
+      "time": 10.616666666666365,
+      "kind": "airtime"
+    },
+    {
+      "time": 10.71666666666636,
+      "kind": "airtime"
+    },
+    {
+      "time": 10.816666666666354,
+      "kind": "airtime"
+    },
+    {
+      "time": 10.916666666666348,
+      "kind": "airtime"
+    },
+    {
+      "time": 11.016666666666342,
+      "kind": "airtime"
+    },
+    {
+      "time": 11.116666666666337,
+      "kind": "airtime"
+    },
+    {
+      "time": 11.216666666666331,
+      "kind": "airtime"
+    },
+    {
+      "time": 11.316666666666325,
+      "kind": "airtime"
+    },
+    {
+      "time": 11.41666666666632,
+      "kind": "airtime"
+    },
+    {
+      "time": 11.516666666666314,
+      "kind": "airtime"
+    },
+    {
+      "time": 11.616666666666308,
+      "kind": "airtime"
+    },
+    {
+      "time": 11.716666666666303,
+      "kind": "airtime"
+    },
+    {
+      "time": 11.816666666666297,
+      "kind": "airtime"
+    },
+    {
+      "time": 11.916666666666291,
+      "kind": "airtime"
+    }
+  ],
+  "contacts": [
+    {
+      "time": 7.891666666666849,
+      "kind": "smooth",
+      "phase": 0.3436383562047813
+    },
+    {
+      "time": 11.99999999999996,
+      "kind": "perfect",
+      "phase": 0.3451854764504791
+    }
+  ],
+  "passes": [
+    {
+      "expected": 7.047337532043457,
+      "time": 7.046365793954442,
+      "height": 4.975267062335054,
+      "airborne": true
+    },
+    {
+      "expected": 11.266648292541504,
+      "time": 11.264190893169658,
+      "height": 3.352129928885973,
+      "airborne": true
+    },
+    {
+      "expected": 15.017611503601074,
+      "time": 15.019711682036322,
+      "height": 0.1292818155248714,
+      "airborne": true
+    },
+    {
+      "expected": 17.360000610351562,
+      "time": 17.357811109932523,
+      "height": 5.553955341563954,
+      "airborne": true
+    }
+  ],
+  "boosts": [
+    {
+      "time": 8.916666666666666,
+      "beat": 8.920000076293945,
+      "offset": -0.003333409627279238,
+      "accepted": true,
+      "grade": "perfect"
+    },
+    {
+      "time": 15.483333333333333,
+      "beat": 15.488532066345215,
+      "offset": -0.005198733011882339,
+      "accepted": true,
+      "grade": "perfect"
+    }
+  ],
+  "match": true
+}
