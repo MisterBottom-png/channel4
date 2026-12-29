@@ -69,12 +69,13 @@ export class Spray {
       const m=path.recent(i)
       if(!m.grounded)continue
       const t=r.time-m.time
-      const ang=Math.atan(Math.tan(m.angle)*vertical)
+      const ang=Math.atan(Math.tan(m.angle)*vertical/r.waveScale)
       const c=Math.cos(ang),s=Math.sin(ang)
       const impact=Math.exp(-21*(m.time-m.lastLand))
-      const speed=clamp(Math.hypot(m.vx,m.vy)/18,.56,1.67)
-      const push=(.79+.33*speed+(m.diving?.15:0))*(reduced?.68:1)
-      const num=Math.floor((13+5*speed+31*impact)*(reduced?.55:1))
+      const speed=clamp(Math.hypot(m.vx*r.waveScale,m.vy)/18,.56,1.67)
+      const arrival=reduced?0:Math.exp(-18*Math.abs(m.time-r.lastLiftLand))
+      const push=(.79+.33*speed+.12*r.momentum+.57*arrival+(m.diving?.15:0))*(reduced?.68:1)
+      const num=Math.floor((13+5*speed+31*impact+24*arrival)*(reduced?.55:1))
       const sample=Math.round(m.time*120)
       // Dense short-lived foam where each rail parts the water. As the fan
       // expands its particles separate into the longer ballistic spray below.
@@ -89,7 +90,7 @@ export class Spray {
           const spread=(1.08+.39*d)*size
           const vx=m.vx*.57-4.9-a*2.88
           const vy=vx*Math.tan(ang)+strength*(1.18+2.42*b)
-          const px=m.x-r.x-c*spread+vx*t
+          const px=(m.x-r.x)*r.waveScale-c*spread+vx*t
           const py=m.y*vertical-s*spread+.056*size+vy*t-19*t*t
           this.put(px,py,.065+(j%2?1:-1)*(.165+(2.6+3.1*e)*t),
             (.107+.258*e*e)*size,clamp(1.05-t/life)*.72,Math.atan2(vy-gravity*t,vx-m.vx),.12+.67*a)
@@ -104,7 +105,7 @@ export class Spray {
         const rail=(.55+.93*d-(j>13?1.32*impact*f:0))*size
         const vx=m.vx*.43-3.68-a*6.7
         const vy=clamp(vx*Math.tan(ang),-4.1,6.1)+(2.48+6.66*b*b+.69*g+5.88*impact)*push
-        const dx=m.x-r.x
+        const dx=(m.x-r.x)*r.waveScale
         const x=dx-rail*c+vx*t
         const y=m.y*vertical-rail*s+.069*size+vy*t-.5*gravity*t*t
         const z=.114+(j%2?1:-1)*(.146+(1.4+3.46*f)*t)

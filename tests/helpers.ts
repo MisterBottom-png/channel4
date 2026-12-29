@@ -42,7 +42,7 @@ export function steady(bpm=128,seconds=64,count=4):Chart {
     downbeats:Float32Array.from(bars,b=>b.start),phrases:[],cues:[],
     sections:[{start:0,end:seconds,label:'A',novelty:0,energy:.62,bass:.64,sparkle:.56,launch:false}]}
 }
-export const ideal=(r:Ride)=>r.grounded?r.course.at(r.x).slope<0:r.vy<0
+export const ideal=(r:Ride)=>r.referenceDive()
 export function simulate(chart:Chart,fn:(r:Ride)=>boolean,frames=60) {
   const ride=new Ride(chart)
   const events:RideEvent[]=[]

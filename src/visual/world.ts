@@ -96,17 +96,28 @@ function make(c:Chart) {
     ridges:14+Math.round(15*s.rhythm+9*rand()),
     terrace:coast==='sails'?.76:coast==='city'?.53:.18*rand(),
   }
-  const passages=c.sections.map((p,i)=>{
+  // A returning section brings its own coastline back. Establish one
+  // second palette for the whole recording, then mix towards it according
+  // to the music, without changing worlds at every boundary.
+  const second=order[1]
+  const themes=new Map<string,{id:number,base:number,colour:number,visits:number}>()
+  const passages=c.sections.map(p=>{
     const melodic=average(c.contour,p.start,p.end)
     const tension=average(c.tension,p.start,p.end)
     const rise=average(c.release,p.start,p.end)
     const bright=clamp(.5+.75*(p.energy-s.volume)+.33*(p.sparkle-s.high)+.21*melodic)
-    const habitat=pick(order.slice(1,4))
-    const blend=i?clamp(.22+.39*p.novelty+.33*(rand()-.5)+(p.launch?.22:0),.18,.79):.035+.13*rand()
+    const variation=clamp(.53*(p.sparkle-s.high)+.52*(p.bass-s.low)+.27*melodic+.31*rise,-.5,.5)
+    let themeId=themes.get(p.label)
+    if(!themeId){
+      themeId={id:themes.size,base:clamp(.17+.37*p.novelty+variation,.05,.79),colour:melodic,visits:0}
+      themes.set(p.label,themeId)
+    }
+    const motif=themeId.id,visit=themeId.visits++
+    const blend=clamp(themeId.base+.23*variation+.26*(bright-.5),.03,.82)
     const shade=clamp(theme.night+.51*(.5-bright)+.16*(tension-.38)-.23*rise)
-    return {start:p.start,end:p.end,bright,habitat,blend,shade,
-      level:clamp(.49+.38*melodic+.6*(p.bass-s.low)+.26*(rand()-.5)),
-      tint:clamp(.29*(rand()-.5)+.47*melodic,-.32,.32),launch:p.launch}
+    return {start:p.start,end:p.end,bright,habitat:second,blend,shade,motif,visit,
+      level:clamp(.49+.38*melodic+.6*(p.bass-s.low)+.31*variation),
+      tint:clamp(.23*themeId.colour+.31*melodic+.31*variation,-.4,.4),launch:p.launch}
   })
   return {seed,name,coast,order,signature:s,shape,ridge,orbit,passages,cloud:theme.cloud+.12*(rand()-.5),
     shear:.92*(rand()-.5),hue:(rand()-.5)*.24}

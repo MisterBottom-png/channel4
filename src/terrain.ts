@@ -1,13 +1,14 @@
 import { beatMix, lockAt } from './music/timing.ts'
+import { dynamics } from './dynamics.ts'
 import { Tide } from './flow.ts'
 import { average, sample, type Chart } from './analysis.ts'
-import { clamp, lerp, randomStream } from './math.ts'
+import { clamp, lerp } from './math.ts'
 import { RISE_MARGIN, RUN_MARGIN } from './swell.ts'
 
 /** These are durations of a playable descent plus ascent in seconds. They
  * are physical bounds independent of beat count, tempo and meter. */
-export const FAST=2.30
-export const SLOW=4.62
+export const FAST=2.18
+export const SLOW=5.75
 export const CRUISE=3.42
 export const CROSSING_LIMIT=.07
 // Leave the full crossing tolerance and one 120 Hz physics step before
@@ -24,6 +25,8 @@ export interface Swell {
   bottom:number
   dx:number
   split:number
+  downCurve:number
+  upCurve:number
 }
 export interface Adjustment {
   time:number
@@ -37,6 +40,13 @@ export interface Plan {
   regularGrid:boolean
   guards:Adjustment[]
   checked?:{landings:number;misses:number;maxHeight:number;maxDrift:number;crossings:number;maxError:number;maxSlope:number;opportunities:number}
+  valleys?:{
+    syncable:number
+    adjusted:number
+    before70ms:number
+    after70ms:number
+    rejection?:string
+  }
   reference?:{
     passes:{expected:number;time:number;height:number;airborne:boolean}[]
     holds:{start:number;end:number}[]
@@ -56,12 +66,14 @@ interface Point {
   previous:number
   cost:number
   span:number
+  repeats:number
+  target:number
 }
 
 /** Find a continuous path of safe crests through the complete song. Multiple
  * candidates can compete at a single beat. Unmetered passages may instead
  * follow a phrase boundary, and a neutral path always spans the recording. */
-function schedule(c:Chart,smoothing:number) {
+function schedule(c:Chart,smoothing:number,shape=dynamics(c)) {
   const lastPlayable=c.duration-FINISH_MARGIN
   const finish=(t:number)=>t>lastPlayable&&t<c.duration?c.duration:t
   const events=new Map<number,number>()
@@ -142,7 +154,8 @@ function schedule(c:Chart,smoothing:number) {
   const neutral:number[]=[]
   for(let k=1;k<mandatory.length;k++){
     const from=mandatory[k-1],gap=mandatory[k]-from
-    const count=clamp(Math.round(gap/CRUISE),Math.ceil(gap/SLOW),Math.floor(gap/FAST))
+    const minimum=Math.max(Math.ceil(gap/SLOW),from===0&&gap>4.6?2:1)
+    const count=clamp(Math.round(gap/CRUISE),minimum,Math.floor(gap/FAST))
     for(let i=1;i<count;i++){
       const t=from+gap*i/count
       neutral.push(t)
@@ -155,7 +168,22 @@ function schedule(c:Chart,smoothing:number) {
     neutral.push(finish(t))
     if(t>lastPlayable)break
   }
-  const point=(t:number,w:number):Point=>({t,weight:w,previous:-1,cost:Infinity,span:CRUISE})
+  // Hear a gesture ahead of the board. A sustained entrance leaves time to
+  // glide. Busy answers on the back of a phrase can link several short faces.
+  // The target follows relative energy, attack density and melodic direction.
+  const extent=(t:number)=>{
+    const a=t+1.36
+    const breathing=shape.weight(a)*.58+shape.rush(a)*.52
+    const climb=shape.line(a)-shape.line(t-.4)
+    const drop=source.get(t)==='lift'
+    if(drop)return 3.19-.32*breathing
+    const onset=source.get(t)==='phrase'||source.get(t)==='section'
+    const movement=clamp(Math.abs(climb)+Math.abs(breathing)+Math.abs(shape.voice(t)))
+    return clamp(CRUISE+.59*(.62-sample(c.energy,a))-.91*breathing+.62*climb+
+      movement*(onset?.88:-.38)+.54*sample(c.anticipation,a),FAST,SLOW)
+  }
+  const point=(t:number,w:number):Point=>({t,weight:w,previous:-1,cost:Infinity,
+    span:CRUISE,target:extent(t),repeats:0})
   const grid=[point(0,0),...Array.from(events,([t,w])=>point(t,w)).sort((a,b)=>a.t-b.t)]
   grid[0].cost=0
   let best=-1,score=Infinity,anchor=0
@@ -165,13 +193,21 @@ function schedule(c:Chart,smoothing:number) {
     for(let j=i-1;j>=0;j--){
       const prev=grid[j],span=current.t-prev.t
       if(span>SLOW+1e-8||prev.t<mandatory[anchor])break
-      if(!Number.isFinite(prev.cost)||span<FAST-1e-8)continue
-      // A whole breath per gesture. Secondary beats still light the surface.
-      const target=CRUISE+(.62-sample(c.energy,current.t))*.84/(1+smoothing)
-      const regular=(span-target)**2*(.55+1.16*smoothing)
-      const shift=(span-prev.span)**2*(.37+1.45*smoothing)
-      const cost=prev.cost+regular+shift-current.weight*span/CRUISE
+      if(!Number.isFinite(prev.cost)||span<FAST-1e-8||!j&&span>4.6)continue
+      const peak=source.get(current.t)==='lift'
+      const landing=prev.previous>=0&&source.get(grid[prev.previous].t)==='lift'
+      const target=lerp(peak?4.26:landing?Math.max(3.76,prev.target):prev.target,CRUISE,smoothing*.83)
+      // Let two accents rhyme, then give the next phrase room to answer.
+      // Keep a continuity cost for extreme jumps and in the safety pass.
+      const repeats=Math.abs(span-prev.span)<.21 ? prev.repeats+1 : 0
+      const regular=(span-target)**2*(.49+1.1*smoothing)
+      const jump=Math.max(0,Math.abs(span-prev.span)-1.72)
+      const shift=.27*jump*jump+smoothing*(span-prev.span)**2
+      const repeated=!smoothing&&c.phrases.length&&repeats>=2?Math.min(3,.8*(repeats-1)):0
+      const reward=current.weight*(current.weight>.94?.72:1)
+      const cost=prev.cost+regular+shift+repeated-reward*span/CRUISE
       if(cost<current.cost){
+        current.repeats=repeats
         current.cost=cost
         current.previous=j
         current.span=span
@@ -193,8 +229,19 @@ function schedule(c:Chart,smoothing:number) {
 
 export function crestTimes(c:Chart,smoothing=0) {return schedule(c,smoothing).route}
 
+/** A small shift of the low point divides the same horizontal run between
+ * the two faces. Invert the slope bound used by terrain(), including the
+ * entire horizontal and vertical motion budget. Never move a crest. */
+export function divideRun(a:Swell,b:Swell,proposed:number){
+  const minRun=(height:number,q:number)=>RUN_MARGIN+(height-a.bottom+RISE_MARGIN)*(1+q*q)/.68
+  const lo=Math.max(.39,Math.max(11.62,minRun(a.height,a.downCurve))/a.dx,a.split-.086)
+  const hi=Math.min(.61,1-Math.max(11.62,minRun(b.height,a.upCurve))/a.dx,a.split+.086)
+  return lo<hi?clamp(proposed,lo,hi):a.split
+}
+
 export function terrain(c:Chart,smoothing=0):Plan {
-  const {route,source,regularGrid}=schedule(c,smoothing)
+  const shape=dynamics(c)
+  const {route,source,regularGrid}=schedule(c,smoothing,shape)
   const guards:Adjustment[]=[]
   const guard=(time:number,parameter:Adjustment['parameter'],requested:number,applied:number)=>{
     if(time>=0&&time<c.duration&&Math.abs(applied-requested)>1e-7){
@@ -202,8 +249,7 @@ export function terrain(c:Chart,smoothing=0):Plan {
     }
     return applied
   }
-  const tide=new Tide(c)
-  const random=randomStream(c.seed)
+  const tide=new Tide(c,shape)
   const times:number[]=[]
   for(let i=9;i>0;i--)times.push(-i*route[1])
   for(const t of route)times.push(t)
@@ -229,32 +275,57 @@ export function terrain(c:Chart,smoothing=0):Plan {
     const lock=beatMix(lockAt(c,start))
     const expression=c.expression?average(c.expression,start,end):e
     const speed=lerp(.94+.14*expression,clamp((c.tempo[beat].bpm/128)**.21,.94,1.08),lock)
-    let pace=(9.5+3.4*passage.energy+1.6*passage.sparkle+1.7*e+1.1*bass+.7*lead+.33*rise)*speed
-    const drive=tide.drive((start+end)*.5)*(1-soften)
-    pace=lerp(.755*pace,10.48,soften)*(1+.405*drive)
+    const mid=start+.5*span
+    const drive=tide.drive(mid)
+    const push=shape.weight(mid),run=shape.rush(mid),voice=shape.voice(mid)
+    const turn=shape.line(mid)-shape.line(start)
+    const peak=source.get(start)==='lift',ramp=source.get(end)==='lift'
+    const rush=.64*push+.36*run
+    let pace=(8.42+1.77*passage.energy+.66*passage.sparkle+1.18*e+.54*bass+
+      .91*lead+.61*rise+1.87*rush+(peak?1.8:0))*speed
+    pace=lerp(pace*(1+.47*drive),10.48,soften)
     const prev=peaks[peaks.length-1]
     if(prev){
       const lastPace=prev.dx/(prev.end-prev.start)
-      pace=guard(start,'pace',pace,clamp(pace,lastPace-1.6,lastPace+1.6))
+      const change=lerp(3.9,1.6,soften)
+      pace=guard(start,'pace',pace,clamp(pace,lastPace-change,lastPace+change))
     }
-    const dx=guard(start,'width',pace*span,clamp(pace*span,26.4,47.5+17*drive))
-    const split=lerp(.5,.519+.088*clamp(.17+.45*random()+.25*top-.16*rise),1-soften)
-    const height=lerp((2.58+2.52*e+1.43*bass+.5*top+random()*.63+emphasis+
-      .49*rise+.48*tension+.75*lead-.19*resolve+.87*drive)*clamp(dx/34,.82,1),5.24,soften)
-    const bottom=lerp(.54*(random()*2-1)+.52*(1-e)-.3*lead,.13,soften)
-    peaks.push({start,end,dx,split,height,bottom,source:source.get(start)??'spacing'})
+    const dx=guard(start,'width',pace*span,clamp(pace*span,27,64+22*drive))
+    // Separate the two sides. Bass on the front draws out the descent.
+    // A rising line or a marked release compresses the windward ramp.
+    const roll=shape.weight(start+.28*span)-shape.weight(start+.79*span)
+    const bias=.52+.074*roll+.062*shape.line(start)+.043*voice
+    const margin=Math.max(11.62/dx,.39)
+    const landing=prev?.source==='lift'
+    const split=lerp(clamp(ramp?.585:landing?.58:bias,margin,1-margin),.5,soften)
+    const downCurve=landing?0:(1-soften)*clamp(.24*voice-.19*turn+.14*run,-.39,.39)
+    const upCurve=(1-soften)*(ramp?-.26:clamp(.29*turn-.24*roll-.15*push,-.39,.39))
+    const height=lerp((2.72+2.56*e+1.63*bass+.47*top+emphasis+.68*rise+
+      .41*tension+.97*lead-.18*resolve+1.19*drive+1.31*push+.47*run+
+      (peak?1.67:0))*clamp(dx/39,.8,1.13),5.24,soften)
+    const bottom=lerp(.46*(1-e)+.61*turn-.55*push-.57*lead-(ramp?.78:0),.13,soften)
+    peaks.push({start,end,dx,split,height,bottom,downCurve,upCurve,source:source.get(start)??'spacing'})
   }
-  // C1 cosine joins give a maximum slope pi * height / (2 * run). Limit a
-  // crest from both sides, including the uphill face of the previous swell.
+  // Phase warp v=u+q*u*(1-u) has (dv/du)^2=1+q²-4q(v-.5).
+  // sin²(pi*v) <= 1-4(v-.5)², so |sin(pi*v)*dv/du| <= 1+q².
+  // Budget against the shortest moving run and tallest moving rise.
+  const limit=(run:number,q:number)=>.68*(run-RUN_MARGIN)/(1+q*q)-RISE_MARGIN
   for(let i=0;i<peaks.length;i++){
     const a=peaks[i],b=peaks[Math.max(0,i-1)]
-    // Even if the two endpoints move towards one another at the same
-    // instant as maximum vertical separation, the slope stays bounded.
-    const maxY=Math.min(a.bottom+.68*a.dx*a.split,b.bottom+.68*b.dx*(1-b.split))
-      -RISE_MARGIN-.68*RUN_MARGIN
-    a.height=guard(a.start,'slope',a.height,clamp(a.height,Math.max(a.bottom,b.bottom)+2.71,maxY))
-    if(i>0)a.height=guard(a.start,'heightChange',a.height,
-      clamp(a.height,Math.min(maxY,b.height-1.78),Math.min(maxY,b.height+1.78)))
+    // Give the deck following a high flight time to meet the board.
+    // On a very short, fast swell, speed down the face can otherwise
+    // outrun a descending rider even when the spatial slope is safe.
+    const landing=b.source==='lift'?a.bottom+5.23*(a.end-a.start)*a.split:Infinity
+    const maxY=Math.min(landing,a.bottom+limit(a.dx*a.split,a.downCurve),
+      b.bottom+limit(b.dx*(1-b.split),b.upCurve))
+    const minY=Math.max(a.bottom,b.bottom)+2.71
+    a.height=guard(a.start,'slope',a.height,clamp(a.height,Math.min(minY,maxY),maxY))
+    if(i>0){
+      const step=lerp(3.9,1.78,soften)
+      const lower=Math.min(maxY,Math.max(minY,b.height-step))
+      a.height=guard(a.start,'heightChange',a.height,
+        clamp(a.height,lower,Math.max(lower,Math.min(maxY,b.height+step))))
+    }
   }
   return {peaks,smoothing,regularGrid,guards}
 }

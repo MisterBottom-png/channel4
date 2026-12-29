@@ -14,7 +14,7 @@ import { wind } from './weather.ts'
 import { Drifters } from './drifters.ts'
 import { AirTrail } from './wake.ts'
 import { Spray } from './spray.ts'
-import { Crystals } from './crystals.ts'
+import { Liftoff, flightState } from './liftoff.ts'
 
 const _v = new T.Vector3()
 type Particle={x:number;y:number;vx:number;vy:number;life:number;t:number;size:number;warm:number}
@@ -72,7 +72,7 @@ class Lights {
   }
   clear() {this.sparks.length=0}
   add(e:RideEvent) {
-    if(e.type==='offbeat')return
+    if(e.type==='offbeat'||e.type==='airtime')return
     const blast=e.type==='boost'||e.type==='drop'
     const win=e.type==='perfect'||e.type==='smooth'
     const count=blast?66:win?48:19
@@ -90,7 +90,7 @@ class Lights {
     this.sparks=this.sparks.filter(a=>r.time-a.t<a.life)
     for(const a of this.sparks) {
       const t=r.time-a.t,f=t/a.life
-      p.setXYZ(j,a.x-r.x+a.vx*t,(a.y+a.vy*t-12*t*t)*frame.vertical,.87)
+      p.setXYZ(j,(a.x-r.x)*r.waveScale+a.vx*t,(a.y+a.vy*t-12*t*t)*frame.vertical,.87)
       d.setXYZ(j,a.size*(1-f*.47),1-f*f,a.warm)
       j++
     }
@@ -98,14 +98,14 @@ class Lights {
     p.needsUpdate=d.needsUpdate=true
     const l=this.motes.getAttribute('position'),m=this.motes.getAttribute('details')
     let k=0
-    const start=r.x+frame.offset-frame.width*.55
-    const marks=r.course.markers(start,start+frame.width*1.1)
+    const start=r.x+(frame.offset-frame.width*.55)/r.waveScale
+    const marks=r.course.markers(start,start+frame.width*1.1/r.waveScale)
     for(const a of marks) {
       if(k>=50) break
       const pulse=frame.pulse
       const note=a.beat===null
       const lift=note?.29+.16*pulse:a.strong?.57:.406
-      l.setXYZ(k,a.x-r.x,a.y*frame.vertical+lift,.015)
+      l.setXYZ(k,(a.x-r.x)*r.waveScale,a.y*frame.vertical+lift,.015)
       m.setXYZ(k,(note?.35:a.strong?.99:.55)+.35*pulse,(.66+.33*pulse)*a.opacity,note?.09:a.strong?3:2)
       k++
     }
@@ -122,7 +122,7 @@ export class RideWorld {
   scenery?:Scenery
   private habitat?:World
   fauna=new Fauna(this.ocean)
-  crystals=new Crystals(this.ocean)
+  liftoff=new Liftoff(this.ocean)
   drifters=new Drifters(this.ocean)
   wind=wind(this.ocean)
   trail=new AirTrail()
@@ -140,7 +140,7 @@ export class RideWorld {
   constructor(studio:Studio) {
     this.studio=studio
     this.scene.background=new T.Color('#0d1248')
-    this.scene.add(this.sky.group,this.ocean.group,this.crystals.group,this.fauna.group,this.drifters.group,this.wind,this.trail.group,this.spray.group,this.lights.group)
+    this.scene.add(this.sky.group,this.ocean.group,this.liftoff.group,this.fauna.group,this.drifters.group,this.wind,this.trail.group,this.spray.group,this.lights.group)
     this.sky.group.traverse(m=>m.layers.enable(1))
   }
   view(r:Ride,beat:Rhythm,reduced:boolean,dt:number):View {
@@ -148,30 +148,31 @@ export class RideWorld {
     const stage=direct(routeFor(r.chart,r.course),r.section,r.time,reduced)
     const above=Math.max(0,r.y-7)
     const portrait=1-smooth(.59,1.3,ratio)
-    const targetHeight=clamp(21.3+stage.frame+.46*above-.076*clamp(r.worldSpeed-14,0,12),20.35,29.3)
-    const baseH=Math.max((reduced?22.2:targetHeight),28.3/ratio)
+    const flight=flightState(r,reduced)
+    const targetHeight=clamp(22.5+stage.frame+.43*above-.145*clamp(r.worldSpeed-16,0,18),20.15,30.3)
+    const baseH=Math.max(reduced?22.2:targetHeight,28.3/ratio)+flight*(3.25+1.8*portrait)
     const ys=1+.43*portrait
     const b=r.height
-    const look=ys*(6.35+.125*(r.y-2.5)+.46*above+.053*clamp(r.vy,-10,16))
+    const look=ys*(6.35+.125*(r.y-2.5)+(.46+.195*flight)*above+.053*clamp(r.vy,-10,16))
     const y=lerp(look,7.25+.49*above,reduced?.67:0)
     const same=this.previous===r
     this.follow=same?damp(this.follow,y,4.35,dt):y
     this.field=same?damp(this.field,baseH,3.8,dt):baseH
     // Keep sudden lift events and viewport changes clear of the HUD.
     this.field= Math.max(this.field,Math.min(baseH,28.3/ratio))
-    const cameraY=Math.max(this.follow,r.y*ys+2.99-this.field*.35)
+    const cameraY=Math.max(this.follow,r.y*ys+3.46+1.91*portrait-this.field*(.315-.121*portrait))
     const pulse=scenePulse(beat,reduced)
     this.tucked=damp(this.tucked,r.diving?1:0,r.diving?32:42,dt)
     this.thrust=damp(this.thrust,smooth(.0,.93,b),14,dt)
     this.bend=damp(this.bend,Math.exp(-8*(r.time-r.lastLand)),19,dt)
     const width=this.field*ratio
-    const offset=(.19-.007*portrait+.008*stage.frame)*width
-    const speed=clamp((r.worldSpeed-14)/9,-.85,1.08)
+    const offset=(.19-.007*portrait+.008*stage.frame-.062*flight)*width
+    const speed=clamp((r.worldSpeed-21)/16,-.72,1.08)
     this.drift=same?damp(this.drift,speed,2.25,dt):speed
     const yaw=(.343-.138*portrait+(reduced?0:stage.turn+.039*this.drift)*(1-.71*portrait))*Math.min(1,1.96/ratio)
-    const pitch=.147-.031*portrait+stage.rise*(1-.59*portrait)
+    const pitch=.147-.031*portrait+stage.rise*(1-.59*portrait)-.068*flight
     const horizon=.5+Math.tan(pitch)/.89
-    return {yaw,pitch,stage,height:this.field,width,vertical:ys,offset,cameraY,horizon,
+    return {yaw,pitch,stage,flight,height:this.field,width,vertical:ys,offset,cameraY,horizon,
       worldPerPixel:this.field/h,reduced,boost:Math.exp(-(r.time-r.lastBoost)*1.84),pulse,time:r.time}
   }
   draw(r:Ride,beat:Rhythm,dt:number,reduced=false,fx:RideEvent[]=[],preview=false) {
@@ -210,7 +211,6 @@ export class RideWorld {
     this.ocean.update(r,view,beat)
     this.sky.update(view,habitat)
     this.scenery.update(r,view)
-    this.crystals.update(r,view)
     this.fauna.update(r,view,dist)
     const ratio=studio.renderer.getPixelRatio()
     const pix=ratio/view.worldPerPixel
@@ -219,15 +219,16 @@ export class RideWorld {
     if(!reduced)for(const evt of fx)this.lights.add(evt)
     this.lights.update(r,view,pix)
     const size=1.008+clamp((1.41-studio.ratio)*.65,0,.62)
-    const angle=Math.atan(Math.tan(r.angle)*ys)
-    const trick=r.trickTime<.72 && !r.grounded ? clamp(r.trickTime/.72):0
+    const angle=Math.atan(Math.tan(r.angle)*ys/r.waveScale)
+    const trick=r.trickTime<.72 && !r.grounded && !reduced ? clamp(r.trickTime/.72):0
     studio.active.pose({
       time:r.time,fly:this.thrust,tuck:this.tucked,speed:r.worldSpeed*.052,pulse,hit:this.bend,
-      trick,pitch:angle,showcase:false
+      flight:view.flight,trick,pitch:angle,showcase:false
     })
     root.position.set(0,r.y*ys+.397*size+.045*Math.sin(r.time*9.3),.15)
     root.rotation.set(-.04,-.069,angle,'ZXY')
     root.scale.setScalar(size)
+    this.liftoff.update(r,view,studio.selected,size)
     this.spray.ride(r,pix,ys,size,reduced)
     this.trail.update(r,view,studio.selected,size)
     this.ocean.reflect(studio.renderer,camera,scene)

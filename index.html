@@ -109,9 +109,9 @@
     <input id="audio-file" type="file" accept="audio/*,.wav,.mp3,.ogg,.m4a,.flac,.aac,.opus" hidden>
     <section id="hud" hidden aria-label="Ride">
       <div class="scoreboard">
-        <div class="score-head"><span class="overline">Score</span><strong id="combo">×1</strong></div>
+        <div class="score-head"><span class="overline">Score</span><strong id="combo">×1</strong><span id="streak" hidden></span></div>
         <strong id="score">0</strong>
-        <div class="speed"><svg><use href="#i-wave"/></svg><span id="pace"></span><small>km/h</small></div>
+        <div class="speed"><svg><use href="#i-wave"/></svg><span id="pace"></span><small>km/h</small><span class="reserve" aria-label="Momentum" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="reserve"></span></div>
       </div>
       <div class="transport">
         <div class="transport-top"><svg><use href="#i-note"/></svg><strong id="now-playing"></strong><small id="play-time"></small></div>
@@ -119,6 +119,11 @@
       </div>
       <div id="feedback"></div>
       <div id="guide"></div>
+      <div id="lift-cue" hidden>
+        <strong role="status"></strong>
+        <span></span>
+        <i aria-hidden="true"></i>
+      </div>
       <button type="button" class="pad" id="dive" aria-label="Hold to dive" aria-pressed="false"><span><svg><use href="#i-dive"/></svg></span><b>Dive</b></button>
       <button type="button" class="pad" id="boost" aria-label="Beat boost" title="Beat boost (Shift)">
         <span><i></i><svg><use href="#i-bolt"/></svg></span><b>Beat boost</b><kbd>Shift</kbd>

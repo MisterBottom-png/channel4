@@ -1,4 +1,5 @@
 import type { Ride, BoostVerdict } from './physics.ts'
+import type { ScoreCard } from './scoring.ts'
 import type { Plan } from './terrain.ts'
 import { rhythm } from './analysis.ts'
 import { clamp } from './math.ts'
@@ -11,7 +12,18 @@ export interface BoostPress {
   grade:BoostVerdict
   accepted:boolean
 }
+export interface FlightRecord {
+  peak:number
+  takeoffAt:number|null
+  offset:number|null
+  result:'passed'|'aloft'|'perfect'|'smooth'|'miss'
+  takeoff:number
+  airtime:number
+  landing:number
+  seconds:number
+}
 export type RideReview=BoardTrace & {
+  flights:FlightRecord[]
   boosts:BoostPress[]
   totals:{
     presses:number
@@ -24,6 +36,11 @@ export type RideReview=BoardTrace & {
     smooth:number
     misses:number
     score:number
+    breakdown:ScoreCard
+    bestChain:number
+    peakSpeed:number
+    liftoffs:number
+    liftLandings:number
     scheduled:number
     within70ms:number
     medianOffsetMs:number|null
@@ -39,6 +56,9 @@ export function observe(ride:Ride){
   const trace:BoardTrace={holds:[],passes:[],contacts:[]}
   const {holds,passes,contacts}=trace
   const boosts:BoostPress[]=[]
+  const flights:FlightRecord[]=course.lifts.map(({time})=>({peak:time,takeoffAt:null,offset:null,
+    result:'passed',takeoff:0,airtime:0,landing:0,seconds:0}))
+  let flying:FlightRecord|undefined
   let prevTime=ride.time,previousDive=ride.diving
   let relative=peaks.length?course.arc(peaks[0].index).x-ride.x:0
   ride.observeStep=(firstEvent)=>{
@@ -60,7 +80,23 @@ export function observe(ride:Ride){
     }
     for(let i=firstEvent;i<ride.events.length;i++){
       const e=ride.events[i]
+      if(e.type==='drop'){
+        flying=flights.find(p=>Math.abs(p.peak-e.at)<.24)
+        if(flying){
+          flying.takeoffAt=e.at
+          flying.offset=e.offset??null
+          flying.result='aloft'
+          flying.takeoff=e.points
+        }
+      }
+      if(e.type==='airtime'&&flying)flying.airtime+=e.points
       if(e.type==='smooth'||e.type==='perfect'||e.type==='miss'){
+        if(flying){
+          flying.result=e.type
+          flying.landing=e.landingBonus??0
+          flying.seconds=e.at-flying.takeoffAt!
+          flying=undefined
+        }
         const at=course.at(ride.x)
         const phase=at.arc.dy<0?at.progress:at.progress-1
         contacts.push({time:e.at,kind:e.type,phase})
@@ -82,12 +118,14 @@ export function observe(ride:Ride){
       const median=errors.length?(errors.length%2?errors[half]:(errors[half-1]+errors[half])/2):null
       const grades:Record<BoostVerdict,number>={perfect:0,great:0,good:0,flow:0,offbeat:0,repeat:0,charging:0}
       for(const b of boosts)grades[b.grade]++
-      const totals={grades,presses:holds.length,pressesPerMinute:60*holds.length/chart.duration,
+      if(flying)flying.seconds=ride.time-flying.takeoffAt!
+      const totals={grades,breakdown:{...ride.breakdown},bestChain:ride.bestChain,peakSpeed:ride.peakSpeed,
+        liftoffs:ride.liftoffs,liftLandings:ride.liftLandings,presses:holds.length,pressesPerMinute:60*holds.length/chart.duration,
         holdSeconds:holds.reduce((n,h)=>n+h.end-h.start,0),
         attempts:boosts.length,boosts:ride.boosts,perfect:ride.perfect,
         smooth:ride.smoothLandings,misses:ride.misses,score:ride.score,scheduled:peaks.length,
         within70ms:errors.filter(v=>Math.abs(v)<=70).length,medianOffsetMs:median}
-      return {...trace,boosts,totals}
+      return {...trace,boosts,flights,totals}
     }
   }
 }

@@ -119,10 +119,13 @@ export class Sky {
     const center=(.343-.138*(1-clamp((aspect-.59)/.71)))*Math.min(1,1.96/aspect)
     const o=world.orbit
     const u=this.ocean.uniforms
-    const azimuth=center+o.side*(o.sunYaw+.078*Math.cos(.035*orbit+o.phase))*w
+    // On a narrow display leave a clear arc for the two suns and
+    // the rider. Only the sky sees this field-of-view adjustment.
+    u.orbit.value.x=o.sunRadius*(.58+.42*Math.sqrt(w))
+    const azimuth=center+o.side*(o.sunYaw+.082*Math.cos(.035*orbit+o.phase))*Math.pow(w,.79)
     const el=o.sunHeight+.014*Math.sin(orbit*.088+o.phase)+.034*(u.weather.value.x-.5)
     u.sunDirection.value.set(Math.sin(azimuth),Math.tan(el),-Math.cos(azimuth)).normalize()
-    const angle=center-o.side*(o.yaw+.073*Math.sin(orbit*.042+o.phase))*w
+    const angle=center-o.side*(o.yaw+.073*Math.sin(orbit*.042+o.phase))*Math.pow(w,.84)
     const distance=1500
     const elevation=o.height+.028*Math.sin(orbit*.054+o.phase)
     this.system.position.set(distance*Math.sin(angle),distance*elevation,-distance*Math.cos(angle))

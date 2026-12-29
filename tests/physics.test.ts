@@ -146,6 +146,12 @@ test('No tunnelling, backward motion or end-of-song failure under irregular cont
       assert.ok(r.x<r.course.arcs.at(-1)!.x)
     }
     assert.ok(Math.abs(r.time-c.duration)<STEP+.00001)
-    assert.equal(r.events.filter(e=>e.type==='drop').length,c.sections.length-1)
+    const takes=r.events.filter(e=>e.type==='drop')
+    assert.ok(takes.length<=r.course.lifts.length)
+    for(const event of takes){
+      assert.ok(Math.abs(event.offset!)<=.24)
+      assert.ok(r.course.lifts.some(p=>event.at>=p.time-1e-8&&event.at-p.time<=.21))
+      assert.ok(event.points>0)
+    }
   }
 })

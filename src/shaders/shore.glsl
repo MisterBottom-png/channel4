@@ -1,3 +1,4 @@
+uniform vec3 routeFrame;
 uniform sampler2D shoreMap;
 uniform vec4 shoreBand[3];
 uniform vec2 shorePages[3];
@@ -9,8 +10,15 @@ uniform float anticipation;
 uniform float tension;
 uniform float melodic;
 
+vec2 coastProjection(float depth){
+  float gain=depth<155.?1.:depth<257.?.35:.16;
+  float center=depth<155.?24.:depth<257.?76.:131.;
+  return vec2(1.+gain*(routeFrame.y-1.),center);
+}
 vec4 shoreAt(vec2 world) {
   float depth=-world.y;
+  vec2 projection=coastProjection(depth);
+  world.x=routeFrame.x+(world.x-projection.y)/projection.x+projection.y;
   if(depth<6.||depth>427.)return vec4(12.,.0,.0,.0);
   int index=depth<shoreBand[1].y?0:depth<shoreBand[2].y?1:2;
   vec4 strip=shoreBand[index];

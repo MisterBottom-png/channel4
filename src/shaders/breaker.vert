@@ -13,7 +13,8 @@ varying vec3 vColor;
 varying float vOpacity;
 varying float vMist;
 void main(){
-  float x=position.x-travel;
+  vec2 mapping=coastProjection(-position.z);
+  float x=(position.x-routeFrame.x-mapping.y)*mapping.x+mapping.y;
   vec2 p=vec2(x,position.z);
   // Coarse culling before evaluating each ballistic path.
   vec4 origin=projectionMatrix*viewMatrix*vec4(x,.9,p.y,1.);

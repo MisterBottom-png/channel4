@@ -1,5 +1,6 @@
 attribute vec4 seed;
 uniform float wind;
+uniform vec4 flight;
 uniform float boost;
 uniform float beat;
 uniform float travel;
@@ -11,12 +12,12 @@ varying vec4 tintAlpha;
 varying vec2 uvWind;
 void main(){
   float a=seed.x,b=seed.y,c=seed.z,d=seed.w;
-  float speed=clamp(smoothstep(.065,.95,wind)+.76*boost,.0,1.);
+  float speed=clamp(smoothstep(.065,.95,wind)+.76*boost+.4*flight.x,.0,1.);
   float power=speed*step(.8,intensity);
   float x=1.41-2.82*fract(travel*(.012+.00682*b)+a);
   float y=(c-.5)*1.77;
-  float angle=-.104*y+.026*(b-.5);
-  float w=(.047+.16*d+.14*boost)*(.14+.97*power);
+  float angle=-(.104+.22*flight.y)*y+.026*(b-.5);
+  float w=(.047+.16*d+.14*boost+.18*flight.x)*(.14+.97*power);
   vec2 xy=vec2(x+w*(position.x-1.),y+angle*(x+w*(position.x-1.)));
   xy.y+=position.y*(1.9+1.03*b)/max(1.,screen.y);
   float edge=smoothstep(.65,1.14,abs(x)+.37*abs(y));

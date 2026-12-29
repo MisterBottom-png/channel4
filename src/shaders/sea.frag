@@ -16,6 +16,11 @@ uniform vec3 sunDirection;
 uniform float travel;
 uniform float time;
 uniform vec4 occasion;
+uniform vec4 ramp;
+uniform vec4 flight;
+uniform vec4 coastalTone;
+uniform vec4 coastalFront;
+uniform float coastalPhrase;
 uniform vec3 landmark;
 uniform float night;
 uniform float beat;
@@ -36,7 +41,7 @@ void main() {
   vec3 eye=normalize(cameraPosition-vSurface);
   vec2 world=vSurface.xz+vec2(travel,0.);
   float distanceToSea=-vSurface.z;
-  vec4 shore=shoreAt(world);
+  vec4 shore=shoreAt(vSurface.xz);
   // Discard the interior of solids. This still leaves the entire archway,
   // inlets and channels between rock stacks open to the swell.
   if(shore.x<-.39)discard;
@@ -185,6 +190,17 @@ void main() {
     // provides near-field flow even at very high BPM on long swells.
     float floss=wave(vec2(world.x*.245-time*.67,z*18.7+1.16*ripple0));
     water+=top*wind*smoothstep(.76,.958,floss)*(.12+.26*n3)*(.5+absorb);
+    // Broad ribbons of bioluminescence travel under the cap. The swell
+    // remains legible over a bass hit. Upper partials break the light into foam.
+    float vein=depth+.33*sheet+.55*sin(.28*world.x-time*1.41+coastalPhrase)+.33*fractal;
+    float bassFlow=coastalTone.x+.37*coastalFront.x;
+    float arc=abs(vein-(1.26+1.11*bassFlow));
+    float glow=exp(-arc*1.07)*(.29+.43*ripple0+.35*light);
+    float threads=exp(-abs(fract(.71*vein+light*.37)-.5)*22.)*glow;
+    vec3 current=mix(cyan,glint,.45+.37*coastalPhrase);
+    water+=current*(glow*.21+threads*.43)*(.23+.88*bassFlow)*intensity;
+    float race=exp(-abs(vein-.19-2.85*(1.-coastalFront.x))*.8);
+    water+=cyan*race*coastalFront.x*(.08+.21*bright)*intensity;
     water*=.83+.28*light;
     // Gentle refraction displaces the lanternfish and the columns of bubbles.
     vec2 bend=(vec2(n2,n1)-.5)*.0032+vec2(.0008,.0018)*caustic;
@@ -208,9 +224,32 @@ void main() {
     sea+=vec3(.79,.85,.94)*foam*(.92+.43*treble);
     float rim=1.-smoothstep(.034,.15+.17*spray,abs(z));
     sea=mix(sea,mix(vec3(.87,.968,1.),vec3(1.,.945,.84),sunZone),rim*.96);
+    // Gold lives on the actual upslope only. The live crest's current
+    // position is shared with the marker, even when the ride speeds up.
+    if(ramp.z>.0){
+      float a=vSurface.x-ramp.x;
+      float section=smoothstep(-ramp.y-1.,-ramp.y*.68,a)*(1.-smoothstep(.0,1.3,a));
+      float beacon=exp(-abs(a)*.56);
+      float veinLight=exp(-abs(z)*.86);
+      float fleck=smoothstep(.54,.84,foamBody*.46+ripples*.54+.24*strands);
+      float stripe=section*ramp.z*mix(.68,1.,ramp.w);
+      vec3 amber=mix(vec3(1.,.386,.047),vec3(1.,.854,.233),fleck*.55+.41*beacon);
+      sea=mix(sea,amber,clamp(stripe*(.82*veinLight+.45*absorb*fleck+.22*beacon),.0,.95));
+      sea+=vec3(.99,.74,.34)*stripe*(.47*rim+.41*fleck*veinLight+.18*beacon*absorb);
+    }
     float deck=exp(-riderHeight*.77-abs(vSurface.x)*1.12-abs(z)*2.1);
     sea*=1.-deck*.48;
     sea+=deck*glint*(.27+.54*boost);
+  }
+  // A crest eruption and the separate ring of whitewater on a clean
+  // return propagate along the water surface instead of a screen overlay.
+  if(flight.y>.001||flight.w<1.38){
+    float age=flight.w<1.38?flight.w:flight.z;
+    float power=flight.w<1.38?1.-smoothstep(.12,1.38,age):flight.y;
+    float radius=length(vec2(vSurface.x+age*18.,vSurface.z))-.77-29.*age;
+    float rim=exp(-abs(radius+.46*n1)*.92)+.24*exp(-abs(radius+2.6)*1.72);
+    vec3 fire=mix(vec3(1.,.697,.147),surf,step(flight.w,1.38));
+    sea+=fire*power*(.53+.68*whitecap+.27*n2)*rim;
   }
   float offshore=smoothstep(.0,24.,distanceToSea);
   sea*=1.-.19*occasion.x*offshore;

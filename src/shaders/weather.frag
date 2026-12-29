@@ -29,6 +29,9 @@ void main(){
     float shade=1.-smoothstep(.47,.59,dome);
     float tendrils=.54*step(abs(uv.x),.39)*smoothstep(.19,.75,cos(uv.x*25.+sin(13.*uv.y+form.y)));
     m=.51*m+mix(shade*.5+glow*.52,tendrils*(1.-smoothstep(.13,.92,uv.y)),step(.0,uv.y));
+  }else if(kind>6.5){
+    float billow=sin(uv.x*8.+form.y)*cos(uv.y*5.+form.y)*.083;
+    m=1.-smoothstep(.0,.94,r+billow);
   }else{
     float diamond=1.-smoothstep(.49,.58,abs(uv.x*1.43)+abs(uv.y+.35));
     float ribbon=abs(uv.x+.081*cos(form.y+uv.y*11.));

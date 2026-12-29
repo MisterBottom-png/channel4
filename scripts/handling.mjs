@@ -39,7 +39,7 @@ function measure(chart) {
   const r=new Ride(c),delay=[],height=[],speeds=[],contact=[]
   let presses=0,release=-1,flight=0
   for(let i=1;i<=Math.floor(c.duration*60);i++) {
-    const dive=r.grounded?r.course.at(r.x).slope<0:r.vy<0
+    const dive=r.referenceDive?.()??(r.grounded?r.course.at(r.x).slope<0:r.vy<0)
     if(dive&&!r.diving)presses++
     if(r.grounded&&!dive&&r.diving)release=r.time
     r.advance(i/60,dive)

@@ -61,5 +61,13 @@ vec3 playStone(vec3 p, out vec4 sound) {
     p.x+=glint*(.27*p.x+.15*p.y);
   }
   if(k>6.5&&k<7.5)p.y+=.16*local+.11*pulse;
+  if(k>15.5){
+    float t=fold.y*1.2;
+    float swell=sin(clamp(t,.0,1.)*3.141593);
+    float band=coastalBands[int(clamp(round(fold.z*6.)*4.-3.,.0,15.))];
+    sound.x=band;
+    p.x+=swell*(.81*band+.31*pressure+.26*pulse)*fold.x;
+    p.z+=swell*(.28*body+.48*band+.12*sin(coastalTime*3.74+12.*t));
+  }
   return p;
 }

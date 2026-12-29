@@ -41,8 +41,8 @@ export class Spindrift {
   }
   update(r:Ride,v:View,b:Rhythm){
     const c=r.course,d=this.dice
-    const first=c.arcAt(r.x+v.offset-.76*v.width-8).index
-    const last=c.arcAt(r.x+v.offset+.81*v.width+8).index
+    const first=c.arcAt(r.x+(v.offset-.76*v.width-8)/r.waveScale).index
+    const last=c.arcAt(r.x+(v.offset+.81*v.width+8)/r.waveScale).index
     this.pixels.value=1.28/v.worldPerPixel
     let used=0
     for(let i=first-first%2;i<=last&&used<count;i+=2){
@@ -64,7 +64,7 @@ export class Spindrift {
         const mist=j%5===0
         const vx=crest.vx0*.53+1.78+d[s+3]*4.7
         const vy=1.1+strength*2.88+1.33*d[s+4]+crest.vy0*.84
-        const px=x-r.x+vx*age
+        const px=(x-r.x)*r.waveScale+vx*age
         const py=h.y+age*(vy-9.54*age)
         const alpha=clamp((.69-age)*2.65)*strength*(mist?.22:.78)*clamp(.31+.48*Math.abs(px))
         this.vertices.setXYZ(used,px,py*v.vertical,.13-d[s+6]*.91)

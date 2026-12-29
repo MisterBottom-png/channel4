@@ -13,6 +13,7 @@ export class Resonance {
   tone=new Float32Array(4)
   front=new Float32Array(4)
   contour=0
+  skyline=new Float32Array(32)
   private temp=new Float32Array(BANDS.length)
 
   read(chart:Chart,time:number,b:Rhythm,reduced:boolean) {
@@ -31,6 +32,16 @@ export class Resonance {
       tone[2]+=weight*sample(chart.sparkle,t)
       tone[3]+=weight*sample(chart.energy,t)
       this.contour+=weight*sample(chart.contour,t)
+    }
+    // A window onto both sides of the current musical moment. The sky
+    // traces roughly one breath of the melody, including what's coming up.
+    // The sample kernel spans adjacent control points to avoid discontinuities.
+    const trace=this.skyline
+    for(let i=0;i<trace.length;i++){
+      const t=time+(i-15.5)*.24
+      const value=(at:number)=>.7*sample(chart.contour,at)+.3*(sample(chart.energy,at)-.5)
+      const reach=reduced?.26:.118
+      trace[i]=.33*value(t)+.235*(value(t-reach)+value(t+reach))+.1*(value(t-2*reach)+value(t+2*reach))
     }
     const active=smooth(.018,.58,tone[3]+.29*b.expression)
     for(let j=0;j<bins.length;j++)bins[j]=clamp(bins[j])*active

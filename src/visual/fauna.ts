@@ -181,7 +181,7 @@ export class Fauna {
         const phase=t*1.89+i*3.11-a*.8-j*.41
         const x=center+direction*(2.44-.48*j+1.23*(b-.5)+.57*Math.cos(phase))
         if(Math.abs(x)>.5*w+1)continue
-        const contact=r.course.at(r.x+x+offset)
+        const contact=r.course.at(r.x+(x+offset)/r.waveScale)
         const y=Math.min(contact.y*ys-1.52,level+.89*Math.sin(phase*.42)+.47*Math.sin(phase)+1.55*(c-.5)+.31*contact.y)
         if(y<visibleBottom-.34)continue
         const scale=1-(2.25+.9*b)/cameraZ

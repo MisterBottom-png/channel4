@@ -1,6 +1,11 @@
 uniform vec3 zenith;
 uniform vec3 landmark;
 uniform vec4 occasion;
+uniform vec4 flight;
+uniform float songLine[32];
+uniform float coastalBands[16];
+uniform float coastalMotion;
+uniform float aspect;
 uniform vec3 horizonColor;
 uniform vec3 midSky;
 uniform vec3 keyLight;
@@ -99,14 +104,37 @@ void main() {
   // voices broaden the ribbons. The band is anchored to the sky sphere.
   float wind=time*.089*intensity+seed;
   float fold=sin(5.*az+wind)+.47*sin(11.*az-wind*.69);
-  float veilY=h-.164-.042*fold-.054*weather.x-.016*intensity*melodic;
+  float pan=.343-.138*(1.-smoothstep(.59,1.3,aspect));
+  float across=clamp(.5+(az-pan)*.78/max(.52,aspect),.0,.999);
+  float qx=across*31.;
+  int n=int(qx);
+  float melody=mix(songLine[n],songLine[n+1],smoothstep(.0,1.,fract(qx)));
+  float bandX=across*15.;
+  int lane=int(bandX);
+  float timbre=mix(coastalBands[lane],coastalBands[lane+1],fract(bandX));
+  float voice=.59*melody+.41*melodic;
+  float veilY=h-.147-.033*fold-.061*weather.x-.076*intensity*voice;
+  veilY+=.044*flight.x*cos(10.*az+time*.87);
   float folds=noise2(vec2(az*13.4-wind*.46,h*2.7+seed));
   float thread=noise2(vec2(az*159.-h*77.+5.*folds+wind,6.52));
   float rays=.31+.44*folds+.26*thread;
   vec3 glow=mix(glint,surf,.61+.39*sin(az*8.+seed));
   float aurora=exp(-abs(veilY+.025*folds)*(veilY>0.?14.:52.));
   aurora+=.57*exp(-abs(veilY-.043*fold-.04)*49.);
-  c+=glow*orbit.w*aurora*rays*(.72+.29*anticipation*intensity+.26*barAccent);
+  float amplitude=.18+.69*orbit.w+.37*intensity*timbre+.26*flight.x;
+  float spine=veilY+.025*folds;
+  float crest=exp(-abs(spine)*204.)*.63+exp(-abs(spine)*56.)*.22;
+  float filaments=smoothstep(.29,.92,thread+.27*folds)*smoothstep(-.009,.025,spine);
+  float flare=.51+.19*lift*intensity+.24*anticipation*intensity+.16*barAccent+.35*flight.x;
+  vec3 ribbon=mix(glow,surf,.23+.21*voice);
+  c+=ribbon*amplitude*flare*(aurora*(rays+.43*filaments)+crest*(.21+.65*timbre))*smoothstep(.018,.087,h);
+  // Opening the sky is earned by the player. A sustained, darker upper sky
+  // silhouettes the launch and exposes the aurora through its whole arc.
+  float skyward=smoothstep(.04,.31,h);
+  c=mix(c,c*vec3(.57,.54,.88)+zenith*.23,flight.x*skyward);
+  float stream=sin(17.*az-2.46*h-.86*time+12.*voice);
+  float spans=exp(-abs(spine-.035*stream-.037)*78.)+.61*exp(-abs(spine+.024+.038*stream)*136.);
+  c+=mix(vec3(1.,.53,.168),surf,.5+.48*stream)*flight.x*spans*(.27+.33*timbre)*smoothstep(.025,.11,h);
   float size=orbit.x;
   vec3 sunlight=keyLight;
   c+=sunlight*glare*(.29+.17*intensity*energy+.065*beat);
@@ -134,6 +162,8 @@ void main() {
     c+=glint*.18*pow(occult,3.)*step(occult,1.);
   }
   c+=bloom*sunlight*(.085+.28*glare);
+  float haloWave=abs(r-size-.014-.36*flight.z);
+  c+=mix(sunlight,vec3(1.,.82,.31),.61)*flight.y*(.46*exp(-haloWave*91.)+.24*exp(-abs(haloWave-.037)*173.));
   for(int i=0;i<2;i++){
     float index=float(i);
     float clock=time*.107+index*.47+fract(seed);

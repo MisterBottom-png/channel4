@@ -12,6 +12,7 @@ import { songs } from './catalog.ts'
 import type { Clip, Track } from './sound.ts'
 import { asTime, clamp } from './math.ts'
 import { average, type Rhythm } from './analysis.ts'
+import { BEST_KEY, LIFT_EARLY, LIFT_LATE, MAX_MULTIPLIER } from './scoring.ts'
 import { boostTitle, boostGrade, type Ride, type RideEvent } from './physics.ts'
 import { cast } from './visual/rider.ts'
 
@@ -140,7 +141,7 @@ export function showDialog(kind:DialogKind,title:string,html:string,canClose=tru
 }
 export function trapTab(e:KeyboardEvent) {
   if(!dialogOpen()||e.code!=='Tab')return
-  const items=Array.from(dialog.querySelectorAll<HTMLElement>('button:not(:disabled),input')).filter(x=>!x.hidden&&!x.closest('[hidden]'))
+  const items=Array.from(dialog.querySelectorAll<HTMLElement>('button:not(:disabled),input,summary')).filter(x=>!x.hidden&&!x.closest('[hidden]'))
   if(!items.length)return
   const a=items[0], b=items[items.length-1]
   if(e.shiftKey && (document.activeElement===a||document.activeElement===dialog)) {e.preventDefault();b.focus()}
@@ -151,7 +152,7 @@ export function musicPicker(active:number,local:Clip|Track|undefined,onChoose:(i
   const list=songs.map((s,i)=>{
     const selected=i===active
     const meta=coversMeta[i]
-    const best=Number(readPref('best.track'+i))
+    const best=Number(readPref(BEST_KEY+'track'+i))
     return '<button type="button" class="track-option" data-song="'+i+'" aria-pressed="'+selected+'">'+
       '<img alt="" class="cover" src="'+covers[i]+'">'+
       '<span class="scene-name">'+escape(meta.name)+'</span>'+
@@ -202,10 +203,11 @@ export function howTo(back:()=>void) {
   showDialog('help','How to play',
     '<div class="steps">'+
       '<div>'+icon('list')+'<div><h3>Set up a ride</h3><p>Choose Start ride, then pick a rider and song. Play the cover to preview. Change song opens the library for your own music.</p></div></div>'+
-      '<div>'+icon('dive')+'<div><h3>Dive downhill</h3><p>Hold <kbd>Space</kbd>, the left mouse button, or the screen to dive. Build speed down the slope.</p></div></div>'+
-      '<div>'+icon('wave')+'<div><h3>Release to glide</h3><p>Let go in the valley. Dive again at the top of your flight and land on the downhill face. Chain smooth landings for up to 8× points.</p></div></div>'+
+      '<div>'+icon('dive')+'<div><h3>Dive downhill</h3><p>Hold <kbd>Space</kbd>, the left mouse button, or the screen to dive. Lean into the slope to pick up speed.</p></div></div>'+
+      '<div>'+icon('wave')+'<div><h3>Release to glide</h3><p>Let go at the bottom, then dive again at the top of your flight. Land on the downhill face. A precise release and a clean line build speed you can carry into the next wave.</p></div></div>'+
+      '<div>'+icon('spin')+'<div><h3>Gold crest · Liftoff</h3><p>Keep holding through the valley. Let go as the gold crest reaches you. Earn points at takeoff, in the air and on a clean landing. Your chain is safe in flight.</p></div></div>'+
       '<div>'+icon('bolt')+'<div><h3>Beat &amp; flow boosts</h3><p>Press <kbd>Shift</kbd>, right-click or tap the bolt. On a beat, earn Good, Great or Perfect for closer timing. In Flow, boost whenever charged. Both add speed and a trick, then recharge over one wave.</p></div></div>'+
-      '<div>'+icon('sound')+'<div><h3>Read the coast</h3><p>Light travels toward the mountains on the beat. In Flow, follow the notes. Gathering clouds can signal a big arrival. Keep your eyes on the slope.</p></div></div>'+
+      '<div>'+icon('sound')+'<div><h3>Build a streak</h3><p>Every three clean landings or liftoffs raise your multiplier, up to '+MAX_MULTIPLIER+'×. Carry speed and time releases and boosts to the music for extra points. A rough landing costs speed and resets your streak.</p></div></div>'+
     '</div><p class="fine shortcuts">In Setup, press <kbd>L</kbd> to choose a song or <kbd>B</kbd> to preview a trick.</p>'+
     '<button type="button" class="primary" id="got-it">Back to settings</button>')
   button('got-it').onclick=back
@@ -234,16 +236,24 @@ function actions(handler:(id:string)=>void) {
   content.querySelectorAll<HTMLButtonElement>('[data-action]').forEach(item=>item.onclick=()=>handler(item.dataset.action!))
 }
 export function results(r:Ride,track:Track,rider:number,handler:(id:string)=>void) {
-  const key='best.'+track.id
+  const key=BEST_KEY+track.id
   const saved=Number(readPref(key))||0
   const record=Math.max(saved,r.score)
   if(r.score>saved) savePref(key,String(record))
-  const metrics=[['Smooth landings',r.smoothLandings],['Best combo',r.bestChain+'×'],['Boosts',r.boosts],['Longest flight',r.longestAir.toFixed(1)+' s']]
+  const previous=Number(readPref('best.'+track.id))
+  const metrics=[['Clean landings',r.smoothLandings],['Best streak',r.bestChain],['Liftoffs',r.liftoffs+' / '+r.course.lifts.length],['Top speed',Math.round(r.peakSpeed*3.6)+' km/h']]
+  const b=r.breakdown
+  const lines=[['Landings',b.landings],['Releases',b.releases],['Speed',b.speed],['Rhythm & boosts',b.rhythm],
+    ['Liftoff',b.takeoff],['Airtime',b.airtime],['Lift landings',b.return]] as const
+  const details='<details class="score-detail"><summary>How you scored</summary>'+
+    lines.map(([name,value])=>'<div><span>'+name+'</span><b>'+number(value)+'</b></div>').join('')+
+    '<p>'+r.boosts+' boosts · '+r.longestAir.toFixed(1)+' s longest flight'+
+    (previous?'<br>Previous scoring system · best '+number(previous):'')+'</p></details>'
   const html=
     '<p class="sub">'+escape(track.title)+' · '+cast[rider].name+'</p>'+
     '<div class="final-score"><span class="overline">'+(r.score>saved?'New best':'Score')+'</span><strong>'+number(r.score)+'</strong><small>Track best  '+number(record)+'</small></div>'+
     '<div class="stats">'+metrics.map(([k,v])=>'<div><strong>'+v+'</strong><small>'+k+'</small></div>').join('')+'</div>'+
-    '<div class="action-row">'+action('restart','repeat','Ride again',true)+action('home','home','Main menu')+'</div>'+
+    details+'<div class="action-row">'+action('restart','repeat','Ride again',true)+action('home','home','Main menu')+'</div>'+
     '<button type="button" class="review-ride" id="review" data-action="review" title="Review your ride (D)">'+icon('wave')+'Review your ride</button>'
   const show=()=>{
     showDialog('results','Ride complete',html,false)
@@ -256,6 +266,12 @@ export function results(r:Ride,track:Track,rider:number,handler:(id:string)=>voi
 const pulseBar=byId<HTMLCanvasElement>('waveform')
 const score=byId('score')
 const combo=byId('combo')
+const streak=byId('streak')
+const reserve=byId('reserve')
+const liftCue=byId('lift-cue')
+const prompt=liftCue.querySelector('strong')!
+const sub=liftCue.querySelector('span')!
+const diveLabel=byId('dive').querySelector('b')!
 const pace=byId('pace')
 const transport=byId('play-time')
 const bolt=byId('boost')
@@ -279,14 +295,61 @@ export function bindHud(track:Track) {
     ctx.fillStyle='#ffac32'
     ctx.fillRect(Math.floor(sector.start/chart.duration*900),0,4,64)
   }
+  liftCue.hidden=true
   feedback.replaceChildren()
   guide.textContent=''
+}
+function liftPrompt(r:Ride){
+  const next=r.nextLift
+  const ahead=next?next.time-r.time:Infinity
+  const duration=next?Math.min(next.time-next.from,3.8):0
+  let heading='',detail='',state='',fill=0,label='Dive'
+  if(r.lifting||r.time-r.lastLiftLand<1.17){
+    state=r.lifting?'flight':'landed'
+    heading=!r.lifting?'Lift landed':'Liftoff'
+    detail=r.lifting?'+'+number(r.liftPoints)+' · '+r.air.toFixed(1)+' s':number(r.liftPoints)+' lift points'
+    fill=1
+  }else if(ahead<=duration&&ahead>=-LIFT_LATE){
+    fill=clamp(1-ahead/duration)
+    if(r.primed){
+      state='release';heading='Ready';label='Glide';fill=1
+    }else if(r.time>r.lastJump&&r.lastJump>next.from&&r.time-r.lastJump<.85&&!r.grounded){
+      state='early';heading='Early release';detail='Glide on'
+    }else if(!r.grounded&&r.lastJump>next.from){
+      liftCue.hidden=true
+      diveLabel.textContent='Dive'
+      return false
+    }else if(r.liftReady&&ahead<=LIFT_EARLY){
+      state='release';heading='Release!';fill=1;label='Let go'
+    }else{
+      state='approach'
+      heading=r.liftReady?'Keep holding':'Hold for lift'
+      detail=r.liftReady?'To the gold crest':'Past the valley'
+      label='Hold'
+    }
+  }
+  if(diveLabel.textContent!==label)diveLabel.textContent=label
+  liftCue.hidden=!heading
+  if(!heading)return false
+  if(liftCue.dataset.state!==state)liftCue.dataset.state=state
+  if(prompt.textContent!==heading)prompt.textContent=heading
+  if(sub.textContent!==detail)sub.textContent=detail
+  liftCue.style.setProperty('--fill',String(fill))
+  return true
 }
 export function paintHud(r:Ride,b:Rhythm,reduced:boolean) {
   const s=number(r.score)
   if(score.textContent!==s)score.textContent=s
   const c='×'+r.multiplier
   if(combo.textContent!==c)combo.textContent=c
+  const chain=r.chain+' streak'
+  if(streak.textContent!==chain)streak.textContent=chain
+  streak.hidden=r.chain<2
+  const value=String(Math.round(r.momentum*100))
+  if(reserve.getAttribute('aria-valuenow')!==value){
+    reserve.setAttribute('aria-valuenow',value)
+    reserve.style.setProperty('--flow',value+'%')
+  }
   pace.textContent=String(Math.round(r.worldSpeed*3.6))
   const remaining=asTime(r.time)+' / '+asTime(r.chart.duration)
   if(transport.textContent!==remaining)transport.textContent=remaining
@@ -313,19 +376,26 @@ export function paintHud(r:Ride,b:Rhythm,reduced:boolean) {
   } else if(r.time<10.5 && r.boosts===0) tip=flow?
     (touch?'Tap the bolt whenever charged':'Press Shift whenever charged'):
     (touch?'Tap the bolt on a beat':'Press Shift on a beat to boost')
+  if(liftPrompt(r))tip=''
   if(guide.textContent!==tip)guide.textContent=tip
   guide.hidden=!tip
 }
 export function flash(e:RideEvent,x:number,y:number,combo:number,reduced:boolean) {
-  if(e.type==='jump')return
-  const words={perfect:'Perfect',smooth:'Smooth',boost:e.grade?boostTitle[e.grade]:'Boost',drop:'Liftoff',miss:'Rough landing',offbeat:'Off beat'}
+  if(e.type==='jump'||e.type==='airtime'||e.type==='drop')return
+  const words={perfect:'Perfect',smooth:'Smooth',boost:e.grade?boostTitle[e.grade]:'Boost',miss:'Rough landing',offbeat:'Off beat'}
   const pivot=document.createElement('div')
   pivot.className='callout '+e.type
-  const upper=e.type==='drop'||e.type==='boost'
-  pivot.style.left=clamp(x+(upper?70:0),84,window.innerWidth-86)+'px'
-  pivot.style.top=clamp(y-(upper?77:14),window.innerHeight*.22,window.innerHeight*.7)+'px'
-  pivot.innerHTML='<strong>'+words[e.type]+'</strong>'+(e.points?'<span>+'+number(e.points)+
-    ((e.type==='perfect'||e.type==='smooth')&&combo>1?' · '+combo+'×':'')+'</span>':'')
+  const upper=e.type==='boost'||e.type==='offbeat'
+  const w=window.innerWidth,h=window.innerHeight
+  const portrait=h>w
+  const high=y<h*.37
+  const aside=high?Math.max(108,.31*w):upper?68:0
+  pivot.style.left=clamp(x+aside,82,w-82)+'px'
+  pivot.style.top=clamp(y-(high?-64:upper?48:15),portrait?Math.max(224,.31*h):Math.min(h*.4,137),h*.71)+'px'
+  // Several late taps in the same jump occupy one feedback slot.
+  for(const old of feedback.querySelectorAll(upper?'.boost,.offbeat':'.perfect,.smooth,.miss'))old.remove()
+  pivot.innerHTML='<strong>'+words[e.type]+'</strong>'+(e.points?'<span>+'+number(e.points-(e.landingBonus??0))+
+    (!upper&&e.precision!==undefined&&e.precision>.93&&!e.lift?' · On point':!upper&&combo>1?' · '+combo+'×':'')+'</span>':'')
   feedback.append(pivot)
   pivot.animate([{opacity:0,translate:'0 0'},{opacity:1,offset:.12},{opacity:1,offset:.72},{opacity:0,translate:reduced?'0 0':'0 -44px'}],
     {duration:e.type==='offbeat'?560:870,easing:'ease-out'}).onfinish=()=>pivot.remove()

@@ -38,6 +38,7 @@ export interface Pose {
   time:number
   tuck:number
   fly:number
+  flight?:number
   speed:number
   pulse:number
   hit:number
@@ -85,6 +86,7 @@ export class Rider {
   pose(state:Pose) {
     const {index:i,part:p}=this
     const {time:t,fly,tuck,speed,pulse,hit,pitch,showcase,portrait}=state
+    const flight=(state.flight??0)*fly
     const cycle=t*(i===0?2.36:i===1?2.93:1.88)+i
     const wave=Math.sin(cycle)
     const wink=portrait?0:Math.pow(Math.max(0,Math.cos(t*1.35+2.25+i*1.3)),378)
@@ -107,7 +109,7 @@ export class Rider {
     p.Pelvis.quaternion.copy(hipTwist)
     // The upper rig leans into the hill while its visor follows the horizon.
     const base=i===2?-.65:i===1?-.52:-.37
-    const lean=portrait?-.12:(showcase?[-.65,-.48,-.76][i]:base-tuck*.46+.122*fly-.207*hit+.063*wave)
+    const lean=portrait?-.12:(showcase?[-.65,-.48,-.76][i]:base-tuck*.46+.122*fly+.09*flight-.207*hit+.063*wave)
     const chest=p.Chest
     chest.position.copy(this.hip)
     chest.quaternion.copy(turn(.13+.12*tuck,.24+.039*wave,lean+.031*wave))
@@ -128,7 +130,7 @@ export class Rider {
         wing.position.copy(v(.06,.537,s*.17-.23).applyQuaternion(chest.quaternion).add(this.hip))
         wing.quaternion.copy(turn(s*(.19+.23*spread),s*(.12+.55*spread),
           -.36-.65*spread+.48*tuck+.095*wave-.24*pitch))
-        wing.scale.setScalar(.55+.57*spread)
+        wing.scale.setScalar(.55+.57*spread+.38*flight)
       }else if(nyx){
         const flick=.17*Math.pow(Math.max(0,Math.sin(t*2.7+.23*s)),21)
         p['Ear'+side].quaternion.copy(turn(-.22-.69*tuck-.24*flip+flick,.11*s,
@@ -173,6 +175,9 @@ export class Rider {
         upperDir.y+=.21*fly
         foreDir.y+=.27*fly
       }
+      upperDir.y+=flight*(s>0?.16:.23)
+      upperDir.z+=flight*s*.25
+      foreDir.y+=flight*(s>0?.061:-.143)
       upperDir.y-=flip*.38
       foreDir.y-=flip*.52
       foreDir.x=lerp(foreDir.x,-foreDir.x,flip)

@@ -59,7 +59,7 @@ fixture(async(p)=>{
     for(let i=lastFrame+1;i<=Math.floor(t*60+.00001);i++){
       const before=i/60
       ride.advance(before,diving)
-      const want=ride.grounded ? ride.course.at(ride.x).slope<0 : ride.vy<0
+      const want=ride.referenceDive()
       if(want!==diving) {
         queue.push([before,'Space',want]);inputs.push({at:before,hold:want}); diving=want
       }

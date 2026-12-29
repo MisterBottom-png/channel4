@@ -10,7 +10,7 @@ uniform float frequencies[16];
 uniform float time;
 uniform vec4 occasion;
 uniform vec3 landmark;
-uniform float travel;
+uniform vec3 routeFrame;
 uniform float night;
 uniform float intensity;
 uniform vec3 glint;
@@ -23,6 +23,7 @@ varying vec4 vSound;
 varying float kind;
 varying vec3 vNormal;
 varying vec3 vStone;
+varying vec3 stream;
 varying vec3 vWorld;
 float noise2(vec2 p){return texture2D(noiseMap,p/256.).r;}
 void main(){
@@ -42,7 +43,10 @@ void main(){
   float shadow=kind<7.5?penumbra(vWorld,.00189):.0;
   float rim=1.-clamp(dot(n,-normalize(ray)),.0,1.);
   vec2 folded=vec2(vStone.x*.86+vStone.z*.672,vStone.y);
-  vec2 world=vWorld.xz+vec2(travel,0.);
+  float depth=-vWorld.z;
+  float gain=depth<155.?1.:depth<257.?.35:.16;
+  float pivot=depth<155.?24.:depth<257.?76.:131.;
+  vec2 world=vec2(routeFrame.x+(vWorld.x-pivot)/(1.+gain*(routeFrame.y-1.))+pivot,vWorld.z);
   if(kind>7.5&&kind<8.5)folded=vec2(dot(world,vec2(.26,.17)),h*.31);
   vec2 cliff=folded*vec2(4.5,.51);
   float fracture=noise2(cliff-.41*cliff.yy);
@@ -137,6 +141,25 @@ void main(){
     float halo=1.-smoothstep(.02,.137+aa,cut);
     vec3 coal=basalt*vec3(.54,.43,.48)+vec3(.038,.013,.043)*striation;
     c=coal+hot*(vec3(1.69,.42,.061)*seam+vec3(.32,.048,.009)*halo);
+  }
+  if(kind>15.5){
+    // Sheets bend at different rates as bass, voice and treble move
+    // through the three channels. Long strands accelerate under gravity.
+    float u=stream.x,t=stream.y;
+    float flow=t-time*(.21+.53*motion)+.43*stream.z;
+    float current=noise2(vec2(u*8.3,flow*4.73));
+    float foam=noise2(vec2(u*26.+current*.77,flow*17.));
+    float lace=noise2(vec2(u*46.+.9*current,flow*5.2));
+    float energyWave=clamp(.24*power+.61*note+.26*front,.0,1.)*motion;
+    float white=smoothstep(.57,.91,.36*current+.31*foam+.33*lace+.18*energyWave);
+    float edge=smoothstep(.58,1.08,abs(u));
+    float plume=smoothstep(.67,1.,t)*(.43+.56*foam);
+    vec3 silk=mix(surf,glint,.24+.26*coastalPhrase);
+    vec3 base=mix(silk*.47,silk,.38+.39*lace+.24*energyWave);
+    c=mix(basalt,base,clamp(.59+.34*current+.14*note-.43*edge,.0,1.));
+    c=mix(c,vec3(.87,.968,1.),clamp(.54*white+.63*plume+.08*foam,.0,1.));
+    c+=silk*(.05+.19*energyWave)*(.47+lace);
+    c+=vec3(.39,.7,.79)*exp(-t*14.)*(.44+.4*white);
   }
   c=mix(c,far,clamp(haze+mist,.0,.887));
   c+=mix(glint,sunshine,.62)*(.032+nearSun*.065)*smoothstep(180.,387.,dist);

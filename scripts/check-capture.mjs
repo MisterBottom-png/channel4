@@ -59,7 +59,7 @@ let diving=false
 for(let i=0;i<2*(from+duration)*fps-1;i++){
   const t=i/60
   ride.advance(t,diving)
-  diving=ride.grounded?ride.course.at(ride.x).slope<0:ride.vy<0
+  diving=ride.referenceDive()
   if(demonstration(ride,t)){
     detail.boost(t,ride.boost(t))
   }

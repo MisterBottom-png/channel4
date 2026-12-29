@@ -247,28 +247,30 @@ export class Sound {
   surf(speed:number,ground:boolean,dive:boolean) {
     if(this.quiet || !this.ctx || !this.air || !this.filter) return
     const now=this.ctx.currentTime
-    const level=.012*clamp(speed/17,.35,1.58)*(ground?1.38:dive?1:.52)
+    const level=.012*clamp(speed/22,.35,1.72)*(ground?1.38:dive?1:.52)
     this.air.gain.setTargetAtTime(level,now,.095)
     this.filter.frequency.setTargetAtTime(ground?1470+speed*27:380+speed*31,now,.13)
   }
-  effect(cue:Feedback) {
-    if(this.quiet || !this.ctx || !this.hiss || this.muted || cue==='offbeat') return
+  effect(cue:Feedback,liftLanding=false) {
+    if(this.quiet || !this.ctx || !this.hiss || this.muted || cue==='offbeat' || cue==='airtime') return
     const ctx=this.ctx
     const now=ctx.currentTime
     const boost=cue==='boost'||cue==='drop'
     const hit=cue==='miss'
     const jump=cue==='jump'
-    const d=boost?.47:hit?.24:.19
+    const lift=cue==='drop'
+    const d=lift?.91:liftLanding?.49:boost?.47:hit?.24:.19
     const src=ctx.createBufferSource()
     const f=ctx.createBiquadFilter(), env=ctx.createGain()
     src.buffer=this.hiss
     src.connect(f).connect(env).connect(this.effectsBus)
     f.type='bandpass'
-    f.Q.value=boost?2.45:.73
-    f.frequency.setValueAtTime(boost?340:hit?540:jump?420:2560,now)
-    f.frequency.exponentialRampToValueAtTime(boost?4850:hit?92:jump?1920:430,now+d*.84)
+    f.Q.value=lift?1.14:boost?2.45:.73
+    f.frequency.setValueAtTime(lift?182:liftLanding?2390:boost?340:hit?540:jump?420:2560,now)
+    if(lift)f.frequency.exponentialRampToValueAtTime(3840,now+.277)
+    f.frequency.exponentialRampToValueAtTime(lift?650:liftLanding?127:boost?4850:hit?92:jump?1920:430,now+d*.84)
     env.gain.setValueAtTime(0,now)
-    env.gain.linearRampToValueAtTime(boost?.09:hit?.10:jump?.027:.048,now+(boost?.115:.014))
+    env.gain.linearRampToValueAtTime(lift?.14:liftLanding?.105:boost?.09:hit?.10:jump?.027:.048,now+(lift?.081:boost?.115:.014))
     env.gain.exponentialRampToValueAtTime(.0001,now+d)
     src.start(now)
     src.stop(now+d)

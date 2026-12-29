@@ -1,10 +1,10 @@
 import { lockAt } from './music/timing.ts'
-import { analyze, type Chart } from './analysis.ts'
+import { analyze, rhythm, type Chart } from './analysis.ts'
 import { Ride, STEP } from './physics.ts'
-import { CROSSING_LIMIT, terrain, type Plan } from './terrain.ts'
+import { CROSSING_LIMIT, divideRun, terrain, type Plan } from './terrain.ts'
 
 /** Run the same 120 Hz integrator used by the game. The reference rider
- * presses on the downhill face and dives again at the apex. No corrective
+ * dives at the apex, pumps downhill, and holds marked ramps to their tip. No
  * teleports or special collision rules are used for this check. */
 function verify(chart:Chart,plan:Plan) {
   const ride=new Ride({...chart,plan})
@@ -30,7 +30,7 @@ function verify(chart:Chart,plan:Plan) {
   const opportunities=peaks.filter(a=>a.end<chart.duration&&
     !launches.some(s=>Math.abs(s.start-a.start)<.001)).length
   for(let frame=1;frame<=Math.ceil(chart.duration*60);frame++){
-    const dive=ride.grounded?ride.course.at(ride.x).slope<0:ride.vy<0
+    const dive=ride.referenceDive()
     const target=peaks[crossings],prevTime=ride.time
     const wasDiving=ride.diving
     const before=target?ride.course.arc(target.index).x-ride.x:0
@@ -77,7 +77,65 @@ function verify(chart:Chart,plan:Plan) {
   // completed descent instead of imposing a minimum tap rate.
   if(landings<opportunities)return 'Skipped regular descent' 
   if(misses)return 'Reference rider missed '+misses+' landings'
+  if(ride.liftoffs!==launches.length||ride.liftLandings!==launches.length)return 'Unreachable musical peak'
   return null
+}
+
+/** The visible bottom can arrive earlier than the geometric division of a
+ * swell suggests. Measure the input that actually released it. A beat and a
+ * precise valley release should be compatible wherever there is room. */
+function releaseTargets(chart:Chart,plan:Plan){
+  const holds=plan.reference!.holds
+  const marks=[]
+  let j=0
+  for(const [i,a] of plan.peaks.entries()){
+    if(a.start<0||a.start>=chart.duration)continue
+    while(j<holds.length&&holds[j].end<a.start)j++
+    const t=holds[j]?.end
+    const next=plan.peaks[i+1]
+    if(!next||t===undefined||t>=a.end||t>=chart.duration||next.source==='lift'||a.source==='lift')continue
+    const b=rhythm(chart,t)
+    if(b.mode!=='beat'||lockAt(chart,chart.beats[b.nearest])<.86)continue
+    const goal=chart.beats[b.nearest]
+    if(goal>=chart.duration||goal<=a.start||goal>=a.end)continue
+    marks.push({i,t,goal,error:Math.abs(t-goal)})
+  }
+  return marks
+}
+
+function fitValleys(chart:Chart,plan:Plan){
+  const marks=releaseTargets(chart,plan)
+  const aligned=(rows:typeof marks)=>rows.filter(p=>p.error<=.07).length
+  const before=aligned(marks)
+  const report:NonNullable<Plan['valleys']>={syncable:marks.length,adjusted:0,before70ms:before,after70ms:before}
+  plan.valleys=report
+  if(!marks.length||plan.smoothing>=2)return plan
+  const peaks=plan.peaks.slice()
+  let changed=0
+  for(const m of marks){
+    if(m.error<.026||m.error>.34)continue
+    const a=peaks[m.i],b=peaks[m.i+1]
+    // Preserve the post-flight landing zone and all untrusted timing.
+    if(peaks[m.i-1].source==='lift'||lockAt(chart,(m.t+m.goal)/2)<.86)continue
+    const shift=(m.goal-m.t)/(a.end-a.start)
+    const split=divideRun(a,b,a.split+shift)
+    if(Math.abs(split-a.split)<.003)continue
+    peaks[m.i]={...a,split}
+    changed++
+  }
+  if(!changed)return plan
+  const alternative:Plan={peaks,guards:plan.guards,regularGrid:plan.regularGrid,smoothing:plan.smoothing}
+  const failure=verify(chart,alternative)
+  if(failure){report.rejection=failure;return plan}
+  const after=releaseTargets(chart,alternative)
+  const total=(rows:typeof marks)=>rows.reduce((s,v)=>s+v.error,0)
+  if(aligned(after)<before||total(after)>=total(marks)||after.length!==marks.length||
+    after.some((m,i)=>marks[i].i!==m.i)){
+    report.rejection='No consistent improvement in release timing'
+    return plan
+  }
+  alternative.valleys={...report,adjusted:changed,after70ms:aligned(after)}
+  return alternative
 }
 
 export function preflight(chart:Chart):Chart {
@@ -93,6 +151,7 @@ export function preflight(chart:Chart):Chart {
       return
     }
     const suppressed=fallback?chart.sections.filter(s=>s.launch).map(s=>s.start):[]
+    plan=fitValleys(input,plan)
     plan.audit={initial,attempts,fallback,suppressed,failures}
     return {...input,plan}
   }
@@ -102,7 +161,7 @@ export function preflight(chart:Chart):Chart {
   }
   // An extremely dense or unusual series of lifts may fail the reference
   // route. Keep the detection results and visual cues while taking out
-  // compulsory jumps. Keep the same confidence and attack curves.
+  // the extra flight opportunities. Keep the same confidence and attack curves.
   const safe={...chart,sections:chart.sections.map(s=>({...s,launch:false}))}
   for(const smoothing of [1,2]){
     const result=accepted(safe,terrain(safe,smoothing),true)

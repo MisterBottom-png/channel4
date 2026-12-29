@@ -6,7 +6,7 @@ import { terrain } from './terrain.ts'
 import { beatMix, lockAt } from './music/timing.ts'
 import { indexAt } from './music/curves.ts'
 
-/** One continuous cosine arc from a peak to a trough, or a trough to a peak. */
+/** One shaped cosine arc from a peak to a trough, or a trough to a peak. */
 export interface Arc {
   x: number
   y: number
@@ -19,6 +19,7 @@ export interface Arc {
   vx1:number
   vy0:number
   vy1:number
+  skew:number
   sampled:number
 }
 export interface Contact {
@@ -31,15 +32,25 @@ export interface Contact {
   arc: Arc
 }
 
+function angle(u:number,q:number){return Math.PI*(u+q*u*(1-u))}
+
+/** Identical geometry for the launch envelope, actual contact and renderer. */
+export function surfaceY(arc:Arc,phase:number) {
+  return arc.y+.5*arc.dy*(1-Math.cos(angle(phase,arc.skew)))
+}
+
 function shape(arc: Arc, x: number): Contact {
   const phase = clamp((x-arc.x)/arc.dx)
   const k = Math.PI / arc.dx
-  const phi = phase * Math.PI
+  const phi=angle(phase,arc.skew)
+  const dphi=k*(1+arc.skew*(1-2*phase))
+  const ddphi=-2*arc.skew*k/arc.dx
   const c=Math.cos(phi)
   const a=.5-.5*c
-  const slope=.5*arc.dy*k*Math.sin(phi)
+  const s=Math.sin(phi)
+  const slope=.5*arc.dy*dphi*s
   const velocity=lerp(arc.vy0,arc.vy1,a)-slope*lerp(arc.vx0,arc.vx1,phase)
-  return {y:arc.y+arc.dy*a,slope,velocity,curvature:.5*arc.dy*k*k*c,progress:phase,arc}
+  return {y:arc.y+arc.dy*a,slope,velocity,curvature:.5*arc.dy*(dphi*dphi*c+ddphi*s),progress:phase,arc}
 }
 
 type Light={time:number;x:number;strong:boolean;beat:number|null;opacity:number}
@@ -47,10 +58,12 @@ type Light={time:number;x:number;strong:boolean;beat:number|null;opacity:number}
 export class Course {
   private lights:Light[]=[]
   readonly arcs: Arc[] = []
+  readonly lifts:{time:number;from:number;arc:number}[]=[]
   readonly chart: Chart
   readonly tide:Tide
   readonly first: number
   private lastTimingArc = 0
+  private readonly knotSpeeds:number[]=[]
   private readonly knots:Knot[]=[]
   private readonly live:Arc[]=[]
   private clock:number|undefined
@@ -66,12 +79,22 @@ export class Course {
     for (let i=0;i<peaks.length-1;i++) {
       const w=peaks[i]
       if(i===zero) x=0
-      const mid=lerp(w.start,w.end,.5)
+      const mid=lerp(w.start,w.end,w.split)
       const pivot=w.dx*w.split
       const index=this.arcs.length
-      this.arcs.push({...base,x,y:w.height,dx:pivot,dy:w.bottom-w.height,start:w.start,end:mid,index})
-      this.arcs.push({...base,x:x+pivot,y:w.bottom,dx:w.dx-pivot,dy:peaks[i+1].height-w.bottom,start:mid,end:w.end,index:index+1})
+      if(w.source==='lift'&&w.start>0&&w.start<chart.duration)
+        this.lifts.push({time:w.start,from:peaks[i-1].start,arc:index})
+      this.arcs.push({...base,skew:w.downCurve??0,x,y:w.height,dx:pivot,dy:w.bottom-w.height,start:w.start,end:mid,index})
+      this.arcs.push({...base,skew:w.upCurve??0,x:x+pivot,y:w.bottom,dx:w.dx-pivot,dy:peaks[i+1].height-w.bottom,start:mid,end:w.end,index:index+1})
       x+=w.dx
+    }
+    // Share the tangent at each crest. Harmonic means preserve monotonic
+    // motion when a long glide feeds into a short, steep answer.
+    let lastSpeed=0
+    for(const w of peaks){
+      const speed=w.dx/(w.end-w.start)
+      this.knotSpeeds.push(lastSpeed?2*lastSpeed*speed/(lastSpeed+speed):speed)
+      lastSpeed=speed
     }
     const rng=randomStream(chart.seed^0x398823f)
     const add=(x:number,y:number,t:number,peak:boolean)=>{
@@ -129,8 +152,12 @@ export class Course {
     this.lastTimingArc=i
     const k=i-(i%2)
     const down=this.arcs[k], up=this.arcs[k+1]
-    const pace=(down.dx+up.dx)/Math.max(.25,up.end-down.start)
-    return {x:down.x+(t-down.start)*pace,pace,span:up.end-down.start,
+    const span=up.end-down.start,u=(t-down.start)/span
+    const secant=(down.dx+up.dx)/span
+    const a=this.knotSpeeds[k/2]-secant,b=secant-this.knotSpeeds[k/2+1]
+    const w=lerp(a,b,u)
+    const pace=secant+(1-2*u)*w+u*(1-u)*(b-a)
+    return {x:down.x+span*u*(secant+(1-u)*w),pace,span,
       elapsed:t-down.start,remaining:up.end-t,index:k}
   }
 

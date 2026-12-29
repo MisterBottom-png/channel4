@@ -1,5 +1,5 @@
 import type { World, Coast } from './world.ts'
-import { skyline, type Route } from './route.ts'
+import { skyline, type Headland, type Route } from './route.ts'
 import * as T from 'three'
 import { randomStream, TAU, clamp } from '../math.ts'
 
@@ -243,6 +243,29 @@ class Island {
       prev=ring
     }
   }
+  /** A closed shelf, a thin overhanging lip and a curved sheet of water.
+   * Store a local cross-stream coordinate and fall time with the vertices
+   * so the strands and falling foam stay attached through every deformation. */
+  cataract(x:number,h:number,z:number,radius:number,voice:number){
+    const w=radius*1.28
+    const base=(y:number,r:number,front:number):V[]=>[
+      [x-w*r,y,z+front],[x+w*r,y,z+front],[x+(w+1)*r,y,z-4.2],[x-(w+1)*r,y,z-4.2]]
+    const lip=base(h,1,.0)
+    const ledge=base(h-.61,1.08,-.13)
+    const foot=base(-.81,1.28,-1.03)
+    this.join(lip,ledge,0)
+    this.join(ledge,foot,0)
+    this.quad(lip[0],lip[1],lip[2],lip[3])
+    const start=this.pos.length
+    const strip=(a:number,b:number):V=>{
+      const t=b/15,u=a/12*2-1
+      const edge=radius*(.94+.23*t*t+.029*Math.sin(8*t+a))
+      return [x+u*edge,h+.072-(h+.68)*t*t,z+.026+2.55*t+.09*t*Math.sin(2.35*a+t*7.3)]
+    }
+    for(let b=0;b<15;b++)for(let a=0;a<12;a++)
+      this.quad(strip(a,b),strip(a+1,b),strip(a+1,b+1),strip(a,b+1),16)
+    this.rig(start,(xx,yy)=>[(xx-x)*3.9/radius,Math.sqrt(Math.max(0,(h+.072-yy)/(h+.68)))*5,voice])
+  }
   finish(){
     const geo=new T.BufferGeometry()
     geo.setAttribute('position',new T.Float32BufferAttribute(this.pos,3))
@@ -318,82 +341,6 @@ export function mountainTile(tile:number,width:number,count:number,far:boolean,w
   return mesh.finish()
 }
 
-export function port(seed:number,mode:number) {
-  const m=new Island(seed),rng=m.rnd
-  if(mode===1) {
-    m.arch(-1.5,6.3,7.88,0)
-    for(const side of [-1,1]){
-      const x=-1.5+side*6.66
-      for(let j=0;j<13;j++)m.shelf(x+(rng()-.5)*5.3,-1.1,3.2*rng(),1.44,.95+2.3*rng(),rng()-.5,1)
-      m.minerals(x,.3,2.61,1.61)
-    }
-    m.tower(-2.51,9.12,-.45,2.1)
-    m.harbor(-7.3,.57,3.21,.65,9)
-  } else if(mode===2) {
-    for(let j=0;j<21;j++) {
-      m.shelf((rng()-.5)*12,-1,rng()*3,1.63,1.55+1.17*rng(),rng()*.52,1)
-    }
-    m.shelf(1.38,-1.1,.69,3.48,4.27,1.16,1)
-    m.tower(2.68,3.13,.53,5.4)
-    for(let j=0;j<13;j++)m.tree(-5.65+3.1*rng(),1.15,rng()*2.13,1.67+2.23*rng())
-    m.harbor(.07,1.21,3.46,.85,15)
-    m.minerals(4.57,.79,3.06,1.5)
-  } else {
-    const side=mode===0?1:-1
-    const high=mode===0?10.56:7.15
-    for(let i=0;i<36;i++){
-      const x=17*(rng()-.5)
-      const profile=clamp(1-Math.abs(x-1.65*side)/8)
-      const h=1.64+high*profile*profile*(.4+.41*rng())
-      m.shelf(x,-.78,(rng()-.66)*5.98,.93+1.84*rng(),h,.23+1.09*side*rng(),i%4?0:1)
-    }
-    for(let i=0;i<7;i++){
-      const x=(rng()-.34)*6
-      m.shelf(x*side,-.67,rng()*.97-.57,.679+rng()*.92,(.62+.51*rng())*high,1.87*side*rng())
-    }
-    for(let j=0;j<14;j++){
-      const x=-6.66+12*rng()
-      m.shelf(x,-.85,rng()+2.63,1.18,1.14+2.32*rng(),rng()-.33,1)
-    }
-    m.harbor(-1.83,.43,4.44,.75,12)
-    m.tower(-4.84,1.32,2.62,2.78)
-    m.minerals(1.45,.84,3.46,1.62)
-    for(let j=0;j<7;j++)m.tree(-4.1-3*rng(),.352,rng()+2.31,1.39+1.67*rng())
-  }
-  return m.finish()
-}
-
-export function aerie(seed:number,mode:number) {
-  const m=new Island(seed),rng=m.rnd
-  m.shelf(0,.0,0,2.12,-3.65,-.67,2)
-  for(let j=0;j<27;j++) {
-    const a=j*2.4123,d=.46+1.8*rng()
-    const x=Math.cos(a)*d,z=.772*Math.sin(a)*d
-    const h=.63+(3.8-d)*rng()
-    m.shelf(x,-.18,z,.54+.39*rng(),-h,-.34*rng(),2)
-    m.shelf(x,-.46,z,.55+.34*rng(),.48+.38*rng(),.15*rng(),1)
-    if(j%6===0)m.shelf(x,.11,z,.34,-h*.85,0,2,6)
-  }
-  if(mode===0) {
-    m.tower(.15,.19,0,3.28)
-    m.harbor(.24,.09,.91,.72,8)
-    for(let k=0;k<11;k++)m.tree(1.5-3.13*rng(),.08,rng()-.28,1.39*rng()+.48)
-  } else if(mode===1) {
-    m.shelf(-.28,-.38,0,1.11,2.31,.53,0)
-    m.minerals(-1.11,.22,.71,1.24)
-    m.minerals(.96,.241,.91,1.88)
-    m.harbor(.11,.012,1.69,.55,6)
-  } else {
-    for(let j=0;j<12;j++)m.tree(-1.97+3.94*rng(),.112,rng()-.06,.72+2.18*rng())
-    m.tower(1.52,.24,1.02,1.67)
-  }
-  for(let j=0;j<12;j++){
-    m.shelf(-2.8+5.23*rng(),-2.27-2.31*rng(),.713,.098+.126*rng(),-.13-.36*rng(),-.11,2,7)
-  }
-  return m.finish()
-}
-
-/** A floating landmark, with clear gaps through the structure for parallax. */
 export function relic(seed:number,mode:Coast) {
   const m=new Island(seed),r=m.rnd
   if(mode==='city'||mode==='arches'){
@@ -442,7 +389,6 @@ export function relic(seed:number,mode:Coast) {
 }
 
 export function shoreIsland(seed:number,mode:Coast,feature:number,major:boolean){
-  if(mode==='arches'&&feature%4!==0)return port(seed,feature%4===2?1:feature%4===1?2:0)
   const m=new Island(seed),r=m.rnd
   const side=r()>.5?1:-1
   const h=major?1.08:.81
@@ -473,7 +419,6 @@ export function shoreIsland(seed:number,mode:Coast,feature:number,major:boolean)
       m.shelf(x,-.86,z,.46+r()*1.29,length,side*length*(.19+.23*r()),2,i%5?14:0)
       if(i%4===0)m.shelf(x,-.42,z+3.71,1.11,1.42+.47*r(),-.4*side,1,14)
     }
-    if(major&&feature%2)m.gate(2,4.2,1.52,5.1,0,false)
   }else if(mode==='sails'){
     base(19,.72)
     const n=major?3:2
@@ -492,7 +437,6 @@ export function shoreIsland(seed:number,mode:Coast,feature:number,major:boolean)
     }
     if(major){
       m.city(-2.87*side,-.51,1.52,10.45,.64)
-      if(feature===4)m.gate(1.7,5.81,3.1,4.8,.29*feature,false)
     }
     m.harbor(0,1.74,2.77,.84,18)
   }else if(mode==='garden'||mode==='reef'){
@@ -509,12 +453,68 @@ export function shoreIsland(seed:number,mode:Coast,feature:number,major:boolean)
     for(let i=0;i<17;i++)m.tree((r()-.5)*14,1.31,1.86+r()*1.3,1.4*r()+.47)
   }else{
     base(22,.6)
-    m.gate(0,4.3,0,6.21,feature*.1,true)
-    m.tower(-5.71,1.81,1.27,5.15)
-    m.tower(5.71,1.81,1.27,5.15)
-    m.harbor(-2.1,1.23,2.3,.51,12)
+    const size=major?1.12:.72
+    if(feature%3!==1)m.arch(0,5.1+2.83*r(),size*(5.2+3.1*r()),-.3)
+    for(let i=0;i<13;i++){
+      const sign=i%2?1:-1
+      const height=(2.8+r()*5.17)*size
+      m.shelf(sign*(3.92+r()*5.1),-.93,r()*4-2,.94+r()*1.34,height,sign*r()*1.4,i%3)
+    }
+    if(major&&feature%5===1)m.tower(-4.83,1.52,.32,6.7)
   }
   return m.finish()
+}
+
+/** A refrain's melodic outline is carved into its columns, including the
+ * gaps between them. The waterfalls, shoals and their spray are generated
+ * together. The hands of the clock never move the mouths along the coast. */
+export function fallsIsland(seed:number,mode:Coast,form:Headland){
+  const m=new Island(seed),rand=m.rnd
+  const {height:h,peaks,breadth:w,mouths,side}=form
+  const outlets:V[]=[]
+  const crystal=mode==='glacier',ember=mode==='caldera'
+  const formId=crystal?14:ember?15:0
+  for(let i=0;i<peaks.length;i++){
+    const u=i/(peaks.length-1)
+    const note=peaks[i]
+    const x=(u-.5)*29
+    const z=-3.29-rand()*3.5
+    const height=h*(.37+1.23*note)*(.77+.35*Math.sin(Math.PI*u))
+    const lean=side*(.8+note)*(crystal?2.45:.73)
+    m.shelf(x,-.97,z,2.19+rand()*1.34,height+1.4,lean,crystal||ember?2:1,crystal?14:0)
+    for(let n=0;n<3;n++){
+      const dx=x+(rand()-.5)*4.91
+      const size=height*(.45+.73*rand())
+      m.shelf(dx,-.86,z+rand()*3,1.11+rand()*.78,size+1.04,lean*.86,2,n===1?formId:0)
+    }
+    if(mode==='city'){
+      for(let j=0;j<3;j++)m.city(x+lean+(rand()-.5)*2.77,.53*height,z,3.5+.81*height*rand(),.59+rand()*.28)
+    }else if(mode==='garden'||mode==='reef'){
+      m.bloom(x+lean,.95*height,z+.17,1.8+4.3*rand(),6+Math.floor(rand()*5))
+    }else if(mode==='sails'&&i%3===1)m.sail(x+lean,.81*height,z,3.7+4.4*note,side)
+  }
+  if(mode==='arches')m.arch(-side*10.6,6.34+.63*w,7.8+4.55*rand(),-.92)
+  const mouth=(x:number,height:number,z:number,r:number,voice:number)=>{
+    m.cataract(x,height,z,r,voice)
+    for(const dir of [-1,1]){
+      const px=x+dir*1.53*r
+      m.shelf(px,-1,z-.51,1.47+.61*rand(),height*(.91+.49*rand()),.68*dir,1)
+      for(let j=0;j<4;j++)m.shelf(px+dir*rand()*1.6,-.84,z+rand()*1.95,.49+.47*rand(),
+        height*(.24+.61*rand()),.72*dir,2,j===1?formId:0)
+    }
+    outlets.push([x,r,z+2.56])
+  }
+  mouth(1.6*side,h,2.6,w,1)
+  if(mouths>1)mouth(9.1*side,h*(.45+.36*peaks[6]),1.25,w*.51,2)
+  if(mouths>2)mouth(-5.8*side,h*(.53+.32*peaks[2]),.72,w*.48,3)
+  for(let i=0;i<41;i++){
+    const x=(rand()-.5)*37.5
+    const z=rand()*6.6-1.6
+    m.shelf(x,-1.2,z,.79+rand()*1.42,1.46+rand()**2*4.68,side*(rand()-.5)*1.8,i%2,i%7?0:formId)
+  }
+  const geo=m.finish()
+  geo.userData.outlets=outlets
+  return geo
 }
 
 /** Narrow stacks in the mist and occasional fractured rock in the shallows.

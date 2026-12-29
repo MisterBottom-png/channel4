@@ -3,6 +3,7 @@ import type { Course } from '../course.ts'
 import { clamp, lerp, randomStream, smooth } from '../math.ts'
 import { average, indexAt, sample } from '../music/curves.ts'
 import { beatMix, lockAt } from '../music/timing.ts'
+import { dynamics } from '../dynamics.ts'
 import { landmarks } from './staging.ts'
 import { worldFor, type Coast } from './world.ts'
 
@@ -16,12 +17,30 @@ export function depthRanges(distance:number){
   ]
 }
 
+/** The same refrain retains its headland silhouette. A new performance
+ * reshapes every column from pitch and energy sampled within the phrase. */
+export type Headland={peaks:number[]; height:number; breadth:number; mouths:number; side:number}
+
+function headland(c:Chart,start:number,stop:number,voice:ReturnType<typeof dynamics>){
+  const n=9
+  const peaks=Array.from({length:n},(_,i)=>{
+    const t=lerp(start,stop,(i+.5)/n)
+    return clamp(.48+.25*voice.line(t)+.16*voice.weight(t)+.13*voice.rush(t)+.08*voice.voice(t))
+  })
+  const weight=average(c.bass,start,stop)
+  const colour=average(c.centroid,start,stop)
+  const melody=average(c.contour,start,stop)
+  return {peaks,height:9.1+4.3*colour+2.6*weight+melody*1.7,
+    breadth:1.75+1.52*weight+.63*colour,mouths:clamp(1+Math.floor(1.59*weight+1.45*colour),1,3),
+    side:peaks[1]+peaks[2]>peaks[6]+peaks[7]?1:-1}
+}
 export interface IslandSite {
   /** x is the actual anchor. crossing is its projection onto the ride axis. */
   x:number; crossing:number; t:number; section:number; depth:number
   coast:Coast; variant:number; seed:number; yaw:number; scale:number
   height:number; breadth:number; sharpness:number; melody:number; altitude:number
-  layer:'foreshore'|'near'|'offshore'|'stacks'|'air'
+  layer:'foreshore'|'near'|'offshore'|'stacks'|'falls'
+  headland?:Headland
 }
 
 function localSpacing(c:Chart,start:number,end:number){
@@ -51,7 +70,7 @@ function design(c:Chart,course:Course) {
     const sharpness=clamp(.76*edge+.24*average(c.centroid,p.start,p.end)+.46*(edge-w.signature.edge))
     const spacing=localSpacing(c,p.start,p.end)
     return {start,end,from:p.start,to:p.end,index:i,energy,melody,height,sharpness,spacing,
-      coast:p.habitat,blend:p.blend,launch:p.launch}
+      coast:p.habitat,blend:p.blend,launch:p.launch,motif:p.motif,visit:p.visit}
   })
   // Inverse of the existing course and current. Include exact section
   // endpoints and keep lookup independent of the order of subsequent seeks.
@@ -76,59 +95,95 @@ function design(c:Chart,course:Course) {
     return clamp(.74+.41*energy+.36*note*(.6+.4*voice)+.15*(sharp-w.signature.edge),.56,1.42)
   })
   const sites:IslandSite[]=[]
-  for(const [channel,layer] of (['offshore','near','air'] as const).entries()){
-    const near=layer==='near',air=layer==='air'
+  const voice=dynamics(c)
+  const forms=new Map<number,Headland>()
+  const repeated=new Set(sections.filter(s=>s.visit>0).map(s=>s.motif))
+  const falls:IslandSite[]=[]
+  const phrases=c.phrases
+  let last=-Infinity
+  // Keep the outside bend open through a quiet verse. Look ahead for
+  // recurrent phrases and major releases, so an incidental note cannot
+  // steal the space occupied by the next chorus.
+  for(const s of sections){
+    const motif=s.motif
+    const entrance=s.launch||repeated.has(motif)
+    const phrasesHere=phrases.filter(p=>p.start>=s.from&&p.start<s.to)
+    const stop=phrasesHere.find(p=>p.end>s.from+1.5)?.end??s.to
+    const anchors=[{t:s.from,end:Math.min(stop,s.to),priority:entrance},
+      ...phrasesHere.filter(p=>p.start-s.from>6).map(p=>({t:p.start,end:p.end,priority:false}))]
+    const next=sections[s.index+1]
+    for(const [j,a] of anchors.entries()){
+      const {t,priority}=a
+      if(t>=c.duration-1.6||a.end-t<.25)continue
+      const liftSoon=next&&(next.launch||repeated.has(next.motif))&&next.from-t<8.8
+      const drive=.64*voice.weight(t+.9)+.36*voice.rush(t+.61)
+      if(!priority&&(t-last<13.7||liftSoon||drive<-.32||s.energy<.15))continue
+      if(priority&&t-last<4.2)continue
+      // Only a reprise of the same phrase reuses the carved shape.
+      const id=Math.imul(motif+1,0x54835b)^Math.imul(j+1,0x9e3779b1)
+      if(!forms.has(id))forms.set(id,headland(c,t,Math.min(t+8.8,a.end),voice))
+      const form=forms.get(id)!
+      const seed=(w.seed^id^0x3826bc5)>>>0
+      const rand=randomStream(seed)
+      const depth=54+rand()*19+4*voice.voice(t+.4)+.153*s.visit
+      const crossing=course.worldPosition(t)
+      const height=clamp(.84+.19*drive+.25*Number(priority)+.16*s.sharpness,.78,1.36)
+      const breadth=clamp(.94+.16*voice.weight(t)+.17*rand(),.87,1.21)
+      const x=crossing+14+.32*depth
+      falls.push({layer:'falls',x,crossing,t,depth,coast:w.coast,section:s.index,variant:motif,
+        seed,scale:1.03+.23*rand(),yaw:.33*(rand()-.5)+.095*voice.line(t+.27),headland:form,
+        sharpness:s.sharpness,melody:s.melody,height,breadth,altitude:0})
+      last=t
+    }
+  }
+  sites.push(...falls)
+  for(const [channel,layer] of (['offshore','near'] as const).entries()){
+    const near=layer==='near'
     const rand=randomStream(w.seed^Math.imul(channel+19,0x7371ee7b))
-    let portal=-Infinity,vent=-Infinity,previous:Coast|undefined
+    let vent=-Infinity
     const put=(crossing:number,section:number,ordinal:number)=>{
       const part=sections[section],t=timeAt(crossing)
-      const depth=air?49+rand()*99:near?26+rand()*19:65+rand()*39
+      const depth=near?31+rand()*16:74+rand()*32
       const energy=average(c.energy,t-.85,t+.85)
       const melody=average(c.contour,t-.71,t+.71)
       const sharpness=clamp(.52*part.sharpness+.48*average(c.roughness,t-.64,t+.64))
-      const weight=clamp(part.blend+.18*(energy-w.signature.volume),.08,.87)
-      let coast=rand()<weight?part.coast:w.coast
-      if(ordinal===0&&!near&&!air&&part.blend>.29)coast=part.coast
-      else if(previous===coast&&rand()<.42)coast=w.order[1+Math.floor(rand()*2)]
-      previous=coast
-      const draw=Math.floor(rand()*32)
-      let variant=draw
-      if(!air){
-        if(coast==='arches'||coast==='city'){
-          if(!near&&crossing-portal>312&&(coast==='city'||draw%4===0)){
-            variant=4
-            portal=crossing
-          }else if(variant%4===0)variant++
-        }
-        if(coast==='caldera'){
-          if(!near&&crossing-vent>188){variant=3;vent=crossing}
-          else variant=1
-        }
-      }else variant=rand()<(coast==='city'||coast==='arches'?.16:.53)?3:draw%3
-      // Only a bounded set of high-detail specimens is retained. The position,
-      // angle and proportions of each placement depend on this exact passage.
-      const family=air?variant:coast==='arches'?variant%4:coast==='city'?+(variant===4):
-        coast==='caldera'?+(variant%3===0):coast==='glacier'?variant%2:0
-      const id=w.order.indexOf(coast)
-      const sampleId=family*3+Math.floor(rand()*(air?2:3))
-      const seed=(w.seed^Math.imul(113+channel*288+id*31+sampleId,0x9e3779b1))>>>0
-      const scale=air?.8+.95*rand():near?.55+.38*rand():.93+.63*rand()
-      const height=clamp(.62*part.height+.38*(.58+.74*energy)+
-        .2*melody+.19*(rand()-.5)+.22*(sharpness-.36),.5,1.42)
-      const breadth=(1.16-.37*sharpness)*(.92+.17*rand())
-      const yaw=.86*(rand()-.5)
-      const altitude=air?7.2+(.053+.077*rand()+.027*melody)*(24+depth):0
+      const coast=w.coast
+      // The order of silhouettes within a refrain repeats. Their relative
+      // mass and inclination reflect the sound at this particular visit.
+      const motif=ordinal<0?rand()*127:part.motif*47+ordinal
+      const shape=randomStream(w.seed^Math.imul(motif+13,0x6c8e9cf5+channel))
+      let variant=Math.floor(shape()*32)
+      if(coast==='caldera'){
+        if(!near&&crossing-vent>310){variant=3;vent=crossing}
+        else variant=1
+      }
+      const seed=(w.seed^Math.imul(113+channel*288+variant,0x9e3779b1))>>>0
+      const scale=near?.59+.26*shape():1.01+.41*shape()
+      const height=clamp(.48*part.height+.36*(.58+.74*energy)+.17*melody+
+        .23*voice.weight(t)+.12*voice.line(t)+.22*(sharpness-.36),.47,1.41)
+      const breadth=(1.16-.37*sharpness)*(.92+.17*shape())
+      const yaw=.73*(shape()-.5)+.18*melody
       sites.push({x:crossing+8+.365*depth,crossing,t,depth,coast,section,layer,variant,
-        seed,scale,yaw,sharpness,melody,height,breadth,altitude})
+        seed,scale,yaw,sharpness,melody,height,breadth,altitude:0})
     }
-    const factor=air?1.64:near?1.35:1
+    const factor=near?1.87:1.16
     for(let d=-340;d<0;d+=factor*96)put(d,0,-1)
     for(const s of sections){
-      const count=Math.max(air&&s.end-s.start<59?0:1,Math.round((s.end-s.start)/(s.spacing*factor)))
+      const count=Math.max(near?0:1,Math.round((s.end-s.start)/(s.spacing*factor)))
       const step=(s.end-s.start)/Math.max(count,1)
       for(let j=0;j<count;j++){
-        const placement=(near?.67:air?.48:.35)+.32*(rand()-.5)
-        put(s.start+step*(j+placement),s.index,j)
+        const placement=(near?.75:.39)+.27*(rand()-.5)
+        const proposed=s.start+step*(j+placement)
+        // Pull the site toward a nearby attack in its own portion of the phrase.
+        let anchor=proposed,score=-Infinity
+        for(let i=-5;i<=5;i++){
+          const m=proposed+i*step*.041
+          if(m<s.start+j*step||m>=s.start+(j+1)*step)continue
+          const t=timeAt(m)
+          const strength=.43*sample(c.onset,t)+.34*sample(c.expression,t)+.23*sample(c.energy,t)-.013*Math.abs(i)
+          if(strength>score){anchor=m;score=strength}
+        }
+        put(anchor,s.index,j)
       }
     }
     for(let d=length+63;d<length+660;d+=factor*93)put(d,sections.length-1,-1)
@@ -144,7 +199,7 @@ function design(c:Chart,course:Course) {
       const part=sections[i],t=timeAt(d)
       const depth=close?14+rand()*5.1:119+rand()*18
       const crossing=d
-      const coast=part.blend>rand()?part.coast:w.coast
+      const coast=w.coast
       const variant=Math.floor(rand()*7)
       const seed=(w.seed^Math.imul((close?5231:9284)+variant,0x243f6a89))>>>0
       const sharpness=part.sharpness
@@ -157,7 +212,12 @@ function design(c:Chart,course:Course) {
   }
   const features=landmarks(c,course,w)
   // Leave the main silhouette room to unfold against the sky.
-  const placed=sites.filter(a=>a.layer!=='air'||!features.some(q=>Math.abs(a.x-q.x)<55))
+  const placed=sites.filter(a=>a.layer==='falls'||a.layer==='stacks'||!falls.some(q=>
+    Math.abs(a.crossing-q.crossing)<(a.layer==='offshore'?38:49)))
+  for(const q of features){
+    const site=falls.find(z=>Math.abs(z.t-q.time)<.35)
+    if(site?.headland){q.x=site.x;q.depth=site.depth;q.y=site.headland.height*site.height*site.scale}
+  }
   return {length,ranges,sections,landmarks:features,sites:placed,ridge:{x,times,height:ridge}}
 }
 

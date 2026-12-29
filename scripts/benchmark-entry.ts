@@ -31,7 +31,7 @@ async function runFile(quick=false,exportChart=false){
   const intervals=crests.slice(1).map((t,i)=>t-crests[i])
   let skipping=false,priorAir=0
   let drift=0,air=0
-  const apex=(r:Ride,n=0)=>r.grounded?r.course.at(r.x).slope<0:r.vy<n
+  const apex=(r:Ride,n=0)=>r.referenceDive?.(n)??(r.grounded?r.course.at(r.x).slope<0:r.vy<n)
   const rng=randomStream(72881)
   let press=false
   const policies:Record<string,(r:Ride)=>boolean>={
@@ -131,7 +131,7 @@ async function runFile(quick=false,exportChart=false){
     bars:chart.bars.map(b=>[b.start,b.end,b.meter.numerator+'/'+b.meter.denominator]),
     phrases:phrases.map(p=>p.start),sections:sections.map(s=>s.start),form:sections.map(s=>s.label),harmonic:phrases.filter(s=>s.harmonicConfidence).map(s=>s.start),
     launches,triggers,cues:chart.cues,crests,links:dynamics,passes,
-    checked:plan.checked,policies:policiesDetail,intervals,controls:{presses,releases,airtimes},regularGrid:plan.regularGrid,guards:plan.guards,
+    checked:plan.checked,valleys:plan.valleys,policies:policiesDetail,intervals,controls:{presses,releases,airtimes},regularGrid:plan.regularGrid,guards:plan.guards,
     smoothing:plan.smoothing,...plan.audit,play,air,drift
   }
 }

@@ -4,6 +4,8 @@ uniform vec4 profile; // grid origin, spacing, last texel, camera footprint
 uniform vec3 frustum; // tangent of half the horizontal FOV, yaw, vertical exaggeration
 uniform float time;
 uniform float energy;
+uniform vec4 coastalTone;
+uniform vec4 coastalFront;
 uniform float beat;
 uniform float frequencies[16];
 uniform float bass;
@@ -34,7 +36,7 @@ void main() {
   float x=cameraPosition.x+ray*(cameraPosition.z+depth);
   float wx=x+travel;
   vec2 point=vec2(wx,-depth);
-  vec4 coast=shoreAt(point);
+  vec4 coast=shoreAt(vec2(x,-depth));
   float beach=1.-smoothstep(.0,10.3,coast.x);
   float d=max(.0,depth),f=max(.0,-depth);
   // The contact cross-section follows the exact physics curve. Bend and
@@ -58,7 +60,8 @@ void main() {
     bendSlope=strength*(.3384*cos(turn)-.2736*cos(undertow)+.18)
           -drift*1.57895*clamp(f/3.8,.0,1.)*max(.0,1.-f/3.8);
   }
-  vec4 lip=curve(x+bend);
+  vec4 lip=curve((x+bend)/routeFrame.z);
+  lip.y/=routeFrame.z;
   vRoll=clamp(.17+.37*lip.w+.31*lip.z,.0,1.);
   float ys=mix(frustum.z,1.,smoothstep(.0,60.,d));
   lip.xy*=ys;
@@ -92,7 +95,8 @@ void main() {
   chop*=amp*rise;
   vec3 crossSea=swellAt(point,time);
   float waves=smoothstep(.0,19.,d)*(1.-.81*smoothstep(50.,238.,d))*(1.-smoothstep(235.,455.,d));
-  crossSea*=waves*(.89+(.19*energy+.082*anticipation)*intensity);
+  float seaBeat=mix(coastalFront.x,coastalFront.y,smoothstep(.0,63.,d));
+  crossSea*=waves*(.77+(.22*energy+.33*coastalTone.x+.116*anticipation+.116*seaBeat)*intensity);
   float trim=sin(7.7*wx-.86*time)+.45*sin(15.7*wx+1.8*time);
   float y=(lip.x-shelf)*heightScale+chop.x+crossSea.x+trim*.009*heightScale*rise+flutter-frontDrop;
   float sx=lip.y*heightScale*(1.+.31*spread*cos(swirl))+chop.y+crossSea.y;

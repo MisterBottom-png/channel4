@@ -29,7 +29,14 @@ export function weather(world:World,sources:Source[],ocean:Ocean){
   for(const {mesh,span,coast,vent} of sources){
     const {x,z}=mesh.position
     const s=mesh.scale.x
-    if(vent){
+    const outlets=mesh.geometry.userData.outlets as [number,number,number][]|undefined
+    if(outlets){
+      mesh.updateMatrix()
+      for(const [x,r,z] of outlets){
+        const p=new T.Vector3(x,0,z).applyMatrix4(mesh.matrix)
+        put(p.x,.17,p.z,span,7,48,.67*r*s)
+      }
+    }else if(vent){
       if(!mesh.geometry.boundingBox)mesh.geometry.computeBoundingBox()
       const h=mesh.geometry.boundingBox!.max.y*mesh.scale.y
       put(x+s,h-.33*s,z,span,0,31,s)

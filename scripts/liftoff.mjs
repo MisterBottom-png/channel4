@@ -53,7 +53,7 @@ async function run(path){
       const r=new Ride(verified),sum=stats[test]
       let active=false,boosted=false,tap=false,start=-1,id='',rng
       for(let k=1;k<=c.duration*60;k++){
-        let dive=r.grounded?r.course.at(r.x).slope<0:r.vy<0
+        let dive=r.referenceDive?.()??(r.grounded?r.course.at(r.x).slope<0:r.vy<0)
         if(active){
           const t=r.time-start
           if(test==='held')dive=true

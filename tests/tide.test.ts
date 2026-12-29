@@ -103,7 +103,7 @@ test('A musical lift leaves a full downhill landing zone even on early and held 
   }
 })
 
-test('Automatic lifts do not award a combo to a continuously held button',()=>{
+test('A marked ramp requires a deliberate release. A held button earns nothing',()=>{
   const chart=steady(135,184,5)
   for(let t=6;t<178;t+=16)chart.sections.push({...chart.sections[0],start:t,launch:true})
   const c=preflight(chart)
@@ -111,13 +111,16 @@ test('Automatic lifts do not award a combo to a continuously held button',()=>{
   for(const pressed of [false,true]){
     const r=new Ride(c)
     r.advance(c.duration,pressed)
-    assert.equal(r.events.filter(e=>e.type==='drop').length,11)
+    assert.equal(r.course.lifts.length,11)
+    assert.equal(r.events.filter(e=>e.type==='drop').length,0)
     assert.equal(r.bestChain,0)
     assert.equal(r.score,0)
     assert.ok(r.grounded||r.height>=0)
   }
   const rider=new Ride(c)
   for(let i=1;i<=c.duration*60;i++)rider.advance(i/60,ideal(rider))
+  assert.equal(rider.liftoffs,11)
+  assert.equal(rider.liftLandings,11)
   assert.equal(rider.misses,0)
   assert.ok(rider.bestChain>=30&&rider.score>10000)
 })

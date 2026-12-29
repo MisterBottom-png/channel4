@@ -459,8 +459,8 @@ function renderRide(dt:number) {
   if(active) {
     const anchor=world.project(0,ride.y*(world.lastView?.vertical??1)+3.6)
     for(const cue of events) {
-      if(ride.time-cue.at>.39)continue
-      sound.effect(cue.type)
+      if(cue.type==='airtime'||ride.time-cue.at>.39)continue
+      sound.effect(cue.type,!!cue.landingBonus)
       flash(cue,anchor.x,anchor.y,ride.multiplier,reduced)
     }
     sound.surf(ride.worldSpeed,ride.grounded,ride.diving)

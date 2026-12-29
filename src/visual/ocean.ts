@@ -65,6 +65,7 @@ export interface View {
   worldPerPixel:number
   reduced:boolean
   boost:number
+  flight:number
   pulse:number
   time:number
   yaw:number
@@ -104,12 +105,13 @@ export class Ocean {
     shoreMap:{value:null as T.Texture|null},shoreRadius:{value:12},waterline:{value:datum},
     shorePages:{value:[] as T.Vector2[]},shoreBand:{value:[] as T.Vector4[]},barAccent:{value:0},tension:{value:0},lift:{value:0},
     anticipation:{value:0},melodic:{value:0},
+    flight:{value:new T.Vector4()},ramp:{value:new T.Vector4()},
     occasion:{value:new T.Vector4()},landmark:{value:new T.Vector3()},
-    frequencies:{value:new Float32Array(BANDS.length)},
+    frequencies:{value:new Float32Array(BANDS.length)},songLine:{value:this.music.skyline},
     refraction:{value:this.refraction.texture},screen:{value:new T.Vector2()},
     noiseMap:{value:noiseTexture()},pixel:{value:1},sunDirection:{value:new T.Vector3()},
     reflection:{value:this.mirror.texture},mirrorView:{value:new T.Matrix4()},profileMap:{value:this.curve},
-    profile:{value:new T.Vector4()},frustum:{value:new T.Vector3()},
+    routeFrame:{value:new T.Vector3()},profile:{value:new T.Vector4()},frustum:{value:new T.Vector3()},
     time:{value:0},travel:{value:0},aspect:{value:1},horizon:{value:.49},energy:{value:.6},bass:{value:0},
     beat:{value:0},treble:{value:0},bloom:{value:0},riderHeight:{value:0},night:{value:0},
     zenith:{value:new T.Color()},midSky:{value:new T.Color()},horizonColor:{value:new T.Color()},
@@ -185,14 +187,20 @@ export class Ocean {
     const {width:w,vertical:ys}=frame
     const cue=frame.stage
     u.occasion.value.set(cue.gather,cue.release,cue.age,cue.strength)
-    u.landmark.value.set(cue.x-r.worldX,cue.y,cue.z)
+    const age=frame.time-r.lastDrop,land=frame.time-r.lastLiftLand
+    const flash=frame.reduced?0:smooth(0,.115,age)*(1-smooth(.16,1.22,age))
+    u.flight.value.set(frame.flight,flash,Math.min(8,age),frame.reduced?10:Math.min(10,land))
+    u.landmark.value.set((cue.x-r.routeX-24)*r.stretch+24,cue.y,cue.z)
     u.time.value=frame.time
     u.coastalPhrase.value=this.music.read(r.chart,frame.time,beat,frame.reduced).contour
     u.coastalMotion.value=frame.reduced?0:1
     u.coastalTime.value=frame.time
     readSpectrum(r.chart.spectrum,frame.time,u.frequencies.value)
     u.travel.value=r.worldX
-    this.jets?.follow(r.worldX)
+    // The musical atlas is fixed in score distance. Convert it back to
+    // metres in every pass, including the coast cut and its breaking foam.
+    u.routeFrame.value.set(r.routeX,r.stretch,r.waveScale)
+    this.jets?.follow(r.routeX)
     u.beat.value=frame.pulse
     u.bass.value=beat.bass
     u.energy.value=beat.energy
@@ -222,7 +230,7 @@ export class Ocean {
     u.tint.value=lerp(a.tint,b.tint,mix)+u.intensity.value*(beat.contour*.075-beat.tension*.098+beat.anticipation*.12)
     u.weather.value.set(lerp(a.level,b.level,mix),lerp(a.bright,b.bright,mix),habitat.signature.sharpness,habitat.signature.balance)
     u.tideProgress.value=r.time/r.chart.duration
-    u.wind.value=frame.reduced?0:smooth(14,32,r.worldSpeed)
+    u.wind.value=frame.reduced?0:smooth(18.5,40,r.worldSpeed)
     for (const key of ['surf','deep','glint','zenith','midSky','keyLight','horizonColor'] as const)
       u[key].value.lerpColors(a[key],b[key],mix)
     // Sample the same moving knots used for collisions. The profile lives

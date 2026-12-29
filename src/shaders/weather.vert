@@ -8,7 +8,7 @@ uniform float coastalPhrase;
 uniform float coastalMotion;
 uniform float coastalBands[16];
 uniform float time;
-uniform float travel;
+uniform vec3 routeFrame;
 uniform float barAccent;
 uniform float lift;
 uniform float anticipation;
@@ -36,10 +36,11 @@ void main(){
   }
   // Only free atmospheric motes recycle. Crater and island sources
   // stay at their one absolute position for the entire recording.
-  p.x-=travel;
+  p.x-=routeFrame.x;
   if(span<180.)p.x=mod(p.x+.5*span,span)-.5*span;
+  else p.x=(p.x-24.)*routeFrame.y+24.;
   if(abs(p.x)>790.){gl_Position=vec4(3.,3.,3.,1.);gl_PointSize=1.;return;}
-  float period=kind<.5?6.4:kind<1.5?1.66:kind<2.5?5.7:kind<3.5?6.7:8.5;
+  float period=kind>6.5?1.54:kind<.5?6.4:kind<1.5?1.66:kind<2.5?5.7:kind<3.5?6.7:8.5;
   float tau=time*(.72+.28*intensity);
   float q=fract(source.w+tau*(.81+.42*c)/period);
   float phase=6.283185*(d+.64*q);
@@ -83,6 +84,12 @@ void main(){
     col=mix(surf,glint,c)+.36*coastalTone.z*intensity;
     size=1.1+1.42*c;
     opacity=.76;
+  }else if(kind>6.5){
+    float toss=1.+.54*accent+.53*coastalTone.x*coastalMotion;
+    p+=scale*vec3((a-.5)*(3.1+q*2.7)+.12*sway, q*(1.3+b*2.3)*toss-.93*q*q,.52*d+q*1.6);
+    col=mix(surf,vec3(.87,.968,1.),.56+.31*c);
+    size=.57+.64*d+.88*q;
+    opacity=(.21+.34*b)*(.7+.24*accent);
   }else{
     p+=scale*vec3((a-.5)*9.+2.73*sway,2.1*cos(phase)+2.6*b+q*(4.1+coastalPhrase*1.7*coastalMotion),d*3.);
     col=mix(keyLight,surf,c)+.23*breath;

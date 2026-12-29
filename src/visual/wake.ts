@@ -114,19 +114,20 @@ export class AirTrail {
     this.color(index)
     this.clock.value=r.time
     this.power.value=(1.61+.82*v.boost+.2*v.pulse)*(v.reduced?.56:1)
-    const limit=Math.min(SEGMENTS,Math.round((48+v.boost*25)*(v.reduced?.62:1)))
+    const lift=r.lifting?v.flight:0
+    const limit=Math.min(SEGMENTS,Math.round((48+v.boost*25+35*lift)*(v.reduced?.62:1)))
     let count=0
     while(count<Math.min(limit,r.history.count) && !r.history.recent(count).grounded)count++
-    const width=.53*size*(1+.48*v.boost)
+    const width=.53*size*(1+.48*v.boost+.83*lift+.23*r.momentum)
     for(let i=0;i<count;i++){
       const m=r.history.recent(i)
       const u=i/Math.max(1,count-1)
-      const angle=Math.atan(Math.tan(m.angle)*v.vertical)
-      const progress=m.trickTime<.72?clamp(m.trickTime/.72):0
+      const angle=Math.atan(Math.tan(m.angle)*v.vertical/r.waveScale)
+      const progress=!v.reduced&&m.trickTime<.72?clamp(m.trickTime/.72):0
       point.set(-1.658,-1.117,.064).applyQuaternion(trickTurn(index,progress,turn))
       point.y+=1.02
       point.multiplyScalar(size).applyEuler(pitch.set(-.04,-.069,angle,'ZXY'))
-      point.x+=m.x-r.x
+      point.x+=(m.x-r.x)*r.waveScale
       point.y+=m.y*v.vertical+.397*size+.045*Math.sin(m.time*9.3)
       point.z+=.15
       if(i===0)this.flare.position.copy(point)
