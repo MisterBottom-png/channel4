@@ -50,6 +50,12 @@ async function check(kind){
   p.on('request',req=>{if(/^https?:/.test(req.url())&&new URL(req.url()).origin!==origin)rejected.push(req.url().slice(0,64))})
   await p.addInitScript(()=>{
     window.charts=[]
+    window.sourceStops=0
+    const stop=AudioBufferSourceNode.prototype.stop
+    AudioBufferSourceNode.prototype.stop=function(...args){
+      if(!this.loop)window.sourceStops++
+      return stop.apply(this,args)
+    }
     window.Worker=class extends Worker{
       constructor(...params){
         super(...params)
@@ -64,7 +70,7 @@ async function check(kind){
   const pick=async css=>p.locator(css)[touch?'tap':'click']()
   const shown=async css=>p.waitForSelector(css,{state:'visible'})
   const snap=async name=>{if(out)await p.screenshot({path:join(out,kind+'-'+name+'.png'),animations:'disabled'})}
-  const named=async title=>p.waitForFunction(title=>document.getElementById('track-title').textContent===title&&!document.getElementById('start').disabled,title)
+  const named=async title=>p.waitForFunction(title=>document.getElementById('track-title').textContent===title&&!document.getElementById('ride').disabled,title)
   const chart=()=>p.evaluate(()=>window.charts.at(-1))
   const send=async(sound,name='Local take')=>p.setInputFiles('#audio-file',{name:name+'.wav',mimeType:'audio/wav',buffer:sound})
   const done=async()=>p.waitForSelector('#overlay[hidden]',{state:'attached'})
@@ -78,10 +84,9 @@ async function check(kind){
       if(engine!=='webkit')await context.setOffline(true)
     }
     const home=await chart()
+    assert.equal(home,undefined,'Browsing the menu must not start analysis')
     const firstWorld=await p.textContent('#destination strong')
     assert.equal(firstWorld,JSON.parse(file('assets/worlds.json'))[0].name)
-    assert.equal(home.bpm,128)
-    assert.equal(home.neural,true)
     await snap('home')
     const visibleControls=async selectors=>assert.deepEqual(await p.evaluate(css=>css.filter(s=>{
       const el=document.querySelector(s)
@@ -90,25 +95,35 @@ async function check(kind){
       const target=document.elementFromPoint(x+width/2,y+height/2)
       return !el.contains(target)||x<-.5||y<-.5||x+width>innerWidth+.5||y+height>innerHeight+.5
     }),selectors),[])
-    await visibleControls(['#start','#library','#rider-open','#help','#listen','#prev-pilot','#next-pilot','#settings','#mute','#your-music','#song-map'])
+    const focused=()=>p.evaluate(()=>document.activeElement?.id)
+    const setup=async()=>{
+      await shown('#setup')
+      await visibleControls(['#ride','#library','#listen','#prev','#next','#back','#try-trick',
+        ...[0,1,2].map(n=>'.rider[data-index="'+n+'"]')])
+      assert.equal(await p.locator('#song-map,#quick').count(),0)
+    }
+    const waiting=async()=>p.waitForFunction(()=>document.querySelector('#overlay[hidden]')&&
+      document.querySelector('#loading[hidden]')&&!document.querySelector('#ride').disabled)
+    await visibleControls(['#start','#settings','#mute'])
+    assert.deepEqual(await p.locator('#main-menu button').allTextContents().then(t=>t.map(x=>x.trim())),['Start ride','Settings'])
     const inputs=async value=>assert.equal(await p.getAttribute('#dive','aria-pressed'),String(value))
     if(kind==='desktop'||touch){
       console.log(kind,'testing settings and preview')
-      await pick('#next-pilot')
-      assert.equal(await p.getAttribute('#game','data-rider'),'1')
-      await pick('#rider-open')
-      if(touch){
-        await pick('.rider[data-index="2"]')
-        await pick('#rider-back')
-      }else{
-        await p.keyboard.press('ArrowRight')
-        assert.equal(await p.getAttribute('#game','data-rider'),'2')
+      if(touch)await pick('#settings')
+      else {
+        await p.keyboard.press('h')
+        await shown('#got-it')
+        assert.equal(await p.locator('#reduced,#sync-open').count(),0)
         await p.keyboard.press('Escape')
       }
-      assert.equal(await p.getAttribute('#game','data-rider'),'1')
-      await pick('#settings')
       await shown('#music-volume')
-      await visibleControls(['#music-volume','#effects-volume','#settings-done','#sync-open'])
+      await visibleControls(['#music-volume','#effects-volume','#settings-done','#sync-open','#help'])
+      await pick('#help')
+      await pick('#got-it')
+      assert.equal(await focused(),'help')
+      await pick('#sync-open')
+      await pick('#close')
+      assert.equal(await focused(),'sync-open')
       await p.evaluate(()=>{
         for(const [id,n] of [['music',68],['effects',47]]){
           const el=document.getElementById(id+'-volume')
@@ -127,31 +142,39 @@ async function check(kind){
       await pick('#reduced')
       await pick('#close')
       await done()
-      await pick('#listen')
-      await shown('#game.preview')
-      assert.equal(await p.textContent('#destination strong'),firstWorld)
-      await snap('preview')
-      if(touch)await pick('#listen')
+      await pick('#start')
+      await setup()
+      assert.equal(await focused(),'ride')
+      await pick('.rider[data-index="1"]')
+      if(touch)await pick('.rider[data-index="2"]')
+      else await p.keyboard.press('ArrowRight')
+      assert.equal(await p.getAttribute('#game','data-rider'),'2')
+      assert.equal(await p.textContent('#track-title'),'Afterglow')
+      await pick('#try-trick')
+      await snap('setup')
+      if(touch)await pick('#back')
       else await p.keyboard.press('Escape')
-      await shown('#pilot')
-      assert.equal(await p.locator('#game.preview').count(),0)
+      await shown('#main-menu')
+      assert.equal(await p.getAttribute('#game','data-rider'),'2')
+      await pick('#start')
+      await pick('#listen')
+      await shown('#listen[aria-label="Stop preview"]')
+      assert.equal(await p.textContent('#destination strong'),firstWorld)
+      assert.equal(await chart(),undefined)
+      await snap('preview')
+      await pick('#listen')
+      await shown('#listen[aria-label^="Preview song"]')
       console.log(kind,'preview stopped')
     }
-    await pick('#rider-open')
-    // The full-screen menu sections are absolutely positioned. Test the
-    // rendered roster rather than its zero-height grouping parent.
-    await shown('#riders')
-    await visibleControls(['#try-trick','#choose-rider','#rider-back','.rider[data-index="0"]','.rider[data-index="1"]','.rider[data-index="2"]'])
-    await pick('.rider[data-index="2"]')
-    await snap('hangar')
-    await pick('#try-trick')
-    await pick('#choose-rider')
-    assert.equal(await p.getAttribute('#game','data-rider'),'2')
-    console.log(kind,'library',home)
     if(kind==='desktop'){
       await p.keyboard.press('m')
       assert.equal(await p.getAttribute('#mute','aria-label'),'Unmute')
       await p.keyboard.press('m')
+      await p.keyboard.press('b')
+      await p.keyboard.press('l')
+      await shown('#browse')
+      await p.keyboard.press('Escape')
+      await setup()
       await pick('#library')
       assert.equal(await p.locator('[data-song]').count(),6)
       assert.equal(await p.locator('[data-song="3"] .scene-name').isVisible(),false,'Compact library must keep scenery labels off the title')
@@ -159,9 +182,19 @@ async function check(kind){
       assert.equal(await p.locator('.track-option img.cover').count(),6)
       await pick('[data-song="2"]')
       await named('Iron Tide')
-      assert.equal((await chart()).bpm,168)
+      await p.locator('#next').focus()
+      await p.keyboard.press('ArrowLeft')
+      await named('Paper Skies')
+      assert.equal(await p.getAttribute('#game','data-rider'),'2')
+      // All of these choices precede the same user gesture. Only the last
+      // song should be requested and receive a course.
+      await p.evaluate(()=>{for(const id of ['next','next','prev'])document.getElementById(id).click()})
+      await named('Iron Tide')
+      assert.equal(await p.evaluate(()=>window.charts.length),0)
       await p.keyboard.press('d')
       await shown('#song-plot')
+      assert.equal((await chart()).bpm,168)
+      assert.equal((await chart()).neural,true)
       await pick('[data-zoom="20"]')
       await pick('#map-next')
       await pick('#map-more')
@@ -181,8 +214,17 @@ async function check(kind){
       assert.equal(data.analysis.plan.reference.passes.length,(await chart()).passes)
       await p.keyboard.press('Escape')
       await done()
-      await pick('#start')
+      await setup()
+      await pick('#listen')
+      await shown('#game.preview')
+      await snap('course-preview')
+      const previousStops=await p.evaluate(()=>window.sourceStops)
+      await pick('#ride')
       await shown('#hud')
+      assert.equal(await p.textContent('#now-playing'),'Iron Tide')
+      assert.equal(await p.locator('#game.preview').count(),0)
+      assert.ok(await p.evaluate(()=>window.sourceStops)>previousStops)
+      assert.equal(await p.evaluate(()=>window.charts.length),1)
       await p.keyboard.down('Space')
       await inputs(true)
       await p.keyboard.press('Shift')
@@ -219,25 +261,26 @@ async function check(kind){
       console.log(kind,'keyboard/mouse/pause')
       await send(Buffer.from('invalid audio'),'Broken')
       await named('Iron Tide')
-      // Cancel neural work during a real file selection. Expect a verified,
-      // full-length spectral chart and no stale chart from the cancelled job.
+      await setup()
+      await shown('#notice')
+      // Cancelling a local analysis must leave its choice intact. Choosing
+      // another file after Back must prevent stale worker replies.
       await p.setInputFiles('#audio-file','tests/recordings/foundry.mp3')
-      await shown('#quick')
-      await p.evaluate(()=>document.querySelector('#quick').click())
       await named('foundry')
-      assert.equal((await chart()).neural,false)
-      assert.ok((await chart()).seconds>30)
-      console.log(kind,'quick',await chart())
+      await pick('#ride')
+      await shown('#loading')
+      await p.keyboard.press('Escape')
+      await setup()
+      await named('foundry')
     }
     if(touch){
-      await pick('#help')
-      await shown('#dialog')
-      await pick('#close')
-      await done()
       await p.setViewportSize({width:844,height:390})
+      await setup()
       await snap('landscape')
-      await pick('#start')
+      await pick('#ride')
       await shown('#hud')
+      assert.equal((await chart()).bpm,128)
+      assert.equal(await p.textContent('#now-playing'),'Afterglow')
       // Locator actionability checks wait for several WebGL frames. On a
       // software-rendered test machine those can outlast an entire song.
       // Locate the stable HUD buttons together and send real touch events.
@@ -265,7 +308,7 @@ async function check(kind){
       await p.evaluate(()=>Object.defineProperty(window,'WebAssembly',{value:undefined}))
       console.log(kind,'pads')
     }
-    if(single){
+    if(single||kind==='desktop'){
       const f=await p.evaluateHandle(([body])=>{
         const dt=new DataTransfer()
         const bytes=Uint8Array.from(atob(body),c=>c.charCodeAt(0))
@@ -278,10 +321,8 @@ async function check(kind){
       await f.dispose()
     }else await send(samples)
     await named('Local take')
-    const local=await chart()
-    assert.equal(local.neural,!touch)
-    assert.ok(Math.abs(local.seconds-5.1)<.01)
-    console.log(kind,'local',local)
+    await setup()
+    const prior=await p.evaluate(()=>window.charts.length)
     if(unavailable)await p.evaluate(()=>{
       window.realAudioContext=AudioContext
       window.AudioContext=class extends window.realAudioContext{
@@ -289,7 +330,12 @@ async function check(kind){
         resume(){return new Promise(()=>{})}
       }
     })
-    await pick('#start')
+    await pick('#ride')
+    await p.waitForFunction(n=>window.charts.length>n,prior)
+    const local=await chart()
+    assert.equal(local.neural,!touch)
+    assert.ok(Math.abs(local.seconds-5.1)<.01)
+    console.log(kind,'local',local)
     if(unavailable){
       await shown('[data-action="quiet"]')
       await snap('device')
@@ -347,9 +393,25 @@ async function check(kind){
     await pick('[data-action="restart"]')
     await p.waitForFunction(()=>window.restarted)
     await shown('#overlay[data-type="results"]')
+    assert.equal(await p.evaluate(()=>window.charts.length),prior+1)
     await pick('[data-action="home"]')
     await named('Local take')
     assert.equal(await p.evaluate(()=>JSON.stringify(localStorage).includes('Local take')),false)
+    if(kind==='desktop'){
+      await p.reload({waitUntil:'domcontentloaded'})
+      await named('Iron Tide')
+      assert.equal(await p.getAttribute('#game','data-rider'),'2')
+      assert.equal(await focused(),'start')
+      await p.keyboard.press('Enter')
+      assert.equal(await focused(),'ride')
+      await p.keyboard.press('Enter')
+      await shown('#hud')
+      assert.equal(await p.textContent('#now-playing'),'Iron Tide')
+      await p.keyboard.press('Escape')
+      await pick('[data-action="home"]')
+      await shown('#main-menu')
+      await waiting()
+    }
     if(single)assert.deepEqual(activity,['/'])
     if(kind==='desktop')assert.ok(activity.some(p=>p.endsWith('.wasm'))&&activity.some(p=>p.includes('small0-a'))&&activity.some(p=>p.includes('small0-b')))
     assert.deepEqual(rejected,[])

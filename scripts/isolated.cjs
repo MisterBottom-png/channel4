@@ -31,7 +31,8 @@ async function fixture(fn,opts){
     p.on('console',m=>{if(m.type()==='error')faults.push(m.text().slice(0,180))})
     await opts.before(p)
     await p.goto(origin+'/',{waitUntil:'domcontentloaded'})
-    await p.waitForSelector('#start:enabled')
+    await p.locator('#start').click()
+    await p.waitForSelector('#ride:enabled')
     if(opts.personal)await p.context().setOffline(true)
     console.log('Ready',await p.locator('#track-details').innerText())
     await fn(p)
@@ -39,4 +40,13 @@ async function fixture(fn,opts){
     assert.deepEqual(faults,[])
   }finally{await browser.close()}
 }
-module.exports={fixture,assert}
+// A deterministic capture needs the finished chart before starting its
+// controlled clock. D prepares that same course without starting audio.
+async function prepareCourse(p) {
+  await p.waitForSelector('#ride:enabled')
+  await p.keyboard.press('d')
+  await p.waitForSelector('#song-plot')
+  await p.keyboard.press('Escape')
+  await p.waitForSelector('#overlay[hidden]',{state:'attached'})
+}
+module.exports={fixture,assert,prepareCourse}

@@ -2,15 +2,16 @@
  * Exercise the shipped application with a controlled Web Audio clock. The
  * exported ride review is emitted by the game, with no simulation hooks.
  * Usage after npm run build: SOFTWARE=1 node scripts/controls.cjs [out.json] */
-const {fixture,assert}=require('./isolated.cjs')
+const {fixture,assert,prepareCourse}=require('./isolated.cjs')
 const {readFileSync,writeFileSync}=require('node:fs')
 
 async function check(p){
+  await prepareCourse(p)
   await p.evaluate(()=>{window.manual=true})
   await p.evaluate(()=>new Promise(r=>window.originalFrame(()=>window.originalFrame(r))))
   const pick=async s=>p.evaluate(s=>document.querySelector(s).click(),s)
   const ready=async s=>p.waitForFunction(s=>!!document.querySelector(s),s,{polling:100})
-  await pick('#start')
+  await pick('#ride')
   await ready('.in-ride #hud:not([hidden])')
   const seen=await p.evaluate(()=>{
     const results=[]

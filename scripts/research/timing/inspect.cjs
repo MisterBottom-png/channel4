@@ -31,7 +31,9 @@ fixture(async p=>{
   p.setDefaultTimeout(900000)
   const before=await p.evaluate(()=>{window.song=null;return Date.now()})
   await p.setInputFiles('#audio-file',file)
-  await p.waitForFunction(()=>window.song?.timing&&document.querySelector('#start:enabled'))
+  await p.waitForSelector('#ride:enabled')
+  await p.keyboard.press('d')
+  await p.waitForFunction(()=>window.song?.timing&&document.querySelector('#song-plot'))
   const sequence=await p.evaluate(()=>{
     const {timing,beats,plan}=window.song
     const j=timing.findIndex((s,i)=>s.mode==='transition'&&timing[i-1]?.mode==='free'&&timing[i+1]?.mode==='beat'&&
@@ -49,7 +51,6 @@ fixture(async p=>{
   const {entry,steady,free}=sequence
   assert.ok(sequence.neural&&!sequence.misses)
   console.log('Analyzed',sequence.at-before,'ms',entry)
-  await p.locator('#song-map').click()
   await p.locator('#map-more').click()
   await p.locator('[data-view="timing"]').click()
   assert.ok(await p.locator('#map-table tbody tr').count()>=3)
@@ -57,7 +58,7 @@ fixture(async p=>{
   await p.screenshot({path:join(out,'timing.png')})
   await p.keyboard.press('Escape')
   await p.waitForSelector('#overlay[hidden]',{state:'attached'})
-  await p.evaluate(()=>{window.stepping=true;window.frame=performance.now()+800;document.querySelector('#start').click()})
+  await p.evaluate(()=>{window.stepping=true;window.frame=performance.now()+800;document.querySelector('#ride').click()})
   await p.waitForSelector('#hud:visible')
   await p.evaluate(()=>new Promise(r=>window.next(()=>window.next(r))))
   const shots=[],center=(entry.start+entry.end)*.5

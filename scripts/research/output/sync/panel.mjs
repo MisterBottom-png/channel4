@@ -36,11 +36,12 @@ try{
   const screen=async tag=>p.screenshot({path:join(dir,tag+'.png'),animations:'disabled'})
   const saved=()=>p.evaluate(()=>localStorage.getItem('sundrift.1.syncMs'))
   const range=()=>p.locator('#sync-range').inputValue()
-  const open=async()=>{await p.keyboard.press('h');await click('#sync-open');await p.waitForSelector('#sync-range')}
+  const open=async()=>{await p.waitForSelector('#overlay[data-type=settings]');await click('#sync-open');await p.waitForSelector('#sync-range')}
   await p.keyboard.press('m')
   await p.keyboard.press('h')
-  await p.waitForSelector('#sync-open')
+  await p.waitForSelector('#got-it')
   await screen('help')
+  await click('#got-it')
   await p.locator('#sync-open').tap()
   assert.equal(await range(),'0')
   await click('#sync-test')
@@ -109,7 +110,7 @@ try{
   assert.equal(await range(),'0')
   await click('#sync-save')
   assert.equal(await saved(),'0')
-  await p.keyboard.press('h')
+  await p.waitForSelector('#overlay[data-type=settings]')
   await p.locator('#reduced').setChecked(true)
   await click('#sync-open')
   assert.equal(await p.locator('.sync-orbit i').first().isVisible(),false)

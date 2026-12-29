@@ -40,7 +40,11 @@ try{
     window.pending=[]
   })
   await p.goto(url)
-  await p.waitForSelector('#start:enabled')
+  await p.locator('#start').click()
+  await p.waitForSelector('#ride:enabled')
+  await p.keyboard.press('d')
+  await p.waitForSelector('#song-plot')
+  await p.keyboard.press('Escape')
   await c.setOffline(true)
   console.log('Ready')
   const {holds,beats,crests}=await p.evaluate(()=>{
@@ -62,7 +66,7 @@ try{
     if(at>0&&at<ref.duration)changes.push([at,'ShiftLeft',true],[at,'ShiftLeft',false])
   }
   changes.sort((a,b)=>a[0]-b[0])
-  await p.evaluate(()=>{window.playFrame=true;document.getElementById('start').click()})
+  await p.evaluate(()=>{window.playFrame=true;document.getElementById('ride').click()})
   await p.waitForSelector('#hud:visible')
   await p.waitForFunction(()=>window.pending.length>0,undefined,{polling:100})
   await p.evaluate(([steps,end])=>{

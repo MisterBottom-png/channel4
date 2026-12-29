@@ -1,7 +1,7 @@
 /** Capture frames, telemetry and a stereo mix from the real game.
  * Run after building. Capture rate must divide 60. Use an empty output
  * directory for each clip. See README for the argument order. */
-const {fixture,assert}=require('./isolated.cjs')
+const {fixture,assert,prepareCourse}=require('./isolated.cjs')
 const fs=require('node:fs')
 const personal=process.env.PERSONAL
 const src='../src/'
@@ -19,8 +19,9 @@ fixture(async(p)=>{
   if(trackIndex){
     await p.evaluate(()=>{window.chartAfterChange=null;document.querySelector('#library').click()})
     await p.evaluate(i=>document.querySelector('[data-song="'+i+'"]').click(),trackIndex)
-    await p.waitForFunction(()=>document.querySelector('#start:enabled')&&window.chartAfterChange&&window.chart===window.chartAfterChange)
   }
+  await prepareCourse(p)
+  if(trackIndex)assert.ok(await p.evaluate(()=>window.chartAfterChange&&window.chart===window.chartAfterChange))
   if(character)await p.evaluate(i=>document.querySelector('.rider[data-index="'+i+'"]').click(),character)
   let loaded
   if(personal){
@@ -44,7 +45,7 @@ fixture(async(p)=>{
   assert.ok(from+duration<=data.duration,"Clip ends after the track")
   await p.evaluate(async ()=>{
     window.t=performance.now()+900;window.manual=true
-    document.getElementById('start').click()
+    document.getElementById('ride').click()
   })
   await p.waitForSelector('#hud:visible')
   await p.evaluate(()=>new Promise(r=>window.originalFrame(()=>window.originalFrame(r))))
