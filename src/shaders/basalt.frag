@@ -1,5 +1,12 @@
+uniform vec3 keyLight;
+uniform vec3 midSky;
+uniform vec3 horizonColor;
+uniform vec3 zenith;
+uniform vec4 climate;
+uniform float barAccent;
 uniform float beat;
 uniform float energy;
+uniform float frequencies[16];
 uniform float time;
 uniform float night;
 uniform float intensity;
@@ -19,7 +26,8 @@ void main(){
   vec3 ray=vWorld-cameraPosition;
   float dist=length(ray);
   float nearSun=pow(max(.0,dot(normalize(ray),sunDirection)),8.);
-  float light=dot(n,normalize(vec3(.86,.43,.089)));
+  vec3 key=normalize(vec3(sunDirection.x,.28+sunDirection.y,sunDirection.z));
+  float light=dot(n,key);
   float reflection=max(.0,dot(n,vec3(-.2,-.8,.22)));
   float up=max(.0,n.y);
   float shadow=kind<7.5?penumbra(vWorld,.00189):.0;
@@ -32,7 +40,7 @@ void main(){
   float striation=.55*fracture+.32*geology+.13*grain;
   vec3 basalt=mix(vec3(.038,.037,.119),vec3(.183,.113,.291),.38+.27*light+.38*striation+.12*up);
   float lit=smoothstep(-.15,.84,light+(striation-.6)*.61);
-  vec3 sunshine=mix(vec3(1.,.361,.215),vec3(.38,.57,.97),night);
+  vec3 sunshine=mix(keyLight,horizonColor,.24);
   basalt+=sunshine*(.26+.52*striation)*lit*(.56+.44*nearSun)*(1.-shadow*.69);
   basalt+=.07*reflection*surf+.18*glint*up*striation;
   basalt+=sunshine*pow(rim,2.)*(.041+.42*lit)*(.67+.34*nearSun);
@@ -50,17 +58,44 @@ void main(){
     c=vec3(.085,.087,.211)+mix(surf,glint,.24)*intensity*(.67+.33*energy+.26*beat);
   }
   if(kind>7.5&&kind<8.5)c+=vec3(.113,.041,.086);
-  vec3 far=mix(vec3(.742,.314,.56),vec3(.209,.249,.564),night);
+  vec3 far=mix(horizonColor,midSky,.32);
   far+=sunshine*nearSun*.191;
   float haze=.71*(1.-exp(-dist*.00354));
   float mist=(.16+.42*smoothstep(83.,352.,dist))*exp(-max(.0,h)*.159);
-  if(kind>7.5) {
+  if(kind>7.5&&kind<8.5) {
     // At distance broad shapes and the light on the ridges replace fine grain.
-    c=vec3(.136,.071,.286)+.346*lit*sunshine+sunshine*.125*nearSun;
-    c+=sunshine*.18*pow(rim,2.)*max(.0,n.x);
+    c=zenith*.59+midSky*.11+.355*lit*sunshine+sunshine*.125*nearSun;
+    c+=sunshine*.18*pow(rim,2.)*max(.0,light);
     c*=.81+.22*up+.073*grain;
     haze=.7*smoothstep(100.,360.,dist)+.07;
     mist=(.33+.36*nearSun)*exp(-max(.0,h)*.13);
+  }
+  if(kind>8.5&&kind<9.5){
+    float edgeLight=pow(abs(dot(n,normalize(ray))),.69);
+    c=mix(glint,keyLight,.23*grain+.51*up)*(.59+.22*lit+.35*(1.-edgeLight));
+    c+=.18*glint*(grain+.46*beat);
+  }
+  if(kind>9.5&&kind<10.5)c=glint*(1.09+.32*beat)+.14;
+  if(kind>10.5&&kind<11.5){
+    float lava=noise2(vec2(vStone.x*6.8,vStone.y*2.7+time*2.6));
+    c=vec3(1.1,.19,.04)+vec3(.07,.55,.09)*lava*(.81+.47*beat);
+  }
+  if(kind>11.5&&kind<12.5){
+    vec2 grid=vec2((vStone.x+vStone.z)*4.6,h*4.9);
+    vec2 s=fract(grid);
+    float lamp=step(.49,noise2(floor(grid)+vec2(.5,.5)))*step(.26,s.x)*step(.42,s.y);
+    // Each group of towers follows a different frequency band.
+    int band=int(mod(floor(vStone.x*1.9+vStone.z),16.));
+    float level=frequencies[band];
+    float eq=1.-smoothstep(.0,.63,h-(2.+level*9.));
+    c=basalt*.59+midSky*up*.31+surf*pow(rim,2.)*.19;
+    c+=mix(glint,surf,level)*lamp*(.38+.35*beat+.66*mix(.44,eq,intensity));
+    c+=surf*.68*step(.929,fract(.63*h))*step(.78,noise2(vec2(.0,floor(.63*h))));
+  }
+  if(kind>12.5&&kind<13.5)c=mix(vec3(.86,.82,.78),keyLight,.32)*(.76+.3*lit)+.065*beat;
+  if(kind>13.5){
+    c=mix(midSky*.48,surf,.21+.52*lit+.23*up)*(.62+.52*grain);
+    c+=glint*striation*.25+vec3(.74,1.,1.)*(.44*pow(rim,2.6)+.19*up+.15*barAccent);
   }
   c=mix(c,far,clamp(haze+mist,.0,.887));
   c+=mix(glint,sunshine,.62)*(.068+nearSun*.11)*smoothstep(180.,387.,dist);

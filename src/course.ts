@@ -1,3 +1,4 @@
+import { Tide } from './flow.ts'
 import { beatIndex, type Chart } from './analysis.ts'
 import { clamp, lerp, randomStream, TAU } from './math.ts'
 import { knot, move, type Knot } from './swell.ts'
@@ -43,6 +44,7 @@ function shape(arc: Arc, x: number): Contact {
 export class Course {
   readonly arcs: Arc[] = []
   readonly chart: Chart
+  readonly tide:Tide
   readonly first: number
   private lastTimingArc = 0
   private readonly knots:Knot[]=[]
@@ -51,6 +53,7 @@ export class Course {
 
   constructor(chart: Chart) {
     this.chart = chart
+    this.tide = new Tide(chart)
     const {peaks}=chart.plan??terrain(chart)
     const zero=peaks.findIndex(w=>w.start===0)
     let x = -peaks.slice(0,zero).reduce((sum,p)=>sum+p.dx,0)
@@ -124,6 +127,10 @@ export class Course {
     const pace=(down.dx+up.dx)/Math.max(.25,up.end-down.start)
     return {x:down.x+(t-down.start)*pace,pace,span:up.end-down.start,
       elapsed:t-down.start,remaining:up.end-t,index:k}
+  }
+
+  worldPosition(t:number) {
+    return this.timeline(t).x+this.tide.displacement(t)
   }
 
   recharge(beat:number) {

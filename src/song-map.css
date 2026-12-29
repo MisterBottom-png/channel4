@@ -155,3 +155,8 @@
 @media(min-width:731px) and (min-height:521px){
  .veil[data-type=map].has-review .map-head{padding-left:clamp(195px,19.5vw,251px)}
 }
+
+@media (max-width:580px){
+  #map-details .map-tabs {display:grid;grid-template-columns:repeat(3,1fr);height:auto;width:100%;gap:3px}
+  #map-details .map-tabs button{min-height:31px;padding:0 3px}
+}

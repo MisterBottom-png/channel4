@@ -1,7 +1,16 @@
+import { worldFor, biomes } from './visual/world.ts'
+import { type Sound } from './sound.ts'
+import coversMeta from '../assets/worlds.json'
+import scene0 from '../assets/scene-0.webp?url'
+import scene1 from '../assets/scene-1.webp?url'
+import scene2 from '../assets/scene-2.webp?url'
+import scene3 from '../assets/scene-3.webp?url'
+import scene4 from '../assets/scene-4.webp?url'
+import scene5 from '../assets/scene-5.webp?url'
 import { percentile } from './music/curves.ts'
 import { songs } from './catalog.ts'
 import type { Track } from './sound.ts'
-import { asTime, clamp, randomStream } from './math.ts'
+import { asTime, clamp } from './math.ts'
 import { average, type Rhythm } from './analysis.ts'
 import { hitWindow, type Ride, type RideEvent } from './physics.ts'
 import { cast } from './visual/rider.ts'
@@ -27,58 +36,24 @@ export function escape(text:string) {
   return box.innerHTML
 }
 
-function cover(i:number) {
-  // Album sleeves are original mini vector landscapes, drawn once at 192 px.
-  const canvas=document.createElement('canvas')
-  canvas.width=canvas.height=192
-  const c=canvas.getContext('2d')!
-  const rng=randomStream(324+79*i)
-  const [ink,hue,cream]=songs[i]?.colors ?? ['#172079','#3d80de','#44f7e8']
-  const bg=c.createLinearGradient(64,0,96,146)
-  bg.addColorStop(0,ink);bg.addColorStop(.63,hue);bg.addColorStop(1,cream)
-  c.fillStyle=bg;c.fillRect(0,0,192,192)
-  c.fillStyle='#fffded'
-  for(let n=0;n<68;n++) c.fillRect(rng()*192,rng()*142,rng()*2,rng()*3)
-  c.save()
-  const x=80+rng()*32,y=77
-  if(i===2||i===3||i===4) {
-    c.translate(96,85)
-    c.rotate(-.43)
-    c.strokeStyle=cream;c.lineWidth=4
-    for(let k=0;k<4;k++){
-      c.beginPath()
-      if(i===3)c.ellipse(0,0,68-k*9,45-k*8,0,0,2*Math.PI)
-      else if(i===2) { c.moveTo(-78+k*16,51);c.lineTo(0,-62+k*13);c.lineTo(78-k*16,51);c.closePath() }
-      else {c.rect(-58+9*k,-58+9*k,116-18*k,116-18*k)}
-      c.stroke()
-    }
-  } else {
-    c.fillStyle=cream;c.beginPath();c.arc(x,y,59,0,Math.PI*2);c.fill()
-    for(let n=0;n<10;n++){c.fillStyle=hue;c.fillRect(x-61,y-1+6*n,122,.35+.51*n)}
-  }
-  c.restore()
-  for(let n=0;n<3;n++) {
-    c.fillStyle=n===2?'#080b2e':ink
-    c.globalAlpha=.48+n*.23
-    c.beginPath()
-    c.moveTo(0,192)
-    for(let k=0;k<=24;k++) {
-      const ridge=16*Math.sin(.31*k+3*n)+rng()*(i===2?47:23)
-      c.lineTo(k*8,130+21*n-ridge)
-    }
-    c.lineTo(192,192);c.closePath();c.fill()
-  }
-  c.globalAlpha=.81
-  c.strokeStyle=cream
-  for(let j=0;j<4;j++) {
-    c.lineWidth=3-.45*j
-    c.beginPath();c.moveTo(0,149+j*6);c.quadraticCurveTo(64,207,192,118+j*9);c.stroke()
-  }
-  return canvas.toDataURL('image/png')
+const covers=[scene0,scene1,scene2,scene3,scene4,scene5]
+// Never store a user's cover, title or samples in the web cache.
+const fileCover='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="#121642"/><circle cx="50" cy="50" r="36" fill="#5499e9"/></svg>')
+function localCover(track:Track){
+  // Use only the generated world and the wave heights, never embedded album
+  // art or metadata. This small, in-memory cover changes with the input.
+  const w=worldFor(track.chart)
+  const [sky,mid,horizon,star,lip,deep]=biomes[w.coast].swatch
+  const side=w.orbit.side>0?72:28
+  const peaks=track.chart.plan!.peaks.filter(p=>p.start>=0).slice(0,4)
+  const wave=peaks.map(p=>'c6 0 7 -'+(8+Math.round(p.height))+' 14 -'+(8+Math.round(p.height))+
+    ' s7 '+(8+Math.round(p.height))+' 14 '+(8+Math.round(p.height))).join(' ')
+  const art='<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">'+
+    '<defs><linearGradient x2="0" y2="100%" id="sky"><stop stop-color="'+sky+'"/><stop offset="52%" stop-color="'+mid+'"/><stop offset="76%" stop-color="'+horizon+'"/></linearGradient></defs>'+
+    '<rect width="100" height="100" fill="url(#sky)"/><circle cx="'+side+'" cy="44" r="20" fill="'+star+'"/>'+
+    '<circle cx="'+(100-side)+'" cy="21" r="10" fill="'+deep+'"/><path d="M-5 80 '+wave+' V100 H-5Z" fill="'+deep+'" stroke="'+lip+'" stroke-width="2"/></svg>'
+  return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(art)
 }
-const covers=songs.map((_,i)=>cover(i))
-const fileCover=cover(-1)
-const coverURL=(i:number)=>covers[i]||fileCover
 let noticeId=0
 export function notifyUser(message:string) {
   const notice=byId('notice')
@@ -89,21 +64,32 @@ export function notifyUser(message:string) {
 }
 
 export function paintTrack(track:Track|undefined,index:number,pending?:string) {
-  byId<HTMLImageElement>('cover').src=coverURL(index)
+  byId<HTMLImageElement>('cover').src=track?.local?localCover(track):covers[index]??fileCover
+  if(track){
+    const w=worldFor(track.chart)
+    byId('destination').querySelector('strong')!.textContent=w.name
+    byId('game').style.setProperty('--atmosphere',biomes[w.coast].swatch[2])
+    byId('game').dataset.coast=w.coast
+  }
   const title=pending ?? track?.title ?? songs[index]?.title ?? 'Choose music'
   byId('track-title').textContent=title
-  button('library').setAttribute('aria-label','Browse tracks. Current track is '+title)
+  button('current-track').setAttribute('aria-label','Browse tracks. Current track is '+title)
   const tempo=track?.chart.tempo.filter(t=>t.confidence>.12).map(t=>t.bpm)??[]
   const low=Math.round(percentile(tempo,.10)),high=Math.round(percentile(tempo,.90))
   const speed=!tempo.length?'Free timing':(high-low>7?low+'–'+high:Math.round(track!.chart.bpm))+' BPM'
-  const text=pending?'Analyzing audio…':track ?
-    [track.genre,speed,asTime(track.audio.duration)].join('  ·  '):
-    'Browse soundtracks'
-  byId('track-details').textContent=text
+  const details=byId('track-details')
+  details.textContent=pending?'Analyzing audio…':'Browse soundtracks'
+  if(!pending&&track){
+    const genre=document.createElement('i')
+    genre.textContent=track.genre+'  ·  '
+    details.replaceChildren(genre,speed+'  ·  '+asTime(track.audio.duration))
+    details.title=details.textContent||''
+    button('listen').title='Preview '+worldFor(track.chart).name
+  }else details.title=''
   button('listen').disabled=!!pending || !track
 }
 
-export type DialogKind='sync'|'device'|'map'|'music'|'help'|'paused'|'results'|'error'
+export type DialogKind='settings'|'sync'|'device'|'map'|'music'|'help'|'paused'|'results'|'error'
 const overlay=byId('overlay')
 const content=byId('content')
 const dialog=byId('dialog')
@@ -139,17 +125,52 @@ export function trapTab(e:KeyboardEvent) {
 }
 
 export function musicPicker(active:number,local:Track|undefined,onChoose:(index:number)=>void) {
-  const entries=[...songs.map((s,i)=>({...s,index:i}))]
-  if(local) entries.push({title:local.title,genre:local.genre,index:-1,length:local.audio.duration,url:'',colors:['','','']})
-  const list=entries.map(s=>'<button type="button" class="track-option" data-song="'+s.index+'" aria-pressed="'+(s.index===active)+'">'+
-    '<img alt="" class="cover" src="'+coverURL(s.index)+'"><span><strong>'+escape(s.title)+'</strong><small>'+s.genre+'</small></span>'+
-    '<small>'+asTime(s.length)+'</small>'+icon(s.index===active?'check':'next')+'</button>').join('')
-  showDialog('music','Choose track','<div class="track-list">'+list+'</div><button id="browse" class="secondary">'+icon('upload')+'Load your music</button><p class="fine">Choose or drop an audio file. It stays on this device.</p>')
+  const list=songs.map((s,i)=>{
+    const selected=i===active
+    const meta=coversMeta[i]
+    const best=Number(readPref('best.track'+i))
+    return '<button type="button" class="track-option" data-song="'+i+'" aria-pressed="'+selected+'">'+
+      '<img alt="" class="cover" src="'+covers[i]+'">'+
+      '<span class="scene-name">'+escape(meta.name)+'</span>'+
+      '<span class="album-time">'+asTime(s.length)+'</span>'+
+      '<span class="record">'+(selected?icon('check'):'')+'</span>'+
+      '<span class="record-meta"><strong>'+escape(s.title)+'</strong><span>'+s.genre+' · '+meta.bpm+' BPM</span></span>'+
+      (best?'<small class="high">'+icon('medal')+number(best)+'</small>':'')+'</button>'
+  }).join('')
+  const saved=local?'<button type="button" class="track-option local-choice" data-song="-1" aria-pressed="'+(active===-1)+'">'+
+    icon('note')+'<span><strong>'+escape(local.title)+'</strong><small>Local file · '+asTime(local.audio.duration)+'</small></span>'+
+    icon(active===-1?'check':'next')+'</button>':''
+  showDialog('music','Music library',
+    '<div class="track-list">'+list+'</div>'+saved+'<div class="import-row"><button id="browse" class="secondary">'+
+    icon('upload')+'Load your music</button><p class="fine">Choose or drop an audio file.<br>It stays on this device.</p></div>')
   content.querySelectorAll<HTMLButtonElement>('.track-option').forEach(el=>el.onclick=()=>{
     hideDialog()
     onChoose(Number(el.dataset.song))
   })
   button('browse').onclick=()=>byId('audio-file').click()
+}
+
+export function settingsPanel(sound:Sound,reduced:boolean,onToggle:(flag:boolean)=>void,sync:string,onSync:()=>void) {
+  function fader(name:'music'|'effects',label:string) {
+    const n=Math.round(100*sound.levels[name])
+    return '<label class="volume"><span>'+label+'</span><output id="'+name+'-level">'+n+'%</output>'+
+      '<input type="range" min="0" max="100" value="'+n+'" id="'+name+'-volume" aria-label="'+label+'"></label>'
+  }
+  showDialog('settings','Settings','<div class="settings-grid">'+fader('music','Music')+fader('effects','Surf and effects')+
+    '<label class="motion"><span>Reduce motion and flashes</span><input id="reduced" type="checkbox" '+(reduced?'checked':'')+'></label>'+
+    '<button type="button" id="sync-open">'+icon('sound')+'Audio sync<span>'+escape(sync)+'</span>'+icon('next')+'</button>'+
+    '<button type="button" class="primary" id="settings-done">Done</button></div>')
+  for(const name of ['music','effects'] as const){
+    const input=byId<HTMLInputElement>(name+'-volume')
+    input.oninput=()=>{
+      byId(name+'-level').textContent=input.value+'%'
+      savePref('volume.'+name,input.value)
+      sound.setLevel(name,Number(input.value)/100)
+    }
+  }
+  button('sync-open').onclick=onSync
+  byId<HTMLInputElement>('reduced').onchange=e=>onToggle((e.target as HTMLInputElement).checked)
+  button('settings-done').onclick=hideDialog
 }
 
 export function howTo(reduced:boolean,onToggle:(flag:boolean)=>void,sync:string,onSync:()=>void) {
@@ -251,7 +272,6 @@ export function paintHud(r:Ride,b:Rhythm,reduced:boolean) {
   bolt.style.setProperty('--pulse',String(!active||reduced?0:b.pulse))
   bolt.classList.toggle('available',active)
   bolt.classList.toggle('on-beat',active && b.distance<=hitWindow(b.period))
-  byId('dive').classList.toggle('pressing',r.diving)
   let tip=''
   const touch=byId('game').classList.contains('touch')
   if(r.time<6.7 && r.smoothLandings<2) {

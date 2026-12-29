@@ -10,12 +10,15 @@ export class SunShadows {
   private origin=-500
   private last=-10
   uniforms={rocksDepth:{value:this.depth},rocksToLight:{value:new T.Matrix4()},rocksDrift:{value:0}}
-  update(renderer:T.WebGLRenderer,scene:T.Scene,x:number,t:number) {
+  invalidate(){this.origin=-500}
+  update(renderer:T.WebGLRenderer,scene:T.Scene,x:number,t:number,sun:T.Vector3) {
     if(Math.abs(x-this.origin)>10||t<this.last||t-this.last>1.67){
       this.origin=x
       this.last=t
       const cam=this.cam
-      cam.position.set(99,51,-166)
+      // Follow the generated star across the sky. A slightly raised light
+      // bounds shadow length at sunset, also on the eclipse and night routes.
+      cam.position.set(31+133*sun.x,36+130*sun.y,-51+133*sun.z)
       cam.lookAt(31,2,-51)
       cam.updateMatrixWorld(true)
       cam.layers.set(3)

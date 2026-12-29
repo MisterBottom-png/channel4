@@ -1,7 +1,7 @@
 import { lerp } from './math.ts'
 
 /** In the frame of the incoming tide the musical timeline stays continuous.
- * A fixed rock, however, sees the crests travel by at this many m/s. */
+ * A fixed rock, however, sees the crests travel by at *least* this fast (see Tide). */
 export const CURRENT = 4.65
 const PEAK_RUN = 1.53
 const HOLLOW_RUN = .91

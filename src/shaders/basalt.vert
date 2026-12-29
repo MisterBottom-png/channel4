@@ -17,6 +17,11 @@ void main(){
   if(kind>6.5&&kind<7.5){
     p.y+=.091*sin(2.11*time+18.47*p.x)+.05*beat;
   }
+  if(kind>8.5&&kind<9.5||kind>12.5&&kind<13.5) {
+    float a=smoothstep(.72,5.5,p.y);
+    p.x+=a*.121*sin(1.53*time+p.y*.92+.72*p.z);
+    p.z+=a*.13*sin(.71*time+p.x+p.z*2.46);
+  }
   vNormal=mat3(modelMatrix)*normal;
   vec4 world=modelMatrix*vec4(p,1.);
   vWorld=world.xyz;

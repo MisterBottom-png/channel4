@@ -57,6 +57,14 @@ const executablePath=process.env.CHROMIUM_PATH||(existsSync('/usr/bin/chromium')
     await p.locator('#reference').selectOption('jazz')
     console.log('Verified',choices.join(', '))
   }
+  assert.equal(await p.locator('#coasts button').count(),6)
+  assert.equal(await p.innerText('#surf-title'),'Iron Tide')
+  assert.match(await p.innerText('#measures'),/96.7 km\/h/)
+  await shot('handling-desktop')
+  await p.locator('[data-coast="paper-skies"]').click()
+  assert.equal(await p.innerText('#surf-title'),'Paper Skies')
+  assert.match(await p.innerText('#measures'),/133 ms/)
+  await p.locator('[data-go=timing]').click()
   await shot('desktop')
   console.log(await p.locator('#inspect').innerText())
   await p.locator('#scale').selectOption('close')
@@ -196,7 +204,7 @@ const executablePath=process.env.CHROMIUM_PATH||(existsSync('/usr/bin/chromium')
   }
   const payload=(data,name='ride.json')=>({name,mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))})
   const input=p.locator('#rideFile')
-  for(const bad of [{version:2},false,{version:3,player:{},title:'Bad data',analysis:{duration:900}}]){
+  for(const bad of [{version:2},false,{version:4},{version:4,player:{},title:'Bad data',analysis:{duration:900}},{version:3,player:{},title:'Bad data',analysis:{duration:900}}]){
     await input.setInputFiles(payload(bad))
     await p.waitForSelector('#rideWarning:visible')
     assert.equal(await p.textContent('#rideName'),'Afterglow')
@@ -216,7 +224,7 @@ const executablePath=process.env.CHROMIUM_PATH||(existsSync('/usr/bin/chromium')
     const d=new DataTransfer()
     d.items.add(new File([JSON.stringify(obj)],'export.json',{type:'application/json'}))
     window.dispatchEvent(new DragEvent('drop',{dataTransfer:d,cancelable:true}))
-  },{...example,title:'Hands off',player:{contacts:[],passes:[],holds:[],boosts:[]}})
+  },{...example,version:4,title:'Hands off',player:{contacts:[],passes:[],holds:[],boosts:[]}})
   await p.waitForFunction(()=>document.getElementById('rideName').textContent==='Hands off')
   assert.equal(await p.locator('#observe option[value=landing]').count(),0)
   await p.locator('#sampleRide').click()
@@ -224,7 +232,7 @@ const executablePath=process.env.CHROMIUM_PATH||(existsSync('/usr/bin/chromium')
   console.log('Verified file picker, drop, bad inputs, reset and event lanes',events)
   for(const w of [390,320,768,1024]){
     await p.setViewportSize({width:w,height:w===390?1000:895})
-    for(const id of ['course','listening','personal','timing']){
+    for(const id of ['handling','course','listening','personal','timing']){
       await p.locator('[data-go='+id+']').click()
       if(id==='timing'){
         await p.locator('#scale').selectOption('all')

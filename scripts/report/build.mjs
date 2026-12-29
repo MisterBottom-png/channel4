@@ -59,11 +59,19 @@ if(dataset.deviceSync){
   pack.sync={...dataset.deviceSync,samples,panels:dataset.panels,agreement:dataset.equivalence}
 }
 const data=(name,type)=>'data:'+type+';base64,'+file(name).toString('base64')
+pack.handling={
+  before:report('riding/handling-v1'),after:report('riding/handling-v2'),stress:report('riding/stress'),
+  worlds:JSON.parse(read('assets/worlds.json')).map((w,i)=>{
+    const id=w.title.toLowerCase().replaceAll(' ','-')
+    assert.equal(report('riding/handling-v2').tracks[id].bpm,w.bpm)
+    return {...w,id,image:data('assets/scene-'+i+'.webp','image/webp')}
+  })
+}
 const font=prefix=>data('dist/assets/'+ls('dist/assets').find(k=>k.startsWith(prefix)),'font/woff2')
 const license=['@fontsource-variable/outfit','@fontsource/saira'].map(x=>read('node_modules/'+x+'/LICENSE')).join('\n')
 const inserts={FONTMAIN:font('outfit-'),FONTIMPACT:font('saira-'),LOGOTYPE:data('assets/sundrift.svg','image/svg+xml'),
   HEROART:data('assets/dusk.webp','image/webp'),RUNDATA:JSON.stringify(pack).replaceAll('<','\\u003c')}
-const html=read(src+'index.html').replace('INLINEJS',()=>read(src+'output.js')+'\n'+read(src+'ui.js')+'\n'+read(src+'review.js')).replace('INLINECSS',()=>read(src+'style.css'))
+const html=read(src+'index.html').replace('INLINEJS',()=>read(src+'output.js')+'\n'+read(src+'ui.js')+'\n'+read(src+'review.js')+'\n'+read(src+'handling.js')).replace('INLINECSS',()=>read(src+'style.css'))
   .replace(new RegExp(Object.keys(inserts).join('|'),'g'),s=>inserts[s])
 assert.ok(!html.includes('/workspace/')&&!html.includes('audio/mpeg'))
 save(out,html+'\n<!--\n'+license+'\n-->')

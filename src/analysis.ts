@@ -30,7 +30,7 @@ export function analyze(pcm:Float32Array,rate:number,evidence?:Evidence) {
     tracking:{path,quality,agreement,neural:!!evidence,
       supportedBeats:guide?.times??new Float32Array(0),supportedBars:guide?.downbeats??new Float32Array(0)}}
 }
-export type Chart=ReturnType<typeof analyze>&{plan?:Plan}
+export type Chart=ReturnType<typeof analyze>&{plan?:Plan;scenerySeed?:number}
 
 export function beatIndex(beats:Float32Array,t:number) {
   return Math.min(beats.length-2,indexAt(beats,t))

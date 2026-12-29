@@ -17,9 +17,17 @@ assert.equal(digest(raw),file(join(root,'tests/measurement.sha256'),'utf8').trim
 const data=JSON.parse(gunzipSync(raw))
 const list=Object.entries(data.files)
 assert.equal(list.length,data.count)
+// The original manifest identifies files that used to be unchanged by
+// their digest. Supply their older bytes separately so that the original
+// archive and all published checksums can stay immutable.
+const extra=JSON.parse(gunzipSync(file(join(root,'scripts/research/output/sync/original-files.gz'))))
 const load=([name,item])=>{
   assert.ok(!isAbsolute(name)&&!name.split(/[\\/]/).some(s=>s==='.'||s==='..'||s===''))
-  const contents=item.text===undefined?file(join(root,name)):Buffer.from(item.text,'utf8')
+  // Historical Blender rigs and board meshes can differ in newer releases.
+  // Check decoded bytes with the original digest just like unchanged files.
+  const contents=Object.hasOwn(extra,name)?Buffer.from(extra[name],'base64'):
+    item.base64!==undefined?Buffer.from(item.base64,'base64'):
+    item.text===undefined?file(join(root,name)):Buffer.from(item.text,'utf8')
   assert.equal(digest(contents),item.sha256,name)
   return contents
 }

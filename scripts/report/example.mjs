@@ -75,12 +75,12 @@ try{
   assert.deepEqual(errors,[])
   assert.equal(requests,1)
   assert.equal(result.title,'Afterglow')
-  assert.equal(result.version,3)
+  assert.ok([3,4].includes(result.version))
   const {title,player,analysis:a}=result
   assert.deepEqual(a.plan.peaks.filter(p=>p.start>=0&&p.start<a.duration).map(p=>p.start),ref.crests)
   assert.equal(a.plan.reference.passes.length,ref.crests.length-1)
   assert.ok(player.holds.length>10&&player.contacts.length>10&&player.boosts.some(x=>x.accepted)&&player.boosts.some(x=>!x.accepted))
-  const reduced={title,version:3,player,recording:ref.audioSha256,exportHash:digest(raw),analysis:{
+  const reduced={title,version:result.version,player,recording:ref.audioSha256,exportHash:digest(raw),analysis:{
     beats:a.beats,duration:a.duration,bpm:a.bpm,phrases:a.phrases.map(s=>({start:s.start})),downbeats:a.downbeats,
     sections:a.sections.map(s=>({start:s.start,launch:s.launch})),plan:{reference:a.plan.reference,peaks:a.plan.peaks}}}
   save(out,JSON.stringify(reduced,null,2)+'\n')

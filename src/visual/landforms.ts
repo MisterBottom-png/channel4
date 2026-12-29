@@ -1,3 +1,4 @@
+import type { World, Coast } from './world.ts'
 import * as T from 'three'
 import { randomStream, TAU, clamp } from '../math.ts'
 
@@ -121,6 +122,107 @@ class Island {
       }
     }
   }
+  branch(a:V,b:V,r:number,tail:number,id=4) {
+    const line=new T.Vector3(...b).sub(new T.Vector3(...a)).normalize()
+    const n=line.clone().cross(Math.abs(line.z)<.91?new T.Vector3(0,0,1):new T.Vector3(0,1,0)).normalize()
+    const side=n.clone().cross(line)
+    const ring=(p:V,size:number)=>Array.from({length:6},(_,k)=>{
+      const step=k*TAU/6
+      return new T.Vector3(...p).addScaledVector(n,Math.sin(step)*size).addScaledVector(side,Math.cos(step)*size).toArray() as V
+    })
+    this.join(ring(a,r),ring(b,tail),id)
+  }
+  bloom(x:number,y:number,z:number,h:number,n:number){
+    const xt=x+(.5-this.rnd())*h*.62,yt=y+h
+    this.branch([x,y,z],[xt,yt,z],.081*h,.026*h,4)
+    for(let i=0;i<n;i++){
+      const a=i*TAU/n+xt,r=h*(.28+this.rnd()*.23)
+      const petal=(along:number,side:number,elev:number):V=>[
+        xt+r*(along*Math.cos(a)-side*Math.sin(a)),yt+r*elev,z+r*(along*Math.sin(a)+side*Math.cos(a))]
+      const tip=petal(1.13,0,.24+this.rnd()*.46)
+      for(const s of [-1,1]){
+        const center=petal(.66,0,.034),edge=petal(.64,s*.33,.316)
+        this.tri(petal(0,0,-.17),center,edge,i%3?9:5)
+        this.tri(center,edge,tip,i%3?9:5)
+        this.tri(petal(0,0,-.17),petal(.42,s*.2,-.25),petal(.84,.24*s,-.69),5)
+      }
+    }
+    this.tube(xt,yt,z,.072*h,.114*h,1,.54)
+    this.tube(xt,yt+.114*h,z,.038*h,.119*h,2,.084)
+  }
+  sail(x:number,y:number,z:number,h:number,direction:number){
+    this.tube(x,y,z,.026*h,h,4,.34)
+    for(const dir of [1,-1]){
+      const w=(dir===1?.37:.22)*h*dir*direction
+      const tip:V=[x,y+h*(dir===1?.93:.72),z]
+      const root:V=[x,y+.16*h,z]
+      const edge=(u:number):V=>[x+w*u,y+h*(.16+.066*u+.115*u*u),z+.11*h*Math.sin(Math.PI*u)]
+      const top=(u:number):V=>[x+w*u,tip[1]+(edge(1)[1]-tip[1])*(1-Math.sqrt(1-u)),edge(u)[2]]
+      for(let j=0;j<7;j++){
+        const a=j/7,b=(j+1)/7
+        this.quad(edge(a),edge(b),top(b),top(a),j===0||j===5?9:13)
+      }
+      this.branch(root,edge(1),h*.016,h*.009,4)
+      this.branch(tip,edge(1),h*.009,h*.007,1)
+    }
+    this.tube(x,y+h,z,h*.028,.045*h,2,.4)
+  }
+  gate(x:number,y:number,z:number,r:number,offset:number,full:boolean) {
+    const count=54
+    const point=(k:number,radius:number,depth:number):V=>{
+      const a=offset+k*TAU/count
+      return [x+radius*Math.cos(a),y+radius*Math.sin(a),z+depth+.21*radius*Math.cos(a)]
+    }
+    for(let j=0;j<count;j++){
+      if(!full&&((j+2)%18>14||j%9===1))continue
+      const a=point(j,r,0),b=point(j+1,r,0)
+      const c=point(j,r*.88,0),d=point(j+1,r*.88,0)
+      this.quad(a,b,d,c,j%9===0?2:4)
+      this.quad(c,d,point(j+1,r*.88,-r*.145),point(j,r*.88,-r*.145),j%9===0?1:0)
+      this.quad(point(j,r*1.03,0),point(j+1,r*1.03,0),a,b,2)
+      if(!full)this.quad(point(j,r*.816,0),point(j+1,r*.816,0),point(j+1,r*.79,0),point(j,r*.79,0),10)
+    }
+  }
+  city(x:number,y:number,z:number,h:number,w:number){
+    const block=(scale:number,level:number):V[]=>[[-1,-1],[-1,1],[1,1],[1,-1]].map(([i,j])=>
+      [x+i*w*scale,y+level*h,z+j*w*.84*scale])
+    this.join(block(1,0),block(.96,.81),12)
+    this.join(block(.96,.81),block(.94,.84),2)
+    this.join(block(.94,.84),block(.67,.89),4)
+    this.join(block(.67,.89),block(.57,.98),12)
+    this.join(block(.57,.98),block(.015,1),10)
+    if(this.rnd()<.42){
+      this.tube(x,y+h,z,w*.094,h*.123,4,.52)
+      this.tube(x,y+1.123*h,z,w*.118,w*.12,3,.75)
+    }
+  }
+  volcano(h:number,r:number,flow:number){
+    const n=28
+    const slope=Array.from({length:n},()=>.89+this.rnd()*.24)
+    let prev:V[]=[]
+    for(const [alt,run] of [[-.065,1.14],[.14,.91],[.23,.71],[.42,.60],[.59,.48],[.64,.42],[.83,.32],[1,.253],[.91,.176],[.85,.035]]){
+      const ring:V[]=[]
+      for(let i=0;i<n;i++){
+        const a=TAU*i/n+this.rnd()*.154
+        const reach=run*r*slope[i]*(.97+.1*this.rnd())
+        const pos:V=[reach*Math.cos(a)+.11*r*alt,h*(alt+.05*(this.rnd()-.5)),reach*Math.sin(a)]
+        ring.push(pos)
+      }
+      if(prev.length){
+        this.join(prev,ring,run<.24?11:0)
+        if(run>=.24){
+          for(let j=0;j<flow;j++){
+            const i=(1+Math.floor(j*n/flow))%n
+            const a=prev[i],b=ring[i]
+            const at=(p:V,w:number):V=>[p[0]*1.029+w*.0064*r,p[1]+.045,p[2]*1.029]
+            this.quad(at(a,-1),at(a,1),at(b,1),at(b,-1),11)
+            this.quad(at(a,1),at(a,2.4),at(b,2),at(b,1),11)
+          }
+        }
+      }
+      prev=ring
+    }
+  }
   finish(){
     const geo=new T.BufferGeometry()
     geo.setAttribute('position',new T.Float32BufferAttribute(this.pos,3))
@@ -150,10 +252,11 @@ function ridgeNoise(x:number,z:number,cycles:number,seed:number){
     tz*((1-tx)*lattice(seed,a,j+1)+tx*lattice(seed,b,j+1))
 }
 
-export function mountainTile(tile:number,width:number,count:number,far:boolean){
-  const seed=far?13729:22509
+export function mountainTile(tile:number,width:number,count:number,far:boolean,world:World){
+  const {ridge}=world
+  const seed=world.seed^(far?13729:22509)
   const mesh=new Island(seed+tile*31)
-  const nx=far?120:138,nz=far?16:21
+  const nx=far?99:102,nz=far?13:18
   let prev:V[]=[]
   for(let k=0;k<=nz;k++){
     const u=k/nz
@@ -165,16 +268,16 @@ export function mountainTile(tile:number,width:number,count:number,far:boolean){
       const twist=ridgeNoise(x,z,44,seed+27)
       const v=x+.0047*twist+.011*bend+.0031*u
       const w=z+.0037*twist+.0031*bend
-      const mass=ridgeNoise(v,w,12,seed+103)*.48+ridgeNoise(v,w,23,seed+13)*.29
+      const mass=ridgeNoise(v,w,ridge.ridges-7,seed+103)*.48+ridgeNoise(v,w,ridge.ridges+15,seed+13)*.29
       const shoulder=Math.max(.0,1-Math.abs(2*u-1+.35*bend+.14*twist))
-      const cliff=1-Math.abs(ridgeNoise(v,w,46,seed+17))
+      const cliff=1-Math.abs(ridgeNoise(v,w,2*ridge.ridges,seed+17))
       const ravine=1-Math.abs(ridgeNoise(v,w,107,seed+21))
       const talus=ridgeNoise(x,z,253,seed+39)
       const silt=ridgeNoise(x,z,692,seed+51)
-      const height=(far?41:30)*clamp(.281+mass+.26*cliff**2+.154*ravine+.071*talus+.028*silt,0,1.3)
+      const height=(far?51:32)*ridge.scale*clamp(.29+mass+.3*cliff**2+ridge.rough*(.235*ravine+.133*talus+.039*silt),0,1.3)
       const base=height*shoulder**(1.34+.42*twist)+1.29*talus+.44*silt
-      const h=base*Math.min(1,u*7,(1-u)*7)-1.81
-      const px=(i/nx-.5)*width+.146*h+.065*width*bend
+      const h=(base-ridge.terrace*2.7*(base/2.7-Math.floor(base/2.7)))*Math.min(1,u*7,(1-u)*7)-2.5
+      const px=(i/nx-.5)*width+ridge.tilt*h+.053*width*bend
       path.push([px,h,(u-.5)*width*.57+3.04*twist])
       if(k>0&&i>0)mesh.quad(path[i-1],prev[i-1],prev[i],path[i],8)
     }
@@ -254,6 +357,115 @@ export function aerie(seed:number,mode:number) {
   }
   for(let j=0;j<12;j++){
     m.shelf(-2.8+5.23*rng(),-2.27-2.31*rng(),.713,.098+.126*rng(),-.13-.36*rng(),-.11,2,7)
+  }
+  return m.finish()
+}
+
+/** A floating landmark, with clear gaps through the structure for parallax. */
+export function relic(seed:number,mode:Coast) {
+  const m=new Island(seed),r=m.rnd
+  if(mode==='city'||mode==='arches'){
+    m.gate(0,0,0,3.8,r()*TAU,false)
+    for(let i=0;i<5;i++){
+      const a=i/5*TAU
+      m.shelf(4.4*Math.cos(a),4.4*Math.sin(a)-.3,1,.29,.74,.1,2,6)
+    }
+  }else if(mode==='sails'){
+    m.sail(0,-2,0,5.6,1)
+    m.sail(-1,-1.7,-.76,3.7,1)
+    m.shelf(0,-1.62,0,1.3,-1.44,.2,2,4)
+    m.shelf(.74,-1.81,0,.49,1.21,.94,2,4)
+    for(let i=0;i<3;i++)m.tube(-.86+.74*i,-2.36,0,.26,-.98,2,.03)
+  }else if(mode==='garden'||mode==='reef'){
+    const a=mode==='garden'
+    m.bloom(0,-2.9,0,5.7,11)
+    for(let i=0;i<14;i++){
+      const t=TAU*i/14
+      const x=Math.cos(t),z=Math.sin(t)
+      m.shelf(x*.75,-1.49,z*.66,.46,1.1,x*.46,1,a?5:6)
+      m.branch([x,-1.24,z],[x*.74,-r()*3.6-2,z],.05,.011,2)
+    }
+  }else{
+    for(let j=0;j<12;j++){
+      const w=j===0?1.54:r()*.51,a=r()*TAU,d=j===0?0:1.9+r()*.86
+      m.shelf(Math.cos(a)*d,Math.sin(a)*d-w*.87,r(),w,w*3.1,-.32*w,2,mode==='glacier'?14:j%3===0?11:0)
+    }
+  }
+  return m.finish()
+}
+
+export function shoreIsland(seed:number,mode:Coast,feature:number,major:boolean){
+  if(mode==='arches'&&feature%4!==0)return port(seed,feature%4===2?1:feature%4===1?2:0)
+  const m=new Island(seed),r=m.rnd
+  const side=r()>.5?1:-1
+  const h=major?1.08:.81
+  const base=(n:number,power=1)=>{
+    for(let i=0;i<n;i++){
+      const x=(r()-.5)*16
+      const height=(.77+1.81*r()+.54*(1-Math.abs(x)/8))*power
+      m.shelf(x,-1,r()*4-2,.94+r()*1.46,1+height,.61*side*r(),1)
+    }
+  }
+  if(mode==='caldera'){
+    if(feature%3===0)m.volcano((6.4+r()*4.8)*h,8+r()*4,7)
+    if(feature%3!==0){
+      for(let j=0;j<11;j++)m.shelf(7*r()-3.5,-1.11,4*r()-2,.91+1.31*r(),h*(2.5+r()*7.43),side*(r()*4.1),2,j%5===3?11:0)
+    }
+    for(let i=0;i<28;i++){
+      const x=(r()-.5)*18
+      const height=1.5+Math.pow(Math.abs(x)/8,1.4)*h*(2+3.1*r())
+      const z=4*r()+3.4
+      m.shelf(x,-1,z,.66+.54*r(),height,side*(height*.19),i%4?1:0)
+      if(i%4===0)m.shelf(x,-1,z+.41,.26,height*1.07,side*height*.19,2,11)
+    }
+  }else if(mode==='glacier'){
+    for(let i=0;i<38;i++){
+      const x=(r()-.5)*16
+      const length=(1.68+9.44*clamp(1-Math.abs(x+2*side)/9)*(.42+.74*r()))*h
+      const z=r()*6-3
+      m.shelf(x,-.86,z,.46+r()*1.29,length,side*length*(.19+.23*r()),2,i%5?14:0)
+      if(i%4===0)m.shelf(x,-.42,z+3.71,1.11,1.42+.47*r(),-.4*side,1,14)
+    }
+    if(major&&feature%2)m.gate(2,4.2,1.52,5.1,0,false)
+  }else if(mode==='sails'){
+    base(19,.72)
+    const n=major?3:2
+    for(let i=0;i<n;i++){
+      const x=(i-(n-1)*.5)*4.41
+      m.sail(x,.81,i-1,(i===1?10:4.7+3.25*r())*h,side)
+    }
+    m.harbor(0,1.67,3.21,.78,15)
+    for(let i=0;i<6;i++)m.tree(6.7*side+(r()-.5)*2,.61,2*r()+1,1.23+r()*2.2)
+  }else if(mode==='city'){
+    base(13,.59)
+    for(let i=0;i<26;i++){
+      const x=(r()-.5)*16,z=(r()-.5)*5
+      const size=(2.3+clamp(1-Math.abs(x+1.4*side)/11)*r()*9.6)*h
+      m.city(x,-.81,z,size,.31+r()*.55)
+    }
+    if(major){
+      m.city(-2.87*side,-.51,1.52,10.45,.64)
+      if(feature===4)m.gate(1.7,5.81,3.1,4.8,.29*feature,false)
+    }
+    m.harbor(0,1.74,2.77,.84,18)
+  }else if(mode==='garden'||mode==='reef'){
+    base(24,.81)
+    const large=mode==='garden'
+    for(let i=0;i<11;i++){
+      const x=(r()-.5)*14, z=r()*4-2
+      const height=(i===0?8.41:.92+(1-Math.abs(x)/10)*(2.6+3.4*r()))*h
+      if(large||i%4===0)m.bloom(x,1.05,z,height,7+Math.floor(r()*5))
+      else for(let j=0;j<5;j++){
+        m.branch([x,.72,z],[x+(j-2)*.34,height*(.76+r()*.32),z+r()],.26,.084,j%2?6:9)
+      }
+    }
+    for(let i=0;i<17;i++)m.tree((r()-.5)*14,1.31,1.86+r()*1.3,1.4*r()+.47)
+  }else{
+    base(22,.6)
+    m.gate(0,4.3,0,6.21,feature*.1,true)
+    m.tower(-5.71,1.81,1.27,5.15)
+    m.tower(5.71,1.81,1.27,5.15)
+    m.harbor(-2.1,1.23,2.3,.51,12)
   }
   return m.finish()
 }

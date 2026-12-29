@@ -17,8 +17,8 @@ const reviewView=(()=>{
   const point=x=>x.time
   const start=x=>x.start
   function parse(obj){
-    if(obj?.version===2&&!obj.player)reject('That is a song map without a player. Finish the song and export from Review your ride to compare your inputs.')
-    if(obj?.version!==3||typeof obj.title!=='string'||!obj.analysis||!obj.player)reject('Choose a ride JSON from the results screen. This viewer does not need your music file.')
+    if((obj?.version===2||obj?.version===4)&&!obj.player)reject('That is a song map without a player. Finish the song and export from Review your ride to compare your inputs.')
+    if(![3,4].includes(obj?.version)||typeof obj.title!=='string'||!obj.analysis||!obj.player)reject('Choose a ride JSON from the results screen. This viewer does not need your music file.')
     const {analysis:a,player:r}=obj,d=a.duration,p=a.plan
     if(!between(d,.1,86400)||!p||!p.reference)invalid()
     function list(items,max,when,check){

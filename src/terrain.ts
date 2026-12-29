@@ -1,3 +1,4 @@
+import { Tide } from './flow.ts'
 import { average, sample, type Chart } from './analysis.ts'
 import { clamp, lerp, randomStream } from './math.ts'
 import { RISE_MARGIN, RUN_MARGIN } from './swell.ts'
@@ -174,6 +175,7 @@ export function terrain(c:Chart,smoothing=0):Plan {
     }
     return applied
   }
+  const tide=new Tide(c)
   const random=randomStream(c.seed)
   const times:number[]=[]
   for(let i=9;i>0;i--)times.push(-i*route[1])
@@ -199,16 +201,17 @@ export function terrain(c:Chart,smoothing=0):Plan {
     const resolve=sample(c.release,start)
     const speed=clamp((c.tempo[beat].bpm/128)**.21,.94,1.08)
     let pace=(9.5+3.4*passage.energy+1.6*passage.sparkle+1.7*e+1.1*bass+.7*lead+.33*rise)*speed
-    pace=lerp(.755*pace,10.48,soften)
+    const drive=tide.drive((start+end)*.5)*(1-soften)
+    pace=lerp(.755*pace,10.48,soften)*(1+.405*drive)
     const prev=peaks[peaks.length-1]
     if(prev){
       const lastPace=prev.dx/(prev.end-prev.start)
       pace=guard(start,'pace',pace,clamp(pace,lastPace-1.6,lastPace+1.6))
     }
-    const dx=guard(start,'width',pace*span,clamp(pace*span,26.4,47.5))
-    const split=lerp(.5,.46+.09*clamp(.17+.45*random()+.25*top-.16*rise),1-soften)
+    const dx=guard(start,'width',pace*span,clamp(pace*span,26.4,47.5+17*drive))
+    const split=lerp(.5,.519+.088*clamp(.17+.45*random()+.25*top-.16*rise),1-soften)
     const height=lerp((2.58+2.52*e+1.43*bass+.5*top+random()*.63+emphasis+
-      .49*rise+.48*tension+.75*lead-.19*resolve)*clamp(dx/34,.82,1),5.24,soften)
+      .49*rise+.48*tension+.75*lead-.19*resolve+.87*drive)*clamp(dx/34,.82,1),5.24,soften)
     const bottom=lerp(.54*(random()*2-1)+.52*(1-e)-.3*lead,.13,soften)
     peaks.push({start,end,dx,split,height,bottom})
   }

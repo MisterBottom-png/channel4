@@ -8,9 +8,9 @@ import kai from '../../assets/kai.glb?url'
 import { clamp, lerp, smooth, TAU } from '../math.ts'
 
 export const cast=[
-  {name:'Sol', url:sol, board:'Corona', color:'#ff8438', core:'#fff6a2', trail:'#ff522a'},
-  {name:'Nyx', url:nyx, board:'Eclipse', color:'#ff5ed2', core:'#fff5ff', trail:'#ae35ff'},
-  {name:'Kai', url:kai, board:'Riptide', color:'#41f4f4', core:'#e3ffb0', trail:'#07a5ff'},
+  {name:'Sol', url:sol, board:'Corona',trick:'Solar flip',type:'Sunbird',bio:'Sol spreads a pair of solar wings and rolls forward through a trail of sparks.', color:'#ff8438', core:'#fff6a2', trail:'#ff522a'},
+  {name:'Nyx', url:nyx, board:'Eclipse',trick:'Fox spin',type:'Night fox',bio:'Nyx tucks into a flat spin, twisting three glowing tails through a ribbon of starlight.', color:'#ff5ed2', core:'#fff5ff', trail:'#ae35ff'},
+  {name:'Kai', url:kai, board:'Riptide',trick:'Tidal roll',type:'Reef shark',bio:'Kai gets low over twin water jets and throws a corkscrew through a turquoise wake.', color:'#41f4f4', core:'#e3ffb0', trail:'#08e0ed'},
 ] as const
 
 const v=(x:number,y:number,z:number)=>new T.Vector3(x,y,z)
@@ -28,8 +28,10 @@ export function trickTurn(index:number,progress:number,dst:T.Quaternion) {
   const spin=smooth(0,1,progress)
   const flip=Math.sin(spin*Math.PI)
   const angle=spin*TAU
-  return dst.setFromEuler(spinEuler.set(flip*(index===2?.73:-.18),
-    -.09+(index===1?angle:0),index===1?-.22*flip:index===0?-angle:angle,'ZYX'))
+  const roll=index===2?-angle:flip*(index===1?-.42:-.25)
+  const yaw=-.09+(index===1?angle:index===2?-.83*flip:.34*flip)
+  const turn=index===0?-angle:index===1?-.24*flip:angle
+  return dst.setFromEuler(spinEuler.set(roll,yaw,turn,'ZYX'))
 }
 
 export interface Pose {
@@ -52,6 +54,7 @@ export class Rider {
   private part:Record<string,T.Mesh>={}
   private paint:T.ShaderMaterial
   private scarf:T.ShaderMaterial
+  private glass:T.ShaderMaterial
   private hip = new T.Vector3()
   private constructor(index:number,rig:T.Object3D) {
     this.index=index
@@ -61,8 +64,9 @@ export class Rider {
     const edge=new T.Color(style.trail).convertLinearToSRGB()
     this.paint=new T.ShaderMaterial({
       vertexShader,fragmentShader,side:T.DoubleSide,
-      uniforms:{time:{value:0}, wind:{value:0},velocity:{value:1},pulse:{value:0},closeup:{value:1},edge:{value:edge}}
+      uniforms:{time:{value:0}, wind:{value:0},velocity:{value:1},pulse:{value:0},closeup:{value:1},edge:{value:edge},blink:{value:0},style:{value:index}}
     })
+    this.glass=this.paint.clone()
     this.scarf=this.paint.clone()
     this.scarf.uniforms.wind.value=1
     this.rig.traverse(p=>{
@@ -70,7 +74,7 @@ export class Rider {
       const name=p.name.substring(style.name.length)
       this.part[name]=p
       p.material.dispose()
-      p.material=name==='Scarf'?this.scarf:this.paint
+      p.material=name==='Scarf'?this.scarf:name==='Helmet'?this.glass:this.paint
       p.frustumCulled=false
     })
   }
@@ -83,7 +87,9 @@ export class Rider {
     const {time:t,fly,tuck,speed,pulse,hit,pitch,showcase,portrait}=state
     const cycle=t*(i===0?2.36:i===1?2.93:1.88)+i
     const wave=Math.sin(cycle)
-    for (const mat of [this.paint,this.scarf]) {
+    const wink=portrait?0:Math.pow(Math.max(0,Math.cos(t*1.35+2.25+i*1.3)),378)
+    this.glass.uniforms.blink.value=.91*wink
+    for (const mat of [this.paint,this.scarf,this.glass]) {
       mat.uniforms.time.value=t
       mat.uniforms.velocity.value=speed
       mat.uniforms.pulse.value=pulse
@@ -91,25 +97,43 @@ export class Rider {
     }
     const spin=smooth(0,1,state.trick)
     const flip=Math.sin(spin*Math.PI)
-    const crouch=clamp(.24*tuck+.16*hit+.12*flip,0,.33)
+    const crouch=clamp(.32*tuck+.18*hit+.19*flip,0,.405)
     const poseLift=showcase ? .045*wave : fly*(.094+.062*Math.cos(t*3.1))
-    this.hip.set(-.215-crouch*.39+(showcase?-.037:0), (showcase?.927:1.05)+poseLift-crouch,0)
+    const stance=i===2?-.109:i===1?-.052:0
+    this.hip.set(-.215-crouch*.43+(showcase?-.037:0)+stance*.52,(showcase?.927:1.05)+poseLift-crouch+stance,0)
     if(portrait) this.hip.set(0,.955,0)
     const hipTwist=turn(0,.29+i*.034,0)
     p.Pelvis.position.copy(this.hip)
     p.Pelvis.quaternion.copy(hipTwist)
     // The upper rig leans into the hill while its visor follows the horizon.
-    const lean=portrait?-.12:(showcase?[-.71,-.55,-.77][i]:-.39-tuck*.35+.092*fly-.185*hit+.052*wave)
+    const base=i===2?-.65:i===1?-.52:-.37
+    const lean=portrait?-.12:(showcase?[-.65,-.48,-.76][i]:base-tuck*.46+.122*fly-.207*hit+.063*wave)
     const chest=p.Chest
     chest.position.copy(this.hip)
     chest.quaternion.copy(turn(.13+.12*tuck,.24+.039*wave,lean+.031*wave))
-    const look=portrait ? .62 : (showcase?1.12:.9) + Math.sin(.68*cycle)*.081+i*.028
+    const look=portrait?.38:(showcase?(i===0?1.03:.78):.88)+Math.sin(.68*cycle)*.093+i*.028
     const head=turn(.068+.16*tuck+.071*hit,look,portrait?-.095:(showcase?-.32:-.11)-.175*tuck-.26*pitch+.032*wave)
     p.Helmet.quaternion.copy(chest.quaternion).invert().multiply(head)
-    p.Scarf.position.copy(v(-.206,.75,-.088).applyQuaternion(chest.quaternion).add(this.hip))
-    p.Scarf.quaternion.copy(turn(.09,.013,(showcase?-.33:-.19)-.68*pitch+.081*wave))
+    const nyx=i===1,kai=i===2
+    p.Scarf.position.copy((nyx?v(-.19,.08,-.14):v(-.206,.75,-.088)).applyQuaternion(chest.quaternion).add(this.hip))
+    p.Scarf.quaternion.copy(turn(.09+.26*fly*wave,.013,nyx?-.18-.27*fly-.37*tuck-.43*pitch+.14*wave:
+      (showcase?-.33:-.19)-.68*pitch+.081*wave))
+    p.Helmet.scale.setScalar(kai?1.035:nyx?1.018:1)
+    p.Chest.scale.set(kai?1.14:nyx?.917:1,kai?1.031:nyx?.942:1,kai?1.14:nyx?.942:1)
     for (const s of [-1,1]) {
       const side=s>0?'L':'R'
+      if(i===0){
+        const wing=p['Wing'+side]
+        const spread=(showcase?.79:fly)*(1-.81*tuck)
+        wing.position.copy(v(.06,.537,s*.17-.23).applyQuaternion(chest.quaternion).add(this.hip))
+        wing.quaternion.copy(turn(s*(.19+.23*spread),s*(.12+.55*spread),
+          -.36-.65*spread+.48*tuck+.095*wave-.24*pitch))
+        wing.scale.setScalar(.55+.57*spread)
+      }else if(nyx){
+        const flick=.17*Math.pow(Math.max(0,Math.sin(t*2.7+.23*s)),21)
+        p['Ear'+side].quaternion.copy(turn(-.22-.69*tuck-.24*flip+flick,.11*s,
+          s*(-.265-.084*wave+.2*fly+.085*tuck)))
+      }
       const sleeve=p['Sleeve'+side], fore=p['Cuff'+side], palm=p['Glove'+side]
       const bias=Math.sin(cycle*.97+s)*.07
       const highArm=s>0
@@ -132,6 +156,22 @@ export class Rider {
           if(i===1){upperDir.y=.14;foreDir.y=.27}
           if(i===2){upperDir.y=-.13;foreDir.y=-.24}
         }
+      }
+      // Character-specific balance poses, also used in the hangar.
+      if(nyx){
+        upperDir.z+=.13*s
+        upperDir.y+=s>0?-.15*fly:.23*fly
+        foreDir.y+=s>0?.16*wave-.31*flip:.38*fly-.19*tuck
+        foreDir.z-=.18*fly
+        if(showcase&&s>0){upperDir.y=-.32+.086*wave;foreDir.x=.56;foreDir.y=.021+.114*wave}
+      } else if(kai){
+        upperDir.y-=s>0?.12:.024
+        foreDir.y+=s>0?.11+.27*fly:-.21
+        foreDir.z+=.17
+        if(showcase&&s<0)foreDir.y=.19
+      } else{
+        upperDir.y+=.21*fly
+        foreDir.y+=.27*fly
       }
       upperDir.y-=flip*.38
       foreDir.y-=flip*.52
@@ -156,7 +196,7 @@ export class Rider {
       shin.quaternion.copy(thigh.quaternion).invert().multiply(direct(boot.position.clone().sub(knee),pole))
     }
     // Rotate about the centre of mass during tricks, rather than around the board.
-    if(showcase)this.rig.quaternion.copy(turn(.029+.037*wave,portrait?0:-.222-.046*wave,0))
+    if(showcase&&!state.trick)this.rig.quaternion.copy(turn(.029+.037*wave,portrait?0:-.212-.046*wave,0))
     else trickTurn(i,state.trick,this.rig.quaternion)
     this.rig.position.set(0,1.02,0).sub(v(0,1.02,0).applyQuaternion(this.rig.quaternion))
   }
@@ -170,7 +210,8 @@ export class Rider {
     this.root.rotation.set(0,0,0)
     this.root.updateMatrixWorld(true)
     const center=this.part.Helmet.getWorldPosition(new T.Vector3())
-    const cam=new T.OrthographicCamera(-.853,.853,.682,-.94,.1,10)
+    const radius=this.index===0?.97:this.index===1?1.1:1.155
+    const cam=new T.OrthographicCamera(-radius,radius,.98*radius,-.914*radius,.1,10)
     cam.position.set(center.x-.028,center.y,4.4)
     renderer.setSize(300,284,false)
     renderer.setClearColor(0,0)

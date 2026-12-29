@@ -5,11 +5,11 @@ import { clamp, randomStream } from '../math.ts'
  * the same world distance as the meshes it came from. Its texels encode
  * signed distance (metres), the direction to open water and wave exposure. */
 export const coastBands=[
-  {span:884,start:0,end:138},
-  {span:1768,start:138,end:260},
-  {span:2652,start:260,end:430},
+  {span:1984,start:0,end:138},
+  {span:2792,start:138,end:260},
+  {span:3738,start:260,end:430},
 ]
-const width=2652
+const width=3840
 export const datum=.09
 const maxDist=12
 const pad=42
@@ -119,7 +119,7 @@ function strip(band:typeof coastBands[number],land:Foothold[],jets:Jet[]){
     // Do not seed spray in cracks between overlapping rocks.
     const clear=i+Math.round(nx*factor*1.6)-Math.round(nz*factor*1.6)*w
     if(d[clear]<.94||!Number.isFinite(d[clear]))continue
-    const spacing=span===884?(start+y/factor<54?2:3):4
+    const spacing=start===0?(start+y/factor<54?2:3):4
     const skip=Math.floor(spacing+rng()*1.7)
     for(let j=0;j<=skip;j++)active.fill(1,i+j*w-skip,i+j*w+skip+1)
     jets.push({x:(x+.5)/factor,z:-(start+(y+.5)/factor),nx,nz,exposure,span})
