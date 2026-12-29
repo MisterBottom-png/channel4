@@ -1,4 +1,4 @@
-# Sundrift 3.1 • Riding the music
+# Sundrift 3.2 • Riding the music
 
 [Play online](https://sundrift.vitautas.eu/) · [Controls and offline play](README.md) · [Earlier handling](UPDATES.md)
 
@@ -13,6 +13,36 @@ The 3.1 camera sits closer to the rider and looks farther along the wave. The bo
 The crest under the board bends out to sea and rolls toward the camera. One water surface carries the sky reflection, wind ripples, travelling swell and breaking foam across the riding line. The narrow bright edge tracks contact. The gold section marks a liftoff opportunity. No camera movement or extra ripple changes the collision surface, timing or scoring.
 
 For a level view at rest, the distance you can see along the riding line increases from about 37 to 57 metres at 16∶9 and from 20 to 30 metres at 412 × 851. Those are model measurements through the focus plane. Speed, height, pitch and waves change the visible distance during a ride. [Camera tests](tests/camera.test.ts) project the rider, showroom and visible water through Three.js across ten aspect ratios.
+
+## Seven horizons
+
+In each song, the islands nearest the board move past first. Behind them sit two rows of foothills, drifting mist and a much larger landmark anchored in its own mountain range. High clouds and the planets cross the view more slowly. Both the main view and the water reflection see the same landmark geometry. The closer islands, riding surface and camera are unchanged from 3.1.
+
+| Music | Coast | What to look for |
+| --- | --- | --- |
+| Afterglow | Coral Strait | The **Meridian** orbital arch spans the setting sun. Release from the gold ramp near 0:15 and watch the light travel along its trusses. |
+| Paper Skies | Bloom Gardens | At dawn **The Everflower** spreads its crown over the cliffs. Watch the canopy lift and the lights shine through the leaves. |
+| Iron Tide | Ember Reaches | A black sun hangs over **The Crucible**. Bass and strong arrivals stir up embers above its lava channels. |
+| Void Signal | Frost Drift | A low moon shines through **The Blue Vault**. Look up from its fractured ice to see the melody traced in the aurora. |
+| Neon Current | Violet Spire | Elevated rings climb **The Zenith** opposite a ringed planet. Light spreads along its bridges as the music builds. |
+| Wild Horizon | Copper Heights | Twin suns light **The Wind Harp**. Each sail catches a different part of the spectrum and bows between the masts. |
+| Canopy | Tidal Shallows | **Pearl Cathedral** rises out of a moonlit reef. Sparks of light follow the spiral of its shell and reach out through the coral. |
+
+The first six songs are built in. To see the reef, download the original [Canopy waltz](https://raw.githubusercontent.com/MisterBottom-png/channel4/sundrift/tests/holdout/canopy.mp3) or use `tests/holdout/canopy.mp3` from the source. Pick **Start ride → Change song → Load your music** and open the MP3. The game treats this file exactly like an import.
+
+[See all seven horizons](reports/ride/worlds32.webp) · [Watch the seven rides](https://github.com/MisterBottom-png/channel4/tree/sundrift/footage/3.2) · [Download the interactive comparison](https://raw.githubusercontent.com/MisterBottom-png/channel4/sundrift/footage/3.2/Sundrift-Worlds.html)
+
+### Hearing a section return
+
+Listen to **Paper Skies** at 0:30 and again at 1:10. The view returns to the same face of the tree. Look for a similar return on **Void Signal** at 0:56 and on **Neon Current** near 0:54 and 1:02. The game groups related passages by their sound, so these repeats can include an instrumental phrase or a verse. There is no fixed chorus timer.
+
+A song’s spectrum and rhythmic profile determine its coast. Its musical fingerprint and the shape of its passages vary the structure, ridges and path around it. The game plans a direction, distance, turn, light and colour at each section entrance. Repeated motifs share these values. The view eases between them on the song clock. Strong arrivals and liftoffs change the glow and sky, and the foreground continues to scroll during a reprise. In reduced motion the view moves about a fifth as far. Planets hold their positions relative to the horizon, fast effects subside and the song still changes the lighting. Portrait layouts leave room for the score and waveform.
+
+### What stayed the same
+
+The [capture log](reports/ride/horizons.json) compares 3.1 and 3.2 with the same reference controls at 6.32 and 15.87 seconds on each of seven recordings. The two viewports were 392 × 850 and 864 × 486. All 28 pairs agreed on rider and board screen positions, timing mode, speed, score, momentum, contact, dive and liftoff. All seven courses passed preflight. The median change across the 28 pairs was four additional draw calls including reflections. These are controlled WebGL captures. Actual frame rates depend on the device.
+
+The [horizon tests](tests/horizon.test.ts) check that every landmark has depth, remains within the mesh budget and reappears consistently after a seek or a repeated section. [The developer map](README.md#developer-view) identifies the landmark and sky. Its JSON export includes the planned views under `world.horizon`.
 
 ## How the ride changes
 

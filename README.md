@@ -1,12 +1,14 @@
-# Sundrift 3.1
+# Sundrift 3.2
 
-[Play online](https://sundrift.vitautas.eu/) · [Speed, waves and scoring](RIDE.md) · [Menu and setup](SETUP.md) · [Living coasts](COASTS.md) · [Pulse and free timing](TIMING.md) · [Handling and worlds](UPDATES.md) · [1.0 verification](VERIFICATION.md) · [Research and reproducibility](RESEARCH.md)
+[Play online](https://sundrift.vitautas.eu/) · [Seven horizons](RIDE.md#seven-horizons) · [Speed, waves and scoring](RIDE.md) · [Menu and setup](SETUP.md) · [Living coasts](COASTS.md) · [Pulse and free timing](TIMING.md) · [Handling and worlds](UPDATES.md) · [1.0 verification](VERIFICATION.md) · [Research and reproducibility](RESEARCH.md)
 
-Surf one song at a time through a luminous ocean. A song’s pulse, melody and texture shape the current and coastline. Ride an eclipse past volcanic islands, skim past garden waterfalls at sunset or import a recording to discover its world.
+Surf one song at a time through a luminous ocean. A song’s pulse, melody and texture shape the current and coastline. Ride an eclipse past volcanic islands, skim past garden waterfalls at dawn or import a recording to discover its world.
 
 [Download the offline game, Cloudflare build or interactive results](https://github.com/MisterBottom-png/channel4/tree/sundrift/downloads) · [Watch gameplay](https://github.com/MisterBottom-png/channel4/tree/sundrift/footage) · [Original WAV files](https://github.com/MisterBottom-png/channel4/tree/sundrift/soundtrack)
 
-![Flying past the falls on a marked crest in Afterglow](reports/ride/view31.webp)
+![Flying past the falls under Meridian in Afterglow](reports/ride/horizon32.webp)
+
+**Seven horizons.** In each world, one giant landmark stays in view beyond the islands. Watch an ice arch catch the moonlight in **Void Signal**, or ride under the flowering tree in **Paper Skies** and see it return with the refrain. [See the seven designs](reports/ride/worlds32.webp) and [find the matching songs](RIDE.md#seven-horizons).
 
 The [closer camera](RIDE.md#reading-the-next-wave) shows more of the next slope. Watch the foam beneath the board to judge your landing. Hold through the valley when you see the gold chevrons, then release at the crest.
 
@@ -77,6 +79,8 @@ The public site installs its service worker only after this request. A fixed inv
 | Neon Current | Electro house | 124 BPM | Violet Spire |
 | Wild Horizon | Rock | 110 BPM | Copper Heights |
 
+To see **Pearl Cathedral** in Tidal Shallows, open the original [Canopy waltz](https://raw.githubusercontent.com/MisterBottom-png/channel4/sundrift/tests/holdout/canopy.mp3) from **Change song → Load your music**. The MP3 is also in `tests/holdout/` in the source.
+
 ## Run and build
 
 Use Node.js 24 and npm. The package lock pins the build and test dependencies. Compiled analysis binaries, model parameters, packaged song data and exported riders are included. A normal build requires neither Python nor Blender.
@@ -99,7 +103,7 @@ In Setup, press **D** to open **Song map** for the selected song. It uses the sa
 
 In **Inspect events → Timing**, blue marks show beats and mint marks show independent note attacks. The continuous curve shows how much the beat steers the ride. The table shows ranges of Flow, Blend and Beat, plus any timing disagreements between the trackers. Select a time to hear it in context.
 
-The **World** view follows the full route. Scrub across the purple skyline to see when nearby rocks, offshore islands, carved waterfalls and musical arrivals appear. Energy changes height, melodic contours lift the ridges and local rhythm sets spacing. In Flow, land follows attacks and phrasing. Look for gathering clouds before strong arrivals. Reduced motion keeps a stable camera angle and suppresses travelling flashes. Open the detail table for musical events, geometry limits and the reference rider. Jump to a row to inspect a moment. The displayed reference uses the same moving course, 120 Hz physics and 60 Hz reference inputs including releases at marked crests as preflight. It is a simulated run, separate from the human player's inputs. Download the JSON for timing arrays, marker distances, safety decisions, the reference contacts and the generated terrain. Version 4 exports also include scenery parameters and half-second current speeds with their interpolation method. Current exports add timing spans, attack and expression data, clock decisions and boost verdicts. Exported maps can contain the track title and derived musical data.
+The **World** view names the landmark and sky and follows the full route. The `world.horizon.stops` array in its JSON export gives the planned viewing angles, distance and lighting over time. Scrub across the purple skyline to see when nearby rocks, offshore islands, carved waterfalls and musical arrivals appear. Energy changes height, melodic contours lift the ridges and local rhythm sets spacing. In Flow, land follows attacks and phrasing. Look for gathering clouds before strong arrivals. Reduced motion keeps a stable camera angle and suppresses travelling flashes. Open the detail table for musical events, geometry limits and the reference rider. Jump to a row to inspect a moment. The displayed reference uses the same moving course, 120 Hz physics and 60 Hz reference inputs including releases at marked crests as preflight. It is a simulated run, separate from the human player's inputs. Download the JSON for timing arrays, marker distances, safety decisions, the reference contacts and the generated terrain. Version 4 exports also include scenery parameters and half-second current speeds with their interpolation method. Current exports add timing spans, attack and expression data, clock decisions and boost verdicts. Exported maps can contain the track title and derived musical data.
 
 ### Reviewing your run
 
@@ -113,7 +117,7 @@ Use the export from the results screen. An export from Setup contains the analys
 
 ## Verification
 
-See [the 3.0 comparison](RIDE.md) for momentum, spacing, release timing and the new point system. The [2.3 menu comparison](SETUP.md) includes desktop and phone screenshots. [Living coasts](COASTS.md) documents the five visual changes in 2.2. See [Pulse and free timing](TIMING.md) and `reports/timing/` for 2.1. The [2.0 comparison](UPDATES.md) uses 2.0 and the [1.0 source](https://github.com/MisterBottom-png/channel4/tree/126457e99ec7d577bdd3a89afd0fa8bd5effa620). Those measurements live in `reports/riding/`. The remaining studies in VERIFICATION.md and RESEARCH.md describe the earlier release and its research history. Use separate output paths to keep these results reproducible. The [release notes](scripts/research/output/sync/RELEASE.md) describe the playback update and its scope. The Timing tab of the offline results includes the measured crossing times for each tested audio output.
+The [3.2 horizon comparison](RIDE.md#what-stayed-the-same) covers seven recordings on desktop and phone layouts. See [the 3.0 comparison](RIDE.md) for momentum, spacing, release timing and the new point system. The [2.3 menu comparison](SETUP.md) includes desktop and phone screenshots. [Living coasts](COASTS.md) documents the five visual changes in 2.2. See [Pulse and free timing](TIMING.md) and `reports/timing/` for 2.1. The [2.0 comparison](UPDATES.md) uses 2.0 and the [1.0 source](https://github.com/MisterBottom-png/channel4/tree/126457e99ec7d577bdd3a89afd0fa8bd5effa620). Those measurements live in `reports/riding/`. The remaining studies in VERIFICATION.md and RESEARCH.md describe the earlier release and its research history. Use separate output paths to keep these results reproducible. The [release notes](scripts/research/output/sync/RELEASE.md) describe the playback update and its scope. The Timing tab of the offline results includes the measured crossing times for each tested audio output.
 
 The full command-line benchmark runs Chromium offline and invokes the same local-file decoder, production worker and course generator used by gameplay. It loads labels only after simulation. Set CHROMIUM_PATH to an installed executable, use /usr/bin/chromium, or install the matching Playwright browser. The UI checks and video capture also need FFmpeg.
 
@@ -178,7 +182,16 @@ This output **contains the music**. Keep it separate from the public version. Th
 
 ## Capture a gameplay clip
 
-The capture script opens Setup and prepares the selected song through Song map before starting the capture clock. It drives the same application with deterministic keyboard events. It steps rendering, compares the displayed score against a separate Ride, and renders the stereo Web Audio mix at 48 kHz. The preview represents gameplay at the declared sampling rate. It cannot measure GPU frame rate. Set SOFTWARE=1 for software WebGL in an isolated test environment. Choose an empty output folder. The positional arguments are path, width, height, fps, start time, duration, track index and rider index. Indices start at zero.
+To recreate the [seven-horizon film](https://github.com/MisterBottom-png/channel4/tree/sundrift/footage/3.2), use a separate folder. The first command generates four seconds per song with the actual renderer, reference dives and decoded stereo music. The HUD is hidden. The second command adds the labels below the gameplay, encodes the clips at 30 fps and checks the frame count, chapters and stereo audio. Install Chromium for Playwright and FFmpeg with libx264 and FreeType. Allow extra time for software rendering.
+
+```sh
+node scripts/postcards.mjs ../takes --film
+node scripts/horizon-film.mjs ../takes ../Sundrift-Worlds.mp4
+```
+
+Omit `--film` from the first command to generate the six library thumbnails and their capture times. Use a fresh folder in either case.
+
+For a recording with the HUD and sound effects, use the capture script below. It opens Setup and prepares the selected song through Song map before starting the capture clock. It drives the same application with deterministic keyboard events. It steps rendering, compares the displayed score against a separate Ride, and renders the stereo Web Audio mix at 48 kHz. The preview represents gameplay at the declared sampling rate. It cannot measure GPU frame rate. Set SOFTWARE=1 for software WebGL in an isolated test environment. Choose an empty output folder. The positional arguments are path, width, height, fps, start time, duration, track index and rider index. Indices start at zero.
 
 ```sh
 node scripts/capture.cjs ../frames 1280 720 30 10 9 0 0
@@ -228,6 +241,7 @@ Frame images and mixed audio are excluded from the source archive. The event log
 | Developer view and ride review | src/song-map.ts, src/song-plot.ts, src/ride-log.ts |
 | Optional hosted offline support | offline/, scripts/offline.mjs, scripts/offline-test.mjs |
 | Track identity and scenery | src/music/identity.ts, src/visual/world.ts, src/visual/route.ts, src/visual/resonance.ts, src/visual/staging.ts, src/visual/landforms.ts, src/visual/weather.ts |
+| Sky, far ridges, landmarks and weather | src/visual/sky.ts, src/visual/horizon/, src/shaders/ |
 | Ocean, wildlife, islands and particles | src/visual/, src/shaders/ |
 | Test code and data | tests/, scripts/, reports/ |
 

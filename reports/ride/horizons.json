@@ -1,0 +1,1028 @@
+{
+  "before": "c76df5dbc426b0d49e812c64555ac160c58a1f7f",
+  "after": "a498801fd23155b6647ea0c0c0c13333f7fd59fb",
+  "engine": "Chromium WebGL 2",
+  "method": "Reference controls sampled at 60 Hz. For each viewport and time, all reported values in state were identical across builds. Render counters include reflection passes. Revisits list matched motif starts, in seconds, where the model bearing, distance, turn, light and tone repeat. The foreground and the lighting can change between visits.",
+  "worlds": [
+    {
+      "song": "Afterglow",
+      "world": "Coral Strait",
+      "landmark": "Meridian",
+      "sky": "Coral sunset",
+      "sections": 6,
+      "revisits": [],
+      "checked": true,
+      "shots": [
+        {
+          "viewport": "392 × 850",
+          "state": {
+            "clock": 6.32,
+            "anchor": {
+              "x": 98.23037940793988,
+              "y": 357.8025567922684
+            },
+            "board": {
+              "x": 99.29165922735237,
+              "y": 410.3647584091954
+            },
+            "score": 525,
+            "air": 0.9833333333333323,
+            "ground": false,
+            "lifting": false,
+            "diving": false,
+            "momentum": 0.41515435114488003,
+            "bpm": 0.4714698791503906,
+            "mode": "beat",
+            "speed": 52.14587008543937
+          },
+          "render": {
+            "before": {
+              "tri": 227462,
+              "calls": 66
+            },
+            "after": {
+              "tri": 262302,
+              "calls": 72
+            }
+          }
+        },
+        {
+          "viewport": "392 × 850",
+          "state": {
+            "clock": 15.87,
+            "anchor": {
+              "x": 146.8844800387847,
+              "y": 348.98690367621515
+            },
+            "board": {
+              "x": 147.17969276122787,
+              "y": 396.10034498769284
+            },
+            "score": 4273,
+            "air": 0.8499999999999994,
+            "ground": false,
+            "lifting": true,
+            "diving": false,
+            "momentum": 0.8095709118626156,
+            "bpm": 0.4714698791503906,
+            "mode": "beat",
+            "speed": 119.26184895972507
+          },
+          "render": {
+            "before": {
+              "tri": 248195,
+              "calls": 70
+            },
+            "after": {
+              "tri": 283035,
+              "calls": 76
+            }
+          }
+        },
+        {
+          "viewport": "864 × 486",
+          "state": {
+            "clock": 6.32,
+            "anchor": {
+              "x": 225.15713933978887,
+              "y": 135.45369844655843
+            },
+            "board": {
+              "x": 232.03193824172888,
+              "y": 227.0694349311445
+            },
+            "score": 525,
+            "air": 0.9833333333333323,
+            "ground": false,
+            "lifting": false,
+            "diving": false,
+            "momentum": 0.41515435114488003,
+            "bpm": 0.4714698791503906,
+            "mode": "beat",
+            "speed": 52.14587008543937
+          },
+          "render": {
+            "before": {
+              "tri": 314002,
+              "calls": 102
+            },
+            "after": {
+              "tri": 348842,
+              "calls": 108
+            }
+          }
+        },
+        {
+          "viewport": "864 × 486",
+          "state": {
+            "clock": 15.87,
+            "anchor": {
+              "x": 278.7818777130973,
+              "y": 134.7704375325659
+            },
+            "board": {
+              "x": 281.5780111829095,
+              "y": 211.9512018780997
+            },
+            "score": 4273,
+            "air": 0.8499999999999994,
+            "ground": false,
+            "lifting": true,
+            "diving": false,
+            "momentum": 0.8095709118626156,
+            "bpm": 0.4714698791503906,
+            "mode": "beat",
+            "speed": 119.26184895972507
+          },
+          "render": {
+            "before": {
+              "tri": 312095,
+              "calls": 106
+            },
+            "after": {
+              "tri": 346935,
+              "calls": 112
+            }
+          }
+        }
+      ]
+    },
+    {
+      "song": "Paper Skies",
+      "world": "Bloom Gardens",
+      "landmark": "The Everflower",
+      "sky": "Rose dawn",
+      "sections": 7,
+      "revisits": [
+        [
+          30.00284194946289,
+          70.00283813476562
+        ]
+      ],
+      "checked": true,
+      "shots": [
+        {
+          "viewport": "392 × 850",
+          "state": {
+            "clock": 6.32,
+            "anchor": {
+              "x": 101.49633432267113,
+              "y": 489.55713927021446
+            },
+            "board": {
+              "x": 102.47385607413715,
+              "y": 539.2706644573681
+            },
+            "score": 529,
+            "air": 0,
+            "ground": true,
+            "lifting": false,
+            "diving": true,
+            "momentum": 0.2454034760124246,
+            "bpm": 0.6227297782897949,
+            "mode": "beat",
+            "speed": 52.85491260241886
+          },
+          "render": {
+            "before": {
+              "tri": 262661,
+              "calls": 65
+            },
+            "after": {
+              "tri": 342749,
+              "calls": 73
+            }
+          }
+        },
+        {
+          "viewport": "392 × 850",
+          "state": {
+            "clock": 15.87,
+            "anchor": {
+              "x": 147.67252446651025,
+              "y": 375.5139875181082
+            },
+            "board": {
+              "x": 147.95789005698134,
+              "y": 422.179958118547
+            },
+            "score": 2291,
+            "air": 5.866666666666748,
+            "ground": false,
+            "lifting": true,
+            "diving": true,
+            "momentum": 0.8551452670464053,
+            "bpm": 0.6271305084228516,
+            "mode": "beat",
+            "speed": 74.50935896437761
+          },
+          "render": {
+            "before": {
+              "tri": 241244,
+              "calls": 66
+            },
+            "after": {
+              "tri": 321332,
+              "calls": 74
+            }
+          }
+        },
+        {
+          "viewport": "864 × 486",
+          "state": {
+            "clock": 6.32,
+            "anchor": {
+              "x": 238.63736971244407,
+              "y": 296.79523322974296
+            },
+            "board": {
+              "x": 244.72505758583156,
+              "y": 382.43111163440653
+            },
+            "score": 529,
+            "air": 0,
+            "ground": true,
+            "lifting": false,
+            "diving": true,
+            "momentum": 0.2454034760124246,
+            "bpm": 0.6227297782897949,
+            "mode": "beat",
+            "speed": 52.85491260241886
+          },
+          "render": {
+            "before": {
+              "tri": 310823,
+              "calls": 89
+            },
+            "after": {
+              "tri": 390911,
+              "calls": 97
+            }
+          }
+        },
+        {
+          "viewport": "864 × 486",
+          "state": {
+            "clock": 15.87,
+            "anchor": {
+              "x": 281.225299600077,
+              "y": 160.16642943098404
+            },
+            "board": {
+              "x": 284.0444115009002,
+              "y": 240.78017225273368
+            },
+            "score": 2291,
+            "air": 5.866666666666748,
+            "ground": false,
+            "lifting": true,
+            "diving": true,
+            "momentum": 0.8551452670464053,
+            "bpm": 0.6271305084228516,
+            "mode": "beat",
+            "speed": 74.50935896437761
+          },
+          "render": {
+            "before": {
+              "tri": 307270,
+              "calls": 92
+            },
+            "after": {
+              "tri": 387358,
+              "calls": 100
+            }
+          }
+        }
+      ]
+    },
+    {
+      "song": "Iron Tide",
+      "world": "Ember Reaches",
+      "landmark": "The Crucible",
+      "sky": "Solar eclipse",
+      "sections": 6,
+      "revisits": [],
+      "checked": true,
+      "shots": [
+        {
+          "viewport": "392 × 850",
+          "state": {
+            "clock": 6.32,
+            "anchor": {
+              "x": 96.55846643384264,
+              "y": 272.30517295391826
+            },
+            "board": {
+              "x": 97.65611080366828,
+              "y": 326.8432564625794
+            },
+            "score": 522,
+            "air": 2.2499999999999947,
+            "ground": false,
+            "lifting": false,
+            "diving": true,
+            "momentum": 0.44240035195784494,
+            "bpm": 0.3538398742675781,
+            "mode": "beat",
+            "speed": 88.07556607471795
+          },
+          "render": {
+            "before": {
+              "tri": 246369,
+              "calls": 75
+            },
+            "after": {
+              "tri": 284601,
+              "calls": 77
+            }
+          }
+        },
+        {
+          "viewport": "392 × 850",
+          "state": {
+            "clock": 15.87,
+            "anchor": {
+              "x": 100.48593144699753,
+              "y": 508.6450990306831
+            },
+            "board": {
+              "x": 101.51021624333251,
+              "y": 558.0629388714573
+            },
+            "score": 5318,
+            "air": 0,
+            "ground": true,
+            "lifting": false,
+            "diving": true,
+            "momentum": 0.9345522912833505,
+            "bpm": 0.3528003692626953,
+            "mode": "beat",
+            "speed": 178.73171094294653
+          },
+          "render": {
+            "before": {
+              "tri": 237921,
+              "calls": 74
+            },
+            "after": {
+              "tri": 284991,
+              "calls": 77
+            }
+          }
+        },
+        {
+          "viewport": "864 × 486",
+          "state": {
+            "clock": 6.32,
+            "anchor": {
+              "x": 218.48665137428898,
+              "y": 44.904383941587504
+            },
+            "board": {
+              "x": 225.2401606979522,
+              "y": 135.48760507445786
+            },
+            "score": 522,
+            "air": 2.2499999999999947,
+            "ground": false,
+            "lifting": false,
+            "diving": true,
+            "momentum": 0.44240035195784494,
+            "bpm": 0.3538398742675781,
+            "mode": "beat",
+            "speed": 88.07556607471795
+          },
+          "render": {
+            "before": {
+              "tri": 321615,
+              "calls": 112
+            },
+            "after": {
+              "tri": 359847,
+              "calls": 114
+            }
+          }
+        },
+        {
+          "viewport": "864 × 486",
+          "state": {
+            "clock": 15.87,
+            "anchor": {
+              "x": 237.9164375842668,
+              "y": 328.3442189559348
+            },
+            "board": {
+              "x": 245.1898782282614,
+              "y": 420.5288930320479
+            },
+            "score": 5318,
+            "air": 0,
+            "ground": true,
+            "lifting": false,
+            "diving": true,
+            "momentum": 0.9345522912833505,
+            "bpm": 0.3528003692626953,
+            "mode": "beat",
+            "speed": 178.73171094294653
+          },
+          "render": {
+            "before": {
+              "tri": 311843,
+              "calls": 109
+            },
+            "after": {
+              "tri": 350075,
+              "calls": 111
+            }
+          }
+        }
+      ]
+    },
+    {
+      "song": "Void Signal",
+      "world": "Frost Drift",
+      "landmark": "The Blue Vault",
+      "sky": "Polar night",
+      "sections": 4,
+      "revisits": [
+        [
+          0,
+          55.64857864379883
+        ]
+      ],
+      "checked": true,
+      "shots": [
+        {
+          "viewport": "392 × 850",
+          "state": {
+            "clock": 6.32,
+            "anchor": {
+              "x": 98.95846418568779,
+              "y": 432.5720355992121
+            },
+            "board": {
+              "x": 100.01630757040532,
+              "y": 483.6118258188347
+            },
+            "score": 1110,
+            "air": 0,
+            "ground": true,
+            "lifting": false,
+            "diving": true,
+            "momentum": 0.5207540571510718,
+            "bpm": 0.43926000595092773,
+            "mode": "beat",
+            "speed": 131.63413198243774
+          },
+          "render": {
+            "before": {
+              "tri": 235362,
+              "calls": 69
+            },
+            "after": {
+              "tri": 253150,
+              "calls": 71
+            }
+          }
+        },
+        {
+          "viewport": "392 × 850",
+          "state": {
+            "clock": 15.87,
+            "anchor": {
+              "x": 100.24579693462107,
+              "y": 494.7143326225764
+            },
+            "board": {
+              "x": 101.27611382966636,
+              "y": 544.4256780483676
+            },
+            "score": 4796,
+            "air": 0.075,
+            "ground": false,
+            "lifting": false,
+            "diving": false,
+            "momentum": 0.924560798728416,
+            "bpm": 0.4387998580932617,
+            "mode": "beat",
+            "speed": 135.41486251141404
+          },
+          "render": {
+            "before": {
+              "tri": 252533,
+              "calls": 75
+            },
+            "after": {
+              "tri": 270321,
+              "calls": 77
+            }
+          }
+        },
+        {
+          "viewport": "864 × 486",
+          "state": {
+            "clock": 6.32,
+            "anchor": {
+              "x": 229.76826743359462,
+              "y": 223.60402624110063
+            },
+            "board": {
+              "x": 237.70059287786063,
+              "y": 324.0960079970998
+            },
+            "score": 1110,
+            "air": 0,
+            "ground": true,
+            "lifting": false,
+            "diving": true,
+            "momentum": 0.5207540571510718,
+            "bpm": 0.43926000595092773,
+            "mode": "beat",
+            "speed": 131.63413198243774
+          },
+          "render": {
+            "before": {
+              "tri": 312760,
+              "calls": 103
+            },
+            "after": {
+              "tri": 330548,
+              "calls": 105
+            }
+          }
+        },
+        {
+          "viewport": "864 × 486",
+          "state": {
+            "clock": 15.87,
+            "anchor": {
+              "x": 236.5732056190514,
+              "y": 309.94215309508644
+            },
+            "board": {
+              "x": 243.99887943457023,
+              "y": 404.0106467057458
+            },
+            "score": 4796,
+            "air": 0.075,
+            "ground": false,
+            "lifting": false,
+            "diving": false,
+            "momentum": 0.924560798728416,
+            "bpm": 0.4387998580932617,
+            "mode": "beat",
+            "speed": 135.41486251141404
+          },
+          "render": {
+            "before": {
+              "tri": 285771,
+              "calls": 98
+            },
+            "after": {
+              "tri": 306493,
+              "calls": 101
+            }
+          }
+        }
+      ]
+    },
+    {
+      "song": "Neon Current",
+      "world": "Violet Spire",
+      "landmark": "The Zenith",
+      "sky": "Electric twilight",
+      "sections": 7,
+      "revisits": [
+        [
+          3.874403953552246,
+          54.19559860229492
+        ],
+        [
+          15.487066268920898,
+          61.939727783203125
+        ]
+      ],
+      "checked": true,
+      "shots": [
+        {
+          "viewport": "392 × 850",
+          "state": {
+            "clock": 6.32,
+            "anchor": {
+              "x": 100.28440780531785,
+              "y": 453.54604421159195
+            },
+            "board": {
+              "x": 101.30466884661813,
+              "y": 504.1705311571959
+            },
+            "score": 525,
+            "air": 0.33333333333333354,
+            "ground": false,
+            "lifting": false,
+            "diving": false,
+            "momentum": 0.3771603040905414,
+            "bpm": 0.4823899269104004,
+            "mode": "beat",
+            "speed": 68.398572638133
+          },
+          "render": {
+            "before": {
+              "tri": 255856,
+              "calls": 69
+            },
+            "after": {
+              "tri": 311656,
+              "calls": 75
+            }
+          }
+        },
+        {
+          "viewport": "392 × 850",
+          "state": {
+            "clock": 15.87,
+            "anchor": {
+              "x": 146.43406667520202,
+              "y": 365.0322124679131
+            },
+            "board": {
+              "x": 146.7314972561819,
+              "y": 412.0251625078979
+            },
+            "score": 3960,
+            "air": 0.3833333333333337,
+            "ground": false,
+            "lifting": true,
+            "diving": false,
+            "momentum": 0.6951540199756101,
+            "bpm": 0.48614025115966797,
+            "mode": "beat",
+            "speed": 113.10361021459137
+          },
+          "render": {
+            "before": {
+              "tri": 241216,
+              "calls": 67
+            },
+            "after": {
+              "tri": 297016,
+              "calls": 73
+            }
+          }
+        },
+        {
+          "viewport": "864 × 486",
+          "state": {
+            "clock": 6.32,
+            "anchor": {
+              "x": 234.13497755940742,
+              "y": 252.6353184459027
+            },
+            "board": {
+              "x": 240.95461447333878,
+              "y": 343.72441460193573
+            },
+            "score": 525,
+            "air": 0.33333333333333354,
+            "ground": false,
+            "lifting": false,
+            "diving": false,
+            "momentum": 0.3771603040905414,
+            "bpm": 0.4823899269104004,
+            "mode": "beat",
+            "speed": 68.398572638133
+          },
+          "render": {
+            "before": {
+              "tri": 324232,
+              "calls": 101
+            },
+            "after": {
+              "tri": 380032,
+              "calls": 107
+            }
+          }
+        },
+        {
+          "viewport": "864 × 486",
+          "state": {
+            "clock": 15.87,
+            "anchor": {
+              "x": 278.1030889828236,
+              "y": 150.07094198694924
+            },
+            "board": {
+              "x": 280.9934732754391,
+              "y": 229.40819195557867
+            },
+            "score": 3960,
+            "air": 0.3833333333333337,
+            "ground": false,
+            "lifting": true,
+            "diving": false,
+            "momentum": 0.6951540199756101,
+            "bpm": 0.48614025115966797,
+            "mode": "beat",
+            "speed": 113.10361021459137
+          },
+          "render": {
+            "before": {
+              "tri": 322758,
+              "calls": 107
+            },
+            "after": {
+              "tri": 378558,
+              "calls": 113
+            }
+          }
+        }
+      ]
+    },
+    {
+      "song": "Wild Horizon",
+      "world": "Copper Heights",
+      "landmark": "The Wind Harp",
+      "sky": "Twin suns",
+      "sections": 6,
+      "revisits": [],
+      "checked": true,
+      "shots": [
+        {
+          "viewport": "392 × 850",
+          "state": {
+            "clock": 6.32,
+            "anchor": {
+              "x": 98.37052517809535,
+              "y": 424.1810347143077
+            },
+            "board": {
+              "x": 99.36206509543923,
+              "y": 475.6549187706781
+            },
+            "score": 424,
+            "air": 0,
+            "ground": true,
+            "lifting": false,
+            "diving": true,
+            "momentum": 0.2663324048174386,
+            "bpm": 0.5459299087524414,
+            "mode": "beat",
+            "speed": 53.78637508753912
+          },
+          "render": {
+            "before": {
+              "tri": 241995,
+              "calls": 65
+            },
+            "after": {
+              "tri": 295299,
+              "calls": 69
+            }
+          }
+        },
+        {
+          "viewport": "392 × 850",
+          "state": {
+            "clock": 15.87,
+            "anchor": {
+              "x": 98.6805323266518,
+              "y": 411.42557487058326
+            },
+            "board": {
+              "x": 99.74559792531957,
+              "y": 462.8121937970594
+            },
+            "score": 3600,
+            "air": 2.399999999999994,
+            "ground": false,
+            "lifting": false,
+            "diving": true,
+            "momentum": 0.8400749543365923,
+            "bpm": 0.5461301803588867,
+            "mode": "beat",
+            "speed": 101.08664091526043
+          },
+          "render": {
+            "before": {
+              "tri": 222288,
+              "calls": 67
+            },
+            "after": {
+              "tri": 275592,
+              "calls": 71
+            }
+          }
+        },
+        {
+          "viewport": "864 × 486",
+          "state": {
+            "clock": 6.32,
+            "anchor": {
+              "x": 228.93155692459194,
+              "y": 215.24787707197342
+            },
+            "board": {
+              "x": 234.9306492405303,
+              "y": 306.23610159857066
+            },
+            "score": 424,
+            "air": 0,
+            "ground": true,
+            "lifting": false,
+            "diving": true,
+            "momentum": 0.2663324048174386,
+            "bpm": 0.5459299087524414,
+            "mode": "beat",
+            "speed": 53.78637508753912
+          },
+          "render": {
+            "before": {
+              "tri": 331517,
+              "calls": 106
+            },
+            "after": {
+              "tri": 384821,
+              "calls": 110
+            }
+          }
+        },
+        {
+          "viewport": "864 × 486",
+          "state": {
+            "clock": 15.87,
+            "anchor": {
+              "x": 228.0134008298861,
+              "y": 195.93987773566607
+            },
+            "board": {
+              "x": 235.73760963340436,
+              "y": 293.6379013324544
+            },
+            "score": 3600,
+            "air": 2.399999999999994,
+            "ground": false,
+            "lifting": false,
+            "diving": true,
+            "momentum": 0.8400749543365923,
+            "bpm": 0.5461301803588867,
+            "mode": "beat",
+            "speed": 101.08664091526043
+          },
+          "render": {
+            "before": {
+              "tri": 286108,
+              "calls": 93
+            },
+            "after": {
+              "tri": 339412,
+              "calls": 97
+            }
+          }
+        }
+      ]
+    },
+    {
+      "song": "Canopy",
+      "world": "Tidal Shallows",
+      "landmark": "Pearl Cathedral",
+      "sky": "Moonlit lagoon",
+      "sections": 4,
+      "revisits": [],
+      "checked": true,
+      "shots": [
+        {
+          "viewport": "392 × 850",
+          "state": {
+            "clock": 6.32,
+            "anchor": {
+              "x": 101.71636739956251,
+              "y": 492.74602043683853
+            },
+            "board": {
+              "x": 102.68154008987274,
+              "y": 542.3468320120579
+            },
+            "score": 525,
+            "air": 0,
+            "ground": true,
+            "lifting": false,
+            "diving": true,
+            "momentum": 0.3002788909802104,
+            "bpm": 0.3400001525878906,
+            "mode": "beat",
+            "speed": 60.46849906784506
+          },
+          "render": {
+            "before": {
+              "tri": 249999,
+              "calls": 72
+            },
+            "after": {
+              "tri": 303783,
+              "calls": 74
+            }
+          }
+        },
+        {
+          "viewport": "392 × 850",
+          "state": {
+            "clock": 15.87,
+            "anchor": {
+              "x": 98.79800307719671,
+              "y": 351.73794076751324
+            },
+            "board": {
+              "x": 99.83326757037342,
+              "y": 404.39680315181084
+            },
+            "score": 2264,
+            "air": 1.3416666666666643,
+            "ground": false,
+            "lifting": false,
+            "diving": true,
+            "momentum": 0.7335530689334536,
+            "bpm": 0.32000064849853516,
+            "mode": "beat",
+            "speed": 72.90750801454935
+          },
+          "render": {
+            "before": {
+              "tri": 236310,
+              "calls": 69
+            },
+            "after": {
+              "tri": 290094,
+              "calls": 71
+            }
+          }
+        },
+        {
+          "viewport": "864 × 486",
+          "state": {
+            "clock": 6.32,
+            "anchor": {
+              "x": 239.2877859389934,
+              "y": 300.6786534735336
+            },
+            "board": {
+              "x": 245.23263135879975,
+              "y": 386.2377024641852
+            },
+            "score": 525,
+            "air": 0,
+            "ground": true,
+            "lifting": false,
+            "diving": true,
+            "momentum": 0.3002788909802104,
+            "bpm": 0.3400001525878906,
+            "mode": "beat",
+            "speed": 60.46849906784506
+          },
+          "render": {
+            "before": {
+              "tri": 297348,
+              "calls": 97
+            },
+            "after": {
+              "tri": 345984,
+              "calls": 97
+            }
+          }
+        },
+        {
+          "viewport": "864 × 486",
+          "state": {
+            "clock": 15.87,
+            "anchor": {
+              "x": 226.23810459826632,
+              "y": 122.66418435968315
+            },
+            "board": {
+              "x": 233.0581193115287,
+              "y": 218.60229672706814
+            },
+            "score": 2264,
+            "air": 1.3416666666666643,
+            "ground": false,
+            "lifting": false,
+            "diving": true,
+            "momentum": 0.7335530689334536,
+            "bpm": 0.32000064849853516,
+            "mode": "beat",
+            "speed": 72.90750801454935
+          },
+          "render": {
+            "before": {
+              "tri": 303194,
+              "calls": 98
+            },
+            "after": {
+              "tri": 356978,
+              "calls": 100
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
