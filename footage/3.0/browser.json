@@ -1,0 +1,94 @@
+{
+  "engine": "chromium",
+  "browser": "156.0.8078.79",
+  "report": [
+    {
+      "kind": "desktop",
+      "syncMs": -200,
+      "firstWorld": "Coral Strait",
+      "local": {
+        "bpm": 127.7,
+        "passes": 1,
+        "neural": true,
+        "path": "fusion",
+        "bar": 0,
+        "seconds": 5.1,
+        "attempts": 1
+      },
+      "review": true,
+      "riders": true,
+      "previewAndSettings": true,
+      "mixedInput": true,
+      "offlineEmulation": false,
+      "requests": 46,
+      "errors": [],
+      "rejected": []
+    },
+    {
+      "kind": "offline",
+      "syncMs": 90,
+      "firstWorld": "Coral Strait",
+      "local": {
+        "bpm": 127.7,
+        "passes": 1,
+        "neural": true,
+        "path": "fusion",
+        "bar": 0,
+        "seconds": 5.1,
+        "attempts": 1
+      },
+      "review": true,
+      "riders": true,
+      "previewAndSettings": false,
+      "mixedInput": false,
+      "offlineEmulation": true,
+      "requests": 1,
+      "errors": [],
+      "rejected": []
+    },
+    {
+      "kind": "touch",
+      "syncMs": 400,
+      "firstWorld": "Coral Strait",
+      "local": {
+        "bpm": 127.7,
+        "passes": 1,
+        "neural": false,
+        "path": "spectral",
+        "bar": 0,
+        "seconds": 5.1,
+        "attempts": 1
+      },
+      "review": true,
+      "riders": true,
+      "previewAndSettings": true,
+      "mixedInput": false,
+      "offlineEmulation": false,
+      "requests": 16,
+      "errors": [],
+      "rejected": []
+    },
+    {
+      "kind": "unavailable",
+      "syncMs": 0,
+      "firstWorld": "Coral Strait",
+      "local": {
+        "bpm": 127.7,
+        "passes": 1,
+        "neural": true,
+        "path": "fusion",
+        "bar": 0,
+        "seconds": 5.1,
+        "attempts": 1
+      },
+      "review": true,
+      "riders": true,
+      "previewAndSettings": false,
+      "mixedInput": false,
+      "offlineEmulation": false,
+      "requests": 18,
+      "errors": [],
+      "rejected": []
+    }
+  ]
+}

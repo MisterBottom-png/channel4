@@ -1,0 +1,78 @@
+{
+  "song": "iron-tide",
+  "sha256": "db6a67b1ef857f988a1f927bdf02d3fc5358e9b9f811d60f76680ff9154535a8",
+  "fps": 30,
+  "from": 15,
+  "duration": 7,
+  "rider": "Kai",
+  "capturedFrames": 210,
+  "verifiedFrames": 210,
+  "correctScore": 210,
+  "correctGround": 210,
+  "correctControl": 210,
+  "maxDx": 0,
+  "maxDy": 0,
+  "maxHeightError": 0,
+  "events": [
+    {
+      "time": 0.9916666666663989,
+      "kind": "jump"
+    },
+    {
+      "time": 2.149999999999668,
+      "kind": "boost"
+    },
+    {
+      "time": 2.7833333333329655,
+      "kind": "perfect"
+    },
+    {
+      "time": 3.6749999999995815,
+      "kind": "jump"
+    },
+    {
+      "time": 5.791666666666128,
+      "kind": "perfect"
+    },
+    {
+      "time": 6.558333333332751,
+      "kind": "jump"
+    }
+  ],
+  "contacts": [
+    {
+      "time": 17.783333333332966,
+      "kind": "perfect",
+      "phase": 0.4105269862792169
+    },
+    {
+      "time": 20.791666666666128,
+      "kind": "perfect",
+      "phase": 0.3452548541902572
+    }
+  ],
+  "passes": [
+    {
+      "expected": 17.15719985961914,
+      "time": 17.156060204332128,
+      "height": 0.485403750316717,
+      "airborne": true
+    },
+    {
+      "expected": 20.3700008392334,
+      "time": 20.36894468812518,
+      "height": 1.981236309452532,
+      "airborne": true
+    }
+  ],
+  "boosts": [
+    {
+      "time": 17.15,
+      "beat": 17.15719985961914,
+      "offset": -0.007199859619142046,
+      "accepted": true,
+      "grade": "perfect"
+    }
+  ],
+  "match": true
+}

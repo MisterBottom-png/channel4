@@ -1,0 +1,15 @@
+{
+  "name": "paper-skies",
+  "width": 800,
+  "height": 450,
+  "fps": 30,
+  "from": 9,
+  "duration": 8,
+  "trackIndex": 1,
+  "character": 1,
+  "skip": 1,
+  "verified": 3752,
+  "landings": 2,
+  "boosts": 2,
+  "frames": 240
+}

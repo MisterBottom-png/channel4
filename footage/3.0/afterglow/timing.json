@@ -1,0 +1,15 @@
+{
+  "name": "afterglow",
+  "width": 800,
+  "height": 450,
+  "fps": 30,
+  "from": 12,
+  "duration": 8,
+  "trackIndex": 0,
+  "character": 0,
+  "skip": 1,
+  "verified": 7335,
+  "landings": 4,
+  "boosts": 3,
+  "frames": 240
+}

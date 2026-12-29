@@ -1,0 +1,15 @@
+{
+  "name": "iron-tide",
+  "width": 800,
+  "height": 450,
+  "fps": 30,
+  "from": 15,
+  "duration": 7,
+  "trackIndex": 2,
+  "character": 2,
+  "skip": 1,
+  "verified": 9437,
+  "landings": 5,
+  "boosts": 3,
+  "frames": 210
+}
