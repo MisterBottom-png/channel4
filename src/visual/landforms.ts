@@ -410,9 +410,24 @@ export function relic(seed:number,mode:Coast) {
       m.branch([x,-1.24,z],[x*.74,-r()*3.6-2,z],.05,.011,2)
     }
   }else{
-    for(let j=0;j<12;j++){
-      const w=j===0?1.54:r()*.51,a=r()*TAU,d=j===0?0:1.9+r()*.86
-      m.shelf(Math.cos(a)*d,Math.sin(a)*d-w*.87,r(),w,w*3.1,-.32*w,2,mode==='glacier'?14:j%3===0?11:0)
+    // A cliff cut at the sea plane has no underside. In the air build an
+    // inverted, fractured keel and its crown as overlapping closed masses.
+    const frost=mode==='glacier',mineral=frost?14:15
+    const lean=r()>.5?1:-1
+    m.shelf(0,.29,0,1.93,-3.15,-.54*lean,2,mineral)
+    m.shelf(-.47*lean,-.28,0,.92,2.38+.58*r(),-.48*lean,2,0)
+    m.shelf(.55*lean,-.48,.09,.86,1.87,.58*lean,2,mineral)
+    for(let j=0;j<10;j++){
+      const a=TAU*(j+r()*.37)/10
+      const x=Math.cos(a),z=Math.sin(a)
+      const length=.88+r()*1.36
+      m.shelf(1.34*x,.25+r()*.28,1.12*z,.46+.43*r(),-length,-.19*lean+.31*x,2,j%4?0:mineral)
+      if(j%2)m.shelf(1.42*x,-.23,1.09*z,.52+.11*r(),.65+.86*r(),.58*x,2,j%3?mineral:0)
+    }
+    for(let j=0;j<7;j++){
+      const a=j*2.39,y=-1.52-r()*1.99,w=.1+r()*.21
+      const x=(1.68+.72*r())*Math.cos(a)-.61*lean
+      m.shelf(x,y,1.47*Math.sin(a),w,-1.7*w,.15*lean,2,j%3?0:mineral)
     }
   }
   return m.finish()
@@ -433,14 +448,14 @@ export function shoreIsland(seed:number,mode:Coast,feature:number,major:boolean)
   if(mode==='caldera'){
     if(feature%3===0)m.volcano((6.4+r()*4.8)*h,8+r()*4,7)
     if(feature%3!==0){
-      for(let j=0;j<11;j++)m.shelf(7*r()-3.5,-1.11,4*r()-2,.91+1.31*r(),h*(2.5+r()*7.43),side*(r()*4.1),2,j%5===3?11:0)
+      for(let j=0;j<11;j++)m.shelf(7*r()-3.5,-1.11,4*r()-2,.91+1.31*r(),h*(2.5+r()*7.43),side*(r()*4.1),2,j%5===3?15:0)
     }
     for(let i=0;i<28;i++){
       const x=(r()-.5)*18
       const height=1.5+Math.pow(Math.abs(x)/8,1.4)*h*(2+3.1*r())
       const z=4*r()+3.4
       m.shelf(x,-1,z,.66+.54*r(),height,side*(height*.19),i%4?1:0)
-      if(i%4===0)m.shelf(x,-1,z+.41,.26,height*1.07,side*height*.19,2,11)
+      if(i%4===0)m.shelf(x,-1,z+.41,.26,height*1.07,side*height*.19,2,15)
     }
   }else if(mode==='glacier'){
     for(let i=0;i<38;i++){

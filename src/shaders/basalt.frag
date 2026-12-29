@@ -103,9 +103,24 @@ void main(){
     c=mix(vec3(.86,.82,.78),keyLight,.32)*(.61+.38*lit+.25*resonance);
     c+=surf*intensity*body*(.13+.14*rim);
   }
-  if(kind>13.5){
+  if(kind>13.5&&kind<14.5){
     c=mix(midSky*.48,surf,.21+.52*lit+.23*up)*(.62+.52*grain);
     c+=glint*striation*.25+vec3(.74,1.,1.)*(.44*pow(rim,2.6)+.19*up+.23*front+.22*air*intensity);
+  }
+  if(kind>14.5&&kind<15.5){
+    // Cool basalt crust. The two fracture scales are anchored in the
+    // undeformed stone, so highlights move without the fissures sliding.
+    vec2 uv=vec2(.73*vStone.x+.45*vStone.z-.11*vStone.y,.38*vStone.y-.17*vStone.z);
+    float warp=noise2(uv*3.1)+.26*noise2(uv*7.7+.3);
+    vec2 field=uv+vec2(.39*warp,-.33*warp+.34*uv.x);
+    vec2 d=abs(fract(field)-.5);
+    float cut=min(d.x,d.y+.17*step(.61,fract(field.x+.37)));
+    float aa=clamp(.65*fwidth(cut),.004,.17);
+    float hot=.48+(.28*power+.31*note+.18*front)*intensity;
+    float seam=(1.-smoothstep(.007,.036+aa,cut))*.038/(.038+.72*aa);
+    float halo=1.-smoothstep(.02,.137+aa,cut);
+    vec3 coal=basalt*vec3(.54,.43,.48)+vec3(.038,.013,.043)*striation;
+    c=coal+hot*(vec3(1.69,.42,.061)*seam+vec3(.32,.048,.009)*halo);
   }
   c=mix(c,far,clamp(haze+mist,.0,.887));
   c+=mix(glint,sunshine,.62)*(.068+nearSun*.11)*smoothstep(180.,387.,dist);

@@ -60,3 +60,14 @@ test('Petals and fabric have actual three-dimensional hinges on land and in flig
     }
   }
 })
+
+test('Only open craters and actual lava streams use the molten material',()=>{
+  const has=(geo:ReturnType<typeof relic>,kind:number)=>geo.getAttribute('materialId').array.includes(kind)
+  for(const geo of [relic(755,'caldera'),shoreIsland(916,'caldera',1,true)]){
+    assert.ok(has(geo,15))
+    assert.ok(has(geo,0))
+    assert.equal(has(geo,11),false)
+  }
+  const vent=shoreIsland(872,'caldera',0,true)
+  assert.ok(has(vent,11)&&has(vent,15))
+})

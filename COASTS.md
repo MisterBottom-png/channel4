@@ -10,6 +10,10 @@ The source is `rhythm` and `scenePulse`. With a confident pulse the edge follows
 
 Bass raises rock spires. Midrange moves sewn sails between their stays. High frequencies open flowers around their stems, lift ice facets and catch on spray and the edges of the swimming rays. A rising melodic contour leans the skyline and lifts floating islands. Individual bands light windows, chambers and diffraction edges. The island base stays fixed. Land, mirrored land and the shadow depth pass run the same vertex calculation. Crater plumes follow the active summit.
 
+## Volcanic rock
+
+Floating basalt and thin fins have a dark crust with two scales of intersecting fractures. Bass and the local instrument heat the seams while their edges stay attached to the original surface. Only the crater interior and narrow downhill streams use the liquid material. The glow remains narrow even on a small screen.
+
 ## Measurements
 
 The [capture procedure](scripts/research/coast/README.md) runs the production Ride and Three.js renderer from full preflight charts. Measurements cover all six tracks on desktop and a phone-shaped viewport. The latter is a virtual viewport. No physical phone was available. Software rendering and timing a blocking readback make these frame times much slower than interactive graphics on typical hardware. Compare stages on the same machine and read geometry counts alongside timing. CPU competition varied during the measurements.
