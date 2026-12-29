@@ -3,6 +3,8 @@ attribute vec4 current;
 uniform float time;
 uniform float travel;
 uniform float energy;
+uniform vec4 coastalTone;
+uniform vec4 coastalFront;
 uniform float intensity;
 uniform float night;
 uniform vec2 screen;
@@ -34,7 +36,8 @@ void main(){
   float start=time-elapsed;
   vec2 anchor=p+vec2(travel,0.);
   float power=surge(anchor,seaDir,start);
-  float gust=clamp(.05+.21*energy+.91*power+.1*barAccent,.0,1.2);
+  float accent=mix(coastalFront.x,coastalFront.y,smoothstep(21.,96.,depth));
+  float gust=clamp(.05+.12*energy+.13*coastalTone.x+.9*power+.17*accent,.0,1.2);
   float force=(.24+.84*exposure)*gust*(.61+.39*intensity);
   float scale=1.+.77*far;
   // Droplets fly outward rather than burrowing into the cliff.
@@ -53,6 +56,7 @@ void main(){
   vec3 eye=normalize(world-cameraPosition);
   float sunset=pow(max(.0,dot(eye,sunDirection)),13.);
   vColor=mix(vec3(.71,.875,1.),vec3(1.,.823,.74),sunset)*nightLight;
+  vColor+=.12*coastalTone.z*intensity;
   vMist=mist;
   float opacity=mix(.59+.39*throwData.y,.22,mist);
   vOpacity=opacity*( .29+.79*force)*(1.-.64*far)*(1.-smoothstep(.41,1.,age));

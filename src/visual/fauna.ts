@@ -108,9 +108,11 @@ function school(ocean:Ocean,rays:boolean,max:number) {
       uniform float time;
       uniform float night;
       uniform float beat;
-      uniform float treble;
+      uniform vec4 coastalTone;
+      uniform float coastalMotion;
+      uniform vec4 coastalFront;
       void main(){
-        float flicker=.8+.24*beat+.14*treble+.11*sin(time*6.+vStyle.x);
+        float flicker=.78+.18*coastalFront.y+.27*coastalTone.z*coastalMotion+.09*sin(time*6.+vStyle.x)*coastalMotion;
         vec3 tone=mix(surf,glint,vStyle.y);
         float edge=vLight.y;
         #ifdef RAYS

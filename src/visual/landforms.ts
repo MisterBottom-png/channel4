@@ -4,11 +4,23 @@ import { randomStream, TAU, clamp } from '../math.ts'
 
 type V = [number,number,number]
 
-/** Mesh builder for the volcanic archipelago. Geometry is static in island
- * coordinates, including the little antennae, lanterns and mineral growths. */
+/** Build in island coordinates. The optional bend vector stores a local
+ * petal hinge or a cloth displacement. The base is common to all passes. */
 class Island {
   pos:number[]=[]
   kind:number[]=[]
+  private folds?:Int8Array
+  private rig(start:number,fn:(x:number,y:number,z:number)=>V){
+    if(!this.folds||this.folds.length<this.pos.length){
+      const array=new Int8Array(Math.max(this.pos.length*2,512))
+      if(this.folds)array.set(this.folds)
+      this.folds=array
+    }
+    for(let i=start;i<this.pos.length;i+=3){
+      const offset=fn(this.pos[i],this.pos[i+1],this.pos[i+2])
+      for(let j=0;j<3;j++)this.folds[i+j]=Math.round(127*clamp(offset[j]/6,-1,1))
+    }
+  }
   rnd
   constructor(seed:number) {this.rnd=randomStream(seed)}
   tri(a:V,b:V,c:V,id=0) {
@@ -135,6 +147,7 @@ class Island {
   bloom(x:number,y:number,z:number,h:number,n:number){
     const xt=x+(.5-this.rnd())*h*.62,yt=y+h
     this.branch([x,y,z],[xt,yt,z],.081*h,.026*h,4)
+    const petals=this.pos.length
     for(let i=0;i<n;i++){
       const a=i*TAU/n+xt,r=h*(.28+this.rnd()*.23)
       const petal=(along:number,side:number,elev:number):V=>[
@@ -147,6 +160,7 @@ class Island {
         this.tri(petal(0,0,-.17),petal(.42,s*.2,-.25),petal(.84,.24*s,-.69),5)
       }
     }
+    this.rig(petals,(px,py,pz)=>[px-xt,py-yt,pz-z])
     this.tube(xt,yt,z,.072*h,.114*h,1,.54)
     this.tube(xt,yt+.114*h,z,.038*h,.119*h,2,.084)
   }
@@ -158,10 +172,15 @@ class Island {
       const root:V=[x,y+.16*h,z]
       const edge=(u:number):V=>[x+w*u,y+h*(.16+.066*u+.115*u*u),z+.11*h*Math.sin(Math.PI*u)]
       const top=(u:number):V=>[x+w*u,tip[1]+(edge(1)[1]-tip[1])*(1-Math.sqrt(1-u)),edge(u)[2]]
+      const fabric=this.pos.length
       for(let j=0;j<7;j++){
         const a=j/7,b=(j+1)/7
         this.quad(edge(a),edge(b),top(b),top(a),j===0||j===5?9:13)
       }
+      this.rig(fabric,px=>{
+        const arc=Math.sin(Math.PI*(px-x)/w)
+        return [0,0,.24*h*arc]
+      })
       this.branch(root,edge(1),h*.016,h*.009,4)
       this.branch(tip,edge(1),h*.009,h*.007,1)
     }
@@ -227,6 +246,11 @@ class Island {
     const geo=new T.BufferGeometry()
     geo.setAttribute('position',new T.Float32BufferAttribute(this.pos,3))
     geo.setAttribute('materialId',new T.Float32BufferAttribute(this.kind,1))
+    if(this.folds){
+      const v=new Int8Array(this.pos.length)
+      v.set(this.folds.subarray(0,v.length))
+      geo.setAttribute('fold',new T.Int8BufferAttribute(v,3,true))
+    }
     geo.computeVertexNormals()
     geo.computeBoundingSphere()
     return geo

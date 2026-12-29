@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { clamp, randomStream, lerp, smooth } from '../math.ts'
 import { worldFor, biomes, type World } from './world.ts'
+import { Resonance } from './resonance.ts'
 import { SunShadows } from './shadow.ts'
 import lighting from '../shaders/light.glsl?raw'
 import { BANDS, readSpectrum } from '../spectrum.ts'
@@ -81,9 +82,18 @@ export class Ocean {
   private mirror=new T.WebGLRenderTarget(1,1,{depthBuffer:true,minFilter:T.LinearFilter,magFilter:T.LinearFilter})
   private refraction=new T.WebGLRenderTarget(1,1,{depthBuffer:true,minFilter:T.LinearFilter,magFilter:T.LinearFilter})
   private reflectionCam=new T.PerspectiveCamera()
-  shadows=new SunShadows()
+  readonly music=new Resonance()
+  private rockLights={
+    coastalBands:{value:this.music.bands},
+    coastalTone:{value:this.music.tone},
+    coastalFront:{value:this.music.front},
+    coastalPhrase:{value:0},
+    coastalMotion:{value:1},
+    coastalTime:{value:0},
+  }
+  shadows=new SunShadows(this.rockLights)
   uniforms={
-    ...this.shadows.uniforms,
+    ...this.shadows.uniforms,...this.rockLights,
     shoreMap:{value:null as T.Texture|null},shoreRadius:{value:12},waterline:{value:datum},
     shoreBand:{value:[] as T.Vector4[]},barAccent:{value:0},tension:{value:0},lift:{value:0},
     anticipation:{value:0},melodic:{value:0},
@@ -146,6 +156,9 @@ export class Ocean {
     const u=this.uniforms
     const {width:w,vertical:ys}=frame
     u.time.value=frame.time
+    u.coastalPhrase.value=this.music.read(r.chart,frame.time,beat,frame.reduced).contour
+    u.coastalMotion.value=frame.reduced?0:1
+    u.coastalTime.value=frame.time
     readSpectrum(r.chart.spectrum,frame.time,u.frequencies.value)
     u.travel.value=r.worldX
     u.beat.value=frame.pulse

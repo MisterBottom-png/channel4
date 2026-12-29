@@ -14,6 +14,9 @@ uniform vec3 glint;
 uniform vec3 surf;
 uniform vec3 sunDirection;
 uniform sampler2D noiseMap;
+uniform vec4 coastalTone;
+uniform float coastalPhrase;
+varying vec4 vSound;
 varying float kind;
 varying vec3 vNormal;
 varying vec3 vStone;
@@ -21,6 +24,9 @@ varying vec3 vWorld;
 float noise2(vec2 p){return texture2D(noiseMap,p/256.).r;}
 void main(){
   float h=vWorld.y;
+  float note=vSound.x,front=vSound.y,volume=vSound.z,motion=vSound.w;
+  float power=coastalTone.x,body=coastalTone.y,air=coastalTone.z;
+  float resonance=(.47*note+.31*volume+.22*body)*(.22+.78*motion);
   vec3 n=normalize(vNormal);
   if(!gl_FrontFacing)n=-n;
   vec3 ray=vWorld-cameraPosition;
@@ -52,10 +58,11 @@ void main(){
   if(kind>4.5&&kind<5.5) {
     vec3 canopy=mix(vec3(.103,.058,.205),mix(glint,surf,.54),.13+.16*geology);
     c=mix(canopy,glint*.76,.38*lit)+sunshine*up*.16;
+    c+=mix(glint,surf,.21)*(.18+.43*up)*(.7*note+.3*air)*intensity;
   }
   if(kind>5.5&&kind<6.5) {
     float intensity=.42+.34*lit+.35*striation;
-    c=vec3(.085,.087,.211)+mix(surf,glint,.24)*intensity*(.67+.33*energy+.26*beat);
+    c=vec3(.085,.087,.211)+mix(surf,glint,.24)*intensity*(.58+.46*resonance+.48*front);
   }
   if(kind>7.5&&kind<8.5)c+=vec3(.113,.041,.086);
   vec3 far=mix(horizonColor,midSky,.32);
@@ -73,12 +80,12 @@ void main(){
   if(kind>8.5&&kind<9.5){
     float edgeLight=pow(abs(dot(n,normalize(ray))),.69);
     c=mix(glint,keyLight,.23*grain+.51*up)*(.59+.22*lit+.35*(1.-edgeLight));
-    c+=.18*glint*(grain+.46*beat);
+    c+=glint*(.18*grain+.21*resonance+.16*air*intensity);
   }
-  if(kind>9.5&&kind<10.5)c=glint*(1.09+.32*beat)+.14;
+  if(kind>9.5&&kind<10.5)c=glint*(.97+.54*front+.29*note*intensity)+.14;
   if(kind>10.5&&kind<11.5){
     float lava=noise2(vec2(vStone.x*6.8,vStone.y*2.7+time*2.6));
-    c=vec3(1.1,.19,.04)+vec3(.07,.55,.09)*lava*(.81+.47*beat);
+    c=vec3(1.1,.19,.04)+vec3(.07,.55,.09)*lava*(.6+.54*power*intensity+.47*front);
   }
   if(kind>11.5&&kind<12.5){
     vec2 grid=vec2((vStone.x+vStone.z)*4.6,h*4.9);
@@ -89,20 +96,35 @@ void main(){
     float level=frequencies[band];
     float eq=1.-smoothstep(.0,.63,h-(2.+level*9.));
     c=basalt*.59+midSky*up*.31+surf*pow(rim,2.)*.19;
-    c+=mix(glint,surf,level)*lamp*(.38+.35*beat+.66*mix(.44,eq,intensity));
+    c+=mix(glint,surf,level)*lamp*(.36+.43*front+.68*mix(.44,eq,intensity));
     c+=surf*.68*step(.929,fract(.63*h))*step(.78,noise2(vec2(.0,floor(.63*h))));
   }
-  if(kind>12.5&&kind<13.5)c=mix(vec3(.86,.82,.78),keyLight,.32)*(.76+.3*lit)+.065*beat;
+  if(kind>12.5&&kind<13.5){
+    c=mix(vec3(.86,.82,.78),keyLight,.32)*(.61+.38*lit+.25*resonance);
+    c+=surf*intensity*body*(.13+.14*rim);
+  }
   if(kind>13.5){
     c=mix(midSky*.48,surf,.21+.52*lit+.23*up)*(.62+.52*grain);
-    c+=glint*striation*.25+vec3(.74,1.,1.)*(.44*pow(rim,2.6)+.19*up+.15*barAccent);
+    c+=glint*striation*.25+vec3(.74,1.,1.)*(.44*pow(rim,2.6)+.19*up+.23*front+.22*air*intensity);
   }
   c=mix(c,far,clamp(haze+mist,.0,.887));
   c+=mix(glint,sunshine,.62)*(.068+nearSun*.11)*smoothstep(180.,387.,dist);
   c+=surf*.095*(1.-smoothstep(.15,.43,abs(h)));
+  // Light winds up through the facets, first at shore then on each ridge.
+  // Localized accents stay narrow. Broad reflected light follows level.
+  float ridge=step(7.5,kind)*(1.-step(8.5,kind));
+  float slash=smoothstep(.71,.99,rim+.29*striation+.23*up);
+  float flute=smoothstep(.52,.81,striation)*(.29+.71*lit);
+  float crown=smoothstep(.38,mix(4.5,18.,ridge),h);
+  vec3 mineral=mix(surf,glint,.42+.27*coastalPhrase);
+  vec3 gleam=mix(mineral,sunshine,.37+.31*ridge+.23*power);
+  float soft=(.5*volume+.23*power+.27*note)*(.22+.78*motion);
+  c*=.93+soft*.075;
+  c+=gleam*(.086*soft+.056*resonance*(slash+flute)+.047*volume*intensity*crown);
+  c+=mix(mineral,sunshine,.39)*front*(.024+.146*slash+.133*flute);
   if(kind>.5&&kind<3.5){
     vec3 lamp=kind>1.5?kind>2.5?vec3(1.,.336,.118):surf+.28:vec3(1.,.762,.399);
-    float blink=kind>2.5?.6+.57*pow(.5+.5*cos(time*5.79+vStone.y),6.):.93+.26*beat;
+    float blink=kind>2.5?.6+.57*pow(.5+.5*cos(time*5.79+vStone.y),6.):.85+.36*front+.23*resonance;
     c=mix(c,lamp*blink,.89-.38*haze);
   }
   gl_FragColor=vec4(c,1.);

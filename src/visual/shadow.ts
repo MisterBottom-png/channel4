@@ -1,18 +1,30 @@
 import * as T from 'three'
 
+import resonance from '../shaders/resonance.glsl?raw'
+
 /** One world-space shadow map serves the water and nearby islands. Only
- * refresh once the camera crosses a cell or the section changes. */
+ * refresh on score-time changes. Seeks always sample the current geometry. */
 export class SunShadows {
   private depth=new T.DepthTexture(1024,768,T.UnsignedIntType)
   private target=new T.WebGLRenderTarget(1024,768,{depthTexture:this.depth})
   private cam=new T.OrthographicCamera(-92,92,69,-69,1,306)
-  private mat=new T.MeshDepthMaterial({side:T.DoubleSide})
+  private mat:T.ShaderMaterial
+  constructor(uniforms:Record<string,T.IUniform>){
+    this.mat=new T.ShaderMaterial({uniforms,side:T.DoubleSide,colorWrite:false,
+      vertexShader:resonance+`
+        void main(){
+          vec4 sound;
+          gl_Position=projectionMatrix*modelViewMatrix*vec4(playStone(position,sound),1.);
+        }`,
+      fragmentShader:'void main(){gl_FragColor=vec4(0.);}'})
+    Object.assign(this.mat.defaultAttributeValues,{fold:[0,0,0]})
+  }
   private origin=-500
   private last=-10
   uniforms={rocksDepth:{value:this.depth},rocksToLight:{value:new T.Matrix4()},rocksDrift:{value:0}}
   invalidate(){this.origin=-500}
   update(renderer:T.WebGLRenderer,scene:T.Scene,x:number,t:number,sun:T.Vector3) {
-    if(Math.abs(x-this.origin)>10||t<this.last||t-this.last>1.67){
+    if(Math.abs(x-this.origin)>2||t<this.last||t-this.last>1/18){
       this.origin=x
       this.last=t
       const cam=this.cam

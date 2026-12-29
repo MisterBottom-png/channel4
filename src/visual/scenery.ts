@@ -7,6 +7,7 @@ import type { Ride } from '../physics.ts'
 import { aerie, mountainTile, relic, shoreIsland } from './landforms.ts'
 import { worldFor, type Coast } from './world.ts'
 import lighting from '../shaders/light.glsl?raw'
+import resonance from '../shaders/resonance.glsl?raw'
 import rockVertex from '../shaders/basalt.vert?raw'
 import rockFragment from '../shaders/basalt.frag?raw'
 
@@ -26,8 +27,9 @@ export class Scenery {
     const rand=randomStream(world.seed^0x487b71d)
     const seed=()=>Math.floor(rand()*0x100000000)
     const mat=this.material=new T.ShaderMaterial({
-      vertexShader:rockVertex,fragmentShader:lighting+rockFragment,uniforms:ocean.uniforms,side:T.DoubleSide
+      vertexShader:resonance+rockVertex,fragmentShader:lighting+rockFragment,uniforms:ocean.uniforms,side:T.DoubleSide
     })
+    Object.assign(mat.defaultAttributeValues,{fold:[0,0,0]})
     const add=(geo:T.BufferGeometry,x:number,y:number,z:number,scale:number,span:number,air=false,arrival=-1,rotor=false)=>{
       if(!air&&z>-152){
         // Extend footings below low water. Coast distances, shadows and
@@ -39,6 +41,10 @@ export class Scenery {
         }
         geo.computeVertexNormals()
         geo.computeBoundingSphere()
+      }
+      if(geo.boundingSphere&&!geo.userData.padded){
+        geo.boundingSphere.radius*=z< -175?1.09:1.35
+        geo.userData.padded=true
       }
       const mesh=new T.Mesh(geo,mat)
       mesh.position.set(x,y,z)
@@ -150,7 +156,10 @@ export class Scenery {
         if(!mesh.visible)continue
         const elapsed=t-arrival
         const reveal=arrival<0?0:smooth(-3.1,.12,elapsed)*(1-smooth(.2,4.1,elapsed))
-        mesh.position.y=stone.y+(.83*Math.sin(.63*t+phase)+reveal*3.86)*dance
+        const audio=this.material.uniforms
+        const local=audio.coastalBands.value[Math.floor(-mesh.position.z*2.35+.5)%16]
+        mesh.position.y=stone.y+(.57*Math.sin(.63*t+phase)+reveal*3.86+
+          .88*audio.coastalPhrase.value+.64*local)*dance
         mesh.rotation.y=stone.tilt+.39*Math.sin(.284*t+phase)*dance
         mesh.rotation.z=stone.rotor?phase+.14*t*dance+reveal*1.04*dance:.057*Math.sin(t*.619+phase)
         mesh.scale.setScalar(stone.scale*lerp(1,1.18+v.pulse*.04,reveal*dance))
