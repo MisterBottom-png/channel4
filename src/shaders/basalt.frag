@@ -8,6 +8,8 @@ uniform float beat;
 uniform float energy;
 uniform float frequencies[16];
 uniform float time;
+uniform vec4 occasion;
+uniform vec3 landmark;
 uniform float travel;
 uniform float night;
 uniform float intensity;
@@ -155,6 +157,13 @@ void main(){
     vec3 lamp=kind>1.5?kind>2.5?vec3(1.,.336,.118):surf+.28:vec3(1.,.762,.399);
     float blink=kind>2.5?.6+.57*pow(.5+.5*cos(time*5.79+vStone.y),6.):.85+.36*front+.23*resonance;
     c=mix(c,lamp*blink,.89-.38*haze);
+  }
+  c*=1.-.21*occasion.x;
+  if(occasion.w>.0){
+    float radius=distance(vWorld,landmark);
+    float wave=exp(-abs(radius-occasion.z*83.-3.2)*.22);
+    float reveal=(1.-smoothstep(6.,21.,radius))*occasion.y;
+    c+=mix(glint,keyLight,.48)*(.39*wave*occasion.w+reveal*(.13+.39*slash+.18*lit));
   }
   gl_FragColor=vec4(c,1.);
 }

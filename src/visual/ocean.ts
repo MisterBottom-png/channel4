@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { clamp, randomStream, lerp, smooth } from '../math.ts'
 import { worldFor, biomes, type World } from './world.ts'
+import type { Direction } from './staging.ts'
 import { Resonance } from './resonance.ts'
 import { SunShadows } from './shadow.ts'
 import mist from '../shaders/mist.glsl?raw'
@@ -54,6 +55,7 @@ const SAMPLES=2048
 const STEP=.25
 
 export interface View {
+  stage:Direction
   height:number
   width:number
   vertical:number
@@ -102,6 +104,7 @@ export class Ocean {
     shoreMap:{value:null as T.Texture|null},shoreRadius:{value:12},waterline:{value:datum},
     shorePages:{value:[] as T.Vector2[]},shoreBand:{value:[] as T.Vector4[]},barAccent:{value:0},tension:{value:0},lift:{value:0},
     anticipation:{value:0},melodic:{value:0},
+    occasion:{value:new T.Vector4()},landmark:{value:new T.Vector3()},
     frequencies:{value:new Float32Array(BANDS.length)},
     refraction:{value:this.refraction.texture},screen:{value:new T.Vector2()},
     noiseMap:{value:noiseTexture()},pixel:{value:1},sunDirection:{value:new T.Vector3()},
@@ -180,6 +183,9 @@ export class Ocean {
   update(r:Ride,frame:View,beat:Rhythm) {
     const u=this.uniforms
     const {width:w,vertical:ys}=frame
+    const cue=frame.stage
+    u.occasion.value.set(cue.gather,cue.release,cue.age,cue.strength)
+    u.landmark.value.set(cue.x-r.worldX,cue.y,cue.z)
     u.time.value=frame.time
     u.coastalPhrase.value=this.music.read(r.chart,frame.time,beat,frame.reduced).contour
     u.coastalMotion.value=frame.reduced?0:1
@@ -197,7 +203,7 @@ export class Ocean {
     u.lift.value=beat.release
     u.anticipation.value=beat.anticipation
     u.melodic.value=beat.contour
-    u.bloom.value=frame.reduced?0:Math.max(.45*beat.release,Math.exp(-2.6*(r.time-r.lastDrop)))
+    u.bloom.value=frame.reduced?0:Math.max(.19*beat.release,cue.release)
     u.boost.value=frame.boost
     u.aspect.value=w/frame.height
     u.horizon.value=frame.horizon

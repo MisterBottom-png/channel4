@@ -26,7 +26,13 @@ async function render(i:number,time:number) {
   }
   const r=rider
   if(r.time>time)rider=new Ride(r.chart)
-  rider.advance(time,false)
+  const holds=rider.chart.plan!.reference!.holds
+  let k=0
+  while(rider.time+1/120<=time+1e-8){
+    while(holds[k]&&holds[k].end<=rider.time+1e-7)k++
+    rider.advance(Math.min(time,rider.time+1/60),!!holds[k]&&holds[k].start<=rider.time+1e-7)
+    rider.events.length=0
+  }
   world.draw(rider,rhythm(rider.chart,time),.7,false)
   const {name,coast}=worldFor(rider.chart)
   return {title:songs[i].title,name,coast,bpm:rider.chart.bpm,

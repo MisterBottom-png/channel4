@@ -1,3 +1,5 @@
+import { direct } from './staging.ts'
+import { routeFor } from './route.ts'
 import { worldFor, type World } from './world.ts'
 import * as T from 'three'
 import { clamp, damp, lerp, randomStream, smooth } from '../math.ts'
@@ -143,9 +145,10 @@ export class RideWorld {
   }
   view(r:Ride,beat:Rhythm,reduced:boolean,dt:number):View {
     const {ratio,height:h}=this.studio
+    const stage=direct(routeFor(r.chart,r.course),r.section,r.time,reduced)
     const above=Math.max(0,r.y-7)
     const portrait=1-smooth(.59,1.3,ratio)
-    const targetHeight=clamp(21.3+.46*above-.076*clamp(r.worldSpeed-14,0,12),20.35,29.3)
+    const targetHeight=clamp(21.3+stage.frame+.46*above-.076*clamp(r.worldSpeed-14,0,12),20.35,29.3)
     const baseH=Math.max((reduced?22.2:targetHeight),28.3/ratio)
     const ys=1+.43*portrait
     const b=r.height
@@ -162,13 +165,13 @@ export class RideWorld {
     this.thrust=damp(this.thrust,smooth(.0,.93,b),14,dt)
     this.bend=damp(this.bend,Math.exp(-8*(r.time-r.lastLand)),19,dt)
     const width=this.field*ratio
-    const offset=(.19-.007*portrait)*width
+    const offset=(.19-.007*portrait+.008*stage.frame)*width
     const speed=clamp((r.worldSpeed-14)/9,-.85,1.08)
     this.drift=same?damp(this.drift,speed,2.25,dt):speed
-    const yaw=(.343-.138*portrait+(reduced?0:.028*Math.sin(.58*r.time)+.052*this.drift)*(1-.71*portrait))*Math.min(1,1.96/ratio)
-    const pitch=.147-.031*portrait+(reduced?0:.011*Math.sin(r.time*.71))
+    const yaw=(.343-.138*portrait+(reduced?0:stage.turn+.039*this.drift)*(1-.71*portrait))*Math.min(1,1.96/ratio)
+    const pitch=.147-.031*portrait+stage.rise*(1-.59*portrait)
     const horizon=.5+Math.tan(pitch)/.89
-    return {yaw,pitch,height:this.field,width,vertical:ys,offset,cameraY,horizon,
+    return {yaw,pitch,stage,height:this.field,width,vertical:ys,offset,cameraY,horizon,
       worldPerPixel:this.field/h,reduced,boost:Math.exp(-(r.time-r.lastBoost)*1.84),pulse,time:r.time}
   }
   draw(r:Ride,beat:Rhythm,dt:number,reduced=false,fx:RideEvent[]=[],preview=false) {

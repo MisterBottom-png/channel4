@@ -63,8 +63,9 @@ function coastStrip(c:Chart,route:Route){
     return '<path d="M'+(x-w)+' 78 L'+(x+s.yaw*w)+' '+peak+' L'+(x+w)+' 78Z" fill="'+
       (s.layer==='near'||s.layer==='foreshore'?'#ffbf72':s.layer==='stacks'?'#569bba':'#60d5cd')+'"/>'
   }).join('')
+  const marks=route.landmarks.map(q=>'<path d="M'+u(q.time)+' 0v78" stroke="#fff1ba" stroke-width="1.7" stroke-dasharray="4 3"/>').join('')
   return '<svg class="coast-strip" role="img" aria-label="World by time. Purple mountain contour, teal offshore islands, amber near islands and gold airborne formations." viewBox="0 0 1000 80" preserveAspectRatio="none">'+
-    '<polygon points="0,78 '+ridge.join(' ')+' 1000,78" fill="#574684"/>'+islands+
+    '<polygon points="0,78 '+ridge.join(' ')+' 1000,78" fill="#574684"/>'+islands+marks+
     '<path d="M0 78H1000" stroke="#6bd8fb" stroke-width="2"/><path id="coast-now" d="M0 0V80" stroke="white" stroke-width="2"/></svg>'
 }
 
@@ -87,7 +88,7 @@ function table(c:Chart,course:Course,links:Link[],what:string,player?:RideReview
   const board=what==='board'
   const world=what==='world'
   const timing=what==='timing',boosts=what==='boosts'
-  const columns=timing?['Start','End','Timing','Evidence']:boosts?['Input','Grade','Beat','Offset']:world?['Section','Coast','Distance','Energy','Height','Sharpness','Spacing','Current','Course pace','Lift']:board?['Crest','Source','Rider time','Offset','Air above lip','Landing'] : guards?['Time','Limit','Requested','Applied','Change']:['Time','Event','First crest offset','Final offset','Result']
+  const columns=timing?['Start','End','Timing','Evidence']:boosts?['Input','Grade','Beat','Offset']:world?['Section','Coast','Distance','Energy','Height','Sharpness','Spacing','Current','Course pace','Lift','Reveal']:board?['Crest','Source','Rider time','Offset','Air above lip','Landing'] : guards?['Time','Limit','Requested','Applied','Change']:['Time','Event','First crest offset','Final offset','Result']
   const ref=c.plan!.reference!
   const sources=new Map(c.plan!.peaks.map(w=>[w.start,w.source]))
   const periods=c.timing.map(s=>[s.start,clock(s.end),s.mode==='beat'?'Beat':s.mode==='free'?'Flow':'Blend',
@@ -100,10 +101,11 @@ function table(c:Chart,course:Course,links:Link[],what:string,player?:RideReview
     world?worldFor(c).passages.map((p,i)=>{
     const v=(course.tide.displacement(p.end)-course.tide.displacement(p.start))/Math.max(.001,p.end-p.start)
     const pace=(course.timeline(p.end).x-course.timeline(p.start).x)/Math.max(.001,p.end-p.start)
-    const s=routeFor(c,course).sections[i]
+    const route=routeFor(c,course),s=route.sections[i]
+    const cue=route.landmarks.find(x=>x.section===i)
     return [p.start,title(p.habitat)+' '+percent(p.blend),Math.round(s.start)+'–'+Math.round(s.end)+' m',
       percent(c.sections[i].energy),s.height.toFixed(2)+'×',percent(s.sharpness),Math.round(s.spacing)+' m',v.toFixed(1)+' m/s',
-      ((v+pace)*3.6).toFixed(1)+' km/h',p.launch?'Yes':'—'] as const
+      ((v+pace)*3.6).toFixed(1)+' km/h',p.launch?'Yes':'—',cue?clock(cue.time)+' · '+percent(cue.drive):'—'] as const
   }):board?ref.passes.map((p,i)=>{
     const end=ref.passes[i+1]?.time??c.duration
     const contact=ref.contacts.find(x=>x.time>=p.time&&x.time<end)
@@ -296,7 +298,7 @@ export function songMap(track:Track,sound:Sound,unmute:()=>void,player?:RideRevi
     const detailText=ref===player?' Gold dots show beat boosts and mint dots show Flow. Rings mark unused presses.':''
     const about=choice==='timing'?'Blue ticks show beats. Mint ticks show note attacks used during Flow. The thin line traces beat influence. The table also shows disagreements between the acoustic and neural clocks.':
       choice==='boosts'?'Perfect, Great and Good grant the same kick with different points. Flow works whenever charged and has no timing error. A negative offset means early.':
-      choice==='world'?world.name+' · '+title(world.coast)+'. Purple traces the melody-shaped skyline. Teal marks offshore islands, amber marks near islands and gold dots mark airborne formations. The table shows each section’s secondary coast, height multiplier and target spacing. Course pace includes the current.':
+      choice==='world'?world.name+' · '+title(world.coast)+'. Purple traces the melody-shaped skyline. Teal marks offshore islands, amber marks near islands and gold dots mark airborne formations. The table shows each section’s secondary coast, height multiplier and target spacing. Dashed lines mark staged arrivals. Course pace includes the current.':
       choice==='board'?(who+rate+' dive presses per minute. Offsets measure board passage over each moving crest, including in the air. Landing position is measured along the descending face. Only scored contacts are shown.'+detailText):
       choice==='limits'?'Wave limits keep neighboring hills rideable. Pace is in metres per second. Width, height and slope corrections are in metres.':
       'Offsets measure the time from the detected event to its nearest crest. Aligned is within 70 ms. A dashed link shows a larger offset. The first and final columns reveal changes made during safety checks.'

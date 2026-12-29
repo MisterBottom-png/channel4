@@ -180,6 +180,7 @@ export function howTo(reduced:boolean,onToggle:(flag:boolean)=>void,sync:string,
       '<div>'+icon('dive')+'<div><h3>Dive downhill</h3><p>Hold <kbd>Space</kbd>, the left mouse button, or the screen to dive. Build speed down the slope.</p></div></div>'+
       '<div>'+icon('wave')+'<div><h3>Release to glide</h3><p>Let go in the valley. Dive again at the top of your flight and land on the downhill face. Chain smooth landings for up to 8× points.</p></div></div>'+
       '<div>'+icon('bolt')+'<div><h3>Beat &amp; flow boosts</h3><p>Press <kbd>Shift</kbd>, right-click or tap the bolt. On a beat, earn Good, Great or Perfect for closer timing. In Flow, boost whenever charged. Both add speed and a trick, then recharge over one wave.</p></div></div>'+
+      '<div>'+icon('sound')+'<div><h3>Read the coast</h3><p>Light travels toward the mountains on the beat. In Flow, follow the notes. Gathering clouds can signal a big arrival. Keep your eyes on the slope.</p></div></div>'+
     '</div><label class="motion"><span>Reduce motion and flashes</span><input id="reduced" type="checkbox" '+(reduced?'checked':'')+'></label>'+
     '<button type="button" id="sync-open">'+icon('sound')+'Audio sync<span>'+escape(sync)+'</span>'+icon('next')+'</button>'+
     '<button type="button" class="primary" id="got-it">Got it</button>')

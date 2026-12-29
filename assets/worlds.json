@@ -4,41 +4,41 @@
     "name": "Coral Strait",
     "coast": "arches",
     "bpm": 128,
-    "time": 0.6
+    "time": 70
   },
   {
     "title": "Paper Skies",
     "name": "Bloom Gardens",
     "coast": "garden",
     "bpm": 96,
-    "time": 9.3
+    "time": 45
   },
   {
     "title": "Iron Tide",
     "name": "Ember Reaches",
     "coast": "caldera",
     "bpm": 168,
-    "time": 0.6
+    "time": 20
   },
   {
     "title": "Void Signal",
     "name": "Frost Drift",
     "coast": "glacier",
     "bpm": 138,
-    "time": 9.3
+    "time": 45
   },
   {
     "title": "Neon Current",
     "name": "Violet Spire",
     "coast": "city",
     "bpm": 124,
-    "time": 4.2
+    "time": 20
   },
   {
     "title": "Wild Horizon",
     "name": "Copper Heights",
     "coast": "sails",
     "bpm": 110,
-    "time": 0.6
+    "time": 45
   }
 ]

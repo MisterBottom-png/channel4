@@ -1,6 +1,6 @@
-# Sundrift 2.1
+# Sundrift 2.2
 
-[Play online](https://sundrift.vitautas.eu/) · [Pulse and free timing](TIMING.md) · [Handling and worlds](UPDATES.md) · [1.0 verification](VERIFICATION.md) · [Research and reproducibility](RESEARCH.md)
+[Play online](https://sundrift.vitautas.eu/) · [Living coasts](COASTS.md) · [Pulse and free timing](TIMING.md) · [Handling and worlds](UPDATES.md) · [1.0 verification](VERIFICATION.md) · [Research and reproducibility](RESEARCH.md)
 
 Surf one song at a time through a luminous ocean. A song’s pulse, melody and texture shape the current and coastline. Ride an eclipse past volcanic islands, follow floating gardens into sunset or import a recording to discover its world.
 
@@ -88,7 +88,7 @@ On the main menu choose a song and open **Song map** or press **D**. Scrub or zo
 
 In **Inspect events → Timing**, blue marks show beats and mint marks show independent note attacks. The continuous curve shows how much the beat steers the ride. The table shows ranges of Flow, Blend and Beat, plus any timing disagreements between the trackers. Select a time to hear it in context.
 
-The **World** view shows how the current, energy and coast change with each section. Open the detail table for musical events, geometry limits and the reference rider. Jump to a row to inspect a moment. The displayed reference uses the same moving course, 120 Hz physics and 60 Hz downhill/apex control rule as preflight. It is a simulated run, separate from the human player's inputs. Download the JSON for timing arrays, marker distances, safety decisions, the reference contacts and the generated terrain. Version 4 exports also include scenery parameters and half-second current speeds with their interpolation method. Current exports add timing spans, attack and expression data, clock decisions and boost verdicts. Exported maps can contain the track title and derived musical data.
+The **World** view follows the full route. Scrub across the purple skyline to see when nearby rocks, offshore islands, floating formations and musical reveals appear. Energy changes height, melodic contours lift the ridges and local rhythm sets spacing. In Flow, land follows attacks and phrasing. Look for gathering clouds before strong arrivals. Reduced motion keeps a stable camera angle and suppresses travelling flashes. Open the detail table for musical events, geometry limits and the reference rider. Jump to a row to inspect a moment. The displayed reference uses the same moving course, 120 Hz physics and 60 Hz downhill/apex control rule as preflight. It is a simulated run, separate from the human player's inputs. Download the JSON for timing arrays, marker distances, safety decisions, the reference contacts and the generated terrain. Version 4 exports also include scenery parameters and half-second current speeds with their interpolation method. Current exports add timing spans, attack and expression data, clock decisions and boost verdicts. Exported maps can contain the track title and derived musical data.
 
 ### Reviewing your run
 
@@ -216,7 +216,7 @@ Frame images and mixed audio are excluded from the source archive. The event log
 | Controller, contacts and preflight | src/physics.ts, src/prepare.ts, src/audit.ts |
 | Developer view and ride review | src/song-map.ts, src/song-plot.ts, src/ride-log.ts |
 | Optional hosted offline support | offline/, scripts/offline.mjs, scripts/offline-test.mjs |
-| Track identity and scenery | src/music/identity.ts, src/visual/world.ts, src/visual/landforms.ts, src/visual/weather.ts |
+| Track identity and scenery | src/music/identity.ts, src/visual/world.ts, src/visual/route.ts, src/visual/resonance.ts, src/visual/staging.ts, src/visual/landforms.ts, src/visual/weather.ts |
 | Ocean, wildlife, islands and particles | src/visual/, src/shaders/ |
 | Test code and data | tests/, scripts/, reports/ |
 

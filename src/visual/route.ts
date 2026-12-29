@@ -3,6 +3,7 @@ import type { Course } from '../course.ts'
 import { clamp, lerp, randomStream, smooth } from '../math.ts'
 import { average, indexAt, sample } from '../music/curves.ts'
 import { beatMix, lockAt } from '../music/timing.ts'
+import { landmarks } from './staging.ts'
 import { worldFor, type Coast } from './world.ts'
 
 /** Outside the two ends of the playable course we still need scenery to
@@ -154,7 +155,10 @@ function design(c:Chart,course:Course) {
       d+=part.spacing*(close?2.45+rand()*1.7:1.27+.79*rand())
     }
   }
-  return {length,ranges,sections,sites,ridge:{x,times,height:ridge}}
+  const features=landmarks(c,course,w)
+  // Leave the main silhouette room to unfold against the sky.
+  const placed=sites.filter(a=>a.layer!=='air'||!features.some(q=>Math.abs(a.x-q.x)<55))
+  return {length,ranges,sections,landmarks:features,sites:placed,ridge:{x,times,height:ridge}}
 }
 
 export type Route=ReturnType<typeof design>

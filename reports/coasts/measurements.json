@@ -1,0 +1,6405 @@
+{
+  "method": "Same six verified local release charts. Identical chart times, controller, resolution and GL settings across stages. Untimed camera warmup, seven frames starting at 14.063s in each aspect. Counts include auxiliary passes. The frame timer includes synchronous single-pixel GPU readback. World load includes Ride and first scene construction with renderer submits disabled. Memory is GC heap plus separately reported CPU geometry buffer bytes. No native device or VRAM measurements. Region masks use shader alpha for visible opaque pixels. RGB luminance uses Rec.709 weights on display values. Delta is signed percentage points of full scale from zero to maximum on common pixels. Relative change uses mean low as denominator. Outline change is XOR divided by union. Means give equal weight to all visible samples. Missing regions have null results.",
+  "stages": {
+    "before": {
+      "loadMs": 1841,
+      "firstDrawMs": 4396,
+      "desktop": {
+        "size": [
+          576,
+          324
+        ],
+        "ms": 2546.7,
+        "submitMs": 14.5,
+        "calls": 86,
+        "triangles": 309034,
+        "points": 45341,
+        "heapMiB": 66.81,
+        "geometryMiB": 35.24
+      },
+      "phone": {
+        "size": [
+          306,
+          544
+        ],
+        "ms": 1826.9,
+        "submitMs": 11.55,
+        "calls": 61,
+        "triangles": 227522,
+        "points": 45322,
+        "heapMiB": 66.84,
+        "geometryMiB": 35.24
+      },
+      "light": {
+        "sky": {
+          "n": 18,
+          "pp": 7.95,
+          "relative": 15.85,
+          "outline": 0.26
+        },
+        "mountains": {
+          "n": 18,
+          "pp": 0.011,
+          "relative": 0.02,
+          "outline": 7.24
+        },
+        "islands": {
+          "n": 18,
+          "pp": 2.104,
+          "relative": 5.83,
+          "outline": 14.37
+        },
+        "floating": {
+          "n": 18,
+          "pp": 1.935,
+          "relative": 4.51,
+          "outline": 8.18
+        }
+      },
+      "songs": {
+        "afterglow": {
+          "name": "Coral Strait",
+          "coast": "arches",
+          "landmarks": 112,
+          "seconds": 105,
+          "verified": true,
+          "loadMs": 2298,
+          "firstDrawMs": 4794,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 2548.2,
+            "submitMs": 23.5,
+            "calls": 87,
+            "triangles": 323186,
+            "points": 44414,
+            "heapMiB": 68.81,
+            "geometryMiB": 37.44
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1801,
+            "submitMs": 6.9,
+            "calls": 60,
+            "triangles": 228730,
+            "points": 44397,
+            "heapMiB": 68.88,
+            "geometryMiB": 37.44
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 7.598,
+              "relative": 14.77,
+              "outline": 0.23
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 0.008,
+              "relative": 0.01,
+              "outline": 6.98
+            },
+            "islands": {
+              "n": 3,
+              "pp": 1.335,
+              "relative": 3.17,
+              "outline": 13.83
+            },
+            "floating": {
+              "n": 3,
+              "pp": 1.127,
+              "relative": 2.87,
+              "outline": 9.33
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 46222,
+                "zero": 50.954,
+                "max": 58.693,
+                "pp": 7.739,
+                "relative": 15.19,
+                "outline": 0.16
+              },
+              "mountains": {
+                "pixels": 15144,
+                "zero": 59.799,
+                "max": 59.799,
+                "pp": 0,
+                "relative": 0,
+                "outline": 5.39
+              },
+              "islands": {
+                "pixels": 4363,
+                "zero": 34.558,
+                "max": 35.476,
+                "pp": 0.918,
+                "relative": 2.66,
+                "outline": 12.11
+              },
+              "floating": {
+                "pixels": 85,
+                "zero": 32.59,
+                "max": 32.765,
+                "pp": 0.175,
+                "relative": 0.54,
+                "outline": 14.14
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 50546,
+                "zero": 54.282,
+                "max": 61.646,
+                "pp": 7.364,
+                "relative": 13.57,
+                "outline": 0.38
+              },
+              "mountains": {
+                "pixels": 8926,
+                "zero": 63.017,
+                "max": 63.04,
+                "pp": 0.023,
+                "relative": 0.04,
+                "outline": 7.2
+              },
+              "islands": {
+                "pixels": 5122,
+                "zero": 32.161,
+                "max": 32.563,
+                "pp": 0.402,
+                "relative": 1.25,
+                "outline": 12.5
+              },
+              "floating": {
+                "pixels": 647,
+                "zero": 40.256,
+                "max": 43.345,
+                "pp": 3.089,
+                "relative": 7.67,
+                "outline": 7.57
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 53622,
+                "zero": 49.425,
+                "max": 57.117,
+                "pp": 7.692,
+                "relative": 15.56,
+                "outline": 0.16
+              },
+              "mountains": {
+                "pixels": 10145,
+                "zero": 59.467,
+                "max": 59.468,
+                "pp": 0.001,
+                "relative": 0,
+                "outline": 8.34
+              },
+              "islands": {
+                "pixels": 3699,
+                "zero": 47.812,
+                "max": 50.497,
+                "pp": 2.685,
+                "relative": 5.62,
+                "outline": 16.88
+              },
+              "floating": {
+                "pixels": 329,
+                "zero": 29.55,
+                "max": 29.669,
+                "pp": 0.119,
+                "relative": 0.4,
+                "outline": 6.27
+              }
+            }
+          ]
+        },
+        "iron-tide": {
+          "name": "Ember Reaches",
+          "coast": "caldera",
+          "landmarks": 113,
+          "seconds": 99,
+          "verified": true,
+          "loadMs": 1685,
+          "firstDrawMs": 3732,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 6168.1,
+            "submitMs": 28.5,
+            "calls": 91,
+            "triangles": 325406,
+            "points": 51334,
+            "heapMiB": 68.03,
+            "geometryMiB": 36.41
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 4144.1,
+            "submitMs": 11.2,
+            "calls": 65,
+            "triangles": 231348,
+            "points": 51330,
+            "heapMiB": 68.1,
+            "geometryMiB": 36.41
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 5.242,
+              "relative": 16.71,
+              "outline": 0.57
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 0,
+              "relative": 0,
+              "outline": 5
+            },
+            "islands": {
+              "n": 3,
+              "pp": 1.334,
+              "relative": 5.65,
+              "outline": 12.76
+            },
+            "floating": {
+              "n": 3,
+              "pp": 0.815,
+              "relative": 3.36,
+              "outline": 5.82
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 46886,
+                "zero": 38.17,
+                "max": 43.888,
+                "pp": 5.719,
+                "relative": 14.98,
+                "outline": 0.38
+              },
+              "mountains": {
+                "pixels": 16648,
+                "zero": 45.663,
+                "max": 45.663,
+                "pp": 0,
+                "relative": 0,
+                "outline": 4.99
+              },
+              "islands": {
+                "pixels": 5631,
+                "zero": 27.264,
+                "max": 28.249,
+                "pp": 0.985,
+                "relative": 3.61,
+                "outline": 15.93
+              },
+              "floating": {
+                "pixels": 345,
+                "zero": 28.09,
+                "max": 29.424,
+                "pp": 1.334,
+                "relative": 4.75,
+                "outline": 10.39
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 40199,
+                "zero": 28.592,
+                "max": 33.656,
+                "pp": 5.064,
+                "relative": 17.71,
+                "outline": 0.82
+              },
+              "mountains": {
+                "pixels": 21639,
+                "zero": 31.549,
+                "max": 31.549,
+                "pp": 0,
+                "relative": 0,
+                "outline": 4.28
+              },
+              "islands": {
+                "pixels": 4229,
+                "zero": 24.324,
+                "max": 26.204,
+                "pp": 1.88,
+                "relative": 7.73,
+                "outline": 13.25
+              },
+              "floating": {
+                "pixels": 1059,
+                "zero": 19.449,
+                "max": 19.867,
+                "pp": 0.419,
+                "relative": 2.15,
+                "outline": 3.64
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 46744,
+                "zero": 28.325,
+                "max": 33.267,
+                "pp": 4.942,
+                "relative": 17.45,
+                "outline": 0.52
+              },
+              "mountains": {
+                "pixels": 15600,
+                "zero": 32.922,
+                "max": 32.923,
+                "pp": 0,
+                "relative": 0,
+                "outline": 5.73
+              },
+              "islands": {
+                "pixels": 5576,
+                "zero": 20.265,
+                "max": 21.4,
+                "pp": 1.136,
+                "relative": 5.61,
+                "outline": 9.1
+              },
+              "floating": {
+                "pixels": 841,
+                "zero": 21.686,
+                "max": 22.377,
+                "pp": 0.692,
+                "relative": 3.19,
+                "outline": 3.44
+              }
+            }
+          ]
+        },
+        "neon-current": {
+          "name": "Violet Spire",
+          "coast": "city",
+          "landmarks": 110,
+          "seconds": 90.75,
+          "verified": true,
+          "loadMs": 2964,
+          "firstDrawMs": 3998,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 2021.1,
+            "submitMs": 6.8,
+            "calls": 85,
+            "triangles": 304013,
+            "points": 46286,
+            "heapMiB": 69.22,
+            "geometryMiB": 37.89
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1773,
+            "submitMs": 9.8,
+            "calls": 66,
+            "triangles": 229980,
+            "points": 46261,
+            "heapMiB": 69.24,
+            "geometryMiB": 37.89
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 9.66,
+              "relative": 20.94,
+              "outline": 0.11
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 0.003,
+              "relative": 0.01,
+              "outline": 6.53
+            },
+            "islands": {
+              "n": 3,
+              "pp": 1.775,
+              "relative": 6.28,
+              "outline": 11.83
+            },
+            "floating": {
+              "n": 3,
+              "pp": 1.279,
+              "relative": 3.49,
+              "outline": 14.94
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 47380,
+                "zero": 48.961,
+                "max": 58.416,
+                "pp": 9.455,
+                "relative": 19.31,
+                "outline": 0.14
+              },
+              "mountains": {
+                "pixels": 10723,
+                "zero": 44.696,
+                "max": 44.7,
+                "pp": 0.004,
+                "relative": 0.01,
+                "outline": 9.24
+              },
+              "islands": {
+                "pixels": 3125,
+                "zero": 26.956,
+                "max": 29.934,
+                "pp": 2.978,
+                "relative": 11.05,
+                "outline": 13.6
+              },
+              "floating": {
+                "pixels": 274,
+                "zero": 25.84,
+                "max": 25.962,
+                "pp": 0.122,
+                "relative": 0.47,
+                "outline": 8.97
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 39285,
+                "zero": 42.309,
+                "max": 52.134,
+                "pp": 9.824,
+                "relative": 23.22,
+                "outline": 0.11
+              },
+              "mountains": {
+                "pixels": 19040,
+                "zero": 41.471,
+                "max": 41.471,
+                "pp": 0,
+                "relative": 0,
+                "outline": 5.47
+              },
+              "islands": {
+                "pixels": 5443,
+                "zero": 21.253,
+                "max": 21.32,
+                "pp": 0.067,
+                "relative": 0.32,
+                "outline": 11.81
+              },
+              "floating": {
+                "pixels": 895,
+                "zero": 37.542,
+                "max": 41.095,
+                "pp": 3.554,
+                "relative": 9.47,
+                "outline": 3.45
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 45694,
+                "zero": 47.823,
+                "max": 57.522,
+                "pp": 9.699,
+                "relative": 20.28,
+                "outline": 0.09
+              },
+              "mountains": {
+                "pixels": 17384,
+                "zero": 53.712,
+                "max": 53.717,
+                "pp": 0.005,
+                "relative": 0.01,
+                "outline": 4.88
+              },
+              "islands": {
+                "pixels": 4204,
+                "zero": 30.534,
+                "max": 32.813,
+                "pp": 2.279,
+                "relative": 7.46,
+                "outline": 10.07
+              },
+              "floating": {
+                "pixels": 73,
+                "zero": 30.91,
+                "max": 31.07,
+                "pp": 0.161,
+                "relative": 0.52,
+                "outline": 32.41
+              }
+            }
+          ]
+        },
+        "paper-skies": {
+          "name": "Bloom Gardens",
+          "coast": "garden",
+          "landmarks": 107,
+          "seconds": 98.4,
+          "verified": true,
+          "loadMs": 1996,
+          "firstDrawMs": 4927,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 2469.7,
+            "submitMs": 11,
+            "calls": 76,
+            "triangles": 272128,
+            "points": 38739,
+            "heapMiB": 64.35,
+            "geometryMiB": 32.9
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1665.4,
+            "submitMs": 9.5,
+            "calls": 57,
+            "triangles": 210492,
+            "points": 38713,
+            "heapMiB": 64.37,
+            "geometryMiB": 32.9
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 7.073,
+              "relative": 10.81,
+              "outline": 0.27
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 0.014,
+              "relative": 0.02,
+              "outline": 8.63
+            },
+            "islands": {
+              "n": 3,
+              "pp": 2.012,
+              "relative": 4.11,
+              "outline": 23.88
+            },
+            "floating": {
+              "n": 3,
+              "pp": 2.002,
+              "relative": 4.5,
+              "outline": 7
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 54860,
+                "zero": 67.096,
+                "max": 74.093,
+                "pp": 6.997,
+                "relative": 10.43,
+                "outline": 0.08
+              },
+              "mountains": {
+                "pixels": 10480,
+                "zero": 74.922,
+                "max": 74.938,
+                "pp": 0.015,
+                "relative": 0.02,
+                "outline": 6.81
+              },
+              "islands": {
+                "pixels": 3311,
+                "zero": 55.114,
+                "max": 58.005,
+                "pp": 2.891,
+                "relative": 5.25,
+                "outline": 13.51
+              },
+              "floating": {
+                "pixels": 691,
+                "zero": 46.532,
+                "max": 48.609,
+                "pp": 2.077,
+                "relative": 4.46,
+                "outline": 2.68
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 58390,
+                "zero": 74.62,
+                "max": 81.269,
+                "pp": 6.649,
+                "relative": 8.91,
+                "outline": 0.08
+              },
+              "mountains": {
+                "pixels": 7318,
+                "zero": 79.344,
+                "max": 79.349,
+                "pp": 0.005,
+                "relative": 0.01,
+                "outline": 11.76
+              },
+              "islands": {
+                "pixels": 1858,
+                "zero": 45.63,
+                "max": 47.053,
+                "pp": 1.423,
+                "relative": 3.12,
+                "outline": 35.01
+              },
+              "floating": {
+                "pixels": 749,
+                "zero": 46.441,
+                "max": 48.977,
+                "pp": 2.536,
+                "relative": 5.46,
+                "outline": 2.09
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 54645,
+                "zero": 57.915,
+                "max": 65.489,
+                "pp": 7.573,
+                "relative": 13.08,
+                "outline": 0.65
+              },
+              "mountains": {
+                "pixels": 9402,
+                "zero": 63.375,
+                "max": 63.399,
+                "pp": 0.023,
+                "relative": 0.04,
+                "outline": 7.33
+              },
+              "islands": {
+                "pixels": 3392,
+                "zero": 43.463,
+                "max": 45.184,
+                "pp": 1.721,
+                "relative": 3.96,
+                "outline": 23.12
+              },
+              "floating": {
+                "pixels": 1738,
+                "zero": 38.891,
+                "max": 40.286,
+                "pp": 1.394,
+                "relative": 3.58,
+                "outline": 16.24
+              }
+            }
+          ]
+        },
+        "void-signal": {
+          "name": "Frost Drift",
+          "coast": "glacier",
+          "landmarks": 110,
+          "seconds": 96.2,
+          "verified": true,
+          "loadMs": 943,
+          "firstDrawMs": 4949,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 3797.7,
+            "submitMs": 14.8,
+            "calls": 89,
+            "triangles": 311142,
+            "points": 53128,
+            "heapMiB": 65.58,
+            "geometryMiB": 34.07
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 3002.1,
+            "submitMs": 16.5,
+            "calls": 61,
+            "triangles": 215550,
+            "points": 53101,
+            "heapMiB": 65.57,
+            "geometryMiB": 34.07
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 11.265,
+              "relative": 19.72,
+              "outline": 0.21
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 0.02,
+              "relative": 0.03,
+              "outline": 7.79
+            },
+            "islands": {
+              "n": 3,
+              "pp": 2.997,
+              "relative": 7.76,
+              "outline": 12.69
+            },
+            "floating": {
+              "n": 3,
+              "pp": 4.141,
+              "relative": 8.08,
+              "outline": 3.81
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 49705,
+                "zero": 62.868,
+                "max": 73.724,
+                "pp": 10.857,
+                "relative": 17.27,
+                "outline": 0.08
+              },
+              "mountains": {
+                "pixels": 16289,
+                "zero": 53.581,
+                "max": 53.582,
+                "pp": 0.001,
+                "relative": 0,
+                "outline": 5.3
+              },
+              "islands": {
+                "pixels": 5012,
+                "zero": 38.723,
+                "max": 41.648,
+                "pp": 2.925,
+                "relative": 7.55,
+                "outline": 11.24
+              },
+              "floating": {
+                "pixels": 357,
+                "zero": 57.328,
+                "max": 66.456,
+                "pp": 9.128,
+                "relative": 15.92,
+                "outline": 4.03
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 54865,
+                "zero": 48.659,
+                "max": 59.85,
+                "pp": 11.19,
+                "relative": 23,
+                "outline": 0.21
+              },
+              "mountains": {
+                "pixels": 9700,
+                "zero": 58.94,
+                "max": 58.952,
+                "pp": 0.011,
+                "relative": 0.02,
+                "outline": 9.14
+              },
+              "islands": {
+                "pixels": 3867,
+                "zero": 39.669,
+                "max": 43.369,
+                "pp": 3.7,
+                "relative": 9.33,
+                "outline": 13
+              },
+              "floating": {
+                "pixels": 1228,
+                "zero": 41.249,
+                "max": 44.166,
+                "pp": 2.917,
+                "relative": 7.07,
+                "outline": 2.85
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 55438,
+                "zero": 62.205,
+                "max": 73.952,
+                "pp": 11.747,
+                "relative": 18.88,
+                "outline": 0.34
+              },
+              "mountains": {
+                "pixels": 6857,
+                "zero": 63.441,
+                "max": 63.487,
+                "pp": 0.046,
+                "relative": 0.07,
+                "outline": 8.94
+              },
+              "islands": {
+                "pixels": 5437,
+                "zero": 36.891,
+                "max": 39.257,
+                "pp": 2.365,
+                "relative": 6.41,
+                "outline": 13.81
+              },
+              "floating": {
+                "pixels": 883,
+                "zero": 30.054,
+                "max": 30.431,
+                "pp": 0.377,
+                "relative": 1.25,
+                "outline": 4.54
+              }
+            }
+          ]
+        },
+        "wild-horizon": {
+          "name": "Copper Heights",
+          "coast": "sails",
+          "landmarks": 111,
+          "seconds": 102,
+          "verified": true,
+          "loadMs": 1180,
+          "firstDrawMs": 2628,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 2048.9,
+            "submitMs": 10.4,
+            "calls": 78,
+            "triangles": 282812,
+            "points": 43225,
+            "heapMiB": 65.39,
+            "geometryMiB": 33.79
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1753,
+            "submitMs": 19.6,
+            "calls": 60,
+            "triangles": 227122,
+            "points": 43184,
+            "heapMiB": 65.44,
+            "geometryMiB": 33.79
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 6.861,
+              "relative": 12.18,
+              "outline": 0.18
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 0.023,
+              "relative": 0.04,
+              "outline": 8.49
+            },
+            "islands": {
+              "n": 3,
+              "pp": 3.173,
+              "relative": 8.02,
+              "outline": 11.24
+            },
+            "floating": {
+              "n": 3,
+              "pp": 2.244,
+              "relative": 4.76,
+              "outline": 8.16
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 56213,
+                "zero": 59.781,
+                "max": 66.392,
+                "pp": 6.611,
+                "relative": 11.06,
+                "outline": 0.1
+              },
+              "mountains": {
+                "pixels": 8172,
+                "zero": 63.916,
+                "max": 63.944,
+                "pp": 0.028,
+                "relative": 0.04,
+                "outline": 9.15
+              },
+              "islands": {
+                "pixels": 5401,
+                "zero": 38.074,
+                "max": 43.989,
+                "pp": 5.916,
+                "relative": 15.54,
+                "outline": 7.82
+              },
+              "floating": {
+                "pixels": 470,
+                "zero": 32.933,
+                "max": 33.398,
+                "pp": 0.465,
+                "relative": 1.41,
+                "outline": 4.28
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 54850,
+                "zero": 59.383,
+                "max": 66.369,
+                "pp": 6.987,
+                "relative": 11.77,
+                "outline": 0.07
+              },
+              "mountains": {
+                "pixels": 9935,
+                "zero": 61.78,
+                "max": 61.804,
+                "pp": 0.024,
+                "relative": 0.04,
+                "outline": 8.31
+              },
+              "islands": {
+                "pixels": 5091,
+                "zero": 44.683,
+                "max": 47.114,
+                "pp": 2.431,
+                "relative": 5.44,
+                "outline": 10.31
+              },
+              "floating": {
+                "pixels": 421,
+                "zero": 54.001,
+                "max": 57.234,
+                "pp": 3.232,
+                "relative": 5.99,
+                "outline": 3.22
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 52624,
+                "zero": 50.923,
+                "max": 57.91,
+                "pp": 6.986,
+                "relative": 13.72,
+                "outline": 0.36
+              },
+              "mountains": {
+                "pixels": 13882,
+                "zero": 60.475,
+                "max": 60.493,
+                "pp": 0.017,
+                "relative": 0.03,
+                "outline": 8.01
+              },
+              "islands": {
+                "pixels": 3686,
+                "zero": 38.155,
+                "max": 39.328,
+                "pp": 1.173,
+                "relative": 3.08,
+                "outline": 15.59
+              },
+              "floating": {
+                "pixels": 910,
+                "zero": 44.064,
+                "max": 47.099,
+                "pp": 3.035,
+                "relative": 6.89,
+                "outline": 16.97
+              }
+            }
+          ]
+        }
+      }
+    },
+    "bands": {
+      "loadMs": 1624,
+      "firstDrawMs": 3275,
+      "desktop": {
+        "size": [
+          576,
+          324
+        ],
+        "ms": 1706.95,
+        "submitMs": 9.15,
+        "calls": 97,
+        "triangles": 343700,
+        "points": 45341,
+        "heapMiB": 67.32,
+        "geometryMiB": 35.58
+      },
+      "phone": {
+        "size": [
+          306,
+          544
+        ],
+        "ms": 1400.4,
+        "submitMs": 9.3,
+        "calls": 69,
+        "triangles": 252861,
+        "points": 45322,
+        "heapMiB": 67.27,
+        "geometryMiB": 35.58
+      },
+      "light": {
+        "sky": {
+          "n": 18,
+          "pp": 8.07,
+          "relative": 16.35,
+          "outline": 5.42
+        },
+        "mountains": {
+          "n": 18,
+          "pp": 14.869,
+          "relative": 28.65,
+          "outline": 22.51
+        },
+        "islands": {
+          "n": 18,
+          "pp": 18.526,
+          "relative": 57.47,
+          "outline": 45.35
+        },
+        "floating": {
+          "n": 18,
+          "pp": 17.836,
+          "relative": 51.68,
+          "outline": 54.75
+        }
+      },
+      "songs": {
+        "afterglow": {
+          "name": "Coral Strait",
+          "coast": "arches",
+          "landmarks": 112,
+          "seconds": 105,
+          "verified": true,
+          "loadMs": 3387,
+          "firstDrawMs": 7084,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 2042.9,
+            "submitMs": 21.1,
+            "calls": 99,
+            "triangles": 369577,
+            "points": 44414,
+            "heapMiB": 69.31,
+            "geometryMiB": 37.91
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1360,
+            "submitMs": 9.1,
+            "calls": 69,
+            "triangles": 262585,
+            "points": 44397,
+            "heapMiB": 69.36,
+            "geometryMiB": 37.91
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 7.634,
+              "relative": 15.04,
+              "outline": 3.8
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 15.271,
+              "relative": 26.7,
+              "outline": 22.26
+            },
+            "islands": {
+              "n": 3,
+              "pp": 19.704,
+              "relative": 57.33,
+              "outline": 39.53
+            },
+            "floating": {
+              "n": 3,
+              "pp": 13.636,
+              "relative": 41.63,
+              "outline": 50.37
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 44525,
+                "zero": 50.073,
+                "max": 57.896,
+                "pp": 7.823,
+                "relative": 15.62,
+                "outline": 3.85
+              },
+              "mountains": {
+                "pixels": 13934,
+                "zero": 56.829,
+                "max": 71.863,
+                "pp": 15.034,
+                "relative": 26.45,
+                "outline": 22.35
+              },
+              "islands": {
+                "pixels": 3941,
+                "zero": 30.732,
+                "max": 47.939,
+                "pp": 17.207,
+                "relative": 55.99,
+                "outline": 40.23
+              },
+              "floating": {
+                "pixels": 68,
+                "zero": 31.379,
+                "max": 42.742,
+                "pp": 11.363,
+                "relative": 36.21,
+                "outline": 57.5
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 48575,
+                "zero": 53.788,
+                "max": 61.116,
+                "pp": 7.328,
+                "relative": 13.62,
+                "outline": 4.71
+              },
+              "mountains": {
+                "pixels": 8373,
+                "zero": 58.99,
+                "max": 74.186,
+                "pp": 15.196,
+                "relative": 25.76,
+                "outline": 20.82
+              },
+              "islands": {
+                "pixels": 4999,
+                "zero": 29.214,
+                "max": 43.989,
+                "pp": 14.775,
+                "relative": 50.57,
+                "outline": 30.41
+              },
+              "floating": {
+                "pixels": 587,
+                "zero": 36.809,
+                "max": 53.842,
+                "pp": 17.034,
+                "relative": 46.28,
+                "outline": 35.85
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 52277,
+                "zero": 48.84,
+                "max": 56.589,
+                "pp": 7.75,
+                "relative": 15.87,
+                "outline": 2.84
+              },
+              "mountains": {
+                "pixels": 9346,
+                "zero": 55.906,
+                "max": 71.49,
+                "pp": 15.584,
+                "relative": 27.87,
+                "outline": 23.6
+              },
+              "islands": {
+                "pixels": 3236,
+                "zero": 41.474,
+                "max": 68.605,
+                "pp": 27.132,
+                "relative": 65.42,
+                "outline": 47.97
+              },
+              "floating": {
+                "pixels": 231,
+                "zero": 29.511,
+                "max": 42.023,
+                "pp": 12.512,
+                "relative": 42.4,
+                "outline": 57.77
+              }
+            }
+          ]
+        },
+        "iron-tide": {
+          "name": "Ember Reaches",
+          "coast": "caldera",
+          "landmarks": 113,
+          "seconds": 99,
+          "verified": true,
+          "loadMs": 1190,
+          "firstDrawMs": 4777,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 2031.7,
+            "submitMs": 20.5,
+            "calls": 102,
+            "triangles": 359103,
+            "points": 51334,
+            "heapMiB": 68.29,
+            "geometryMiB": 36.53
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1497.7,
+            "submitMs": 12.9,
+            "calls": 75,
+            "triangles": 262939,
+            "points": 51330,
+            "heapMiB": 68.25,
+            "geometryMiB": 36.53
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 5.303,
+              "relative": 17.27,
+              "outline": 7.19
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 9.515,
+              "relative": 28.38,
+              "outline": 19.95
+            },
+            "islands": {
+              "n": 3,
+              "pp": 11.54,
+              "relative": 53.23,
+              "outline": 35.8
+            },
+            "floating": {
+              "n": 3,
+              "pp": 9.486,
+              "relative": 45.11,
+              "outline": 50.11
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 44583,
+                "zero": 37.577,
+                "max": 43.314,
+                "pp": 5.737,
+                "relative": 15.27,
+                "outline": 5.5
+              },
+              "mountains": {
+                "pixels": 15533,
+                "zero": 42.721,
+                "max": 53.056,
+                "pp": 10.335,
+                "relative": 24.19,
+                "outline": 19.87
+              },
+              "islands": {
+                "pixels": 5263,
+                "zero": 24.16,
+                "max": 37.414,
+                "pp": 13.254,
+                "relative": 54.86,
+                "outline": 39.74
+              },
+              "floating": {
+                "pixels": 256,
+                "zero": 25.151,
+                "max": 36.264,
+                "pp": 11.113,
+                "relative": 44.19,
+                "outline": 54.2
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 36767,
+                "zero": 28.02,
+                "max": 33.185,
+                "pp": 5.165,
+                "relative": 18.43,
+                "outline": 9.58
+              },
+              "mountains": {
+                "pixels": 20848,
+                "zero": 29.136,
+                "max": 38.225,
+                "pp": 9.089,
+                "relative": 31.2,
+                "outline": 17.66
+              },
+              "islands": {
+                "pixels": 4008,
+                "zero": 22.34,
+                "max": 33.063,
+                "pp": 10.724,
+                "relative": 48,
+                "outline": 34.91
+              },
+              "floating": {
+                "pixels": 786,
+                "zero": 18.166,
+                "max": 26.786,
+                "pp": 8.621,
+                "relative": 47.46,
+                "outline": 51.78
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 44091,
+                "zero": 27.627,
+                "max": 32.633,
+                "pp": 5.006,
+                "relative": 18.12,
+                "outline": 6.48
+              },
+              "mountains": {
+                "pixels": 14477,
+                "zero": 30.646,
+                "max": 39.768,
+                "pp": 9.122,
+                "relative": 29.77,
+                "outline": 22.32
+              },
+              "islands": {
+                "pixels": 5236,
+                "zero": 18.731,
+                "max": 29.375,
+                "pp": 10.643,
+                "relative": 56.82,
+                "outline": 32.76
+              },
+              "floating": {
+                "pixels": 689,
+                "zero": 19.975,
+                "max": 28.7,
+                "pp": 8.725,
+                "relative": 43.68,
+                "outline": 44.35
+              }
+            }
+          ]
+        },
+        "neon-current": {
+          "name": "Violet Spire",
+          "coast": "city",
+          "landmarks": 110,
+          "seconds": 90.75,
+          "verified": true,
+          "loadMs": 1876,
+          "firstDrawMs": 3040,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 1502,
+            "submitMs": 6.4,
+            "calls": 97,
+            "triangles": 344924,
+            "points": 46286,
+            "heapMiB": 69.92,
+            "geometryMiB": 38.2
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1454.9,
+            "submitMs": 9.5,
+            "calls": 73,
+            "triangles": 251602,
+            "points": 46261,
+            "heapMiB": 69.94,
+            "geometryMiB": 38.2
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 9.815,
+              "relative": 21.64,
+              "outline": 4.62
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 12.603,
+              "relative": 29.16,
+              "outline": 21.68
+            },
+            "islands": {
+              "n": 3,
+              "pp": 14.187,
+              "relative": 59.57,
+              "outline": 41.42
+            },
+            "floating": {
+              "n": 3,
+              "pp": 14.381,
+              "relative": 49.92,
+              "outline": 57.23
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 46150,
+                "zero": 48.643,
+                "max": 58.202,
+                "pp": 9.559,
+                "relative": 19.65,
+                "outline": 2.82
+              },
+              "mountains": {
+                "pixels": 10095,
+                "zero": 41.597,
+                "max": 54.565,
+                "pp": 12.969,
+                "relative": 31.18,
+                "outline": 22.31
+              },
+              "islands": {
+                "pixels": 2869,
+                "zero": 24.874,
+                "max": 38.834,
+                "pp": 13.96,
+                "relative": 56.12,
+                "outline": 37.87
+              },
+              "floating": {
+                "pixels": 171,
+                "zero": 24.1,
+                "max": 35.723,
+                "pp": 11.623,
+                "relative": 48.23,
+                "outline": 61.31
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 37217,
+                "zero": 41.445,
+                "max": 51.473,
+                "pp": 10.028,
+                "relative": 24.2,
+                "outline": 5.51
+              },
+              "mountains": {
+                "pixels": 17089,
+                "zero": 38.84,
+                "max": 50.874,
+                "pp": 12.034,
+                "relative": 30.98,
+                "outline": 23.8
+              },
+              "islands": {
+                "pixels": 4875,
+                "zero": 19.671,
+                "max": 32.71,
+                "pp": 13.04,
+                "relative": 66.29,
+                "outline": 41.73
+              },
+              "floating": {
+                "pixels": 774,
+                "zero": 33.777,
+                "max": 52.913,
+                "pp": 19.136,
+                "relative": 56.65,
+                "outline": 38.67
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 43258,
+                "zero": 46.811,
+                "max": 56.67,
+                "pp": 9.859,
+                "relative": 21.06,
+                "outline": 5.54
+              },
+              "mountains": {
+                "pixels": 16535,
+                "zero": 50.574,
+                "max": 63.38,
+                "pp": 12.806,
+                "relative": 25.32,
+                "outline": 18.92
+              },
+              "islands": {
+                "pixels": 3769,
+                "zero": 27.643,
+                "max": 43.205,
+                "pp": 15.562,
+                "relative": 56.3,
+                "outline": 44.66
+              },
+              "floating": {
+                "pixels": 43,
+                "zero": 27.587,
+                "max": 39.97,
+                "pp": 12.383,
+                "relative": 44.89,
+                "outline": 71.71
+              }
+            }
+          ]
+        },
+        "paper-skies": {
+          "name": "Bloom Gardens",
+          "coast": "garden",
+          "landmarks": 107,
+          "seconds": 98.4,
+          "verified": true,
+          "loadMs": 2817,
+          "firstDrawMs": 3304,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 2905.7,
+            "submitMs": 8.5,
+            "calls": 88,
+            "triangles": 305561,
+            "points": 38739,
+            "heapMiB": 66.21,
+            "geometryMiB": 34.33
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1756.2,
+            "submitMs": 14.9,
+            "calls": 67,
+            "triangles": 237139,
+            "points": 38713,
+            "heapMiB": 66.21,
+            "geometryMiB": 34.33
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 7.222,
+              "relative": 11.16,
+              "outline": 6.55
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 17.03,
+              "relative": 25.5,
+              "outline": 23.02
+            },
+            "islands": {
+              "n": 3,
+              "pp": 21.471,
+              "relative": 49.34,
+              "outline": 66.36
+            },
+            "floating": {
+              "n": 3,
+              "pp": 21.591,
+              "relative": 54.96,
+              "outline": 63.03
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 52634,
+                "zero": 66.408,
+                "max": 73.54,
+                "pp": 7.133,
+                "relative": 10.74,
+                "outline": 4.66
+              },
+              "mountains": {
+                "pixels": 9834,
+                "zero": 70.019,
+                "max": 86.722,
+                "pp": 16.703,
+                "relative": 23.86,
+                "outline": 21.32
+              },
+              "islands": {
+                "pixels": 2620,
+                "zero": 48.453,
+                "max": 76.266,
+                "pp": 27.813,
+                "relative": 57.4,
+                "outline": 56.84
+              },
+              "floating": {
+                "pixels": 475,
+                "zero": 41.267,
+                "max": 65.531,
+                "pp": 24.263,
+                "relative": 58.8,
+                "outline": 53.93
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 56222,
+                "zero": 73.777,
+                "max": 80.634,
+                "pp": 6.857,
+                "relative": 9.29,
+                "outline": 4.26
+              },
+              "mountains": {
+                "pixels": 6976,
+                "zero": 74.454,
+                "max": 91.526,
+                "pp": 17.071,
+                "relative": 22.93,
+                "outline": 24.75
+              },
+              "islands": {
+                "pixels": 1177,
+                "zero": 41.4,
+                "max": 57.942,
+                "pp": 16.542,
+                "relative": 39.96,
+                "outline": 75.35
+              },
+              "floating": {
+                "pixels": 486,
+                "zero": 41.498,
+                "max": 62.067,
+                "pp": 20.569,
+                "relative": 49.57,
+                "outline": 61.52
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 50079,
+                "zero": 57.058,
+                "max": 64.734,
+                "pp": 7.676,
+                "relative": 13.45,
+                "outline": 10.74
+              },
+              "mountains": {
+                "pixels": 8814,
+                "zero": 58.281,
+                "max": 75.595,
+                "pp": 17.314,
+                "relative": 29.71,
+                "outline": 22.99
+              },
+              "islands": {
+                "pixels": 2429,
+                "zero": 39.605,
+                "max": 59.663,
+                "pp": 20.058,
+                "relative": 50.65,
+                "outline": 66.87
+              },
+              "floating": {
+                "pixels": 995,
+                "zero": 35.276,
+                "max": 55.218,
+                "pp": 19.941,
+                "relative": 56.53,
+                "outline": 73.64
+              }
+            }
+          ]
+        },
+        "void-signal": {
+          "name": "Frost Drift",
+          "coast": "glacier",
+          "landmarks": 110,
+          "seconds": 96.2,
+          "verified": true,
+          "loadMs": 1372,
+          "firstDrawMs": 3247,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 1666.6,
+            "submitMs": 6,
+            "calls": 97,
+            "triangles": 338593,
+            "points": 53128,
+            "heapMiB": 65.63,
+            "geometryMiB": 34.12
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1183.8,
+            "submitMs": 3.6,
+            "calls": 68,
+            "triangles": 240542,
+            "points": 53101,
+            "heapMiB": 65.63,
+            "geometryMiB": 34.12
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 11.552,
+              "relative": 20.52,
+              "outline": 5.11
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 18.435,
+              "relative": 33.85,
+              "outline": 23.75
+            },
+            "islands": {
+              "n": 3,
+              "pp": 22.993,
+              "relative": 65.27,
+              "outline": 41.08
+            },
+            "floating": {
+              "n": 3,
+              "pp": 23.954,
+              "relative": 60.18,
+              "outline": 46.04
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 47128,
+                "zero": 61.578,
+                "max": 72.904,
+                "pp": 11.325,
+                "relative": 18.39,
+                "outline": 5.28
+              },
+              "mountains": {
+                "pixels": 14728,
+                "zero": 49.605,
+                "max": 66.42,
+                "pp": 16.815,
+                "relative": 33.9,
+                "outline": 23.11
+              },
+              "islands": {
+                "pixels": 4815,
+                "zero": 36.15,
+                "max": 59.493,
+                "pp": 23.343,
+                "relative": 64.57,
+                "outline": 40.62
+              },
+              "floating": {
+                "pixels": 329,
+                "zero": 53.496,
+                "max": 87.394,
+                "pp": 33.898,
+                "relative": 63.37,
+                "outline": 47.94
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 52848,
+                "zero": 47.859,
+                "max": 59.244,
+                "pp": 11.385,
+                "relative": 23.79,
+                "outline": 4.22
+              },
+              "mountains": {
+                "pixels": 8806,
+                "zero": 55.087,
+                "max": 74.227,
+                "pp": 19.141,
+                "relative": 34.75,
+                "outline": 24.72
+              },
+              "islands": {
+                "pixels": 3639,
+                "zero": 35.446,
+                "max": 61.007,
+                "pp": 25.561,
+                "relative": 72.11,
+                "outline": 45.36
+              },
+              "floating": {
+                "pixels": 876,
+                "zero": 35.84,
+                "max": 60.488,
+                "pp": 24.648,
+                "relative": 68.77,
+                "outline": 54.85
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 52782,
+                "zero": 61.588,
+                "max": 73.533,
+                "pp": 11.945,
+                "relative": 19.4,
+                "outline": 5.82
+              },
+              "mountains": {
+                "pixels": 6325,
+                "zero": 58.819,
+                "max": 78.17,
+                "pp": 19.351,
+                "relative": 32.9,
+                "outline": 23.43
+              },
+              "islands": {
+                "pixels": 5266,
+                "zero": 33.95,
+                "max": 54.026,
+                "pp": 20.075,
+                "relative": 59.13,
+                "outline": 37.25
+              },
+              "floating": {
+                "pixels": 791,
+                "zero": 27.514,
+                "max": 40.829,
+                "pp": 13.314,
+                "relative": 48.39,
+                "outline": 35.32
+              }
+            }
+          ]
+        },
+        "wild-horizon": {
+          "name": "Copper Heights",
+          "coast": "sails",
+          "landmarks": 111,
+          "seconds": 102,
+          "verified": true,
+          "loadMs": 1246,
+          "firstDrawMs": 2149,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 1315.8,
+            "submitMs": 7.9,
+            "calls": 87,
+            "triangles": 317555,
+            "points": 43225,
+            "heapMiB": 66.36,
+            "geometryMiB": 34.62
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1223.1,
+            "submitMs": 12,
+            "calls": 67,
+            "triangles": 252901,
+            "points": 43184,
+            "heapMiB": 66.29,
+            "geometryMiB": 34.62
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 6.893,
+              "relative": 12.45,
+              "outline": 5.23
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 16.362,
+              "relative": 28.34,
+              "outline": 24.39
+            },
+            "islands": {
+              "n": 3,
+              "pp": 21.258,
+              "relative": 60.11,
+              "outline": 47.93
+            },
+            "floating": {
+              "n": 3,
+              "pp": 23.971,
+              "relative": 58.3,
+              "outline": 61.72
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 54407,
+                "zero": 59.032,
+                "max": 65.705,
+                "pp": 6.673,
+                "relative": 11.3,
+                "outline": 3.41
+              },
+              "mountains": {
+                "pixels": 7679,
+                "zero": 60.197,
+                "max": 75.22,
+                "pp": 15.023,
+                "relative": 24.96,
+                "outline": 23.27
+              },
+              "islands": {
+                "pixels": 4991,
+                "zero": 33.516,
+                "max": 53.652,
+                "pp": 20.136,
+                "relative": 60.08,
+                "outline": 35.85
+              },
+              "floating": {
+                "pixels": 379,
+                "zero": 31.434,
+                "max": 44.731,
+                "pp": 13.296,
+                "relative": 42.3,
+                "outline": 45.15
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 52353,
+                "zero": 58.386,
+                "max": 65.483,
+                "pp": 7.096,
+                "relative": 12.15,
+                "outline": 4.96
+              },
+              "mountains": {
+                "pixels": 8864,
+                "zero": 57.349,
+                "max": 76.214,
+                "pp": 18.865,
+                "relative": 32.9,
+                "outline": 25.63
+              },
+              "islands": {
+                "pixels": 4528,
+                "zero": 38.117,
+                "max": 64.492,
+                "pp": 26.375,
+                "relative": 69.19,
+                "outline": 48.27
+              },
+              "floating": {
+                "pixels": 200,
+                "zero": 51.122,
+                "max": 84.644,
+                "pp": 33.522,
+                "relative": 65.57,
+                "outline": 68.7
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 49363,
+                "zero": 49.732,
+                "max": 56.643,
+                "pp": 6.911,
+                "relative": 13.9,
+                "outline": 7.32
+              },
+              "mountains": {
+                "pixels": 12782,
+                "zero": 55.943,
+                "max": 71.139,
+                "pp": 15.197,
+                "relative": 27.16,
+                "outline": 24.26
+              },
+              "islands": {
+                "pixels": 2851,
+                "zero": 33.804,
+                "max": 51.067,
+                "pp": 17.264,
+                "relative": 51.07,
+                "outline": 59.67
+              },
+              "floating": {
+                "pixels": 523,
+                "zero": 37.437,
+                "max": 62.53,
+                "pp": 25.093,
+                "relative": 67.03,
+                "outline": 71.31
+              }
+            }
+          ]
+        }
+      }
+    },
+    "vents": {
+      "loadMs": 1555,
+      "firstDrawMs": 3041,
+      "desktop": {
+        "size": [
+          576,
+          324
+        ],
+        "ms": 1509.7,
+        "submitMs": 9.1,
+        "calls": 97,
+        "triangles": 343700,
+        "points": 45341,
+        "heapMiB": 67.24,
+        "geometryMiB": 35.58
+      },
+      "phone": {
+        "size": [
+          306,
+          544
+        ],
+        "ms": 1279.5,
+        "submitMs": 9.1,
+        "calls": 69,
+        "triangles": 252861,
+        "points": 45322,
+        "heapMiB": 67.28,
+        "geometryMiB": 35.58
+      },
+      "light": {
+        "sky": {
+          "n": 18,
+          "pp": 8.07,
+          "relative": 16.35,
+          "outline": 5.42
+        },
+        "mountains": {
+          "n": 18,
+          "pp": 14.869,
+          "relative": 28.65,
+          "outline": 22.51
+        },
+        "islands": {
+          "n": 18,
+          "pp": 18.499,
+          "relative": 57.56,
+          "outline": 45.35
+        },
+        "floating": {
+          "n": 18,
+          "pp": 17.312,
+          "relative": 52.91,
+          "outline": 54.75
+        }
+      },
+      "songs": {
+        "afterglow": {
+          "name": "Coral Strait",
+          "coast": "arches",
+          "landmarks": 112,
+          "seconds": 105,
+          "verified": true,
+          "loadMs": 1718,
+          "firstDrawMs": 6711,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 1564.9,
+            "submitMs": 16.9,
+            "calls": 99,
+            "triangles": 369577,
+            "points": 44414,
+            "heapMiB": 84.91,
+            "geometryMiB": 37.91
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1257.4,
+            "submitMs": 7.6,
+            "calls": 69,
+            "triangles": 262585,
+            "points": 44397,
+            "heapMiB": 69.37,
+            "geometryMiB": 37.91
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 7.634,
+              "relative": 15.04,
+              "outline": 3.8
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 15.271,
+              "relative": 26.7,
+              "outline": 22.26
+            },
+            "islands": {
+              "n": 3,
+              "pp": 19.699,
+              "relative": 57.35,
+              "outline": 39.53
+            },
+            "floating": {
+              "n": 3,
+              "pp": 12.701,
+              "relative": 44.38,
+              "outline": 50.37
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 44525,
+                "zero": 50.073,
+                "max": 57.896,
+                "pp": 7.823,
+                "relative": 15.62,
+                "outline": 3.85
+              },
+              "mountains": {
+                "pixels": 13934,
+                "zero": 56.829,
+                "max": 71.863,
+                "pp": 15.034,
+                "relative": 26.45,
+                "outline": 22.35
+              },
+              "islands": {
+                "pixels": 3941,
+                "zero": 30.732,
+                "max": 47.939,
+                "pp": 17.207,
+                "relative": 55.99,
+                "outline": 40.23
+              },
+              "floating": {
+                "pixels": 68,
+                "zero": 31.379,
+                "max": 42.742,
+                "pp": 11.363,
+                "relative": 36.21,
+                "outline": 57.5
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 48575,
+                "zero": 53.788,
+                "max": 61.116,
+                "pp": 7.328,
+                "relative": 13.62,
+                "outline": 4.71
+              },
+              "mountains": {
+                "pixels": 8373,
+                "zero": 58.99,
+                "max": 74.186,
+                "pp": 15.196,
+                "relative": 25.76,
+                "outline": 20.82
+              },
+              "islands": {
+                "pixels": 4999,
+                "zero": 29.14,
+                "max": 43.897,
+                "pp": 14.757,
+                "relative": 50.64,
+                "outline": 30.41
+              },
+              "floating": {
+                "pixels": 587,
+                "zero": 26.098,
+                "max": 40.325,
+                "pp": 14.228,
+                "relative": 54.52,
+                "outline": 35.85
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 52277,
+                "zero": 48.84,
+                "max": 56.589,
+                "pp": 7.75,
+                "relative": 15.87,
+                "outline": 2.84
+              },
+              "mountains": {
+                "pixels": 9346,
+                "zero": 55.906,
+                "max": 71.49,
+                "pp": 15.584,
+                "relative": 27.87,
+                "outline": 23.6
+              },
+              "islands": {
+                "pixels": 3236,
+                "zero": 41.474,
+                "max": 68.605,
+                "pp": 27.132,
+                "relative": 65.42,
+                "outline": 47.97
+              },
+              "floating": {
+                "pixels": 231,
+                "zero": 29.511,
+                "max": 42.023,
+                "pp": 12.512,
+                "relative": 42.4,
+                "outline": 57.77
+              }
+            }
+          ]
+        },
+        "iron-tide": {
+          "name": "Ember Reaches",
+          "coast": "caldera",
+          "landmarks": 113,
+          "seconds": 99,
+          "verified": true,
+          "loadMs": 1393,
+          "firstDrawMs": 3073,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 1586.5,
+            "submitMs": 13.7,
+            "calls": 102,
+            "triangles": 359103,
+            "points": 51334,
+            "heapMiB": 68.2,
+            "geometryMiB": 36.53
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1325.2,
+            "submitMs": 7.3,
+            "calls": 75,
+            "triangles": 262939,
+            "points": 51330,
+            "heapMiB": 68.29,
+            "geometryMiB": 36.53
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 5.303,
+              "relative": 17.27,
+              "outline": 7.19
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 9.515,
+              "relative": 28.38,
+              "outline": 19.95
+            },
+            "islands": {
+              "n": 3,
+              "pp": 11.521,
+              "relative": 53.42,
+              "outline": 35.8
+            },
+            "floating": {
+              "n": 3,
+              "pp": 9.224,
+              "relative": 47.25,
+              "outline": 50.11
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 44583,
+                "zero": 37.577,
+                "max": 43.314,
+                "pp": 5.737,
+                "relative": 15.27,
+                "outline": 5.5
+              },
+              "mountains": {
+                "pixels": 15533,
+                "zero": 42.721,
+                "max": 53.056,
+                "pp": 10.335,
+                "relative": 24.19,
+                "outline": 19.87
+              },
+              "islands": {
+                "pixels": 5263,
+                "zero": 23.935,
+                "max": 37.182,
+                "pp": 13.248,
+                "relative": 55.35,
+                "outline": 39.74
+              },
+              "floating": {
+                "pixels": 256,
+                "zero": 21.627,
+                "max": 32.035,
+                "pp": 10.409,
+                "relative": 48.13,
+                "outline": 54.2
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 36767,
+                "zero": 28.02,
+                "max": 33.185,
+                "pp": 5.165,
+                "relative": 18.43,
+                "outline": 9.58
+              },
+              "mountains": {
+                "pixels": 20848,
+                "zero": 29.136,
+                "max": 38.225,
+                "pp": 9.089,
+                "relative": 31.2,
+                "outline": 17.66
+              },
+              "islands": {
+                "pixels": 4008,
+                "zero": 22.202,
+                "max": 32.898,
+                "pp": 10.696,
+                "relative": 48.18,
+                "outline": 34.91
+              },
+              "floating": {
+                "pixels": 786,
+                "zero": 18.166,
+                "max": 26.786,
+                "pp": 8.621,
+                "relative": 47.46,
+                "outline": 51.78
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 44091,
+                "zero": 27.627,
+                "max": 32.633,
+                "pp": 5.006,
+                "relative": 18.12,
+                "outline": 6.48
+              },
+              "mountains": {
+                "pixels": 14477,
+                "zero": 30.646,
+                "max": 39.768,
+                "pp": 9.122,
+                "relative": 29.77,
+                "outline": 22.32
+              },
+              "islands": {
+                "pixels": 5236,
+                "zero": 18.719,
+                "max": 29.338,
+                "pp": 10.619,
+                "relative": 56.73,
+                "outline": 32.76
+              },
+              "floating": {
+                "pixels": 689,
+                "zero": 18.722,
+                "max": 27.365,
+                "pp": 8.643,
+                "relative": 46.17,
+                "outline": 44.35
+              }
+            }
+          ]
+        },
+        "neon-current": {
+          "name": "Violet Spire",
+          "coast": "city",
+          "landmarks": 110,
+          "seconds": 90.75,
+          "verified": true,
+          "loadMs": 1315,
+          "firstDrawMs": 2431,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 1392.8,
+            "submitMs": 5.9,
+            "calls": 97,
+            "triangles": 344924,
+            "points": 46286,
+            "heapMiB": 70.02,
+            "geometryMiB": 38.2
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1265.2,
+            "submitMs": 12.4,
+            "calls": 73,
+            "triangles": 251602,
+            "points": 46261,
+            "heapMiB": 69.92,
+            "geometryMiB": 38.2
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 9.815,
+              "relative": 21.64,
+              "outline": 4.62
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 12.603,
+              "relative": 29.16,
+              "outline": 21.68
+            },
+            "islands": {
+              "n": 3,
+              "pp": 14.177,
+              "relative": 59.65,
+              "outline": 41.42
+            },
+            "floating": {
+              "n": 3,
+              "pp": 12.532,
+              "relative": 52.24,
+              "outline": 57.23
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 46150,
+                "zero": 48.643,
+                "max": 58.202,
+                "pp": 9.559,
+                "relative": 19.65,
+                "outline": 2.82
+              },
+              "mountains": {
+                "pixels": 10095,
+                "zero": 41.597,
+                "max": 54.565,
+                "pp": 12.969,
+                "relative": 31.18,
+                "outline": 22.31
+              },
+              "islands": {
+                "pixels": 2869,
+                "zero": 24.874,
+                "max": 38.834,
+                "pp": 13.96,
+                "relative": 56.12,
+                "outline": 37.87
+              },
+              "floating": {
+                "pixels": 171,
+                "zero": 24.1,
+                "max": 35.723,
+                "pp": 11.623,
+                "relative": 48.23,
+                "outline": 61.31
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 37217,
+                "zero": 41.445,
+                "max": 51.473,
+                "pp": 10.028,
+                "relative": 24.2,
+                "outline": 5.51
+              },
+              "mountains": {
+                "pixels": 17089,
+                "zero": 38.84,
+                "max": 50.874,
+                "pp": 12.034,
+                "relative": 30.98,
+                "outline": 23.8
+              },
+              "islands": {
+                "pixels": 4875,
+                "zero": 19.558,
+                "max": 32.567,
+                "pp": 13.009,
+                "relative": 66.52,
+                "outline": 41.73
+              },
+              "floating": {
+                "pixels": 774,
+                "zero": 21.363,
+                "max": 34.953,
+                "pp": 13.59,
+                "relative": 63.62,
+                "outline": 38.67
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 43258,
+                "zero": 46.811,
+                "max": 56.67,
+                "pp": 9.859,
+                "relative": 21.06,
+                "outline": 5.54
+              },
+              "mountains": {
+                "pixels": 16535,
+                "zero": 50.574,
+                "max": 63.38,
+                "pp": 12.806,
+                "relative": 25.32,
+                "outline": 18.92
+              },
+              "islands": {
+                "pixels": 3769,
+                "zero": 27.643,
+                "max": 43.205,
+                "pp": 15.562,
+                "relative": 56.3,
+                "outline": 44.66
+              },
+              "floating": {
+                "pixels": 43,
+                "zero": 27.587,
+                "max": 39.97,
+                "pp": 12.383,
+                "relative": 44.89,
+                "outline": 71.71
+              }
+            }
+          ]
+        },
+        "paper-skies": {
+          "name": "Bloom Gardens",
+          "coast": "garden",
+          "landmarks": 107,
+          "seconds": 98.4,
+          "verified": true,
+          "loadMs": 2647,
+          "firstDrawMs": 3008,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 1321.5,
+            "submitMs": 3,
+            "calls": 88,
+            "triangles": 305561,
+            "points": 38739,
+            "heapMiB": 66.21,
+            "geometryMiB": 34.33
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1173.4,
+            "submitMs": 7,
+            "calls": 67,
+            "triangles": 237139,
+            "points": 38713,
+            "heapMiB": 66.22,
+            "geometryMiB": 34.33
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 7.222,
+              "relative": 11.16,
+              "outline": 6.55
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 17.03,
+              "relative": 25.5,
+              "outline": 23.02
+            },
+            "islands": {
+              "n": 3,
+              "pp": 21.471,
+              "relative": 49.34,
+              "outline": 66.36
+            },
+            "floating": {
+              "n": 3,
+              "pp": 21.591,
+              "relative": 54.96,
+              "outline": 63.03
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 52634,
+                "zero": 66.408,
+                "max": 73.54,
+                "pp": 7.133,
+                "relative": 10.74,
+                "outline": 4.66
+              },
+              "mountains": {
+                "pixels": 9834,
+                "zero": 70.019,
+                "max": 86.722,
+                "pp": 16.703,
+                "relative": 23.86,
+                "outline": 21.32
+              },
+              "islands": {
+                "pixels": 2620,
+                "zero": 48.453,
+                "max": 76.266,
+                "pp": 27.813,
+                "relative": 57.4,
+                "outline": 56.84
+              },
+              "floating": {
+                "pixels": 475,
+                "zero": 41.267,
+                "max": 65.531,
+                "pp": 24.263,
+                "relative": 58.8,
+                "outline": 53.93
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 56222,
+                "zero": 73.777,
+                "max": 80.634,
+                "pp": 6.857,
+                "relative": 9.29,
+                "outline": 4.26
+              },
+              "mountains": {
+                "pixels": 6976,
+                "zero": 74.454,
+                "max": 91.526,
+                "pp": 17.071,
+                "relative": 22.93,
+                "outline": 24.75
+              },
+              "islands": {
+                "pixels": 1177,
+                "zero": 41.4,
+                "max": 57.942,
+                "pp": 16.542,
+                "relative": 39.96,
+                "outline": 75.35
+              },
+              "floating": {
+                "pixels": 486,
+                "zero": 41.498,
+                "max": 62.067,
+                "pp": 20.569,
+                "relative": 49.57,
+                "outline": 61.52
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 50079,
+                "zero": 57.058,
+                "max": 64.734,
+                "pp": 7.676,
+                "relative": 13.45,
+                "outline": 10.74
+              },
+              "mountains": {
+                "pixels": 8814,
+                "zero": 58.281,
+                "max": 75.595,
+                "pp": 17.314,
+                "relative": 29.71,
+                "outline": 22.99
+              },
+              "islands": {
+                "pixels": 2429,
+                "zero": 39.605,
+                "max": 59.663,
+                "pp": 20.058,
+                "relative": 50.65,
+                "outline": 66.87
+              },
+              "floating": {
+                "pixels": 995,
+                "zero": 35.276,
+                "max": 55.218,
+                "pp": 19.941,
+                "relative": 56.53,
+                "outline": 73.64
+              }
+            }
+          ]
+        },
+        "void-signal": {
+          "name": "Frost Drift",
+          "coast": "glacier",
+          "landmarks": 110,
+          "seconds": 96.2,
+          "verified": true,
+          "loadMs": 2212,
+          "firstDrawMs": 3575,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 2066.8,
+            "submitMs": 8.9,
+            "calls": 97,
+            "triangles": 338593,
+            "points": 53128,
+            "heapMiB": 66.04,
+            "geometryMiB": 34.12
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1624.2,
+            "submitMs": 11.9,
+            "calls": 68,
+            "triangles": 240542,
+            "points": 53101,
+            "heapMiB": 66.05,
+            "geometryMiB": 34.12
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 11.552,
+              "relative": 20.52,
+              "outline": 5.11
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 18.435,
+              "relative": 33.85,
+              "outline": 23.75
+            },
+            "islands": {
+              "n": 3,
+              "pp": 22.865,
+              "relative": 65.47,
+              "outline": 41.08
+            },
+            "floating": {
+              "n": 3,
+              "pp": 23.852,
+              "relative": 60.33,
+              "outline": 46.04
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 47128,
+                "zero": 61.578,
+                "max": 72.904,
+                "pp": 11.325,
+                "relative": 18.39,
+                "outline": 5.28
+              },
+              "mountains": {
+                "pixels": 14728,
+                "zero": 49.605,
+                "max": 66.42,
+                "pp": 16.815,
+                "relative": 33.9,
+                "outline": 23.11
+              },
+              "islands": {
+                "pixels": 4815,
+                "zero": 36.15,
+                "max": 59.493,
+                "pp": 23.343,
+                "relative": 64.57,
+                "outline": 40.62
+              },
+              "floating": {
+                "pixels": 329,
+                "zero": 53.496,
+                "max": 87.394,
+                "pp": 33.898,
+                "relative": 63.37,
+                "outline": 47.94
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 52848,
+                "zero": 47.859,
+                "max": 59.244,
+                "pp": 11.385,
+                "relative": 23.79,
+                "outline": 4.22
+              },
+              "mountains": {
+                "pixels": 8806,
+                "zero": 55.087,
+                "max": 74.227,
+                "pp": 19.141,
+                "relative": 34.75,
+                "outline": 24.72
+              },
+              "islands": {
+                "pixels": 3639,
+                "zero": 35.267,
+                "max": 60.733,
+                "pp": 25.466,
+                "relative": 72.21,
+                "outline": 45.36
+              },
+              "floating": {
+                "pixels": 876,
+                "zero": 35.16,
+                "max": 59.503,
+                "pp": 24.343,
+                "relative": 69.24,
+                "outline": 54.85
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 52782,
+                "zero": 61.588,
+                "max": 73.533,
+                "pp": 11.945,
+                "relative": 19.4,
+                "outline": 5.82
+              },
+              "mountains": {
+                "pixels": 6325,
+                "zero": 58.819,
+                "max": 78.17,
+                "pp": 19.351,
+                "relative": 32.9,
+                "outline": 23.43
+              },
+              "islands": {
+                "pixels": 5266,
+                "zero": 33.187,
+                "max": 52.973,
+                "pp": 19.786,
+                "relative": 59.62,
+                "outline": 37.25
+              },
+              "floating": {
+                "pixels": 791,
+                "zero": 27.514,
+                "max": 40.829,
+                "pp": 13.314,
+                "relative": 48.39,
+                "outline": 35.32
+              }
+            }
+          ]
+        },
+        "wild-horizon": {
+          "name": "Copper Heights",
+          "coast": "sails",
+          "landmarks": 111,
+          "seconds": 102,
+          "verified": true,
+          "loadMs": 1084,
+          "firstDrawMs": 2687,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 1408.9,
+            "submitMs": 10.9,
+            "calls": 87,
+            "triangles": 317555,
+            "points": 43225,
+            "heapMiB": 66.27,
+            "geometryMiB": 34.62
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1302.9,
+            "submitMs": 7.5,
+            "calls": 67,
+            "triangles": 252901,
+            "points": 43184,
+            "heapMiB": 66.28,
+            "geometryMiB": 34.62
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 6.893,
+              "relative": 12.45,
+              "outline": 5.23
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 16.362,
+              "relative": 28.34,
+              "outline": 24.39
+            },
+            "islands": {
+              "n": 3,
+              "pp": 21.258,
+              "relative": 60.11,
+              "outline": 47.93
+            },
+            "floating": {
+              "n": 3,
+              "pp": 23.971,
+              "relative": 58.3,
+              "outline": 61.72
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 54407,
+                "zero": 59.032,
+                "max": 65.705,
+                "pp": 6.673,
+                "relative": 11.3,
+                "outline": 3.41
+              },
+              "mountains": {
+                "pixels": 7679,
+                "zero": 60.197,
+                "max": 75.22,
+                "pp": 15.023,
+                "relative": 24.96,
+                "outline": 23.27
+              },
+              "islands": {
+                "pixels": 4991,
+                "zero": 33.516,
+                "max": 53.652,
+                "pp": 20.136,
+                "relative": 60.08,
+                "outline": 35.85
+              },
+              "floating": {
+                "pixels": 379,
+                "zero": 31.434,
+                "max": 44.731,
+                "pp": 13.296,
+                "relative": 42.3,
+                "outline": 45.15
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 52353,
+                "zero": 58.386,
+                "max": 65.483,
+                "pp": 7.096,
+                "relative": 12.15,
+                "outline": 4.96
+              },
+              "mountains": {
+                "pixels": 8864,
+                "zero": 57.349,
+                "max": 76.214,
+                "pp": 18.865,
+                "relative": 32.9,
+                "outline": 25.63
+              },
+              "islands": {
+                "pixels": 4528,
+                "zero": 38.117,
+                "max": 64.492,
+                "pp": 26.375,
+                "relative": 69.19,
+                "outline": 48.27
+              },
+              "floating": {
+                "pixels": 200,
+                "zero": 51.122,
+                "max": 84.644,
+                "pp": 33.522,
+                "relative": 65.57,
+                "outline": 68.7
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 49363,
+                "zero": 49.732,
+                "max": 56.643,
+                "pp": 6.911,
+                "relative": 13.9,
+                "outline": 7.32
+              },
+              "mountains": {
+                "pixels": 12782,
+                "zero": 55.943,
+                "max": 71.139,
+                "pp": 15.197,
+                "relative": 27.16,
+                "outline": 24.26
+              },
+              "islands": {
+                "pixels": 2851,
+                "zero": 33.804,
+                "max": 51.067,
+                "pp": 17.264,
+                "relative": 51.07,
+                "outline": 59.67
+              },
+              "floating": {
+                "pixels": 523,
+                "zero": 37.437,
+                "max": 62.53,
+                "pp": 25.093,
+                "relative": 67.03,
+                "outline": 71.31
+              }
+            }
+          ]
+        }
+      }
+    },
+    "route": {
+      "loadMs": 1208,
+      "firstDrawMs": 2887,
+      "desktop": {
+        "size": [
+          576,
+          324
+        ],
+        "ms": 1276.9,
+        "submitMs": 8.15,
+        "calls": 92,
+        "triangles": 287660,
+        "points": 27864,
+        "heapMiB": 56.5,
+        "geometryMiB": 26.47
+      },
+      "phone": {
+        "size": [
+          306,
+          544
+        ],
+        "ms": 1154.4,
+        "submitMs": 8.05,
+        "calls": 69,
+        "triangles": 230979,
+        "points": 27813,
+        "heapMiB": 56.49,
+        "geometryMiB": 26.47
+      },
+      "light": {
+        "sky": {
+          "n": 18,
+          "pp": 8.025,
+          "relative": 16.36,
+          "outline": 5.27
+        },
+        "mountains": {
+          "n": 18,
+          "pp": 14.494,
+          "relative": 28.4,
+          "outline": 18.45
+        },
+        "islands": {
+          "n": 18,
+          "pp": 18.511,
+          "relative": 57.12,
+          "outline": 41.02
+        },
+        "floating": {
+          "n": 18,
+          "pp": 17.449,
+          "relative": 56.54,
+          "outline": 60.79
+        }
+      },
+      "songs": {
+        "afterglow": {
+          "name": "Coral Strait",
+          "coast": "arches",
+          "landmarks": 148,
+          "seconds": 105,
+          "verified": true,
+          "loadMs": 1374,
+          "firstDrawMs": 4002,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 1230.2,
+            "submitMs": 10.4,
+            "calls": 94,
+            "triangles": 286323,
+            "points": 28665,
+            "heapMiB": 67.04,
+            "geometryMiB": 27.74
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1043.6,
+            "submitMs": 7.9,
+            "calls": 69,
+            "triangles": 230509,
+            "points": 28646,
+            "heapMiB": 58.77,
+            "geometryMiB": 27.74
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 7.886,
+              "relative": 16.11,
+              "outline": 5.22
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 14.734,
+              "relative": 28.42,
+              "outline": 18.01
+            },
+            "islands": {
+              "n": 3,
+              "pp": 19.25,
+              "relative": 59.3,
+              "outline": 39.05
+            },
+            "floating": {
+              "n": 3,
+              "pp": 14.357,
+              "relative": 59.51,
+              "outline": 50.63
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 47899,
+                "zero": 53.103,
+                "max": 60.964,
+                "pp": 7.861,
+                "relative": 14.8,
+                "outline": 3.81
+              },
+              "mountains": {
+                "pixels": 11261,
+                "zero": 54.87,
+                "max": 71.493,
+                "pp": 16.623,
+                "relative": 30.29,
+                "outline": 19.68
+              },
+              "islands": {
+                "pixels": 2254,
+                "zero": 39.003,
+                "max": 62.352,
+                "pp": 23.35,
+                "relative": 59.87,
+                "outline": 48.09
+              },
+              "floating": {
+                "pixels": 999,
+                "zero": 21.675,
+                "max": 35.163,
+                "pp": 13.488,
+                "relative": 62.23,
+                "outline": 43.17
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 40157,
+                "zero": 49.147,
+                "max": 56.865,
+                "pp": 7.717,
+                "relative": 15.7,
+                "outline": 7.33
+              },
+              "mountains": {
+                "pixels": 16481,
+                "zero": 50.842,
+                "max": 64.691,
+                "pp": 13.849,
+                "relative": 27.24,
+                "outline": 16.9
+              },
+              "islands": {
+                "pixels": 4362,
+                "zero": 31.929,
+                "max": 50.128,
+                "pp": 18.199,
+                "relative": 57,
+                "outline": 30.77
+              },
+              "floating": {
+                "pixels": 597,
+                "zero": 25.925,
+                "max": 42.292,
+                "pp": 16.367,
+                "relative": 63.13,
+                "outline": 50.7
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 48776,
+                "zero": 45.338,
+                "max": 53.417,
+                "pp": 8.079,
+                "relative": 17.82,
+                "outline": 4.54
+              },
+              "mountains": {
+                "pixels": 13596,
+                "zero": 49.532,
+                "max": 63.263,
+                "pp": 13.731,
+                "relative": 27.72,
+                "outline": 17.45
+              },
+              "islands": {
+                "pixels": 3142,
+                "zero": 26.538,
+                "max": 42.739,
+                "pp": 16.201,
+                "relative": 61.05,
+                "outline": 38.3
+              },
+              "floating": {
+                "pixels": 181,
+                "zero": 24.851,
+                "max": 38.066,
+                "pp": 13.215,
+                "relative": 53.18,
+                "outline": 58
+              }
+            }
+          ]
+        },
+        "iron-tide": {
+          "name": "Ember Reaches",
+          "coast": "caldera",
+          "landmarks": 179,
+          "seconds": 99,
+          "verified": true,
+          "loadMs": 1168,
+          "firstDrawMs": 2848,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 1497.9,
+            "submitMs": 6.8,
+            "calls": 101,
+            "triangles": 310788,
+            "points": 29995,
+            "heapMiB": 59.96,
+            "geometryMiB": 29.6
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1243.6,
+            "submitMs": 4.3,
+            "calls": 73,
+            "triangles": 256669,
+            "points": 29971,
+            "heapMiB": 60.05,
+            "geometryMiB": 29.6
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 5.26,
+              "relative": 16.09,
+              "outline": 6.9
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 9.525,
+              "relative": 28.56,
+              "outline": 17.66
+            },
+            "islands": {
+              "n": 3,
+              "pp": 12.278,
+              "relative": 58.43,
+              "outline": 31.51
+            },
+            "floating": {
+              "n": 3,
+              "pp": 11.055,
+              "relative": 53.67,
+              "outline": 55.9
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 39476,
+                "zero": 39.267,
+                "max": 45.017,
+                "pp": 5.751,
+                "relative": 14.65,
+                "outline": 9.37
+              },
+              "mountains": {
+                "pixels": 19828,
+                "zero": 35.664,
+                "max": 46.008,
+                "pp": 10.344,
+                "relative": 29,
+                "outline": 17.13
+              },
+              "islands": {
+                "pixels": 5427,
+                "zero": 21.948,
+                "max": 34.741,
+                "pp": 12.793,
+                "relative": 58.29,
+                "outline": 31.09
+              },
+              "floating": {
+                "pixels": 337,
+                "zero": 20.02,
+                "max": 32.669,
+                "pp": 12.649,
+                "relative": 63.18,
+                "outline": 45.99
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 43326,
+                "zero": 29.228,
+                "max": 34.175,
+                "pp": 4.947,
+                "relative": 16.93,
+                "outline": 5.83
+              },
+              "mountains": {
+                "pixels": 18779,
+                "zero": 34.147,
+                "max": 43.99,
+                "pp": 9.843,
+                "relative": 28.82,
+                "outline": 16.65
+              },
+              "islands": {
+                "pixels": 3578,
+                "zero": 20.647,
+                "max": 33.9,
+                "pp": 13.253,
+                "relative": 64.19,
+                "outline": 33.03
+              },
+              "floating": {
+                "pixels": 113,
+                "zero": 19.891,
+                "max": 31.63,
+                "pp": 11.739,
+                "relative": 59.02,
+                "outline": 65.55
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 49307,
+                "zero": 30.451,
+                "max": 35.534,
+                "pp": 5.083,
+                "relative": 16.69,
+                "outline": 5.49
+              },
+              "mountains": {
+                "pixels": 13332,
+                "zero": 30.13,
+                "max": 38.519,
+                "pp": 8.389,
+                "relative": 27.84,
+                "outline": 19.19
+              },
+              "islands": {
+                "pixels": 3259,
+                "zero": 20.433,
+                "max": 31.222,
+                "pp": 10.789,
+                "relative": 52.8,
+                "outline": 30.41
+              },
+              "floating": {
+                "pixels": 164,
+                "zero": 22.618,
+                "max": 31.394,
+                "pp": 8.777,
+                "relative": 38.8,
+                "outline": 56.15
+              }
+            }
+          ]
+        },
+        "neon-current": {
+          "name": "Violet Spire",
+          "coast": "city",
+          "landmarks": 130,
+          "seconds": 90.75,
+          "verified": true,
+          "loadMs": 994,
+          "firstDrawMs": 2259,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 1297.9,
+            "submitMs": 9.3,
+            "calls": 87,
+            "triangles": 283631,
+            "points": 26976,
+            "heapMiB": 55.23,
+            "geometryMiB": 26.79
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1118.8,
+            "submitMs": 12.2,
+            "calls": 72,
+            "triangles": 249150,
+            "points": 26919,
+            "heapMiB": 55.27,
+            "geometryMiB": 26.79
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 9.662,
+              "relative": 21.6,
+              "outline": 6.82
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 12.25,
+              "relative": 26.38,
+              "outline": 19.14
+            },
+            "islands": {
+              "n": 3,
+              "pp": 14.846,
+              "relative": 58.02,
+              "outline": 33.37
+            },
+            "floating": {
+              "n": 3,
+              "pp": 12.136,
+              "relative": 51.54,
+              "outline": 61.6
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 38089,
+                "zero": 44.643,
+                "max": 54.66,
+                "pp": 10.017,
+                "relative": 22.44,
+                "outline": 6.08
+              },
+              "mountains": {
+                "pixels": 15485,
+                "zero": 44.671,
+                "max": 56.038,
+                "pp": 11.367,
+                "relative": 25.45,
+                "outline": 20.39
+              },
+              "islands": {
+                "pixels": 3468,
+                "zero": 24.411,
+                "max": 37.817,
+                "pp": 13.406,
+                "relative": 54.92,
+                "outline": 33.49
+              },
+              "floating": {
+                "pixels": 335,
+                "zero": 26.757,
+                "max": 37.673,
+                "pp": 10.916,
+                "relative": 40.8,
+                "outline": 72.45
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 40181,
+                "zero": 41.345,
+                "max": 50.472,
+                "pp": 9.127,
+                "relative": 22.08,
+                "outline": 7.76
+              },
+              "mountains": {
+                "pixels": 11357,
+                "zero": 45.326,
+                "max": 57.137,
+                "pp": 11.811,
+                "relative": 26.06,
+                "outline": 20.46
+              },
+              "islands": {
+                "pixels": 4259,
+                "zero": 24.384,
+                "max": 38.878,
+                "pp": 14.493,
+                "relative": 59.44,
+                "outline": 29.72
+              },
+              "floating": {
+                "pixels": 1913,
+                "zero": 18.567,
+                "max": 30.748,
+                "pp": 12.181,
+                "relative": 65.61,
+                "outline": 45.44
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 45352,
+                "zero": 48.515,
+                "max": 58.357,
+                "pp": 9.842,
+                "relative": 20.29,
+                "outline": 6.64
+              },
+              "mountains": {
+                "pixels": 14958,
+                "zero": 49.084,
+                "max": 62.656,
+                "pp": 13.572,
+                "relative": 27.65,
+                "outline": 16.57
+              },
+              "islands": {
+                "pixels": 1955,
+                "zero": 27.875,
+                "max": 44.513,
+                "pp": 16.639,
+                "relative": 59.69,
+                "outline": 36.92
+              },
+              "floating": {
+                "pixels": 374,
+                "zero": 27.605,
+                "max": 40.916,
+                "pp": 13.311,
+                "relative": 48.22,
+                "outline": 66.9
+              }
+            }
+          ]
+        },
+        "paper-skies": {
+          "name": "Bloom Gardens",
+          "coast": "garden",
+          "landmarks": 117,
+          "seconds": 98.4,
+          "verified": true,
+          "loadMs": 863,
+          "firstDrawMs": 2926,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 1193.4,
+            "submitMs": 8,
+            "calls": 80,
+            "triangles": 241323,
+            "points": 24827,
+            "heapMiB": 48.94,
+            "geometryMiB": 19.95
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1079.1,
+            "submitMs": 5,
+            "calls": 63,
+            "triangles": 210517,
+            "points": 24801,
+            "heapMiB": 48.95,
+            "geometryMiB": 19.95
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 6.988,
+              "relative": 10.51,
+              "outline": 3.64
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 16.31,
+              "relative": 24.19,
+              "outline": 17.88
+            },
+            "islands": {
+              "n": 3,
+              "pp": 21.582,
+              "relative": 47.3,
+              "outline": 56.51
+            },
+            "floating": {
+              "n": 3,
+              "pp": 22.597,
+              "relative": 52.59,
+              "outline": 72.02
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 56225,
+                "zero": 66.967,
+                "max": 73.88,
+                "pp": 6.913,
+                "relative": 10.32,
+                "outline": 2.38
+              },
+              "mountains": {
+                "pixels": 8842,
+                "zero": 71.133,
+                "max": 88.091,
+                "pp": 16.958,
+                "relative": 23.84,
+                "outline": 17.02
+              },
+              "islands": {
+                "pixels": 1275,
+                "zero": 50.011,
+                "max": 78.174,
+                "pp": 28.162,
+                "relative": 56.31,
+                "outline": 48.51
+              },
+              "floating": {
+                "pixels": 184,
+                "zero": 47.422,
+                "max": 77.72,
+                "pp": 30.298,
+                "relative": 63.89,
+                "outline": 76.29
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 56109,
+                "zero": 74.001,
+                "max": 80.848,
+                "pp": 6.847,
+                "relative": 9.25,
+                "outline": 3.74
+              },
+              "mountains": {
+                "pixels": 6324,
+                "zero": 76.772,
+                "max": 92.375,
+                "pp": 15.603,
+                "relative": 20.32,
+                "outline": 17.31
+              },
+              "islands": {
+                "pixels": 1472,
+                "zero": 44.11,
+                "max": 64.936,
+                "pp": 20.826,
+                "relative": 47.21,
+                "outline": 59.79
+              },
+              "floating": {
+                "pixels": 196,
+                "zero": 43.445,
+                "max": 63.095,
+                "pp": 19.65,
+                "relative": 45.23,
+                "outline": 70.96
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 58489,
+                "zero": 60.248,
+                "max": 67.451,
+                "pp": 7.203,
+                "relative": 11.96,
+                "outline": 4.79
+              },
+              "mountains": {
+                "pixels": 7645,
+                "zero": 57.636,
+                "max": 74.005,
+                "pp": 16.369,
+                "relative": 28.4,
+                "outline": 19.31
+              },
+              "islands": {
+                "pixels": 584,
+                "zero": 41.05,
+                "max": 56.808,
+                "pp": 15.758,
+                "relative": 38.39,
+                "outline": 61.22
+              },
+              "floating": {
+                "pixels": 574,
+                "zero": 36.681,
+                "max": 54.525,
+                "pp": 17.844,
+                "relative": 48.65,
+                "outline": 68.82
+              }
+            }
+          ]
+        },
+        "void-signal": {
+          "name": "Frost Drift",
+          "coast": "glacier",
+          "landmarks": 150,
+          "seconds": 96.2,
+          "verified": true,
+          "loadMs": 1476,
+          "firstDrawMs": 2449,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 1258.1,
+            "submitMs": 4.9,
+            "calls": 94,
+            "triangles": 293285,
+            "points": 35478,
+            "heapMiB": 57.76,
+            "geometryMiB": 26.14
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1152,
+            "submitMs": 10.9,
+            "calls": 69,
+            "triangles": 240537,
+            "points": 35451,
+            "heapMiB": 57.72,
+            "geometryMiB": 26.14
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 11.296,
+              "relative": 20.77,
+              "outline": 4.48
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 17.436,
+              "relative": 30.29,
+              "outline": 18.09
+            },
+            "islands": {
+              "n": 3,
+              "pp": 21.646,
+              "relative": 57.87,
+              "outline": 44.01
+            },
+            "floating": {
+              "n": 3,
+              "pp": 28.099,
+              "relative": 76.55,
+              "outline": 54.68
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 53413,
+                "zero": 65.314,
+                "max": 75.546,
+                "pp": 10.232,
+                "relative": 15.67,
+                "outline": 3.05
+              },
+              "mountains": {
+                "pixels": 10732,
+                "zero": 60.428,
+                "max": 77.287,
+                "pp": 16.859,
+                "relative": 27.9,
+                "outline": 17.42
+              },
+              "islands": {
+                "pixels": 2627,
+                "zero": 35.606,
+                "max": 53.926,
+                "pp": 18.321,
+                "relative": 51.45,
+                "outline": 40.31
+              },
+              "floating": {
+                "pixels": 160,
+                "zero": 45.826,
+                "max": 84.628,
+                "pp": 38.802,
+                "relative": 84.67,
+                "outline": 41.18
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 50902,
+                "zero": 46.37,
+                "max": 58.038,
+                "pp": 11.667,
+                "relative": 25.16,
+                "outline": 3.04
+              },
+              "mountains": {
+                "pixels": 14460,
+                "zero": 52.12,
+                "max": 69.987,
+                "pp": 17.867,
+                "relative": 34.28,
+                "outline": 15.8
+              },
+              "islands": {
+                "pixels": 921,
+                "zero": 44.707,
+                "max": 72.716,
+                "pp": 28.008,
+                "relative": 62.65,
+                "outline": 54.56
+              },
+              "floating": {
+                "pixels": 568,
+                "zero": 41.19,
+                "max": 69.42,
+                "pp": 28.23,
+                "relative": 68.54,
+                "outline": 54.19
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 45639,
+                "zero": 55.79,
+                "max": 67.779,
+                "pp": 11.99,
+                "relative": 21.49,
+                "outline": 7.34
+              },
+              "mountains": {
+                "pixels": 12605,
+                "zero": 61.261,
+                "max": 78.842,
+                "pp": 17.581,
+                "relative": 28.7,
+                "outline": 21.04
+              },
+              "islands": {
+                "pixels": 4523,
+                "zero": 31.265,
+                "max": 49.873,
+                "pp": 18.608,
+                "relative": 59.52,
+                "outline": 37.16
+              },
+              "floating": {
+                "pixels": 88,
+                "zero": 22.59,
+                "max": 39.856,
+                "pp": 17.266,
+                "relative": 76.43,
+                "outline": 68.68
+              }
+            }
+          ]
+        },
+        "wild-horizon": {
+          "name": "Copper Heights",
+          "coast": "sails",
+          "landmarks": 134,
+          "seconds": 102,
+          "verified": true,
+          "loadMs": 1247,
+          "firstDrawMs": 3379,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 1346.5,
+            "submitMs": 10.9,
+            "calls": 89,
+            "triangles": 296990,
+            "points": 24028,
+            "heapMiB": 52.85,
+            "geometryMiB": 24.18
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1279.8,
+            "submitMs": 7.8,
+            "calls": 65,
+            "triangles": 227944,
+            "points": 23987,
+            "heapMiB": 52.81,
+            "geometryMiB": 24.18
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 7.059,
+              "relative": 13.05,
+              "outline": 4.57
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 16.706,
+              "relative": 32.53,
+              "outline": 19.93
+            },
+            "islands": {
+              "n": 3,
+              "pp": 21.464,
+              "relative": 61.8,
+              "outline": 41.66
+            },
+            "floating": {
+              "n": 3,
+              "pp": 16.448,
+              "relative": 45.36,
+              "outline": 69.93
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 48719,
+                "zero": 57.77,
+                "max": 64.626,
+                "pp": 6.856,
+                "relative": 11.87,
+                "outline": 4.47
+              },
+              "mountains": {
+                "pixels": 13332,
+                "zero": 54.735,
+                "max": 71.292,
+                "pp": 16.557,
+                "relative": 30.25,
+                "outline": 19.72
+              },
+              "islands": {
+                "pixels": 3011,
+                "zero": 38.117,
+                "max": 61.319,
+                "pp": 23.202,
+                "relative": 60.87,
+                "outline": 49.03
+              },
+              "floating": {
+                "pixels": 294,
+                "zero": 28.561,
+                "max": 41.433,
+                "pp": 12.872,
+                "relative": 45.07,
+                "outline": 40
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 47638,
+                "zero": 54.677,
+                "max": 62.082,
+                "pp": 7.405,
+                "relative": 13.54,
+                "outline": 4.72
+              },
+              "mountains": {
+                "pixels": 16290,
+                "zero": 49.311,
+                "max": 65.678,
+                "pp": 16.367,
+                "relative": 33.19,
+                "outline": 16.9
+              },
+              "islands": {
+                "pixels": 1698,
+                "zero": 36.994,
+                "max": 61.013,
+                "pp": 24.02,
+                "relative": 64.93,
+                "outline": 37.87
+              },
+              "floating": {
+                "pixels": 42,
+                "zero": 45.185,
+                "max": 68.663,
+                "pp": 23.478,
+                "relative": 51.96,
+                "outline": 88.3
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 52688,
+                "zero": 50.332,
+                "max": 57.246,
+                "pp": 6.914,
+                "relative": 13.74,
+                "outline": 4.53
+              },
+              "mountains": {
+                "pixels": 11989,
+                "zero": 50.348,
+                "max": 67.542,
+                "pp": 17.194,
+                "relative": 34.15,
+                "outline": 23.19
+              },
+              "islands": {
+                "pixels": 3762,
+                "zero": 28.812,
+                "max": 45.984,
+                "pp": 17.172,
+                "relative": 59.6,
+                "outline": 38.08
+              },
+              "floating": {
+                "pixels": 168,
+                "zero": 33.268,
+                "max": 46.261,
+                "pp": 12.993,
+                "relative": 39.06,
+                "outline": 81.5
+              }
+            }
+          ]
+        }
+      }
+    },
+    "depth": {
+      "loadMs": 980,
+      "firstDrawMs": 3039,
+      "desktop": {
+        "size": [
+          576,
+          324
+        ],
+        "ms": 1608.95,
+        "submitMs": 10.6,
+        "calls": 99,
+        "triangles": 301847,
+        "points": 34787,
+        "heapMiB": 58.8,
+        "geometryMiB": 28.69
+      },
+      "phone": {
+        "size": [
+          306,
+          544
+        ],
+        "ms": 1376.75,
+        "submitMs": 10.8,
+        "calls": 73,
+        "triangles": 238324,
+        "points": 34736,
+        "heapMiB": 58.81,
+        "geometryMiB": 28.69
+      },
+      "light": {
+        "sky": {
+          "n": 18,
+          "pp": 8.045,
+          "relative": 16.45,
+          "outline": 5.86
+        },
+        "mountains": {
+          "n": 18,
+          "pp": 8.972,
+          "relative": 22.07,
+          "outline": 20.71
+        },
+        "islands": {
+          "n": 18,
+          "pp": 10.821,
+          "relative": 35.73,
+          "outline": 36.45
+        },
+        "floating": {
+          "n": 18,
+          "pp": 12.263,
+          "relative": 39.8,
+          "outline": 61.12
+        }
+      },
+      "songs": {
+        "afterglow": {
+          "name": "Coral Strait",
+          "coast": "arches",
+          "landmarks": 172,
+          "seconds": 105,
+          "verified": true,
+          "loadMs": 1231,
+          "firstDrawMs": 4302,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 1363.9,
+            "submitMs": 8.3,
+            "calls": 103,
+            "triangles": 299373,
+            "points": 36983,
+            "heapMiB": 69.38,
+            "geometryMiB": 30.03
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1184.6,
+            "submitMs": 15.9,
+            "calls": 73,
+            "triangles": 236449,
+            "points": 36964,
+            "heapMiB": 61.12,
+            "geometryMiB": 30.03
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 7.885,
+              "relative": 16.19,
+              "outline": 5.5
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 9.02,
+              "relative": 22.07,
+              "outline": 18.86
+            },
+            "islands": {
+              "n": 3,
+              "pp": 12.25,
+              "relative": 39.13,
+              "outline": 34.03
+            },
+            "floating": {
+              "n": 3,
+              "pp": 8.025,
+              "relative": 34.4,
+              "outline": 51.67
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 47809,
+                "zero": 53.063,
+                "max": 60.924,
+                "pp": 7.86,
+                "relative": 14.81,
+                "outline": 3.9
+              },
+              "mountains": {
+                "pixels": 10468,
+                "zero": 44.003,
+                "max": 54.619,
+                "pp": 10.616,
+                "relative": 24.12,
+                "outline": 20.32
+              },
+              "islands": {
+                "pixels": 3334,
+                "zero": 36.028,
+                "max": 52.276,
+                "pp": 16.248,
+                "relative": 45.1,
+                "outline": 39.08
+              },
+              "floating": {
+                "pixels": 999,
+                "zero": 20.304,
+                "max": 27.554,
+                "pp": 7.25,
+                "relative": 35.71,
+                "outline": 43.56
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 40339,
+                "zero": 49.265,
+                "max": 57.004,
+                "pp": 7.74,
+                "relative": 15.71,
+                "outline": 7.15
+              },
+              "mountains": {
+                "pixels": 16057,
+                "zero": 39.101,
+                "max": 47.063,
+                "pp": 7.961,
+                "relative": 20.36,
+                "outline": 17.61
+              },
+              "islands": {
+                "pixels": 4935,
+                "zero": 30.762,
+                "max": 41.972,
+                "pp": 11.211,
+                "relative": 36.44,
+                "outline": 29.5
+              },
+              "floating": {
+                "pixels": 446,
+                "zero": 26.724,
+                "max": 36.901,
+                "pp": 10.176,
+                "relative": 38.08,
+                "outline": 52.65
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 47727,
+                "zero": 44.658,
+                "max": 52.713,
+                "pp": 8.055,
+                "relative": 18.04,
+                "outline": 5.46
+              },
+              "mountains": {
+                "pixels": 11994,
+                "zero": 39.055,
+                "max": 47.539,
+                "pp": 8.484,
+                "relative": 21.72,
+                "outline": 18.64
+              },
+              "islands": {
+                "pixels": 5840,
+                "zero": 25.909,
+                "max": 35.2,
+                "pp": 9.291,
+                "relative": 35.86,
+                "outline": 33.5
+              },
+              "floating": {
+                "pixels": 180,
+                "zero": 22.605,
+                "max": 29.254,
+                "pp": 6.649,
+                "relative": 29.41,
+                "outline": 58.81
+              }
+            }
+          ]
+        },
+        "iron-tide": {
+          "name": "Ember Reaches",
+          "coast": "caldera",
+          "landmarks": 215,
+          "seconds": 99,
+          "verified": true,
+          "loadMs": 864,
+          "firstDrawMs": 2880,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 1745,
+            "submitMs": 17.6,
+            "calls": 110,
+            "triangles": 325101,
+            "points": 39280,
+            "heapMiB": 62.73,
+            "geometryMiB": 32.24
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1289.9,
+            "submitMs": 10.3,
+            "calls": 78,
+            "triangles": 264950,
+            "points": 39256,
+            "heapMiB": 62.83,
+            "geometryMiB": 32.24
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 5.257,
+              "relative": 16.03,
+              "outline": 7.1
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 5.921,
+              "relative": 22.23,
+              "outline": 19.49
+            },
+            "islands": {
+              "n": 3,
+              "pp": 7.467,
+              "relative": 35.51,
+              "outline": 32.09
+            },
+            "floating": {
+              "n": 3,
+              "pp": 6.682,
+              "relative": 35.45,
+              "outline": 55.39
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 39476,
+                "zero": 39.267,
+                "max": 45.017,
+                "pp": 5.751,
+                "relative": 14.65,
+                "outline": 9.37
+              },
+              "mountains": {
+                "pixels": 17754,
+                "zero": 28.666,
+                "max": 35.286,
+                "pp": 6.62,
+                "relative": 23.09,
+                "outline": 19.66
+              },
+              "islands": {
+                "pixels": 7016,
+                "zero": 21.781,
+                "max": 29.521,
+                "pp": 7.74,
+                "relative": 35.53,
+                "outline": 32.25
+              },
+              "floating": {
+                "pixels": 337,
+                "zero": 18.751,
+                "max": 26.845,
+                "pp": 8.094,
+                "relative": 43.16,
+                "outline": 46.68
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 43326,
+                "zero": 29.228,
+                "max": 34.175,
+                "pp": 4.947,
+                "relative": 16.93,
+                "outline": 5.83
+              },
+              "mountains": {
+                "pixels": 17535,
+                "zero": 26.517,
+                "max": 32.53,
+                "pp": 6.013,
+                "relative": 22.68,
+                "outline": 18.24
+              },
+              "islands": {
+                "pixels": 4575,
+                "zero": 21.289,
+                "max": 29.899,
+                "pp": 8.61,
+                "relative": 40.44,
+                "outline": 32.27
+              },
+              "floating": {
+                "pixels": 111,
+                "zero": 18.102,
+                "max": 25.993,
+                "pp": 7.891,
+                "relative": 43.59,
+                "outline": 63
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 48523,
+                "zero": 30.729,
+                "max": 35.801,
+                "pp": 5.072,
+                "relative": 16.51,
+                "outline": 6.1
+              },
+              "mountains": {
+                "pixels": 12436,
+                "zero": 24.505,
+                "max": 29.635,
+                "pp": 5.13,
+                "relative": 20.93,
+                "outline": 20.57
+              },
+              "islands": {
+                "pixels": 4612,
+                "zero": 19.797,
+                "max": 25.847,
+                "pp": 6.05,
+                "relative": 30.56,
+                "outline": 31.75
+              },
+              "floating": {
+                "pixels": 164,
+                "zero": 20.711,
+                "max": 24.771,
+                "pp": 4.06,
+                "relative": 19.61,
+                "outline": 56.5
+              }
+            }
+          ]
+        },
+        "neon-current": {
+          "name": "Violet Spire",
+          "coast": "city",
+          "landmarks": 150,
+          "seconds": 90.75,
+          "verified": true,
+          "loadMs": 1097,
+          "firstDrawMs": 2548,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 1412.5,
+            "submitMs": 13.1,
+            "calls": 92,
+            "triangles": 291200,
+            "points": 32505,
+            "heapMiB": 57.41,
+            "geometryMiB": 28.87
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1151.6,
+            "submitMs": 10.4,
+            "calls": 75,
+            "triangles": 253659,
+            "points": 32455,
+            "heapMiB": 57.42,
+            "geometryMiB": 28.87
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 9.662,
+              "relative": 21.69,
+              "outline": 7.08
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 7.94,
+              "relative": 22.13,
+              "outline": 20.62
+            },
+            "islands": {
+              "n": 3,
+              "pp": 8.717,
+              "relative": 34.39,
+              "outline": 32.21
+            },
+            "floating": {
+              "n": 3,
+              "pp": 7.679,
+              "relative": 35.24,
+              "outline": 59.02
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 38106,
+                "zero": 44.623,
+                "max": 54.646,
+                "pp": 10.024,
+                "relative": 22.46,
+                "outline": 5.99
+              },
+              "mountains": {
+                "pixels": 15121,
+                "zero": 34.147,
+                "max": 41.494,
+                "pp": 7.347,
+                "relative": 21.52,
+                "outline": 20.24
+              },
+              "islands": {
+                "pixels": 4130,
+                "zero": 23.638,
+                "max": 31.176,
+                "pp": 7.538,
+                "relative": 31.89,
+                "outline": 31.69
+              },
+              "floating": {
+                "pixels": 375,
+                "zero": 24.004,
+                "max": 32.804,
+                "pp": 8.8,
+                "relative": 36.66,
+                "outline": 66.34
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 39625,
+                "zero": 40.875,
+                "max": 49.984,
+                "pp": 9.109,
+                "relative": 22.29,
+                "outline": 8.55
+              },
+              "mountains": {
+                "pixels": 8963,
+                "zero": 35.097,
+                "max": 43.129,
+                "pp": 8.032,
+                "relative": 22.89,
+                "outline": 24.84
+              },
+              "islands": {
+                "pixels": 6623,
+                "zero": 24.586,
+                "max": 32.725,
+                "pp": 8.139,
+                "relative": 33.11,
+                "outline": 28.43
+              },
+              "floating": {
+                "pixels": 2011,
+                "zero": 16.992,
+                "max": 23.918,
+                "pp": 6.926,
+                "relative": 40.76,
+                "outline": 43.73
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 45295,
+                "zero": 48.452,
+                "max": 58.305,
+                "pp": 9.853,
+                "relative": 20.34,
+                "outline": 6.7
+              },
+              "mountains": {
+                "pixels": 14414,
+                "zero": 38.38,
+                "max": 46.82,
+                "pp": 8.44,
+                "relative": 21.99,
+                "outline": 16.79
+              },
+              "islands": {
+                "pixels": 2685,
+                "zero": 27.438,
+                "max": 37.91,
+                "pp": 10.473,
+                "relative": 38.17,
+                "outline": 36.49
+              },
+              "floating": {
+                "pixels": 374,
+                "zero": 25.844,
+                "max": 33.155,
+                "pp": 7.31,
+                "relative": 28.29,
+                "outline": 66.99
+              }
+            }
+          ]
+        },
+        "paper-skies": {
+          "name": "Bloom Gardens",
+          "coast": "garden",
+          "landmarks": 131,
+          "seconds": 98.4,
+          "verified": true,
+          "loadMs": 722,
+          "firstDrawMs": 2394,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 1708.9,
+            "submitMs": 3.2,
+            "calls": 89,
+            "triangles": 253689,
+            "points": 30008,
+            "heapMiB": 50.86,
+            "geometryMiB": 21.79
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1593.7,
+            "submitMs": 10.8,
+            "calls": 70,
+            "triangles": 219823,
+            "points": 29982,
+            "heapMiB": 50.87,
+            "geometryMiB": 21.79
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 7.015,
+              "relative": 10.56,
+              "outline": 4.49
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 11.034,
+              "relative": 19.75,
+              "outline": 21.11
+            },
+            "islands": {
+              "n": 3,
+              "pp": 13.202,
+              "relative": 31.1,
+              "outline": 46.65
+            },
+            "floating": {
+              "n": 3,
+              "pp": 15.899,
+              "relative": 37.95,
+              "outline": 70.13
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 56225,
+                "zero": 66.967,
+                "max": 73.88,
+                "pp": 6.913,
+                "relative": 10.32,
+                "outline": 2.38
+              },
+              "mountains": {
+                "pixels": 8596,
+                "zero": 59.022,
+                "max": 70.976,
+                "pp": 11.955,
+                "relative": 20.25,
+                "outline": 18.16
+              },
+              "islands": {
+                "pixels": 1683,
+                "zero": 47.883,
+                "max": 66.215,
+                "pp": 18.331,
+                "relative": 38.28,
+                "outline": 45.46
+              },
+              "floating": {
+                "pixels": 184,
+                "zero": 46.688,
+                "max": 71.485,
+                "pp": 24.797,
+                "relative": 53.11,
+                "outline": 76.41
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 55847,
+                "zero": 73.877,
+                "max": 80.758,
+                "pp": 6.881,
+                "relative": 9.31,
+                "outline": 3.82
+              },
+              "mountains": {
+                "pixels": 6251,
+                "zero": 58.618,
+                "max": 69.425,
+                "pp": 10.807,
+                "relative": 18.44,
+                "outline": 18.15
+              },
+              "islands": {
+                "pixels": 2048,
+                "zero": 41.843,
+                "max": 55.264,
+                "pp": 13.421,
+                "relative": 32.08,
+                "outline": 53.37
+              },
+              "floating": {
+                "pixels": 182,
+                "zero": 40.951,
+                "max": 53.722,
+                "pp": 12.771,
+                "relative": 31.19,
+                "outline": 69.51
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 55743,
+                "zero": 60.281,
+                "max": 67.533,
+                "pp": 7.252,
+                "relative": 12.03,
+                "outline": 7.27
+              },
+              "mountains": {
+                "pixels": 5678,
+                "zero": 50.273,
+                "max": 60.612,
+                "pp": 10.34,
+                "relative": 20.57,
+                "outline": 27.01
+              },
+              "islands": {
+                "pixels": 2922,
+                "zero": 34.213,
+                "max": 42.067,
+                "pp": 7.853,
+                "relative": 22.95,
+                "outline": 41.11
+              },
+              "floating": {
+                "pixels": 1375,
+                "zero": 34.273,
+                "max": 44.402,
+                "pp": 10.129,
+                "relative": 29.55,
+                "outline": 64.47
+              }
+            }
+          ]
+        },
+        "void-signal": {
+          "name": "Frost Drift",
+          "coast": "glacier",
+          "landmarks": 177,
+          "seconds": 96.2,
+          "verified": true,
+          "loadMs": 745,
+          "firstDrawMs": 3198,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 1631.2,
+            "submitMs": 17.5,
+            "calls": 103,
+            "triangles": 308609,
+            "points": 45895,
+            "heapMiB": 60.2,
+            "geometryMiB": 28.51
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1465.5,
+            "submitMs": 11.1,
+            "calls": 74,
+            "triangles": 248525,
+            "points": 45843,
+            "heapMiB": 60.21,
+            "geometryMiB": 28.51
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 11.371,
+              "relative": 21.06,
+              "outline": 5.29
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 9.774,
+              "relative": 21.89,
+              "outline": 20.71
+            },
+            "islands": {
+              "n": 3,
+              "pp": 11.725,
+              "relative": 36.22,
+              "outline": 36.53
+            },
+            "floating": {
+              "n": 3,
+              "pp": 21.705,
+              "relative": 60.12,
+              "outline": 56.41
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 53041,
+                "zero": 65.094,
+                "max": 75.383,
+                "pp": 10.289,
+                "relative": 15.81,
+                "outline": 3.35
+              },
+              "mountains": {
+                "pixels": 8880,
+                "zero": 48.842,
+                "max": 58.962,
+                "pp": 10.12,
+                "relative": 20.72,
+                "outline": 20.69
+              },
+              "islands": {
+                "pixels": 4784,
+                "zero": 34.263,
+                "max": 44.66,
+                "pp": 10.397,
+                "relative": 30.34,
+                "outline": 33.7
+              },
+              "floating": {
+                "pixels": 160,
+                "zero": 44.501,
+                "max": 77.673,
+                "pp": 33.172,
+                "relative": 74.54,
+                "outline": 40.74
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 50318,
+                "zero": 46.059,
+                "max": 57.718,
+                "pp": 11.659,
+                "relative": 25.31,
+                "outline": 3.43
+              },
+              "mountains": {
+                "pixels": 13408,
+                "zero": 40.517,
+                "max": 50.494,
+                "pp": 9.977,
+                "relative": 24.62,
+                "outline": 17.1
+              },
+              "islands": {
+                "pixels": 2443,
+                "zero": 34.676,
+                "max": 48.947,
+                "pp": 14.271,
+                "relative": 41.16,
+                "outline": 42.11
+              },
+              "floating": {
+                "pixels": 462,
+                "zero": 39.603,
+                "max": 60.52,
+                "pp": 20.917,
+                "relative": 52.82,
+                "outline": 59.58
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 43615,
+                "zero": 55.127,
+                "max": 67.291,
+                "pp": 12.164,
+                "relative": 22.07,
+                "outline": 9.09
+              },
+              "mountains": {
+                "pixels": 10511,
+                "zero": 45.372,
+                "max": 54.595,
+                "pp": 9.224,
+                "relative": 20.33,
+                "outline": 24.33
+              },
+              "islands": {
+                "pixels": 8023,
+                "zero": 28.267,
+                "max": 38.773,
+                "pp": 10.506,
+                "relative": 37.17,
+                "outline": 33.77
+              },
+              "floating": {
+                "pixels": 88,
+                "zero": 20.8,
+                "max": 31.826,
+                "pp": 11.026,
+                "relative": 53.01,
+                "outline": 68.9
+              }
+            }
+          ]
+        },
+        "wild-horizon": {
+          "name": "Copper Heights",
+          "coast": "sails",
+          "landmarks": 154,
+          "seconds": 102,
+          "verified": true,
+          "loadMs": 1174,
+          "firstDrawMs": 3827,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 1780.8,
+            "submitMs": 11,
+            "calls": 95,
+            "triangles": 309574,
+            "points": 29492,
+            "heapMiB": 55.18,
+            "geometryMiB": 26.41
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1499.3,
+            "submitMs": 12.7,
+            "calls": 69,
+            "triangles": 237522,
+            "points": 29451,
+            "heapMiB": 54.71,
+            "geometryMiB": 26.41
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 7.08,
+              "relative": 13.2,
+              "outline": 5.68
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 10.142,
+              "relative": 24.33,
+              "outline": 23.49
+            },
+            "islands": {
+              "n": 3,
+              "pp": 11.569,
+              "relative": 38.04,
+              "outline": 37.21
+            },
+            "floating": {
+              "n": 3,
+              "pp": 13.588,
+              "relative": 35.64,
+              "outline": 74.07
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 46782,
+                "zero": 57.317,
+                "max": 64.288,
+                "pp": 6.972,
+                "relative": 12.16,
+                "outline": 6.21
+              },
+              "mountains": {
+                "pixels": 10290,
+                "zero": 45.317,
+                "max": 55.816,
+                "pp": 10.499,
+                "relative": 23.17,
+                "outline": 24.8
+              },
+              "islands": {
+                "pixels": 6955,
+                "zero": 29.652,
+                "max": 41.773,
+                "pp": 12.122,
+                "relative": 40.88,
+                "outline": 40.44
+              },
+              "floating": {
+                "pixels": 293,
+                "zero": 25.704,
+                "max": 32.118,
+                "pp": 6.414,
+                "relative": 24.95,
+                "outline": 40.69
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 46815,
+                "zero": 54.199,
+                "max": 61.568,
+                "pp": 7.368,
+                "relative": 13.6,
+                "outline": 5.31
+              },
+              "mountains": {
+                "pixels": 14356,
+                "zero": 41.187,
+                "max": 50.82,
+                "pp": 9.632,
+                "relative": 23.39,
+                "outline": 18.94
+              },
+              "islands": {
+                "pixels": 4129,
+                "zero": 32.394,
+                "max": 45.07,
+                "pp": 12.676,
+                "relative": 39.13,
+                "outline": 33.38
+              },
+              "floating": {
+                "pixels": 52,
+                "zero": 41.724,
+                "max": 55.571,
+                "pp": 13.848,
+                "relative": 33.19,
+                "outline": 84.71
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 51911,
+                "zero": 49.822,
+                "max": 56.721,
+                "pp": 6.899,
+                "relative": 13.85,
+                "outline": 5.52
+              },
+              "mountains": {
+                "pixels": 9864,
+                "zero": 38.947,
+                "max": 49.241,
+                "pp": 10.294,
+                "relative": 26.43,
+                "outline": 26.72
+              },
+              "islands": {
+                "pixels": 5926,
+                "zero": 29.044,
+                "max": 38.953,
+                "pp": 9.909,
+                "relative": 34.12,
+                "outline": 37.8
+              },
+              "floating": {
+                "pixels": 37,
+                "zero": 42.033,
+                "max": 62.536,
+                "pp": 20.503,
+                "relative": 48.78,
+                "outline": 96.82
+              }
+            }
+          ]
+        }
+      }
+    },
+    "final": {
+      "loadMs": 973,
+      "firstDrawMs": 2574,
+      "desktop": {
+        "size": [
+          576,
+          324
+        ],
+        "ms": 1553.5,
+        "submitMs": 11.35,
+        "calls": 97,
+        "triangles": 299292,
+        "points": 34790,
+        "heapMiB": 58.62,
+        "geometryMiB": 28.68
+      },
+      "phone": {
+        "size": [
+          306,
+          544
+        ],
+        "ms": 1254.95,
+        "submitMs": 9.75,
+        "calls": 73,
+        "triangles": 238324,
+        "points": 34736,
+        "heapMiB": 58.66,
+        "geometryMiB": 28.68
+      },
+      "light": {
+        "sky": {
+          "n": 18,
+          "pp": 5.604,
+          "relative": 11.61,
+          "outline": 5.69
+        },
+        "mountains": {
+          "n": 18,
+          "pp": 8.849,
+          "relative": 22.01,
+          "outline": 20.93
+        },
+        "islands": {
+          "n": 18,
+          "pp": 10.752,
+          "relative": 35.68,
+          "outline": 36.07
+        },
+        "floating": {
+          "n": 18,
+          "pp": 12.35,
+          "relative": 39.94,
+          "outline": 63.02
+        }
+      },
+      "songs": {
+        "afterglow": {
+          "name": "Coral Strait",
+          "coast": "arches",
+          "landmarks": 171,
+          "seconds": 105,
+          "verified": true,
+          "loadMs": 2438,
+          "firstDrawMs": 8141,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 2120.3,
+            "submitMs": 20.9,
+            "calls": 103,
+            "triangles": 299292,
+            "points": 36984,
+            "heapMiB": 61.11,
+            "geometryMiB": 30.06
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 2029.1,
+            "submitMs": 13.3,
+            "calls": 73,
+            "triangles": 236368,
+            "points": 36965,
+            "heapMiB": 61.19,
+            "geometryMiB": 30.06
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 5.134,
+              "relative": 10.55,
+              "outline": 5.47
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 8.978,
+              "relative": 21.98,
+              "outline": 19.42
+            },
+            "islands": {
+              "n": 3,
+              "pp": 12.74,
+              "relative": 40.05,
+              "outline": 34.53
+            },
+            "floating": {
+              "n": 3,
+              "pp": 8.298,
+              "relative": 35.88,
+              "outline": 54.12
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 49457,
+                "zero": 51.873,
+                "max": 57.172,
+                "pp": 5.299,
+                "relative": 10.22,
+                "outline": 3.76
+              },
+              "mountains": {
+                "pixels": 10361,
+                "zero": 43.966,
+                "max": 54.599,
+                "pp": 10.633,
+                "relative": 24.19,
+                "outline": 20.19
+              },
+              "islands": {
+                "pixels": 3280,
+                "zero": 36.076,
+                "max": 51.703,
+                "pp": 15.627,
+                "relative": 43.32,
+                "outline": 39.3
+              },
+              "floating": {
+                "pixels": 998,
+                "zero": 20.303,
+                "max": 27.551,
+                "pp": 7.248,
+                "relative": 35.7,
+                "outline": 42.58
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 41311,
+                "zero": 48.898,
+                "max": 53.826,
+                "pp": 4.928,
+                "relative": 10.08,
+                "outline": 6.98
+              },
+              "mountains": {
+                "pixels": 15158,
+                "zero": 39.193,
+                "max": 47.104,
+                "pp": 7.911,
+                "relative": 20.19,
+                "outline": 19.48
+              },
+              "islands": {
+                "pixels": 5669,
+                "zero": 32.432,
+                "max": 45.688,
+                "pp": 13.256,
+                "relative": 40.87,
+                "outline": 30.38
+              },
+              "floating": {
+                "pixels": 307,
+                "zero": 26.175,
+                "max": 36.973,
+                "pp": 10.798,
+                "relative": 41.25,
+                "outline": 61.04
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 46275,
+                "zero": 45.619,
+                "max": 50.794,
+                "pp": 5.175,
+                "relative": 11.34,
+                "outline": 5.67
+              },
+              "mountains": {
+                "pixels": 12179,
+                "zero": 38.907,
+                "max": 47.297,
+                "pp": 8.39,
+                "relative": 21.56,
+                "outline": 18.59
+              },
+              "islands": {
+                "pixels": 5925,
+                "zero": 25.972,
+                "max": 35.308,
+                "pp": 9.337,
+                "relative": 35.95,
+                "outline": 33.89
+              },
+              "floating": {
+                "pixels": 184,
+                "zero": 22.314,
+                "max": 29.16,
+                "pp": 6.846,
+                "relative": 30.68,
+                "outline": 58.74
+              }
+            }
+          ]
+        },
+        "iron-tide": {
+          "name": "Ember Reaches",
+          "coast": "caldera",
+          "landmarks": 212,
+          "seconds": 99,
+          "verified": true,
+          "loadMs": 1562,
+          "firstDrawMs": 2624,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 1605.8,
+            "submitMs": 10.3,
+            "calls": 108,
+            "triangles": 318800,
+            "points": 39281,
+            "heapMiB": 62.87,
+            "geometryMiB": 32.24
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1497.7,
+            "submitMs": 11.3,
+            "calls": 80,
+            "triangles": 266785,
+            "points": 39256,
+            "heapMiB": 62.85,
+            "geometryMiB": 32.24
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 3.589,
+              "relative": 10.92,
+              "outline": 6.93
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 5.901,
+              "relative": 22.17,
+              "outline": 19.38
+            },
+            "islands": {
+              "n": 3,
+              "pp": 7.466,
+              "relative": 35.23,
+              "outline": 32.24
+            },
+            "floating": {
+              "n": 3,
+              "pp": 6.963,
+              "relative": 36.22,
+              "outline": 56.35
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 40638,
+                "zero": 38.898,
+                "max": 42.886,
+                "pp": 3.988,
+                "relative": 10.25,
+                "outline": 9.19
+              },
+              "mountains": {
+                "pixels": 17701,
+                "zero": 28.619,
+                "max": 35.174,
+                "pp": 6.554,
+                "relative": 22.9,
+                "outline": 19.68
+              },
+              "islands": {
+                "pixels": 7047,
+                "zero": 21.856,
+                "max": 29.678,
+                "pp": 7.823,
+                "relative": 35.79,
+                "outline": 32.26
+              },
+              "floating": {
+                "pixels": 318,
+                "zero": 18.562,
+                "max": 26.79,
+                "pp": 8.228,
+                "relative": 44.33,
+                "outline": 48.29
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 44278,
+                "zero": 28.879,
+                "max": 32.24,
+                "pp": 3.361,
+                "relative": 11.64,
+                "outline": 5.77
+              },
+              "mountains": {
+                "pixels": 17297,
+                "zero": 26.551,
+                "max": 32.564,
+                "pp": 6.013,
+                "relative": 22.65,
+                "outline": 18.51
+              },
+              "islands": {
+                "pixels": 4489,
+                "zero": 21.439,
+                "max": 30.157,
+                "pp": 8.718,
+                "relative": 40.66,
+                "outline": 32.33
+              },
+              "floating": {
+                "pixels": 112,
+                "zero": 19.2,
+                "max": 27.469,
+                "pp": 8.269,
+                "relative": 43.07,
+                "outline": 63.04
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 47402,
+                "zero": 31.466,
+                "max": 34.885,
+                "pp": 3.418,
+                "relative": 10.86,
+                "outline": 5.81
+              },
+              "mountains": {
+                "pixels": 12606,
+                "zero": 24.511,
+                "max": 29.647,
+                "pp": 5.137,
+                "relative": 20.96,
+                "outline": 19.95
+              },
+              "islands": {
+                "pixels": 4469,
+                "zero": 20.035,
+                "max": 25.893,
+                "pp": 5.857,
+                "relative": 29.23,
+                "outline": 32.13
+              },
+              "floating": {
+                "pixels": 170,
+                "zero": 20.651,
+                "max": 25.044,
+                "pp": 4.393,
+                "relative": 21.27,
+                "outline": 57.71
+              }
+            }
+          ]
+        },
+        "neon-current": {
+          "name": "Violet Spire",
+          "coast": "city",
+          "landmarks": 149,
+          "seconds": 90.75,
+          "verified": true,
+          "loadMs": 992,
+          "firstDrawMs": 2405,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 1487.4,
+            "submitMs": 7.9,
+            "calls": 92,
+            "triangles": 291173,
+            "points": 32524,
+            "heapMiB": 57.43,
+            "geometryMiB": 28.84
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1079.9,
+            "submitMs": 6.1,
+            "calls": 75,
+            "triangles": 253632,
+            "points": 32455,
+            "heapMiB": 57.45,
+            "geometryMiB": 28.84
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 7.217,
+              "relative": 16.33,
+              "outline": 7.13
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 7.916,
+              "relative": 22.09,
+              "outline": 21.2
+            },
+            "islands": {
+              "n": 3,
+              "pp": 8.774,
+              "relative": 34.51,
+              "outline": 31.15
+            },
+            "floating": {
+              "n": 3,
+              "pp": 7.055,
+              "relative": 31.51,
+              "outline": 64.09
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 40177,
+                "zero": 43.525,
+                "max": 51.267,
+                "pp": 7.742,
+                "relative": 17.79,
+                "outline": 6.31
+              },
+              "mountains": {
+                "pixels": 13919,
+                "zero": 34.272,
+                "max": 41.715,
+                "pp": 7.443,
+                "relative": 21.72,
+                "outline": 22
+              },
+              "islands": {
+                "pixels": 4473,
+                "zero": 23.866,
+                "max": 31.579,
+                "pp": 7.713,
+                "relative": 32.32,
+                "outline": 29.53
+              },
+              "floating": {
+                "pixels": 320,
+                "zero": 23.513,
+                "max": 30.937,
+                "pp": 7.424,
+                "relative": 31.57,
+                "outline": 78.6
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 40583,
+                "zero": 40.394,
+                "max": 46.996,
+                "pp": 6.603,
+                "relative": 16.35,
+                "outline": 8.28
+              },
+              "mountains": {
+                "pixels": 9320,
+                "zero": 34.919,
+                "max": 42.788,
+                "pp": 7.869,
+                "relative": 22.54,
+                "outline": 24.89
+              },
+              "islands": {
+                "pixels": 6665,
+                "zero": 24.628,
+                "max": 32.846,
+                "pp": 8.218,
+                "relative": 33.37,
+                "outline": 28.01
+              },
+              "floating": {
+                "pixels": 1585,
+                "zero": 17.912,
+                "max": 24.032,
+                "pp": 6.12,
+                "relative": 34.16,
+                "outline": 47.93
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 44335,
+                "zero": 49.207,
+                "max": 56.515,
+                "pp": 7.308,
+                "relative": 14.85,
+                "outline": 6.81
+              },
+              "mountains": {
+                "pixels": 14424,
+                "zero": 38.333,
+                "max": 46.771,
+                "pp": 8.437,
+                "relative": 22.01,
+                "outline": 16.72
+              },
+              "islands": {
+                "pixels": 2745,
+                "zero": 27.45,
+                "max": 37.841,
+                "pp": 10.391,
+                "relative": 37.85,
+                "outline": 35.91
+              },
+              "floating": {
+                "pixels": 394,
+                "zero": 26.469,
+                "max": 34.091,
+                "pp": 7.622,
+                "relative": 28.8,
+                "outline": 65.74
+              }
+            }
+          ]
+        },
+        "paper-skies": {
+          "name": "Bloom Gardens",
+          "coast": "garden",
+          "landmarks": 127,
+          "seconds": 98.4,
+          "verified": true,
+          "loadMs": 840,
+          "firstDrawMs": 2478,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 1429.6,
+            "submitMs": 16.5,
+            "calls": 89,
+            "triangles": 251502,
+            "points": 30007,
+            "heapMiB": 50.96,
+            "geometryMiB": 21.83
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1149,
+            "submitMs": 9.9,
+            "calls": 70,
+            "triangles": 217636,
+            "points": 29982,
+            "heapMiB": 50.97,
+            "geometryMiB": 21.83
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 3.848,
+              "relative": 5.83,
+              "outline": 3.76
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 10.525,
+              "relative": 19.83,
+              "outline": 20.85
+            },
+            "islands": {
+              "n": 3,
+              "pp": 12.663,
+              "relative": 30.55,
+              "outline": 46.79
+            },
+            "floating": {
+              "n": 3,
+              "pp": 14.981,
+              "relative": 34.49,
+              "outline": 69.89
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 58952,
+                "zero": 65.315,
+                "max": 69.885,
+                "pp": 4.57,
+                "relative": 7,
+                "outline": 2.35
+              },
+              "mountains": {
+                "pixels": 8278,
+                "zero": 59.037,
+                "max": 70.973,
+                "pp": 11.936,
+                "relative": 20.22,
+                "outline": 18.59
+              },
+              "islands": {
+                "pixels": 1668,
+                "zero": 48.128,
+                "max": 65.845,
+                "pp": 17.717,
+                "relative": 36.81,
+                "outline": 45.02
+              },
+              "floating": {
+                "pixels": 180,
+                "zero": 47.041,
+                "max": 71.753,
+                "pp": 24.712,
+                "relative": 52.53,
+                "outline": 76.92
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 56721,
+                "zero": 73.879,
+                "max": 78.285,
+                "pp": 4.406,
+                "relative": 5.96,
+                "outline": 3.49
+              },
+              "mountains": {
+                "pixels": 6280,
+                "zero": 58.611,
+                "max": 69.471,
+                "pp": 10.86,
+                "relative": 18.53,
+                "outline": 17.65
+              },
+              "islands": {
+                "pixels": 2088,
+                "zero": 41.872,
+                "max": 55.774,
+                "pp": 13.902,
+                "relative": 33.2,
+                "outline": 53.58
+              },
+              "floating": {
+                "pixels": 128,
+                "zero": 35.065,
+                "max": 44.022,
+                "pp": 8.957,
+                "relative": 25.54,
+                "outline": 64.25
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 60221,
+                "zero": 56.647,
+                "max": 59.216,
+                "pp": 2.569,
+                "relative": 4.54,
+                "outline": 5.45
+              },
+              "mountains": {
+                "pixels": 5730,
+                "zero": 42.348,
+                "max": 51.127,
+                "pp": 8.779,
+                "relative": 20.73,
+                "outline": 26.3
+              },
+              "islands": {
+                "pixels": 2627,
+                "zero": 29.432,
+                "max": 35.802,
+                "pp": 6.37,
+                "relative": 21.64,
+                "outline": 41.76
+              },
+              "floating": {
+                "pixels": 680,
+                "zero": 44.393,
+                "max": 55.666,
+                "pp": 11.273,
+                "relative": 25.39,
+                "outline": 68.5
+              }
+            }
+          ]
+        },
+        "void-signal": {
+          "name": "Frost Drift",
+          "coast": "glacier",
+          "landmarks": 175,
+          "seconds": 96.2,
+          "verified": true,
+          "loadMs": 954,
+          "firstDrawMs": 2867,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 1453.3,
+            "submitMs": 10.4,
+            "calls": 100,
+            "triangles": 302467,
+            "points": 45897,
+            "heapMiB": 59.81,
+            "geometryMiB": 28.52
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1209.2,
+            "submitMs": 11.3,
+            "calls": 76,
+            "triangles": 250413,
+            "points": 45843,
+            "heapMiB": 59.86,
+            "geometryMiB": 28.52
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 8.978,
+              "relative": 17.01,
+              "outline": 5.43
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 9.702,
+              "relative": 21.85,
+              "outline": 20.3
+            },
+            "islands": {
+              "n": 3,
+              "pp": 11.464,
+              "relative": 35.64,
+              "outline": 35.88
+            },
+            "floating": {
+              "n": 3,
+              "pp": 21.237,
+              "relative": 58.12,
+              "outline": 57.78
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 54028,
+                "zero": 64.467,
+                "max": 72.942,
+                "pp": 8.475,
+                "relative": 13.15,
+                "outline": 3.32
+              },
+              "mountains": {
+                "pixels": 8975,
+                "zero": 48.77,
+                "max": 58.799,
+                "pp": 10.029,
+                "relative": 20.56,
+                "outline": 20.33
+              },
+              "islands": {
+                "pixels": 4695,
+                "zero": 34.265,
+                "max": 44.932,
+                "pp": 10.668,
+                "relative": 31.13,
+                "outline": 33.65
+              },
+              "floating": {
+                "pixels": 160,
+                "zero": 44.284,
+                "max": 76.586,
+                "pp": 32.302,
+                "relative": 72.94,
+                "outline": 41.39
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 53934,
+                "zero": 44.05,
+                "max": 53.899,
+                "pp": 9.85,
+                "relative": 22.36,
+                "outline": 3.16
+              },
+              "mountains": {
+                "pixels": 13234,
+                "zero": 40.127,
+                "max": 50.052,
+                "pp": 9.926,
+                "relative": 24.74,
+                "outline": 16.6
+              },
+              "islands": {
+                "pixels": 2415,
+                "zero": 34.271,
+                "max": 48.144,
+                "pp": 13.873,
+                "relative": 40.48,
+                "outline": 42.16
+              },
+              "floating": {
+                "pixels": 336,
+                "zero": 42.16,
+                "max": 62.782,
+                "pp": 20.622,
+                "relative": 48.91,
+                "outline": 59.71
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 40829,
+                "zero": 55.429,
+                "max": 64.038,
+                "pp": 8.609,
+                "relative": 15.53,
+                "outline": 9.81
+              },
+              "mountains": {
+                "pixels": 10794,
+                "zero": 45.215,
+                "max": 54.368,
+                "pp": 9.153,
+                "relative": 20.24,
+                "outline": 23.97
+              },
+              "islands": {
+                "pixels": 9252,
+                "zero": 27.908,
+                "max": 37.759,
+                "pp": 9.851,
+                "relative": 35.3,
+                "outline": 31.85
+              },
+              "floating": {
+                "pixels": 80,
+                "zero": 20.545,
+                "max": 31.333,
+                "pp": 10.789,
+                "relative": 52.51,
+                "outline": 72.22
+              }
+            }
+          ]
+        },
+        "wild-horizon": {
+          "name": "Copper Heights",
+          "coast": "sails",
+          "landmarks": 151,
+          "seconds": 102,
+          "verified": true,
+          "loadMs": 953,
+          "firstDrawMs": 2524,
+          "desktop": {
+            "size": [
+              576,
+              324
+            ],
+            "ms": 1504,
+            "submitMs": 8.3,
+            "calls": 93,
+            "triangles": 302722,
+            "points": 29494,
+            "heapMiB": 54.8,
+            "geometryMiB": 26.41
+          },
+          "phone": {
+            "size": [
+              306,
+              544
+            ],
+            "ms": 1225.9,
+            "submitMs": 4.5,
+            "calls": 69,
+            "triangles": 237522,
+            "points": 29451,
+            "heapMiB": 54.73,
+            "geometryMiB": 26.41
+          },
+          "light": {
+            "sky": {
+              "n": 3,
+              "pp": 4.857,
+              "relative": 9.02,
+              "outline": 5.44
+            },
+            "mountains": {
+              "n": 3,
+              "pp": 10.073,
+              "relative": 24.17,
+              "outline": 24.44
+            },
+            "islands": {
+              "n": 3,
+              "pp": 11.408,
+              "relative": 38.1,
+              "outline": 35.84
+            },
+            "floating": {
+              "n": 3,
+              "pp": 15.564,
+              "relative": 43.42,
+              "outline": 75.91
+            }
+          },
+          "samples": [
+            {
+              "time": 20,
+              "sky": {
+                "pixels": 47858,
+                "zero": 56.672,
+                "max": 61.381,
+                "pp": 4.709,
+                "relative": 8.31,
+                "outline": 5.95
+              },
+              "mountains": {
+                "pixels": 10429,
+                "zero": 45.106,
+                "max": 55.57,
+                "pp": 10.464,
+                "relative": 23.2,
+                "outline": 24.44
+              },
+              "islands": {
+                "pixels": 6842,
+                "zero": 29.755,
+                "max": 41.884,
+                "pp": 12.13,
+                "relative": 40.77,
+                "outline": 40.47
+              },
+              "floating": {
+                "pixels": 201,
+                "zero": 24.593,
+                "max": 30.65,
+                "pp": 6.057,
+                "relative": 24.63,
+                "outline": 47.52
+              }
+            },
+            {
+              "time": 45,
+              "sky": {
+                "pixels": 47524,
+                "zero": 53.94,
+                "max": 58.927,
+                "pp": 4.987,
+                "relative": 9.25,
+                "outline": 5.1
+              },
+              "mountains": {
+                "pixels": 14305,
+                "zero": 41.191,
+                "max": 50.816,
+                "pp": 9.625,
+                "relative": 23.37,
+                "outline": 18.97
+              },
+              "islands": {
+                "pixels": 4120,
+                "zero": 32.389,
+                "max": 45.005,
+                "pp": 12.616,
+                "relative": 38.95,
+                "outline": 33.26
+              },
+              "floating": {
+                "pixels": 35,
+                "zero": 46.754,
+                "max": 62.642,
+                "pp": 15.888,
+                "relative": 33.98,
+                "outline": 85.11
+              }
+            },
+            {
+              "time": 70,
+              "sky": {
+                "pixels": 49993,
+                "zero": 51.237,
+                "max": 56.111,
+                "pp": 4.874,
+                "relative": 9.51,
+                "outline": 5.27
+              },
+              "mountains": {
+                "pixels": 9917,
+                "zero": 39.057,
+                "max": 49.187,
+                "pp": 10.13,
+                "relative": 25.94,
+                "outline": 29.91
+              },
+              "islands": {
+                "pixels": 7037,
+                "zero": 27.413,
+                "max": 36.891,
+                "pp": 9.478,
+                "relative": 34.58,
+                "outline": 33.78
+              },
+              "floating": {
+                "pixels": 28,
+                "zero": 34.537,
+                "max": 59.285,
+                "pp": 24.748,
+                "relative": 71.66,
+                "outline": 95.1
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "renderer": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "aa": true
+  }
+}

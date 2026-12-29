@@ -1,4 +1,6 @@
 uniform vec3 zenith;
+uniform vec3 landmark;
+uniform vec4 occasion;
 uniform vec3 horizonColor;
 uniform vec3 midSky;
 uniform vec3 keyLight;
@@ -14,8 +16,8 @@ uniform float lift;
 uniform sampler2D noiseMap;
 uniform vec3 sunDirection;
 uniform float time;
-uniform float beat;
-uniform float energy;
+uniform vec4 coastalFront;
+uniform vec4 coastalTone;
 uniform float treble;
 uniform float bloom;
 uniform float tint;
@@ -43,6 +45,8 @@ float cirrus(vec2 p) {
   return cloud+.04*noise2(r*p);
 }
 void main() {
+  float energy=coastalTone.w;
+  float beat=coastalFront.z;
   vec3 d=normalize(ray);
   float y=d.y;
   float r=distance(d,sunDirection);
@@ -65,7 +69,14 @@ void main() {
   p.y-=p.x*(.47+climate.y);
   p+=vec2(seed,.138*seed);
   p+=.82*vec2(noise2(p*.61),noise2(p*.41+4.19));
-  float shape=cirrus(p);
+  // Clouds gather toward the landmark before the arrival. This uses a
+  // world direction in the sky dome, shared with the mirror camera.
+  vec3 focal=normalize(landmark-cameraPosition);
+  float separation=length(d-focal);
+  float gather=occasion.x;
+  vec2 curl=(d.xy-focal.xy)*(.69+1.37*separation);
+  p+=gather*curl*vec2(1.48,-1.62);
+  float shape=cirrus(p)+.176*gather-.096*occasion.y;
   float wave=noise2(p*.47+vec2(11.45,7.29));
   float horizonCloud=smoothstep(.015,.083,y);
   float humid=climate.x-.51+.29*(weather.x-.5);
@@ -76,7 +87,7 @@ void main() {
   float silver=exp(-abs(shape+.19*humid-.531)*31.);
   cloud+=hot*(.46+.76*glare)*(1.-smoothstep(.51,.68,shape));
   cloud+=glint*.14*wave;
-  c=mix(c,cloud,.86*opacity);
+  c=mix(c,cloud*(1.-.39*gather),.86*opacity);
   c+=mix(hot,glint,.19)*silver*horizonCloud*(.09+.37*glare);
   // Orange light on the undersides of thin, lower stratus streaks.
   vec2 low=d.xz/max(.016,y+.025)*vec2(.475,1.17)+ground*3.1-vec2(time*.061,time*.003);
@@ -135,5 +146,11 @@ void main() {
     c+=vec3(.95,.74,1.)*brightness*glow*intensity;
   }
   c*=1.-.37*smoothstep(.192,.364,h);
+  c*=1.-gather*(.117+.24*smoothstep(.03,.31,h));
+  float radius=.063+occasion.z*(.58-.095*occasion.z);
+  float edge=abs(separation-radius);
+  float waveLight=.59*exp(-edge*132.)+.19*exp(-edge*24.);
+  float halo=exp(-abs(separation-.089)*26.);
+  c+=mix(glint,keyLight,.57)*(occasion.w*waveLight+occasion.y*halo*.43);
   gl_FragColor=vec4(clamp(c,.0,1.),1.);
 }

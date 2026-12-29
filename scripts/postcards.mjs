@@ -28,7 +28,7 @@ try{
   p.on('pageerror',m=>{console.error(m.message.slice(0,320))})
   await p.goto(origin,{timeout:150000})
   await p.evaluate(()=>window.start())
-  const picks=[0.6,9.3,0.6,9.3,4.2,0.6]
+  const picks=[70,45,20,45,20,45]
   const records=[]
   for(const ch of tracks){
     const i=Number(ch)

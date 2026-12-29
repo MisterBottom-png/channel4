@@ -15,6 +15,8 @@ uniform vec3 glint;
 uniform vec3 sunDirection;
 uniform float travel;
 uniform float time;
+uniform vec4 occasion;
+uniform vec3 landmark;
 uniform float night;
 uniform float beat;
 uniform float energy;
@@ -209,6 +211,15 @@ void main() {
     float deck=exp(-riderHeight*.77-abs(vSurface.x)*1.12-abs(z)*2.1);
     sea*=1.-deck*.48;
     sea+=deck*glint*(.27+.54*boost);
+  }
+  float offshore=smoothstep(.0,24.,distanceToSea);
+  sea*=1.-.19*occasion.x*offshore;
+  if(occasion.w>.0){
+    // Expanding light is projected onto the actual waves. Never displace
+    // the collision curve, even for the strongest musical event.
+    float ring=abs(length(vSurface.xz-landmark.xz)-occasion.z*83.-3.2);
+    float lightRing=exp(-ring*.35)*(.44+.56*n1)+.57*exp(-abs(ring-4.1)*.86);
+    sea+=mix(surf,keyLight,.46)*lightRing*occasion.w*offshore*.82;
   }
   gl_FragColor=vec4(sea,1.);
 }

@@ -7,6 +7,7 @@ import { outcrop, relic, shoreIsland } from '../src/visual/landforms.ts'
 import { steady } from './helpers.ts'
 import { Course } from '../src/course.ts'
 import { Mesh, Box3 } from 'three'
+import { direct } from '../src/visual/staging.ts'
 import { routeFor,skyline } from '../src/visual/route.ts'
 import { footings, datum } from '../src/visual/shore.ts'
 
@@ -148,5 +149,32 @@ test('The closest solids and their back faces leave a clear lane in cinemascope 
     assert.ok(b.min.y<0&&b.max.y>0)
     if(a.layer==='stacks')assert.ok(a.depth>108&&a.depth<160)
     else assert.ok(a.depth<23)
+  }
+})
+
+test('Only a strong, sustained arrival gets a build and release, even when quiet sections are flagged',()=>{
+  function scene(loud:boolean){
+    const c=steady(135,41)
+    c.sections=[{...c.sections[0],end:12},{...c.sections[0],start:12,launch:true,novelty:.88}]
+    c.cues=[{kind:'arrival',prepare:9.75,time:12,strength:.94}]
+    c.energy.fill(.12);c.bass.fill(.07)
+    if(loud){c.energy.fill(.87,1200);c.bass.fill(.68,1200)}
+    return routeFor(c,new Course(c))
+  }
+  const quiet=scene(false),strong=scene(true)
+  assert.equal(quiet.landmarks.length,0)
+  assert.equal(strong.landmarks.length,1)
+  assert.ok(direct(strong,0,11.75,false).gather>.67)
+  const peak=direct(strong,1,12,false)
+  assert.equal(peak.age,0)
+  assert.ok(peak.release>.65)
+  assert.ok(direct(strong,1,13,false).age>0)
+  assert.equal(direct(strong,1,14.4,false).strength,0)
+  assert.deepEqual(direct(strong,1,12,false),peak)
+  const a=direct(strong,0,11.9999,false),b=direct(strong,1,12.0001,false)
+  assert.ok(Math.abs(a.turn-b.turn)+Math.abs(a.rise-b.rise)+Math.abs(a.frame-b.frame)<.001)
+  for(const time of [11.5,12,12.12]){
+    const q=direct(strong,1,time,true)
+    assert.equal(q.strength+q.release+q.gather+Math.abs(q.turn)+Math.abs(q.rise)+Math.abs(q.frame),0)
   }
 })

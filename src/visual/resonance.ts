@@ -45,7 +45,7 @@ export class Resonance {
       const rate=smooth(1/3,.395,q.period)
       const flowing=clamp(.65*q.expression+.16*q.energy+.13*q.release)
       const weight=grid*(1-rate)
-      this.front[i]=active*lerp(scenePulse(q),flowing,weight)
+      this.front[i]=active*smooth(0,.071,time-travelTime[i])*lerp(scenePulse(q),flowing,weight)
     }
     return this
   }

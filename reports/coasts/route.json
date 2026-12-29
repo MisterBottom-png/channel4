@@ -1,0 +1,266 @@
+{
+  "afterglow": {
+    "world": "Coral Strait",
+    "length": 2209.117,
+    "seconds": 105,
+    "safe": true,
+    "checked": {
+      "landings": 26,
+      "misses": 0,
+      "maxDrift": 3.077071952046822,
+      "maxHeight": 20.996796641814637,
+      "crossings": 27,
+      "maxError": 0.002860005552754785,
+      "maxSlope": 0.7554668468583823,
+      "opportunities": 26
+    },
+    "sections": 6,
+    "sites": 76,
+    "sitesPerSection": [
+      10,
+      22,
+      10,
+      23,
+      9,
+      2
+    ],
+    "sectionScale": [
+      0.904,
+      1.12,
+      0.929,
+      1.098,
+      1.081,
+      0.547
+    ],
+    "landmarks": [
+      {
+        "prepare": 12.434,
+        "time": 15.018,
+        "confidence": 0.734,
+        "drive": 0.733
+      }
+    ]
+  },
+  "paper-skies": {
+    "world": "Bloom Gardens",
+    "length": 1462.432,
+    "seconds": 98.4,
+    "safe": true,
+    "checked": {
+      "landings": 26,
+      "misses": 0,
+      "maxDrift": 3.324146669108984,
+      "maxHeight": 20.136497452865072,
+      "crossings": 29,
+      "maxError": 0.006857896325143997,
+      "maxSlope": 0.8506107984194888,
+      "opportunities": 26
+    },
+    "sections": 7,
+    "sites": 44,
+    "sitesPerSection": [
+      4,
+      9,
+      9,
+      3,
+      5,
+      10,
+      4
+    ],
+    "sectionScale": [
+      0.67,
+      0.884,
+      1.096,
+      0.813,
+      0.711,
+      1.094,
+      0.674
+    ],
+    "landmarks": [
+      {
+        "prepare": 26.551,
+        "time": 30.003,
+        "confidence": 0.665,
+        "drive": 0.34
+      },
+      {
+        "prepare": 66.551,
+        "time": 70.003,
+        "confidence": 0.785,
+        "drive": 0.792
+      }
+    ]
+  },
+  "iron-tide": {
+    "world": "Ember Reaches",
+    "length": 2653.904,
+    "seconds": 99,
+    "safe": true,
+    "checked": {
+      "landings": 33,
+      "misses": 0,
+      "maxDrift": 3.895958076104762,
+      "maxHeight": 19.253126662737163,
+      "crossings": 34,
+      "maxError": 0.0061657899878717615,
+      "maxSlope": 0.7272520321836039,
+      "opportunities": 32
+    },
+    "sections": 6,
+    "sites": 112,
+    "sitesPerSection": [
+      6,
+      5,
+      27,
+      27,
+      43,
+      4
+    ],
+    "sectionScale": [
+      0.836,
+      1.017,
+      1.212,
+      1.038,
+      1.081,
+      0.54
+    ],
+    "landmarks": [
+      {
+        "prepare": 9.464,
+        "time": 11.439,
+        "confidence": 0.661,
+        "drive": 0.373
+      }
+    ]
+  },
+  "void-signal": {
+    "world": "Frost Drift",
+    "length": 2178.279,
+    "seconds": 96.2,
+    "safe": true,
+    "checked": {
+      "landings": 26,
+      "misses": 0,
+      "maxDrift": 3.320339845095532,
+      "maxHeight": 21.15679443773265,
+      "crossings": 27,
+      "maxError": 0.004774969304861543,
+      "maxSlope": 0.8266873891538803,
+      "opportunities": 26
+    },
+    "sections": 4,
+    "sites": 82,
+    "sitesPerSection": [
+      40,
+      7,
+      30,
+      5
+    ],
+    "sectionScale": [
+      1.194,
+      0.54,
+      1.202,
+      1.08
+    ],
+    "landmarks": [
+      {
+        "prepare": 53.247,
+        "time": 55.649,
+        "confidence": 1,
+        "drive": 1
+      }
+    ]
+  },
+  "neon-current": {
+    "world": "Violet Spire",
+    "length": 1718.24,
+    "seconds": 90.75,
+    "safe": true,
+    "checked": {
+      "landings": 21,
+      "misses": 0,
+      "maxDrift": 3.5526478628161158,
+      "maxHeight": 21.90385118601016,
+      "crossings": 24,
+      "maxError": 0.006856482991196344,
+      "maxSlope": 0.656606509153201,
+      "opportunities": 21
+    },
+    "sections": 7,
+    "sites": 60,
+    "sitesPerSection": [
+      2,
+      8,
+      22,
+      4,
+      5,
+      17,
+      2
+    ],
+    "sectionScale": [
+      0.624,
+      0.883,
+      1.115,
+      0.688,
+      0.91,
+      1.024,
+      0.569
+    ],
+    "landmarks": [
+      {
+        "prepare": 12.813,
+        "time": 15.487,
+        "confidence": 0.892,
+        "drive": 0.931
+      },
+      {
+        "prepare": 59.267,
+        "time": 61.94,
+        "confidence": 0.928,
+        "drive": 0.559
+      }
+    ]
+  },
+  "wild-horizon": {
+    "world": "Copper Heights",
+    "length": 1855.023,
+    "seconds": 102,
+    "safe": true,
+    "checked": {
+      "landings": 23,
+      "misses": 0,
+      "maxDrift": 3.4198238405600705,
+      "maxHeight": 26.328222118475082,
+      "crossings": 24,
+      "maxError": 0.004910612341170406,
+      "maxSlope": 0.7610969672313452,
+      "opportunities": 22
+    },
+    "sections": 6,
+    "sites": 62,
+    "sitesPerSection": [
+      3,
+      17,
+      11,
+      10,
+      16,
+      5
+    ],
+    "sectionScale": [
+      0.54,
+      1.136,
+      1.16,
+      1.108,
+      1.142,
+      0.742
+    ],
+    "landmarks": [
+      {
+        "prepare": 3.54,
+        "time": 6.546,
+        "confidence": 0.978,
+        "drive": 0.816
+      }
+    ]
+  }
+}

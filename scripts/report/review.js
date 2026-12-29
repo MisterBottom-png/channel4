@@ -59,7 +59,11 @@ const reviewView=(()=>{
       (between(x.beat,-10,d+30)&&between(x.offset,-d-30,d+30)||
         ['flow','repeat','charging'].includes(x.grade)&&x.beat===null&&x.offset===null))
     const lifts=sections.filter(x=>x.launch&&x.start>=0&&x.start<d)
-    return {duration:d,gridAt,timing,notes,title:obj.title.slice(0,130)||'Local song',beats,bars,phrases,lifts,peaks,waves,player,guide,boosts}
+    // The optional route augments the existing format. A prior export
+    // needs neither landmarks nor a generated world to remain usable.
+    const cues=obj.world?.route?.landmarks
+    const reveals=Array.isArray(cues)?cues.filter(q=>between(q?.time,0,d)&&between(q.drive,0,1)).length:null
+    return {duration:d,gridAt,timing,notes,reveals,title:obj.title.slice(0,130)||'Local song',beats,bars,phrases,lifts,peaks,waves,player,guide,boosts}
   }
   function near(list,t,at=point){
     if(!list.length)return
@@ -79,7 +83,7 @@ const reviewView=(()=>{
     $('rideName').textContent=run.title
     $('origin').textContent=local?'Local ride · in memory':'Scripted example · try the controls'
     $('sampleRide').hidden=!local
-    $('runInfo').textContent=clockShort(d)+' · '+peaks.length+' crests · '+lifts.length+' launches · '+a.holds.length+' dive presses'
+    $('runInfo').textContent=clockShort(d)+' · '+peaks.length+' crests · '+lifts.length+' launches · '+a.holds.length+' dive presses'+(run.reveals===null?'':' · '+run.reveals+' staged arrivals')
     const boostMs=boosts.filter(x=>x.offset!==null&&x.grade!=='charging'&&x.grade!=='repeat').map(x=>Math.abs(1000*x.offset))
     const good=boosts.filter(x=>x.accepted).length
     stats('runStats',[
