@@ -1,8 +1,10 @@
 import * as T from 'three'
+import { Backdrop } from './horizon/backdrop.ts'
+import { settings } from './horizon/journey.ts'
 import { weather, type Source } from './weather.ts'
 import { coastline, footings } from './shore.ts'
 import { routeFor } from './route.ts'
-import type { Ocean } from './ocean.ts'
+import type { Ocean, View } from './ocean.ts'
 import type { Ride } from '../physics.ts'
 import { fallsIsland, mountainTile, outcrop, shoreIsland } from './landforms.ts'
 import { worldFor } from './world.ts'
@@ -20,6 +22,7 @@ export class Scenery {
   group=new T.Group()
   private stones:Land[]=[]
   private material:T.ShaderMaterial
+  private backdrop:Backdrop
   private atmosphere:ReturnType<typeof weather>
   constructor(ocean:Ocean,r:Ride) {
     const world=worldFor(r.chart)
@@ -47,7 +50,8 @@ export class Scenery {
       const count=Math.ceil(span/(far?193:132))
       const width=span/count
       for(let j=0;j<count;j++){
-        add(mountainTile(j,width,count,far,world,route),width*(j+.5)-left,0,far?-348:-194,1,span)
+        const ridge=add(mountainTile(j,width,count,far,world,route),width*(j+.5)-left,0,far?-348:-194,1,span)
+        ridge.scale.y=settings[world.coast].foothill*(far?1.08:.93)
       }
     }
     const span=route.ranges[0].span
@@ -70,7 +74,8 @@ export class Scenery {
       if(!rock)sources.push({mesh,coast,span,vent:!site.headland&&coast==='caldera'&&variant%3===0})
     }
     this.atmosphere=weather(world,sources,ocean)
-    this.group.add(this.atmosphere)
+    this.backdrop=new Backdrop(ocean,world)
+    this.group.add(this.atmosphere,this.backdrop.group)
     ocean.setShore(coastline(this.stones,route.ranges))
   }
   dispose(){
@@ -80,10 +85,12 @@ export class Scenery {
     this.material.dispose()
     this.atmosphere.geometry.dispose()
     this.atmosphere.material.dispose()
+    this.backdrop.dispose()
     this.stones.length=0
     this.group.clear()
   }
-  update(r:Ride) {
+  update(r:Ride,frame:View) {
+    this.backdrop.update(frame)
     // Match shoreAt() exactly. At long range the parallax gain tapers off
     // around the centre of each band, keeping the skyline stable on boosts.
     for(const stone of this.stones){

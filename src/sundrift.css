@@ -189,7 +189,16 @@ h1,h2,h3, strong, b { line-height:1.12; }
 /* Playback */
 .in-ride {touch-action:none; cursor:default; -webkit-touch-callout:none;}
 .in-ride #matte {display:none;}
-.in-ride #shade {background:linear-gradient(180deg,#040a1f55,transparent 24%,transparent 78%,#04092266);}
+.in-ride #shade {
+  background:linear-gradient(180deg,#040a1f76,#040a1f41 calc(var(--top) + 32px),transparent max(21svh,calc(var(--top) + 57px)),transparent 78%,#04092266);
+}
+@media (max-aspect-ratio:1/1) {
+  /* The waveform sits below the score here. Shade both rows, then
+     clear the sky over the horizon, even on a short phone. */
+  .in-ride #shade {
+    background:linear-gradient(180deg,#040a1f80,#040a1f78 calc(var(--top) + 102px),#040a1f5c calc(var(--top) + 128px),transparent calc(var(--top) + 157px),transparent 78%,#04092266);
+  }
+}
 #hud {position:absolute;inset:0;pointer-events:none; font-size:clamp(13px,1.08vw,20px);}
 .scoreboard {position:absolute;left:var(--side);top:var(--top); text-shadow:0 .15em .7em #060d2a;}
 .score-head {display:flex;gap:.93em;align-items:center;}

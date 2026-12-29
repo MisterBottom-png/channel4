@@ -3,6 +3,7 @@ import { reviewStats, type RideReview } from './ride-log.ts'
 import { HZ, sample, type Chart } from './analysis.ts'
 import { alignment, type Link } from './audit.ts'
 import { worldFor } from './visual/world.ts'
+import { journey } from './visual/horizon/journey.ts'
 import { routeFor, type Route } from './visual/route.ts'
 import { Tide } from './flow.ts'
 import { Course } from './course.ts'
@@ -32,8 +33,8 @@ function exportMap(track:Track,links:Link[],player?:RideReview){
     times:'seconds from decoded start',offsets:'crest time minus detected time, seconds'}
   const {beats,accent,...analysis}=c
   const tide=new Tide(c)
-  const world={...worldFor(c),route:routeFor(c,new Course(c)),
-    units:'Route sections start and end in metres. From, to and site t are seconds. Positive depth extends away from the rider.'}
+  const world={...worldFor(c),route:routeFor(c,new Course(c)),horizon:journey(worldFor(c)),
+    units:'Route sections start and end in metres. From, to and site t are seconds. Positive depth extends away from the rider. Horizon stops use seconds. Side is lateral offset per unit depth, turn is in radians and distance is a multiple of 1024 metres.'}
   const payload={version:4,title:track.title,grid,world,
     tide:{intervalSeconds:tide.interval,metersPerSecond:tide.speeds,interpolation:'smoothstep'},
     player:player?{...player,scoring:'Sundrift 3. Peak speed is in m/s. Flight offset is the release relative to the marked crest, in seconds. Landing lists only the extra return bonus.',sampling:'Fixed 120 Hz gameplay. Graded offsets are input minus nearest beat in seconds. Free and transition presses have null offsets.'}:undefined,
@@ -301,7 +302,7 @@ export function songMap(track:Track,sound:Sound,unmute:()=>void,player?:RideRevi
     const about=choice==='timing'?'Blue ticks show beats. Mint ticks show note attacks used during Flow. The thin line traces beat influence. The table also shows disagreements between the acoustic and neural clocks.':
       choice==='flights'?'Your releases at the gold crests. Negative times are early. Flight points include takeoff, airtime and the return bonus. Ordinary landing, speed and boost points are counted separately.':
       choice==='boosts'?'Perfect, Great and Good grant the same kick with different points. Flow works whenever charged and has no timing error. A negative offset means early.':
-      choice==='world'?world.name+' · '+title(world.coast)+'. Purple traces the melody-shaped skyline. Teal marks offshore islands, amber marks near islands and gold bands mark waterfalls carved from the music. The table shows each section’s palette blend, height multiplier and target spacing. Dashed lines mark staged arrivals. Course pace includes the current.':
+      choice==='world'?world.name+' · '+journey(world).featured.name+' · '+journey(world).featured.sky+'. Purple traces the melody-shaped skyline. Teal marks offshore islands, amber marks near islands and gold bands mark waterfalls carved from the music. The table shows each section’s palette blend, height multiplier and target spacing. Dashed lines mark staged arrivals. Course pace includes the current.':
       choice==='board'?(who+rate+' dive presses per minute. Offsets measure board passage over each moving crest, including in the air. Landing position is measured along the descending face. Only scored contacts are shown.'+detailText):
       choice==='limits'?'Wave limits keep neighboring hills rideable. Pace is in metres per second. Width, height and slope corrections are in metres.':
       'Offsets measure the time from the detected event to its nearest crest. Aligned is within 70 ms. A dashed link shows a larger offset. The first and final columns reveal changes made during safety checks.'

@@ -217,7 +217,7 @@ export class RideWorld {
     this.ocean.setDetail(studio.resolution)
     this.ocean.update(r,view,beat)
     this.sky.update(view,habitat)
-    this.scenery.update(r)
+    this.scenery.update(r,view)
     this.fauna.update(r,view,camera.position)
     const ratio=studio.renderer.getPixelRatio()
     const pix=ratio/view.worldPerPixel

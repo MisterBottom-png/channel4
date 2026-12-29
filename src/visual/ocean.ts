@@ -110,6 +110,7 @@ export class Ocean {
     shorePages:{value:[] as T.Vector2[]},shoreBand:{value:[] as T.Vector4[]},barAccent:{value:0},tension:{value:0},lift:{value:0},
     anticipation:{value:0},melodic:{value:0},
     flight:{value:new T.Vector4()},ramp:{value:new T.Vector4()},
+    atmosphere:{value:new T.Vector4()},vista:{value:new T.Vector4()},skyDetail:{value:1},
     occasion:{value:new T.Vector4()},landmark:{value:new T.Vector3()},
     frequencies:{value:new Float32Array(BANDS.length)},songLine:{value:this.music.skyline},
     refraction:{value:this.refraction.texture},screen:{value:new T.Vector2()},
@@ -168,6 +169,7 @@ export class Ocean {
 
   setDetail(ratio:number){
     this.quality=ratio>=.96?1:ratio>=.76?.78:.6
+    this.uniforms.skyDetail.value=this.quality
     if(this.quality<.76)this.floor.setDrawRange(this.full,this.light)
     else this.floor.setDrawRange(0,this.full)
   }
@@ -225,9 +227,7 @@ export class Ocean {
     if(this.habitat!==habitat){
       this.habitat=habitat
       this.skies=illumination(habitat)
-      const {sunRadius,eclipse,twin,aurora}=habitat.orbit
       u.climate.value.set(habitat.cloud,habitat.shear,(habitat.seed%3271)*.067,habitat.shape)
-      u.orbit.value.set(sunRadius,Number(eclipse),Number(twin),aurora)
     }
     const a=this.skies![Math.max(0,r.section-1)],b=this.skies![r.section]
     const mix=smooth(0,Math.min(3.2,(b.end-b.start)*.52),r.time-b.start)

@@ -1,3 +1,5 @@
+import { cloudLayer } from './horizon/weather.ts'
+import { headroom, settings } from './horizon/journey.ts'
 import type { World } from './world.ts'
 import * as T from 'three'
 import { clamp, randomStream } from '../math.ts'
@@ -13,7 +15,7 @@ function stars(ocean:Ocean) {
   for(let i=0;i<1790;i++){
     const yaw=rng()*2.34-1.08
     const elevation=.10+rng()*.51
-    pos.push(2380*Math.sin(yaw),2380*Math.tan(elevation),-2380*Math.cos(yaw))
+    pos.push(3160*Math.sin(yaw),3160*Math.tan(elevation),-3160*Math.cos(yaw))
     attrs.push(rng(),rng(),rng()**5)
   }
   const geo=new T.BufferGeometry()
@@ -22,22 +24,29 @@ function stars(ocean:Ocean) {
   const mat=new T.ShaderMaterial({
     uniforms:ocean.uniforms,transparent:true,blending:T.AdditiveBlending,depthWrite:false,
     vertexShader:`
-      attribute vec3 spec; varying vec3 vSpec; uniform float pixel;
+      attribute vec3 spec; varying vec3 vSpec; varying vec3 dir; uniform float pixel;
       void main(){
         gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+        dir=normalize((modelMatrix*vec4(position,1.)).xyz-cameraPosition);
         gl_PointSize=(1.61+spec.z*5.7)*pixel;
-        vSpec=vec3(spec.x,spec.y,smoothstep(245.,844.,position.y));
+        vSpec=vec3(spec.x,spec.y,smoothstep(232.,722.,position.y));
       }`,
     fragmentShader:`
       varying vec3 vSpec;
+      varying vec3 dir;
+      uniform vec3 sunDirection;
+      uniform vec4 orbit;
       uniform float time;
-      uniform float treble;
-      uniform float night;
+      uniform vec4 coastalTone;
+      uniform float coastalMotion;
+      uniform vec4 atmosphere;
       void main(){
         vec2 uv=gl_PointCoord*2.-1.;
         float mask=exp(-length(uv)*3.1)*(1.-smoothstep(.72,1.,length(uv)));
-        float a=vSpec.z*(.44+.32*sin(time*2.7+vSpec.x*400.)+.36*night+.19*treble);
+        float a=vSpec.z*(.27+.79*atmosphere.w);
+        a*=.61+.28*sin(coastalMotion*time*1.7+vSpec.x*400.)+.18*coastalTone.z;
         vec3 c=mix(vec3(.62,.85,1.),vec3(1.,.51,.27),vSpec.y);
+        a*=smoothstep(orbit.x,orbit.x*1.6,distance(dir,sunDirection));
         gl_FragColor=vec4(c+.35,a*mask);
       }`
   })
@@ -46,12 +55,12 @@ function stars(ocean:Ocean) {
   return field
 }
 
-function globe(ocean:Ocean,moon=false) {
+function globe(ocean:Ocean) {
   const mat=new T.ShaderMaterial({
-    uniforms:ocean.uniforms,defines:moon?{MOON:1}:{},
+    uniforms:ocean.uniforms,
     vertexShader:planetVert,fragmentShader:planetFrag
   })
-  return new T.Mesh(new T.SphereGeometry(1,moon?32:80,moon?20:44),mat)
+  return new T.Mesh(new T.SphereGeometry(1,72,40),mat)
 }
 
 function rings(ocean:Ocean) {
@@ -92,7 +101,6 @@ function rings(ocean:Ocean) {
 export class Sky {
   group=new T.Group()
   private globe
-  private moons
   private belt
   private system=new T.Group()
   private field
@@ -102,14 +110,14 @@ export class Sky {
     const dome=new T.Mesh(new T.SphereGeometry(3800,32,20),new T.ShaderMaterial({
       vertexShader:skyVert,fragmentShader:skyFrag,uniforms:ocean.uniforms,side:T.BackSide,depthWrite:false
     }))
-    dome.renderOrder=-1000
+    // Opaque land and sea fill depth first. Only the uncovered sky and
+    // its reflection need atmospheric shading.
+    dome.renderOrder=20
     this.field=stars(ocean)
     this.globe=globe(ocean)
-    this.moons=Array.from({length:3},()=>globe(ocean,true))
     this.belt=rings(ocean)
     this.system.add(this.globe,this.belt)
-    this.system.rotation.set(.013,-.27,.262,'ZXY')
-    this.group.add(dome,this.field,this.system,...this.moons)
+    this.group.add(dome,this.field,this.system,cloudLayer(ocean,false),cloudLayer(ocean,true))
   }
   update(v:View,world:World) {
     const aspect=v.width/v.height
@@ -119,34 +127,28 @@ export class Sky {
     const center=v.heading
     const o=world.orbit
     const u=this.ocean.uniforms
-    // On a narrow display leave a clear arc for the two suns and
-    // the rider. Only the sky sees this field-of-view adjustment.
-    u.orbit.value.x=o.sunRadius*(.58+.42*Math.sqrt(w))
-    const azimuth=center+o.side*(o.sunYaw+.082*Math.cos(.035*orbit+o.phase))*Math.pow(w,.79)
-    const el=o.sunHeight+.014*Math.sin(orbit*.088+o.phase)+.034*(u.weather.value.x-.5)
+    const p=settings[world.coast]
+    const span=Math.pow(w,.71)
+    const weather=u.weather.value
+    const room=headroom(aspect,v.height/v.worldPerPixel)
+    const radius=p.radius*(.95+.13*o.sunRadius/.1)*(.49+.51*Math.sqrt(w))*room
+    u.orbit.value.set(radius,Number(p.id===2),Number(p.id===5),o.aurora)
+    const azimuth=center+o.side*(p.sun+.14*(o.sunYaw-.263)+.032*Math.cos(.032*orbit+o.phase))*span
+    const el=(p.alt+.007*Math.sin(orbit*.042+o.phase)+.013*(weather.x-.5))*room
     u.sunDirection.value.set(Math.sin(azimuth),Math.tan(el),-Math.cos(azimuth)).normalize()
-    // Keep the low planet outside the airborne rider's line. Its orbit
-    // remains anchored to the coast, independent of steering and dives.
-    const spacing=o.side>0?.11:0
-    const angle=center-o.side*(o.yaw+spacing+.073*Math.sin(orbit*.042+o.phase))*Math.pow(w,.84)
-    const distance=1500
-    const elevation=o.height+.028*Math.sin(orbit*.054+o.phase)
+    // Distant bodies have their own orbital plane and drift more slowly
+    // than every layer of land. The city planet rises opposite its towers.
+    this.system.visible=p.moon>0
+    const angle=center-o.side*(p.orbit+.086*(o.yaw-.27)+.032*Math.sin(orbit*.023+o.phase))*span
+    const distance=2470
+    const elevation=(p.high+.018*Math.sin(orbit*.036+o.phase))*room
     this.system.position.set(distance*Math.sin(angle),distance*elevation,-distance*Math.cos(angle))
-    this.system.scale.setScalar(distance*o.scale*(.34+.66*Math.sqrt(w)))
-    this.system.rotation.set(.13*Math.sin(o.phase+.017*orbit),-.18+angle*.32,o.tilt,'ZXY')
-    this.belt.visible=o.rings
-    this.belt.rotation.x=Math.PI*(.455+.034*Math.cos(o.phase))
-    this.globe.rotation.y=orbit*.045+o.phase
+    this.system.scale.setScalar(distance*p.moon*room*(.30+.7*Math.sqrt(w))*(.91+.93*o.scale))
+    this.system.rotation.set(.067*Math.sin(o.phase+.017*orbit),-angle,o.tilt*.73,'YXZ')
+    this.belt.visible=p.id===4
+    this.belt.rotation.x=Math.PI*(.431+.021*Math.cos(o.phase))
+    this.globe.rotation.y=orbit*.027+o.phase
     this.field.rotation.y=.0012*orbit+.2*Math.sin(o.phase)
     this.field.rotation.z=.036*Math.cos(o.phase)
-    for(const [i,moon] of this.moons.entries()){
-      moon.visible=i<o.satellites
-      const phase=o.phase+2.35*i+orbit*(.029+.011*i)
-      const yaw=angle+o.side*((i%2?.215:-.178)+.042*Math.sin(phase))*w
-      const height=(.115+.068*Math.cos(phase))*(1+.136*i)
-      moon.position.set(1050*Math.sin(yaw),1050*height,-1050*Math.cos(yaw))
-      moon.scale.setScalar((31-7.5*i)*(.55+.45*w))
-      moon.rotation.y=orbit*.032+phase
-    }
   }
 }
