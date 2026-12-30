@@ -1,4 +1,22 @@
-# Sundrift 3.2 • Seven horizons
+# Sundrift 3.3 • Crest beacon
+
+[Play online](https://sundrift.vitautas.eu/) · [Watch the launch side by side](https://raw.githubusercontent.com/MisterBottom-png/channel4/sundrift/footage/3.3/Sundrift-Crest.mp4) · [See the visual changes](3.3/Sundrift-Visibility.jpg)
+
+The same Afterglow ride plays on both sides from 13.50 to 17.00 seconds. In 3.3, the down chevrons above the crest mean **hold**. The filled gold up arrow means **let go**. The signal stays above the helmet as Sol passes the falls.
+
+![Hold, release and liftoff in Afterglow](../reports/ride/crest33.webp)
+
+The [recorded inputs](3.3/afterglow/inputs.json) and [frame comparison](3.3/afterglow/alignment.json) cover 105 frames at 30 fps. The board position, height above the water, hold, contact and score match the [3.2 ride](3.2/afterglow/inputs.json) at every sampled time. The [separate replay](3.3/afterglow/verification.json) checks the capture against the simulation. The video uses the 3.3 game mix, including the board and boost effects.
+
+The [visual comparison](3.3/Sundrift-Visibility.jpg) includes the release window, Nyx against the towers of Neon Current, a bright stretch of Wild Horizon and the phone Setup screen. The views are cropped from game captures. The [offline check](3.3/offline.json) covers all six bundled songs, a new local recording, results and removal. Captures used Chromium with software WebGL and simulated phone dimensions.
+
+To record this launch on a fresh production build, run
+
+```sh
+node scripts/capture.cjs ../crest 392 850 30 13.5 3.5 0 0
+```
+
+## Sundrift 3.2 • Seven horizons
 
 [Watch all seven worlds](https://raw.githubusercontent.com/MisterBottom-png/channel4/sundrift/footage/3.2/Sundrift-Worlds.mp4) · [Watch the phone ride](https://raw.githubusercontent.com/MisterBottom-png/channel4/sundrift/footage/3.2/Sundrift-Phone.mp4) · [Download the interactive comparison](https://raw.githubusercontent.com/MisterBottom-png/channel4/sundrift/footage/3.2/Sundrift-Worlds.html) · [Play](https://sundrift.vitautas.eu/)
 
@@ -20,7 +38,7 @@ The **wide film** removes the HUD to make the terrain and horizons easier to see
 | 0:20 | Wild Horizon | 18 s | Sol | The Wind Harp |
 | 0:24 | Canopy | 4.5 s | Kai | Pearl Cathedral |
 
-To play the seventh world, download [Canopy](https://raw.githubusercontent.com/MisterBottom-png/channel4/sundrift/tests/holdout/canopy.mp3) and choose **Start ride → Change song → Load your music**. This original track is part of the project’s offline test collection. The other six songs are in the library.
+To play the seventh world, download [Canopy](https://raw.githubusercontent.com/MisterBottom-png/channel4/sundrift/tests/holdout/canopy.mp3) and choose **Start ride → Music library → Load your music**. This original track is part of the project’s offline test collection. The other six songs are in the library.
 
 ## Compare the views
 

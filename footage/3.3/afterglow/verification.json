@@ -1,0 +1,121 @@
+{
+  "song": "afterglow",
+  "sha256": "cddbdd9fe2984dbe1ecb4030836324a633bd191ea6bd9f54649066683c845d8e",
+  "fps": 30,
+  "from": 13.5,
+  "duration": 3.5,
+  "rider": "Sol",
+  "capturedFrames": 105,
+  "verifiedFrames": 105,
+  "correctScore": 105,
+  "correctGround": 105,
+  "correctControl": 105,
+  "maxDx": 0,
+  "maxDy": 0,
+  "maxHeightError": 0,
+  "events": [
+    {
+      "time": 1.5249999999997872,
+      "kind": "drop"
+    },
+    {
+      "time": 1.6166666666664486,
+      "kind": "airtime"
+    },
+    {
+      "time": 1.716666666666443,
+      "kind": "airtime"
+    },
+    {
+      "time": 1.8166666666664373,
+      "kind": "airtime"
+    },
+    {
+      "time": 1.9166666666664316,
+      "kind": "airtime"
+    },
+    {
+      "time": 1.9833333333330945,
+      "kind": "boost"
+    },
+    {
+      "time": 2.016666666666426,
+      "kind": "airtime"
+    },
+    {
+      "time": 2.1166666666664202,
+      "kind": "airtime"
+    },
+    {
+      "time": 2.2166666666664145,
+      "kind": "airtime"
+    },
+    {
+      "time": 2.316666666666409,
+      "kind": "airtime"
+    },
+    {
+      "time": 2.416666666666403,
+      "kind": "airtime"
+    },
+    {
+      "time": 2.5166666666663993,
+      "kind": "airtime"
+    },
+    {
+      "time": 2.6166666666663936,
+      "kind": "airtime"
+    },
+    {
+      "time": 2.716666666666388,
+      "kind": "airtime"
+    },
+    {
+      "time": 2.816666666666382,
+      "kind": "airtime"
+    },
+    {
+      "time": 2.9166666666663765,
+      "kind": "airtime"
+    },
+    {
+      "time": 3.016666666666371,
+      "kind": "airtime"
+    },
+    {
+      "time": 3.116666666666365,
+      "kind": "airtime"
+    },
+    {
+      "time": 3.2166666666663595,
+      "kind": "airtime"
+    },
+    {
+      "time": 3.316666666666354,
+      "kind": "airtime"
+    },
+    {
+      "time": 3.416666666666348,
+      "kind": "airtime"
+    }
+  ],
+  "contacts": [],
+  "passes": [
+    {
+      "expected": 15.017611503601074,
+      "time": 15.019711682036322,
+      "height": 0.1292818155248714,
+      "airborne": true
+    }
+  ],
+  "boosts": [
+    {
+      "time": 15.483333333333333,
+      "beat": 15.488532066345215,
+      "offset": -0.005198733011882339,
+      "accepted": true,
+      "grade": "perfect"
+    }
+  ],
+  "match": true
+}

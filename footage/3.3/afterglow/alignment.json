@@ -1,0 +1,18 @@
+{
+  "from": 13.5,
+  "end": 17,
+  "fps": 30,
+  "frames": 105,
+  "reference": "3.2/afterglow",
+  "matched": [
+    "t",
+    "x",
+    "y",
+    "grounded",
+    "hold",
+    "score",
+    "air"
+  ],
+  "inputsMatched": 9,
+  "verified": 105
+}
