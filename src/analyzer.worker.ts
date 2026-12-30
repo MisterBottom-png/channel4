@@ -1,10 +1,10 @@
 import { transfers } from './music/listening.ts'
 import { run } from './music/pass.ts'
 import { prepareSteps } from './prepare.ts'
-import type { Air } from './music/tiles.ts'
+import type { SpatialAir } from './music/spatial.ts'
 import type { Evidence } from './music/beat-model.ts'
 
-type Request={id:number,pcm:Float32Array,rate:number,evidence?:Evidence,air:Air}
+type Request={id:number,pcm:Float32Array,rate:number,evidence?:Evidence,air:SpatialAir}
 self.addEventListener('message', ({data}:MessageEvent<Request>)=>{
   const {id,pcm,rate,evidence,air}=data
   let last=-1

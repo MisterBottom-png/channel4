@@ -5,7 +5,7 @@ import AnalysisWorker from './analyzer.worker?worker&inline'
 import type { Chart } from './analysis.ts'
 import { prepareSteps } from './prepare.ts'
 import { cacheEntry, infer, type Progress, type RunCost } from './music/inference.ts'
-import { inputTiles, type PreparedPCM } from './music/tiles.ts'
+import { positionedInput, type SpatialAir } from './music/spatial.ts'
 import { transfers } from './music/listening.ts'
 import { cooperate } from './music/pass.ts'
 import { limits, allowSource, inspectSize, allowPlayback } from './music/limits.ts'
@@ -57,7 +57,7 @@ async function openAudio(data:ArrayBuffer,signal:AbortSignal,bundled:boolean) {
 }
 
 let serial=0
-type Material=Pick<PreparedPCM,'pcm'|'air'>
+type Material={pcm:Float32Array;air:SpatialAir}
 type Trace=(step:string,data?:RunCost)=>void
 function checkWorker(id:number,input:Material,evidence:Evidence|undefined,signal:AbortSignal,notify:(q:number)=>void){
   return new Promise<Chart>((resolve,reject)=>{
@@ -103,7 +103,7 @@ export async function makeTrack(clip:Clip,signal:AbortSignal,progress?:Progress,
   async function material(keep:boolean){
     trace?.('mix')
     const left=audio.getChannelData(0),right=audio.getChannelData(audio.numberOfChannels-1)
-    const input=await cooperate(inputTiles(left,right,keep),signal,q=>show('Listening to the song…',.17+.06*q))
+    const input=await cooperate(positionedInput(left,right,keep),signal,q=>show('Listening to the song…',.17+.06*q))
     source={pcm:input.pcm,air:input.air}
     trace?.('mixed')
     return input

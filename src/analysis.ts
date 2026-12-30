@@ -2,7 +2,8 @@ import { run, stage } from './music/pass.ts'
 import type { Plan } from './terrain.ts'
 import { clamp, lerp, smooth } from './math.ts'
 import { indexAt, sample, mean } from './music/curves.ts'
-import type { Air } from './music/tiles.ts'
+import type { SpatialAir } from './music/spatial.ts'
+import { harmonicField } from './music/field.ts'
 import { peakBank } from './music/peaks.ts'
 import { layerSteps } from './music/layers.ts'
 import { featureSteps } from './music/features.ts'
@@ -22,11 +23,13 @@ export type { Meter, Bar } from './music/measure.ts'
 /** The recording is analyzed once, entirely offline, before a ride can start.
  * Return only the features needed by the game. FFT working arrays, temporary
  * summaries and the input waveform need not travel across the worker boundary. */
-export function* analysisSteps(pcm:Float32Array,rate:number,evidence?:Evidence,air?:Air) {
+export function* analysisSteps(pcm:Float32Array,rate:number,evidence?:Evidence,air?:SpatialAir) {
   if(!(rate>0&&Number.isFinite(rate))||!pcm.length)throw new Error('Empty or invalid recording')
-  const bank=peakBank(Math.ceil(pcm.length*25/rate),rate)
+  const frames=Math.ceil(pcm.length*25/rate)
+  const field=harmonicField(frames,rate,air?.pan,true)
+  const bank=peakBank(frames,rate,2048,field.observe)
   const f=yield* stage(featureSteps(pcm,rate,bank),0,.36)
-  const {expressive,sound}=yield* stage(layerSteps(f,bank.finish(),pcm,rate,air),.36,.63)
+  const {expressive,sound}=yield* stage(layerSteps(f,bank.finish(),pcm,rate,air,field.data),.36,.63)
   const raw=yield* stage(pulseSteps(f),.63,.70)
   const choice=choosePulse(f,raw,evidence)
   yield .73

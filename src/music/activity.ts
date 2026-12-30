@@ -21,7 +21,7 @@ export function lineLevel(p:Peaks,x:Line){
   const count=p.pitch.length/p.tone.length
   for(let i=0;i<a.length;i++){
     if(!x.pitch[i])continue
-    for(let k=i*count;k<(i+1)*count;k++)if(x.pitch[i]===p.pitch[k]){
+    for(let k=i*count;k<(i+1)*count;k++)if(Math.abs(x.pitch[i]-p.pitch[k])<.0001){
       a[i]=Math.sqrt(p.magnitude[k])*x.presence[i];break
     }
   }
