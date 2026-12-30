@@ -5,12 +5,12 @@ import {kinds} from './bursts.mjs'
 const rate=48000,tau=2*Math.PI
 const modes=['alone','bright','room','overlap','rare','soft','tones','air']
 export function subset(split){
- const [first,n]={train:[41001,96],validation:[42001,32],reserve:[43001,64]}[split]
+ const [first,n]={train:[41001,96],validation:[42001,32],reserve:[43001,64],overlap:[44001,64]}[split]
  return Array.from({length:n},(_,i)=>first+i)
 }
 export function generate(seed,split){
  if(!subset(split).includes(seed))throw Error('Incorrect fold')
- const rng=random(seed*19+7963),held=split==='reserve'
+ const rng=random(seed*19+7963),held=split==='reserve'||split==='overlap'
  const range=(a,b)=>a+(b-a)*rng()
  const mode=modes[(seed-1)%8]
  const negative=mode==='tones'||mode==='air'
