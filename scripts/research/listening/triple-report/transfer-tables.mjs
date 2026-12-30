@@ -34,6 +34,8 @@ const triples=[[...meta,'groups','exact_input','common_candidate','common_spaced
    'kick','snare','cymbal','common_pct','complete_pct','same_pct','clean_pct','exact_input_on_grid_pct']]
 const groups=[[...meta,'subgroup','drum','clips','drumless_clips','duration_s','drumless_s',...rates]]
 const subset=[[...meta,'subgroup','drum','references','matched','recall_pct']]
+const overlapGroups=[[...meta,'subgroup','n','quiet_n','quiet_hits','quiet_pct',
+   ...['kick','snare','cymbal'].flatMap(k=>[k+'_n',k+'_hits',k+'_recall_pct'])]]
 const flips=[['panel','scores','k_disagreements','s_disagreements','c_disagreements','pct','max_k','max_s','max_c','float_tp','int8_tp','float_fp','int8_fp']]
 const diffs=[['panel','tolerance_ms','clusters','frozen_f1_pct','export_f1_pct','delta_pp','ci_low_pp','ci_high_pp','added_errors','removed_errors','added_tp','lost_tp']]
 const mk=(tp,calls,ref,empty,sec,neg)=>{
@@ -93,6 +95,8 @@ for(const [key,a] of Object.entries(recording)){
      for(const [name,r] of Object.entries(o.recalls))for(const k of flat)if(r.positive[k])
         subset.push([...meta,name,labels[k],r.positive[k],r.matched[k],pct(r.matched[k]/r.positive[k])])
      for(const [name,r] of Object.entries(o.by)){
+        overlapGroups.push([...meta,name,r.n,r.weak,r.found,pct(r.found/r.weak),
+           ...flat.flatMap(k=>[r.overlap[k],r.recovered[k],pct(r.recovered[k]/r.overlap[k])])])
         for(const k of [...flat,3]){
            const get=v=>k===3?sum(r[v]):r[v][k]
            groups.push([...meta,name,labels[k]??'All',r.n,r.negative,num(r.seconds,4),num(r.emptySeconds,4),
@@ -102,7 +106,7 @@ for(const [key,a] of Object.entries(recording)){
    }
  }
 }
-for(const [filename,data] of Object.entries({panels:all,clips,changes,causes,capacity:bounds,triples,groups,subsets:subset,quantization:flips,deltas:diffs}))csv('transfer-'+filename,data)
+for(const [filename,data] of Object.entries({panels:all,clips,changes,causes,capacity:bounds,triples,groups,overlaps:overlapGroups,subsets:subset,quantization:flips,deltas:diffs}))csv('transfer-'+filename,data)
 zip('transfer',archive)
 const report=rows()
 report.text('# Sundrift · Independent and historical scores')
@@ -147,10 +151,26 @@ if(recording.hidden&&recording.diagnostic){
  report.table(['Panel','ms','Method','Tagged clips','Tagged kick','Tagged snare','Tagged cymbal','True groups','Common proposal','All pass on one proposal','Complete','Same tick'],tr)
  report.text('The 540 panel labels 90 clips by trial type. Only three time neighborhoods actually contain all three drum families. In contrast all 72 tagged triples in the 1,080 panel have a kick, snare and cymbal. A complete triple can match on several nearby proposals. Same tick requires the identical timestamp for all three matches.')
 }
+if(recording['stress-fresh']&&recording['stress-replica']){
+ report.text('## Quiet hits on the repeat panels')
+ report.text('The one-hit gain on the repeated development kit did not transfer to the earlier reserve kits. The brush group instead lost one quiet contact. The two earlier kits here are separate from the newly tested DRS and Muldjord sessions.')
+ const q=[]
+ for(const k of ['stress-replica','stress-fresh'])for(const [g,r] of Object.entries(recording[k].models.base.out[50].by)){
+    if(g!=='all'&&!g.startsWith('kit/'))continue
+    if(g.startsWith('kit/')&&k==='stress-replica')continue
+    const t=recording[k].models.test.out[50].by[g]
+    const fp=(v,key)=>sum(v[key])
+    const f=(a,b)=>display(a,b)
+    q.push([title[k],g==='all'?'All':g==='kit/brush'?'Brush':'Kit',r.n,r.weak,f(r.found,t.found),f(pct(r.found/r.weak),pct(t.found/t.weak)),
+      f(fp(r,'empty'),fp(t,'empty')),f(fp(r,'active'),fp(t,'active')),flat.map(j=>t.active[j]-r.active[j]).join(' / ')])
+ }
+ report.table(['Panel','Kit','Clips','Soft strikes','Found','Recall','Drumless FP','Active FP','Active FP change K / S / C'],q)
+ report.text('The panel with 120 short string clips retained its total of 217 false calls. Two new false kicks replaced two others at ±50 ms. These are independent of the [75 full recordings](VETO.md).')
+}
 report.text('## Reading the numbers')
 report.text('A false call is a detection left after class-specific one-to-one matching of the full clip. FP changes compare unmatched calls of the same family within the same tolerance. A changed timestamp inside that window may remain paired. A gained or lost hit compares the reference match, independently of false alarms. A dash marks recall and F1 when a panel has no positive labels. Durations use seconds and rates use false calls per minute.')
 report.text('Uncertainty uses 5,000 paired resamples of whole clusters, preserving matched backgrounds. Confidence intervals are conditional on the sound sources. Clips with the same sound libraries are not independent recordings. Test panels with distinct class distributions stay separate. Input timestamps lying exactly on the grid, a common candidate within tolerance, and a common matched output are separate measures. The historical 1,080 target uses mode/triple in the subgroup file, not every three-way coincidence.')
 report.text('All files are anonymous. Frozen and Export are the official comparison. Float correction changes only the additional weights. The original prediction path and calls are checked against saved records for every historical panel. The latest status is based on sealed scores only.')
 report.text('[Panels, timings and class rates](transfer-panels.csv) · [Paired uncertainty](transfer-deltas.csv) · [All class changes](transfer-changes.csv) · [Per clip](transfer-clips.csv) · [Quantization differences](transfer-quantization.csv)')
-report.text('[Where hits were lost](transfer-causes.csv) · [Candidate capacity](transfer-capacity.csv) · [Three-way contacts](transfer-triples.csv) · [Groups](transfer-groups.csv) · [Recall slices](transfer-subsets.csv) · [Machine-readable results](transfer.json.gz)')
+report.text('[Where hits were lost](transfer-causes.csv) · [Candidate capacity](transfer-capacity.csv) · [Three-way contacts](transfer-triples.csv) · [Groups](transfer-groups.csv) · [Recall slices](transfer-subsets.csv) · [Quiet and concurrent hits in each group](transfer-overlaps.csv) · [Machine-readable results](transfer.json.gz)')
 report.write('scores/TESTS')

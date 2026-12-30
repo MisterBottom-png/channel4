@@ -1,0 +1,733 @@
+panel,tolerance_ms,variant,subgroup,n,quiet_n,quiet_hits,quiet_pct,kick_n,kick_hits,kick_recall_pct,snare_n,snare_hits,snare_recall_pct,cymbal_n,cymbal_hits,cymbal_recall_pct
+diagnostic,50,Frozen,all,540,0,0,—,39,38,97.44%,41,25,60.98%,35,6,17.14%
+diagnostic,50,Frozen,empty,233,0,0,—,0,0,—,0,0,—,0,0,—
+diagnostic,50,Frozen,mode/isolated,180,0,0,—,0,0,—,0,0,—,0,0,—
+diagnostic,50,Frozen,active,307,0,0,—,39,38,97.44%,41,25,60.98%,35,6,17.14%
+diagnostic,50,Frozen,mode/pair,180,0,0,—,7,7,100.00%,9,6,66.67%,6,0,0.00%
+diagnostic,50,Frozen,mode/triple,90,0,0,—,16,16,100.00%,14,8,57.14%,11,3,27.27%
+diagnostic,50,Frozen,mode/soft,90,0,0,—,16,15,93.75%,18,11,61.11%,18,3,16.67%
+diagnostic,50,Float correction,all,540,0,0,—,39,38,97.44%,41,25,60.98%,35,6,17.14%
+diagnostic,50,Float correction,empty,233,0,0,—,0,0,—,0,0,—,0,0,—
+diagnostic,50,Float correction,mode/isolated,180,0,0,—,0,0,—,0,0,—,0,0,—
+diagnostic,50,Float correction,active,307,0,0,—,39,38,97.44%,41,25,60.98%,35,6,17.14%
+diagnostic,50,Float correction,mode/pair,180,0,0,—,7,7,100.00%,9,6,66.67%,6,0,0.00%
+diagnostic,50,Float correction,mode/triple,90,0,0,—,16,16,100.00%,14,8,57.14%,11,3,27.27%
+diagnostic,50,Float correction,mode/soft,90,0,0,—,16,15,93.75%,18,11,61.11%,18,3,16.67%
+diagnostic,50,Export,all,540,0,0,—,39,38,97.44%,41,25,60.98%,35,6,17.14%
+diagnostic,50,Export,empty,233,0,0,—,0,0,—,0,0,—,0,0,—
+diagnostic,50,Export,mode/isolated,180,0,0,—,0,0,—,0,0,—,0,0,—
+diagnostic,50,Export,active,307,0,0,—,39,38,97.44%,41,25,60.98%,35,6,17.14%
+diagnostic,50,Export,mode/pair,180,0,0,—,7,7,100.00%,9,6,66.67%,6,0,0.00%
+diagnostic,50,Export,mode/triple,90,0,0,—,16,16,100.00%,14,8,57.14%,11,3,27.27%
+diagnostic,50,Export,mode/soft,90,0,0,—,16,15,93.75%,18,11,61.11%,18,3,16.67%
+diagnostic,25,Frozen,all,540,0,0,—,39,38,97.44%,41,25,60.98%,35,6,17.14%
+diagnostic,25,Frozen,empty,233,0,0,—,0,0,—,0,0,—,0,0,—
+diagnostic,25,Frozen,mode/isolated,180,0,0,—,0,0,—,0,0,—,0,0,—
+diagnostic,25,Frozen,active,307,0,0,—,39,38,97.44%,41,25,60.98%,35,6,17.14%
+diagnostic,25,Frozen,mode/pair,180,0,0,—,7,7,100.00%,9,6,66.67%,6,0,0.00%
+diagnostic,25,Frozen,mode/triple,90,0,0,—,16,16,100.00%,14,8,57.14%,11,3,27.27%
+diagnostic,25,Frozen,mode/soft,90,0,0,—,16,15,93.75%,18,11,61.11%,18,3,16.67%
+diagnostic,25,Float correction,all,540,0,0,—,39,38,97.44%,41,25,60.98%,35,6,17.14%
+diagnostic,25,Float correction,empty,233,0,0,—,0,0,—,0,0,—,0,0,—
+diagnostic,25,Float correction,mode/isolated,180,0,0,—,0,0,—,0,0,—,0,0,—
+diagnostic,25,Float correction,active,307,0,0,—,39,38,97.44%,41,25,60.98%,35,6,17.14%
+diagnostic,25,Float correction,mode/pair,180,0,0,—,7,7,100.00%,9,6,66.67%,6,0,0.00%
+diagnostic,25,Float correction,mode/triple,90,0,0,—,16,16,100.00%,14,8,57.14%,11,3,27.27%
+diagnostic,25,Float correction,mode/soft,90,0,0,—,16,15,93.75%,18,11,61.11%,18,3,16.67%
+diagnostic,25,Export,all,540,0,0,—,39,38,97.44%,41,25,60.98%,35,6,17.14%
+diagnostic,25,Export,empty,233,0,0,—,0,0,—,0,0,—,0,0,—
+diagnostic,25,Export,mode/isolated,180,0,0,—,0,0,—,0,0,—,0,0,—
+diagnostic,25,Export,active,307,0,0,—,39,38,97.44%,41,25,60.98%,35,6,17.14%
+diagnostic,25,Export,mode/pair,180,0,0,—,7,7,100.00%,9,6,66.67%,6,0,0.00%
+diagnostic,25,Export,mode/triple,90,0,0,—,16,16,100.00%,14,8,57.14%,11,3,27.27%
+diagnostic,25,Export,mode/soft,90,0,0,—,16,15,93.75%,18,11,61.11%,18,3,16.67%
+hidden,50,Frozen,all,1080,0,0,—,217,171,78.80%,216,86,39.81%,215,169,78.60%
+hidden,50,Frozen,active,648,0,0,—,217,171,78.80%,216,86,39.81%,215,169,78.60%
+hidden,50,Frozen,kit/virtuosity,360,0,0,—,74,58,78.38%,70,40,57.14%,72,49,68.06%
+hidden,50,Frozen,mode/alone,144,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,50,Frozen,mode/duet,72,0,0,—,50,43,86.00%,50,22,44.00%,44,35,79.55%
+hidden,50,Frozen,mode/mix,72,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,50,Frozen,mode/couple,72,0,0,—,49,35,71.43%,44,15,34.09%,51,44,86.27%
+hidden,50,Frozen,empty,432,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,50,Frozen,mode/solo-negative,288,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,50,Frozen,mode/quiet,72,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,50,Frozen,mode/masked,72,0,0,—,46,31,67.39%,50,17,34.00%,48,37,77.08%
+hidden,50,Frozen,mode/tail,72,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,50,Frozen,mode/triple,72,0,0,—,72,62,86.11%,72,32,44.44%,72,53,73.61%
+hidden,50,Frozen,mode/mixed-negative,144,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,50,Frozen,kit/free,360,0,0,—,66,54,81.82%,74,12,16.22%,76,65,85.53%
+hidden,50,Frozen,kit/sonic,360,0,0,—,77,59,76.62%,72,34,47.22%,67,55,82.09%
+hidden,50,Float correction,all,1080,0,0,—,217,176,81.11%,216,86,39.81%,215,168,78.14%
+hidden,50,Float correction,active,648,0,0,—,217,176,81.11%,216,86,39.81%,215,168,78.14%
+hidden,50,Float correction,kit/virtuosity,360,0,0,—,74,58,78.38%,70,40,57.14%,72,49,68.06%
+hidden,50,Float correction,mode/alone,144,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,50,Float correction,mode/duet,72,0,0,—,50,43,86.00%,50,22,44.00%,44,34,77.27%
+hidden,50,Float correction,mode/mix,72,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,50,Float correction,mode/couple,72,0,0,—,49,39,79.59%,44,15,34.09%,51,44,86.27%
+hidden,50,Float correction,empty,432,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,50,Float correction,mode/solo-negative,288,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,50,Float correction,mode/quiet,72,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,50,Float correction,mode/masked,72,0,0,—,46,32,69.57%,50,17,34.00%,48,37,77.08%
+hidden,50,Float correction,mode/tail,72,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,50,Float correction,mode/triple,72,0,0,—,72,62,86.11%,72,32,44.44%,72,53,73.61%
+hidden,50,Float correction,mode/mixed-negative,144,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,50,Float correction,kit/free,360,0,0,—,66,57,86.36%,74,12,16.22%,76,65,85.53%
+hidden,50,Float correction,kit/sonic,360,0,0,—,77,61,79.22%,72,34,47.22%,67,54,80.60%
+hidden,50,Export,all,1080,0,0,—,217,176,81.11%,216,86,39.81%,215,168,78.14%
+hidden,50,Export,active,648,0,0,—,217,176,81.11%,216,86,39.81%,215,168,78.14%
+hidden,50,Export,kit/virtuosity,360,0,0,—,74,58,78.38%,70,40,57.14%,72,49,68.06%
+hidden,50,Export,mode/alone,144,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,50,Export,mode/duet,72,0,0,—,50,43,86.00%,50,22,44.00%,44,34,77.27%
+hidden,50,Export,mode/mix,72,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,50,Export,mode/couple,72,0,0,—,49,39,79.59%,44,15,34.09%,51,44,86.27%
+hidden,50,Export,empty,432,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,50,Export,mode/solo-negative,288,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,50,Export,mode/quiet,72,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,50,Export,mode/masked,72,0,0,—,46,32,69.57%,50,17,34.00%,48,37,77.08%
+hidden,50,Export,mode/tail,72,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,50,Export,mode/triple,72,0,0,—,72,62,86.11%,72,32,44.44%,72,53,73.61%
+hidden,50,Export,mode/mixed-negative,144,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,50,Export,kit/free,360,0,0,—,66,57,86.36%,74,12,16.22%,76,65,85.53%
+hidden,50,Export,kit/sonic,360,0,0,—,77,61,79.22%,72,34,47.22%,67,54,80.60%
+hidden,25,Frozen,all,1080,0,0,—,217,170,78.34%,216,86,39.81%,215,169,78.60%
+hidden,25,Frozen,active,648,0,0,—,217,170,78.34%,216,86,39.81%,215,169,78.60%
+hidden,25,Frozen,kit/virtuosity,360,0,0,—,74,58,78.38%,70,40,57.14%,72,49,68.06%
+hidden,25,Frozen,mode/alone,144,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,25,Frozen,mode/duet,72,0,0,—,50,42,84.00%,50,22,44.00%,44,35,79.55%
+hidden,25,Frozen,mode/mix,72,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,25,Frozen,mode/couple,72,0,0,—,49,35,71.43%,44,15,34.09%,51,44,86.27%
+hidden,25,Frozen,empty,432,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,25,Frozen,mode/solo-negative,288,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,25,Frozen,mode/quiet,72,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,25,Frozen,mode/masked,72,0,0,—,46,31,67.39%,50,17,34.00%,48,37,77.08%
+hidden,25,Frozen,mode/tail,72,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,25,Frozen,mode/triple,72,0,0,—,72,62,86.11%,72,32,44.44%,72,53,73.61%
+hidden,25,Frozen,mode/mixed-negative,144,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,25,Frozen,kit/free,360,0,0,—,66,54,81.82%,74,12,16.22%,76,65,85.53%
+hidden,25,Frozen,kit/sonic,360,0,0,—,77,58,75.32%,72,34,47.22%,67,55,82.09%
+hidden,25,Float correction,all,1080,0,0,—,217,175,80.65%,216,86,39.81%,215,168,78.14%
+hidden,25,Float correction,active,648,0,0,—,217,175,80.65%,216,86,39.81%,215,168,78.14%
+hidden,25,Float correction,kit/virtuosity,360,0,0,—,74,58,78.38%,70,40,57.14%,72,49,68.06%
+hidden,25,Float correction,mode/alone,144,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,25,Float correction,mode/duet,72,0,0,—,50,42,84.00%,50,22,44.00%,44,34,77.27%
+hidden,25,Float correction,mode/mix,72,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,25,Float correction,mode/couple,72,0,0,—,49,39,79.59%,44,15,34.09%,51,44,86.27%
+hidden,25,Float correction,empty,432,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,25,Float correction,mode/solo-negative,288,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,25,Float correction,mode/quiet,72,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,25,Float correction,mode/masked,72,0,0,—,46,32,69.57%,50,17,34.00%,48,37,77.08%
+hidden,25,Float correction,mode/tail,72,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,25,Float correction,mode/triple,72,0,0,—,72,62,86.11%,72,32,44.44%,72,53,73.61%
+hidden,25,Float correction,mode/mixed-negative,144,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,25,Float correction,kit/free,360,0,0,—,66,57,86.36%,74,12,16.22%,76,65,85.53%
+hidden,25,Float correction,kit/sonic,360,0,0,—,77,60,77.92%,72,34,47.22%,67,54,80.60%
+hidden,25,Export,all,1080,0,0,—,217,175,80.65%,216,86,39.81%,215,168,78.14%
+hidden,25,Export,active,648,0,0,—,217,175,80.65%,216,86,39.81%,215,168,78.14%
+hidden,25,Export,kit/virtuosity,360,0,0,—,74,58,78.38%,70,40,57.14%,72,49,68.06%
+hidden,25,Export,mode/alone,144,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,25,Export,mode/duet,72,0,0,—,50,42,84.00%,50,22,44.00%,44,34,77.27%
+hidden,25,Export,mode/mix,72,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,25,Export,mode/couple,72,0,0,—,49,39,79.59%,44,15,34.09%,51,44,86.27%
+hidden,25,Export,empty,432,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,25,Export,mode/solo-negative,288,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,25,Export,mode/quiet,72,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,25,Export,mode/masked,72,0,0,—,46,32,69.57%,50,17,34.00%,48,37,77.08%
+hidden,25,Export,mode/tail,72,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,25,Export,mode/triple,72,0,0,—,72,62,86.11%,72,32,44.44%,72,53,73.61%
+hidden,25,Export,mode/mixed-negative,144,0,0,—,0,0,—,0,0,—,0,0,—
+hidden,25,Export,kit/free,360,0,0,—,66,57,86.36%,74,12,16.22%,76,65,85.53%
+hidden,25,Export,kit/sonic,360,0,0,—,77,60,77.92%,72,34,47.22%,67,54,80.60%
+kit-reserve,50,Frozen,all,3072,540,147,27.22%,1152,985,85.50%,1360,619,45.51%,1360,731,53.75%
+kit-reserve,50,Frozen,active,2932,540,147,27.22%,1152,985,85.50%,1360,619,45.51%,1360,731,53.75%
+kit-reserve,50,Frozen,kit/drs,1536,288,73,25.35%,576,436,75.69%,664,270,40.66%,664,337,50.75%
+kit-reserve,50,Frozen,kit/muldjord,1536,252,74,29.37%,576,549,95.31%,696,349,50.14%,696,394,56.61%
+kit-reserve,50,Frozen,empty,140,0,0,—,0,0,—,0,0,—,0,0,—
+kit-reserve,50,Float correction,all,3072,540,148,27.41%,1152,992,86.11%,1360,625,45.96%,1360,740,54.41%
+kit-reserve,50,Float correction,active,2932,540,148,27.41%,1152,992,86.11%,1360,625,45.96%,1360,740,54.41%
+kit-reserve,50,Float correction,kit/drs,1536,288,74,25.69%,576,443,76.91%,664,273,41.11%,664,342,51.51%
+kit-reserve,50,Float correction,kit/muldjord,1536,252,74,29.37%,576,549,95.31%,696,352,50.57%,696,398,57.18%
+kit-reserve,50,Float correction,empty,140,0,0,—,0,0,—,0,0,—,0,0,—
+kit-reserve,50,Export,all,3072,540,148,27.41%,1152,992,86.11%,1360,623,45.81%,1360,740,54.41%
+kit-reserve,50,Export,active,2932,540,148,27.41%,1152,992,86.11%,1360,623,45.81%,1360,740,54.41%
+kit-reserve,50,Export,kit/drs,1536,288,74,25.69%,576,443,76.91%,664,272,40.96%,664,342,51.51%
+kit-reserve,50,Export,kit/muldjord,1536,252,74,29.37%,576,549,95.31%,696,351,50.43%,696,398,57.18%
+kit-reserve,50,Export,empty,140,0,0,—,0,0,—,0,0,—,0,0,—
+kit-reserve,25,Frozen,all,3072,540,135,25.00%,1152,982,85.24%,1360,611,44.93%,1360,730,53.68%
+kit-reserve,25,Frozen,active,2932,540,135,25.00%,1152,982,85.24%,1360,611,44.93%,1360,730,53.68%
+kit-reserve,25,Frozen,kit/drs,1536,288,72,25.00%,576,436,75.69%,664,269,40.51%,664,336,50.60%
+kit-reserve,25,Frozen,kit/muldjord,1536,252,63,25.00%,576,546,94.79%,696,342,49.14%,696,394,56.61%
+kit-reserve,25,Frozen,empty,140,0,0,—,0,0,—,0,0,—,0,0,—
+kit-reserve,25,Float correction,all,3072,540,136,25.19%,1152,989,85.85%,1360,617,45.37%,1360,739,54.34%
+kit-reserve,25,Float correction,active,2932,540,136,25.19%,1152,989,85.85%,1360,617,45.37%,1360,739,54.34%
+kit-reserve,25,Float correction,kit/drs,1536,288,73,25.35%,576,443,76.91%,664,272,40.96%,664,341,51.36%
+kit-reserve,25,Float correction,kit/muldjord,1536,252,63,25.00%,576,546,94.79%,696,345,49.57%,696,398,57.18%
+kit-reserve,25,Float correction,empty,140,0,0,—,0,0,—,0,0,—,0,0,—
+kit-reserve,25,Export,all,3072,540,136,25.19%,1152,989,85.85%,1360,615,45.22%,1360,739,54.34%
+kit-reserve,25,Export,active,2932,540,136,25.19%,1152,989,85.85%,1360,615,45.22%,1360,739,54.34%
+kit-reserve,25,Export,kit/drs,1536,288,73,25.35%,576,443,76.91%,664,271,40.81%,664,341,51.36%
+kit-reserve,25,Export,kit/muldjord,1536,252,63,25.00%,576,546,94.79%,696,344,49.43%,696,398,57.18%
+kit-reserve,25,Export,empty,140,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,50,Frozen,all,64,0,0,—,448,428,95.54%,447,403,90.16%,507,401,79.09%
+first-reserve,50,Frozen,active,56,0,0,—,448,428,95.54%,447,403,90.16%,507,401,79.09%
+first-reserve,50,Frozen,mode/layers,8,0,0,—,117,110,94.02%,107,95,88.79%,118,99,83.90%
+first-reserve,50,Frozen,mode/hatLayer,8,0,0,—,64,64,100.00%,58,56,96.55%,122,100,81.97%
+first-reserve,50,Frozen,mode/soft,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,50,Frozen,mode/loops,8,0,0,—,120,118,98.33%,128,107,83.59%,118,98,83.05%
+first-reserve,50,Frozen,empty,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,50,Frozen,mode/negative,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,50,Frozen,mode/scatter,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,50,Frozen,mode/rapid,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,50,Frozen,mode/together,8,0,0,—,147,136,92.52%,154,145,94.16%,149,104,69.80%
+first-reserve,50,Float correction,all,64,0,0,—,448,432,96.43%,447,403,90.16%,507,403,79.49%
+first-reserve,50,Float correction,active,56,0,0,—,448,432,96.43%,447,403,90.16%,507,403,79.49%
+first-reserve,50,Float correction,mode/layers,8,0,0,—,117,110,94.02%,107,95,88.79%,118,99,83.90%
+first-reserve,50,Float correction,mode/hatLayer,8,0,0,—,64,64,100.00%,58,56,96.55%,122,100,81.97%
+first-reserve,50,Float correction,mode/soft,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,50,Float correction,mode/loops,8,0,0,—,120,120,100.00%,128,107,83.59%,118,98,83.05%
+first-reserve,50,Float correction,empty,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,50,Float correction,mode/negative,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,50,Float correction,mode/scatter,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,50,Float correction,mode/rapid,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,50,Float correction,mode/together,8,0,0,—,147,138,93.88%,154,145,94.16%,149,106,71.14%
+first-reserve,50,Export,all,64,0,0,—,448,432,96.43%,447,403,90.16%,507,403,79.49%
+first-reserve,50,Export,active,56,0,0,—,448,432,96.43%,447,403,90.16%,507,403,79.49%
+first-reserve,50,Export,mode/layers,8,0,0,—,117,110,94.02%,107,95,88.79%,118,99,83.90%
+first-reserve,50,Export,mode/hatLayer,8,0,0,—,64,64,100.00%,58,56,96.55%,122,100,81.97%
+first-reserve,50,Export,mode/soft,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,50,Export,mode/loops,8,0,0,—,120,120,100.00%,128,107,83.59%,118,98,83.05%
+first-reserve,50,Export,empty,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,50,Export,mode/negative,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,50,Export,mode/scatter,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,50,Export,mode/rapid,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,50,Export,mode/together,8,0,0,—,147,138,93.88%,154,145,94.16%,149,106,71.14%
+first-reserve,25,Frozen,all,64,0,0,—,448,428,95.54%,447,403,90.16%,507,401,79.09%
+first-reserve,25,Frozen,active,56,0,0,—,448,428,95.54%,447,403,90.16%,507,401,79.09%
+first-reserve,25,Frozen,mode/layers,8,0,0,—,117,110,94.02%,107,95,88.79%,118,99,83.90%
+first-reserve,25,Frozen,mode/hatLayer,8,0,0,—,64,64,100.00%,58,56,96.55%,122,100,81.97%
+first-reserve,25,Frozen,mode/soft,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,25,Frozen,mode/loops,8,0,0,—,120,118,98.33%,128,107,83.59%,118,98,83.05%
+first-reserve,25,Frozen,empty,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,25,Frozen,mode/negative,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,25,Frozen,mode/scatter,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,25,Frozen,mode/rapid,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,25,Frozen,mode/together,8,0,0,—,147,136,92.52%,154,145,94.16%,149,104,69.80%
+first-reserve,25,Float correction,all,64,0,0,—,448,432,96.43%,447,403,90.16%,507,403,79.49%
+first-reserve,25,Float correction,active,56,0,0,—,448,432,96.43%,447,403,90.16%,507,403,79.49%
+first-reserve,25,Float correction,mode/layers,8,0,0,—,117,110,94.02%,107,95,88.79%,118,99,83.90%
+first-reserve,25,Float correction,mode/hatLayer,8,0,0,—,64,64,100.00%,58,56,96.55%,122,100,81.97%
+first-reserve,25,Float correction,mode/soft,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,25,Float correction,mode/loops,8,0,0,—,120,120,100.00%,128,107,83.59%,118,98,83.05%
+first-reserve,25,Float correction,empty,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,25,Float correction,mode/negative,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,25,Float correction,mode/scatter,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,25,Float correction,mode/rapid,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,25,Float correction,mode/together,8,0,0,—,147,138,93.88%,154,145,94.16%,149,106,71.14%
+first-reserve,25,Export,all,64,0,0,—,448,432,96.43%,447,403,90.16%,507,403,79.49%
+first-reserve,25,Export,active,56,0,0,—,448,432,96.43%,447,403,90.16%,507,403,79.49%
+first-reserve,25,Export,mode/layers,8,0,0,—,117,110,94.02%,107,95,88.79%,118,99,83.90%
+first-reserve,25,Export,mode/hatLayer,8,0,0,—,64,64,100.00%,58,56,96.55%,122,100,81.97%
+first-reserve,25,Export,mode/soft,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,25,Export,mode/loops,8,0,0,—,120,120,100.00%,128,107,83.59%,118,98,83.05%
+first-reserve,25,Export,empty,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,25,Export,mode/negative,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,25,Export,mode/scatter,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,25,Export,mode/rapid,8,0,0,—,0,0,—,0,0,—,0,0,—
+first-reserve,25,Export,mode/together,8,0,0,—,147,138,93.88%,154,145,94.16%,149,106,71.14%
+broad-reserve,50,Frozen,all,64,0,0,—,161,149,92.55%,168,119,70.83%,165,109,66.06%
+broad-reserve,50,Frozen,active,48,0,0,—,161,149,92.55%,168,119,70.83%,165,109,66.06%
+broad-reserve,50,Frozen,mode/alone,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,50,Frozen,mode/bright,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,50,Frozen,mode/room,8,0,0,—,38,37,97.37%,44,31,70.45%,46,28,60.87%
+broad-reserve,50,Frozen,mode/overlap,8,0,0,—,123,112,91.06%,124,88,70.97%,119,81,68.07%
+broad-reserve,50,Frozen,mode/rare,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,50,Frozen,mode/soft,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,50,Frozen,empty,16,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,50,Frozen,mode/tones,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,50,Frozen,mode/air,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,50,Float correction,all,64,0,0,—,161,151,93.79%,168,119,70.83%,165,109,66.06%
+broad-reserve,50,Float correction,active,48,0,0,—,161,151,93.79%,168,119,70.83%,165,109,66.06%
+broad-reserve,50,Float correction,mode/alone,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,50,Float correction,mode/bright,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,50,Float correction,mode/room,8,0,0,—,38,37,97.37%,44,31,70.45%,46,28,60.87%
+broad-reserve,50,Float correction,mode/overlap,8,0,0,—,123,114,92.68%,124,88,70.97%,119,81,68.07%
+broad-reserve,50,Float correction,mode/rare,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,50,Float correction,mode/soft,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,50,Float correction,empty,16,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,50,Float correction,mode/tones,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,50,Float correction,mode/air,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,50,Export,all,64,0,0,—,161,151,93.79%,168,119,70.83%,165,109,66.06%
+broad-reserve,50,Export,active,48,0,0,—,161,151,93.79%,168,119,70.83%,165,109,66.06%
+broad-reserve,50,Export,mode/alone,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,50,Export,mode/bright,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,50,Export,mode/room,8,0,0,—,38,37,97.37%,44,31,70.45%,46,28,60.87%
+broad-reserve,50,Export,mode/overlap,8,0,0,—,123,114,92.68%,124,88,70.97%,119,81,68.07%
+broad-reserve,50,Export,mode/rare,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,50,Export,mode/soft,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,50,Export,empty,16,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,50,Export,mode/tones,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,50,Export,mode/air,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,25,Frozen,all,64,0,0,—,161,149,92.55%,168,119,70.83%,165,109,66.06%
+broad-reserve,25,Frozen,active,48,0,0,—,161,149,92.55%,168,119,70.83%,165,109,66.06%
+broad-reserve,25,Frozen,mode/alone,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,25,Frozen,mode/bright,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,25,Frozen,mode/room,8,0,0,—,38,37,97.37%,44,31,70.45%,46,28,60.87%
+broad-reserve,25,Frozen,mode/overlap,8,0,0,—,123,112,91.06%,124,88,70.97%,119,81,68.07%
+broad-reserve,25,Frozen,mode/rare,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,25,Frozen,mode/soft,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,25,Frozen,empty,16,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,25,Frozen,mode/tones,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,25,Frozen,mode/air,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,25,Float correction,all,64,0,0,—,161,151,93.79%,168,119,70.83%,165,109,66.06%
+broad-reserve,25,Float correction,active,48,0,0,—,161,151,93.79%,168,119,70.83%,165,109,66.06%
+broad-reserve,25,Float correction,mode/alone,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,25,Float correction,mode/bright,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,25,Float correction,mode/room,8,0,0,—,38,37,97.37%,44,31,70.45%,46,28,60.87%
+broad-reserve,25,Float correction,mode/overlap,8,0,0,—,123,114,92.68%,124,88,70.97%,119,81,68.07%
+broad-reserve,25,Float correction,mode/rare,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,25,Float correction,mode/soft,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,25,Float correction,empty,16,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,25,Float correction,mode/tones,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,25,Float correction,mode/air,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,25,Export,all,64,0,0,—,161,151,93.79%,168,119,70.83%,165,109,66.06%
+broad-reserve,25,Export,active,48,0,0,—,161,151,93.79%,168,119,70.83%,165,109,66.06%
+broad-reserve,25,Export,mode/alone,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,25,Export,mode/bright,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,25,Export,mode/room,8,0,0,—,38,37,97.37%,44,31,70.45%,46,28,60.87%
+broad-reserve,25,Export,mode/overlap,8,0,0,—,123,114,92.68%,124,88,70.97%,119,81,68.07%
+broad-reserve,25,Export,mode/rare,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,25,Export,mode/soft,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,25,Export,empty,16,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,25,Export,mode/tones,8,0,0,—,0,0,—,0,0,—,0,0,—
+broad-reserve,25,Export,mode/air,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,50,Frozen,all,128,0,0,—,148,129,87.16%,141,87,61.70%,127,89,70.08%
+noise-reserve,50,Frozen,active,48,0,0,—,148,129,87.16%,141,87,61.70%,127,89,70.08%
+noise-reserve,50,Frozen,mode/alone,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,50,Frozen,mode/bright,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,50,Frozen,mode/room,8,0,0,—,41,36,87.80%,38,23,60.53%,32,19,59.38%
+noise-reserve,50,Frozen,mode/overlap,8,0,0,—,107,93,86.92%,103,64,62.14%,95,70,73.68%
+noise-reserve,50,Frozen,mode/rare,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,50,Frozen,mode/soft,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,50,Frozen,empty,80,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,50,Frozen,mode/tones,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,50,Frozen,mode/air,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,50,Frozen,mode/partial,64,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,50,Float correction,all,128,0,0,—,148,132,89.19%,141,88,62.41%,127,89,70.08%
+noise-reserve,50,Float correction,active,48,0,0,—,148,132,89.19%,141,88,62.41%,127,89,70.08%
+noise-reserve,50,Float correction,mode/alone,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,50,Float correction,mode/bright,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,50,Float correction,mode/room,8,0,0,—,41,36,87.80%,38,23,60.53%,32,19,59.38%
+noise-reserve,50,Float correction,mode/overlap,8,0,0,—,107,96,89.72%,103,65,63.11%,95,70,73.68%
+noise-reserve,50,Float correction,mode/rare,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,50,Float correction,mode/soft,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,50,Float correction,empty,80,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,50,Float correction,mode/tones,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,50,Float correction,mode/air,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,50,Float correction,mode/partial,64,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,50,Export,all,128,0,0,—,148,132,89.19%,141,88,62.41%,127,89,70.08%
+noise-reserve,50,Export,active,48,0,0,—,148,132,89.19%,141,88,62.41%,127,89,70.08%
+noise-reserve,50,Export,mode/alone,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,50,Export,mode/bright,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,50,Export,mode/room,8,0,0,—,41,36,87.80%,38,23,60.53%,32,19,59.38%
+noise-reserve,50,Export,mode/overlap,8,0,0,—,107,96,89.72%,103,65,63.11%,95,70,73.68%
+noise-reserve,50,Export,mode/rare,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,50,Export,mode/soft,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,50,Export,empty,80,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,50,Export,mode/tones,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,50,Export,mode/air,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,50,Export,mode/partial,64,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,25,Frozen,all,128,0,0,—,148,129,87.16%,141,87,61.70%,127,89,70.08%
+noise-reserve,25,Frozen,active,48,0,0,—,148,129,87.16%,141,87,61.70%,127,89,70.08%
+noise-reserve,25,Frozen,mode/alone,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,25,Frozen,mode/bright,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,25,Frozen,mode/room,8,0,0,—,41,36,87.80%,38,23,60.53%,32,19,59.38%
+noise-reserve,25,Frozen,mode/overlap,8,0,0,—,107,93,86.92%,103,64,62.14%,95,70,73.68%
+noise-reserve,25,Frozen,mode/rare,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,25,Frozen,mode/soft,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,25,Frozen,empty,80,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,25,Frozen,mode/tones,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,25,Frozen,mode/air,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,25,Frozen,mode/partial,64,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,25,Float correction,all,128,0,0,—,148,132,89.19%,141,88,62.41%,127,89,70.08%
+noise-reserve,25,Float correction,active,48,0,0,—,148,132,89.19%,141,88,62.41%,127,89,70.08%
+noise-reserve,25,Float correction,mode/alone,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,25,Float correction,mode/bright,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,25,Float correction,mode/room,8,0,0,—,41,36,87.80%,38,23,60.53%,32,19,59.38%
+noise-reserve,25,Float correction,mode/overlap,8,0,0,—,107,96,89.72%,103,65,63.11%,95,70,73.68%
+noise-reserve,25,Float correction,mode/rare,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,25,Float correction,mode/soft,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,25,Float correction,empty,80,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,25,Float correction,mode/tones,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,25,Float correction,mode/air,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,25,Float correction,mode/partial,64,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,25,Export,all,128,0,0,—,148,132,89.19%,141,88,62.41%,127,89,70.08%
+noise-reserve,25,Export,active,48,0,0,—,148,132,89.19%,141,88,62.41%,127,89,70.08%
+noise-reserve,25,Export,mode/alone,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,25,Export,mode/bright,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,25,Export,mode/room,8,0,0,—,41,36,87.80%,38,23,60.53%,32,19,59.38%
+noise-reserve,25,Export,mode/overlap,8,0,0,—,107,96,89.72%,103,65,63.11%,95,70,73.68%
+noise-reserve,25,Export,mode/rare,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,25,Export,mode/soft,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,25,Export,empty,80,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,25,Export,mode/tones,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,25,Export,mode/air,8,0,0,—,0,0,—,0,0,—,0,0,—
+noise-reserve,25,Export,mode/partial,64,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Frozen,all,120,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Frozen,empty,120,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Frozen,kit/kit,60,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Frozen,mode/pizzicato,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Frozen,kit/brush,60,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Frozen,mode/shortBow,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Frozen,mode/tremolo,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Frozen,mode/bowReturn,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Frozen,mode/multiple,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Frozen,mode/bowed,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Float correction,all,120,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Float correction,empty,120,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Float correction,kit/kit,60,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Float correction,mode/pizzicato,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Float correction,kit/brush,60,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Float correction,mode/shortBow,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Float correction,mode/tremolo,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Float correction,mode/bowReturn,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Float correction,mode/multiple,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Float correction,mode/bowed,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Export,all,120,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Export,empty,120,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Export,kit/kit,60,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Export,mode/pizzicato,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Export,kit/brush,60,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Export,mode/shortBow,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Export,mode/tremolo,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Export,mode/bowReturn,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Export,mode/multiple,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,50,Export,mode/bowed,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Frozen,all,120,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Frozen,empty,120,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Frozen,kit/kit,60,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Frozen,mode/pizzicato,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Frozen,kit/brush,60,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Frozen,mode/shortBow,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Frozen,mode/tremolo,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Frozen,mode/bowReturn,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Frozen,mode/multiple,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Frozen,mode/bowed,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Float correction,all,120,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Float correction,empty,120,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Float correction,kit/kit,60,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Float correction,mode/pizzicato,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Float correction,kit/brush,60,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Float correction,mode/shortBow,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Float correction,mode/tremolo,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Float correction,mode/bowReturn,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Float correction,mode/multiple,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Float correction,mode/bowed,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Export,all,120,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Export,empty,120,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Export,kit/kit,60,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Export,mode/pizzicato,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Export,kit/brush,60,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Export,mode/shortBow,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Export,mode/tremolo,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Export,mode/bowReturn,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Export,mode/multiple,20,0,0,—,0,0,—,0,0,—,0,0,—
+strings-fresh,25,Export,mode/bowed,20,0,0,—,0,0,—,0,0,—,0,0,—
+stress-fresh,50,Frozen,all,480,1429,133,9.31%,1238,748,60.42%,1348,367,27.23%,1250,927,74.16%
+stress-fresh,50,Frozen,empty,240,0,0,—,0,0,—,0,0,—,0,0,—
+stress-fresh,50,Frozen,kit/kit,240,701,77,10.98%,604,400,66.23%,683,251,36.75%,631,417,66.09%
+stress-fresh,50,Frozen,mode/pizzicato,40,125,15,12.00%,100,59,59.00%,99,30,30.30%,102,83,81.37%
+stress-fresh,50,Frozen,active,240,1429,133,9.31%,1238,748,60.42%,1348,367,27.23%,1250,927,74.16%
+stress-fresh,50,Frozen,kit/brush,240,728,56,7.69%,634,348,54.89%,665,116,17.44%,619,510,82.39%
+stress-fresh,50,Frozen,mode/shortBow,40,123,19,15.45%,91,63,69.23%,109,35,32.11%,109,89,81.65%
+stress-fresh,50,Frozen,mode/tremolo,40,115,12,10.43%,96,57,59.38%,106,37,34.91%,101,81,80.20%
+stress-fresh,50,Frozen,mode/bowReturn,40,122,10,8.20%,110,54,49.09%,118,37,31.36%,114,87,76.32%
+stress-fresh,50,Frozen,mode/multiple,40,111,4,3.60%,102,47,46.08%,117,14,11.97%,113,87,76.99%
+stress-fresh,50,Frozen,mode/bowed,40,96,4,4.17%,102,61,59.80%,99,37,37.37%,106,76,71.70%
+stress-fresh,50,Frozen,mode/bass,40,140,15,10.71%,105,68,64.76%,114,26,22.81%,97,81,83.51%
+stress-fresh,50,Frozen,mode/piano,40,127,15,11.81%,112,74,66.07%,115,29,25.22%,104,77,74.04%
+stress-fresh,50,Frozen,mode/synth,40,119,3,2.52%,114,46,40.35%,124,15,12.10%,97,48,49.48%
+stress-fresh,50,Frozen,mode/guitar,40,125,14,11.20%,96,70,72.92%,107,34,31.78%,101,79,78.22%
+stress-fresh,50,Frozen,mode/mallet,40,110,14,12.73%,97,80,82.47%,120,45,37.50%,107,76,71.03%
+stress-fresh,50,Frozen,mode/combined,40,116,8,6.90%,113,69,61.06%,120,28,23.33%,99,63,63.64%
+stress-fresh,50,Float correction,all,480,1429,132,9.24%,1238,764,61.71%,1348,373,27.67%,1250,927,74.16%
+stress-fresh,50,Float correction,empty,240,0,0,—,0,0,—,0,0,—,0,0,—
+stress-fresh,50,Float correction,kit/kit,240,701,77,10.98%,604,410,67.88%,683,256,37.48%,631,417,66.09%
+stress-fresh,50,Float correction,mode/pizzicato,40,125,15,12.00%,100,60,60.00%,99,31,31.31%,102,83,81.37%
+stress-fresh,50,Float correction,active,240,1429,132,9.24%,1238,764,61.71%,1348,373,27.67%,1250,927,74.16%
+stress-fresh,50,Float correction,kit/brush,240,728,55,7.55%,634,354,55.84%,665,117,17.59%,619,510,82.39%
+stress-fresh,50,Float correction,mode/shortBow,40,123,19,15.45%,91,64,70.33%,109,36,33.03%,109,89,81.65%
+stress-fresh,50,Float correction,mode/tremolo,40,115,12,10.43%,96,58,60.42%,106,37,34.91%,101,81,80.20%
+stress-fresh,50,Float correction,mode/bowReturn,40,122,10,8.20%,110,57,51.82%,118,38,32.20%,114,87,76.32%
+stress-fresh,50,Float correction,mode/multiple,40,111,4,3.60%,102,50,49.02%,117,14,11.97%,113,87,76.99%
+stress-fresh,50,Float correction,mode/bowed,40,96,4,4.17%,102,62,60.78%,99,38,38.38%,106,76,71.70%
+stress-fresh,50,Float correction,mode/bass,40,140,15,10.71%,105,68,64.76%,114,26,22.81%,97,81,83.51%
+stress-fresh,50,Float correction,mode/piano,40,127,15,11.81%,112,75,66.96%,115,29,25.22%,104,77,74.04%
+stress-fresh,50,Float correction,mode/synth,40,119,2,1.68%,114,46,40.35%,124,15,12.10%,97,48,49.48%
+stress-fresh,50,Float correction,mode/guitar,40,125,14,11.20%,96,72,75.00%,107,35,32.71%,101,79,78.22%
+stress-fresh,50,Float correction,mode/mallet,40,110,14,12.73%,97,80,82.47%,120,45,37.50%,107,76,71.03%
+stress-fresh,50,Float correction,mode/combined,40,116,8,6.90%,113,72,63.72%,120,29,24.17%,99,63,63.64%
+stress-fresh,50,Export,all,480,1429,132,9.24%,1238,764,61.71%,1348,373,27.67%,1250,927,74.16%
+stress-fresh,50,Export,empty,240,0,0,—,0,0,—,0,0,—,0,0,—
+stress-fresh,50,Export,kit/kit,240,701,77,10.98%,604,410,67.88%,683,256,37.48%,631,417,66.09%
+stress-fresh,50,Export,mode/pizzicato,40,125,15,12.00%,100,60,60.00%,99,31,31.31%,102,83,81.37%
+stress-fresh,50,Export,active,240,1429,132,9.24%,1238,764,61.71%,1348,373,27.67%,1250,927,74.16%
+stress-fresh,50,Export,kit/brush,240,728,55,7.55%,634,354,55.84%,665,117,17.59%,619,510,82.39%
+stress-fresh,50,Export,mode/shortBow,40,123,19,15.45%,91,64,70.33%,109,36,33.03%,109,89,81.65%
+stress-fresh,50,Export,mode/tremolo,40,115,12,10.43%,96,58,60.42%,106,37,34.91%,101,81,80.20%
+stress-fresh,50,Export,mode/bowReturn,40,122,10,8.20%,110,57,51.82%,118,38,32.20%,114,87,76.32%
+stress-fresh,50,Export,mode/multiple,40,111,4,3.60%,102,50,49.02%,117,14,11.97%,113,87,76.99%
+stress-fresh,50,Export,mode/bowed,40,96,4,4.17%,102,62,60.78%,99,38,38.38%,106,76,71.70%
+stress-fresh,50,Export,mode/bass,40,140,15,10.71%,105,68,64.76%,114,26,22.81%,97,81,83.51%
+stress-fresh,50,Export,mode/piano,40,127,15,11.81%,112,75,66.96%,115,29,25.22%,104,77,74.04%
+stress-fresh,50,Export,mode/synth,40,119,2,1.68%,114,46,40.35%,124,15,12.10%,97,48,49.48%
+stress-fresh,50,Export,mode/guitar,40,125,14,11.20%,96,72,75.00%,107,35,32.71%,101,79,78.22%
+stress-fresh,50,Export,mode/mallet,40,110,14,12.73%,97,80,82.47%,120,45,37.50%,107,76,71.03%
+stress-fresh,50,Export,mode/combined,40,116,8,6.90%,113,72,63.72%,120,29,24.17%,99,63,63.64%
+stress-fresh,25,Frozen,all,480,1429,121,8.47%,1238,735,59.37%,1348,359,26.63%,1250,925,74.00%
+stress-fresh,25,Frozen,empty,240,0,0,—,0,0,—,0,0,—,0,0,—
+stress-fresh,25,Frozen,kit/kit,240,701,72,10.27%,604,395,65.40%,683,249,36.46%,631,415,65.77%
+stress-fresh,25,Frozen,mode/pizzicato,40,125,14,11.20%,100,59,59.00%,99,29,29.29%,102,83,81.37%
+stress-fresh,25,Frozen,active,240,1429,121,8.47%,1238,735,59.37%,1348,359,26.63%,1250,925,74.00%
+stress-fresh,25,Frozen,kit/brush,240,728,49,6.73%,634,340,53.63%,665,110,16.54%,619,510,82.39%
+stress-fresh,25,Frozen,mode/shortBow,40,123,17,13.82%,91,61,67.03%,109,35,32.11%,109,89,81.65%
+stress-fresh,25,Frozen,mode/tremolo,40,115,11,9.57%,96,55,57.29%,106,36,33.96%,101,81,80.20%
+stress-fresh,25,Frozen,mode/bowReturn,40,122,10,8.20%,110,53,48.18%,118,37,31.36%,114,87,76.32%
+stress-fresh,25,Frozen,mode/multiple,40,111,3,2.70%,102,43,42.16%,117,12,10.26%,113,87,76.99%
+stress-fresh,25,Frozen,mode/bowed,40,96,3,3.13%,102,61,59.80%,99,37,37.37%,106,76,71.70%
+stress-fresh,25,Frozen,mode/bass,40,140,15,10.71%,105,68,64.76%,114,25,21.93%,97,81,83.51%
+stress-fresh,25,Frozen,mode/piano,40,127,13,10.24%,112,73,65.18%,115,27,23.48%,104,77,74.04%
+stress-fresh,25,Frozen,mode/synth,40,119,2,1.68%,114,45,39.47%,124,14,11.29%,97,48,49.48%
+stress-fresh,25,Frozen,mode/guitar,40,125,13,10.40%,96,70,72.92%,107,34,31.78%,101,79,78.22%
+stress-fresh,25,Frozen,mode/mallet,40,110,13,11.82%,97,80,82.47%,120,45,37.50%,107,74,69.16%
+stress-fresh,25,Frozen,mode/combined,40,116,7,6.03%,113,67,59.29%,120,28,23.33%,99,63,63.64%
+stress-fresh,25,Float correction,all,480,1429,121,8.47%,1238,750,60.58%,1348,365,27.08%,1250,925,74.00%
+stress-fresh,25,Float correction,empty,240,0,0,—,0,0,—,0,0,—,0,0,—
+stress-fresh,25,Float correction,kit/kit,240,701,72,10.27%,604,405,67.05%,683,254,37.19%,631,415,65.77%
+stress-fresh,25,Float correction,mode/pizzicato,40,125,14,11.20%,100,60,60.00%,99,30,30.30%,102,83,81.37%
+stress-fresh,25,Float correction,active,240,1429,121,8.47%,1238,750,60.58%,1348,365,27.08%,1250,925,74.00%
+stress-fresh,25,Float correction,kit/brush,240,728,49,6.73%,634,345,54.42%,665,111,16.69%,619,510,82.39%
+stress-fresh,25,Float correction,mode/shortBow,40,123,17,13.82%,91,62,68.13%,109,36,33.03%,109,89,81.65%
+stress-fresh,25,Float correction,mode/tremolo,40,115,11,9.57%,96,56,58.33%,106,36,33.96%,101,81,80.20%
+stress-fresh,25,Float correction,mode/bowReturn,40,122,10,8.20%,110,56,50.91%,118,38,32.20%,114,87,76.32%
+stress-fresh,25,Float correction,mode/multiple,40,111,3,2.70%,102,46,45.10%,117,12,10.26%,113,87,76.99%
+stress-fresh,25,Float correction,mode/bowed,40,96,3,3.13%,102,61,59.80%,99,38,38.38%,106,76,71.70%
+stress-fresh,25,Float correction,mode/bass,40,140,15,10.71%,105,68,64.76%,114,25,21.93%,97,81,83.51%
+stress-fresh,25,Float correction,mode/piano,40,127,13,10.24%,112,74,66.07%,115,27,23.48%,104,77,74.04%
+stress-fresh,25,Float correction,mode/synth,40,119,2,1.68%,114,45,39.47%,124,14,11.29%,97,48,49.48%
+stress-fresh,25,Float correction,mode/guitar,40,125,13,10.40%,96,72,75.00%,107,35,32.71%,101,79,78.22%
+stress-fresh,25,Float correction,mode/mallet,40,110,13,11.82%,97,80,82.47%,120,45,37.50%,107,74,69.16%
+stress-fresh,25,Float correction,mode/combined,40,116,7,6.03%,113,70,61.95%,120,29,24.17%,99,63,63.64%
+stress-fresh,25,Export,all,480,1429,121,8.47%,1238,750,60.58%,1348,365,27.08%,1250,925,74.00%
+stress-fresh,25,Export,empty,240,0,0,—,0,0,—,0,0,—,0,0,—
+stress-fresh,25,Export,kit/kit,240,701,72,10.27%,604,405,67.05%,683,254,37.19%,631,415,65.77%
+stress-fresh,25,Export,mode/pizzicato,40,125,14,11.20%,100,60,60.00%,99,30,30.30%,102,83,81.37%
+stress-fresh,25,Export,active,240,1429,121,8.47%,1238,750,60.58%,1348,365,27.08%,1250,925,74.00%
+stress-fresh,25,Export,kit/brush,240,728,49,6.73%,634,345,54.42%,665,111,16.69%,619,510,82.39%
+stress-fresh,25,Export,mode/shortBow,40,123,17,13.82%,91,62,68.13%,109,36,33.03%,109,89,81.65%
+stress-fresh,25,Export,mode/tremolo,40,115,11,9.57%,96,56,58.33%,106,36,33.96%,101,81,80.20%
+stress-fresh,25,Export,mode/bowReturn,40,122,10,8.20%,110,56,50.91%,118,38,32.20%,114,87,76.32%
+stress-fresh,25,Export,mode/multiple,40,111,3,2.70%,102,46,45.10%,117,12,10.26%,113,87,76.99%
+stress-fresh,25,Export,mode/bowed,40,96,3,3.13%,102,61,59.80%,99,38,38.38%,106,76,71.70%
+stress-fresh,25,Export,mode/bass,40,140,15,10.71%,105,68,64.76%,114,25,21.93%,97,81,83.51%
+stress-fresh,25,Export,mode/piano,40,127,13,10.24%,112,74,66.07%,115,27,23.48%,104,77,74.04%
+stress-fresh,25,Export,mode/synth,40,119,2,1.68%,114,45,39.47%,124,14,11.29%,97,48,49.48%
+stress-fresh,25,Export,mode/guitar,40,125,13,10.40%,96,72,75.00%,107,35,32.71%,101,79,78.22%
+stress-fresh,25,Export,mode/mallet,40,110,13,11.82%,97,80,82.47%,120,45,37.50%,107,74,69.16%
+stress-fresh,25,Export,mode/combined,40,116,7,6.03%,113,70,61.95%,120,29,24.17%,99,63,63.64%
+stress-replica,50,Frozen,all,480,1406,170,12.09%,1216,532,43.75%,1280,446,34.84%,1236,837,67.72%
+stress-replica,50,Frozen,empty,240,0,0,—,0,0,—,0,0,—,0,0,—
+stress-replica,50,Frozen,kit/gogodze,480,1406,170,12.09%,1216,532,43.75%,1280,446,34.84%,1236,837,67.72%
+stress-replica,50,Frozen,mode/pizzicato,40,119,26,21.85%,98,49,50.00%,101,45,44.55%,101,71,70.30%
+stress-replica,50,Frozen,active,240,1406,170,12.09%,1216,532,43.75%,1280,446,34.84%,1236,837,67.72%
+stress-replica,50,Frozen,mode/shortBow,40,116,14,12.07%,122,52,42.62%,118,36,30.51%,104,71,68.27%
+stress-replica,50,Frozen,mode/tremolo,40,127,10,7.87%,111,59,53.15%,119,46,38.66%,125,95,76.00%
+stress-replica,50,Frozen,mode/bowReturn,40,112,15,13.39%,88,41,46.59%,104,32,30.77%,110,87,79.09%
+stress-replica,50,Frozen,mode/multiple,40,125,9,7.20%,91,26,28.57%,90,12,13.33%,94,63,67.02%
+stress-replica,50,Frozen,mode/bowed,40,113,10,8.85%,83,38,45.78%,101,27,26.73%,96,69,71.88%
+stress-replica,50,Frozen,mode/bass,40,122,25,20.49%,99,32,32.32%,103,53,51.46%,101,65,64.36%
+stress-replica,50,Frozen,mode/piano,40,120,18,15.00%,108,61,56.48%,104,45,43.27%,97,67,69.07%
+stress-replica,50,Frozen,mode/synth,40,115,4,3.48%,111,26,23.42%,116,20,17.24%,97,42,43.30%
+stress-replica,50,Frozen,mode/guitar,40,109,11,10.09%,93,46,49.46%,102,29,28.43%,105,66,62.86%
+stress-replica,50,Frozen,mode/mallet,40,115,16,13.91%,110,63,57.27%,111,62,55.86%,106,70,66.04%
+stress-replica,50,Frozen,mode/combined,40,113,12,10.62%,102,39,38.24%,111,39,35.14%,100,71,71.00%
+stress-replica,50,Float correction,all,480,1406,171,12.16%,1216,540,44.41%,1280,452,35.31%,1236,837,67.72%
+stress-replica,50,Float correction,empty,240,0,0,—,0,0,—,0,0,—,0,0,—
+stress-replica,50,Float correction,kit/gogodze,480,1406,171,12.16%,1216,540,44.41%,1280,452,35.31%,1236,837,67.72%
+stress-replica,50,Float correction,mode/pizzicato,40,119,26,21.85%,98,50,51.02%,101,45,44.55%,101,71,70.30%
+stress-replica,50,Float correction,active,240,1406,171,12.16%,1216,540,44.41%,1280,452,35.31%,1236,837,67.72%
+stress-replica,50,Float correction,mode/shortBow,40,116,15,12.93%,122,52,42.62%,118,37,31.36%,104,71,68.27%
+stress-replica,50,Float correction,mode/tremolo,40,127,10,7.87%,111,59,53.15%,119,47,39.50%,125,95,76.00%
+stress-replica,50,Float correction,mode/bowReturn,40,112,15,13.39%,88,41,46.59%,104,33,31.73%,110,87,79.09%
+stress-replica,50,Float correction,mode/multiple,40,125,9,7.20%,91,26,28.57%,90,12,13.33%,94,63,67.02%
+stress-replica,50,Float correction,mode/bowed,40,113,11,9.73%,83,39,46.99%,101,30,29.70%,96,69,71.88%
+stress-replica,50,Float correction,mode/bass,40,122,24,19.67%,99,35,35.35%,103,53,51.46%,101,65,64.36%
+stress-replica,50,Float correction,mode/piano,40,120,18,15.00%,108,63,58.33%,104,45,43.27%,97,67,69.07%
+stress-replica,50,Float correction,mode/synth,40,115,4,3.48%,111,26,23.42%,116,20,17.24%,97,42,43.30%
+stress-replica,50,Float correction,mode/guitar,40,109,11,10.09%,93,47,50.54%,102,29,28.43%,105,66,62.86%
+stress-replica,50,Float correction,mode/mallet,40,115,16,13.91%,110,63,57.27%,111,62,55.86%,106,70,66.04%
+stress-replica,50,Float correction,mode/combined,40,113,12,10.62%,102,39,38.24%,111,39,35.14%,100,71,71.00%
+stress-replica,50,Export,all,480,1406,171,12.16%,1216,540,44.41%,1280,452,35.31%,1236,837,67.72%
+stress-replica,50,Export,empty,240,0,0,—,0,0,—,0,0,—,0,0,—
+stress-replica,50,Export,kit/gogodze,480,1406,171,12.16%,1216,540,44.41%,1280,452,35.31%,1236,837,67.72%
+stress-replica,50,Export,mode/pizzicato,40,119,26,21.85%,98,50,51.02%,101,45,44.55%,101,71,70.30%
+stress-replica,50,Export,active,240,1406,171,12.16%,1216,540,44.41%,1280,452,35.31%,1236,837,67.72%
+stress-replica,50,Export,mode/shortBow,40,116,15,12.93%,122,52,42.62%,118,37,31.36%,104,71,68.27%
+stress-replica,50,Export,mode/tremolo,40,127,10,7.87%,111,59,53.15%,119,47,39.50%,125,95,76.00%
+stress-replica,50,Export,mode/bowReturn,40,112,15,13.39%,88,41,46.59%,104,33,31.73%,110,87,79.09%
+stress-replica,50,Export,mode/multiple,40,125,9,7.20%,91,26,28.57%,90,12,13.33%,94,63,67.02%
+stress-replica,50,Export,mode/bowed,40,113,11,9.73%,83,39,46.99%,101,30,29.70%,96,69,71.88%
+stress-replica,50,Export,mode/bass,40,122,24,19.67%,99,35,35.35%,103,53,51.46%,101,65,64.36%
+stress-replica,50,Export,mode/piano,40,120,18,15.00%,108,63,58.33%,104,45,43.27%,97,67,69.07%
+stress-replica,50,Export,mode/synth,40,115,4,3.48%,111,26,23.42%,116,20,17.24%,97,42,43.30%
+stress-replica,50,Export,mode/guitar,40,109,11,10.09%,93,47,50.54%,102,29,28.43%,105,66,62.86%
+stress-replica,50,Export,mode/mallet,40,115,16,13.91%,110,63,57.27%,111,62,55.86%,106,70,66.04%
+stress-replica,50,Export,mode/combined,40,113,12,10.62%,102,39,38.24%,111,39,35.14%,100,71,71.00%
+stress-replica,25,Frozen,all,480,1406,148,10.53%,1216,524,43.09%,1280,437,34.14%,1236,798,64.56%
+stress-replica,25,Frozen,empty,240,0,0,—,0,0,—,0,0,—,0,0,—
+stress-replica,25,Frozen,kit/gogodze,480,1406,148,10.53%,1216,524,43.09%,1280,437,34.14%,1236,798,64.56%
+stress-replica,25,Frozen,mode/pizzicato,40,119,23,19.33%,98,47,47.96%,101,43,42.57%,101,67,66.34%
+stress-replica,25,Frozen,active,240,1406,148,10.53%,1216,524,43.09%,1280,437,34.14%,1236,798,64.56%
+stress-replica,25,Frozen,mode/shortBow,40,116,11,9.48%,122,51,41.80%,118,34,28.81%,104,69,66.35%
+stress-replica,25,Frozen,mode/tremolo,40,127,7,5.51%,111,59,53.15%,119,45,37.82%,125,91,72.80%
+stress-replica,25,Frozen,mode/bowReturn,40,112,13,11.61%,88,40,45.45%,104,31,29.81%,110,82,74.55%
+stress-replica,25,Frozen,mode/multiple,40,125,7,5.60%,91,26,28.57%,90,11,12.22%,94,59,62.77%
+stress-replica,25,Frozen,mode/bowed,40,113,8,7.08%,83,37,44.58%,101,27,26.73%,96,66,68.75%
+stress-replica,25,Frozen,mode/bass,40,122,25,20.49%,99,31,31.31%,103,53,51.46%,101,61,60.40%
+stress-replica,25,Frozen,mode/piano,40,120,17,14.17%,108,61,56.48%,104,45,43.27%,97,63,64.95%
+stress-replica,25,Frozen,mode/synth,40,115,3,2.61%,111,26,23.42%,116,19,16.38%,97,41,42.27%
+stress-replica,25,Frozen,mode/guitar,40,109,10,9.17%,93,45,48.39%,102,29,28.43%,105,63,60.00%
+stress-replica,25,Frozen,mode/mallet,40,115,15,13.04%,110,62,56.36%,111,61,54.95%,106,67,63.21%
+stress-replica,25,Frozen,mode/combined,40,113,9,7.96%,102,39,38.24%,111,39,35.14%,100,69,69.00%
+stress-replica,25,Float correction,all,480,1406,147,10.46%,1216,531,43.67%,1280,441,34.45%,1236,798,64.56%
+stress-replica,25,Float correction,empty,240,0,0,—,0,0,—,0,0,—,0,0,—
+stress-replica,25,Float correction,kit/gogodze,480,1406,147,10.46%,1216,531,43.67%,1280,441,34.45%,1236,798,64.56%
+stress-replica,25,Float correction,mode/pizzicato,40,119,23,19.33%,98,48,48.98%,101,43,42.57%,101,67,66.34%
+stress-replica,25,Float correction,active,240,1406,147,10.46%,1216,531,43.67%,1280,441,34.45%,1236,798,64.56%
+stress-replica,25,Float correction,mode/shortBow,40,116,11,9.48%,122,51,41.80%,118,34,28.81%,104,69,66.35%
+stress-replica,25,Float correction,mode/tremolo,40,127,7,5.51%,111,59,53.15%,119,46,38.66%,125,91,72.80%
+stress-replica,25,Float correction,mode/bowReturn,40,112,13,11.61%,88,40,45.45%,104,32,30.77%,110,82,74.55%
+stress-replica,25,Float correction,mode/multiple,40,125,7,5.60%,91,26,28.57%,90,11,12.22%,94,59,62.77%
+stress-replica,25,Float correction,mode/bowed,40,113,8,7.08%,83,38,45.78%,101,29,28.71%,96,66,68.75%
+stress-replica,25,Float correction,mode/bass,40,122,24,19.67%,99,33,33.33%,103,53,51.46%,101,61,60.40%
+stress-replica,25,Float correction,mode/piano,40,120,17,14.17%,108,63,58.33%,104,45,43.27%,97,63,64.95%
+stress-replica,25,Float correction,mode/synth,40,115,3,2.61%,111,26,23.42%,116,19,16.38%,97,41,42.27%
+stress-replica,25,Float correction,mode/guitar,40,109,10,9.17%,93,46,49.46%,102,29,28.43%,105,63,60.00%
+stress-replica,25,Float correction,mode/mallet,40,115,15,13.04%,110,62,56.36%,111,61,54.95%,106,67,63.21%
+stress-replica,25,Float correction,mode/combined,40,113,9,7.96%,102,39,38.24%,111,39,35.14%,100,69,69.00%
+stress-replica,25,Export,all,480,1406,147,10.46%,1216,531,43.67%,1280,441,34.45%,1236,798,64.56%
+stress-replica,25,Export,empty,240,0,0,—,0,0,—,0,0,—,0,0,—
+stress-replica,25,Export,kit/gogodze,480,1406,147,10.46%,1216,531,43.67%,1280,441,34.45%,1236,798,64.56%
+stress-replica,25,Export,mode/pizzicato,40,119,23,19.33%,98,48,48.98%,101,43,42.57%,101,67,66.34%
+stress-replica,25,Export,active,240,1406,147,10.46%,1216,531,43.67%,1280,441,34.45%,1236,798,64.56%
+stress-replica,25,Export,mode/shortBow,40,116,11,9.48%,122,51,41.80%,118,34,28.81%,104,69,66.35%
+stress-replica,25,Export,mode/tremolo,40,127,7,5.51%,111,59,53.15%,119,46,38.66%,125,91,72.80%
+stress-replica,25,Export,mode/bowReturn,40,112,13,11.61%,88,40,45.45%,104,32,30.77%,110,82,74.55%
+stress-replica,25,Export,mode/multiple,40,125,7,5.60%,91,26,28.57%,90,11,12.22%,94,59,62.77%
+stress-replica,25,Export,mode/bowed,40,113,8,7.08%,83,38,45.78%,101,29,28.71%,96,66,68.75%
+stress-replica,25,Export,mode/bass,40,122,24,19.67%,99,33,33.33%,103,53,51.46%,101,61,60.40%
+stress-replica,25,Export,mode/piano,40,120,17,14.17%,108,63,58.33%,104,45,43.27%,97,63,64.95%
+stress-replica,25,Export,mode/synth,40,115,3,2.61%,111,26,23.42%,116,19,16.38%,97,41,42.27%
+stress-replica,25,Export,mode/guitar,40,109,10,9.17%,93,46,49.46%,102,29,28.43%,105,63,60.00%
+stress-replica,25,Export,mode/mallet,40,115,15,13.04%,110,62,56.36%,111,61,54.95%,106,67,63.21%
+stress-replica,25,Export,mode/combined,40,113,9,7.96%,102,39,38.24%,111,39,35.14%,100,69,69.00%
+density-replica,50,Frozen,all,224,0,0,—,409,168,41.08%,414,161,38.89%,429,256,59.67%
+density-replica,50,Frozen,empty,112,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,50,Frozen,mode/negative-3,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,50,Frozen,mode/negative-4,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,50,Frozen,mode/negative-5,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,50,Frozen,mode/negative-6,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,50,Frozen,mode/negative-7,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,50,Frozen,mode/negative-8,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,50,Frozen,mode/negative-9,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,50,Frozen,active,112,0,0,—,409,168,41.08%,414,161,38.89%,429,256,59.67%
+density-replica,50,Frozen,mode/interference-3,16,0,0,—,64,29,45.31%,59,26,44.07%,63,46,73.02%
+density-replica,50,Frozen,mode/interference-4,16,0,0,—,47,20,42.55%,65,20,30.77%,52,37,71.15%
+density-replica,50,Frozen,mode/interference-5,16,0,0,—,61,24,39.34%,60,29,48.33%,73,47,64.38%
+density-replica,50,Frozen,mode/interference-6,16,0,0,—,53,25,47.17%,59,31,52.54%,62,40,64.52%
+density-replica,50,Frozen,mode/interference-7,16,0,0,—,58,16,27.59%,58,5,8.62%,54,16,29.63%
+density-replica,50,Frozen,mode/interference-8,16,0,0,—,59,28,47.46%,56,24,42.86%,65,40,61.54%
+density-replica,50,Frozen,mode/interference-9,16,0,0,—,67,26,38.81%,57,26,45.61%,60,30,50.00%
+density-replica,50,Float correction,all,224,0,0,—,409,168,41.08%,414,162,39.13%,429,257,59.91%
+density-replica,50,Float correction,empty,112,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,50,Float correction,mode/negative-3,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,50,Float correction,mode/negative-4,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,50,Float correction,mode/negative-5,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,50,Float correction,mode/negative-6,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,50,Float correction,mode/negative-7,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,50,Float correction,mode/negative-8,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,50,Float correction,mode/negative-9,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,50,Float correction,active,112,0,0,—,409,168,41.08%,414,162,39.13%,429,257,59.91%
+density-replica,50,Float correction,mode/interference-3,16,0,0,—,64,29,45.31%,59,26,44.07%,63,46,73.02%
+density-replica,50,Float correction,mode/interference-4,16,0,0,—,47,20,42.55%,65,20,30.77%,52,37,71.15%
+density-replica,50,Float correction,mode/interference-5,16,0,0,—,61,24,39.34%,60,30,50.00%,73,47,64.38%
+density-replica,50,Float correction,mode/interference-6,16,0,0,—,53,25,47.17%,59,31,52.54%,62,40,64.52%
+density-replica,50,Float correction,mode/interference-7,16,0,0,—,58,16,27.59%,58,5,8.62%,54,16,29.63%
+density-replica,50,Float correction,mode/interference-8,16,0,0,—,59,28,47.46%,56,24,42.86%,65,41,63.08%
+density-replica,50,Float correction,mode/interference-9,16,0,0,—,67,26,38.81%,57,26,45.61%,60,30,50.00%
+density-replica,50,Export,all,224,0,0,—,409,168,41.08%,414,162,39.13%,429,257,59.91%
+density-replica,50,Export,empty,112,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,50,Export,mode/negative-3,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,50,Export,mode/negative-4,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,50,Export,mode/negative-5,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,50,Export,mode/negative-6,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,50,Export,mode/negative-7,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,50,Export,mode/negative-8,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,50,Export,mode/negative-9,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,50,Export,active,112,0,0,—,409,168,41.08%,414,162,39.13%,429,257,59.91%
+density-replica,50,Export,mode/interference-3,16,0,0,—,64,29,45.31%,59,26,44.07%,63,46,73.02%
+density-replica,50,Export,mode/interference-4,16,0,0,—,47,20,42.55%,65,20,30.77%,52,37,71.15%
+density-replica,50,Export,mode/interference-5,16,0,0,—,61,24,39.34%,60,30,50.00%,73,47,64.38%
+density-replica,50,Export,mode/interference-6,16,0,0,—,53,25,47.17%,59,31,52.54%,62,40,64.52%
+density-replica,50,Export,mode/interference-7,16,0,0,—,58,16,27.59%,58,5,8.62%,54,16,29.63%
+density-replica,50,Export,mode/interference-8,16,0,0,—,59,28,47.46%,56,24,42.86%,65,41,63.08%
+density-replica,50,Export,mode/interference-9,16,0,0,—,67,26,38.81%,57,26,45.61%,60,30,50.00%
+density-replica,25,Frozen,all,224,0,0,—,409,166,40.59%,414,160,38.65%,429,241,56.18%
+density-replica,25,Frozen,empty,112,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,25,Frozen,mode/negative-3,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,25,Frozen,mode/negative-4,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,25,Frozen,mode/negative-5,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,25,Frozen,mode/negative-6,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,25,Frozen,mode/negative-7,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,25,Frozen,mode/negative-8,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,25,Frozen,mode/negative-9,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,25,Frozen,active,112,0,0,—,409,166,40.59%,414,160,38.65%,429,241,56.18%
+density-replica,25,Frozen,mode/interference-3,16,0,0,—,64,29,45.31%,59,26,44.07%,63,42,66.67%
+density-replica,25,Frozen,mode/interference-4,16,0,0,—,47,20,42.55%,65,20,30.77%,52,32,61.54%
+density-replica,25,Frozen,mode/interference-5,16,0,0,—,61,24,39.34%,60,29,48.33%,73,46,63.01%
+density-replica,25,Frozen,mode/interference-6,16,0,0,—,53,24,45.28%,59,30,50.85%,62,38,61.29%
+density-replica,25,Frozen,mode/interference-7,16,0,0,—,58,16,27.59%,58,5,8.62%,54,15,27.78%
+density-replica,25,Frozen,mode/interference-8,16,0,0,—,59,28,47.46%,56,24,42.86%,65,39,60.00%
+density-replica,25,Frozen,mode/interference-9,16,0,0,—,67,25,37.31%,57,26,45.61%,60,29,48.33%
+density-replica,25,Float correction,all,224,0,0,—,409,166,40.59%,414,161,38.89%,429,242,56.41%
+density-replica,25,Float correction,empty,112,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,25,Float correction,mode/negative-3,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,25,Float correction,mode/negative-4,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,25,Float correction,mode/negative-5,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,25,Float correction,mode/negative-6,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,25,Float correction,mode/negative-7,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,25,Float correction,mode/negative-8,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,25,Float correction,mode/negative-9,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,25,Float correction,active,112,0,0,—,409,166,40.59%,414,161,38.89%,429,242,56.41%
+density-replica,25,Float correction,mode/interference-3,16,0,0,—,64,29,45.31%,59,26,44.07%,63,42,66.67%
+density-replica,25,Float correction,mode/interference-4,16,0,0,—,47,20,42.55%,65,20,30.77%,52,32,61.54%
+density-replica,25,Float correction,mode/interference-5,16,0,0,—,61,24,39.34%,60,30,50.00%,73,46,63.01%
+density-replica,25,Float correction,mode/interference-6,16,0,0,—,53,24,45.28%,59,30,50.85%,62,38,61.29%
+density-replica,25,Float correction,mode/interference-7,16,0,0,—,58,16,27.59%,58,5,8.62%,54,15,27.78%
+density-replica,25,Float correction,mode/interference-8,16,0,0,—,59,28,47.46%,56,24,42.86%,65,40,61.54%
+density-replica,25,Float correction,mode/interference-9,16,0,0,—,67,25,37.31%,57,26,45.61%,60,29,48.33%
+density-replica,25,Export,all,224,0,0,—,409,166,40.59%,414,161,38.89%,429,242,56.41%
+density-replica,25,Export,empty,112,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,25,Export,mode/negative-3,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,25,Export,mode/negative-4,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,25,Export,mode/negative-5,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,25,Export,mode/negative-6,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,25,Export,mode/negative-7,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,25,Export,mode/negative-8,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,25,Export,mode/negative-9,16,0,0,—,0,0,—,0,0,—,0,0,—
+density-replica,25,Export,active,112,0,0,—,409,166,40.59%,414,161,38.89%,429,242,56.41%
+density-replica,25,Export,mode/interference-3,16,0,0,—,64,29,45.31%,59,26,44.07%,63,42,66.67%
+density-replica,25,Export,mode/interference-4,16,0,0,—,47,20,42.55%,65,20,30.77%,52,32,61.54%
+density-replica,25,Export,mode/interference-5,16,0,0,—,61,24,39.34%,60,30,50.00%,73,46,63.01%
+density-replica,25,Export,mode/interference-6,16,0,0,—,53,24,45.28%,59,30,50.85%,62,38,61.29%
+density-replica,25,Export,mode/interference-7,16,0,0,—,58,16,27.59%,58,5,8.62%,54,15,27.78%
+density-replica,25,Export,mode/interference-8,16,0,0,—,59,28,47.46%,56,24,42.86%,65,40,61.54%
+density-replica,25,Export,mode/interference-9,16,0,0,—,67,25,37.31%,57,26,45.61%,60,29,48.33%

@@ -1,6 +1,6 @@
 # Sundrift · Independent and historical scores
 
-**Scoring in progress.** 9 of 11 test panels scored. · [Development results](../SCORES.md) · [Frozen decision](https://github.com/MisterBottom-png/channel4/commit/c169bc1811ce1a22e8a386d650ab2edbde20a599)
+**Scoring in progress.** 10 of 11 test panels scored. · [Development results](../SCORES.md) · [Frozen decision](https://github.com/MisterBottom-png/channel4/commit/c169bc1811ce1a22e8a386d650ab2edbde20a599)
 
 [Unseen kits and intervals](FRESH.md) · [All development trials](EXPERIMENTS.md)
 
@@ -17,6 +17,7 @@ Each row compares the 8,568-byte frozen control and the single 10,000-byte expor
 | Harder reserve | 64 | 1098 | 952 → 954 | 98.14% → 98.25% | 86.70% → 86.89% | 92.07% → 92.22% | 18 → 17 | 2.06 → 1.94 |
 | Pitched reserve | 128 | 924 | 738 → 742 | 93.54% → 93.57% | 79.87% → 80.30% | 86.16% → 86.43% | 51 | 3.34 |
 | String clips | 120 | 0 | 0 | — | — | — | 217 | 20.69 |
+| Other kits | 480 | 7379 | 3684 → 3705 | 83.50% → 83.60% | 49.93% → 50.21% | 62.49% → 62.74% | 728 → 727 | 17.38 → 17.36 |
 | Quiet repeat | 480 | 7248 | 3397 → 3411 | 88.21% → 88.16% | 46.87% → 47.06% | 61.21% → 61.37% | 454 → 458 | 10.84 → 10.93 |
 | Dense repeat | 224 | 2269 | 1149 → 1152 | 84.61% → 84.77% | 50.64% → 50.77% | 63.36% → 63.51% | 209 → 207 | 10.96 → 10.86 |
 
@@ -31,6 +32,7 @@ Each row compares the 8,568-byte frozen control and the single 10,000-byte expor
 | Harder reserve | +0.15 pp | 0.00 to 0.32 | 0 | 18 → 17 | 0 | 1 | 2 | 0 |
 | Pitched reserve | +0.27 pp | 0.06 to 0.51 | 7 | 44 | 0 | 0 | 4 | 0 |
 | String clips | — | — | 217 | 0 | 2 | 2 | 0 | 0 |
+| Other kits | +0.25 pp | 0.14 to 0.36 | 240 → 236 | 488 → 491 | 11 | 12 | 22 | 1 |
 | Quiet repeat | +0.15 pp | 0.05 to 0.27 | 50 → 49 | 404 → 409 | 11 | 7 | 15 | 1 |
 | Dense repeat | +0.15 pp | -0.03 to 0.34 | 27 | 182 → 180 | 2 | 4 | 4 | 1 |
 
@@ -59,6 +61,9 @@ Each row compares the 8,568-byte frozen control and the single 10,000-byte expor
 | String clips | Kick | — | 0.00% | — | 161 | 2 | 2 | 0 | 0 |
 | String clips | Snare | — | 0.00% | — | 45 | 0 | 0 | 0 | 0 |
 | String clips | Cymbal | — | 0.00% | — | 11 | 0 | 0 | 0 | 0 |
+| Other kits | Kick | 1240/2055 · 60.34% → 1256/2055 · 61.12% | 70.57% → 70.88% | 65.06% → 65.64% | 517 → 516 | 8 | 9 | 16 | 0 |
+| Other kits | Snare | 895/3333 · 26.85% → 900/3333 · 27.00% | 90.86% → 91.09% | 41.45% → 41.66% | 90 → 88 | 1 | 3 | 6 | 1 |
+| Other kits | Cymbal | 1549/1991 · 77.80% | 92.75% → 92.64% | 84.62% → 84.58% | 121 → 123 | 2 | 0 | 0 | 0 |
 | Quiet repeat | Kick | 897/2023 · 44.34% → 906/2023 · 44.78% | 84.46% → 84.83% | 58.15% → 58.62% | 165 → 162 | 1 | 4 | 9 | 0 |
 | Quiet repeat | Snare | 1059/3231 · 32.78% → 1064/3231 · 32.93% | 82.99% → 82.61% | 46.99% → 47.09% | 217 → 224 | 10 | 3 | 6 | 1 |
 | Quiet repeat | Cymbal | 1441/1994 · 72.27% | 95.24% | 82.18% | 72 | 0 | 0 | 0 | 0 |
@@ -77,6 +82,7 @@ Each row compares the 8,568-byte frozen control and the single 10,000-byte expor
 | Harder reserve | 64 | 1098 | 952 → 954 | 98.14% → 98.25% | 86.70% → 86.89% | 92.07% → 92.22% | 18 → 17 | 2.06 → 1.94 |
 | Pitched reserve | 128 | 924 | 738 → 742 | 93.54% → 93.57% | 79.87% → 80.30% | 86.16% → 86.43% | 51 | 3.34 |
 | String clips | 120 | 0 | 0 | — | — | — | 217 | 20.69 |
+| Other kits | 480 | 7379 | 3642 → 3663 | 82.55% → 82.65% | 49.36% → 49.64% | 61.78% → 62.03% | 770 → 769 | 18.38 → 18.36 |
 | Quiet repeat | 480 | 7248 | 3297 → 3308 | 85.61% → 85.50% | 45.49% → 45.64% | 59.41% → 59.51% | 554 → 561 | 13.22 → 13.39 |
 | Dense repeat | 224 | 2269 | 1124 → 1128 | 82.77% → 83.00% | 49.54% → 49.71% | 61.98% → 62.18% | 234 → 231 | 12.27 → 12.11 |
 
@@ -91,6 +97,7 @@ Each row compares the 8,568-byte frozen control and the single 10,000-byte expor
 | Harder reserve | +0.15 pp | 0.00 to 0.32 | 0 | 18 → 17 | 0 | 1 | 2 | 0 |
 | Pitched reserve | +0.27 pp | 0.06 to 0.51 | 7 | 44 | 0 | 0 | 4 | 0 |
 | String clips | — | — | 217 | 0 | 2 | 2 | 0 | 0 |
+| Other kits | +0.25 pp | 0.15 to 0.36 | 240 → 236 | 530 → 533 | 12 | 13 | 21 | 0 |
 | Quiet repeat | +0.1 pp | 0.01 to 0.20 | 50 → 49 | 504 → 512 | 14 | 7 | 12 | 1 |
 | Dense repeat | +0.2 pp | 0.05 to 0.39 | 27 | 207 → 204 | 2 | 5 | 4 | 0 |
 
@@ -119,6 +126,9 @@ Each row compares the 8,568-byte frozen control and the single 10,000-byte expor
 | String clips | Kick | — | 0.00% | — | 161 | 2 | 2 | 0 | 0 |
 | String clips | Snare | — | 0.00% | — | 45 | 0 | 0 | 0 | 0 |
 | String clips | Cymbal | — | 0.00% | — | 11 | 0 | 0 | 0 | 0 |
+| Other kits | Kick | 1223/2055 · 59.51% → 1238/2055 · 60.24% | 69.61% → 69.86% | 64.17% → 64.70% | 534 | 9 | 9 | 15 | 0 |
+| Other kits | Snare | 873/3333 · 26.19% → 879/3333 · 26.37% | 88.63% → 88.97% | 40.44% → 40.69% | 112 → 109 | 1 | 4 | 6 | 0 |
+| Other kits | Cymbal | 1546/1991 · 77.65% | 92.57% → 92.46% | 84.46% → 84.41% | 124 → 126 | 2 | 0 | 0 | 0 |
 | Quiet repeat | Kick | 885/2023 · 43.75% → 893/2023 · 44.14% | 83.33% → 83.61% | 57.37% → 57.78% | 177 → 175 | 2 | 4 | 8 | 0 |
 | Quiet repeat | Snare | 1033/3231 · 31.97% → 1036/3231 · 32.06% | 80.96% → 80.43% | 45.84% → 45.85% | 243 → 252 | 12 | 3 | 4 | 1 |
 | Quiet repeat | Cymbal | 1379/1994 · 69.16% | 91.14% | 78.64% | 134 | 0 | 0 | 0 | 0 |
@@ -143,6 +153,19 @@ The 1,080-case result gained five true kicks but lost one true cymbal. It introd
 
 The 540 panel labels 90 clips by trial type. Only three time neighborhoods actually contain all three drum families. In contrast all 72 tagged triples in the 1,080 panel have a kick, snare and cymbal. A complete triple can match on several nearby proposals. Same tick requires the identical timestamp for all three matches.
 
+## Quiet hits on the repeat panels
+
+The one-hit gain on the repeated development kit did not transfer to the earlier reserve kits. The brush group instead lost one quiet contact. The two earlier kits here are separate from the newly tested DRS and Muldjord sessions.
+
+| Panel | Kit | Clips | Soft strikes | Found | Recall | Drumless FP | Active FP | Active FP change K / S / C |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Quiet repeat | All | 480 | 1406 | 170 → 171 | 12.09% → 12.16% | 50 → 49 | 404 → 409 | -2 / 7 / 0 |
+| Other kits | All | 480 | 1429 | 133 → 132 | 9.31% → 9.24% | 240 → 236 | 488 → 491 | 3 / -2 / 2 |
+| Other kits | Kit | 240 | 701 | 77 | 10.98% | 120 → 117 | 232 → 238 | 4 / 0 / 2 |
+| Other kits | Brush | 240 | 728 | 56 → 55 | 7.69% → 7.55% | 120 → 119 | 256 → 253 | -1 / -2 / 0 |
+
+The panel with 120 short string clips retained its total of 217 false calls. Two new false kicks replaced two others at ±50 ms. These are independent of the [75 full recordings](VETO.md).
+
 ## Reading the numbers
 
 A false call is a detection left after class-specific one-to-one matching of the full clip. FP changes compare unmatched calls of the same family within the same tolerance. A changed timestamp inside that window may remain paired. A gained or lost hit compares the reference match, independently of false alarms. A dash marks recall and F1 when a panel has no positive labels. Durations use seconds and rates use false calls per minute.
@@ -153,4 +176,4 @@ All files are anonymous. Frozen and Export are the official comparison. Float co
 
 [Panels, timings and class rates](transfer-panels.csv) · [Paired uncertainty](transfer-deltas.csv) · [All class changes](transfer-changes.csv) · [Per clip](transfer-clips.csv) · [Quantization differences](transfer-quantization.csv)
 
-[Where hits were lost](transfer-causes.csv) · [Candidate capacity](transfer-capacity.csv) · [Three-way contacts](transfer-triples.csv) · [Groups](transfer-groups.csv) · [Recall slices](transfer-subsets.csv) · [Machine-readable results](transfer.json.gz)
+[Where hits were lost](transfer-causes.csv) · [Candidate capacity](transfer-capacity.csv) · [Three-way contacts](transfer-triples.csv) · [Groups](transfer-groups.csv) · [Recall slices](transfer-subsets.csv) · [Quiet and concurrent hits in each group](transfer-overlaps.csv) · [Machine-readable results](transfer.json.gz)

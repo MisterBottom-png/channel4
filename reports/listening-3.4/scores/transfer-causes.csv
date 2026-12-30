@@ -419,6 +419,66 @@ strings-fresh,25,Export,quiet,Snare,0,0,0,0,0,0,0,0,—
 strings-fresh,25,Export,all,Cymbal,0,0,0,0,0,0,0,0,—
 strings-fresh,25,Export,concurrent,Cymbal,0,0,0,0,0,0,0,0,—
 strings-fresh,25,Export,three-way,Cymbal,0,0,0,0,0,0,0,0,—
+stress-fresh,50,Frozen,all,Kick,2055,0,0,284,528,3,0,1240,60.34%
+stress-fresh,50,Frozen,concurrent,Kick,1238,0,0,158,331,1,0,748,60.42%
+stress-fresh,50,Frozen,three-way,Kick,28,0,0,5,4,0,0,19,67.86%
+stress-fresh,50,Frozen,all,Snare,3333,50,0,1036,1341,9,2,895,26.85%
+stress-fresh,50,Frozen,concurrent,Snare,1348,2,0,352,626,0,1,367,27.23%
+stress-fresh,50,Frozen,three-way,Snare,28,0,0,15,12,0,1,0,0.00%
+stress-fresh,50,Frozen,quiet,Snare,1429,50,0,689,546,9,2,133,9.31%
+stress-fresh,50,Frozen,all,Cymbal,1991,0,0,190,252,0,0,1549,77.80%
+stress-fresh,50,Frozen,concurrent,Cymbal,1250,0,0,140,183,0,0,927,74.16%
+stress-fresh,50,Frozen,three-way,Cymbal,28,0,0,6,5,0,0,17,60.71%
+stress-fresh,50,Float correction,all,Kick,2055,0,0,283,513,3,0,1256,61.12%
+stress-fresh,50,Float correction,concurrent,Kick,1238,0,0,156,317,1,0,764,61.71%
+stress-fresh,50,Float correction,three-way,Kick,28,0,0,5,4,0,0,19,67.86%
+stress-fresh,50,Float correction,all,Snare,3333,50,0,1037,1335,9,2,900,27.00%
+stress-fresh,50,Float correction,concurrent,Snare,1348,2,0,352,620,0,1,373,27.67%
+stress-fresh,50,Float correction,three-way,Snare,28,0,0,15,12,0,1,0,0.00%
+stress-fresh,50,Float correction,quiet,Snare,1429,50,0,690,546,9,2,132,9.24%
+stress-fresh,50,Float correction,all,Cymbal,1991,0,0,190,252,0,0,1549,77.80%
+stress-fresh,50,Float correction,concurrent,Cymbal,1250,0,0,140,183,0,0,927,74.16%
+stress-fresh,50,Float correction,three-way,Cymbal,28,0,0,6,5,0,0,17,60.71%
+stress-fresh,50,Export,all,Kick,2055,0,0,283,513,3,0,1256,61.12%
+stress-fresh,50,Export,concurrent,Kick,1238,0,0,156,317,1,0,764,61.71%
+stress-fresh,50,Export,three-way,Kick,28,0,0,5,4,0,0,19,67.86%
+stress-fresh,50,Export,all,Snare,3333,50,0,1037,1335,9,2,900,27.00%
+stress-fresh,50,Export,concurrent,Snare,1348,2,0,352,620,0,1,373,27.67%
+stress-fresh,50,Export,three-way,Snare,28,0,0,15,12,0,1,0,0.00%
+stress-fresh,50,Export,quiet,Snare,1429,50,0,690,546,9,2,132,9.24%
+stress-fresh,50,Export,all,Cymbal,1991,0,0,190,252,0,0,1549,77.80%
+stress-fresh,50,Export,concurrent,Cymbal,1250,0,0,140,183,0,0,927,74.16%
+stress-fresh,50,Export,three-way,Cymbal,28,0,0,6,5,0,0,17,60.71%
+stress-fresh,25,Frozen,all,Kick,2055,4,0,320,498,10,0,1223,59.51%
+stress-fresh,25,Frozen,concurrent,Kick,1238,2,0,177,316,8,0,735,59.37%
+stress-fresh,25,Frozen,three-way,Kick,28,0,0,6,3,0,0,19,67.86%
+stress-fresh,25,Frozen,all,Snare,3333,134,0,1088,1236,2,0,873,26.19%
+stress-fresh,25,Frozen,concurrent,Snare,1348,10,0,388,590,1,0,359,26.63%
+stress-fresh,25,Frozen,three-way,Snare,28,1,0,19,8,0,0,0,0.00%
+stress-fresh,25,Frozen,quiet,Snare,1429,131,0,716,461,0,0,121,8.47%
+stress-fresh,25,Frozen,all,Cymbal,1991,1,0,191,252,1,0,1546,77.65%
+stress-fresh,25,Frozen,concurrent,Cymbal,1250,0,0,141,183,1,0,925,74.00%
+stress-fresh,25,Frozen,three-way,Cymbal,28,0,0,6,5,0,0,17,60.71%
+stress-fresh,25,Float correction,all,Kick,2055,4,0,319,484,10,0,1238,60.24%
+stress-fresh,25,Float correction,concurrent,Kick,1238,2,0,175,303,8,0,750,60.58%
+stress-fresh,25,Float correction,three-way,Kick,28,0,0,6,3,0,0,19,67.86%
+stress-fresh,25,Float correction,all,Snare,3333,134,0,1089,1229,2,0,879,26.37%
+stress-fresh,25,Float correction,concurrent,Snare,1348,10,0,388,584,1,0,365,27.08%
+stress-fresh,25,Float correction,three-way,Snare,28,1,0,19,8,0,0,0,0.00%
+stress-fresh,25,Float correction,quiet,Snare,1429,131,0,717,460,0,0,121,8.47%
+stress-fresh,25,Float correction,all,Cymbal,1991,1,0,191,252,1,0,1546,77.65%
+stress-fresh,25,Float correction,concurrent,Cymbal,1250,0,0,141,183,1,0,925,74.00%
+stress-fresh,25,Float correction,three-way,Cymbal,28,0,0,6,5,0,0,17,60.71%
+stress-fresh,25,Export,all,Kick,2055,4,0,319,484,10,0,1238,60.24%
+stress-fresh,25,Export,concurrent,Kick,1238,2,0,175,303,8,0,750,60.58%
+stress-fresh,25,Export,three-way,Kick,28,0,0,6,3,0,0,19,67.86%
+stress-fresh,25,Export,all,Snare,3333,134,0,1089,1229,2,0,879,26.37%
+stress-fresh,25,Export,concurrent,Snare,1348,10,0,388,584,1,0,365,27.08%
+stress-fresh,25,Export,three-way,Snare,28,1,0,19,8,0,0,0,0.00%
+stress-fresh,25,Export,quiet,Snare,1429,131,0,717,460,0,0,121,8.47%
+stress-fresh,25,Export,all,Cymbal,1991,1,0,191,252,1,0,1546,77.65%
+stress-fresh,25,Export,concurrent,Cymbal,1250,0,0,141,183,1,0,925,74.00%
+stress-fresh,25,Export,three-way,Cymbal,28,0,0,6,5,0,0,17,60.71%
 stress-replica,50,Frozen,all,Kick,2023,2,0,437,687,0,0,897,44.34%
 stress-replica,50,Frozen,concurrent,Kick,1216,2,0,291,391,0,0,532,43.75%
 stress-replica,50,Frozen,three-way,Kick,24,0,0,4,13,0,0,7,29.17%
