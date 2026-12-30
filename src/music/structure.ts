@@ -1,4 +1,8 @@
 import { lockAt, type Timing } from './timing.ts'
+import type { ContextPrediction } from './form-context.ts'
+import type { recurrence } from './recurrence.ts'
+import type { Rest } from './entrances.ts'
+import { local, portion, type Changes } from './changes.ts'
 import { harmonicChanges } from './infill.ts'
 import { clamp, lerp } from '../math.ts'
 import { average, HZ, indexAt, mean, peak, percentile } from './curves.ts'
@@ -17,6 +21,13 @@ export interface Passage {
   sparkle:number
   launch:boolean
   novelty:number
+}
+
+export interface ArrangementEvidence {
+  proposal?:ContextPrediction
+  recurrence?:ReturnType<typeof recurrence>
+  changes?:Changes
+  rests?:Rest[]
 }
 
 export interface Phrase {
@@ -352,14 +363,48 @@ function landmarks(p:Pulse,m:Measures,timing:Timing,duration:number){
   })
   return {p:{...p,beats,tempo:keep},m:{...m,bars,downbeats:Float32Array.from(bars,b=>b.start)}}
 }
-export function structure(f:Features,c:Context,p:Pulse,m:Measures,learned=false,timing?:Timing) {
+export function structure(f:Features,c:Context,p:Pulse,m:Measures,learned=false,timing?:Timing,evidence?:ArrangementEvidence) {
   if(timing&&timing.beatWeight.some(v=>v<.999)){
     const timeline=landmarks(p,m,timing,f.duration)
     p=timeline.p
     m=timeline.m
   }
-  const pattern=form(f,c,m)
+  const pattern=form(f,c,m,evidence?.recurrence)
   const {borders,cues}=arrangement(f,c,p,m,pattern,timing)
+  const dynamics=evidence?.changes
+  // A true gap has support in raw RMS, not just a valley in a smoothed
+  // energy curve. Recover the first sounding sample interval and keep
+  // its original time, even when a short fill preceded the interruption.
+  const reentries=new Set<number>()
+  if(dynamics)for(const rest of evidence?.rests??[]){
+    if(rest.reason!=='silence'||rest.start<1.46||rest.end<4.4||rest.end>f.duration-5.3)continue
+    let at=Math.round(rest.end*HZ)
+    while(at<f.onset.length-1&&at/HZ<rest.end+.48&&f.loudness[at]<.04)at++
+    const t=at/HZ
+    const weight=average(f.energy,t+.3,t+2.25),low=average(f.bass,t+.3,t+2.25)
+    const impact=peak(f.onset,t,.024,.088)
+    const ongoing=portion(dynamics.density,t+.31,t+2.4)
+    if(weight<.28||low<.18||impact<.29||ongoing<.048||local(dynamics.recovery,rest.end)<.47)continue
+    // A held tone alone is a recovery, not an instruction to jump.
+    if(peak(f.onset,t+1.13,.77,.96)<.18)continue
+    const prior=borders.find(b=>Math.abs(b.start-t)<2.33)
+    if(prior&&prior.start<.1||borders.some(b=>b!==prior&&Math.abs(t-b.start)<2.33))continue
+    const change=clamp(.54*weight+.32*low+.27*impact)
+    const entry=prior??{start:t,novelty:0,boost:0,fall:0,rank:0}
+    if(!prior)borders.push(entry)
+    const old=entry.start
+    entry.start=t
+    entry.boost=Math.max(entry.boost,change)
+    entry.novelty=Math.max(entry.novelty,.72)
+    entry.rank=Math.max(entry.rank,change)
+    const arrival=cues.find(x=>x.kind==='arrival'&&Math.abs(x.time-old)<.16)
+    const cue={time:t,kind:'arrival' as const,strength:change,prepare:Math.max(0,t-3.5)}
+    if(arrival)Object.assign(arrival,cue)
+    else cues.push(cue)
+    reentries.add(t)
+  }
+  borders.sort((a,b)=>a.start-b.start)
+  cues.sort((a,b)=>a.time-b.time)
   const eligible:number[]=[]
   const sections:Passage[]=borders.map((entry,i)=>{
     const start=entry.start,end=borders[i+1]?.start??f.duration
@@ -369,7 +414,10 @@ export function structure(f:Features,c:Context,p:Pulse,m:Measures,learned=false,
     const launch=i>0&&start>4.38&&f.duration-start>5.28&&
       entry.boost>.28&&energy>.34&&(.67*power+.33*punch>.078||punch>.22)&&
       (entry.novelty>.55||entry.boost>.53)
-    if(launch)eligible.push(i)
+    const sustained=average(f.energy,start+.48,start+2.22)>.14
+    const support=!dynamics||sustained&&local(dynamics.gain,start)<.52&&
+      (local(dynamics.arrival,start)>.18||local(dynamics.texture,start)>.36)
+    if((launch&&support)||reentries.has(start))eligible.push(i)
     return {start,end,energy,bass,sparkle,launch:false,novelty:entry.novelty,label:''}
   })
   const priority=(i:number)=>borders[i].boost+.19*borders[i].rank
@@ -383,7 +431,7 @@ export function structure(f:Features,c:Context,p:Pulse,m:Measures,learned=false,
   labelPassages(sections,c)
   // Returning harmony can clarify an internal phrase. Keep these cues
   // separate from launches, changes in instrumentation and releases.
-  const proposals=learned ? harmonicChanges(f,m,sections) : []
+  const proposals=learned ? harmonicChanges(f,m,sections,evidence?.proposal) : []
   const harmonic=new Map(proposals.map(q=>[q.time,q.probability]))
   const phrases=sections.flatMap((s,i)=>phrasesFor(s,i,f,c,p,m,pattern,harmonic))
   const anticipation=new Float32Array(f.onset.length)

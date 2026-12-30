@@ -1,3 +1,4 @@
+import { run } from './pass.ts'
 import { clamp, lerp } from '../math.ts'
 import { percentile } from './curves.ts'
 
@@ -7,6 +8,9 @@ import { percentile } from './curves.ts'
 const STEP=.25
 const length=12
 export function recurrence(chroma:Float32Array,rate:number){
+  return run(recurrenceSteps(chroma,rate))
+}
+export function* recurrenceSteps(chroma:Float32Array,rate:number){
   const n=Math.max(1,Math.ceil(chroma.length/(rate*length*STEP)))
   const data=new Float32Array(n*length)
   const sums=new Float64Array((n+1)*length)
@@ -49,7 +53,9 @@ export function recurrence(chroma:Float32Array,rate:number){
   }
   const diag=new Float32Array(n+1)
   const raw=new Float32Array(n)
-  for(let lag=18;lag<Math.min(n-9,672);lag++){
+  const end=Math.min(n-9,672)
+  for(let lag=18;lag<end;lag++){
+    if(lag%Math.max(1,Math.floor(18000/n))===0)yield lag/end
     const size=n-lag
     for(let i=0;i<size;i++){
       let dot=0

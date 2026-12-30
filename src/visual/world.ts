@@ -30,7 +30,9 @@ export const coasts=Object.keys(biomes) as Coast[]
 function signature(c:Chart){
   const high=mean(c.sparkle),low=mean(c.bass),volume=mean(c.energy)
   const edge=mean(c.roughness),light=mean(c.centroid)
-  const voice=mean(c.voicing),pulse=mean(c.onset)
+  // Preserve the established coast identity when a better local lead
+  // estimate disagrees with the original long-term spectral signature.
+  const voice=c.listening?.signatureVoice??mean(c.voicing),pulse=mean(c.onset)
   const summary=tempoSummary(c)
   const rhythm=clamp(.65*smooth(.06,.232,pulse)+.35*smooth(.1,.48,mean(c.flux)))
   const speed=lerp(rhythm,smooth(79,180,summary.bpm),summary.fraction)

@@ -1,7 +1,7 @@
 import { run, stage } from './music/pass.ts'
 import type { Plan } from './terrain.ts'
 import { clamp, lerp, smooth } from './math.ts'
-import { indexAt, sample } from './music/curves.ts'
+import { indexAt, sample, mean } from './music/curves.ts'
 import type { Air } from './music/tiles.ts'
 import { peakBank } from './music/peaks.ts'
 import { layerSteps } from './music/layers.ts'
@@ -13,7 +13,7 @@ import { pulseSteps } from './music/pulse.ts'
 import { listening } from './music/listening.ts'
 import { gridSteps } from './music/entrances.ts'
 import { beatMix, beatShape, expressivePulse, lockAt, timingMode } from './music/timing.ts'
-import { structure } from './music/structure.ts'
+import { interpretSteps } from './music/interpret.ts'
 
 export { HZ, sample, average } from './music/curves.ts'
 export type { Passage, Phrase, Cue } from './music/structure.ts'
@@ -34,13 +34,12 @@ export function* analysisSteps(pcm:Float32Array,rate:number,evidence?:Evidence,a
   const c=context(f)
   const {p,m,timing,rests,decisions}=yield* stage(gridSteps(f,c,raw,choice,evidence,expressive),.74,.86)
   const path=decisions.some(d=>d.reason==='supported guide'||d.reason==='bar subdivision'||d.reason==='anchored pairs')?'fusion':choice.path
-  const s=structure(expressive,c,p,m,!!evidence,timing)
-  yield .96
+  const {s,story}=yield* stage(interpretSteps(expressive,c,p,m,timing,rests,sound,!!evidence),.86,.98)
   const {duration,seed,energy,bass,mids,sparkle,centroid,roughness,onset,spectrum,flux,
     chroma,register,voicing,contour}=expressive
   return {duration,seed,energy,bass,mids,sparkle,centroid,roughness,onset,spectrum,flux,
     chroma,register,voicing,contour,...p,...m,...s,...timing,
-    listening:{...listening(f,raw,p,m,timing,rests,evidence),layers:sound},
+    listening:{...listening(f,raw,p,m,timing,rests,evidence),layers:sound,story,signatureVoice:mean(f.voicing)},
     tracking:{path,quality,agreement,neural:!!evidence,decisions,
       supportedBeats:guide?.times??new Float32Array(0),supportedBars:guide?.downbeats??new Float32Array(0)}}
 }

@@ -9,8 +9,7 @@ import { recurrence } from './recurrence.ts'
 /** Find a plausible repetition period in whole bars by folding the observed
  * novelty onto each candidate cycle. This is a soft prior: enough independent
  * changes have to agree. A meter change or unmetered passage can abstain. */
-export function form(f:Features,c:Context,m:Measures){
-  const r=recurrence(f.chroma,SPECTRA_PER_SECOND)
+export function form(f:Features,c:Context,m:Measures,r=recurrence(f.chroma,SPECTRA_PER_SECOND)){
   const {bars}=m
   const n=bars.length
   const barScores=bars.map(({start:t})=>{
