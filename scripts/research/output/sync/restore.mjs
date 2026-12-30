@@ -22,6 +22,7 @@ assert.equal(list.length,data.count)
 // archive and all published checksums can stay immutable.
 const extra=JSON.parse(gunzipSync(file(join(root,'scripts/research/output/sync/original-files.gz'))))
 Object.assign(extra,JSON.parse(gunzipSync(file(join(root,'scripts/research/output/sync/legacy-3.gz')))))
+Object.assign(extra,JSON.parse(gunzipSync(file(join(root,'scripts/research/output/sync/legacy-34.gz')))))
 const load=([name,item])=>{
   assert.ok(!isAbsolute(name)&&!name.split(/[\\/]/).some(s=>s==='.'||s==='..'||s===''))
   // Historical Blender rigs and board meshes can differ in newer releases.
