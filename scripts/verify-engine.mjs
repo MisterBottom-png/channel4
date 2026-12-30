@@ -3,6 +3,10 @@
 import {readFileSync as file} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {strict as assert} from 'node:assert'
+import {hitPolicy,harmonicPolicy,legacyPolicy} from '../src/music/model-policy.ts'
+import {activityModel} from '../src/music/recognition.ts'
+import {unpackForm} from '../src/music/form-context.ts'
+import {parameters} from '../src/music/integrity.ts'
 const sha=data=>createHash('sha256').update(data).digest('hex')
 const digest=path=>sha(file(path))
 const json=path=>JSON.parse(file(path))
@@ -33,6 +37,25 @@ export function verifyEngine(){
   const weights=Buffer.from(hits.data,'base64')
   assert.equal(sha(weights),hits.digest)
   assert.equal(weights.length,1266)
+  assert.ok(hitPolicy(hits),'Unknown attack operating points')
+  parameters(hits.data,hits.digest,633)
+  const legacy=json('engine/structure.json')
+  assert.ok(legacyPolicy(legacy),'Invalid section operating point')
+  unpackForm(legacy)
+  assert.ok(harmonicPolicy(json('src/music/boundary.json')),'Changed harmonic block model')
+  const family=json('engine/family.json')
+  assert.equal(family.version,1)
+  assert.equal(family.weights.length,30)
+  const raw=Buffer.alloc(120)
+  for(const [i,x] of family.weights.entries()){
+    assert.ok(Number.isFinite(x))
+    raw.writeFloatLE(x,4*i)
+  }
+  assert.equal(sha(raw),family.digest)
+  const activity=json('engine/instruments.json')
+  assert.equal(digest('engine/timbre.wasm'),activity.model.kernel)
+  assert.deepEqual(Buffer.from(activity.model.program,'base64'),file('engine/timbre.wasm'))
+  activityModel(activity,true)
   return proof
 }
 
@@ -58,6 +81,23 @@ export function models(){
     asset('src/music/boundary.json','Harmonic block change proposal','41 change features at 4 Hz','Decimal JSON loaded into Float32',
       {parameters:'Project model',training:'McGill Billboard CC0 numeric descriptors and block times, scripts/research/structure/PROTOCOL.md',
        frontend:digest('src/music/form-input.ts')}),
+    asset('engine/timbre.wasm','Embedded SIMD matrix products with an equivalent scalar path','Signed byte vectors, zero padded tiles','Signed INT8 products with Int32 sums',
+      {source:digest('engine/timbre.c'),frontend:digest('src/music/matrix.ts'),container:'engine/instruments.json'}),
+    asset('engine/instruments.json','Mixed activity and four conditional line estimates. Diagnostic voice scores only.',
+      '25 Hz, 56 shared observations plus 32 per line, up to 4 lines','9,841 parameters, signed INT8 convolutions with per-output Float32 scale and bias',
+      {parameters:'Project model',source:digest('scripts/research/listening/fit_timbre.py'),checkpoint:'z-bank',
+       training:'Generated signal controls and CC0 isolated sounds. See ARRANGEMENT.md. No commercial recording or test-bank training.',
+       credit:'Sundrift, Versilian Studios VSCO 2 CE and FreePats isolated samples (CC0). No sample bank included.',
+       frontend:digest('src/music/color.ts'),preprocessing:digest('src/music/field.ts')}),
+    asset('engine/structure.json','Harmonic block and seven-way function estimates','69 harmonic and recurrence features at 4 Hz',
+      'Fused kernels, FP16 expanded to Float32',
+      {parameters:'Project model',source:digest('scripts/research/listening/fit-form.py'),
+       training:'510 McGill Billboard CC0 matrices with boundary and function labels. FORM.md partitions.',
+       frontend:digest('src/music/form-input.ts')}),
+    asset('engine/family.json','Repeated-material agreement','29 pair contrasts and an intercept','Float32',
+      {parameters:'Project model',source:digest('scripts/research/listening/fit-family.mjs'),
+       training:'McGill Billboard CC0 training partition, supplied repeated-group labels and descriptors only.',
+       frontend:digest('src/music/association.ts')}),
     asset('engine/hits.json','Impact, strike and tick support. No instrument identity.','41 features per candidate on 5 ms centres','1266 raw bytes, little-endian FP16, Float32 parameters and JS number accumulation',
       {parameters:'Project model',source:digest('scripts/research/listening/fit.py'),
        training:'Sundrift nonmusical generated controls only. See scripts/research/listening/STUDENT.md',
@@ -67,5 +107,7 @@ export function models(){
 export const credits=`Sundrift offline analysis
 Beat This! small0 by Foscarin, Schlüter and Widmer. Code and published weights under MIT.
 The training recordings are not part of this package. The built-in recordings were made for Sundrift with Sound.
-The harmonic change detector used CC0 McGill Billboard numeric descriptors and times.
+Harmonic changes, function and recurrence models used CC0 McGill Billboard numeric descriptors and labels.
+The activity model used generated signals and CC0 isolated sounds from Versilian Studios VSCO 2 CE and FreePats.
+No sample banks, test recordings or user data are included.
 The transient head used Sundrift generated signal controls. No imported recordings were used to fit it.`

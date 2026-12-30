@@ -37,6 +37,7 @@ test('Local transient weights reject truncation, corruption and nonfinite thresh
   assert.throws(()=>unpackHead({...head,data:head.data.slice(4)}))
   assert.throws(()=>unpackHead({...head,data:(head.data[0]==='A'?'B':'A')+head.data.slice(1)}))
   assert.throws(()=>unpackHead({...head,thresholds:[0,1,NaN]}))
+  assert.throws(()=>unpackHead({...head,thresholds:head.thresholds.map(v=>v-.02)}))
   const rows=Array.from({length:45},(_,i)=>({frame:i*4,values:Float32Array.from({length:41},(_,k)=>.15+.5*Math.sin(i+k))}))
   const reference=new Float16Array(Buffer.from(head.data,'base64').toJSON().data.length/2)
   new Uint8Array(reference.buffer).set(Buffer.from(head.data,'base64'))

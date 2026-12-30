@@ -1,3 +1,4 @@
+import { legacyPolicy } from './model-policy.ts'
 import packed from '../../engine/structure.json' with {type:'json'}
 import family from '../../engine/family.json' with {type:'json'}
 import { checksum } from './integrity.ts'
@@ -12,7 +13,7 @@ let association:Float32Array|null|undefined
  * a previous recording is ever retained here. */
 export function localForm(){
   if(memo===undefined){
-    try{memo=unpackForm(packed)}catch{memo=null}
+    try{memo=legacyPolicy(packed)?unpackForm(packed):null}catch{memo=null}
   }
   return memo
 }

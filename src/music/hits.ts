@@ -1,3 +1,4 @@
+import { hitPolicy } from './model-policy.ts'
 import { parameters } from './integrity.ts'
 import { run, stage } from './pass.ts'
 import packed from '../../engine/hits.json' with {type:'json'}
@@ -9,7 +10,7 @@ import { classify, transientSteps, type OnsetInput } from './transients.ts'
  * Do not turn them into timing windows or competitive bonuses. */
 export function unpackHead(model:typeof packed){
   if(model.version!==1||model.width!==14||model.outputs!==3||
-    !model.thresholds.every(x=>Number.isFinite(x)&&x>.05&&x<1)||model.thresholds.length!==3)throw Error('Invalid local transient model')
+    !model.thresholds.every(x=>Number.isFinite(x)&&x>.05&&x<1)||model.thresholds.length!==3||!hitPolicy(model))throw Error('Invalid local transient model')
   return parameters(model.data,model.digest,633)
 }
 let cached:ReturnType<typeof transientHead>|null|undefined
