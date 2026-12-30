@@ -1,0 +1,7 @@
+ms,before,after,completeDelta,exactTickDelta
+25,T6,upperIterate,9,2
+25,T6,conditional,9,2
+25,upperIterate,conditional,0,0
+50,T6,upperIterate,10,2
+50,T6,conditional,10,2
+50,upperIterate,conditional,0,0

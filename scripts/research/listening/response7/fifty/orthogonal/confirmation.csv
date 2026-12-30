@@ -1,0 +1,13 @@
+ms,before,after,instrument,references,beforeMatched,afterMatched,beforeFalse,afterFalse,gain,lost,moved,introduced,removed,centralGain,centralLost,centralIntroduced,centralRemoved,tripleGain,tripleLost,signedMedianMs,absMedianMs,absP95Ms
+25,T6,upperIterate,snare,24360,20616,21131,5281,5281,515,0,0,0,0,24,0,0,0,7,0,3.667,3.667,7.479
+25,T6,upperIterate,cymbal,24256,19466,20093,782,782,627,0,0,0,0,33,0,0,0,12,0,2.542,2.667,12.333
+25,T6,conditional,snare,24360,20616,21131,5281,5281,515,0,0,0,0,24,0,0,0,7,0,3.667,3.667,7.479
+25,T6,conditional,cymbal,24256,19466,20093,782,782,627,0,0,0,0,33,0,0,0,12,0,2.542,2.667,12.333
+25,upperIterate,conditional,snare,24360,21131,21131,5281,5281,0,0,0,0,0,0,0,0,0,0,0,,,
+25,upperIterate,conditional,cymbal,24256,20093,20093,782,782,0,0,0,0,0,0,0,0,0,0,0,,,
+50,T6,upperIterate,snare,24360,20641,21156,5256,5256,515,0,0,0,0,24,0,0,0,7,0,3.667,3.667,7.479
+50,T6,upperIterate,cymbal,24256,19706,20333,542,542,627,0,0,0,0,33,0,0,0,12,0,2.542,2.667,12.333
+50,T6,conditional,snare,24360,20641,21156,5256,5256,515,0,0,0,0,24,0,0,0,7,0,3.667,3.667,7.479
+50,T6,conditional,cymbal,24256,19706,20333,542,542,627,0,0,0,0,33,0,0,0,12,0,2.542,2.667,12.333
+50,upperIterate,conditional,snare,24360,21156,21156,5256,5256,0,0,0,0,0,0,0,0,0,0,0,,,
+50,upperIterate,conditional,cymbal,24256,20333,20333,542,542,0,0,0,0,0,0,0,0,0,0,0,,,

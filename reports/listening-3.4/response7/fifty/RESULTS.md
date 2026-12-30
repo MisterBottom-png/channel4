@@ -1,6 +1,6 @@
 # Which extra bytes helped?
 
-[Decision and calibration](DECISION.md) · [Research](RESEARCH.md) · [Offline browser trials on music](RECORDINGS.md) · [Reproduction](../../../../scripts/research/listening/response7/fifty/RUN.md)
+[Separate longer mixtures](MIXTURES.md) · [Decision and calibration](DECISION.md) · [Research](RESEARCH.md) · [Offline browser trials on music](RECORDINGS.md) · [Reproduction](../../../../scripts/research/listening/response7/fifty/RUN.md)
 
 The entries below are **development results**. All threshold selection used the 12 original panels. These 5,032 clips contain 21,719 reference events on the 188,607 original proposals. Separate numerical training, quantized inference in JavaScript and actual matching after suppression are different checks. The old 10,000-byte T6 and the playable detector remain unchanged.
 
