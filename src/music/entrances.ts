@@ -1,3 +1,4 @@
+import { run, stage } from './pass.ts'
 /** Cut the *evidence* at unsupported intervals. A silent navigation tick
  * must never dilute a cycle on the other side of a rest. Samples are views
  * of the original descriptors, aligned to all three analysis hops. */
@@ -7,8 +8,8 @@ import type { Evidence } from './beat-model.ts'
 import { context, type Context } from './context.ts'
 import { HZ, indexAt, mean, percentile, peak } from './curves.ts'
 import type { Features } from './features.ts'
-import { measures, type Bar, type Measures, type Meter } from './measure.ts'
-import { pulses, type Pulse, type TempoPoint } from './pulse.ts'
+import { measureSteps, type Bar, type Measures, type Meter } from './measure.ts'
+import { pulseSteps, type Pulse, type TempoPoint } from './pulse.ts'
 import { accentCycle, asPulse, strikePath } from './strike-path.ts'
 import { braid, pairedBars } from './braid.ts'
 import { barClock } from './hierarchy.ts'
@@ -87,9 +88,10 @@ export function limitedLane(f:Features,p:Pulse,e?:Evidence){
   }
   return lane
 }
-function describe(f:Features,raw:Pulse,choice:Choice,c:Context,e?:Evidence){
+function* describe(f:Features,raw:Pulse,choice:Choice,c:Context,e?:Evidence){
   const paired=choice.decisions.some(d=>d.reason==='faster notes'||d.reason==='acoustic pairs')
   const strikes=strikePath(f,choice.pulse)
+  yield .06
   const decisions=choice.decisions.slice()
   // An isolated accompaniment change cannot promote a new level.
   // Require acoustic corroboration and respect a strong stable guide.
@@ -99,8 +101,9 @@ function describe(f:Features,raw:Pulse,choice:Choice,c:Context,e?:Evidence){
   const pairs=e&&!anchors&&!replace?braid(f,raw,choice,e):undefined
   const support=e&&!anchors&&!pairs&&!replace?challenger(f,raw,choice,e,'guarded'):undefined
   const p=replace?asPulse(strikes):anchors?.p??pairs?.p??support?.p??choice.pulse
-  const estimated=anchors?.m??measures(f,p,c,support?e:choice.meterEvidence,paired&&p===choice.pulse?raw:undefined)
-  const base=pairs?pairedBars(p,measures(f,choice.pulse,c,choice.meterEvidence),estimated):estimated
+  yield .14
+  const estimated=anchors?.m??(yield* stage(measureSteps(f,p,c,support?e:choice.meterEvidence,paired&&p===choice.pulse?raw:undefined),.14,pairs?.52:.9))
+  const base=pairs?pairedBars(p,yield* stage(measureSteps(f,choice.pulse,c,choice.meterEvidence),.52,.9),estimated):estimated
   const m=strikes&&!anchors?accentCycle(strikes,p,base,f.duration):base
   if(pairs)decisions.push({reason:'anchored pairs',start:0,end:f.duration,before:raw.bpm,after:p.bpm,support:pairs.proposal.balance})
   if(anchors||support)decisions.push({reason:anchors?'bar subdivision':'supported guide',start:0,end:f.duration,
@@ -124,7 +127,7 @@ function principal(bars:Bar[]):Meter|null{
   }
   return [...groups.values()].sort((a,b)=>b.sum-a.sum)[0]?.meter??null
 }
-function mergeIslands(f:Features,rests:Rest[],choice:Choice,e?:Evidence){
+function* mergeIslands(f:Features,rests:Rest[],choice:Choice,e?:Evidence){
   const tempo:TempoPoint[]=[],bars:Bar[]=[],accent:number[]=[]
   const lane=new Float32Array(f.energy.length)
   const decisions:Choice['decisions']=[]
@@ -140,8 +143,10 @@ function mergeIslands(f:Features,rests:Rest[],choice:Choice,e?:Evidence){
     const a=Math.round(start*HZ),b=end===f.duration?f.energy.length:Math.round(end*HZ)
     const span=excerpt(f,a,b)
     const logits=e?{beat:e.beat.subarray(a/2,Math.ceil(b/2)),bar:e.bar.subarray(a/2,Math.ceil(b/2))}:undefined
-    const raw=pulses(span),local=choosePulse(span,raw,logits)
-    const {p,m,lane:q,decisions:changes}=describe(span,raw,local,context(span),logits)
+    const mid=start+.33*(end-start)
+    const raw=yield* stage(pulseSteps(span),start/f.duration,mid/f.duration)
+    const local=choosePulse(span,raw,logits)
+    const {p,m,lane:q,decisions:changes}=yield* stage(describe(span,raw,local,context(span),logits),mid/f.duration,end/f.duration)
     for(const d of changes)decisions.push({...d,start:d.start+start,end:d.end+start})
     // At a fresh entrance require support from successive attacks. A
     // lone impact between silences is still an expressive event.
@@ -226,8 +231,8 @@ function separated(f:Features,rests:Rest[]){
   }
   return false
 }
-function protectEdges(f:Features,c:Context,raw:Pulse,choice:Choice,rests:Rest[],e?:Evidence){
-  const decoded=describe(f,raw,choice,c,e)
+function* protectEdges(f:Features,c:Context,raw:Pulse,choice:Choice,rests:Rest[],e?:Evidence){
+  const decoded=yield* describe(f,raw,choice,c,e)
   if(!rests.length)return decoded
   const {p,m,lane,decisions}=decoded
   const covered=new Uint8Array(lane.length)
@@ -252,10 +257,10 @@ function protectEdges(f:Features,c:Context,raw:Pulse,choice:Choice,rests:Rest[],
   return {p:{...p,tempo,pulseConfidence:mean(tempo.map(x=>x.confidence))},
     m:{...m,bars,meter,downbeats:Float32Array.from(bars,x=>x.start)},lane,decisions}
 }
-export function performanceGrid(f:Features,c:Context,raw:Pulse,choice:Choice,e?:Evidence,expressive=f){
+export function* gridSteps(f:Features,c:Context,raw:Pulse,choice:Choice,e?:Evidence,expressive=f){
   const rests=restsOf(f,choice.pulse)
-  const {p,m,lane,decisions}=rests.length&&separated(f,rests)?mergeIslands(f,rests,choice,e):
-    protectEdges(f,c,raw,choice,rests,e)
+  const {p,m,lane,decisions}=yield* stage(rests.length&&separated(f,rests)?mergeIslands(f,rests,choice,e):
+    protectEdges(f,c,raw,choice,rests,e),0,.94)
   const motion=gestures(expressive)
   if(rests.length){
     let j=0
@@ -270,3 +275,5 @@ export function performanceGrid(f:Features,c:Context,raw:Pulse,choice:Choice,e?:
   const timing={beatWeight:lane,...motion,timing:timingSpans(lane,f.duration)}
   return {p,m,timing,rests,decisions}
 }
+
+export function performanceGrid(...params:Parameters<typeof gridSteps>){return run(gridSteps(...params))}

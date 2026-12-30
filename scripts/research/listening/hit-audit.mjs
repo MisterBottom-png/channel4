@@ -4,13 +4,30 @@ import {readFileSync as file,readdirSync as ls} from 'node:fs'
 import {deserialize} from 'node:v8'
 import {join} from 'node:path'
 import {sha,seal} from './inputs.mjs'
-import {localHits,transientModel} from '../../../src/music/hits.ts'
+import {transientHead} from '../../../src/music/hit-model.ts'
+import {localHits,transientModel,unpackHead} from '../../../src/music/hits.ts'
 import {classify,transientInputs} from '../../../src/music/transients.ts'
 import {collectInput} from '../../../src/music/tiles.ts'
 import {kinds} from './bursts.mjs'
-const [root,observations,dest]=process.argv.slice(2)
+const [root,observations,dest,ablation,cuts]=process.argv.slice(2)
 const code=Object.fromEntries(['src/music/tiles.ts','src/music/transients.ts','src/music/hits.ts','src/music/hit-model.ts','engine/hits.json','scripts/research/listening/hit-audit.mjs'].map(k=>[k,sha(file(k))]))
 if(!transientModel())throw Error('Transient model failed to initialize')
+let predict=localHits
+if(ablation){
+ const model=JSON.parse(file(ablation))
+ code.ablation=sha(file(ablation))
+ if(cuts){
+  const validation=JSON.parse(file(cuts))
+  if(validation.code.weights!==code.ablation)throw Error('Different training run')
+  const heads=[0,1,2].map(n=>transientHead(new Float16Array(model.models['independent'+n].weights),6,1))
+  const fn=x=>heads.map(h=>h(x)[0])
+  code.selection=sha(file(cuts))
+  predict=(x,s)=>classify(x,s,fn,validation.selection.independent)
+ }else{
+  const head=transientHead(unpackHead(model),model.width)
+  predict=(x,s)=>classify(x,s,head,model.thresholds)
+ }
+}
 const rows=[]
 for(const entry of ls(join(root,'pcm')).filter(k=>k.endsWith('.f32')).sort()){
  const id=entry.split('.')[0]
@@ -25,7 +42,7 @@ for(const entry of ls(join(root,'pcm')).filter(k=>k.endsWith('.f32')).sort()){
  const x=transientInputs(pcm,12000,air)
  const seconds=pcm.length/12000
  const time=performance.now()
- const detected=localHits(x,seconds)
+ const detected=predict(x,seconds)
  const done=performance.now()
  const acoustic=classify(x,seconds)
  const counts=a=>Object.fromEntries(kinds.map(kind=>[kind,a.filter(h=>h.kind===kind).length]))

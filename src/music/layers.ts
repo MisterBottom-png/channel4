@@ -1,24 +1,27 @@
+import { run, stage } from './pass.ts'
 import type { Air } from './tiles.ts'
 import type { Features } from './features.ts'
 import type { Peaks } from './peaks.ts'
 import { activity, lineLevel } from './activity.ts'
-import { extend, voices } from './voices.ts'
+import { extend, voiceSteps } from './voices.ts'
 import { harmony } from './harmony.ts'
-import { footprints, transientModel } from './hits.ts'
+import { footprintSteps, transientModel } from './hits.ts'
 import { normalize } from './curves.ts'
 
 /** One shared spectral observation pass. Retain the old predominant-line
  * descriptors for the existing beat, meter and trained boundary inputs.
  * Use the multiple-path estimate for motion and the expressive gestures. */
-export function layers(f:Features,p:Peaks,pcm:Float32Array,rate:number,air?:Air){
+export function* layerSteps(f:Features,p:Peaks,pcm:Float32Array,rate:number,air?:Air){
   const n=f.energy.length
-  const lines=voices(p)
+  const lines=yield* stage(voiceSteps(p),0,.23)
   const {lead,bass,rival}=lines
   const bassLevel=lineLevel(p,bass),leadLevel=lineLevel(p,lead)
   const leadActivity=activity(lead,leadLevel,f.duration)
   const bassActivity=activity(bass,bassLevel,f.duration)
+  yield .26
   const chords=harmony(p,lines)
-  const transients=footprints(pcm,rate,air)
+  yield .31
+  const transients=yield* stage(footprintSteps(pcm,rate,air),.31,.98)
   const highBand=air?normalize(Float32Array.from({length:n},(_,i)=>
     Math.max(air.edge[i*2]??0,air.edge[i*2+1]??0)),.994):null
   const width=air?Float32Array.from({length:p.tone.length},(_,i)=>air.width[i*8]??0):null
@@ -31,3 +34,5 @@ export function layers(f:Features,p:Peaks,pcm:Float32Array,rate:number,air?:Air)
   return {sound,expressive}
 }
 export type Layers=ReturnType<typeof layers>['sound']
+
+export function layers(...params:Parameters<typeof layerSteps>){return run(layerSteps(...params))}

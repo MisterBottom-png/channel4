@@ -3,9 +3,13 @@ import { scenerySeed } from './music/identity.ts'
 import { decodeAudio } from './music/mp3.ts'
 import AnalysisWorker from './analyzer.worker?worker&inline'
 import type { Chart } from './analysis.ts'
-import { prepare } from './prepare.ts'
-import { cacheEntry, infer, type Progress } from './music/inference.ts'
-import { mono12k } from './music/input.ts'
+import { prepareSteps } from './prepare.ts'
+import { cacheEntry, infer, type Progress, type RunCost } from './music/inference.ts'
+import { inputTiles, type PreparedPCM } from './music/tiles.ts'
+import { transfers } from './music/listening.ts'
+import { cooperate } from './music/pass.ts'
+import { limits, allowSource, inspectSize, allowPlayback } from './music/limits.ts'
+import type { Evidence } from './music/beat-model.ts'
 import { clamp } from './math.ts'
 import type { Feedback } from './physics.ts'
 
@@ -22,6 +26,7 @@ export interface Track {
   genre:string
   audio:AudioBuffer
   chart:Chart
+  notice?:string
   local:boolean
   index:number
 }
@@ -31,61 +36,130 @@ export type Clip=Pick<Track,'title'|'genre'|'index'|'local'|'audio'> & {
   entry:Awaited<ReturnType<typeof cacheEntry>>
   layout:number
 }
+function budget(){
+  const ram=(navigator as Navigator&{deviceMemory?:number}).deviceMemory
+  return limits(ram,/iPhone|iPad|Android/i.test(navigator.userAgent)||navigator.maxTouchPoints>1)
+}
 async function openAudio(data:ArrayBuffer,signal:AbortSignal,bundled:boolean) {
   signal.throwIfAborted()
   // A fixed decode rate keeps local charts reproducible across audio devices.
   const entry=bundled?await cacheEntry(data):undefined
+  signal.throwIfAborted()
+  inspectSize(data,budget())
   const layout=scenerySeed(new Uint8Array(data))
   let audio:AudioBuffer
   try { audio = await decodeAudio(data) }
   catch { throw new Error('Can’t decode this file. Try an MP3 or WAV that plays in this browser.') }
+  allowPlayback(audio.duration,audio.numberOfChannels,budget())
   if(audio.duration<1 || !Number.isFinite(audio.duration)) throw new Error('Choose an audio file at least one second long.')
   signal.throwIfAborted()
   return {audio,entry,layout}
 }
 
-export async function makeTrack(clip:Clip,signal:AbortSignal,progress?:Progress,quick?:AbortSignal):Promise<Track> {
+let serial=0
+type Material=Pick<PreparedPCM,'pcm'|'air'>
+type Trace=(step:string,data?:RunCost)=>void
+function checkWorker(id:number,input:Material,evidence:Evidence|undefined,signal:AbortSignal,notify:(q:number)=>void){
+  return new Promise<Chart>((resolve,reject)=>{
+    signal.throwIfAborted()
+    const worker=new AnalysisWorker()
+    function cleanup(){
+      worker.onerror=worker.onmessage=worker.onmessageerror=null
+      signal.removeEventListener('abort',cancel)
+      worker.terminate()
+    }
+    function cancel(){cleanup();reject(signal.reason)}
+    function failed(){cleanup();reject(new Error('Analysis worker unavailable'))}
+    signal.addEventListener('abort',cancel,{once:true})
+    worker.onmessage=({data})=>{
+      if(!data||data.id!==id||signal.aborted)return
+      if(data.failed){failed();return}
+      if(data.chart){cleanup();resolve(data.chart);return}
+      if(Number.isFinite(data.fraction))notify(data.fraction)
+    }
+    worker.onerror=error=>{error.preventDefault();failed()}
+    worker.onmessageerror=failed
+    // Keep ownership of the short guide evidence until the chart returns
+    // so that a worker crash cannot change the competitive interpretation.
+    const {pcm,air}=input
+    try{worker.postMessage({id,pcm,air,rate:12000,evidence},transfers({pcm,air}))}
+    catch{failed()}
+  })
+}
+export async function makeTrack(clip:Clip,signal:AbortSignal,progress?:Progress,quick?:AbortSignal,trace?:Trace):Promise<Track> {
   signal.throwIfAborted()
+  const id=++serial
   const {audio,entry,layout,title,genre,local,index}=clip
-  // The optional quick scan skips only the neural pass. The entire song
-  // still goes through spectral analysis, segmentation and simulation.
   const scan=new AbortController()
   const cancel=()=>scan.abort()
+  const cost:RunCost={path:'acoustic',workers:0,init:[],prediction:[],recovered:false}
+  let source:Material|undefined
+  let high=0
+  const show:Progress=(text,value=0)=>{
+    if(signal.aborted)return
+    high=Math.max(high,value)
+    progress?.(text,high)
+  }
+  async function material(keep:boolean){
+    trace?.('mix')
+    const left=audio.getChannelData(0),right=audio.getChannelData(audio.numberOfChannels-1)
+    const input=await cooperate(inputTiles(left,right,keep),signal,q=>show('Listening to the song…',.17+.06*q))
+    source={pcm:input.pcm,air:input.air}
+    trace?.('mixed')
+    return input
+  }
   signal.addEventListener('abort',cancel,{once:true})
   quick?.addEventListener('abort',cancel,{once:true})
-  const evidence=quick?.aborted?undefined:await infer(audio,scan.signal,entry,progress)
-    .catch(err=>{if(!quick?.aborted)throw err;return undefined})
-    .finally(()=>{signal.removeEventListener('abort',cancel);quick?.removeEventListener('abort',cancel)})
-  progress?.('Shaping waves…')
-  signal.throwIfAborted()
-  const left=audio.getChannelData(0)
-  const right=audio.getChannelData(audio.numberOfChannels-1)
-  const rate=12000
-  // Always keep the stereo AudioBuffer for playback, even for mono analysis.
-  const mono=()=>mono12k(left,right)
-  let chart:Chart
-  try {
-    chart=await new Promise<Chart>((resolve,reject)=>{
-      const worker=new AnalysisWorker()
-      function cleanup(){
-        worker.terminate()
-        signal.removeEventListener('abort',cancel)
-      }
-      function cancel(){cleanup();reject(signal.reason)}
-      signal.addEventListener('abort',cancel,{once:true})
-      worker.onmessage=({data})=>{cleanup();resolve(data)}
-      worker.onerror=error=>{error.preventDefault();cleanup();reject(error)}
-      const pcm=mono()
-      worker.postMessage({pcm,rate,evidence},[pcm.buffer])
-    })
-  } catch {
-    // Blob workers can be disabled for a standalone document.
-    signal.throwIfAborted()
-    chart=prepare(mono(),rate,evidence)
+  let evidence:Evidence|undefined
+  try{
+    trace?.('guide')
+    if(!quick?.aborted)evidence=await infer(audio,scan.signal,entry,show,async()=>(await material(true)).guide!,cost)
+  }catch(e){
+    if(!quick?.aborted)throw e
+  }finally{
+    signal.removeEventListener('abort',cancel)
+    quick?.removeEventListener('abort',cancel)
   }
+  signal.throwIfAborted()
+  trace?.('guided',cost)
+  const input:Material=source??await material(false)
+  const lite=!evidence
+  const requested=lite&&quick?.aborted
+  const fallback=lite&&!requested
+  let phase='',fraction=-1
+  const update=(q:number)=>{
+    const step=q<.84*.36?'features':q<.84*.63?'layers':q<.84*.74?'clock':
+      q<.84*.86?'bars':q<.84?'form':'plan'
+    const changed=phase!==step
+    if(changed){trace?.(step);phase=step}
+    if(!changed&&q<fraction+.012)return
+    fraction=q
+    const text=step==='features'||step==='layers'?'Listening for details…':step==='clock'||step==='bars'?
+      'Following the pulse…':step==='form'?'Finding the phrases…':'Checking the waves…'
+    show(q<.18&&lite?(requested?'Starting sooner…':'Using the acoustic scan…'):text,
+      (lite||cost.path==='cache'?.23:.69)+(lite||cost.path==='cache'?.75:.29)*q)
+  }
+  update(0)
+  let chart:Chart,cooperative=false
+  try {
+    chart=await checkWorker(id,input,evidence,signal,update)
+  } catch {
+    signal.throwIfAborted()
+    cooperative=true
+    // A worker can be refused either at creation or after transfer.
+    // Rebuild a detached copy only in the latter case. Never transfer
+    // or mutate samples owned by the player's AudioBuffer.
+    const {pcm,air}=input.pcm.byteLength?input:await material(false)
+    chart=await cooperate(prepareSteps(pcm,12000,evidence,air),signal,update)
+  }
+  signal.throwIfAborted()
+  trace?.('checked')
   chart.scenerySeed=layout
-  const id=local?'local'+chart.seed+'-'+audio.length:'track'+index
-  return {audio,chart,id,title,genre,local,index}
+  const notice=fallback?'Full scan unavailable. Using the acoustic course.':requested?'Using the shorter scan.':
+    cooperative?'Background analysis unavailable. Finished on this device.':
+    cost.recovered?'Rebuilt the rhythm from the song.':undefined
+  const trackId=local?'local'+chart.seed+'-'+audio.length:'track'+index
+  return {audio,chart,id:trackId,title,genre,local,index,notice}
 }
 
 export async function openSong(song:SongInfo,index:number,signal:AbortSignal):Promise<Clip> {
@@ -96,6 +170,8 @@ export async function openSong(song:SongInfo,index:number,signal:AbortSignal):Pr
 }
 
 export async function openFile(file:File,signal:AbortSignal):Promise<Clip> {
+  signal.throwIfAborted()
+  allowSource(file.size,budget())
   const source=await openAudio(await file.arrayBuffer(),signal,false)
   const title=file.name.replace(/\.[a-z0-9]{1,6}$/i,'').trim() || 'My track'
   // No local file names, audio samples, or object URLs go to persistent storage.

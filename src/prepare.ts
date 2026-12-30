@@ -1,12 +1,13 @@
+import { run, stage } from './music/pass.ts'
 import { lockAt } from './music/timing.ts'
-import { analyze, rhythm, type Chart } from './analysis.ts'
+import { analysisSteps, rhythm, type Chart } from './analysis.ts'
 import { Ride, STEP } from './physics.ts'
 import { CROSSING_LIMIT, divideRun, terrain, type Plan } from './terrain.ts'
 
 /** Run the same 120 Hz integrator used by the game. The reference rider
  * dives at the apex, pumps downhill, and holds marked ramps to their tip. No
  * teleports or special collision rules are used for this check. */
-function verify(chart:Chart,plan:Plan) {
+function* verify(chart:Chart,plan:Plan) {
   const ride=new Ride({...chart,plan})
   const arcs=ride.course.arcs
   for(const w of plan.peaks){
@@ -30,6 +31,7 @@ function verify(chart:Chart,plan:Plan) {
   const opportunities=peaks.filter(a=>a.end<chart.duration&&
     !launches.some(s=>Math.abs(s.start-a.start)<.001)).length
   for(let frame=1;frame<=Math.ceil(chart.duration*60);frame++){
+    if(frame%240===0)yield frame/(chart.duration*60)
     const dive=ride.referenceDive()
     const target=peaks[crossings],prevTime=ride.time
     const wasDiving=ride.diving
@@ -103,7 +105,7 @@ function releaseTargets(chart:Chart,plan:Plan){
   return marks
 }
 
-function fitValleys(chart:Chart,plan:Plan){
+function* fitValleys(chart:Chart,plan:Plan){
   const marks=releaseTargets(chart,plan)
   const aligned=(rows:typeof marks)=>rows.filter(p=>p.error<=.07).length
   const before=aligned(marks)
@@ -125,7 +127,7 @@ function fitValleys(chart:Chart,plan:Plan){
   }
   if(!changed)return plan
   const alternative:Plan={peaks,guards:plan.guards,regularGrid:plan.regularGrid,smoothing:plan.smoothing}
-  const failure=verify(chart,alternative)
+  const failure=yield* verify(chart,alternative)
   if(failure){report.rejection=failure;return plan}
   const after=releaseTargets(chart,alternative)
   const total=(rows:typeof marks)=>rows.reduce((s,v)=>s+v.error,0)
@@ -138,25 +140,26 @@ function fitValleys(chart:Chart,plan:Plan){
   return alternative
 }
 
-export function preflight(chart:Chart):Chart {
+export function* preflightSteps(chart:Chart) {
   const first=terrain(chart)
   const initial=first.peaks.filter(w=>w.start>=0&&w.start<=chart.duration).map(w=>w.start)
   let attempts=0
   const failures:NonNullable<Plan['audit']>['failures']=[]
-  function accepted(input:Chart,plan:Plan,fallback:boolean) {
+  function* accepted(input:Chart,plan:Plan,fallback:boolean) {
     attempts++
-    const failure=verify(input,plan)
+    const from=1-.5**(attempts-1),to=1-.5**attempts,mid=(from+to)/2
+    const failure=yield* stage(verify(input,plan),from,mid)
     if(failure){
       failures.push({smoothing:plan.smoothing,withoutLifts:fallback,reason:failure})
       return
     }
     const suppressed=fallback?chart.sections.filter(s=>s.launch).map(s=>s.start):[]
-    plan=fitValleys(input,plan)
+    plan=yield* stage(fitValleys(input,plan),mid,to)
     plan.audit={initial,attempts,fallback,suppressed,failures}
     return {...input,plan}
   }
   for(const smoothing of [0,1,2]){
-    const result=accepted(chart,smoothing?terrain(chart,smoothing):first,false)
+    const result=yield* accepted(chart,smoothing?terrain(chart,smoothing):first,false)
     if(result)return result
   }
   // An extremely dense or unusual series of lifts may fail the reference
@@ -164,12 +167,16 @@ export function preflight(chart:Chart):Chart {
   // the extra flight opportunities. Keep the same confidence and attack curves.
   const safe={...chart,sections:chart.sections.map(s=>({...s,launch:false}))}
   for(const smoothing of [1,2]){
-    const result=accepted(safe,terrain(safe,smoothing),true)
+    const result=yield* accepted(safe,terrain(safe,smoothing),true)
     if(result)return result
   }
   throw new Error('Could not verify this course. Try a different audio file.')
 }
 
-export function prepare(pcm:Float32Array,rate:number,evidence?:Parameters<typeof analyze>[2],air?:Parameters<typeof analyze>[3]) {
-  return preflight(analyze(pcm,rate,evidence,air))
+export function preflight(chart:Chart):Chart{return run(preflightSteps(chart))}
+
+export function* prepareSteps(...params:Parameters<typeof analysisSteps>){
+  const chart=yield* stage(analysisSteps(...params),0,.84)
+  return yield* stage(preflightSteps(chart),.84,1)
 }
+export function prepare(...params:Parameters<typeof analysisSteps>):Chart{return run(prepareSteps(...params))}

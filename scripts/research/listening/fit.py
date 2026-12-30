@@ -93,13 +93,20 @@ if __name__=='__main__':
     root,dest=sys.argv[1:3]
     rows,train_id=load(root+'-train-target.json','train')
     valid,valid_id=load(root+'-validation-target.json','validation')
+    extra_id=None
+    if len(sys.argv)>3:
+        extra_id=[]
+        for path in sys.argv[3:]:
+            extra,part_id=load(path,'train')
+            extra_id.append(part_id)
+            rows.extend(extra)
     models={}
     for key,field,width in [('logistic','wide',0),('shared','wide',14),('basic','basic',14)]:
         models[key]=fit(rows,valid,field,width)
         print(key,models[key]['count'],models[key]['best'],models[key]['precision'],flush=True)
     for k in range(3):
         models['independent'+str(k)]=fit(rows,valid,'wide',6,[k])
-    data={'training':train_id,'validation':valid_id,'code':digest(Path(__file__).read_bytes()),'numpy':np.__version__,
+    data={'augmentation':extra_id,'training':train_id,'validation':valid_id,'code':digest(Path(__file__).read_bytes()),'numpy':np.__version__,
           'python':platform.python_version(),'seed':45102,'models':models}
     with open(dest,'x') as out:
         json.dump(data,out,allow_nan=False)

@@ -16,6 +16,7 @@
   "dependencies": {
     "@fontsource-variable/outfit": "^6.0.0",
     "@fontsource/saira": "^6.0.1",
+    "@noble/hashes": "2.0.1",
     "three": "0.188.0"
   },
   "devDependencies": {

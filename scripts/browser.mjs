@@ -60,7 +60,7 @@ async function check(kind){
       constructor(...params){
         super(...params)
         this.addEventListener('message',e=>{
-          const c=e.data
+          const c=e.data.chart??e.data
           if(c?.beats)window.charts.push({bpm:c.bpm,passes:c.plan.reference.passes.length,neural:c.tracking.neural,
             path:c.tracking.path,bar:c.bars.length,seconds:c.duration,attempts:c.plan.audit.attempts})
         })

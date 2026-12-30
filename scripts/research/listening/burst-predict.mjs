@@ -17,6 +17,13 @@ const policies={analytic:acousticHits,basic:build(models.basic),logistic:build(m
  shared:neural,independent:x=>independent.map(f=>f(x)[0]),
  mixed:x=>{const a=acousticHits(x);return neural(x).map((v,i)=>.72*v+.28*a[i])},
  f16:build(models.shared,'f16'),f32:build(models.shared,'f32'),i8:build(models.shared,'i8')}
+if(process.argv.includes('--deployed')){
+ const {transientModel}=await import('../../../src/music/hits.ts')
+ const packed=JSON.parse(file('engine/hits.json'))
+ if(!thresholds||thresholds.shared.join(',')!==packed.thresholds.join(','))throw Error('Mismatched thresholds')
+ if(!transientModel())throw Error('Deployment decoder unavailable')
+ policies.deployed=transientModel()
+}
 const designs={}
 const cuts=Array.from({length:16},(_,i)=>(i+3)/20)
 const pack=(o)=>o.map(([frame,...v])=>({frame,values:Float32Array.from(v)}))
@@ -27,7 +34,11 @@ for(const row of rows){
    const start=performance.now()
    const scores=obs.map(o=>fn(o.values))
    const cost=performance.now()-start
-   const variant=['f32','f16','i8'].includes(name)?'shared':name
+   if(name==='deployed')for(const [i,o] of obs.entries()){
+     const ref=policies.f16(o.values)
+     if(scores[i].some((x,j)=>Math.abs(x-ref[j])>1e-8))throw Error('Export mismatch')
+   }
+   const variant=['f32','f16','i8','deployed'].includes(name)?'shared':name
    const threshold=thresholds?[thresholds[variant]]:cuts.map(c=>[c,c,c])
    const list=threshold.map(values=>{
      let i=0

@@ -60,7 +60,8 @@ try{
        if(disable)throw new DOMException('Denied by fixture','SecurityError')
        super(...args)
        window.cold.workers++
-       this.addEventListener('message',({data:c})=>{
+       this.addEventListener('message',({data})=>{
+         const c=data.chart??data
          if(c?.beat&&c?.bar)window.cold.inferences++
          if(c?.beats)window.cold.charts.push({bar:c.bars.length,seconds:c.duration,neural:c.tracking.neural,
            path:c.tracking.path,attempts:c.plan.audit.attempts,misses:c.plan.checked.misses,errors:c.plan.checked.maxError,

@@ -116,7 +116,8 @@ export function paintTrack(track:Track|Clip|undefined,index:number,pending?:stri
 }
 
 export function paintLoading(label:string,progress:number) {
-  byId('loading-label').textContent=label
+  const status=byId('loading-label')
+  if(status.textContent!==label)status.textContent=label
   byId<HTMLProgressElement>('loading-progress').value=progress
 }
 

@@ -1,3 +1,4 @@
+import { run, stage } from './pass.ts'
 import { clamp, lerp, TAU } from '../math.ts'
 import { BANDS, SPECTRA_PER_SECOND } from '../spectrum.ts'
 import { HZ, normalize, soften, blur } from './curves.ts'
@@ -40,13 +41,14 @@ class Spectrum {
   }
 }
 
-function timeDomain(pcm:Float32Array,sampleRate:number) {
+function* timeDomain(pcm:Float32Array,sampleRate:number) {
   const n=Math.max(1,Math.ceil(pcm.length*HZ/sampleRate))
   const low=new Float32Array(n), body=new Float32Array(n), high=new Float32Array(n), full=new Float32Array(n)
   const lowCoef=1-Math.exp(-TAU*168/sampleRate),midCoef=1-Math.exp(-TAU*2050/sampleRate)
   let lo=0, sub=0, mid=0
   let seed=127
   for(let k=0,pos=0;k<n;k++){
+    if((k&1023)===0)yield k/n
     const end=Math.min(pcm.length,Math.round((k+1)*sampleRate/HZ))
     const count=Math.max(1,end-pos)
     let e=0,b=0,m=0,h=0
@@ -130,7 +132,7 @@ function pitchPath(pitches:Float32Array,salience:Float32Array,voicing:Float32Arr
 }
 
 type SpectralTap={add(frame:number,magnitude:Float32Array):void}
-function tonal(pcm:Float32Array,rate:number,tap?:SpectralTap) {
+function* tonal(pcm:Float32Array,rate:number,tap?:SpectralTap) {
   const fft=new Spectrum()
   const frames=Math.max(1,Math.ceil(pcm.length*SPECTRA_PER_SECOND/rate))
   const bin=rate/SIZE
@@ -146,6 +148,7 @@ function tonal(pcm:Float32Array,rate:number,tap?:SpectralTap) {
     band[j]=b
   }
   for(let f=0;f<frames;f++){
+    if((f&15)===0)yield .93*f/frames
     const mag=fft.transform(pcm,Math.round(f*rate/SPECTRA_PER_SECOND))
     tap?.add(f,mag)
     let max=.00001,energy=.000001,power=0,cent=0,change=0
@@ -213,6 +216,7 @@ function tonal(pcm:Float32Array,rate:number,tap?:SpectralTap) {
   const spectrum=new Float32Array(bands.length)
   const broadband=Math.max(.00001,Math.sqrt(bands.reduce((a,x)=>Math.max(a,x),0)))
   for(let j=0;j<BANDS.length;j++){
+    yield .93+.06*j/BANDS.length
     const col=new Float32Array(frames)
     for(let f=0;f<frames;f++)col[f]=Math.sqrt(bands[f*BANDS.length+j])
     const norm=Math.max(col.slice().sort()[Math.floor((frames-1)*.985)],.015*broadband)
@@ -227,9 +231,9 @@ function tonal(pcm:Float32Array,rate:number,tap?:SpectralTap) {
     ...pitchPath(pitches,salience,voicing)}
 }
 
-export function features(pcm:Float32Array,sampleRate:number,tap?:SpectralTap) {
-  const time=timeDomain(pcm,sampleRate)
-  const freq=tonal(pcm,sampleRate,tap)
+export function* featureSteps(pcm:Float32Array,sampleRate:number,tap?:SpectralTap) {
+  const time=yield* stage(timeDomain(pcm,sampleRate),0,.1)
+  const freq=yield* stage(tonal(pcm,sampleRate,tap),.1,.98)
   const n=time.onset.length
   const up=(src:Float32Array)=>Float32Array.from({length:n},(_,i)=>{
     const x=i/COPIES,j=Math.floor(x)
@@ -240,4 +244,5 @@ export function features(pcm:Float32Array,sampleRate:number,tap?:SpectralTap) {
     register:up(freq.register),voicing:up(freq.voicing),contour:up(freq.contour)}
 }
 
+export function features(...params:Parameters<typeof featureSteps>){return run(featureSteps(...params))}
 export type Features=ReturnType<typeof features>

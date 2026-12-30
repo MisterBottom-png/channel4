@@ -1,3 +1,4 @@
+import { TrackLimit } from './music/limits.ts'
 import './sundrift.css'
 import './menu.css'
 import {cast} from './visual/rider.ts'
@@ -49,6 +50,7 @@ let local:Clip|Track|undefined
 const savedSong=Number(readPref('song'))
 let selectedIndex=Number.isInteger(savedSong)&&songs[savedSong]?savedSong:0
 let building:AbortController|undefined
+let lighter:AbortController|undefined
 let previewRequest:AbortController|undefined
 let request:AbortController|undefined
 let loading=false, engineReady=false, preparing=false,preview=false
@@ -252,10 +254,10 @@ async function upload(file:File|undefined) {
     if(signal.aborted)return
     local=source
     changeTrack(-1)
-  } catch {
+  } catch(error) {
     if(signal.aborted)return
     changeTrack(selectedIndex)
-    notifyUser('This file couldn’t play. Try a different MP3 or WAV.')
+    notifyUser(error instanceof TrackLimit?error.message:'This file couldn’t play. Try a different MP3 or WAV.')
   }
 }
 
@@ -270,6 +272,7 @@ function loadingScreen(active:boolean) {
 function cancelLoading() {
   if(!building)return
   building.abort()
+  lighter=undefined
   building=undefined
   loadingScreen(false)
 }
@@ -279,6 +282,7 @@ async function begin(action:'ride'|'map') {
   endPreview()
   if(!selected){
     building=new AbortController()
+    const skip=lighter=new AbortController()
     const {signal}=building
     loadingScreen(true)
     // Unlock Web Audio inside the gesture, before yielding to a worker.
@@ -288,14 +292,13 @@ async function begin(action:'ride'|'map') {
       if(signal.aborted)return
       clip=source
       paintLoading('Listening to the song…',.16)
-      const next='chart' in source?source:await makeTrack(source,signal,message=>{
+      const next='chart' in source?source:await makeTrack(source,signal,(message,fraction)=>{
         if(signal.aborted)return
-        const part=message.match(/(\d+) \/ (\d+)/)
-        if(part)paintLoading('Finding the rhythm…',.22+.48*Number(part[1])/Number(part[2]))
-        else if(message.startsWith('Shaping'))paintLoading('Making waves…',.74)
-        else paintLoading('Finding the rhythm…',.22)
-      })
+        if(fraction!==undefined)paintLoading(message,fraction)
+        if(fraction!==undefined&&fraction>=.69)lighter=undefined
+      },skip.signal)
       if(signal.aborted)return
+      lighter=undefined
       selected=clip=next
       if(next.local)local=next
       paintTrack(next,selectedIndex)
@@ -305,13 +308,14 @@ async function begin(action:'ride'|'map') {
       building=undefined
       loadingScreen(false)
       if(document.hidden)return
+      if(next.notice)notifyUser(next.notice)
       if(!hasAudio){
         deviceChoice(()=>void run('start',false),()=>void run('start',true),startHome)
         return
       }
     } catch {
       if(signal.aborted)return
-      building=undefined
+      building=lighter=undefined
       loadingScreen(false)
       notifyUser('Couldn’t get this song ready. Try again or choose another song.')
       return
@@ -614,6 +618,7 @@ function wireControls() {
     if(e.metaKey||e.altKey||e.ctrlKey)return
     if(e.code==='Tab') {trapTab(e);return}
     if(e.repeat){if(e.code==='Space')e.preventDefault();return}
+    if(e.code==='KeyQ'&&building&&lighter){e.preventDefault();lighter.abort();return}
     if(e.code==='Escape') { e.preventDefault();cancel();return }
     if(dialogOpen()) {
       if(byId('overlay').dataset.type==='music'&&e.code.startsWith('Arrow')){

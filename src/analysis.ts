@@ -1,16 +1,17 @@
+import { run, stage } from './music/pass.ts'
 import type { Plan } from './terrain.ts'
 import { clamp, lerp, smooth } from './math.ts'
 import { indexAt, sample } from './music/curves.ts'
 import type { Air } from './music/tiles.ts'
 import { peakBank } from './music/peaks.ts'
-import { layers } from './music/layers.ts'
-import { features } from './music/features.ts'
+import { layerSteps } from './music/layers.ts'
+import { featureSteps } from './music/features.ts'
 import { context } from './music/context.ts'
 import type { Evidence } from './music/beat-model.ts'
 import { choosePulse } from './music/tracker.ts'
-import { pulses } from './music/pulse.ts'
+import { pulseSteps } from './music/pulse.ts'
 import { listening } from './music/listening.ts'
-import { performanceGrid } from './music/entrances.ts'
+import { gridSteps } from './music/entrances.ts'
 import { beatMix, beatShape, expressivePulse, lockAt, timingMode } from './music/timing.ts'
 import { structure } from './music/structure.ts'
 
@@ -21,18 +22,20 @@ export type { Meter, Bar } from './music/measure.ts'
 /** The recording is analyzed once, entirely offline, before a ride can start.
  * Return only the features needed by the game. FFT working arrays, temporary
  * summaries and the input waveform need not travel across the worker boundary. */
-export function analyze(pcm:Float32Array,rate:number,evidence?:Evidence,air?:Air) {
+export function* analysisSteps(pcm:Float32Array,rate:number,evidence?:Evidence,air?:Air) {
   if(!(rate>0&&Number.isFinite(rate))||!pcm.length)throw new Error('Empty or invalid recording')
   const bank=peakBank(Math.ceil(pcm.length*25/rate),rate)
-  const f=features(pcm,rate,bank)
-  const {expressive,sound}=layers(f,bank.finish(),pcm,rate,air)
-  const raw=pulses(f)
+  const f=yield* stage(featureSteps(pcm,rate,bank),0,.36)
+  const {expressive,sound}=yield* stage(layerSteps(f,bank.finish(),pcm,rate,air),.36,.63)
+  const raw=yield* stage(pulseSteps(f),.63,.70)
   const choice=choosePulse(f,raw,evidence)
+  yield .73
   const {quality,agreement,guide}=choice
   const c=context(f)
-  const {p,m,timing,rests,decisions}=performanceGrid(f,c,raw,choice,evidence,expressive)
+  const {p,m,timing,rests,decisions}=yield* stage(gridSteps(f,c,raw,choice,evidence,expressive),.74,.86)
   const path=decisions.some(d=>d.reason==='supported guide'||d.reason==='bar subdivision'||d.reason==='anchored pairs')?'fusion':choice.path
   const s=structure(expressive,c,p,m,!!evidence,timing)
+  yield .96
   const {duration,seed,energy,bass,mids,sparkle,centroid,roughness,onset,spectrum,flux,
     chroma,register,voicing,contour}=expressive
   return {duration,seed,energy,bass,mids,sparkle,centroid,roughness,onset,spectrum,flux,
@@ -41,6 +44,7 @@ export function analyze(pcm:Float32Array,rate:number,evidence?:Evidence,air?:Air
     tracking:{path,quality,agreement,neural:!!evidence,decisions,
       supportedBeats:guide?.times??new Float32Array(0),supportedBars:guide?.downbeats??new Float32Array(0)}}
 }
+export function analyze(...params:Parameters<typeof analysisSteps>){return run(analysisSteps(...params))}
 export type Chart=ReturnType<typeof analyze>&{plan?:Plan;scenerySeed?:number}
 
 export function beatIndex(beats:Float32Array,t:number) {

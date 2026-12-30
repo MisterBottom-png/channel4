@@ -1,3 +1,4 @@
+import { run, stage } from './pass.ts'
 import { clamp, lerp } from '../math.ts'
 import { BANDS, SPECTRA_PER_SECOND } from '../spectrum.ts'
 import { average, cosine, HZ, indexAt, mean, peak, percentile } from './curves.ts'
@@ -531,10 +532,11 @@ function reconcile(bars:Bar[],beats:Float32Array,reference:Measures,evidence?:Ev
   }
 }
 
-export function measures(f:Features,p:Pulse,c:Context=context(f),evidence?:Evidence,fineClock?:Pulse):Measures {
+export function* measureSteps(f:Features,p:Pulse,c:Context=context(f),evidence?:Evidence,fineClock?:Pulse):import('./pass.ts').Pass<Measures> {
   const {beats,tempo}=p
   const whole:number[][]=[],halves:number[][]=[]
   for(let i=0;i<tempo.length;i++){
+    if((i&127)===0)yield .1*i/tempo.length
     const t=beats[i],d=beats[i+1]-t
     whole.push(moment(f,t,d))
     halves.push(moment(f,t+d*.5,d))
@@ -552,9 +554,15 @@ export function measures(f:Features,p:Pulse,c:Context=context(f),evidence?:Evide
   if(whole.length<5||p.pulseConfidence===0)return {accent,bars,downbeats:new Float32Array(0),meter:null}
   const votes=anchors(p,c),tonal=tonalEntries(f,p)
   const windows:Cycle[][]=[]
-  for(let i=0;i<whole.length;i+=STRIDE)windows.push(hypotheses(full,fine,i,p.tempo[i].bpm,votes,tonal))
+  const limit=fineClock?.51:1
+  for(let i=0;i<whole.length;i+=STRIDE){
+    if(i%(4*STRIDE)===0)yield .1+.64*limit*i/whole.length
+    windows.push(hypotheses(full,fine,i,p.tempo[i].bpm,votes,tonal))
+  }
+  yield .1+.64*limit
   hierarchy(windows,p)
   reinforce(windows,p,whole,f,evidence)
+  yield .1+.77*limit
   const path=solve(windows)
   for(let u=0;u<whole.length*2;u++){
     const at=(u:number)=>path[Math.min(path.length-1,Math.round(u/(STRIDE*2)))]
@@ -605,7 +613,7 @@ export function measures(f:Features,p:Pulse,c:Context=context(f),evidence?:Evide
     const meter:Meter={numerator,denominator,groups,pulses:row.units/2,confidence}
     bars.push({start,end:Math.min(end,f.duration),beat:u/2,meter})
   }
-  if(fineClock)reconcile(bars,beats,measures(f,fineClock,c,evidence),evidence)
+  if(fineClock)reconcile(bars,beats,yield* stage(measureSteps(f,fineClock,c,evidence),.55,.97),evidence)
   const tally=new Map<string,Meter[]>()
   for(const {meter} of bars){
     const {numerator,denominator}=meter
@@ -618,3 +626,5 @@ export function measures(f:Features,p:Pulse,c:Context=context(f),evidence?:Evide
   const meter=main?.length?{...main[Math.floor(main.length/2)],confidence:mean(main.map(m=>m.confidence))}:null
   return {accent,bars,downbeats:Float32Array.from(bars,r=>r.start),meter}
 }
+
+export function measures(...params:Parameters<typeof measureSteps>){return run(measureSteps(...params))}

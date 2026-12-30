@@ -26,7 +26,7 @@ try{
   await p.addInitScript(()=>{
     window.Worker=class extends Worker{
       constructor(...args){super(...args)
-        this.addEventListener('message',e=>{if(e.data.beats)window.testChart=e.data})
+        this.addEventListener('message',e=>{const chart=e.data.chart??e.data;if(chart.beats)window.testChart=chart})
       }
     }
     window.clock=0

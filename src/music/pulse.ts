@@ -1,3 +1,4 @@
+import { run, stage } from './pass.ts'
 import { clamp, lerp } from '../math.ts'
 import { corroborate } from './locking.ts'
 import type { Features } from './features.ts'
@@ -91,12 +92,13 @@ for(let i=0;i<STATES;i++)for(let j=0;j<STATES;j++){
   transition[i*STATES+j]=Math.min(1.1+Math.min(.5,d),d*1.65+d*d*18)
 }
 
-function tempogram(signal:Float32Array){
+function* tempogram(signal:Float32Array){
   const count=Math.ceil(signal.length/HOP)
   const back=new Uint8Array(count*STATES)
   const rows:Float32Array[]=[]
   let prev=new Float32Array(STATES),next=new Float32Array(STATES)
   for(let i=0;i<count;i++){
+    if((i&7)===0)yield i/count
     const row=localScores(signal,i*HOP)
     rows.push(row)
     for(let j=0;j<STATES;j++){
@@ -128,11 +130,12 @@ function tempogram(signal:Float32Array){
 
 /** Follow a single globally coherent sequence of attack times through the
  * local tempo estimates. Skipped notes and rests keep the clock advancing. */
-function align(support:Float32Array,map:ReturnType<typeof tempogram>) {
+function* align(support:Float32Array,map:import('./locking.ts').Evidence['map']) {
   const size=support.length
   const cost=new Float64Array(size),link=new Int32Array(size)
   let winner=0,best=-1e10
   for(let i=0;i<size;i++){
+    if((i&511)===0)yield i/size
     const p0=map.at(i),p=map.at(i-p0*.5)
     let top=i<p*.99?0:-1e8,idx=-1
     // Centered analysis windows straddle a sudden edit. Allow the adjacent
@@ -191,13 +194,13 @@ function slowLevel(f:Features,frames:number[]) {
   return frames.filter((_,i)=>i%2===Number(first<0))
 }
 
-export function pulses(f:Features):Pulse {
+export function* pulseSteps(f:Features) {
   const {white,support}=attacks(f)
-  const start={map:tempogram(white),support}
-  const base=align(support,start.map)
+  const start={map:yield* stage(tempogram(white),0,.52),support}
+  const base=yield* stage(align(support,start.map),.52,.72)
   const enhanced=corroborate(f,base,start)
   const map=enhanced.map
-  let frames=enhanced===start?base:align(enhanced.support,map)
+  let frames=enhanced===start?base:yield* stage(align(enhanced.support,map),.76,.98)
   frames=slowLevel(f,frames)
   const onsetStrength=frames.map(t=>peak(f.onset,t/HZ,.03,.046))
   const level=mean(onsetStrength)
@@ -221,3 +224,5 @@ export function pulses(f:Features):Pulse {
   for(let i=1;i<=18;i++)frames.push(end+i*endPeriod)
   return {beats:Float32Array.from(frames,t=>t/HZ),tempo,bpm,pulseConfidence:mean(confidence)}
 }
+
+export function pulses(...params:Parameters<typeof pulseSteps>){return run(pulseSteps(...params))}

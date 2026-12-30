@@ -1,3 +1,4 @@
+import { run, stage } from './pass.ts'
 import { clamp, lerp, smooth } from '../math.ts'
 import { blur } from './curves.ts'
 import { CANDIDATES as K, type Peaks } from './peaks.ts'
@@ -24,10 +25,11 @@ function near(p:Peaks,i:number,x:number,tolerance:number){
 /** Longer context distinguishes a pedal tone from a quieter moving
  * partner. Test presence at both short and long delays. Pitch alone
  * cannot distinguish a held chord from a recurring performance. */
-function movement(p:Peaks){
+function* movement(p:Peaks){
   const motion=new Float32Array(p.pitch.length)
   const rest=new Float32Array(p.pitch.length)
   for(let k=0;k<p.pitch.length;k++){
+    if((k&1023)===0)yield k/p.pitch.length
     const x=p.pitch[k]
     if(!x)continue
     const i=Math.floor(k/K)
@@ -52,12 +54,13 @@ function movement(p:Peaks){
   return {motion,rest}
 }
 type Direction='lead'|'low'|'other'
-function track(p:Peaks,value:Float32Array,kind:Direction,blocked?:Float32Array){
+function* track(p:Peaks,value:Float32Array,kind:Direction,blocked?:Float32Array){
   const frames=p.tone.length,low=kind==='low'
   const back=new Uint8Array(frames*STATES)
   let a=new Float64Array(STATES),b=a.slice()
   const gate=low?.32:kind==='lead'?.28:.34
   for(let i=0;i<frames;i++){
+    if((i&255)===0)yield i/frames
     const k=i*K
     for(let j=0;j<=K;j++){
       const x=j===K?0:p.pitch[k+j]
@@ -115,16 +118,17 @@ export function direction(pitch:Float32Array,presence:Float32Array) {
 
 /** A soft register vote provides a second direction estimate in
  * counterpoint. It cannot change or create the measured pitch. */
-export function voices(p:Peaks,variant:'path'|'motion'|'blend'|'register'|'ridge'|'harmony'|'string'|'track'='track'){
+export function* voiceSteps(p:Peaks,variant:'path'|'motion'|'blend'|'register'|'ridge'|'harmony'|'string'|'track'='track'){
   const tilt=variant==='ridge'||variant==='string'||variant==='track'
   const reject=variant==='harmony'||variant==='string'||variant==='track'
   const soften=variant==='register'||variant==='blend'
-  const n=p.tone.length,{motion,rest}=movement(p)
+  const n=p.tone.length,{motion,rest}=yield* stage(movement(p),0,.22)
   const lead=new Float32Array(n*K),low=lead.slice(),other=lead.slice()
   const upper=new Float32Array(soften?n:0)
   const reliability=upper.slice()
   const chroma=new Float32Array(n*12)
   for(let i=0;i<n;i++){
+    if((i&127)===0)yield .22+.46*i/n
     const k=i*K,ref=p.support[k]
     if(!ref)continue
     let level=0,count=0,all=0
@@ -184,8 +188,9 @@ export function voices(p:Peaks,variant:'path'|'motion'|'blend'|'register'|'ridge
       reliability[i]=p.tone[i]
     }
   }
-  const melody=track(p,lead,'lead'),bass=track(p,low,'low')
-  const rival=track(p,other,'other',melody.pitch)
+  const melody=yield* stage(track(p,lead,'lead'),.68,.78)
+  const bass=yield* stage(track(p,low,'low'),.78,.88)
+  const rival=yield* stage(track(p,other,'other',melody.pitch),.88,.98)
   const trend=direction(melody.pitch,melody.presence)
   const register=direction(upper,reliability)
   const mix=variant==='register'?1:variant==='blend'?.58:0
@@ -209,3 +214,5 @@ export function extend(a:Float32Array,n:number,pitch=false){
   }
   return out
 }
+
+export function voices(...params:Parameters<typeof voiceSteps>){return run(voiceSteps(...params))}

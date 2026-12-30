@@ -1,3 +1,4 @@
+import { run, stage, type Pass } from './pass.ts'
 /** Multi-label transients. The 21.3 ms Hann transform runs at 200 Hz.
  * All values use a fixed decoded-sample origin. Timing suppression for
  * each footprint is independent of gesture and gameplay spacing. */
@@ -20,7 +21,7 @@ export type OnsetInput={frame:number;values:Float32Array}
 type ShortBank={bands:Float32Array[];noise:Float32Array}
 export const INPUTS=6*B+5
 
-function bank(pcm:Float32Array,rate:number,air?:Air):ShortBank{
+function* bank(pcm:Float32Array,rate:number,air?:Air):Pass<ShortBank>{
   const n=Math.max(1,Math.ceil(pcm.length*DETAIL_HZ/rate))
   const bands=Array.from({length:B},()=>new Float32Array(n)),noise=new Float32Array(n)
   const re=new Float32Array(SIZE),im=new Float32Array(SIZE)
@@ -29,6 +30,7 @@ function bank(pcm:Float32Array,rate:number,air?:Air):ShortBank{
     return x<138?0:x<370?1:x<1100?2:x<2600?3:4
   })
   for(let i=0;i<n;i++){
+    if((i&255)===0)yield i/n
     const from=Math.round(i*rate/DETAIL_HZ)-H
     for(let j=0;j<SIZE;j++){
       re[reverse[j]]=windowing[j]*(pcm[from+j]||0)
@@ -57,13 +59,14 @@ function bank(pcm:Float32Array,rate:number,air?:Air):ShortBank{
 /** Positive changes on separate frequency scales. A falling high-band
  * tick cannot hide an overlapping low transient. Keep only the times of
  * candidates. The working array is bounded to six values per frame. */
-export function transientInputs(pcm:Float32Array,rate:number,air?:Air){
-  const {bands,noise}=bank(pcm,rate,air)
+export function* transientSteps(pcm:Float32Array,rate:number,air?:Air){
+  const {bands,noise}=yield* stage(bank(pcm,rate,air),0,.76)
   const n=noise.length
   const refs=bands.map(a=>Math.max(1e-5,percentile(a,.987)))
   const scale=Math.max(...refs)
   const marks=new Uint8Array(n),rise=new Float32Array(n)
   for(const [k,a] of bands.entries()){
+    yield .76+.06*k/B
     if(refs[k]<scale*.002)continue
     for(let i=0;i<n;i++)rise[i]=(a[i]-(a[i-3]??0))/(refs[k]+a[i]*.32)
     for(let i=0;i<n;i++){
@@ -79,6 +82,7 @@ export function transientInputs(pcm:Float32Array,rate:number,air?:Air){
     return sum/(end-start)
   }
   for(let i=0;i<n;i++){
+    if((i&511)===0)yield .82+.18*i/n
     if(!marks[i])continue
     // Merge only co-located candidates within the same 10 ms window.
     if(i>0&&marks[i-1]&&candidates.at(-1)?.frame===i-1)continue
@@ -110,6 +114,8 @@ export function transientInputs(pcm:Float32Array,rate:number,air?:Air){
   }
   return candidates
 }
+
+export function transientInputs(...params:Parameters<typeof transientSteps>){return run(transientSteps(...params))}
 
 /** Interpretable reference prior. Attack, short decay, concentration and
  * the high-band tap distinguish impacts from sustained lower notes. */
