@@ -170,6 +170,6 @@ export function preflight(chart:Chart):Chart {
   throw new Error('Could not verify this course. Try a different audio file.')
 }
 
-export function prepare(pcm:Float32Array,rate:number,evidence?:Parameters<typeof analyze>[2]) {
-  return preflight(analyze(pcm,rate,evidence))
+export function prepare(pcm:Float32Array,rate:number,evidence?:Parameters<typeof analyze>[2],air?:Parameters<typeof analyze>[3]) {
+  return preflight(analyze(pcm,rate,evidence,air))
 }

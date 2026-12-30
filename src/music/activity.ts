@@ -3,7 +3,7 @@ import { blur, percentile } from './curves.ts'
 import { TONE_HZ, type Line } from './voices.ts'
 import type { Peaks } from './peaks.ts'
 
-export interface Utterance {
+export interface LineSpan {
   start:number;attack:number;end:number;support:number
   continuity:number;movement:number;modulation:number
 }
@@ -11,7 +11,7 @@ export type Activity={
   hz:25;origin:0
   /** A sustained pitched line, never a speaker or a named instrument. */
   on:Float32Array;sustain:Float32Array;end:Float32Array
-  spans:Utterance[]
+  spans:LineSpan[]
 }
 
 export function lineLevel(p:Peaks,x:Line){
@@ -46,7 +46,7 @@ export function activity(line:Line,level:Float32Array,duration:number):Activity{
     floor+=(level[i]-floor)*(level[i]>floor?.6:.18)
     end[i]=presence[i]*smooth(.2,.72,level[i]-(level[i+3]||0))
   }
-  const sustain=blur(still,3),spans:Utterance[]=[]
+  const sustain=blur(still,3),spans:LineSpan[]=[]
   // Bridge at most 120 ms of weak evidence. Separate neighboring lead
   // phrases at longer breaths, even under uninterrupted accompaniment.
   for(let i=0;i<n;){

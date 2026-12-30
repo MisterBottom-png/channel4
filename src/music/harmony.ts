@@ -81,7 +81,7 @@ function tonic(p:Float32Array,ranks:Float32Array){
   }
 }
 
-/** A small semi-Markov approximation at 5 Hz. Use two time supports,
+/** A bounded Viterbi decoder at 5 Hz. Use two time supports,
  * allow the null state anywhere, and lower the cost of changing near a
  * measured turn. A key proposal can break a tie, never fill a rest. */
 function sequence(profile:Float32Array,bass:Int8Array,key:HarmonicEstimate,change:Float32Array){

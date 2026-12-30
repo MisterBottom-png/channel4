@@ -252,11 +252,11 @@ function protectEdges(f:Features,c:Context,raw:Pulse,choice:Choice,rests:Rest[],
   return {p:{...p,tempo,pulseConfidence:mean(tempo.map(x=>x.confidence))},
     m:{...m,bars,meter,downbeats:Float32Array.from(bars,x=>x.start)},lane,decisions}
 }
-export function performanceGrid(f:Features,c:Context,raw:Pulse,choice:Choice,e?:Evidence){
+export function performanceGrid(f:Features,c:Context,raw:Pulse,choice:Choice,e?:Evidence,expressive=f){
   const rests=restsOf(f,choice.pulse)
   const {p,m,lane,decisions}=rests.length&&separated(f,rests)?mergeIslands(f,rests,choice,e):
     protectEdges(f,c,raw,choice,rests,e)
-  const motion=gestures(f)
+  const motion=gestures(expressive)
   if(rests.length){
     let j=0
     motion.attacks=motion.attacks.filter(a=>{

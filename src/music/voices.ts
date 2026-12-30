@@ -115,12 +115,13 @@ export function direction(pitch:Float32Array,presence:Float32Array) {
 
 /** A soft register vote provides a second direction estimate in
  * counterpoint. It cannot change or create the measured pitch. */
-export function voices(p:Peaks,variant:'path'|'motion'|'blend'|'register'|'ridge'|'harmony'|'string'|'track'='blend'){
+export function voices(p:Peaks,variant:'path'|'motion'|'blend'|'register'|'ridge'|'harmony'|'string'|'track'='track'){
   const tilt=variant==='ridge'||variant==='string'||variant==='track'
   const reject=variant==='harmony'||variant==='string'||variant==='track'
+  const soften=variant==='register'||variant==='blend'
   const n=p.tone.length,{motion,rest}=movement(p)
   const lead=new Float32Array(n*K),low=lead.slice(),other=lead.slice()
-  const upper=new Float32Array(n)
+  const upper=new Float32Array(soften?n:0)
   const reliability=upper.slice()
   const chroma=new Float32Array(n*12)
   for(let i=0;i<n;i++){
@@ -150,7 +151,10 @@ export function voices(p:Peaks,variant:'path'|'motion'|'blend'|'register'|'ridge
             const r=p.magnitude[a]/Math.max(1e-7,p.magnitude[b])
             mass+=clamp(1.3-Math.abs(Math.log(Math.max(.01,r/ratio))))
           }
-          related=Math.max(related,mass*.25)
+          // A moving voice can cross the harmonic series of a held
+          // note. They are independent unless their trajectories agree.
+          const different=Math.max(Math.abs(rest[j]-rest[l]),Math.abs(motion[j]-motion[l]))
+          related=Math.max(related,mass*.25*(1-smooth(.18,.68,different)))
         }
       }
       const pitchWeight=tilt?.27+.29*smooth(38,57,x)+.68*smooth(47,83,x):
@@ -162,9 +166,11 @@ export function voices(p:Peaks,variant:'path'|'motion'|'blend'|'register'|'ridge
       lead[j]=(influence*pitchWeight*solo+activity)*penalty*(1-.79*related)
       other[j]=Math.sqrt(relative)
       low[j]=Math.sqrt(relative)*(1-smooth(47,60,x))*(1.1-.25*smooth(32,50,x))
-      const weight=Math.pow(relative,1.38)*Math.pow(2,(Math.min(x,84)-69)/7.0)*
-        penalty*penalty*solo*solo*(1+moving*.6)
-      level+=weight*x;count+=weight
+      if(soften){
+        const weight=Math.pow(relative,1.38)*Math.pow(2,(Math.min(x,84)-69)/7.0)*
+          penalty*penalty*solo*solo*(1+moving*.6)
+        level+=weight*x;count+=weight
+      }
       const tone=x-p.tuning
       const f=Math.floor(tone),pc=f%12
       const s=relative**1.65

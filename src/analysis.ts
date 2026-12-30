@@ -1,6 +1,9 @@
 import type { Plan } from './terrain.ts'
 import { clamp, lerp, smooth } from './math.ts'
 import { indexAt, sample } from './music/curves.ts'
+import type { Air } from './music/tiles.ts'
+import { peakBank } from './music/peaks.ts'
+import { layers } from './music/layers.ts'
 import { features } from './music/features.ts'
 import { context } from './music/context.ts'
 import type { Evidence } from './music/beat-model.ts'
@@ -18,21 +21,23 @@ export type { Meter, Bar } from './music/measure.ts'
 /** The recording is analyzed once, entirely offline, before a ride can start.
  * Return only the features needed by the game. FFT working arrays, temporary
  * summaries and the input waveform need not travel across the worker boundary. */
-export function analyze(pcm:Float32Array,rate:number,evidence?:Evidence) {
+export function analyze(pcm:Float32Array,rate:number,evidence?:Evidence,air?:Air) {
   if(!(rate>0&&Number.isFinite(rate))||!pcm.length)throw new Error('Empty or invalid recording')
-  const f=features(pcm,rate)
+  const bank=peakBank(Math.ceil(pcm.length*25/rate),rate)
+  const f=features(pcm,rate,bank)
+  const {expressive,sound}=layers(f,bank.finish(),pcm,rate,air)
   const raw=pulses(f)
   const choice=choosePulse(f,raw,evidence)
   const {quality,agreement,guide}=choice
   const c=context(f)
-  const {p,m,timing,rests,decisions}=performanceGrid(f,c,raw,choice,evidence)
+  const {p,m,timing,rests,decisions}=performanceGrid(f,c,raw,choice,evidence,expressive)
   const path=decisions.some(d=>d.reason==='supported guide'||d.reason==='bar subdivision'||d.reason==='anchored pairs')?'fusion':choice.path
-  const s=structure(f,c,p,m,!!evidence,timing)
+  const s=structure(expressive,c,p,m,!!evidence,timing)
   const {duration,seed,energy,bass,mids,sparkle,centroid,roughness,onset,spectrum,flux,
-    chroma,register,voicing,contour}=f
+    chroma,register,voicing,contour}=expressive
   return {duration,seed,energy,bass,mids,sparkle,centroid,roughness,onset,spectrum,flux,
     chroma,register,voicing,contour,...p,...m,...s,...timing,
-    listening:listening(f,raw,p,m,timing,rests,evidence),
+    listening:{...listening(f,raw,p,m,timing,rests,evidence),layers:sound},
     tracking:{path,quality,agreement,neural:!!evidence,decisions,
       supportedBeats:guide?.times??new Float32Array(0),supportedBars:guide?.downbeats??new Float32Array(0)}}
 }

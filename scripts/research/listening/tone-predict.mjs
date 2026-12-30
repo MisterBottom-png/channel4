@@ -18,7 +18,7 @@ for(const [seed,kind,amp] of cases){
  const take=a=>Array.from(a)
  const read=x=>({p:take(extend(x.pitch,times,true)),v:take(extend(x.presence,times)),d:take(extend(x.direction,times))})
  maps.legacy={lead:{p:take(old.register),v:take(old.voicing),d:take(old.contour)}}
- for(const v of ['path','blend']){
+ for(const v of ['path','blend','track','string']){
    const {lead,rival,bass}=voices(peaks,v)
    maps[v]={lead:read(lead),rival:read(rival),bass:read(bass)}
  }
