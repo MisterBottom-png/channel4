@@ -1,4 +1,4 @@
-# Sundrift 3.2
+# Sundrift 3.3
 
 [Play online](https://sundrift.vitautas.eu/) · [Seven horizons](RIDE.md#seven-horizons) · [Speed, waves and scoring](RIDE.md) · [Menu and setup](SETUP.md) · [Living coasts](COASTS.md) · [Pulse and free timing](TIMING.md) · [Handling and worlds](UPDATES.md) · [1.0 verification](VERIFICATION.md) · [Research and reproducibility](RESEARCH.md)
 
@@ -10,19 +10,19 @@ Surf one song at a time through a luminous ocean. A song’s pulse, melody and t
 
 **Seven horizons.** In each world, one giant landmark stays in view beyond the islands. Watch an ice arch catch the moonlight in **Void Signal**, or ride under the flowering tree in **Paper Skies** and see it return with the refrain. [See the seven designs](reports/ride/worlds32.webp) and [find the matching songs](RIDE.md#seven-horizons).
 
-The [closer camera](RIDE.md#reading-the-next-wave) shows more of the next slope. Watch the foam beneath the board to judge your landing. Hold through the valley when you see the gold chevrons, then release at the crest.
+**New in 3.3** · The [crest beacon](RIDE.md#reading-the-next-wave) stays above the board. Hold for two down chevrons and release on the gold up arrow. A fine outline separates the rider from the scenery, and the foamy edge of the wave stays visible in sunlight. Open **Music library** in Setup to browse tracks or load your own.
 
 ## A first ride
 
 Choose **Start ride**. In **Ride setup**, pick a rider and a song, then press **Ride**. The first song is Afterglow. Next time, press Enter twice to play with the same rider and the last bundled song.
 
-Press the song cover to listen. Use the arrows beside it to switch songs, or **Change song** for the full library. **Back** keeps your choices. The first time you ride a song, the game prepares its waves during a loading screen. Back cancels that work and returns to Setup. Restart goes straight into the same ride.
+Press the song cover to listen. Use the arrows beside it to switch songs, or select **Music library** to see all six covers and import a local file. **Back** keeps your choices. The first time you ride a song, the game prepares its waves during a loading screen. Back cancels that work and returns to Setup. Restart goes straight into the same ride.
 
 Use **Preview trick** to see how each rider moves. Sol unfolds solar wings above Corona. Nyx twists into a fox spin on Eclipse. Kai dives low over Riptide for a tidal roll. Each pilot has a distinct silhouette, airborne trail and animation. They share the same board physics.
 
 **Ordinary wave**  Hold as your board points downhill. Let go in the valley to build speed and arc over the next crest. Press again at the top of your flight to aim into the descending face. The blue bar below your score shows the speed you’ve built up.
 
-**Gold wave**  Look for two gold chevrons. Hold past the valley, ride up the gold face and let go when **Release!** appears. Follow the rising meter to anticipate it. You earn points at takeoff, every tenth of a second in the air, and again for a clean landing. An early release still lets you glide. Try the first gold crest in Afterglow at about 15 seconds.
+**Gold wave**  Look for two down chevrons above the wave. Keep holding past the valley as the thin ring fills. Let go when the beacon changes into a gold up arrow and **Release!** appears. A checkmark means the game has accepted your release and is waiting for the musical peak. You earn points at takeoff, every tenth of a second in the air, and again for a clean landing. An early release still lets you glide. Try the first gold crest in Afterglow at about 15 seconds.
 
 For a relaxed ride, let smaller waves pass and dive on the longer slopes. If the board is already lifting off, you can skip a quick tap. Try Paper Skies and then Iron Tide to feel the difference between gentle swells and fast currents.
 
@@ -33,7 +33,7 @@ Open **How you scored** at the finish to see all seven categories, your boosts a
 | Action | Keyboard | Pointer or touch |
 | --- | --- | --- |
 | Start a ride | Enter on the main menu and Enter in Setup | Start ride → Ride |
-| Browse songs | L in Setup, arrows and Enter | Change song |
+| Browse songs | L in Setup, arrows and Enter | Music library |
 | Switch song | Left / right on song controls | Arrows by the title |
 | Select a rider | 1–3, or left / right outside the song controls | Rider card or swipe in the showroom |
 | Watch a trick | B in Setup | Preview trick |
@@ -41,7 +41,7 @@ Open **How you scored** at the finish to see all seven categories, your boosts a
 | Go back one screen | Escape | Back or Close |
 | Dive | Hold Space, S or ↓ | Hold the play area |
 | Glide | Release | Release |
-| Liftoff | Keep holding, release on gold | Keep holding, release on gold |
+| Liftoff | Hold, release on the up arrow | Hold, release on the up arrow |
 | Boost | Shift, B or ↑ | Right click or tap the bolt |
 | Pause and resume | P or Esc | Pause button |
 | Sound | M | Speaker |
@@ -58,7 +58,7 @@ Use **Save timing** to keep a setting in this browser. Closing the panel discard
 
 ## Own music and privacy
 
-Choose **Start ride → Change song → Load your music** or drop a local file on the main menu or Setup. Use an audio format the browser can play, such as MP3 or WAV. Previewing a new song needs only the decoded audio. Press **Ride** to analyze it on this device. The estimated BPM becomes available after analysis, or the game reports free or mixed timing. A spectral fallback runs automatically if the neural engine cannot start.
+Choose **Start ride → Music library → Load your music** or drop a local file on the main menu or Setup. Use an audio format the browser can play, such as MP3 or WAV. Previewing a new song needs only the decoded audio. Press **Ride** to analyze it on this device. The estimated BPM becomes available after analysis, or the game reports free or mixed timing. A spectral fallback runs automatically if the neural engine cannot start.
 
 The app has no audio upload endpoint, telemetry service or cloud inference. The hosted version fetches its own static files. Imported audio and file names are not saved to local storage. Preferences and scores may use local storage if available. Reopening the browser requires choosing the local file again. The private packaging tool below creates an exception by embedding a copy of the requested MP3 in a separate file.
 
@@ -66,7 +66,7 @@ If the audio output cannot start, try it again, return to the menu or choose **R
 
 ### Keeping the game offline
 
-On the secure website, choose **Start ride → Change song** and press **Save offline** at the bottom of the library. Wait for **Saved offline** before disconnecting. Reopen the same URL with the same browser and profile. If using a home-screen web app with its own storage, save from that app. The six tracks, riders and both analysis paths are included. The browser may reclaim site storage. The standalone HTML is another way to keep a permanent copy.
+On the secure website, choose **Start ride → Music library** and press **Save offline** at the bottom of the library. Wait for **Saved offline** before disconnecting. Reopen the same URL with the same browser and profile. If using a home-screen web app with its own storage, save from that app. The six tracks, riders and both analysis paths are included. The browser may reclaim site storage. The standalone HTML is another way to keep a permanent copy.
 
 The public site installs its service worker only after this request. A fixed inventory and SHA-256 integrity checks cover the game files. A failed install cannot replace a working set. Saved versions switch once their older tabs close. **Remove** asks for confirmation, removes only this game's offline files and keeps scores. The browser may still keep standard HTTP cache entries. No local recording, song map or review is added to the offline store.
 
@@ -79,7 +79,7 @@ The public site installs its service worker only after this request. A fixed inv
 | Neon Current | Electro house | 124 BPM | Violet Spire |
 | Wild Horizon | Rock | 110 BPM | Copper Heights |
 
-To see **Pearl Cathedral** in Tidal Shallows, open the original [Canopy waltz](https://raw.githubusercontent.com/MisterBottom-png/channel4/sundrift/tests/holdout/canopy.mp3) from **Change song → Load your music**. The MP3 is also in `tests/holdout/` in the source.
+To see **Pearl Cathedral** in Tidal Shallows, open the original [Canopy waltz](https://raw.githubusercontent.com/MisterBottom-png/channel4/sundrift/tests/holdout/canopy.mp3) from **Music library → Load your music**. The MP3 is also in `tests/holdout/` in the source.
 
 ## Run and build
 
@@ -116,6 +116,8 @@ Open **Sundrift-Results.html** and select **Your ride** to compare your actions 
 Use the export from the results screen. An export from Setup contains the analysis and reference alone. The comparison viewer reads files of up to 128 MB in memory. It never needs the song, an account or a connection.
 
 ## Verification
+
+For 3.3, the [beacon tests](tests/ride-flow.test.ts) exercise charging, releasing, waiting for launch and missing the window. [Camera tests](tests/camera.test.ts) check the marker against the helmet at multiple screen sizes. [Watch the same launch in 3.2 and 3.3](https://github.com/MisterBottom-png/channel4/tree/sundrift/footage/3.3).
 
 The [3.2 horizon comparison](RIDE.md#what-stayed-the-same) covers seven recordings on desktop and phone layouts. See [the 3.0 comparison](RIDE.md) for momentum, spacing, release timing and the new point system. The [2.3 menu comparison](SETUP.md) includes desktop and phone screenshots. [Living coasts](COASTS.md) documents the five visual changes in 2.2. See [Pulse and free timing](TIMING.md) and `reports/timing/` for 2.1. The [2.0 comparison](UPDATES.md) uses 2.0 and the [1.0 source](https://github.com/MisterBottom-png/channel4/tree/126457e99ec7d577bdd3a89afd0fa8bd5effa620). Those measurements live in `reports/riding/`. The remaining studies in VERIFICATION.md and RESEARCH.md describe the earlier release and its research history. Use separate output paths to keep these results reproducible. The [release notes](scripts/research/output/sync/RELEASE.md) describe the playback update and its scope. The Timing tab of the offline results includes the measured crossing times for each tested audio output.
 

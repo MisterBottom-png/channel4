@@ -1,16 +1,26 @@
-# Sundrift 3.2 • Riding the music
+# Sundrift 3.3 • Riding the music
 
 [Play online](https://sundrift.vitautas.eu/) · [Controls and offline play](README.md) · [Earlier handling](UPDATES.md)
 
-**Try Afterglow first.** Hold downhill, release in the dip and dive again as the board starts to fall. Look for two gold arrows above the wave near 15 seconds. Stay down through the dip on that wave. Follow the gold meter and release at the crest. On the way down, aim for the sloping water.
+**Try Afterglow first.** Hold downhill, release in the dip and dive again as the board starts to fall. Look for the gold beacon above the wave near 15 seconds. Hold through the dip, then release on the up arrow. On the way down, aim for the sloping water.
 
-![The gold ramp and the next downhill as seen from the 3.1 camera](reports/ride/slope31.webp)
+![Sol holds on the marked slope, releases on the up arrow and lifts off in Afterglow](reports/ride/crest33.webp)
 
 ## Reading the next wave
 
-The 3.1 camera sits closer to the rider and looks farther along the wave. The board stays near the left third of the screen. On a marked liftoff the camera eases back toward the rider, then opens the view of the landing again. Reduced motion keeps the lens steady. Gold arrows face the camera so the release signal stays round even on the next ridge.
+The 3.1 camera sits closer to the rider and looks farther along the wave. The board stays near the left third of the screen. On a marked liftoff the camera eases back toward the rider, then opens the view of the landing again. Reduced motion keeps the lens steady. The beacon sits above the moving crest. As you reach it, the symbol clears the helmet and stays the same size until you take off or miss the window.
 
-The crest under the board bends out to sea and rolls toward the camera. One water surface carries the sky reflection, wind ripples, travelling swell and breaking foam across the riding line. The narrow bright edge tracks contact. The gold section marks a liftoff opportunity. No camera movement or extra ripple changes the collision surface, timing or scoring.
+| Beacon | Action |
+| --- | --- |
+| Two down chevrons | Keep holding past the valley. The inner ring fills as you climb. |
+| Up arrow on solid gold | Let go now. The board is charged and the release window is open. |
+| Checkmark | The release was accepted before the peak. Stay loose as the wave launches you. |
+
+The arrow and **Release!** share the same signal. The change in shape works with reduced motion and requires no flashing. A release at or after the peak launches immediately, so you may never see a checkmark.
+
+The crest under the board bends out to sea and rolls toward the camera. One water surface carries the sky reflection, wind ripples, travelling swell and breaking foam across the riding line. A narrow band of shaded water makes the bright contact edge visible against the reflected sun. Diamonds have dark edges and fade at the board’s nose. The gold section marks a liftoff opportunity. No camera movement or extra ripple changes the collision surface, timing or scoring.
+
+In 3.3, a 256 × 256 crop of the live rider provides a light and dark outline around the whole silhouette, including the moving scarf. The camera, showroom and scoring rules stay the same. [Compare the day and night views](https://github.com/MisterBottom-png/channel4/blob/sundrift/footage/3.3/Sundrift-Visibility.jpg). In four 832 × 468 WebGL captures with Nyx, the outline added 20 draw calls and 34,760 triangles per frame. These counts include the silhouette pass. They do not measure phone frame rate.
 
 For a level view at rest, the distance you can see along the riding line increases from about 37 to 57 metres at 16∶9 and from 20 to 30 metres at 412 × 851. Those are model measurements through the focus plane. Speed, height, pitch and waves change the visible distance during a ride. [Camera tests](tests/camera.test.ts) project the rider, showroom and visible water through Three.js across ten aspect ratios.
 
@@ -28,7 +38,7 @@ In each song, the islands nearest the board move past first. Behind them sit two
 | Wild Horizon | Copper Heights | Twin suns light **The Wind Harp**. Each sail catches a different part of the spectrum and bows between the masts. |
 | Canopy | Tidal Shallows | **Pearl Cathedral** rises out of a moonlit reef. Sparks of light follow the spiral of its shell and reach out through the coral. |
 
-The first six songs are built in. To see the reef, download the original [Canopy waltz](https://raw.githubusercontent.com/MisterBottom-png/channel4/sundrift/tests/holdout/canopy.mp3) or use `tests/holdout/canopy.mp3` from the source. Pick **Start ride → Change song → Load your music** and open the MP3. The game treats this file exactly like an import.
+The first six songs are built in. To see the reef, download the original [Canopy waltz](https://raw.githubusercontent.com/MisterBottom-png/channel4/sundrift/tests/holdout/canopy.mp3) or use `tests/holdout/canopy.mp3` from the source. Pick **Start ride → Music library → Load your music** and open the MP3. The game treats this file exactly like an import.
 
 [See all seven horizons](reports/ride/worlds32.webp) · [Watch the seven rides](https://github.com/MisterBottom-png/channel4/tree/sundrift/footage/3.2) · [Download the interactive comparison](https://raw.githubusercontent.com/MisterBottom-png/channel4/sundrift/footage/3.2/Sundrift-Worlds.html)
 

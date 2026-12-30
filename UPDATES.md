@@ -4,7 +4,7 @@
 
 ## Try two very different rides
 
-Choose **Start ride → Change song** and pick Paper Skies. Press the cover’s play button to hear it. Try a full run, then switch to Iron Tide. The eclipse, volcanic islands and faster water on the second ride come from that recording. The same generator handles local files. The music plays at its original speed.
+Choose **Start ride → Music library** and pick Paper Skies. Press the cover’s play button to hear it. Try a full run, then switch to Iron Tide. The eclipse, volcanic islands and faster water on the second ride come from that recording. The same generator handles local files. The music plays at its original speed.
 
 | | | |
 | --- | --- | --- |
