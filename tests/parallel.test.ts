@@ -24,6 +24,12 @@ test('Standalone data is decoded at quartet boundaries and verified before use',
 })
 test('Low memory, long tracks and two-core devices keep the sequential path',()=>{
   assert.equal(overlap(15,2,16),false)
+  assert.equal(overlap(90,2,16),false)
+  assert.equal(overlap(90,8,2),false)
+  assert.equal(overlap(15.27,8,16),false)
+  assert.equal(overlap(29.99,4,4,true),false)
+  assert.equal(overlap(30,4,4,true),true)
+  assert.equal(overlap(NaN,8,16),false)
   assert.equal(overlap(15,8,2),false)
   assert.equal(overlap(300,8,4,true),false)
   assert.equal(overlap(190,8,4,true),true)
