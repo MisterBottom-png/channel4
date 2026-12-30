@@ -167,6 +167,30 @@ if(recording['stress-fresh']&&recording['stress-replica']){
  report.table(['Panel','Kit','Clips','Soft strikes','Found','Recall','Drumless FP','Active FP','Active FP change K / S / C'],q)
  report.text('The panel with 120 short string clips retained its total of 217 false calls. Two new false kicks replaced two others at ±50 ms. These are independent of the [75 full recordings](VETO.md).')
 }
+if(recording['wire-blind']){
+ const wire=recording['wire-blind'],measures=[]
+ const outcomes=[[...meta,'condition','backgrounds','direct','false_without','false_without_pct',
+   'soft','soft_pct','scaled','scaled_pct','soft_controlled','soft_controlled_pct','scaled_controlled','scaled_controlled_pct',
+   'soft_only','scaled_only','both','kick_n','snare_fp_by_kick','snare_fp_by_kick_pct','snare_fp_all']]
+ const namesBy={all:'All',kick:'Kick',joint:'Joint',wash:'Cymbal tail',after:'After kick',separate:'Separated',noKit:'No kit'}
+ for(const w of windows)for(const [i,name] of variants.entries()){
+   const link=wire.models[name].out[w].coupling
+   for(const [condition,t] of Object.entries(link)){
+      outcomes.push(['wire-blind',w,names[i],condition,t.trials,t.direct,...['wrong','soft','scaled','softClean','scaledClean'].flatMap(k=>[t[k],pct(t[k]/t.direct)]),
+          t.softOnly,t.scaledOnly,t.both,t.wireKicks,t.buzz,pct(t.buzz/t.wireKicks),t.extra])
+      if(w===50&&name==='test'&&Object.hasOwn(namesBy,condition)){
+          const before=wire.models.base.out[w].coupling[condition]
+          const fmt=(f,n='direct')=>display(fraction(before[f],before[n]),fraction(t[f],t[n]))
+          measures.push([namesBy[condition],fmt('soft'),fmt('scaled'),fmt('softClean'),fmt('scaledClean'),fmt('wrong'),fmt('buzz','wireKicks')])
+      }
+   }
+ }
+ csv('transfer-wire',outcomes)
+ report.text('## Snare-wire interference')
+ report.text('Each of the 144 backgrounds has three renders. One omits the added snare, one includes a soft recorded strike and one substitutes a peak-matched louder strike. A controlled hit only counts if the detector was quiet at that instant in the first version. Extra snares near kicks indicate a timing association. Their acoustic cause remains uncertain.')
+ report.table(['Background','Real soft','Scaled loud','Controlled soft','Controlled scaled','False without strike','Extra snare near kick'],measures)
+ report.text('The one additional controlled soft hit is accompanied by one more false snare near a kick. Across all clips in this panel, extra calls fell by 16. The overall reduction does not extend to every condition. [All 144 matched triplets by condition, source and window](transfer-wire.csv)')
+}
 report.text('## Reading the numbers')
 report.text('A false call is a detection left after class-specific one-to-one matching of the full clip. FP changes compare unmatched calls of the same family within the same tolerance. A changed timestamp inside that window may remain paired. A gained or lost hit compares the reference match, independently of false alarms. A dash marks recall and F1 when a panel has no positive labels. Durations use seconds and rates use false calls per minute.')
 report.text('Uncertainty uses 5,000 paired resamples of whole clusters, preserving matched backgrounds. Confidence intervals are conditional on the sound sources. Clips with the same sound libraries are not independent recordings. Test panels with distinct class distributions stay separate. Input timestamps lying exactly on the grid, a common candidate within tolerance, and a common matched output are separate measures. The historical 1,080 target uses mode/triple in the subgroup file, not every three-way coincidence.')

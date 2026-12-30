@@ -1,6 +1,6 @@
 # Sundrift · Research
 
-**[Current scores and downloadable tables](reports/listening-3.4/SCORES.md)** · **[Latest playable branch](https://github.com/MisterBottom-png/channel4/tree/sundrift)** · [Research changes since the playable build](https://github.com/MisterBottom-png/channel4/compare/baeafde4164744d57af862ade539256d2e9777ab...sundrift-research) · [Drum experiments and results](reports/listening-3.4/TRIPLE.md) · [Frozen comparison](reports/listening-3.4/GHOST.md)
+**[Decision and all requirements](reports/listening-3.4/TRANSFER.md)** · **[Current scores and downloadable tables](reports/listening-3.4/SCORES.md)** · **[Latest playable branch](https://github.com/MisterBottom-png/channel4/tree/sundrift)** · [Research changes since the playable build](https://github.com/MisterBottom-png/channel4/compare/baeafde4164744d57af862ade539256d2e9777ab...sundrift-research) · [Drum experiments and results](reports/listening-3.4/TRIPLE.md) · [Frozen comparison](reports/listening-3.4/GHOST.md)
 
 This branch follows ongoing offline music analysis work. The downloads below still use the frozen 8,568-byte detector. Experimental classifiers run separately from the game.
 

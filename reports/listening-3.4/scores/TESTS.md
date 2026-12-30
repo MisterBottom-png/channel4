@@ -1,6 +1,6 @@
 # Sundrift · Independent and historical scores
 
-**Scoring in progress.** 10 of 11 test panels scored. · [Development results](../SCORES.md) · [Frozen decision](https://github.com/MisterBottom-png/channel4/commit/c169bc1811ce1a22e8a386d650ab2edbde20a599)
+[Decision and remaining limits](../TRANSFER.md) · [Development results](../SCORES.md) · [Frozen decision](https://github.com/MisterBottom-png/channel4/commit/c169bc1811ce1a22e8a386d650ab2edbde20a599)
 
 [Unseen kits and intervals](FRESH.md) · [All development trials](EXPERIMENTS.md)
 
@@ -20,6 +20,7 @@ Each row compares the 8,568-byte frozen control and the single 10,000-byte expor
 | Other kits | 480 | 7379 | 3684 → 3705 | 83.50% → 83.60% | 49.93% → 50.21% | 62.49% → 62.74% | 728 → 727 | 17.38 → 17.36 |
 | Quiet repeat | 480 | 7248 | 3397 → 3411 | 88.21% → 88.16% | 46.87% → 47.06% | 61.21% → 61.37% | 454 → 458 | 10.84 → 10.93 |
 | Dense repeat | 224 | 2269 | 1149 → 1152 | 84.61% → 84.77% | 50.64% → 50.77% | 63.36% → 63.51% | 209 → 207 | 10.96 → 10.86 |
+| Wire resonance | 432 | 6822 | 4101 → 4141 | 85.53% → 85.93% | 60.11% → 60.70% | 70.60% → 71.15% | 694 → 678 | 27.16 → 26.53 |
 
 ### Changes at ±50 ms
 
@@ -35,6 +36,7 @@ Each row compares the 8,568-byte frozen control and the single 10,000-byte expor
 | Other kits | +0.25 pp | 0.14 to 0.36 | 240 → 236 | 488 → 491 | 11 | 12 | 22 | 1 |
 | Quiet repeat | +0.15 pp | 0.05 to 0.27 | 50 → 49 | 404 → 409 | 11 | 7 | 15 | 1 |
 | Dense repeat | +0.15 pp | -0.03 to 0.34 | 27 | 182 → 180 | 2 | 4 | 4 | 1 |
+| Wire resonance | +0.54 pp | 0.32 to 0.79 | 18 | 676 → 660 | 2 | 18 | 40 | 0 |
 
 ### Each instrument at ±50 ms
 
@@ -70,6 +72,9 @@ Each row compares the 8,568-byte frozen control and the single 10,000-byte expor
 | Dense repeat | Kick | 301/767 · 39.24% → 302/767 · 39.37% | 80.05% → 80.75% | 52.67% → 52.94% | 75 → 72 | 0 | 3 | 2 | 1 |
 | Dense repeat | Snare | 378/753 · 50.20% → 379/753 · 50.33% | 78.42% → 78.31% | 61.21% → 61.28% | 104 → 105 | 2 | 1 | 1 | 0 |
 | Dense repeat | Cymbal | 470/749 · 62.75% → 471/749 · 62.88% | 94.00% → 94.01% | 75.26% → 75.36% | 30 | 0 | 0 | 1 | 0 |
+| Wire resonance | Kick | 1580/2406 · 65.67% → 1609/2406 · 66.87% | 89.22% → 89.74% | 75.65% → 76.64% | 191 → 184 | 1 | 8 | 29 | 0 |
+| Wire resonance | Snare | 876/2655 · 32.99% → 884/2655 · 33.30% | 64.65% → 65.29% | 43.69% → 44.10% | 479 → 470 | 1 | 10 | 8 | 0 |
+| Wire resonance | Cymbal | 1645/1761 · 93.41% → 1648/1761 · 93.58% | 98.56% | 95.92% → 96.01% | 24 | 0 | 0 | 3 | 0 |
 
 ## ±25 ms
 
@@ -85,6 +90,7 @@ Each row compares the 8,568-byte frozen control and the single 10,000-byte expor
 | Other kits | 480 | 7379 | 3642 → 3663 | 82.55% → 82.65% | 49.36% → 49.64% | 61.78% → 62.03% | 770 → 769 | 18.38 → 18.36 |
 | Quiet repeat | 480 | 7248 | 3297 → 3308 | 85.61% → 85.50% | 45.49% → 45.64% | 59.41% → 59.51% | 554 → 561 | 13.22 → 13.39 |
 | Dense repeat | 224 | 2269 | 1124 → 1128 | 82.77% → 83.00% | 49.54% → 49.71% | 61.98% → 62.18% | 234 → 231 | 12.27 → 12.11 |
+| Wire resonance | 432 | 6822 | 4041 → 4081 | 84.28% → 84.69% | 59.23% → 59.82% | 69.57% → 70.11% | 754 → 738 | 29.50 → 28.88 |
 
 ### Changes at ±25 ms
 
@@ -100,6 +106,7 @@ Each row compares the 8,568-byte frozen control and the single 10,000-byte expor
 | Other kits | +0.25 pp | 0.15 to 0.36 | 240 → 236 | 530 → 533 | 12 | 13 | 21 | 0 |
 | Quiet repeat | +0.1 pp | 0.01 to 0.20 | 50 → 49 | 504 → 512 | 14 | 7 | 12 | 1 |
 | Dense repeat | +0.2 pp | 0.05 to 0.39 | 27 | 207 → 204 | 2 | 5 | 4 | 0 |
+| Wire resonance | +0.54 pp | 0.32 to 0.80 | 18 | 736 → 720 | 2 | 18 | 40 | 0 |
 
 ### Each instrument at ±25 ms
 
@@ -135,6 +142,9 @@ Each row compares the 8,568-byte frozen control and the single 10,000-byte expor
 | Dense repeat | Kick | 298/767 · 38.85% → 300/767 · 39.11% | 79.26% → 80.21% | 52.14% → 52.59% | 78 → 74 | 0 | 4 | 2 | 0 |
 | Dense repeat | Snare | 376/753 · 49.93% → 377/753 · 50.07% | 78.01% → 77.89% | 60.89% → 60.95% | 106 → 107 | 2 | 1 | 1 | 0 |
 | Dense repeat | Cymbal | 450/749 · 60.08% → 451/749 · 60.21% | 90.00% → 90.02% | 72.06% → 72.16% | 50 | 0 | 0 | 1 | 0 |
+| Wire resonance | Kick | 1563/2406 · 64.96% → 1592/2406 · 66.17% | 88.26% → 88.79% | 74.84% → 75.83% | 208 → 201 | 1 | 8 | 29 | 0 |
+| Wire resonance | Snare | 835/2655 · 31.45% → 843/2655 · 31.75% | 61.62% → 62.26% | 41.65% → 42.06% | 520 → 511 | 1 | 10 | 8 | 0 |
+| Wire resonance | Cymbal | 1643/1761 · 93.30% → 1646/1761 · 93.47% | 98.44% | 95.80% → 95.89% | 26 | 0 | 0 | 3 | 0 |
 
 ## What the two historical checks reveal
 
@@ -165,6 +175,22 @@ The one-hit gain on the repeated development kit did not transfer to the earlier
 | Other kits | Brush | 240 | 728 | 56 → 55 | 7.69% → 7.55% | 120 → 119 | 256 → 253 | -1 / -2 / 0 |
 
 The panel with 120 short string clips retained its total of 217 false calls. Two new false kicks replaced two others at ±50 ms. These are independent of the [75 full recordings](VETO.md).
+
+## Snare-wire interference
+
+Each of the 144 backgrounds has three renders. One omits the added snare, one includes a soft recorded strike and one substitutes a peak-matched louder strike. A controlled hit only counts if the detector was quiet at that instant in the first version. Extra snares near kicks indicate a timing association. Their acoustic cause remains uncertain.
+
+| Background | Real soft | Scaled loud | Controlled soft | Controlled scaled | False without strike | Extra snare near kick |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| All | 388/1092 · 35.53% → 389/1092 · 35.62% | 282/1092 · 25.82% → 286/1092 · 26.19% | 193/1092 · 17.67% → 194/1092 · 17.77% | 86/1092 · 7.88% → 89/1092 · 8.15% | 201/1092 · 18.41% → 202/1092 · 18.50% | 248/802 · 30.92% → 249/802 · 31.05% |
+| Kick | 79/176 · 44.89% | 61/176 · 34.66% | 23/176 · 13.07% | 2/176 · 1.14% | 62/176 · 35.23% | 62/176 · 35.23% |
+| Joint | 91/184 · 49.46% → 92/184 · 50.00% | 79/184 · 42.93% → 82/184 · 44.57% | 17/184 · 9.24% → 18/184 · 9.78% | 7/184 · 3.80% → 9/184 · 4.89% | 74/184 · 40.22% → 75/184 · 40.76% | 74/184 · 40.22% → 75/184 · 40.76% |
+| Cymbal tail | 70/178 · 39.33% | 59/178 · 33.15% → 60/178 · 33.71% | 16/178 · 8.99% | 5/178 · 2.81% → 6/178 · 3.37% | 54/178 · 30.34% | 54/178 · 30.34% |
+| After kick | 27/185 · 14.59% | 16/185 · 8.65% | 19/185 · 10.27% | 8/185 · 4.32% | 8/185 · 4.32% | 33/185 · 17.84% |
+| Separated | 46/184 · 25.00% | 15/184 · 8.15% | 43/184 · 23.37% | 12/184 · 6.52% | 3/184 · 1.63% | 25/79 · 31.65% |
+| No kit | 75/185 · 40.54% | 52/185 · 28.11% | 75/185 · 40.54% | 52/185 · 28.11% | 0/185 · 0.00% | — |
+
+The one additional controlled soft hit is accompanied by one more false snare near a kick. Across all clips in this panel, extra calls fell by 16. The overall reduction does not extend to every condition. [All 144 matched triplets by condition, source and window](transfer-wire.csv)
 
 ## Reading the numbers
 

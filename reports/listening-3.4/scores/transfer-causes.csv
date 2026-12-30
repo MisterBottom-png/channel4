@@ -599,3 +599,63 @@ density-replica,25,Export,quiet,Snare,0,0,0,0,0,0,0,0,—
 density-replica,25,Export,all,Cymbal,749,16,0,130,146,6,0,451,60.21%
 density-replica,25,Export,concurrent,Cymbal,429,3,0,77,102,5,0,242,56.41%
 density-replica,25,Export,three-way,Cymbal,0,0,0,0,0,0,0,0,—
+wire-blind,50,Frozen,all,Kick,2406,0,0,153,673,0,0,1580,65.67%
+wire-blind,50,Frozen,concurrent,Kick,1423,0,0,76,438,0,0,909,63.88%
+wire-blind,50,Frozen,three-way,Kick,396,0,0,7,121,0,0,268,67.68%
+wire-blind,50,Frozen,all,Snare,2655,47,0,537,1195,0,0,876,32.99%
+wire-blind,50,Frozen,concurrent,Snare,1553,0,0,263,756,0,0,534,34.39%
+wire-blind,50,Frozen,three-way,Snare,396,0,0,39,177,0,0,180,45.45%
+wire-blind,50,Frozen,quiet,Snare,2184,47,0,494,973,0,0,670,30.68%
+wire-blind,50,Frozen,all,Cymbal,1761,0,0,10,106,0,0,1645,93.41%
+wire-blind,50,Frozen,concurrent,Cymbal,950,0,0,5,89,0,0,856,90.11%
+wire-blind,50,Frozen,three-way,Cymbal,396,0,0,2,48,0,0,346,87.37%
+wire-blind,50,Float correction,all,Kick,2406,0,0,149,647,0,0,1610,66.92%
+wire-blind,50,Float correction,concurrent,Kick,1423,0,0,75,413,0,0,935,65.71%
+wire-blind,50,Float correction,three-way,Kick,396,0,0,7,107,0,0,282,71.21%
+wire-blind,50,Float correction,all,Snare,2655,47,0,537,1187,0,0,884,33.30%
+wire-blind,50,Float correction,concurrent,Snare,1553,0,0,263,751,0,0,539,34.71%
+wire-blind,50,Float correction,three-way,Snare,396,0,0,39,173,0,0,184,46.46%
+wire-blind,50,Float correction,quiet,Snare,2184,47,0,494,968,0,0,675,30.91%
+wire-blind,50,Float correction,all,Cymbal,1761,0,0,10,103,0,0,1648,93.58%
+wire-blind,50,Float correction,concurrent,Cymbal,950,0,0,5,86,0,0,859,90.42%
+wire-blind,50,Float correction,three-way,Cymbal,396,0,0,2,47,0,0,347,87.63%
+wire-blind,50,Export,all,Kick,2406,0,0,149,648,0,0,1609,66.87%
+wire-blind,50,Export,concurrent,Kick,1423,0,0,75,414,0,0,934,65.64%
+wire-blind,50,Export,three-way,Kick,396,0,0,7,107,0,0,282,71.21%
+wire-blind,50,Export,all,Snare,2655,47,0,537,1187,0,0,884,33.30%
+wire-blind,50,Export,concurrent,Snare,1553,0,0,263,751,0,0,539,34.71%
+wire-blind,50,Export,three-way,Snare,396,0,0,39,173,0,0,184,46.46%
+wire-blind,50,Export,quiet,Snare,2184,47,0,494,968,0,0,675,30.91%
+wire-blind,50,Export,all,Cymbal,1761,0,0,10,103,0,0,1648,93.58%
+wire-blind,50,Export,concurrent,Cymbal,950,0,0,5,86,0,0,859,90.42%
+wire-blind,50,Export,three-way,Cymbal,396,0,0,2,47,0,0,347,87.63%
+wire-blind,25,Frozen,all,Kick,2406,6,0,174,661,2,0,1563,64.96%
+wire-blind,25,Frozen,concurrent,Kick,1423,4,0,86,436,1,0,896,62.97%
+wire-blind,25,Frozen,three-way,Kick,396,0,0,12,120,0,0,264,66.67%
+wire-blind,25,Frozen,all,Snare,2655,99,0,603,1117,1,0,835,31.45%
+wire-blind,25,Frozen,concurrent,Snare,1553,8,0,315,717,1,0,512,32.97%
+wire-blind,25,Frozen,three-way,Snare,396,0,0,42,176,0,0,178,44.95%
+wire-blind,25,Frozen,quiet,Snare,2184,99,0,543,903,1,0,638,29.21%
+wire-blind,25,Frozen,all,Cymbal,1761,0,0,10,108,0,0,1643,93.30%
+wire-blind,25,Frozen,concurrent,Cymbal,950,0,0,5,90,0,0,855,90.00%
+wire-blind,25,Frozen,three-way,Cymbal,396,0,0,2,48,0,0,346,87.37%
+wire-blind,25,Float correction,all,Kick,2406,6,0,170,635,2,0,1593,66.21%
+wire-blind,25,Float correction,concurrent,Kick,1423,4,0,85,411,1,0,922,64.79%
+wire-blind,25,Float correction,three-way,Kick,396,0,0,12,106,0,0,278,70.20%
+wire-blind,25,Float correction,all,Snare,2655,99,0,603,1109,1,0,843,31.75%
+wire-blind,25,Float correction,concurrent,Snare,1553,8,0,315,712,1,0,517,33.29%
+wire-blind,25,Float correction,three-way,Snare,396,0,0,42,172,0,0,182,45.96%
+wire-blind,25,Float correction,quiet,Snare,2184,99,0,543,898,1,0,643,29.44%
+wire-blind,25,Float correction,all,Cymbal,1761,0,0,10,105,0,0,1646,93.47%
+wire-blind,25,Float correction,concurrent,Cymbal,950,0,0,5,87,0,0,858,90.32%
+wire-blind,25,Float correction,three-way,Cymbal,396,0,0,2,47,0,0,347,87.63%
+wire-blind,25,Export,all,Kick,2406,6,0,170,636,2,0,1592,66.17%
+wire-blind,25,Export,concurrent,Kick,1423,4,0,85,412,1,0,921,64.72%
+wire-blind,25,Export,three-way,Kick,396,0,0,12,106,0,0,278,70.20%
+wire-blind,25,Export,all,Snare,2655,99,0,603,1109,1,0,843,31.75%
+wire-blind,25,Export,concurrent,Snare,1553,8,0,315,712,1,0,517,33.29%
+wire-blind,25,Export,three-way,Snare,396,0,0,42,172,0,0,182,45.96%
+wire-blind,25,Export,quiet,Snare,2184,99,0,543,898,1,0,643,29.44%
+wire-blind,25,Export,all,Cymbal,1761,0,0,10,105,0,0,1646,93.47%
+wire-blind,25,Export,concurrent,Cymbal,950,0,0,5,87,0,0,858,90.32%
+wire-blind,25,Export,three-way,Cymbal,396,0,0,2,47,0,0,347,87.63%

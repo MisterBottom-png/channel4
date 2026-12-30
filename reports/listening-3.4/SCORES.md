@@ -1,6 +1,6 @@
 # Sundrift · Offline drum scores
 
-**[Test scores as they finish](scores/TESTS.md)** · [Research](TRIPLE.md) · [Frozen control](GHOST.md) · [Playable version](https://github.com/MisterBottom-png/channel4/tree/sundrift) · [Numerical files](scores)
+**[Independent results and decision](TRANSFER.md)** · [Research](TRIPLE.md) · [Frozen control](GHOST.md) · [Playable version](https://github.com/MisterBottom-png/channel4/tree/sundrift) · [Numerical files](scores)
 
 The comparison uses the frozen **8,568-byte** detector and a **10,000-byte** research export. These are development results on 5,032 clips with 21,719 labelled events. Multiple variants share a background. These scores describe controlled mixtures and do not estimate accuracy on complete songs. The playable version is unchanged.
 
@@ -208,7 +208,7 @@ Each line uses the best permitted low network for that upper network, including 
 
 ## Earlier tests
 
-These are previous tests of the **frozen control only**. See the [separate comparison](scores/TESTS.md) for all test panels scored so far. Historical scores cannot guide model choice.
+These are the benchmarks of the frozen control. See the [transfer report](TRANSFER.md) for the comparison with the final experiment.
 
 | Panel | Clips | Found | Precision | Recall | F1 50 | F1 25 | Drumless FP | Active FP |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

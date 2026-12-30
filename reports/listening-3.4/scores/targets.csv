@@ -1,0 +1,49 @@
+category,metric,base,test,target,status
+Development,Original mean class F1,93.93%,94.06%,≥93.00%,Pass
+Development,Harder mean class F1,92.11%,92.30%,≥90.00%,Pass
+Development,Development kit F1,86.56%,86.73%,≥85.00%,Pass
+Development,Kit snare precision,89.94%,89.94%,≥79.38%,Pass
+Development,Kit snare recall,80.34%,80.34%,≥75.00%,Pass
+Development,Dense F1,66.03%,66.29%,≥66.03%,Pass
+Development,Dense recall,52.86%,53.04%,≥40.00%,Pass
+Development,Dense false calls,81,78,≤81,Pass
+Development,Quiet snares,74/684 · 10.82%,74/684 · 10.82%,≥74/684 · 10.82%,Pass
+Development,Quiet panel · drumless,29,28,≤29,Pass
+Development,Quiet panel · active,159,158,≤159,Pass
+Development,False kicks near bass,31,31,≤20,Fail
+Development,Kick matches,4048,4087,≥4048,Pass
+Development,Cutoff combinations,27/27 · 100.00%,27/27 · 100.00%,27/27,Pass
+Development,Class and panel FP limits ±50 ms,72,72,72 / 72,Pass
+Development,Class and panel FP limits ±25 ms,72,72,72 / 72,Pass
+Historical 540,540 · F1,65.28%,65.08%,≥65.62%,Fail
+Historical 540,540 · cymbals,25/127 · 19.69%,25/127 · 19.69%,≥56/127 · 44.09%,Fail
+Historical 540,Historical 540 · drumless FP,16,16,≤16,Pass
+Historical 540,Historical 540 · active FP,70,72,≤70,Fail
+"Historical 1,080","1,080 · snare recall",46.39%,46.39%,≥63.95%,Fail
+"Historical 1,080","1,080 · triple snares",32/72 · 44.44%,32/72 · 44.44%,≥55/72 · 76.39%,Fail
+"Historical 1,080","Historical 1,080 · drumless FP",7,6,≤7,Pass
+"Historical 1,080","Historical 1,080 · active FP",102,105,≤102,Fail
+Recordings,Piano FP,2,2,≤196,Pass
+Recordings,Quartet FP,50,49,≤118,Pass
+Recordings,75 recordings · FP,90,89,≤314,Pass
+Unseen kits,Weakest triple recall · lower 95% bound,0 pp,0 pp,>0 pp,Fail
+Unseen kits,Complete triples · lower 95% bound,0 pp,+0.52 pp,>0 pp,Pass
+Unseen kits,All three pass removal,44,47,≥44,Pass
+Unseen kits,DRS triple kick,139/192 · 72.40%,141/192 · 73.44%,≥139/192 · 72.40%,Pass
+Unseen kits,DRS false kick on removal,9,9,≤9,Pass
+Unseen kits,DRS triple snare,71/192 · 36.98%,73/192 · 38.02%,≥71/192 · 36.98%,Pass
+Unseen kits,DRS false snare on removal,21,21,≤21,Pass
+Unseen kits,DRS triple cymbal,82/192 · 42.71%,84/192 · 43.75%,≥82/192 · 42.71%,Pass
+Unseen kits,DRS false cymbal on removal,0,0,≤0,Pass
+Unseen kits,Muldjord triple kick,179/192 · 93.23%,179/192 · 93.23%,≥179/192 · 93.23%,Pass
+Unseen kits,Muldjord false kick on removal,9,9,≤9,Pass
+Unseen kits,Muldjord triple snare,86/192 · 44.79%,87/192 · 45.31%,≥86/192 · 44.79%,Pass
+Unseen kits,Muldjord false snare on removal,19,19,≤19,Pass
+Unseen kits,Muldjord triple cymbal,107/192 · 55.73%,110/192 · 57.29%,≥107/192 · 55.73%,Pass
+Unseen kits,Muldjord false cymbal on removal,9,9,≤9,Pass
+Unseen kits,No active or drumless FP increase per kit and family,0 of 6 worse,0 of 6 worse,0 of 6 worse,Pass
+Unseen kits,No drop in hits per kit and family,0 of 6 worse,0 of 6 worse,0 of 6 worse,Pass
+Export,Full serialized bytes,8568,10000,≤10000,Pass
+Export,Independent implementation cutoff disagreements,—,0,0,Pass
+Export,Independent refit,—,Identical,Identical,Pass
+Export,Deliberately damaged exports,—,40 rejected,All 40 rejected,Pass
