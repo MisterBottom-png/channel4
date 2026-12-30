@@ -60,7 +60,7 @@ export function stamp({version,data,width,hidden,variant,threshold}:Omit<PackedH
 }
 export function unpack(packed:PackedHierarchy,program?:{program:string;kernel:string},reference?:Record<string,Float32Array>):Encoder{
   const {version,width,hidden,threshold,variant}=packed
-  if(version!==1||!([69,109].includes(width))||![16,24,32,40,48].includes(hidden)||
+  if(version!==1||!([69,109,136].includes(width))||![16,24,32,40,48].includes(hidden)||
     !variant.split('-').every(k=>['local','dual','state','scales'].includes(k))||
     !(threshold>.08&&threshold<.97)||packed.data.length>396000||stamp(packed)!==packed.digest)
     throw Error('Invalid local structure parameters')

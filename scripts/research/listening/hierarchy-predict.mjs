@@ -11,18 +11,19 @@ import {hierarchy,unpack} from '../../../src/music/structure-net.ts'
 import {run} from '../../../src/music/pass.ts'
 import {descriptorSteps} from '../../../src/music/form-input.ts'
 import {extended} from '../../../src/music/form-context.ts'
+import {attach,cycleSteps,CYCLE} from './cycle-context.ts'
 import {detailSteps,DETAIL} from './detail.ts'
 import {proposals} from '../../../src/music/form-model.ts'
 import {recoverBorders} from '../../../src/music/form-peaks.ts'
 
-export function input(f,d){
+export function input(f,d,w=DETAIL){
  if(!d)return f
- const n=d.length/DETAIL
+ const n=d.length/w
  assert.equal(f.length,n*69)
  const a=new Float32Array(f.length+d.length)
  for(let i=0;i<n;i++){
-   a.set(f.subarray(69*i,69*i+69),109*i)
-   a.set(d.subarray(DETAIL*i,DETAIL*i+DETAIL),109*i+69)
+   a.set(f.subarray(69*i,69*i+69),(w+69)*i)
+   a.set(d.subarray(w*i,w*i+w),(w+69)*i+69)
  }
  return a
 }
@@ -45,7 +46,7 @@ if(import.meta.main){
  const py=check!=='none'?unseal(check):undefined
  const meta=unseal(join(base,id+'.json'))
  const {reference,packed}=encode(meta)
- const hasDetail=packed.width===109
+ const hasDetail=packed.width>=109,cycles=packed.width===136
  const source=sha(file(join(base,id+'.json')))
  if(py){
    assert.equal(py.model,source);assert.equal(group,'dev')
@@ -56,7 +57,7 @@ if(import.meta.main){
  const change={float:make(),full:make(),split:make(),role:make()}
  const saved=[]
  const {records,descriptor,rate}=roster(root,base,group)
- const referenceDetail=group==='dev'&&hasDetail?unseal(join(base,'detail','dev.json')):null
+ const referenceDetail=group==='dev'&&hasDetail?unseal(join(base,cycles?'timing':'detail','dev.json')):null
  for(const [i,row] of rows.entries()){
    const hash=row.hash
    const raw=descriptor(records[i])
@@ -64,8 +65,9 @@ if(import.meta.main){
    const start=performance.now()
    const {features,extra}=run(descriptorSteps(raw,rate,true))
    const t1=performance.now()
-   const d=hasDetail?run(detailSteps(raw,rate)):null
-   const a=input(extended(features,extra),d)
+   let d=hasDetail?run(detailSteps(raw,rate)):null
+   if(cycles)d=attach(d,run(cycleSteps(raw,rate)))
+   const a=input(extended(features,extra),d,cycles?DETAIL+CYCLE:DETAIL)
    const t2=performance.now()
    const est=hierarchy(fast,a)
    const t3=performance.now()
@@ -107,7 +109,7 @@ if(import.meta.main){
  for(const v of Object.values(change))if(v.n)v.mae=v.total/v.n
  const code={}
  for(const path of ['scripts/research/listening/hierarchy-predict.mjs','scripts/research/listening/pack-hierarchy.mjs',
-   'scripts/research/listening/detail.ts','src/music/form-input.ts','src/music/matrix.ts','src/music/structure-net.ts',
+   'scripts/research/listening/detail.ts','scripts/research/listening/cycle-context.ts','src/music/form-input.ts','src/music/matrix.ts','src/music/structure-net.ts',
    'src/music/form-peaks.ts','src/music/form-context.ts','engine/instruments.json'])code[path]=sha(file(path))
  console.log(id,packed.threshold,change)
  seal(dest,{code,source,model:packed.digest,base:sha(file(src)),width:packed.width,group,offset,change,

@@ -5,7 +5,7 @@ import base64
 def forecast(root,base,src,dest):
     setup(756)
     model,meta=soft_model(src)
-    data,_=dataset(root,base,'dev',base/'detail' if meta['config']['width']==109 else None)
+    data,_=dataset(root,base,'dev',{109:base/'detail',136:base/'timing'}.get(meta['config']['width']))
     pred=outputs(model,data)
     def packed(x):return base64.b64encode(x.numpy().astype('<f4').tobytes()).decode()
     rows={}
