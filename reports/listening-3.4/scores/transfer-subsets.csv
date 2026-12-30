@@ -53,6 +53,96 @@ diagnostic,25,Export,pitchedOverlap,Cymbal,93,23,24.73%
 diagnostic,25,Export,concurrent,Kick,39,38,97.44%
 diagnostic,25,Export,concurrent,Snare,41,25,60.98%
 diagnostic,25,Export,concurrent,Cymbal,35,6,17.14%
+hidden,50,Frozen,all,Kick,348,267,76.72%
+hidden,50,Frozen,all,Snare,319,148,46.39%
+hidden,50,Frozen,all,Cymbal,413,343,83.05%
+hidden,50,Frozen,strong,Kick,341,266,78.01%
+hidden,50,Frozen,strong,Snare,316,148,46.84%
+hidden,50,Frozen,strong,Cymbal,410,343,83.66%
+hidden,50,Frozen,concurrent,Kick,217,171,78.80%
+hidden,50,Frozen,concurrent,Snare,216,86,39.81%
+hidden,50,Frozen,concurrent,Cymbal,215,169,78.60%
+hidden,50,Frozen,pitchedOverlap,Kick,192,132,68.75%
+hidden,50,Frozen,pitchedOverlap,Snare,183,74,40.44%
+hidden,50,Frozen,pitchedOverlap,Cymbal,201,156,77.61%
+hidden,50,Frozen,low,Kick,7,1,14.29%
+hidden,50,Frozen,low,Snare,3,0,0.00%
+hidden,50,Frozen,low,Cymbal,3,0,0.00%
+hidden,50,Float correction,all,Kick,348,272,78.16%
+hidden,50,Float correction,all,Snare,319,148,46.39%
+hidden,50,Float correction,all,Cymbal,413,342,82.81%
+hidden,50,Float correction,strong,Kick,341,270,79.18%
+hidden,50,Float correction,strong,Snare,316,148,46.84%
+hidden,50,Float correction,strong,Cymbal,410,342,83.41%
+hidden,50,Float correction,concurrent,Kick,217,176,81.11%
+hidden,50,Float correction,concurrent,Snare,216,86,39.81%
+hidden,50,Float correction,concurrent,Cymbal,215,168,78.14%
+hidden,50,Float correction,pitchedOverlap,Kick,192,137,71.35%
+hidden,50,Float correction,pitchedOverlap,Snare,183,74,40.44%
+hidden,50,Float correction,pitchedOverlap,Cymbal,201,156,77.61%
+hidden,50,Float correction,low,Kick,7,2,28.57%
+hidden,50,Float correction,low,Snare,3,0,0.00%
+hidden,50,Float correction,low,Cymbal,3,0,0.00%
+hidden,50,Export,all,Kick,348,272,78.16%
+hidden,50,Export,all,Snare,319,148,46.39%
+hidden,50,Export,all,Cymbal,413,342,82.81%
+hidden,50,Export,strong,Kick,341,270,79.18%
+hidden,50,Export,strong,Snare,316,148,46.84%
+hidden,50,Export,strong,Cymbal,410,342,83.41%
+hidden,50,Export,concurrent,Kick,217,176,81.11%
+hidden,50,Export,concurrent,Snare,216,86,39.81%
+hidden,50,Export,concurrent,Cymbal,215,168,78.14%
+hidden,50,Export,pitchedOverlap,Kick,192,137,71.35%
+hidden,50,Export,pitchedOverlap,Snare,183,74,40.44%
+hidden,50,Export,pitchedOverlap,Cymbal,201,156,77.61%
+hidden,50,Export,low,Kick,7,2,28.57%
+hidden,50,Export,low,Snare,3,0,0.00%
+hidden,50,Export,low,Cymbal,3,0,0.00%
+hidden,25,Frozen,all,Kick,348,266,76.44%
+hidden,25,Frozen,all,Snare,319,148,46.39%
+hidden,25,Frozen,all,Cymbal,413,343,83.05%
+hidden,25,Frozen,strong,Kick,341,265,77.71%
+hidden,25,Frozen,strong,Snare,316,148,46.84%
+hidden,25,Frozen,strong,Cymbal,410,343,83.66%
+hidden,25,Frozen,concurrent,Kick,217,170,78.34%
+hidden,25,Frozen,concurrent,Snare,216,86,39.81%
+hidden,25,Frozen,concurrent,Cymbal,215,169,78.60%
+hidden,25,Frozen,pitchedOverlap,Kick,192,132,68.75%
+hidden,25,Frozen,pitchedOverlap,Snare,183,74,40.44%
+hidden,25,Frozen,pitchedOverlap,Cymbal,201,156,77.61%
+hidden,25,Frozen,low,Kick,7,1,14.29%
+hidden,25,Frozen,low,Snare,3,0,0.00%
+hidden,25,Frozen,low,Cymbal,3,0,0.00%
+hidden,25,Float correction,all,Kick,348,271,77.87%
+hidden,25,Float correction,all,Snare,319,148,46.39%
+hidden,25,Float correction,all,Cymbal,413,342,82.81%
+hidden,25,Float correction,strong,Kick,341,269,78.89%
+hidden,25,Float correction,strong,Snare,316,148,46.84%
+hidden,25,Float correction,strong,Cymbal,410,342,83.41%
+hidden,25,Float correction,concurrent,Kick,217,175,80.65%
+hidden,25,Float correction,concurrent,Snare,216,86,39.81%
+hidden,25,Float correction,concurrent,Cymbal,215,168,78.14%
+hidden,25,Float correction,pitchedOverlap,Kick,192,137,71.35%
+hidden,25,Float correction,pitchedOverlap,Snare,183,74,40.44%
+hidden,25,Float correction,pitchedOverlap,Cymbal,201,156,77.61%
+hidden,25,Float correction,low,Kick,7,2,28.57%
+hidden,25,Float correction,low,Snare,3,0,0.00%
+hidden,25,Float correction,low,Cymbal,3,0,0.00%
+hidden,25,Export,all,Kick,348,271,77.87%
+hidden,25,Export,all,Snare,319,148,46.39%
+hidden,25,Export,all,Cymbal,413,342,82.81%
+hidden,25,Export,strong,Kick,341,269,78.89%
+hidden,25,Export,strong,Snare,316,148,46.84%
+hidden,25,Export,strong,Cymbal,410,342,83.41%
+hidden,25,Export,concurrent,Kick,217,175,80.65%
+hidden,25,Export,concurrent,Snare,216,86,39.81%
+hidden,25,Export,concurrent,Cymbal,215,168,78.14%
+hidden,25,Export,pitchedOverlap,Kick,192,137,71.35%
+hidden,25,Export,pitchedOverlap,Snare,183,74,40.44%
+hidden,25,Export,pitchedOverlap,Cymbal,201,156,77.61%
+hidden,25,Export,low,Kick,7,2,28.57%
+hidden,25,Export,low,Snare,3,0,0.00%
+hidden,25,Export,low,Cymbal,3,0,0.00%
 kit-reserve,50,Frozen,all,Kick,1536,1323,86.13%
 kit-reserve,50,Frozen,all,Snare,2280,1286,56.40%
 kit-reserve,50,Frozen,all,Cymbal,3168,2147,67.77%
@@ -149,3 +239,111 @@ kit-reserve,25,Export,low,Cymbal,512,161,31.45%
 kit-reserve,25,Export,concurrent,Kick,1152,989,85.85%
 kit-reserve,25,Export,concurrent,Snare,1360,615,45.22%
 kit-reserve,25,Export,concurrent,Cymbal,1360,739,54.34%
+first-reserve,50,Frozen,all,Kick,719,633,88.04%
+first-reserve,50,Frozen,all,Snare,744,632,84.95%
+first-reserve,50,Frozen,all,Cymbal,1108,942,85.02%
+first-reserve,50,Frozen,concurrent,Kick,448,428,95.54%
+first-reserve,50,Frozen,concurrent,Snare,447,403,90.16%
+first-reserve,50,Frozen,concurrent,Cymbal,507,401,79.09%
+first-reserve,50,Float correction,all,Kick,719,637,88.60%
+first-reserve,50,Float correction,all,Snare,744,632,84.95%
+first-reserve,50,Float correction,all,Cymbal,1108,944,85.20%
+first-reserve,50,Float correction,concurrent,Kick,448,432,96.43%
+first-reserve,50,Float correction,concurrent,Snare,447,403,90.16%
+first-reserve,50,Float correction,concurrent,Cymbal,507,403,79.49%
+first-reserve,50,Export,all,Kick,719,637,88.60%
+first-reserve,50,Export,all,Snare,744,632,84.95%
+first-reserve,50,Export,all,Cymbal,1108,944,85.20%
+first-reserve,50,Export,concurrent,Kick,448,432,96.43%
+first-reserve,50,Export,concurrent,Snare,447,403,90.16%
+first-reserve,50,Export,concurrent,Cymbal,507,403,79.49%
+first-reserve,25,Frozen,all,Kick,719,633,88.04%
+first-reserve,25,Frozen,all,Snare,744,632,84.95%
+first-reserve,25,Frozen,all,Cymbal,1108,942,85.02%
+first-reserve,25,Frozen,concurrent,Kick,448,428,95.54%
+first-reserve,25,Frozen,concurrent,Snare,447,403,90.16%
+first-reserve,25,Frozen,concurrent,Cymbal,507,401,79.09%
+first-reserve,25,Float correction,all,Kick,719,637,88.60%
+first-reserve,25,Float correction,all,Snare,744,632,84.95%
+first-reserve,25,Float correction,all,Cymbal,1108,944,85.20%
+first-reserve,25,Float correction,concurrent,Kick,448,432,96.43%
+first-reserve,25,Float correction,concurrent,Snare,447,403,90.16%
+first-reserve,25,Float correction,concurrent,Cymbal,507,403,79.49%
+first-reserve,25,Export,all,Kick,719,637,88.60%
+first-reserve,25,Export,all,Snare,744,632,84.95%
+first-reserve,25,Export,all,Cymbal,1108,944,85.20%
+first-reserve,25,Export,concurrent,Kick,448,432,96.43%
+first-reserve,25,Export,concurrent,Snare,447,403,90.16%
+first-reserve,25,Export,concurrent,Cymbal,507,403,79.49%
+broad-reserve,50,Frozen,all,Kick,370,351,94.86%
+broad-reserve,50,Frozen,all,Snare,350,288,82.29%
+broad-reserve,50,Frozen,all,Cymbal,378,313,82.80%
+broad-reserve,50,Frozen,concurrent,Kick,161,149,92.55%
+broad-reserve,50,Frozen,concurrent,Snare,168,119,70.83%
+broad-reserve,50,Frozen,concurrent,Cymbal,165,109,66.06%
+broad-reserve,50,Float correction,all,Kick,370,353,95.41%
+broad-reserve,50,Float correction,all,Snare,350,288,82.29%
+broad-reserve,50,Float correction,all,Cymbal,378,313,82.80%
+broad-reserve,50,Float correction,concurrent,Kick,161,151,93.79%
+broad-reserve,50,Float correction,concurrent,Snare,168,119,70.83%
+broad-reserve,50,Float correction,concurrent,Cymbal,165,109,66.06%
+broad-reserve,50,Export,all,Kick,370,353,95.41%
+broad-reserve,50,Export,all,Snare,350,288,82.29%
+broad-reserve,50,Export,all,Cymbal,378,313,82.80%
+broad-reserve,50,Export,concurrent,Kick,161,151,93.79%
+broad-reserve,50,Export,concurrent,Snare,168,119,70.83%
+broad-reserve,50,Export,concurrent,Cymbal,165,109,66.06%
+broad-reserve,25,Frozen,all,Kick,370,351,94.86%
+broad-reserve,25,Frozen,all,Snare,350,288,82.29%
+broad-reserve,25,Frozen,all,Cymbal,378,313,82.80%
+broad-reserve,25,Frozen,concurrent,Kick,161,149,92.55%
+broad-reserve,25,Frozen,concurrent,Snare,168,119,70.83%
+broad-reserve,25,Frozen,concurrent,Cymbal,165,109,66.06%
+broad-reserve,25,Float correction,all,Kick,370,353,95.41%
+broad-reserve,25,Float correction,all,Snare,350,288,82.29%
+broad-reserve,25,Float correction,all,Cymbal,378,313,82.80%
+broad-reserve,25,Float correction,concurrent,Kick,161,151,93.79%
+broad-reserve,25,Float correction,concurrent,Snare,168,119,70.83%
+broad-reserve,25,Float correction,concurrent,Cymbal,165,109,66.06%
+broad-reserve,25,Export,all,Kick,370,353,95.41%
+broad-reserve,25,Export,all,Snare,350,288,82.29%
+broad-reserve,25,Export,all,Cymbal,378,313,82.80%
+broad-reserve,25,Export,concurrent,Kick,161,151,93.79%
+broad-reserve,25,Export,concurrent,Snare,168,119,70.83%
+broad-reserve,25,Export,concurrent,Cymbal,165,109,66.06%
+noise-reserve,50,Frozen,all,Kick,328,280,85.37%
+noise-reserve,50,Frozen,all,Snare,326,235,72.09%
+noise-reserve,50,Frozen,all,Cymbal,270,223,82.59%
+noise-reserve,50,Frozen,concurrent,Kick,148,129,87.16%
+noise-reserve,50,Frozen,concurrent,Snare,141,87,61.70%
+noise-reserve,50,Frozen,concurrent,Cymbal,127,89,70.08%
+noise-reserve,50,Float correction,all,Kick,328,283,86.28%
+noise-reserve,50,Float correction,all,Snare,326,236,72.39%
+noise-reserve,50,Float correction,all,Cymbal,270,223,82.59%
+noise-reserve,50,Float correction,concurrent,Kick,148,132,89.19%
+noise-reserve,50,Float correction,concurrent,Snare,141,88,62.41%
+noise-reserve,50,Float correction,concurrent,Cymbal,127,89,70.08%
+noise-reserve,50,Export,all,Kick,328,283,86.28%
+noise-reserve,50,Export,all,Snare,326,236,72.39%
+noise-reserve,50,Export,all,Cymbal,270,223,82.59%
+noise-reserve,50,Export,concurrent,Kick,148,132,89.19%
+noise-reserve,50,Export,concurrent,Snare,141,88,62.41%
+noise-reserve,50,Export,concurrent,Cymbal,127,89,70.08%
+noise-reserve,25,Frozen,all,Kick,328,280,85.37%
+noise-reserve,25,Frozen,all,Snare,326,235,72.09%
+noise-reserve,25,Frozen,all,Cymbal,270,223,82.59%
+noise-reserve,25,Frozen,concurrent,Kick,148,129,87.16%
+noise-reserve,25,Frozen,concurrent,Snare,141,87,61.70%
+noise-reserve,25,Frozen,concurrent,Cymbal,127,89,70.08%
+noise-reserve,25,Float correction,all,Kick,328,283,86.28%
+noise-reserve,25,Float correction,all,Snare,326,236,72.39%
+noise-reserve,25,Float correction,all,Cymbal,270,223,82.59%
+noise-reserve,25,Float correction,concurrent,Kick,148,132,89.19%
+noise-reserve,25,Float correction,concurrent,Snare,141,88,62.41%
+noise-reserve,25,Float correction,concurrent,Cymbal,127,89,70.08%
+noise-reserve,25,Export,all,Kick,328,283,86.28%
+noise-reserve,25,Export,all,Snare,326,236,72.39%
+noise-reserve,25,Export,all,Cymbal,270,223,82.59%
+noise-reserve,25,Export,concurrent,Kick,148,132,89.19%
+noise-reserve,25,Export,concurrent,Snare,141,88,62.41%
+noise-reserve,25,Export,concurrent,Cymbal,127,89,70.08%

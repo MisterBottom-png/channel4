@@ -81,7 +81,7 @@ const heldLink=confirmed?'[Independent results and decision](TRANSFER.md)':'[Tes
 text('# Sundrift · Offline drum scores')
 text('**'+heldLink+'** · [Research](TRIPLE.md) · [Frozen control](GHOST.md) · [Playable version](https://github.com/MisterBottom-png/channel4/tree/sundrift) · [Numerical files](scores)')
 text('The comparison uses the frozen **'+spec.bytes.toLocaleString('en-US')+'-byte** detector and a **'+item.bytes.toLocaleString('en-US')+'-byte** research export. These are development results on '+trials.toLocaleString('en-US')+' clips with '+total.ref.toLocaleString('en-US')+' labelled events. Multiple variants share a background. These scores describe controlled mixtures and do not estimate accuracy on complete songs. The playable version is unchanged.')
-text('[One-time test on two unseen kits](scores/FRESH.md) · [All 114 saved fits and 17 export trials](scores/EXPERIMENTS.md)')
+text('[Every quiet snare and miss stage](scores/TRACE.md) · [One-time test on two unseen kits](scores/FRESH.md) · [All 114 saved fits and 17 export trials](scores/EXPERIMENTS.md)')
 text('[Music, melody and structure results](scores/MUSIC.md) · [Earlier eight-sheet workbook](scores/initial-results.xlsx) · [Single transfer protocol](../../scripts/research/listening/triple/TRANSFER.md)')
 text('## What changed')
 const core=x.map(r=>combo(r,50,3))

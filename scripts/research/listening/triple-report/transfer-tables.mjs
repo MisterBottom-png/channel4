@@ -136,6 +136,17 @@ for(const w of windows){
  report.text('### Each instrument at ±'+w+' ms')
  report.table(['Panel','Family','Matches and recall','Precision','F1','False','New FP','Removed FP','Gained hits','Lost hits'],parts)
 }
+if(recording.hidden&&recording.diagnostic){
+ report.text('## What the two historical checks reveal')
+ report.text('The 1,080-case result gained five true kicks but lost one true cymbal. It introduced five false kicks and removed three. None of the 72 tagged triple groups improved. All 40 missed snares in those groups had a candidate below cutoff. Snare recall across that entire panel stayed at 148/319. In the 540 clips, all 102 missed cymbals had a proposal but its best local score did not reach cutoff. Increasing sensitivity is risky because the control already made 86 errors on that panel.')
+ const tr=[]
+ for(const k of ['diagnostic','hidden'])for(const w of windows)for(const v of ['base','test']){
+   const o=recording[k].models[v].out[w],g=o.by['mode/triple'],t=o.z.triple
+   tr.push([title[k],w,v==='test'?'Export':'Frozen',g.n,...flat.map(j=>fraction(g.tp[j],g.reference[j])),t.notes,t.common,t.above,t.matched,t.shared])
+ }
+ report.table(['Panel','ms','Method','Tagged clips','Tagged kick','Tagged snare','Tagged cymbal','True groups','Common proposal','All pass on one proposal','Complete','Same tick'],tr)
+ report.text('The 540 panel labels 90 clips by trial type. Only three time neighborhoods actually contain all three drum families. In contrast all 72 tagged triples in the 1,080 panel have a kick, snare and cymbal. A complete triple can match on several nearby proposals. Same tick requires the identical timestamp for all three matches.')
+}
 report.text('## Reading the numbers')
 report.text('A false call is a detection left after class-specific one-to-one matching of the full clip. FP changes compare unmatched calls of the same family within the same tolerance. A changed timestamp inside that window may remain paired. A gained or lost hit compares the reference match, independently of false alarms. A dash marks recall and F1 when a panel has no positive labels. Durations use seconds and rates use false calls per minute.')
 report.text('Uncertainty uses 5,000 paired resamples of whole clusters, preserving matched backgrounds. Confidence intervals are conditional on the sound sources. Clips with the same sound libraries are not independent recordings. Test panels with distinct class distributions stay separate. Input timestamps lying exactly on the grid, a common candidate within tolerance, and a common matched output are separate measures. The historical 1,080 target uses mode/triple in the subgroup file, not every three-way coincidence.')
