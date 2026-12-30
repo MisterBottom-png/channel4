@@ -17,7 +17,8 @@ def export(work,list_path,output):
     inputs={}
     for part in dev:
         inputs[part]=[sha((root/(part+ext)).read_bytes()) for ext in ('.json','-truth.json')]
-    scripts=['study.py','train.py','decision.py','export.py','head.mjs','forecast.mjs','harden.py','density.mjs']
+    scripts=['study.py','train.py','decision.py','export.py','head.mjs','forecast.mjs','harden.py','density.mjs','rank.py','nominate.py',
+             'classical.mjs','diagnostic.mjs','diagnostic-score.mjs','score.mjs','attacks.mjs','stress.mjs','micro.mjs','micro.ts']
     pack['frontend']={k:sha((Path('src/music')/k).read_bytes()) for k in ('hit-shape.ts','hit-response.ts','transients.ts','integrity.ts','tiles.ts','spatial.ts','input.ts')}
     pack['script']={k:sha(Path(__file__).with_name(k).read_bytes()) for k in scripts}
     for controlName in ['old','signal','initial','twice28i8']:
