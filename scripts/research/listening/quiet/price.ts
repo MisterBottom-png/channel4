@@ -10,7 +10,7 @@ import {parameters} from '../../../../src/music/integrity.ts'
 import {attachResponse} from '../../../../src/music/hit-response.ts'
 import oldModel from '../../../../engine/hits.json' with {type:'json'}
 import type {Trial} from './replay.ts'
-import {attachCompact} from './response.ts'
+import {attachFair} from './fair.ts'
 import {FIELDS,fields} from './fields.ts'
 type Request={left:Float32Array;right:Float32Array;count:number;model:Trial}
 const now=()=>performance.now()
@@ -22,7 +22,7 @@ function run({left,right,count,model}:Request){
  const stage=now()
  const ref=attachResponse(model.reference)
  const transition=now()
- const detector=attachCompact(model.candidate)
+ const detector=attachFair(model.candidate)
  const end=now()
  const rows=[]
  let expected:number[]=[]

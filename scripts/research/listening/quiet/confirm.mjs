@@ -6,7 +6,7 @@ import {readFileSync as file} from 'node:fs'
 import {pack} from '../percussion/forecast.mjs'
 import {events} from '../percussion/attacks.mjs'
 import {seal,unseal,sha} from '../inputs.mjs'
-import {attachCompact} from './response.ts'
+import {attachFair} from './fair.ts'
 import {FIELDS} from './fields.ts'
 const [root,cache,group]=process.argv.slice(2)
 const source=join(root,group+'.json')
@@ -19,7 +19,7 @@ function buf(path,d){
 }
 const list={},results={},audit={}
 for(const [id,choice] of Object.entries(test.choices)){
- const m=attachCompact(choice.wire)
+ const m=attachFair(choice.wire)
  list[id]=m
  assert.equal(m.bytes,choice.n)
  assert.equal(JSON.stringify(choice.wire).length+1,choice.m)
@@ -27,8 +27,8 @@ for(const [id,choice] of Object.entries(test.choices)){
  audit[id]={bytes:m.bytes,json:choice.m,max:0,logits:0,sets:{}}
  // Exercise corrupted, incomplete, untrusted and padded transports.
  for(const data of ['',choice.wire.data.slice(1),choice.wire.data+'AAAA','!'+choice.wire.data.slice(1)])
-   assert.throws(()=>attachCompact({...choice.wire,data}))
- assert.throws(()=>attachCompact({...choice.wire,digest:'f'.repeat(64).replace(/^./,'a')}))
+   assert.throws(()=>attachFair({...choice.wire,data}))
+ assert.throws(()=>attachFair({...choice.wire,digest:'f'.repeat(64).replace(/^./,'a')}))
 }
 for(const [name,[before]] of Object.entries(test.inputs)){
  if(name==='calibrate')continue

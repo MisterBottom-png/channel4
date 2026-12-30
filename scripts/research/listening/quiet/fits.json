@@ -1,0 +1,1076 @@
+{
+  "format": 1,
+  "groups": {
+    "q4abl": {
+      "runner": "group",
+      "rows": {
+        "minuswhite": {
+          "cmd": "minuswhite --columns 'frozen,white,pcen,super,mask,ratio,!white' --hidden 28 --mode tanh --loss balanced --seed 610338 --epochs 48 --batch 896 --first 1.0 --broad 3.0 --room 2.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 1.0 --stress 0.0 --strings 1.0 --low 1.0 --ghost 1.0 --combo 1.0 --snare 1.0 --negative 1.0 --teacher 0.0 --mining 2.0 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.15 --floor 0.14",
+          "needs": [],
+          "sha256": "d08108440df87e6309c65db7d505db4d9a90b4a7aa619e9dd6926b90e8a8a184"
+        },
+        "minuspcen": {
+          "cmd": "minuspcen --columns 'frozen,white,pcen,super,mask,ratio,!pcen' --hidden 28 --mode tanh --loss balanced --seed 610338 --epochs 48 --batch 896 --first 1.0 --broad 3.0 --room 2.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 1.0 --stress 0.0 --strings 1.0 --low 1.0 --ghost 1.0 --combo 1.0 --snare 1.0 --negative 1.0 --teacher 0.0 --mining 2.0 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.15 --floor 0.14",
+          "needs": [],
+          "sha256": "f7dcc2790ea0dae1b3d0d799a4d96f034f07f53cfbef73bf88bb8fdfd5d4eab3"
+        },
+        "minussuper": {
+          "cmd": "minussuper --columns 'frozen,white,pcen,super,mask,ratio,!super' --hidden 28 --mode tanh --loss balanced --seed 610338 --epochs 48 --batch 896 --first 1.0 --broad 3.0 --room 2.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 1.0 --stress 0.0 --strings 1.0 --low 1.0 --ghost 1.0 --combo 1.0 --snare 1.0 --negative 1.0 --teacher 0.0 --mining 2.0 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.15 --floor 0.14",
+          "needs": [],
+          "sha256": "6a9a73536aaf538e3e949b7c947333dd8db28291d853ec646bb3bb5c9415222c"
+        },
+        "minusmask": {
+          "cmd": "minusmask --columns 'frozen,white,pcen,super,mask,ratio,!mask' --hidden 28 --mode tanh --loss balanced --seed 610338 --epochs 48 --batch 896 --first 1.0 --broad 3.0 --room 2.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 1.0 --stress 0.0 --strings 1.0 --low 1.0 --ghost 1.0 --combo 1.0 --snare 1.0 --negative 1.0 --teacher 0.0 --mining 2.0 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.15 --floor 0.14",
+          "needs": [],
+          "sha256": "69aa58e68db026f43f1a6d8d9c17353f35d925a2665c532034db291347498c4a"
+        },
+        "minusratio": {
+          "cmd": "minusratio --columns 'frozen,white,pcen,super,mask,ratio,!ratio' --hidden 28 --mode tanh --loss balanced --seed 610338 --epochs 48 --batch 896 --first 1.0 --broad 3.0 --room 2.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 1.0 --stress 0.0 --strings 1.0 --low 1.0 --ghost 1.0 --combo 1.0 --snare 1.0 --negative 1.0 --teacher 0.0 --mining 2.0 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.15 --floor 0.14",
+          "needs": [],
+          "sha256": "035f86289635c230b46a6d4e717ecb88430ca6d28bbb27b8208e71b7b9b74b85"
+        }
+      },
+      "sha256": "432807440289009d892ff76fe822ace821fdfaf934b62183ba01fba0a61aed98"
+    },
+    "q4balanced": {
+      "runner": "distinguish",
+      "rows": {
+        "blunt": {
+          "cmd": "blunt rise3 0 .48 1 1.8",
+          "needs": [
+            "rise3"
+          ],
+          "sha256": "0f7881a5e49462cbe246d7c34f7844b21a814123183c09e67dcbcd328b33e577"
+        },
+        "sharper": {
+          "cmd": "sharper rise3 .016 .48 2.3 1.8",
+          "needs": [
+            "rise3"
+          ],
+          "sha256": "33532e923d13d8017dbdfb7e9103bf8e501384701fd65ce4c0c9e1c10e508832"
+        },
+        "simple": {
+          "cmd": "simple rise3 .016 .48 2.3 1.8 --normalize",
+          "needs": [
+            "rise3"
+          ],
+          "sha256": "9067b499971e28a5719bf7d6447e86105180e8c6806494e802b1515695798805"
+        },
+        "refineB": {
+          "cmd": "refineB body .016 .48 2.3 1.8 --normalize",
+          "needs": [
+            "body"
+          ],
+          "sha256": "e7e9e2d38b04a3cb2e9451f6faf7c916f7d47764deceab8fc3c1941ff98b7ab2"
+        },
+        "refineS": {
+          "cmd": "refineS small .016 .48 2.3 1.8 --normalize",
+          "needs": [
+            "small"
+          ],
+          "sha256": "8940f0d7d2a8539052ca1e45eb4b06028c1e54864bc2c3f4709c9f797e961de1"
+        }
+      },
+      "sha256": "fd8d0b54c1dabd76b283cd3b42f37bfeb82f3517e31a428dfdfefcaa36f9a2bf"
+    },
+    "q4base": {
+      "runner": "group",
+      "rows": {
+        "clone": {
+          "cmd": "clone --columns frozen --hidden 28 --mode tanh --loss balanced --seed 610338 --epochs 48 --batch 896 --first 1.0 --broad 3.0 --room 2.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 0.0 --stress 0.0 --strings 0.0 --low 1.0 --ghost 1.0 --combo 1.0 --snare 1.0 --negative 1.0 --teacher 0.0 --mining 2.0 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.15 --floor 0.14",
+          "needs": [],
+          "sha256": "fddcc6fc239f8e63aa048f174232e2786cb90e45d104cc15b46ffa6dc1d3ea77"
+        },
+        "soloStrings": {
+          "cmd": "soloStrings --columns frozen --hidden 28 --mode tanh --loss balanced --seed 610338 --epochs 48 --batch 896 --first 1.0 --broad 3.0 --room 2.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 0.0 --stress 0.0 --strings 1.0 --low 1.0 --ghost 1.0 --combo 1.0 --snare 1.0 --negative 1.0 --teacher 0.0 --mining 2.0 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.15 --floor 0.14",
+          "needs": [],
+          "sha256": "146c29d69d73bed8c8d43e2cf0a0b205e6b54a709936776eac8738ffa49f4e5c"
+        },
+        "soloDense": {
+          "cmd": "soloDense --columns frozen --hidden 28 --mode tanh --loss balanced --seed 610338 --epochs 48 --batch 896 --first 1.0 --broad 3.0 --room 2.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 1.0 --stress 0.0 --strings 0.0 --low 1.0 --ghost 1.0 --combo 1.0 --snare 1.0 --negative 1.0 --teacher 0.0 --mining 2.0 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.15 --floor 0.14",
+          "needs": [],
+          "sha256": "78ef863d7214ca47732d8ca61af59e3a1d29331710430f3c79234abedc36732c"
+        },
+        "paired": {
+          "cmd": "paired --columns frozen --hidden 28 --mode tanh --loss balanced --seed 610338 --epochs 48 --batch 896 --first 1.0 --broad 3.0 --room 2.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 1.0 --stress 0.0 --strings 1.0 --low 1.0 --ghost 1.0 --combo 1.0 --snare 1.0 --negative 1.0 --teacher 0.0 --mining 2.0 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.15 --floor 0.14",
+          "needs": [],
+          "sha256": "77f0c3817f2350981a2cdb068d3839702ef4aebec38ec0c06139b781c492c781"
+        }
+      },
+      "sha256": "a13fb028ec78af17814c259321941c5216ac6b8ac0561f13ba30892c70a1009f"
+    },
+    "q4body": {
+      "runner": "distinguish",
+      "rows": {
+        "counterZero": {
+          "cmd": "counterZero body 0 0 1 1",
+          "needs": [
+            "body"
+          ],
+          "sha256": "d954f755291ff456ef6a1decdf8551353524631a0c3b5ffa24f6f0e42982f93a"
+        },
+        "counterBody": {
+          "cmd": "counterBody body 0 .50 1 1.8 --normalize",
+          "needs": [
+            "body"
+          ],
+          "sha256": "5d928cfbe62b252ef191366df690176210689ce3efff38ca9f5687d2b7569d6c"
+        },
+        "rankBody": {
+          "cmd": "rankBody body .016 .48 1 1.8 --normalize",
+          "needs": [
+            "body"
+          ],
+          "sha256": "b7c287396900c76ba1a7bf06b3f276b7913c4443e36abac8f5d22ba7d06a9364"
+        },
+        "quietBody": {
+          "cmd": "quietBody body .016 .48 2.3 2.6 --normalize --stress .09 --room 3.8 --focus 1",
+          "needs": [
+            "body"
+          ],
+          "sha256": "edf8f534670945928582d65b630d9afa97d7cc2484feffff9808b3f5407e9c59"
+        },
+        "crispBody": {
+          "cmd": "crispBody body .024 .56 2 2.4 --normalize --negative 1.45 --room 4.5 --stress .09",
+          "needs": [
+            "body"
+          ],
+          "sha256": "cdc292ca8b14382b36a6bcf0ee4c25333de1d985dc50a374318a75d56f30ab4d"
+        },
+        "crispBody2": {
+          "cmd": "crispBody2 body .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "body"
+          ],
+          "sha256": "3190990c5e53afb383d0df53f20fedd7c09f35bf96acda9ea16bbcad4214ed58"
+        }
+      },
+      "sha256": "daa3d67deb0d4768d857a8c49404a3707b08ec1e7af372af4659471f34e5f7fc"
+    },
+    "q4duel": {
+      "runner": "contest",
+      "rows": {
+        "duelsame": {
+          "cmd": "body .5 fixed duelsame body .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "body"
+          ],
+          "sha256": "7a71432be09eea826dcb135858de66fc6e5f4a6551b1c2f7bd4c5c766d3f8aa2"
+        },
+        "duelall": {
+          "cmd": "body .5 all duelall body .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "body"
+          ],
+          "sha256": "0981f516b4a82d5f2a63def42f435cf81ce4428cc08c9359a42e41f78842d7e8"
+        },
+        "duelquiet": {
+          "cmd": "body .5 quiet duelquiet body .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "body"
+          ],
+          "sha256": "b6c885a31adad1c7cae67cf20f17df7f521cf4f87f2b2d422f76bebe631a72bd"
+        },
+        "duelsnare": {
+          "cmd": "body .5 snare duelsnare body .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "body"
+          ],
+          "sha256": "c695fdd507fd8dac1206b645783542e70bcb81ca8be37ad9ff888481a64b3eb9"
+        },
+        "duelover": {
+          "cmd": "body .5 masked duelover body .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "body"
+          ],
+          "sha256": "d78d9f814de86bcb41d6e36b95574b40c72b8d7f88764134dea51b2b891d4dde"
+        },
+        "duelcover": {
+          "cmd": "body .5 masked,snare,quiet duelcover body .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "body"
+          ],
+          "sha256": "4e9656f93863017de999438b0500be26948279dd855df45c428f29178a81cdb6"
+        }
+      },
+      "sha256": "8f547a7d013bde9271f85bb95c9ca9a8f8a5dc46549861045ee742469da3fb69"
+    },
+    "q4gain": {
+      "runner": "group",
+      "rows": {
+        "rise": {
+          "cmd": "rise --columns frozen,white,pcen,super,mask,ratio --hidden 28 --mode tanh --loss balanced --seed 610338 --epochs 48 --batch 896 --first 1.0 --broad 3.0 --room 2.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 1.0 --stress 0.0 --strings 1.0 --low 1.0 --ghost 1.0 --combo 1.0 --snare 1.0 --negative 1.0 --teacher 0.0 --mining 2.0 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.15 --floor 0.14",
+          "needs": [],
+          "sha256": "e608fe353b5964ed5a4e8e08796a2d3192e3f901cca74876b422d8fa935684bf"
+        },
+        "rise1": {
+          "cmd": "rise1 --columns frozen,white,pcen,super,mask,ratio --hidden 28 --mode tanh --loss balanced --seed 610338 --epochs 48 --batch 896 --first 1.0 --broad 3.0 --room 2.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 1.0 --stress 0.08 --strings 1.0 --low 1.0 --ghost 1.0 --combo 1.0 --snare 1.0 --negative 1.0 --teacher 0.0 --mining 2.0 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.15 --floor 0.14",
+          "needs": [],
+          "sha256": "cd6bf7ab46e0ba531dc786aaf1fdb795d08c8048699032940dd06994645878dd"
+        },
+        "rise2": {
+          "cmd": "rise2 --columns frozen,white,pcen,super,mask,ratio --hidden 28 --mode tanh --loss balanced --seed 610338 --epochs 48 --batch 896 --first 1.4 --broad 3.0 --room 3.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 1.0 --stress 0.22 --strings 0.4 --low 1.0 --ghost 1.0 --combo 1.0 --snare 1.0 --negative 1.0 --teacher 0.0 --mining 2.0 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.15 --floor 0.14",
+          "needs": [],
+          "sha256": "b8d7e5e63d2c3dd93cd18c41ce291fade0473f43703d0510d0efd6e0b06fc97c"
+        },
+        "rise3": {
+          "cmd": "rise3 --columns frozen,white,pcen,super,mask,ratio --hidden 28 --mode tanh --loss balanced --seed 610338 --epochs 48 --batch 896 --first 1.0 --broad 3.0 --room 2.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 1.0 --stress 0.56 --strings 1.0 --low 1.0 --ghost 1.0 --combo 1.0 --snare 1.0 --negative 1.0 --teacher 0.0 --mining 2.0 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.15 --floor 0.14",
+          "needs": [],
+          "sha256": "82d9569f0467a1dc58ca73db15038e483858ac05ea48e2398dd4be0759ab531b"
+        }
+      },
+      "sha256": "a8d860d27ce077fa561a0718750c29c6b7145463fc0ad7ec8dcbdade3ac1fa3b"
+    },
+    "q4gate": {
+      "runner": "residual",
+      "rows": {
+        "gateA": {
+          "cmd": "gateA rise 8 .004 1 --ghost 2",
+          "needs": [
+            "rise"
+          ],
+          "sha256": "e2c8340fec53eca8cdad0af2cf8cd515f36e3a642add9cc549eecbb5b350c68c"
+        },
+        "gateB": {
+          "cmd": "gateB rise 8 .004 1.8 --ghost 2",
+          "needs": [
+            "rise"
+          ],
+          "sha256": "b93f900a19b1258203ed9d5a243690515f5ffb46012a899bcbec29e8fb3d7411"
+        },
+        "gateC": {
+          "cmd": "gateC rise 8 .001 1.8 --ghost 2.5 --columns white,pcen,mask",
+          "needs": [
+            "rise"
+          ],
+          "sha256": "22ab05cd7e2c93af0c5bea65f4c99562ae009eb2c75dc226d852ca88449d15fe"
+        },
+        "gateD": {
+          "cmd": "gateD rise 8 .001 1.8 --ghost 3 --columns mask,super,stay --stress .10",
+          "needs": [
+            "rise"
+          ],
+          "sha256": "2ac6e0ebef24d0e27e5b9c4670fd80f15753bc096b1ddb3eb923c57ec07c82f5"
+        },
+        "gateE": {
+          "cmd": "gateE rise3 8 .002 1.8 --ghost 2",
+          "needs": [
+            "rise3"
+          ],
+          "sha256": "e46e89930177409053916f8f31ded9cc56c11fa6e6fded436402c2101d10abff"
+        },
+        "gateF": {
+          "cmd": "gateF simple 8 .002 1.8 --ghost 2",
+          "needs": [
+            "simple"
+          ],
+          "sha256": "713b1a2da96acc58d5ea38c8bf3ccac1b98bdf61c07394c1aa45c4270b5cbe84"
+        }
+      },
+      "sha256": "3745cfd2db8458e700f65b362ef25d3bf88f3f47804b499679bf25fd3a94718b"
+    },
+    "q4ghost": {
+      "runner": "second",
+      "rows": {
+        "ghostFocus": {
+          "cmd": "ghostFocus context 18 .75 --columns legacy,white,pcen,super,mask,ratio --batch 1536 --epochs 32 --stress .17 --strings .58 --first 1.4 --room 3 --teacher .001 --ghost 3",
+          "needs": [],
+          "sha256": "1bf716004c184cba85d7600427f610a7a6e19da602e33fb4ac3e4195ad5e97f7"
+        },
+        "stringFocus": {
+          "cmd": "stringFocus context 18 .75 --columns legacy,white,pcen,super,mask,ratio --batch 1536 --epochs 32 --stress .17 --strings .58 --first 1.4 --room 3 --teacher .001 --ghost 3 --strings 1.65 --focus 2",
+          "needs": [],
+          "sha256": "38171f58e3532abf45f01fe1d8cc732739855ba9156988379c28759999855b66"
+        },
+        "coherence": {
+          "cmd": "coherence context 18 .75 --columns legacy,white,pcen,super,mask,stay,sub --batch 1536 --epochs 32 --stress .17 --strings .58 --first 1.4 --room 3 --teacher .001 --ghost 3 --strings 1.65 --focus 2",
+          "needs": [],
+          "sha256": "249afb7ad6ced53bb1424d862ec629f7e93f337a21323f3244005c994e7bb9d9"
+        },
+        "harmonics": {
+          "cmd": "harmonics context 16 .75 --columns legacy,pcen,mask,super,stay,trend,harm,sub --batch 1536 --epochs 32 --stress .17 --strings .58 --first 1.4 --room 3 --teacher .001 --ghost 3 --strings 1.65 --focus 2",
+          "needs": [],
+          "sha256": "d7652ef505685bcf822737c11acbf7ff4c2e7b792b190fa6126d7f3cea73cf25"
+        }
+      },
+      "sha256": "4e3c3e7b061a50053287240a5bd45d9b8da3812558a1d31c53b115af98ef7564"
+    },
+    "q4grip": {
+      "runner": "distinguish",
+      "rows": {
+        "gripFine": {
+          "cmd": "gripFine balancedGrip .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "balancedGrip"
+          ],
+          "sha256": "cc161379ff32e72e560bfe961260c9675fef722c115043c5598338199f3ea6e8"
+        },
+        "gripRich": {
+          "cmd": "gripRich balancedGrip 0 .50 1 1.8 --normalize",
+          "needs": [
+            "balancedGrip"
+          ],
+          "sha256": "f0d403b405ed010aa46aa0b658e98c9af8e5fdc753cada6ccc16df7a20ae31c2"
+        },
+        "gripSparse": {
+          "cmd": "gripSparse balancedGrip .008 .27 1.5 2.15 --teacher .72 --normalize --dropout .035 --room 5 --stress .04 --strings 1.05 --epochs 10",
+          "needs": [
+            "balancedGrip"
+          ],
+          "sha256": "7db3f951009d6fed0246a4377c9cfb6dcf8a49d24a5d6b7cccdbe3322f59bc34"
+        }
+      },
+      "sha256": "7e10ab0c0f957dfc99e95cdef7edeca3451515775d37820f12dc4e2d96897afd"
+    },
+    "q4growA": {
+      "runner": "graft",
+      "rows": {
+        "growNone": {
+          "cmd": "none .5 growNone body .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "body"
+          ],
+          "sha256": "5bbf5ea3e3cd3749c848d1b78d56e9bf47e261b7e75e12f9264733d8569db199"
+        },
+        "growTone": {
+          "cmd": "tone .5 growTone body .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "body"
+          ],
+          "sha256": "c748db23ac8c7c3b7f56588e68c76fceb79307b733dca9d3bdc53a90035ac437"
+        },
+        "growHiss": {
+          "cmd": "hiss .5 growHiss body .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "body"
+          ],
+          "sha256": "d4ff807798383a474c30a1559b2c8cde10c5756461a09e0ca18c7825503eb1c0"
+        },
+        "growMask": {
+          "cmd": "mask .5 growMask body .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "body"
+          ],
+          "sha256": "112611092b87472e5db6c400f2ef6c0fcf4febc722aaa7a6fb38fe630686bf70"
+        }
+      },
+      "sha256": "53ac6b233e83e0e48d033c24b58b6ee32b3e4033c4a866494ee6f0fa5d42db5a"
+    },
+    "q4growB": {
+      "runner": "graft",
+      "rows": {
+        "growFloor": {
+          "cmd": "floor .5 growFloor body .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "body"
+          ],
+          "sha256": "7927fdf82c7bbcebe0ca63b92dd83b3abd01dbba2d2b821457ba9545dc05c412"
+        },
+        "growBody": {
+          "cmd": "body .5 growBody body .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "body"
+          ],
+          "sha256": "190fd1a94552ba005fcb939a5f3d59f964fb028b2095fdce66b422e3a37c9439"
+        },
+        "growStay": {
+          "cmd": "stay .5 growStay body .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "body"
+          ],
+          "sha256": "f7bc2d852821f05af632d7562a90bdee775d915b321b713a8dcd680224b88d2f"
+        },
+        "growChange": {
+          "cmd": "change .5 growChange body .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "body"
+          ],
+          "sha256": "f411f0bbdd74c04e508d8eb6cc68361bece8d492072dcade7255dc213dbd5c12"
+        }
+      },
+      "sha256": "78bf2b8168d706a04b3c16ad31040b06e99995846bff40a24e0c5d826565877f"
+    },
+    "q4growC": {
+      "runner": "graft",
+      "rows": {
+        "growRise": {
+          "cmd": "rise .5 growRise body .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "body"
+          ],
+          "sha256": "e5faf211f8aed44447c13569501c32cd62b70311526b42d1a95f10cfb0af2d2d"
+        },
+        "growShort": {
+          "cmd": "short .5 growShort body .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "body"
+          ],
+          "sha256": "1d05fc44ee00509493c71f3a6feee0201ffa592f908f3891cef839a32e3bc3f0"
+        },
+        "growTail": {
+          "cmd": "tail .5 growTail body .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "body"
+          ],
+          "sha256": "e58ba526b3e4a70a8ab231a888590f09366ea4afcb30de49c4f4a00c58c57902"
+        },
+        "growRing": {
+          "cmd": "ring .5 growRing body .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "body"
+          ],
+          "sha256": "371368155a685543d10a3ab9851913a3a404834e230b38742f88403a75b16483"
+        },
+        "growAmount": {
+          "cmd": "amount .5 growAmount body .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "body"
+          ],
+          "sha256": "282033dcf36be1e18dd24f5feb2ad5e63ae5e7d9de802d43cfaf45fa90427176"
+        }
+      },
+      "sha256": "8c3837db313d5a796d6860ad7a955d69b10b7ff98edf6f875276e51d0ed49226"
+    },
+    "q4input": {
+      "runner": "group",
+      "rows": {
+        "full": {
+          "cmd": "full --columns frozen --hidden 28 --mode tanh --loss balanced --seed 610338 --epochs 48 --batch 896 --first 1.0 --broad 3.0 --room 2.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 1.0 --stress 0.56 --strings 1.0 --low 1.0 --ghost 1.0 --combo 1.0 --snare 1.0 --negative 1.0 --teacher 0.0 --mining 2.0 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.15 --floor 0.14",
+          "needs": [],
+          "sha256": "31c29ed4847fb8c952ba017f254a6ad81d45cf702a34b91ddcdd9ce0227e5aea"
+        },
+        "body": {
+          "cmd": "body --columns frozen,core,ratio --hidden 28 --mode tanh --loss balanced --seed 610338 --epochs 48 --batch 896 --first 1.0 --broad 3.0 --room 2.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 1.0 --stress 0.56 --strings 1.0 --low 1.0 --ghost 1.0 --combo 1.0 --snare 1.0 --negative 1.0 --teacher 0.0 --mining 2.0 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.15 --floor 0.14",
+          "needs": [],
+          "sha256": "e255436389228c4c717716f207068de4c34e6c79672f39ae397016ff6403e212"
+        },
+        "small": {
+          "cmd": "small --columns legacy,central,pcen,white,super,mask,hold,ratio --hidden 28 --mode tanh --loss balanced --seed 610338 --epochs 48 --batch 896 --first 1.0 --broad 3.0 --room 2.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 1.0 --stress 0.56 --strings 1.0 --low 1.0 --ghost 1.0 --combo 1.0 --snare 1.0 --negative 1.0 --teacher 0.0 --mining 2.0 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.15 --floor 0.14",
+          "needs": [],
+          "sha256": "84cc68aba5e280d2d9f74e0ab5373c6008ba6f14e7d0a45f7751b2be8d0c437a"
+        },
+        "wide44": {
+          "cmd": "wide44 --columns frozen --hidden 44 --mode tanh --loss balanced --seed 610338 --epochs 48 --batch 896 --first 1.0 --broad 3.0 --room 2.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 1.0 --stress 0.56 --strings 1.0 --low 1.0 --ghost 1.0 --combo 1.0 --snare 1.0 --negative 1.0 --teacher 0.0 --mining 2.0 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.15 --floor 0.14",
+          "needs": [],
+          "sha256": "3ef5f97f4fbaf5ee51bf0da7ac5d7288c5602396a693d5e5f02d1809a16b3b04"
+        }
+      },
+      "sha256": "dfcec954e7c1ac915a90d9d20d7fb49630416f5d116eb1f8f622695c4e3568f8"
+    },
+    "q4kit": {
+      "runner": "exchange",
+      "rows": {
+        "normalAgain": {
+          "cmd": "repeat 1 normalAgain body .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "body"
+          ],
+          "sha256": "58afd237d38a649970aeee08c0941d79b3563d5613d0b1648e34f418839bf1c5"
+        },
+        "normalLoop": {
+          "cmd": "repeat 1 normalLoop body 0 .50 1 1.8 --normalize",
+          "needs": [
+            "body"
+          ],
+          "sha256": "9289295f10f4de4be9d0914cbe7c7de2ab7fef3b46bf7c5d461b3b187dd3829c"
+        },
+        "swapped": {
+          "cmd": "exchange 1 swapped body .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "body"
+          ],
+          "sha256": "9863dadf7cd49622cf308d3ff2fcc07b9d9e055f085c1ad9e2af4f8bdc47108d"
+        },
+        "swappedLoop": {
+          "cmd": "exchange 1 swappedLoop body 0 .50 1 1.8 --normalize",
+          "needs": [
+            "body"
+          ],
+          "sha256": "422f7f3d161030a477748d4ded45b935bea6d7f20df24c9142d1033d4e3a651c"
+        },
+        "blended": {
+          "cmd": "exchange .4 blended body .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "body"
+          ],
+          "sha256": "36cfc16ea74ba299e9a7aa70991d0ac9a52f14a4f44787a238060683a8b5e17a"
+        }
+      },
+      "sha256": "8fa8ae30683691e171b263fdf06ee565e091fa08a9b40b83b39e4fc9b806bef8"
+    },
+    "q4matched": {
+      "runner": "distinguish",
+      "rows": {
+        "repeat": {
+          "cmd": "repeat rise 0 0 1 1",
+          "needs": [
+            "rise"
+          ],
+          "sha256": "b8217b9531daf2ad5900f05aecac6151778077c74b4534f850de4d2044251e7d"
+        },
+        "pairs": {
+          "cmd": "pairs rise 0 .50 1 1",
+          "needs": [
+            "rise"
+          ],
+          "sha256": "bff2e32d67293945a55193197f1ebc87c68fde064de5e2a3ada3c31d4a627627"
+        },
+        "rank": {
+          "cmd": "rank rise .025 .50 1 1",
+          "needs": [
+            "rise"
+          ],
+          "sha256": "70fd277601640370766936a1e6e7716a2e266ebf6f2d61f4fd434c06737f6a96"
+        },
+        "rank2": {
+          "cmd": "rank2 rise .025 .50 2 1.65",
+          "needs": [
+            "rise"
+          ],
+          "sha256": "8c071cf22149212e08aef1d55e89ace197837513e0b78fc81966c66c90469860"
+        },
+        "rank3": {
+          "cmd": "rank3 rise .008 .32 2.7 1.65 --normalize",
+          "needs": [
+            "rise"
+          ],
+          "sha256": "eb611d549a1c5f521d4179ece2434ec65677c571dbcccd4c73e07e599ca82170"
+        },
+        "stops": {
+          "cmd": "stops rise 0 .65 2.7 1.65 --normalize --stress .06",
+          "needs": [
+            "rise"
+          ],
+          "sha256": "3060d39e493b1414c9124c04165fb8adbcd2ee9f35456d0cc5227301642a272b"
+        }
+      },
+      "sha256": "2b474b86ee8858c2d3814b1ad98f96bad1a10af9e4e78602b600df7d7fe2236d"
+    },
+    "q4phaseA": {
+      "runner": "phasefit",
+      "rows": {
+        "phiGap": {
+          "cmd": "phiGap --columns anchor,core,ratio,background --hidden 28 --mode tanh --loss balanced --seed 610338 --epochs 48 --batch 896 --first 1.0 --broad 3.0 --room 2.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 1.0 --stress 0.56 --strings 1.0 --low 1.0 --ghost 1.0 --combo 1.0 --snare 1.0 --negative 1.0 --teacher 0.0 --mining 2.0 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.15 --floor 0.14",
+          "needs": [],
+          "sha256": "c741e11b8face4739744f6fcbd82d32d4d141341011b0bcc708babdd9f629afa"
+        },
+        "phiComplex": {
+          "cmd": "phiComplex --columns anchor,core,ratio,complex --hidden 28 --mode tanh --loss balanced --seed 610338 --epochs 48 --batch 896 --first 1.0 --broad 3.0 --room 2.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 1.0 --stress 0.56 --strings 1.0 --low 1.0 --ghost 1.0 --combo 1.0 --snare 1.0 --negative 1.0 --teacher 0.0 --mining 2.0 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.15 --floor 0.14",
+          "needs": [],
+          "sha256": "8112afb802c76163b1be15366657a75a78a2043eef5a6c34778096856779fe2f"
+        }
+      },
+      "sha256": "f18b96870b99fb309051db725c8a1ac497f663a1c8f05ee7d72fb45b09a31284"
+    },
+    "q4phaseB": {
+      "runner": "phasefit",
+      "rows": {
+        "phiFull": {
+          "cmd": "phiFull --columns anchor,phaseall --hidden 28 --mode tanh --loss balanced --seed 610338 --epochs 48 --batch 896 --first 1.0 --broad 3.0 --room 2.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 1.0 --stress 0.56 --strings 1.0 --low 1.0 --ghost 1.0 --combo 1.0 --snare 1.0 --negative 1.0 --teacher 0.0 --mining 2.0 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.15 --floor 0.14",
+          "needs": [],
+          "sha256": "1d42d54466432884dbdfac7d1ca070ba91a442929f1f4fa9cdb83d6adab74e34"
+        },
+        "phiAttack": {
+          "cmd": "phiAttack --columns anchor,ratio,first,second --hidden 28 --mode tanh --loss balanced --seed 610338 --epochs 48 --batch 896 --first 1.0 --broad 3.0 --room 2.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 1.0 --stress 0.56 --strings 1.0 --low 1.0 --ghost 1.0 --combo 1.0 --snare 1.0 --negative 1.0 --teacher 0.0 --mining 2.0 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.15 --floor 0.14",
+          "needs": [],
+          "sha256": "ddf2a70e58a9081cb5ef4c7f0ff1969a8e79a50d888fc77ec7cb60024c79c8a5"
+        }
+      },
+      "sha256": "4d319a434c38c9966d84f8b219070fc18007e42a2cbdda0e44fc54296363b126"
+    },
+    "q4phaseC": {
+      "runner": "phasefit",
+      "rows": {
+        "phiNoisy": {
+          "cmd": "phiNoisy --columns anchor,texture,ratio,complex,spread,background --hidden 28 --mode tanh --loss balanced --seed 610338 --epochs 48 --batch 896 --first 1.0 --broad 3.0 --room 2.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 1.0 --stress 0.56 --strings 1.0 --low 1.0 --ghost 1.0 --combo 1.0 --snare 1.0 --negative 1.0 --teacher 0.0 --mining 2.0 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.15 --floor 0.14",
+          "needs": [],
+          "sha256": "18ab74c8e90021b0d6f2b29cfc646c6cb1d075116de2fc84bab134ceb92eb1d1"
+        },
+        "phiLost": {
+          "cmd": "phiLost --columns 'anchor,!late,core,ratio,complex,background,bright' --hidden 28 --mode tanh --loss balanced --seed 610338 --epochs 48 --batch 896 --first 1.0 --broad 3.0 --room 2.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 1.0 --stress 0.56 --strings 1.0 --low 1.0 --ghost 1.0 --combo 1.0 --snare 1.0 --negative 1.0 --teacher 0.0 --mining 2.0 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.15 --floor 0.14",
+          "needs": [],
+          "sha256": "d85525fdcf65865c267e4e5474a13f4c000094b1af850655cc9e621c4c3a5b6c"
+        }
+      },
+      "sha256": "a16f2dc782f43fdc292fb3b20ccb390b47e9f93439a64e71395d244480c64a1f"
+    },
+    "q4phaseD": {
+      "runner": "phasepair",
+      "rows": {
+        "rimGap": {
+          "cmd": "rimGap phiGap .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "phiGap"
+          ],
+          "sha256": "987c9c84f00c49d54b527bdedb156b1a3912650ccd4e143d7642c85dfa5a35ea"
+        },
+        "rimComplex": {
+          "cmd": "rimComplex phiComplex .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "phiComplex"
+          ],
+          "sha256": "dd2c6fb0b8f53e19bdcf1743d7845eb11ea065f5e6d2ccb931a0bdc14498ad04"
+        },
+        "rimLost": {
+          "cmd": "rimLost phiLost .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "phiLost"
+          ],
+          "sha256": "ba4863eec09164c912f5f7082ae58319fab89b8142255c95d9065afa69f6eee3"
+        }
+      },
+      "sha256": "df1c7e9328486a8df3d17a9800464ef5745db983cb0264e4f6ad1f8955a90a5d"
+    },
+    "q4school": {
+      "runner": "classroom",
+      "rows": {
+        "direct": {
+          "cmd": "single 0 direct body .015 .40 2 2.5 --normalize --stress .06 --strings .83 --teacher 0 --epochs 11",
+          "needs": [
+            "body",
+            "rise3",
+            "minusmask",
+            "timeGrip",
+            "crispBody2",
+            "swappedLoop"
+          ],
+          "sha256": "9495f9dd5d773ecebe9e5b3bbf852d6a73e131eef1c8bc2f2928fe4ea9eb7487"
+        },
+        "soloTeacher": {
+          "cmd": "single 0 soloTeacher body .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "body",
+            "rise3",
+            "minusmask",
+            "timeGrip",
+            "crispBody2",
+            "swappedLoop"
+          ],
+          "sha256": "917699c5f8838533d473760a1bf1a236be606f1da487eedd3f8df5bf49ee65b7"
+        },
+        "ensemble": {
+          "cmd": "mean 0 ensemble body .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "body",
+            "rise3",
+            "minusmask",
+            "timeGrip",
+            "crispBody2",
+            "swappedLoop"
+          ],
+          "sha256": "3f78e7a0e604865796a35b63b8ea6040a07c5d2943bf185d6ef6e5a103032261"
+        },
+        "inside": {
+          "cmd": "trim 0 inside body .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "body",
+            "rise3",
+            "minusmask",
+            "timeGrip",
+            "crispBody2",
+            "swappedLoop"
+          ],
+          "sha256": "5cb21f0419ed7e0f0b078abfa789c9dda54f5ec9ebfdf1ef64550c49058e56f5"
+        },
+        "pessimistic": {
+          "cmd": "safe 0 pessimistic body .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "body",
+            "rise3",
+            "minusmask",
+            "timeGrip",
+            "crispBody2",
+            "swappedLoop"
+          ],
+          "sha256": "9b988b552f21f164873437e6dfef0f398da3778ec89dd05df886d9bad1927f3d"
+        },
+        "oneNote": {
+          "cmd": "trim .75 oneNote body .015 .40 2 2.5 --normalize --teacher .75 --stress .06 --strings .83 --epochs 11",
+          "needs": [
+            "body",
+            "rise3",
+            "minusmask",
+            "timeGrip",
+            "crispBody2",
+            "swappedLoop"
+          ],
+          "sha256": "7a558cc441110e720cb97c21520db7585caecdc1d79244645a89d04ac98d271d"
+        },
+        "oneBest": {
+          "cmd": "single .75 oneBest body .015 .40 2 2.5 --normalize --stress .06 --strings .83 --teacher 0 --epochs 11",
+          "needs": [
+            "body",
+            "rise3",
+            "minusmask",
+            "timeGrip",
+            "crispBody2",
+            "swappedLoop"
+          ],
+          "sha256": "1609a2207faf80695cf73f1c7fc0c31a25fd7234ee4df8e94835322390f3a2aa"
+        }
+      },
+      "sha256": "eee8ae335bb714a857fe1e4c21ad6321921737e48760cbfdd6920d0830095cb2"
+    },
+    "q4second": {
+      "runner": "second",
+      "rows": {
+        "soloBoost": {
+          "cmd": "soloBoost isolated 18 .75 --columns legacy,white,pcen,super,mask,ratio --batch 1536 --epochs 32 --stress .17 --strings .58 --first 1.4 --room 3 --teacher .001",
+          "needs": [],
+          "sha256": "39a71359119ab21ece80d872c5bd2ed9e38757aead648c5ddbb54904c99c43d8"
+        },
+        "localBoost": {
+          "cmd": "localBoost context 18 .75 --columns legacy,white,pcen,super,mask,ratio --batch 1536 --epochs 32 --stress .17 --strings .58 --first 1.4 --room 3 --teacher .001",
+          "needs": [],
+          "sha256": "dd15e2a7394e2f5befba396296c4b6c5aad6ef519f1a96947f4f796574e10a12"
+        },
+        "guardBoost": {
+          "cmd": "guardBoost context 18 1 --columns legacy,white,pcen,super,mask,ratio --batch 1536 --epochs 32 --stress .17 --strings .58 --first 1.4 --room 3 --teacher .001 --teacher .002",
+          "needs": [],
+          "sha256": "51ac79e626914417395d2bffe81f0a2ea7ef7c69295038a8aad5b87ea8f7af4d"
+        }
+      },
+      "sha256": "0e4a712a4ca8589826e8d654b18d53302a681390df0d4a14b27d11dfe28fedb7"
+    },
+    "q4transfer": {
+      "runner": "group",
+      "rows": {
+        "mixA": {
+          "cmd": "mixA --columns frozen --hidden 40 --mode tanh --loss balanced --seed 610338 --epochs 48 --batch 896 --first 1.8 --broad 3.0 --room 3.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 0.75 --stress 0.12 --strings 0.35 --low 1.0 --ghost 1.0 --combo 1.0 --snare 1.0 --negative 1.0 --teacher 0.0 --mining 2.0 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.15 --floor 0.14",
+          "needs": [],
+          "sha256": "535658905f123d155fd82fda597d7ad3e89c30df5313449e976953f6eea57f07"
+        },
+        "mixB": {
+          "cmd": "mixB --columns frozen --hidden 40 --mode tanh --loss focal --seed 610338 --epochs 48 --batch 896 --first 1.8 --broad 3.0 --room 3.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 0.75 --stress 0.12 --strings 0.35 --low 1.0 --ghost 1.0 --combo 1.0 --snare 1.0 --negative 1.0 --teacher 0.0 --mining 2.0 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.15 --floor 0.14",
+          "needs": [],
+          "sha256": "52d8174c893b913f3b2b114cf182fc2eb1b4fce2ceca7b155e4d4273a0a92fac"
+        },
+        "mixC": {
+          "cmd": "mixC --columns frozen --hidden 40 --mode tanh --loss sqrt --seed 610338 --epochs 48 --batch 896 --first 1.8 --broad 3.0 --room 3.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 0.75 --stress 0.12 --strings 0.35 --low 1.0 --ghost 1.0 --combo 1.0 --snare 1.0 --negative 1.0 --teacher 0.0 --mining 2.0 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.15 --floor 0.14",
+          "needs": [],
+          "sha256": "4278daf5296ebf1d6df4acdeb1f892a15dc63f3a7bb45e776a41ac7c12713132"
+        },
+        "mixD": {
+          "cmd": "mixD --columns frozen --hidden 40 --mode tanh --loss plain --seed 610338 --epochs 48 --batch 896 --first 1.8 --broad 3.0 --room 3.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 0.75 --stress 0.12 --strings 0.35 --low 1.0 --ghost 1.0 --combo 1.0 --snare 1.0 --negative 1.0 --teacher 0.0 --mining 2.0 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.15 --floor 0.14",
+          "needs": [],
+          "sha256": "be3e4f1724855616358f91b1cfeb472c8f681688ca9c62ce698c13a92460ef1e"
+        }
+      },
+      "sha256": "ad5c4e70110a90d66267ccb168df26dfd88339ead5ff681c7f1c7c32f81844b9"
+    },
+    "q4warm": {
+      "runner": "rehearse",
+      "rows": {
+        "sustain0": {
+          "cmd": "sustain0 .42 .45 2.5 --stress .15 --strings .58",
+          "needs": [],
+          "sha256": "368a11f2931631943494aa8c3ff2204ee3b7ac3cf2e56968dc254f2fed6478ce"
+        },
+        "sustain1": {
+          "cmd": "sustain1 .42 .45 2.5 --stress .15 --strings .58 --columns frozen,white,pcen,super,mask,ratio",
+          "needs": [],
+          "sha256": "1be4b027f35e66e3c11c827b2af3238fa13001f36742072211bddd0155584d37"
+        },
+        "sustain2": {
+          "cmd": "sustain2 .42 .45 2.5 --stress .15 --strings .58 --columns frozen,core,ratio",
+          "needs": [],
+          "sha256": "668390fa7dbfb9dfb5160aa1079554361bd311f5a237e02ae63bf71c07e2b177"
+        },
+        "sustain3": {
+          "cmd": "sustain3 .42 .45 2.5 --stress .15 --strings .58 --columns frozen,mask,super,pcen,stay,trend,harm,sub",
+          "needs": [],
+          "sha256": "b867e5ed75c7a4ce697a0183c71e87c813765922f484501d9112fe08afa9ab99"
+        },
+        "sustain4": {
+          "cmd": "sustain4 .42 .45 2.5 --stress .15 --strings .58 --columns frozen,ratio",
+          "needs": [],
+          "sha256": "8536ea791a41266c89f05faec30da2fb07b7d1362de993d93082e91162152e34"
+        },
+        "sustain5": {
+          "cmd": "sustain5 .42 .45 2.5 --stress .15 --strings .58 --columns frozen,ratio,fullharm",
+          "needs": [],
+          "sha256": "5e048f14860cef5bab7afb518e74bbfc15e9e9f48947ab723b261340bbe1ed9f"
+        }
+      },
+      "sha256": "c7302b98a3c4831cb50ca92a1da10c4fae8ad84683a608768f4d1750208324da"
+    },
+    "q4wide": {
+      "runner": "group",
+      "rows": {
+        "balancedGrip": {
+          "cmd": "balancedGrip --columns frozen,core,ratio --hidden 28 --mode tanh --loss balanced --seed 610338 --epochs 48 --batch 1500 --first 1.0 --broad 3.0 --room 4.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 1.0 --stress 0.15 --strings 1.0 --low 1.35 --ghost 2.0 --combo 1.0 --snare 1.0 --negative 1.0 --teacher 0.0 --mining 0.5 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.1 --floor 0.14",
+          "needs": [],
+          "sha256": "f5effe2515563e0cce920a155242d9671103984758bca10f300c87cd31f3881a"
+        },
+        "energyGrip": {
+          "cmd": "energyGrip --columns frozen,core,ratio --hidden 28 --mode tanh --loss balanced --seed 610338 --epochs 48 --batch 1160 --first 1.0 --broad 3.0 --room 4.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 1.0 --stress 0.24 --strings 1.6 --low 1.0 --ghost 3.0 --combo 1.0 --snare 1.18 --negative 1.0 --teacher 0.0 --mining 2.0 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.12 --floor 0.14",
+          "needs": [],
+          "sha256": "b2ab9e50f112556d2168ae532232fadaccb14162bc41aeeefd81b892f0a50720"
+        },
+        "timeGrip": {
+          "cmd": "timeGrip --columns frozen,white,pcen,super,mask,ratio --hidden 28 --mode tanh --loss balanced --seed 610338 --epochs 48 --batch 1060 --first 1.0 --broad 3.0 --room 3.0 --tough 1.0 --wide 1.0 --silent 1.0 --density 1.0 --stress 0.15 --strings 0.7 --low 1.22 --ghost 1.6 --combo 1.0 --snare 1.0 --negative 1.0 --teacher 0.0 --mining 2.0 --focus 0.0 --beta 0.99996 --gamma 1.5 --lr 0.006 --dropout 0.12 --floor 0.14",
+          "needs": [],
+          "sha256": "99fb6f22cc55cce772661844f8d1cf4d2e436d51608c2498760a77cf5c8a79d4"
+        }
+      },
+      "sha256": "aa9a891d940b08b1d4ad7aa8eeb9245053cb037aa2fc4dabf41c6a0654d3b293"
+    }
+  },
+  "frontiers": {
+    "front-a": {
+      "keys": [
+        "localBoost",
+        "guardBoost",
+        "soloBoost",
+        "rise",
+        "full",
+        "body",
+        "small",
+        "mixA",
+        "ghostFocus"
+      ],
+      "mode": "standard",
+      "resolution": 100,
+      "scaling": "platt",
+      "curves": true,
+      "sha256": "b49c0642a269a9efb2f0d08b1b1ac0a053f776aa59f54f2484d243591fb4874e"
+    },
+    "front-b": {
+      "keys": [
+        "rise1",
+        "rise2",
+        "rise3",
+        "mixB",
+        "mixC",
+        "wide44",
+        "stringFocus"
+      ],
+      "mode": "standard",
+      "resolution": 100,
+      "scaling": "platt,natural",
+      "curves": true,
+      "sha256": "6753e68756f43329d58eda3dd116d284a1a2da1511803a2543d95017172fa24b"
+    },
+    "front-c": {
+      "keys": [
+        "rise",
+        "sustain2",
+        "coherence",
+        "harmonics",
+        "mixD"
+      ],
+      "mode": "standard",
+      "resolution": 140,
+      "scaling": "platt,natural",
+      "curves": true,
+      "sha256": "7b40aa9313ac046e35089c151283cb30182248196b49549b8b99df905cd47712"
+    },
+    "front-d": {
+      "keys": [
+        "blunt",
+        "sharper",
+        "simple",
+        "refineB",
+        "refineS"
+      ],
+      "mode": "standard",
+      "resolution": 100,
+      "scaling": "platt,natural",
+      "curves": true,
+      "sha256": "780bdf5c550903e3a5de899d6d2e838c9c0649864ffd7b9e8a38232493507936"
+    },
+    "front-e": {
+      "keys": [
+        "repeat",
+        "pairs",
+        "rank",
+        "rank2",
+        "rank3",
+        "stops"
+      ],
+      "mode": "standard",
+      "resolution": 100,
+      "scaling": "platt,natural",
+      "curves": true,
+      "sha256": "41cddc99baf3de7818026b6b78493202be2075649e3fe0661311d9f547082d10"
+    },
+    "front-f": {
+      "keys": [
+        "counterZero",
+        "counterBody",
+        "rankBody",
+        "quietBody",
+        "crispBody",
+        "minuswhite",
+        "minuspcen",
+        "minussuper",
+        "minusmask",
+        "minusratio"
+      ],
+      "mode": "standard",
+      "resolution": 100,
+      "scaling": "platt,natural",
+      "curves": true,
+      "sha256": "1c8bf2ca8b6ed3f08f86fafd5801b5df671c1c55aceef17615743321c86b583b"
+    },
+    "front-g": {
+      "keys": [
+        "crispBody2",
+        "counterBody",
+        "refineB",
+        "simple",
+        "rankBody",
+        "sharper"
+      ],
+      "mode": "standard",
+      "resolution": 200,
+      "scaling": "platt",
+      "curves": true,
+      "sha256": "c791902dd87368ce348de7df7f89a63fec37ababf9f0aa0bee89ad1ac4d360a5"
+    },
+    "front-h": {
+      "keys": [
+        "balancedGrip",
+        "energyGrip",
+        "timeGrip",
+        "gripFine",
+        "gripRich",
+        "gripSparse"
+      ],
+      "mode": "standard",
+      "resolution": 100,
+      "scaling": "platt,natural",
+      "curves": false,
+      "sha256": "0098a797b0776c32214e096eaa31cb8a3fd13c55aa61e1732150c5dc96d4a149"
+    },
+    "front-i": {
+      "keys": [
+        "normalAgain",
+        "normalLoop",
+        "swapped",
+        "swappedLoop",
+        "blended"
+      ],
+      "mode": "standard",
+      "resolution": 100,
+      "scaling": "platt,natural",
+      "curves": true,
+      "sha256": "ebfa0b9141386115f0f3af62e24b2980794e6632acf1bf0285e858ea7be54084"
+    },
+    "front-j": {
+      "keys": [
+        "phiGap",
+        "phiComplex",
+        "phiFull",
+        "phiAttack",
+        "phiNoisy",
+        "phiLost"
+      ],
+      "mode": "phase",
+      "resolution": 100,
+      "scaling": "platt,natural",
+      "curves": true,
+      "sha256": "38d932df1e399946e01b19b4ab3dd9d69ad722646bdc9c7eb6695dd9e961030d"
+    },
+    "front-k": {
+      "keys": [
+        "rimGap",
+        "rimComplex",
+        "rimLost"
+      ],
+      "mode": "phase",
+      "resolution": 100,
+      "scaling": "platt,natural",
+      "curves": true,
+      "sha256": "3af4e97922905e4e703b8807228ed6be2deb2bffc7792ad5b12b8bf9b8945236"
+    },
+    "front-l": {
+      "keys": [
+        "growFloor",
+        "growBody",
+        "growStay",
+        "growChange"
+      ],
+      "mode": "standard",
+      "resolution": 100,
+      "scaling": "platt,natural",
+      "curves": true,
+      "sha256": "b50b14e8983d3779808f905f856c7a472653bc0181ad95dc01c4c70265c2d98b"
+    },
+    "front-m": {
+      "keys": [
+        "growNone",
+        "growTone",
+        "growHiss",
+        "growMask",
+        "growRise",
+        "growShort",
+        "growTail",
+        "growRing",
+        "growAmount"
+      ],
+      "mode": "standard",
+      "resolution": 100,
+      "scaling": "platt,natural",
+      "curves": true,
+      "sha256": "f237c26d659ee10c7f3af61d831fa88587a358ebdaa0e0e606771ffe334b23ec"
+    },
+    "front-n": {
+      "keys": [
+        "duelsame",
+        "duelall",
+        "duelquiet",
+        "duelsnare",
+        "duelover",
+        "duelcover"
+      ],
+      "mode": "standard",
+      "resolution": 100,
+      "scaling": "platt,natural",
+      "curves": true,
+      "sha256": "cc72c4cd35b3290eb19d13a147c51f72c8823707313ac625fa5f153404604095"
+    },
+    "front-school": {
+      "keys": [
+        "direct",
+        "soloTeacher",
+        "ensemble",
+        "inside",
+        "pessimistic",
+        "oneNote",
+        "oneBest"
+      ],
+      "mode": "standard",
+      "resolution": 100,
+      "scaling": "platt,natural",
+      "curves": true,
+      "sha256": "0edd8529ae6bb0e07c0be3494db0f55caf2d96d4990be8ca11455479046efed1"
+    }
+  },
+  "sources": {
+    "matched.py": "829e07167ea93f526c651b0f79d1a18dc8602e0862819f15382d80716cc33554",
+    "pressure.py": "ee986e5e387c92b8e7580049487df0589783a5fcfd9110d680d3e610d40f5000",
+    "shift.py": "90f00457b7fafc644ca1573d463744d942f19cbbf07139cb28872f17bccdbc55",
+    "classroom.py": "0c8d064220a2f15a7c2b58b8dd8232c1e532e4abecc5508389dd9b06bb04f9bb",
+    "contest.py": "fe39c8d632e442cc2f42e750a04ffe0f0d294390681230fc7a9347714e424cfd",
+    "distinguish.py": "1c6396eeb3c1cafcc5e1d83e52cc61f228a3cc001310686e4e3a3b48d4717578",
+    "transport.py": "4ad81f86094c7c4545ab6eabf33c3323b7e2103683adffd6d9136f4af217b9a5",
+    "balance.py": "ca84a9932c63f6d6e2a3208857f859510aa79227733164172de09ad1653ca145",
+    "fit.py": "9b3e9aa8d76aeb207f693cbfe27f4c2fcd26f23d5708d716ab296327101b231a",
+    "exchange.py": "bd82f9ecef20ae18ebe8abef9639f622356cdabf3cd5cd39135a526cd6f2f6e2",
+    "graft.py": "42db210e72843141bde90d4efe4b40ab858295394360f210b35e078585d9d81f",
+    "fixed.py": "b6d8008bb5372de16d649044a086240622d2988f3484a303cf6eaa14bde5f3be",
+    "group.py": "550e78a5c164a4c71caedd3fa0f16bdf6aa5caa2fc3a861f6e4eefdba788a6f6",
+    "grade.py": "e198f4b898bc14a94bfc043436a7f5adba030d79a141ab01bd8ca21ccd66914d",
+    "rehearse.py": "c564ac14ceb604488511433e19cba3946546a6ca768b7c0b6843f995870b8b20",
+    "excitation.py": "ecf9040c6c38e346a6c2cc2ab901a1fc2e43f26aefaabf3168024eb16861a374",
+    "contrasts.py": "dec3029f2bf4f5861f1520067ac89c009103113001e54c4ed28ad63a8b1fccbf",
+    "margins.py": "f7dbb4e6f6f48c3a66ec20f86ba606f1af0dd24e0e531340746203f650cd495b",
+    "stock.py": "6bc2b047b4ca48a61ebe3fdd1979c6c5e258298ca1a2df99dbc11a9559c47b43",
+    "residual.py": "e16752d564e4a37d56ad448b03d7edc2e725e830ed8203b61a1f87758389af04",
+    "second.py": "b93992097e1873e212003f4ed2a1c47880f032a0da5b9eb4f5af38f7fb3dcfbb",
+    "frontier.py": "b3f0b5b055bf8c7e08f0198758bc05d9619dad68b978c9c5737c4326f6ffe194",
+    "local.py": "b98866433b997dade36bc7b88c01e6cc35f3e2350272ff7b946320151fbbe6d9",
+    "audit.py": "c58b2f1174c1ba081a6c52fdf2da87fb6ca9cf44b999feab93481d550a2c9e64"
+  }
+}

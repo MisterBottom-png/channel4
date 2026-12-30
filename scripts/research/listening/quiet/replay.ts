@@ -8,7 +8,8 @@ import {classify, type OnsetInput} from '../../../../src/music/transients.ts'
 import {parameters} from '../../../../src/music/integrity.ts'
 import {transientHead} from '../../../../src/music/hit-model.ts'
 import {SHAPE} from '../../../../src/music/hit-shape.ts'
-import {attachCompact, type Compact} from './response.ts'
+import type {Compact} from './response.ts'
+import {attachFair} from './fair.ts'
 import {fields} from './fields.ts'
 import small from '../../../../engine/hits.json' with {type:'json'}
 
@@ -21,7 +22,7 @@ export type Id=typeof detectorNames[number]
 export function players({candidate,reference}:Trial){
  const old=transientHead(parameters(small.data,small.digest,633),14)
  const previous=attachResponse(reference)
- const model=attachCompact(candidate)
+ const model=attachFair(candidate)
  const columns=reference.head.inputs
  if(columns.length!==137||reference.head.bytes!==4168)throw Error('Incorrect reference')
  const pad=new Float32Array(SHAPE)
