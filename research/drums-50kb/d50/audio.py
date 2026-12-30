@@ -31,16 +31,27 @@ def read48(path, raw48=None, start=None, duration=None):
 
 
 def load_item(item):
-    """Mix all files of a manifest item. Returns float32 (samples, 1 or 2)."""
-    parts = [(read48(a["path"], a.get("raw48"), item.get("start"), item.get("duration")), float(a.get("gain", 1.0)))
-             for a in item["audio"]]
-    n = max(len(p) for p, _ in parts)
-    ch = max(p.shape[1] for p, _ in parts)
+    """Mix all files of a manifest item. Returns float32 (samples, 1 or 2).
+    A file entry may carry its own "start"/"duration" (cut inside that file, seconds) and "offset"
+    (where the cut is placed in the item, seconds). If any entry does, the result is exactly item["length"] long."""
+    placed = any(("offset" in a) or ("start" in a) or ("duration" in a) for a in item["audio"])
+    parts = []
+    for a in item["audio"]:
+        st = a["start"] if "start" in a else item.get("start")
+        du = a["duration"] if "duration" in a else item.get("duration")
+        parts.append((read48(a["path"], a.get("raw48"), st, du), float(a.get("gain", 1.0)),
+                      int(round(float(a.get("offset", 0.0)) * RATE))))
+    n = int(round(item["length"] * RATE)) if placed else max(len(p) for p, _, _ in parts)
+    ch = max(p.shape[1] for p, _, _ in parts)
     out = np.zeros((n, ch), dtype=np.float32)
-    for p, g in parts:
+    for p, g, o in parts:
         if p.shape[1] < ch:
             p = np.repeat(p, ch, axis=1)
-        out[:len(p)] += g * p
+        if o < 0:
+            p, o = p[-o:], 0
+        m = min(len(p), n - o)
+        if m > 0:
+            out[o:o + m] += g * p[:m]
     return out
 
 

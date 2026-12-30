@@ -24,6 +24,20 @@ so the locked songs are not perfectly clean for those two. No new model sees the
 - No detector is run on ENST until Step 5. Only the loader and label mapping are written before.
 - Label mapping is fixed in `data_tools/ENST.md` before any result is seen.
 
+Fixed on 2026-12-30, after the loader was built and checked, still before any detector was run on ENST:
+
+- Kick = `bd`. Snare = `sd`, `sd-` (snare drum with the wires off) and `rs` (rim shot).
+  Cymbal = `chh`, `ohh` and every cymbal label. Toms, cross stick, cowbell, sweep, sticks are not scored.
+  `sd-` as snare follows MDB Drums (its "no snares" label is in the snare class) and ADTOF's own label map.
+- 4 labels that lie after the end of their audio file are left out.
+- Cymbal labels closer than 30 ms count once (same rule as everywhere else). Kick and snare labels are not merged.
+- Three ENST sets are scored:
+  1. `full_mix`: the 64 "minus-one" tracks, 2/3 drums (wet mix) + 1/3 music, as in the papers (60.9 min). Main ENST number.
+  2. `drum_only`: the wet drum mix of the same 64 tracks (main drum-only number), and also all 318 labelled tracks (reported next to it).
+  3. `no_drums`: the 64 music files alone (60.9 min): false hits per minute on music without drums.
+- Error ranges resample whole tracks; the three drummers play over the same 21 pieces, so ranges by piece are given too.
+- Not known: whether ADTOF's public weights were trained on ENST or MDB Drums. Its ENST and MDB numbers may be too good.
+
 ## 3. Overlap clips ("kit-reserve")
 
 Rebuilt from the public sounds marked "blind" in `scripts/research/listening/triple/sources.json`.
