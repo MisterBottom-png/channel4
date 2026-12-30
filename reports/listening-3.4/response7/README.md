@@ -1,0 +1,24 @@
+# Song-specific drum separation
+
+[Study protocol](../../../scripts/research/listening/response7/PROTOCOL.md) · [Frozen T6 measurements](../TRANSFER.md) · [Research code](../../../scripts/research/listening/response7)
+
+The working reference is the exact 10,000-byte T6 file. This is a separate offline research comparison. The playable Sundrift branch is unchanged.
+
+## Before the experiments
+
+[All 96 browser measurements](../scores/BROWSER.md) had identical event sequences for each detector and song between the worker and foreground, including the emulated phone and 3× CPU slowdown. The score reader ran offline at 1280 × 920, 390 × 844, 320 × 568 and 844 × 390. The reader contains 44 tables and 38,522 data rows. All 17 detector tests passed. Rebuilding the model from the two published weight records reproduced its exact bytes. Rebuilding the [offline tables and viewer](../Sundrift-Results.zip) from the Git snapshot reproduced the full ZIP.
+
+A [separate preflight](../../../scripts/research/listening/response7/audio-check.mjs) exported each decoded stereo buffer to a 48 kHz IEEE float WAV in memory, reopened it with Web Audio, compared every sample, and ran the locked T6 worker on that result offline. [Recorded results](audio-check.json) include both the original proposal clock and full event digests. No browser application, download UI or stem quality is evaluated here.
+
+| Song | WAV bytes | Frames | Changed samples | Proposals | Kick | Snare | Cymbal | All events |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Afterglow | 40,320,044 | 5,040,000 | 0 | 4,613 | 237 | 54 | 186 | 477 |
+| Iron Tide | 38,016,044 | 4,752,000 | 0 | 4,768 | 503 | 88 | 52 | 643 |
+
+All 19,584,000 channel values and all 1,120 T6 events matched. There were zero HTTP requests. Neither song has verified hit labels. This confirms faithful replay only. The precise recording of Overdue was unavailable, so no event count or bass attribution for it has been confirmed.
+
+With repository dependencies and Chromium installed, run the preflight from the repository root.
+
+```bash
+node scripts/research/listening/response7/audio-check.mjs
+```

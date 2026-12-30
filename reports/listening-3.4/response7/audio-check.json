@@ -1,0 +1,48 @@
+{
+  "detector": "a2439b7457f889f3fde0149b7ea465d98e758207f10ba5dbe2c2e8da74e551f4",
+  "bytes": 10000,
+  "browser": "156.0.8078.79",
+  "program": "f9a26bb8772496a834910952e09608478df095f5e6e604717ddabbf594cb2285",
+  "trials": [
+    {
+      "track": "afterglow",
+      "channels": 2,
+      "rate": 48000,
+      "frames": 5040000,
+      "wavBytes": 40320044,
+      "peak": 0.5968685746192932,
+      "error": 0,
+      "different": 0,
+      "clock": "4e0ce383ca25481a4d8c8413c939c9c77237188ff1c9abc37ee6e66e0afced9f",
+      "digest": "3f2991f3ec42319ab9f0545ba80620927a56ebc4a61df8df436853ea98141709",
+      "typed": [
+        237,
+        54,
+        186
+      ],
+      "events": 477,
+      "count": 4613,
+      "network": 0
+    },
+    {
+      "track": "iron-tide",
+      "channels": 2,
+      "rate": 48000,
+      "frames": 4752000,
+      "wavBytes": 38016044,
+      "peak": 0.7925715446472168,
+      "error": 0,
+      "different": 0,
+      "clock": "38567ef3a16404c4b66547dac6f4448407f92ba6e2b606e296bae111a7455f08",
+      "digest": "8e5182d76a7eea24d291860fef421cfca0e859e13fbcd44924399078973222b6",
+      "typed": [
+        503,
+        88,
+        52
+      ],
+      "events": 643,
+      "count": 4768,
+      "network": 0
+    }
+  ]
+}

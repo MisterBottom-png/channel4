@@ -1,5 +1,7 @@
 # Sundrift · Research
 
+[Song-specific separation study](reports/listening-3.4/response7/README.md) · [T6 reference and controls](scripts/research/listening/response7/PROTOCOL.md)
+
 **[Decision and all requirements](reports/listening-3.4/TRANSFER.md)** · **[Current scores and downloadable tables](reports/listening-3.4/SCORES.md)** · **[Latest playable branch](https://github.com/MisterBottom-png/channel4/tree/sundrift)** · [Research changes since the playable build](https://github.com/MisterBottom-png/channel4/compare/baeafde4164744d57af862ade539256d2e9777ab...sundrift-research) · [Drum experiments and results](reports/listening-3.4/TRIPLE.md) · [Frozen comparison](reports/listening-3.4/GHOST.md)
 
 [Download all scores and CSV files](https://github.com/MisterBottom-png/channel4/raw/refs/heads/sundrift-research/reports/listening-3.4/Sundrift-Results.zip) · [Offline viewer only](https://github.com/MisterBottom-png/channel4/raw/refs/heads/sundrift-research/reports/listening-3.4/scores/Sundrift-Scores.html) · [Browse the tables](reports/listening-3.4/scores/README.md) · [Rebuild the detector from weights](scripts/research/listening/triple-report/README.md)
