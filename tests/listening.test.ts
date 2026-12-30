@@ -78,3 +78,37 @@ test('Nested buffers transfer once even for overlapping views',()=>{
   const copy=structuredClone(data,{transfer})
   assert.equal(a.byteLength,0);assert.equal(copy.points.length,50)
 })
+
+import {features} from '../src/music/features.ts'
+import {decodeEvidence,pulseFromTimes} from '../src/music/tracker.ts'
+import {barClock} from '../src/music/hierarchy.ts'
+import type {Choice} from '../src/music/entrances.ts'
+
+test('An independent moving accent can resolve an interleaved subdivision. A displaced accent cannot',()=>{
+  for(const n of [3,5,7]){
+    const s=.24, bars=15, duration=bars*n*s
+    const x=new Float32Array(Math.round(12000*duration))
+    const e={beat:new Float32Array(Math.ceil(duration*50)).fill(-7),bar:new Float32Array(Math.ceil(duration*50)).fill(-7)}
+    const times:number[]=[]
+    for(let i=0;i<bars*n;i++){
+      const t=.06+i*s,at=Math.round(t*12000)
+      for(let j=0;j<1100&&j+at<x.length;j++)x[at+j]=(i%n?.43:.91)*Math.sin(j*.19)*Math.exp(-j/170)
+      e.beat[Math.round(t*50)]=5
+      if(i%n===0)e.bar[Math.round(t*50)]=5
+      if(i%2===0)times.push(t)
+    }
+    const f=features(x,12000)
+    const grid=(adjust:number)=>{
+      const p=pulseFromTimes(times.map(t=>t+adjust),times.map(()=>.32),duration)
+      return {pulse:p,path:'spectral',quality:.9,agreement:.66,guide:decodeEvidence(e),
+        decisions:[],meterEvidence:e} satisfies Choice
+    }
+    const candidate=barClock(f,grid(0),e)!
+    assert.ok(candidate)
+    assert.equal(candidate.m.meter.numerator,n)
+    assert.equal(candidate.m.bars.length,bars)
+    assert.ok(candidate.p.tempo.every((x,j)=>Math.abs(x.time-.06-j*s)<.012))
+    assert.ok(candidate.m.bars.every((b,j)=>b.beat===j*n&&b.start<b.end&&b.end<=f.duration))
+    assert.equal(barClock(f,grid(.12),e),undefined)
+  }
+})

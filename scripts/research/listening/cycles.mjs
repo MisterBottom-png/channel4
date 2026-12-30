@@ -34,9 +34,9 @@ for(const [id,r] of Object.entries(dec.rows)){
   if(!a?.length)continue
   const x=a[0],n=m.meter.pulses,old=a.find(z=>z.n===n)
   for(const key of ['nested','phase'])runs[key].rows[id]={...r,fits:a}
-  if(old&&x.n>n&&x.extra>.12&&x.margin>.08&&Math.min(...x.fused)>.10&&x.quality-old.quality>.035&&x.weights.filter(w=>w>.10).length>1)
+  if(old&&x.n>n&&m.meter.numerator===n&&x.n<=6&&x.extra>.08&&x.margin>.07&&Math.min(...x.fused)>.21&&x.weights.filter(w=>w>.1).length>2)
     apply('nested',q,regularBars(f,q,m,x.n,x.k,x.support),a)
-  if(old&&old.margin>.14&&Math.min(...old.fused)>.18&&old.weights.filter(w=>w>.10).length>1)
+  if(old&&old.margin>.14&&Math.min(...old.fused)>.18&&old.weights.filter(w=>w>.10).length>1&&m.bars.length<q.tempo.length/n*.92)
     apply('phase',q,regularBars(f,q,m,n,old.k,old.support),a)
 }
 for(const [key,run] of Object.entries(runs))seal(out+'-'+key+'.json',run)

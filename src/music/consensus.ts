@@ -31,7 +31,7 @@ function comparison(f:Features,times:Float32Array){
   return {hit:hit/(times.length-1),off:off/(times.length-1),period,
     spread:Math.log(quant(times,.85)/quant(times,.15)),changes:levelChanges(times).length}
 }
-export function contest(f:Features,p:Pulse,c:Choice){
+export function contest(f:Features,p:Pulse,c:Choice,adaptive=false){
   const g=c.guide
   if(!g||c.path==='neural'||g.times.length<16||p.tempo.length<12||g.quality<.39||g.coverage<.48||
     g.confidence<.76||c.decisions.some(d=>d.reason!=='unstable guide'&&d.reason!=='offbeat'))return
@@ -44,16 +44,18 @@ export function contest(f:Features,p:Pulse,c:Choice){
   const slip=c.decisions.some(d=>d.reason==='offbeat')
   const displaced=slip&&(!mobile||relative<1||power>.55)
   const extra=b.changes>a.changes
-  const priorLocked=power>.6||!mobile&&power>.21
+  const cross=adaptive&&g.quality>.73&&b.changes===0&&relative>1.10&&
+    Math.abs(Math.abs(Math.log(b.period/a.period))-Math.log(1.5))<.09
+  const priorLocked=power>.6||!mobile&&power>.21&&!cross
   if(displaced||priorLocked||b.hit<.085||relative<.83)return
   // Prefer a new level only with independent support. A bar hit alone
   // cannot decide 87 vs 174. A periodic but silent proposal receives no vote.
   const convincing=relative>=1.06&&phase>-.035
   const expressive=soft&&(relative>.93||phase>.02)&&g.regularity>.55
-  if(!(expressive||convincing&&g.quality>.5))return
+  if(!(expressive||convincing&&g.quality>.5||cross))return
   const stable=(!extra&&g.regularity>.72||soft&&g.regularity>.65)
   const weight=clamp(.45*relative+.28*g.regularity+.27*g.confidence-.13*power)
-  return {a,b,extra,slip,soft,stable,weight,relative,phase}
+  return {a,b,extra,slip,soft,stable,cross,weight,relative,phase}
 }
 
 /** Nodes are maxima. Edges propose a number of intervals between them.
@@ -62,7 +64,7 @@ export function contest(f:Features,p:Pulse,c:Choice){
  * peak on the way to a steadier level incurs a cost. Bounds of 3×4×6
  * predecessors per peak keep the search linear in track length. */
 type Edge={d:number;steps:number;via:number;k:number;value:number;accel:number}
-function connect(f:Features,e:Evidence,p:Pulse,t:Float32Array){
+function connect(f:Features,e:Evidence,p:Pulse,t:Float32Array,steady=false){
   const n=t.length
   const scores=Array.from(t,x=>localProbability(e.beat,x,1))
   const delta=t.slice(1).map((x,i)=>x-t[i])
@@ -92,7 +94,7 @@ function connect(f:Features,e:Evidence,p:Pulse,t:Float32Array){
         for(const [z,u] of path[j].entries()){
           const change=Math.log(d/u.d)
           const err=change-.40*u.accel
-          const tension=Math.min(1.48,8.5*err*err+.24*Math.abs(change))
+          const tension=steady?Math.min(3.2,12*err*err+.42*Math.abs(change)):Math.min(1.48,8.5*err*err+.24*Math.abs(change))
           const value=u.value-tension
           if(value>best){best=value;k=z;accel=Math.abs(change)<.22?change:0}
         }
@@ -124,15 +126,54 @@ function connect(f:Features,e:Evidence,p:Pulse,t:Float32Array){
   }
   return {times:times.reverse(),weights:weights.reverse()}
 }
-export function challenger(f:Features,p:Pulse,c:Choice,e:Evidence,policy:'raw'|'beam'|'conservative'='conservative'){
-  const proposal=contest(f,p,c)
+export function challenger(f:Features,p:Pulse,c:Choice,e:Evidence,policy:'raw'|'beam'|'conservative'|'adaptive'|'steady'|'guarded'|'barSafe'='conservative'){
+  const guarded=policy==='guarded'||policy==='barSafe'
+  const adaptive=policy==='adaptive'||policy==='steady'||guarded
+  const proposal=contest(f,p,c,adaptive)
   if(!proposal||!c.guide)return
   const t=c.guide.times.filter(t=>t<f.duration)
   if(t.length<8)return
-  const {times,weights}=policy==='raw'?{times:Array.from(t),weights:Array.from(t,t=>localProbability(e.beat,t,1))}:connect(f,e,p,t)
+  const {times,weights}=policy==='raw'?{times:Array.from(t),weights:Array.from(t,t=>localProbability(e.beat,t,1))}:connect(f,e,p,t,policy==='steady'||guarded)
   if(policy==='conservative'){
     const flips=levelChanges(times)
     if(!proposal.stable||flips.length>proposal.a.changes)return
+  }
+  if(adaptive){
+    const flips=levelChanges(times)
+    const {a,b,relative,phase,extra}=proposal
+    // A dense neutral navigation grid and a poorly tracked acoustic
+    // grid both need a route out. Compare the rate-change count where
+    // the acoustic clock actually has support. Preserve an unambiguous
+    // fast accent grid against a volatile half-time interpretation.
+    const weak=p.pulseConfidence<.15
+    const faster=b.period/a.period>1.6
+    const volatile=extra||flips.length>a.changes
+    if(volatile&&c.agreement>.8)return
+    if(volatile&&!weak&&faster)return
+    if(!weak&&volatile&&(relative<1.04||phase<-.01||p.pulseConfidence>.43))return
+    if(faster&&c.guide.quality<.63&&p.pulseConfidence>.11)return
+    if(!weak&&b.spread>.85&&c.guide.quality<.65)return
+  }
+  if(guarded){
+    const flips=levelChanges(times)
+    const {a,b,slip,relative,phase,cross}=proposal
+    const noClock=!p.pulseConfidence
+    // A wide, compound distribution may be a genuine metric change.
+    // Avoid reinterpreting it on one recording-wide support ratio.
+    if(!noClock&&(b.spread>Math.LN2||flips.length>a.changes))return
+    if(noClock&&(b.spread>.95||c.guide.quality<.53||relative<1.10))return
+    if(slip&&(b.changes>a.changes||b.spread>a.spread||relative<1.1))return
+    const adjusted=Float32Array.from(times)
+    if(!noClock&&slip){
+      for(const d of c.decisions){
+        if(d.reason!=='offbeat')continue
+        let acoustic=0,net=0
+        for(const v of p.tempo)if(v.time>=d.start&&v.time<=d.end)acoustic+=support(f,v.time,a.period)
+        for(const t of adjusted)if(t>=d.start&&t<=d.end)net+=support(f,t,b.period)
+        if(net<acoustic*1.08)return
+      }
+    }
+    if(policy==='barSafe'&&!noClock&&!cross&&(phase<0||relative<1.08||c.agreement>.8))return
   }
   const strength=weights.map(w=>w*proposal.weight)
   return {p:pulseFromTimes(times,strength,f.duration),proposal}

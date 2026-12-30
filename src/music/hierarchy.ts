@@ -57,8 +57,18 @@ export function barClock(f:Features,c:Choice,e:Evidence){
       }
     }
     const balance=2*hit/(count+g.times.length)
-    const evidence=.32*net/count+.36*balance+.24*on/count+.28*contrast/count
-    trials.push({n,step,evidence,second:interior*n/((n-1)*count),on:on/count,balance})
+    // Resolve near ties with *independent* phase coverage of the
+    // existing attack grid. Each old beat votes at most once.
+    let explained=0,eligible=0
+    for(const {time} of p.tempo){
+      const k=indexAt(a,time)
+      if(!full[k]||time<a[k])continue
+      const x=(time-a[k])*n/gap[k]
+      explained+=Number(Math.abs(Math.round(x)-x)<.22);eligible++
+    }
+    const acoustic=explained/Math.max(1,eligible)
+    const evidence=.26*net/count+.25*balance+.19*on/count+.24*contrast/count+.23*acoustic
+    trials.push({n,step,evidence,second:interior*n/((n-1)*count),on:on/count,balance,acoustic})
   }
   trials.sort((a,b)=>b.evidence-a.evidence)
   const result=trials[0]
