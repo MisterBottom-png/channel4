@@ -4,6 +4,8 @@
 
 The comparison uses the frozen **8,568-byte** detector and a **10,000-byte** research export. These are development results on 5,032 clips with 21,719 labelled events. Multiple variants share a background. These scores describe controlled mixtures and do not estimate accuracy on complete songs. The playable version is unchanged.
 
+[Music, melody and structure results](scores/MUSIC.md) · [Earlier eight-sheet workbook](scores/initial-results.xlsx) · [Single transfer protocol](../../scripts/research/listening/triple/TRANSFER.md)
+
 ## What changed
 
 | Pooled at ±50 ms | Frozen | Experiment | Difference |
@@ -196,7 +198,11 @@ Each line uses the best permitted low network for that upper network, including 
 | ex6_contact | 302 / 198 / 190 | 49.48% | 63/384 · 16.41% | 15/384 · 3.91% | 42/384 · 10.94% | 74/684 · 10.82% | 31 |
 | ex6_peak | 302 / 195 / 190 | 49.48% | 64/384 · 16.67% | 15/384 · 3.91% | 44/384 · 11.46% | 74/684 · 10.82% | 31 |
 | ex6_pool | 302 / 197 / 191 | 49.74% | 66/384 · 17.19% | 16/384 · 4.17% | 44/384 · 11.46% | 74/684 · 10.82% | 31 |
-| ex6_full | 302 / 198 / 190 | 49.48% | 69/384 · 17.97% | 18/384 · 4.69% | 44/384 · 11.46% | 74/684 · 10.82% | 31 |
+| ex6_full | 302 / 198 / 190 | 49.48% | 69/384 · 17.97% | 17/384 · 4.43% | 44/384 · 11.46% | 74/684 · 10.82% | 31 |
+| tx6_snare_labels | 302 / 195 / 192 | 50.00% | 63/384 · 16.41% | 16/384 · 4.17% | 39/384 · 10.16% | 74/684 · 10.82% | 31 |
+| tx6_snare_student | 302 / 195 / 193 | 50.26% | 63/384 · 16.41% | 15/384 · 3.91% | 40/384 · 10.42% | 75/684 · 10.96% | 31 |
+| tx6_cymbal_labels | 302 / 196 / 192 | 50.00% | 66/384 · 17.19% | 18/384 · 4.69% | 44/384 · 11.46% | 74/684 · 10.82% | 31 |
+| tx6_cymbal_student | 302 / 195 / 192 | 50.00% | 65/384 · 16.93% | 17/384 · 4.43% | 42/384 · 10.94% | 74/684 · 10.82% | 31 |
 
 ## Earlier tests
 
