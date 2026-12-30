@@ -4,6 +4,18 @@
 
 The working reference is the exact 10,000-byte T6 file. This is a separate offline research comparison. The playable Sundrift branch is unchanged.
 
+## Current experiments
+
+[Evaluation design](../../../scripts/research/listening/response7/EVALUATION.md) · [Jev advisory vote](advice.json)
+
+The vote compares proposed checks for eliminating spurious recoveries. It has no role in the score and no access to the audio, labels or candidate model. It favors matched counterexamples, such as a recurring bass note heard both with and without a kick. A method can abstain if a source never appears independently.
+
+### Bass versus kick
+
+[All methods, costs, problem cases and commands](../../../scripts/research/listening/response7/bass/README.md) · [Replication data](bass-training.json)
+
+On **128 paired training-source scenes**, T6 found a clean kick response on 70/128 additions (54.69%). Two matching references without subtraction reached 76/128 (59.38%). That method gained 12 true kicks across full recordings without displacing any existing hits or adding false calls. Subtraction reached 78/128 (60.94%) with 14 gains, **three lost hits** and one false call removed. These results were the same at both timing windows. A reference recording thought to be bass alone sometimes contained the original kick. The subtraction veto stays out of the conservative candidate.
+
 ## Before the experiments
 
 [All 96 browser measurements](../scores/BROWSER.md) had identical event sequences for each detector and song between the worker and foreground, including the emulated phone and 3× CPU slowdown. The score reader ran offline at 1280 × 920, 390 × 844, 320 × 568 and 844 × 390. The reader contains 44 tables and 38,522 data rows. All 17 detector tests passed. Rebuilding the model from the two published weight records reproduced its exact bytes. Rebuilding the [offline tables and viewer](../Sundrift-Results.zip) from the Git snapshot reproduced the full ZIP.

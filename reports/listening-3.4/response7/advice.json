@@ -1,0 +1,34 @@
+{
+  "input": {
+    "question": "Which additional evidence would best prevent false kick and snare recoveries when doing local waveform subtraction on one unlabelled recording?",
+    "text": "The strong baseline already classifies an onset every 5 ms when present. There is no model space for new trained weights. Repeating hits have timbre variation and kick wire buzz can recur consistently. A louder source sometimes always appears together with the target. Need a conservative correction which can abstain, works offline without a song-specific prior and can be evaluated with matched removals. Strong separation performance alone is insufficient.",
+    "choices": [
+      {
+        "name": "Matched counterexamples",
+        "description": "Require a recurring putative interferer in distinct contexts, including examples without the target, and evaluate residual improvement on time/frequency regions excluded from fitting. Abstain on inseparable pairs."
+      },
+      {
+        "name": "Independent waveform support",
+        "description": "Use phase-coherent target support outside other onsets and reject uncertain matches through shifted-waveform nulls. Do not require examples of an interfering source in isolation."
+      },
+      {
+        "name": "Local cancellation and rescore",
+        "description": "Subtract the nearest matching dominant attack, rerun the existing classifier on its residual and require agreement between short and long windows."
+      },
+      {
+        "name": "Several fits and vote",
+        "description": "Fit many dictionaries with different initializations in one track, then require agreement of the majority."
+      }
+    ]
+  },
+  "response": {
+    "choice": "Matched counterexamples",
+    "confidence": 0.96,
+    "probabilities": {
+      "Matched counterexamples": 0.97,
+      "Independent waveform support": 0.02,
+      "Local cancellation and rescore": 0.01,
+      "Several fits and vote": 0
+    }
+  }
+}
