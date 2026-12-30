@@ -1,0 +1,30 @@
+{
+ "seed": 77,
+ "folds": [
+  [
+   "Hendrix",
+   "LatinJazz",
+   "Rockabilly"
+  ],
+  [
+   "Disco",
+   "FreeJazz",
+   "Reggae"
+  ],
+  [
+   "BebopJazz",
+   "FusionJazz",
+   "SpeedMetal"
+  ],
+  [
+   "Country1",
+   "FunkJazz",
+   "Punk"
+  ],
+  [
+   "Rock",
+   "Shadows",
+   "SwingJazz"
+  ]
+ ]
+}

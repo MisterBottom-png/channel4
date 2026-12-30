@@ -1,0 +1,30 @@
+{
+ "seed": 20260850,
+ "locked": [
+  "80sRock",
+  "Beatles",
+  "Britpop",
+  "CoolJazz",
+  "Gospel",
+  "Grunge",
+  "ModalJazz",
+  "Zeppelin"
+ ],
+ "dev": [
+  "BebopJazz",
+  "Country1",
+  "Disco",
+  "FreeJazz",
+  "FunkJazz",
+  "FusionJazz",
+  "Hendrix",
+  "LatinJazz",
+  "Punk",
+  "Reggae",
+  "Rock",
+  "Rockabilly",
+  "Shadows",
+  "SpeedMetal",
+  "SwingJazz"
+ ]
+}
