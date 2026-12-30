@@ -233,6 +233,6 @@ Export SHA-256 `a2439b7457f889f3fde0149b7ea465d98e758207f10ba5dbe2c2e8da74e551f4
 
 ### Tables and research
 
-[All panels and class metrics](scores/panels.csv) · [Subgroup recall](scores/recall.csv) · [Matched additions and removals](scores/paired-additions.csv) · [Miss stages](scores/stages.csv) · [27 cutoffs](scores/cutoffs.csv) · [Upper-head comparisons](scores/heads.csv) · [Historical versions](scores/history.csv) · [Previous 75 recordings](ghost-veto.csv) · [Machine-readable comparison](scores/development.json.gz)
+[All panels and class metrics](scores/panels.csv) · [Subgroup recall](scores/recall.csv) · [Matched additions and removals](scores/paired-additions.csv) · [Miss stages](scores/stages.csv) · [27 cutoffs](scores/cutoffs.csv) · [Upper-head comparisons](scores/heads.csv) · [Historical versions](scores/history.csv) · [75 drumless recordings](scores/VETO.md) · [Earlier recording counts](ghost-veto.csv) · [Machine-readable comparison](scores/development.json.gz)
 
 [Research sources](RESEARCH.md) · [Structure](STRUCTURE.md) · [Arrangement](ARRANGEMENT.md) · [Earlier analysis](EXPERIMENTS.md) · [Percussion](PERCUSSION.md) · [Quiet hits](QUIET.md) · [Previous control](GHOST.md) · [Simultaneous hits](TRIPLE.md)

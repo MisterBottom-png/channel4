@@ -1,0 +1,451 @@
+id,type,window_ms,class,frozen,export,change,retained,new,removed
+P01,Piano,50,Kick,0,0,0,0,0,0
+P01,Piano,50,Snare,0,0,0,0,0,0
+P01,Piano,50,Cymbal,0,0,0,0,0,0
+P01,Piano,25,Kick,0,0,0,0,0,0
+P01,Piano,25,Snare,0,0,0,0,0,0
+P01,Piano,25,Cymbal,0,0,0,0,0,0
+P02,Piano,50,Kick,1,1,0,1,0,0
+P02,Piano,50,Snare,0,0,0,0,0,0
+P02,Piano,50,Cymbal,0,0,0,0,0,0
+P02,Piano,25,Kick,1,1,0,1,0,0
+P02,Piano,25,Snare,0,0,0,0,0,0
+P02,Piano,25,Cymbal,0,0,0,0,0,0
+P03,Piano,50,Kick,0,0,0,0,0,0
+P03,Piano,50,Snare,0,0,0,0,0,0
+P03,Piano,50,Cymbal,0,0,0,0,0,0
+P03,Piano,25,Kick,0,0,0,0,0,0
+P03,Piano,25,Snare,0,0,0,0,0,0
+P03,Piano,25,Cymbal,0,0,0,0,0,0
+P04,Piano,50,Kick,0,0,0,0,0,0
+P04,Piano,50,Snare,0,0,0,0,0,0
+P04,Piano,50,Cymbal,0,0,0,0,0,0
+P04,Piano,25,Kick,0,0,0,0,0,0
+P04,Piano,25,Snare,0,0,0,0,0,0
+P04,Piano,25,Cymbal,0,0,0,0,0,0
+P05,Piano,50,Kick,0,0,0,0,0,0
+P05,Piano,50,Snare,0,0,0,0,0,0
+P05,Piano,50,Cymbal,0,0,0,0,0,0
+P05,Piano,25,Kick,0,0,0,0,0,0
+P05,Piano,25,Snare,0,0,0,0,0,0
+P05,Piano,25,Cymbal,0,0,0,0,0,0
+P06,Piano,50,Kick,0,0,0,0,0,0
+P06,Piano,50,Snare,0,0,0,0,0,0
+P06,Piano,50,Cymbal,0,0,0,0,0,0
+P06,Piano,25,Kick,0,0,0,0,0,0
+P06,Piano,25,Snare,0,0,0,0,0,0
+P06,Piano,25,Cymbal,0,0,0,0,0,0
+P07,Piano,50,Kick,0,0,0,0,0,0
+P07,Piano,50,Snare,0,0,0,0,0,0
+P07,Piano,50,Cymbal,0,0,0,0,0,0
+P07,Piano,25,Kick,0,0,0,0,0,0
+P07,Piano,25,Snare,0,0,0,0,0,0
+P07,Piano,25,Cymbal,0,0,0,0,0,0
+P08,Piano,50,Kick,0,0,0,0,0,0
+P08,Piano,50,Snare,0,0,0,0,0,0
+P08,Piano,50,Cymbal,0,0,0,0,0,0
+P08,Piano,25,Kick,0,0,0,0,0,0
+P08,Piano,25,Snare,0,0,0,0,0,0
+P08,Piano,25,Cymbal,0,0,0,0,0,0
+P09,Piano,50,Kick,0,0,0,0,0,0
+P09,Piano,50,Snare,0,0,0,0,0,0
+P09,Piano,50,Cymbal,0,0,0,0,0,0
+P09,Piano,25,Kick,0,0,0,0,0,0
+P09,Piano,25,Snare,0,0,0,0,0,0
+P09,Piano,25,Cymbal,0,0,0,0,0,0
+P10,Piano,50,Kick,0,0,0,0,0,0
+P10,Piano,50,Snare,0,0,0,0,0,0
+P10,Piano,50,Cymbal,0,0,0,0,0,0
+P10,Piano,25,Kick,0,0,0,0,0,0
+P10,Piano,25,Snare,0,0,0,0,0,0
+P10,Piano,25,Cymbal,0,0,0,0,0,0
+P11,Piano,50,Kick,0,0,0,0,0,0
+P11,Piano,50,Snare,0,0,0,0,0,0
+P11,Piano,50,Cymbal,0,0,0,0,0,0
+P11,Piano,25,Kick,0,0,0,0,0,0
+P11,Piano,25,Snare,0,0,0,0,0,0
+P11,Piano,25,Cymbal,0,0,0,0,0,0
+P12,Piano,50,Kick,0,0,0,0,0,0
+P12,Piano,50,Snare,0,0,0,0,0,0
+P12,Piano,50,Cymbal,0,0,0,0,0,0
+P12,Piano,25,Kick,0,0,0,0,0,0
+P12,Piano,25,Snare,0,0,0,0,0,0
+P12,Piano,25,Cymbal,0,0,0,0,0,0
+P13,Piano,50,Kick,0,0,0,0,0,0
+P13,Piano,50,Snare,0,0,0,0,0,0
+P13,Piano,50,Cymbal,0,0,0,0,0,0
+P13,Piano,25,Kick,0,0,0,0,0,0
+P13,Piano,25,Snare,0,0,0,0,0,0
+P13,Piano,25,Cymbal,0,0,0,0,0,0
+P14,Piano,50,Kick,0,0,0,0,0,0
+P14,Piano,50,Snare,0,0,0,0,0,0
+P14,Piano,50,Cymbal,0,0,0,0,0,0
+P14,Piano,25,Kick,0,0,0,0,0,0
+P14,Piano,25,Snare,0,0,0,0,0,0
+P14,Piano,25,Cymbal,0,0,0,0,0,0
+P15,Piano,50,Kick,0,0,0,0,0,0
+P15,Piano,50,Snare,0,0,0,0,0,0
+P15,Piano,50,Cymbal,0,0,0,0,0,0
+P15,Piano,25,Kick,0,0,0,0,0,0
+P15,Piano,25,Snare,0,0,0,0,0,0
+P15,Piano,25,Cymbal,0,0,0,0,0,0
+P16,Piano,50,Kick,0,0,0,0,0,0
+P16,Piano,50,Snare,0,0,0,0,0,0
+P16,Piano,50,Cymbal,0,0,0,0,0,0
+P16,Piano,25,Kick,0,0,0,0,0,0
+P16,Piano,25,Snare,0,0,0,0,0,0
+P16,Piano,25,Cymbal,0,0,0,0,0,0
+P17,Piano,50,Kick,0,0,0,0,0,0
+P17,Piano,50,Snare,0,0,0,0,0,0
+P17,Piano,50,Cymbal,0,0,0,0,0,0
+P17,Piano,25,Kick,0,0,0,0,0,0
+P17,Piano,25,Snare,0,0,0,0,0,0
+P17,Piano,25,Cymbal,0,0,0,0,0,0
+P18,Piano,50,Kick,0,0,0,0,0,0
+P18,Piano,50,Snare,0,0,0,0,0,0
+P18,Piano,50,Cymbal,0,0,0,0,0,0
+P18,Piano,25,Kick,0,0,0,0,0,0
+P18,Piano,25,Snare,0,0,0,0,0,0
+P18,Piano,25,Cymbal,0,0,0,0,0,0
+P19,Piano,50,Kick,0,0,0,0,0,0
+P19,Piano,50,Snare,0,0,0,0,0,0
+P19,Piano,50,Cymbal,0,0,0,0,0,0
+P19,Piano,25,Kick,0,0,0,0,0,0
+P19,Piano,25,Snare,0,0,0,0,0,0
+P19,Piano,25,Cymbal,0,0,0,0,0,0
+P20,Piano,50,Kick,0,0,0,0,0,0
+P20,Piano,50,Snare,0,0,0,0,0,0
+P20,Piano,50,Cymbal,0,0,0,0,0,0
+P20,Piano,25,Kick,0,0,0,0,0,0
+P20,Piano,25,Snare,0,0,0,0,0,0
+P20,Piano,25,Cymbal,0,0,0,0,0,0
+P21,Piano,50,Kick,0,0,0,0,0,0
+P21,Piano,50,Snare,0,0,0,0,0,0
+P21,Piano,50,Cymbal,0,0,0,0,0,0
+P21,Piano,25,Kick,0,0,0,0,0,0
+P21,Piano,25,Snare,0,0,0,0,0,0
+P21,Piano,25,Cymbal,0,0,0,0,0,0
+P22,Piano,50,Kick,0,0,0,0,0,0
+P22,Piano,50,Snare,0,0,0,0,0,0
+P22,Piano,50,Cymbal,0,0,0,0,0,0
+P22,Piano,25,Kick,0,0,0,0,0,0
+P22,Piano,25,Snare,0,0,0,0,0,0
+P22,Piano,25,Cymbal,0,0,0,0,0,0
+P23,Piano,50,Kick,0,0,0,0,0,0
+P23,Piano,50,Snare,0,0,0,0,0,0
+P23,Piano,50,Cymbal,0,0,0,0,0,0
+P23,Piano,25,Kick,0,0,0,0,0,0
+P23,Piano,25,Snare,0,0,0,0,0,0
+P23,Piano,25,Cymbal,0,0,0,0,0,0
+P24,Piano,50,Kick,0,0,0,0,0,0
+P24,Piano,50,Snare,0,0,0,0,0,0
+P24,Piano,50,Cymbal,0,0,0,0,0,0
+P24,Piano,25,Kick,0,0,0,0,0,0
+P24,Piano,25,Snare,0,0,0,0,0,0
+P24,Piano,25,Cymbal,0,0,0,0,0,0
+P25,Piano,50,Kick,0,0,0,0,0,0
+P25,Piano,50,Snare,0,0,0,0,0,0
+P25,Piano,50,Cymbal,0,0,0,0,0,0
+P25,Piano,25,Kick,0,0,0,0,0,0
+P25,Piano,25,Snare,0,0,0,0,0,0
+P25,Piano,25,Cymbal,0,0,0,0,0,0
+P26,Piano,50,Kick,0,0,0,0,0,0
+P26,Piano,50,Snare,0,0,0,0,0,0
+P26,Piano,50,Cymbal,0,0,0,0,0,0
+P26,Piano,25,Kick,0,0,0,0,0,0
+P26,Piano,25,Snare,0,0,0,0,0,0
+P26,Piano,25,Cymbal,0,0,0,0,0,0
+P27,Piano,50,Kick,1,1,0,1,0,0
+P27,Piano,50,Snare,0,0,0,0,0,0
+P27,Piano,50,Cymbal,0,0,0,0,0,0
+P27,Piano,25,Kick,1,1,0,1,0,0
+P27,Piano,25,Snare,0,0,0,0,0,0
+P27,Piano,25,Cymbal,0,0,0,0,0,0
+P28,Piano,50,Kick,0,0,0,0,0,0
+P28,Piano,50,Snare,0,0,0,0,0,0
+P28,Piano,50,Cymbal,0,0,0,0,0,0
+P28,Piano,25,Kick,0,0,0,0,0,0
+P28,Piano,25,Snare,0,0,0,0,0,0
+P28,Piano,25,Cymbal,0,0,0,0,0,0
+P29,Piano,50,Kick,0,0,0,0,0,0
+P29,Piano,50,Snare,0,0,0,0,0,0
+P29,Piano,50,Cymbal,0,0,0,0,0,0
+P29,Piano,25,Kick,0,0,0,0,0,0
+P29,Piano,25,Snare,0,0,0,0,0,0
+P29,Piano,25,Cymbal,0,0,0,0,0,0
+P30,Piano,50,Kick,0,0,0,0,0,0
+P30,Piano,50,Snare,0,0,0,0,0,0
+P30,Piano,50,Cymbal,0,0,0,0,0,0
+P30,Piano,25,Kick,0,0,0,0,0,0
+P30,Piano,25,Snare,0,0,0,0,0,0
+P30,Piano,25,Cymbal,0,0,0,0,0,0
+P31,Piano,50,Kick,0,0,0,0,0,0
+P31,Piano,50,Snare,0,0,0,0,0,0
+P31,Piano,50,Cymbal,0,0,0,0,0,0
+P31,Piano,25,Kick,0,0,0,0,0,0
+P31,Piano,25,Snare,0,0,0,0,0,0
+P31,Piano,25,Cymbal,0,0,0,0,0,0
+P32,Piano,50,Kick,0,0,0,0,0,0
+P32,Piano,50,Snare,0,0,0,0,0,0
+P32,Piano,50,Cymbal,0,0,0,0,0,0
+P32,Piano,25,Kick,0,0,0,0,0,0
+P32,Piano,25,Snare,0,0,0,0,0,0
+P32,Piano,25,Cymbal,0,0,0,0,0,0
+P33,Piano,50,Kick,0,0,0,0,0,0
+P33,Piano,50,Snare,0,0,0,0,0,0
+P33,Piano,50,Cymbal,0,0,0,0,0,0
+P33,Piano,25,Kick,0,0,0,0,0,0
+P33,Piano,25,Snare,0,0,0,0,0,0
+P33,Piano,25,Cymbal,0,0,0,0,0,0
+P34,Piano,50,Kick,0,0,0,0,0,0
+P34,Piano,50,Snare,0,0,0,0,0,0
+P34,Piano,50,Cymbal,0,0,0,0,0,0
+P34,Piano,25,Kick,0,0,0,0,0,0
+P34,Piano,25,Snare,0,0,0,0,0,0
+P34,Piano,25,Cymbal,0,0,0,0,0,0
+P35,Piano,50,Kick,0,0,0,0,0,0
+P35,Piano,50,Snare,0,0,0,0,0,0
+P35,Piano,50,Cymbal,0,0,0,0,0,0
+P35,Piano,25,Kick,0,0,0,0,0,0
+P35,Piano,25,Snare,0,0,0,0,0,0
+P35,Piano,25,Cymbal,0,0,0,0,0,0
+P36,Piano,50,Kick,0,0,0,0,0,0
+P36,Piano,50,Snare,0,0,0,0,0,0
+P36,Piano,50,Cymbal,0,0,0,0,0,0
+P36,Piano,25,Kick,0,0,0,0,0,0
+P36,Piano,25,Snare,0,0,0,0,0,0
+P36,Piano,25,Cymbal,0,0,0,0,0,0
+P37,Piano,50,Kick,0,0,0,0,0,0
+P37,Piano,50,Snare,0,0,0,0,0,0
+P37,Piano,50,Cymbal,0,0,0,0,0,0
+P37,Piano,25,Kick,0,0,0,0,0,0
+P37,Piano,25,Snare,0,0,0,0,0,0
+P37,Piano,25,Cymbal,0,0,0,0,0,0
+P38,Piano,50,Kick,0,0,0,0,0,0
+P38,Piano,50,Snare,0,0,0,0,0,0
+P38,Piano,50,Cymbal,0,0,0,0,0,0
+P38,Piano,25,Kick,0,0,0,0,0,0
+P38,Piano,25,Snare,0,0,0,0,0,0
+P38,Piano,25,Cymbal,0,0,0,0,0,0
+P39,Piano,50,Kick,0,0,0,0,0,0
+P39,Piano,50,Snare,0,0,0,0,0,0
+P39,Piano,50,Cymbal,0,0,0,0,0,0
+P39,Piano,25,Kick,0,0,0,0,0,0
+P39,Piano,25,Snare,0,0,0,0,0,0
+P39,Piano,25,Cymbal,0,0,0,0,0,0
+Q01,Quartets,50,Kick,0,0,0,0,0,0
+Q01,Quartets,50,Snare,0,0,0,0,0,0
+Q01,Quartets,50,Cymbal,0,0,0,0,0,0
+Q01,Quartets,25,Kick,0,0,0,0,0,0
+Q01,Quartets,25,Snare,0,0,0,0,0,0
+Q01,Quartets,25,Cymbal,0,0,0,0,0,0
+Q02,Quartets,50,Kick,0,0,0,0,0,0
+Q02,Quartets,50,Snare,0,0,0,0,0,0
+Q02,Quartets,50,Cymbal,0,0,0,0,0,0
+Q02,Quartets,25,Kick,0,0,0,0,0,0
+Q02,Quartets,25,Snare,0,0,0,0,0,0
+Q02,Quartets,25,Cymbal,0,0,0,0,0,0
+Q03,Quartets,50,Kick,0,0,0,0,0,0
+Q03,Quartets,50,Snare,0,0,0,0,0,0
+Q03,Quartets,50,Cymbal,0,0,0,0,0,0
+Q03,Quartets,25,Kick,0,0,0,0,0,0
+Q03,Quartets,25,Snare,0,0,0,0,0,0
+Q03,Quartets,25,Cymbal,0,0,0,0,0,0
+Q04,Quartets,50,Kick,0,0,0,0,0,0
+Q04,Quartets,50,Snare,0,0,0,0,0,0
+Q04,Quartets,50,Cymbal,0,0,0,0,0,0
+Q04,Quartets,25,Kick,0,0,0,0,0,0
+Q04,Quartets,25,Snare,0,0,0,0,0,0
+Q04,Quartets,25,Cymbal,0,0,0,0,0,0
+Q05,Quartets,50,Kick,0,0,0,0,0,0
+Q05,Quartets,50,Snare,0,0,0,0,0,0
+Q05,Quartets,50,Cymbal,0,0,0,0,0,0
+Q05,Quartets,25,Kick,0,0,0,0,0,0
+Q05,Quartets,25,Snare,0,0,0,0,0,0
+Q05,Quartets,25,Cymbal,0,0,0,0,0,0
+Q06,Quartets,50,Kick,0,0,0,0,0,0
+Q06,Quartets,50,Snare,0,0,0,0,0,0
+Q06,Quartets,50,Cymbal,0,0,0,0,0,0
+Q06,Quartets,25,Kick,0,0,0,0,0,0
+Q06,Quartets,25,Snare,0,0,0,0,0,0
+Q06,Quartets,25,Cymbal,0,0,0,0,0,0
+Q07,Quartets,50,Kick,12,12,0,12,0,0
+Q07,Quartets,50,Snare,0,0,0,0,0,0
+Q07,Quartets,50,Cymbal,0,0,0,0,0,0
+Q07,Quartets,25,Kick,12,12,0,12,0,0
+Q07,Quartets,25,Snare,0,0,0,0,0,0
+Q07,Quartets,25,Cymbal,0,0,0,0,0,0
+Q08,Quartets,50,Kick,0,0,0,0,0,0
+Q08,Quartets,50,Snare,0,0,0,0,0,0
+Q08,Quartets,50,Cymbal,0,0,0,0,0,0
+Q08,Quartets,25,Kick,0,0,0,0,0,0
+Q08,Quartets,25,Snare,0,0,0,0,0,0
+Q08,Quartets,25,Cymbal,0,0,0,0,0,0
+Q09,Quartets,50,Kick,2,2,0,2,0,0
+Q09,Quartets,50,Snare,0,0,0,0,0,0
+Q09,Quartets,50,Cymbal,0,0,0,0,0,0
+Q09,Quartets,25,Kick,2,2,0,2,0,0
+Q09,Quartets,25,Snare,0,0,0,0,0,0
+Q09,Quartets,25,Cymbal,0,0,0,0,0,0
+Q10,Quartets,50,Kick,19,18,-1,18,0,1
+Q10,Quartets,50,Snare,0,0,0,0,0,0
+Q10,Quartets,50,Cymbal,0,0,0,0,0,0
+Q10,Quartets,25,Kick,19,18,-1,18,0,1
+Q10,Quartets,25,Snare,0,0,0,0,0,0
+Q10,Quartets,25,Cymbal,0,0,0,0,0,0
+Q11,Quartets,50,Kick,4,4,0,4,0,0
+Q11,Quartets,50,Snare,0,0,0,0,0,0
+Q11,Quartets,50,Cymbal,0,0,0,0,0,0
+Q11,Quartets,25,Kick,4,4,0,4,0,0
+Q11,Quartets,25,Snare,0,0,0,0,0,0
+Q11,Quartets,25,Cymbal,0,0,0,0,0,0
+Q12,Quartets,50,Kick,12,12,0,12,0,0
+Q12,Quartets,50,Snare,0,0,0,0,0,0
+Q12,Quartets,50,Cymbal,0,0,0,0,0,0
+Q12,Quartets,25,Kick,12,12,0,12,0,0
+Q12,Quartets,25,Snare,0,0,0,0,0,0
+Q12,Quartets,25,Cymbal,0,0,0,0,0,0
+Q13,Quartets,50,Kick,0,0,0,0,0,0
+Q13,Quartets,50,Snare,0,0,0,0,0,0
+Q13,Quartets,50,Cymbal,0,0,0,0,0,0
+Q13,Quartets,25,Kick,0,0,0,0,0,0
+Q13,Quartets,25,Snare,0,0,0,0,0,0
+Q13,Quartets,25,Cymbal,0,0,0,0,0,0
+Q14,Quartets,50,Kick,0,0,0,0,0,0
+Q14,Quartets,50,Snare,0,0,0,0,0,0
+Q14,Quartets,50,Cymbal,0,0,0,0,0,0
+Q14,Quartets,25,Kick,0,0,0,0,0,0
+Q14,Quartets,25,Snare,0,0,0,0,0,0
+Q14,Quartets,25,Cymbal,0,0,0,0,0,0
+Q15,Quartets,50,Kick,0,0,0,0,0,0
+Q15,Quartets,50,Snare,0,0,0,0,0,0
+Q15,Quartets,50,Cymbal,0,0,0,0,0,0
+Q15,Quartets,25,Kick,0,0,0,0,0,0
+Q15,Quartets,25,Snare,0,0,0,0,0,0
+Q15,Quartets,25,Cymbal,0,0,0,0,0,0
+Q16,Quartets,50,Kick,0,0,0,0,0,0
+Q16,Quartets,50,Snare,0,0,0,0,0,0
+Q16,Quartets,50,Cymbal,1,1,0,1,0,0
+Q16,Quartets,25,Kick,0,0,0,0,0,0
+Q16,Quartets,25,Snare,0,0,0,0,0,0
+Q16,Quartets,25,Cymbal,1,1,0,1,0,0
+PS01,Piano and strings,50,Kick,0,0,0,0,0,0
+PS01,Piano and strings,50,Snare,0,0,0,0,0,0
+PS01,Piano and strings,50,Cymbal,0,0,0,0,0,0
+PS01,Piano and strings,25,Kick,0,0,0,0,0,0
+PS01,Piano and strings,25,Snare,0,0,0,0,0,0
+PS01,Piano and strings,25,Cymbal,0,0,0,0,0,0
+PS02,Piano and strings,50,Kick,0,0,0,0,0,0
+PS02,Piano and strings,50,Snare,0,0,0,0,0,0
+PS02,Piano and strings,50,Cymbal,0,0,0,0,0,0
+PS02,Piano and strings,25,Kick,0,0,0,0,0,0
+PS02,Piano and strings,25,Snare,0,0,0,0,0,0
+PS02,Piano and strings,25,Cymbal,0,0,0,0,0,0
+PS03,Piano and strings,50,Kick,6,6,0,6,0,0
+PS03,Piano and strings,50,Snare,0,0,0,0,0,0
+PS03,Piano and strings,50,Cymbal,0,0,0,0,0,0
+PS03,Piano and strings,25,Kick,6,6,0,6,0,0
+PS03,Piano and strings,25,Snare,0,0,0,0,0,0
+PS03,Piano and strings,25,Cymbal,0,0,0,0,0,0
+PS04,Piano and strings,50,Kick,3,3,0,3,0,0
+PS04,Piano and strings,50,Snare,0,0,0,0,0,0
+PS04,Piano and strings,50,Cymbal,0,0,0,0,0,0
+PS04,Piano and strings,25,Kick,3,3,0,3,0,0
+PS04,Piano and strings,25,Snare,0,0,0,0,0,0
+PS04,Piano and strings,25,Cymbal,0,0,0,0,0,0
+PS05,Piano and strings,50,Kick,9,9,0,9,0,0
+PS05,Piano and strings,50,Snare,0,0,0,0,0,0
+PS05,Piano and strings,50,Cymbal,0,0,0,0,0,0
+PS05,Piano and strings,25,Kick,9,9,0,9,0,0
+PS05,Piano and strings,25,Snare,0,0,0,0,0,0
+PS05,Piano and strings,25,Cymbal,0,0,0,0,0,0
+PS06,Piano and strings,50,Kick,1,1,0,1,0,0
+PS06,Piano and strings,50,Snare,0,0,0,0,0,0
+PS06,Piano and strings,50,Cymbal,0,0,0,0,0,0
+PS06,Piano and strings,25,Kick,1,1,0,1,0,0
+PS06,Piano and strings,25,Snare,0,0,0,0,0,0
+PS06,Piano and strings,25,Cymbal,0,0,0,0,0,0
+PS07,Piano and strings,50,Kick,0,0,0,0,0,0
+PS07,Piano and strings,50,Snare,0,0,0,0,0,0
+PS07,Piano and strings,50,Cymbal,0,0,0,0,0,0
+PS07,Piano and strings,25,Kick,0,0,0,0,0,0
+PS07,Piano and strings,25,Snare,0,0,0,0,0,0
+PS07,Piano and strings,25,Cymbal,0,0,0,0,0,0
+PS08,Piano and strings,50,Kick,0,0,0,0,0,0
+PS08,Piano and strings,50,Snare,0,0,0,0,0,0
+PS08,Piano and strings,50,Cymbal,0,0,0,0,0,0
+PS08,Piano and strings,25,Kick,0,0,0,0,0,0
+PS08,Piano and strings,25,Snare,0,0,0,0,0,0
+PS08,Piano and strings,25,Cymbal,0,0,0,0,0,0
+PS09,Piano and strings,50,Kick,1,1,0,1,0,0
+PS09,Piano and strings,50,Snare,0,0,0,0,0,0
+PS09,Piano and strings,50,Cymbal,0,0,0,0,0,0
+PS09,Piano and strings,25,Kick,1,1,0,1,0,0
+PS09,Piano and strings,25,Snare,0,0,0,0,0,0
+PS09,Piano and strings,25,Cymbal,0,0,0,0,0,0
+PS10,Piano and strings,50,Kick,1,1,0,1,0,0
+PS10,Piano and strings,50,Snare,0,0,0,0,0,0
+PS10,Piano and strings,50,Cymbal,0,0,0,0,0,0
+PS10,Piano and strings,25,Kick,1,1,0,1,0,0
+PS10,Piano and strings,25,Snare,0,0,0,0,0,0
+PS10,Piano and strings,25,Cymbal,0,0,0,0,0,0
+PS11,Piano and strings,50,Kick,0,0,0,0,0,0
+PS11,Piano and strings,50,Snare,0,0,0,0,0,0
+PS11,Piano and strings,50,Cymbal,0,0,0,0,0,0
+PS11,Piano and strings,25,Kick,0,0,0,0,0,0
+PS11,Piano and strings,25,Snare,0,0,0,0,0,0
+PS11,Piano and strings,25,Cymbal,0,0,0,0,0,0
+PS12,Piano and strings,50,Kick,0,0,0,0,0,0
+PS12,Piano and strings,50,Snare,0,0,0,0,0,0
+PS12,Piano and strings,50,Cymbal,0,0,0,0,0,0
+PS12,Piano and strings,25,Kick,0,0,0,0,0,0
+PS12,Piano and strings,25,Snare,0,0,0,0,0,0
+PS12,Piano and strings,25,Cymbal,0,0,0,0,0,0
+PS13,Piano and strings,50,Kick,0,0,0,0,0,0
+PS13,Piano and strings,50,Snare,0,0,0,0,0,0
+PS13,Piano and strings,50,Cymbal,0,0,0,0,0,0
+PS13,Piano and strings,25,Kick,0,0,0,0,0,0
+PS13,Piano and strings,25,Snare,0,0,0,0,0,0
+PS13,Piano and strings,25,Cymbal,0,0,0,0,0,0
+PS14,Piano and strings,50,Kick,0,0,0,0,0,0
+PS14,Piano and strings,50,Snare,0,0,0,0,0,0
+PS14,Piano and strings,50,Cymbal,0,0,0,0,0,0
+PS14,Piano and strings,25,Kick,0,0,0,0,0,0
+PS14,Piano and strings,25,Snare,0,0,0,0,0,0
+PS14,Piano and strings,25,Cymbal,0,0,0,0,0,0
+PS15,Piano and strings,50,Kick,0,0,0,0,0,0
+PS15,Piano and strings,50,Snare,0,0,0,0,0,0
+PS15,Piano and strings,50,Cymbal,0,0,0,0,0,0
+PS15,Piano and strings,25,Kick,0,0,0,0,0,0
+PS15,Piano and strings,25,Snare,0,0,0,0,0,0
+PS15,Piano and strings,25,Cymbal,0,0,0,0,0,0
+PS16,Piano and strings,50,Kick,0,0,0,0,0,0
+PS16,Piano and strings,50,Snare,0,0,0,0,0,0
+PS16,Piano and strings,50,Cymbal,0,0,0,0,0,0
+PS16,Piano and strings,25,Kick,0,0,0,0,0,0
+PS16,Piano and strings,25,Snare,0,0,0,0,0,0
+PS16,Piano and strings,25,Cymbal,0,0,0,0,0,0
+PS17,Piano and strings,50,Kick,10,10,0,10,0,0
+PS17,Piano and strings,50,Snare,0,0,0,0,0,0
+PS17,Piano and strings,50,Cymbal,0,0,0,0,0,0
+PS17,Piano and strings,25,Kick,10,10,0,10,0,0
+PS17,Piano and strings,25,Snare,0,0,0,0,0,0
+PS17,Piano and strings,25,Cymbal,0,0,0,0,0,0
+PS18,Piano and strings,50,Kick,3,3,0,3,0,0
+PS18,Piano and strings,50,Snare,0,0,0,0,0,0
+PS18,Piano and strings,50,Cymbal,0,0,0,0,0,0
+PS18,Piano and strings,25,Kick,3,3,0,3,0,0
+PS18,Piano and strings,25,Snare,0,0,0,0,0,0
+PS18,Piano and strings,25,Cymbal,0,0,0,0,0,0
+PS19,Piano and strings,50,Kick,4,4,0,4,0,0
+PS19,Piano and strings,50,Snare,0,0,0,0,0,0
+PS19,Piano and strings,50,Cymbal,0,0,0,0,0,0
+PS19,Piano and strings,25,Kick,4,4,0,4,0,0
+PS19,Piano and strings,25,Snare,0,0,0,0,0,0
+PS19,Piano and strings,25,Cymbal,0,0,0,0,0,0
+PS20,Piano and strings,50,Kick,0,0,0,0,0,0
+PS20,Piano and strings,50,Snare,0,0,0,0,0,0
+PS20,Piano and strings,50,Cymbal,0,0,0,0,0,0
+PS20,Piano and strings,25,Kick,0,0,0,0,0,0
+PS20,Piano and strings,25,Snare,0,0,0,0,0,0
+PS20,Piano and strings,25,Cymbal,0,0,0,0,0,0
