@@ -18,10 +18,11 @@ export type Footprint='impact'|'strike'|'tick'
 const names:Footprint[]=['impact','strike','tick']
 export type Transient={kind:Footprint;start:number;peak:number;end:number;strength:number;evidence:number;spread:number}
 export type OnsetInput={frame:number;values:Float32Array}
+export type ShortObserver=(frame:number,re:Float32Array,im:Float32Array)=>void
 type ShortBank={bands:Float32Array[];noise:Float32Array}
 export const INPUTS=6*B+5
 
-function* bank(pcm:Float32Array,rate:number,air?:Air):Pass<ShortBank>{
+function* bank(pcm:Float32Array,rate:number,air?:Air,observe?:ShortObserver):Pass<ShortBank>{
   const n=Math.max(1,Math.ceil(pcm.length*DETAIL_HZ/rate))
   const bands=Array.from({length:B},()=>new Float32Array(n)),noise=new Float32Array(n)
   const re=new Float32Array(SIZE),im=new Float32Array(SIZE)
@@ -44,6 +45,7 @@ function* bank(pcm:Float32Array,rate:number,air?:Air):Pass<ShortBank>{
         re[k]+=x;im[k]+=y
       }
     }
+    if(observe&&!(i&1))observe(i>>1,re,im)
     let mass=0,power=0
     for(let j=1;j<H;j++){
       const e=re[j]*re[j]+im[j]*im[j]
@@ -59,8 +61,8 @@ function* bank(pcm:Float32Array,rate:number,air?:Air):Pass<ShortBank>{
 /** Positive changes on separate frequency scales. A falling high-band
  * tick cannot hide an overlapping low transient. Keep only the times of
  * candidates. The working array is bounded to six values per frame. */
-export function* transientSteps(pcm:Float32Array,rate:number,air?:Air){
-  const {bands,noise}=yield* stage(bank(pcm,rate,air),0,.76)
+export function* transientSteps(pcm:Float32Array,rate:number,air?:Air,observe?:ShortObserver){
+  const {bands,noise}=yield* stage(bank(pcm,rate,air,observe),0,.76)
   const n=noise.length
   const refs=bands.map(a=>Math.max(1e-5,percentile(a,.987)))
   const scale=Math.max(...refs)
