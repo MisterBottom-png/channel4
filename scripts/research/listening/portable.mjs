@@ -8,6 +8,7 @@ import {pathToFileURL} from 'node:url'
 import {strict as assert} from 'node:assert'
 import {sha} from './inputs.mjs'
 const [path,out]=process.argv.slice(2),rest=process.argv.includes('--rest'),fault=process.argv.includes('--no-workers')
+const study=process.argv.includes('--study')
 const engine=process.env.TEST_ENGINE||'chromium'
 if(!path||!out)throw Error('standalone document and new output directory required')
 mkdirSync(out,{recursive:true})
@@ -94,13 +95,18 @@ try{
  await p.setInputFiles('#audio-file',{name:'Unseen probe.wav',mimeType:'audio/wav',buffer:pcm})
  await p.waitForFunction(()=>document.querySelector('#track-title')?.textContent==='Unseen probe'&&!document.querySelector('#ride').disabled)
  console.log('Cold setup, file scheme',engine)
+ let info,trial
+ if(study){
+   const {playStudy}=await import('./study-check.mjs')
+   trial=await playStudy(p,click,shown,shot)
+ }else{
  await p.keyboard.press('d')
  console.log('Requested map',await p.evaluate(()=>({waiting:!document.querySelector('#loading').hidden,focus:document.activeElement?.id})))
  await p.waitForFunction(()=>document.querySelector('#song-plot')||!document.querySelector('#notice').hidden||document.querySelector('#overlay')?.dataset.type==='error')
  if(!await p.locator('#song-plot').count())throw Error(await p.locator('#notice').innerText())
  await shown('#song-plot')
  console.log('Chart in',Date.now()-start,'ms',await p.evaluate(()=>window.cold.charts))
- let info=await p.evaluate(()=>window.cold)
+ info=await p.evaluate(()=>window.cold)
  if(!fault){
    assert.equal(info.charts.length,1);assert.equal(info.charts[0].neural,true)
    assert.ok(info.inferences>0&&info.charts[0].misses===0&&info.charts[0].errors<=.07)
@@ -125,13 +131,14 @@ try{
  await shown('#overlay[data-type="results"]')
  await click('[data-action="home"]')
  await shown('#start')
+ }
  info=await p.evaluate(()=>window.cold)
- assert.equal(info.charts.length,fault?0:1)
+ assert.equal(info.charts.length,study?2:fault?0:1)
  assert.equal(await p.evaluate(()=>JSON.stringify(localStorage).includes('Unseen probe')),false)
  assert.ok(info.sourceStarts.filter(a=>a[0]>5).every(a=>a[2]===1&&a[1]===0))
  assert.deepEqual(calls,[]);assert.deepEqual(faults,[])
  const result={engine,browser:browser.version(),file:sha(file(path)),fixture:sha(pcm),wallMs:Date.now()-start,rest,fault,home,info,
-    fileScheme:true,fresh:true,completed:true,review:true,restart:true,browserOffline:engine!=='webkit',calls,faults,
+    fileScheme:true,fresh:true,completed:true,trial,review:!study,restart:!study,browserOffline:engine!=='webkit',calls,faults,
     refusedTransport:transport.map(r=>({...r,host:r.host?.replace(/:.*/,'')}))}
  save(join(out,'portable.json'),JSON.stringify(result,null,2)+'\n')
  console.log('Portable check passed',result.browser,transport.length)

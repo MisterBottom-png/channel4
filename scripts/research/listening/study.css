@@ -1,0 +1,22 @@
+#overlay[data-type="study"] #dialog{width:min(496px,94vw);scrollbar-gutter:stable}
+#overlay[data-type="study"] #modal-heading{margin:0 0 .45em}
+.study{font-size:clamp(15px,2.1svh,18px);line-height:1.4;color:#edf4ff}
+.study p{margin:0 0 .8em}
+.study .fine{text-align:left;font-size:.88em;color:#bed0e6}
+.study .range{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}
+.study .window,.study input{font-size:16px;min-height:44px;background:#1a2c54;border-radius:12px;border:1px solid #ffffff47;padding:8px 14px;color:#fff}
+.study input{width:100%;user-select:text}
+.study .window:hover,.study .window[aria-pressed=true]{background:#beedff21;color:#beffff;border-color:#76effb}
+.study .study-label,.study h3{font-weight:800;font-size:1.1em;color:#ffe4a3}
+.study section+section{padding-top:12px;margin-top:12px;border-top:1px solid #ffffff33}
+#overlay[data-type="study"] .action-row{gap:7px;margin-top:12px}
+#overlay[data-type="study"] .action-row:has(#pair-3){grid-template-columns:repeat(2,1fr)}
+#overlay[data-type="study"] #content button:focus-visible,#pair-doubt:focus-visible{outline:3px solid #adf8ff;outline-offset:2px}
+@media(max-height:500px){
+ #overlay[data-type="study"] #dialog{width:min(760px,94vw);padding:17px}
+ #overlay[data-type="study"] .action-row{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
+ #overlay[data-type="study"] #content button{font-size:14px;min-height:40px;padding-inline:12px}
+ .study .range,.study p{margin-block:6px}
+ #overlay[data-type="study"] #modal-heading{font-size:21px}
+ .study .window,.study input{min-height:36px;padding:5px 12px}
+}
