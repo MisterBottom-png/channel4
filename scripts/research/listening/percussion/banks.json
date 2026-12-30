@@ -1,0 +1,2151 @@
+{
+ "rusty": {
+  "repo": "sfzinstruments/karoryfer.big-rusty-drums",
+  "revision": "f07ce00df34a46b6b08375be56fe116cf15782bc",
+  "fold": "train",
+  "license": "CC0-1.0",
+  "notice": "LICENSE",
+  "licenseGit": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+  "items": [
+   {
+    "path": "Samples/kick_24/kick/kick/k_vl10_rr1.flac",
+    "blob": "c5bd52ac099f8c84d1070a0eecc265bfe1750f3d",
+    "bytes": 39943,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/kick_24/kick/kick/k_vl12_rr1.flac",
+    "blob": "6d9998673c5048b9ce1f3dfa5c7155c959292a55",
+    "bytes": 40711,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/kick_24/kick/kick/k_vl14_rr1.flac",
+    "blob": "5ef8cda56ed2d798f8a3a5eaa877d27615d5a3c0",
+    "bytes": 41674,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/kick_24/kick/kick/k_vl2_rr1.flac",
+    "blob": "7fdcc32078d815a2775befa8ecb6e30bd255f44e",
+    "bytes": 38142,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/kick_24/kick/kick/k_vl3_rr1.flac",
+    "blob": "68f27df06fad24418c546c8ad042f063b9166621",
+    "bytes": 38476,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/kick_24/kick/kick/k_vl5_rr1.flac",
+    "blob": "c378ad9064148cbe1af4b0dd8e6278d7ff6b4dba",
+    "bytes": 38627,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/kick_24/kick/kick/k_vl7_rr1.flac",
+    "blob": "930e91d11a27b2410990f0e5e43f7e32c20db77d",
+    "bytes": 39003,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/kick_24/kick/kick/k_vl9_rr1.flac",
+    "blob": "93abfadb316871cb6505cab7f2a3b660186e73e2",
+    "bytes": 39512,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/kick_24/kick/oh/k_vl10_rr1.flac",
+    "blob": "a3445193fc4b08542939a9924c03941403ca5302",
+    "bytes": 74079,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/kick_24/kick/oh/k_vl12_rr1.flac",
+    "blob": "016c38011d14a9c33c3ab9f9b242f8efdf9b1ad1",
+    "bytes": 78416,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/kick_24/kick/oh/k_vl14_rr1.flac",
+    "blob": "c96cd1106367a974fc541724af7d3e057c59bfe4",
+    "bytes": 82366,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/kick_24/kick/oh/k_vl2_rr1.flac",
+    "blob": "053bd5fa5a776d40c47cf2208cdf2929afa9b720",
+    "bytes": 63829,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/kick_24/kick/oh/k_vl3_rr1.flac",
+    "blob": "ed64d2e531bd7c2b6d1ae23f77581ae966c7209e",
+    "bytes": 63944,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/kick_24/kick/oh/k_vl5_rr1.flac",
+    "blob": "5ac456b3a60b1d35aa3b2809ee228fb518c95519",
+    "bytes": 64668,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/kick_24/kick/oh/k_vl7_rr1.flac",
+    "blob": "2007aa0c9de6d83af4bb55036d386f2360d1257a",
+    "bytes": 67575,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/kick_24/kick/oh/k_vl9_rr1.flac",
+    "blob": "dac2baf528fc4d7b25c7cd6a4b72826ce5a45f05",
+    "bytes": 70253,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/snare_14/center/oh/sn_center_vl10_rr1.flac",
+    "blob": "fca28549dc210569adebad33b8ae0bf0138f9fa0",
+    "bytes": 96160,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/snare_14/center/oh/sn_center_vl2_rr1.flac",
+    "blob": "e3ce48b70c79d08947d3ebf2e6bab513bff304f4",
+    "bytes": 83814,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/snare_14/center/oh/sn_center_vl3_rr1.flac",
+    "blob": "803ef49afcfaaa731c1cbcef3fc97a3a0c596877",
+    "bytes": 84727,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/snare_14/center/oh/sn_center_vl5_rr1.flac",
+    "blob": "84f8fdc2f423d0d7e725c8f7739338d947e86f8e",
+    "bytes": 88832,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/snare_14/center/oh/sn_center_vl6_rr1.flac",
+    "blob": "b0dce7ac823f72cd1927d08ce4a442c07c6f68ef",
+    "bytes": 91343,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/snare_14/center/oh/sn_center_vl7_rr1.flac",
+    "blob": "703ecb1ce1754d0e60b24654ffd29eb309192df9",
+    "bytes": 92394,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/snare_14/center/oh/sn_center_vl9_rr1.flac",
+    "blob": "46d5cb8139f28c8d02b9473846459f3f901357ce",
+    "bytes": 95508,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/snare_14/center/top/sn_center_vl10_rr1.flac",
+    "blob": "bbd4532e3fedb746c7c6d4230cb17ec054112a58",
+    "bytes": 46798,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/snare_14/center/top/sn_center_vl2_rr1.flac",
+    "blob": "ddc602ab1702464f1eae0cfec6f6653a2f8f903c",
+    "bytes": 42477,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/snare_14/center/top/sn_center_vl3_rr1.flac",
+    "blob": "91df44751d6ee356a1a501437053f7cc64a54024",
+    "bytes": 42663,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/snare_14/center/top/sn_center_vl5_rr1.flac",
+    "blob": "054b013efa7b019f2ddad736d06ebdecbfbcb535",
+    "bytes": 44340,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/snare_14/center/top/sn_center_vl6_rr1.flac",
+    "blob": "8be87cc6c6c42800728467215858ff3523e695fc",
+    "bytes": 45024,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/snare_14/center/top/sn_center_vl7_rr1.flac",
+    "blob": "121d94fa4550342bf4dcbb19a1eec7f4ca488eba",
+    "bytes": 45337,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/snare_14/center/top/sn_center_vl9_rr1.flac",
+    "blob": "ac8c28ce96b362e6a8139ca4354ce52eb5ac2d14",
+    "bytes": 46415,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/snare_14/rimshot/oh/sn_rims_vl1_rr1.flac",
+    "blob": "c8766d237986c166e02ccb8a43298549c357a0d8",
+    "bytes": 74451,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/snare_14/rimshot/oh/sn_rims_vl3_rr1.flac",
+    "blob": "e376476f9d698efb104c4bcbcbbbe1e8a3b3534d",
+    "bytes": 80431,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/snare_14/rimshot/oh/sn_rims_vl4_rr1.flac",
+    "blob": "43b2892219191d99db43d4ce71cbafcadadece1d",
+    "bytes": 82463,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/snare_14/rimshot/oh/sn_rims_vl6_rr1.flac",
+    "blob": "228e2b082cda48ecc79b4f5fd54141a0f7224fd9",
+    "bytes": 85945,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/hihat_14/cl/cl/ht_cl_vl2_rr1.flac",
+    "blob": "a7ddf7f10e18d42b40a8b351f13f1710d0193c65",
+    "bytes": 37042,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/hihat_14/cl/cl/ht_cl_vl4_rr1.flac",
+    "blob": "397a1c670928e4ad7c8e5b4e65211149c788cc63",
+    "bytes": 39066,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/hihat_14/cl/cl/ht_cl_vl6_rr1.flac",
+    "blob": "4088e30e279edc7e007c559e2180ff66985e65f2",
+    "bytes": 41254,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/hihat_14/footspl/cl/ht_footspl_vl2_rr1.flac",
+    "blob": "810dbee042cc8f3ca0cc8de605d0013d8596838a",
+    "bytes": 382991,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/hihat_14/footspl/cl/ht_footspl_vl4_rr1.flac",
+    "blob": "9c3ea003b8e9b96809bfef38c1fd2bf4a4617bfa",
+    "bytes": 398090,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/hihat_14/ho/cl/ht_ho_vl2_rr1.flac",
+    "blob": "45cb1d21e74c4c7c82fc985db4ff8efccc7ee4f8",
+    "bytes": 115150,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/hihat_14/ho/cl/ht_ho_vl4_rr1.flac",
+    "blob": "4745496868602ada61ade4aa8ddceeedfbcf6870",
+    "bytes": 131520,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/hihat_14/lc/cl/ht_lc_vl2_rr1.flac",
+    "blob": "3c544a046cb460be8bd80a2907e4bb291bc854d5",
+    "bytes": 49376,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/hihat_14/lc/cl/ht_lc_vl4_rr1.flac",
+    "blob": "fa94ac54f1740afc91d6d266aa1c2fdd6ca0aaf5",
+    "bytes": 65206,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/hihat_14/lc/cl/ht_lc_vl6_rr1.flac",
+    "blob": "7082106a8d3394d662cd2c264f74b2dee4fbebbe",
+    "bytes": 61666,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/crash_17/cr/oh/cr_vl2_rr1.flac",
+    "blob": "f7a00b36d2104ffed261588851a8852bc5bfd66a",
+    "bytes": 568758,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/crash_17/cr/oh/cr_vl4_rr1.flac",
+    "blob": "59d658f02028ccd65e152a2038e66034cae2b553",
+    "bytes": 638717,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/ride_22/rd/oh/rd_vl1_rr1.flac",
+    "blob": "15208ec93ef03ee7e734bff682159bf32dacf1f9",
+    "bytes": 594144,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/ride_22/rd/oh/rd_vl3_rr1.flac",
+    "blob": "0a8a062d4cf192690d11c97b8a26f3f374195b32",
+    "bytes": 613102,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/ride_22/rd/oh/rd_vl6_rr1.flac",
+    "blob": "702cbd44dfb9d6ad5a06b1df1937b88dcee06f3a",
+    "bytes": 629367,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/ride_22/rd/oh/rd_vl8_rr1.flac",
+    "blob": "4bffbbdcf308a64eccd9d2e89dbe1aeb2b8a6c0d",
+    "bytes": 650845,
+    "kind": "cymbals"
+   }
+  ]
+ },
+ "unruly": {
+  "repo": "sfzinstruments/karoryfer.unruly-drums",
+  "revision": "9bf75c2a1392f190cd1c264645653629f0b3a097",
+  "fold": "train",
+  "license": "CC0-1.0",
+  "notice": "LICENSE",
+  "licenseGit": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+  "items": [
+   {
+    "path": "Samples/k20/in/rr1/kick_clean_vl2_rr1.flac",
+    "blob": "1659bfd1d92041c7c630871e26a812fbbdd108b1",
+    "bytes": 42172,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/k20/in/rr1/kick_clean_vl5_rr1.flac",
+    "blob": "fd93f160690943c2e47241e6b71aeb8eaacdd2be",
+    "bytes": 44114,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/k20/in/rr1/kick_clean_vl8_rr1.flac",
+    "blob": "542c5c0abd66750a152f35d7ab2536561bd1d1e7",
+    "bytes": 44112,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/k20/in/rr1/kick_dirty_vl3_rr1.flac",
+    "blob": "e5c360fa42799867c5315be014d630872795b5ba",
+    "bytes": 45320,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/k20/in/rr1/kick_dirty_vl6_rr1.flac",
+    "blob": "9e14444c534528fbeeebb160f2071095be12d584",
+    "bytes": 46821,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/k20/oh/rr1/kick_clean_vl1_rr1.flac",
+    "blob": "efbc22d27af70f47410f3d58a1c747c099dcafef",
+    "bytes": 81375,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/k20/oh/rr1/kick_clean_vl4_rr1.flac",
+    "blob": "d5a6aea8ffef46a3d3380d549f0a15b502fceb86",
+    "bytes": 86991,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/k20/oh/rr1/kick_clean_vl7_rr1.flac",
+    "blob": "4a5861473f1906b20508302b9e105ed6d9f75da0",
+    "bytes": 90867,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/k20/oh/rr1/kick_dirty_vl2_rr1.flac",
+    "blob": "f8da84e4e33c30367e13ac3902709a327b61593b",
+    "bytes": 85748,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/k20/oh/rr1/kick_dirty_vl5_rr1.flac",
+    "blob": "d55aa63160eb95b2cd04436e8f6bf3d86b4cc5d3",
+    "bytes": 92395,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/k20/oh/rr1/kick_dirty_vl8_rr1.flac",
+    "blob": "bf2de334e01b96872c954e117cfbb5539e2572d9",
+    "bytes": 99479,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/k20/out/rr1/kick_clean_vl3_rr1.flac",
+    "blob": "9d0ed5534d38eb35e7dbcbeec6551b2a50281c9b",
+    "bytes": 46936,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/k20/out/rr1/kick_clean_vl6_rr1.flac",
+    "blob": "fe7be0046bec0b2dcddf2b87d90548174075090a",
+    "bytes": 49006,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/k20/out/rr1/kick_dirty_vl1_rr1.flac",
+    "blob": "bdd191abecdb406b5f73191c5a3cef7afb5a7f27",
+    "bytes": 45839,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/k20/out/rr1/kick_dirty_vl4_rr1.flac",
+    "blob": "92e714908cea5ca71623be3d9b622950c35c7185",
+    "bytes": 48926,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/k20/out/rr1/kick_dirty_vl7_rr1.flac",
+    "blob": "1368b23d940f7d5f3d7309ca8735ce8c3a33aa36",
+    "bytes": 50409,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/s13/ohl/rr1/s13_b_center_vl4_rr1.flac",
+    "blob": "3e3b5255fd0c3f0635f1e1e7c800b7f54bc3b93a",
+    "bytes": 50878,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/s13/ohl/rr1/s13_b_rimshot_vl2_rr1.flac",
+    "blob": "44f2848cf9b26753ec15bb7ceac8dbed14cd3113",
+    "bytes": 49707,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/s13/ohl/rr1/s13_center_vl2_rr1.flac",
+    "blob": "f042bf441706a8b26a19b5539de33448facad2b8",
+    "bytes": 43964,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/s13/ohl/rr1/s13_center_vl8_rr1.flac",
+    "blob": "e21133157e2db12e4b4a43e03e6f5660e44586cd",
+    "bytes": 48123,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/s13/ohl/rr1/s13_rimshot_vl5_rr1.flac",
+    "blob": "611013d6f6d516aae4e20b77c02389f79ccea0bc",
+    "bytes": 59036,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/s13/top/rr1/s13_b_center_vl5_rr1.flac",
+    "blob": "ec911cd257c7b70a39be9e942c18b596d836190b",
+    "bytes": 47258,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/s13/top/rr1/s13_b_rimshot_vl3_rr1.flac",
+    "blob": "d837c761695d01d7dd31bb34220a12ea2a403da6",
+    "bytes": 45620,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/s13/top/rr1/s13_center_vl3_rr1.flac",
+    "blob": "5074f3b721d07b9a28b6c78418e6d1fbddabeed6",
+    "bytes": 39725,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/s13/top/rr1/s13_center_vl9_rr1.flac",
+    "blob": "73558b271a70d16df1ab588327ca77f0a87a3284",
+    "bytes": 42352,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/s13/top/rr1/s13_rimshot_vl6_rr1.flac",
+    "blob": "b63ff0dd1985e6604713981242d40d154fac328d",
+    "bytes": 53120,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/s14/ohl/rr1/s14_b_center_vl6_rr1.flac",
+    "blob": "92c381f42010ade9f9cb655bab03ba41d511d8aa",
+    "bytes": 56744,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/s14/ohl/rr1/s14_center_vl1_rr1.flac",
+    "blob": "2f436f2aee0f1f49a6f5b9efae496661d5c6fd81",
+    "bytes": 48038,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/s14/ohl/rr1/s14_center_vl7_rr1.flac",
+    "blob": "4620f7ced17c92f52bb30035dfaf84daba2d512d",
+    "bytes": 53568,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/s14/ohl/rr1/s14_rimshot_vl5_rr1.flac",
+    "blob": "2d1fcb5a6be59156da61e8af44ab367a20e04b05",
+    "bytes": 61476,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/s14/top/rr1/s14_b_center_vl5_rr1.flac",
+    "blob": "6e907bc359d6eb3558371a5c06d3abe2e38d30d5",
+    "bytes": 48274,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/s14/top/rr1/s14_b_rimshot_vl5_rr1.flac",
+    "blob": "b7481dac352aca9acda2334620a2adf85e661696",
+    "bytes": 50322,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/s14/top/rr1/s14_center_vl6_rr1.flac",
+    "blob": "5ac8acb3e73213c0df5e7c1815b5abca416f6184",
+    "bytes": 45549,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/s14/top/rr1/s14_rimshot_vl4_rr1.flac",
+    "blob": "6146a8baf858e2cc5d97323c57e5b31b7061ee7c",
+    "bytes": 52780,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/h14/cl/rr1/hh_closed_shank_vl4_rr1.flac",
+    "blob": "05e44a4d32696a4fa863cc2876cfbaf16caedf33",
+    "bytes": 66212,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/h14/cl/rr1/hh_closed_tip_vl6_rr1.flac",
+    "blob": "ccf73ef1b567805d92877f5e12003470cad96b68",
+    "bytes": 64033,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/h14/cl/rr1/hh_half_tip_vl2_rr1.flac",
+    "blob": "dcbc84b192dd40f6d525eef9f0358af97b7c9353",
+    "bytes": 222373,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/h14/cl/rr1/hh_open_shank_vl4_rr1.flac",
+    "blob": "132c31baae7da1b18c89eb1bcb9789e265d2bbef",
+    "bytes": 341773,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/h14/cl/rr1/hh_tight_shank_vl1_rr1.flac",
+    "blob": "9102997edded16d2833c4896b0ccf058954ebabe",
+    "bytes": 39719,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/h14/cl/rr1/hh_tight_tip_vl3_rr1.flac",
+    "blob": "39fd6e185a91e219117e908bf3d833cf12f91d42",
+    "bytes": 42249,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/h14/ohl/rr1/hh_closed_shank_vl4_rr1.flac",
+    "blob": "e019813a867e70e63735ed6f94c26373c6e3cac7",
+    "bytes": 67252,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/h14/ohl/rr1/hh_closed_tip_vl6_rr1.flac",
+    "blob": "c3590f88717f61e6c4ca45f9820423815837a68b",
+    "bytes": 64985,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/h14/ohl/rr1/hh_half_tip_vl2_rr1.flac",
+    "blob": "3fcf12e700b2a334eb8150041e77d1cc163f8db4",
+    "bytes": 223685,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/h14/ohl/rr1/hh_open_shank_vl4_rr1.flac",
+    "blob": "1c38c44a76d193ee2f3bd8d74252ca8902872565",
+    "bytes": 337414,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/h14/ohl/rr1/hh_tight_shank_vl1_rr1.flac",
+    "blob": "2496bd968caec095a9515411512f987c7f1eb414",
+    "bytes": 41590,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/h14/ohl/rr1/hh_tight_tip_vl3_rr1.flac",
+    "blob": "8692561c2bbdc0762f510f9eea286d1b92dcaeed",
+    "bytes": 45497,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/c16/cl/rr1/cr_bow_vl2_rr1.flac",
+    "blob": "6c54b485a8a952b942c2db90de51760cdf810e67",
+    "bytes": 213505,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/c16/cl/rr1/cr_bow_vl4_rr1.flac",
+    "blob": "c912e9ade714c22028fd3586fc7ef7f8149b55cd",
+    "bytes": 227585,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/c16/cl/rr1/cr_edge_vl1_rr1.flac",
+    "blob": "4a743618d7bfeb9b4c9728d8d2c406ec5fd5d2c2",
+    "bytes": 310177,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/c16/cl/rr1/cr_edge_vl3_rr1.flac",
+    "blob": "f51e124a469e9146df95bc8f9b626326d9f114a9",
+    "bytes": 336307,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/c16/cl/rr1/cr_edge_vl5_rr1.flac",
+    "blob": "58f75b1ce200d2f12096db3936990c946c9d68f5",
+    "bytes": 339803,
+    "kind": "cymbals"
+   }
+  ]
+ },
+ "emily": {
+  "repo": "sfzinstruments/karoryfer.emilyguitar",
+  "revision": "b4920dc662fd9cad6dcaccdeecffdd91c8725d8c",
+  "fold": "train",
+  "license": "CC0-1.0",
+  "notice": "LICENSE",
+  "licenseGit": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+  "items": [
+   {
+    "path": "notes/a2_mp_rr1.wav",
+    "blob": "7090e69ed2972ab45d42fb1ea05e7c6a68eb69c3",
+    "bytes": 560944,
+    "kind": "guitar"
+   },
+   {
+    "path": "notes/a3_p_rr1.wav",
+    "blob": "5918cb4bdeb330d22172abaf0d6440d3d0b92444",
+    "bytes": 560944,
+    "kind": "guitar"
+   },
+   {
+    "path": "notes/a5_f_rr1.wav",
+    "blob": "f5aab9e7459db74ad9ee12bde6647f85280bf8f3",
+    "bytes": 560946,
+    "kind": "guitar"
+   },
+   {
+    "path": "notes/c3_f_rr1.wav",
+    "blob": "0e0e08d0c4687e049dd9ba95425735c1b32eba49",
+    "bytes": 560944,
+    "kind": "guitar"
+   },
+   {
+    "path": "notes/c4_mf_rr1.wav",
+    "blob": "d0268a665bca05d6474c26f714e9cbf3a6168726",
+    "bytes": 560946,
+    "kind": "guitar"
+   },
+   {
+    "path": "notes/c5_mp_rr1.wav",
+    "blob": "31b795ff6f3bbb5d8660d7f8df3eaa082ee8b4c1",
+    "bytes": 560946,
+    "kind": "guitar"
+   },
+   {
+    "path": "notes/c6_p_rr1.wav",
+    "blob": "130ce462fde73a5e699574fcd007a2d190f9a757",
+    "bytes": 560946,
+    "kind": "guitar"
+   },
+   {
+    "path": "notes/db2_f_rr1.wav",
+    "blob": "fcc0706a7700dc533871fee0d33b837267f0fcc9",
+    "bytes": 560946,
+    "kind": "guitar"
+   },
+   {
+    "path": "notes/e2_f_rr1.wav",
+    "blob": "119f1b8f725d57c9b9007d7dc4ed43958fb5c2bf",
+    "bytes": 560944,
+    "kind": "guitar"
+   },
+   {
+    "path": "notes/eb3_mf_rr1.wav",
+    "blob": "d8a5ecfc62bdff508f7da0cf43e5033bf6e1bdfa",
+    "bytes": 560946,
+    "kind": "guitar"
+   },
+   {
+    "path": "notes/eb4_mp_rr1.wav",
+    "blob": "7df3ea741b004379e1f4d3b382f60ab0f199424d",
+    "bytes": 560944,
+    "kind": "guitar"
+   },
+   {
+    "path": "notes/eb5_p_rr1.wav",
+    "blob": "f7ec55dc8023ae43264c04e34e8774a2b54abce5",
+    "bytes": 560946,
+    "kind": "guitar"
+   },
+   {
+    "path": "notes/gb3_f_rr1.wav",
+    "blob": "17975ea2f094374879900eea00588290fc4b97c4",
+    "bytes": 560946,
+    "kind": "guitar"
+   },
+   {
+    "path": "notes/gb4_f_rr1.wav",
+    "blob": "7f64026a9974f5e846ba6cc25fcaa06f4bca5fc1",
+    "bytes": 560946,
+    "kind": "guitar"
+   },
+   {
+    "path": "notes/gb5_mf_rr1.wav",
+    "blob": "33d1f08d3bafa4fc97041496ac258b91d62afcf9",
+    "bytes": 560944,
+    "kind": "guitar"
+   }
+  ]
+ },
+ "swag": {
+  "repo": "sfzinstruments/karoryfer.swagbass",
+  "revision": "9d10fcae71af1975988ddecd5af1c95d372c7355",
+  "fold": "train",
+  "license": "CC0-1.0",
+  "notice": "LICENSE",
+  "licenseGit": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+  "items": [
+   {
+    "path": "notes/a1_p_rr1.wav",
+    "blob": "cc894dcd5788d081217b124cd43cc55f6ce86a71",
+    "bytes": 746994,
+    "kind": "bass"
+   },
+   {
+    "path": "notes/a3_f_rr1.wav",
+    "blob": "411567b617e13d88e8033b61551401aa601968f0",
+    "bytes": 746992,
+    "kind": "bass"
+   },
+   {
+    "path": "notes/a3_open_p_rr1.wav",
+    "blob": "ad61c367eade8932c0d28ac746dcf626736aba3d",
+    "bytes": 746992,
+    "kind": "bass"
+   },
+   {
+    "path": "notes/a5_f_rr1.wav",
+    "blob": "55008e00fd615f3656ce386ff474107bbb18bd30",
+    "bytes": 560946,
+    "kind": "bass"
+   },
+   {
+    "path": "notes/c2_fff_rr1.wav",
+    "blob": "481c5ee8702087a4eccaa62329f433b9a6509d99",
+    "bytes": 746992,
+    "kind": "bass"
+   },
+   {
+    "path": "notes/c3_p_rr1.wav",
+    "blob": "d297337e4b5ab937b3e038c3374140f42bf0c697",
+    "bytes": 746994,
+    "kind": "bass"
+   },
+   {
+    "path": "notes/c5_f_rr1.wav",
+    "blob": "bedc7d522da23a61d0a3cf545de28a377d8190d3",
+    "bytes": 560946,
+    "kind": "bass"
+   },
+   {
+    "path": "notes/d3_p_rr1.wav",
+    "blob": "d28b4e6db232ac550f2b4c353a124a9db0386c18",
+    "bytes": 746994,
+    "kind": "bass"
+   },
+   {
+    "path": "notes/eb3_f_rr1.wav",
+    "blob": "e448065db37162c729f1be79d28dae4616bb1e85",
+    "bytes": 746992,
+    "kind": "bass"
+   },
+   {
+    "path": "notes/eb4_fff_rr1.wav",
+    "blob": "b651b0ac6982c0a4204c0115707fdcf77a618145",
+    "bytes": 728792,
+    "kind": "bass"
+   },
+   {
+    "path": "notes/g2_f_rr1.wav",
+    "blob": "e8cbbfa2f161a1195e1f0906ccafa211052d21f0",
+    "bytes": 746994,
+    "kind": "bass"
+   },
+   {
+    "path": "notes/gb2_fff_rr1.wav",
+    "blob": "aa92d8a6c2bc7160f01c3d821f4535d8a0233f4b",
+    "bytes": 746994,
+    "kind": "bass"
+   },
+   {
+    "path": "notes/gb3_p_rr1.wav",
+    "blob": "f242184aaaaaf02288557f6e427aed85bd2b6aa4",
+    "bytes": 746994,
+    "kind": "bass"
+   },
+   {
+    "path": "notes/gb5_f_rr1.wav",
+    "blob": "4c27f8b22311e0a11943adeb722ac2951e092aca",
+    "bytes": 487206,
+    "kind": "bass"
+   }
+  ]
+ },
+ "vcsl": {
+  "repo": "sgossner/VCSL",
+  "revision": "7f9e4b50cf48d03092cbcb8091c77bc67cd81409",
+  "fold": "train",
+  "license": "CC0-1.0",
+  "notice": "LICENSE",
+  "licenseGit": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+  "items": [
+   {
+    "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_A#2_v2_RR1.wav",
+    "blob": "d38b94d58bef86f05ab387a6f13a1279e1327729",
+    "bytes": 1109786,
+    "kind": "plucked"
+   },
+   {
+    "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_A#4_v3_RR1.wav",
+    "blob": "b6a2c2353bd27c5f5836dcf2ee86d7288b1beb75",
+    "bytes": 487118,
+    "kind": "plucked"
+   },
+   {
+    "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C3_v2_RR1.wav",
+    "blob": "3ac7ac020fc58cf16430fc249e5776d9c4a71702",
+    "bytes": 1382798,
+    "kind": "plucked"
+   },
+   {
+    "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C5_v2_RR1.wav",
+    "blob": "b70f08e86b506b0f9df03a47a6ba34669e41328b",
+    "bytes": 366550,
+    "kind": "plucked"
+   },
+   {
+    "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D2_v3_RR1.wav",
+    "blob": "1be88965cb44118d8b4c6be8cd39d7b44feca5ff",
+    "bytes": 2242510,
+    "kind": "plucked"
+   },
+   {
+    "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D5_v2_RR1.wav",
+    "blob": "eafa57ed115d029e114bf87cbacf71d017882e39",
+    "bytes": 460266,
+    "kind": "plucked"
+   },
+   {
+    "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E2_v3_RR1.wav",
+    "blob": "5dce34673abb59c0cd6f9d7db4c7b2a9f762edc6",
+    "bytes": 1488406,
+    "kind": "plucked"
+   },
+   {
+    "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E5_v2_RR1.wav",
+    "blob": "d5b9596f1c57827e24ac83af8b5b771d94d90509",
+    "bytes": 284994,
+    "kind": "plucked"
+   },
+   {
+    "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#2_v3_RR1.wav",
+    "blob": "d682ad485dc4d554db3f3c9b908c93a902aa9430",
+    "bytes": 1669302,
+    "kind": "plucked"
+   },
+   {
+    "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#4_v3_RR1.wav",
+    "blob": "c569041d15d8fc22175e68a0f795fa8c3a065184",
+    "bytes": 1026958,
+    "kind": "plucked"
+   },
+   {
+    "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#2_v2_RR1.wav",
+    "blob": "5ad39e9e388015c8f0d11fc4b3bf42dd67f43c79",
+    "bytes": 1327638,
+    "kind": "plucked"
+   },
+   {
+    "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#4_v3_RR1.wav",
+    "blob": "cd5addbee8ed2feca4cf22f442f0c3019dca0472",
+    "bytes": 606230,
+    "kind": "plucked"
+   },
+   {
+    "path": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A#2_v2_rr1_Player.wav",
+    "blob": "8add6250ec5198958e46a5362b1f09935961c25c",
+    "bytes": 3830644,
+    "kind": "piano"
+   },
+   {
+    "path": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A#4_v3_rr1_Player.wav",
+    "blob": "18b0166dd6549c686464a3487d2f339b25987d2e",
+    "bytes": 2441832,
+    "kind": "piano"
+   },
+   {
+    "path": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A5_v1_rr1_Player.wav",
+    "blob": "4d41dc7741cba4969167ea367ffe5d214726238f",
+    "bytes": 421472,
+    "kind": "piano"
+   },
+   {
+    "path": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_B4_v4_rr1_Player.wav",
+    "blob": "90afe7181305444130ee9b50ef39989f2ce1e03c",
+    "bytes": 1713912,
+    "kind": "piano"
+   },
+   {
+    "path": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C2_v1_rr1_Player.wav",
+    "blob": "d9a3a86ade95ae1015e6847728c209b67a829710",
+    "bytes": 2939740,
+    "kind": "piano"
+   },
+   {
+    "path": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C4_v2_rr1_Player.wav",
+    "blob": "09dfd90293a537066bd825dac73f823bf46d0aa9",
+    "bytes": 2613976,
+    "kind": "piano"
+   },
+   {
+    "path": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C6_v3_rr1_Player.wav",
+    "blob": "8faa2f2bc7b21702b6863db9843eff015969fc6c",
+    "bytes": 993184,
+    "kind": "piano"
+   },
+   {
+    "path": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D#0_v4_rr1_Player.wav",
+    "blob": "4c46d42704a77621cc0335ffe70c7450ada50a15",
+    "bytes": 6163572,
+    "kind": "piano"
+   },
+   {
+    "path": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D#6_v1_rr1_Player.wav",
+    "blob": "8ae55baedb247295052d1ae60b9ba1b168d3fa9e",
+    "bytes": 285996,
+    "kind": "piano"
+   },
+   {
+    "path": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D3_v2_rr1_Player.wav",
+    "blob": "2066010ca414404b61f75a70e2df2251f5cd7e29",
+    "bytes": 4267956,
+    "kind": "piano"
+   },
+   {
+    "path": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_E2_v3_rr1_Player.wav",
+    "blob": "0e69ed025585359463a5bce9062a2321375b4bd3",
+    "bytes": 5643696,
+    "kind": "piano"
+   },
+   {
+    "path": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_E4_v4_rr1_Player.wav",
+    "blob": "a6b18d491a94f0cf4e244564e11cf01915e08df4",
+    "bytes": 3602488,
+    "kind": "piano"
+   },
+   {
+    "path": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#2_v1_rr1_Player.wav",
+    "blob": "0ec581c5af22b6da5281924172e57440ee6c7cf5",
+    "bytes": 2964540,
+    "kind": "piano"
+   },
+   {
+    "path": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#4_v2_rr1_Player.wav",
+    "blob": "767367e00adec4cdf1ac12e2ca2ebbc9924fc2d5",
+    "bytes": 2107112,
+    "kind": "piano"
+   },
+   {
+    "path": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_G#2_v1_rr1_Player.wav",
+    "blob": "4877419343a30c043d676ac53630691d546a2056",
+    "bytes": 2431284,
+    "kind": "piano"
+   },
+   {
+    "path": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_G#4_v2_rr1_Player.wav",
+    "blob": "eba43cc3dd52a4f30945711e425c020b5efc1b8d",
+    "bytes": 1910796,
+    "kind": "piano"
+   },
+   {
+    "path": "Idiophones/Struck Idiophones/Glockenspiel/glock_loud_C7_01.wav",
+    "blob": "7e4bc7ee61184e7d3171eeca26d1f95c2f8de3c2",
+    "bytes": 464710,
+    "kind": "mallet"
+   },
+   {
+    "path": "Idiophones/Struck Idiophones/Glockenspiel/glock_medium_C5_01.wav",
+    "blob": "db079c70946137f543820b6a6ac023d0afaac47c",
+    "bytes": 1271310,
+    "kind": "mallet"
+   },
+   {
+    "path": "Idiophones/Struck Idiophones/Glockenspiel/glock_medium_G5_01.wav",
+    "blob": "dbaf80bc3975016095de3a611a202b581931311c",
+    "bytes": 1226714,
+    "kind": "mallet"
+   },
+   {
+    "path": "Idiophones/Struck Idiophones/Glockenspiel/glock_soft_C7_03.wav",
+    "blob": "058b6acda9c40c9df19d8a911e79c0c4a60c3111",
+    "bytes": 706962,
+    "kind": "mallet"
+   },
+   {
+    "path": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_B2_med_01.wav",
+    "blob": "c936311bb0a094e7a6625f3c8a4914754242583d",
+    "bytes": 1495616,
+    "kind": "mallet"
+   },
+   {
+    "path": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_B4_soft_01.wav",
+    "blob": "e6935a398d8cec04a8e23c58c78d44a9ac066620",
+    "bytes": 492602,
+    "kind": "mallet"
+   },
+   {
+    "path": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_C4_loud_01.wav",
+    "blob": "fe3ec22b99ed4afdd007d0107d925669e7e1d4c9",
+    "bytes": 1016564,
+    "kind": "mallet"
+   },
+   {
+    "path": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_C6_soft_01.wav",
+    "blob": "87474094e8bb8834cb656645f99bd34eb2f241cb",
+    "bytes": 663584,
+    "kind": "mallet"
+   },
+   {
+    "path": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_F3_loud_01.wav",
+    "blob": "646d1490ead56eaf0db10c96ac352c80d3275736",
+    "bytes": 1589876,
+    "kind": "mallet"
+   },
+   {
+    "path": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_F5_med_01.wav",
+    "blob": "215d4dfb83636c70a5997ac65cb3acf201c53dc5",
+    "bytes": 566924,
+    "kind": "mallet"
+   },
+   {
+    "path": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_G2_soft_01.wav",
+    "blob": "0f80a5f6acd14427015b71b62a6ce9ab9177ddfb",
+    "bytes": 1699184,
+    "kind": "mallet"
+   },
+   {
+    "path": "Idiophones/Struck Idiophones/Xylophone/Hard Mallets/Xylo_Hard_C4_pp_01_far.wav",
+    "blob": "0385d5a00720b82afc10a1cef7374f648a8eb874",
+    "bytes": 688842,
+    "kind": "mallet"
+   },
+   {
+    "path": "Idiophones/Struck Idiophones/Xylophone/Hard Mallets/Xylo_Hard_C6_pp_01_far.wav",
+    "blob": "4cea9425ff6b5696e424d0455a42efa5515344d0",
+    "bytes": 362544,
+    "kind": "mallet"
+   },
+   {
+    "path": "Idiophones/Struck Idiophones/Xylophone/Hard Mallets/Xylo_Hard_G3_pp_01_far.wav",
+    "blob": "556ef89f68efa2aad5be9f37fabfb5dc5ddd7c80",
+    "bytes": 899622,
+    "kind": "mallet"
+   },
+   {
+    "path": "Idiophones/Struck Idiophones/Xylophone/Hard Mallets/Xylo_Hard_G5_pp_01_far.wav",
+    "blob": "a8e58a5ad24f5ad072e9d3759908d7944788e58c",
+    "bytes": 381570,
+    "kind": "mallet"
+   },
+   {
+    "path": "Electrophones/TX81Z/Clavisynth/Clavisynth_C2_vl1.wav",
+    "blob": "d5e0f7d9f96ef8f2926cb9fa34d5e11a23532cc2",
+    "bytes": 541426,
+    "kind": "synth"
+   },
+   {
+    "path": "Electrophones/TX81Z/Clavisynth/Clavisynth_C6_vl3.wav",
+    "blob": "d9ea29361059c59d22a4e7dd6d073654f321dc2c",
+    "bytes": 54097,
+    "kind": "synth"
+   },
+   {
+    "path": "Electrophones/TX81Z/Clavisynth/Clavisynth_E4_vl1.wav",
+    "blob": "83bffa2bd053dd9cf6ef98059804452023696d03",
+    "bytes": 126040,
+    "kind": "synth"
+   },
+   {
+    "path": "Electrophones/TX81Z/Clavisynth/Clavisynth_G#2_vl3.wav",
+    "blob": "9668fe479a40464758ea02bdf43bd3374683a60b",
+    "bytes": 571222,
+    "kind": "synth"
+   },
+   {
+    "path": "Electrophones/TX81Z/FM Piano/FMPiano_C1_vl1.wav",
+    "blob": "42cabc2bbb561b1b15ddf654a7a275e7bccddf34",
+    "bytes": 1590859,
+    "kind": "synth"
+   },
+   {
+    "path": "Electrophones/TX81Z/FM Piano/FMPiano_C5_vl3.wav",
+    "blob": "209dea8f2d7d37f660e87593d074723923d2035e",
+    "bytes": 701536,
+    "kind": "synth"
+   },
+   {
+    "path": "Electrophones/TX81Z/FM Piano/FMPiano_E2_vl1.wav",
+    "blob": "73d00d583a14d01880cc2dc638a98d26a5e2e2be",
+    "bytes": 1341298,
+    "kind": "synth"
+   },
+   {
+    "path": "Electrophones/TX81Z/FM Piano/FMPiano_E6_vl3.wav",
+    "blob": "cd0e9fbd4806bcd6f5a8c003fce1f85e076550aa",
+    "bytes": 446260,
+    "kind": "synth"
+   },
+   {
+    "path": "Electrophones/TX81Z/FM Piano/FMPiano_G#4_vl1.wav",
+    "blob": "1425b1e6938c3e10e2c56afa1ec681d66331def2",
+    "bytes": 604192,
+    "kind": "synth"
+   },
+   {
+    "path": "Electrophones/TX81Z/Piano 1/Piano 1_C1_vl3.wav",
+    "blob": "d2a6d446429c9964bc33ffe002e13fc67fc8fc1d",
+    "bytes": 727858,
+    "kind": "synth"
+   },
+   {
+    "path": "Electrophones/TX81Z/Piano 1/Piano 1_C6_vl1.wav",
+    "blob": "b8acad299dd002e55504baca14bbfa7f146f01ae",
+    "bytes": 408676,
+    "kind": "synth"
+   },
+   {
+    "path": "Electrophones/TX81Z/Piano 1/Piano 1_E2_vl3.wav",
+    "blob": "984bf94cee9a25ca183cf1a7b230797fd370ecbf",
+    "bytes": 661198,
+    "kind": "synth"
+   },
+   {
+    "path": "Electrophones/TX81Z/Piano 1/Piano 1_G#0_vl1.wav",
+    "blob": "211fa1d3a7437f595a48b9289639c863272e95ab",
+    "bytes": 468079,
+    "kind": "synth"
+   },
+   {
+    "path": "Electrophones/TX81Z/Piano 1/Piano 1_G#4_vl3.wav",
+    "blob": "35412687b20fb25ccb76af24c14979162526a200",
+    "bytes": 640054,
+    "kind": "synth"
+   }
+  ]
+ },
+ "gogodze": {
+  "repo": "sfzinstruments/karoryfer.gogodze-phu-vol-ii",
+  "revision": "69a0274cdc39c99c3098cde1bc3789690de86d62",
+  "fold": "validation",
+  "license": "CC0-1.0",
+  "notice": "LICENSE",
+  "licenseGit": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+  "items": [
+   {
+    "path": "Samples/front_mic/ks_vl1_rr1.wav",
+    "blob": "0a28c35e715bf2ce37bfb10b80b6d32406ff7348",
+    "bytes": 197630,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/front_mic/ks_vl3_rr1.wav",
+    "blob": "80c6cdecb14e9d1f1925b6f991e2b95f0622ef8d",
+    "bytes": 198568,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/front_mic/ks_vl4_rr1.wav",
+    "blob": "2db129094033a159d2e95c3b9226be6680c4bc6f",
+    "bytes": 203376,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/front_mic/ks_vl6_rr1.wav",
+    "blob": "58d57e99f6dbf7f5203c17881537e61f4ebd3e6f",
+    "bytes": 194964,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/kick_mic/ks_vl1_rr1.wav",
+    "blob": "62241f4112de657d9980d0e06707cc047406bd32",
+    "bytes": 197630,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/kick_mic/ks_vl3_rr1.wav",
+    "blob": "0b08b0ad81983deb142cb745a41d748ccc2b306f",
+    "bytes": 198568,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/kick_mic/ks_vl4_rr1.wav",
+    "blob": "21dde67014f35d1a64b792484daef02a0e4977d9",
+    "bytes": 203376,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/kick_mic/ks_vl6_rr1.wav",
+    "blob": "72784bb859c8518771cecee6993b52bcc5444b0f",
+    "bytes": 194964,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/oh_mic/ks_vl1_rr1.wav",
+    "blob": "ec6f0a6196a8e835dbc37469aa0c876dfaf99207",
+    "bytes": 197630,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/oh_mic/ks_vl3_rr1.wav",
+    "blob": "a4445406df23e3053f802a8a64ba5756b0f09b4b",
+    "bytes": 198568,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/oh_mic/ks_vl4_rr1.wav",
+    "blob": "1d5788df87f5b214b0d12813ac1e4524071eb79c",
+    "bytes": 203376,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/oh_mic/ks_vl6_rr1.wav",
+    "blob": "0bfdc614ca2fbec19b3f14c94d099a81b1148ee2",
+    "bytes": 194964,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/front_mic/sc_vl2_rr1.wav",
+    "blob": "9e3474f454c12df90a0302448e1e4f3d1f28dd9e",
+    "bytes": 231786,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/front_mic/sc_vl4_rr1.wav",
+    "blob": "93cc454555bd170f5d4e8086a617897cde260afd",
+    "bytes": 223746,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/front_mic/sc_vl6_rr1.wav",
+    "blob": "c5f984dd2f4cb1e659676c6259e7e37cb9cbef80",
+    "bytes": 230596,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/front_mic/se_vl2_rr1.wav",
+    "blob": "f96f5b26b5ab3b7a3d00f6113d20baf5d392599d",
+    "bytes": 232226,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/front_mic/se_vl4_rr1.wav",
+    "blob": "846ae0a77284cc07366f6c24e9cfba37cdb99c50",
+    "bytes": 215496,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/oh_mic/sc_vl1_rr1.wav",
+    "blob": "2c6840d62aa4220fa5105819618be7829a3249f0",
+    "bytes": 228532,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/oh_mic/sc_vl3_rr1.wav",
+    "blob": "4df8ff722e69700ea40ccc225e9adaccd3eb99c3",
+    "bytes": 224260,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/oh_mic/sc_vl5_rr1.wav",
+    "blob": "0adc0b2f7e2cdbc20319bdcbb8e40f6b2830d37c",
+    "bytes": 229396,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/oh_mic/se_vl1_rr1.wav",
+    "blob": "61a2fb52ec1a098a0e852f4eebc4c10436756e89",
+    "bytes": 220026,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/oh_mic/se_vl3_rr1.wav",
+    "blob": "9397f689f0b58f23bfde66082c78e0222babe8bb",
+    "bytes": 224060,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/oh_mic/se_vl5_rr1.wav",
+    "blob": "92053126a30e733196337675bdd649dc2fd801e2",
+    "bytes": 219024,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/snare_mic/sc_vl2_rr1.wav",
+    "blob": "e54a06453580cd4a60130bd440405fc2ddc6d21a",
+    "bytes": 231786,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/snare_mic/sc_vl4_rr1.wav",
+    "blob": "033f18cfe065e69f1f87e85f0ee321a61e9677a9",
+    "bytes": 223746,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/snare_mic/sc_vl6_rr1.wav",
+    "blob": "5f364a6b9323d5f47b1c2343503caa197a2b4b3e",
+    "bytes": 230596,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/snare_mic/se_vl2_rr1.wav",
+    "blob": "91bd50b379d99c064ae5a1d0ad53143aa652fea8",
+    "bytes": 232226,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/snare_mic/se_vl4_rr1.wav",
+    "blob": "09e53d9d21f4983fbf646a22af4d631d4b7ffdb8",
+    "bytes": 215496,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/front_mic/hc_vl2_rr1.wav",
+    "blob": "6f325ce0c3335fe16ce4e99c9011435f6a3bad2e",
+    "bytes": 139268,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/front_mic/hc_vl4_rr1.wav",
+    "blob": "8d6ad9b9ca12f7c99d06ff8973f35df67b21fac4",
+    "bytes": 138486,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/front_mic/hf_vl2_rr1.wav",
+    "blob": "1fe668377d47d51277806895560168f36cd4548f",
+    "bytes": 121864,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/front_mic/hh_vl1_rr1.wav",
+    "blob": "bc617fc884ed6eb728f70fd4d2ddd0571cf65a3f",
+    "bytes": 228330,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/front_mic/hh_vl3_rr1.wav",
+    "blob": "82b186d68061914ddcf683d911349249ff4a41d7",
+    "bytes": 262654,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/front_mic/ho_vl1_rr1.wav",
+    "blob": "47d9b7b287b1235c57c7e8e1a2c5edbab5011c0b",
+    "bytes": 1140518,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/front_mic/ho_vl3_rr1.wav",
+    "blob": "153242e6e634a117a8bbf37e89d41ea4796b7628",
+    "bytes": 1417994,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/front_mic/ho_vl5_rr1.wav",
+    "blob": "dfdc758514fa801aa652127acc948288e144b6f5",
+    "bytes": 1638644,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/oh_mic/hc_vl2_rr1.wav",
+    "blob": "bbb0233e1e99ad549fbe422ddeadab9c4a8884a8",
+    "bytes": 139268,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/oh_mic/hc_vl4_rr1.wav",
+    "blob": "78838dfad4dc01e6b987d4086fedc31718fe0aac",
+    "bytes": 138486,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/oh_mic/hf_vl2_rr1.wav",
+    "blob": "bd4fa4e27a5c2da0ebba02f14be2417e14b0f153",
+    "bytes": 121864,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/oh_mic/hh_vl1_rr1.wav",
+    "blob": "70c46ad40a9418ba9a69ddb26479aa07095a7fda",
+    "bytes": 228330,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/oh_mic/hh_vl3_rr1.wav",
+    "blob": "187989e6a5d24d1c81c5300243ee810eb0509305",
+    "bytes": 262654,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/oh_mic/ho_vl1_rr1.wav",
+    "blob": "0e53b96ac4f686675effc71eba5de44fe00a0eb7",
+    "bytes": 1140518,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/oh_mic/ho_vl3_rr1.wav",
+    "blob": "bb86f29c353ace3dad46dc494ecf12e01612f54c",
+    "bytes": 1417994,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/oh_mic/ho_vl5_rr1.wav",
+    "blob": "611dd2f9fd665a7fd3597a2181220eabc9017940",
+    "bytes": 1638644,
+    "kind": "cymbals"
+   }
+  ]
+ },
+ "shiny": {
+  "repo": "sfzinstruments/karoryfer.shinyguitar",
+  "revision": "57243cca85277dbcc120ce17c6178032f93c80f3",
+  "fold": "validation",
+  "license": "CC0-1.0",
+  "notice": "LICENSE",
+  "licenseGit": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+  "items": [
+   {
+    "path": "Samples/acoustic/a3_vl1_rr2_1.wav",
+    "blob": "261baa45c8db3f578bfe26499a0feabaa6691562",
+    "bytes": 930284,
+    "kind": "guitar"
+   },
+   {
+    "path": "Samples/acoustic/a5_vl1_rr4_1.wav",
+    "blob": "033c065d136bd2c91923310fe73fe291644e9696",
+    "bytes": 558188,
+    "kind": "guitar"
+   },
+   {
+    "path": "Samples/acoustic/c4_vl2_rr2_1.wav",
+    "blob": "e7070dca5dceb67157ac4521d1ce81f4d420cada",
+    "bytes": 930284,
+    "kind": "guitar"
+   },
+   {
+    "path": "Samples/acoustic/c6_vl2_rr4_1.wav",
+    "blob": "ca5779983005dd510de23a1aaa0fb174a5be5bbf",
+    "bytes": 527180,
+    "kind": "guitar"
+   },
+   {
+    "path": "Samples/acoustic/e2_vl3_rr2_1.wav",
+    "blob": "612439be156b87264b236ce6ebca03eead99e953",
+    "bytes": 1054316,
+    "kind": "guitar"
+   },
+   {
+    "path": "Samples/acoustic/eb4_vl3_rr4_1.wav",
+    "blob": "e33d479332892b5ed5edd08bbe175a1dacb006d1",
+    "bytes": 744236,
+    "kind": "guitar"
+   },
+   {
+    "path": "Samples/acoustic/gb2_vl4_rr2_1.wav",
+    "blob": "2935ac6c64020a131bdd498bb94ac94addaf0447",
+    "bytes": 930284,
+    "kind": "guitar"
+   },
+   {
+    "path": "Samples/acoustic/gb4_vl4_rr4_1.wav",
+    "blob": "899230d55fbcd1b3eb1063b2947eded508000f0a",
+    "bytes": 744236,
+    "kind": "guitar"
+   },
+   {
+    "path": "Samples/electric/a3_vl1_rr2_2.wav",
+    "blob": "b6727599c9cc29fa2f513d79ddc7259b707465eb",
+    "bytes": 930284,
+    "kind": "guitar"
+   },
+   {
+    "path": "Samples/electric/a5_vl1_rr4_2.wav",
+    "blob": "db99a5aff7c59bb475148afad4706c2bd5c5bbe2",
+    "bytes": 558188,
+    "kind": "guitar"
+   },
+   {
+    "path": "Samples/electric/c4_vl2_rr2_2.wav",
+    "blob": "53e7ced46b023649c20357f28fac475e5ec857d5",
+    "bytes": 930284,
+    "kind": "guitar"
+   },
+   {
+    "path": "Samples/electric/c6_vl2_rr4_2.wav",
+    "blob": "ce990e0e4e2622674a60cbd87979e2b1ecda62e1",
+    "bytes": 527180,
+    "kind": "guitar"
+   },
+   {
+    "path": "Samples/electric/e2_vl3_rr2_2.wav",
+    "blob": "dd96665044ffd4fd83d437d72b392b8da6fea260",
+    "bytes": 1054316,
+    "kind": "guitar"
+   },
+   {
+    "path": "Samples/electric/eb4_vl3_rr4_2.wav",
+    "blob": "66b1cce9baf3c2af86bc025db87c2fc632adb8a7",
+    "bytes": 744236,
+    "kind": "guitar"
+   },
+   {
+    "path": "Samples/electric/gb2_vl4_rr2_2.wav",
+    "blob": "637eb738ac23167df054a3715517022a03bf440a",
+    "bytes": 930284,
+    "kind": "guitar"
+   },
+   {
+    "path": "Samples/electric/gb4_vl4_rr4_2.wav",
+    "blob": "0011a5e5e2ad99e122297d52d14929257e6469f4",
+    "bytes": 744236,
+    "kind": "guitar"
+   }
+  ]
+ },
+ "virtuosity": {
+  "repo": "sfzinstruments/virtuosity_drums",
+  "revision": "9f04cf9a734527edfbb0a4eee1f674e45bbf71bc",
+  "fold": "blind",
+  "license": "CC0-1.0",
+  "notice": "LICENSE",
+  "licenseGit": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+  "items": [
+   {
+    "path": "Samples/oh/kick/oh_kick_snoff_vl1_rr1.flac",
+    "blob": "bd91c532ccf583bbc722ff7df5e383a3a97e2ebe",
+    "bytes": 195898,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/oh/kick/oh_kick_snoff_vl2_rr1.flac",
+    "blob": "3e67988e20ae18466b248a632b96392c62bb9c26",
+    "bytes": 198857,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/oh/kick/oh_kick_snoff_vl3_rr1.flac",
+    "blob": "0af461a8c4f8a09328200f1ceea3b9713f55eee3",
+    "bytes": 211589,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/oh/kick/oh_kick_snoff_vl4_rr1.flac",
+    "blob": "0e3789ff77bfe040a368c474fe890f905182884d",
+    "bytes": 313491,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/oh/kick/oh_kick_snon_vl1_rr1.flac",
+    "blob": "dd759271990a35c7005135dcd9c0a2d67a6874c8",
+    "bytes": 233145,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/oh/kick/oh_kick_snon_vl2_rr1.flac",
+    "blob": "0c59e2aa2172a9309a850a406b33cc47ca82c9f5",
+    "bytes": 199624,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/oh/kick/oh_kick_snon_vl3_rr1.flac",
+    "blob": "4f458a3d5c86595bb2dfad62712864d969932f8a",
+    "bytes": 238351,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/oh/kick/oh_kick_snon_vl4_rr1.flac",
+    "blob": "5811d598c7aae3617002ef834125e4b06d99879e",
+    "bytes": 250462,
+    "kind": "kick"
+   },
+   {
+    "path": "Samples/oh/snare/oh_snare_center_vl12.flac",
+    "blob": "1e1f989a355ad0e68daf3bef9f2c61e4bab40d7d",
+    "bytes": 170682,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/oh/snare/oh_snare_center_vl19.flac",
+    "blob": "0410e2f7e9a9c6030cf8f7ec75e31653c6e645f3",
+    "bytes": 182186,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/oh/snare/oh_snare_center_vl25.flac",
+    "blob": "250a8bfbfe310bd8cad0ffef036403d142541ab7",
+    "bytes": 218291,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/oh/snare/oh_snare_center_vl31.flac",
+    "blob": "10718438af2d6b1f8c168d5a6f848d0f9ab3d670",
+    "bytes": 222623,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/oh/snare/oh_snare_center_vl5.flac",
+    "blob": "96e192141df35b04fc5db8aae6c48d97a543942b",
+    "bytes": 162776,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/oh/snare/oh_snare_offcenter_vl11.flac",
+    "blob": "7526d38994fa76bdd15d10384336b448c524970b",
+    "bytes": 230360,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/oh/snare/oh_snare_offcenter_vl18.flac",
+    "blob": "c5e53de78494aa6b49bbbeefe6c841a39f0ec456",
+    "bytes": 234775,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/oh/snare/oh_snare_offcenter_vl24.flac",
+    "blob": "a90f526f3600117ffdc6532c7e94cac7b7ff3159",
+    "bytes": 228280,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/oh/snare/oh_snare_offcenter_vl30.flac",
+    "blob": "73340e8724ccdb4ce96e71e7273e5b6955459813",
+    "bytes": 243903,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/oh/snare/oh_snare_offcenter_vl4.flac",
+    "blob": "95f4e159a8f391eee7855adb08fb62a2cefb18f6",
+    "bytes": 203702,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/oh/snare/oh_snare_rimshot_vl10.flac",
+    "blob": "6d3a02603a3e4baf2cb6634aa0395d719228d8f5",
+    "bytes": 260346,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/oh/snare/oh_snare_rimshot_vl6.flac",
+    "blob": "689feca7094b55898d4347a79e539c46f4b86ed8",
+    "bytes": 254746,
+    "kind": "snare"
+   },
+   {
+    "path": "Samples/oh/crash/oh_crash_crash_vl1_rr1.flac",
+    "blob": "8cbe9cb0bc2d8d42703148c18828bd1b8b58f5d0",
+    "bytes": 1264401,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/oh/crash/oh_crash_crash_vl3_rr1.flac",
+    "blob": "464020e19ae66f3c6b1bedcb87877590f705cdff",
+    "bytes": 1628049,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/oh/hh/oh_hh_closed_vl1_rr1.flac",
+    "blob": "7b98abd01698cfd114c60fff058e55e7cc6e63fb",
+    "bytes": 79433,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/oh/hh/oh_hh_closed_vl3_rr1.flac",
+    "blob": "c7f1ee86c09041eeaf3e374b74877e07f30d225c",
+    "bytes": 85639,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/oh/hh/oh_hh_closed_vl4_rr1.flac",
+    "blob": "bc44dee816193be60e66dc631e7db126d29bd748",
+    "bytes": 111711,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/oh/hh/oh_hh_half_vl2_rr1.flac",
+    "blob": "340c411709a5d1c195f7923fad7862f3ebff4125",
+    "bytes": 230852,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/oh/hh/oh_hh_half_vl3_rr1.flac",
+    "blob": "a4829fc0b91148d972f0875b9fba245677fbe536",
+    "bytes": 257940,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/oh/hh/oh_hh_open_vl1_rr1.flac",
+    "blob": "530c565d8821e88fa05bb92bae249eca51729d8b",
+    "bytes": 911893,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/oh/hh/oh_hh_open_vl2_rr1.flac",
+    "blob": "5bf1aa91c0a148c6f41d492c7c70dfafae77631a",
+    "bytes": 851427,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/oh/hh/oh_hh_open_vl4_rr1.flac",
+    "blob": "effd72ef941529b3c253e40f3da30543a496c4e2",
+    "bytes": 1350021,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/oh/hh/oh_hh_pedal_vl1_rr1.flac",
+    "blob": "0aae7805e438db2c691edd7165119152adf28e44",
+    "bytes": 198789,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/oh/hh/oh_hh_pedal_vl3_rr1.flac",
+    "blob": "b04694f0d97136ef5e17555d20e8fb1b421ed8b4",
+    "bytes": 245386,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/oh/ride/oh_ride_ride_vl1_rr1.flac",
+    "blob": "aff84ed9a051aabe7582efecfbe8f46ca35e24df",
+    "bytes": 1107361,
+    "kind": "cymbals"
+   },
+   {
+    "path": "Samples/oh/ride/oh_ride_ride_vl3_rr1.flac",
+    "blob": "11b81972377915468bcf033785d313d2a7665b31",
+    "bytes": 945050,
+    "kind": "cymbals"
+   }
+  ]
+ },
+ "sonic": {
+  "repo": "sonic-pi-net/sonic-pi",
+  "revision": "9b639d4e282561e42375a5529d0459a680eb97f5",
+  "fold": "blind",
+  "license": "CC0-1.0",
+  "notice": "etc/samples/README.md",
+  "licenseGit": "137f0ff113ec09fd487182beaad8f82076a32742",
+  "items": [
+   {
+    "path": "etc/samples/bd_fat.flac",
+    "blob": "3a794ee6ea62a73d293f304b7cd18f21bee6f1f0",
+    "bytes": 4945,
+    "kind": "kick"
+   },
+   {
+    "path": "etc/samples/bd_haus.flac",
+    "blob": "73ba6ceaf6ddc54d13480668a38b3c695c574fc1",
+    "bytes": 19237,
+    "kind": "kick"
+   },
+   {
+    "path": "etc/samples/bd_klub.flac",
+    "blob": "9ffe97e0416cf6a9ede4d62b175ba08b57db4fff",
+    "bytes": 21246,
+    "kind": "kick"
+   },
+   {
+    "path": "etc/samples/bd_pure.flac",
+    "blob": "c6a2f6a471aaa8c88d4f92510d0004753963c848",
+    "bytes": 18056,
+    "kind": "kick"
+   },
+   {
+    "path": "etc/samples/bd_sone.flac",
+    "blob": "ffcff4820b53595e9407e787fcce01d7b1e954ff",
+    "bytes": 35253,
+    "kind": "kick"
+   },
+   {
+    "path": "etc/samples/bd_zome.flac",
+    "blob": "35f705d21dcfeb179570576ca3ec52c739aae23f",
+    "bytes": 44960,
+    "kind": "kick"
+   },
+   {
+    "path": "etc/samples/bd_zum.flac",
+    "blob": "271004af38dfee2d8f22877adc991d0218f87d9b",
+    "bytes": 14354,
+    "kind": "kick"
+   },
+   {
+    "path": "etc/samples/drum_bass_hard.flac",
+    "blob": "9ed00e338657e157e103868da0fb59c5cac30f8f",
+    "bytes": 33950,
+    "kind": "kick"
+   },
+   {
+    "path": "etc/samples/drum_bass_soft.flac",
+    "blob": "06a12c5d495da3ecaea28f896f10793d59574cdc",
+    "bytes": 25370,
+    "kind": "kick"
+   },
+   {
+    "path": "etc/samples/drum_heavy_kick.flac",
+    "blob": "69b894f76791684affd856ec3576d7b947bde9d4",
+    "bytes": 19715,
+    "kind": "kick"
+   },
+   {
+    "path": "etc/samples/elec_hollow_kick.flac",
+    "blob": "bdfc44c213487cf99d880b5d3b9809cf46746f97",
+    "bytes": 13767,
+    "kind": "kick"
+   },
+   {
+    "path": "etc/samples/elec_soft_kick.flac",
+    "blob": "b966854c122464a8647d99bac6a722d3d8c83167",
+    "bytes": 14059,
+    "kind": "kick"
+   },
+   {
+    "path": "etc/samples/drum_snare_hard.flac",
+    "blob": "d02f1332dcd82afd43fecde00f7ae87c6c496428",
+    "bytes": 29657,
+    "kind": "snare"
+   },
+   {
+    "path": "etc/samples/drum_snare_soft.flac",
+    "blob": "8dc76ce1a03bcbc4d74a0902caea5437841bebf4",
+    "bytes": 23031,
+    "kind": "snare"
+   },
+   {
+    "path": "etc/samples/elec_filt_snare.flac",
+    "blob": "94f7814609c20ba36a9cb6d102532cdc8e32a24c",
+    "bytes": 76887,
+    "kind": "snare"
+   },
+   {
+    "path": "etc/samples/elec_hi_snare.flac",
+    "blob": "3f8b90cb7f4851707ebedb88f397b215e1928995",
+    "bytes": 20908,
+    "kind": "snare"
+   },
+   {
+    "path": "etc/samples/elec_lo_snare.flac",
+    "blob": "10bcbbf1d4bd6e86c45b02e16e5bab7a46503932",
+    "bytes": 26946,
+    "kind": "snare"
+   },
+   {
+    "path": "etc/samples/elec_mid_snare.flac",
+    "blob": "f0d2cb67ce9a42c7a7fe4107142c427f2fd9a876",
+    "bytes": 30714,
+    "kind": "snare"
+   },
+   {
+    "path": "etc/samples/elec_snare.flac",
+    "blob": "b22106f12ccb17ce38f2068ae268b3c05f6d7418",
+    "bytes": 17894,
+    "kind": "snare"
+   },
+   {
+    "path": "etc/samples/sn_dolf.flac",
+    "blob": "121019d2515f001cd8779975c4af77657c1049f4",
+    "bytes": 50242,
+    "kind": "snare"
+   },
+   {
+    "path": "etc/samples/sn_dub.flac",
+    "blob": "01236bb70d4ea38db2490ec112589289a38991f7",
+    "bytes": 43927,
+    "kind": "snare"
+   },
+   {
+    "path": "etc/samples/sn_generic.flac",
+    "blob": "0f7ad3a9dcb3b95e26d98db2d3f0bf15f157e936",
+    "bytes": 53335,
+    "kind": "snare"
+   },
+   {
+    "path": "etc/samples/sn_zome.flac",
+    "blob": "cc8f3bad4799046ee09324c5dfa0523291d00742",
+    "bytes": 56666,
+    "kind": "snare"
+   },
+   {
+    "path": "etc/samples/drum_cymbal_closed.flac",
+    "blob": "8c886e135ec37e3b293112a144b556ef1b545d37",
+    "bytes": 20943,
+    "kind": "cymbals"
+   },
+   {
+    "path": "etc/samples/drum_cymbal_hard.flac",
+    "blob": "4650289911e4f977d1ec8da68265ad7a148c11f0",
+    "bytes": 91910,
+    "kind": "cymbals"
+   },
+   {
+    "path": "etc/samples/drum_cymbal_open.flac",
+    "blob": "bcfee94874de2bb239debab5fcad5e47e40fffc6",
+    "bytes": 119223,
+    "kind": "cymbals"
+   },
+   {
+    "path": "etc/samples/drum_cymbal_soft.flac",
+    "blob": "9ae03ee058b79d1115149d13f1bdb327347e66aa",
+    "bytes": 59794,
+    "kind": "cymbals"
+   },
+   {
+    "path": "etc/samples/drum_splash_hard.flac",
+    "blob": "9e083cddb1590d4f6e3229b95f184a40bb0f702c",
+    "bytes": 149979,
+    "kind": "cymbals"
+   },
+   {
+    "path": "etc/samples/drum_splash_soft.flac",
+    "blob": "187d647232e13cb71cfa180031b98715f707b620",
+    "bytes": 111257,
+    "kind": "cymbals"
+   },
+   {
+    "path": "etc/samples/hat_cab.flac",
+    "blob": "44e9597b2c7feceb21e9f5d8eb0fbaefac4401ec",
+    "bytes": 10294,
+    "kind": "cymbals"
+   },
+   {
+    "path": "etc/samples/hat_gnu.flac",
+    "blob": "323530e53e367243537fea48b90a3af128375563",
+    "bytes": 27434,
+    "kind": "cymbals"
+   },
+   {
+    "path": "etc/samples/hat_hier.flac",
+    "blob": "35ccac14d1f1eb272b31e26039fcfdd8c2ac1c15",
+    "bytes": 7140,
+    "kind": "cymbals"
+   },
+   {
+    "path": "etc/samples/hat_len.flac",
+    "blob": "246f51fbd339061af0d18bb7d8738bd04aea78f7",
+    "bytes": 77088,
+    "kind": "cymbals"
+   },
+   {
+    "path": "etc/samples/hat_metal.flac",
+    "blob": "f2eb260bfc7fd247687a1bc52c4b25979fd1174f",
+    "bytes": 53571,
+    "kind": "cymbals"
+   }
+  ]
+ },
+ "blue": {
+  "repo": "sfzinstruments/karoryfer.black-and-blue-basses",
+  "revision": "6e7d674cdb41be7a54dbccb15472401ad01099b9",
+  "fold": "blind",
+  "license": "CC0-1.0",
+  "notice": "license",
+  "licenseGit": "1625c1793607996fcfc46420e8aa2f3d2b7efd1e",
+  "items": [
+   {
+    "path": "Samples/babyblue/reg/babyblue_ab3_f_rr1.wav",
+    "blob": "848c9bc83b293d18fc5c5d622bea4c0a593e81d2",
+    "bytes": 661580,
+    "kind": "bass"
+   },
+   {
+    "path": "Samples/babyblue/reg/babyblue_c2_f_rr1.wav",
+    "blob": "f36daa2bc37b65bc278723d8c70e7a468122dbd1",
+    "bytes": 661580,
+    "kind": "bass"
+   },
+   {
+    "path": "Samples/babyblue/reg/babyblue_db3_f_rr1.wav",
+    "blob": "a66d1f35d24c3c58556e4bc45d38e20c657b6798",
+    "bytes": 661580,
+    "kind": "bass"
+   },
+   {
+    "path": "Samples/babyblue/reg/babyblue_eb5_f_rr1.wav",
+    "blob": "9cb82ad3b75236ebb036f561b3046c59e19791ff",
+    "bytes": 661580,
+    "kind": "bass"
+   },
+   {
+    "path": "Samples/babyblue/reg/babyblue_gb4_f_rr1.wav",
+    "blob": "f7e2d3c541ced839efcac285e4809c1313e46fcd",
+    "bytes": 661580,
+    "kind": "bass"
+   },
+   {
+    "path": "Samples/darkblack/reg/darkblack_ab3_f_rr1.wav",
+    "blob": "81025c267f086f0c4a30154cc72348bb0df0f8e6",
+    "bytes": 661580,
+    "kind": "bass"
+   },
+   {
+    "path": "Samples/darkblack/reg/darkblack_b3_mp_rr1.wav",
+    "blob": "00de191af41d0f0b29f7fc8854e8ba988431c734",
+    "bytes": 661580,
+    "kind": "bass"
+   },
+   {
+    "path": "Samples/darkblack/reg/darkblack_bb4_p_rr1.wav",
+    "blob": "7c7342ead7c6e571010352d5dc6bca01d4c34644",
+    "bytes": 661580,
+    "kind": "bass"
+   },
+   {
+    "path": "Samples/darkblack/reg/darkblack_d2_mf_rr1.wav",
+    "blob": "0fb8d2a960623a0b9bf84e3b03671e7177b68765",
+    "bytes": 661580,
+    "kind": "bass"
+   },
+   {
+    "path": "Samples/darkblack/reg/darkblack_db2_p_rr1.wav",
+    "blob": "062942bdb013613ad3bfab7db828b910a253ee04",
+    "bytes": 661580,
+    "kind": "bass"
+   },
+   {
+    "path": "Samples/darkblack/reg/darkblack_e3_mf_rr1.wav",
+    "blob": "8c63e21ed5aff0f7fe3b15f1dc3afb06bd7b7720",
+    "bytes": 661580,
+    "kind": "bass"
+   },
+   {
+    "path": "Samples/darkblack/reg/darkblack_eb3_p_rr1.wav",
+    "blob": "1eab052b7a36034e8eec889a3e1d527270d07618",
+    "bytes": 661580,
+    "kind": "bass"
+   },
+   {
+    "path": "Samples/darkblack/reg/darkblack_f4_mf_rr1.wav",
+    "blob": "87d1eabb8a7f25f199abe01c3ff12300092b13db",
+    "bytes": 661580,
+    "kind": "bass"
+   },
+   {
+    "path": "Samples/darkblack/reg/darkblack_gb2_p_rr1.wav",
+    "blob": "fe9ea425e9e6e3c7bfdb9d04db557bf17c2ad8a2",
+    "bytes": 661580,
+    "kind": "bass"
+   }
+  ]
+ },
+ "free": {
+  "fold": "blind",
+  "license": "CC0-1.0",
+  "notice": "https://freepats.zenvoid.org/Percussion/electric-percussion.html",
+  "url": "https://freepats.zenvoid.org/Percussion/SynthesizerPercussion/SynthesizerPercussion-SFZ-20220718.7z",
+  "archive": "dbb2e5bb8268022fffa6dcc3d11a93368316038bf3ae81a965c58e9d490ed23b",
+  "items": [
+   {
+    "path": "SynthesizerPercussion-SFZ-20220718/samples/ClosedHiHat01-01.wav",
+    "blob": "4159b05c0d04a5da8c20eeeb5d465da44c9dc23de1807ea34404a8e2c7a162a4",
+    "bytes": 26162,
+    "kind": "cymbals"
+   },
+   {
+    "path": "SynthesizerPercussion-SFZ-20220718/samples/ClosedHiHat02-01.wav",
+    "blob": "17c5f4c12eb4b8aecb29a3242cb8b141fbc4775e8d77639fb7be876658d208d0",
+    "bytes": 47012,
+    "kind": "cymbals"
+   },
+   {
+    "path": "SynthesizerPercussion-SFZ-20220718/samples/Cymbal01-01.wav",
+    "blob": "43cc3d70d265dd8bae22cf4d7802b04f912300c162cc3418e47cfe511daeee9a",
+    "bytes": 428870,
+    "kind": "cymbals"
+   },
+   {
+    "path": "SynthesizerPercussion-SFZ-20220718/samples/Cymbal01-02.wav",
+    "blob": "95a70fe452481e67b35a58124f591472f3ee6fb09752eddaa8fdbacac490b61e",
+    "bytes": 430541,
+    "kind": "cymbals"
+   },
+   {
+    "path": "SynthesizerPercussion-SFZ-20220718/samples/Cymbal01-03.wav",
+    "blob": "d58406fad3d2f2f1a4d1e4abfeae208f90dbd5990b3cbdb80171e6ba5cc26a70",
+    "bytes": 420512,
+    "kind": "cymbals"
+   },
+   {
+    "path": "SynthesizerPercussion-SFZ-20220718/samples/Cymbal02.wav",
+    "blob": "aec5c4bdb06822c9d9eadcf3f4ba0f4dc71550818d1d73553087c903df11cfdf",
+    "bytes": 267540,
+    "kind": "cymbals"
+   },
+   {
+    "path": "SynthesizerPercussion-SFZ-20220718/samples/Kick04.wav",
+    "blob": "fe8bfae55a9838bfd71ab04685c8dcba7fda114bb85087acdb915641c39b390d",
+    "bytes": 32618,
+    "kind": "kick"
+   },
+   {
+    "path": "SynthesizerPercussion-SFZ-20220718/samples/Kick06.wav",
+    "blob": "665775ce7e719f9c89a93e990317cd5aa731b22c7ecac12b1424e356c788c23f",
+    "bytes": 55007,
+    "kind": "kick"
+   },
+   {
+    "path": "SynthesizerPercussion-SFZ-20220718/samples/OpenHiHat02-01.wav",
+    "blob": "a5558181f324b8cab6a0900c4aaa127c3ddd766163230d3aaa494a0b5e82768c",
+    "bytes": 58559,
+    "kind": "cymbals"
+   },
+   {
+    "path": "SynthesizerPercussion-SFZ-20220718/samples/Snare09.wav",
+    "blob": "6d39ad1e54bb792a8bdfb47b98fffecc3d05d795e251116aaef310015ff82dca",
+    "bytes": 32006,
+    "kind": "snare"
+   },
+   {
+    "path": "SynthesizerPercussion-SFZ-20220718/samples/Snare14.wav",
+    "blob": "1bcec0c2fe06b0f35231b81a90602102db8e858236a578af8f47fb40a2bddc77",
+    "bytes": 47456,
+    "kind": "snare"
+   }
+  ]
+ }
+}
