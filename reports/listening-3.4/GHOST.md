@@ -132,3 +132,51 @@ I tested a kick-only harmonic guard with 44 quantized coefficients for successiv
 The final residual experiment used an 11-unit 981-byte net to predict corrections from an estimated decaying background, four bands of fresh energy, a noise and pitched-body comparison, competing activity and a spectral reference from high-confidence contacts excluding the target's ±250 ms neighborhood. In the fixed 0.25 blend at the selected cutoffs, the full residual gave 84 ghost matches, 36 drumless and 285 active extras. Removing the prototype gave 87 / 36 / 290. Stronger quiet weighting reached 94 / 34 / 313. The extra active errors are too high. Recalibration did not establish a simultaneous robust gain on both the independent false-call counts and quiet evidence. No pitch veto or residual classifier is in the nominee.
 
 For the selected detector, canonical prefix coding saved 518 and 450 binary bytes from the two input matrices. Store 8 bytes of code lengths per matrix, included in those savings. The chosen **6,358-byte binary** is **8,568 bytes** as serialized JSON including all parameters, base64, checksum and newline, versus 9,856 previously. Reversing the coding gave the same input matrices and subsequent parameters byte for byte. All 394,302 proposal probabilities in the TypeScript implementation agreed with the independent numerical calculation within 6 × 10⁻¹⁵, with zero changes in decision or matched counts. The coded and uncoded TypeScript predictions were identical on ten development panels. All 20 malformed, oversized or damaged inputs in the integrity probe were rejected. A from-scratch rerun reproduced the backbone, compressed layers and auxiliary weights and the selected serialized bytes. The separately explored calibration fits also reproduced their learned parameters. A correction to tuple handling changed an evaluator source hash there, so those two side-study metadata files are not identical.
+
+## One-shot transfer results
+
+The single [8,568-byte nomination](../../scripts/research/listening/ghost/NOMINATION.json) was frozen at commit `c04b151` before scoring the reserved material. Its JSON line has SHA-256 `c62159836b104b69fe7dd3199ee7384483e8aa369029a4d3c9dbaea12724ae38`. All 27 threshold perturbations passed the registered development checks. **Rejected for production.** Five of 28 numerical checks failed. The earlier opt-in preview was the 9,428-byte alternative. The later explicit request to play this 8,568-byte experiment was fulfilled with a separate preview only.
+
+[Counts, operating points, paired changes and class reports](ghost-comparison.json.gz) · [Ablations, curves and all 684 decisions](ghost-ablations.json.gz) · [Performance negatives, every file](ghost-veto.csv) · [Comparison code](../../scripts/research/listening/ghost/book.mjs)
+
+P, R and F are pooled typed precision, recall and F1 in percent. F25 changes only the tolerance. For the original and harder tests the required **mean of class F1s** is 93.93% and 92.11%. Rates below are errors per minute of the specific kind of clip. A test with no true events only informs false alarms. No positive score here is a ground-truth estimate on expert-labelled complete musical performances.
+
+| Panel | P | R | F50 | F25 | Drumless | /min | Extra with drums | /min |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Original development | 99.06 | 89.37 | 93.97 | 93.97 | 0 | 0 | 11 | 2.29 |
+| Harder development | 95.59 | 88.99 | 92.17 | 92.17 | 0 | 0 | 22 | 6.96 |
+| Development kit | 92.07 | 81.67 | 86.56 | 85.97 | 5 | 0.58 | 33 | 2.50 |
+| Development dense | 87.95 | 52.86 | **66.03** | 64.80 | 16 | 3.31 | 65 | 13.75 |
+| Development quiet | 89.96 | 46.16 | 61.01 | 58.91 | **29** | 2.77 | **159** | 15.20 |
+| Original reserved | 99.15 | 85.84 | 92.02 | 92.02 | 0 | 0 | 19 | 1.98 |
+| Harder reserved | 98.14 | 86.70 | 92.07 | 92.07 | 0 | 0 | 18 | 2.74 |
+| Pitched reserved | 93.54 | 79.87 | 86.16 | 86.16 | 7 | 0.71 | 44 | 8.06 |
+| Historical 540 | 71.80 | 59.84 | 65.28 | 65.28 | 16 | 1.36 | 70 | 4.50 |
+| Historical 1,080 | 87.43 | 70.19 | 77.86 | 77.76 | 7 | 0.40 | 102 | 3.90 |
+| Quiet repeat, same kit | 88.21 | 46.87 | 61.21 | 59.41 | 50 | 2.39 | 404 | 19.29 |
+| Dense repeat, same kit | 84.61 | 50.64 | 63.36 | 61.98 | 27 | 2.81 | 182 | 19.24 |
+| New recorded kits | 83.50 | 49.93 | 62.49 | 61.78 | 240 | 11.46 | 488 | 23.30 |
+| New strings only | — | — | — | — | 217 | 20.69 | — | — |
+| New sympathetic recordings | 85.53 | 60.11 | 70.60 | 69.57 | 18 | 12.74 | 676 | 28.00 |
+
+### Where the gain holds and where it fails
+
+* **Development.** The 4,168-byte prior, earlier playable preview and new detector found 8, 19 and 74 of the identical 684 quiet snare contacts (1.17%, 2.78%, 10.82%). Their error pairs were 135/173, 36/270 and 29/159. The new detector clears the 10% goal but misses the 25% stretch. On these quiet mixtures, unmatched calls were 24/1/4 without drums and 55/86/18 with drums, in kick/snare/cymbal order. Of 610 misses, 27 had no candidate, 328 fell under 0.10, 251 were above that diagnostic split but below cutoff, and 4 were suppressed. Restoring both original backbones to INT8 yielded 78 matches. Restoring float yielded 80 and reduced dense F to 64.56%. The last comparison changes quantization **and** the refitted output weights, keeping the auxiliary expert and operating point fixed.
+* **Unseen schedules on the same instruments.** 170 of 1,406 quiet snares (12.09%) vs 12 previously, but 404 positive extras vs 402. Dense F improved from 34.39% to 63.36%, short of the nominal development result. Dense drumless errors decreased 82 to 27 and positive extras **increased 153 to 182**. Thus even the change in random placement matters. On the first quiet panel, the paired 95% resampling interval for the recall gain is +7.24 to +12.03 percentage points. The active false-call change spans −46 to +18. The suggested reduction on that half alone is not reliable.
+* **Unseen kit sessions.** Recorded kits in controlled mixtures improved from 38.34% to 62.49% F and 12/1,429 to 133/1,429 (9.31%) quiet snares. SM went from 3/701 to 77/701, Swirly from 9/728 to 56/728. On SM, empty errors fell from 196 to 120 and positive extras increased from 227 to 232. On Swirly, empty fell from 200 to 120 and extras increased from 232 to 256. Pooled drumless kick/snare/cymbal errors changed from 106/31/259 to 207/13/20 and positive errors from 229/146/84 to 310/77/101. Active extras increased 459 to **488**, a failed safeguard. The paired change interval spans −33 to +93. On isolated string probes, false calls fell from 392 to 217 but kick errors increased 144 to 161 and snare errors 28 to 45. The intervals use 4,000 deterministic clustered resamples and describe variation **within** these kits only.
+* **Actual low-velocity strikes and interference.** In the 144 reserved matched triplets, adding an actual soft snare produced 388/1,092 matches vs 282 with a peak-matched loud strike. The corresponding figures for the prior were 348 and 276. Require no paired snare false alarm without the added hit and the results are 193 (17.67%) vs 86 (7.88%), up from 112 and 44. There were 201 snare false calls at the missing-hit sites vs 240 previously. Of 802 kick-with-wire contacts, 248 still coincided with false snares, down from 269. On the previous development pairs, clean recoveries increased from 61 to 172 of 707 real soft contacts, while total active extras rose. A raw ghost-match total can reflect competing onsets.
+* **Known diagnostic 540.** F fell 65.62% to **65.28%** despite reducing both types of false calls. Cymbals fell from 56 to 25 of 127. Kick recall was 110/120, snare 84/119. Drumless and active false calls were 15/1/0 and 38/11/21, respectively.
+* **Historical 1,080.** Overall F fell 78.62% to **77.86%**. Broad overlap F fell 78.94% to **76.08%**. Snare precision improved 79.38% to 84.09% while recall fell from 204/319 (63.95%) to **148/319 (46.39%)**, missing the 75% target. Drumless and active false calls were 1/0/6 and 45/28/29. On the 72 tagged triples, true calls fell from 67/55/65 to 62/32/53. This is the motivation for the separate [triple study](TRIPLE.md).
+
+### The 75-recording veto
+
+On 354.09 minutes of whole performances without drums, the original detector produced 888 false hits, the 4,168-byte prior 364, and this one 90. Its 89 kick calls and one cymbal are all errors. The test only measures false positives. No parameter was selected on these recordings.
+
+| Set | Original | Prior | Candidate | Candidate/min | Limit |
+|---|---:|---:|---:|---:|---:|
+| 39 piano | 488 | 27 | 2 | 0.025 | 196 |
+| 16 quartets | 118 | 168 | 50 | 0.482 | 118 |
+| 20 piano and strings | 282 | 169 | 38 | 0.225 | — |
+| All | 888 | 364 | 90 | 0.254 | 314 |
+
+Compared to the prior, 48 recordings improved, 25 tied and two worsened. Q16 gained one cymbal (0 → 1). PS17 gained ten kicks (0 → 10, vs 3 in the original). Q12 improved from 30 to 12 but exceeded the original 7. These are all the recordings with a higher **total** against either control. [Per-class ledger](ghost-veto.csv) also retains shifts inside a recording. The mark represents a distinct anonymous file in the frozen ordering, never a training tag.
