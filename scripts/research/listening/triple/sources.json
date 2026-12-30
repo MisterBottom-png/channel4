@@ -1,0 +1,2032 @@
+{
+ "wilkinson": {
+  "repo": "sfzinstruments/WilkinsonAudio.NakedDrums",
+  "revision": "407732a548606ac715ad8f3fbac63d9f4df77c0d",
+  "fold": "validation",
+  "license": "CC-BY-4.0",
+  "notice": "LICENSE",
+  "licenseGit": "da6ab6cc8f333d7e89a99812866df8f24374d47c",
+  "items": [
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_10_one-TEQT.flac",
+    "blob": "97dcd6363fd4724d966955b1f10e083b21fc4761",
+    "bytes": 105085,
+    "kind": "kick",
+    "category": "strike",
+    "mic": "in",
+    "layer": 1,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_30_two-VYTH.flac",
+    "blob": "31b695f21687c37cf9fd9bbbf41690f0140388d4",
+    "bytes": 104952,
+    "kind": "kick",
+    "category": "strike",
+    "mic": "in",
+    "layer": 3,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_40_four-H8IO.flac",
+    "blob": "cf0443ba5b97261db8f1c6da414fd80d6efa34ca",
+    "bytes": 123507,
+    "kind": "kick",
+    "category": "strike",
+    "mic": "in",
+    "layer": 4,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_50_five-VUUG.flac",
+    "blob": "32c257056a4aa484f3660d42871921df48f938bb",
+    "bytes": 146749,
+    "kind": "kick",
+    "category": "strike",
+    "mic": "in",
+    "layer": 5,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_20_seven-HO8N.flac",
+    "blob": "cf38151fc5e5d9e17d29cf914a769cd7d7e363c0",
+    "bytes": 102046,
+    "kind": "kick",
+    "category": "strike",
+    "mic": "in",
+    "layer": 2,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_30_eight-TAI8.flac",
+    "blob": "2ad4202656aec702a69f5363e6d94ec91ff63a7e",
+    "bytes": 105330,
+    "kind": "kick",
+    "category": "strike",
+    "mic": "in",
+    "layer": 3,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_10_two-G937.flac",
+    "blob": "17e5d8cf6a57ef34c4fc6fa1c22756ee3858cce2",
+    "bytes": 161027,
+    "kind": "kick",
+    "category": "strike",
+    "mic": "OH",
+    "layer": 1,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_20_three-MUX6.flac",
+    "blob": "949ef17914aee8d80bd58071734f82abb3982514",
+    "bytes": 155890,
+    "kind": "kick",
+    "category": "strike",
+    "mic": "OH",
+    "layer": 2,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_40_five-3E31.flac",
+    "blob": "a1c471f358252559ec64504a3c5debd5272e798d",
+    "bytes": 191283,
+    "kind": "kick",
+    "category": "strike",
+    "mic": "OH",
+    "layer": 4,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_50_six-3GBT.flac",
+    "blob": "401e616ee582e5cafca516e2eeddcaf82b22cebc",
+    "bytes": 223502,
+    "kind": "kick",
+    "category": "strike",
+    "mic": "OH",
+    "layer": 5,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_10_one-NDOX.flac",
+    "blob": "ad5977fe31d3e74c6457b289f7530d615fa23f34",
+    "bytes": 113962,
+    "kind": "snare",
+    "category": "snare1",
+    "mic": "top1",
+    "layer": 1,
+    "velocity": "low"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_10_two-QJ6N.flac",
+    "blob": "8855198b8c583dff3978c529853d2f2c6270cfe5",
+    "bytes": 112749,
+    "kind": "snare",
+    "category": "snare1",
+    "mic": "top1",
+    "layer": 1,
+    "velocity": "low"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_20_three-K3EQ.flac",
+    "blob": "0d918710a8aed604b1cdf82f7ab8858898d054d9",
+    "bytes": 136995,
+    "kind": "snare",
+    "category": "snare1",
+    "mic": "top1",
+    "layer": 2,
+    "velocity": "low"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_30_five-X41L.flac",
+    "blob": "751e9dfc09eee34792bc0b09d45d842bf8c67349",
+    "bytes": 136733,
+    "kind": "snare",
+    "category": "snare1",
+    "mic": "top1",
+    "layer": 3,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_40_seven-UCOR.flac",
+    "blob": "f1a755d3d416090ee386db0ea5c98392b88eac05",
+    "bytes": 171094,
+    "kind": "snare",
+    "category": "snare1",
+    "mic": "top1",
+    "layer": 4,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_50_eight-QA94.flac",
+    "blob": "47b901e3983759619c5d7c0b61a25bee0fcf2078",
+    "bytes": 170182,
+    "kind": "snare",
+    "category": "snare1",
+    "mic": "top1",
+    "layer": 5,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_10_four-727O.flac",
+    "blob": "24e177a9e3a410269346bc572b1b893a5e9c57d6",
+    "bytes": 190127,
+    "kind": "snare",
+    "category": "snare1",
+    "mic": "OH",
+    "layer": 1,
+    "velocity": "low"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_20_six-LPM8.flac",
+    "blob": "7b71ffb4d629f8f40f8e959291d728cca3a4e601",
+    "bytes": 228186,
+    "kind": "snare",
+    "category": "snare1",
+    "mic": "OH",
+    "layer": 2,
+    "velocity": "low"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_30_nine-84V8.flac",
+    "blob": "5092a384ea35accb4ed01cc8682972bd42900e04",
+    "bytes": 236260,
+    "kind": "snare",
+    "category": "snare1",
+    "mic": "OH",
+    "layer": 3,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_50_ten-CFUH.flac",
+    "blob": "1b70764fe7232b5e92cb0519a7c534fc7079be97",
+    "bytes": 286296,
+    "kind": "snare",
+    "category": "snare1",
+    "mic": "OH",
+    "layer": 5,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_10_one-1IJA.flac",
+    "blob": "1e68c945a7578d5e0585620ba001a0f2f72a6c60",
+    "bytes": 98156,
+    "kind": "snare",
+    "category": "snare2",
+    "mic": "top1",
+    "layer": 1,
+    "velocity": "low"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_20_two-R6BP.flac",
+    "blob": "8285920292b0fd224207ebd0f9b4f02a2afecbbf",
+    "bytes": 112603,
+    "kind": "snare",
+    "category": "snare2",
+    "mic": "top1",
+    "layer": 2,
+    "velocity": "low"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_10_three-OT5B.flac",
+    "blob": "a9d0db003f4d117bfe2ffad61454fc0b451bd453",
+    "bytes": 97854,
+    "kind": "snare",
+    "category": "snare2",
+    "mic": "top1",
+    "layer": 1,
+    "velocity": "low"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_20_four-9NGO.flac",
+    "blob": "19526801fcf1fdb6bcb635fc45815be58e9f41d6",
+    "bytes": 114103,
+    "kind": "snare",
+    "category": "snare2",
+    "mic": "top1",
+    "layer": 2,
+    "velocity": "low"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_30_six-ZE2R.flac",
+    "blob": "9fd35ece0f8ee1d25a89d0ffe30833582c644e22",
+    "bytes": 116621,
+    "kind": "snare",
+    "category": "snare2",
+    "mic": "top1",
+    "layer": 3,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_40_nine-RYOI.flac",
+    "blob": "cce01ddc360ba578edcafc5c1a6e34dffe443702",
+    "bytes": 129344,
+    "kind": "snare",
+    "category": "snare2",
+    "mic": "top1",
+    "layer": 4,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_20_five-FT60.flac",
+    "blob": "6e91e6aa1cc77c64fd8f02cc11f792e78e15d062",
+    "bytes": 237541,
+    "kind": "snare",
+    "category": "snare2",
+    "mic": "OH",
+    "layer": 2,
+    "velocity": "low"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_50_six-V258.flac",
+    "blob": "58607aebeaf31b7e915fdb31b7ea8a3a11d2ddda",
+    "bytes": 244149,
+    "kind": "snare",
+    "category": "snare2",
+    "mic": "OH",
+    "layer": 5,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_10_seven-THB7.flac",
+    "blob": "684364f5ab84430d9d72bf9ed658e2f353b89b49",
+    "bytes": 193747,
+    "kind": "snare",
+    "category": "snare2",
+    "mic": "OH",
+    "layer": 1,
+    "velocity": "low"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_50_nine-ONT1.flac",
+    "blob": "f28053c3fffce1c2dbf2d122dc04709b374b555f",
+    "bytes": 254175,
+    "kind": "snare",
+    "category": "snare2",
+    "mic": "OH",
+    "layer": 5,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/HatMic_A2_10_one-7G28.flac",
+    "blob": "f600dc6dc9cc2bb00fe773b9d373af28516f2e44",
+    "bytes": 88416,
+    "kind": "cymbals",
+    "category": "closed",
+    "mic": "hat",
+    "layer": 1,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/HatMic_A2_20_four-FKAB.flac",
+    "blob": "d1cc98cfe94729c4a3b5c60494fdb860c38410c7",
+    "bytes": 87424,
+    "kind": "cymbals",
+    "category": "closed",
+    "mic": "hat",
+    "layer": 2,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/HatMic_A2_30_five-2205.flac",
+    "blob": "7f16cc9e206cb3dd8d4e9c0e8144a53449680777",
+    "bytes": 75268,
+    "kind": "cymbals",
+    "category": "closed",
+    "mic": "hat",
+    "layer": 3,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/OH_A2_20_three-7UNY.flac",
+    "blob": "4f64e525916175a3d966d0e0d5d43afd9cb191c2",
+    "bytes": 154807,
+    "kind": "cymbals",
+    "category": "closed",
+    "mic": "OH",
+    "layer": 2,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/OH_A2_10_seven-V6XG.flac",
+    "blob": "ad91e022388d1277cf41d315ac41d1ad8db15a0f",
+    "bytes": 159684,
+    "kind": "cymbals",
+    "category": "closed",
+    "mic": "OH",
+    "layer": 1,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/OH_A2_30_eight-V1Q2.flac",
+    "blob": "8c85bfb4b73fdf1c2e0c529be3c73944dd231bd3",
+    "bytes": 134907,
+    "kind": "cymbals",
+    "category": "closed",
+    "mic": "OH",
+    "layer": 3,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/HatMic_F2_10_two-LV3M.flac",
+    "blob": "4417aed7d7ceb7846986735d45c9bd3b1439122b",
+    "bytes": 356631,
+    "kind": "cymbals",
+    "category": "open",
+    "mic": "hat",
+    "layer": 1,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/HatMic_F2_20_three-D768.flac",
+    "blob": "b214af03861e179d5da068531704c8c5376a829f",
+    "bytes": 383832,
+    "kind": "cymbals",
+    "category": "open",
+    "mic": "hat",
+    "layer": 2,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/OH_F2_30_four-VQBK.flac",
+    "blob": "ee43b76e70bfe5a00960d2af9f50cf6b7154ffe2",
+    "bytes": 607424,
+    "kind": "cymbals",
+    "category": "open",
+    "mic": "OH",
+    "layer": 3,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/OH_F2_10_seven-9W3P.flac",
+    "blob": "9e320590cb3eec7898db8b2e497591bd1bf99af5",
+    "bytes": 572673,
+    "kind": "cymbals",
+    "category": "open",
+    "mic": "OH",
+    "layer": 1,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/OH_F2_20_nine-TXNU.flac",
+    "blob": "df632f27dffc1f1fadf75cb176a0b3a63bd20ee7",
+    "bytes": 661005,
+    "kind": "cymbals",
+    "category": "open",
+    "mic": "OH",
+    "layer": 2,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/OH_D3_10_one-KXMA.flac",
+    "blob": "0c0d844ec10d3bf6351cac2e5186a0dec13ef672",
+    "bytes": 1039354,
+    "kind": "cymbals",
+    "category": "ride",
+    "mic": "OH",
+    "layer": 1,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/OH_D3_20_two-XGZR.flac",
+    "blob": "9f5a2dc69d92e4aae6b159d0cdf53e771a092802",
+    "bytes": 1103208,
+    "kind": "cymbals",
+    "category": "ride",
+    "mic": "OH",
+    "layer": 2,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/OH_D3_30_four-SKCX.flac",
+    "blob": "4a2578b87778171e4bf8d692d872d0ec3ff9a3e4",
+    "bytes": 1359583,
+    "kind": "cymbals",
+    "category": "ride",
+    "mic": "OH",
+    "layer": 3,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/OH_D3_10_seven-4M3C.flac",
+    "blob": "4ac45ac2799eec1d39206176680c0d07996340b5",
+    "bytes": 1041413,
+    "kind": "cymbals",
+    "category": "ride",
+    "mic": "OH",
+    "layer": 1,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/OH_D3_20_ten-ERUM.flac",
+    "blob": "5c2bfd66562cfed486f5cc36d9d54c8d73cd75dc",
+    "bytes": 1108017,
+    "kind": "cymbals",
+    "category": "ride",
+    "mic": "OH",
+    "layer": 2,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/OH_D3_10_one-H2DR.flac",
+    "blob": "765988ea08efa7c66740a59f6cb7fc543cdc57fb",
+    "bytes": 726190,
+    "kind": "cymbals",
+    "category": "crash",
+    "mic": "OH",
+    "layer": 1,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/OH_D3_20_three-GDS3.flac",
+    "blob": "6ef0e74c3227669bd8aa4557254ad7116411ff77",
+    "bytes": 797307,
+    "kind": "cymbals",
+    "category": "crash",
+    "mic": "OH",
+    "layer": 2,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/OH_D3_30_five-LHYA.flac",
+    "blob": "fb999aad7193ae86c770a5cd241706f095e786a4",
+    "bytes": 733779,
+    "kind": "cymbals",
+    "category": "crash",
+    "mic": "OH",
+    "layer": 3,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/OH_D3_10_ten-GKCU.flac",
+    "blob": "dff8058b9cd69d67d941e281cbd2fcbaa1354289",
+    "bytes": 717858,
+    "kind": "cymbals",
+    "category": "crash",
+    "mic": "OH",
+    "layer": 1,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/OH_D3_30_one-IDJL.flac",
+    "blob": "2461c7c7651a7ebd6776aeffbb1aa419dbd029d3",
+    "bytes": 702495,
+    "kind": "cymbals",
+    "category": "china",
+    "mic": "OH",
+    "layer": 3,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/OH_D3_20_three-YZGX.flac",
+    "blob": "c8b90ee8bf5cf5823d80327a9a8dcdd8156aebdc",
+    "bytes": 696003,
+    "kind": "cymbals",
+    "category": "china",
+    "mic": "OH",
+    "layer": 2,
+    "velocity": "other"
+   },
+   {
+    "path": "Wilkinson Audio/Naked Drums/Samples/OH_D3_10_nine-OYJM.flac",
+    "blob": "4067a27287d7cbb473bdb076d01da1c97a3dc2d7",
+    "bytes": 685996,
+    "kind": "cymbals",
+    "category": "china",
+    "mic": "OH",
+    "layer": 1,
+    "velocity": "other"
+   }
+  ]
+ },
+ "drs": {
+  "repo": "sfzinstruments/DrumGizmo.DRSKit",
+  "revision": "b01448990a31f722542f1812e56159a97a6a2a82",
+  "fold": "blind",
+  "license": "CC-BY-4.0",
+  "notice": "LICENSE",
+  "licenseGit": "da6ab6cc8f333d7e89a99812866df8f24374d47c",
+  "items": [
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Snare/1-Snare-Snare_top.flac",
+    "blob": "240fa795b9dc3a34fe3f6221f37e6d5d39c5f011",
+    "bytes": 15961,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "Snare_top",
+    "layer": 1,
+    "velocity": "low"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Snare/3-Snare-Snare_top.flac",
+    "blob": "2f3dfe628236940a6646bbb113fd10c5d76acf93",
+    "bytes": 17375,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "Snare_top",
+    "layer": 1,
+    "velocity": "low"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Snare/7-Snare-Snare_top.flac",
+    "blob": "a653755e587f9e8f69963e18b7c2efb66bb0453c",
+    "bytes": 20085,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "Snare_top",
+    "layer": 2,
+    "velocity": "low"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Snare/12-Snare-Snare_top.flac",
+    "blob": "6506f96374a974c7b83e5acd18fcc49e928c4104",
+    "bytes": 21856,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "Snare_top",
+    "layer": 2,
+    "velocity": "low"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Snare/15-Snare-Snare_top.flac",
+    "blob": "358d3b04f4cc51a2ba0aeea2d18c9c6d5d43fc0a",
+    "bytes": 26310,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "Snare_top",
+    "layer": 3,
+    "velocity": "other"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Snare/19-Snare-Snare_top.flac",
+    "blob": "d53d9d5694aefd805ea10941dfc83c569eb26b61",
+    "bytes": 27424,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "Snare_top",
+    "layer": 3,
+    "velocity": "other"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Snare/23-Snare-Snare_top.flac",
+    "blob": "de1490a0c9aa7be12c703b1101039e494e4aa6af",
+    "bytes": 27947,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "Snare_top",
+    "layer": 4,
+    "velocity": "other"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Snare/29-Snare-Snare_top.flac",
+    "blob": "b0114c872679682600e60dc05768b0cb59bf2edd",
+    "bytes": 31886,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "Snare_top",
+    "layer": 5,
+    "velocity": "other"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Snare/33-Snare-Snare_top.flac",
+    "blob": "3fab2ddc945954427f9999cdabd218b0ef48b543",
+    "bytes": 43085,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "Snare_top",
+    "layer": 6,
+    "velocity": "other"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Snare/39-Snare-Snare_top.flac",
+    "blob": "52f3593b3ab7f04a6d98c48379544e07e8299c29",
+    "bytes": 46468,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "Snare_top",
+    "layer": 7,
+    "velocity": "other"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Snare/47-Snare-Snare_top.flac",
+    "blob": "e853ab74705bd11e226ebafedf4ae45a9ed361e4",
+    "bytes": 47785,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "Snare_top",
+    "layer": 8,
+    "velocity": "other"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Snare/5-Snare-OHL.flac",
+    "blob": "50fdcbafa910b9fae174e3698420a8e9df7f8473",
+    "bytes": 20980,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "OHL",
+    "layer": 1,
+    "velocity": "low"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Snare/8-Snare-OHL.flac",
+    "blob": "ec7bb944090e79beeb211faaeeaff32799207227",
+    "bytes": 22467,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "OHL",
+    "layer": 2,
+    "velocity": "low"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Snare/16-Snare-OHL.flac",
+    "blob": "13b08759989bf86c4c5ebbaed033870935b8cd9f",
+    "bytes": 30048,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "OHL",
+    "layer": 3,
+    "velocity": "other"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Snare/28-Snare-OHL.flac",
+    "blob": "54f63f63d1b9009937f18b03f6b48e545548ce3b",
+    "bytes": 34065,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "OHL",
+    "layer": 5,
+    "velocity": "other"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Snare/43-Snare-OHL.flac",
+    "blob": "9ae235c3b30195606000b26fa7395f041d2b3a6c",
+    "bytes": 53819,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "OHL",
+    "layer": 8,
+    "velocity": "other"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Kdrum_with_contact/2-Kdrum_with_contact-Kdrum_front.flac",
+    "blob": "b5656d596a9149a8954a1273598490fdd1536068",
+    "bytes": 52674,
+    "kind": "kick",
+    "category": "Kdrum_with_contact",
+    "mic": "Kdrum_front",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Kdrum_with_contact/7-Kdrum_with_contact-Kdrum_front.flac",
+    "blob": "3e10eeec510db19a35a2d7a5316d562e469f929b",
+    "bytes": 49721,
+    "kind": "kick",
+    "category": "Kdrum_with_contact",
+    "mic": "Kdrum_front",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Kdrum_with_contact/12-Kdrum_with_contact-Kdrum_front.flac",
+    "blob": "59df42c56afcf5566c3313aa920f75df97792962",
+    "bytes": 50839,
+    "kind": "kick",
+    "category": "Kdrum_with_contact",
+    "mic": "Kdrum_front",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Kdrum_with_contact/17-Kdrum_with_contact-Kdrum_front.flac",
+    "blob": "26045aa429acaea9b32d6ccc48ae0ae4e6073ab2",
+    "bytes": 31128,
+    "kind": "kick",
+    "category": "Kdrum_with_contact",
+    "mic": "Kdrum_front",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Kdrum_with_contact/21-Kdrum_with_contact-Kdrum_front.flac",
+    "blob": "5cd19de43471204c352ea25995b7b12cc30dce73",
+    "bytes": 50070,
+    "kind": "kick",
+    "category": "Kdrum_with_contact",
+    "mic": "Kdrum_front",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Kdrum_without_contact/1-Kdrum_without_contact-Kdrum_front.flac",
+    "blob": "0791a8c0c9c902efcc3eb7c8f48d699ed7e2ef75",
+    "bytes": 72179,
+    "kind": "kick",
+    "category": "Kdrum_without_contact",
+    "mic": "Kdrum_front",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Kdrum_without_contact/6-Kdrum_without_contact-Kdrum_front.flac",
+    "blob": "afd6b02ec4d059e520f9fc2972608e88943b9713",
+    "bytes": 96452,
+    "kind": "kick",
+    "category": "Kdrum_without_contact",
+    "mic": "Kdrum_front",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Kdrum_without_contact/9-Kdrum_without_contact-Kdrum_front.flac",
+    "blob": "44a45c5d905f53b93715ffd1534fa1c53bc771f9",
+    "bytes": 75364,
+    "kind": "kick",
+    "category": "Kdrum_without_contact",
+    "mic": "Kdrum_front",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Kdrum_without_contact/16-Kdrum_without_contact-Kdrum_front.flac",
+    "blob": "f7a5f574f3209fc07720932ea038c7a98048a6d5",
+    "bytes": 116746,
+    "kind": "kick",
+    "category": "Kdrum_without_contact",
+    "mic": "Kdrum_front",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Kdrum_without_contact/23-Kdrum_without_contact-Kdrum_front.flac",
+    "blob": "72a3dc0ba61d67d2c52e49813ac5896361e824d6",
+    "bytes": 117531,
+    "kind": "kick",
+    "category": "Kdrum_without_contact",
+    "mic": "Kdrum_front",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Hihat_closed/2-Hihat_closed-OHL.flac",
+    "blob": "b5cae1db9e2f49e5d3a3ad24351a661e00c2f9d8",
+    "bytes": 11599,
+    "kind": "cymbals",
+    "category": "closed",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Hihat_closed/4-Hihat_closed-OHL.flac",
+    "blob": "b62219428653a15468d6fe5f1f486ad5dcd84573",
+    "bytes": 15311,
+    "kind": "cymbals",
+    "category": "closed",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Hihat_closed/7-Hihat_closed-Hihat.flac",
+    "blob": "e2a589de100c1c56208a6d8c5057bde61bf67f37",
+    "bytes": 28408,
+    "kind": "cymbals",
+    "category": "closed",
+    "mic": "Hihat",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Hihat_closed/10-Hihat_closed-OHL.flac",
+    "blob": "cacd3da3197ef93e66a582558a6b6c8253920440",
+    "bytes": 28899,
+    "kind": "cymbals",
+    "category": "closed",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Hihat_closed/13-Hihat_closed-Hihat.flac",
+    "blob": "8470a8764987320b27888aa4e861986c3df0a073",
+    "bytes": 35355,
+    "kind": "cymbals",
+    "category": "closed",
+    "mic": "Hihat",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Hihat_open/2-Hihat_open-OHL.flac",
+    "blob": "fb2eef13a203a7d953af6107f60bc5d48a47b284",
+    "bytes": 258466,
+    "kind": "cymbals",
+    "category": "open",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Hihat_open/4-Hihat_open-OHL.flac",
+    "blob": "171710ba895d9cb8d7cca5f837bde2eb6510e22b",
+    "bytes": 321136,
+    "kind": "cymbals",
+    "category": "open",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Hihat_open/7-Hihat_open-Hihat.flac",
+    "blob": "4b9ff7e5cc44a15979b5004086644dafe400a124",
+    "bytes": 433527,
+    "kind": "cymbals",
+    "category": "open",
+    "mic": "Hihat",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Hihat_open/10-Hihat_open-OHL.flac",
+    "blob": "7bb735354bf30ba700b76aa69dad999ff99f3f72",
+    "bytes": 460442,
+    "kind": "cymbals",
+    "category": "open",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Hihat_open/13-Hihat_open-Hihat.flac",
+    "blob": "7ef37ad0d3885e65fced04493d833056d988bb27",
+    "bytes": 573699,
+    "kind": "cymbals",
+    "category": "open",
+    "mic": "Hihat",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Ride_tip/2-Ride_tip-OHL.flac",
+    "blob": "91ace285747d3fec60ebfb37fb47f7aa4878e26e",
+    "bytes": 200610,
+    "kind": "cymbals",
+    "category": "ride",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Ride_tip/3-Ride_tip-OHL.flac",
+    "blob": "8b579ab7e008908b639f97453fb9011bf85b1d14",
+    "bytes": 194186,
+    "kind": "cymbals",
+    "category": "ride",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Ride_tip/6-Ride_tip-OHL.flac",
+    "blob": "41668df90a4c25b8b1d4ca2df7f6ebc34cd1f8b2",
+    "bytes": 289836,
+    "kind": "cymbals",
+    "category": "ride",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Ride_tip/9-Ride_tip-OHL.flac",
+    "blob": "c3e1b39316f43d4edce842118c76d61a6cdf1ac4",
+    "bytes": 363741,
+    "kind": "cymbals",
+    "category": "ride",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Crash_left_shank/2-Crash_left_shank-OHL.flac",
+    "blob": "94d93491f9e6041db82a1356aaef5417ed29ace1",
+    "bytes": 146993,
+    "kind": "cymbals",
+    "category": "crash",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Crash_left_shank/3-Crash_left_shank-OHL.flac",
+    "blob": "040a7c9210f957f62bf47402d24da52490f5ca61",
+    "bytes": 173776,
+    "kind": "cymbals",
+    "category": "crash",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Crash_left_shank/6-Crash_left_shank-OHL.flac",
+    "blob": "b99d403a62259f7b3aa850117439a1af217381e2",
+    "bytes": 275849,
+    "kind": "cymbals",
+    "category": "crash",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Crash_left_shank/9-Crash_left_shank-OHL.flac",
+    "blob": "e9af21cd42104a63d17819f9edd6d71f986d5aa3",
+    "bytes": 332002,
+    "kind": "cymbals",
+    "category": "crash",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Ride_shank_bell/2-Ride_shank_bell-OHL.flac",
+    "blob": "1c5c9c1bb33f5f65347605e9fe762475b6061a38",
+    "bytes": 233836,
+    "kind": "cymbals",
+    "category": "bell",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Ride_shank_bell/3-Ride_shank_bell-OHL.flac",
+    "blob": "5f2d9266da2b352d5d1ca26cf87d773aee9ebd8a",
+    "bytes": 213540,
+    "kind": "cymbals",
+    "category": "bell",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Ride_shank_bell/6-Ride_shank_bell-OHL.flac",
+    "blob": "a3976e9aa1f7b86923f9daa7502e50932698b53c",
+    "bytes": 296518,
+    "kind": "cymbals",
+    "category": "bell",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/DRSKit/Samples/Ride_shank_bell/9-Ride_shank_bell-OHL.flac",
+    "blob": "f8771e4d7ba46955bb995d9a71da4fa03a1d024f",
+    "bytes": 382114,
+    "kind": "cymbals",
+    "category": "bell",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   }
+  ]
+ },
+ "muldjord": {
+  "repo": "sfzinstruments/DrumGizmo.MuldjordKit",
+  "revision": "fc165714974aa843125ce88597f341b31376e1d5",
+  "fold": "blind",
+  "license": "CC-BY-4.0",
+  "notice": "LICENSE",
+  "licenseGit": "da6ab6cc8f333d7e89a99812866df8f24374d47c",
+  "items": [
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/Snare/1-Snare-Snare_top.flac",
+    "blob": "ec1792d338e473bb34b5c38d5b3ec8293cbd9204",
+    "bytes": 17072,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "Snare_top",
+    "layer": 1,
+    "velocity": "low"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/Snare/4-Snare-Snare_top.flac",
+    "blob": "2bc38c00800226f19b0300d8072c5bd31cdc6975",
+    "bytes": 19172,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "Snare_top",
+    "layer": 1,
+    "velocity": "low"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/Snare/8-Snare-Snare_top.flac",
+    "blob": "da6927b277a377d115d76a40ead01319b1465a47",
+    "bytes": 28024,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "Snare_top",
+    "layer": 1,
+    "velocity": "low"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/Snare/12-Snare-Snare_top.flac",
+    "blob": "bd55e3bb7401fb9b6514f0920e05a48b254c1fd6",
+    "bytes": 30341,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "Snare_top",
+    "layer": 2,
+    "velocity": "other"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/Snare/16-Snare-Snare_top.flac",
+    "blob": "f545e7f295e8eb5708f01d2e07b5e32d91efc8e6",
+    "bytes": 40109,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "Snare_top",
+    "layer": 2,
+    "velocity": "other"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/Snare/19-Snare-Snare_top.flac",
+    "blob": "1328f1b331e3808d81f95d864b1fd6aaf39ade52",
+    "bytes": 46588,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "Snare_top",
+    "layer": 2,
+    "velocity": "other"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/Snare/23-Snare-Snare_top.flac",
+    "blob": "a528d586f95b9a62755555e8d454a9aede784092",
+    "bytes": 44289,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "Snare_top",
+    "layer": 3,
+    "velocity": "other"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/Snare/29-Snare-Snare_top.flac",
+    "blob": "ea0576205049084a4a3564a240f8282ceb762672",
+    "bytes": 44061,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "Snare_top",
+    "layer": 3,
+    "velocity": "other"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/Snare/35-Snare-Snare_top.flac",
+    "blob": "0519a5155e6b6f70ae450d4443847fc4c56176e6",
+    "bytes": 41345,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "Snare_top",
+    "layer": 4,
+    "velocity": "other"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/Snare/41-Snare-Snare_top.flac",
+    "blob": "a4aa7afb9938ed46082e30de6061c2ddb417df48",
+    "bytes": 64579,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "Snare_top",
+    "layer": 4,
+    "velocity": "other"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/Snare/53-Snare-Snare_top.flac",
+    "blob": "b5228abea9875ebd2909e5b056dc71978c3e0cd5",
+    "bytes": 69627,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "Snare_top",
+    "layer": 5,
+    "velocity": "other"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/Snare/5-Snare-OHL.flac",
+    "blob": "caf857e556d69e164deb3bf7fba2afcbeda732ea",
+    "bytes": 14748,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "OHL",
+    "layer": 1,
+    "velocity": "low"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/Snare/8-Snare-OHL.flac",
+    "blob": "6a00ace4492b8b00538075a4f00452905f938098",
+    "bytes": 21644,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "OHL",
+    "layer": 1,
+    "velocity": "low"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/Snare/16-Snare-OHL.flac",
+    "blob": "a7b92c547d4a4913d2225cc6bd3f30b118f12d60",
+    "bytes": 30182,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "OHL",
+    "layer": 2,
+    "velocity": "other"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/Snare/28-Snare-OHL.flac",
+    "blob": "3cc64e031c467fa72a3af816d5c7df5998252fc5",
+    "bytes": 31845,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "OHL",
+    "layer": 3,
+    "velocity": "other"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/Snare/43-Snare-OHL.flac",
+    "blob": "97d2ced76f8a8a8f4dba867079fda04e9d31365a",
+    "bytes": 39092,
+    "kind": "snare",
+    "category": "Snare",
+    "mic": "OHL",
+    "layer": 4,
+    "velocity": "other"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/KdrumL/2-KdrumL-KdrumL.flac",
+    "blob": "2948215f70f2f4fe88842f1990722c0884d624cc",
+    "bytes": 18366,
+    "kind": "kick",
+    "category": "KdrumL",
+    "mic": "KdrumL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/KdrumL/7-KdrumL-KdrumL.flac",
+    "blob": "0ad7d899f71e9e721bfbe95ae78c6208d8c9c811",
+    "bytes": 32118,
+    "kind": "kick",
+    "category": "KdrumL",
+    "mic": "KdrumL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/KdrumL/12-KdrumL-KdrumL.flac",
+    "blob": "ab4c18333fcc35aa9bf800d44ac78a47c4ab0948",
+    "bytes": 40878,
+    "kind": "kick",
+    "category": "KdrumL",
+    "mic": "KdrumL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/KdrumL/17-KdrumL-KdrumL.flac",
+    "blob": "ebd8b7e9a5dcd25d224efa59ad301e48152b964f",
+    "bytes": 33657,
+    "kind": "kick",
+    "category": "KdrumL",
+    "mic": "KdrumL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/KdrumL/21-KdrumL-KdrumL.flac",
+    "blob": "9b17ae8077335cd1fe18f60dc0e3874afae49f51",
+    "bytes": 29528,
+    "kind": "kick",
+    "category": "KdrumL",
+    "mic": "KdrumL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/KdrumR/1-KdrumR-KdrumR.flac",
+    "blob": "6f0e110ccb12b2b134bcbb4128fdf321dd7ffb9a",
+    "bytes": 18352,
+    "kind": "kick",
+    "category": "KdrumR",
+    "mic": "KdrumR",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/KdrumR/6-KdrumR-KdrumR.flac",
+    "blob": "c2da2f94a7e173770297cd8b8c1973920201c9f5",
+    "bytes": 42910,
+    "kind": "kick",
+    "category": "KdrumR",
+    "mic": "KdrumR",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/KdrumR/9-KdrumR-KdrumR.flac",
+    "blob": "d9b37eaaea3459f3e2bb0a81325f84fde1c0ac85",
+    "bytes": 40610,
+    "kind": "kick",
+    "category": "KdrumR",
+    "mic": "KdrumR",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/KdrumR/16-KdrumR-KdrumR.flac",
+    "blob": "7b6a89d0dfc6a839bc8543c56c690aac5bb8e898",
+    "bytes": 24773,
+    "kind": "kick",
+    "category": "KdrumR",
+    "mic": "KdrumR",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/KdrumR/23-KdrumR-KdrumR.flac",
+    "blob": "bd02da9e6337a8e0df2f9f9a5d41d1ae7d3815d1",
+    "bytes": 39484,
+    "kind": "kick",
+    "category": "KdrumR",
+    "mic": "KdrumR",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/HihatClosed/2-HihatClosed-OHL.flac",
+    "blob": "3801ca44609d21eb6f92a3ea8c61ef92c7118fea",
+    "bytes": 14185,
+    "kind": "cymbals",
+    "category": "closed",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/HihatClosed/4-HihatClosed-OHL.flac",
+    "blob": "39159a4ef8b446d7921346ed6c40300be434abc0",
+    "bytes": 17578,
+    "kind": "cymbals",
+    "category": "closed",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/HihatClosed/7-HihatClosed-Hihat.flac",
+    "blob": "ec316c17d7129faa7070f4f107047fdbd70c782f",
+    "bytes": 21060,
+    "kind": "cymbals",
+    "category": "closed",
+    "mic": "Hihat",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/HihatClosed/10-HihatClosed-OHL.flac",
+    "blob": "801b7140118ef1cf77990718c6fa3aa793f969f3",
+    "bytes": 28297,
+    "kind": "cymbals",
+    "category": "closed",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/HihatClosed/13-HihatClosed-Hihat.flac",
+    "blob": "9a90a8ed10c1ff29d8dfd5a0ff0db43d299d319f",
+    "bytes": 30211,
+    "kind": "cymbals",
+    "category": "closed",
+    "mic": "Hihat",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/HihatOpen/2-HihatOpen-OHL.flac",
+    "blob": "f51b080da7b89cae9272edbd559e5027604bb2fb",
+    "bytes": 48788,
+    "kind": "cymbals",
+    "category": "open",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/HihatOpen/4-HihatOpen-OHL.flac",
+    "blob": "2f8c94c42bc0bbd012af7b8b3823c505f454532b",
+    "bytes": 61743,
+    "kind": "cymbals",
+    "category": "open",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/HihatOpen/7-HihatOpen-Hihat.flac",
+    "blob": "cd742f950909175f43c1d6fb195536a617e74ae3",
+    "bytes": 86909,
+    "kind": "cymbals",
+    "category": "open",
+    "mic": "Hihat",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/HihatOpen/10-HihatOpen-OHL.flac",
+    "blob": "8624fa440f6d2eb3ce6649f8455430774004a6f9",
+    "bytes": 80840,
+    "kind": "cymbals",
+    "category": "open",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/HihatOpen/13-HihatOpen-Hihat.flac",
+    "blob": "1d7dd8d9f93d9c7977564cd22990412cb4ed0ca0",
+    "bytes": 109121,
+    "kind": "cymbals",
+    "category": "open",
+    "mic": "Hihat",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/RideL/2-RideL-OHL.flac",
+    "blob": "e2befc98b1d69555c1ceafc21bdf7f418c6c9e61",
+    "bytes": 366384,
+    "kind": "cymbals",
+    "category": "ride",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/RideL/3-RideL-OHL.flac",
+    "blob": "06e8e7a6879d80f0dca216c65ff8a3a2c973b18f",
+    "bytes": 353580,
+    "kind": "cymbals",
+    "category": "ride",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/RideL/6-RideL-OHL.flac",
+    "blob": "1e9243e3d5138785cec380a832804cf260bbd472",
+    "bytes": 423763,
+    "kind": "cymbals",
+    "category": "ride",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/RideL/9-RideL-OHL.flac",
+    "blob": "6495405fd5a17f1afb7bea5cfba7126c9e0fe79e",
+    "bytes": 467612,
+    "kind": "cymbals",
+    "category": "ride",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/CrashR/2-CrashR-OHL.flac",
+    "blob": "8d242531e8721c5284773f6d54cf51e1a100298e",
+    "bytes": 264434,
+    "kind": "cymbals",
+    "category": "crash",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/CrashR/3-CrashR-OHL.flac",
+    "blob": "cc6dfaf21f925ad5b4d599f04d5618d69e5287ac",
+    "bytes": 270729,
+    "kind": "cymbals",
+    "category": "crash",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/CrashR/6-CrashR-OHL.flac",
+    "blob": "ee7a2312801e94b7dce43ce7a750e31599e35e94",
+    "bytes": 299720,
+    "kind": "cymbals",
+    "category": "crash",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/CrashR/9-CrashR-OHL.flac",
+    "blob": "6a04125edc05cab15549032b0cfbb8cfa3447c92",
+    "bytes": 317978,
+    "kind": "cymbals",
+    "category": "crash",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/China/2-China-OHL.flac",
+    "blob": "732d916cd12622a9bdc7767875a9d9640d55618a",
+    "bytes": 202730,
+    "kind": "cymbals",
+    "category": "china",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/China/3-China-OHL.flac",
+    "blob": "2c9eaa8cdd877f11a62c869b253b33ff039665cc",
+    "bytes": 214043,
+    "kind": "cymbals",
+    "category": "china",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/China/6-China-OHL.flac",
+    "blob": "ef5ed5994fda7b951a7df4cd0c43621f58b1e7a5",
+    "bytes": 197552,
+    "kind": "cymbals",
+    "category": "china",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "DrumGizmo/MuldjordKit/Samples/China/9-China-OHL.flac",
+    "blob": "93c9a3fd3cb638d0cb72b6e6cea00372a474e46c",
+    "bytes": 241720,
+    "kind": "cymbals",
+    "category": "china",
+    "mic": "OHL",
+    "layer": null,
+    "velocity": "unknown"
+   }
+  ]
+ },
+ "fashion": {
+  "repo": "sfzinstruments/karoryfer.fashionbass",
+  "revision": "0703973b300a6bacb837602be9b588ab64732a72",
+  "fold": "validation",
+  "license": "CC0-1.0",
+  "notice": "LICENSE",
+  "licenseGit": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+  "items": [
+   {
+    "path": "notes/a0_f_rr1.wav",
+    "blob": "0948bb831df3bef37291e9b61647d80009f388ae",
+    "bytes": 1160434,
+    "kind": "bass",
+    "category": "pluck",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "notes/ab1_f_rr1.wav",
+    "blob": "93fcd7b24e271627192b67d164364ba3cffd067f",
+    "bytes": 1160434,
+    "kind": "bass",
+    "category": "pluck",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "notes/ab2_f_rr1.wav",
+    "blob": "952b545fb15f84e5a5cff31e8a34f2071cf6177b",
+    "bytes": 1160432,
+    "kind": "bass",
+    "category": "pluck",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "notes/b1_f_rr1.wav",
+    "blob": "7d05b99c0db3fcbe2b63180b31f85f24c29271f5",
+    "bytes": 1160434,
+    "kind": "bass",
+    "category": "pluck",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "notes/b2_f_rr1.wav",
+    "blob": "01aeaa957653f63c355f2bf308dee0a69f68486d",
+    "bytes": 1160434,
+    "kind": "bass",
+    "category": "pluck",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "notes/c1_f_rr1.wav",
+    "blob": "0639a1134b451027534e4f54307f95ae6b808943",
+    "bytes": 1160434,
+    "kind": "bass",
+    "category": "pluck",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "notes/c1_p_rr2.wav",
+    "blob": "f6255a2af7189414a8b1a8ef145d91c7991d3925",
+    "bytes": 1160434,
+    "kind": "bass",
+    "category": "pluck",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "notes/d1_p_rr2.wav",
+    "blob": "c90dae8063283e309edc715a87cce70c22bfb3de",
+    "bytes": 1160432,
+    "kind": "bass",
+    "category": "pluck",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "notes/d2_p_rr2.wav",
+    "blob": "87a488ec0bd50be627be897471f85f988a0e1e1d",
+    "bytes": 1160434,
+    "kind": "bass",
+    "category": "pluck",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "notes/f1_p_rr2.wav",
+    "blob": "e9154f29b311d41d158813152f6cce65dd6e2dec",
+    "bytes": 1160434,
+    "kind": "bass",
+    "category": "pluck",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "notes/f2_p_rr2.wav",
+    "blob": "af66bbb528092d070addc0d0d3429b5ee4a89852",
+    "bytes": 1160434,
+    "kind": "bass",
+    "category": "pluck",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "notes/gb0_p_rr2.wav",
+    "blob": "4ff22294a0a7f667c9e3ed2a4c184fa4ffe4375e",
+    "bytes": 1160434,
+    "kind": "bass",
+    "category": "pluck",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   }
+  ]
+ },
+ "growly": {
+  "repo": "sfzinstruments/karoryfer.growlybass",
+  "revision": "4f483268fc66b5a6d5781d421c0d11b8d08d3fc6",
+  "fold": "blind",
+  "license": "CC0-1.0",
+  "notice": "LICENSE",
+  "licenseGit": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+  "items": [
+   {
+    "path": "staccato/a2_staccato_rr1.wav",
+    "blob": "f964fb6269d7d74b17a302ab9ad4adc3ddb26b32",
+    "bytes": 59828,
+    "kind": "bass",
+    "category": "short",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "staccato/c3_staccato_rr1.wav",
+    "blob": "219a86c660afa3a5e38b2e9b3b9c770853e8a6cd",
+    "bytes": 59828,
+    "kind": "bass",
+    "category": "short",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "staccato/e2_staccato_rr1.wav",
+    "blob": "61fd450986dae75feba81890683078059f6b1700",
+    "bytes": 71232,
+    "kind": "bass",
+    "category": "short",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "staccato/eb3_staccato_rr3.wav",
+    "blob": "79e14e02777d5dfc2f49d40aac7fe15ca34bc782",
+    "bytes": 59830,
+    "kind": "bass",
+    "category": "short",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "staccato/gb3_staccato_rr3.wav",
+    "blob": "50f94a263036af6d5b17ebc7dd54e12ca9f91f7e",
+    "bytes": 59830,
+    "kind": "bass",
+    "category": "short",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "sustain/a2_f_rr1.wav",
+    "blob": "a5e573691aa06ac30c21544374a46037c4ef28a4",
+    "bytes": 796606,
+    "kind": "bass",
+    "category": "pluck",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "sustain/a3_ff_rr1.wav",
+    "blob": "9dbf24b71c3564c4336ca2182deca9ff794595f7",
+    "bytes": 796608,
+    "kind": "bass",
+    "category": "pluck",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "sustain/c3_p_rr4.wav",
+    "blob": "c28b50d62d63d0323f54023a58339f6e8a0470ba",
+    "bytes": 796606,
+    "kind": "bass",
+    "category": "pluck",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "sustain/e2_f_rr1.wav",
+    "blob": "6ce5f45b31802bedd9f8271dd8b4a6328297677c",
+    "bytes": 796608,
+    "kind": "bass",
+    "category": "pluck",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "sustain/eb3_ff_rr1.wav",
+    "blob": "0cfd1265b54e7928e463eb68a4f1275c874d1661",
+    "bytes": 796608,
+    "kind": "bass",
+    "category": "pluck",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "sustain/gb2_p_rr1.wav",
+    "blob": "30c6a7858951994e3c3d882e242243af9e3c67aa",
+    "bytes": 796608,
+    "kind": "bass",
+    "category": "pluck",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "sustain/gb3_pp_rr4.wav",
+    "blob": "857c63dcc6150ea15460f8c0eb835e059da024c6",
+    "bytes": 796608,
+    "kind": "bass",
+    "category": "pluck",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   }
+  ]
+ },
+ "erhu": {
+  "repo": "sfzinstruments/aliexpress-erhu",
+  "revision": "6615047b2fd06126877483e97b8bb4af9d00b080",
+  "fold": "blind",
+  "license": "CC0-1.0",
+  "notice": "LICENSE",
+  "licenseGit": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+  "items": [
+   {
+    "path": "Samples/stac/erhu_a5_stac_rr1.wav",
+    "blob": "1501efcca86137b0a93296101e4aa9db0930e824",
+    "bytes": 217994,
+    "kind": "strings",
+    "category": "short",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "Samples/stac/erhu_b5_stac_rr1.wav",
+    "blob": "3c0a55f3218f422166a7caa6e07719aaeea667cc",
+    "bytes": 222602,
+    "kind": "strings",
+    "category": "short",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "Samples/stac/erhu_d6_stac_rr1.wav",
+    "blob": "f211965e1593e6ca940fd40a95af38112ae58fc6",
+    "bytes": 239366,
+    "kind": "strings",
+    "category": "short",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "Samples/stac/erhu_e6_stac_rr4.wav",
+    "blob": "29d9ad2e21660f0e4632eb0fa28ba945cfc90be8",
+    "bytes": 230738,
+    "kind": "strings",
+    "category": "short",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "Samples/stac/erhu_f6_stac_rr4.wav",
+    "blob": "c095cc432f4edf1bd761d8071b7ad36d7e51868a",
+    "bytes": 185726,
+    "kind": "strings",
+    "category": "short",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "Samples/stac/erhu_gb6_stac_rr4.wav",
+    "blob": "c2bd04204d750f1dc97dc2f15701fc0f03601a95",
+    "bytes": 192032,
+    "kind": "strings",
+    "category": "short",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "Samples/sus/erhu_a5_sus_rr1.wav",
+    "blob": "45124f53edcef08c3f3f0e0fb9d6017fd8df9aea",
+    "bytes": 682592,
+    "kind": "strings",
+    "category": "bow",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "Samples/sus/erhu_bb5_sus_rr1.wav",
+    "blob": "264e8dd53d4414233d0fa7e2122bafd2d53e1f2e",
+    "bytes": 628568,
+    "kind": "strings",
+    "category": "bow",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "Samples/sus/erhu_e5_sus_rr1.wav",
+    "blob": "9423a87382a09e247af62b95620b9b418f42a262",
+    "bytes": 881684,
+    "kind": "strings",
+    "category": "bow",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "Samples/sus/erhu_f5_sus_rr2.wav",
+    "blob": "718bbfb9798ceacaa724df1c3211dd4b456bd034",
+    "bytes": 772034,
+    "kind": "strings",
+    "category": "bow",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "Samples/sus/erhu_gb6_sus_rr2.wav",
+    "blob": "e357d16b3dccc108cfbc81f05980dca0da378cca",
+    "bytes": 664682,
+    "kind": "strings",
+    "category": "bow",
+    "mic": "main",
+    "layer": null,
+    "velocity": "unknown"
+   }
+  ]
+ },
+ "osiris": {
+  "repo": "sfzinstruments/Osiris_Piano",
+  "revision": "18c6afccb60cff458edbf7c394571783e074e1e9",
+  "fold": "blind",
+  "license": "CC0-1.0",
+  "notice": "LICENSE",
+  "licenseGit": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+  "items": [
+   {
+    "path": "UC/A/Piano_UC_MicA_A0_vl1.flac",
+    "blob": "41767eced6cc98638e3d2c91dc91ff835d2bc197",
+    "bytes": 364739,
+    "kind": "piano",
+    "category": "piano",
+    "mic": "A",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "UC/A/Piano_UC_MicA_A3_vl2.flac",
+    "blob": "8541c5b546c19e256d53c5c83f799ace02e291d4",
+    "bytes": 357252,
+    "kind": "piano",
+    "category": "piano",
+    "mic": "A",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "UC/A/Piano_UC_MicA_B1_vl2.flac",
+    "blob": "bb9a2fae4260090ea81daee69547cbdb2e892859",
+    "bytes": 351889,
+    "kind": "piano",
+    "category": "piano",
+    "mic": "A",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "UC/A/Piano_UC_MicA_B5_vl2.flac",
+    "blob": "adcbe4113d959eb6339c18cf3619fa5e002b8b08",
+    "bytes": 96705,
+    "kind": "piano",
+    "category": "piano",
+    "mic": "A",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "UC/A/Piano_UC_MicA_C3_vl2.flac",
+    "blob": "c9303031ebe59df71355976ecbc802a077b459c2",
+    "bytes": 382878,
+    "kind": "piano",
+    "category": "piano",
+    "mic": "A",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "UC/A/Piano_UC_MicA_D1_vl1.flac",
+    "blob": "19d289db96608bbde5af90c6f7c59fb57939f757",
+    "bytes": 297574,
+    "kind": "piano",
+    "category": "piano",
+    "mic": "A",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "UC/A/Piano_UC_MicA_D5_vl1.flac",
+    "blob": "113d4a8716efea5920ac532bf91eae0b23e4f97e",
+    "bytes": 178224,
+    "kind": "piano",
+    "category": "piano",
+    "mic": "A",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "UC/A/Piano_UC_MicA_E2_vl2.flac",
+    "blob": "da2e4b32dc0d3632fe552553fa392e66a12ab423",
+    "bytes": 388737,
+    "kind": "piano",
+    "category": "piano",
+    "mic": "A",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "UC/A/Piano_UC_MicA_F0_vl2.flac",
+    "blob": "dc9ca9946754b89468d5e7210ceda68a699f25df",
+    "bytes": 380233,
+    "kind": "piano",
+    "category": "piano",
+    "mic": "A",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "UC/A/Piano_UC_MicA_F4_vl1.flac",
+    "blob": "1ff973fcf120a559247de00be1be9e8889aebba2",
+    "bytes": 169934,
+    "kind": "piano",
+    "category": "piano",
+    "mic": "A",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "UC/A/Piano_UC_MicA_G2_vl1.flac",
+    "blob": "19d0af8e2e6c6186d4e8327d14e4ce0b0e761ef0",
+    "bytes": 376127,
+    "kind": "piano",
+    "category": "piano",
+    "mic": "A",
+    "layer": null,
+    "velocity": "unknown"
+   },
+   {
+    "path": "UC/A/Piano_UC_MicA_G5_vl2.flac",
+    "blob": "bf90cde485ba2051285a03c13463d204d697a8c6",
+    "bytes": 126914,
+    "kind": "piano",
+    "category": "piano",
+    "mic": "A",
+    "layer": null,
+    "velocity": "unknown"
+   }
+  ]
+ }
+}
