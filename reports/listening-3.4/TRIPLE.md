@@ -153,3 +153,9 @@ The selected pair is `bx6_motion_protect` with `dye_normal_high`. It suppresses 
 Independent refitting of both heads produced byte-identical records and an identical complete [10,000-byte export](../../scripts/research/listening/triple/candidate.json). The first 6,358 binary bytes are the frozen model. The correction occupies 1,076 additional binary bytes and all 1,432 remaining serialized bytes. All 40 deliberate damage cases were rejected. A separate numerical implementation reproduced the exported decision on all 565,821 development scores with a maximum absolute difference of 2.34 × 10⁻¹⁵ or less. An 80-clip rehearsal used only development backgrounds.
 
 The [signed-off decision](../../scripts/research/listening/triple/DECISION6.json) pins inputs, source files, objectives and export before testing. Its SHA-256 is `c6435189b05571131ded37783100850c6a7a44061c4a4b1e572635b8a868f9cd`. The [transfer rules](../../scripts/research/listening/triple/TRANSFER.md) permit one detector against the control. The playable version stays frozen.
+
+### What happened after freezing
+
+The [one-time comparison](TRANSFER.md) found 73 of 384 complete triples on the two fresh kits, compared with 67 before. Snare, the least recovered instrument, improved from 157 to 160. Its lower 95% bound remained at zero. The active false-call count increased on both the 540 and the 1,080 historical panels. The [75-recording check](scores/VETO.md) improved by one false kick. Keep the 8,568-byte control. No post-test adjustment or deployment followed.
+
+[All numerical evidence](scores/README.md) · [Test panels](scores/TESTS.md) · [Public byte verification](../../scripts/research/listening/triple-report/README.md)

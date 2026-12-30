@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<title>Sundrift · Detector results</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#f4f6ff;--muted:#b1bbd1;--bg:#0b0f1d;--paper:#12192b;--stroke:#2c3650;--frost:#9eaaca;--wave:#67e7df;--amber:#ffca86;--warn:#ff9e9f;--fine:#83dec3}
+body{margin:0;background:radial-gradient(ellipse at 87% -12%,#273052 0,transparent 37rem),var(--bg);color:var(--ink);font:15px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums}
+main,footer{max-width:1180px;margin:auto;padding:0 28px}
+header{display:flex;align-items:center;justify-content:space-between;padding:27px 0 15px;gap:12px}
+.brand{font-size:23px;font-weight:900;letter-spacing:-.7px;font-style:italic;display:flex;gap:10px;align-items:center}
+.brand svg{height:30px;width:42px}
+.mini,.over{font-size:11.5px;font-weight:740;text-transform:uppercase;letter-spacing:1.55px;color:var(--muted)}
+.mini{display:flex;gap:9px;align-items:center}
+.mini:before{content:"";height:7px;width:7px;background:var(--wave);border-radius:100%}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,4.2vw,45px);line-height:1.1;letter-spacing:-1.55px;margin-bottom:12px}
+h2{font-size:22px;line-height:1.2;letter-spacing:-.44px}
+h3{font-size:17px}
+p{color:var(--muted);max-width:82ch}
+strong{color:var(--ink)}
+.decision{display:grid;grid-template-columns:1fr auto;align-items:center;gap:28px;padding:24px 0 27px}
+.badge{color:var(--amber);background:#292333;border-radius:22px;padding:8px 13px;font-size:13px;font-weight:700;display:inline-block}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding-top:6px;border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke);margin-bottom:20px}
+button,input,select{font:inherit;color:var(--ink);background:#182137;border:1px solid #394765;border-radius:9px;max-width:100%;padding:9px 13px;min-height:44px}
+button,select{cursor:pointer}
+button{font-weight:650}
+button:hover,select:hover{border-color:var(--wave)}
+button:disabled{opacity:.48;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--wave);outline-offset:3px}
+nav button{background:transparent;color:var(--muted);border-width:0 0 3px;border-radius:0;border-color:transparent;padding:10px 18px 13px}
+nav button[aria-pressed=true]{color:var(--wave);border-color:var(--wave)}
+main{padding-bottom:18px}
+.toolbar,.two,.legend,.footline,.pages{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.toolbar{margin:8px 0 18px;align-items:flex-end}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);min-width:0}
+label>select,label>input{font-size:15px;min-width:0}
+.grow{flex:1}
+#panel,#collection{min-width:230px}
+.statwrap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:17px 0 20px}
+.stat,.card,.callout{background:var(--paper);border:1px solid var(--stroke);border-radius:16px;padding:22px;min-width:0}
+.stat{padding:18px 19px}
+.stat .val{font-weight:730;font-size:clamp(25px,3vw,34px);line-height:1.3;letter-spacing:-1px;margin:4px 0;white-space:nowrap}
+.stat p{font-size:13px}
+.stat small{display:inline-block;font-size:12.5px;font-weight:700;margin:5px 0 0}
+.stat .over{font-size:11px;letter-spacing:1px}
+.better{color:var(--fine)}
+.worse{color:var(--warn)}
+.even{color:var(--muted)}
+.accent{color:var(--wave)}
+.warn{color:var(--amber)}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;margin:16px 0}
+.card{margin:14px 0}
+.grid .card{margin:0}
+.card>p,.card>.legend,.footline{margin:8px 0 13px;font-size:14px}
+.legend{color:var(--muted);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px}
+.old{background:var(--frost)}
+.next{background:var(--wave)}
+.comparisons{display:grid;gap:18px;margin:20px 0 0}
+.meter{display:grid;grid-template-columns:minmax(68px,1fr) minmax(100px,3fr) 64px;gap:5px 14px;align-items:center;font-size:13px}
+.meter b{font-size:14px;grid-row:span 2}
+.meter span{height:9px;background:#282f46;border-radius:5px}
+.meter i{display:block;height:100%;border-radius:inherit}
+.meter em{font-style:normal;text-align:right}
+.line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--stroke);font-size:14px}
+.line span{color:var(--muted)}
+.line b{text-align:right}
+.list{overflow:auto;max-height:70vh;overscroll-behavior-x:contain;scrollbar-color:#556b83 var(--paper);margin:14px 0 0;border:1px solid var(--stroke);border-radius:11px}
+table{width:100%;font-size:13.5px;border-spacing:0;border-collapse:separate;white-space:nowrap;text-align:right}
+th,td{padding:11px 13px;background:var(--paper);border-bottom:1px solid var(--stroke)}
+th{background:#1b263b;position:sticky;top:0;z-index:2;font-weight:650;color:#d4dff4}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{position:sticky;left:0;text-align:left;max-width:255px;white-space:normal;overflow-wrap:anywhere}
+th:first-child{z-index:3}
+tbody tr:hover td{background:#1d2940}
+td:first-child{z-index:1}
+th button,td button{background:none;border:none;min-height:32px;text-align:left;padding:1px;line-height:1.25;color:var(--wave);font-size:inherit}
+th button{white-space:nowrap;color:inherit;min-height:40px}
+th button:hover,td button:hover{text-decoration:underline}
+.mono,code{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.callout{padding:15px 19px;background:#1a2132;border-left:3px solid var(--amber);border-radius:6px 12px 12px 6px}
+.callout p{max-width:96ch;font-size:14px}
+header,.two,.footline,.pages{justify-content:space-between}
+.small,small{font-size:13px;color:var(--muted)}
+#dataroot table{font-size:13px}
+#dataroot th{padding:3px 12px}
+#dataroot td{max-width:290px;white-space:normal;overflow-wrap:anywhere}
+#dataroot td:first-child{max-width:156px}
+.primary{color:#0a272c;background:var(--wave);border-color:var(--wave)}
+.primary:hover{background:#95fff1}
+.cluster{display:grid;grid-template-columns:repeat(38,minmax(1px,1fr));gap:4px;margin:17px 0}
+.dot{display:block;border-radius:2px;aspect-ratio:1.5;width:100%}
+.matched{background:var(--wave)}
+.below{background:#a6a8de}
+.low{background:#505a83}
+.missing{background:#efac87}
+.invalid,.competed,.suppressed{background:#e56da2}
+.pages{margin-top:13px;gap:10px;font-size:14px;color:var(--muted)}
+.pages .right{display:flex;gap:6px}
+hr{border:0;border-top:1px solid var(--stroke);margin:24px 0}
+footer{padding-bottom:32px;color:var(--muted);font-size:13px}
+footer .mono{margin-top:10px;color:#99aac5}
+#intro{margin-bottom:10px}
+h2+small{display:block;margin-top:8px}
+#view{min-height:51vh}
+[hidden]{display:none!important}
+@media(max-width:850px){
+ .grid{grid-template-columns:1fr}.statwrap{grid-template-columns:repeat(2,1fr)}.decision{grid-template-columns:1fr;gap:14px;padding-top:12px}.badge{justify-self:start}
+ nav button{padding-inline:13px}.toolbar{gap:10px}.stat{padding:15px}
+}
+@media(max-width:600px){
+ body{font-size:14px}main,footer{padding-inline:15px}
+ header{padding:18px 0 14px}.brand{font-size:19px;gap:7px}.brand svg{width:34px}.mini{font-size:10px;letter-spacing:1px}
+ .statwrap{gap:8px;margin:14px 0}.toolbar{display:grid;grid-template-columns:1fr 1fr}
+ .toolbar .grow,.toolbar label:only-of-type,.toolbar .primary{grid-column:1/-1}
+ select,input{width:100%}#panel,#collection{min-width:0}
+ label>select,label>input{font-size:16px;padding-inline:8px}
+ .card{padding:15px;border-radius:12px}.stat{padding:13px 10px;border-radius:12px}.stat .val{font-size:25px}
+ .stat .over{letter-spacing:.5px;font-size:10.5px}.stat p{font-size:12px}
+ h2{font-size:19px}.meter{gap:4px 8px;grid-template-columns:76px 1fr 58px}
+ .cluster{grid-template-columns:repeat(19,minmax(1px,1fr));gap:3px}
+ table{font-size:12.5px}th,td{padding:10px 9px}th:first-child,td:first-child{max-width:39vw!important}
+ nav{gap:3px;justify-content:space-between}nav button{font-size:13px;padding:7px 5px 10px}
+ .callout{padding:12px 14px}.card>p,.legend{font-size:13px}
+ .decision{padding:9px 0 17px} .line{font-size:13px}
+ .pages .right{gap:4px}.pages button{padding-inline:9px}
+}
+@media(max-width:365px){main,footer{padding-inline:10px}.stat .val{font-size:22px}nav button{font-size:12px;padding-inline:3px}.brand{font-size:18px}}
+@media print{body{background:white;color:black}.card,.stat,th,td{background:white;color:black}nav,.toolbar{display:none}.list{overflow:visible;max-height:none}p,.muted,.small{color:#333}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 48 32" aria-hidden="true"><circle cx="31" cy="12" r="10" fill="#ffb378"/><path d="M2 25Q10 25 19 14Q26 6 36 13Q29 11 26 18Q24 23 32 25Q39 27 46 21M5 30Q13 30 20 24Q30 34 44 29" fill="none" stroke="#67e7df" stroke-width="3.3" stroke-linecap="round"/></svg>SUNDRIFT</div>
+<div class="mini">Offline results</div>
+</header>
+<section class="decision">
+<div><h1>Drum detector results</h1>
+<p>On two unseen kits the new model recovered <strong>20 more hits</strong> with <strong>four fewer false calls</strong>. For snare, the weakest class on triples, the gain was three hits. Historical mixes had more false calls.</p></div>
+<span class="badge">Keep the 8,568-byte detector</span>
+</section>
+<nav aria-label="Results sections" id="nav"></nav>
+<section id="view" aria-label="Selected results"></section>
+<noscript>Open this file in a browser with JavaScript to explore the results. The CSV files can also be opened separately.</noscript>
+</main>
+<footer><hr><p><strong>Sundrift</strong> · Simultaneous drum detection · All measurements are in this file. Changes use unrounded scores. One pp is one percentage point.</p><div class="mono" id="identity"></div></footer>
+<script id="numbers" type="application/json">__PUBLIC_SCORES__</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const data=JSON.parse($('numbers').textContent)
+$('identity').textContent='Export SHA-256  '+data.digest
+const views=['Results','Triples','Quiet hits','Checks','All data']
+const names={
+ 'kit-reserve':'Fresh kits','diagnostic':'Historical 540','hidden':'Historical 1,080',
+ 'first-reserve':'Original reserve','broad-reserve':'Harder reserve','noise-reserve':'Pitched reserve',
+ 'stress-replica':'Quiet repeat','density-replica':'Dense repeat','strings-fresh':'String clips',
+ 'stress-fresh':'Other kits','wire-blind':'Wire resonance',
+ 'development':'All development','first-validation':'Original','broad-validation':'Harder',
+ select:'Development kit','density-check':'Dense mixes','noise-validation':'Pitched negatives','strings-dev':'String negatives',
+ 'stress-dev':'Quiet mixes',calibrate:'Calibration','contrast-dev':'Matched contrast','wire-dev':'Snare wires',
+ 'add-dev':'Gogodze additions','kit-dev':'Wilkinson additions'
+}
+const sets=Object.keys(names).filter(k=>data.panels[k])
+const families=['All','Kick','Snare','Cymbal']
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const select=(id,label,pairs,chosen,grow=false)=>'<label class="'+(grow?'grow':'')+'">'+label+'<select id="'+id+'">'+pairs.map(([k,v])=>'<option value="'+esc(k)+'"'+(String(chosen)===String(k)?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>'
+const windowSelect=()=>select('tolerance','Matching window',[[50,'±50 ms'],[25,'±25 ms']],state.window)
+const legend='<div class="legend"><span><i class="old"></i>Frozen · 8,568 B</span><span><i class="next"></i>Experiment · 10,000 B</span></div>'
+const num=(n,d=0)=>Number.isFinite(n)?Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—'
+const pct=(v)=>Number.isFinite(v)?num(v*100,2)+'%':'—'
+const signed=(n,d=0)=>n>0?'+'+num(n,d):num(n,d)
+const pp=x=>Number.isFinite(x)?signed(x*100,2)+' pp':'—'
+const wrap=(heads,lines,id='')=>'<div class="list" tabindex="0" role="region" aria-label="'+esc(id||heads[0])+'"><table><thead><tr>'+heads.map(k=>'<th scope="col">'+k+'</th>').join('')+'</tr></thead><tbody>'+lines.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const section=(title,body,note='')=>'<section class="card"><h2>'+esc(title)+'</h2>'+(note?'<p>'+esc(note)+'</p>':'')+body+'</section>'
+const notice=s=>'<div class="callout"><p>'+s+'</p></div>'
+const divide=(a,b)=>b?a/b:NaN
+const unit=([n,ref,called,tp,empty,sec])=>({n,ref,tp,called,empty,sec,p:divide(tp,called),r:divide(tp,ref),f:ref?divide(2*tp,ref+called):NaN,fp:called-tp,miss:ref-tp,active:called-tp-empty,rate:60*(called-tp)/sec})
+const changes=(a,b,dec=0,suffix='',lower=false)=>{const d=b-a,m=lower?-d:d;return !Number.isFinite(d)?'<span class="even">—</span>':'<span class="'+(m>0?'better':m<0?'worse':'even')+'">'+(Math.abs(d)<Math.pow(10,-dec)*.5?'No change':signed(d,dec)+suffix)+'</span>'}
+const lines=items=>items.map(([a,b])=>'<div class="line"><span>'+a+'</span><b>'+b+'</b></div>').join('')
+const stat=(key,a,b,kind,lower=false)=>{const percent=kind==='pct',d=percent?2:kind==='rate'?2:0,fmt=percent?pct:n=>num(n,d)
+ return '<article class="stat"><div class="over">'+key+'</div><div class="val">'+fmt(b)+'</div><p>Frozen '+fmt(a)+'</p><small>'+changes(percent?100*a:a,percent?100*b:b,d,percent?' pp':'',lower)+'</small></article>'}
+const bars=items=>'<div class="comparisons">'+items.map(([key,a,b])=>'<div class="meter"><b>'+key+'</b>'+[a,b].map((v,j)=>'<span><i class="'+(j?'next':'old')+'" style="width:'+Math.min(100,(v||0)*100)+'%"></i></span><em>'+pct(v)+'</em>').join('')+'</div>').join('')+'</div>'
+const show=(a,b,f=num)=>a===b?f(b):f(a)+' → '+f(b)
+const tableLink=(key,t='Open table')=>'<button type="button" data-open="'+key+'">'+t+'</button>'
+const state={view:'Results',panel:'kit-reserve',family:'All',window:'50',kit:'all',table:'transfer-panels',search:'',field:-1,order:1,page:0}
+function results(){
+ const s=state,w=s.window
+ const query=(tab,f=s.family)=>data.panels[tab][w][f].map(unit)
+ const [a,b]=query(s.panel)
+ const form=select('panel','Test group',sets.map(k=>[k,names[k]]),s.panel,true)+select('family','Instrument',families.map(f=>[f,f==='All'?'All drums':f]),s.family)+windowSelect()
+ const compare=[['F1',a.f,b.f,'pct'],['Precision',a.p,b.p,'pct'],['Recall',a.r,b.r,'pct'],['False calls',a.fp,b.fp,'count',true]]
+ const cards=(a.ref?compare:[compare[3],['FP per minute',a.rate,b.rate,'rate',true],['Clips',a.n,b.n],['Minutes',a.sec/60,b.sec/60,'rate']]).map(v=>stat(...v)).join('')
+ const group=sets.indexOf(s.panel)>=sets.indexOf('development')?'Development':s.panel==='kit-reserve'?'Unseen kits':'Historical and repeat tests'
+ const intro='<div class="toolbar">'+form+'</div><div class="small" id="intro">'+group+' · '+num(b.n)+' clips · '+num(b.ref)+' labelled hits · '+num(b.sec/60,1)+' min</div>'
+ const graph=families.slice(1).map(f=>[f,...query(s.panel,f).map(q=>q.r)])
+ const overview=section('Recall by drum',legend+bars(graph),'Share of reference hits matched within ±'+s.window+' ms.')
+ const neg=section('False calls by drum',legend+lines(families.slice(1).map(f=>[f,show(...query(s.panel,f).map(q=>q.fp))])),'The reference clips have no drums. Recall and F1 do not apply.')
+ const source=data.agreement.find(t=>t.panel===s.panel&&t.tolerance_ms===s.window)
+ const totals=section('What changed',lines([['Matched hits',show(a.tp,b.tp)],['Missed hits',show(a.miss,b.miss)],['Drumless errors',show(a.empty,b.empty)],['Mixed errors',show(a.active,b.active)],['False calls per min',show(a.rate,b.rate,t=>num(t,2))]]))
+ let detail=source&&s.family==='All'&&a.ref?notice('<strong>Paired F1 change '+signed(+source.delta_pp,2)+' pp.</strong> The 95% interval runs from '+num(+source.ci_low_pp,2)+' to '+num(+source.ci_high_pp,2)+' points across '+num(+source.clusters)+' clusters. These intervals describe the tested sound sources.'):''
+ const list=(items,title)=>section(title,wrap(['Panel','Frozen F1','New F1','Change','Matches','False calls','FP/min'],items.map(k=>{
+    const [x,y]=query(k)
+    return ['<button type="button" data-key="'+k+'">'+names[k]+'</button>',pct(x.f),pct(y.f),changes(x.f*100,y.f*100,2,' pp'),show(x.tp,y.tp),show(x.fp,y.fp),num(y.rate,2)]
+ })),s.family+' · ±'+s.window+' ms. Select a panel to inspect it. Scores pool all labelled hits. Development floors in Checks use the registered definitions.')
+ const ix=sets.indexOf('development')
+ return intro+'<div class="statwrap">'+cards+'</div><div class="grid">'+(query(s.panel,'All')[1].ref?overview:neg)+totals+'</div>'+detail+list(sets.slice(0,ix),'Independent and historical tests')+list(sets.slice(ix),'Development panels')
+}
+function triples(){
+ const w=state.window,k=state.kit,r=data.overlaps[w][k],n=r.size,v=r.intervals
+ const form=select('kit','Drum kits',[['all','Both unseen kits'],['drs','DRS'],['muldjord','Muldjord'],['development','Both development kits']],k,true)+windowSelect()
+ const items=[['Complete','complete'],['Same tick','same'],['Pass removals','causal'],['Weakest recall','minimum']]
+ const cards=items.map(([t,key])=>{const a=v[key];return stat(t,a.base/n,a.test/n,'pct')}).join('')
+ const instruments=['kick','snare','cymbal']
+ const values=[...instruments.map((key,i)=>[families[i+1],key]),...items,['Lowest controlled','cleanMinimum'],['Snare when absent','guessSnare'],['Cymbal when absent','guessCymbal'],['Kick when absent','guessKick']]
+ const formatted=wrap(['Measure','Frozen','Experiment','Change','95% interval, pp'],values.map(([label,field])=>{
+   const a=v[field]
+   return [label,num(a.base)+' / '+n+' · '+pct(a.base/n),num(a.test)+' / '+n+' · '+pct(a.test/n),changes(0,a.delta*100,2,' pp',field.startsWith('guess')),a.bounds.map(b=>num(100*b,2)).join(' to ')]
+ }))
+ const quick=section('Three drums at once',legend+bars(instruments.map((f,i)=>[families[i+1],v[f].base/n,v[f].test/n])),'Recall for the three new strikes on '+n+' identical backgrounds per detector.')
+ const defs=section('What counts as a hit','<p><strong>Complete</strong> means all three drums matched within the selected timing window.</p><p><strong>Same tick</strong> means all three landed on one timestamp.</p><p><strong>Pass removals</strong> means a complete triple with no matching false call when each instrument is removed in turn.</p>')
+ return '<div class="toolbar">'+form+'</div><div class="statwrap">'+cards+'</div><div class="grid">'+quick+defs+'</div>'+
+  section('Paired comparisons',formatted,'The interval uses 5,000 resamples of whole backgrounds within a kit. It measures uncertainty for these kits only. Each background has eight mixes.')+
+  notice('<strong>Release rule.</strong> The lower bounds for the weakest class and complete triples both have to be above zero on the combined unseen kits at ±50 ms. The weakest class did not clear that test.')+
+  '<p class="footline">'+tableLink('fresh-groups','See every test background')+tableLink('fresh-intervals','Downloadable intervals')+'</p>'
+}
+function quiet(){
+ const r=data.quiet[state.window]
+ const stages={matched:'Matched',below:'Below cutoff',low:'Below 0.1',missing:'No proposal',suppressed:'Suppressed',competed:'Used by neighbor',invalid:'Invalid score'}
+ const count=(key,j)=>r.filter(t=>t[j]===key).length
+ const hit=count('matched',4),lost=r.length-hit,low=count('below',4)+count('low',4)
+ const grid=r.map(x=>'<i class="dot '+x[4]+'" title="Clip '+x[0]+', snare '+x[1]+' · '+stages[x[4]]+'"></i>').join('')
+ const colors=Object.entries(stages).map(([k,l])=>count(k,4)?'<span><i class="'+k+'"></i>'+l+' · '+count(k,4)+'</span>':'').join('')
+ const groups=Object.entries(stages).filter(([k])=>count(k,3)||count(k,4)).map(([k,label])=>[label,count(k,3),count(k,4),pct(count(k,4)/r.length)])
+ return '<div class="toolbar">'+windowSelect()+'</div><div class="statwrap">'+
+ stat('Quiet recall',count('matched',3)/r.length,hit/r.length,'pct')+
+ stat('Found',count('matched',3),hit)+stat('Missed',r.length-count('matched',3),lost,'count',true)+
+ stat('Below cutoff',count('below',3)+count('low',3),low,'count',true)+'</div>'+
+ notice('<strong>'+low+' of '+lost+' misses ('+pct(low/lost)+')</strong> had a usable proposal with a score too low to fire. The detector usually had a chance to find the soft strike.')+
+ section('All 684 quiet snare hits','<div class="legend">'+colors+'</div><div class="cluster" aria-hidden="true">'+grid+'</div>','Each mark represents one labelled snare on the same development recordings. The colors show where the 10,000-byte experiment stopped.')+
+ section('Where each hit ended',wrap(['Outcome','Frozen','Experiment','Share of 684'],groups))+
+ '<div class="footline">'+tableLink('dev-quiet','View all 684 decisions')+tableLink('dev-quantization','View quantization differences')+'</div>'
+}
+function checks(){
+ const c=data.targets
+ const goals=c.length?c.map(q=>[esc(q.metric),esc(q.base),esc(q.test),esc(q.target),'<b class="'+(q.status==='Pass'?'better':q.status==='Fail'?'worse':'even')+'">'+esc(q.status)+'</b>']):data.dev.slice(1).map(r=>r.map(esc))
+ const all=data.veto
+ const records=all.length?section('75 drumless recordings',wrap(['Type','Files','Frozen','Experiment','Worse','FP per minute'],[...new Set(all.map(t=>t.type)),'All'].map(k=>{
+    const v=all.filter(x=>x.type===k||k==='All')
+    const s=f=>v.reduce((n,x)=>n+Number(x[f]),0)
+    return [esc(k),v.length,s('frozen'),s('export'),v.filter(x=>Number(x.net_change)>0).length,num(s('export')*60/s('seconds'),4)]
+ }))+ '<p class="footline">'+tableLink('veto-per-recording','View each recording')+'</p>','There are no labelled drum hits here. Every detection counts as a false call.'):''
+ const cost=data.cost.length?section('Offline browser cost',wrap(['Track','Mode','Detector','Wall ms','CPU ms','Peak private MiB'],data.cost.map(r=>[
+  esc(r.track),esc(r.mode),esc(r.detector),esc(r.median_ms),esc(r.median_cpu_ms),esc(r.peak_private_mib)
+ ]))+'<p class="footline">'+tableLink('browser-trials','See all runs')+'</p>','The browser ran locally with networking disabled. Phone dimensions and CPU slowdown are emulations on a desktop computer.'):''
+ const music=data.music.map((t,i)=>section(['Song structure','Pitch and riding','Other instruments','Earlier rhythm trials'][i],wrap(t[0].map(esc),t.slice(1).map(row=>row.map(esc))),[
+   'Earlier results using published chord features for Billboard and jazz, plus separate synthetic tests. These measurements predate the drum correction.',
+   'Simulated riding and synthetic tracking have different limits from real recordings. A negative change indicates a drop.',
+   'The same earlier classifier was measured on two sound banks. The difference measures transfer to new audio.',
+   'The 11 project recordings use assisted labels. The piano, quartet and sonata figures describe separate decoder trials.'
+ ][i])).join('')
+ return section('Release checks',wrap(c.length?['Measure','Frozen','Experiment','Requirement','Outcome']:data.dev[0].map(esc),goals),'Each requirement is checked separately. The original and harder tests use the mean of three class F1 scores.')+
+ records+cost+music
+}
+const labels={
+ 'panels':'Development · Panel and class scores','transfer-panels':'Tests · Panel and class scores','fresh-strata':'Fresh kits · Subgroups',
+ 'fresh-intervals':'Fresh kits · Uncertainty','transfer-clips':'Tests · Changes by clip','dev-quiet':'Development · 684 quiet snares',
+ 'fresh-groups':'Fresh kits · Every background','veto-per-recording':'Drumless · Every recording','veto-totals':'Drumless · Groups',
+ 'targets':'Release checks','browser-trials':'Browser · Every run','browser-summary':'Browser · Timing and memory',
+ 'cutoffs':'Development · 27 cutoff checks','fits':'Training · 114 saved fits','combinations':'Training · Joint comparisons',
+ 'replays':'Development · Exported trials','screen':'Training · Class comparisons','dev-changes':'Development · Changes by clip',
+ 'history':'Earlier experiments','music':'Earlier music results','structure':'Section boundaries · Precision, recall and F1'
+}
+let token=0,cached=null
+async function getData(id){
+ if(cached?.name===id)return cached
+ const item=data.data[id]
+ const raw=Uint8Array.from(atob(item.data),c=>c.charCodeAt(0))
+ const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))
+ const rows=JSON.parse(await new Response(stream).text())
+ if(rows.length!==item.n)throw Error('Incorrect row count')
+ return cached={name:id,rows,labels:item.headings}
+}
+function collection(){
+ const files=Object.keys(data.data)
+ const title=key=>labels[key]||key.replaceAll('-',' ')
+ const options=files.sort((a,b)=>title(a).localeCompare(title(b))).map(key=>[key,title(key)+' · '+num(data.data[key].n)])
+ return '<div class="toolbar">'+select('collection','Table',options,state.table,true)+'<label class="grow">Search within rows<input type="search" id="search" placeholder="Find a kit, group or value" autocomplete="off" value="'+esc(state.search)+'"></label><button class="primary" id="save">Save CSV</button></div>'+
+ '<div class="card"><h2 id="filename">'+esc(state.table)+'.csv</h2><p>All '+num(data.total)+' rows across '+files.length+' tables are available offline. Select a column heading to sort. Save CSV exports every matching row.</p><div id="dataroot" aria-live="polite"></div><small class="mono" id="tablehash"></small></div>'
+}
+function cell(v){
+ if(/^[+-]?(?:\d*\.)?\d+(?:e[+-]?\d+)?%?$/i.test(v))return +v.replace('%','')
+ return v.toLowerCase()
+}
+const csvCell=v=>/[,\n\r"]/.test(v)?'"'+v.replaceAll('"','""')+'"':v
+const makeCSV=(heads,rows)=>[heads,...rows].map(row=>row.map(csvCell).join(',')).join('\n')+'\n'
+async function fill(){
+ const t=++token,k=state.table,root=$('dataroot')
+ if(!root)return
+ $('save').disabled=true
+ const {labels,rows}=await getData(k)
+ if(t!==token||state.view!=='All data')return
+ const words=state.search.trim().toLowerCase().split(/\s+/).filter(Boolean)
+ let shown=words.length?rows.filter(row=>{const s=row.join(' ').toLowerCase();return words.every(w=>s.includes(w))}):rows.slice()
+ if(state.field>=0){
+    const j=state.field,d=state.order
+    shown.sort((a,b)=>{const x=cell(a[j]),y=cell(b[j]);return d*(typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y)))})
+ }
+ const size=40,n=shown.length,pages=Math.max(1,Math.ceil(n/size)),i=Math.min(state.page,pages-1)
+ const heads=labels.map((v,j)=>'<button data-field="'+j+'" type="button">'+esc(v.replaceAll('_',' '))+(state.field===j?state.order===1?' ↑':' ↓':'')+'</button>')
+ const items=shown.slice(i*size,(i+1)*size).map(row=>row.map(esc))
+ root.innerHTML='<div class="pages"><span>'+num(n)+' matching rows · '+(i+1)+' / '+pages+'</span><div class="right"><button type="button" id="prev" '+(i===0?'disabled':'')+'>Previous</button><button type="button" id="next" '+(i===pages-1?'disabled':'')+'>Next</button></div></div>'+
+ (n?wrap(heads,items,'Raw numbers'):'<p class="footline">No records match this search.</p>')
+ $('tablehash').textContent='Source CSV SHA-256  '+data.data[k].sha
+ $('save').disabled=!n
+ $('save').onclick=()=>{
+    const blob=new Blob([makeCSV(labels,shown)],{type:'text/csv;charset=utf-8'})
+    const url=URL.createObjectURL(blob),a=document.createElement('a')
+    a.href=url
+    a.download=k+(words.length?'-filtered':'')+'.csv'
+    a.click()
+    setTimeout(()=>URL.revokeObjectURL(url),2000)
+ }
+ $('prev').onclick=()=>{state.page=i-1;fill()}
+ $('next').onclick=()=>{state.page=i+1;fill()}
+}
+function changeTable(k){
+ if(!Object.hasOwn(data.data,k))throw Error('Unavailable table')
+ Object.assign(state,{view:'All data',table:k,page:0,field:-1,order:1,search:''})
+ render()
+}
+function render(){
+ token++
+ const active=document.activeElement?.id
+ document.querySelectorAll('nav button').forEach(t=>t.setAttribute('aria-pressed',String(t.textContent===state.view)))
+ $('view').innerHTML=[results,triples,quiet,checks,collection][views.indexOf(state.view)]()
+ if(state.view==='All data')fill().catch(()=>{$('dataroot').textContent='Open the CSV tables directly or use a recent browser with gzip support.'})
+ if(active&&$(active))$(active).focus({preventScroll:true})
+}
+$('nav').innerHTML=views.map(v=>'<button type="button">'+v+'</button>').join('')
+$('nav').addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ state.view=b.textContent
+ render()
+})
+$('view').addEventListener('change',e=>{
+ const k=e.target.id,v=e.target.value
+ if(k==='collection')return changeTable(v)
+ if(!['panel','family','kit','tolerance'].includes(k))return
+ state[k==='tolerance'?'window':k]=v
+ render()
+})
+$('view').addEventListener('input',e=>{if(e.target.id==='search'){state.search=e.target.value;state.page=0;fill()}})
+$('view').addEventListener('click',e=>{
+ const btn=e.target.closest('button')
+ if(!btn)return
+ const {key,open,field}=btn.dataset
+ if(key){state.panel=key;render();$('panel').focus({preventScroll:true});$('nav').scrollIntoView()}
+ if(open){changeTable(open);$('nav').scrollIntoView();$('collection').focus({preventScroll:true})}
+ if(field!=null){state.page=0;state.order=state.field===+field?-state.order:1;state.field=+field;fill()}
+})
+render()
+</script>
+</body></html>

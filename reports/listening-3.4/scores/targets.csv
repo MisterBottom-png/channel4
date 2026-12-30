@@ -47,3 +47,5 @@ Export,Full serialized bytes,8568,10000,≤10000,Pass
 Export,Independent implementation cutoff disagreements,—,0,0,Pass
 Export,Independent refit,—,Identical,Identical,Pass
 Export,Deliberately damaged exports,—,40 rejected,All 40 rejected,Pass
+Offline,Browser HTTP requests,—,0,0,Pass
+Offline,Browser event replays,—,96 matched,96 matched,Pass

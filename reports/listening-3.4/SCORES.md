@@ -8,6 +8,8 @@ The comparison uses the frozen **8,568-byte** detector and a **10,000-byte** res
 
 [Music, melody and structure results](scores/MUSIC.md) · [Earlier eight-sheet workbook](scores/initial-results.xlsx) · [Single transfer protocol](../../scripts/research/listening/triple/TRANSFER.md)
 
+[Offline viewer and all CSV files](https://github.com/MisterBottom-png/channel4/raw/refs/heads/sundrift-research/reports/listening-3.4/Sundrift-Results.zip) · [Browser timings](scores/BROWSER.md) · [Guide to every table](scores/README.md) · [Rebuild the model](../../scripts/research/listening/triple-report/README.md)
+
 ## What changed
 
 | Pooled at ±50 ms | Frozen | Experiment | Difference |

@@ -6,6 +6,8 @@
 
 The [frozen decision](https://github.com/MisterBottom-png/channel4/commit/c169bc1811ce1a22e8a386d650ab2edbde20a599) predates any predictions on these test panels. Inference saw only the current mixed buffer and fixed parameters. The control reproduced the archived forecasts on all ten historical and replication panels. The two new recording sessions were used once. No alternative setting was tried after seeing their results.
 
+[Offline viewer and all CSV files](https://github.com/MisterBottom-png/channel4/raw/refs/heads/sundrift-research/reports/listening-3.4/Sundrift-Results.zip) · [Table guide](scores/README.md) · [Rebuild the model and verify the evidence](../../scripts/research/listening/triple-report/README.md)
+
 ## Two unseen kits
 
 | Measure at ±50 ms | Frozen | Experiment |
@@ -54,7 +56,9 @@ The control occupies 6,358 binary bytes. The correction adds 1,076 binary bytes 
 
 The exported JavaScript probabilities reproduced all 565,821 development threshold decisions from the independent numerical implementation. Quantization itself moved one development score across cutoff. On the 11 test panels, six of 1,131,495 scores crossed it between the float and exported corrections, four kicks and two snares. The fresh-kit float correction matched 4,778 hits to the export’s 4,776. Only exported results are used for the decision.
 
-[Browser timing and memory checks](scores/BROWSER.md) are running. They do not change the frozen decision.
+## Browser performance
+
+Offline Chromium 156.0.8078.79 completed 96 detector passes with no HTTP requests. All event hashes agreed within a model across browser modes, including the fallback. Phone dimensions and artificial slowdown are software proxies. Physical handset performance remains unmeasured. [Time, CPU, peak memory and bytes](scores/BROWSER.md)
 
 ## Every recorded requirement
 
@@ -110,5 +114,7 @@ Here the original and harder development tests use the mean of the three class F
 | Export | Independent implementation cutoff disagreements | — | 0 | 0 | Pass |
 | Export | Independent refit | — | Identical | Identical | Pass |
 | Export | Deliberately damaged exports | — | 40 rejected | All 40 rejected | Pass |
+| Offline | Browser HTTP requests | — | 0 | 0 | Pass |
+| Offline | Browser event replays | — | 96 matched | 96 matched | Pass |
 
 [Download targets](scores/targets.csv) · [All per-clip changes](scores/transfer-clips.csv) · [Test panel rates](scores/transfer-panels.csv) · [Research and sources](TRIPLE.md) · [Methods](../../scripts/research/listening/triple/PROTOCOL.md)

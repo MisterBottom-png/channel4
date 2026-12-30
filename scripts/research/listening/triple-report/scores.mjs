@@ -83,6 +83,7 @@ text('**'+heldLink+'** · [Research](TRIPLE.md) · [Frozen control](GHOST.md) ·
 text('The comparison uses the frozen **'+spec.bytes.toLocaleString('en-US')+'-byte** detector and a **'+item.bytes.toLocaleString('en-US')+'-byte** research export. These are development results on '+trials.toLocaleString('en-US')+' clips with '+total.ref.toLocaleString('en-US')+' labelled events. Multiple variants share a background. These scores describe controlled mixtures and do not estimate accuracy on complete songs. The playable version is unchanged.')
 text('[Every quiet snare and miss stage](scores/TRACE.md) · [One-time test on two unseen kits](scores/FRESH.md) · [All 114 saved fits and 17 export trials](scores/EXPERIMENTS.md)')
 text('[Music, melody and structure results](scores/MUSIC.md) · [Earlier eight-sheet workbook](scores/initial-results.xlsx) · [Single transfer protocol](../../scripts/research/listening/triple/TRANSFER.md)')
+if(confirmed)text('[Offline viewer and all CSV files](https://github.com/MisterBottom-png/channel4/raw/refs/heads/sundrift-research/reports/listening-3.4/Sundrift-Results.zip) · [Browser timings](scores/BROWSER.md) · [Guide to every table](scores/README.md) · [Rebuild the model](../../scripts/research/listening/triple-report/README.md)')
 text('## What changed')
 const core=x.map(r=>combo(r,50,3))
 table(['Pooled at ±50 ms','Frozen','Experiment','Difference'],[
