@@ -85,11 +85,12 @@ function table(c:Chart,course:Course,links:Link[],what:string,player?:RideReview
   const eventLabel=(l:Link)=>l.type==='phrase'&&harmonic.has(l.time)?
     'Phrase · harmony '+percent(harmonic.get(l.time)!):title(l.type)
   const linkRows=links.filter(l=>what==='cues'?['arrival','release','lift'].includes(l.type):['bar','phrase','section','attack'].includes(l.type))
+  const evidence=what==='evidence'
   const guards=what==='limits'
   const board=what==='board'
   const world=what==='world'
   const timing=what==='timing',boosts=what==='boosts',flights=what==='flights'
-  const columns=flights?['Gold crest','Release','Takeoff','Flight','Air points','Return bonus','Landing','Lift total']:timing?['Start','End','Timing','Evidence']:boosts?['Input','Grade','Beat','Offset']:world?['Section','Coast','Distance','Energy','Height','Sharpness','Spacing','Current','Course pace','Lift','Reveal']:board?['Crest','Source','Rider time','Offset','Air above lip','Landing'] : guards?['Time','Limit','Requested','Applied','Change']:['Time','Event','First crest offset','Final offset','Result']
+  const columns=evidence?['Time','End','Clock','Pulse','Precision','Other rates','Bar phase','Groups']:flights?['Gold crest','Release','Takeoff','Flight','Air points','Return bonus','Landing','Lift total']:timing?['Start','End','Timing','Evidence']:boosts?['Input','Grade','Beat','Offset']:world?['Section','Coast','Distance','Energy','Height','Sharpness','Spacing','Current','Course pace','Lift','Reveal']:board?['Crest','Source','Rider time','Offset','Air above lip','Landing'] : guards?['Time','Limit','Requested','Applied','Change']:['Time','Event','First crest offset','Final offset','Result']
   const ref=c.plan!.reference!
   const sources=new Map(c.plan!.peaks.map(w=>[w.start,w.source]))
   const periods=c.timing.map(s=>[s.start,clock(s.end),s.mode==='beat'?'Beat':s.mode==='free'?'Flow':'Blend',
@@ -97,7 +98,13 @@ function table(c:Chart,course:Course,links:Link[],what:string,player?:RideReview
   const decisions=c.tracking.decisions.map(d=>[d.start,clock(d.end),title(d.reason),
     d.before===undefined?'Phase conflict · bar votes muted':Math.round(d.before)+' → '+Math.round(d.after!)+
     (d.reason==='unstable guide'||d.reason==='weak acoustic grid'?' speed changes':' BPM')+(d.support===undefined?'':' · '+percent(d.support))] as const)
-  const rows=flights?(player?.flights??[]).map(a=>[a.peak,a.offset===null?'—':ms(a.offset),
+  const spans=c.listening.pulse.spans.map(s=>{
+    const alt=s.options.slice(1).filter(o=>o.support>.09).map(o=>Math.round(o.bpm)+(o.offset?' shifted':'')+' · '+percent(o.support)+(o.sharedBars?' ∥':'')).join(' / ')
+    return [s.start,clock(s.end),s.options.length?Math.round(s.options[0].bpm)+' BPM':title(s.mode==='free'?'flow':'blend'),
+      percent(s.existence),percent(s.timing),alt||'—',s.barPhase?percent(s.barPhase):'—',s.groups.length?s.groups.join('+')+' · '+percent(s.grouping):'—'] as const
+  })
+  const rests=c.listening.rests.map(r=>[r.start,clock(r.end),r.reason==='silence'?'Rest':'Steady tone','—','—','Navigation only','—','—'] as const)
+  const rows=evidence?[...spans,...rests].sort((a,b)=>a[0]-b[0]):flights?(player?.flights??[]).map(a=>[a.peak,a.offset===null?'—':ms(a.offset),
     a.takeoff,a.seconds?a.seconds.toFixed(2)+' s':'—',a.airtime,a.landing,a.result==='passed'?'Passed crest':title(a.result),
     a.takeoff+a.airtime+a.landing] as const):timing?[...periods,...decisions].sort((a,b)=>a[0]-b[0]):
     boosts?(player?.boosts??[]).map(b=>[b.time,title(b.grade),b.beat===null?'—':clock(b.beat),b.offset===null?'—':ms(b.offset)] as const):
@@ -156,7 +163,7 @@ export function songMap(track:Track,sound:Sound,unmute:()=>void,player?:RideRevi
     '<div class="map-foot"><span>'+(player?'Green holds · White landings · Pink misses · Gold beats · Mint flow':initialStats(c))+
     '</span><button type="button" id="map-more" aria-expanded="false" aria-controls="map-details">'+(player?'Inspect ride':'Inspect events')+' '+icon('next')+'</button></div>'+
     '<div id="map-details" hidden><div class="map-tabs" role="group" aria-label="Event details">'+
-    '<button type="button" data-view="cues">Cues &amp; lifts</button><button type="button" data-view="meter">Form &amp; bars</button><button type="button" data-view="limits">Wave limits</button><button type="button" data-view="board">Rider</button><button type="button" data-view="world">World</button><button type="button" data-view="timing">Timing</button>'+
+    '<button type="button" data-view="cues">Cues &amp; lifts</button><button type="button" data-view="meter">Form &amp; bars</button><button type="button" data-view="limits">Wave limits</button><button type="button" data-view="board">Rider</button><button type="button" data-view="world">World</button><button type="button" data-view="timing">Timing</button><button type="button" data-view="evidence">Pulse evidence</button>'+
     (player?'<button type="button" data-view="boosts">Boosts</button><button type="button" data-view="flights">Liftoffs</button>':'')+'</div>'+
     '<p class="audit-copy" id="map-about"></p><div id="map-table"></div></div>')
   byId('overlay').classList.toggle('has-review',!!player)
@@ -299,7 +306,7 @@ export function songMap(track:Track,sound:Sound,unmute:()=>void,player?:RideRevi
     const rate=(60*ref.holds.length/total).toFixed(1)
     const who=ref===player?'You made ':'The reference rider makes '
     const detailText=ref===player?' Gold dots show beat boosts and mint dots show Flow. Rings mark unused presses.':''
-    const about=choice==='timing'?'Blue ticks show beats. Mint ticks show note attacks used during Flow. The thin line traces beat influence. The table also shows disagreements between the acoustic and neural clocks.':
+    const about=choice==='evidence'?'Choose a time to inspect the local clock. Numbers show evidence strength, not probabilities. ∥ shares the estimated bar duration. Alternate rates never grade boosts. Rests separate independent estimates.':choice==='timing'?'Blue ticks show beats. Mint ticks show note attacks used during Flow. The thin line traces beat influence. The table also shows disagreements between the acoustic and neural clocks.':
       choice==='flights'?'Your releases at the gold crests. Negative times are early. Flight points include takeoff, airtime and the return bonus. Ordinary landing, speed and boost points are counted separately.':
       choice==='boosts'?'Perfect, Great and Good grant the same kick with different points. Flow works whenever charged and has no timing error. A negative offset means early.':
       choice==='world'?world.name+' · '+journey(world).featured.name+' · '+journey(world).featured.sky+'. Purple traces the melody-shaped skyline. Teal marks offshore islands, amber marks near islands and gold bands mark waterfalls carved from the music. The table shows each section’s palette blend, height multiplier and target spacing. Dashed lines mark staged arrivals. Course pace includes the current.':

@@ -6,8 +6,9 @@ import { context } from './music/context.ts'
 import type { Evidence } from './music/beat-model.ts'
 import { choosePulse } from './music/tracker.ts'
 import { pulses } from './music/pulse.ts'
-import { measures } from './music/measure.ts'
-import { beatMix, beatShape, expressivePulse, lockAt, timingFor, timingMode } from './music/timing.ts'
+import { listening } from './music/listening.ts'
+import { performanceGrid } from './music/entrances.ts'
+import { beatMix, beatShape, expressivePulse, lockAt, timingMode } from './music/timing.ts'
 import { structure } from './music/structure.ts'
 
 export { HZ, sample, average } from './music/curves.ts'
@@ -21,16 +22,16 @@ export function analyze(pcm:Float32Array,rate:number,evidence?:Evidence) {
   if(!(rate>0&&Number.isFinite(rate))||!pcm.length)throw new Error('Empty or invalid recording')
   const f=features(pcm,rate)
   const raw=pulses(f)
-  const {pulse:p,path,quality,agreement,guide,decisions,meterEvidence}=choosePulse(f,raw,evidence)
+  const choice=choosePulse(f,raw,evidence)
+  const {path,quality,agreement,guide}=choice
   const c=context(f)
-  const paired=decisions.some(d=>d.reason==='faster notes'||d.reason==='acoustic pairs')
-  const m=measures(f,p,c,meterEvidence,paired?raw:undefined)
-  const timing=timingFor(f,p,evidence)
+  const {p,m,timing,rests,decisions}=performanceGrid(f,c,raw,choice,evidence)
   const s=structure(f,c,p,m,!!evidence,timing)
   const {duration,seed,energy,bass,mids,sparkle,centroid,roughness,onset,spectrum,flux,
     chroma,register,voicing,contour}=f
   return {duration,seed,energy,bass,mids,sparkle,centroid,roughness,onset,spectrum,flux,
     chroma,register,voicing,contour,...p,...m,...s,...timing,
+    listening:listening(f,raw,p,m,timing,rests,evidence),
     tracking:{path,quality,agreement,neural:!!evidence,decisions,
       supportedBeats:guide?.times??new Float32Array(0),supportedBars:guide?.downbeats??new Float32Array(0)}}
 }
