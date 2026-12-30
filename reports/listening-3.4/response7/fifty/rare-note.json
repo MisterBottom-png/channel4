@@ -1,0 +1,34 @@
+{
+  "input": {
+    "question": "Where to look next for additional faint snare evidence after a conservative direct rescoring experiment?",
+    "text": "A drum detector on a 5 ms candidate clock misses most low snare contacts. The baseline, transfer test and browser are fixed. A larger offline MLP at an empirical no-error margin can add compelling high attacks but barely any faint ones on development. We have three planes of 13 frequency bands in eight irregular time windows per candidate and a stereo waveform. Libraries of weak true strikes, resonance following kicks, and drumless confusers are available to synthesize training-only matched mixtures. No external weights. CPU and 50KB including all models restrict inference. New kits must be evaluated only once after lock. What complementary experiment should be tested?",
+    "choices": [
+      {
+        "name": "Conditional residual patches",
+        "description": "Train a small detector to predict the added evidence above a learned kick/cymbal-only prediction using matched pairs, including the wire response as a negative. No exact waveform repetition needed at test time."
+      },
+      {
+        "name": "Contextual teacher",
+        "description": "Train one large attention model to smooth targets along a tempo-normalized lattice and distill the probabilities to a tiny classifier."
+      },
+      {
+        "name": "Template gate",
+        "description": "Allow only onsets confirmed by multiple aligned repeated audio references within the same recording."
+      },
+      {
+        "name": "Wider raw MLP",
+        "description": "Double the existing hidden size and keep identical BCE and calibration."
+      }
+    ]
+  },
+  "response": {
+    "choice": "Conditional residual patches",
+    "confidence": 1,
+    "probabilities": {
+      "Conditional residual patches": 1,
+      "Contextual teacher": 0,
+      "Template gate": 0,
+      "Wider raw MLP": 0
+    }
+  }
+}

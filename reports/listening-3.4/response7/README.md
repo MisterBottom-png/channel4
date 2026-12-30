@@ -120,6 +120,16 @@ The stricter kick check required a recurring low waveform and two positive, inde
 
 A separate upper-voice trial therefore keeps kick as an explanation for a masking sound but disables both new kick decisions. [Jev's independent preference](fifty/selection-unit.json) was consistent with this comparison. All the above measurements are on development sources. They do not establish precision on new kits.
 
+[Timing check against the 5,032 legacy clips](sync-legacy.csv) · [Thresholds](sync-legacy-cuts.csv) · [All safety gates](sync-legacy-gates.csv) · [Cost](sync-legacy-cost.csv)
+
+All thirteen timing and kick witness variants returned identical events to T6 on the legacy clips. Each preserved 27/27 safety checks and the same two stricter passes. The recurrent waveform technique needs evidence within a recording. The short legacy recordings provide little.
+
+## Larger acoustic specialists
+
+[Kick findings and failures](../../../scripts/research/listening/response7/fifty/kick/findings.md) · [221 aggregate rows](../../../scripts/research/listening/response7/fifty/kick/probes.csv) · [Jev review](../../../scripts/research/listening/response7/fifty/kick/jev.json)
+
+Four 8,776-byte kick specialists improved the ordering of genuine hits relative to 31 stress-development errors close to bass. AUC rose from 0.721 to 0.924 overall and from 0.606 to 0.904 on genuine kicks with simultaneous bass, with different best models. All 32 attempts at reducing the scores of questionable kicks either exposed fresh false calls or lost genuine strikes. One apparently attractive result removed 157 false calls but introduced 17 different ones and lost 54 genuine matches. These broad reductions failed. The conservative approach checks isolated slots separately.
+
 ## Before the experiments
 
 [All 96 browser measurements](../scores/BROWSER.md) had identical event sequences for each detector and song between the worker and foreground, including the emulated phone and 3× CPU slowdown. The score reader ran offline at 1280 × 920, 390 × 844, 320 × 568 and 844 × 390. The reader contains 44 tables and 38,522 data rows. All 17 detector tests passed. Rebuilding the model from the two published weight records reproduced its exact bytes. Rebuilding the [offline tables and viewer](../Sundrift-Results.zip) from the Git snapshot reproduced the full ZIP.

@@ -1,0 +1,126 @@
+[
+  {
+    "input": {
+      "question": "Which controlled experiment should be prioritized to reduce false kick drum detections triggered by bass guitar while retaining essentially all correctly detected kick events?",
+      "text": "Consider a generic low-footprint automatic drum transcription system with frozen high-recall onset predictions and a small extra budget for an INT8 verifier. Training examples include real kicks, coincident kick+bass, bass without a kick, generic non-kick mistakes and matched foreground-on/off interventions. Available descriptors include low pitch trajectories, spectral attack, harmonic persistence and local posterior context. Deployment is single-pass without source separation. Select one first experiment when very high conditional recall matters more than overall F1. Assume comparable storage and full event-level development checks for each.",
+      "choices": [
+        {
+          "name": "Shared representation",
+          "description": "Jointly predict three drum labels with a shared acoustic MLP, independent sigmoid outputs and ordinary per-label cross entropy."
+        },
+        {
+          "name": "Paired kick verifier",
+          "description": "Train one kick-specific residual MLP on matched kick-present and kick-absent interventions, include hard bass-only negatives, protect the lower tail of genuine kick scores and calibrate a conservative veto."
+        },
+        {
+          "name": "Acoustic ensemble",
+          "description": "Average two half-width independently seeded kick classifiers trained with ordinary binary cross entropy on all onset frames before recalibration."
+        },
+        {
+          "name": "Pitch gate",
+          "description": "Reserve capacity for other classes and veto kick calls with little pitch change and long harmonic sustain by a hand-designed rule."
+        }
+      ]
+    },
+    "out": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"choice\":\"Paired kick verifier\",\"confidence\":0.99,\"probabilities\":{\"Shared representation\":0,\"Paired kick verifier\":0.99,\"Acoustic ensemble\":0,\"Pitch gate\":0.01}}"
+        }
+      ],
+      "structuredContent": {
+        "choice": "Paired kick verifier",
+        "confidence": 0.99,
+        "probabilities": {
+          "Shared representation": 0,
+          "Paired kick verifier": 0.99,
+          "Acoustic ensemble": 0,
+          "Pitch gate": 0.01
+        }
+      },
+      "isError": false
+    }
+  },
+  {
+    "input": {
+      "question": "At fixed total parameter count, which architecture should be the first empirical baseline for a small INT8 acoustic verifier of simultaneous kick, snare and cymbal proposals?",
+      "text": "Compare the architectures on equal terms. Three independently calibrated outputs support polyphonic events. All use identical class-balanced loss with hard negatives, matched training pairs and a high-recall constraint on each label. Each uses the same fixed acoustic descriptors, including low-frequency trajectories useful to distinguish bass guitar from kick, high-frequency texture for cymbals and broadband attack shape. All have the same total byte and compute budget. Training data have overlapping drum hits, diverse non-drum attacks and limited numbers of mistakes from the upstream detector. There are no measured results yet for these architectures.",
+      "choices": [
+        {
+          "name": "Independent networks",
+          "description": "Three standalone acoustic networks. Each selects an equal number of features and has its own hidden units."
+        },
+        {
+          "name": "Fully shared network",
+          "description": "One shared two-layer acoustic network with common selected inputs and three independent linear readouts."
+        },
+        {
+          "name": "Partial sharing",
+          "description": "A single shared projection of common features concatenated with a private subset of raw features per class, followed by separate nonlinear hidden units and readouts."
+        }
+      ]
+    },
+    "out": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"choice\":\"Fully shared network\",\"confidence\":0.64,\"probabilities\":{\"Independent networks\":0.16,\"Fully shared network\":0.76,\"Partial sharing\":0.08}}"
+        }
+      ],
+      "structuredContent": {
+        "choice": "Fully shared network",
+        "confidence": 0.64,
+        "probabilities": {
+          "Independent networks": 0.16,
+          "Fully shared network": 0.76,
+          "Partial sharing": 0.08
+        }
+      },
+      "isError": false
+    }
+  },
+  {
+    "input": {
+      "question": "Which cheap complementary experiment best tests whether within-clip recurrence can resolve the low-score overlap between genuine kick drums and mistaken bass guitar onsets?",
+      "text": "Consider a generic small drum verifier with a frozen kick score and a separate acoustic-only logit. Both rank well on average, but the lowest true scores overlap the lowest bass-only errors. Only existing onset descriptors and off-event pitch/spectral trajectories are available. No raw waveforms, new learned payload or song labels at inference. The initial test should use training clips only, avoid nearly identical nearby frames, and measure performance at the extreme true-positive tail. Some short clips will have few repeats. Future events in the same clip are available.",
+      "choices": [
+        {
+          "name": "Prior-tempo recurrence",
+          "description": "Estimate recurring beat spacing from confident kick proposals. Score each questionable candidate by its alignment with the modal pulse."
+        },
+        {
+          "name": "Within-clip acoustic anchors",
+          "description": "Compare each candidate's timbre with distant confident kick anchors and distant low-kick-confidence pitched attacks in the same clip. Abstain if either set lacks support, and compare with shuffled clips."
+        },
+        {
+          "name": "Single-template averaging",
+          "description": "Compute the average low-frequency spectrum of all accepted kick candidates and rank every event by its Euclidean distance to that template."
+        },
+        {
+          "name": "Independent static condition",
+          "description": "Use only candidate-local low pitch trajectory and overtone persistence. Skip within-clip anchors because rare tails probably have few comparable examples."
+        }
+      ]
+    },
+    "out": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"choice\":\"Within-clip acoustic anchors\",\"confidence\":0.56,\"probabilities\":{\"Prior-tempo recurrence\":0.3,\"Within-clip acoustic anchors\":0.67,\"Single-template averaging\":0.02,\"Independent static condition\":0.01}}"
+        }
+      ],
+      "structuredContent": {
+        "choice": "Within-clip acoustic anchors",
+        "confidence": 0.56,
+        "probabilities": {
+          "Prior-tempo recurrence": 0.3,
+          "Within-clip acoustic anchors": 0.67,
+          "Single-template averaging": 0.02,
+          "Independent static condition": 0.01
+        }
+      },
+      "isError": false
+    }
+  }
+]
