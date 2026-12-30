@@ -96,3 +96,15 @@ The [context trial](../../scripts/research/listening/triple/rivals6.py) compares
 | Two-rival context with no panel losses | 296 / 192 / 192 | 61 / 16 / 40 | 74 | 66.03% | 29 | 0 / 0 |
 
 All four denominators are 384 per full triple class and 684 for quiet snares. Net losses sum negative changes only, without offsetting them against gains on other panels. For the third row, snare losses were 4 original, 1 dense and 1 quiet-mix. Cymbal losses were 2 original, 2 broad, 5 development-kit and 3 calibration. Removal controls gave 29 / 63 / 3 missing-hit alarms, against 29 / 62 / 3 frozen. The conservative trial lowered these to 29 / 62 / 2. This second view preserved counts across both kits and broader overlap splits. The latter two experiments passed 27/27 registered safety combinations and one of 27 under the tighter nominal constraints. Both had zero classification changes on export over 565,821 cross-language scores per model (maximum absolute error < 9 × 10⁻¹⁶). This is an INT8 implementation parity result. Float versus quantized fits are a different comparison. These are development results only.
+
+## Separating the two support decisions
+
+Each upper network can use different evidence before allowing a snare and before allowing a cymbal. The [union](../../scripts/research/listening/triple/union6.py) holds both layers and the learned weights fixed. It merges the previously tested operating points for each output, discarding duplicates only if all three threshold count tables agree. The size stays at 10,000 bytes.
+
+| Development comparison | Kick / snare / cymbal of 384 | All three / same time / after removals | Quiet of 684 | Dense F | False kicks near bass | Snare / cymbal panel losses |
+|---|---:|---:|---:|---:|---:|---:|
+| Frozen | 296 / 192 / 185 | 57 / 15 / 37 | 74 | 66.03% | 31 | 0 / 0 |
+| Independent support, highest minimum | 297 / 195 / 195 | 60 / 15 / 45 | 75 | 66.03% | 30 | 10 / 12 |
+| Independent support, every overlap panel protected | 297 / 196 / 192 | 61 / 16 / 40 | 75 | 66.22% | 30 | 0 / 0 |
+
+For the protected row, dense extra events decreased from 81 to 80. Quiet-mix false calls remained 29 / 159. The two exports matched all 565,821 independent scores per candidate to within 1.8 × 10⁻¹⁵, with no cutoff disagreements. Both passed all 27 original safety checks. Only one and two respective perturbations passed all of the more restrictive nominal requirements. The higher minimum of the second row does not outweigh its losses elsewhere. The protected version still misses the target of 20 bass confusions. All findings here are in-sample for operating-point selection. No fresh kits or historical regression sets have been opened for this comparison.

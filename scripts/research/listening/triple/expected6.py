@@ -10,19 +10,29 @@ from scan6 import network
 from rivals6 import support
 from envelope6 import extend
 from pitch6 import add_pitch
+from dye6 import add_colour
 
 def predict(p,b,models,point,fp,root,cache):
     ans=p.copy()
-    if models[0] and models[0]['config'].get('lowPitch'):
-        assert models[0]['config']['featureCode']==sha((home/'pitch6.py').read_bytes())
-        add_pitch(root,cache,b)
-    elif any(m and max(m['config']['columns'])>=192 for m in models):
-        b.z=b.z[:,:192]
-        extend(b,b.x)
-        for m in models:
-            if m and max(m['config']['columns'])>=192:
-                assert m['config']['featureCode']==sha((home/'envelope6.py').read_bytes())
-    hats=[network(model,b,fp) if model else None for model in models]
+    hats=[]
+    common=b.z[:,:192]
+    for m in models:
+        b.z=common
+        if not m:
+            hats.append(None)
+            continue
+        c=m['config']
+        if c.get('lowPitch'):
+            assert c['featureCode']==sha((home/'pitch6.py').read_bytes())
+            add_pitch(root,cache,b)
+        elif c.get('colour'):
+            assert c['featureCode']==sha((home/'dye6.py').read_bytes())
+            add_colour(root,cache,b)
+        elif max(c['columns'])>=192:
+            assert c['featureCode']==sha((home/'envelope6.py').read_bytes())
+            extend(b,b.x)
+        hats.append(network(m,b,fp))
+    b.z=common
     for k in range(3):
         high,up,low,down,gate,rate,both=point[k]
         if not up and not down:continue
@@ -66,5 +76,5 @@ def estimate(root,cache,selection,tag,keys):
     for name,tables in reports.items():
         print(name,sum(u['n'] for u in tables.values()),np.array([t['flips'] for t in tables.values()]).sum(0))
     store(root/(tag+'-expected.json'),dict(lock=locked,selection=sha(path.read_bytes()),
-             sources={k:sha((home/k).read_bytes()) for k in ('collection6.py','scan6.py','rivals6.py','envelope6.py','pitch6.py','low-pitch.ts','expected6.py')},models=reports))
+             sources={k:sha((home/k).read_bytes()) for k in ('collection6.py','scan6.py','rivals6.py','envelope6.py','pitch6.py','low-pitch.ts','dye6.py','colour.ts','expected6.py')},models=reports))
 if __name__=='__main__':estimate(*map(Path,sys.argv[1:3]),*sys.argv[3:5],sys.argv[5:])

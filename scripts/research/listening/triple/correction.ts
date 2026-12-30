@@ -10,6 +10,7 @@ import type {Compact} from '../quiet/response.ts'
 import {patches} from '../ghost/patch.ts'
 import {attach} from '../ghost/duet.ts'
 import {bands,D,local} from './bands.ts'
+import {colour,COLOUR} from './colour.ts'
 import {lowPitch,type BottomReader} from './low-pitch.ts'
 
 export const prefix=6358
@@ -54,8 +55,8 @@ export function load(spec:Compact){
  const view=new DataView(raw.buffer)
  let pos=prefix+2
  const code=raw[pos++],hasLow=!!(code&1)
- const pitchBank=!!(code&16)
- ensure(code<32&&(!pitchBank||hasLow))
+ const pitchBank=!!(code&16),colourBank=!!(code&32)
+ ensure(code<64&&(!pitchBank||hasLow))
  const ks=raw[pos++],ts=raw[pos++]
  ensure(ks<=100&&ts<=100)
  const lowCount=raw[pos++],lowUnits=raw[pos++]
@@ -107,12 +108,15 @@ export function load(spec:Compact){
  const bottom=hasLow?head(lowCount,lowUnits,1):null
  ensure(pos===raw.length)
  const keep=upper.columns.concat(bottom?.columns??[])
- const span=keep.length,extra=keep.some(i=>i>=D)
+ const span=keep.length,extra=bottom?.columns.some(i=>i>=D)??false
+ const tinted=upper.columns.some(i=>i>=D)
+ ensure(colourBank||!tinted)
  const bytes=raw.length
  function* inferSteps(inputs:OnsetInput[],duration:number,
     read:()=>{write:(frame:number,out:Float32Array)=>void},observe?:(p:number[])=>void,bottomView?:BottomReader){
     if(extra&&pitchBank&&!bottomView)throw Error('Missing low motion measurements')
     const side=bands(),f=new Float32Array(spanColumns),x=new Float32Array(span*inputs.length)
+    const light=colour(),hue=new Float32Array(COLOUR)
     const broad=read(),prior=new Float64Array(3*inputs.length)
     let j=0,n=0
     const values=()=>({write(frame:number,v:Float32Array){
@@ -123,7 +127,13 @@ export function load(spec:Compact){
           if(pitchBank)bottomView!(frame,f,D)
           else envelope(inputs[j].values,f)
        }
-       for(let k=0;k<span;k++)if(keep[k]>=19)x[j*span+k]=f[keep[k]]
+       if(tinted)light(v,hue)
+       // Extended positions are local to the head. A bass feature and
+       // a high-frequency motion feature can share an index byte.
+       for(let k=0;k<span;k++){
+          const idx=keep[k]
+          if(idx>=19)x[j*span+k]=(k<24&&idx>=D)?hue[idx-D]:f[idx]
+       }
        j++
     }})
     yield* stage(base.inferSteps(inputs,duration,values,p=>{prior.set(p,n);n+=3}),0,.90)
@@ -164,5 +174,5 @@ export function load(spec:Compact){
     const list=fields(pcm,12000,air)
     return infer(list,pcm.length/12000,()=>patches(left,right),observe,extra&&pitchBank?lowPitch(pcm):undefined)
  }
- return {bytes,cuts:base.cuts,inferSteps,infer,detect,pitchBank:pitchBank&&extra}
+ return {bytes,cuts:base.cuts,inferSteps,infer,detect,pitchBank:pitchBank&&extra,colourBank:tinted}
 }

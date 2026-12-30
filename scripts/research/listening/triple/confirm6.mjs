@@ -11,7 +11,7 @@ import {classify} from '../../../../src/music/transients.ts'
 import {pack} from '../percussion/forecast.mjs'
 import {batch,development} from './feed.mjs'
 
-const stamp=()=>Object.fromEntries(['correction.ts','bands.ts','low-pitch.ts','low-cache.mjs','feed.mjs','confirm6.mjs','wire6.mjs']
+const stamp=()=>Object.fromEntries(['correction.ts','bands.ts','low-pitch.ts','low-cache.mjs','colour.ts','colour-cache.mjs','feed.mjs','confirm6.mjs','wire6.mjs']
    .map(k=>[k,sha(file(new URL(k,import.meta.url)))]))
 export function cuts3(base){
  const cuts=[-1,0,1].map(a=>base.map(p=>Math.fround((Math.round(p*100)+a)/100)))
