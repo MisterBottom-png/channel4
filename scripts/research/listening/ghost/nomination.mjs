@@ -14,8 +14,8 @@ const expected='05c68bf63434d8c7aa80e92fb1675a4d7467bc000b6ec286e4fe3772e3aa6247
 const route='NOMINATION.json'
 const active=()=>sha(file(path(route)))
 const sources=[
- 'nomination.mjs','PROTOCOL.md','forecast.mjs','judge.mjs','veto.mjs','replicas.mjs','evidence.mjs','contacts.json',
- 'replay.ts','confirm.mjs','duet.ts','binary.ts','context.ts','evidence.ts','patch.ts','residual.ts','temporal.ts',
+ 'nomination.mjs','witness.mjs','sensitivity.mjs','bench.ts','bench.mjs','PROTOCOL.md','forecast.mjs','judge.mjs','veto.mjs','replicas.mjs','evidence.mjs','contacts.json',
+ 'replay.ts','prefix5.ts','renewal.ts','MARGIN.md','RESIDUAL.md','confirm.mjs','duet.ts','binary.ts','context.ts','evidence.ts','patch.ts','residual.ts','temporal.ts',
  'model.ts','horizon.ts','coupling.mjs','price.ts','price.mjs','../quiet/PROTOCOL.md',
  ...['collisions.mjs','sources.json','sample.mjs','measures.mjs','fields.ts','response.ts'].map(k=>'../quiet/'+k),
  ...['attacks.mjs','forecast.mjs','DECISION.json','mixes.mjs','density.mjs','generated.mjs','nuisances.mjs'].map(k=>'../percussion/'+k),
@@ -85,7 +85,13 @@ export function decide(root,run,key){
  const predictions=join(root,choice.experiment+'-observed.json')
  const o=unseal(predictions)
  assert.equal(rows.prediction,sha(file(predictions)))
- assert.equal(choice.bytes,rows.estimate)
+ if(choice.packed){
+    const {saved,original}=choice.packed
+    assert.equal(original,rows.estimate)
+    assert(saved>0&&original>choice.bytes&&original<=10000)
+    assert.equal(original,88+4*Math.ceil((choice.binary+saved)/3))
+    assert.equal(atob(choice.wire.data).charCodeAt(5),11)
+ }else assert.equal(choice.bytes,rows.estimate)
  const net=o.models.names.map(k=>join(root,k+'-'+o.models.quant+'.json'))
  const fits=net.map(p=>unseal(p))
  if(o.models.expert){
@@ -93,6 +99,12 @@ export function decide(root,run,key){
     const expert=unseal(path)
     assert.equal(o.models.digest,sha(file(path)))
     assert.deepEqual(expert.origin.sources,o.models.sources)
+ }
+ if(o.models.renew){
+    const path=join(root,o.models.renew+'.json')
+    const correction=unseal(path)
+    assert.equal(o.models.renewal,sha(file(path)))
+    assert.equal(correction.raw.length,1962)
  }
  if(o.models.pitch){
     const path=join(root,o.models.pitch+'-pitch.json')
@@ -126,16 +138,27 @@ export function decide(root,run,key){
    payload:choice.digest,source:choice.experiment,audit,
    measured:{training:fits.map(m=>m.origin),compression:o.models.sources,evaluation:sha(file(dev)),
       verification:sha(file(verified)),predictions:v.observed,wire:v.source,sets,scores:v.results[key].scores,
-      developmentForecast:rows.prediction,methods:o.models.names,blend:o.models.blend,extra:o.models.digest??null,guard:o.models.guard??null},
+      developmentForecast:rows.prediction,methods:o.models.names,blend:o.models.blend,extra:o.models.digest??null,guard:o.models.guard??null,residual:o.models.renewal??null},
    sources:snapshot()}
  ready(spec)
  return spec
 }
 if(import.meta.main){
  const [root,run,key,...args]=process.argv.slice(2)
- assert(args.length===1&&['--inspect','--lock-once'].includes(args[0]))
+ assert((args.length===1&&args[0]==='--inspect')||(args.length===2&&args[0]==='--lock-once'))
  const v=decide(root,run,key)
  if(args[0]==='--lock-once'){
+    const check=join(root,args[1]+'.json')
+    const proof=unseal(check)
+    for(const [k,d] of Object.entries(proof.pilot))assert.equal(sha(file(path(k))),d)
+    assert.equal(proof.key,key)
+    assert.equal(proof.run,run)
+    assert.equal(proof.wire,v.payload)
+    assert.equal(proof.bytes,v.bytes)
+    assert.equal(proof.verified,v.measured.verification)
+    assert.equal(proof.robust,27)
+    assert.ok(proof.proof.damaged>=20&&proof.priorBytes>proof.bytes)
+    v.integrity={digest:sha(file(check)),summary:proof}
     seal(path(route),v)
     console.log('locked',active())
  }

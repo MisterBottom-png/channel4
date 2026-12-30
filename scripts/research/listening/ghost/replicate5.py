@@ -80,7 +80,7 @@ def bridge(root,cache,out,run,key):
     from margin import probe
     from family import tie
     from equalize import logits
-    name,model,point=key.split(':')
+    name,model,point=key.split(':')[:3]
     assert point=='gate'
     data=read(root/(run+'.json'))['choices'][key]
     policy=read(root/(data['experiment']+'.json'))
@@ -93,7 +93,7 @@ def bridge(root,cache,out,run,key):
     if 'expert' in origin:assert replay[origin['expert']]['identical']
     if 'pitch' in origin:assert read(out/'equal-pitch.json')[origin['pitch']]==origin['guard']
     assert stamp(seen['code'])==seen['code']
-    m=out/(run+'-'+model)
+    m=out/(run+'-'+model+('-packed' if 'packed' in data else ''))
     m.mkdir(exist_ok=False)
     for k in origin['names']:
         for ext in ('-smooth.json','-model.json'):
@@ -129,7 +129,7 @@ def bridge(root,cache,out,run,key):
             z=alpha*l+(1-alpha)*r
             states.append((z,tie(b,z) if span==7 else augmented(b,z,l,r)))
     if 'profiles' in policy:
-        probe(m,banks,states,choices,policy['profiles'],name,model,origin,data['bytes'])
+        probe(m,banks,states,choices,policy['profiles'],name,model,origin,policy['estimate'])
     elif span!=7:
         evaluate(m,banks,states,choices,name,model,origin,seen['steps'],data['bytes'])
     else:
@@ -140,7 +140,7 @@ def bridge(root,cache,out,run,key):
     source=spec_from_file_location('wire_writer',home/'duet-code.py')
     writer=module_from_spec(source)
     source.loader.exec_module(writer)
-    actual=writer.make(m,name,model,point)[0]
+    actual=writer.make(m,name,model,point,'packed' in data)[0]
     assert actual==data
     print('serialized bytes verified',data['bytes'],data['digest'])
     store(m/'transport.json',dict(run=run,key=key,wire=data['digest'],size=data['bytes'],
