@@ -6,7 +6,7 @@ The working reference is the exact 10,000-byte T6 file. This is a separate offli
 
 ## Increased size allowance
 
-[50,000-byte capacity research and plan](fifty/RESEARCH.md) · [Data and export contract](../../../scripts/research/listening/response7/fifty/CONTRACT.md)
+[50,000-byte capacity research and plan](fifty/RESEARCH.md) · [Selection rules](fifty/DECISION.md) · [Real recordings](fifty/RECORDINGS.md) · [Data and export contract](../../../scripts/research/listening/response7/fifty/CONTRACT.md)
 
 The new budget is for the complete serialized experimental detector. The earlier 10,000-byte and 8,568-byte files remain frozen. No larger detector has been accepted or deployed.
 
