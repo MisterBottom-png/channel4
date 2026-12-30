@@ -19,7 +19,7 @@ function unpack(spec:Compact){
  const {data,digest}=spec
  check(data.length<=9912&&data.length%4===0)
  const source=atob(data),raw=Uint8Array.from(source,c=>c.charCodeAt(0))
- check(source.slice(0,4)==='SDH5'&&btoa(source)===data&&checksum(raw)===digest&&raw[4]===2&&(raw[5]===4||raw[5]===5||raw[5]===6))
+ check(source.slice(0,4)==='SDH5'&&btoa(source)===data&&checksum(raw)===digest&&raw[4]===2&&(raw[5]>=4&&raw[5]<=8))
  const numbers=new DataView(raw.buffer)
  let pos=6
  function floats(n:number){
@@ -64,17 +64,38 @@ function unpack(spec:Compact){
         }
         y.set(offset)
         for(let j=0;j<n;j++){
-            const t=Math.tanh(z[j])
+            const t=z[j]=Math.tanh(z[j])
             y[0]+=t*b[j*3];y[1]+=t*b[j*3+1];y[2]+=t*b[j*3+2]
         }
         return y
     }
-    return {compute,columns}
+    return {compute,columns,hidden:z}
  }
  const a=decoder(),b=decoder(),blend=floats(3)
- const extra=raw[5]===6,span=extra?14:7
+ const flag=raw[5],extra=flag>=6,span=flag===6||flag===8?14:7
  const disagreement=new Float64Array(3)
- const rules=[floats(span),floats(span),floats(span)]
+ function coefficients(n:number){
+    if(flag!==8)return floats(n)
+    check(pos+n<=raw.length)
+    return Float64Array.from({length:n},()=>numbers.getInt8(pos++)/32)
+ }
+ const rules=[coefficients(span),coefficients(span),coefficients(span)]
+ const expert=(()=>{
+    if(flag<7)return
+    const gain=coefficients(4),units=a.hidden.length+b.hidden.length
+    check(gain.every(k=>Math.abs(k)<=5)&&pos+14+units<=raw.length)
+    const w=Float64Array.from({length:units+14},()=>numbers.getInt8(pos++))
+    const [step,shift]=floats(2)
+    check(step>0&&step<=2)
+    for(let i=0;i<w.length;i++)w[i]*=step
+    function partial(){
+       let z=shift
+       for(let i=0;i<a.hidden.length;i++)z+=w[i]*a.hidden[i]
+       for(let i=0;i<b.hidden.length;i++)z+=w[a.hidden.length+i]*b.hidden[i]
+       return z
+    }
+    return {gain,head:w.subarray(units),partial}
+ })()
  const scale=floats(6),cuts=Array.from(floats(3))
  check(pos===raw.length&&cuts.every(x=>x>0&&x<1)&&blend.every(x=>x>=0&&x<=1))
  check(rules.every(row=>row.every(x=>Math.abs(x)<=12))&&scale.every((v,i)=>i%2===0?v>0&&v<=12:Math.abs(v)<=18))
@@ -90,18 +111,19 @@ function unpack(spec:Compact){
  // composer, teacher, timbre identification or reference detector.
  const state:Detector={bytes,columns,rules,aux:null,atoms:null,kernel:null,scale,cuts,width:ACOUSTIC,
     first:x=>{if(!(x instanceof Float32Array))throw Error('Invalid input precision');return first(x)}}
- return {state,extra,rules,disagreement}
+ return {state,extra,rules,disagreement,expert}
 }
 export function attach(spec:Compact){
  if(typeof spec.data!=='string'||spec.data.length>9912)throw Error('Invalid model length')
  if(atob(spec.data.slice(0,8)).slice(0,4)!=='SDH5')return solo(spec)
- const {state,extra,rules,disagreement}=unpack(spec)
+ const {state,extra,rules,disagreement,expert}=unpack(spec)
  const {scale,cuts,width,bytes}=state
  function* inferSteps(inputs:OnsetInput[],duration:number,
     read:()=>{write:(frame:number,out:Float32Array)=>void},observe?:(p:number[])=>void){
     const writer=read(),extend=color()
     const signal=new Float32Array(width),raw=new Float32Array(PATCH)
     const y=new Float64Array(inputs.length*3)
+    const rescue=expert?{gain:expert.gain,head:expert.head,value:new Float64Array(inputs.length)}:undefined
     const split=extra?new Float64Array(y.length):null
     for(let i=0;i<inputs.length;i++){
        if((i&31)===0)yield .94*i/inputs.length
@@ -112,10 +134,11 @@ export function attach(spec:Compact){
        extend(raw,signal)
        y.set(state.first(signal),i*3)
        if(split)split.set(disagreement,i*3)
+       if(rescue&&expert)rescue.value[i]=expert.partial()
     }
     const posterior=split?Float64Array.from(y,sigmoid):null
     adjust(inputs,y,state)
-    if(posterior&&split)enhance(inputs,y,posterior,split,rules)
+    if(posterior&&split)enhance(inputs,y,posterior,split,rules,rescue)
     yield .96
     let j=0
     const p=[0,0,0]

@@ -2,7 +2,8 @@
  * ±250 ms around the event being tested. No state persists across songs. */
 import type {OnsetInput} from '../../../../src/music/transients.ts'
 const unit=(u:number)=>Math.min(1,Math.max(0,u))
-export function enhance(list:OnsetInput[],score:Float64Array,raw:Float64Array,split:Float64Array,rules:Float64Array[]){
+export interface Vote{head:Float64Array;gain:Float64Array;value:Float64Array}
+export function enhance(list:OnsetInput[],score:Float64Array,raw:Float64Array,split:Float64Array,rules:Float64Array[],extra?:Vote){
  const n=list.length
  const fresh=new Float64Array(3*n),totals=new Float64Array(21),current=new Float64Array(21)
  for(let k=0;k<3;k++){
@@ -29,13 +30,18 @@ export function enhance(list:OnsetInput[],score:Float64Array,raw:Float64Array,sp
  let lo=0,hi=0
  for(let i=0;i<n;i++){
     const {frame,values:x}=list[i]
-    while(frame-list[lo].frame>144)lo++
-    while(hi<n&&list[hi].frame-frame<=144)hi++
+    while(frame-list[lo].frame>148)lo++
+    while(hi<n&&list[hi].frame-frame<=148)hi++
     current.set(totals)
     rival.fill(0);local.fill(0);ring.fill(0)
-    let active=0,high=0
+    let active=0,high=0,proof=0
     for(let j=lo;j<hi;j++){
        const y=list[j],delay=frame-y.frame,d=Math.abs(delay)
+       if(d>8){
+          const q=Math.min(1,(d-8)/5,(149-d)/60)
+          for(let k=0;k<3;k++)proof=Math.max(proof,q*raw[j*3+k])
+       }
+       if(d>144)continue
        if(d<=50)for(let k=0;k<3;k++){
           const w=fresh[3*j+k]
           if(w<=0)continue
@@ -67,20 +73,49 @@ export function enhance(list:OnsetInput[],score:Float64Array,raw:Float64Array,sp
         const other=Math.max(raw[i*3+a],raw[i*3+b]),neighbor=Math.max(rival[a],rival[b])
         const outside=unit(1-Math.max(other,.85*neighbor)*2.8)
         const prior=unit(1.4*active),duty=unit(1.43*local[k])
+        if(r.length===14){
         score[t]+=r[7]*small*prior*outside
         score[t]+=r[8]*(.36+.64*refresh)*contrast*outside*prior
         score[t]-=r[9]*Math.max(0,neighbor-other)*(1-raw[t])+r[10]*split[t]
         score[t]-=r[11]*Math.max(0,other-.22)*unit((other-raw[t]+.22)*1.5)
         score[t]-=r[12]*Math.max(ring[k],Math.max(ring[a],ring[b])*.5)*(1-refresh)*(.45+.55*low)
+        }
         const size=current[k*7+6]
+        let match=0
         if(size>.10){
            let cosine=0,denom=1e-8
            for(let m=0;m<6;m++){
               const u=current[k*7+m]
               cosine+=u*x[6*m+4];denom+=u*u
            }
-           const match=Math.max(-1,Math.min(1,(cosine/Math.sqrt(denom)-.86)*4))
-           score[t]+=r[13]*match*unit(size/2)*(.52+.48*duty)
+           const cosineWeight=Math.max(-1,Math.min(1,(cosine/Math.sqrt(denom)-.86)*4))
+           match=cosineWeight*unit(size/2)*(.52+.48*duty)
+           if(r.length===14)score[t]+=r[13]*match
+        }
+        if(extra){
+           if(k!==1)continue
+           // Evaluate evidence only from the same acoustic proposal,
+           // its local neighborhood and the current file's supports.
+           const w=extra.head,tune=extra.gain,h=extra.value
+           const mass=x[40],weight=unit((mass-.39)*4)
+           let back=0,after=0
+           for(let m=0;m<5;m++){back+=x[307+m];after+=x[325+m]}
+           const bed=unit((.895-back/5)*2.2),tail=unit((after/5-.22)*2.8)
+           const below=unit((.60-mass)*4)*unit((.62-rise)*3)
+           const alone=1-unit(other*3)
+           const local=below*alone*unit(1.3*proof)
+           const side=unit(2*(other-raw[t]+.18))
+           let q=h[i]-w[0]*bed-w[1]*tail-w[2]*other+w[3]*local-w[4]*tail*(1-weight)-w[5]*weight-w[6]*side
+           q+=w[7]*small*prior*outside+w[8]*(.36+.64*refresh)*contrast*outside*prior
+           q-=w[9]*Math.max(0,neighbor-other)*(1-raw[t])+w[10]*split[t]
+           q-=w[11]*Math.max(0,other-.22)*unit((other-raw[t]+.22)*1.5)
+           q-=w[12]*Math.max(ring[k],Math.max(ring[a],ring[b])*.5)*(1-refresh)*(.45+.55*low)
+           q+=w[13]*match
+           const unsure=unit(1.63*(1-raw[t]))
+           score[t]+=tune[0]*Math.min(4,Math.max(0,q+.1))*(1-unit(other*2.7))*unsure
+           score[t]+=tune[1]*Math.min(3.75,Math.max(0,q+1.6))*unit((small+(.36+.64*refresh)*contrast)*outside*prior)
+           score[t]-=tune[2]*Math.min(3.5,Math.max(0,-q-1))*other*unsure
+           score[t]+=tune[3]*Math.max(-3,Math.min(3,q))*unsure
         }
     }
  }

@@ -88,6 +88,12 @@ export function decide(root,run,key){
  assert.equal(choice.bytes,rows.estimate)
  const net=o.models.names.map(k=>join(root,k+'-'+o.models.quant+'.json'))
  const fits=net.map(p=>unseal(p))
+ if(o.models.expert){
+    const path=join(root,o.models.expert+'.json')
+    const expert=unseal(path)
+    assert.equal(o.models.digest,sha(file(path)))
+    assert.deepEqual(expert.origin.sources,o.models.sources)
+ }
  assert.deepEqual(net.map(k=>sha(file(k))),o.models.sources)
  assert.deepEqual(choice.fit,o.models.sources)
  for(const m of fits){
@@ -114,7 +120,7 @@ export function decide(root,run,key){
    payload:choice.digest,source:choice.experiment,audit,
    measured:{training:fits.map(m=>m.origin),compression:o.models.sources,evaluation:sha(file(dev)),
       verification:sha(file(verified)),predictions:v.observed,wire:v.source,sets,scores:v.results[key].scores,
-      developmentForecast:rows.prediction,methods:o.models.names,blend:o.models.blend},
+      developmentForecast:rows.prediction,methods:o.models.names,blend:o.models.blend,extra:o.models.digest??null},
    sources:snapshot()}
  ready(spec)
  return spec
