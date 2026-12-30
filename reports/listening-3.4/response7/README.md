@@ -6,7 +6,7 @@ The working reference is the exact 10,000-byte T6 file. This is a separate offli
 
 ## Increased size allowance
 
-[50,000-byte capacity research and plan](fifty/RESEARCH.md) · [Selection rules](fifty/DECISION.md) · [Real recordings](fifty/RECORDINGS.md) · [Data and export contract](../../../scripts/research/listening/response7/fifty/CONTRACT.md)
+[Larger model results](fifty/RESULTS.md) · [50,000-byte capacity research and plan](fifty/RESEARCH.md) · [Selection rules](fifty/DECISION.md) · [Real recordings](fifty/RECORDINGS.md) · [Data and export contract](../../../scripts/research/listening/response7/fifty/CONTRACT.md)
 
 The new budget is for the complete serialized experimental detector. The earlier 10,000-byte and 8,568-byte files remain frozen. No larger detector has been accepted or deployed.
 
@@ -145,6 +145,8 @@ Using only the upper two outputs kept the 56 clean gains and eliminated all eigh
 The gain was 2.43 percentage points for clean responses (95% paired interval 1.56–3.43) and 4.69 points for clean triples (2.08–7.81). The 1,142 new matches include unchanged context repeated across eight versions. Treating them as independent examples would overstate the evidence.
 
 **Counterexample.** The expanded 96-background training comparison uncovered 16 additional snare errors on both timing windows. The same two cymbal-only sites in one coupled background triggered the response in each of the eight renders. The central target was unaffected. Five of six candidate snare examples in the recording also contained a kick. This is a risk for automatic reference selection even when the matched intervention count improves. The cymbal-only output added 120 correct training matches and eight clean responses without those errors. No option is cleared for deployment by these numbers.
+
+The [legacy version of the upper-voice trial](paired-legacy.csv) produced identical hits to T6 for all six variants. [Class results](paired-legacy-family.csv) · [Gates](paired-legacy-gates.csv) · [All cutoffs](paired-legacy-cuts.csv)
 
 ## Larger acoustic specialists
 

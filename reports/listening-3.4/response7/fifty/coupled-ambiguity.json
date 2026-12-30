@@ -1,0 +1,34 @@
+{
+  "input": {
+    "question": "What is the most diagnostic inexpensive control for transcribing a faint snare on top of a cymbal in this setting?",
+    "text": "In a local drum detector a self-supervised two-example snare template improves sensitivity, but the snare often co-occurs with a bass note and a kick. In one training clip five of six candidate references were also kicks. Two cymbal sites with no snare cross the template acceptance threshold, including on an out-of-sample decay test. We have the mixed signal, independent low- and mid/high-band descriptors and a neural proposal score, but no stems at test. A small runtime budget precludes a full demixer. Avoid learning a specific failure. Which comparison has the strongest evidence for or against the confound?",
+    "choices": [
+      {
+        "name": "Conditional energy reduction",
+        "description": "Jointly fit previously observed cymbal, kick and bass alternatives first. Only add the snare if its subspace orthogonal to the masker predicts held-out energy."
+      },
+      {
+        "name": "Independent corroboration",
+        "description": "A locally aligned snare match is useful only when a trained acoustic snare model also supports its presence. Test false positives and lost true hits."
+      },
+      {
+        "name": "Stronger absolute match",
+        "description": "Raise the template correlation threshold for all snare additions."
+      },
+      {
+        "name": "Count the donors",
+        "description": "Require three or four nearby repetitions with similar timbre, without checking if recurring parts are coupled."
+      }
+    ]
+  },
+  "response": {
+    "choice": "Conditional energy reduction",
+    "confidence": 0.43,
+    "probabilities": {
+      "Conditional energy reduction": 0.57,
+      "Independent corroboration": 0.42,
+      "Stronger absolute match": 0,
+      "Count the donors": 0.01
+    }
+  }
+}
