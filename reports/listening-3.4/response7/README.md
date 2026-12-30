@@ -22,6 +22,16 @@ On **128 paired training-source scenes**, T6 found a clean kick response on 70/1
 
 On 240 quiet training targets, guarded subtraction raised matches from **59 to 83** (24.58% → 34.58%) at ±50 ms and **57 to 81** (23.75% → 33.75%) at ±25 ms. At ±50 ms, requiring the response to disappear in the removal control gives 48 → 72 (20% → 30%). On 120 further targets using training sources, matches rose by six. Neither trial introduced a new snare alarm. The separate 16-clip negative challenge retained all 26 T6 false calls. These figures do not establish independent transfer. The method missed most quiet contacts, made no gains over a ringing cymbal, and cost an additional 20.5% wall time on the first shared-host run.
 
+### Simultaneous hits
+
+[Matched controls, costs and commands](../../../scripts/research/listening/response7/overlap/README.md) · [Data from 400 recordings and the continuous test](overlap-training.json)
+
+On **48 training triples** T6 found 20 complete groups. Subtracting the recurring waveforms alone found 22 without any extra false calls. Adding the spectral estimator still found 22 but introduced **five false cymbals**. Allowing slight speed drift in the attack raised the total to 23, also with those five false cymbals. At ±50 ms the full and rate-adjusted paths improved control-confirmed complete triples from 12 to 14 and 15. All target gains were on offset hits. Different takes showed no improvement.
+
+Among the 24 precisely synchronous insertions, all three full paths completed six triples. Three of the six shared a tick and none landed exactly on the supplied reference tick. The detector's 5 ms proposal resolution does not establish exact timing. On a continuous three-minute test of reused strikes, the two full additions raised the match count by 11 and 14 without an extra false call. They consumed 2.08 and 6.74 additional CPU seconds on top of 22.49 for T6.
+
+[Second advisory vote](contrast-advice.json) covers the test of quiet-snare evidence after removing a recurring kick. Only a general technical question was shared. The response is preserved as returned and does not choose a detector.
+
 ### Predicting the waveform on unseen blocks
 
 [All ten paths, two timing windows and three drum classes](phase-training.csv) · [Code](../../../scripts/research/listening/response7/counterpart.ts)

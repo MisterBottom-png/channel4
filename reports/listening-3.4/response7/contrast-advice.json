@@ -1,0 +1,34 @@
+{
+  "input": {
+    "text": "An offline drum detector has a fixed score for kick, snare and cymbal at each 5 ms proposal. A quiet snare can be missed under a loud kick, but one contaminated donor can also cause many spurious calls. Donor and query are noisy observations from the same recording. No new classifier or labeled per-recording adaptation. Small CPU budget, priority on precision and abstention. Independent synthetic and recorded removal controls can test any rule.",
+    "question": "Which additional evidence would best distinguish a recurring quiet independent snare from a wire resonance locked to a kick across different contexts?",
+    "choices": [
+      {
+        "name": "Residual contrast",
+        "description": "Compare against other occurrences of the same kick, estimate and remove its expected tail, and require a phase-consistent snare learned independently."
+      },
+      {
+        "name": "More snare votes",
+        "description": "Count the number of correlated snare references across the whole recording, including those with the same kick."
+      },
+      {
+        "name": "Amplitude floor",
+        "description": "Normalize the response by the mixture level and require a strong residual transient."
+      },
+      {
+        "name": "Global periodic agreement",
+        "description": "Use repeated meter and inter-onset timing to support events at analogous musical positions."
+      }
+    ]
+  },
+  "response": {
+    "choice": "Residual contrast",
+    "confidence": 0.84,
+    "probabilities": {
+      "Residual contrast": 0.88,
+      "More snare votes": 0.01,
+      "Amplitude floor": 0.01,
+      "Global periodic agreement": 0.1
+    }
+  }
+}
