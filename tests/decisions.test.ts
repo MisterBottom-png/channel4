@@ -119,3 +119,40 @@ test('Best scores use opportunities, timing and profile. Preserve prior records 
   assert.ok(!JSON.stringify([...prefs]).includes('PRIVATE'))
   assert.equal(prefs.size,4)
 })
+
+test('The inverse valley fit keeps both moving slope envelopes and all marked approaches',async()=>{
+  const {fitFace,terrain}=await import('../src/terrain.ts')
+  const {RUN_MARGIN,RISE_MARGIN}=await import('../src/swell.ts')
+  const music=steady(176,65)
+  const s=music.sections[0]
+  music.sections=[{...s,end:21},{...s,start:21,end:48,launch:true},{...s,start:48}]
+  const p=terrain(music),verified=preflight(music).plan!
+  assert.equal(verified.smoothing,0)
+  assert.equal(verified.audit!.fallback,false)
+  assert.deepEqual(verified.peaks.map(w=>w.start),p.peaks.map(w=>w.start))
+  const lift=p.peaks.findIndex(w=>w.source==='lift')
+  assert.ok(lift>0)
+  for(const i of [lift-1,lift,lift+1])assert.deepEqual(verified.peaks[i],p.peaks[i])
+  assert.ok(verified.valleys!.after70ms>=verified.valleys!.before70ms)
+  const changed=verified.valleys!.changes
+  assert.ok(changed.length>0)
+  for(const row of changed){
+    assert.equal(p.peaks[row.index].split,row.from)
+    assert.equal(verified.peaks[row.index].split,row.to)
+    assert.ok(music.beats.includes(row.target)&&row.target<music.duration)
+    assert.ok(row.fill>=0&&row.fill<=.510001)
+  }
+  for(const [i,w] of p.peaks.entries()){
+    if(!p.peaks[i+1])break
+    for(const ratio of [.1,.32,.412,.527,.614,.85]){
+      const f=fitFace(w,p.peaks[i+1],ratio)
+      assert.ok(Math.abs(f.split-w.split)<=.086001)
+      assert.ok(f.split>=.39&&f.split<=.61)
+      for(const [a,run,skew] of [[w,w.dx*f.split,f.downCurve],[p.peaks[i+1],w.dx*(1-f.split),f.upCurve]] as const){
+        assert.ok(run>=11.62-1e-6)
+        const envelope=(a.height-f.bottom+RISE_MARGIN)*(1+skew**2)/(run-RUN_MARGIN)
+        assert.ok(envelope<=.680001)
+      }
+    }
+  }
+})

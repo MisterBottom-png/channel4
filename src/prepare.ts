@@ -4,7 +4,7 @@ import { run, stage } from './music/pass.ts'
 import { lockAt } from './music/timing.ts'
 import { analysisSteps, rhythm, type Chart } from './analysis.ts'
 import { Ride, STEP } from './physics.ts'
-import { CROSSING_LIMIT, divideRun, terrain, type Plan } from './terrain.ts'
+import { CROSSING_LIMIT, fitFace, terrain, type Plan } from './terrain.ts'
 
 /** Run the same 120 Hz integrator used by the game. The reference rider
  * dives at the apex, pumps downhill, and holds marked ramps to their tip. No
@@ -94,18 +94,20 @@ function* verify(chart:Chart,plan:Plan) {
 function releaseTargets(chart:Chart,plan:Plan){
   const holds=plan.reference!.holds
   const marks=[]
+  const actual=new Map(plan.reference!.releases?.map(r=>[r.arc,r]))
   let j=0
   for(const [i,a] of plan.peaks.entries()){
     if(a.start<0||a.start>=chart.duration)continue
     while(j<holds.length&&holds[j].end<a.start)j++
-    const t=holds[j]?.end
+    const release=actual.get(i*2+1)
+    const t=release?.time
     const next=plan.peaks[i+1]
-    if(!next||t===undefined||t>=a.end||t>=chart.duration||next.source==='lift'||a.source==='lift')continue
+    if(!next||!release||release.beat===null||release.input!==holds[j]?.end||t===undefined||t>=a.end||t>=chart.duration||next.source==='lift'||a.source==='lift')continue
     const b=rhythm(chart,t)
     if(b.mode!=='beat'||lockAt(chart,chart.beats[b.nearest])<.86)continue
     const goal=chart.beats[b.nearest]
-    if(goal>=chart.duration||goal<=a.start||goal>=a.end)continue
-    marks.push({i,t,goal,error:Math.abs(t-goal)})
+    if(!(chart.tempo[b.nearest]?.confidence>.15)||goal>=chart.duration||goal<=a.start||goal>=a.end)continue
+    marks.push({i,t,goal,release,nearest:b.nearest,error:Math.abs(t-goal)})
   }
   return marks
 }
@@ -113,36 +115,76 @@ function releaseTargets(chart:Chart,plan:Plan){
 function* fitValleys(chart:Chart,plan:Plan){
   const marks=releaseTargets(chart,plan)
   const aligned=(rows:typeof marks)=>rows.filter(p=>p.error<=.07).length
+  const total=(rows:typeof marks)=>rows.reduce((s,v)=>s+v.error,0)
   const before=aligned(marks)
-  const report:NonNullable<Plan['valleys']>={syncable:marks.length,adjusted:0,before70ms:before,after70ms:before}
+  const report:NonNullable<Plan['valleys']>={syncable:marks.length,adjusted:0,before70ms:before,after70ms:before,
+    checks:[],changes:[]}
   plan.valleys=report
   if(!marks.length||plan.smoothing>=2)return plan
-  const peaks=plan.peaks.slice()
-  let changed=0
+  const edits:typeof report.changes=[]
+  const fitted=plan.peaks.slice()
   for(const m of marks){
     if(m.error<.026||m.error>.34)continue
-    const a=peaks[m.i],b=peaks[m.i+1]
-    // Preserve the post-flight landing zone and all untrusted timing.
-    if(peaks[m.i-1].source==='lift'||lockAt(chart,(m.t+m.goal)/2)<.86)continue
-    const shift=(m.goal-m.t)/(a.end-a.start)
-    const split=divideRun(a,b,a.split+shift)
-    if(Math.abs(split-a.split)<.003)continue
-    peaks[m.i]={...a,split}
-    changed++
+    const a=plan.peaks[m.i],b=plan.peaks[m.i+1]
+    if(plan.peaks[m.i-1].source==='lift')continue
+    // A neighbouring beat may require less travel than forcing a narrow
+    // face against its slope limit. Never move a target or a crest.
+    const span=a.end-a.start
+    // A changed split moves the bottom by dx·ds, and its moving knot's
+    // origin by span·ds. The board travels relative to that knot.
+    const response=Math.min(1.24,Math.max(.76,m.release.relative/Math.max(3,a.dx/span-m.release.water)))
+    const seconds=span/(1+.70*(response-1))
+    let best=m.error,selected=a,target=m.goal
+    for(const j of [m.nearest,m.nearest-1,m.nearest+1]){
+      const goal=chart.beats[j]
+      if(!(goal>a.start&&goal<a.end&&goal<chart.duration&&Math.abs(goal-m.t)<=.34))continue
+      if(lockAt(chart,goal)<.86||lockAt(chart,(m.t+goal)/2)<.86||!(chart.tempo[j]?.confidence>.15))continue
+      const face=fitFace(a,b,a.split+(goal-m.t)/seconds)
+      const delta=(face.split-a.split)*seconds
+      const cost=Math.abs(m.t+delta-goal)+.06*Math.abs(delta)+.029*(face.bottom-a.bottom)
+      if(cost+.001<best){best=cost;selected={...a,...face};target=goal}
+    }
+    if(Math.abs(selected.split-a.split)<.003)continue
+    fitted[m.i]=selected
+    edits.push({index:m.i,target,from:a.split,to:selected.split,fill:selected.bottom-a.bottom,
+      bend:Math.abs(selected.upCurve-a.upCurve)+Math.abs(selected.downCurve-a.downCurve)})
   }
-  if(!changed)return plan
-  const alternative:Plan={peaks,guards:plan.guards,regularGrid:plan.regularGrid,smoothing:plan.smoothing,decisions:plan.decisions}
-  const failure=yield* verify(chart,alternative)
-  if(failure){report.rejection=failure;return plan}
-  const after=releaseTargets(chart,alternative)
-  const total=(rows:typeof marks)=>rows.reduce((s,v)=>s+v.error,0)
-  if(aligned(after)<before||total(after)>=total(marks)||after.length!==marks.length||
-    after.some((m,i)=>marks[i].i!==m.i)){
-    report.rejection='No consistent improvement in release timing'
-    return plan
+  if(!edits.length)return plan
+  const blocked=new Set<number>()
+  for(let trial=0;trial<2;trial++){
+    const changes=edits.filter(e=>!blocked.has(e.index))
+    if(!changes.length)break
+    const peaks=plan.peaks.slice()
+    for(const e of changes)peaks[e.index]=fitted[e.index]
+    const alt:Plan={peaks,guards:plan.guards,regularGrid:plan.regularGrid,smoothing:plan.smoothing,decisions:plan.decisions}
+    const fail=yield* stage(verify(chart,alt),trial*.5,trial*.5+.5)
+    const after=fail?[]:releaseTargets(chart,alt)
+    const rejection=fail??(aligned(after)<before||total(after)>=total(marks)||after.length!==marks.length||
+      after.some((m,i)=>marks[i].i!==m.i)?'No consistent improvement in release timing':null)
+    report.checks.push({proposed:changes.length,rejection})
+    if(!rejection){
+      alt.valleys={...report,adjusted:changes.length,after70ms:aligned(after),changes}
+      return alt
+    }
+    // A changed launch trajectory can spoil the next descent. Roll back
+    // both adjacent edits on a lost contact, and retest the *whole* ride
+    // once. If that still fails, keep the already verified original.
+    if(!trial&&alt.reference){
+      const seen=new Set(alt.reference.releases!.map(r=>r.arc))
+      for(const row of plan.reference!.releases!)if(!seen.has(row.arc)){
+        const k=(row.arc-1)/2
+        blocked.add(k-1);blocked.add(k)
+      }
+      for(const c of alt.reference.contacts)if(c.kind==='miss'){
+        const k=peaks.findIndex(w=>w.start<=c.time&&w.end>c.time)
+        blocked.add(k-1);blocked.add(k)
+      }
+      if(edits.some(e=>blocked.has(e.index))&&edits.some(e=>!blocked.has(e.index)))continue
+    }
+    report.rejection=rejection
+    break
   }
-  alternative.valleys={...report,adjusted:changed,after70ms:aligned(after)}
-  return alternative
+  return plan
 }
 
 export function* preflightSteps(chart:Chart) {

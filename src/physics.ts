@@ -361,11 +361,13 @@ export class Ride {
       const here=this.course.at(this.x),a=here.arc
       const down=a.dy<0
       const dx=this.x-a.x-(down?a.dx:0)
-      const dt=dx/Math.max(3,this.currentV-(down?a.vx1:a.vx0))
+      const water=down?a.vx1:a.vx0
+      const relative=this.currentV-water
+      const dt=dx/Math.max(3,relative)
       const music=rhythm(this.chart,this.time)
       const q=releaseValue(dt,music)
       const charge=smooth(.08,.27,this.time-this.holdStart)*smooth(.08,.43,this.pump)
-      this.releaseListener?.release(this.time,a.index+(down?1:0),dt,charge,q.center,music.mode==='beat')
+      this.releaseListener?.release(this.time,a.index+(down?1:0),dt,charge,q.center,music.mode==='beat',relative,water)
       this.valley=q.center*charge
       this.releasePoints=q.release*charge
       this.timingPoints=q.rhythm*charge

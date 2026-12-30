@@ -12,13 +12,15 @@ export interface Release {
   valley:number|null;offset:number|null
   /** Signed spatial error / relative speed used in the unchanged judge. */
   scoreOffset:number
+  /** Relative board / moving knot speeds for inverse geometry fitting. */
+  relative:number;water:number
   beat:number|null;beatOffset:number|null
   charge:number;center:number;rhythmic:boolean
   result:'pending'|'replaced'|'miss'|'unused'|'smooth'|'perfect'|'lift'
   landing:number|null;points:number;timingPoints:number
 }
 export interface ReleaseListener {
-  release(time:number,arc:number,scoreOffset:number,charge:number,center:number,rhythmic:boolean):void
+  release(time:number,arc:number,scoreOffset:number,charge:number,center:number,rhythmic:boolean,relative:number,water:number):void
   end(time:number,result:Release['result'],points:number,timing:number):void
 }
 
@@ -33,10 +35,10 @@ export function releases(ride:Ride){
   let before=distance(),pending:Release|undefined
   const crossings=new Map<number,number>()
   ride.releaseListener={
-    release(time,arc,scoreOffset,charge,center,rhythmic){
+    release(time,arc,scoreOffset,charge,center,rhythmic,relative,water){
       if(pending)pending.result='replaced'
       const beat=rhythmic?genuineBeat(ride.chart,time)?.time??null:null
-      pending={input:prevTime,time,arc,scoreOffset,charge,center,rhythmic,beat,beatOffset:beat==null?null:time-beat,
+      pending={input:prevTime,time,arc,scoreOffset,relative,water,charge,center,rhythmic,beat,beatOffset:beat==null?null:time-beat,
         valley:null,offset:null,result:'pending',landing:null,points:0,timingPoints:0}
       trace.push(pending)
     },

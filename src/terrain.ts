@@ -51,6 +51,8 @@ export interface Plan {
     before70ms:number
     after70ms:number
     rejection?:string
+    checks:{proposed:number;rejection:string|null}[]
+    changes:{index:number;target:number;from:number;to:number;fill:number;bend:number}[]
   }
   reference?:{
     releases?:Release[]
@@ -274,6 +276,27 @@ export function divideRun(a:Swell,b:Swell,proposed:number){
   const lo=Math.max(.39,Math.max(11.62,minRun(a.height,a.downCurve))/a.dx,a.split-.086)
   const hi=Math.min(.61,1-Math.max(11.62,minRun(b.height,a.upCurve))/a.dx,a.split+.086)
   return lo<hi?clamp(proposed,lo,hi):a.split
+}
+
+/** Keep the moving envelope and 2.71 height floor intact. When an
+ * ordinary wave is only a little too steep for a rhythmic bottom, we may
+ * let the shorter side straighten slightly and the trough fill in by up
+ * to 7% of the smaller face. Leave the protected lift geometry alone. */
+export function fitFace(a:Swell,b:Swell,proposed:number) {
+  const ordinary=divideRun(a,b,proposed)
+  const make=(split:number)=>({split,bottom:a.bottom,downCurve:a.downCurve,upCurve:a.upCurve})
+  if(Math.abs(proposed-ordinary)<.008)return make(ordinary)
+  const depth=Math.min(a.height,b.height)-a.bottom
+  const bottom=a.bottom+Math.max(0,Math.min(depth-2.71,.07*depth,.51))
+  const downCurve=proposed<a.split?.7*a.downCurve:a.downCurve
+  const upCurve=proposed>a.split?.7*a.upCurve:a.upCurve
+  const split=divideRun({...a,bottom,downCurve,upCurve},b,proposed)
+  if(Math.abs(proposed-split)>=Math.abs(proposed-ordinary)-.004)return make(ordinary)
+  // Use only as much of the available margin as the actual split needs.
+  const floor=(y:number,run:number,q:number)=>y+RISE_MARGIN-.68*(run-RUN_MARGIN)/(1+q*q)
+  const needed=Math.max(a.bottom,floor(a.height,a.dx*split,downCurve),floor(b.height,a.dx*(1-split),upCurve))
+  if(needed>bottom+1e-7)return make(ordinary)
+  return {split,bottom:needed,downCurve,upCurve}
 }
 
 export function terrain(c:Chart,smoothing=0):Plan {

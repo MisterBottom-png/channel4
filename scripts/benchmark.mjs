@@ -1,6 +1,7 @@
 /** Run npm run benchmark -- --report from game/. Requires Chromium.
  * Each song follows the same Web Audio decode, worker and game code as the
  * local music picker. Only after the run is complete are references opened. */
+import { seal } from './research/listening/inputs.mjs'
 import { bundle } from './benchmark-bundle.mjs'
 import { basename,extname,join } from 'node:path'
 import { chromium } from 'playwright'
@@ -41,14 +42,20 @@ if(evidence)data.ablation={logits:hash(evidence),filename:basename(evidence)}
 const cadence=argv.includes('--cadence')
 if(cadence&&(baseline||quick||evidence))throw Error('Run --cadence with the normal production path.')
 if(cadence)data.cadence=hash('scripts/research/cadence.ts')
-const code=await bundle(baseline,!!evidence,cadence?'scripts/research/cadence.ts':undefined)
+// Optionally preserve a blinded, private prediction snapshot before
+// opening any labels. This also replays the board on 3.3 and 3.4.
+const inspected=argv.includes('--inspect-ride')
+if(inspected&&(evidence||baseline||!save||existsSync(save+'.predictions')))throw Error('Use --inspect-ride with a fresh --save on the checkout to be measured')
+const {overlay,observer}=inspected?await import('./research/listening/bench-overlay.mjs'):{}
+if(inspected)data.observer=observer
+const code=inspected?await overlay(cadence):await bundle(baseline,!!evidence,cadence?'scripts/research/cadence.ts':undefined)
 const executablePath=process.env.CHROMIUM_PATH||(existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)
 const browser=await chromium.launch({executablePath,args:['--disable-dev-shm-usage']})
 data.browser=browser.version()
 try {
   if(corpus&&argv.includes('--resume')&&existsSync(save)){
     const saved=JSON.parse(readFileSync(save,'utf8')).data
-    for(const key of ['quick','baseline','browser','version','pipeline','cadence','harness'])assert.deepEqual(saved[key],data[key])
+    for(const key of ['quick','baseline','browser','version','pipeline','cadence','harness','observer'])assert.deepEqual(saved[key],data[key])
     for(const path of inputs){
       const name=basename(path,extname(path))
       if(saved.tracks[name]?.audioSha256===hash(path))data.tracks[name]=saved.tracks[name]
@@ -98,6 +105,7 @@ try {
   }
 } finally {await browser.close()}
 
+if(inspected)seal(save+'.predictions',data)
 if(corpus)process.exit(0)
 if(recording){
   let audit
