@@ -1,0 +1,242 @@
+{
+  "control": {
+    "recursive": [
+      "recur",
+      0.725,
+      0.36
+    ],
+    "coherent": [
+      "coherent",
+      0.75,
+      0.08
+    ]
+  },
+  "models": [
+    {
+      "id": "hdesc24",
+      "decoders": {
+        "chosen": [
+          "coherent",
+          0.75,
+          0.08
+        ],
+        "independent": [
+          "analog",
+          0.7875,
+          0.08
+        ],
+        "tuning": [
+          "adaptive",
+          0.75
+        ],
+        "periodic": [
+          "recur",
+          0.75,
+          0.36
+        ],
+        "application": [
+          "coherent",
+          0.725,
+          0.08
+        ]
+      },
+      "precision": true,
+      "expect": "2274179c3ce20d3212ab2b87d369e9b28f71fc1c65e7c087fb5cc61719204c5e"
+    },
+    {
+      "id": "htcn24",
+      "decoders": {
+        "chosen": [
+          "coherent",
+          0.75,
+          0.08
+        ],
+        "application": [
+          "coherent",
+          0.725,
+          0.08
+        ]
+      },
+      "precision": true,
+      "expect": "d14497bd0098546fbaa57a28751823aa719962d27005c912f6593dfe4ca9f472"
+    },
+    {
+      "id": "hstate24",
+      "decoders": {
+        "chosen": [
+          "coherent",
+          0.75,
+          0.08
+        ]
+      },
+      "expect": "b326ed341ddf641a04d601d9434eb60acc94d6c962fee6d9c5176b9659071859"
+    },
+    {
+      "id": "hdual24",
+      "decoders": {
+        "chosen": [
+          "coherent",
+          0.75,
+          0.08
+        ]
+      },
+      "expect": "206dc846f115e7c49c062ac16845b6fc46033ed1b1e23c2cee0f541fc2548164"
+    },
+    {
+      "id": "hscales24",
+      "decoders": {
+        "chosen": [
+          "coherent",
+          0.75,
+          0.08
+        ]
+      },
+      "expect": "025a0a130c17dd136c6f5d6e818304d23dbad5af6fedfa2330f310f4301f57e0"
+    },
+    {
+      "id": "hsd24a",
+      "decoders": {
+        "chosen": [
+          "coherent",
+          0.75,
+          0.08
+        ]
+      },
+      "expect": "a3d8948664f424b3ea37f154e22e4ab539042fcfe5e4537db984185c72bcb24f"
+    },
+    {
+      "id": "hstud24",
+      "decoders": {
+        "chosen": [
+          "coherent",
+          0.75,
+          0.08
+        ]
+      },
+      "expect": "4affa3ac6eb5c664c8558c1259a51f5ecf238bd88f8297d91b8eb7e02b45fc62"
+    },
+    {
+      "id": "hstudDetail24",
+      "decoders": {
+        "chosen": [
+          "coherent",
+          0.75,
+          0.08
+        ]
+      },
+      "expect": "b7ee9e997a0c9ae074c73d2dce2a5fb9dfa47e6d71b29086af594cf600885838"
+    },
+    {
+      "id": "htiming24",
+      "decoders": {
+        "chosen": [
+          "coherent",
+          0.75,
+          0.08
+        ]
+      },
+      "expect": "65f8926ea1d9d6dfbbefc05ef99b7bbc69f7c48eadeaed66d208db478fdbadf9"
+    },
+    {
+      "id": "hbig48",
+      "decoders": {
+        "chosen": [
+          "coherent",
+          0.75,
+          0.08
+        ]
+      },
+      "expect": "4d27e8e8efd219b15ac1099ad2faaefdd7e2400154cabdef4bf14d9a5fedb453"
+    },
+    {
+      "id": "focalbase",
+      "decoders": {
+        "chosen": [
+          "coherent",
+          0.75,
+          0.08
+        ]
+      },
+      "expect": "37e78ad38d03be6caf49701c4d2fba86be79633895671f03359a81535e2f0e1b"
+    },
+    {
+      "id": "focalcenter",
+      "decoders": {
+        "chosen": [
+          "coherent",
+          0.75,
+          0.08
+        ]
+      },
+      "expect": "75d893ac5ad11f0ad2273dc02dde79ebaf9a343fca8f7fa3d949bcfbd09a1535"
+    },
+    {
+      "id": "focalpool",
+      "decoders": {
+        "chosen": [
+          "coherent",
+          0.75,
+          0.08
+        ]
+      },
+      "expect": "865a1f3e49658098280283f8c616dd59013a9a51e4c400a61917d664d07a478e"
+    },
+    {
+      "id": "focaljoint",
+      "decoders": {
+        "chosen": [
+          "coherent",
+          0.75,
+          0.08
+        ]
+      },
+      "expect": "60b00c25074403c6dfd42e56eaddb05eab4e119c011ade00e2079fdc48997c89"
+    }
+  ],
+  "mixes": {
+    "pair": {
+      "weights": {
+        "hdesc24": 3,
+        "htcn24": 1
+      },
+      "decoders": {
+        "chosen": [
+          "coherent",
+          0.725,
+          0.08
+        ],
+        "control": [
+          "fixed",
+          0.75,
+          0
+        ],
+        "matched": [
+          "coherent",
+          0.75,
+          0.08
+        ],
+        "proximity": [
+          "adaptive",
+          0.725,
+          0
+        ],
+        "interval": [
+          "analog",
+          0.725,
+          0.08
+        ],
+        "persistence": [
+          "recur",
+          0.725,
+          0.36
+        ],
+        "cycleControl": [
+          "coherent",
+          0.725,
+          0
+        ]
+      }
+    }
+  },
+  "release": "pair"
+}
