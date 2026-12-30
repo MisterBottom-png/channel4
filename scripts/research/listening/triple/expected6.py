@@ -11,8 +11,9 @@ from rivals6 import support
 from envelope6 import extend
 from pitch6 import add_pitch
 from dye6 import add_colour
+from protect6 import covered
 
-def predict(p,b,models,point,fp,root,cache):
+def predict(p,b,models,point,fp,root,cache,timing=0,upper_only=False):
     ans=p.copy()
     hats=[]
     common=b.z[:,:192]
@@ -40,7 +41,7 @@ def predict(p,b,models,point,fp,root,cache):
         ok=support(b,k,group,gate>=0)>=abs(gate)-group
         odds=np.log((p[:,k]+1e-8)/(1-p[:,k]+1e-8)).clip(-14,14)
         z=hats[0 if k==0 else 1][:,max(0,k-1)]-rate*odds
-        step=np.where(ok,np.maximum(0,(z-high)*up),0.)
+        step=np.where(ok&~covered(b,k,timing,upper_only),np.maximum(0,(z-high)*up),0.)
         damp=np.where(ok if both else True,np.minimum(0,(z-low)*down),0.)
         correction=(step+damp).clip(-5.5,5.5)
         ans[:,k]=np.where(correction==0,p[:,k],expit(odds+correction))
@@ -59,14 +60,15 @@ def estimate(root,cache,selection,tag,keys):
             assert setting['sources'][k]==sha(f.read_bytes())
             pair.append(read(f) if use or k else None)
         assert all(m is None or m['lock']==locked for m in pair)
-        active[name]=(pair,setting['choice']['point'])
+        choice=setting['choice']
+        active[name]=(pair,choice['point'],choice.get('timing',0),choice.get('upperOnly',False))
     reports={k:{} for k in keys}
     for key in dev:
         b=Panel(root,cache,key)
         assert not hasattr(b,'rows')
-        for name,(pair,point) in active.items():
-            f=predict(b.p,b,pair,point,True,root,cache)
-            q=predict(b.p,b,pair,point,False,root,cache)
+        for name,(pair,point,timing,upper_only) in active.items():
+            f=predict(b.p,b,pair,point,True,root,cache,timing,upper_only)
+            q=predict(b.p,b,pair,point,False,root,cache,timing,upper_only)
             raw=np.stack([q,f]).astype('<f8')
             assert np.isfinite(raw).all()
             dst=cache/(tag+'-'+name+'-'+key+'.obs')
@@ -76,5 +78,5 @@ def estimate(root,cache,selection,tag,keys):
     for name,tables in reports.items():
         print(name,sum(u['n'] for u in tables.values()),np.array([t['flips'] for t in tables.values()]).sum(0))
     store(root/(tag+'-expected.json'),dict(lock=locked,selection=sha(path.read_bytes()),
-             sources={k:sha((home/k).read_bytes()) for k in ('collection6.py','scan6.py','rivals6.py','envelope6.py','pitch6.py','low-pitch.ts','dye6.py','colour.ts','expected6.py')},models=reports))
+             sources={k:sha((home/k).read_bytes()) for k in ('collection6.py','scan6.py','rivals6.py','envelope6.py','pitch6.py','low-pitch.ts','dye6.py','colour.ts','protect6.py','expected6.py')},models=reports))
 if __name__=='__main__':estimate(*map(Path,sys.argv[1:3]),*sys.argv[3:5],sys.argv[5:])

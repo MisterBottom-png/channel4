@@ -18,7 +18,7 @@ const selected='allOverlaps'
 export const route='DECISION6.json',object='candidate.json'
 export function snapshot(){
  const relevant=ls(path('.')).filter(k=>/\.(mjs|py|ts)$/.test(k))
- const files=[...relevant,'sources.json','PROTOCOL.md','FOLLOWUP.md','TRANSFER.md','../ghost/NOMINATION.json',
+ const files=[...relevant,'sources.json','PROTOCOL.md','FOLLOWUP.md','TRANSFER.md','PRESERVE.md','../ghost/NOMINATION.json',
     '../soundbank.py','../timbre_eval.py','../percussion/nuisances.mjs','../bursts.mjs','../quiet/exchange.mjs']
  return Object.fromEntries([...new Set(files)].sort().map(k=>[k,hash(path(k))]))
 }
@@ -115,11 +115,11 @@ function freeze(root,repeat,selection,tag,parity){
  }
  assert(previous.length===2)
  const guard={}
- for(const k of ['complete','causal']){
+ for(const k of ['complete','causal','same']){
     guard[k]=[sums(previous.map(r=>r[k])),q.pooled[k]]
     assert(guard[k][1]>=guard[k][0])
  }
- if(search.mode==='strict')assert(narrow)
+ assert(narrow)
  const {bytes,digest,binary,wire,...study}=w
  assert.deepEqual(draft(root,root,w.choice),w)
  assert.deepEqual(draft(root,repeat,w.choice),w)

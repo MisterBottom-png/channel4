@@ -121,3 +121,25 @@ For the first 8 shared upper networks and 22 kick alternatives, the stricter sea
 | ±25 ms | 1 / 5 | 2 / 5 | 0 / 1 | 1 / 1, 22 / 0, 23 / 0 |
 
 Counts of all individual gains and losses span 5,032 clips. The matched-triple example rate is based on 384 backgrounds. A paired stratified bootstrap of those backgrounds gave a 95% difference interval of +0.26 to +2.08 percentage points for complete triples and 0 to +1.82 points for complete removal-controlled triples. These intervals describe development sampling. They do not account for searching many operating points.
+
+## Checking clock displacement and simultaneous recovery
+
+The [timestamp protection study](../../scripts/research/listening/triple/PRESERVE.md) used the same 5,032 development clips. Blocking a positive change to a strong score can preserve the original peak during suppression. Compare doing this at the single proposal versus throughout the same-class minimum spacing. Downward corrections and both matching windows stay unchanged. These controls cost only spare bits in the existing header. There is no input from a reference at inference time.
+
+| Fit at ±50 ms | Full triples K / S / C | Complete / same tick / pass all removals | Same tick on 136 synchronous | Dense F | Quiet matches | False kicks near bass |
+|---|---:|---:|---:|---:|---:|---:|
+| Frozen | 296 / 192 / 185 | 57 / 15 / 37 | 7 | 66.03% | 74 | 31 |
+| Inter-band motion | 296 / 196 / 193 | 63 / 12 / 40 | 5 | 66.07% | 74 | 30 |
+| Protect strong scores, no recalibration | 296 / 196 / 193 | 63 / 15 / 40 | 7 | 66.07% | 74 | 31 |
+| New low verifier and protect upper scores | 301 / 197 / 193 | 65 / 15 / 41 | 6 | 66.14% | 74 | 31 |
+| Cymbal attack comparison with earlier low head | 296 / 196 / 192 | 65 / 18 / 43 | 7 | 66.03% | 74 | 30 |
+| Snare buzz comparison with earlier low head | 296 / 195 / 193 | 62 / 15 / 40 | 6 | 66.07% | 74 | 30 |
+
+The denominator for each of the first six outcome counts is 384, and the quiet denominator is 684. These are selection results. For the upper-only timing trial, the count of 15 shared timestamps looks unchanged. Relative to the reference it lost one on the truly simultaneous additions and gained one on the other additions. For that reason the final comparison also checks the synchronous subset. The upper-only trial added five false snares and removed ten at ±50 ms. It gained 27 cymbal matches and displaced one. The cymbal attack comparison gained 29 individual cymbal matches with none lost. It gained and lost one kick each. Two extra snare errors replaced two others.
+
+### Controlled fits
+
+* [Kick verification](../../scripts/research/listening/triple/bass-experiment.md) compared original and low-frequency motion descriptors with three objectives per bank. Scoring only the best contact in [each group](../../scripts/research/listening/triple/bag-experiment.md) gave four further fits. High ranking accuracy was insufficient to separate all the real kicks with concurrent bass. The per-group loss with the previous posterior improved the best retained bass error count from 31 to 29. Without the posterior it worsened from 30 to 31.
+* [Soft strikes](../../scripts/research/listening/triple/snare-experiment.md) compared four matched-control losses. The best setting by the triple objective kept 263 of 707 genuine soft strikes. One absent-control rejection increased the number passing paired controls without recovering a soft strike. The band variant did recover one additional genuine soft strike under a kick and cymbal. The 88 kick-adjacent snare errors persisted.
+* [Cymbal attacks](../../scripts/research/listening/triple/cymbal-experiment.md) crossed two input selections with ordinary or reweighted paired examples. With the earlier low head, weighting full mixtures more heavily reduced the number of matched cymbals on both feature sets. Repeated examples are not extra independent observations.
+* [Event training](../../scripts/research/listening/triple/EVENTS.md) compared four fits on the same 8,259 training pairs. On the addition side the nearest proposal was below threshold when another eligible one was above for 167 of 4,138 snare pairs and 109 of 4,121 cymbal pairs. The corresponding absent-side counts were 31 and 8. The control continues the shared classifier on the original proposal, then the alternatives choose the highest original probability or train through a max over the whole region. A fourth comparison increases the weight of the three-drum cases. The final parameter count stays the same.

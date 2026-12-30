@@ -10,6 +10,7 @@ import type {Compact} from '../quiet/response.ts'
 import {patches} from '../ghost/patch.ts'
 import {attach} from '../ghost/duet.ts'
 import {bands,D,local} from './bands.ts'
+import {covered} from './preserve.ts'
 import {colour,COLOUR} from './colour.ts'
 import {lowPitch,type BottomReader} from './low-pitch.ts'
 
@@ -56,8 +57,11 @@ export function load(spec:Compact){
  let pos=prefix+2
  const code=raw[pos++],hasLow=!!(code&1)
  const pitchBank=!!(code&16),colourBank=!!(code&32)
- ensure(code<64&&(!pitchBank||hasLow))
- const ks=raw[pos++],ts=raw[pos++]
+ const timing=code>>6
+ ensure(timing<=2&&(!pitchBank||hasLow))
+ const lowByte=raw[pos++],ks=lowByte&127,ts=raw[pos++]
+ const upperOnly=!!(lowByte&128)
+ ensure(!upperOnly||timing>0&&hasLow)
  ensure(ks<=100&&ts<=100)
  const lowCount=raw[pos++],lowUnits=raw[pos++]
  ensure(hasLow?(lowCount>0&&lowCount<=64&&lowUnits>0&&lowUnits<=64):lowCount===0&&lowUnits===0)
@@ -139,6 +143,7 @@ export function load(spec:Compact){
     yield* stage(base.inferSteps(inputs,duration,values,p=>{prior.set(p,n);n+=3}),0,.90)
     ensure(n===prior.length&&j===inputs.length)
     const context=local(inputs,prior)
+    const protect=timing?covered(inputs,prior,base.cuts,timing,upperOnly):null
     const vote=new Float64Array(3)
     const scored=new Float64Array(prior.length)
     for(let i=0;i<inputs.length;i++){
@@ -155,7 +160,7 @@ export function load(spec:Compact){
           const z=vote[k]+op.skip*l-op.rate*l
           const pass=supported(prior,3*i,k,f,op.gate)
           let shift=0
-          if(op.up&&z>op.high&&pass)shift=Math.min(5.5,op.up*(z-op.high))
+          if(op.up&&z>op.high&&pass&&!protect?.[t])shift=Math.min(5.5,op.up*(z-op.high))
           else if(op.down&&z<op.low&&(!op.both||pass))shift=Math.max(-5.5,op.down*(z-op.low))
           if(shift)scored[t]=1/(1+Math.exp(-(l+shift)))
        }
@@ -174,5 +179,5 @@ export function load(spec:Compact){
     const list=fields(pcm,12000,air)
     return infer(list,pcm.length/12000,()=>patches(left,right),observe,extra&&pitchBank?lowPitch(pcm):undefined)
  }
- return {bytes,cuts:base.cuts,inferSteps,infer,detect,pitchBank:pitchBank&&extra,colourBank:tinted}
+ return {bytes,timing,upperOnly,cuts:base.cuts,inferSteps,infer,detect,pitchBank:pitchBank&&extra,colourBank:tinted}
 }

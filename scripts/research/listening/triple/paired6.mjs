@@ -12,6 +12,7 @@ import {pack} from '../percussion/forecast.mjs'
 import {D,bands,local} from './bands.ts'
 import {lowPitch} from './low-pitch.ts'
 import {colour} from './colour.ts'
+import {covered} from './preserve.ts'
 import {load,envelope,supported} from './correction.ts'
 
 function dense(x,[w,b]){
@@ -24,8 +25,9 @@ function dense(x,[w,b]){
 function score(head,f){
  return dense(dense(head.config.columns.map(j=>f[j]),head.float[0]).map(Math.tanh),head.float[1])
 }
-export function rawScore(list,read,prior,audit,low){
- const {models,point}=audit
+export function rawScore(list,read,prior,audit,low,cuts){
+ const {models,point,timing,upperOnly}=audit
+ const guard=timing?covered(list,prior,cuts,timing,upperOnly):null
  const out=prior.slice(),mix=read()
  const f=new Float32Array(256),p=new Float32Array(PATCH)
  const ctx=local(list,prior),band=bands(),hue=colour()
@@ -48,7 +50,7 @@ export function rawScore(list,read,prior,audit,low){
           const odds=Math.max(-14,Math.min(14,Math.log((v+1e-8)/(1-v+1e-8))))
           const pass=supported(prior,3*j,k,f,gate)
           const z=y[a]+Math.fround(c.skip)*odds-rate*odds
-          const change=(pass?up*Math.max(0,z-high):0)+((pass||!both)?down*Math.min(0,z-lo):0)
+          const change=(pass&&!guard?.[3*j+k]?up*Math.max(0,z-high):0)+((pass||!both)?down*Math.min(0,z-lo):0)
           if(change)out[3*j+k]=1/(1+Math.exp(-(odds+Math.max(-5.5,Math.min(5.5,change)))))
        }
     }
@@ -57,11 +59,13 @@ export function rawScore(list,read,prior,audit,low){
 }
 export function auditModel(row,bass,main){
  const use=row.binary>7239
- return {point:row.choice.point,models:[use?bass:null,main].map(a=>a&&({config:a.config,float:a.float}))}
+ return {point:row.choice.point,timing:row.choice.timing??0,upperOnly:!!row.choice.upperOnly&&use,
+    models:[use?bass:null,main].map(a=>a&&({config:a.config,float:a.float}))}
 }
 export function compare({reference,wire,audit}){
  const base=attach(reference),test=load(wire)
  const cuts=base.cuts
+ assert.equal(audit.timing,test.timing);assert.equal(audit.upperOnly,test.upperOnly)
  assert.deepEqual(cuts,test.cuts)
  function measure(list,duration,read,view){
     const n=list.length
@@ -75,7 +79,7 @@ export function compare({reference,wire,audit}){
        },test.pitchBank&&name==='test'?view():undefined))
        assert.equal(j,scores.length)
     }
-    const a=values.float=rawScore(list,read,values.base,audit,test.pitchBank?view():undefined)
+    const a=values.float=rawScore(list,read,values.base,audit,test.pitchBank?view():undefined,cuts)
     let offset=0
     outcome.float=pack(classify(list,duration,()=>a.subarray(offset,offset+=3),cuts))
     assert.equal(offset,a.length)

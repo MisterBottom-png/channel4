@@ -42,14 +42,15 @@ export function quantize(m){
  assert.equal(raw.toString('base64'),m.int8)
  return raw
 }
-export function make(main,bass,point){
+export function make(main,bass,point,timing=0,upperOnly=false){
  const {spec,lock}=held()
  const raw=Buffer.from(spec.candidate.data,'base64')
  assert.equal(raw.length,prefix);assert.equal(spec.bytes,8568)
  const low=!!bass,a=main.config,c=bass?.config
  assert.deepEqual([a.columns.length,a.width,a.outputs],[24,24,[1,2]])
  if(c)assert.deepEqual(c.outputs,[0])
- const flags=point.reduce((v,p,k)=>v|(p[6]<<(k+1)),+low|(c?.lowPitch?16:0)|(a.colour?32:0))
+ assert([0,1,2].includes(timing)&&(!upperOnly||timing>0&&low))
+ const flags=(timing<<6)|point.reduce((v,p,k)=>v|(p[6]<<(k+1)),+low|(c?.lowPitch?16:0)|(a.colour?32:0))
  if(a.colour){
     assert.equal(a.featureCode,code('dye6.py'))
     assert.equal(a.task,code('screen6.py'))
@@ -65,7 +66,7 @@ export function make(main,bass,point){
     assert.equal(h.config.skip,Math.round(h.config.skip*100)/100)
     for(const [k,d] of Object.entries(h.code))assert.equal(code(k),d)
  }
- const extra=[84,54,flags,Math.round(100*(c?.skip||0)),Math.round(100*a.skip),c?.columns.length??0,c?.width??0]
+ const extra=[84,54,flags,Math.round(100*(c?.skip||0))|(upperOnly?128:0),Math.round(100*a.skip),c?.columns.length??0,c?.width??0]
  assert.equal(point.length,3)
  for(const op of point){
     assert.equal(op.length,7)
@@ -96,7 +97,7 @@ export function draft(root,folder,choice){
  const [bass,main]=names.map(k=>unseal(path(k)))
  const use=point[0][1]!==0||point[0][3]!==0
  if(!use)assert.equal(decision[0],0)
- const out=make(main,use?bass:null,point)
+ const out=make(main,use?bass:null,point,choice.timing,choice.upperOnly&&use)
  return {choice,sources:names.map(k=>sha(file(path(k)))),...out}
 }
 if(import.meta.main){
