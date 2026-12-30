@@ -1,0 +1,444 @@
+{
+  "acoustic": {
+    "repo": "hydrogen-music/hydrogen",
+    "rev": "37f04a83c27ea17f66bb5fbede012acb3dc74ba1",
+    "bank": "GMRockKit",
+    "by": "Glen MacArthur / Sebastian Moors",
+    "license": "GPL",
+    "notice": {
+      "path": "data/drumkits/GMRockKit/drumkit.xml",
+      "blob": "f1ccf5d9af20ef93838b9fe211e5449a6804f45a",
+      "size": 65790
+    },
+    "items": [
+      {
+        "path": "data/drumkits/GMRockKit/Kick-Softest.wav",
+        "blob": "6f2181d8f2151ccd743d4a69792fc686ff854a36",
+        "size": 43770,
+        "kind": 0,
+        "source": "Kick",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/GMRockKit/Kick-Soft.wav",
+        "blob": "7b17da9729d0e710fbb98832d097982e0a046cfe",
+        "size": 44522,
+        "kind": 0,
+        "source": "Kick",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/GMRockKit/Kick-Med.wav",
+        "blob": "772f3fd413420578c650053a5e32202a0639a7cb",
+        "size": 43376,
+        "kind": 0,
+        "source": "Kick",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/GMRockKit/Kick-Hard.wav",
+        "blob": "c89c793d4079b19c67475918dcec3928401096b4",
+        "size": 43560,
+        "kind": 0,
+        "source": "Kick",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/GMRockKit/Kick-Hardest.wav",
+        "blob": "57d36c8704fd766a2eb5d45b77f941e669962e0c",
+        "size": 43560,
+        "kind": 0,
+        "source": "Kick",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/GMRockKit/Snare-Softest.wav",
+        "blob": "78db20ab3bcbc8f3c92ae3e614b940050468be24",
+        "size": 92272,
+        "kind": 1,
+        "source": "Snare",
+        "soft": true
+      },
+      {
+        "path": "data/drumkits/GMRockKit/Snare-Soft.wav",
+        "blob": "5f541d35b3db3d75b50c3b4b14676ebe85a2c60a",
+        "size": 92194,
+        "kind": 1,
+        "source": "Snare",
+        "soft": true
+      },
+      {
+        "path": "data/drumkits/GMRockKit/Snare-Med.wav",
+        "blob": "af03c5c800e84edc41332ca1b32544c97e629ec6",
+        "size": 92630,
+        "kind": 1,
+        "source": "Snare",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/GMRockKit/Snare-Hard.wav",
+        "blob": "16ac028c3c0f21618df353288d4d4b30171521d3",
+        "size": 92334,
+        "kind": 1,
+        "source": "Snare",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/GMRockKit/Snare-Hardest.wav",
+        "blob": "c57cf412328dbf684596e16f98cdd421a5004b8e",
+        "size": 92008,
+        "kind": 1,
+        "source": "Snare",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/GMRockKit/HatClosed-Softest.wav",
+        "blob": "26c6b3b67120b5b5ddb4bd23443f63bf4f0c08e0",
+        "size": 26188,
+        "kind": 2,
+        "source": "Hat Closed",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/GMRockKit/HatClosed-Soft.wav",
+        "blob": "4e9cdd5064a3e6fae3a8dff39ed5528a9ea7a83b",
+        "size": 35022,
+        "kind": 2,
+        "source": "Hat Closed",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/GMRockKit/HatClosed-Med.wav",
+        "blob": "7ee4200995ad0d949d6a1238ef84c44b324f0530",
+        "size": 35006,
+        "kind": 2,
+        "source": "Hat Closed",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/GMRockKit/HatClosed-Hard.wav",
+        "blob": "644133a65b7e9ef8e8807e421496589d23bd1899",
+        "size": 34904,
+        "kind": 2,
+        "source": "Hat Closed",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/GMRockKit/HatClosed-Hardest.wav",
+        "blob": "0fa3667b920645803ae21a01d7af3da14eb83034",
+        "size": 34982,
+        "kind": 2,
+        "source": "Hat Closed",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/GMRockKit/HatOpen-Softest.wav",
+        "blob": "c74bc728a9790d5b4daae3117833b30885f1533f",
+        "size": 74648,
+        "kind": 2,
+        "source": "Hat Open",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/GMRockKit/HatOpen-Soft.wav",
+        "blob": "f07505b95d75858882a88afb0cb50f7c5a78f91d",
+        "size": 92216,
+        "kind": 2,
+        "source": "Hat Open",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/GMRockKit/HatOpen-Med.wav",
+        "blob": "699d1fc67ee574de74be21d94eddf69ce7dc10be",
+        "size": 92114,
+        "kind": 2,
+        "source": "Hat Open",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/GMRockKit/HatOpen-Hard.wav",
+        "blob": "c240faa292dfdaf7942835dedc04a45075db3b63",
+        "size": 92340,
+        "kind": 2,
+        "source": "Hat Open",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/GMRockKit/HatOpen-Hardest.wav",
+        "blob": "71f6667b26b2df576f757564ecd7f5f810fbcc58",
+        "size": 92352,
+        "kind": 2,
+        "source": "Hat Open",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/GMRockKit/Ride-Softest.wav",
+        "blob": "e9495aa259b85f285336388a66f13ca4d21bd91d",
+        "size": 136356,
+        "kind": 2,
+        "source": "Ride",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/GMRockKit/Ride-Soft.wav",
+        "blob": "44bafb74eb8013c7d95858d4f0c59d25440ea321",
+        "size": 136400,
+        "kind": 2,
+        "source": "Ride",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/GMRockKit/Ride-Med.wav",
+        "blob": "df0b8e2f7ae987cb2af661bead99b05a03cf1c05",
+        "size": 136342,
+        "kind": 2,
+        "source": "Ride",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/GMRockKit/Ride-Hard.wav",
+        "blob": "efc3983a19d2f1aca2b9fdb43c112059e05a5240",
+        "size": 136372,
+        "kind": 2,
+        "source": "Ride",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/GMRockKit/Ride-Hardest.wav",
+        "blob": "5cc0bcd3b46944fac2670038653266bfd50396ea",
+        "size": 136334,
+        "kind": 2,
+        "source": "Ride",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/GMRockKit/Crash-Softest.wav",
+        "blob": "59cef427139b877ae2644f92d60e8446aeef21e9",
+        "size": 180468,
+        "kind": 2,
+        "source": "Crash",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/GMRockKit/Crash-Soft.wav",
+        "blob": "42fb8030742e67b6fe797c7a8e007754315e9d68",
+        "size": 180666,
+        "kind": 2,
+        "source": "Crash",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/GMRockKit/Crash-Med.wav",
+        "blob": "bec52c505cddddf3d4ce146d3b4771d933a131ba",
+        "size": 180354,
+        "kind": 2,
+        "source": "Crash",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/GMRockKit/Crash-Hard.wav",
+        "blob": "b34a8e2577b22cd3f57f6d863fdeb84bf51ecc33",
+        "size": 202466,
+        "kind": 2,
+        "source": "Crash",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/GMRockKit/Crash-Hardest.wav",
+        "blob": "418b47ac05205dfda9d3e7a78ade04184ac998e7",
+        "size": 202484,
+        "kind": 2,
+        "source": "Crash",
+        "soft": false
+      }
+    ]
+  },
+  "electronic": {
+    "repo": "hydrogen-music/hydrogen",
+    "rev": "37f04a83c27ea17f66bb5fbede012acb3dc74ba1",
+    "bank": "TR808EmulationKit",
+    "by": "ArtemioLabs [http://artemiolabs.com]",
+    "license": "GPL",
+    "notice": {
+      "path": "data/drumkits/TR808EmulationKit/drumkit.xml",
+      "blob": "23b3de864c080cfe35e881c907e07e8b52ee4d9c",
+      "size": 26062
+    },
+    "items": [
+      {
+        "path": "data/drumkits/TR808EmulationKit/808_Kick_Long.flac",
+        "blob": "bf5927a3e71318e2a0b57801d8eb71dedb77c637",
+        "size": 23993,
+        "kind": 0,
+        "source": "Kick Long",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/TR808EmulationKit/808_Kick_Short.flac",
+        "blob": "1b784ade2cf4598c5c2d7cef7ef0b16c627dcb64",
+        "size": 10663,
+        "kind": 0,
+        "source": "Kick Short",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/TR808EmulationKit/808_Snare_1.flac",
+        "blob": "dbd8db17505d93aebf7d7af8c4646a155bbbb001",
+        "size": 10024,
+        "kind": 1,
+        "source": "Snare 1",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/TR808EmulationKit/808_Snare_2.flac",
+        "blob": "b2ce38074c5d60adc08187800155045c6fc5421e",
+        "size": 9590,
+        "kind": 1,
+        "source": "Snare 2",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/TR808EmulationKit/808_Hat_Closed.flac",
+        "blob": "ce7349164e456aec0aa7e1e99e2939d9e8e86b31",
+        "size": 9473,
+        "kind": 2,
+        "source": "Closed Hat",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/TR808EmulationKit/808_Hat_Pedal.flac",
+        "blob": "a851c1c9e28ac17743cdac7f305b2a893d8f1dd9",
+        "size": 10610,
+        "kind": 2,
+        "source": "Pedal Hat",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/TR808EmulationKit/808_Hat_Open.flac",
+        "blob": "614cbbc2dd1de1a792c8446e2debb16a08575c9b",
+        "size": 25538,
+        "kind": 2,
+        "source": "Open Hat",
+        "soft": false
+      },
+      {
+        "path": "data/drumkits/TR808EmulationKit/808_Cymbal.flac",
+        "blob": "61eb98d7f7f84f05377c3c86b7889b78172b3048",
+        "size": 32760,
+        "kind": 2,
+        "source": "Cymbal",
+        "soft": false
+      }
+    ]
+  },
+  "plucks": {
+    "repo": "sfzinstruments/karoryfer.sneakybass",
+    "bank": "Sneakybass",
+    "rev": "cc1a67e5c913678b85eaad1a3b5cb180d3be3e2d",
+    "by": "Karoryfer Samples, Drogomir Smolken",
+    "license": "CC0-1.0",
+    "notice": {
+      "path": "LICENSE",
+      "blob": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+      "size": 7048
+    },
+    "items": [
+      {
+        "path": "Samples/finger/sneakybass_c2_finger_rr1.wav",
+        "blob": "e2cfe41ada94b6537e0523488c27e6b40b9a1645",
+        "size": 1554008,
+        "kind": 5,
+        "source": "pizzicato",
+        "soft": false
+      },
+      {
+        "path": "Samples/finger/sneakybass_d2_finger_rr2.wav",
+        "blob": "c12c4a216588f895a243867407ac2ef11e7530ea",
+        "size": 845492,
+        "kind": 5,
+        "source": "pizzicato",
+        "soft": false
+      },
+      {
+        "path": "Samples/finger/sneakybass_e2_finger_rr3.wav",
+        "blob": "0dbe9e50d11b1081707156baa531382e3309486c",
+        "size": 445730,
+        "kind": 5,
+        "source": "pizzicato",
+        "soft": false
+      },
+      {
+        "path": "Samples/finger/sneakybass_f2_finger_rr4.wav",
+        "blob": "34cf32db547680b98c7993966f65a108b177f477",
+        "size": 632060,
+        "kind": 5,
+        "source": "pizzicato",
+        "soft": false
+      },
+      {
+        "path": "Samples/finger/sneakybass_g2_finger_rr1.wav",
+        "blob": "4dd88edbf94388e8fe869866bc039ebf338587c2",
+        "size": 493286,
+        "kind": 5,
+        "source": "pizzicato",
+        "soft": false
+      },
+      {
+        "path": "Samples/finger/sneakybass_a2_finger_rr2.wav",
+        "blob": "d2a1cfb7e5381a05d98af3e1309319139806a7ec",
+        "size": 521108,
+        "kind": 5,
+        "source": "pizzicato",
+        "soft": false
+      },
+      {
+        "path": "Samples/finger/sneakybass_b2_finger_rr3.wav",
+        "blob": "a46d500017d2f57967ad1c8c459e1a42d212e285",
+        "size": 535322,
+        "kind": 5,
+        "source": "pizzicato",
+        "soft": false
+      },
+      {
+        "path": "Samples/finger/sneakybass_bb2_finger_rr4.wav",
+        "blob": "11037e5c707b46257e7bcbb51564a6d13dd763ad",
+        "size": 645386,
+        "kind": 5,
+        "source": "pizzicato",
+        "soft": false
+      },
+      {
+        "path": "Samples/finger/sneakybass_eb2_finger_rr1.wav",
+        "blob": "6f17d765baed6d6b4378ca8c5fda8b93ef8f8c23",
+        "size": 476270,
+        "kind": 5,
+        "source": "pizzicato",
+        "soft": false
+      },
+      {
+        "path": "Samples/finger/sneakybass_ab2_finger_rr2.wav",
+        "blob": "5307512a01c4a4b78756759360b85c30fcece544",
+        "size": 488402,
+        "kind": 5,
+        "source": "pizzicato",
+        "soft": false
+      },
+      {
+        "path": "Samples/finger/sneakybass_gb2_finger_rr3.wav",
+        "blob": "020f74685e97fe11fe3f0819f86f4819362dd158",
+        "size": 687980,
+        "kind": 5,
+        "source": "pizzicato",
+        "soft": false
+      },
+      {
+        "path": "Samples/finger/sneakybass_db2_finger_rr4.wav",
+        "blob": "f373890b555d66b52bace0d9cc54c70b83eaf229",
+        "size": 733856,
+        "kind": 5,
+        "source": "pizzicato",
+        "soft": false
+      }
+    ]
+  }
+}
