@@ -1,5 +1,7 @@
 # Song-specific drum separation
 
+**Research stopped.** [Final results, saved models and partial measurements](fifty/stopped/README.md). No larger detector was promoted.
+
 [Acoustic approaches and sources](../../../scripts/research/listening/response7/LITERATURE.md) · [Study protocol](../../../scripts/research/listening/response7/PROTOCOL.md) · [Frozen T6 measurements](../TRANSFER.md) · [Research code](../../../scripts/research/listening/response7)
 
 The working reference is the exact 10,000-byte T6 file. This is a separate offline research comparison. The playable Sundrift branch is unchanged.

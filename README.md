@@ -1,5 +1,7 @@
 # Sundrift · Research
 
+**Archived on 30 December 2026.** [Conclusions, measurements and unfinished work](reports/listening-3.4/response7/fifty/stopped/README.md) · [Current game files on main](https://github.com/MisterBottom-png/channel4/tree/main/sundrift) · [Play Sundrift 3.4](https://sundrift.vitautas.eu/)
+
 [Song-specific separation study](reports/listening-3.4/response7/README.md) · [T6 reference and controls](scripts/research/listening/response7/PROTOCOL.md)
 
 **[Decision and all requirements](reports/listening-3.4/TRANSFER.md)** · **[Current scores and downloadable tables](reports/listening-3.4/SCORES.md)** · **[Latest playable branch](https://github.com/MisterBottom-png/channel4/tree/sundrift)** · [Research changes since the playable build](https://github.com/MisterBottom-png/channel4/compare/baeafde4164744d57af862ade539256d2e9777ab...sundrift-research) · [Drum experiments and results](reports/listening-3.4/TRIPLE.md) · [Frozen comparison](reports/listening-3.4/GHOST.md)
@@ -14,7 +16,7 @@ The playable download still uses the frozen 8,568-byte detector. The 10,000-byte
 
 ## Play Sundrift
 
-**Latest playable preview** · [Download the offline game](https://raw.githubusercontent.com/MisterBottom-png/channel4/sundrift/downloads/3.4-drums-preview/Sundrift.html) · [Frozen detector and build instructions](https://github.com/MisterBottom-png/channel4/tree/sundrift/downloads/3.4-drums-preview) · [Play the preview](https://6113e161.sundrift-8fo.pages.dev/)
+**Earlier preview** · [Download the offline game](https://raw.githubusercontent.com/MisterBottom-png/channel4/sundrift/downloads/3.4-drums-preview/Sundrift.html) · [Frozen detector and build instructions](https://github.com/MisterBottom-png/channel4/tree/sundrift/downloads/3.4-drums-preview) · [Play the preview](https://6113e161.sundrift-8fo.pages.dev/)
 
 Drum preview 3 includes the frozen 8,568-byte detector and instrument data in JSON exports. The standard 3.3 downloads remain available below.
 
