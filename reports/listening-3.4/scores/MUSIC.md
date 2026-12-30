@@ -45,3 +45,18 @@ The two columns measure the same compact instrument classifier on different audi
 | Piano | 27.10% | 34.30% | +7.20 | 1,344 generated vs 540 new mixtures |
 | Synth | 63.50% | 3.90% | -59.60 | 1,344 generated vs 540 new mixtures |
 | Strings | 62.60% | 38.60% | -24.00 | 1,344 generated vs 540 new mixtures |
+
+## Earlier rhythm trials
+
+The project comparison used 11 recordings with assisted labels. The frozen control matched 1,215 of 1,240 beats with 1,246 calls and 317 of 324 downbeats with 325 calls. All 11 dominant meters matched. The control verified all 21 course attempts on the first try, with worst reference crossing error of 6.69 ms. The combined decoder study used cached evidence. These figures predate the drum correction and are not an evaluation on new blind songs.
+
+| Measure | Earlier | Decoder trial | Change, pp | Evidence |
+| --- | ---: | ---: | ---: | --- |
+| Project beat F1 | 97.75% | 97.75% | 0.00 | 11 recordings with assisted labels |
+| Project downbeat F1 | 97.69% | 97.69% | 0.00 | 305 complete bars in the combined trial |
+| Piano beat F1 | 64.27% | 70.69% | +6.42 | WTC decoder study |
+| Piano downbeat F1 | 50.55% | 54.33% | +3.78 | 62-input retest, 336 complete bars |
+| Quartet beat F1 | 50.54% | 54.52% | +3.98 | Rate switches increased from 73 to 83 |
+| Sonata beat F1 | 56.82% | 58.26% | +1.44 | Rate switches increased from 174 to 177 |
+
+[Summary table](music.csv) · [Structure precision, recall and F1 for both windows and endpoint conventions](structure.csv) · [Detailed trials 2, 8 and 15](../EXPERIMENTS.md)

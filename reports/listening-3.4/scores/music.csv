@@ -1,0 +1,30 @@
+category,measure,reference,comparison,change_pp,evidence,reference_kind,comparison_kind
+Structure,Billboard ±0.5 s,48.73%,54.04%,5.31,"111 tracks, artist split",Earlier,Later
+Structure,Billboard ±3 s,63.83%,66.29%,2.46,"111 tracks, artist split",Earlier,Later
+Structure,Jazz ±0.5 s,25.35%,30.77%,5.42,"113 tracks, transfer test",Earlier,Later
+Structure,Jazz ±3 s,44.54%,45.18%,0.64,Jazz recall fell from 54.59% to 48.22%,Earlier,Later
+Structure,Billboard endpoints ±0.5 s,58.63%,63.22%,4.59,Includes two known endpoints per track,Earlier,Later
+Structure,Billboard endpoints ±3 s,70.81%,73.02%,2.21,Includes two known endpoints per track,Earlier,Later
+Structure,Jazz endpoints ±0.5 s,41.35%,47.28%,5.93,Includes two known endpoints per track,Earlier,Later
+Structure,Jazz endpoints ±3 s,56.42%,58.26%,1.84,Includes two known endpoints per track,Earlier,Later
+Structure,Synthetic changes ±0.5 s,57.26%,95.41%,38.15,"72 whole audio tests, 104 of 112 found",Earlier,Later
+Structure,Synthetic changes ±3 s,70.09%,97.25%,27.16,"72 whole audio tests, 106 of 112 found",Earlier,Later
+Pitch and riding,Multiple pitches F1,88.01%,96.13%,8.12,640 synthetic mixes with up to four lines,Earlier,Later
+Pitch and riding,Line identity F1,61.13%,95.53%,34.4,"Switches fell from 1,907 to 94",Earlier,Later
+Pitch and riding,Lead pitch in crossings,65.86%,99.22%,33.36,192 trials with a clear lead-in,Earlier,Later
+Pitch and riding,Quartet pitch F1,42.64%,46.13%,3.49,Score-aligned real music,Earlier,Later
+Pitch and riding,Sonata pitch F1,43.65%,34.47%,-9.18,Score-aligned real music,Earlier,Later
+Pitch and riding,Piano pitch F1,56.91%,47.03%,-9.88,Score-aligned real music,Earlier,Later
+Pitch and riding,Repeat timing F1,22.95%,34.71%,11.76,Simulated releases at ±150 ms,Earlier,Later
+Pitch and riding,Slope agreement on repeats,65.20%,71.40%,6.2,30 repeated phrase pairs,Earlier,Later
+Pitched instruments,Bass,73.00%,16.30%,-56.7,"1,344 generated vs 540 new mixtures",Generated,New bank
+Pitched instruments,Guitar,54.20%,22.50%,-31.7,"1,344 generated vs 540 new mixtures",Generated,New bank
+Pitched instruments,Piano,27.10%,34.30%,7.2,"1,344 generated vs 540 new mixtures",Generated,New bank
+Pitched instruments,Synth,63.50%,3.90%,-59.6,"1,344 generated vs 540 new mixtures",Generated,New bank
+Pitched instruments,Strings,62.60%,38.60%,-24.0,"1,344 generated vs 540 new mixtures",Generated,New bank
+Beat and meter,Project beat F1,97.75%,97.75%,0.0,11 recordings with assisted labels,Earlier,Decoder trial
+Beat and meter,Project downbeat F1,97.69%,97.69%,0.0,305 complete bars in the combined trial,Earlier,Decoder trial
+Beat and meter,Piano beat F1,64.27%,70.69%,6.42,WTC decoder study,Earlier,Decoder trial
+Beat and meter,Piano downbeat F1,50.55%,54.33%,3.78,"62-input retest, 336 complete bars",Earlier,Decoder trial
+Beat and meter,Quartet beat F1,50.54%,54.52%,3.98,Rate switches increased from 73 to 83,Earlier,Decoder trial
+Beat and meter,Sonata beat F1,56.82%,58.26%,1.44,Rate switches increased from 174 to 177,Earlier,Decoder trial

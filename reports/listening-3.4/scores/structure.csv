@@ -1,0 +1,37 @@
+evidence,panel,tracks,model,window_s,include_endpoints,precision_pct,recall_pct,f1_pct
+Chord features,McGill development,119,Previous,0.5,False,52.21%,54.16%,53.17%
+Chord features,McGill development,119,Previous,3,False,65.22%,67.66%,66.42%
+Chord features,McGill development,119,Previous,0.5,True,60.82%,62.67%,61.73%
+Chord features,McGill development,119,Previous,3,True,71.48%,73.66%,72.55%
+Chord features,McGill development,119,Pair,0.5,False,61.45%,59.33%,60.37%
+Chord features,McGill development,119,Pair,3,False,70.96%,68.52%,69.72%
+Chord features,McGill development,119,Pair,0.5,True,68.81%,66.87%,67.83%
+Chord features,McGill development,119,Pair,3,True,76.50%,74.36%,75.42%
+Chord features,McGill artist test,111,Previous,0.5,False,47.03%,50.56%,48.73%
+Chord features,McGill artist test,111,Previous,3,False,61.60%,66.22%,63.83%
+Chord features,McGill artist test,111,Previous,0.5,True,56.97%,60.39%,58.63%
+Chord features,McGill artist test,111,Previous,3,True,68.81%,72.94%,70.81%
+Chord features,McGill artist test,111,Pair,0.5,False,54.29%,53.80%,54.04%
+Chord features,McGill artist test,111,Pair,3,False,66.59%,66.00%,66.29%
+Chord features,McGill artist test,111,Pair,0.5,True,63.45%,62.99%,63.22%
+Chord features,McGill artist test,111,Pair,3,True,73.29%,72.76%,73.02%
+Chord features,JAAH transfer,113,Previous,0.5,False,21.41%,31.07%,25.35%
+Chord features,JAAH transfer,113,Previous,3,False,37.61%,54.59%,44.54%
+Chord features,JAAH transfer,113,Previous,0.5,True,36.12%,48.34%,41.35%
+Chord features,JAAH transfer,113,Previous,3,True,49.30%,65.96%,56.42%
+Chord features,JAAH transfer,113,Pair,0.5,False,28.94%,32.84%,30.77%
+Chord features,JAAH transfer,113,Pair,3,False,42.50%,48.22%,45.18%
+Chord features,JAAH transfer,113,Pair,0.5,True,45.12%,49.67%,47.28%
+Chord features,JAAH transfer,113,Pair,3,True,55.59%,61.20%,58.26%
+Synthetic,Mixed audio,72,Previous riding passages,0.5,False,54.92%,59.82%,57.26%
+Synthetic,Mixed audio,72,Previous riding passages,3,False,67.21%,73.21%,70.09%
+Synthetic,Mixed audio,72,Previous riding passages,0.5,True,79.32%,82.42%,80.84%
+Synthetic,Mixed audio,72,Previous riding passages,3,True,84.96%,88.28%,86.59%
+Synthetic,Mixed audio,72,Previous chroma proposals,0.5,False,65.77%,65.18%,65.47%
+Synthetic,Mixed audio,72,Previous chroma proposals,3,False,71.17%,70.54%,70.85%
+Synthetic,Mixed audio,72,Previous chroma proposals,0.5,True,85.10%,84.77%,84.93%
+Synthetic,Mixed audio,72,Previous chroma proposals,3,True,87.45%,87.11%,87.28%
+Synthetic,Mixed audio,72,Integrated chapters,0.5,False,98.11%,92.86%,95.41%
+Synthetic,Mixed audio,72,Integrated chapters,3,False,100.00%,94.64%,97.25%
+Synthetic,Mixed audio,72,Integrated chapters,0.5,True,99.20%,96.88%,98.02%
+Synthetic,Mixed audio,72,Integrated chapters,3,True,100.00%,97.66%,98.81%
