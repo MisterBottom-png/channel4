@@ -1,0 +1,58 @@
+{
+ "seed": 50000,
+ "method": "numpy.random.default_rng(50000).choice(sorted 23 MDB Drums song names, size=8, replace=False)",
+ "locked": [
+  "80sRock",
+  "BebopJazz",
+  "Britpop",
+  "Country1",
+  "Grunge",
+  "Rock",
+  "SwingJazz",
+  "Zeppelin"
+ ],
+ "development": [
+  "Beatles",
+  "CoolJazz",
+  "Disco",
+  "FreeJazz",
+  "FunkJazz",
+  "FusionJazz",
+  "Gospel",
+  "Hendrix",
+  "LatinJazz",
+  "ModalJazz",
+  "Punk",
+  "Reggae",
+  "Rockabilly",
+  "Shadows",
+  "SpeedMetal"
+ ],
+ "mirex2017_train": [
+  "80sRock",
+  "BebopJazz",
+  "Britpop",
+  "CoolJazz",
+  "Disco",
+  "FunkJazz",
+  "FusionJazz",
+  "Reggae",
+  "Rock",
+  "Rockabilly",
+  "Shadows",
+  "Zeppelin"
+ ],
+ "mirex2017_test": [
+  "Beatles",
+  "Country1",
+  "FreeJazz",
+  "Gospel",
+  "Grunge",
+  "Hendrix",
+  "LatinJazz",
+  "ModalJazz",
+  "Punk",
+  "SpeedMetal",
+  "SwingJazz"
+ ]
+}
