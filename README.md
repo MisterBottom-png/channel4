@@ -1,10 +1,10 @@
 # Sundrift · Research
 
-**[Latest playable branch](https://github.com/MisterBottom-png/channel4/tree/sundrift)** · [Research changes since the playable build](https://github.com/MisterBottom-png/channel4/compare/baeafde4164744d57af862ade539256d2e9777ab...sundrift-research) · [Drum experiments and results](reports/listening-3.4/TRIPLE.md) · [Frozen comparison](reports/listening-3.4/GHOST.md)
+**[Current scores and downloadable tables](reports/listening-3.4/SCORES.md)** · **[Latest playable branch](https://github.com/MisterBottom-png/channel4/tree/sundrift)** · [Research changes since the playable build](https://github.com/MisterBottom-png/channel4/compare/baeafde4164744d57af862ade539256d2e9777ab...sundrift-research) · [Drum experiments and results](reports/listening-3.4/TRIPLE.md) · [Frozen comparison](reports/listening-3.4/GHOST.md)
 
 This branch follows ongoing offline music analysis work. The downloads below still use the frozen 8,568-byte detector. Experimental classifiers run separately from the game.
 
-**December 30 · Simultaneous hits.** On 384 matched development examples the frozen detector found all three drums 57 times. A correction found 71, but it lost snare and cymbal hits on other panels. A more conservative version found 61 while preserving the number of hits in each panel and class. It reduced false kicks near bass from 31 to 29. These counts describe the development tests only. [Selection rules](scripts/research/listening/triple/PROTOCOL.md) · [Next tests and safeguards](scripts/research/listening/triple/FOLLOWUP.md) · [Sources](scripts/research/listening/triple/SOURCES.md)
+**Simultaneous hits.** The 10,000-byte development experiment found all three drums in 65 of 384 matched mixtures, up from 57. Across 5,032 clips F1 rose from 75.52% to 75.85% and extra calls fell from 1,602 to 1,575. Quiet snare recall stayed at 74/684 and false kicks near bass stayed at 31. See the [scorecard](reports/listening-3.4/SCORES.md) for all subgroups, harder timing checks and current evaluation status. [Selection rules](scripts/research/listening/triple/PROTOCOL.md) · [Next tests and safeguards](scripts/research/listening/triple/FOLLOWUP.md) · [Sources](scripts/research/listening/triple/SOURCES.md)
 
 ## Play Sundrift
 
