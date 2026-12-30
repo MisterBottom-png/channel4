@@ -13,6 +13,7 @@ node --test --test-isolation=none "$J/controls.test.mjs" "$J/bass/projection.tes
 node "$J/development.mjs" "$ROOT" "$Y/base-dev.json"
 node "$J/legacy.mjs" test "$ROOT" - "$Y"
 node "$J/legacy.mjs" score "$ROOT" - "$Y"
+python3 "$J/legacy_report.py" "$Y" "$O"
 node "$J/cache.mjs" "$LAB" "$Y" train 0 24
 node "$J/screen.mjs" "$LAB" "$Y" train 0 24 pilot07
 python3 "$J/report.py" "$Y" "$O" pilot07

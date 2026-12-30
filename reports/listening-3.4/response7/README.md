@@ -50,6 +50,14 @@ The complete T6 replay recovered **all 565,821 original scores** from 188,607 pr
 
 The first common screen includes T6 and 18 alternatives. It used the **same 24 training backgrounds** as the waveform pilot above. For example, `limited` improved whole-clip F1 from 88.34% to 89.43% at ±50 ms, gained 186 matches, added 22 false calls and recovered two more clean interventions. `bassDirect` added 70 matches and **174 false calls** under more challenging bass overlap, despite working well on its own training examples. `overlapWave` gained 81 background matches and zero extra false calls without recovering any more clean interventions. The whole-clip and intervention scores answer different questions.
 
+### Original development panels
+
+[Results](legacy.csv) · [Per-family totals](legacy-family.csv) · [Per-panel totals](legacy-panels.csv) · [Every change](legacy-changes.csv) · [Triples](legacy-triples.csv) · [Gates](legacy-gates.csv) · [All cutoffs](legacy-cuts.csv) · [Cost](legacy-cost.csv)
+
+The 5,032 clips contained few independent occurrences of exactly the same sound. Excluding T6, **12 of 18** methods passed the nominal comparison. All 18 passed the original 27 safety checks, which have looser bounds. Each of the six rejected methods added an unwanted cymbal to two harder clips and found one extra real cymbal elsewhere. A net change in F1 of less than 0.001 percentage points hid these two errors.
+
+Only the bass methods increased the number of matches without introducing another false call on this suite. They found one more kick in a wire-resonance test, at both tolerances. Pooled F1 moved from **75.85472% to 75.85803%** at ±50 ms. None improved the 74/684 quiet snare matches, the 31 false kicks near bass or the dense results. The short clips alone give insufficient evidence to approve a recording-specific method.
+
 ## Before the experiments
 
 [All 96 browser measurements](../scores/BROWSER.md) had identical event sequences for each detector and song between the worker and foreground, including the emulated phone and 3× CPU slowdown. The score reader ran offline at 1280 × 920, 390 × 844, 320 × 568 and 844 × 390. The reader contains 44 tables and 38,522 data rows. All 17 detector tests passed. Rebuilding the model from the two published weight records reproduced its exact bytes. Rebuilding the [offline tables and viewer](../Sundrift-Results.zip) from the Git snapshot reproduced the full ZIP.
