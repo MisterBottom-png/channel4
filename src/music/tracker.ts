@@ -207,7 +207,7 @@ export function subdivision(p:Pulse,guide:Decoded,e:Evidence) {
   return n
 }
 
-function pulseFromTimes(times:number[],strengths:number[],duration:number):Pulse{
+export function pulseFromTimes(times:number[],strengths:number[],duration:number):Pulse{
   const tempo=times.map((time,i)=>{
     const gaps:number[]=[]
     for(let j=Math.max(0,i-5);j<Math.min(times.length-1,i+5);j++)gaps.push(times[j+1]-times[j])
