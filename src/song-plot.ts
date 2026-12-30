@@ -1,3 +1,5 @@
+import { names,paintLanes,type Lens } from './map-lanes.ts'
+import type { Instrument } from './music/parts.ts'
 import { type Chart, HZ, sample } from './analysis.ts'
 import { lockAt } from './music/timing.ts'
 import type { BoostPress } from './ride-log.ts'
@@ -33,6 +35,8 @@ export class SongPlot {
   private links:Link[]
   private pitches:number[]
   boostMarks:BoostPress[]=[]
+  lens:Lens='Overview'
+  part:Instrument='bass'
   private left=0
   private pixels=1
   start=0
@@ -83,7 +87,7 @@ export class SongPlot {
     const edge=(row:number)=>Math.round(strips[row]*height)+.5
     pen.textAlign='left'
     for(let i=0;i<strips.length;i++){
-      const title=anchors[i]
+      const title=i>=5&&i<=8?names[this.lens][i-5]:anchors[i]
       const color=['#94a9cd',purple,'#bdc9e6',peach,cyan,'#bdc9e6',mint,rose,purple,'#bdc9e6',cyan,mint][i]
       const lower=edge(i),upper=i?edge(i-1):0
       if(i%2===1){
@@ -175,43 +179,45 @@ export class SongPlot {
     pen.strokeStyle='#9ff9dd99'
     pen.lineWidth=1.1
     pen.stroke()
-    const bandH=(edge(5)-edge(4)-4)/BANDS.length
-    const columns=Math.min(widthPx,Math.ceil(span*SPECTRA_PER_SECOND))
-    const dx=widthPx/columns
-    for(let i=0;i<columns;i++){
-      const t=lerp(start,end,(i+.5)/columns)
-      const j=Math.min(c.spectrum.length-BANDS.length,Math.floor(t*SPECTRA_PER_SECOND)*BANDS.length)
-      for(let k=0;k<BANDS.length;k++){
-        pen.fillStyle=heat[Math.round(clamp(c.spectrum[j+k])*95)]
-        pen.fillRect(left+i*dx,edge(5)-2-(k+1)*bandH,dx+.47,bandH+.44)
+    if(this.lens==='Overview'){
+      const bandH=(edge(5)-edge(4)-4)/BANDS.length
+      const columns=Math.min(widthPx,Math.ceil(span*SPECTRA_PER_SECOND))
+      const dx=widthPx/columns
+      for(let i=0;i<columns;i++){
+        const t=lerp(start,end,(i+.5)/columns)
+        const j=Math.min(c.spectrum.length-BANDS.length,Math.floor(t*SPECTRA_PER_SECOND)*BANDS.length)
+        for(let k=0;k<BANDS.length;k++){
+          pen.fillStyle=heat[Math.round(clamp(c.spectrum[j+k])*95)]
+          pen.fillRect(left+i*dx,edge(5)-2-(k+1)*bandH,dx+.47,bandH+.44)
+        }
       }
-    }
-    const series=(row:number,values:Float32Array,color:string,fill:boolean,pitch=false)=>{
-      const lo=edge(row)-4,hi=edge(row-1)+4
-      const count=Math.ceil(Math.min(widthPx*1.6,span*HZ))+1
-      pen.beginPath()
-      let open=false
-      for(let i=0;i<=count;i++){
-        const t=lerp(start,end,i/count),px=x(t)
-        if(pitch&&sample(c.voicing,t)<.22){open=false;continue}
-        const value=sample(values,t)
-        const norm=pitch?(value-this.pitches[0])/(this.pitches[1]-this.pitches[0]):value
-        const y=lerp(lo,hi,clamp(norm))
-        if(!open)pen.moveTo(px,y)
-        else pen.lineTo(px,y)
-        open=true
+      const series=(row:number,values:Float32Array,color:string,fill:boolean,pitch=false)=>{
+        const lo=edge(row)-4,hi=edge(row-1)+4
+        const count=Math.ceil(Math.min(widthPx*1.6,span*HZ))+1
+        pen.beginPath()
+        let open=false
+        for(let i=0;i<=count;i++){
+          const t=lerp(start,end,i/count),px=x(t)
+          if(pitch&&sample(c.voicing,t)<.22){open=false;continue}
+          const value=sample(values,t)
+          const norm=pitch?(value-this.pitches[0])/(this.pitches[1]-this.pitches[0]):value
+          const y=lerp(lo,hi,clamp(norm))
+          if(!open)pen.moveTo(px,y)
+          else pen.lineTo(px,y)
+          open=true
+        }
+        pen.strokeStyle=color;pen.lineWidth=1.54;pen.stroke()
+        if(fill){
+          pen.lineTo(right,lo);pen.lineTo(left,lo);pen.closePath()
+          const g=pen.createLinearGradient(0,hi,0,lo)
+          g.addColorStop(0,color+'65');g.addColorStop(1,color+'0b')
+          pen.fillStyle=g;pen.fill()
+        }
       }
-      pen.strokeStyle=color;pen.lineWidth=1.54;pen.stroke()
-      if(fill){
-        pen.lineTo(right,lo);pen.lineTo(left,lo);pen.closePath()
-        const g=pen.createLinearGradient(0,hi,0,lo)
-        g.addColorStop(0,color+'65');g.addColorStop(1,color+'0b')
-        pen.fillStyle=g;pen.fill()
-      }
-    }
-    series(6,c.register,mint,false,true)
-    series(7,c.tension,rose,true)
-    series(8,c.release,purple,true)
+      series(6,c.register,mint,false,true)
+      series(7,c.tension,rose,true)
+      series(8,c.release,purple,true)
+    }else paintLanes(this.lens,this.part,{ctx:pen,c,start,end,width:widthPx,x,edge,line,label})
     const base=edge(10)-4
     const waveY=(t:number)=>{
       this.course.setTime(t)
@@ -249,7 +255,7 @@ export class SongPlot {
       if(link.type!=='release'&&link.type!=='arrival'||link.time<start||link.time>end)continue
       const a=x(link.time),b=x(link.time+link.delta)
       const col=link.type==='arrival'?peach:purple
-      line(a,edge(1),a,focusY,col+'60')
+      if(this.lens==='Overview')line(a,edge(1),a,focusY,col+'60')
       pen.setLineDash(link.status==='aligned'?[]:[3,3])
       const yt=waveY(link.time+link.delta)
       line(a,focusY,b,yt,col+'cc',1.42)

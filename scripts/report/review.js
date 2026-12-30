@@ -17,8 +17,8 @@ const reviewView=(()=>{
   const point=x=>x.time
   const start=x=>x.start
   function parse(obj){
-    if((obj?.version===2||obj?.version===4)&&!obj.player)reject('That is a song map without a player. Finish the song and export from Review your ride to compare your inputs.')
-    if(![3,4].includes(obj?.version)||typeof obj.title!=='string'||!obj.analysis||!obj.player)reject('Choose a ride JSON from the results screen. This viewer does not need your music file.')
+    if(([2,4,5].includes(obj?.version))&&!obj.player)reject('That is a song map without a player. Finish the song and export from Review your ride to compare your inputs.')
+    if(![3,4,5].includes(obj?.version)||typeof obj.title!=='string'||!obj.analysis||!obj.player)reject('Choose a ride JSON from the results screen. This viewer does not need your music file.')
     const {analysis:a,player:r}=obj,d=a.duration,p=a.plan
     if(!between(d,.1,86400)||!p||!p.reference)invalid()
     function list(items,max,when,check){
@@ -50,8 +50,18 @@ const reviewView=(()=>{
       const holds=list(log.holds,450000,start,x=>between(x.start,0,d+.1)&&between(x.end,x.start-.001,d+.1))
       const contacts=list(log.contacts,130000,point,x=>between(x.phase,-1.01,1.01)&&['perfect','smooth','miss'].includes(x.kind))
       const passes=list(log.passes,65000,point,x=>between(x.expected,0,d+.01)&&between(x.height,0,5000)&&typeof x.airborne==='boolean')
+      // v3/v4 predate the moving-bottom trace. Leave its value
+      // unavailable. Estimating it from the nearest crest is invalid.
+      const releases=obj.version<5?[]:list(log.releases??[],450000,x=>x.input,x=>
+        between(x.input,0,d+.1)&&between(x.time,x.input,x.input+.011)&&
+        (x.valley===null?x.offset===null:between(x.valley,0,d+.1)&&between(x.offset,-d,d)&&
+          Math.abs(x.input-x.valley-x.offset)<.00001)&&
+        (x.beat===null?x.beatOffset===null:between(x.beat,0,d+.1)&&between(x.beatOffset,-d,d)&&
+          Math.abs(x.time-x.beat-x.beatOffset)<.00001)&&
+        between(x.scoreOffset,-d-1,d+1)&&between(x.timingPoints,0,1e8)&&
+        ['pending','replaced','miss','unused','smooth','perfect','lift'].includes(x.result))
       const clean=contacts.filter(x=>x.kind!=='miss').length
-      return {holds,contacts,passes,clean,rate:holds.length*60/d,hold:holds.reduce((n,h)=>n+h.end-h.start,0),perfect:contacts.filter(x=>x.kind==='perfect').length}
+      return {holds,contacts,passes,clean,releases,rate:holds.length*60/d,hold:holds.reduce((n,h)=>n+h.end-h.start,0),perfect:contacts.filter(x=>x.kind==='perfect').length}
     }
     const player=check(r),guide=check(p.reference)
     const grades=['perfect','great','good','offbeat','flow','repeat','charging']
@@ -127,6 +137,14 @@ const reviewView=(()=>{
         other:num(x.takeoff+x.airtime+x.landing,0)
       }))]:['lift','Launches','Crest timing','Next landing',lifts.map(lift)],
       ['dive','Dive presses','Held for','Vs. reference',a.holds.map(dive)],
+      ['valley','Valley releases','Moving valley','Judge timing',a.releases.map(x=>({
+        at:x.input,kind:titleOf(x.result),main:x.offset===null?'No crossing':dt(1000*x.offset),
+        other:dt(1000*x.scoreOffset)+' · '+num(x.timingPoints,0)+' pts'
+      }))],
+      ['rhythm','Release rhythm','Beat offset','Trusted beat',a.releases.map(x=>({
+        at:x.input,kind:'Release',main:x.beatOffset===null?'No grade':dt(1000*x.beatOffset),
+        other:x.beat===null?'—':clock(x.beat)
+      }))],
       ['cross','Crossings','Crest timing','Reference',a.passes.map(passed)],
       ['wave','Scheduled crests','Wave length','Nearest beat',peaks.map(x=>{
         const beat=run.gridAt(x.start)?near(run.beats,x.start,z=>z):undefined

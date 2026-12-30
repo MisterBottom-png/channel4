@@ -202,7 +202,28 @@ async function check(kind){
       assert.equal((await chart()).neural,true)
       await pick('[data-zoom="20"]')
       await pick('#map-next')
+      for(const lens of ['Lines','Parts','Form','Choices','Overview']){
+        const selector='[data-lens="'+lens+'"]'
+        await pick(selector)
+        assert.equal(await p.getAttribute(selector,'aria-pressed'),'true')
+        if(lens==='Parts'){
+          await p.selectOption('#map-part','vocals')
+          await p.waitForFunction(()=>document.querySelector('#map-hint').textContent.includes('experimental'))
+          await p.selectOption('#map-part','snare')
+          await snap('parts')
+        }
+        if(lens==='Form')await snap('form')
+      }
       await pick('#map-more')
+      for(const key of ['context','parts','moves','splits']){
+        await pick('[data-view="'+key+'"]')
+        assert.ok(await p.locator('#map-table tbody tr').count()>0)
+      }
+      await pick('[data-view="moves"]')
+      const target=await p.locator('#map-table button[data-jump]').first().getAttribute('data-jump')
+      await p.locator('#map-table button[data-jump]').first().click()
+      assert.ok(Math.abs(+await p.inputValue('#map-range')-Number(target))<.002)
+      if(await p.locator('.map-spots button').count())await p.locator('.map-spots button').first().click()
       await pick('[data-view="world"]')
       assert.ok(await p.locator('#map-table tbody tr').count()>1)
       await snap('world')
@@ -212,6 +233,10 @@ async function check(kind){
       const [download]=await Promise.all([p.waitForEvent('download'),pick('#map-save')])
       const data=JSON.parse(file(await download.path()))
       assert.equal(data.title,'Iron Tide')
+      assert.equal(data.version,5)
+      assert.ok(data.analysis.listening.events.length>0)
+      assert.ok(data.analysis.plan.decisions.length>0)
+      assert.ok(data.analysis.plan.reference.releases.length>0)
       assert.equal(data.world.coast,'caldera')
       assert.equal(data.world.passages.length,data.analysis.sections.length)
       assert.equal(data.world.route.sections.length,data.world.passages.length)
@@ -394,7 +419,11 @@ async function check(kind){
     if(!touch){
       const [download]=await Promise.all([p.waitForEvent('download'),pick('#map-save')])
       const data=JSON.parse(file(await download.path()))
-      assert.equal(data.version,4)
+      assert.equal(data.version,5)
+      assert.equal(data.title,'Local track')
+      assert.ok(Array.isArray(data.player.releases))
+      assert.ok(!('spectrum' in data.analysis)&&!('seed' in data.analysis))
+      assert.ok(!JSON.stringify(data).includes('scenerySeed'))
       assert.equal(data.tide.metersPerSecond.length,Math.ceil(local.seconds/data.tide.intervalSeconds)+1)
       assert.ok(data.tide.metersPerSecond.every(v=>Number.isFinite(v)&&v>0))
       assert.equal(data.world.name,await p.textContent('#destination strong'))

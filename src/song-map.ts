@@ -1,17 +1,19 @@
+import { examples, ledger, ledgers, type Ledger } from './map-ledger.ts'
+import { keys, laneAt, lenses, subjects, type Lens } from './map-lanes.ts'
+import type { Instrument } from './music/parts.ts'
 import { lockAt, timingMode } from './music/timing.ts'
 import { reviewStats, type RideReview } from './ride-log.ts'
-import { HZ, sample, type Chart } from './analysis.ts'
+import { sample, type Chart } from './analysis.ts'
 import { alignment, type Link } from './audit.ts'
 import { worldFor } from './visual/world.ts'
 import { journey } from './visual/horizon/journey.ts'
 import { routeFor, type Route } from './visual/route.ts'
-import { Tide } from './flow.ts'
+import { mapData, serializeMap, reportTitle } from './map-data.ts'
 import { Course } from './course.ts'
 import { byId, button, escape, hideDialog, icon, notifyUser, setIcon, showDialog } from './interface.ts'
 import { asTime, clamp } from './math.ts'
 import { indexAt } from './music/curves.ts'
 import { SongPlot } from './song-plot.ts'
-import { BANDS, SPECTRA_PER_SECOND } from './spectrum.ts'
 import type { Sound, Track } from './sound.ts'
 
 const clock=(t:number)=>asTime(t)+'.'+String(Math.floor(100*t+1e-5)%100).padStart(2,'0')
@@ -25,28 +27,11 @@ function status(link:Link) {
   return link.status==='aligned'?'Aligned':'Shifted'
 }
 function exportMap(track:Track,links:Link[],player?:RideReview){
-  // Include all measured samples and the exact geometry, never the source audio.
-  const {chart:c}=track
-  const grid={envelopesHz:HZ,spectrumHz:SPECTRA_PER_SECOND,bandsHz:BANDS,
-    chroma:'12 pitch classes from C, 25 frames per second',register:'MIDI pitch, zero if unvoiced',
-    timing:'beatWeight controls musical influence from 0 to 1. In flow, attacks and expression replace the grid.',
-    times:'seconds from decoded start',offsets:'crest time minus detected time, seconds'}
-  const {beats,accent,...analysis}=c
-  const tide=new Tide(c)
-  const world={...worldFor(c),route:routeFor(c,new Course(c)),horizon:journey(worldFor(c)),
-    units:'Route sections start and end in metres. From, to and site t are seconds. Positive depth extends away from the rider. Horizon stops use seconds. Side is lateral offset per unit depth, turn is in radians and distance is a multiple of 1024 metres.'}
-  const payload={version:4,title:track.title,grid,world,
-    tide:{intervalSeconds:tide.interval,metersPerSecond:tide.speeds,interpolation:'smoothstep'},
-    player:player?{...player,scoring:'Sundrift 3. Peak speed is in m/s. Flight offset is the release relative to the marked crest, in seconds. Landing lists only the extra return bonus.',sampling:'Fixed 120 Hz gameplay. Graded offsets are input minus nearest beat in seconds. Free and transition presses have null offsets.'}:undefined,
-    reference:c.plan?.reference?{policy:'Dive at the apex. Release in valleys, or on marked crests, sampled at 60 Hz',
-      phase:'0 to 1 down the face, negative on approach',
-      pass:'Interpolated time crossing the moving crest, including in the air'}:undefined,
-    analysis:{...analysis,beats:[...beats.slice(0,c.tempo.length)],accent:[...accent.slice(0,c.tempo.length)]},links}
-  const out=JSON.stringify(payload,(_,v)=>v instanceof Float32Array?Array.from(v,x=>+x.toFixed(5)):v)
+  const out=serializeMap(mapData(track,links,player))
   const blob=URL.createObjectURL(new Blob([out],{type:'application/json'}))
   const a=document.createElement('a')
   a.href=blob
-  a.download='sundrift-'+track.title.replace(/[^\p{L}\p{N}-]/gu,'-').slice(0,55)+'-map.json'
+  a.download='sundrift-'+reportTitle(track).replace(/[^\p{L}\p{N}-]/gu,'-').slice(0,55)+'-map.json'
   a.click()
   setTimeout(()=>URL.revokeObjectURL(blob),10000)
 }
@@ -145,27 +130,38 @@ export function songMap(track:Track,sound:Sound,unmute:()=>void,player?:RideRevi
   const events=links.filter(l=>l.type==='arrival'||l.type==='release')
   const moments=[0,...new Set([...c.sections.map(s=>s.start),...events.map(e=>e.time)].filter(t=>t>0)),total].sort((a,b)=>a-b)
   const jumpButton=(id:string,label:string,key:string)=>'<button type="button" id="'+id+'" aria-label="'+label+'" title="'+label+'">'+icon(key)+'</button>'
+  const spots=examples(c)
   const marks=['Timing','Bar · Meter','Form · Phrase','Pitch','Tension','Release']
   const compare=player?'<div class="run-compare"><div class="map-tabs" role="group" aria-label="Rider on the chart">'+
     '<button type="button" data-trace="player" aria-pressed="true">Your ride</button>'+
     '<button type="button" data-trace="test" aria-pressed="false">Reference</button></div><div id="run-summary" aria-live="polite"></div></div>':''
   showDialog('map',player?'Ride review':'Song map',
     '<div class="map-head"><div class="map-name">'+icon('wave')+'<strong>'+escape(track.title)+'</strong><span>'+escape(track.genre)+' · '+escape(world.name)+'</span></div>'+
-    '<button type="button" id="map-save" title="Download the complete analysis and course as JSON">'+icon('upload')+'Export JSON</button></div>'+
+    '<button type="button" id="map-save" title="Save the course and timing report. Audio and imported filenames are excluded.">'+icon('upload')+'Export JSON</button></div>'+
     compare+'<div class="map-ctl"><div class="map-media">'+jumpButton('map-prev','Previous event','prev')+
     jumpButton('map-play','Play track','play')+jumpButton('map-next','Next event','next')+'</div>'+
     '<div id="map-clock"></div><input id="map-range" type="range" min="0" max="'+total+'" value="0" step=".001" aria-label="Seek through song">'+
     '<div class="map-zoom" role="group" aria-label="Timeline zoom">'+
     [0,20,6].map(t=>'<button type="button" data-zoom="'+t+'" aria-pressed="'+(t===0)+'">'+(t?t+'s':'Full')+'</button>').join('')+'</div></div>'+
     '<div class="map-values">'+marks.map((k,i)=>'<div><small>'+k+'</small><b id="val-'+i+'"></b></div>').join('')+'</div>'+
+    '<div class="map-lenses"><div class="map-tabs" role="group" aria-label="Timeline layers">'+
+    lenses.map((name,i)=>'<button type="button" aria-pressed="'+(i===0)+'" data-lens="'+name+'">'+name+'</button>').join('')+'</div>'+
+    '<select aria-label="Select part" id="map-part" hidden>'+subjects.map(name=>'<option value="'+name+'">'+title(name)+'</option>').join('')+'</select>'+
+    '<output id="part-level" hidden></output><p id="map-hint">'+keys.Overview+'</p></div>'+
     '<div class="map-plot"><canvas id="song-plot" role="img" aria-label="Timeline of sections, phrases, bars, beats, note attacks, free timing, frequency bands, melody, tension, release, musical events, terrain and dive inputs"></canvas><i id="map-cursor"></i></div>'+
     '<div class="map-key"><span><i>▲</i> Arrival</span><span><i>▼</i> Release</span><span><i>◯</i> Lift</span><span><i>┄</i> Offset</span><output id="map-link"></output></div>'+
     '<div class="map-foot"><span>'+(player?'Green holds · White landings · Pink misses · Gold beats · Mint flow':initialStats(c))+
     '</span><button type="button" id="map-more" aria-expanded="false" aria-controls="map-details">'+(player?'Inspect ride':'Inspect events')+' '+icon('next')+'</button></div>'+
-    '<div id="map-details" hidden><div class="map-tabs" role="group" aria-label="Event details">'+
+    '<div id="map-details" hidden>'+
+    (spots.length?'<div class="map-spots" role="group" aria-label="Listen closely">'+spots.map((q,i)=>
+     '<button type="button" data-spot="'+i+'" title="'+escape(q.description)+'">'+q.label+' <time>'+clock(q.time)+'</time></button>').join('')+
+     '</div>':'')+'<div class="map-tabs" role="group" aria-label="Event details">'+
     '<button type="button" data-view="cues">Cues &amp; lifts</button><button type="button" data-view="meter">Form &amp; bars</button><button type="button" data-view="limits">Wave limits</button><button type="button" data-view="board">Rider</button><button type="button" data-view="world">World</button><button type="button" data-view="timing">Timing</button><button type="button" data-view="evidence">Pulse evidence</button>'+
+    Object.entries(ledgers).map(([k,name])=>'<button type="button" data-view="'+k+'">'+name+'</button>').join('')+
     (player?'<button type="button" data-view="boosts">Boosts</button><button type="button" data-view="flights">Liftoffs</button>':'')+'</div>'+
-    '<p class="audit-copy" id="map-about"></p><div id="map-table"></div></div>')
+    '<p class="audit-copy" id="map-about"></p><div id="map-table"></div>'+
+    '<div id="map-pager" hidden><button type="button" id="rows-back">Previous</button><output id="map-page"></output>'+
+    '<button type="button" id="rows-next">Next</button></div></div>')
   byId('overlay').classList.toggle('has-review',!!player)
   const plot=new SongPlot(byId<HTMLCanvasElement>('song-plot'),c,course,links)
   const plotWrap=plot.canvas.parentElement!
@@ -177,6 +173,9 @@ export function songMap(track:Track,sound:Sound,unmute:()=>void,player?:RideRevi
   const sections=Float32Array.from(c.sections,s=>s.start)
   const phrases=Float32Array.from(c.phrases,p=>p.start)
   let t=0,zoom=0,playing=false,disposed=false,scrub=false,again=false,frame=0,version=0
+  const level=byId('part-level')
+  const part=byId<HTMLSelectElement>('map-part'),hint=byId('map-hint')
+  const layerButtons=Array.from(document.querySelectorAll<HTMLButtonElement>('[data-lens]'))
   let nearest:Link|undefined
   let coastCursor:Element|null=null
   function redraw(){
@@ -211,6 +210,12 @@ export function songMap(track:Track,sound:Sound,unmute:()=>void,player?:RideRevi
     vals[3].textContent=sample(c.voicing,t)>.22&&note>0?noteName+(slope>.12?' ↗':slope<-.12?' ↘':' →'):'—'
     vals[4].textContent=percent(sample(c.tension,t))
     vals[5].textContent=percent(sample(c.release,t))
+    if(plot.lens==='Parts'){
+      const a=laneAt(c,plot.part)
+      const k=clamp(Math.round(t*c.listening.layers.hz),0,a.confidence.length-1)
+      const confident=a.confidence[k]>=a.threshold&&plot.part!=='vocals'
+      level.textContent=(confident?'Supported':plot.part==='vocals'?'Experimental':'Uncertain')+' · '+percent(a.confidence[k]/255)
+    }
     const link=events.reduce<Link|undefined>((best,e)=>!best||Math.abs(e.time-t)<Math.abs(best.time-t)?e:best,undefined)
     if(nearest!==link||!link){
       nearest=link
@@ -268,6 +273,25 @@ export function songMap(track:Track,sound:Sound,unmute:()=>void,player?:RideRevi
     display()
     if(wasPlaying&&t<total-.001)void begin()
   }
+  function changeLens(lens:Lens,note?:string){
+    plot.lens=lens
+    for(const b of layerButtons)b.setAttribute('aria-pressed',String(b.dataset.lens===lens))
+    part.hidden=level.hidden=lens!=='Parts'
+    hint.textContent=note??(lens==='Parts'&&plot.part==='vocals'?'Voice activity is experimental. It does not identify a singer or affect scoring.':
+      lens==='Parts'&&laneAt(c,plot.part).threshold>255?'This part is unverified. Only the strength estimate is shown.':keys[lens])
+    plot.canvas.setAttribute('aria-label','Song time, sections, musical clock, '+lens.toLowerCase()+', events, terrain and board inputs. '+hint.textContent)
+    redraw();display()
+  }
+  for(const b of layerButtons)b.onclick=()=>changeLens(b.dataset.lens as Lens)
+  part.onchange=()=>{plot.part=part.value as Instrument;changeLens('Parts')}
+  for(const b of document.querySelectorAll<HTMLButtonElement>('[data-spot]'))b.onclick=()=>{
+    const q=spots[Number(b.dataset.spot)]
+    zooms.find(v=>v.dataset.zoom==='20')?.click()
+    changeLens(q.lens,q.description)
+    seek(q.time,true)
+    byId('dialog').scrollTop=0
+    range.focus({preventScroll:true})
+  }
   play.onclick=()=>{if(playing)stop(true);else void begin()}
   button('map-save').onclick=()=>exportMap(track,links,player)
   button('map-prev').onclick=()=>seek(moments.filter(v=>v<t-.047).at(-1)??0,true)
@@ -299,9 +323,36 @@ export function songMap(track:Track,sound:Sound,unmute:()=>void,player?:RideRevi
   plot.canvas.onpointerup=plot.canvas.onpointercancel=plot.canvas.onlostpointercapture=letGo
   const tabs=Array.from(document.querySelectorAll<HTMLButtonElement>('[data-view]'))
   let detail=player?'board':'cues'
+  const pager=byId('map-pager')
+  const prev=button('rows-back'),nextPage=button('rows-next')
+  function page(view:Ledger,offset=0){
+    const limit=120
+    const list=view.rows.slice(offset,offset+limit)
+    const field=(k:string|number)=>'<td>'+escape(String(k))+'</td>'
+    const table=byId('map-table')
+    table.innerHTML=list.length?'<table><thead><tr>'+view.heading.map(k=>'<th scope="col">'+escape(k)+'</th>').join('')+
+      '</tr></thead><tbody>'+list.map(([t,...fields])=>'<tr><td><button type="button" data-jump="'+t+'">'+clock(t)+
+      '</button></td>'+fields.map(field).join('')+'</tr>').join('')+'</tbody></table>':
+      '<p class="fine">No observations on this ride.</p>'
+    table.scrollTop=table.scrollLeft=0
+    pager.hidden=view.rows.length<=limit
+    prev.disabled=!offset
+    nextPage.disabled=offset+limit>=view.rows.length
+    byId('map-page').textContent=(offset+1)+'–'+(offset+list.length)+' of '+view.rows.length
+    prev.onclick=()=>page(view,Math.max(0,offset-limit))
+    nextPage.onclick=()=>page(view,offset+limit)
+  }
   function rows(choice:string){
     detail=choice
     for(const tab of tabs)tab.setAttribute('aria-pressed',String(tab.dataset.view===choice))
+    const extra=ledger(c,choice)
+    pager.hidden=true
+    coastCursor=null
+    if(extra){
+      byId('map-about').textContent=extra.about
+      page(extra)
+      return
+    }
     const ref=c.plan!.reference!
     const rate=(60*ref.holds.length/total).toFixed(1)
     const who=ref===player?'You made ':'The reference rider makes '
@@ -348,6 +399,7 @@ export function songMap(track:Track,sound:Sound,unmute:()=>void,player?:RideRevi
   }
   const shortcuts=(e:KeyboardEvent)=>{
     if(e.metaKey||e.altKey||e.ctrlKey)return
+    if(e.target===part)return
     if(e.code==='KeyD'){e.preventDefault();e.stopPropagation();hideDialog();return}
     if(e.code==='Space'&&!(e.target as Element).closest('button')){
       e.preventDefault()
