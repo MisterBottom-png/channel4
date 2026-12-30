@@ -1,6 +1,7 @@
 """Train one arm. usage: fit.py ROOT NAME '{"c":[8,14,16],...}' """
 import sys,os,json,time,glob,math
 import numpy as np,torch,torch.nn.functional as F
+torch.set_flush_denormal(True)
 sys.path.insert(0,os.path.dirname(__file__))
 from net import Net
 root,name=sys.argv[1:3];A=dict(c=[8,14,16],h=20,g=14,outs=3,steps=3000,batch=24,frames=800,lr=4e-3,bits=0,seed=1,threads=2,mix=.5,neuro=.09,empty=.08,probe=.33,pos=1.,focal=0.,init=None,zero=None,drop=.0,wd=0.,pairs=0.,eps=0.)
