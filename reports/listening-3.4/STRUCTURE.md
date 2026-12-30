@@ -26,3 +26,19 @@ The second study learns from 510 training matrices and their internal timing and
 The main score counts interior boundaries once. Endpoint-inclusive scores add 0 and the decoded end to both sides, once each. An empty predictor gets 31.30% pooled F1 in that protocol on the development set. The five-second inset and dropping first and last interior events are separate sensitivity tests. The latter is a stress test and assumes no silence labels. The study's double trimming specifically removes identified silent outer segments. Computing it exactly would need those labels.
 
 All new results must state whether inputs were acoustic, precomputed harmonic descriptors, external beat times, or artificial signals. In particular, even a paired improvement on the 111 and 113 recordings is a transfer result with known prior aggregate scores. The missing Harmonix/MIREX test cannot be approximated by substituting Billboard, by crediting endpoints twice or by selecting the best aggregation after the fact.
+
+## Transfer with a supplied clock
+
+[Lee and Jeong's JSIR](https://github.com/MALerLab/JSIR/tree/d2b9312c772d453de12d23186493a5a2919ba97b), 267 performances of 44 standards. After registering `JSIR.md` and sealing predictions derived from the given bars, we used expert section timestamps. No waveform or lead sheet. The model never reads an artist, song or lead tag. Each row has 1,413 interior marks. 34 fall outside the supplied downbeat range. There is no literal end marker. The "both" columns add zero and the supplied length to each side. Percent precision / recall / F1, one-to-one.
+
+| Supplied clock rule | Cuts | Internal 0.5 s | Internal 3 s | Both 0.5 s | Both 3 s |
+|---|---:|---|---|---|---|
+| Cycle-length count spread evenly | 2,080 | 0.82 / 1.20 / 0.97 | 7.02 / 10.33 / 8.36 | 21.08 / 28.30 / 24.16 | 26.01 / 34.93 / 29.82 |
+| Half-cycle | 4,268 | 8.55 / 25.83 / 12.85 | 10.94 / 33.05 / 16.44 | 18.72 / 46.17 / 26.64 | 20.85 / 51.41 / 29.66 |
+| Nominal cycle | 2,080 | 13.94 / 20.52 / 16.61 | 15.77 / 23.21 / 18.78 | 31.52 / 42.32 / 36.13 | 32.98 / 44.27 / 37.80 |
+| Metrical texture blocks | 6,958 | 2.41 / 11.89 / 4.01 | 8.48 / 41.76 / 14.10 | 9.37 / 36.06 / 14.87 | 15.00 / 57.73 / 23.82 |
+| Both cycle and texture | 570 | 15.61 / 6.30 / 8.98 | 16.67 / 6.72 / 9.58 | 56.43 / 32.00 / 40.84 | 56.97 / 32.31 / 41.23 |
+
+A completely empty interior scores 43.05% after adding endpoints. The cycle rule hits just 91 of 253 changes between consecutive solo spans with different instrument tags at 0.5 s (98 at 3 s). Different people on the same instrument are indistinguishable here. There are 582 annotated solos. 313 span at least two nominal cycles, with 861 further complete rotations beyond one. Always cutting at a repeat would over-segment, even given the correct phase. The first downbeat also need not be the start of the first cycle. These findings support corroborating returns with a sustained change. They do not measure Sundrift on jazz audio.
+
+To reproduce privately, use JSIR metadata and its `beats` and `structure` text files. Run `jsir-metadata.mjs metadata.json metadata-clean.json`, then `jsir-clock.mjs ROOT NEW.json`, and only then `jsir-score.mjs ROOT NEW.json REPORT.json` in the listening scripts directory via Node from the project root. Aggregates only. Original annotations by Sihun Lee and Dasaem Jeong, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
