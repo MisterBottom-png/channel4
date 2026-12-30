@@ -6,11 +6,11 @@ import {readFileSync as file} from 'node:fs'
 import {seal,sha,unseal} from '../inputs.mjs'
 import {pair} from '../metrics.mjs'
 import {PATCH} from './patch.ts'
-import {attach} from './model.ts'
+import {attach} from './duet.ts'
 import {pack} from '../percussion/forecast.mjs'
 const ids=['first-validation','broad-validation','select','density-check','noise-validation','strings-dev',
           'stress-dev','calibrate','contrast-dev','wire-dev']
-const sources=['binary.ts','context.ts','evidence.ts','patch.ts','residual.ts','temporal.ts','model.ts','confirm.mjs',
+const sources=['binary.ts','context.ts','evidence.ts','patch.ts','residual.ts','temporal.ts','model.ts','duet.ts','confirm.mjs',
                '../quiet/fields.ts','../metrics.mjs','../percussion/forecast.mjs','../../../../src/music/transients.ts']
 const current=()=>Object.fromEntries(sources.map(k=>[k,sha(file(new URL(k,import.meta.url)))]))
 function binary(path,digest,Type){
