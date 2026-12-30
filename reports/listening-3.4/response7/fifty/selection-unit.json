@@ -1,0 +1,34 @@
+{
+  "input": {
+    "question": "How should a matched-control result guide the combination of three independently switchable detectors?",
+    "text": "In a research-only drum detector, frozen scoring uses one-to-one matching at 25 and 50 ms and all eight same-background subsets of kick, snare and cymbal. Across 192 development backgrounds, a waveform-subtraction rule adds 23 clean snare and 33 clean cymbal responses without new false calls. Its kick branch adds 8 false kicks in 8 versions of one background and zero clean kick responses. A second low-band rule gains 204 background kick hits but no clean kick interventions. No test sources have been opened. We already protect baseline calls independently and want to avoid overfitting. Which comparison deserves priority?",
+    "choices": [
+      {
+        "name": "Drop both kick branches",
+        "description": "Evaluate and lock only the two components with independent intervention gains. Keep the others as diagnostics."
+      },
+      {
+        "name": "Keep the second kick branch",
+        "description": "Treat accurate background kick gains as sufficient even if central interventions are unchanged."
+      },
+      {
+        "name": "Require convergence",
+        "description": "Require agreement across all estimates, sacrificing clean gains in exchange for fewer variants."
+      },
+      {
+        "name": "Fit a gated switch",
+        "description": "Use dev history of each individual near error to add a risk filter."
+      }
+    ]
+  },
+  "response": {
+    "choice": "Drop both kick branches",
+    "confidence": 0.91,
+    "probabilities": {
+      "Drop both kick branches": 0.93,
+      "Keep the second kick branch": 0,
+      "Require convergence": 0.01,
+      "Fit a gated switch": 0.06
+    }
+  }
+}

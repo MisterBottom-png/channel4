@@ -99,6 +99,27 @@ On the first 24 training backgrounds, the direct comparison gained 103 matches w
 
 The [legacy comparison](rival-legacy.csv) found no event changes for any of the ten decay variants across all 5,032 clips. Both timing windows and all 27 original safety combinations matched. [Per-class](rival-legacy-family.csv) · [Panels](rival-legacy-panels.csv) · [Thresholds](rival-legacy-cuts.csv) · [Gates](rival-legacy-gates.csv) · [Triples](rival-legacy-triples.csv) · [Cost](rival-legacy-cost.csv)
 
+## Timing and masking experiments
+
+[Timing and low-band variants](sync-development.csv) · [Paired uncertainty](sync-development-paired.csv) · [Subgroups](sync-development-subgroups.csv) · [Pilot](sync-training.csv) · [Decay and subtraction ablations](rival-development.csv) · [Uncertainty](rival-development-paired.csv) · [Subgroups](rival-development-subgroups.csv)
+
+The two errors that repeated across all eight versions of their backgrounds came from assuming the missing instrument shared the other attack's timestamp. The measured waveform delay now chooses the closest **existing** 5 ms proposal. No T6 timestamp moves. In these development mixtures this resolves the 16 timing failures at ±25 ms. Discarding all delays beyond 10 ms also prevented those errors but recovered just 22 additional clean responses instead of 32.
+
+| Method on the 192 development backgrounds | F1 ±50 ms | F1 ±25 ms | New false calls ±50 / ±25 | Clean gains / losses ±50 | Clean quiet hits / 384 | Clean triples / 192 |
+|---|---:|---:|---:|---:|---:|---:|
+| T6 | 84.36% | 83.81% | 0 / 0 | 0 / 0 | 74 | 15 |
+| Waveform on the other attack's tick | 85.12% | 84.55% | 0 / 16 | 32 / 0 | 77 | 20 |
+| Nearest proposal | 85.12% | 84.58% | 0 / 0 | 32 / 0 | 77 | 20 |
+| Nearest with strict extra kick evidence | 85.29% | 84.75% | 0 / 0 | 32 / 0 | 77 | 20 |
+| Two reference attacks, direct | 85.25% | 84.64% | 0 / 41 | 46 / 0 | 80 | 19 |
+| Subtract known components | 85.35% | 84.73% | 8 / 57 | 55 / 0 | 82 | 23 |
+| Also subtract the strongest new explanation | 85.35% | 84.73% | 8 / 57 | 56 / 0 | 83 | 24 |
+| Same with nearest proposal | 85.35% | 84.81% | 8 / 8 | 56 / 0 | 83 | 24 |
+
+The stricter kick check required a recurring low waveform and two positive, independently aligned broadband attack and decay matches. Its 204 new correct kicks were all in the surrounding material. It earned no new clean intervention. The last row's 56 additional clean interventions were 23 snares and 33 cymbals. All eight new errors were kicks. The 56 gains comprised 40 repeated and 16 coupled examples. Changing the take or its pitch and tone still produced zero intervention gains. The permissive version that also considered isolated attacks reached 85.65% F1 at ±50 ms but introduced 192 false calls. Its pooled score is a poor criterion for selection.
+
+A separate upper-voice trial therefore keeps kick as an explanation for a masking sound but disables both new kick decisions. [Jev's independent preference](fifty/selection-unit.json) was consistent with this comparison. All the above measurements are on development sources. They do not establish precision on new kits.
+
 ## Before the experiments
 
 [All 96 browser measurements](../scores/BROWSER.md) had identical event sequences for each detector and song between the worker and foreground, including the emulated phone and 3× CPU slowdown. The score reader ran offline at 1280 × 920, 390 × 844, 320 × 568 and 844 × 390. The reader contains 44 tables and 38,522 data rows. All 17 detector tests passed. Rebuilding the model from the two published weight records reproduced its exact bytes. Rebuilding the [offline tables and viewer](../Sundrift-Results.zip) from the Git snapshot reproduced the full ZIP.

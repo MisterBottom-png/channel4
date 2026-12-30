@@ -52,3 +52,26 @@ for ((i=0;i<192;i+=48)); do
 done
 python3 "$J/report.py" "$Y" "$O" rivalV rival-development validation 192 48
 ```
+
+The time correction and low-frequency witnesses have a separate pilot and development run. The two-voice comparison also uses the additional training backgrounds. The second cache range starts where the pilot ends.
+
+```bash
+node "$J/synchronous-run.mjs" "$LAB" "$Y" train 0 24 syncT-0-24
+python3 "$J/report.py" "$Y" "$O" syncT sync-training train 24 24
+node "$J/cache.mjs" "$LAB" "$Y" train 24 96
+for spec in 'synchronous sync' 'paired paired'; do
+    read -r runner stem <<< "$spec"
+    node "$J/proof.mjs" "$ROOT" - "$Y" "$stem-legacy" "$runner-run.mjs"
+    python3 "$J/legacy_report.py" "$Y" "$O" "$stem-legacy"
+    for ((i=0;i<192;i+=48)); do
+        end=$((i+48))
+        node "$J/$runner-run.mjs" "$LAB" "$Y" validation "$i" "$end" "${stem}V-$i-$end"
+    done
+    python3 "$J/report.py" "$Y" "$O" "${stem}V" "$stem-development" validation 192 48
+done
+for ((i=0;i<96;i+=24)); do
+    end=$((i+24))
+    node "$J/paired-run.mjs" "$LAB" "$Y" train "$i" "$end" "pairedT-$i-$end"
+done
+python3 "$J/report.py" "$Y" "$O" pairedT paired-training train 96 24
+```
