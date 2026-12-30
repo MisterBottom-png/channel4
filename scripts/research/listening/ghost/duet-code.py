@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 from scipy.special import expit
 from panels import read,store,sha,home,Session,validation
-from nibbles import logits
+from equalize import logits
 from duet import combine,mix
 from family import tie
 from learn import stamp
@@ -23,7 +23,7 @@ def make(root,tag,key,point):
     f=lambda data:np.asarray(data,'<f4').tobytes()
     curve=[[1.,0.]]*3
     rule=selected['rule']
-    x=b'SDH5'+bytes([2,4])+mix(a)+mix(b)+f(alpha)+f(rule)+f(curve)+f(selected['selected'])
+    x=b'SDH5'+bytes([2,5 if 'equalize' in a else 4])+mix(a)+mix(b)+f(alpha)+f(rule)+f(curve)+f(selected['selected'])
     obj=dict(data=base64.b64encode(x).decode('ascii'),digest=sha(x))
     body=(json.dumps(obj,separators=(',',':'))+'\n').encode()
     assert cost==len(body)==policy['estimate']<=10000
@@ -57,7 +57,7 @@ def save(root,cache,run,targets):
         expected[name]=dict(observed=digest,payload=sha(path.read_bytes()),groups=groups)
         print(name,entry['bytes'],entry['digest'],flush=True)
     table=root/(run+'.json')
-    store(table,dict(choices=catalog,code=stamp(['duet-code.py','nibbles.py','duet.py','family.py'])))
+    store(table,dict(choices=catalog,code=stamp(['duet-code.py','nibbles.py','equalize.py','duet.py','family.py'])))
     store(root/(run+'-expected.json'),dict(models=expected,table=sha(table.read_bytes()),
          script=sha(Path(__file__).read_bytes())))
 if __name__=='__main__':save(*map(Path,sys.argv[1:3]),sys.argv[3],sys.argv[4:])

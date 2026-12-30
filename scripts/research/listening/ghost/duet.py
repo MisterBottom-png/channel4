@@ -7,7 +7,7 @@ import numpy as np
 import sys
 from panels import read,store,sha,home,Session,validation,mapped
 from local import F
-from nibbles import logits
+from equalize import logits
 from ensemble import pairs,operate
 from family import params,general,strike
 from narrow import common,light
@@ -32,7 +32,7 @@ def mix(data):
     h=data['width']
     body=bytes.fromhex(data['weights'])
     assert len(body)==(len(cols)*h+1)//2+11*h+24
-    return bytes([h])+np.packbits(mask,bitorder='little').tobytes()+body
+    return bytes([h])+np.packbits(mask,bitorder='little').tobytes()+bytes.fromhex(data.get('equalize',''))+body
 def price(a,b):
     # Magic, flags, two masks, both network bodies, three interpolation
     # gains, 21 correction coefficients, six affine calibration terms and
@@ -47,6 +47,7 @@ def combine(root,models,weights=(.5,.5,.5),quant='aware'):
     proofs=[sha(f.read_bytes()) for f in paths]
     alpha=np.array(weights,dtype='f4').astype('f8')
     assert alpha.shape==(3,) and np.all(alpha>=0) and np.all(alpha<=1)
+    assert ('equalize' in a)==('equalize' in b)
     cost=price(a,b)
     return (a,b),alpha,dict(names=models,quant=quant,sources=proofs,blend=alpha.tolist()),cost
 

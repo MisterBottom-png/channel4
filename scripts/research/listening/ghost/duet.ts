@@ -18,7 +18,7 @@ function unpack(spec:Compact){
  const {data,digest}=spec
  check(data.length<=9912&&data.length%4===0)
  const source=atob(data),raw=Uint8Array.from(source,c=>c.charCodeAt(0))
- check(source.slice(0,4)==='SDH5'&&btoa(source)===data&&checksum(raw)===digest&&raw[4]===2&&raw[5]===4)
+ check(source.slice(0,4)==='SDH5'&&btoa(source)===data&&checksum(raw)===digest&&raw[4]===2&&(raw[5]===4||raw[5]===5))
  const numbers=new DataView(raw.buffer)
  let pos=6
  function floats(n:number){
@@ -38,6 +38,8 @@ function unpack(spec:Compact){
     pos+=Math.ceil(ACOUSTIC/8)
     const m=columns.length
     check(n>=1&&n<=96&&m>0)
+    const levels=[.5,.8125,1.25,2],level=pos
+    if(raw[5]===5)pos+=Math.ceil(m/4)
     const start=pos
     pos+=Math.ceil(n*m/2)
     const scales=floats(n),bias=floats(n)
@@ -47,7 +49,9 @@ function unpack(spec:Compact){
     check(scales.every(x=>x>0)&&scale.every(x=>x>0))
     const a=Float64Array.from({length:m*n},(_,i)=>{
         const u=(raw[start+(i>>1)]>>((i&1)*4))&15
-        return (u>=8?u-16:u)*scales[i%n]
+        const row=Math.floor(i/n)
+        const gain=raw[5]===4?1:levels[(raw[level+(row>>2)]>>(2*(row&3)))&3]
+        return (u>=8?u-16:u)*scales[i%n]*gain
     })
     const b=Float64Array.from({length:n*3},(_,i)=>numbers.getInt8(out+i)*scale[i%3])
     const z=new Float64Array(n),y=new Float64Array(3)
