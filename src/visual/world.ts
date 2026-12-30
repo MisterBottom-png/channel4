@@ -102,18 +102,39 @@ function make(c:Chart) {
   // second palette for the whole recording, then mix towards it according
   // to the music, without changing worlds at every boundary.
   const second=order[1]
-  const themes=new Map<string,{id:number,base:number,colour:number,visits:number}>()
-  const passages=c.sections.map(p=>{
+  type Theme={id:number,base:number,colour:number,visits:number}
+  const themes=new Map<string,Theme>()
+  const visits:Theme[]=[]
+  const story=c.listening?.story
+  const passages=c.sections.map((p,i)=>{
     const melodic=average(c.contour,p.start,p.end)
     const tension=average(c.tension,p.start,p.end)
     const rise=average(c.release,p.start,p.end)
     const bright=clamp(.5+.75*(p.energy-s.volume)+.33*(p.sparkle-s.high)+.21*melodic)
     const variation=clamp(.53*(p.sparkle-s.high)+.52*(p.bass-s.low)+.27*melodic+.31*rise,-.5,.5)
-    let themeId=themes.get(p.label)
+    // A recognizable earlier sequence can return with a different
+    // energy contour and section letter. Keep its silhouette, then
+    // illuminate it according to the new orchestration. Never infer
+    // a repeat from a proposed role such as “chorus” alone.
+    const context=story?.sections[i]
+    const earlier=context?.prior
+    let themeId:Theme|undefined
+    if(earlier!==undefined&&context&&Math.abs(context.start-p.start)<.05&&earlier<p.start-2){
+      let lo=0,hi=i
+      while(lo+1<hi){
+        const mid=(lo+hi)>>1
+        if(c.sections[mid].start<=earlier+.06)lo=mid
+        else hi=mid
+      }
+      const other=c.sections[lo]
+      if(other&&earlier>=other.start-.06&&earlier<other.end+.06)themeId=visits[lo]
+    }
+    themeId??=themes.get(p.label)
     if(!themeId){
       themeId={id:themes.size,base:clamp(.17+.37*p.novelty+variation,.05,.79),colour:melodic,visits:0}
       themes.set(p.label,themeId)
     }
+    visits.push(themeId)
     const motif=themeId.id,visit=themeId.visits++
     const blend=clamp(themeId.base+.23*variation+.26*(bright-.5),.03,.82)
     const shade=clamp(theme.night+.51*(.5-bright)+.16*(tension-.38)-.23*rise)

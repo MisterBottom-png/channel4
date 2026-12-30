@@ -3,6 +3,7 @@ attribute vec4 path;
 varying vec4 tintAlpha;
 varying vec3 form;
 uniform vec4 coastalTone;
+uniform vec4 coastalScore;
 uniform vec4 coastalFront;
 uniform float coastalPhrase;
 uniform float coastalMotion;
@@ -30,7 +31,7 @@ void main(){
   float a=path.x,b=path.y,c=path.z,d=path.w;
   vec3 p=position;
   if(kind<1.5&&span>180.){
-    float summit=p.y*(1.+.12*breath+.064*coastalTone.x*coastalMotion+.052*accent);
+    float summit=p.y*(1.+.12*breath+.064*coastalTone.x*coastalMotion+.052*accent+.05*coastalScore.y);
     p.x+=coastalMotion*summit*(.028*coastalPhrase+.024*coastalTone.y*sin(.76*time-position.z*1.6));
     p.y=summit;
   }
@@ -85,7 +86,7 @@ void main(){
     size=1.1+1.42*c;
     opacity=.76;
   }else if(kind>6.5){
-    float toss=1.+.54*accent+.53*coastalTone.x*coastalMotion;
+    float toss=1.+.54*accent+.53*coastalTone.x*coastalMotion+.36*coastalScore.z;
     p+=scale*vec3((a-.5)*(3.1+q*2.7)+.12*sway, q*(1.3+b*2.3)*toss-.93*q*q,.52*d+q*1.6);
     col=mix(surf,vec3(.87,.968,1.),.56+.31*c);
     size=.57+.64*d+.88*q;

@@ -99,6 +99,7 @@ export class Ocean {
     coastalBands:{value:this.music.bands},
     coastalTone:{value:this.music.tone},
     coastalFront:{value:this.music.front},
+    coastalScore:{value:this.music.arrangement},
     coastalPhrase:{value:0},
     coastalMotion:{value:1},
     coastalTime:{value:0},

@@ -10,6 +10,7 @@ uniform vec3 surf;
 uniform vec4 vista; // sky bearing, verse colour, release envelope, light
 uniform vec4 coastalFront;
 uniform vec4 coastalTone;
+uniform vec4 coastalScore;
 uniform float coastalMotion;
 uniform float night;
 uniform vec4 atmosphere; // coast, sun side, cloud density, darkness
@@ -55,7 +56,8 @@ void main(){
   vec3 glow=mix(glint,surf,.21+.52*energy.x);
   float vein=smoothstep(.45,.87,b*.71+.47*c);
   float beam=exp(-abs(fract(.0031*local.x+.41*u-.136*t-.3*vista.y)-.5)*29.);
-  float pulse=.31*movement*beam+.47*accent+.89*release;
+  float pulse=.31*movement*beam+.47*accent+.89*release+
+    coastalScore.w*(.14+.66*beam)+coastalScore.y*.16*vein;
   vec3 light=vec3(0.);
   vec3 color=shade+sunlight*(.052+.12*lit+.14*top)*rough;
   if(kind==M_RANGE){
@@ -71,7 +73,7 @@ void main(){
     float edgeLight=pow(rock,3.)*hot*hot;
     color=ink*vec3(1.47,.76,1.)*(.44+.66*rock)+.135*sunlight*top*lit;
     color+=vec3(.99,.31,.06)*hot*(.19+.23*rock+.17*top)*(1.+release);
-    light+=vec3(1.,.25,.061)*edgeLight*(.72+.35*accent+.3*energy.x);
+    light+=vec3(1.,.25,.061)*edgeLight*(.72+.35*accent+.3*energy.x+.32*coastalScore.x);
   }else if(kind==M_METAL||kind==M_CABLE){
     float panels=grain(floor(p*vec2(.115,.24))+.51);
     float trim=band(u*7.+k,.056);

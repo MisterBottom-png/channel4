@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { clamp, randomStream } from '../math.ts'
+import { local } from '../music/changes.ts'
 import type { Ride } from '../physics.ts'
 
 const MAX=1590
@@ -64,6 +65,7 @@ export class Spray {
   ride(r:Ride,pix:number,vertical:number,size:number,reduced:boolean) {
     this.used=0
     const path=r.history
+    const cue=reduced?undefined:r.chart.listening?.story?.performance
     const seed=this.seed
     for(let i=0;i<Math.min(89,path.count);i++){
       const m=path.recent(i)
@@ -74,8 +76,11 @@ export class Spray {
       const impact=Math.exp(-21*(m.time-m.lastLand))
       const speed=clamp(Math.hypot(m.vx*r.waveScale,m.vy)/18,.56,1.67)
       const arrival=reduced?0:Math.exp(-18*Math.abs(m.time-r.lastLiftLand))
-      const push=(.79+.33*speed+.12*r.momentum+.57*arrival+(m.diving?.15:0))*(reduced?.68:1)
-      const num=Math.floor((13+5*speed+31*impact+24*arrival)*(reduced?.55:1))
+      // Measure the rail pressure at ejection. An old spray arc should not
+      // bend or grow in midair when a new drum enters.
+      const strike=cue?local(cue.accents,m.time):0
+      const push=(.79+.31*strike+.33*speed+.12*r.momentum+.57*arrival+(m.diving?.15:0))*(reduced?.68:1)
+      const num=Math.floor((13+5*speed+31*impact+24*arrival+7*strike)*(reduced?.55:1))
       const sample=Math.round(m.time*120)
       // Dense short-lived foam where each rail parts the water. As the fan
       // expands its particles separate into the longer ballistic spray below.

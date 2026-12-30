@@ -25,6 +25,7 @@ uniform vec3 sunDirection;
 uniform float time;
 uniform vec4 coastalFront;
 uniform vec4 coastalTone;
+uniform vec4 coastalScore;
 uniform float bloom;
 uniform float tint;
 uniform float travel;
@@ -164,7 +165,7 @@ void main(){
   float voice=.68*melody+.32*melodic;
   float wind=clock*.127+seed;
   float fold=sin(5.*az+wind)+.47*sin(11.*az-wind*.69);
-  float veilY=h-(world==3.?.147:.115)-.034*fold-.021*weather.x-.049*intensity*voice;
+  float veilY=h-(world==3.?.147:.115)-.034*fold-.021*weather.x-(.049+.032*coastalScore.y)*intensity*voice;
   veilY+=.031*flight.x*cos(10.*az+clock*.87);
   float folds=noise2(vec2(az*13.4-wind*.46,h*2.7+seed));
   float thread=noise2(vec2(az*159.-h*77.+5.*folds+wind,6.52));
@@ -199,6 +200,14 @@ void main(){
     float hair=exp(-abs(spine+.036*shape)*116.)+.6*exp(-abs(spine+.04*shape+.012)*103.);
     c+=mix(hot,ribbon,.28)*hair*(.027+.131*timbre+.052*surge)*folds*hush;
   }
+  // Backlit cloud filaments follow sustained notes. The far edge catches
+  // a broader glow when a different part comes forward. Leave the HUD quiet.
+  float glide=coastalScore.y*(.42+.58*timbre);
+  float sweep=spine+.036*fold+.041*glide-.054*coastalScore.w;
+  float silkEdge=exp(-abs(sweep+.016*thread)*71.);
+  float haloEdge=exp(-abs(sweep)*18.);
+  c+=mix(glow,ribbon,.55)*(.28*glide+.24*coastalScore.w)*
+      (.72*silkEdge+haloEdge*(.21+.53*folds))*hush*smoothstep(.017,.085,h);
   float skyward=smoothstep(.04,.31,h);
   c=mix(c,c*vec3(.57,.54,.88)+top*.23,flight.x*skyward);
   float stream=sin((12.+6.*climate.w)*az-2.46*h-.86*clock+6.9*voice);

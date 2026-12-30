@@ -19,6 +19,7 @@ uniform vec4 occasion;
 uniform vec4 ramp;
 uniform vec4 flight;
 uniform vec4 coastalTone;
+uniform vec4 coastalScore;
 uniform vec4 coastalFront;
 uniform float coastalPhrase;
 uniform vec3 landmark;
@@ -154,7 +155,7 @@ void main() {
     float interior=mix(.89,.64,shadow)*(1.-smoothstep(.0,4.2,breaker));
     sea=mix(sea,sea*.61+deep*.26,interior);
     sea+=surf*wash*(.071+.18*wavelet);
-    sea=mix(sea,white*(.72+.48*froth+.12*lift),foam*(1.-.53*farSea));
+    sea=mix(sea,white*(.72+.48*froth+.12*lift+.15*coastalScore.z),foam*(1.-.53*farSea));
   }
   // One optical surface from the horizon right to the camera. The
   // near face sees the same sky, glints, roughness and breaking caps.
@@ -183,12 +184,12 @@ void main() {
     // Bass travels below the sheet. High notes break up the same
     // foam that catches along the offshore ridges and over the board.
     float vein=z+.33*sheet+.55*sin(.28*world.x-time*1.41+coastalPhrase)+.33*n2;
-    float bassFlow=coastalTone.x+.37*coastalFront.x;
+    float bassFlow=coastalTone.x+.37*coastalFront.x+.52*coastalScore.x;
     float arc=abs(vein-(1.26+1.11*bassFlow));
     float glow=exp(-arc*.74)*(.24+.43*n1+.35*glitter);
     float threads=exp(-abs(fract(.71*vein+glitter*.37)-.5)*22.)*glow;
     vec3 current=mix(cyan,glint,.45+.37*coastalPhrase);
-    sea+=current*(glow*.23+threads*.29)*(.2+.82*bassFlow)*intensity;
+    sea+=current*(glow*.23+threads*(.29+.27*coastalScore.y))*(.2+.82*bassFlow)*intensity;
     float race=exp(-abs(vein-.19-2.85*(1.-coastalFront.x))*.8);
     sea+=cyan*race*coastalFront.x*(.08+.21*bright)*intensity;
     float floss=wave(vec2(world.x*.245-time*.67,z*18.7+1.16*n1));
@@ -202,7 +203,7 @@ void main() {
     vec3 tip=mix(mix(cyan,glint,.36*slopeLight),sunlight,sunZone*.51);
     float band=frequencies[int(mod(floor(world.x*.61),16.))];
     sea+=tip*trail*(.25+.075*beat+.15*band+.24*n2);
-    sea+=vec3(.79,.85,.94)*foam*(.84+.37*treble);
+    sea+=vec3(.79,.85,.94)*foam*(.84+.37*treble+.31*coastalScore.z);
     // Compress glare only on the two shoulders of the playable lip.
     // The thin underside stays in shadow even under the sun's reflection.
     float px=footprint*max(.91,displayScale);

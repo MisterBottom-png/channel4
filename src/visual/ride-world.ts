@@ -252,7 +252,7 @@ export class RideWorld {
     root.scale.setScalar(size)
     this.liftoff.update(r,view,studio.selected,size,camera,studio.active.helmet)
     this.spray.ride(r,pix,ys,size,reduced)
-    this.trail.update(r,view,studio.selected,size)
+    this.trail.update(r,view,studio.selected,size,this.ocean.music.arrangement[1])
     this.ocean.reflect(studio.renderer,camera,scene)
     this.silhouette.update(studio.renderer,camera,studio.active,studio.width,studio.height,size/view.worldPerPixel)
     studio.renderer.render(scene,camera)

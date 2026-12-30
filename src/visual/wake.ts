@@ -108,17 +108,17 @@ export class AirTrail {
     this.tint.value.copy(toDisplay(cast[i].trail))
     this.core.value.copy(toDisplay(cast[i].core))
   }
-  update(r:Ride,v:View,index:number,size:number) {
+  update(r:Ride,v:View,index:number,size:number,glide=0) {
     this.group.visible=!r.grounded
     if(r.grounded)return
     this.color(index)
     this.clock.value=r.time
-    this.power.value=(1.61+.82*v.boost+.2*v.pulse)*(v.reduced?.56:1)
+    this.power.value=(1.61+.82*v.boost+.2*v.pulse+.44*glide)*(v.reduced?.56:1)
     const lift=r.lifting?v.flight:0
-    const limit=Math.min(SEGMENTS,Math.round((48+v.boost*25+35*lift)*(v.reduced?.62:1)))
+    const limit=Math.min(SEGMENTS,Math.round((48+v.boost*25+35*lift+13*glide)*(v.reduced?.62:1)))
     let count=0
     while(count<Math.min(limit,r.history.count) && !r.history.recent(count).grounded)count++
-    const width=.53*size*(1+.48*v.boost+.83*lift+.23*r.momentum)
+    const width=.53*size*(1+.48*v.boost+.83*lift+.23*r.momentum+.23*glide)
     for(let i=0;i<count;i++){
       const m=r.history.recent(i)
       const u=i/Math.max(1,count-1)
