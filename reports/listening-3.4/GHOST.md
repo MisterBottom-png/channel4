@@ -45,3 +45,24 @@ All four groups showed more relative high-frequency energy at low velocity and l
 ### False calls on the positive half of the same panel
 
 The [complete 684-row trace](ghost-trace.json.gz) also contains the [false-call audit](../../scripts/research/listening/ghost/misfires.mjs). In the preview, 251 of the 270 extra calls fell within ±50 ms of an actual drum. Nearest drum first, then other attacks, then ringing (50–140 ms). Among the 37 extra kicks, 15 were near snares, 10 near cymbals and 12 near other instruments. Among 140 extra snares, 75 were near kicks, 63 near cymbals, one near a pitched attack and one following another snare. Among 93 extra cymbals, 17 were near kicks, 55 near snares, 16 close to another already-matched cymbal and five near other instruments. Temporal co-occurrence does not establish cause. This motivates testing explicitly competing families and same-background interventions over lowering a universal cutoff.
+
+## Matched interventions
+
+[Construction](../../scripts/research/listening/ghost/coupling.mjs) · [new measurements](../../scripts/research/listening/ghost/patch.ts) · [reference fit](../../scripts/research/listening/ghost/dictionary.py) · [evidence test](../../scripts/research/listening/ghost/evidence-test.py)
+
+Unmetered trials have three treatments sharing the exact same interference samples, gains, onset time, room responses, source shaping parameters and final gain. The added signal is absent, a true bottom-two-layer snare contact, or a peak-matched highest-layer snare contact. Match the 7.5% short-time RMS onset after filtering. The recorded kick, with or without real wire coupling, is the same in all three copies. Real wire configurations are different physical strikes and are **not** themselves an exact counterfactual. Include near-simultaneous cymbals and kick, separate ringing tails and accompaniment. Some trials contain other unrelated snare anchors. 288 training triplets, 2,169 inserted positions, 96 independent-kit development triplets, 707 inserted positions. The development kit lacks a verified isolated kick-to-wire session. It tests transfer to real soft layers and masking. A different **reserved** coupled recording is necessary to test the physical resonance claim. Varying the interventions does not vary the unchanged 684-event or 112-mix benchmarks.
+
+For an explanatory test, estimate one normalized signature per family from training-only near-isolated contacts, weighting panels equally, then quantize to 195 stored bytes. Compute the positive change over a 15–75 ms prior, combining raw magnitude, noise floor and local flux. For the short-template fit, retain five ordered slices (from 15 ms before the proposal to 90 ms after), with 13 frequency bands at 48 kHz. A static comparison averages across the slices. For both, solve the nonnegative ridge fit on all active subsets of kick, snare and cymbal after local bed subtraction. In particular ask how much more energy the optimum explains when also permitting snare. Compare with the unexplained energy before the addition. This is a local time-locked dictionary ablation inspired by NMFD. It does not learn independent convolutional offsets. Across 120 numerical tests including zero and near-collinear cases, disagreement with SciPy NNLS on coefficients or squared gains was below 8×10⁻¹⁴.
+
+Compare the strongest snare score at the same position in both copies (within 23 ms, missing proposals count as zero). AUC is across all 707 positives versus all 707 negatives per treatment, ignoring pairing. Win/loss fractions directly compare corresponding positions. These are separate evidence tests, **not** event F or human annotations.
+
+| Single score | Real low AUC | Real wins / losses | Scaled AUC | Scaled wins / losses |
+|---|---:|---:|---:|---:|
+| Previous neural score (crispBody2) | .692 | .880 / .078 | .681 | .853 / .102 |
+| Static spectral gain | .549 | .457 / .214 | .560 | .519 / .154 |
+| Static spectral gain relative to residual | .563 | .518 / .153 | .572 | .560 / .113 |
+| Time-ordered gain | .570 | .505 / .211 | .579 | .535 / .178 |
+| Time-ordered relative gain | .576 | .554 / .161 | .584 | .557 / .156 |
+| Song-adapted relative gain | .580 | .505 / .314 | .588 | .528 / .297 |
+
+For the exploratory adaptive score, use up to 12 high-confidence (>.81, margin ≥.24) first-pass supports per family from the **same file**. Separate supports by 90 ms, remove every support within ±300 ms of the tested position and shrink estimates to the training prototype. No usable support gives the fixed estimate. This test used the unchanged development network to build references. The adapted score's small AUC increase coincided with more paired losses. A gain in explained spectral energy alone is weak evidence of a true snare. The single-score test is distinct from a later constrained classifier that can combine the features.
