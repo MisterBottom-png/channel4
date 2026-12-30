@@ -108,3 +108,16 @@ Each upper network can use different evidence before allowing a snare and before
 | Independent support, every overlap panel protected | 297 / 196 / 192 | 61 / 16 / 40 | 75 | 66.22% | 30 | 0 / 0 |
 
 For the protected row, dense extra events decreased from 81 to 80. Quiet-mix false calls remained 29 / 159. The two exports matched all 565,821 independent scores per candidate to within 1.8 × 10⁻¹⁵, with no cutoff disagreements. Both passed all 27 original safety checks. Only one and two respective perturbations passed all of the more restrictive nominal requirements. The higher minimum of the second row does not outweigh its losses elsewhere. The protected version still misses the target of 20 bass confusions. All findings here are in-sample for operating-point selection. No fresh kits or historical regression sets have been opened for this comparison.
+
+## Guarding both timing windows
+
+The protected result above introduced seven kick errors at ±25 ms. The [additional eligibility check](../../scripts/research/listening/triple/narrow6.py) excludes operating points that would lose hits in any class on any development panel or gain false calls in either drumless or active trials at this tighter tolerance. Both clock tolerances and the clock origin were retained. All 12 × 3 control count vectors matched the JavaScript evaluation. The [transfer plan](../../scripts/research/listening/triple/TRANSFER.md) records the separate requirements.
+
+For the first 8 shared upper networks and 22 kick alternatives, the stricter search found 296 / 193 / 192 on the triples. There were 61 complete (59 at ±25), 15 at the identical instant and 40 passing all removal controls. It retained 74 quiet snares and 66.07% dense F. The 30 remaining bass errors still exceed 20. Both full and stricter windows protected the nominal per-panel counts. It passed 27/27 safety and 2/27 nominal perturbation checks. Replaying all 565,821 scores yielded no cutoff disagreements and maximum absolute error below 4 × 10⁻¹⁶.
+
+| Tolerance | Added and removed false kicks | Added and removed false snares | Added and removed false cymbals | Newly matched / displaced hits K, S, C |
+|---|---:|---:|---:|---|
+| ±50 ms | 0 / 4 | 2 / 3 | 0 / 1 | 1 / 1, 20 / 0, 23 / 0 |
+| ±25 ms | 1 / 5 | 2 / 5 | 0 / 1 | 1 / 1, 22 / 0, 23 / 0 |
+
+Counts of all individual gains and losses span 5,032 clips. The matched-triple example rate is based on 384 backgrounds. A paired stratified bootstrap of those backgrounds gave a 95% difference interval of +0.26 to +2.08 percentage points for complete triples and 0 to +1.82 points for complete removal-controlled triples. These intervals describe development sampling. They do not account for searching many operating points.
