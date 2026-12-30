@@ -1,6 +1,6 @@
 # Sundrift · Independent and historical scores
 
-**Scoring in progress.** 6 of 11 test panels scored. · [Development results](../SCORES.md) · [Frozen decision](https://github.com/MisterBottom-png/channel4/commit/c169bc1811ce1a22e8a386d650ab2edbde20a599)
+**Scoring in progress.** 9 of 11 test panels scored. · [Development results](../SCORES.md) · [Frozen decision](https://github.com/MisterBottom-png/channel4/commit/c169bc1811ce1a22e8a386d650ab2edbde20a599)
 
 [Unseen kits and intervals](FRESH.md) · [All development trials](EXPERIMENTS.md)
 
@@ -16,6 +16,9 @@ Each row compares the 8,568-byte frozen control and the single 10,000-byte expor
 | Original reserve | 64 | 2571 | 2207 → 2213 | 99.15% | 85.84% → 86.08% | 92.02% → 92.15% | 19 | 1.73 |
 | Harder reserve | 64 | 1098 | 952 → 954 | 98.14% → 98.25% | 86.70% → 86.89% | 92.07% → 92.22% | 18 → 17 | 2.06 → 1.94 |
 | Pitched reserve | 128 | 924 | 738 → 742 | 93.54% → 93.57% | 79.87% → 80.30% | 86.16% → 86.43% | 51 | 3.34 |
+| String clips | 120 | 0 | 0 | — | — | — | 217 | 20.69 |
+| Quiet repeat | 480 | 7248 | 3397 → 3411 | 88.21% → 88.16% | 46.87% → 47.06% | 61.21% → 61.37% | 454 → 458 | 10.84 → 10.93 |
+| Dense repeat | 224 | 2269 | 1149 → 1152 | 84.61% → 84.77% | 50.64% → 50.77% | 63.36% → 63.51% | 209 → 207 | 10.96 → 10.86 |
 
 ### Changes at ±50 ms
 
@@ -27,6 +30,9 @@ Each row compares the 8,568-byte frozen control and the single 10,000-byte expor
 | Original reserve | +0.13 pp | 0.04 to 0.24 | 0 | 19 | 0 | 0 | 6 | 0 |
 | Harder reserve | +0.15 pp | 0.00 to 0.32 | 0 | 18 → 17 | 0 | 1 | 2 | 0 |
 | Pitched reserve | +0.27 pp | 0.06 to 0.51 | 7 | 44 | 0 | 0 | 4 | 0 |
+| String clips | — | — | 217 | 0 | 2 | 2 | 0 | 0 |
+| Quiet repeat | +0.15 pp | 0.05 to 0.27 | 50 → 49 | 404 → 409 | 11 | 7 | 15 | 1 |
+| Dense repeat | +0.15 pp | -0.03 to 0.34 | 27 | 182 → 180 | 2 | 4 | 4 | 1 |
 
 ### Each instrument at ±50 ms
 
@@ -50,6 +56,15 @@ Each row compares the 8,568-byte frozen control and the single 10,000-byte expor
 | Pitched reserve | Kick | 280/328 · 85.37% → 283/328 · 86.28% | 93.96% → 94.02% | 89.46% → 89.98% | 18 | 0 | 0 | 3 | 0 |
 | Pitched reserve | Snare | 235/326 · 72.09% → 236/326 · 72.39% | 97.92% → 97.93% | 83.04% → 83.25% | 5 | 0 | 0 | 1 | 0 |
 | Pitched reserve | Cymbal | 223/270 · 82.59% | 88.84% | 85.60% | 28 | 0 | 0 | 0 | 0 |
+| String clips | Kick | — | 0.00% | — | 161 | 2 | 2 | 0 | 0 |
+| String clips | Snare | — | 0.00% | — | 45 | 0 | 0 | 0 | 0 |
+| String clips | Cymbal | — | 0.00% | — | 11 | 0 | 0 | 0 | 0 |
+| Quiet repeat | Kick | 897/2023 · 44.34% → 906/2023 · 44.78% | 84.46% → 84.83% | 58.15% → 58.62% | 165 → 162 | 1 | 4 | 9 | 0 |
+| Quiet repeat | Snare | 1059/3231 · 32.78% → 1064/3231 · 32.93% | 82.99% → 82.61% | 46.99% → 47.09% | 217 → 224 | 10 | 3 | 6 | 1 |
+| Quiet repeat | Cymbal | 1441/1994 · 72.27% | 95.24% | 82.18% | 72 | 0 | 0 | 0 | 0 |
+| Dense repeat | Kick | 301/767 · 39.24% → 302/767 · 39.37% | 80.05% → 80.75% | 52.67% → 52.94% | 75 → 72 | 0 | 3 | 2 | 1 |
+| Dense repeat | Snare | 378/753 · 50.20% → 379/753 · 50.33% | 78.42% → 78.31% | 61.21% → 61.28% | 104 → 105 | 2 | 1 | 1 | 0 |
+| Dense repeat | Cymbal | 470/749 · 62.75% → 471/749 · 62.88% | 94.00% → 94.01% | 75.26% → 75.36% | 30 | 0 | 0 | 1 | 0 |
 
 ## ±25 ms
 
@@ -61,6 +76,9 @@ Each row compares the 8,568-byte frozen control and the single 10,000-byte expor
 | Original reserve | 64 | 2571 | 2207 → 2213 | 99.15% | 85.84% → 86.08% | 92.02% → 92.15% | 19 | 1.73 |
 | Harder reserve | 64 | 1098 | 952 → 954 | 98.14% → 98.25% | 86.70% → 86.89% | 92.07% → 92.22% | 18 → 17 | 2.06 → 1.94 |
 | Pitched reserve | 128 | 924 | 738 → 742 | 93.54% → 93.57% | 79.87% → 80.30% | 86.16% → 86.43% | 51 | 3.34 |
+| String clips | 120 | 0 | 0 | — | — | — | 217 | 20.69 |
+| Quiet repeat | 480 | 7248 | 3297 → 3308 | 85.61% → 85.50% | 45.49% → 45.64% | 59.41% → 59.51% | 554 → 561 | 13.22 → 13.39 |
+| Dense repeat | 224 | 2269 | 1124 → 1128 | 82.77% → 83.00% | 49.54% → 49.71% | 61.98% → 62.18% | 234 → 231 | 12.27 → 12.11 |
 
 ### Changes at ±25 ms
 
@@ -72,6 +90,9 @@ Each row compares the 8,568-byte frozen control and the single 10,000-byte expor
 | Original reserve | +0.13 pp | 0.04 to 0.24 | 0 | 19 | 0 | 0 | 6 | 0 |
 | Harder reserve | +0.15 pp | 0.00 to 0.32 | 0 | 18 → 17 | 0 | 1 | 2 | 0 |
 | Pitched reserve | +0.27 pp | 0.06 to 0.51 | 7 | 44 | 0 | 0 | 4 | 0 |
+| String clips | — | — | 217 | 0 | 2 | 2 | 0 | 0 |
+| Quiet repeat | +0.1 pp | 0.01 to 0.20 | 50 → 49 | 504 → 512 | 14 | 7 | 12 | 1 |
+| Dense repeat | +0.2 pp | 0.05 to 0.39 | 27 | 207 → 204 | 2 | 5 | 4 | 0 |
 
 ### Each instrument at ±25 ms
 
@@ -95,6 +116,15 @@ Each row compares the 8,568-byte frozen control and the single 10,000-byte expor
 | Pitched reserve | Kick | 280/328 · 85.37% → 283/328 · 86.28% | 93.96% → 94.02% | 89.46% → 89.98% | 18 | 0 | 0 | 3 | 0 |
 | Pitched reserve | Snare | 235/326 · 72.09% → 236/326 · 72.39% | 97.92% → 97.93% | 83.04% → 83.25% | 5 | 0 | 0 | 1 | 0 |
 | Pitched reserve | Cymbal | 223/270 · 82.59% | 88.84% | 85.60% | 28 | 0 | 0 | 0 | 0 |
+| String clips | Kick | — | 0.00% | — | 161 | 2 | 2 | 0 | 0 |
+| String clips | Snare | — | 0.00% | — | 45 | 0 | 0 | 0 | 0 |
+| String clips | Cymbal | — | 0.00% | — | 11 | 0 | 0 | 0 | 0 |
+| Quiet repeat | Kick | 885/2023 · 43.75% → 893/2023 · 44.14% | 83.33% → 83.61% | 57.37% → 57.78% | 177 → 175 | 2 | 4 | 8 | 0 |
+| Quiet repeat | Snare | 1033/3231 · 31.97% → 1036/3231 · 32.06% | 80.96% → 80.43% | 45.84% → 45.85% | 243 → 252 | 12 | 3 | 4 | 1 |
+| Quiet repeat | Cymbal | 1379/1994 · 69.16% | 91.14% | 78.64% | 134 | 0 | 0 | 0 | 0 |
+| Dense repeat | Kick | 298/767 · 38.85% → 300/767 · 39.11% | 79.26% → 80.21% | 52.14% → 52.59% | 78 → 74 | 0 | 4 | 2 | 0 |
+| Dense repeat | Snare | 376/753 · 49.93% → 377/753 · 50.07% | 78.01% → 77.89% | 60.89% → 60.95% | 106 → 107 | 2 | 1 | 1 | 0 |
+| Dense repeat | Cymbal | 450/749 · 60.08% → 451/749 · 60.21% | 90.00% → 90.02% | 72.06% → 72.16% | 50 | 0 | 0 | 1 | 0 |
 
 ## What the two historical checks reveal
 

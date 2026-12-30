@@ -107,3 +107,57 @@ noise-reserve,25,Float correction,Cymbal,270,10488,270,270,223,327,223,100.00%,1
 noise-reserve,25,Export,Kick,328,10488,326,326,283,446,283,99.39%,99.39%,86.28%,86.28%
 noise-reserve,25,Export,Snare,326,10488,325,325,236,315,236,99.69%,99.69%,72.39%,72.39%
 noise-reserve,25,Export,Cymbal,270,10488,270,270,223,327,223,100.00%,100.00%,82.59%,82.59%
+strings-fresh,50,Frozen,Kick,0,20561,0,0,0,236,0,—,—,—,—
+strings-fresh,50,Frozen,Snare,0,20561,0,0,0,68,0,—,—,—,—
+strings-fresh,50,Frozen,Cymbal,0,20561,0,0,0,15,0,—,—,—,—
+strings-fresh,50,Float correction,Kick,0,20561,0,0,0,233,0,—,—,—,—
+strings-fresh,50,Float correction,Snare,0,20561,0,0,0,68,0,—,—,—,—
+strings-fresh,50,Float correction,Cymbal,0,20561,0,0,0,15,0,—,—,—,—
+strings-fresh,50,Export,Kick,0,20561,0,0,0,233,0,—,—,—,—
+strings-fresh,50,Export,Snare,0,20561,0,0,0,68,0,—,—,—,—
+strings-fresh,50,Export,Cymbal,0,20561,0,0,0,15,0,—,—,—,—
+strings-fresh,25,Frozen,Kick,0,20561,0,0,0,236,0,—,—,—,—
+strings-fresh,25,Frozen,Snare,0,20561,0,0,0,68,0,—,—,—,—
+strings-fresh,25,Frozen,Cymbal,0,20561,0,0,0,15,0,—,—,—,—
+strings-fresh,25,Float correction,Kick,0,20561,0,0,0,233,0,—,—,—,—
+strings-fresh,25,Float correction,Snare,0,20561,0,0,0,68,0,—,—,—,—
+strings-fresh,25,Float correction,Cymbal,0,20561,0,0,0,15,0,—,—,—,—
+strings-fresh,25,Export,Kick,0,20561,0,0,0,233,0,—,—,—,—
+strings-fresh,25,Export,Snare,0,20561,0,0,0,68,0,—,—,—,—
+strings-fresh,25,Export,Cymbal,0,20561,0,0,0,15,0,—,—,—,—
+stress-replica,50,Frozen,Kick,2023,82245,2021,2021,897,1849,897,99.90%,99.90%,44.34%,44.34%
+stress-replica,50,Frozen,Snare,3231,82245,3171,3169,1061,2041,1059,98.14%,98.08%,32.84%,32.78%
+stress-replica,50,Frozen,Cymbal,1994,82245,1991,1991,1441,2970,1441,99.85%,99.85%,72.27%,72.27%
+stress-replica,50,Float correction,Kick,2023,82245,2021,2021,906,1850,906,99.90%,99.90%,44.78%,44.78%
+stress-replica,50,Float correction,Snare,3231,82245,3171,3169,1066,2063,1064,98.14%,98.08%,32.99%,32.93%
+stress-replica,50,Float correction,Cymbal,1994,82245,1991,1991,1441,2970,1441,99.85%,99.85%,72.27%,72.27%
+stress-replica,50,Export,Kick,2023,82245,2021,2021,906,1851,906,99.90%,99.90%,44.78%,44.78%
+stress-replica,50,Export,Snare,3231,82245,3171,3169,1066,2063,1064,98.14%,98.08%,32.99%,32.93%
+stress-replica,50,Export,Cymbal,1994,82245,1991,1991,1441,2970,1441,99.85%,99.85%,72.27%,72.27%
+stress-replica,25,Frozen,Kick,2023,82245,2020,2020,888,1849,885,99.85%,99.85%,43.90%,43.75%
+stress-replica,25,Frozen,Snare,3231,82245,3069,3069,1036,2041,1033,94.99%,94.99%,32.06%,31.97%
+stress-replica,25,Frozen,Cymbal,1994,82245,1967,1967,1402,2970,1379,98.65%,98.65%,70.31%,69.16%
+stress-replica,25,Float correction,Kick,2023,82245,2020,2020,896,1850,893,99.85%,99.85%,44.29%,44.14%
+stress-replica,25,Float correction,Snare,3231,82245,3069,3069,1040,2063,1036,94.99%,94.99%,32.19%,32.06%
+stress-replica,25,Float correction,Cymbal,1994,82245,1967,1967,1402,2970,1379,98.65%,98.65%,70.31%,69.16%
+stress-replica,25,Export,Kick,2023,82245,2020,2020,896,1851,893,99.85%,99.85%,44.29%,44.14%
+stress-replica,25,Export,Snare,3231,82245,3069,3069,1040,2063,1036,94.99%,94.99%,32.19%,32.06%
+stress-replica,25,Export,Cymbal,1994,82245,1967,1967,1402,2970,1379,98.65%,98.65%,70.31%,69.16%
+density-replica,50,Frozen,Kick,767,26077,766,766,302,612,301,99.87%,99.87%,39.37%,39.24%
+density-replica,50,Frozen,Snare,753,26077,750,750,378,748,378,99.60%,99.60%,50.20%,50.20%
+density-replica,50,Frozen,Cymbal,749,26077,746,746,470,860,470,99.60%,99.60%,62.75%,62.75%
+density-replica,50,Float correction,Kick,767,26077,766,766,303,606,302,99.87%,99.87%,39.50%,39.37%
+density-replica,50,Float correction,Snare,753,26077,750,750,379,752,379,99.60%,99.60%,50.33%,50.33%
+density-replica,50,Float correction,Cymbal,749,26077,746,746,471,861,471,99.60%,99.60%,62.88%,62.88%
+density-replica,50,Export,Kick,767,26077,766,766,303,606,302,99.87%,99.87%,39.50%,39.37%
+density-replica,50,Export,Snare,753,26077,750,750,379,752,379,99.60%,99.60%,50.33%,50.33%
+density-replica,50,Export,Cymbal,749,26077,746,746,471,861,471,99.60%,99.60%,62.88%,62.88%
+density-replica,25,Frozen,Kick,767,26077,764,764,298,612,298,99.61%,99.61%,38.85%,38.85%
+density-replica,25,Frozen,Snare,753,26077,744,744,377,748,376,98.80%,98.80%,50.07%,49.93%
+density-replica,25,Frozen,Cymbal,749,26077,733,733,456,860,450,97.86%,97.86%,60.88%,60.08%
+density-replica,25,Float correction,Kick,767,26077,764,764,300,606,300,99.61%,99.61%,39.11%,39.11%
+density-replica,25,Float correction,Snare,753,26077,744,744,378,752,377,98.80%,98.80%,50.20%,50.07%
+density-replica,25,Float correction,Cymbal,749,26077,733,733,457,861,451,97.86%,97.86%,61.01%,60.21%
+density-replica,25,Export,Kick,767,26077,764,764,300,606,300,99.61%,99.61%,39.11%,39.11%
+density-replica,25,Export,Snare,753,26077,744,744,378,752,377,98.80%,98.80%,50.20%,50.07%
+density-replica,25,Export,Cymbal,749,26077,733,733,457,861,451,97.86%,97.86%,61.01%,60.21%
