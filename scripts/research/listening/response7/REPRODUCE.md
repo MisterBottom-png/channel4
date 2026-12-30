@@ -35,3 +35,20 @@ For the legacy test, replacing `-` with the original T6 cache location reuses th
 * `quietN`, `quietHit` and `quietClean` count only the low-level snare pairs. `quietThree` and `quietTrioN` cover the corresponding full triples. The legacy 684 ghost notes use their original definition. Never merge these denominators.
 * `-subgroups` slices by source, background, timing, level, earlier tail and kit by level. `-paired` reports percentile intervals for changes in percentage points with 5,000 deterministic paired resamples of entire backgrounds stratified by kit. This estimates uncertainty conditional on these kits. It cannot measure variation over new instruments or eliminate model selection bias. Blank values are undefined. `-groups` contains the anonymized per-background counts in gzip CSV. No audio, labels or waveform examples are included.
 * `-cost` lists whole-job wall time, process CPU and Linux peak RSS. The named clocks measure the shared branch that produces one or more ablations. The `compute` total includes mutation checks and combination logic. It is not the cost of a single detector.
+
+## Additional phase tests
+
+The paired-reference experiment runs separately. The optional cached legacy route uses the fully verified first screen above and checks every change to nominal, lower and higher cutoffs. The reference route works without a shared-memory cache.
+
+```bash
+node --test --test-isolation=none "$J/matched.test.mjs"
+node "$J/rival-run.mjs" "$LAB" "$Y" train 0 24 rivalT-0-24
+python3 "$J/report.py" "$Y" "$O" rivalT rival-training train 24 24
+node "$J/proof.mjs" "$ROOT" - "$Y" rival-legacy rival-run.mjs
+python3 "$J/legacy_report.py" "$Y" "$O" rival-legacy
+for ((i=0;i<192;i+=48)); do
+    end=$((i+48))
+    node "$J/rival-run.mjs" "$LAB" "$Y" validation "$i" "$end" "rivalV-$i-$end"
+done
+python3 "$J/report.py" "$Y" "$O" rivalV rival-development validation 192 48
+```

@@ -83,6 +83,14 @@ At ±25 ms, F1 improved from 83.81% to 84.55% but **16 new calls missed the tigh
 
 Simply merging proposals reached 1,310 clean responses and 47 complete triples at ±50 ms, but introduced 416 new false calls. Direct low-band kick matching added 127 false calls and the guarded snare experiment added 86. Those paths are rejected. The remaining experiments test how to avoid mistiming a quiet attack while keeping the clean-response improvement.
 
+### Can the new strike predict its own decay?
+
+[Training data](rival-training.csv) · [Subgroups](rival-training-subgroups.csv) · [Confidence intervals](rival-training-paired.csv) · [Timing](rival-training-cost.csv) · [Background counts](rival-training-groups.csv.gz) · [Implementation](../../../scripts/research/listening/response7/rival.ts)
+
+The second experiment learns a **pair of matching examples** from one recording. A regularized filter searches for a common delay in the first 30 ms, including 10 ms of pre-roll. The same fitted amplitude must predict the next 40 ms. A separate comparison measures whether the proposed instrument explains the remaining sound better after subtracting known percussion. For kicks the body and the initial low-frequency motion must agree too.
+
+On the first 24 training backgrounds, the direct comparison gained 103 matches without new alarms at ±50 ms. Removing an independently observed masker first gained 120. The 17 additional matches were snares. The stronger check raised clean interventions from 184 to 186. At ±25 ms one new error appeared. Choosing the nearest existing proposal to the estimated delay recovered that event without changing any T6 event. The number of complete triples at ±25 ms rose from three to four, but one fewer shared the same tick than with the version that always uses the other instrument's timestamp. The permissive version introduced 16 extra false kicks at ±50 ms. These measurements describe training sources only.
+
 ## Before the experiments
 
 [All 96 browser measurements](../scores/BROWSER.md) had identical event sequences for each detector and song between the worker and foreground, including the emulated phone and 3× CPU slowdown. The score reader ran offline at 1280 × 920, 390 × 844, 320 × 568 and 844 × 390. The reader contains 44 tables and 38,522 data rows. All 17 detector tests passed. Rebuilding the model from the two published weight records reproduced its exact bytes. Rebuilding the [offline tables and viewer](../Sundrift-Results.zip) from the Git snapshot reproduced the full ZIP.
