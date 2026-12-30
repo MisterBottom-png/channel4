@@ -6,6 +6,7 @@ import numpy as np
 from scipy.special import expit
 from panels import read,store,sha,home,Session,validation
 from equalize import logits
+from horizon import augmented
 from duet import combine,mix
 from family import tie
 from learn import stamp
@@ -23,7 +24,11 @@ def make(root,tag,key,point):
     f=lambda data:np.asarray(data,'<f4').tobytes()
     curve=[[1.,0.]]*3
     rule=selected['rule']
-    x=b'SDH5'+bytes([2,5 if 'equalize' in a else 4])+mix(a)+mix(b)+f(alpha)+f(rule)+f(curve)+f(selected['selected'])
+    extended=len(rule[0])==14
+    if extended:
+        assert 'equalize' in a
+        cost+=112
+    x=b'SDH5'+bytes([2,6 if extended else 5 if 'equalize' in a else 4])+mix(a)+mix(b)+f(alpha)+f(rule)+f(curve)+f(selected['selected'])
     obj=dict(data=base64.b64encode(x).decode('ascii'),digest=sha(x))
     body=(json.dumps(obj,separators=(',',':'))+'\n').encode()
     assert cost==len(body)==policy['estimate']<=10000
@@ -43,8 +48,9 @@ def save(root,cache,run,targets):
         groups={}
         with path.open('xb') as f:
             for panel in banks:
-                z=logits(panel,a)*alpha+logits(panel,b)*(1.-alpha)
-                slope=tie(panel,z)
+                u,v=logits(panel,a),logits(panel,b)
+                z=u*alpha+v*(1.-alpha)
+                slope=augmented(panel,z,u,v) if controls.shape[1]==14 else tie(panel,z)
                 y=z+np.einsum('ijk,kj->ik',slope,controls)
                 for k,r in enumerate(entry['table']['choices']):
                     origin=np.asarray(proof['coefficients'][r],'f8')
@@ -57,7 +63,7 @@ def save(root,cache,run,targets):
         expected[name]=dict(observed=digest,payload=sha(path.read_bytes()),groups=groups)
         print(name,entry['bytes'],entry['digest'],flush=True)
     table=root/(run+'.json')
-    store(table,dict(choices=catalog,code=stamp(['duet-code.py','nibbles.py','equalize.py','duet.py','family.py'])))
+    store(table,dict(choices=catalog,code=stamp(['duet-code.py','horizon.py','nibbles.py','equalize.py','duet.py','family.py'])))
     store(root/(run+'-expected.json'),dict(models=expected,table=sha(table.read_bytes()),
          script=sha(Path(__file__).read_bytes())))
 if __name__=='__main__':save(*map(Path,sys.argv[1:3]),sys.argv[3],sys.argv[4:])

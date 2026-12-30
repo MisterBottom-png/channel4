@@ -10,6 +10,7 @@ import {fields,FIELDS} from '../quiet/fields.ts'
 import {ACOUSTIC,color} from './evidence.ts'
 import {PATCH,patches} from './patch.ts'
 import {sigmoid,type Detector} from './binary.ts'
+import {enhance} from './horizon.ts'
 import {adjust} from './context.ts'
 import {attach as solo} from './model.ts'
 
@@ -18,7 +19,7 @@ function unpack(spec:Compact){
  const {data,digest}=spec
  check(data.length<=9912&&data.length%4===0)
  const source=atob(data),raw=Uint8Array.from(source,c=>c.charCodeAt(0))
- check(source.slice(0,4)==='SDH5'&&btoa(source)===data&&checksum(raw)===digest&&raw[4]===2&&(raw[5]===4||raw[5]===5))
+ check(source.slice(0,4)==='SDH5'&&btoa(source)===data&&checksum(raw)===digest&&raw[4]===2&&(raw[5]===4||raw[5]===5||raw[5]===6))
  const numbers=new DataView(raw.buffer)
  let pos=6
  function floats(n:number){
@@ -39,7 +40,7 @@ function unpack(spec:Compact){
     const m=columns.length
     check(n>=1&&n<=96&&m>0)
     const levels=[.5,.8125,1.25,2],level=pos
-    if(raw[5]===5)pos+=Math.ceil(m/4)
+    if(raw[5]>=5)pos+=Math.ceil(m/4)
     const start=pos
     pos+=Math.ceil(n*m/2)
     const scales=floats(n),bias=floats(n)
@@ -71,7 +72,9 @@ function unpack(spec:Compact){
     return {compute,columns}
  }
  const a=decoder(),b=decoder(),blend=floats(3)
- const rules=[floats(7),floats(7),floats(7)]
+ const extra=raw[5]===6,span=extra?14:7
+ const disagreement=new Float64Array(3)
+ const rules=[floats(span),floats(span),floats(span)]
  const scale=floats(6),cuts=Array.from(floats(3))
  check(pos===raw.length&&cuts.every(x=>x>0&&x<1)&&blend.every(x=>x>=0&&x<=1))
  check(rules.every(row=>row.every(x=>Math.abs(x)<=12))&&scale.every((v,i)=>i%2===0?v>0&&v<=12:Math.abs(v)<=18))
@@ -79,6 +82,7 @@ function unpack(spec:Compact){
  const columns=Array.from(new Set([...a.columns,...b.columns])).sort((x,y)=>x-y)
  const first=(x:Float32Array)=>{
     const l=a.compute(x),r=b.compute(x)
+    if(extra)for(let k=0;k<3;k++)disagreement[k]=Math.abs(sigmoid(l[k])-sigmoid(r[k]))
     for(let k=0;k<3;k++)l[k]=blend[k]*l[k]+(1-blend[k])*r[k]
     return l
  }
@@ -86,18 +90,19 @@ function unpack(spec:Compact){
  // composer, teacher, timbre identification or reference detector.
  const state:Detector={bytes,columns,rules,aux:null,atoms:null,kernel:null,scale,cuts,width:ACOUSTIC,
     first:x=>{if(!(x instanceof Float32Array))throw Error('Invalid input precision');return first(x)}}
- return state
+ return {state,extra,rules,disagreement}
 }
 export function attach(spec:Compact){
  if(typeof spec.data!=='string'||spec.data.length>9912)throw Error('Invalid model length')
  if(atob(spec.data.slice(0,8)).slice(0,4)!=='SDH5')return solo(spec)
- const state=unpack(spec)
+ const {state,extra,rules,disagreement}=unpack(spec)
  const {scale,cuts,width,bytes}=state
  function* inferSteps(inputs:OnsetInput[],duration:number,
     read:()=>{write:(frame:number,out:Float32Array)=>void},observe?:(p:number[])=>void){
     const writer=read(),extend=color()
     const signal=new Float32Array(width),raw=new Float32Array(PATCH)
     const y=new Float64Array(inputs.length*3)
+    const split=extra?new Float64Array(y.length):null
     for(let i=0;i<inputs.length;i++){
        if((i&31)===0)yield .94*i/inputs.length
        const v=inputs[i]
@@ -106,8 +111,11 @@ export function attach(spec:Compact){
        writer.write(v.frame,raw)
        extend(raw,signal)
        y.set(state.first(signal),i*3)
+       if(split)split.set(disagreement,i*3)
     }
+    const posterior=split?Float64Array.from(y,sigmoid):null
     adjust(inputs,y,state)
+    if(posterior&&split)enhance(inputs,y,posterior,split,rules)
     yield .96
     let j=0
     const p=[0,0,0]
