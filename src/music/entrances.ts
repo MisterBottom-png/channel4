@@ -10,6 +10,9 @@ import type { Features } from './features.ts'
 import { measures, type Bar, type Measures, type Meter } from './measure.ts'
 import { pulses, type Pulse, type TempoPoint } from './pulse.ts'
 import { accentCycle, asPulse, strikePath } from './strike-path.ts'
+import { braid, pairedBars } from './braid.ts'
+import { barClock } from './hierarchy.ts'
+import { challenger } from './consensus.ts'
 import { choosePulse } from './tracker.ts'
 import { confidenceLane, gestures, timingSpans } from './timing.ts'
 
@@ -64,6 +67,26 @@ function excerpt(f:Features,a:number,b:number){
     chroma:f.chroma.subarray(a/factors*12,Math.ceil(b/factors)*12),
     spectrum:f.spectrum.subarray(a/factors*BANDS.length,Math.ceil(b/factors)*BANDS.length)}
 }
+/** A reported tempo point has a finite support. Its final authority
+ * must not pour into a cadenza or pickup where no clock was measured. */
+export function limitedLane(f:Features,p:Pulse,e?:Evidence){
+  const lane=confidenceLane(f,p,e)
+  const {tempo}=p
+  function guard(a:number,b:number,left:number,right:number){
+    if(b-a<Math.max(left,right)*2.65)return
+    for(let i=Math.ceil(a*HZ);i<Math.min(lane.length,b*HZ);i++){
+      const t=i/HZ
+      const x=left?1-smooth(.52*left,1.22*left,t-a):0
+      const y=right?1-smooth(.52*right,1.22*right,b-t):0
+      lane[i]*=Math.max(x,y)
+    }
+  }
+  for(let i=0;i<=tempo.length;i++){
+    const a=tempo[i-1],b=tempo[i]
+    guard(a?.time??0,b?.time??f.duration,a?60/a.bpm:0,b?60/b.bpm:0)
+  }
+  return lane
+}
 function describe(f:Features,raw:Pulse,choice:Choice,c:Context,e?:Evidence){
   const paired=choice.decisions.some(d=>d.reason==='faster notes'||d.reason==='acoustic pairs')
   const strikes=strikePath(f,choice.pulse)
@@ -72,13 +95,20 @@ function describe(f:Features,raw:Pulse,choice:Choice,c:Context,e?:Evidence){
   // Require acoustic corroboration and respect a strong stable guide.
   const replace=strikes?.replacement&&(!choice.guide||choice.quality<.76||
     mean(strikes.times.map(t=>Number(near(choice.guide!.times,t)<.05)))>.8)
-  const p=replace?asPulse(strikes):choice.pulse
-  const base=measures(f,p,c,choice.meterEvidence,paired&&!replace?raw:undefined)
-  const m=strikes?accentCycle(strikes,p,base,f.duration):base
+  const anchors=e&&!replace?barClock(f,choice,e):undefined
+  const pairs=e&&!anchors&&!replace?braid(f,raw,choice,e):undefined
+  const support=e&&!anchors&&!pairs&&!replace?challenger(f,raw,choice,e,'guarded'):undefined
+  const p=replace?asPulse(strikes):anchors?.p??pairs?.p??support?.p??choice.pulse
+  const estimated=anchors?.m??measures(f,p,c,support?e:choice.meterEvidence,paired&&p===choice.pulse?raw:undefined)
+  const base=pairs?pairedBars(p,measures(f,choice.pulse,c,choice.meterEvidence),estimated):estimated
+  const m=strikes&&!anchors?accentCycle(strikes,p,base,f.duration):base
+  if(pairs)decisions.push({reason:'anchored pairs',start:0,end:f.duration,before:raw.bpm,after:p.bpm,support:pairs.proposal.balance})
+  if(anchors||support)decisions.push({reason:anchors?'bar subdivision':'supported guide',start:0,end:f.duration,
+    before:choice.pulse.bpm,after:p.bpm,support:p.pulseConfidence})
   if(replace)decisions.push({reason:'elastic attacks',start:0,end:f.duration,before:choice.pulse.bpm,
     after:p.bpm,support:strikes.confidence})
   if(base!==m)decisions.push({reason:'accent cycle',start:0,end:f.duration,support:m.meter?.confidence})
-  return {p,m,lane:confidenceLane(f,p,e),decisions}
+  return {p,m,lane:limitedLane(f,p,e),decisions}
 }
 function near(grid:Float32Array,t:number){
   const k=indexAt(grid,t)

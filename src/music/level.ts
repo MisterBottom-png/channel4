@@ -6,7 +6,7 @@ import { indexAt, percentile } from './curves.ts'
 export interface TimingDecision {
   start:number
   end:number
-  reason:'offbeat'|'unstable guide'|'subdivision'|'faster notes'|'missed pulse'|'acoustic pairs'|'weak acoustic grid'|'elastic attacks'|'accent cycle'
+  reason:'offbeat'|'unstable guide'|'subdivision'|'faster notes'|'missed pulse'|'acoustic pairs'|'weak acoustic grid'|'elastic attacks'|'accent cycle'|'bar subdivision'|'supported guide'|'anchored pairs'
   before?:number
   after?:number
   support?:number

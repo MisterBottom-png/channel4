@@ -8,7 +8,8 @@ import {context} from '../../../src/music/context.ts'
 import {choosePulse} from '../../../src/music/tracker.ts'
 import {measures} from '../../../src/music/measure.ts'
 import {timingFor,lockAt} from '../../../src/music/timing.ts'
-import {barClock,accentHierarchy,regularBars} from '../../../src/music/hierarchy.ts'
+import {accentHierarchy,regularBars} from './accent-trial.ts'
+import {barClock} from '../../../src/music/hierarchy.ts'
 const [src,cache,out]=process.argv.slice(2)
 const dec=unseal(src)
 const runs=Object.fromEntries(['anchors','nested','phase'].map(x=>[x,{...dec,rows:{...dec.rows},pipeline:{...dec.pipeline,'hierarchy.ts':sha(file('src/music/hierarchy.ts'))},variant:x}]))

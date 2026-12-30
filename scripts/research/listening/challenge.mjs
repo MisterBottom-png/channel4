@@ -9,11 +9,12 @@ import {context} from '../../../src/music/context.ts'
 import {choosePulse} from '../../../src/music/tracker.ts'
 import {measures} from '../../../src/music/measure.ts'
 import {timingFor,lockAt} from '../../../src/music/timing.ts'
+import {braid} from '../../../src/music/braid.ts'
 import {challenger} from '../../../src/music/consensus.ts'
 import {levelChanges} from '../../../src/music/level.ts'
 const [src,cache,out,policies='raw,beam,conservative']=process.argv.slice(2)
 const dec=unseal(src)
-const runs=Object.fromEntries(policies.split(',').map(x=>[x,{...dec,rows:{...dec.rows},pipeline:{...dec.pipeline,'consensus.ts':sha(file('src/music/consensus.ts'))},variant:x}]))
+const runs=Object.fromEntries(policies.split(',').map(x=>[x,{...dec,rows:{...dec.rows},pipeline:{...dec.pipeline,'braid.ts':sha(file('src/music/braid.ts')),'consensus.ts':sha(file('src/music/consensus.ts'))},variant:x}]))
 const name=m=>m?m.numerator+'/'+m.denominator:null
 for(const [id,r] of Object.entries(dec.rows)){
   const source=file(join(cache,id+'.bin'))
@@ -23,7 +24,7 @@ for(const [id,r] of Object.entries(dec.rows)){
   let cx
   const tested=new Map(),tests=[]
   for(const [key,run] of Object.entries(runs)){
-    const prediction=challenger(f,p,c,e,key)
+    const prediction=key==='paired'||key==='direct'?braid(f,p,c,e,key):challenger(f,p,c,e,key)
     if(!prediction)continue
     const {p:q,proposal}=prediction
     const digest=sha(q.beats)

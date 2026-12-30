@@ -112,3 +112,15 @@ test('An independent moving accent can resolve an interleaved subdivision. A dis
     assert.equal(barClock(f,grid(.12),e),undefined)
   }
 })
+
+import {limitedLane} from '../src/music/entrances.ts'
+test('Timing confidence expires at an unsupported edge and cannot bridge a missing span',()=>{
+  const x=Float32Array.from({length:12000*35},(_,i)=>Math.sin(i*.22)*Math.exp(-((i/12000)%.5)*21))
+  const f=features(x,12000)
+  const at=[...Array.from({length:20},(_,i)=>4+i*.5),...Array.from({length:18},(_,i)=>20+i*.5)]
+  const p=pulseFromTimes([...at],at.map(()=>.92),f.duration)
+  const lane=limitedLane(f,p)
+  for(const time of [1,15,17,19,30,33])assert.equal(lane[time*100],0)
+  for(const time of [6,11,25,27])assert.ok(lane[time*100]>.96)
+  for(let i=1;i<lane.length;i++)assert.ok(Math.abs(lane[i]-lane[i-1])<.05)
+})

@@ -23,9 +23,10 @@ export function analyze(pcm:Float32Array,rate:number,evidence?:Evidence) {
   const f=features(pcm,rate)
   const raw=pulses(f)
   const choice=choosePulse(f,raw,evidence)
-  const {path,quality,agreement,guide}=choice
+  const {quality,agreement,guide}=choice
   const c=context(f)
   const {p,m,timing,rests,decisions}=performanceGrid(f,c,raw,choice,evidence)
+  const path=decisions.some(d=>d.reason==='supported guide'||d.reason==='bar subdivision'||d.reason==='anchored pairs')?'fusion':choice.path
   const s=structure(f,c,p,m,!!evidence,timing)
   const {duration,seed,energy,bass,mids,sparkle,centroid,roughness,onset,spectrum,flux,
     chroma,register,voicing,contour}=f
