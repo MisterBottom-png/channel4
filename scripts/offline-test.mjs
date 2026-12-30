@@ -123,6 +123,9 @@ try{
  await p.waitForSelector('#run-summary')
  await snap(p,'offline-review')
  await pick(p,'#close')
+ await pick(p,'[data-action="restart"]')
+ await p.waitForSelector('#overlay[data-type="results"]',{state:'hidden'})
+ await p.waitForSelector('#overlay[data-type="results"]')
  await pick(p,'[data-action="home"]')
  assert.deepEqual(await keys(p),inventory)
  console.log('Completed new local audio offline')
@@ -143,7 +146,7 @@ try{
  assert.deepEqual(external,[])
  assert.deepEqual(faults,[])
  const result={engine,browser:b.version(),cached:inventory.length,tracks:inventory.filter(s=>s.endsWith('.mp3')).length,
-  damagedRejected:broken,serverClosed:true,uploadCached:false,completed:true,review:true,removed:true,faults,denied,external}
+  damagedRejected:broken,serverClosed:true,uploadCached:false,completed:true,review:true,restart:true,removed:true,faults,denied,external}
  save(join(out,'pwa.json'),JSON.stringify(result,null,2)+'\n')
  console.log(result)
 }finally{

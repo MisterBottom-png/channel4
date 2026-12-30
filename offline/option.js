@@ -12,7 +12,6 @@
   const root=new URL('./',document.baseURI).href
   const script=new URL('sundrift-sw.js',root).href
   const prefix='sundrift-static-v1/'+root+'/'
-  const needed=__COUNT__
   const message='Game and six songs · __SIZE__ MB'
   let status='new',busy=false,check=0
   function state(kind,header,caption,label){
@@ -35,13 +34,33 @@
     }
   }
   const stores=async()=>(await caches.keys()).filter(k=>k.startsWith(prefix))
-  const complete=async()=>{
-    for(const k of await stores()){
-      const cache=await caches.open(k)
-      if((await cache.keys()).length===needed&&await cache.match(root,{ignoreVary:true}))return true
+  const incomplete=()=>state('repair','Offline copy incomplete','Connect to restore the game files.','Restore')
+  const complete=(worker,restore=false)=>new Promise((resolve,reject)=>{
+    const channel=new MessageChannel()
+    function done(ok){
+      clearTimeout(timer)
+      channel.port1.close()
+      if(ok===undefined)reject(Error('Check failed'))
+      else resolve(ok===true)
     }
-    return false
-  }
+    const timer=setTimeout(()=>done(),restore?180000:10000)
+    channel.port1.onmessage=e=>done(e.data)
+    try{
+      worker.postMessage(restore?'sundrift-restore':'sundrift-inspect',[channel.port2])
+    }catch{done()}
+  })
+  let warning
+  navigator.serviceWorker.addEventListener('message',e=>{
+    if(e.data!=='sundrift-incomplete'||e.source!==navigator.serviceWorker.controller)return
+    if(!busy){++check;incomplete()}
+    const notice=document.getElementById('notice')
+    if(!notice)return
+    const text='Some offline files are missing. Restore them in Music library.'
+    notice.textContent=text
+    notice.hidden=false
+    clearTimeout(warning)
+    warning=setTimeout(()=>{if(notice.textContent===text)notice.hidden=true},7400)
+  })
   function waitFor(worker){
     return new Promise((resolve,reject)=>{
       function finish(error){
@@ -66,9 +85,10 @@
     if(busy){box.hidden=false;return}
     try{
       const reg=await managed()
-      const valid=reg?.active&&await complete()
+      const valid=reg?.active&&await complete(reg.active)
       if(n!==check)return
       if(valid)installed(!!reg.waiting)
+      else if(reg?.active)incomplete()
       else offer()
     }catch{box.hidden=true}
   }
@@ -86,21 +106,25 @@
     try{
       const old=await managed()
       if(erase){
-        if(old)await old.unregister()
+        if(old){
+          const worker=old.active
+          if(!await old.unregister())throw Error('Still registered')
+          worker?.postMessage('sundrift-removed')
+        }
         await Promise.all((await stores()).map(k=>caches.delete(k)))
         busy=false
         offer()
       }else{
-        // A partially evicted set has no reliable offline guarantee.
-        // On explicit repair re-register so install refetches all files.
-        if(old?.active&&!await complete()){
-          await old.unregister()
-          await Promise.all((await stores()).map(k=>caches.delete(k)))
+        if(old?.active&&!await complete(old.active)){
+          if(!await complete(old.active,true))throw Error('Incomplete')
+          busy=false
+          installed(!!old.waiting)
+          return
         }
         const reg=await navigator.serviceWorker.register(script,{scope:root,updateViaCache:'none'})
         if(reg.installing)await waitFor(reg.installing)
         else if(!reg.active&&reg.waiting)await waitFor(reg.waiting)
-        if(!(reg.active||reg.waiting)||!await complete())throw Error('Incomplete')
+        if(!(reg.active||reg.waiting)||!await complete(reg.active||reg.waiting))throw Error('Incomplete')
         busy=false
         installed(!!reg.waiting)
       }
@@ -114,4 +138,3 @@
   new MutationObserver(inspect).observe(overlay,{attributes:true,attributeFilter:['data-type','hidden']})
   void inspect()
 })()
-

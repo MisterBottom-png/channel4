@@ -26,7 +26,7 @@ const app=emit('sundrift','webmanifest',JSON.stringify({name:'Sundrift',short_na
   description:'Ride a glowing ocean shaped by the music on your device.'}))
 const total=assets.reduce((s,k)=>s+statSync(join(dir,'assets',k)).size,0)
 const client=emit('offline','js',src('option.js')
-  .replace('__COUNT__',String(assets.length+2)).replace('__SIZE__',String(Math.ceil((total+html.length+src('option.js').length)/1e6))))
+  .replace('__SIZE__',String(Math.ceil((total+html.length+src('option.js').length)/1e6))))
 const head='<link rel="manifest" href="./assets/'+app+'">\n  <link rel="apple-touch-icon" href="./assets/'+apple+'">\n'+
   '  <meta name="apple-mobile-web-app-capable" content="yes">\n  <style>'+src('option.css')+'</style>\n  <script defer src="./assets/'+client+'"></script>\n'
 const target='<div id="content"></div>'
@@ -35,7 +35,12 @@ html=html.replace('</head>',head+'</head>').replace(target,target+'\n'+src('opti
 save(join(dir,'index.html'),html)
 const files=['./',...assets.map(k=>'assets/'+k)]
 const entries=files.map(k=>[k,'sha256-'+hash(read(k==='./'?'index.html':k),'base64')])
+// A broken cache may contain no usable HTML, CSS, JS or fonts. Keep
+// this small, self-contained recovery screen in the registered worker.
+const repair=src('recover.html')
+const script=repair.match(/<script>([\s\S]+?)<\/script>/)[1]
 const worker=src('worker.js').replace('__INVENTORY__',JSON.stringify(entries))
+  .replace('__REPAIR__',()=>JSON.stringify(repair))
+  .replace('__REPAIR_SHA__',hash(script,'base64'))
 save(join(dir,'sundrift-sw.js'),worker.replace('__VERSION__',hash(worker).slice(0,24)))
 console.log('Offline pack ready · '+files.length+' public resources · '+Math.ceil(total/1e6)+' MB')
-

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restore offline play · Sundrift</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;color:#ebf9ff;background:radial-gradient(ellipse at 75% 125%,#803f6d 0%,#1d224c 42%,#060c25 87%);font:17px/1.5 system-ui,sans-serif}
+main{width:min(28em,100%)}
+strong{color:#7ee3fc;letter-spacing:.24em;text-transform:uppercase;font-size:14px}
+h1{font-size:clamp(28px,6vw,40px);font-style:italic;line-height:1.12;margin:.5em 0}
+p{color:#d7e6ff;margin:.7em 0}
+button{color:#141936;background:linear-gradient(115deg,#ffd95e,#ff8055);min-height:48px;margin-top:12px;border:0;border-radius:16px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer}
+button+button{background:#ffffff14;border:1px solid #d5e0ff99;color:white;margin-left:4px}
+button:focus-visible{outline:3px solid #65efff;outline-offset:3px}
+button:disabled{opacity:.55}
+#status{font-size:15px;min-height:3em}
+</style></head>
+<body><main>
+<strong>Sundrift</strong>
+<h1>Restore offline play</h1>
+<p>Some game files are missing. Connect to the internet to save a fresh copy. Your scores and settings stay on this device.</p>
+<button id="repair">Restore files</button>
+<button id="remove">Remove offline copy</button>
+<p id="status" role="status">You can also open a standalone copy of the game while offline.</p>
+</main>
+<script>
+'use strict'
+const info=document.getElementById('status')
+const repair=document.getElementById('repair')
+const remove=document.getElementById('remove')
+let pending=false
+repair.onclick=async()=>{
+ if(pending)return
+ pending=repair.disabled=remove.disabled=true
+ info.textContent='Saving game files…'
+ try{
+   const reg=await navigator.serviceWorker.getRegistration()
+   const channel=new MessageChannel()
+   const ok=await new Promise((resolve,reject)=>{
+     const timer=setTimeout(()=>reject(Error('Timeout')),180000)
+     channel.port1.onmessage=e=>{clearTimeout(timer);resolve(e.data===true)}
+     reg.active.postMessage('sundrift-restore',[channel.port2])
+   })
+   channel.port1.close()
+   if(!ok)throw Error('Missing')
+   location.reload()
+ }catch{
+   info.textContent='Couldn’t restore. Check your connection and free space. If the game has updated, remove this copy and reopen the site.'
+   pending=repair.disabled=remove.disabled=false
+ }
+}
+remove.onclick=async()=>{
+ if(pending)return
+ if(remove.dataset.confirm!=='yes'){
+   remove.dataset.confirm='yes'
+   remove.textContent='Confirm removal'
+   info.textContent='You’ll need to reopen the site while online to play again.'
+   return
+ }
+ pending=repair.disabled=remove.disabled=true
+ try{
+   const reg=await navigator.serviceWorker.getRegistration()
+   if(!reg||reg.scope!==new URL('./',location.href).href||!await reg.unregister())throw Error('Not removed')
+   const keys=(await caches.keys()).filter(k=>k.startsWith('sundrift-static-v1/'+reg.scope+'/'))
+   await Promise.all(keys.map(k=>caches.delete(k)))
+   info.textContent='Offline copy removed. Close this tab and reopen the game while online.'
+ }catch{
+   info.textContent='Couldn’t remove all files. Check your browser’s site storage settings.'
+   pending=repair.disabled=remove.disabled=false
+ }
+}
+</script></body></html>
