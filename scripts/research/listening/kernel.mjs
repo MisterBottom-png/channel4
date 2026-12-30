@@ -18,6 +18,9 @@ function init(path){
   return {predict,ms:performance.now()-start,bytes:data.weights.byteLength,sha256:sha(new Uint8Array(data.weights))}
 }
 const half=init(),single=fp32&&init(fp32)
+// Verify the layout as well as the element count. A previous local
+// research export used an incompatible convolution packing order.
+if(single)assert.equal(single.sha256,'f19bb8abbd7636adb5a7aef5567cff04ae17184f0d983cbe4202961d53c5b4cb','Repack small0.ckpt using engine/export.py --fp32')
 const bytesRam=new WebAssembly.Instance(new WebAssembly.Module(netFiles(root).wasm)).exports.memory.buffer.byteLength
 function blend(n,windows,parts){
   const beat=new Float32Array(n),bar=new Float32Array(n),sum=new Float32Array(n)

@@ -9,6 +9,7 @@ import { HZ, indexAt, mean, percentile, peak } from './curves.ts'
 import type { Features } from './features.ts'
 import { measures, type Bar, type Measures, type Meter } from './measure.ts'
 import { pulses, type Pulse, type TempoPoint } from './pulse.ts'
+import { accentCycle, asPulse, strikePath } from './strike-path.ts'
 import { choosePulse } from './tracker.ts'
 import { confidenceLane, gestures, timingSpans } from './timing.ts'
 
@@ -65,8 +66,23 @@ function excerpt(f:Features,a:number,b:number){
 }
 function describe(f:Features,raw:Pulse,choice:Choice,c:Context,e?:Evidence){
   const paired=choice.decisions.some(d=>d.reason==='faster notes'||d.reason==='acoustic pairs')
-  const m=measures(f,choice.pulse,c,choice.meterEvidence,paired?raw:undefined)
-  return {m,lane:confidenceLane(f,choice.pulse,e)}
+  const strikes=strikePath(f,choice.pulse)
+  const decisions=choice.decisions.slice()
+  // An isolated accompaniment change cannot promote a new level.
+  // Require acoustic corroboration and respect a strong stable guide.
+  const replace=strikes?.replacement&&(!choice.guide||choice.quality<.76||
+    mean(strikes.times.map(t=>Number(near(choice.guide!.times,t)<.05)))>.8)
+  const p=replace?asPulse(strikes):choice.pulse
+  const base=measures(f,p,c,choice.meterEvidence,paired&&!replace?raw:undefined)
+  const m=strikes?accentCycle(strikes,p,base,f.duration):base
+  if(replace)decisions.push({reason:'elastic attacks',start:0,end:f.duration,before:choice.pulse.bpm,
+    after:p.bpm,support:strikes.confidence})
+  if(base!==m)decisions.push({reason:'accent cycle',start:0,end:f.duration,support:m.meter?.confidence})
+  return {p,m,lane:confidenceLane(f,p,e),decisions}
+}
+function near(grid:Float32Array,t:number){
+  const k=indexAt(grid,t)
+  return Math.min(Math.abs(grid[k]-t),Math.abs((grid[k+1]??Infinity)-t))
 }
 function principal(bars:Bar[]):Meter|null{
   const groups=new Map<string,{sum:number;meter:Meter}>()
@@ -95,9 +111,8 @@ function mergeIslands(f:Features,rests:Rest[],choice:Choice,e?:Evidence){
     const span=excerpt(f,a,b)
     const logits=e?{beat:e.beat.subarray(a/2,Math.ceil(b/2)),bar:e.bar.subarray(a/2,Math.ceil(b/2))}:undefined
     const raw=pulses(span),local=choosePulse(span,raw,logits)
-    const {pulse:p}=local
-    const {m,lane:q}=describe(span,raw,local,context(span),logits)
-    for(const d of local.decisions)decisions.push({...d,start:d.start+start,end:d.end+start})
+    const {p,m,lane:q,decisions:changes}=describe(span,raw,local,context(span),logits)
+    for(const d of changes)decisions.push({...d,start:d.start+start,end:d.end+start})
     // At a fresh entrance require support from successive attacks. A
     // lone impact between silences is still an expressive event.
     const hits=p.tempo.filter(t=>{
@@ -164,10 +179,53 @@ function mergeIslands(f:Features,rests:Rest[],choice:Choice,e?:Evidence){
   return {p,m,lane,decisions}
 }
 
+function separated(f:Features,rests:Rest[]){
+  // Trimming a quiet tail and recomputing a single global tempogram can
+  // move perfectly good beats *before* a ritardando. Re-estimate only
+  // across a break with rhythmic material on both sides.
+  let start=0,groups=0
+  for(const gap of [...rests,{start:f.duration,end:f.duration}]){
+    let hits=0
+    if(gap.start-start>=1.6){
+      for(let i=Math.round(HZ*start);i<Math.round(gap.start*HZ)&&hits<3;i++){
+        if(f.onset[i]>=.12&&f.loudness[i]>.014){hits++;i+=14}
+      }
+    }
+    if(hits>=3&&++groups>=2)return true
+    start=gap.end
+  }
+  return false
+}
+function protectEdges(f:Features,c:Context,raw:Pulse,choice:Choice,rests:Rest[],e?:Evidence){
+  const decoded=describe(f,raw,choice,c,e)
+  if(!rests.length)return decoded
+  const {p,m,lane,decisions}=decoded
+  const covered=new Uint8Array(lane.length)
+  for(const r of rests){
+    const from=Math.round(r.start*HZ),to=Math.round(r.end*HZ)
+    covered.fill(1,from,to)
+    lane.fill(0,from,to)
+    for(let i=1;i<=14;i++){
+      const v=smooth(0,14,i)
+      if(from>=i)lane[from-i]*=v
+      if(to+i<=lane.length)lane[to+i-1]*=v
+    }
+  }
+  const muted=(t:number)=>!!covered[Math.min(covered.length-1,Math.floor(t*HZ))]
+  const tempo=p.tempo.map((x,i)=>{
+    if(!muted(x.time))return x
+    m.accent[i]=0
+    return {...x,confidence:0}
+  })
+  const bars=m.bars.filter(x=>!muted(x.start))
+  const meter=bars.length?m.meter:null
+  return {p:{...p,tempo,pulseConfidence:mean(tempo.map(x=>x.confidence))},
+    m:{...m,bars,meter,downbeats:Float32Array.from(bars,x=>x.start)},lane,decisions}
+}
 export function performanceGrid(f:Features,c:Context,raw:Pulse,choice:Choice,e?:Evidence){
   const rests=restsOf(f,choice.pulse)
-  const {p,m,lane,decisions}=rests.length?mergeIslands(f,rests,choice,e):
-    {p:choice.pulse,decisions:choice.decisions,...describe(f,raw,choice,c,e)}
+  const {p,m,lane,decisions}=rests.length&&separated(f,rests)?mergeIslands(f,rests,choice,e):
+    protectEdges(f,c,raw,choice,rests,e)
   const motion=gestures(f)
   if(rests.length){
     let j=0

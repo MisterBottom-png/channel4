@@ -1,0 +1,114 @@
+{
+  "engine": "firefox",
+  "browser": "153.0",
+  "file": "1a3c6727fb8431e5527171d177f6e38a5831063b8afa506f7595abb19596d790",
+  "fixture": "fe3ff1763aa3b7edf4bb42189a8a419a9f397f6815b0a2e5fa8ff0037b313bf3",
+  "wallMs": 645284,
+  "rest": true,
+  "fault": false,
+  "home": {
+    "initial": 0,
+    "charts": [],
+    "workers": 0,
+    "inferences": 0,
+    "sourceStarts": [],
+    "assets": []
+  },
+  "info": {
+    "initial": 0,
+    "charts": [
+      {
+        "bar": 18,
+        "seconds": 48,
+        "neural": true,
+        "path": "fusion",
+        "attempts": 1,
+        "misses": 0,
+        "errors": 0.0022970042308223526,
+        "gapBars": 0,
+        "locked": 0,
+        "version": 1
+      }
+    ],
+    "workers": 3,
+    "inferences": 2,
+    "sourceStarts": [
+      [
+        48,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        48,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ]
+    ],
+    "assets": []
+  },
+  "fileScheme": true,
+  "fresh": true,
+  "completed": true,
+  "review": true,
+  "restart": true,
+  "browserOffline": true,
+  "calls": [],
+  "faults": [],
+  "refusedTransport": [
+    {
+      "method": "CONNECT",
+      "host": "aus5.mozilla.org"
+    },
+    {
+      "method": "CONNECT",
+      "host": "aus5.mozilla.org"
+    },
+    {
+      "method": "CONNECT",
+      "host": "aus5.mozilla.org"
+    },
+    {
+      "method": "CONNECT",
+      "host": "aus5.mozilla.org"
+    },
+    {
+      "method": "CONNECT",
+      "host": "aus5.mozilla.org"
+    },
+    {
+      "method": "CONNECT",
+      "host": "aus5.mozilla.org"
+    },
+    {
+      "method": "CONNECT",
+      "host": "aus5.mozilla.org"
+    },
+    {
+      "method": "CONNECT",
+      "host": "aus5.mozilla.org"
+    },
+    {
+      "method": "CONNECT",
+      "host": "aus5.mozilla.org"
+    },
+    {
+      "method": "CONNECT",
+      "host": "aus5.mozilla.org"
+    }
+  ]
+}

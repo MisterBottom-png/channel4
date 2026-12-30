@@ -1,0 +1,113 @@
+{
+  "engine": "firefox",
+  "browser": "153.0",
+  "file": "dd116c2a901a637cd4aad0e19340630495c99d1874569c588f6ca2af0c311453",
+  "fixture": "fe3ff1763aa3b7edf4bb42189a8a419a9f397f6815b0a2e5fa8ff0037b313bf3",
+  "wallMs": 706117,
+  "rest": true,
+  "fault": false,
+  "home": {
+    "initial": 0,
+    "charts": [],
+    "workers": 0,
+    "inferences": 0,
+    "sourceStarts": [],
+    "assets": []
+  },
+  "info": {
+    "initial": 0,
+    "charts": [
+      {
+        "bar": 0,
+        "seconds": 48,
+        "neural": true,
+        "path": "fusion",
+        "attempts": 1,
+        "misses": 0,
+        "errors": 0.005272089886090292,
+        "gapBars": 0,
+        "locked": 0
+      }
+    ],
+    "workers": 3,
+    "inferences": 2,
+    "sourceStarts": [
+      [
+        48,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        48,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ]
+    ],
+    "assets": []
+  },
+  "fileScheme": true,
+  "fresh": true,
+  "completed": true,
+  "review": true,
+  "restart": true,
+  "browserOffline": true,
+  "calls": [],
+  "faults": [],
+  "refusedTransport": [
+    {
+      "method": "CONNECT",
+      "host": "aus5.mozilla.org"
+    },
+    {
+      "method": "CONNECT",
+      "host": "aus5.mozilla.org"
+    },
+    {
+      "method": "CONNECT",
+      "host": "aus5.mozilla.org"
+    },
+    {
+      "method": "CONNECT",
+      "host": "aus5.mozilla.org"
+    },
+    {
+      "method": "CONNECT",
+      "host": "aus5.mozilla.org"
+    },
+    {
+      "method": "CONNECT",
+      "host": "aus5.mozilla.org"
+    },
+    {
+      "method": "CONNECT",
+      "host": "aus5.mozilla.org"
+    },
+    {
+      "method": "CONNECT",
+      "host": "aus5.mozilla.org"
+    },
+    {
+      "method": "CONNECT",
+      "host": "aus5.mozilla.org"
+    },
+    {
+      "method": "CONNECT",
+      "host": "aus5.mozilla.org"
+    }
+  ]
+}
