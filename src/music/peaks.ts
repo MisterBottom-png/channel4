@@ -22,7 +22,12 @@ function median5(a:number,b:number,c:number,d:number,e:number){
   return Math.max(Math.min(lo,hi),Math.min(e,Math.max(lo,hi)))
 }
 
-export function peakBank(n:number,rate:number,size=2048){
+/** Borrowed scratch views expire after observe returns. No extra notch
+ * can feed back into the original beat, key or single-path observations. */
+export type ObservePeaks=(i:number,mag:Float32Array,locations:Float32Array,
+  levels:Float32Array,pitch:Float32Array,support:Float32Array,magnitude:Float32Array,top:number,tone:number)=>void
+
+export function peakBank(n:number,rate:number,size=2048,observe?:ObservePeaks){
   const k=size/2,step=rate/size
   const frames=Array.from({length:5},()=>new Float32Array(k))
   const harmonic=new Float32Array(k),scale=new Float32Array(k)
@@ -86,7 +91,10 @@ export function peakBank(n:number,rate:number,size=2048){
     // concentration as well as a large fraction of energy on peaks.
     const sparse=smooth(.009,.034,top*top/(e+1e-12))
     tone[i]=sparse*clamp((peakPower/(e+1e-10)-.115)*2.65)*clamp(top/.0015)
-    if(tone[i]<.015)return
+    if(tone[i]<.015){
+      observe?.(i,m,maxima,scale,pitches,support,magnitude,top,tone[i])
+      return
+    }
     const base=i*CANDIDATES
     function propose(note:number,vote:number,power:number){
       let at=base+CANDIDATES-1
@@ -152,6 +160,7 @@ export function peakBank(n:number,rate:number,size=2048){
         (1-.75*partial/(1+.43*partners))
       propose(notes[j],vote,m[j])
     }
+    observe?.(i,m,maxima,scale,pitches,support,magnitude,top,tone[i])
   }
   return {
     add(i:number,mag:Float32Array){
