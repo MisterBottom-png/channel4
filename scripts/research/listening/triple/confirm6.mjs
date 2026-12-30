@@ -6,11 +6,12 @@ import {readFileSync as file,writeFileSync as put} from 'node:fs'
 import {sha,seal,unseal} from '../inputs.mjs'
 import {held} from '../ghost/nomination.mjs'
 import {load} from './correction.ts'
+import {BOTTOM} from './low-pitch.ts'
 import {classify} from '../../../../src/music/transients.ts'
 import {pack} from '../percussion/forecast.mjs'
 import {batch,development} from './feed.mjs'
 
-const stamp=()=>Object.fromEntries(['correction.ts','bands.ts','feed.mjs','confirm6.mjs','wire6.mjs']
+const stamp=()=>Object.fromEntries(['correction.ts','bands.ts','low-pitch.ts','low-cache.mjs','feed.mjs','confirm6.mjs','wire6.mjs']
    .map(k=>[k,sha(file(new URL(k,import.meta.url)))]))
 export function cuts3(base){
  const cuts=[-1,0,1].map(a=>base.map(p=>Math.fround((Math.round(p*100)+a)/100)))
@@ -41,6 +42,16 @@ function test(root,cache,wire,tag){
        assert.equal(match.source,b.source)
        const scratch=file(join(cache,tag+'-'+name+'-'+key+'.obs'))
        assert.equal(sha(scratch),match.scores)
+       let low
+       if(m.pitchBank){
+          const proof=unseal(join(root,key+'-low.json'))
+          const buf=file(join(cache,key+'.low'))
+          assert.equal(proof.source,b.source)
+          assert.equal(sha(buf),proof.digest)
+          for(const [k,d] of Object.entries(proof.code))assert.equal(sha(file(new URL(k,import.meta.url))),d)
+          low=new Float32Array(buf.buffer,buf.byteOffset,buf.byteLength/4)
+          assert.equal(low.length,BOTTOM*b.count)
+       }
        const data=new Float64Array(scratch.buffer,scratch.byteOffset,scratch.byteLength/8)
        const n=b.count*3
        assert.equal(data.length,2*n)
@@ -48,6 +59,11 @@ function test(root,cache,wire,tag){
        let cursor=0
        for(const {list,row,read} of b.cases()){
            assert.equal(cursor,row.offset*3)
+           let pos=row.offset
+           const view=low?(frame,f,at)=>{
+              assert.equal(frame,list[pos-row.offset].frame)
+              f.set(low.subarray(pos*BOTTOM,++pos*BOTTOM),at)
+           }:undefined
            const official=pack(m.infer(list,row.duration,read,s=>{
               for(const p of s){
                  assert(Number.isFinite(p)&&p>=0&&p<=1)
@@ -56,7 +72,8 @@ function test(root,cache,wire,tag){
                  for(const set of cuts)rec.flips+=Number((p>=set[cursor%3])!==(data[cursor]>=set[cursor%3]))
                  scores[cursor++]=p
               }
-           }))
+           },view))
+           if(low)assert.equal(pos,row.offset+row.n)
            assert.equal(cursor,3*(row.offset+row.n))
            function decode(table,start,c){
               let at=start+row.offset*3

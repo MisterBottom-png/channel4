@@ -9,10 +9,15 @@ from collection6 import Panel,dev,home,read,sha,store,locked,cuts
 from scan6 import network
 from rivals6 import support
 from envelope6 import extend
+from pitch6 import add_pitch
 
-def predict(p,b,models,point,fp):
+def predict(p,b,models,point,fp,root,cache):
     ans=p.copy()
-    if any(m and max(m['config']['columns'])>=192 for m in models):
+    if models[0] and models[0]['config'].get('lowPitch'):
+        assert models[0]['config']['featureCode']==sha((home/'pitch6.py').read_bytes())
+        add_pitch(root,cache,b)
+    elif any(m and max(m['config']['columns'])>=192 for m in models):
+        b.z=b.z[:,:192]
         extend(b,b.x)
         for m in models:
             if m and max(m['config']['columns'])>=192:
@@ -50,8 +55,8 @@ def estimate(root,cache,selection,tag,keys):
         b=Panel(root,cache,key)
         assert not hasattr(b,'rows')
         for name,(pair,point) in active.items():
-            f=predict(b.p,b,pair,point,True)
-            q=predict(b.p,b,pair,point,False)
+            f=predict(b.p,b,pair,point,True,root,cache)
+            q=predict(b.p,b,pair,point,False,root,cache)
             raw=np.stack([q,f]).astype('<f8')
             assert np.isfinite(raw).all()
             dst=cache/(tag+'-'+name+'-'+key+'.obs')
@@ -61,5 +66,5 @@ def estimate(root,cache,selection,tag,keys):
     for name,tables in reports.items():
         print(name,sum(u['n'] for u in tables.values()),np.array([t['flips'] for t in tables.values()]).sum(0))
     store(root/(tag+'-expected.json'),dict(lock=locked,selection=sha(path.read_bytes()),
-             sources={k:sha((home/k).read_bytes()) for k in ('collection6.py','scan6.py','rivals6.py','envelope6.py','expected6.py')},models=reports))
+             sources={k:sha((home/k).read_bytes()) for k in ('collection6.py','scan6.py','rivals6.py','envelope6.py','pitch6.py','low-pitch.ts','expected6.py')},models=reports))
 if __name__=='__main__':estimate(*map(Path,sys.argv[1:3]),*sys.argv[3:5],sys.argv[5:])

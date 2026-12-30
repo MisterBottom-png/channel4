@@ -10,6 +10,7 @@ import type {Compact} from '../quiet/response.ts'
 import {patches} from '../ghost/patch.ts'
 import {attach} from '../ghost/duet.ts'
 import {bands,D,local} from './bands.ts'
+import {lowPitch,type BottomReader} from './low-pitch.ts'
 
 export const prefix=6358
 const spanColumns=D+64
@@ -53,7 +54,8 @@ export function load(spec:Compact){
  const view=new DataView(raw.buffer)
  let pos=prefix+2
  const code=raw[pos++],hasLow=!!(code&1)
- ensure(code<16)
+ const pitchBank=!!(code&16)
+ ensure(code<32&&(!pitchBank||hasLow))
  const ks=raw[pos++],ts=raw[pos++]
  ensure(ks<=100&&ts<=100)
  const lowCount=raw[pos++],lowUnits=raw[pos++]
@@ -108,7 +110,8 @@ export function load(spec:Compact){
  const span=keep.length,extra=keep.some(i=>i>=D)
  const bytes=raw.length
  function* inferSteps(inputs:OnsetInput[],duration:number,
-    read:()=>{write:(frame:number,out:Float32Array)=>void},observe?:(p:number[])=>void){
+    read:()=>{write:(frame:number,out:Float32Array)=>void},observe?:(p:number[])=>void,bottomView?:BottomReader){
+    if(extra&&pitchBank&&!bottomView)throw Error('Missing low motion measurements')
     const side=bands(),f=new Float32Array(spanColumns),x=new Float32Array(span*inputs.length)
     const broad=read(),prior=new Float64Array(3*inputs.length)
     let j=0,n=0
@@ -116,7 +119,10 @@ export function load(spec:Compact){
        broad.write(frame,v)
        ensure(inputs[j].frame===frame)
        side(v,inputs[j].values,f)
-       if(extra)envelope(inputs[j].values,f)
+       if(extra){
+          if(pitchBank)bottomView!(frame,f,D)
+          else envelope(inputs[j].values,f)
+       }
        for(let k=0;k<span;k++)if(keep[k]>=19)x[j*span+k]=f[keep[k]]
        j++
     }})
@@ -156,7 +162,7 @@ export function load(spec:Compact){
  function detect(left:Float32Array,right=left,observe?:(p:number[])=>void){
     const {pcm,air}=collectInput(left,right)
     const list=fields(pcm,12000,air)
-    return infer(list,pcm.length/12000,()=>patches(left,right),observe)
+    return infer(list,pcm.length/12000,()=>patches(left,right),observe,extra&&pitchBank?lowPitch(pcm):undefined)
  }
- return {bytes,cuts:base.cuts,inferSteps,infer,detect}
+ return {bytes,cuts:base.cuts,inferSteps,infer,detect,pitchBank:pitchBank&&extra}
 }

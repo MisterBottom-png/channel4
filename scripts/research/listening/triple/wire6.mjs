@@ -49,7 +49,12 @@ export function make(main,bass,point){
  const low=!!bass,a=main.config,c=bass?.config
  assert.deepEqual([a.columns.length,a.width,a.outputs],[24,24,[1,2]])
  if(c)assert.deepEqual(c.outputs,[0])
- const flags=point.reduce((v,p,k)=>v|(p[6]<<(k+1)),+low)
+ const flags=point.reduce((v,p,k)=>v|(p[6]<<(k+1)),+low|(c?.lowPitch?16:0))
+ if(c?.lowPitch){
+    assert.equal(c.featureCode,code('pitch6.py'))
+    assert.equal(c.task,code('envelope6.py'))
+    assert(a.columns.every(j=>j<192))
+ }else if(c?.featureCode)assert.equal(c.featureCode,code('envelope6.py'))
  for(const h of [main,...bass?[bass]:[]]){
     assert.equal(h.lock,lock)
     assert.deepEqual(Object.keys(h.inputs),training)
