@@ -115,7 +115,9 @@ export function direction(pitch:Float32Array,presence:Float32Array) {
 
 /** A soft register vote provides a second direction estimate in
  * counterpoint. It cannot change or create the measured pitch. */
-export function voices(p:Peaks,variant:'path'|'motion'|'blend'|'register'='blend'){
+export function voices(p:Peaks,variant:'path'|'motion'|'blend'|'register'|'ridge'|'harmony'|'string'|'track'='blend'){
+  const tilt=variant==='ridge'||variant==='string'||variant==='track'
+  const reject=variant==='harmony'||variant==='string'||variant==='track'
   const n=p.tone.length,{motion,rest}=movement(p)
   const lead=new Float32Array(n*K),low=lead.slice(),other=lead.slice()
   const upper=new Float32Array(n)
@@ -131,11 +133,33 @@ export function voices(p:Peaks,variant:'path'|'motion'|'blend'|'register'='blend
       const relative=clamp((v-.12)/.88)
       const held=variant==='path'?0:rest[j]*competition
       const moving=variant==='path'?0:motion[j]
-      const pitchWeight=.42+.31*smooth(38,59,x)+.36*smooth(53,78,x)
+      let related=0
+      if(reject&&j!==k){
+        // An upper peak is less independent if it appears at the same
+        // instant and changes in lockstep with a strong lower peak.
+        for(let l=k;l<j;l++){
+          if(p.pitch[l]>=x)continue
+          const multiple=2**((x-p.pitch[l])/12),whole=Math.round(multiple)
+          if(whole<2||whole>8||Math.abs(multiple/whole-1)>.021)continue
+          const ratio=p.magnitude[j]/Math.max(p.magnitude[l],1e-6)
+          let mass=0
+          for(const gap of [-3,-1,1,3]){
+            const a=near(p,i+gap,x,.34),b=near(p,i+gap,p.pitch[l],.34)
+            if(a<0&&b<0)mass+=.56
+            if(a<0||b<0)continue
+            const r=p.magnitude[a]/Math.max(1e-7,p.magnitude[b])
+            mass+=clamp(1.3-Math.abs(Math.log(Math.max(.01,r/ratio))))
+          }
+          related=Math.max(related,mass*.25)
+        }
+      }
+      const pitchWeight=tilt?.27+.29*smooth(38,57,x)+.68*smooth(47,83,x):
+        .42+.31*smooth(38,59,x)+.36*smooth(53,78,x)
       const penalty=1-.57*smooth(83,95,x)
       const solo=1-.72*held
       const activity=.29*moving+.04*Math.max(0,1.0-rest[j])
-      lead[j]=(Math.sqrt(relative)*pitchWeight*solo+activity)*penalty
+      const influence=variant==='track'?Math.pow(relative,.35):Math.sqrt(relative)
+      lead[j]=(influence*pitchWeight*solo+activity)*penalty*(1-.79*related)
       other[j]=Math.sqrt(relative)
       low[j]=Math.sqrt(relative)*(1-smooth(47,60,x))*(1.1-.25*smooth(32,50,x))
       const weight=Math.pow(relative,1.38)*Math.pow(2,(Math.min(x,84)-69)/7.0)*

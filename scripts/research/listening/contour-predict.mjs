@@ -24,7 +24,13 @@ for(const row of rows){
      const row=out.motion??voices(obs.peaks,'motion')
      for(const [k,direction] of Object.entries(registerVote(obs.peaks,row.lead,out.legacy.lead.direction)))
        out[k]={...row,lead:{...row.lead,direction}}
-   }else out[v]=voices(obs.peaks,v)
+   }else {
+     const next=out[v]=voices(obs.peaks,v)
+     if(['motion','ridge','harmony','string','track'].includes(v)){
+       const votes=registerVote(obs.peaks,next.lead,out.legacy.lead.direction)
+       for(const key of ['chord','flexible'])out[v+'-'+key]={...next,lead:{...next.lead,direction:votes[key]}}
+     }
+   }
    costs[v]=performance.now()-t
  }
  const bytes=serialize({signals:out,centroid:take(obs.centroid)})
