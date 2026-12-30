@@ -9,7 +9,7 @@ import {execFileSync} from 'node:child_process'
 import {build} from 'vite'
 import {held} from './nomination.mjs'
 import {standalone} from '../../../standalone.mjs'
-const outDir=resolve(process.argv[2])
+const outDir=resolve(process.argv[2]??'dist-frozen')
 assert(!existsSync(outDir),'Use a new output directory')
 const {spec,lock}=held()
 assert.equal(lock,'26a24762ef601329a6e82e8f9ce624e5539487ab7fef538a47548d283217ad06')

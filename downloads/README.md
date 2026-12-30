@@ -1,5 +1,9 @@
 # Sundrift 3.3
 
+**Latest playable preview** · [Download the offline game](https://raw.githubusercontent.com/MisterBottom-png/channel4/sundrift/downloads/3.4-drums-preview/Sundrift.html) · [Frozen detector and build instructions](https://github.com/MisterBottom-png/channel4/tree/sundrift/downloads/3.4-drums-preview) · [Play the preview](https://6113e161.sundrift-8fo.pages.dev/)
+
+Drum preview 3 includes the frozen 8,568-byte detector and instrument data in JSON exports. The standard 3.3 downloads remain available below.
+
 [Play online](https://sundrift.vitautas.eu/) or choose a download. In the game, choose **Start ride**, then **Music library** to save the game offline or open local music.
 
 | File | How to use it |

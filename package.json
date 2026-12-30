@@ -8,6 +8,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test --test-isolation=none tests/*.test.ts",
     "build": "npm run typecheck && vite build && node scripts/standalone.mjs && node scripts/offline.mjs",
+    "build:frozen": "node scripts/research/listening/ghost/preview-build.mjs",
     "preview": "vite preview",
     "benchmark": "node scripts/benchmark.mjs",
     "browser": "node scripts/browser.mjs",

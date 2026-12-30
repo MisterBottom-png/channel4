@@ -1,5 +1,9 @@
 # Sundrift 3.3
 
+**Latest playable preview** · [Download the offline game](https://raw.githubusercontent.com/MisterBottom-png/channel4/sundrift/downloads/3.4-drums-preview/Sundrift.html) · [Frozen detector and build instructions](https://github.com/MisterBottom-png/channel4/tree/sundrift/downloads/3.4-drums-preview) · [Play the preview](https://6113e161.sundrift-8fo.pages.dev/)
+
+Drum preview 3 includes the frozen 8,568-byte detector and instrument data in JSON exports. The standard 3.3 downloads remain available below.
+
 [Play online](https://sundrift.vitautas.eu/) · [Seven horizons](RIDE.md#seven-horizons) · [Speed, waves and scoring](RIDE.md) · [Menu and setup](SETUP.md) · [Living coasts](COASTS.md) · [Pulse and free timing](TIMING.md) · [Handling and worlds](UPDATES.md) · [1.0 verification](VERIFICATION.md) · [Research and reproducibility](RESEARCH.md)
 
 Surf one song at a time through a luminous ocean. A song’s pulse, melody and texture shape the current and coastline. Ride an eclipse past volcanic islands, skim past garden waterfalls at dawn or import a recording to discover its world.
