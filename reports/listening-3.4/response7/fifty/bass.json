@@ -1,0 +1,65 @@
+[
+  {
+    "input": {
+      "question": "Which controlled experiment should be prioritized to reduce false kick drum detections triggered by bass guitar while retaining essentially all correctly detected kick events?",
+      "text": "Consider a generic low-footprint automatic drum transcription system with frozen high-recall onset predictions and a small extra budget for an INT8 verifier. Training examples include real kicks, coincident kick+bass, bass without a kick, generic non-kick mistakes and matched foreground-on/off interventions. Available descriptors include low pitch trajectories, spectral attack, harmonic persistence and local posterior context. Deployment is single-pass without source separation. Select one first experiment when very high conditional recall matters more than overall F1. Assume comparable storage and full event-level development checks for each.",
+      "choices": [
+        {
+          "name": "Shared representation",
+          "description": "Jointly predict three drum labels with a shared acoustic MLP, independent sigmoid outputs and ordinary per-label cross entropy."
+        },
+        {
+          "name": "Paired kick verifier",
+          "description": "Train one kick-specific residual MLP on matched kick-present and kick-absent interventions, include hard bass-only negatives, protect the lower tail of genuine kick scores and calibrate a conservative veto."
+        },
+        {
+          "name": "Acoustic ensemble",
+          "description": "Average two half-width independently seeded kick classifiers trained with ordinary binary cross entropy on all onset frames before recalibration."
+        },
+        {
+          "name": "Pitch gate",
+          "description": "Reserve capacity for other classes and veto kick calls with little pitch change and long harmonic sustain by a hand-designed rule."
+        }
+      ]
+    },
+    "response": {
+      "choice": "Paired kick verifier",
+      "confidence": 0.99,
+      "probabilities": {
+        "Shared representation": 0,
+        "Paired kick verifier": 0.99,
+        "Acoustic ensemble": 0,
+        "Pitch gate": 0.01
+      }
+    }
+  },
+  {
+    "input": {
+      "question": "At fixed total parameter count, which architecture should be the first empirical baseline for a small INT8 acoustic verifier of simultaneous kick, snare and cymbal proposals?",
+      "text": "Compare the architectures on equal terms. Three independently calibrated outputs support polyphonic events. All use identical class-balanced loss with hard negatives, matched training pairs and a high-recall constraint on each label. Each uses the same fixed acoustic descriptors, including low-frequency trajectories useful to distinguish bass guitar from kick, high-frequency texture for cymbals and broadband attack shape. All have the same total byte and compute budget. Training data have overlapping drum hits, diverse non-drum attacks and limited numbers of mistakes from the upstream detector. There are no measured results yet for these architectures.",
+      "choices": [
+        {
+          "name": "Independent networks",
+          "description": "Three standalone acoustic networks. Each selects an equal number of features and has its own hidden units."
+        },
+        {
+          "name": "Fully shared network",
+          "description": "One shared two-layer acoustic network with common selected inputs and three independent linear readouts."
+        },
+        {
+          "name": "Partial sharing",
+          "description": "A single shared projection of common features concatenated with a private subset of raw features per class, followed by separate nonlinear hidden units and readouts."
+        }
+      ]
+    },
+    "response": {
+      "choice": "Fully shared network",
+      "confidence": 0.64,
+      "probabilities": {
+        "Independent networks": 0.16,
+        "Fully shared network": 0.76,
+        "Partial sharing": 0.08
+      }
+    }
+  }
+]

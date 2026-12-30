@@ -1,0 +1,34 @@
+{
+  "input": {
+    "question": "Which extra validation check should have the most weight before accepting a bigger calibrated drum network, over and above fixed per-class false-positive caps, unchanged true hits, a sealed test, and a real-negative veto?",
+    "text": "All challengers have the same T6 reference and local inputs. An intervention consists of a full mixture, one of the individual drums removed, and the same musical or synthetic background. Cases from a single background are statistically dependent. There are repeated drum samples, unfamiliar takes, slightly changed samples, ringing cymbals and drumless controls. A supplemental waveform experiment improved repeated sources and showed no improvement on novel takes. Weak co-incident snare attacks are the highest priority. Timing of 5 ms contacts matters separately from matches within 50 ms.",
+    "choices": [
+      {
+        "name": "Conditional paired lower bound",
+        "description": "Use confidence intervals resampling complete backgrounds within instrument source on removal-confirmed gains, record gains/losses separately and require positive clean response on unseen sources."
+      },
+      {
+        "name": "Precision-recall area",
+        "description": "Rank classwise performance over all thresholds."
+      },
+      {
+        "name": "Count of completed triples",
+        "description": "Compare exact and in-window hits at the nominal threshold."
+      },
+      {
+        "name": "Overall F1",
+        "description": "Pooled label F1 on every rendered track under a single fixed threshold."
+      }
+    ]
+  },
+  "response": {
+    "choice": "Conditional paired lower bound",
+    "confidence": 0.99,
+    "probabilities": {
+      "Conditional paired lower bound": 0.99,
+      "Precision-recall area": 0,
+      "Count of completed triples": 0.01,
+      "Overall F1": 0
+    }
+  }
+}

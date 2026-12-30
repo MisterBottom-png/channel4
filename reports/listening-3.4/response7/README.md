@@ -4,6 +4,12 @@
 
 The working reference is the exact 10,000-byte T6 file. This is a separate offline research comparison. The playable Sundrift branch is unchanged.
 
+## Increased size allowance
+
+[50,000-byte capacity research and plan](fifty/RESEARCH.md) · [Data and export contract](../../../scripts/research/listening/response7/fifty/CONTRACT.md)
+
+The new budget is for the complete serialized experimental detector. The earlier 10,000-byte and 8,568-byte files remain frozen. No larger detector has been accepted or deployed.
+
 ## Current experiments
 
 [Evaluation design](../../../scripts/research/listening/response7/EVALUATION.md) · [Jev advisory vote](advice.json)
@@ -90,6 +96,8 @@ Simply merging proposals reached 1,310 clean responses and 47 complete triples a
 The second experiment learns a **pair of matching examples** from one recording. A regularized filter searches for a common delay in the first 30 ms, including 10 ms of pre-roll. The same fitted amplitude must predict the next 40 ms. A separate comparison measures whether the proposed instrument explains the remaining sound better after subtracting known percussion. For kicks the body and the initial low-frequency motion must agree too.
 
 On the first 24 training backgrounds, the direct comparison gained 103 matches without new alarms at ±50 ms. Removing an independently observed masker first gained 120. The 17 additional matches were snares. The stronger check raised clean interventions from 184 to 186. At ±25 ms one new error appeared. Choosing the nearest existing proposal to the estimated delay recovered that event without changing any T6 event. The number of complete triples at ±25 ms rose from three to four, but one fewer shared the same tick than with the version that always uses the other instrument's timestamp. The permissive version introduced 16 extra false kicks at ±50 ms. These measurements describe training sources only.
+
+The [legacy comparison](rival-legacy.csv) found no event changes for any of the ten decay variants across all 5,032 clips. Both timing windows and all 27 original safety combinations matched. [Per-class](rival-legacy-family.csv) · [Panels](rival-legacy-panels.csv) · [Thresholds](rival-legacy-cuts.csv) · [Gates](rival-legacy-gates.csv) · [Triples](rival-legacy-triples.csv) · [Cost](rival-legacy-cost.csv)
 
 ## Before the experiments
 

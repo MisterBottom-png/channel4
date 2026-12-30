@@ -1,0 +1,34 @@
+{
+  "input": {
+    "question": "What is the most promising primary challenger to three independent narrow MLP heads in this situation?",
+    "text": "A small frozen offline drum detector has three independent outputs at proposals spaced on a 5 ms clock. It already passes conservative precision constraints. New hits in real mixtures must actually be present, a small improvement in counts is not evidence. The detector must run in a mobile JS worker with a hard budget of about 30,000 additional INT8 bytes including scales and metadata. Candidate features already include current spectrum, transients, decay and nearby posteriors. Key failure is quiet notes masked by bass or cymbals and mistaking simultaneous attacks for one drum. Development sources are limited and negative transfer between instruments is important. Which architecture is the best controlled experiment given the budget?",
+    "choices": [
+      {
+        "name": "Shared trunk, three private heads",
+        "description": "A joint low-level representation plus separate nonlinear class adapters, capacities, losses and gates."
+      },
+      {
+        "name": "Short depthwise temporal model",
+        "description": "Time-depthwise convolution across fixed offsets in the original spectral patch with learned fusion across bands."
+      },
+      {
+        "name": "Quantized repeated fits",
+        "description": "Small models averaging independent training seeds; no representation sharing."
+      },
+      {
+        "name": "Recurrent rescoring",
+        "description": "Small bidirectional recurrent network over irregular candidate times, carrying elapsed time and scores."
+      }
+    ]
+  },
+  "response": {
+    "choice": "Shared trunk, three private heads",
+    "confidence": 0.73,
+    "probabilities": {
+      "Shared trunk, three private heads": 0.8,
+      "Short depthwise temporal model": 0.12,
+      "Quantized repeated fits": 0.01,
+      "Recurrent rescoring": 0.07
+    }
+  }
+}

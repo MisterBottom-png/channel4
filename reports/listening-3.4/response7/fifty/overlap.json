@@ -1,0 +1,32 @@
+{
+  "question": "For recovering weak cymbal attacks simultaneous with kick and snare under a severe model-size budget and no increase in false cymbal calls, which capacity allocation would you test first?",
+  "text": "Offline polyphonic drum transcription. The existing detector already supplies independent simultaneous class probabilities at onset proposals and mixed-audio spectral and temporal features. In training only, matched mixtures add or omit one drum while keeping everything else, including prior cymbal ringing and snare-wire noise, unchanged. Evaluation includes unseen drum kits, solo and overlapping attacks, and music with no drums. All options have the same INT8 parameter budget, matched controls and per-class calibration.",
+  "choices": [
+    {
+      "name": "Dedicated",
+      "description": "Use three entirely independent compact verifiers for kick, snare and cymbal."
+    },
+    {
+      "name": "Shared upper",
+      "description": "Use a dedicated kick verifier and one shared snare/cymbal encoder with class-specific upper branches and independent sigmoid outputs."
+    },
+    {
+      "name": "Shared all",
+      "description": "Use one shared compact encoder and three independent linear sigmoid outputs."
+    },
+    {
+      "name": "Pattern",
+      "description": "Use one eight-way classifier for all possible subsets of the three instruments and marginalize into independent class scores."
+    }
+  ],
+  "response": {
+    "choice": "Shared upper",
+    "confidence": 0.28,
+    "probabilities": {
+      "Dedicated": 0.15,
+      "Shared upper": 0.46,
+      "Shared all": 0.33,
+      "Pattern": 0.06
+    }
+  }
+}
