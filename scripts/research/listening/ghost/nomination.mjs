@@ -94,6 +94,12 @@ export function decide(root,run,key){
     assert.equal(o.models.digest,sha(file(path)))
     assert.deepEqual(expert.origin.sources,o.models.sources)
  }
+ if(o.models.pitch){
+    const path=join(root,o.models.pitch+'-pitch.json')
+    const guard=unseal(path)
+    assert.equal(o.models.guard,sha(file(path)))
+    assert.equal(guard.raw.length,104)
+ }
  assert.deepEqual(net.map(k=>sha(file(k))),o.models.sources)
  assert.deepEqual(choice.fit,o.models.sources)
  for(const m of fits){
@@ -120,7 +126,7 @@ export function decide(root,run,key){
    payload:choice.digest,source:choice.experiment,audit,
    measured:{training:fits.map(m=>m.origin),compression:o.models.sources,evaluation:sha(file(dev)),
       verification:sha(file(verified)),predictions:v.observed,wire:v.source,sets,scores:v.results[key].scores,
-      developmentForecast:rows.prediction,methods:o.models.names,blend:o.models.blend,extra:o.models.digest??null},
+      developmentForecast:rows.prediction,methods:o.models.names,blend:o.models.blend,extra:o.models.digest??null,guard:o.models.guard??null},
    sources:snapshot()}
  ready(spec)
  return spec

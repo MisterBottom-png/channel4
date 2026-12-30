@@ -19,7 +19,7 @@ function unpack(spec:Compact){
  const {data,digest}=spec
  check(data.length<=9912&&data.length%4===0)
  const source=atob(data),raw=Uint8Array.from(source,c=>c.charCodeAt(0))
- check(source.slice(0,4)==='SDH5'&&btoa(source)===data&&checksum(raw)===digest&&raw[4]===2&&(raw[5]>=4&&raw[5]<=8))
+ check(source.slice(0,4)==='SDH5'&&btoa(source)===data&&checksum(raw)===digest&&raw[4]===2&&(raw[5]>=4&&raw[5]<=9))
  const numbers=new DataView(raw.buffer)
  let pos=6
  function floats(n:number){
@@ -72,10 +72,10 @@ function unpack(spec:Compact){
     return {compute,columns,hidden:z}
  }
  const a=decoder(),b=decoder(),blend=floats(3)
- const flag=raw[5],extra=flag>=6,span=flag===6||flag===8?14:7
+ const flag=raw[5],extra=flag>=6,span=flag===6||flag>=8?14:7
  const disagreement=new Float64Array(3)
  function coefficients(n:number){
-    if(flag!==8)return floats(n)
+    if(flag<8)return floats(n)
     check(pos+n<=raw.length)
     return Float64Array.from({length:n},()=>numbers.getInt8(pos++)/32)
  }
@@ -96,6 +96,24 @@ function unpack(spec:Compact){
     }
     return {gain,head:w.subarray(units),partial}
  })()
+ const pitched=(()=>{
+    if(flag!==9)return
+    const ix=[0,6,2,3]
+    for(let i=1;i<=4;i++){
+       for(let j=0;j<4;j++)ix.push(41+18*i+j)
+       for(const j of [20,21,25,28,31,33])ix.push(137+34*i+j)
+    }
+    check(ix.length===44&&pos+ix.length<=raw.length)
+    const w=Float64Array.from(ix,()=>numbers.getInt8(pos++))
+    const [step,shift,deep,soft]=floats(4)
+    check(step>0&&step<=2&&deep>=0&&deep<=1&&soft>=0&&soft<=1)
+    for(let j=0;j<ix.length;j++)w[j]*=step
+    return (v:ArrayLike<number>)=>{
+       let y=shift
+       for(let j=0;j<ix.length;j++)y+=v[ix[j]]*w[j]
+       return deep*Math.max(0,Math.min(3.5,-.25-y))+soft*Math.max(0,Math.min(3.5,.95-y))
+    }
+ })()
  const scale=floats(6),cuts=Array.from(floats(3))
  check(pos===raw.length&&cuts.every(x=>x>0&&x<1)&&blend.every(x=>x>=0&&x<=1))
  check(rules.every(row=>row.every(x=>Math.abs(x)<=12))&&scale.every((v,i)=>i%2===0?v>0&&v<=12:Math.abs(v)<=18))
@@ -111,12 +129,12 @@ function unpack(spec:Compact){
  // composer, teacher, timbre identification or reference detector.
  const state:Detector={bytes,columns,rules,aux:null,atoms:null,kernel:null,scale,cuts,width:ACOUSTIC,
     first:x=>{if(!(x instanceof Float32Array))throw Error('Invalid input precision');return first(x)}}
- return {state,extra,rules,disagreement,expert}
+ return {state,extra,rules,disagreement,expert,pitched}
 }
 export function attach(spec:Compact){
  if(typeof spec.data!=='string'||spec.data.length>9912)throw Error('Invalid model length')
  if(atob(spec.data.slice(0,8)).slice(0,4)!=='SDH5')return solo(spec)
- const {state,extra,rules,disagreement,expert}=unpack(spec)
+ const {state,extra,rules,disagreement,expert,pitched}=unpack(spec)
  const {scale,cuts,width,bytes}=state
  function* inferSteps(inputs:OnsetInput[],duration:number,
     read:()=>{write:(frame:number,out:Float32Array)=>void},observe?:(p:number[])=>void){
@@ -139,6 +157,7 @@ export function attach(spec:Compact){
     const posterior=split?Float64Array.from(y,sigmoid):null
     adjust(inputs,y,state)
     if(posterior&&split)enhance(inputs,y,posterior,split,rules,rescue)
+    if(pitched)for(let i=0;i<inputs.length;i++)y[3*i]-=pitched(inputs[i].values)
     yield .96
     let j=0
     const p=[0,0,0]

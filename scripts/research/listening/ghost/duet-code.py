@@ -35,17 +35,25 @@ def make(root,tag,key,point):
     flags=5 if 'equalize' in a else 4
     extra=b''
     if expert:
-        flags={11:7,18:8}[len(rule[0])]
+        flags={11:7,18:8,20:9}[len(rule[0])]
         cols=np.array(rule)
+        if flags==9:
+            assert not cols[1:,18:].any()
+            cols=cols[:,:18]
         assert not cols[[0,2],-4:].any()
         q=np.r_[cols[:,:-4].ravel(),cols[1,-4:]]
-        if flags==8:
+        if flags>=8:
             packed=np.asarray(q*32,'i1')
             assert np.array_equal(q,packed/32.)
             correction=packed.tobytes()
         else:correction=f(q)
         extra=bytes.fromhex(expert['raw'])
         assert len(extra)==a['width']+b['width']+22
+        if flags==9:
+            p=root/(origin['pitch']+'-pitch.json')
+            guard=bytes.fromhex(read(p)['raw'])
+            assert origin['guard']==sha(p.read_bytes()) and len(guard)==52
+            extra+=guard+f(rule[0][18:])
         cost=88+4*((6+len(mix(a))+len(mix(b))+12+len(correction)+len(extra)+36+2)//3)
     else:
         if len(rule[0])==14:
@@ -72,11 +80,15 @@ def save(root,cache,run,targets):
         groups={}
         with path.open('xb') as f:
             for panel in banks:
-                if controls.shape[1] in (11,18):
+                if controls.shape[1] in (11,18,20):
                     expert=read(root/(proof['models']['expert']+'.json'))
                     fn=recheck if controls.shape[1]==11 else combine_features
                     z,cues,x=design(panel,(a,b),alpha)
                     slope=fn(z,cues,x,expert)
+                    if controls.shape[1]==20:
+                        from careful import keys
+                        from pitch5 import guard
+                        slope=keys(slope,guard(panel,read(root/(proof['models']['pitch']+'-pitch.json'))))
                 else:
                     u,v=logits(panel,a),logits(panel,b)
                     z=u*alpha+v*(1.-alpha)
@@ -93,7 +105,7 @@ def save(root,cache,run,targets):
         expected[name]=dict(observed=digest,payload=sha(path.read_bytes()),groups=groups)
         print(name,entry['bytes'],entry['digest'],flush=True)
     table=root/(run+'.json')
-    store(table,dict(choices=catalog,code=stamp(['duet-code.py','horizon.py','special5.py','recheck5.py','joint5.py','nibbles.py','equalize.py','duet.py','family.py'])))
+    store(table,dict(choices=catalog,code=stamp(['duet-code.py','horizon.py','special5.py','recheck5.py','joint5.py','careful.py','pitch5.py','nibbles.py','equalize.py','duet.py','family.py'])))
     store(root/(run+'-expected.json'),dict(models=expected,table=sha(table.read_bytes()),
          script=sha(Path(__file__).read_bytes())))
 if __name__=='__main__':save(*map(Path,sys.argv[1:3]),sys.argv[3],sys.argv[4:])

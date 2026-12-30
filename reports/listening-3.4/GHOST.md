@@ -66,3 +66,45 @@ Compare the strongest snare score at the same position in both copies (within 23
 | Song-adapted relative gain | .580 | .505 / .314 | .588 | .528 / .297 |
 
 For the exploratory adaptive score, use up to 12 high-confidence (>.81, margin ≥.24) first-pass supports per family from the **same file**. Separate supports by 90 ms, remove every support within ±300 ms of the tested position and shrink estimates to the training prototype. No usable support gives the fixed estimate. This test used the unchanged development network to build references. The adapted score's small AUC increase coincided with more paired losses. A gain in explained spectral energy alone is weak evidence of a true snare. The single-score test is distinct from a later constrained classifier that can combine the features.
+
+## What changed when trained on soft contacts
+
+[Training](../../scripts/research/listening/ghost/learn.py) · [velocity, mining and rate controls](../../scripts/research/listening/ghost/cycles.py) · [template trials](../../scripts/research/listening/ghost/variants.py) · [event assignment](../../scripts/research/listening/ghost/grid.py)
+
+I first compared individual changes without moving the probability cutoff. All columns below use a fixed **0.60** on every family, rounded to binary32 before detection. This point is for diagnosis. Later comparisons choose thresholds separately. Candidate calibration can move without improving discrimination. The middle two columns always refer to the unchanged 120 matched pairs, one column per half. “Inserted” is the sum of recovered direct soft and scaled contacts in the additional 96 triplets, out of 1,414. “Triplet FP” includes every unmatched kick, snare and cymbal call in those triplets. The chart below retains failed experiments.
+
+| Training or inference variant | Ghost /684 | Drumless | Extra in mixes | Dense F % | Dense FP | Inserted | Triplet FP |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| withoutWire | 49 | 50 | 377 | 65.89 | 156 | 634 | 519 |
+| wireBed | 40 | 37 | 337 | 64.83 | 133 | 585 | 469 |
+| rescaled | 49 | 43 | 384 | 65.79 | 165 | 691 | 558 |
+| genuine | 43 | 41 | 334 | 64.95 | 142 | 649 | 484 |
+| paired | 54 | 39 | 385 | 64.33 | 160 | 751 | 549 |
+| errorReplay | 50 | 37 | 363 | 64.86 | 157 | 735 | 556 |
+| targetWeak | 77 | 47 | 409 | 63.02 | 173 | 816 | 593 |
+| challenge | 87 | 53 | 442 | 64.90 | 204 | 825 | 669 |
+| rateAware | 80 | 31 | 423 | 65.14 | 180 | 830 | 620 |
+| pairedRate | 80 | 33 | 421 | 64.86 | 176 | 822 | 610 |
+| column | 97 | 53 | 525 | 66.90 | 211 | 930 | 728 |
+| columnAdapt | 94 | 55 | 536 | 67.17 | 213 | 920 | 718 |
+| sequence | 91 | 54 | 453 | 66.26 | 196 | 898 | 683 |
+| sequenceAdapt | 91 | 54 | 473 | 66.40 | 204 | 898 | 688 |
+| moving | 38 | 40 | 264 | 62.94 | 134 | 768 | 503 |
+| movingAdapt | 116 | 48 | 516 | 65.91 | 186 | 895 | 719 |
+
+* The first five runs share the prior, schedule, update count and random seed. They differ in eligible triplet members. Within the new examples, adding only interference reduced false calls at the cost of nine quiet matches. Replacing turned-down loud contacts with real soft layers reduced active extras by 50 and lost six ghost matches. The mixed training improved recall but still generated 385 active extras. This is evidence against relying on volume scaling alone. It does not show that low-velocity input always raises recall.
+* Compare errorReplay with paired. The miner takes the hardest nonmatching proposal in a 50 ms neighborhood of each error for each class. It reweights training observations only. Both false-call counts fell, but the model lost four ghost matches. The next four models separately test the contrastive pair loss and two soft rate constraints against the same weakness-weighted objective. For each family, find the threshold that meets each soft negative budget by bisection and use the implicit derivative of the sigmoid mass with respect to the threshold. Compare the positive miss rates at those thresholds. The training constraint reduced drumless errors in this example but actually increased errors on the other half. It cannot certify any event-level constraint.
+* The last six compare three fixed networks to the same networks with song-local support. Each adaptive variant has identical classifier weights to the row above. The static and temporal gain models gained 0.27 and 0.14 dense F points respectively, both with **more** false calls on positive mixtures. The moving network was also trained with support withheld in half its trials. It gained 78 weak calls at the cost of 252 more active extras. Reject those operating points. Snare-wire energy and useful hit evidence are confusable, especially on unfamiliar cymbals.
+* The score on the 684 weak events is deliberately separate from performance on explicitly tagged low-velocity layers. The first test mixes weak contacts after larger ones at random levels. The second asks if adding an actual soft strike to an identical background changes the answer. Neither substitutes for human labels in complete performances.
+
+## Combining compact detectors
+
+[Layer compression](../../scripts/research/listening/ghost/nibbles.py) · [channel scaling](../../scripts/research/listening/ghost/equalize.py) · [operating points](../../scripts/research/listening/ghost/family.py) · [expert](../../scripts/research/listening/ghost/special5.py) · [inference](../../scripts/research/listening/ghost/duet.ts)
+
+Two distinct views of attacks shared one stream of candidate frames. Each network uses the legacy 12 kHz evidence, with additional measurements from the 48 kHz playback channels as selected by its feature mask. The full-band observer keeps five spectra and a 64-frame ring of band measurements. Each 512-point transform is executed at most once per 240 samples, independent of how many proposals need nearby evidence. There is no stem audio. A mean of two uncompressed outputs was an exploratory control that would exceed the cap, so it was excluded from nomination.
+
+I quantized the first layer to signed four-bit integers by minimizing activation error under the training covariance. One version also stores a two-bit gain per input column. Both preserve the training feature mean with a bias correction and refit the INT8 readout to the original network on the **training** population. For example, on the same pair (singleSource and widerAir), the 1/36 operating grid with the legacy development floors and both false-call caps gave 68 quiet matches, 26 drumless, 169 active extras and 63.07% dense F at 9,304 bytes. With the extra gain codes it gave 75, 22, 171 and 64.83% at 9,448 bytes. Both missed the dense requirement.
+
+I tested direct refitting of both readouts against activity, negatives and quiet contacts. An example recovered 171 of 684 but produced 405 extra calls in drum mixes and 169 false hits on the density panel. Its 61.46% dense F failed, even though its 27 drumless errors looked good. Another recovered 253 but caused 774 extra hits in positive mixes. These are rejected. The alternative was a small, separately trained snare-only readout using the hidden activations and acoustic context. It can revise one family, including declining a weak vote at a strong rival onset. It has no way to change the original candidate times or overwrite kick or cymbal decisions.
+
+For the context check, summarize local disagreement, competing attacks, preceding decay, relative strength and a same-file trusted timbre estimate. Remove the tested neighborhood from the reference set. The summary resets for each input. A missing template contributes zero. The [margin test](../../scripts/research/listening/ghost/MARGIN.md) also checks estimates with the auxiliary readout disabled. The compact format stores at most one snare expert, its weight scale, bias and gain terms, with every correction coefficient quantized **before** selection. The largest tried deployable payload stayed within 10,000 bytes including the canonical JSON line and digest. Larger hypotheses in the comparison are expressly marked ineligible. Byte counts are the serialized model, separate from the JS arithmetic, decoded working buffers and profiling harness.

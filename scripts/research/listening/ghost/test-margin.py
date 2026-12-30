@@ -55,6 +55,20 @@ def compare():
             assert ghosts[found[1,1]]==max(ghosts[j] for _,j,_ in actual)
         if stable:assert tuple(found[3]) in stable
         good+=len(actual);robust+=len(stable)
-    assert 0<good<total
+    # Deterministic all-pass block plus perturbation-only failures.
+    easy=np.zeros((10,3,n,5),dtype="i4")
+    for d in (0,1,2,3,6):easy[d,:,:]=[200,200,200,199,0]
+    for corner in range(2):
+        tags=np.full(n,85)
+        if corner:
+            tags[0]=50
+            easy[0,2,n-1]=[200,80,80,80,0]
+        m=under(easy,tags)
+        lower=np.minimum.reduce([m,np.roll(m,1,axis=1),np.roll(m,-1,axis=1)])
+        choices=eliminate(m,n,[1]*3)
+        count,rank,found=pick(m,lower,np.zeros((3,n)),*choices)
+        assert count[0]==64 and count[3]==(36 if corner else 64)
+        total+=64;good+=64;robust+=count[3]
+    assert 0<robust<good<total
     print('margin cross-check',total,good,robust)
 if __name__=='__main__':compare()
