@@ -7,17 +7,22 @@ from pathlib import Path
 import sys
 from collection6 import Panel,dev,home,read,sha,store,locked,cuts
 from scan6 import network
+from rivals6 import support
+from envelope6 import extend
 
 def predict(p,b,models,point,fp):
     ans=p.copy()
+    if any(m and max(m['config']['columns'])>=192 for m in models):
+        extend(b,b.x)
+        for m in models:
+            if m and max(m['config']['columns'])>=192:
+                assert m['config']['featureCode']==sha((home/'envelope6.py').read_bytes())
     hats=[network(model,b,fp) if model else None for model in models]
     for k in range(3):
         high,up,low,down,gate,rate,both=point[k]
         if not up and not down:continue
-        rival=[i for i in range(3) if i!=k]
-        ctx=b.p[:,rival].max(1)
-        if gate>=0:ctx=np.maximum(ctx,.5+.5*b.z[:,[6+i for i in rival]].max(1).astype('f8'))
-        ok=ctx>=abs(gate)
+        group=int(abs(gate)) if abs(gate)>1 else 0
+        ok=support(b,k,group,gate>=0)>=abs(gate)-group
         odds=np.log((p[:,k]+1e-8)/(1-p[:,k]+1e-8)).clip(-14,14)
         z=hats[0 if k==0 else 1][:,max(0,k-1)]-rate*odds
         step=np.where(ok,np.maximum(0,(z-high)*up),0.)
@@ -56,5 +61,5 @@ def estimate(root,cache,selection,tag,keys):
     for name,tables in reports.items():
         print(name,sum(u['n'] for u in tables.values()),np.array([t['flips'] for t in tables.values()]).sum(0))
     store(root/(tag+'-expected.json'),dict(lock=locked,selection=sha(path.read_bytes()),
-             sources={k:sha((home/k).read_bytes()) for k in ('collection6.py','scan6.py','expected6.py')},models=reports))
+             sources={k:sha((home/k).read_bytes()) for k in ('collection6.py','scan6.py','rivals6.py','envelope6.py','expected6.py')},models=reports))
 if __name__=='__main__':estimate(*map(Path,sys.argv[1:3]),*sys.argv[3:5],sys.argv[5:])

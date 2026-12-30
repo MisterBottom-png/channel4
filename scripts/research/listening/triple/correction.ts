@@ -12,7 +12,37 @@ import {attach} from '../ghost/duet.ts'
 import {bands,D,local} from './bands.ts'
 
 export const prefix=6358
+const spanColumns=D+64
+export function envelope(x:Float32Array,f:Float32Array){
+ for(let i=0;i<54;i++)f[D+i]=2*x[307+i]-1
+ for(let i=0;i<5;i++){
+    f[D+54+2*i]=2*x[137+34*i+30]-1
+    f[D+55+2*i]=2*x[137+34*i+24]-1
+ }
+}
 const ensure=(q:boolean)=>{if(!q)throw Error('Invalid drum correction')}
+/** 0..1 uses either other drum. Integer tags extend the selector
+ * without changing the saved length or the meaning of older exports.
+ * Only the original uncorrected posterior is used, so the three
+ * calibration decisions are independent of their evaluation order. */
+export function supported(prior:Float64Array,at:number,k:number,f:Float32Array,gate:number){
+ const a=(k+1)%3,b=(k+2)%3
+ const direct=gate<0
+ const pa=direct?prior[at+a]:Math.max(prior[at+a],.5+.5*f[6+a])
+ const pb=direct?prior[at+b]:Math.max(prior[at+b],.5+.5*f[6+b])
+ const hi=Math.max(pa,pb),lo=Math.min(pa,pb),z=Math.abs(gate)
+ if(z<=1)return hi>=z
+ const variant=Math.floor(z),cut=z-variant
+ switch(variant){
+    case 1:return lo>=cut
+    case 2:return Math.sqrt(hi*lo)>=cut
+    case 3:return hi*(1-(.5+.5*f[6+k]))>=cut
+    case 4:return lo*(1-(.5+.5*f[6+k]))>=cut
+    case 5:return 1-hi>=cut
+    case 6:return 1-lo>=cut
+    default:throw Error('Unsupported context')
+ }
+}
 export function load(spec:Compact){
  const {data,digest}=spec
  ensure(typeof data==='string'&&data.length<=9912&&data.length%4===0)
@@ -32,7 +62,7 @@ export function load(spec:Compact){
     const a=Array.from({length:6},()=>view.getInt8(pos++)/16)
     const [high,up,low,down,gate,rate]=a
     const both=!!(code&(2<<k))
-    ensure(up>=0&&down>=0&&Math.abs(gate)<=1&&rate>=0&&rate<=1.5)
+    ensure(up>=0&&down>=0&&(Math.abs(gate)<=1||Math.abs(gate)<7&&!Number.isInteger(gate))&&rate>=0&&rate<=1.5)
     ensure(!up||!down||low<=high)
     ensure(hasLow||k>0||(!up&&!down))
     return {high,up,low,down,gate,rate,both,skip:Math.fround((k===0?ks:ts)/100)}
@@ -54,7 +84,7 @@ export function load(spec:Compact){
  }
  function head(m:number,n:number,q:number){
     const columns=Array.from(raw.subarray(pos,pos+m))
-    ensure(new Set(columns).size===m&&columns.every(j=>j<D))
+    ensure(new Set(columns).size===m&&columns.every(j=>j<spanColumns))
     pos+=m
     const a=matrix(m,n),b=matrix(n,q)
     const y=new Float64Array(n)
@@ -75,17 +105,18 @@ export function load(spec:Compact){
  const bottom=hasLow?head(lowCount,lowUnits,1):null
  ensure(pos===raw.length)
  const keep=upper.columns.concat(bottom?.columns??[])
- const span=keep.length
+ const span=keep.length,extra=keep.some(i=>i>=D)
  const bytes=raw.length
  function* inferSteps(inputs:OnsetInput[],duration:number,
     read:()=>{write:(frame:number,out:Float32Array)=>void},observe?:(p:number[])=>void){
-    const side=bands(),f=new Float32Array(D),x=new Float32Array(span*inputs.length)
+    const side=bands(),f=new Float32Array(spanColumns),x=new Float32Array(span*inputs.length)
     const broad=read(),prior=new Float64Array(3*inputs.length)
     let j=0,n=0
     const values=()=>({write(frame:number,v:Float32Array){
        broad.write(frame,v)
        ensure(inputs[j].frame===frame)
        side(v,inputs[j].values,f)
+       if(extra)envelope(inputs[j].values,f)
        for(let k=0;k<span;k++)if(keep[k]>=19)x[j*span+k]=f[keep[k]]
        j++
     }})
@@ -104,12 +135,9 @@ export function load(spec:Compact){
           const t=3*i+k,p=prior[t]
           scored[t]=p
           if(!op.up&&!op.down)continue
-          const a=(k+1)%3,b=(k+2)%3
-          const direct=Math.max(prior[3*i+a],prior[3*i+b])
-          const near=op.gate<0?direct:Math.max(direct,.5+.5*Math.max(f[6+a],f[6+b]))
           const l=Math.max(-14,Math.min(14,Math.log((p+1e-8)/(1-p+1e-8))))
           const z=vote[k]+op.skip*l-op.rate*l
-          const pass=near>=Math.abs(op.gate)
+          const pass=supported(prior,3*i,k,f,op.gate)
           let shift=0
           if(op.up&&z>op.high&&pass)shift=Math.min(5.5,op.up*(z-op.high))
           else if(op.down&&z<op.low&&(!op.both||pass))shift=Math.max(-5.5,op.down*(z-op.low))

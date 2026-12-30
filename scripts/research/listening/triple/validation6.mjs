@@ -57,6 +57,7 @@ function verifyScores(root,cache,selection,tag,scan){
     'choose6.py','wire6.mjs','confirm6.mjs','correction.ts','bands.ts','feed.mjs'].map(k=>[k,code(k)]))
  const scripts=stamp()
  assert.equal(v.algorithm,code('choose6.py'))
+ if(v.executor)assert.equal(v.executor,code('join6.py'))
  assert.equal(w.script,code('wire6.mjs'))
  assert.equal(w.choice,digest(selection))
  assert.equal(test.selection,digest(selection+'-wire'))
