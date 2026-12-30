@@ -1,0 +1,1406 @@
+{
+ "date": "2026-12-30",
+ "purpose": "Retrieval record for the arrangement extension. A response code alone does not mean usable access, a peer review or permission to train. Some responses are redirects or challenges. See ARRANGEMENT.md for actual evidence.",
+ "queries": {
+  "52a": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/1912.10211.pdf",
+   "digest": "d9160fa1a23a8609fe9b346897828283981d4640f17a2d79f399094f78dd80a1"
+  },
+  "52b": {
+   "status": "200",
+   "url": "https://github.com/cosmir/openmic-2018",
+   "digest": "d265b2ee3e963946983d666490ca24fd5b636e927c917b93294c708b282a64e2"
+  },
+  "52c": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2302.00286.pdf",
+   "digest": "edcd49caf18c1bcea5b4448bb302de609ef432b932808a72637a9fed8401b927"
+  },
+  "52d": {
+   "status": "200",
+   "url": "https://raw.githubusercontent.com/tensorflow/models/master/research/audioset/yamnet/README.md",
+   "digest": "e837352cc8747b257c36e99f23bf02e136761c6b51f59a577fef786dfd95fd16"
+  },
+  "52e": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2211.04772.pdf",
+   "digest": "9d4eaca9bca92f320473a63c258dfaf4863f48758dfef977baa3600d320b3958"
+  },
+  "52f": {
+   "status": "401",
+   "url": "https://huggingface.co/google/yamnet",
+   "digest": null
+  },
+  "52g": {
+   "status": "200",
+   "url": "https://www.kaggle.com/models/google/yamnet/tfLite/classification-tflite",
+   "digest": "ff754b24542382c824fdf5cd2c78d0803338d51fed758b240acbd65b62b56fdb"
+  },
+  "52h": {
+   "status": "200",
+   "url": "https://github.com/sgossner/VSCO-2-CE",
+   "digest": "648cca829a0baf04ca42aac68731a9be7ecc18ffb9329c9158948233bb262126"
+  },
+  "52i": {
+   "status": "404",
+   "url": "https://github.com/Versilian/VSCO-2-CE",
+   "digest": null
+  },
+  "53a": {
+   "status": "200",
+   "url": "https://api.github.com/repos/sgossner/VSCO-2-CE/git/trees/master?recursive=1",
+   "digest": "f774c034ff5df338757aaf1849bf0d2046e515e347b9a920d6917043801fdefe"
+  },
+  "53b": {
+   "status": "200",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/LICENSE",
+   "digest": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673"
+  },
+  "53c": {
+   "status": "200",
+   "url": "https://freepats.zenvoid.org/Guitar/acoustic-guitar.html",
+   "digest": "283c8f66347e415d11c9a2ace7ec96e2f1b7ed03205baed05698b53a9f72903f"
+  },
+  "53d": {
+   "status": "404",
+   "url": "https://freepats.zenvoid.org/Guitar/electric-guitar.html",
+   "digest": null
+  },
+  "53e": {
+   "status": "200",
+   "url": "https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html",
+   "digest": "b46621c9ed55008986c10a050531de2a3a2631a991e0333117f767365c847fdc"
+  },
+  "53f": {
+   "status": "404",
+   "url": "https://freepats.zenvoid.org/Bass/electric-bass.html",
+   "digest": null
+  },
+  "53g": {
+   "status": "200",
+   "url": "https://freepats.zenvoid.org/Percussion/acoustic-drum-kit.html",
+   "digest": "d9800e70c101081868cda7f8ad961b5b02a75cb17e136afc28738775f13fef7c"
+  },
+  "53h": {
+   "status": "200",
+   "url": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "digest": "ae778d5332bb6936820139ced500fa0107749dee4631ef5b458cb6e67812493d"
+  },
+  "54a": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/1806.09587.pdf",
+   "digest": "57d886bb952d2a6f4a4220a99dd84932cbefaeabbe274d06ca034800d034eadb"
+  },
+  "54b": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/1811.01143.pdf",
+   "digest": "72bfa9a267fdd1d90e6f83fa34ddd296ee34345a65b3cfd225c4c361600f0ea2"
+  },
+  "54c": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2503.03232.pdf",
+   "digest": "6ded3793b2a73eaa81744cdc95706c32b5e7d02639896d4a9b77eb0b0add175c"
+  },
+  "54d": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2206.10805.pdf",
+   "digest": "1a6fbf19a009ea31f9a0c871545852808431528144bb4a08dcf6ed1eb645aff4"
+  },
+  "54e": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2407.04822.pdf",
+   "digest": "3deb043b284186b9f8d9b2cc375a190d0ebd3308d398b0524f43846f188bd2c0"
+  },
+  "54f": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2111.11737.pdf",
+   "digest": "3f8a7d146d0fee9465f55cff027ebc2667a84e3590f69fe32ce5e4559434e5f6"
+  },
+  "54g": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2004.00188.pdf",
+   "digest": "cd463dcce554d30815ba6d6bbeaa85815297329dde9d8360afebbc5bdd0d38d2"
+  },
+  "54h": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/1909.08494.pdf",
+   "digest": "6de2795ca02f4010e938aad6c3e50c83469a4f18b0dc8278f0e901054300aa23"
+  },
+  "54i": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/1703.06891.pdf",
+   "digest": "774da9f79d280d07c24f21f625cf9b6c56b132418b5ac90dece2cdbe14b31347"
+  },
+  "55a": {
+   "status": "200",
+   "url": "https://magenta.tensorflow.org/datasets/e-gmd",
+   "digest": "18f1a21499247249f8bf9ea490247cd3112041a59b77f85342f7ef7ce05898a8"
+  },
+  "55b": {
+   "status": "200",
+   "url": "https://www.slakh.com/",
+   "digest": "f695bbb12d93e72a7ae135d2b03da3a0e6d9261fdd23bab6a32582ef73992fe6"
+  },
+  "55c": {
+   "status": "200",
+   "url": "https://github.com/cosmir/openmic-2018",
+   "digest": "ddc47dd066f60bfaf9517be35a6c51511dbdb39eb60d57f070ded48034eeb997"
+  },
+  "55d": {
+   "status": "404",
+   "url": "https://github.com/ircam-ismm/ADTOF",
+   "digest": null
+  },
+  "55e": {
+   "status": "404",
+   "url": "https://github.com/CPJKU/Jointist",
+   "digest": null
+  },
+  "55f": {
+   "status": "200",
+   "url": "https://github.com/KinWaiCheuk/Jointist",
+   "digest": "8676eae2a5da819de9de1326f48aaf0b776c0466b9143bd86b20f9f26c51bab3"
+  },
+  "55g": {
+   "status": "200",
+   "url": "https://github.com/mimbres/YourMT3",
+   "digest": "c8e2a24ea556a6035a879ce4e008d3280f06edebfcb6063d53c6edc93881746e"
+  },
+  "55h": {
+   "status": "200",
+   "url": "https://huggingface.co/spaces/mimbres/YourMT3",
+   "digest": "c70a154bec289eb858f0b0a7f2dc2e413bebead0244aad0afac1d6431fccbe10"
+  },
+  "55i": {
+   "status": "404",
+   "url": "https://github.com/spotify/ADTOF",
+   "digest": null
+  },
+  "55j": {
+   "status": "404",
+   "url": "https://github.com/CarlSouthall/ADTOF",
+   "digest": null
+  },
+  "56a": {
+   "status": "403",
+   "url": "https://scholar.google.com/scholar?q=polyphonic+instrument+activity+detection+music+2025",
+   "digest": null
+  },
+  "56b": {
+   "status": "429",
+   "url": "https://arxiv.org/search/?query=polyphonic+instrument+activity+detection&searchtype=all",
+   "digest": null
+  },
+  "56c": {
+   "status": "403",
+   "url": "https://archives.ismir.net/",
+   "digest": null
+  },
+  "56d": {
+   "status": "404",
+   "url": "https://ismir2025.ismir.net/program/accepted-paper/",
+   "digest": null
+  },
+  "56e": {
+   "status": "418",
+   "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?newsearch=true&queryText=automatic%20drum%20transcription%20ICASSP",
+   "digest": null
+  },
+  "56f": {
+   "status": "200",
+   "url": "https://api.github.com/search/repositories?q=polyphonic+instrument+recognition",
+   "digest": "440b6c3a985d8ade632587bd62fdce3230f825083704164a60fa3b5d43cc18b1"
+  },
+  "56g": {
+   "status": "200",
+   "url": "https://huggingface.co/api/models?search=instrument-recognition",
+   "digest": "f698e8ba8ae2cca3084f1f1147f0dac7e237a5b22ea287df1359fa0a1718cefc"
+  },
+  "56h": {
+   "status": "200",
+   "url": "https://www.google.com/search?q=Rocksmith%2B+dev+diary+ARCHI",
+   "digest": "c6217c8ff2b7229a7c8232b51b6d87a1264587ac6fe4ca094f18c36888450186"
+  },
+  "56i": {
+   "status": "429",
+   "url": "https://api.openalex.org/works?search=lead%20instrument%20detection%20from%20multitrack%20music",
+   "digest": null
+  },
+  "56j": {
+   "status": "429",
+   "url": "https://api.semanticscholar.org/graph/v1/paper/ARXIV:2503.03232?fields=title,url,citations.title,citations.year,citations.externalIds",
+   "digest": null
+  },
+  "56k": {
+   "status": "429",
+   "url": "https://export.arxiv.org/api/query?search_query=all%3A%22instrument+recognition%22&start=0&max_results=20&sortBy=submittedDate&sortOrder=descending",
+   "digest": null
+  },
+  "57a": {
+   "status": "404",
+   "url": "https://adamsmith.as/papers/2009-fdg-launchpad.pdf",
+   "digest": null
+  },
+  "57b": {
+   "status": "503",
+   "url": "https://users.soe.ucsc.edu/~ejw/papers/smith-launchpad-fdg09.pdf",
+   "digest": null
+  },
+  "57c": {
+   "status": "503",
+   "url": "https://users.soe.ucsc.edu/~ejw/papers/smith-tanagra-tciaig11.pdf",
+   "digest": null
+  },
+  "57d": {
+   "status": "000",
+   "url": "https://www.smithies.me.uk/launchpad/",
+   "digest": null
+  },
+  "57f": {
+   "status": "200",
+   "url": "https://store.steampowered.com/search/?term=Melody%27s+Escape+2",
+   "digest": "e5aec5f7f83f65a7a904eb2343c001a17b07a2cf9ee639d0238b2bacf0b40149"
+  },
+  "57g": {
+   "status": "200",
+   "url": "https://www.ubisoft.com/en-us/game/rocksmith/plus/news-updates",
+   "digest": "778f0c43d67f2f53c3afc05422d08b4ba18c281a3b86f9cd85fcd2e1a699a408"
+  },
+  "57h": {
+   "status": "200",
+   "url": "https://github.com/chrisdonahue/ddc",
+   "digest": "32384cacc3ba1dcc3a3dd8d2ecaf3f8ad34b31b7bfb427b537ee60460b68a6f9"
+  },
+  "57i": {
+   "status": "202",
+   "url": "https://duckduckgo.com/html/?q=Rocksmith+ARCHI+diary",
+   "digest": null
+  },
+  "58a": {
+   "status": "202",
+   "url": "https://dblp.org/db/conf/ismir/ismir2025.html",
+   "digest": null
+  },
+  "58b": {
+   "status": "202",
+   "url": "https://dblp.org/db/conf/ismir/ismir2024.html",
+   "digest": null
+  },
+  "58c": {
+   "status": "202",
+   "url": "https://dblp.org/db/conf/icassp/icassp2025.html",
+   "digest": null
+  },
+  "58d": {
+   "status": "202",
+   "url": "https://dblp.org/db/conf/icassp/icassp2026.html",
+   "digest": null
+  },
+  "58e": {
+   "status": "200",
+   "url": "https://ismir2026.ismir.net/",
+   "digest": "9559105edb8418d89a992420c75cb2489e070840330026ae12838c05ea2e694b"
+  },
+  "58f": {
+   "status": "200",
+   "url": "https://ismir2025.ismir.net/",
+   "digest": "830044c88e1f2508bcd3f11da437aee986f0a98b44ae60856a7ad4c7c121e8aa"
+  },
+  "58g": {
+   "status": "200",
+   "url": "https://ismir2024.ismir.net/",
+   "digest": "64649fcc7d6b529cec6ff78ae9dc22981f4df3cd68b535040ab0f4a8a435acb0"
+  },
+  "58h": {
+   "status": "200",
+   "url": "https://2026.ieeeicassp.org/",
+   "digest": "1c5c26d65ecb95b4b254cc9c585927d7c28b2dddd5fc611b122193e22d65cc24"
+  },
+  "58i": {
+   "status": "200",
+   "url": "https://www.ismir.net/conferences/",
+   "digest": "98a91fc6fce04302284d1ac4b1d261fe010f654ca891000425fe660deaebed74"
+  },
+  "58j": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/recent?show=2000",
+   "digest": "d1195c33c4c7a6da91d82ca981b63c4be89880e834866c73e282d28f3290ef08"
+  },
+  "58k": {
+   "status": "200",
+   "url": "https://arxiv.org/list/eess.AS/recent?show=2000",
+   "digest": "96f47b18f8dcffaedecf114ebcdae9a9afcbb1a2534c1164ff05b00c768eeb32"
+  },
+  "58l": {
+   "status": "403",
+   "url": "https://archives.ismir.net/ismir2024/",
+   "digest": null
+  },
+  "58m": {
+   "status": "404",
+   "url": "https://ismir-conference.github.io/",
+   "digest": null
+  },
+  "58n": {
+   "status": "200",
+   "url": "https://2025.ieeeicassp.org/",
+   "digest": "544920685ce4f92b9885a74f6682066b765d882850133c16fb59ce8229591e3e"
+  },
+  "59a": {
+   "status": "200",
+   "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=1829470&count=75&format=json",
+   "digest": "f900a64b6fe2cfe4f945308cb613d50864ec493722023039dd473585184422f7"
+  },
+  "59b": {
+   "status": "200",
+   "url": "https://store.steampowered.com/news/app/1829470",
+   "digest": "71beb490c68651bf8cc6f2022a0855a1a760a118525b068842220d4bfd9fb2f2"
+  },
+  "59c": {
+   "status": "200",
+   "url": "https://steamcommunity.com/app/1829470/allnews/",
+   "digest": "4e3d28c61ec66a5cedbf54deb20f3cc7520a72dc65d2a8cc7ccd4c6fda651672"
+  },
+  "59d": {
+   "status": "200",
+   "url": "https://www.ubisoft.com/robots.txt",
+   "digest": "dda74278f51870414cc34ccd6200290d8ab3c2b8e45614281e25cfed15e2bf54"
+  },
+  "59e": {
+   "status": "200",
+   "url": "https://www.ubisoft.com/en-us/game/rocksmith/plus/news-updates?page=35",
+   "digest": "245e8c92c6fb446b9b164abe33e4265d19d3148f1d7bf854c80d7a9f92e9d5ec"
+  },
+  "59f": {
+   "status": "200",
+   "url": "https://www.ubisoft.com/en-us/game/rocksmith/plus/news-updates?category=Developer%20Updates",
+   "digest": "50f3db2484ba43a4f5e80b7a06bd22b34a0212aebbfecbf31af5313de7c8d36f"
+  },
+  "59g": {
+   "status": "200",
+   "url": "https://www.ubisoft.com/en-us/game/rocksmith/plus/news-updates?page=65",
+   "digest": "778f0c43d67f2f53c3afc05422d08b4ba18c281a3b86f9cd85fcd2e1a699a408"
+  },
+  "59h": {
+   "status": "000",
+   "url": "https://sokath.com/main/publications/",
+   "digest": null
+  },
+  "59j": {
+   "status": "404",
+   "url": "https://adamsmith.as/publications/",
+   "digest": null
+  },
+  "59k": {
+   "status": "200",
+   "url": "https://api.crossref.org/works?query.title=launchpad%20a%20rhythm-based%20level%20generator&rows=2",
+   "digest": "5bb8c4ac04924472d2f7e61b7539a4ea3281e4f9d9f3fb0fa5d68ceeed58b908"
+  },
+  "59l": {
+   "status": "200",
+   "url": "https://api.crossref.org/works?query.title=tanagra%20reactive%20planning&rows=2",
+   "digest": "43a48240114ce90e040b8d7e6421ae2cbf6669051b4149e9de22e157dfaee0c0"
+  },
+  "59m": {
+   "status": "429",
+   "url": "https://api.crossref.org/works?query.title=automatic%20drum%20transcription&rows=15",
+   "digest": null
+  },
+  "60a": {
+   "status": "200",
+   "url": "https://github.com/Sonata165/LeadInstrumentDetection",
+   "digest": "eb88be104ceeae20fb535a867bb38aaa41fc82bda753f6bf21bd1c1306ba2e0f"
+  },
+  "60b": {
+   "status": "404",
+   "url": "https://github.com/biboamy/instrumentstreaming",
+   "digest": null
+  },
+  "60c": {
+   "status": "200",
+   "url": "https://github.com/biboamy/instrument-recognition",
+   "digest": "821a4d20b5a170c0e39fdded6e06fe6f6cd6e3f4487e79898bb62fd27bb2530d"
+  },
+  "60d": {
+   "status": "200",
+   "url": "https://github.com/MZehren/ADTOF",
+   "digest": "e4b14e79bd7df078863cd0a3e877177eeb343976f9249dc1e4fd0483d0cea146"
+  },
+  "60e": {
+   "status": "404",
+   "url": "https://github.com/MZehren/ADTOF-pytorch",
+   "digest": null
+  },
+  "60f": {
+   "status": "200",
+   "url": "https://huggingface.co/m-a-p/MERT-v1-95M",
+   "digest": "84ec282f153ff7180423c9687032cbba98ab31f88a213ba915ee46cedec1d47f"
+  },
+  "60g": {
+   "status": "200",
+   "url": "https://huggingface.co/api/models?search=YourMT3",
+   "digest": "d8f614474aaf828a0fe3871f9e14899ea03b7fbc24f716d0478465094f267d85"
+  },
+  "60h": {
+   "status": "200",
+   "url": "https://huggingface.co/api/models?search=drum-transcription",
+   "digest": "64ca4092305a46cf862ac19ae5183155a298abb7790eed2a267146de31c68bce"
+  },
+  "60i": {
+   "status": "200",
+   "url": "https://huggingface.co/api/models?search=instrument-detection",
+   "digest": "2662136a4bc44bbcf34987bebf1e6268dd7850ed5036f8fa7506a9e5eba64af8"
+  },
+  "60j": {
+   "status": "200",
+   "url": "https://huggingface.co/api/models?search=instrument-classification",
+   "digest": "4b2b4e8d1a80fb10a92d93c9497d3f02956a504132ce1d6b4198b1d285b67362"
+  },
+  "60k": {
+   "status": "200",
+   "url": "https://huggingface.co/api/models?search=music-source-separation",
+   "digest": "5386acea3a150cce76bee19097557814d3354ca6b7e0a751a534259e78652064"
+  },
+  "60l": {
+   "status": "200",
+   "url": "https://huggingface.co/api/models?search=audio-int8",
+   "digest": "a9fc6018ff858030889e562dd73c92c1891e4dcfb2aa553c416a30fd067af783"
+  },
+  "60m": {
+   "status": "404",
+   "url": "https://github.com/kkoutini/EfficientAT",
+   "digest": null
+  },
+  "60n": {
+   "status": "200",
+   "url": "https://github.com/fschmid56/EfficientAT",
+   "digest": "7fcc69468157702e84767d97de7a44e6e3096c17ef72b9bc6a1b3dedcf7be644"
+  },
+  "61a": {
+   "status": "200",
+   "url": "https://ismir2026.ismir.net/accepted-papers",
+   "digest": "030a0c25422fabb6778e6585683dbd52554f3e573f429353f73ede22a3f4d7e6"
+  },
+  "61b": {
+   "status": "404",
+   "url": "https://ismir2025.ismir.net/accepted-papers",
+   "digest": null
+  },
+  "61c": {
+   "status": "200",
+   "url": "https://ismir2024.ismir.net/accepted-papers",
+   "digest": "4a3a4e56c87e5613ed45d46e416c913a84d6cd39c1d7a7e422c86630176a4707"
+  },
+  "61d": {
+   "status": "200",
+   "url": "https://2026.ieeeicassp.org/technical-program/",
+   "digest": "f434ed10b3ff6498615f6b4e6e8682b2257b0f073fd4d73a744a7ede6d2e077d"
+  },
+  "61e": {
+   "status": "404",
+   "url": "https://2025.ieeeicassp.org/technical-program/",
+   "digest": null
+  },
+  "61f": {
+   "status": "200",
+   "url": "https://ismir2026program.ismir.net/",
+   "digest": "ae67c3e49cf34f4d7a6bd07072fae74f7f72d9be55dc519b24afbf9ae564b34f"
+  },
+  "61g": {
+   "status": "404",
+   "url": "https://archives.ismir.net/ismir2018/paper/000236.pdf",
+   "digest": null
+  },
+  "61h": {
+   "status": "404",
+   "url": "https://www.ismir.net/resources/proceedings/",
+   "digest": null
+  },
+  "61i": {
+   "status": "200",
+   "url": "https://ismir2025program.ismir.net/",
+   "digest": "f41d51d6ae1b49f401ee0826ce5730ea26c1f531e3ffc391a6a321e013f390a4"
+  },
+  "61j": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/2026-10?show=2000",
+   "digest": "5aa171dcf51667beb5306bdf9de0a3b3961c427204b2a75906d7a52f4d4b8948"
+  },
+  "61k": {
+   "status": "200",
+   "url": "https://arxiv.org/list/eess.AS/2026-10?show=2000",
+   "digest": "349d61f43079446a690a1a3ccd0e2469ca0a0b7024fc54bc2927075a52c1ed75"
+  },
+  "62a": {
+   "status": "200",
+   "url": "https://www.ubisoft.com/sitemap.xml",
+   "digest": "96d8374253e83135ec79963b6f1fa245b152a5c0897a04074ddffeae0eff0cca"
+  },
+  "62b": {
+   "status": "000",
+   "url": "https://www.gillian-smith.net/",
+   "digest": null
+  },
+  "62c": {
+   "status": "000",
+   "url": "https://sokath.com/",
+   "digest": null
+  },
+  "62d": {
+   "status": "503",
+   "url": "https://www.fdg2009.org/",
+   "digest": null
+  },
+  "62e": {
+   "status": "302",
+   "url": "https://doi.org/10.1109/TCIAIG.2011.2159716",
+   "digest": null
+  },
+  "62f": {
+   "status": "403",
+   "url": "https://dl.acm.org/doi/10.1145/1536513.1536548",
+   "digest": null
+  },
+  "62g": {
+   "status": "200",
+   "url": "https://pcgbook.com/",
+   "digest": "44894d1f7c1b929968877ea70e52282c04b05531340752240add65273a98f434"
+  },
+  "62h": {
+   "status": "200",
+   "url": "https://adamsmith.as/",
+   "digest": "b84dd2b6239054ebed5e55c0b2aee3952650e852dd74219b419414ba4a832580"
+  },
+  "62i": {
+   "status": "000",
+   "url": "https://www.smithies.me.uk/",
+   "digest": null
+  },
+  "62j": {
+   "status": "200",
+   "url": "https://ojs.aaai.org/index.php/AIIDE/article/view/12383",
+   "digest": "509b371eb81bbd455ad695afb57c7dc1c6099cb8fa9ccbf1b846371686deaba6"
+  },
+  "62k": {
+   "status": "404",
+   "url": "https://www.gameaipro.com/GameAIPro/GameAIPro_Chapter55_Procedural_Content_Generation_for_Platformers.pdf",
+   "digest": null
+  },
+  "63a": {
+   "status": "200",
+   "url": "https://api.github.com/search/repositories?q=instrument+conditioned+multipitch&sort=updated&per_page=8",
+   "digest": "08c082fdf7ca87ba911a2aabb0f0cf2d3e482a6feeaac9713e4578c20b2600b2"
+  },
+  "63b": {
+   "status": "200",
+   "url": "https://api.github.com/search/repositories?q=instrument+recognition+audio+polyphonic&sort=updated&per_page=8",
+   "digest": "0ca6f88e03842876e18c726657d39d33d35bb23e60eeeaef2c2765a4934ef3b9"
+  },
+  "63c": {
+   "status": "200",
+   "url": "https://api.github.com/search/repositories?q=automatic+drum+transcription&sort=updated&per_page=8",
+   "digest": "8e449b10b6963c667f89b9b93c042b71c9fbe581b55c55695928bb843473dbbe"
+  },
+  "63d": {
+   "status": "200",
+   "url": "https://api.github.com/search/repositories?q=predominant+melody+estimation&sort=updated&per_page=8",
+   "digest": "08c082fdf7ca87ba911a2aabb0f0cf2d3e482a6feeaac9713e4578c20b2600b2"
+  },
+  "63e": {
+   "status": "200",
+   "url": "https://api.github.com/search/repositories?q=lightweight+music+source+separation&sort=updated&per_page=8",
+   "digest": "d2e225ca8bfb4e902cc558d3f80cd738a0068239faf9679bfcc74c6cc4ac8e5a"
+  },
+  "63f": {
+   "status": "200",
+   "url": "https://api.github.com/search/repositories?q=audio+tagging+quantization&sort=updated&per_page=8",
+   "digest": "34252dce6890c3bf98d4c5cb114ecd8b8e31bf72ea5369f2dc13483d2ba1a459"
+  },
+  "63g": {
+   "status": "200",
+   "url": "https://api.github.com/search/repositories?q=music+analysis+wasm&sort=updated&per_page=8",
+   "digest": "efb269de8ae2cd65a7c6b2040739d43c987b3ebcbab68e05cd5574f6eb4d8af2"
+  },
+  "63h": {
+   "status": "200",
+   "url": "https://api.github.com/search/repositories?q=instrument+activity+detection&sort=updated&per_page=8",
+   "digest": "81bbd6e00af766dd140201723bef2ba2752a8c17ca4bd81c84a7fb1a24d55f1c"
+  },
+  "64a": {
+   "status": "200",
+   "url": "https://huggingface.co/mimbres/YourMT3",
+   "digest": "acfe14dad1a790aaa530306f19507c59eee16c7377ee7bc2843ff38b61dcc817"
+  },
+  "64b": {
+   "status": "200",
+   "url": "https://huggingface.co/dima806/musical_instrument_detection",
+   "digest": "d9e8a0d84db15a4f654b49defa6b7a52590784874f6b5aaca18b8731ef5eacc5"
+  },
+  "64c": {
+   "status": "200",
+   "url": "https://huggingface.co/Mightypeacock/drum-transcription-wavlm",
+   "digest": "b60cba721323de447ee6e9f866ace4287009aa1ecd980f2d9281f247f027ebd2"
+  },
+  "64d": {
+   "status": "200",
+   "url": "https://huggingface.co/adarshrkumar/musical-instrument-detection-onnx",
+   "digest": "5c9b57e1809dc530ba63fe20cd887459d7bb20ea249eea6d29dce23bdd39c5a3"
+  },
+  "64e": {
+   "status": "200",
+   "url": "https://huggingface.co/api/models?search=predominant-melody",
+   "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "64f": {
+   "status": "200",
+   "url": "https://huggingface.co/api/models?search=multipitch",
+   "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "64g": {
+   "status": "200",
+   "url": "https://huggingface.co/api/models?search=instrumentation",
+   "digest": "0e70943d6e602d8b25fa5fe25ec89de54a73ed8bf628976439bb7942a1a877ba"
+  },
+  "64h": {
+   "status": "200",
+   "url": "https://huggingface.co/api/models?search=music-tagging",
+   "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "64i": {
+   "status": "200",
+   "url": "https://huggingface.co/api/models?search=automatic-drum",
+   "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "64j": {
+   "status": "200",
+   "url": "https://huggingface.co/api/models?search=music-source",
+   "digest": "fd3380f1abd7327170a48c9be10e38ab28b0904dec94e629318e4f38777a6ec7"
+  },
+  "64k": {
+   "status": "200",
+   "url": "https://huggingface.co/api/models?search=efficientat",
+   "digest": "657005a6e835f4faa90acbd15b737f71b910e8dd734a9432676367fb803dcddb"
+  },
+  "65a": {
+   "status": "200",
+   "url": "https://www.ubisoft.com/sitemap/rocksmith/plus/sitemap.xml",
+   "digest": "102ca543cfaeee98de33923f66f24f5601ea259a3e7022d78404897218afabe5"
+  },
+  "65b": {
+   "status": "200",
+   "url": "https://www.cmsworkshops.com/ICASSP2026/technical_program.php?bare",
+   "digest": "beeb0cb3acf89d581dffb58753117abd606c42b3767d2d207474252edc1d9271"
+  },
+  "65c": {
+   "status": "404",
+   "url": "https://www.cmsworkshops.com/ICASSP2025/technical_program.php",
+   "digest": null
+  },
+  "65d": {
+   "status": "200",
+   "url": "https://www.cmsworkshops.com/ICASSP2024/technical_program.php",
+   "digest": "ff02be2af7d9b5667dbeec7f335d73ff45ae52464f85f3baf3bdbbbc46a3718e"
+  },
+  "65e": {
+   "status": "200",
+   "url": "https://ismir2026program.ismir.net/papers.html",
+   "digest": "eda2b63c2c6670722f2ce5bca1954396cedc9ca98bb1cae0d55060d0c6dc52ab"
+  },
+  "65f": {
+   "status": "200",
+   "url": "https://ismir2025program.ismir.net/papers.html",
+   "digest": "26345bbd7cd5134d95851a7fc2a0630eff6069ce31f538345638714700eccc4f"
+  },
+  "65g": {
+   "status": "200",
+   "url": "https://ismir2024program.ismir.net/papers.html",
+   "digest": "091e404026ce7dba8e1b49b77688f2a95cf86d930c3bae50ba2badf9080a8eb8"
+  },
+  "65h": {
+   "status": "200",
+   "url": "https://2025.ieeeicassp.org/program-at-a-glance/",
+   "digest": "786579111dc684d5882d9f4729c0226d5c3b4e5bdd4b1c4c68bbb40a4d146cd2"
+  },
+  "65i": {
+   "status": "200",
+   "url": "https://www.wpi.edu/people/faculty/gmsmith",
+   "digest": "2215255e9dc825fc7052b16a7be3783f0d6a06c35996bb2961c055e2e739758c"
+  },
+  "65j": {
+   "status": "301",
+   "url": "https://pcgbook.com/wp-content/uploads/chapter04.pdf",
+   "digest": null
+  },
+  "65k": {
+   "status": "200",
+   "url": "https://api.crossref.org/works/10.1145/1536513.1536548",
+   "digest": "429fbdd6c045fcb83d2938dae875478775fb961fb5b55242d82d3b6b72dca35f"
+  },
+  "65l": {
+   "status": "200",
+   "url": "https://api.crossref.org/works/10.1109/tciaig.2011.2159716",
+   "digest": "55f3cd274b0620bc026e84c918538472756d0973225eee102fe44ee065302d5b"
+  },
+  "65m": {
+   "status": "200",
+   "url": "https://api.openalex.org/works/https://doi.org/10.1109/tciaig.2011.2159716",
+   "digest": "c3b1095a4ce6b85cc878f54c1d4830cd2a19475f88ddab6918df07c1553d596d"
+  },
+  "65n": {
+   "status": "200",
+   "url": "https://www.bing.com/search?q=Launchpad+Rhythm+Based+Procedural+Level+Generation+Gillian+Smith+PDF",
+   "digest": "e56b4196390ac032a347a88fecd502639a13c88a58bd997d60296fa3e9e43b65"
+  },
+  "65o": {
+   "status": "200",
+   "url": "https://api.crossref.org/works?query.bibliographic=Launchpad%20a%20rhythm-based%20level%20generator&rows=3",
+   "digest": "9713a07e76205c56987f88fda9e858e1615cfb1a721d9fd6b5bc3f358f448a94"
+  },
+  "66a": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2610.03656.pdf",
+   "digest": "2a672f24f2517689c448d978441dc2c0ee26db52916d9edc6ceb191f55560a6b"
+  },
+  "66b": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2610.14955.pdf",
+   "digest": "a892538eab0d2f68a0f5d07247ce89f6213991ed0a64b305a6468b9a720d9663"
+  },
+  "66c": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2610.22535.pdf",
+   "digest": "fb3b8f973690d9f686a06b10e15dee1399ee195270db0d508d58f56f339f290e"
+  },
+  "66d": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2610.33113.pdf",
+   "digest": "eb5f55c20527ff83e89880a57c83db362e60c6a70e3ebf416330df0b1a513b5c"
+  },
+  "66e": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2610.11197.pdf",
+   "digest": "ab159da67baaaf0de52c93f93440f5ab08cf038e82b637058e44afb961431da0"
+  },
+  "66f": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2612.08680.pdf",
+   "digest": "2b5b3d8eb3489936d74aade77eba748edc1706ee46250eae7bbd2045ed8190ed"
+  },
+  "66g": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2607.12857.pdf",
+   "digest": "402f1856b48ad93a56c66151d474c1abebdef7d3606c07d115d4e072b515cc7f"
+  },
+  "67a": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/2026-12?show=2000",
+   "digest": "6d0925bda84b510c36dee434e2d56397c10df607f2b93bcefe0aaf2af69a3d7e"
+  },
+  "67b": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/2026-11?show=2000",
+   "digest": "5f683af4ddd7c42135495d379676fba07b7aac326e9f126e9b33725e16e0583d"
+  },
+  "67c": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/2026-09?show=2000",
+   "digest": "3323ab64105dce905ee16d7254d49e4a781f12067bcabfb2a0ada63473daf38a"
+  },
+  "67d": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/2026-08?show=2000",
+   "digest": "9b55ea43b4dcc704d80f147199063c8590a4f978aa10516d966051fd4ff88aa2"
+  },
+  "67e": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/2026-07?show=2000",
+   "digest": "f33c9fa90e2c7f4fa5abe8032eacd034347191b7fdec4e03875624585d98c289"
+  },
+  "67f": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/2026-06?show=2000",
+   "digest": "38557611c2e5dead21ad937aae7279bf4401de3e4fece04b5037afc461bb6763"
+  },
+  "67g": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/2026-05?show=2000",
+   "digest": "0a9446cb9f0f4bbca9208e6c71a584b6a005f35b86396ced55036a4522fb6b35"
+  },
+  "67h": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/2026-04?show=2000",
+   "digest": "31f552bc797e6f184186b52d9b1b7b157e6b77f8b90b8db4fe3cbabfb86e937a"
+  },
+  "67i": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/2026-03?show=2000",
+   "digest": "b24b225e3be570d53545e77729a9d224ba94f93c33741dbf7adf06528239630a"
+  },
+  "67j": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/2026-02?show=2000",
+   "digest": "dc3df436c7dc130288d0a3331a38d4edbdf01c566e42f9a307cc77f48025f700"
+  },
+  "67k": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/2026-01?show=2000",
+   "digest": "875a62763a61c33b1c63aebb4984b6d89e8b03471eb2216f2cd367a76c0c5c62"
+  },
+  "67l": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/2025-11?show=2000",
+   "digest": "39dadac3de80bc2e38c5fbd5adaba44886b7556cfbaabe4a00db304c91efdc6b"
+  },
+  "67m": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/2025-10?show=2000",
+   "digest": "926b42db71959e36252807462a028eca65b6b5be69623a87287b92e6e18efe0a"
+  },
+  "67n": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/2025-09?show=2000",
+   "digest": "7c411afc13acdd01ad0f3de2de137cc5fbca52d83624073a09fcc4f0eb795169"
+  },
+  "68a": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2606.01460.pdf",
+   "digest": "1a02ad7b4712cf5899afc1e8710573db7da8e5f76e04ee54837b9bd400ae5adb"
+  },
+  "68b": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2601.09520.pdf",
+   "digest": "10761804b1f70f929436d56ddf064cfbe921a1614db1dede7cb67c74c7a4493d"
+  },
+  "68c": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2510.06785.pdf",
+   "digest": "0fc45447dd5d79c197de833f4b3903df06cce008d01e28fb643ede5ef4e75504"
+  },
+  "68d": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2609.04224.pdf",
+   "digest": "d8a82302c0e9de80268c143b94e07e352364defb7276e299eadd9f4770142839"
+  },
+  "68e": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2609.12201.pdf",
+   "digest": "3191a1c5840ed7cb7dbaa7ab57ca6ddb4c228baf0409c5e975cd74800029ab9d"
+  },
+  "68f": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2609.04640.pdf",
+   "digest": "c300066ce2eeef4ff59a8a72bbab563ba9be8ab5c99b5a77e4e96f2b11cee0c0"
+  },
+  "68g": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2509.24853.pdf",
+   "digest": "1b4aef22038d41a704be01762bab0c44477b1e4532ecea558dfb08cfbef360df"
+  },
+  "68h": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2608.01093.pdf",
+   "digest": "556b7665774b1d1504207762147d06a79559616e35b9e672f054639d912c0ecc"
+  },
+  "68i": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2511.13146.pdf",
+   "digest": "3004dcb0ee766d2487cb3854bcff83233174778f41160a98808a1c658c0c8716"
+  },
+  "68j": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2601.11768.pdf",
+   "digest": "0627f884756da886fa7b6d485041048e3dc2437fe75e48581e6203a2363081bf"
+  },
+  "69a": {
+   "status": "200",
+   "url": "https://www.ubisoft.com/en-us/game/rocksmith/plus/news-updates/1Zcwvdcw0IwhBEYoCGCQtt/rocksmith-dev-diary-february-2022-audio-updates",
+   "digest": "c81836403ade9a29f0d83a305eeca5129b7e4099e5c1db34d1da907beb56f72a"
+  },
+  "69b": {
+   "status": "200",
+   "url": "https://www.ubisoft.com/en-us/game/rocksmith/plus/news-updates/49EG2FpjSvQSH2CXb0ySk3/rocksmith-dev-diary-march-2022-chord-charts-archi",
+   "digest": "0ae5c0f7e3352c629d39667d0fe790efa59c795f621440a412b2033ffd79144e"
+  },
+  "69c": {
+   "status": "200",
+   "url": "https://www.ubisoft.com/en-us/game/rocksmith/plus/news-updates/1R73uTJE3SninROom780EG/rocksmith-dev-diary-july-2021",
+   "digest": "15deeae8ec5331c9d913c85ad244e7ee298d52b2aa4f980ede91a997d921a2bf"
+  },
+  "69d": {
+   "status": "200",
+   "url": "https://api.openalex.org/works/https://doi.org/10.1109/tciaig.2010.2095855",
+   "digest": "c8a427fde7f81b32c9a28317b5fdd51b4e33f2205e662470ffe10a99c5fc6a2a"
+  },
+  "69e": {
+   "status": "200",
+   "url": "https://api.crossref.org/works/10.1109/tciaig.2010.2095855",
+   "digest": "bdfeb51aab53bd4435cfe3c5a157a72c265e5c5b592d05c8b217137d752fbc2b"
+  },
+  "69f": {
+   "status": "202",
+   "url": "https://ieeexplore.ieee.org/document/5689042",
+   "digest": null
+  },
+  "69g": {
+   "status": "200",
+   "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/TCIAIG.2011.2159716?fields=title,abstract,openAccessPdf",
+   "digest": "1aaba0e4889bcb78e99117e0c7b8014cafa7fb774685281d3161808d92ae325b"
+  },
+  "69h": {
+   "status": "200",
+   "url": "https://api.openalex.org/works/https://doi.org/10.1145/1536513.1536548",
+   "digest": "b8fceacd6dcc56c771a1100181afb4894bb0676a8f312e0996951b4bc4a929d9"
+  },
+  "69i": {
+   "status": "301",
+   "url": "https://pcgbook.com/wp-content/uploads/chapter03.pdf",
+   "digest": null
+  },
+  "70a": {
+   "status": "200",
+   "url": "https://www.cmsworkshops.com/ICASSP2026/view_session.php?SessionID=1308",
+   "digest": "988b03eb9c2484bbc568c72b050bf7ca028718dd5ee06f1ce2ac7956906826fa"
+  },
+  "70b": {
+   "status": "200",
+   "url": "https://www.cmsworkshops.com/ICASSP2026/view_session.php?SessionID=1311",
+   "digest": "ffeac3087a3ea29b59b1858299a24f5b689ddb18f9052492858bb24b5a3d3756"
+  },
+  "70c": {
+   "status": "200",
+   "url": "https://www.cmsworkshops.com/ICASSP2026/view_session.php?SessionID=1286",
+   "digest": "5af290e434a7152069e34368bbb889b5bf9013638ad5f54e9c4e96a97cc609ae"
+  },
+  "70d": {
+   "status": "200",
+   "url": "https://www.cmsworkshops.com/ICASSP2026/view_session.php?SessionID=1478",
+   "digest": "9fb4f49478656168be0854d4504a251fdcdbb006913c03f76e01e9d4cbdba2ae"
+  },
+  "70e": {
+   "status": "200",
+   "url": "https://www.cmsworkshops.com/ICASSP2026/view_session.php?SessionID=1287",
+   "digest": "2fae531f52dc9fe5a00c7f75263932279f3fd918e70a1e36b602c72a10418425"
+  },
+  "70f": {
+   "status": "200",
+   "url": "https://www.cmsworkshops.com/ICASSP2024/view_session.php?SessionID=1017",
+   "digest": "efc8c14d4e5976a4b4e3c5796c1fa73178db9e96a60414a8f8391d3bdc251a92"
+  },
+  "70g": {
+   "status": "200",
+   "url": "https://www.cmsworkshops.com/ICASSP2024/view_session.php?SessionID=1007",
+   "digest": "2ae49e374714c7043abb0ac8ace3c8676d71274b1d1e4bf5637b2a1269a9a546"
+  },
+  "70h": {
+   "status": "200",
+   "url": "https://ismir2026program.ismir.net/static/js/papers.js",
+   "digest": "3af2ff316098c6ae5117ad56661045220e0b947e51d884e1a4234b4ff956c05b"
+  },
+  "70i": {
+   "status": "200",
+   "url": "https://ismir2025program.ismir.net/static/js/papers.js",
+   "digest": "f7bc58d9a2abdeecb45c22d8773bf17f08601b0f24f33cf7b2aea108e5a72cd9"
+  },
+  "70j": {
+   "status": "404",
+   "url": "https://ismir2024program.ismir.net/static/js/papers.js",
+   "digest": null
+  },
+  "71a": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/2025-08?show=2000",
+   "digest": "37f95a23d7435b8679b23f1db36be7ed7bd21b65ddd678a03b0274d3a05f42f4"
+  },
+  "71b": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/2025-07?show=2000",
+   "digest": "eccefcd03bd046ac7e90d5d2404f506d8ca77f0aa281940f1bbbd85b1d3dc45d"
+  },
+  "71c": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/2025-06?show=2000",
+   "digest": "0cce036e9fed3bde4e08b25280c0424f94ddcc15ef35646b555cd64e70b095ac"
+  },
+  "71d": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/2025-05?show=2000",
+   "digest": "d192f6fefacec52c9eddaeda5a776b4485ecba4fff360f7f42f93057a7058b59"
+  },
+  "71e": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/2025-04?show=2000",
+   "digest": "acf802fc523d8427ab29e1832e8e1ac9254e511087900562ecc7e95ae78b9688"
+  },
+  "71f": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/2025-03?show=2000",
+   "digest": "84b886b2c2f9c74df6f2ffd5f23ea760fdf819365a15e249479e31e6b26898e1"
+  },
+  "71g": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/2025-02?show=2000",
+   "digest": "a1006ec3c6c9977d9fee588fb996de0f0c8985f0d2e6f1a647c7ccd066b90823"
+  },
+  "71h": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/2025-01?show=2000",
+   "digest": "fb9d49b7f0ceb184dfd3d1327415847d0b37921a7633c9d1c4f868486f9df5a1"
+  },
+  "71i": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/2024-12?show=2000",
+   "digest": "8930b86f16a98b4fc550242fde0d557b854f2ca9071ba884e2317f7ec4e4f468"
+  },
+  "71j": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/2024-11?show=2000",
+   "digest": "9af6a3fd3a5a65729a5ccb0571e9cf34dc7823f2295832f84e0cd4aa89a6556c"
+  },
+  "71k": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/2024-10?show=2000",
+   "digest": "009d462cc5f4b6d5429a80788db54b029e1167ea1bb8e3c9e96f52fdacd08d9f"
+  },
+  "71l": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/2024-09?show=2000",
+   "digest": "40728a6280c83dd1c1a037dc34ae01151f4a256f53933599f92dac7dd12df58b"
+  },
+  "71m": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/2024-08?show=2000",
+   "digest": "fea83e1854999e17f9b03ec9be53e844fa7739634e7641fc37c15ef63cbaba82"
+  },
+  "71n": {
+   "status": "200",
+   "url": "https://arxiv.org/list/cs.SD/2024-07?show=2000",
+   "digest": "7faea0568affab4d8e501f419c02c836f0c87ea7b7345a766c68ecd6adc07265"
+  },
+  "72a": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2407.19823.pdf",
+   "digest": "6111a06596d3092b9fa8495a633a88097b46618afb06feb9bc964541a7488aab"
+  },
+  "72b": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2507.12596.pdf",
+   "digest": "e0cf2f747221fbb21b38f5174c9b66728a97f111a47ba264473bbc038d465167"
+  },
+  "72c": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2506.21167.pdf",
+   "digest": "1554979e4d01c82036b1a6486fbbf055ace8b675d661807d9e1f8b4694393068"
+  },
+  "72d": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2506.23371.pdf",
+   "digest": "be727a405cd61886f5ba0745664e0980640bcd4f6ec7f59a1f16c18529d6897e"
+  },
+  "72e": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2505.08681.pdf",
+   "digest": "9fe32c2efbba719d71d8ce7b47a4e8e8cf59f490cf25f266a71e556e569b70c7"
+  },
+  "72f": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2505.13270.pdf",
+   "digest": "011bc5e5806c4b7c288183456ccf48787ad1b8cb86dd66b1931de71cfc74b2f6"
+  },
+  "72g": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2407.18058.pdf",
+   "digest": "879efa2a24a531a36588ecf109537a6938788c0ba6e5a11edeaf3ce03a81ad06"
+  },
+  "72h": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/1712.05877.pdf",
+   "digest": "049f08b194f03bb401e96c841708da3b71ae0924261224bc34444ebdc41ff675"
+  },
+  "72i": {
+   "status": "200",
+   "url": "https://arxiv.org/pdf/2004.09602.pdf",
+   "digest": "580186d18080859618b6eb001d37fb59577e7ee756749fef37f795096f126852"
+  },
+  "73a": {
+   "status": "200",
+   "url": "https://ismir2026program.ismir.net/papers.json",
+   "digest": "5c4bb1fd24ec0a8f9b82d9870ad3f4f0d39e1dd708e9a4031df03f45f5f93cdf"
+  },
+  "73b": {
+   "status": "200",
+   "url": "https://ismir2025program.ismir.net/papers.json",
+   "digest": "021e30baf60a58ee934201e3ec6e56bd144696fb45a49063288c5c9d1548d330"
+  },
+  "73c": {
+   "status": "200",
+   "url": "https://ismir2024program.ismir.net/papers.json",
+   "digest": "4e746e268710b8543e4833d7d220e4c80eff8c06d8e404f6b922a3ede6aeebe4"
+  },
+  "73d": {
+   "status": "200",
+   "url": "https://www.cmsworkshops.com/ICASSP2026/view_paper.php?PaperNum=12236",
+   "digest": "62b3039a9f1a1c280e5e27eba5d24bec6a8e6af7f5aaa59a8ced77dfefc85973"
+  },
+  "73e": {
+   "status": "200",
+   "url": "https://www.cmsworkshops.com/ICASSP2026/view_paper.php?PaperNum=15030",
+   "digest": "8cb550ea02fea6a04529be42a6b3d3fe9937522239fcbbaf59d4996fb5aa89b6"
+  },
+  "73f": {
+   "status": "200",
+   "url": "https://www.cmsworkshops.com/ICASSP2026/view_paper.php?PaperNum=19053",
+   "digest": "cd92b7bb573c1c07d29734143933533dcfaff90abd4a4e153be6e661f7595764"
+  },
+  "73g": {
+   "status": "200",
+   "url": "https://www.cmsworkshops.com/ICASSP2024/view_paper.php?PaperNum=8273",
+   "digest": "57783727302f39762879627bbf4e006f7efe83555e1ab09215417cdd528b2676"
+  },
+  "73h": {
+   "status": "200",
+   "url": "https://github.com/pier-maker92/ADT_STR",
+   "digest": "3762069a7ad416c0d0b5212eb75bb04ff728df0d6a2d5dcebcfe58b5ae0bb3b7"
+  },
+  "73i": {
+   "status": "200",
+   "url": "https://webassembly.org/features/",
+   "digest": "59d1bb58e7e0a79c2396f6ce348c74a8e693afbe7a3fb23830b9ed30adbaffa1"
+  },
+  "73j": {
+   "status": "200",
+   "url": "https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html",
+   "digest": "104a6b995ac0a5c33ef399adb79294e8c123ca0099e0be43909a3339ff3ae206"
+  },
+  "73k": {
+   "status": "200",
+   "url": "https://www.w3.org/TR/wasm-core/",
+   "digest": "33a794c8d572d33473918ae70f4a354faec23ede5bffdcacb619ec64d4d50bcf"
+  },
+  "73l": {
+   "status": "404",
+   "url": "https://github.com/ircam-ismm/MuScriptor",
+   "digest": null
+  },
+  "73m": {
+   "status": "200",
+   "url": "https://github.com/CPJKU/beat_this",
+   "digest": "67e05a5f53dfcf9ef5fc6e2a383aa3238eda78f054d37c37e0b903c721ebc68d"
+  },
+  "73n": {
+   "status": "200",
+   "url": "https://huggingface.co/api/models?search=MuScriptor",
+   "digest": "4a47ffa78b7de4733d777ea3263a4a36eca0e6daaf10a83b3dfb9db6f1ccad4b"
+  },
+  "73o": {
+   "status": "200",
+   "url": "https://huggingface.co/api/models?search=Harmonica&limit=15",
+   "digest": "536193a6abbb4510a0be1e001dd048bb060919137b023022986513ace8d05cd6"
+  },
+  "73p": {
+   "status": "200",
+   "url": "https://huggingface.co/api/models?search=JIT-MPE",
+   "digest": "0a0e7166b1e84038338dcce7da78f6850d1279536b246b039c581b95e845423a"
+  },
+  "73q": {
+   "status": "200",
+   "url": "https://huggingface.co/api/models?search=timbre-trap",
+   "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "74a": {
+   "status": "200",
+   "url": "https://github.com/Frieve-A/jit-mpe",
+   "digest": "caf67e733c9400640ac209a7f08c16455a562c950bf2067491c2c8b2537d2b89"
+  },
+  "74b": {
+   "status": "200",
+   "url": "https://raw.githubusercontent.com/Frieve-A/jit-mpe/main/LICENSE",
+   "digest": "f286d8a2d9ddde223d3aba5c6a689e662d65616d52aa619a81ea86c8f0f52753"
+  },
+  "74c": {
+   "status": "200",
+   "url": "https://huggingface.co/Frieve-A/jit-mpe",
+   "digest": "65245e390e4c7fd77631a08bb1810ae32b81aea809b3713746b9e1a158b47c30"
+  },
+  "74d": {
+   "status": "200",
+   "url": "https://huggingface.co/api/models/Frieve-A/jit-mpe",
+   "digest": "dca13100d41006bcb050c3cea04c57aa96aca695a9447fe6fe42b1bb8dbe606e"
+  },
+  "74e": {
+   "status": "200",
+   "url": "https://api.github.com/repos/Frieve-A/jit-mpe/git/trees/main?recursive=1",
+   "digest": "d0770a5e3ff1eea104a73348291e0f83c37bcc93bdd024f702e35fa8b09af2fd"
+  },
+  "74f": {
+   "status": "200",
+   "url": "https://huggingface.co/MuScriptor/muscriptor-small",
+   "digest": "099e4c8c4fa6b715636ab4c8d28447da5647a97bccd59a2035dad09a91109af3"
+  },
+  "74g": {
+   "status": "200",
+   "url": "https://huggingface.co/api/models/mimbres/YourMT3",
+   "digest": "1f7a33ba04d0d3ba1314ba082c7c0f22f73aaeda8c693b2b6d8c8ccc293c2240"
+  },
+  "74h": {
+   "status": "200",
+   "url": "https://github.com/Haiwen-Xia/randomscore-amt",
+   "digest": "bb36c33097f5df28d3756bb4ad6bc34b6f51d48810c6329489e9b12e97f8b90d"
+  },
+  "74i": {
+   "status": "200",
+   "url": "https://github.com/Sonata165/LeadInstrumentDetection/blob/main/LICENSE",
+   "digest": "62139824215de0c3568e72b55ce589a3ad339de48422e8867d7b75ccd560eddb"
+  },
+  "74j": {
+   "status": "404",
+   "url": "https://raw.githubusercontent.com/KinWaiCheuk/Jointist/main/LICENSE",
+   "digest": null
+  },
+  "74k": {
+   "status": "200",
+   "url": "https://huggingface.co/api/models?search=JDC-vocal",
+   "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "74l": {
+   "status": "200",
+   "url": "https://huggingface.co/api/models?search=music-tagging-transformer",
+   "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "75a": {
+   "status": "200",
+   "url": "https://archives.ismir.net/ismir2026/paper/000006.pdf",
+   "digest": "a3228bfa3fb2389a97434e3326d0d4f7bd90e1d24295f2f9aa0ea7693f3b57e2"
+  },
+  "75b": {
+   "status": "200",
+   "url": "https://archives.ismir.net/ismir2026/paper/000124.pdf",
+   "digest": "1f43a79040a86c821c9faf25e8cd1cfc193bee2aa0601b7705a29d7fe526eb7e"
+  },
+  "75c": {
+   "status": "200",
+   "url": "https://archives.ismir.net/ismir2026/paper/000029.pdf",
+   "digest": "bcaae59fda325f2f62c103745e14dfd286b473b6daf2f1aea4472950bac552c8"
+  },
+  "75d": {
+   "status": "200",
+   "url": "https://archives.ismir.net/ismir2026/paper/000073.pdf",
+   "digest": "8addba09f66905d4316a662581f4788d18e01dff228eaf736a594bd0e18b2962"
+  },
+  "75e": {
+   "status": "202",
+   "url": "https://www.cmsworkshops.com/ICASSP2026/goto_manuscript.php?pn=15030",
+   "digest": null
+  },
+  "75f": {
+   "status": "202",
+   "url": "https://www.cmsworkshops.com/ICASSP2026/goto_manuscript.php?pn=12236",
+   "digest": null
+  },
+  "75g": {
+   "status": "202",
+   "url": "https://www.cmsworkshops.com/ICASSP2024/goto_manuscript.php?pn=8273",
+   "digest": null
+  },
+  "75h": {
+   "status": "200",
+   "url": "https://developers.google.com/optimization/cp",
+   "digest": "3b61ec4fac962f0a1e8bc2fce8bf3d95a5da40261f41e7084a4d9781993ae229"
+  },
+  "75i": {
+   "status": "404",
+   "url": "https://www.microsoft.com/en-us/research/publication/quantization-and-training-of-neural-networks-for-efficient-integer-arithmetic-only-inference/",
+   "digest": null
+  },
+  "75j": {
+   "status": "200",
+   "url": "https://onnxruntime.ai/docs/get-started/with-javascript/web.html",
+   "digest": "fd9a9b2a4d0702f0e50a2812b3121d0521b2d574b7f1c50c2e3e341a2baea48a"
+  },
+  "75k": {
+   "status": "000",
+   "url": "https://xnnpack.ai/",
+   "digest": null
+  },
+  "75l": {
+   "status": "200",
+   "url": "https://v8.dev/features/simd",
+   "digest": "18321fea78b31ae088670135f10f3f36bbc4a7c866fd906a2319fcaa9e3e58a2"
+  },
+  "75m": {
+   "status": "404",
+   "url": "https://developer.chrome.com/blog/webassembly-simd/",
+   "digest": null
+  },
+  "76a": {
+   "status": "200",
+   "url": "https://raw.githubusercontent.com/Frieve-A/jit-mpe/08bbd5acbb223962895f847a86c2d47a36179896/THIRD_PARTY.md",
+   "digest": "bb0b57a698d572aad6483dede2665646da8d6aa98759af10f97517ea7b02a87a"
+  },
+  "76b": {
+   "status": "200",
+   "url": "https://raw.githubusercontent.com/Frieve-A/jit-mpe/08bbd5acbb223962895f847a86c2d47a36179896/jit_mpe/infer.py",
+   "digest": "d4355124e2f2fd77108657407866a94b86a85e30d3eb4e7113977e8e0e6f6959"
+  },
+  "76c": {
+   "status": "200",
+   "url": "https://raw.githubusercontent.com/Frieve-A/jit-mpe/08bbd5acbb223962895f847a86c2d47a36179896/jit_mpe/frontend.py",
+   "digest": "88a0dde916af3d6a1394f67cefde4a3250f41ce35af5e7d325d9b00efd901bcd"
+  },
+  "76d": {
+   "status": "200",
+   "url": "https://raw.githubusercontent.com/Frieve-A/jit-mpe/08bbd5acbb223962895f847a86c2d47a36179896/jit_mpe/models.py",
+   "digest": "5532357a89c113fc2896ba4a1800d38c048e1e0b3503667f5d037ace25f3dd5a"
+  },
+  "76e": {
+   "status": "200",
+   "url": "https://raw.githubusercontent.com/Frieve-A/jit-mpe/08bbd5acbb223962895f847a86c2d47a36179896/jit_mpe/weights.py",
+   "digest": "6942b25ba4650603837e26b10c012a004768ca5a35d67ad8c7bbf54511dab012"
+  },
+  "76f": {
+   "status": "200",
+   "url": "https://raw.githubusercontent.com/Frieve-A/jit-mpe/08bbd5acbb223962895f847a86c2d47a36179896/jit_mpe/calibrate.py",
+   "digest": "1e6a4f7b834c5838ace66b0786ee49b8b8e560cc284aacf63cd5771632f6249f"
+  },
+  "76g": {
+   "status": "200",
+   "url": "https://raw.githubusercontent.com/Frieve-A/jit-mpe/08bbd5acbb223962895f847a86c2d47a36179896/jit_mpe/data/splits.py",
+   "digest": "28ce0fb9b2b17bc1011b2e5d031f96ea8f7500fc92d16112f27834e7c63d31ab"
+  },
+  "76h": {
+   "status": "404",
+   "url": "https://raw.githubusercontent.com/Frieve-A/jit-mpe/08bbd5acbb223962895f847a86c2d47a36179896/configs/S.json",
+   "digest": null
+  },
+  "77a": {
+   "status": "200",
+   "url": "https://huggingface.co/Frieve-A/jit-mpe/resolve/00940a9dd2aeeec362d2e0a467d846ae54f6dfca/release-manifest.json",
+   "digest": "210fe4cd8fe9fbfd1f157505c063be14b5742502657b5e4ddf343ff8c0139059"
+  },
+  "77b": {
+   "status": "200",
+   "url": "https://huggingface.co/Frieve-A/jit-mpe/resolve/00940a9dd2aeeec362d2e0a467d846ae54f6dfca/weights/S-s1.calibration.json",
+   "digest": "13375e7be57c5e7fe26e22fb6829daa101fdc013645a9bc1fdade95bd069b749"
+  },
+  "77c": {
+   "status": "200",
+   "url": "https://huggingface.co/Frieve-A/jit-mpe/resolve/00940a9dd2aeeec362d2e0a467d846ae54f6dfca/configs/S.json",
+   "digest": "d81bcc68b98c41343a0c74cf6e78853d7578aa06e2d59338fadef7a40a790134"
+  },
+  "77d": {
+   "status": "200",
+   "url": "https://huggingface.co/Frieve-A/jit-mpe/resolve/00940a9dd2aeeec362d2e0a467d846ae54f6dfca/THIRD_PARTY.md",
+   "digest": "bb0b57a698d572aad6483dede2665646da8d6aa98759af10f97517ea7b02a87a"
+  },
+  "78a": {
+   "status": "200",
+   "url": "https://raw.githubusercontent.com/Frieve-A/jit-mpe/08bbd5acbb223962895f847a86c2d47a36179896/jit_mpe/eval/deadline.py",
+   "digest": "3f5fc387bf23e7505c27cc6ee64dfcd1b6cf81792716608cd1592a4e2d41aeca"
+  },
+  "78b": {
+   "status": "200",
+   "url": "https://huggingface.co/Frieve-A/jit-mpe/resolve/00940a9dd2aeeec362d2e0a467d846ae54f6dfca/weights/head-selection-s1.json",
+   "digest": "ddaf44d54ec17c502ba10a12e1ab16e691741f504c3d628a4e139e6add67cee9"
+  }
+ }
+}

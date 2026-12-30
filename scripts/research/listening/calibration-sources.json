@@ -1,0 +1,777 @@
+{
+ "version": 1,
+ "license": "CC0-1.0",
+ "source": "https://github.com/sgossner/VSCO-2-CE",
+ "revision": "52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+ "instrument": "Isolated nonmusical calibration sounds. Short single attacks only. No performances or player material.",
+ "authors": "VSCO 2 CE, Sam Gossner and Simon Dalzell. Sample editing by Elan Hickler. FreePats Spanish classical guitar, Roberto.",
+ "guitar": "https://freepats.zenvoid.org/Guitar/SpanishClassicalGuitar/SpanishClassicalGuitar-SFZ+FLAC-20190618.7z",
+ "guitarSHA": "903916921a21662d2237ade7f0e98e55de93cb7b86da219e4e10f4ad385b8f5e",
+ "rows": [
+  {
+   "label": "piano",
+   "fold": "train",
+   "path": "Keys/Upright Nr1/UR1_C1_mf_RR2.wav",
+   "hash": "d61c9698c4c1cf306b7e440ead630a6f3495680e",
+   "size": 3392398,
+   "bytes": 144000,
+   "pcm": "071f3ff42e3d34bc56380a2204b99bbfdaef43a733d1b25eb92810de2f7927b0"
+  },
+  {
+   "label": "piano",
+   "fold": "validation",
+   "path": "Keys/Upright Nr1/UR1_C2_f_RR2.wav",
+   "hash": "d26d4053963aee3b7f44845e2c1e5f4453470179",
+   "size": 3751096,
+   "bytes": 144000,
+   "pcm": "f560541b772fbef7db4fabafcb7435ca593c3cfdbca6fd3fa7b65908eb61f891"
+  },
+  {
+   "label": "piano",
+   "fold": "train",
+   "path": "Keys/Upright Nr1/UR1_C3_f_RR1.wav",
+   "hash": "dacaecf9ac8913b176970684a5767557a4b7adb9",
+   "size": 3518256,
+   "bytes": 144000,
+   "pcm": "22547fc962bf1ee3f20098b916f7eb059996b11cc558ecf385686631d11ebed4"
+  },
+  {
+   "label": "piano",
+   "fold": "train",
+   "path": "Keys/Upright Nr1/UR1_C3_pp_RR2.wav",
+   "hash": "3605a4a7b601c273c6874dcaf4c937f21d66d1a5",
+   "size": 1978814,
+   "bytes": 144000,
+   "pcm": "b25be83aba8841eeb489bb2b68813830ffb290bd85fe0edf93550b8210f5b64b"
+  },
+  {
+   "label": "piano",
+   "fold": "train",
+   "path": "Keys/Upright Nr1/UR1_C4_mf_RR2.wav",
+   "hash": "53c637f052c5b4ddc5d975d494963fbb57b370fb",
+   "size": 2601474,
+   "bytes": 144000,
+   "pcm": "86293c0fff03330a92df52ce8522f32532c2e3f64976ea220e2f42ec9e2dcee0"
+  },
+  {
+   "label": "piano",
+   "fold": "train",
+   "path": "Keys/Upright Nr1/UR1_C5_mf_RR1.wav",
+   "hash": "b0079bd7ec568998e65df839d5387fb56e264b7d",
+   "size": 1905930,
+   "bytes": 144000,
+   "pcm": "2a74af6008273103f42904e5a8c2291a438248c517045fcda2b71c3ecc5cce4b"
+  },
+  {
+   "label": "piano",
+   "fold": "validation",
+   "path": "Keys/Upright Nr1/UR1_C6_f_RR1.wav",
+   "hash": "96a2005cbe74a9ccc5ac6f9ee554c5caeff65041",
+   "size": 1184214,
+   "bytes": 144000,
+   "pcm": "869567b18f6309ec60ef74381d9dc9cf7b979ff113ca3877635e7d9756022160"
+  },
+  {
+   "label": "piano",
+   "fold": "train",
+   "path": "Keys/Upright Nr1/UR1_C6_pp_RR1.wav",
+   "hash": "baaa90c2bb98c0b070013aec41a953803e0adf08",
+   "size": 1019544,
+   "bytes": 144000,
+   "pcm": "1e4634cb052e54c4eb71a89caabd36b0d6523ebaf6d3356d6b21966ba764ccde"
+  },
+  {
+   "label": "piano",
+   "fold": "train",
+   "path": "Keys/Upright Nr1/UR1_C7_mf_RR2.wav",
+   "hash": "b46925ef19ae1cad7e08c4e9970f0fd43795436d",
+   "size": 577034,
+   "bytes": 144000,
+   "pcm": "d6a30555c59df58a4d93d28d5ae44cc6f57a67bfe10bba9ce3268fc0b49f6e7e"
+  },
+  {
+   "label": "piano",
+   "fold": "train",
+   "path": "Keys/Upright Nr1/UR1_G1_mf_RR1.wav",
+   "hash": "1aca0fb64ba6c1bb477f4c46bb3a6dddf84d09f3",
+   "size": 3191510,
+   "bytes": 144000,
+   "pcm": "c4db2e44c59e719e4acbbcad5ba07e892335857093f27aeb4711872eab3e1286"
+  },
+  {
+   "label": "piano",
+   "fold": "train",
+   "path": "Keys/Upright Nr1/UR1_G2_mf_RR1.wav",
+   "hash": "7afcc4d73739bbc52ed313a0f21dae36970039b2",
+   "size": 2429878,
+   "bytes": 144000,
+   "pcm": "af458b42d45d144f389559a104e41d62ccdb863c3afd34ce0ce6bfbe1894872d"
+  },
+  {
+   "label": "piano",
+   "fold": "validation",
+   "path": "Keys/Upright Nr1/UR1_G3_f_RR2.wav",
+   "hash": "dfc30af7005eb230f79ee6552e891dc8f20f5984",
+   "size": 3890306,
+   "bytes": 144000,
+   "pcm": "85d33a68e5ba8f834e860fa7b035a7135dfcd092cf62c938e06b812a8cd16d95"
+  },
+  {
+   "label": "piano",
+   "fold": "train",
+   "path": "Keys/Upright Nr1/UR1_G3_pp_RR2.wav",
+   "hash": "e6e46d7f2408f049be45046a9491533a516440ba",
+   "size": 2436286,
+   "bytes": 144000,
+   "pcm": "c050403ece9a21ae187bb0105ff8e07a0e516ad4355de92db931448a2856e17b"
+  },
+  {
+   "label": "piano",
+   "fold": "train",
+   "path": "Keys/Upright Nr1/UR1_G4_pp_RR1.wav",
+   "hash": "d4f2fb2465ddb686035519575bdd29e684ae40f6",
+   "size": 1840722,
+   "bytes": 144000,
+   "pcm": "e528b4cf4b70210d3d98a22c197a8413a9f05d416e94bb59a43a41622b89c358"
+  },
+  {
+   "label": "piano",
+   "fold": "train",
+   "path": "Keys/Upright Nr1/UR1_G5_mf_RR1.wav",
+   "hash": "b6e139fb26fa6b67ca931c5db8ad60d8beb075a8",
+   "size": 1665486,
+   "bytes": 144000,
+   "pcm": "b37efaf4036f64f79be6af7ff8a25c61083faf8ac5bdc7df020fb530869613ed"
+  },
+  {
+   "label": "piano",
+   "fold": "train",
+   "path": "Keys/Upright Nr1/UR1_G6_f_RR2.wav",
+   "hash": "6a3d8b0c7633c4f44a26b7ee5865bad2b8d10e4b",
+   "size": 786374,
+   "bytes": 144000,
+   "pcm": "9241487936e1606e7b213414f60f735c443856bb2f8bfac80ddeac364215d1d5"
+  },
+  {
+   "label": "piano",
+   "fold": "validation",
+   "path": "Keys/Upright Nr1/UR1_G6_pp_RR2.wav",
+   "hash": "a7c995535d9f2beba953f58272d65c81854c04a4",
+   "size": 547342,
+   "bytes": 144000,
+   "pcm": "d319e497cf9061e6ddbf84b170b0876c3a6ec3b65749e0ca24bafb9730cffdb6"
+  },
+  {
+   "label": "piano",
+   "fold": "train",
+   "path": "Keys/Upright Nr1/UR1_G7_mf_RR2.wav",
+   "hash": "37c98a8cd45ebf13a81453160a42350e6c51ba1a",
+   "size": 446034,
+   "bytes": 119988,
+   "pcm": "72696d9194c1af59ff62e4527339b785c1fab586be8db3acd877dc6ec9260fdd"
+  },
+  {
+   "label": "piano",
+   "fold": "train",
+   "path": "Keys/Upright Piano/Player_dyn1_rr1_004.wav",
+   "hash": "7cb8841df46d247a0ed9a33976277902595359a6",
+   "size": 4128814,
+   "bytes": 144000,
+   "pcm": "b2821c99f7ae44c519f2062607d361aa47a1c93a09ea1ca22612db8b761d5484"
+  },
+  {
+   "label": "piano",
+   "fold": "validation",
+   "path": "Keys/Upright Piano/Player_dyn1_rr1_016.wav",
+   "hash": "480e9d56f8cfaefde9be4a7f9bde2b01ac3d100f",
+   "size": 3546940,
+   "bytes": 144000,
+   "pcm": "0f8873964001f1c0aa3db6c35668290042b5d33b0cfac242df0fac962f64fdce"
+  },
+  {
+   "label": "piano",
+   "fold": "train",
+   "path": "Keys/Upright Piano/Player_dyn1_rr1_026.wav",
+   "hash": "9a6cd6b879752f747e136ee001e7f1b78b40dc9c",
+   "size": 3558112,
+   "bytes": 144000,
+   "pcm": "5a154c0ca101c0c141ea6935c0bf202fbe54fd83980a624266867f420106c1d4"
+  },
+  {
+   "label": "piano",
+   "fold": "train",
+   "path": "Keys/Upright Piano/Player_dyn1_rr1_038.wav",
+   "hash": "18a8573978f46906530206c2b54e35750d007b70",
+   "size": 915352,
+   "bytes": 144000,
+   "pcm": "8bb01a6220d03f3813fdad6cf24d0884f94305a274dd4b8413cecd585f9ac830"
+  },
+  {
+   "label": "piano",
+   "fold": "train",
+   "path": "Keys/Upright Piano/Player_dyn2_rr1_004.wav",
+   "hash": "00abb8cca2df2b97fd3d945c4fdef29259081e17",
+   "size": 5625058,
+   "bytes": 144000,
+   "pcm": "9fd78e10ef378bdc11865588597378fec7b5a1b3c8e48a8eedfb9b0ec42c9c82"
+  },
+  {
+   "label": "piano",
+   "fold": "train",
+   "path": "Keys/Upright Piano/Player_dyn2_rr1_016.wav",
+   "hash": "a2fc6927cb562424c17b213e4cb47353d65e9cc5",
+   "size": 4643212,
+   "bytes": 144000,
+   "pcm": "913bb0d55e3dc2457bb03b6c1781a3aa9c1eae92d0739a0517dd35cfe1e779fc"
+  },
+  {
+   "label": "piano",
+   "fold": "validation",
+   "path": "Keys/Upright Piano/Player_dyn2_rr1_028.wav",
+   "hash": "3a9f1381ca8a1a35ac4acdbf0d954e6aeb507dea",
+   "size": 3008866,
+   "bytes": 144000,
+   "pcm": "041391893db52e36e2f1446d8c1b1e8f0adee9b783edac5b0bc8d369b4d41734"
+  },
+  {
+   "label": "piano",
+   "fold": "train",
+   "path": "Keys/Upright Piano/Player_dyn2_rr1_038.wav",
+   "hash": "8e410d3c45ec1dce8ff6d7ef1ffd4a2640b2a12f",
+   "size": 1425370,
+   "bytes": 144000,
+   "pcm": "56acaa620c95aec3cca6309a6628b6cb2127133a7a13885a4bca7e9f8e5f7403"
+  },
+  {
+   "label": "piano",
+   "fold": "train",
+   "path": "Keys/Upright Piano/Player_dyn3_rr1_004.wav",
+   "hash": "d996ff2f2dca27156d735ff799564caabb742027",
+   "size": 6156106,
+   "bytes": 144000,
+   "pcm": "e8bb0a19c3361d5af45d8d4cc3983153a18dd9e87ea19d686f7ea3fefc9786f2"
+  },
+  {
+   "label": "piano",
+   "fold": "train",
+   "path": "Keys/Upright Piano/Player_dyn3_rr1_018.wav",
+   "hash": "399fff7fadc9ca2c167e09dea39c2af0f8b2c386",
+   "size": 5608348,
+   "bytes": 144000,
+   "pcm": "96a681cfc9efaa076399f15add14e98e4f73b371c67cf3b8d6751b3e123c5912"
+  },
+  {
+   "label": "piano",
+   "fold": "train",
+   "path": "Keys/Upright Piano/Player_dyn3_rr1_028.wav",
+   "hash": "cf1c463a5bcd85150d3ffd737a8a544d0c70c5a8",
+   "size": 2854090,
+   "bytes": 144000,
+   "pcm": "9501853718447a77e3bbd012a727f9f889c602c89f1a32575f771e89efe30363"
+  },
+  {
+   "label": "piano",
+   "fold": "validation",
+   "path": "Keys/Upright Piano/Player_dyn3_rr1_040.wav",
+   "hash": "0b836190186e816eca5c9b0bbc3cdbd3a7fd416e",
+   "size": 725854,
+   "bytes": 131540,
+   "pcm": "8150dcc4ca9c64680dbc7d23bb5dedad7d42924d39eb86a5880b219b2ea79305"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Cello Section/susvib/susvib_A2_v3_1.wav",
+   "hash": "ad696c6ad3cbacb37b6d9cf4f26da4a54521e7ce",
+   "size": 3082676,
+   "bytes": 144000,
+   "pcm": "96d5b2bc709c3f0e4777e2190138fd15a8c2c632db415dc9e0d48ea767a77af0"
+  },
+  {
+   "label": "strings",
+   "fold": "validation",
+   "path": "Strings/Cello Section/susvib/susvib_B3_v3_1.wav",
+   "hash": "3b1685e657db57bd71c979da8c2d9d35d2d0d197",
+   "size": 2865086,
+   "bytes": 144000,
+   "pcm": "f885169698c85350947b7af8ee5878061a5cd7fbcd61ce49800f00784cae9562"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Cello Section/susvib/susvib_C3_v1_1.wav",
+   "hash": "73ccb5dc2cc2a07926a1c41aa3c5621b19f420bf",
+   "size": 2444174,
+   "bytes": 144000,
+   "pcm": "1d54912451587d27db9d475cf412a6c537a08baa14c5419732750e7657e7cf8b"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Cello Section/susvib/susvib_D2_v3_1.wav",
+   "hash": "fdb46242bb68876ad275b9b8ed10c4b8508b9292",
+   "size": 3291368,
+   "bytes": 144000,
+   "pcm": "46563b57d0051747346e0ae3f211191583527b5c3580db5ada2ffa5569bb7b8f"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Cello Section/susvib/susvib_E1_v1_2.wav",
+   "hash": "d5756d400ce67b25c332e04061dd9f32dc89d283",
+   "size": 2439512,
+   "bytes": 144000,
+   "pcm": "d68d9380fa5fa7c22e02ade84ffd1a3a01fbbca1b2069c2ed38884780d13b35c"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Cello Section/susvib/susvib_E3_v3_1.wav",
+   "hash": "7711cb67795d692b0d732eb8fd234c41d5980f42",
+   "size": 3278270,
+   "bytes": 144000,
+   "pcm": "40ab65d773b9c0cbf3502496f6880412328bfdcc07ef5645fc466b7ad6ebd68e"
+  },
+  {
+   "label": "strings",
+   "fold": "validation",
+   "path": "Strings/Cello Section/susvib/susvib_F4_v1_1.wav",
+   "hash": "7f39cccecb392eaa0ff4c94e3607dc2294458a30",
+   "size": 1922948,
+   "bytes": 144000,
+   "pcm": "51e0f7e2cddda4e3477eb509c8a3d78210820f66706ef19e0e97a1553dfbc3d3"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Cello Section/susvib/susvib_G3_v1_1.wav",
+   "hash": "7880157fbb8e57fb0b7a694b8569701bc0d942ea",
+   "size": 2431598,
+   "bytes": 144000,
+   "pcm": "2f167659e75ecedc9c1ddc680804b74000e915e3b23c1b4b39a1f424e19db0ea"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A3_p.wav",
+   "hash": "7122b440f4dbd148a81319fca1d04a550710cef3",
+   "size": 2911130,
+   "bytes": 144000,
+   "pcm": "2a1822ccdb8d6886551a6e3e6eb0e57f10cdb875dc2ffcbca6a316e3c58f764c"
+  },
+  {
+   "label": "strings",
+   "fold": "validation",
+   "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A5_p.wav",
+   "hash": "5eb8185d8ca9b3f34110654c2779e587de513921",
+   "size": 2562122,
+   "bytes": 144000,
+   "pcm": "0d3dc365c8ea0e594a41e5ac26601365d4c4e89665851b99b21d05f50ead7dd7"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C4_f.wav",
+   "hash": "8a700075b7ae2f19c1c56108738324dfba6959e8",
+   "size": 2334170,
+   "bytes": 144000,
+   "pcm": "72fcea1790d4d0353e5cafe9c5b03939750ba875420e9786aad5e18fcd3ff2b5"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C5_p.wav",
+   "hash": "71f0671d77cf8b79ce1a18ba20d9661e24f086fc",
+   "size": 2498790,
+   "bytes": 144000,
+   "pcm": "0e2d4a6fa93a8ab51149e607554cddb8b89abbe1ae7dff655d04d7c3b4b78167"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C7_p.wav",
+   "hash": "bc1f4c13bb7c9693f7c5ef5a44bfe27463aa8cda",
+   "size": 2274706,
+   "bytes": 144000,
+   "pcm": "f0ea79ec279571bb8eecbcb61a6ad3958037803600a18b3940a13a3757483f95"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E5_f.wav",
+   "hash": "269658d510e82345227ac10d22f928cfae428c99",
+   "size": 2365174,
+   "bytes": 144000,
+   "pcm": "23222a2b7f6370cebf94d3c65d215ca8dd598f4464b9892c170d50e5c9e613ac"
+  },
+  {
+   "label": "strings",
+   "fold": "validation",
+   "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E6_p.wav",
+   "hash": "52407eb061956458643424aa623998ee43ce5136",
+   "size": 2514702,
+   "bytes": 144000,
+   "pcm": "909b0769250e80e053a7acca7c96644c61a883067aa6105afcdde03ed48056b8"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G4_p.wav",
+   "hash": "7324564c663bf239802020287c217b27c76b8142",
+   "size": 2594066,
+   "bytes": 144000,
+   "pcm": "641776a4098298ac3b85ac125bf1f424e0735e466fbcad2ed409fc3d4495a838"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G6_f.wav",
+   "hash": "9bd2b0d9d6e5505a0c0ce0722bd10db7913ee97d",
+   "size": 2164026,
+   "bytes": 144000,
+   "pcm": "29682cd6c0cb448d033197b2c1466e3bdf61a68b98f585aa0b002891f1d7d36f"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Viola Section/susvib/ViolaEns_susvib_A3_v2_1.wav",
+   "hash": "b479361fe3bed076db011092b8d48bca54daf83f",
+   "size": 2861282,
+   "bytes": 144000,
+   "pcm": "120e859de1fd62b9daa5b91302d701836fa16851860bd60ce20f14983f585094"
+  },
+  {
+   "label": "strings",
+   "fold": "validation",
+   "path": "Strings/Viola Section/susvib/ViolaEns_susvib_B4_v2_1.wav",
+   "hash": "818ac60340e41f1287024c738d43c5bf3cf7dc9d",
+   "size": 2893766,
+   "bytes": 144000,
+   "pcm": "43db95043e54a2bf553018b385787c16e5a13c90bc6db084de31d77cc0f3e96f"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Viola Section/susvib/ViolaEns_susvib_C4_v2_1.wav",
+   "hash": "4561f010d9b6de44b121246731042d1879d38ab7",
+   "size": 2954936,
+   "bytes": 144000,
+   "pcm": "c9495a208e10ef4fab63040ff4750570839047e3635096878aa43a8cd39b598f"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Viola Section/susvib/ViolaEns_susvib_D3_v2_1.wav",
+   "hash": "2f6d74aa54f4f23889de311ff85d9f704fb600b9",
+   "size": 3596756,
+   "bytes": 144000,
+   "pcm": "8359d9b64d8fcbe8e9794cde995f83820bdfd1609a84aaedc39c54d167719a98"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Viola Section/susvib/ViolaEns_susvib_E2_v1_1.wav",
+   "hash": "6401156b3518b6f39e95fdaefc74cc814d6aceb2",
+   "size": 2520044,
+   "bytes": 144000,
+   "pcm": "b7661b8ea6f6fdad24dc237ad3f3bd779396bbe8aa89d7635999ecf67cabcd00"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Viola Section/susvib/ViolaEns_susvib_F3_v1_1.wav",
+   "hash": "f9e0fa27802046cf9ed1e6b5625b6a815b3c09e8",
+   "size": 2487818,
+   "bytes": 144000,
+   "pcm": "a7d95c72d85e3244adfd500f794ca838c9aafe586f8342c8ce2cc5196c725e82"
+  },
+  {
+   "label": "strings",
+   "fold": "validation",
+   "path": "Strings/Viola Section/susvib/ViolaEns_susvib_G4_v1_1.wav",
+   "hash": "2f34fb8b8826e09cf0427d1710b650a5c3dd3010",
+   "size": 2542586,
+   "bytes": 144000,
+   "pcm": "f8be874f34d1f22f1963f65fc1310d92c9881236cd88a61b1d72e5834bda376f"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Violin Section/susVib/VlnEns_susVib_A2_v2.wav",
+   "hash": "5960b46c4678a146834594031d0bba1048855102",
+   "size": 2231504,
+   "bytes": 144000,
+   "pcm": "f15d57e783c7134492525c0e82d05a001e6e3126af77fb58382a2130e37e2a58"
+  },
+  {
+   "label": "strings",
+   "fold": "validation",
+   "path": "Strings/Violin Section/susVib/VlnEns_susVib_B2_v1.wav",
+   "hash": "c2bdf89eed02c0e7fbb11b52799ac62276787ff8",
+   "size": 2314360,
+   "bytes": 144000,
+   "pcm": "74c5b0a7b50d949a1991d1a344e0d11d60044adc520f6bfbd8f93b054ef2f644"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Violin Section/susVib/VlnEns_susVib_B4_v2.wav",
+   "hash": "598c11bd6fb25e33c599836428e03336ad5a5031",
+   "size": 1923744,
+   "bytes": 144000,
+   "pcm": "30b47cfd58b738eb7d8f339609148af99efb19672369369582c037d6eb45351c"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Violin Section/susVib/VlnEns_susVib_D3_v2.wav",
+   "hash": "31143ae1a31ddd57baa38b3e79a4415b108a0007",
+   "size": 2457908,
+   "bytes": 144000,
+   "pcm": "f938e476ccbf8dab404f94c2f986e6e7afb4f78c6a596db910aed6facdcf8aed"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Violin Section/susVib/VlnEns_susVib_E4_v1.wav",
+   "hash": "838b43d3c9e763898817869d411ab26463b7464f",
+   "size": 2315540,
+   "bytes": 144000,
+   "pcm": "447f72663e124baeec39d1e81797f904072daeae2ca442936c1421d1c6f9d599"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Violin Section/susVib/VlnEns_susVib_F#3_v2.wav",
+   "hash": "33a19df9d89a5dbb174b9f72e6ae79a07327b2b6",
+   "size": 1720800,
+   "bytes": 144000,
+   "pcm": "4eae55684a1b1d1c00acc27fecc8f4bf18a4ceba30390f7229853741a9baf1c0"
+  },
+  {
+   "label": "strings",
+   "fold": "validation",
+   "path": "Strings/Violin Section/susVib/VlnEns_susVib_G4_v1.wav",
+   "hash": "81d3994ebbf467cbbc88bb2d2ad0dd94d96e7e04",
+   "size": 2330236,
+   "bytes": 144000,
+   "pcm": "660d4d3c31ff086ac19c8294b6b4b94cdab6132a4ff437be2be47e905b41abb6"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Cello Section/spic/spic_B1_v1_RR2.wav",
+   "hash": "6e4aec99a9c0d7ae0304e9074f9892fd038c28e1",
+   "size": 503720,
+   "bytes": 91372,
+   "pcm": "e49510f41443efce0ad5a51e984026ed3a2bbfa56c07a2055e290273fe103996"
+  },
+  {
+   "label": "strings",
+   "fold": "validation",
+   "path": "Strings/Cello Section/spic/spic_C1_v2_RR2.wav",
+   "hash": "4ac53906d49989bb98b5c0deb549e1f2c33c9dea",
+   "size": 926798,
+   "bytes": 144000,
+   "pcm": "1ecc71dee31d52429c35d509069b33908089ab01378016b45643c1461cc9df69"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Cello Section/spic/spic_D4_v2_RR1.wav",
+   "hash": "d5eb423d25f48568b93920bc173d1c46b14c59be",
+   "size": 437876,
+   "bytes": 79428,
+   "pcm": "816942edd7fb3ed500ce6a927383d03af91d520bb055e70f3e8bff65bf236199"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Cello Section/spic/spic_F2_v1_RR1.wav",
+   "hash": "0e2f2654ecdedcf68f9c1b87985025fac5443a9d",
+   "size": 286550,
+   "bytes": 51976,
+   "pcm": "67071757530539a61831f50ad1ede5c197970666007d167dde56047d88143083"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Cello Section/spic/spic_G1_v2_RR1.wav",
+   "hash": "373cf1dd9138334460fe9c108e31a3a257d22497",
+   "size": 856028,
+   "bytes": 144000,
+   "pcm": "fda6c42a6d62439c734a4e67a193c0c0a3fa303444627b3d2bd7da1c9ef2704f"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_A1_v1_rr1.wav",
+   "hash": "1bffe0476c289a25c3404d023a37e26d473dee48",
+   "size": 1249496,
+   "bytes": 144000,
+   "pcm": "d176e4fb91568748880a1d93208ea607a0d19d4671b4e7aaff9ddbb4a5ab8814"
+  },
+  {
+   "label": "strings",
+   "fold": "validation",
+   "path": "Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_C#2_v3_rr1.wav",
+   "hash": "2e6da6b6e76e5eb396bf7203f847413f344202cf",
+   "size": 1752396,
+   "bytes": 144000,
+   "pcm": "99d49568d238239c1e68f4f06595f0ecfef3a6a1ec684f1ca4044258112de809"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_D1_v3_rr1.wav",
+   "hash": "249f36163d2073c10a9085072324ac90c427641d",
+   "size": 3209708,
+   "bytes": 144000,
+   "pcm": "295f7cc8cf750f3313e5ababa8acf0c149c5546dd46ef925d39ccfa91c02832c"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_E2_v1_rr1.wav",
+   "hash": "b419330c6a748a8b4aa1cf2c3cffb04da87ec22a",
+   "size": 1356572,
+   "bytes": 144000,
+   "pcm": "87627623fe8dc0294bdd26c0a187f02ee84b966f0202df55904fa682da221134"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_F#1_v3_rr1.wav",
+   "hash": "a6681f7efe06d19894b0bdb03b7f15f04fe4c135",
+   "size": 1619688,
+   "bytes": 144000,
+   "pcm": "6e6243b3c12ef604dce619bb3bcdf2e3aa19c2907fd23f67278317bd18317dda"
+  },
+  {
+   "label": "strings",
+   "fold": "train",
+   "path": "Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_G#2_v3_rr1.wav",
+   "hash": "95169c0f1fb4287e2b9bafb006912ba524dddac1",
+   "size": 1585864,
+   "bytes": 144000,
+   "pcm": "4eff116c7aa41cba6ec7d4e5255bcad6d1c7bea30211837b15e7d7687bcabb5f"
+  },
+  {
+   "label": "unknown",
+   "fold": "train",
+   "path": "Strings/Harp/KSHarp_A6_mf.wav",
+   "hash": "9fc9959804954e24e6837c426d702031fd2a3b7f",
+   "size": 636870,
+   "bytes": 144000,
+   "pcm": "18c3292ebf069a431562151d19226112557d24f06711e1d1570e44cf36309bb0"
+  },
+  {
+   "label": "unknown",
+   "fold": "validation",
+   "path": "Strings/Harp/KSHarp_B6_mf.wav",
+   "hash": "d350ad472b663c9c239802f10228cd0073cf698d",
+   "size": 483966,
+   "bytes": 131680,
+   "pcm": "0b131bd588dc2bec600a10b3ef62d9cb2681b54551ef99e0dff92b1efaf9c390"
+  },
+  {
+   "label": "unknown",
+   "fold": "train",
+   "path": "Strings/Harp/KSHarp_D6_mf.wav",
+   "hash": "f66e88f651740695e4971c3197e6a1d61d6380c1",
+   "size": 687750,
+   "bytes": 144000,
+   "pcm": "f503792af87973e8de4b71b61da48903a4f3388fa2a1f77ad521216f7e7d9f0f"
+  },
+  {
+   "label": "unknown",
+   "fold": "train",
+   "path": "Strings/Harp/KSHarp_F2_mf.wav",
+   "hash": "03c3ce65453dc79a0b36805126b57574ff7dc654",
+   "size": 3086590,
+   "bytes": 144000,
+   "pcm": "919c64cf7e81a5f87974197bd473cd8870a609d31ab660c06e049ee50d6ee4a4"
+  },
+  {
+   "label": "unknown",
+   "fold": "train",
+   "path": "Strings/Harp/KSHarp_G1_mp.wav",
+   "hash": "b7935d0f8828a40be189f960960d4cb8d3235328",
+   "size": 1189890,
+   "bytes": 144000,
+   "pcm": "b0cba87f485d27444782e38787e508a8612b76e6389dceaab74bad6fa6e90ab2"
+  },
+  {
+   "label": "unknown",
+   "fold": "train",
+   "path": "Woodwinds/Flute/susNV/LDFlute_susNV_A4_v1_1.wav",
+   "hash": "3007213aa6264efe0619c7321bf2e8df7966b0a2",
+   "size": 3460842,
+   "bytes": 144000,
+   "pcm": "87d607bb4cab3302cf0ab962b8cb1cb943e3610991d58b34e260e86243123509"
+  },
+  {
+   "label": "unknown",
+   "fold": "validation",
+   "path": "Woodwinds/Flute/susNV/LDFlute_susNV_C3_v3_1.wav",
+   "hash": "18b1fa490327f38057a2edbaca4f000cffbf633d",
+   "size": 2729730,
+   "bytes": 144000,
+   "pcm": "94a62899943f1b34ba603ef5a251db490cc0066e606d2192daec286e9d1b24a4"
+  },
+  {
+   "label": "unknown",
+   "fold": "train",
+   "path": "Woodwinds/Flute/susNV/LDFlute_susNV_C5_v2_1.wav",
+   "hash": "c781084689262db0267e3b888ac9a9244f32dbd7",
+   "size": 2382720,
+   "bytes": 144000,
+   "pcm": "fa03d94bd8db20f0acb96d729728c51473f80f86c827a1eb3e3a2f10240ea8a0"
+  },
+  {
+   "label": "unknown",
+   "fold": "train",
+   "path": "Woodwinds/Flute/susNV/LDFlute_susNV_E4_v3_1.wav",
+   "hash": "67357c844a8c88034431d83438bd8ddea729e805",
+   "size": 2449278,
+   "bytes": 144000,
+   "pcm": "2c3143db7cad9c8ec0d0dcc67091e70d0e79a38ecef5bc2586e32c573153da9d"
+  },
+  {
+   "label": "unknown",
+   "fold": "train",
+   "path": "Woodwinds/Flute/susvib/LDFlute_susvib_A4_v1_1.wav",
+   "hash": "1202232193c565a79618a1696913714e9fe1ad20",
+   "size": 1942296,
+   "bytes": 144000,
+   "pcm": "bafbb9f0ce763903411c791da90ae2cabb40e35b412f8099a3184691fe282af8"
+  },
+  {
+   "label": "unknown",
+   "fold": "validation",
+   "path": "Woodwinds/Flute/susvib/LDFlute_susvib_C4_v1_1.wav",
+   "hash": "7be22f8b86e5dc405a10f51dd71d44712d23c9aa",
+   "size": 2009832,
+   "bytes": 144000,
+   "pcm": "83b40e6ca0ca8418cd2277f911ae55f79d6dbbf2affd9b55af87dbe913dd5e1d"
+  },
+  {
+   "label": "unknown",
+   "fold": "train",
+   "path": "Woodwinds/Flute/susvib/LDFlute_susvib_E3_v1_1.wav",
+   "hash": "ee1008bf0f9dde16d2c584b0cca67fc79889d298",
+   "size": 2802054,
+   "bytes": 144000,
+   "pcm": "5d26d507276193e2656689b5a720b9381909c743b5cd690d576cd5a0b1b07b0f"
+  },
+  {
+   "label": "unknown",
+   "fold": "train",
+   "path": "Woodwinds/Flute/susvib/LDFlute_susvib_E5_v1_1.wav",
+   "hash": "14e407aa2cfd07b98585ebf7963d3c30be6f85dc",
+   "size": 1586118,
+   "bytes": 144000,
+   "pcm": "f77791710b03deaf5cde742eca40dc14d86f802b0ab05aedaabed1796b010a2d"
+  }
+ ]
+}
