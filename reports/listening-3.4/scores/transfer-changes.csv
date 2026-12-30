@@ -1,0 +1,9 @@
+panel,tolerance_ms,drum,new,removed,retained,gained,lost,base_false,test_false,base_tp,test_tp
+diagnostic,50,Kick,3,0,53,0,0,53,56,110,110
+diagnostic,50,Snare,0,0,12,0,0,12,12,84,84
+diagnostic,50,Cymbal,0,1,20,0,0,21,20,25,25
+diagnostic,50,All,3,1,85,0,0,86,88,219,219
+diagnostic,25,Kick,3,0,53,0,0,53,56,110,110
+diagnostic,25,Snare,0,0,12,0,0,12,12,84,84
+diagnostic,25,Cymbal,0,1,20,0,0,21,20,25,25
+diagnostic,25,All,3,1,85,0,0,86,88,219,219

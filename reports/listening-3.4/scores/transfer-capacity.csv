@@ -1,0 +1,19 @@
+panel,tolerance_ms,variant,drum,targets,candidates,raw_available,after_spacing,qualified,above_cut_proposals,matched,available_pct,spacing_pct,qualified_pct,recall_pct
+diagnostic,50,Frozen,Kick,120,17004,120,120,110,274,110,100.00%,100.00%,91.67%,91.67%
+diagnostic,50,Frozen,Snare,119,17004,119,119,84,118,84,100.00%,100.00%,70.59%,70.59%
+diagnostic,50,Frozen,Cymbal,127,17004,127,127,25,62,25,100.00%,100.00%,19.69%,19.69%
+diagnostic,50,Float correction,Kick,120,17004,120,120,110,276,110,100.00%,100.00%,91.67%,91.67%
+diagnostic,50,Float correction,Snare,119,17004,119,119,84,118,84,100.00%,100.00%,70.59%,70.59%
+diagnostic,50,Float correction,Cymbal,127,17004,127,127,25,61,25,100.00%,100.00%,19.69%,19.69%
+diagnostic,50,Export,Kick,120,17004,120,120,110,276,110,100.00%,100.00%,91.67%,91.67%
+diagnostic,50,Export,Snare,119,17004,119,119,84,118,84,100.00%,100.00%,70.59%,70.59%
+diagnostic,50,Export,Cymbal,127,17004,127,127,25,61,25,100.00%,100.00%,19.69%,19.69%
+diagnostic,25,Frozen,Kick,120,17004,120,120,110,274,110,100.00%,100.00%,91.67%,91.67%
+diagnostic,25,Frozen,Snare,119,17004,119,119,84,118,84,100.00%,100.00%,70.59%,70.59%
+diagnostic,25,Frozen,Cymbal,127,17004,127,127,25,62,25,100.00%,100.00%,19.69%,19.69%
+diagnostic,25,Float correction,Kick,120,17004,120,120,110,276,110,100.00%,100.00%,91.67%,91.67%
+diagnostic,25,Float correction,Snare,119,17004,119,119,84,118,84,100.00%,100.00%,70.59%,70.59%
+diagnostic,25,Float correction,Cymbal,127,17004,127,127,25,61,25,100.00%,100.00%,19.69%,19.69%
+diagnostic,25,Export,Kick,120,17004,120,120,110,276,110,100.00%,100.00%,91.67%,91.67%
+diagnostic,25,Export,Snare,119,17004,119,119,84,118,84,100.00%,100.00%,70.59%,70.59%
+diagnostic,25,Export,Cymbal,127,17004,127,127,25,61,25,100.00%,100.00%,19.69%,19.69%

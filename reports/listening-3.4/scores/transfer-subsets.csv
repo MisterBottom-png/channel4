@@ -1,0 +1,55 @@
+panel,tolerance_ms,variant,subgroup,drum,references,matched,recall_pct
+diagnostic,50,Frozen,all,Kick,120,110,91.67%
+diagnostic,50,Frozen,all,Snare,119,84,70.59%
+diagnostic,50,Frozen,all,Cymbal,127,25,19.69%
+diagnostic,50,Frozen,pitchedOverlap,Kick,88,79,89.77%
+diagnostic,50,Frozen,pitchedOverlap,Snare,84,55,65.48%
+diagnostic,50,Frozen,pitchedOverlap,Cymbal,93,23,24.73%
+diagnostic,50,Frozen,concurrent,Kick,39,38,97.44%
+diagnostic,50,Frozen,concurrent,Snare,41,25,60.98%
+diagnostic,50,Frozen,concurrent,Cymbal,35,6,17.14%
+diagnostic,50,Float correction,all,Kick,120,110,91.67%
+diagnostic,50,Float correction,all,Snare,119,84,70.59%
+diagnostic,50,Float correction,all,Cymbal,127,25,19.69%
+diagnostic,50,Float correction,pitchedOverlap,Kick,88,79,89.77%
+diagnostic,50,Float correction,pitchedOverlap,Snare,84,55,65.48%
+diagnostic,50,Float correction,pitchedOverlap,Cymbal,93,23,24.73%
+diagnostic,50,Float correction,concurrent,Kick,39,38,97.44%
+diagnostic,50,Float correction,concurrent,Snare,41,25,60.98%
+diagnostic,50,Float correction,concurrent,Cymbal,35,6,17.14%
+diagnostic,50,Export,all,Kick,120,110,91.67%
+diagnostic,50,Export,all,Snare,119,84,70.59%
+diagnostic,50,Export,all,Cymbal,127,25,19.69%
+diagnostic,50,Export,pitchedOverlap,Kick,88,79,89.77%
+diagnostic,50,Export,pitchedOverlap,Snare,84,55,65.48%
+diagnostic,50,Export,pitchedOverlap,Cymbal,93,23,24.73%
+diagnostic,50,Export,concurrent,Kick,39,38,97.44%
+diagnostic,50,Export,concurrent,Snare,41,25,60.98%
+diagnostic,50,Export,concurrent,Cymbal,35,6,17.14%
+diagnostic,25,Frozen,all,Kick,120,110,91.67%
+diagnostic,25,Frozen,all,Snare,119,84,70.59%
+diagnostic,25,Frozen,all,Cymbal,127,25,19.69%
+diagnostic,25,Frozen,pitchedOverlap,Kick,88,79,89.77%
+diagnostic,25,Frozen,pitchedOverlap,Snare,84,55,65.48%
+diagnostic,25,Frozen,pitchedOverlap,Cymbal,93,23,24.73%
+diagnostic,25,Frozen,concurrent,Kick,39,38,97.44%
+diagnostic,25,Frozen,concurrent,Snare,41,25,60.98%
+diagnostic,25,Frozen,concurrent,Cymbal,35,6,17.14%
+diagnostic,25,Float correction,all,Kick,120,110,91.67%
+diagnostic,25,Float correction,all,Snare,119,84,70.59%
+diagnostic,25,Float correction,all,Cymbal,127,25,19.69%
+diagnostic,25,Float correction,pitchedOverlap,Kick,88,79,89.77%
+diagnostic,25,Float correction,pitchedOverlap,Snare,84,55,65.48%
+diagnostic,25,Float correction,pitchedOverlap,Cymbal,93,23,24.73%
+diagnostic,25,Float correction,concurrent,Kick,39,38,97.44%
+diagnostic,25,Float correction,concurrent,Snare,41,25,60.98%
+diagnostic,25,Float correction,concurrent,Cymbal,35,6,17.14%
+diagnostic,25,Export,all,Kick,120,110,91.67%
+diagnostic,25,Export,all,Snare,119,84,70.59%
+diagnostic,25,Export,all,Cymbal,127,25,19.69%
+diagnostic,25,Export,pitchedOverlap,Kick,88,79,89.77%
+diagnostic,25,Export,pitchedOverlap,Snare,84,55,65.48%
+diagnostic,25,Export,pitchedOverlap,Cymbal,93,23,24.73%
+diagnostic,25,Export,concurrent,Kick,39,38,97.44%
+diagnostic,25,Export,concurrent,Snare,41,25,60.98%
+diagnostic,25,Export,concurrent,Cymbal,35,6,17.14%

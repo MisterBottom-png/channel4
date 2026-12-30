@@ -1,0 +1,7 @@
+panel,tolerance_ms,variant,groups,exact_input,common_candidate,common_spaced,simultaneous_qualified,has_common_output,complete,same_tick,no_extras,exact_input_on_grid,kick,snare,cymbal,common_pct,complete_pct,same_pct,clean_pct,exact_input_on_grid_pct
+diagnostic,50,Frozen,3,3,3,3,0,0,0,0,0,0,2,1,0,100.00%,0.00%,0.00%,0.00%,0.00%
+diagnostic,50,Float correction,3,3,3,3,0,0,0,0,0,0,2,1,0,100.00%,0.00%,0.00%,0.00%,0.00%
+diagnostic,50,Export,3,3,3,3,0,0,0,0,0,0,2,1,0,100.00%,0.00%,0.00%,0.00%,0.00%
+diagnostic,25,Frozen,3,3,3,3,0,0,0,0,0,0,2,1,0,100.00%,0.00%,0.00%,0.00%,0.00%
+diagnostic,25,Float correction,3,3,3,3,0,0,0,0,0,0,2,1,0,100.00%,0.00%,0.00%,0.00%,0.00%
+diagnostic,25,Export,3,3,3,3,0,0,0,0,0,0,2,1,0,100.00%,0.00%,0.00%,0.00%,0.00%

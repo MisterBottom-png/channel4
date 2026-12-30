@@ -77,7 +77,7 @@ const grids=[50,25]
 const total=combo(x[0],50,3)
 const trials=sum(sections,k=>x[0][k].details[50].body.trials)
 const confirmed=stage==='transfer'
-const heldLink=confirmed?'[Independent results and decision](TRANSFER.md)':'Independent results pending'
+const heldLink=confirmed?'[Independent results and decision](TRANSFER.md)':'[Test scores as they finish](scores/TESTS.md)'
 text('# Sundrift · Offline drum scores')
 text('**'+heldLink+'** · [Research](TRIPLE.md) · [Frozen control](GHOST.md) · [Playable version](https://github.com/MisterBottom-png/channel4/tree/sundrift) · [Numerical files](scores)')
 text('The comparison uses the frozen **'+spec.bytes.toLocaleString('en-US')+'-byte** detector and a **'+item.bytes.toLocaleString('en-US')+'-byte** research export. These are development results on '+trials.toLocaleString('en-US')+' clips with '+total.ref.toLocaleString('en-US')+' labelled events. Multiple variants share a background. These scores describe controlled mixtures and do not estimate accuracy on complete songs. The playable version is unchanged.')
@@ -200,7 +200,7 @@ for(const [name,v] of Object.entries(pick.leaders)){
 csv('heads',trained)
 table(['Upper network','K / S / C of 384','Minimum','Complete','Same tick','All removals','Quiet','Bass FP'],arms)
 text('## Earlier tests')
-text(confirmed?'These are the benchmarks of the frozen control. See the [transfer report](TRANSFER.md) for the comparison with the final experiment.':'These are previous tests of the **frozen control only**. The experimental version has not yet been evaluated on these panels. Historical scores cannot guide model choice.')
+text(confirmed?'These are the benchmarks of the frozen control. See the [transfer report](TRANSFER.md) for the comparison with the final experiment.':'These are previous tests of the **frozen control only**. See the [separate comparison](scores/TESTS.md) for all test panels scored so far. Historical scores cannot guide model choice.')
 const names=['Historical 540','Historical 1,080','Original reserved','Harder reserved','Pitched reserved','String recordings','Other kits','Sympathetic wire','Quiet repeat','Dense repeat']
 const past=Object.entries(old.heldOut)
 const pastCsv=[['panel','version','clips','drumless_clips','labelled','found','detected','false','drumless_false','drumless_fp_per_min','active_false','active_fp_per_min','precision_pct','recall_pct','f1_50_pct','f1_25_pct','quiet_found','quiet_total','quiet_pct']]

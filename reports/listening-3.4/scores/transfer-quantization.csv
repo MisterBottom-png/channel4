@@ -1,0 +1,2 @@
+panel,scores,k_disagreements,s_disagreements,c_disagreements,pct,max_k,max_s,max_c,float_tp,int8_tp,float_fp,int8_fp
+diagnostic,51012,0,0,0,0.000000%,0.003387058881188093,0.0033459709822728084,0.00392816998665968,219,219,88,88
