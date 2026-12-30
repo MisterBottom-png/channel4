@@ -1,6 +1,6 @@
 """Turn sound into feature shards for training. Each shard is N x 2 x 72 bytes plus a list of items.
 Every item keeps the names of the songs and kits inside it, so splits are always by song and by kit.
-usage: python data.py DATA clips|egmd|relabel|mdb|star|slakh|egmdmix|backing [args]"""
+usage: python data.py DATA clips|egmd|relabel|mdb|star|staro|slakh|egmdmix|backing [args]"""
 import os
 for k in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS"):os.environ[k]="1"
 import sys,json
@@ -70,6 +70,18 @@ def f_star(a):
     d=x-y;s,p,_,_=lag(d,sr,[r[0] for r in rows if r[2]>25]) if len(rows)>8 else (0,1,0,0);ok=p>.3 and abs(s)<.09;s=s if ok else 0
     ev=tidy([(t+s,k,v) for t,k,v in rows]);kit=Path(m).stem.split('_mix_')[1];q=dict(song=name,kit=kit,shift=round(s,4),peak=round(p,3))
     return ([(enc(x,sr),ev,dict(src='star',part='mix',**q)),(enc(d,sr),ev,dict(src='star',part='drums',**q))] if ok else [])+[(enc(y,sr),[],dict(src='star',part='none',**q))]
+def f_staro(a):
+    """The original recording with real drums. Its labels were made by a program, so they are only roughly right."""
+    m,d,t,name=a;x,sr=sf.read(m,dtype='float32');y,_=sf.read(d,dtype='float32');x=front.mono(x);y=front.mono(y);L=min(len(x),len(y))//480*480;x=x[:L];y=y[:L];rows=[]
+    for l in Path(t).read_text().split('\n'):
+        c=l.split('\t')
+        if len(c)==3:
+            if c[1] in SK:rows.append((float(c[0]),SK[c[1]],int(c[2])))
+            elif c[1] in SKIP:rows.append((float(c[0]),SKIP[c[1]],0))
+    if len(rows)<20:return []
+    s,p,_,_=lag(y,sr,[r[0] for r in rows if r[2]>25]);q=dict(song=name,shift=round(s,4),peak=round(p,3))
+    if p<.3 or abs(s)>.06:return []
+    ev=tidy([(t+s,k,v) for t,k,v in rows]);return [(enc(x,sr),ev,dict(src='staro',part='mix',**q)),(enc(y,sr),ev,dict(src='staro',part='drums',**q))]
 def f_slakh(a):
     D,r=a;g=lambda k:front.mono(sf.read(D/f"slakh/{k}/{r['name']}.flac",dtype='float32')[0]);sr=r['sr'];L=None;x,y,d=g('mix'),g('nodrums'),g('drums');L=len(x)//441*441;out=[];q=dict(song=r['name'],kit='/'.join(r['kits']))
     N=r['events'];s,p=0,0
@@ -141,6 +153,12 @@ if __name__=='__main__':
             i=m.stem.split('_mix_')[0];n=m.parents[1]/f'non_drum/{i}_non_drum.flac';t=m.parents[2]/f'annotation/{m.stem}.txt'
             if n.exists() and t.exists():jobs.append((str(m),str(n),str(t),i))
         shard(D,'star',jobs,f_star,4)
+    elif what=='staro':
+        S=D/'star/data/training';jobs=[]
+        for m in sorted(S.glob('*/audio/original_mix/*.flac')):
+            i=m.stem.split('_original')[0];d=m.parents[1]/f'original_drum/{i}_original_drum.flac';t=list((m.parents[2]/'annotation').glob(f'{i}_mix_*.txt'))
+            if d.exists() and t:jobs.append((str(m),str(d),str(t[0]),i))
+        shard(D,'staro',jobs,f_staro,4)
     elif what=='slakh':shard(D,'slakh',[(D,r) for r in json.loads((D/'slakh/index.json').read_text())],f_slakh,4)
     elif what=='mdb':
         dev=json.loads((here/'locked-songs.json').read_text())['dev'];shard(D,'mdb',[(D,s,dev,100+i) for i,s in enumerate(dev)],f_mdb,1)

@@ -1,6 +1,6 @@
 """STAR Drums (Zenodo 15690078), training part only: real music whose drums were replaced by 20 other kits, so hit times are exact.
 Validation and test are never read: they hold MUSDB18 songs, some of which are also in MDB Drums.
-usage: python fetch_star.py DATA texts | python fetch_star.py DATA audio [RUNS_JAMENDO RUNS_ISMIR]"""
+usage: python fetch_star.py DATA texts | python fetch_star.py DATA audio [RUNS_JAMENDO RUNS_ISMIR] | python fetch_star.py DATA original"""
 import json,sys,struct,zlib,time,random,urllib.request,collections,threading
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
@@ -44,6 +44,16 @@ def unpack(b,f,base):
     i=f[4]-base;assert b[i:i+4]==b'PK\3\4',f[0];nl,xl=struct.unpack('<HH',b[i+26:i+30]);s=i+30+nl+xl;x=b[s:s+f[2]];x=zlib.decompress(x,-15) if f[1]==8 else x;assert len(x)==f[3];return x
 def grab(fs):
     a=min(f[4] for f in fs);b=max(f[4]+f[2]+1024+len(f[0]) for f in fs);x=span(a,min(b,CD));return [(f,unpack(x,f,a)) for f in fs]
+def fetch(D,jobs):
+    t0=time.time();done=[0,0]
+    def go(g):
+        todo=[f for f in g if not (D/'star'/f[0].split('/',1)[1]).exists()]
+        if todo:
+            for f,x in grab(todo):o=D/'star'/f[0].split('/',1)[1];o.parent.mkdir(parents=True,exist_ok=True);o.write_bytes(x);done[1]+=len(x)
+        done[0]+=1
+        if done[0]%10==0:print(done[0],'of',len(jobs),'runs',round(done[1]/1e9,2),'GB',round(time.time()-t0),'s',flush=True)
+    with ThreadPoolExecutor(4) as ex:list(ex.map(go,jobs))
+    print('done')
 if __name__=='__main__':
     D=Path(sys.argv[1]);F=listing(D);R='STAR_publication/data/training/'
     if sys.argv[2]=='texts':
@@ -51,6 +61,18 @@ if __name__=='__main__':
         for g in groups:
             for f,x in ([y for f in g for y in grab([f])] if '/LICENSE/' in g[0][0] else grab(g)):o=D/'star'/f[0].split('/',1)[1];o.parent.mkdir(parents=True,exist_ok=True);o.write_bytes(x)
             print(len(g),'texts from',g[0][0].rsplit('/',1)[0])
+    elif sys.argv[2]=='original':
+        # the untouched recordings of the tracks we already have: real drummers, labels made by a program
+        jobs=[]
+        for s in('mtg-jamendo','ismir04'):
+            have={p.stem.split('_mix_')[0] for p in (D/f'star/data/training/{s}/annotation').glob('*.txt')} & {p.stem.split('_non_drum')[0] for p in (D/f'star/data/training/{s}/audio/non_drum').glob('*.flac')}
+            for part in('original_mix','original_drum'):
+                g=sorted([f for f in F if f[3] and f[0].startswith(R+f'{s}/audio/{part}/') and f[0].split('/')[-1].split('_original')[0] in have],key=lambda f:f[4]);run=[]
+                for f in g:
+                    if run and (f[4]-run[-1][4]>4e7 or len(run)>=10):jobs.append(run);run=[]
+                    run.append(f)
+                if run:jobs.append(run)
+        fetch(D,jobs)
     else:
         jobs=[]
         for s,n in zip(('mtg-jamendo','ismir04'),map(int,sys.argv[3:5] or (60,10))):
@@ -58,12 +80,4 @@ if __name__=='__main__':
             starts=list(range(0,len(m)-10,10));random.Random(20261230).shuffle(starts)
             for a in starts[:n]:
                 g=[f for f in m[a:a+10] if f[0].split('/')[-1].split('_mix')[0] in nd];jobs+=[g,[nd[f[0].split('/')[-1].split('_mix')[0]] for f in g]]
-        t0=time.time();done=[0,0]
-        def go(g):
-            todo=[f for f in g if not (D/'star'/f[0].split('/',1)[1]).exists()]
-            if todo:
-                for f,x in grab(todo):o=D/'star'/f[0].split('/',1)[1];o.parent.mkdir(parents=True,exist_ok=True);o.write_bytes(x);done[1]+=len(x)
-            done[0]+=1
-            if done[0]%10==0:print(done[0],'of',len(jobs),'runs',round(done[1]/1e9,2),'GB',round(time.time()-t0),'s',flush=True)
-        with ThreadPoolExecutor(4) as ex:list(ex.map(go,jobs))
-        print('done')
+        fetch(D,jobs)

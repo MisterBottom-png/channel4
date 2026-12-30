@@ -51,6 +51,7 @@ def one(a):
             x,_=sf.read(d/f'stems_{i}.flac',dtype='float32');n=min(len(x),len(dr));dr[:n]+=x[:n];ev+=notes(d/f'MIDI_{i}.mid');kits.append(meta['stems'][i].get('plugin_name','?'))
         # the busiest stretch of drums
         c=np.concatenate([[0],np.cumsum(dr.astype(np.float64)**2)]);L=min(len(mix),SECONDS*sr);a=np.arange(0,len(mix)-L+1,sr);s=int(a[np.argmax(c[a+L]-c[a])]);t0=s/sr
+        import shutil;shutil.rmtree(d)   # the full track is no longer needed, only the cut-out is kept
         cut=slice(s,s+L);rest=(mix-dr)[cut];r=lambda x:float(np.sqrt(np.mean(x**2)))
         sf.write(D/f'slakh/mix/{name}.flac',mix[cut],sr);sf.write(D/f'slakh/nodrums/{name}.flac',np.clip(rest,-1,1),sr);sf.write(D/f'slakh/drums/{name}.flac',np.clip(dr[cut],-1,1),sr)
         return dict(name=name,sr=sr,kits=kits,rms=[r(mix[cut]),r(dr[cut]),r(rest)],events=sorted((round(t-t0,4),k,v) for t,k,v in ev if t0<=t<t0+L/sr))
