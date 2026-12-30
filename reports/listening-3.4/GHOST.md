@@ -41,3 +41,7 @@ Median of six center strikes per group, lowest two vs highest two velocity layer
 | Gogodze (development) | 5.29 / 4.70 | 46.03 / 40.38 | 2.34 / 5.63% | 35.04 / 23.02% |
 
 All four groups showed more relative high-frequency energy at low velocity and less in the 570–840 Hz band. Attack and decay directions did not transfer reliably. Mic choice, articulation and filtering also affect these quantities, and the large difference in absolute brightness between instruments is itself a serious generalization issue. Avoid a fixed bright-snare rule.
+
+### False calls on the positive half of the same panel
+
+The [complete 684-row trace](ghost-trace.json.gz) also contains the [false-call audit](../../scripts/research/listening/ghost/misfires.mjs). In the preview, 251 of the 270 extra calls fell within ±50 ms of an actual drum. Nearest drum first, then other attacks, then ringing (50–140 ms). Among the 37 extra kicks, 15 were near snares, 10 near cymbals and 12 near other instruments. Among 140 extra snares, 75 were near kicks, 63 near cymbals, one near a pitched attack and one following another snare. Among 93 extra cymbals, 17 were near kicks, 55 near snares, 16 close to another already-matched cymbal and five near other instruments. Temporal co-occurrence does not establish cause. This motivates testing explicitly competing families and same-background interventions over lowering a universal cutoff.
