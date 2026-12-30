@@ -58,6 +58,31 @@ The 5,032 clips contained few independent occurrences of exactly the same sound.
 
 Only the bass methods increased the number of matches without introducing another false call on this suite. They found one more kick in a wire-resonance test, at both tolerances. Pooled F1 moved from **75.85472% to 75.85803%** at ±50 ms. None improved the 74/684 quiet snare matches, the 31 false kicks near bass or the dense results. The short clips alone give insufficient evidence to approve a recording-specific method.
 
+### Matched development recordings
+
+[All 19 results](development.csv) · [Subgroups](development-subgroups.csv) · [Paired uncertainty](development-paired.csv) · [Cost](development-cost.csv) · [All 192 background counts](development-groups.csv.gz)
+
+The initial study covered 21,241.21 seconds of mixture audio from two development kits. Each of 192 backgrounds appeared in eight different renders. These are development results. They should not be read as a test of a selected winner.
+
+| Metric at ±50 ms | T6 | Repeated waveform only |
+|---|---:|---:|
+| Precision | 89.25% | 89.40% |
+| Recall | 79.98% | 81.24% |
+| F1 | 84.36% | 85.12% |
+| False calls per minute | 19.77 | 19.77 |
+| Clean responses out of 2,304 | 1,245 | 1,277 |
+| Absent responses out of 2,304 | 207 | 207 |
+| Clean quiet snares out of 384 | 74 | 77 |
+| Complete triples out of 192 | 36 | 41 |
+| Three clean removals out of 192 | 15 | 20 |
+| All three on a single 5 ms tick | 10 | 11 |
+
+The `overlapWave` improvement was **+0.766 percentage points** in F1 (paired 95% interval +0.574 to +0.989), **+1.389 points** in clean responses (+0.738 to +2.127) and **+2.604 points** in three clean removals (+0.521 to +5.208). The 32 extra clean responses occurred on 16 backgrounds. Eight were snares and 24 were cymbals. No added kick passed a removal check. Splitting by kit gives 21 gains on Gogodze and 11 on Wilkinson. Splitting by recurrence gives 18 on exact repeats, 14 on coupled attacks, **zero** on pitch variations and **zero** on unfamiliar takes. There were 13 gains on simultaneous targets, 17 on small offsets and two on the wider offsets. Complete groups with simultaneous references rose from 16 to 18, but the count sharing one output tick stayed at five.
+
+At ±25 ms, F1 improved from 83.81% to 84.55% but **16 new calls missed the tighter window**. A snare on background 44 and a cymbal on background 137 each repeated in all eight versions. Both were matched at ±50 ms. This is a timing failure. Across whole recordings, 918 newly matched references at ±50 ms do not constitute 918 independent interventions.
+
+Simply merging proposals reached 1,310 clean responses and 47 complete triples at ±50 ms, but introduced 416 new false calls. Direct low-band kick matching added 127 false calls and the guarded snare experiment added 86. Those paths are rejected. The remaining experiments test how to avoid mistiming a quiet attack while keeping the clean-response improvement.
+
 ## Before the experiments
 
 [All 96 browser measurements](../scores/BROWSER.md) had identical event sequences for each detector and song between the worker and foreground, including the emulated phone and 3× CPU slowdown. The score reader ran offline at 1280 × 920, 390 × 844, 320 × 568 and 844 × 390. The reader contains 44 tables and 38,522 data rows. All 17 detector tests passed. Rebuilding the model from the two published weight records reproduced its exact bytes. Rebuilding the [offline tables and viewer](../Sundrift-Results.zip) from the Git snapshot reproduced the full ZIP.
