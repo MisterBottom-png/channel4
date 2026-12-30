@@ -10,6 +10,7 @@ import type { Features } from './features.ts'
 import type { Layers } from './layers.ts'
 import type { Pulse } from './pulse.ts'
 import { stage } from './pass.ts'
+import { conduct } from './performance.ts'
 import { rotations } from './cycles.ts'
 import { changeSteps } from './changes.ts'
 import { recurrenceSteps } from './recurrence.ts'
@@ -29,8 +30,9 @@ export function* interpretSteps(f:Features,c:Context,p:Pulse,m:Measures,timing:T
   const cycles=rotations(f,m,layers,timing,changes,proposal)
   const s=structure(f,c,p,m,!!proposal,timing,{changes,rests,recurrence,proposal,cycles})
   yield .72
-  const narrative=yield* stage(narrativeSteps(f,changes,layers,s.sections,s.phrases,proposal),.72,.92)
+  const narrative=yield* stage(narrativeSteps(f,changes,layers,s.sections,s.phrases,proposal),.72,.87)
   narrative.cycles=cycles
+  if(layers.parts)narrative.performance=yield* stage(conduct(layers.parts,layers,s.phrases,f.energy,f.duration),.87,.92)
   const events=yield* stage(eventSteps(f,p,timing,rests,layers,s,narrative),.92,1)
   return {s,story:{...narrative,events}}
 }

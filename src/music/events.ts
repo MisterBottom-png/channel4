@@ -19,7 +19,7 @@ export interface MusicalEvent {
   id:number;type:MusicalKind;start:number;peak:number;end:number
   salience:number;reliability:number;uncertainty:number
   /** Untouched source record index in the indicated input lane. */
-  source:'transients'|'bassActivity'|'leadActivity'|'rests'|'cues'|'links'|'proposals'|'phrases'|'sections'|'attacks'|'changes'|'cycles'
+  source:'transients'|'bassActivity'|'leadActivity'|'rests'|'cues'|'links'|'proposals'|'phrases'|'sections'|'attacks'|'changes'|'cycles'|'parts'|'handovers'
   origin:number
   basis:Meaning;contrast:number;attack:number;timing:number
   /** A request for a large peak, still conditional on verification. */
@@ -124,6 +124,22 @@ export function* eventSteps(f:Features,p:Pulse,timing:Timing,rests:Rest[],layers
       if(decay>.18&&span>1.3)mark('release',isBass?'bassActivity':'leadActivity',i,'cadence',a.end-.28,a.end,a.end+.48,
         .42*value+.64*decay,a.support,.164)
     }
+  }
+  // Timbre can reinforce an observed attack. An instrument label by
+  // itself is never authority for a new takeoff or timing position.
+  for(const [i,e] of (layers.parts?.entries??[]).entries()){
+    const span=e.end-e.start
+    if(!e.confirmed||e.instrument==='vocals'||span<.60||e.support<.41)continue
+    const sustained=smooth(.48,2.4,span)
+    const power=clamp(.42*e.strength+.27*sustained+.31*e.support)
+    mark(e.instrument==='bass'?'bass':'sustain','parts',i,'entrance',e.start,e.peak,e.end,
+      power,e.support,.07+.22*(1-e.attack))
+  }
+  for(const [i,h] of (story.performance?.handovers??[]).entries()){
+    if(h.strength<.26)continue
+    const foot=peak(f.onset,h.time,.04,.05)
+    mark('texture','handovers',i,'contrast',h.time-.28,h.time,h.time+.84,
+      .50*h.strength+.28*local(d.novelty,h.time)+.25*foot,h.strength,h.supported?.12:.30)
   }
   yield .50
   // One representative of each local accent cluster per class. These

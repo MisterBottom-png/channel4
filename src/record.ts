@@ -26,6 +26,7 @@ export function courseKey(course:Course){
   add(c.duration)
   add(Number(c.tracking.neural))
   add(Number(hearing?.layers.detail==='shared'))
+  add(Number(hearing?.layers.parts?.profile==='temporal'))
   add(Number(hearing?.story.model==='context'))
   add(Number(!!hearing?.story.association))
   add(Number(c.pulseConfidence===0))

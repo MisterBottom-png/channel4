@@ -1,3 +1,4 @@
+import type { Performance } from './performance.ts'
 import type { Cycle } from './cycles.ts'
 import { clamp, smooth } from '../math.ts'
 import { SPECTRA_PER_SECOND } from '../spectrum.ts'
@@ -24,6 +25,7 @@ export interface Narrative {
   sections:SectionContext[]
   links:ReturnLink[]
   cycles:Cycle[]
+  performance?:Performance
   families:Association[]
   changes:Changes
   model:'context'|'acoustic'
