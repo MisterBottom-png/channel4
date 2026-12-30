@@ -49,3 +49,26 @@ The 200 → 96 → 64 → 3 model has two shared hidden layers and three indepen
 Original mean class F1 moved from 94.06% to 94.15%, harder from 92.30% to 92.50%, development kit F1 from 86.73% to 87.20%, and dense F1 from 66.29% to 66.67%. Dense extras fell from 78 to 74. Stress errors fell from 28 to 26 on drumless clips and from 158 to 155 in active mixtures. Of the 31 false kicks associated with bass on the stress panel, 28 remained. The desired maximum is 20. The 31 removals in the kick row above span **all panels**, including other kinds of errors.
 
 In the 384 legacy triple groups complete recovery at ±50 ms rose from 65 to 69. Same-tick triples rose from 16 to 19. Removal-confirmed triples rose from 41 to 45. The triple snare itself stayed at 197/384 raw and 136/384 confirmed. The system gained kicks and cymbals on those triples. All 21 exported comparisons passed 27/27 safety settings, with 2/27 strict checks. The largest numerical difference from quantized NumPy inference was below 3 × 10⁻¹⁴. These data precede independent transfer.
+
+## Shared features with separate output layers
+
+[Whole study](sharing.csv) · [Per instrument](sharing-family.csv) · [Panels](sharing-panels.csv) · [Changes](sharing-changes.csv) · [Triples](sharing-triples.csv) · [Gates](sharing-gates.csv) · [Cutoffs](sharing-cuts.csv) · [Bytes](sharing-parity.csv) · [Ranks](sharing-precision.csv) · [Operating points](sharing-operating.csv) · [Sensitivity](sharing-sensitivity.csv.gz) · [Job cost](sharing-cost.csv)
+
+The partially shared model uses the same 200 measurements for every instrument, 88 shared responses and three separate layers with 24, 48 and 24 units for kick, snare and cymbal. Each of the three training objectives below used a **47,484-byte file**, including T6. These figures are for the twelve calibration panels. The three fully separate controls are individually measured in the linked table.
+
+| Method | New matches | Removed false calls | Precision | Recall | F1 | Complete triples | Same tick | Confirmed triples |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| T6 | 0 | 0 | 90.04% | 65.53% | 75.85% | 65 | 16 | 41 |
+| Ordinary class loss, private output layers | 147 | 57 | 90.45% | 66.21% | 76.45% | 80 | 24 | 50 |
+| Rank against paired removal | 91 | 36 | 90.30% | 65.95% | 76.23% | 88 | 25 | 54 |
+| Rank against hardest removal | 59 | 14 | 90.15% | 65.80% | 76.08% | 75 | 23 | 46 |
+
+At both 25 and 50 ms the ordinary training objective gained 67 kicks, 55 snares and 25 cymbals and removed 14 false kicks and 43 false snares. The stricter window reached 75.33% F1. No new false call, lost reference or shifted match appeared at either tolerance. The 27 original safety checks passed, while only two of the 27 tighter checks passed, as for T6. Stress drumless errors fell from 28 to 26, active errors from 158 to 156, and bass-associated kicks from 31 to 29. Dense F1 reached 66.85% and extra calls fell to 73. The paired ranking objective recovered more triples but contributed **zero** extra true snares in the 384 full triple recordings.
+
+### Why the 684 weak snares remain difficult
+
+[Weak-contact trace](stress-weakness.csv) · [By competing rank](stress-weakness-rank.csv) · [Diagnostic design](ghost-gate.json) · [Independent snare probes](../../../../scripts/research/listening/response7/fifty/snare/FINDINGS.md) · [Bass contamination of a repeated snare](../../../../scripts/research/listening/response7/fifty/orthogonal/README.md)
+
+T6 found 74 at ±50 ms and 67 at ±25 ms. Of the 610 missed at ±50 ms, 583 had a proposal within that window, 544 had one within 25 ms and 523 had enough separation from any protected original snare proposal. All 523 had eligible evidence under the ordinary partially shared model. None cleared its safety margin. Even the strongest missed contact scored below 231 potentially unsafe addition proposals on the calibration panels. For the context snare specialist, the best case had two such competitors and the median had 11,263. These ranks describe candidates before suppression. They are not predicted event-level false alarm counts.
+
+Of the 610 misses, **537 had neither a kick nor a cymbal reference within 50 ms**. Overlapping decay and melodic interference are still possible. Removing simultaneous kicks and cymbals alone leaves most of the problem unresolved. The new snare gains in the table come from other contacts.

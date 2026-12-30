@@ -1,0 +1,34 @@
+{
+  "input": {
+    "question": "Which failure audit would best explain zero stress ghost gains before choosing another architecture?",
+    "text": "We require keeping every true event and no new false call under both 25 ms and 50 ms matching. Learned joint heads improve overall development F1 by 0.6 points and recover many new snare hits on other panels, but 74/684 stress ghost hits remain unchanged. Candidate isolation tests protect a 70 ms interval. Cutoffs sit above the single highest-scoring wrong candidate on all development panels, with a predecided margin. Training recordings and unseen kits have separate identities. What should we diagnose before adding more learned capacity?",
+    "choices": [
+      {
+        "name": "Measure the survival funnel",
+        "description": "Count candidates cut by the timing, occupancy, available-corrobator and score gates for each reference; relate strongest apparently recoverable ghost to competing false positives."
+      },
+      {
+        "name": "Split into contextual strata",
+        "description": "Introduce separate thresholds by amplitude and other posteriors immediately. Calibrate all on the same legacy development set."
+      },
+      {
+        "name": "Narrow isolation",
+        "description": "Shorten the 70 ms protected interval for every class and rerun."
+      },
+      {
+        "name": "Weight all weak hits more",
+        "description": "Immediately double positive loss weights, expecting more sensitivity."
+      }
+    ]
+  },
+  "response": {
+    "choice": "Measure the survival funnel",
+    "confidence": 1,
+    "probabilities": {
+      "Measure the survival funnel": 1,
+      "Split into contextual strata": 0,
+      "Narrow isolation": 0,
+      "Weight all weak hits more": 0
+    }
+  }
+}

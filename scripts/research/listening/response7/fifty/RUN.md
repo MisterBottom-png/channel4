@@ -67,3 +67,14 @@ node "$W/matrix.mjs" generate "$LAB" "$Y" "$V/clock" 0 192
 ```
 
 Sealed prior artifacts and completed matrix shards are reusable. Use a fresh output name for a new ablation. Do not overwrite any historical, held or reference data.
+
+## Weak-contact audit
+
+After the first three calibration sweeps, run the following in a fresh study directory with those frozen outputs available. The first command preserves each reference identity and proposal range. The second computes ranks against all eligible rival proposals.
+
+```bash
+node "$W/weak.mjs" "$X" "$U" "$K"
+python3 "$W/weak.py" "$K" "$M/stress-weakness.csv" starter specials sharing
+```
+
+See also the [separate snare training](snare/README.md) and [conditional waveform study](orthogonal/README.md).
