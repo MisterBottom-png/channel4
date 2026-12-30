@@ -41,7 +41,9 @@ function labelFrames(r,q){
  if(!wtc)assert.equal(r.raw,lab.audio)
  else{
    assert.equal(sha(file(join(library,mode,'waves',r.id+'.wav'))),lab.sha256)
-   assert.equal(r.pcm,piano.find(a=>a.id+''===r.id).pcm)
+   // The archived contour digest names interleaved stereo before the
+   // FIR. r.pcm identifies the *other* buffer, 12 kHz mono after the FIR.
+   assert.equal(r.raw,piano.find(a=>a.id+''===r.id).pcm)
  }
  const frames=Array.from({length:q.frames},()=>[])
  const notes=[]
