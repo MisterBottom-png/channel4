@@ -1,0 +1,397 @@
+{
+  "base": {
+    "columns": "all",
+    "bank": "room",
+    "clean": false,
+    "normalize": false,
+    "loss": "balanced",
+    "width": 28,
+    "seed": 610338,
+    "epochs": 32,
+    "batch": 896,
+    "room": 3.0,
+    "silent": 1.0,
+    "broad": 2.0,
+    "lr": 0.006,
+    "mining": 2.0,
+    "floor": 0.14,
+    "dropout": 0.06,
+    "distill": 0.0
+  },
+  "groups": [
+    {
+      "id": "dev0",
+      "controls": true,
+      "fits": {
+        "no-pitched": {
+          "options": {
+            "clean": true
+          }
+        }
+      }
+    },
+    {
+      "id": "dev1",
+      "controls": false,
+      "fits": {
+        "balanced": {
+          "options": {}
+        }
+      }
+    },
+    {
+      "id": "dev2",
+      "controls": false,
+      "fits": {
+        "plain": {
+          "options": {
+            "loss": "plain"
+          }
+        },
+        "focal": {
+          "options": {
+            "loss": "focal"
+          }
+        }
+      }
+    },
+    {
+      "id": "dev3",
+      "controls": false,
+      "fits": {
+        "sqrt": {
+          "options": {
+            "loss": "sqrt"
+          }
+        },
+        "unmined": {
+          "options": {
+            "mining": 0.0
+          }
+        },
+        "balanced-long": {
+          "options": {
+            "epochs": 60
+          }
+        },
+        "room1": {
+          "options": {
+            "room": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "dev4",
+      "controls": false,
+      "fits": {
+        "broad4": {
+          "options": {
+            "broad": 4.0
+          }
+        },
+        "regular": {
+          "options": {
+            "epochs": 48,
+            "room": 2.0,
+            "broad": 3.0,
+            "dropout": 0.15
+          }
+        },
+        "learned": {
+          "options": {
+            "epochs": 48,
+            "room": 2.0,
+            "broad": 3.0,
+            "distill": 0.35
+          }
+        },
+        "no-fx": {
+          "options": {
+            "bank": "dry",
+            "loss": "plain"
+          }
+        },
+        "plain-legacy": {
+          "options": {
+            "columns": "legacy",
+            "loss": "plain"
+          }
+        }
+      }
+    },
+    {
+      "id": "dev5",
+      "controls": false,
+      "fits": {
+        "no-flat": {
+          "options": {
+            "columns": "no-flat",
+            "loss": "plain"
+          }
+        },
+        "no-mask": {
+          "options": {
+            "bank": "solo",
+            "loss": "plain"
+          }
+        },
+        "plain-clean": {
+          "options": {
+            "clean": true,
+            "loss": "plain"
+          }
+        },
+        "plain-first": {
+          "options": {
+            "bank": "none",
+            "loss": "plain",
+            "silent": 0.0
+          }
+        },
+        "plain-no-extra": {
+          "options": {
+            "loss": "plain",
+            "silent": 0.0
+          }
+        },
+        "plain-unmined": {
+          "options": {
+            "loss": "plain",
+            "mining": 0.0
+          }
+        }
+      }
+    },
+    {
+      "id": "dev6",
+      "controls": false,
+      "fits": {
+        "no-period": {
+          "options": {
+            "columns": "no-pitch-peak",
+            "loss": "plain"
+          }
+        },
+        "no-flux": {
+          "options": {
+            "columns": "no-flux",
+            "loss": "plain"
+          }
+        },
+        "no-envelope": {
+          "options": {
+            "columns": "no-shape-body",
+            "loss": "plain"
+          }
+        },
+        "no-colour": {
+          "options": {
+            "columns": "no-colour",
+            "loss": "plain"
+          }
+        },
+        "short": {
+          "options": {
+            "columns": "short",
+            "loss": "plain"
+          }
+        },
+        "reh1": {
+          "resume": {
+            "source": "regular",
+            "amount": 1.0,
+            "epochs": 5,
+            "rate": 0.00085,
+            "mode": "hard"
+          }
+        },
+        "reh3": {
+          "resume": {
+            "source": "regular",
+            "amount": 3.0,
+            "epochs": 5,
+            "rate": 0.00085,
+            "mode": "hard"
+          }
+        }
+      }
+    },
+    {
+      "id": "dev7",
+      "controls": false,
+      "fits": {
+        "uniform": {
+          "resume": {
+            "source": "regular",
+            "amount": 1.0,
+            "epochs": 5,
+            "rate": 0.00085,
+            "mode": "uniform"
+          }
+        },
+        "negative": {
+          "resume": {
+            "source": "regular",
+            "amount": 1.0,
+            "epochs": 5,
+            "rate": 0.00085,
+            "mode": "negative"
+          }
+        },
+        "rehplain": {
+          "resume": {
+            "source": "plain",
+            "amount": 1.0,
+            "epochs": 5,
+            "rate": 0.00085,
+            "mode": "hard"
+          }
+        },
+        "rehlite": {
+          "resume": {
+            "source": "room1",
+            "amount": 1.0,
+            "epochs": 5,
+            "rate": 0.00085,
+            "mode": "hard"
+          }
+        },
+        "tiny": {
+          "options": {
+            "width": 14,
+            "epochs": 48,
+            "room": 2.0,
+            "broad": 3.0,
+            "dropout": 0.15
+          }
+        }
+      }
+    },
+    {
+      "id": "dev8",
+      "controls": false,
+      "fits": {
+        "thin": {
+          "options": {
+            "width": 20,
+            "epochs": 48,
+            "room": 2.0,
+            "broad": 3.0,
+            "dropout": 0.15
+          }
+        },
+        "thin24": {
+          "options": {
+            "width": 24,
+            "epochs": 48,
+            "room": 2.0,
+            "broad": 3.0,
+            "dropout": 0.15
+          }
+        },
+        "moderate": {
+          "options": {
+            "epochs": 48,
+            "room": 1.0,
+            "broad": 3.0,
+            "dropout": 0.15
+          }
+        },
+        "lean0": {
+          "options": {
+            "columns": "no-pitch",
+            "epochs": 48,
+            "room": 2.0,
+            "broad": 3.0,
+            "dropout": 0.15
+          }
+        },
+        "lean1": {
+          "options": {
+            "columns": "no-peak",
+            "epochs": 48,
+            "room": 2.0,
+            "broad": 3.0,
+            "dropout": 0.15
+          }
+        },
+        "lean2": {
+          "options": {
+            "columns": "no-pitch-peak",
+            "epochs": 48,
+            "room": 2.0,
+            "broad": 3.0,
+            "dropout": 0.15
+          }
+        }
+      }
+    },
+    {
+      "id": "dev9",
+      "controls": false,
+      "fits": {
+        "lean3": {
+          "options": {
+            "columns": "no-colour",
+            "epochs": 48,
+            "room": 2.0,
+            "broad": 3.0,
+            "dropout": 0.15
+          }
+        },
+        "lean4": {
+          "options": {
+            "columns": "no-pitch-shape",
+            "epochs": 48,
+            "room": 2.0,
+            "broad": 3.0,
+            "dropout": 0.15
+          }
+        },
+        "margin": {
+          "options": {
+            "epochs": 48,
+            "room": 2.0,
+            "broad": 3.0,
+            "mining": 4.0,
+            "dropout": 0.15
+          }
+        },
+        "cleaner": {
+          "options": {
+            "loss": "plain",
+            "epochs": 48,
+            "room": 2.0,
+            "broad": 3.0,
+            "dropout": 0.15
+          }
+        }
+      }
+    },
+    {
+      "id": "dev10",
+      "controls": false,
+      "fits": {
+        "lean5": {
+          "options": {
+            "columns": "no-pitch-shape-colour",
+            "epochs": 48,
+            "room": 2.0,
+            "broad": 3.0,
+            "dropout": 0.15
+          }
+        },
+        "lean6": {
+          "options": {
+            "columns": "no-pitch-shape-peak-colour",
+            "epochs": 48,
+            "room": 2.0,
+            "broad": 3.0,
+            "dropout": 0.15
+          }
+        }
+      }
+    }
+  ]
+}
