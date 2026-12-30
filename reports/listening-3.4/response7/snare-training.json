@@ -1,0 +1,4318 @@
+{
+  "main": {
+    "fingerprint": "a2439b7457f889f3fde0149b7ea465d98e758207f10ba5dbe2c2e8da74e551f4",
+    "source": {
+      "fixtures.mjs": "005cc870afc8cbc25bbd1d7a9ffa116bc804b1c59fea3899fc88a650120c4c88",
+      "experiment.ts": "8e0381a429869961a69fe9002128f5836ef9930d9e46e6827af994973d0c3d89",
+      "trials.mjs": "c21d45b6d0591145c66356349e4a363417721ec6b5e5a936ec8428adefb78120",
+      "../signal.mjs": "a6a2564f5ec36976c3001f6d165d564eb83fdf444a019ea849694abbc9218683"
+    },
+    "stock": {
+      "ghost": "1da6c6f4ce12dcd354fba0a97551c9bb9f9a2cf5feae3e6b356491e8747764e2",
+      "percussion": "12db6ab34d5de9bb9e7fa8b74fba641d4e467ebe2287a9a03beaa0e06d56d02c",
+      "quiet": "2c7fab47dca7d4f669dc9c57a8934438c401e7a68b9206295e8702c949d3a149"
+    },
+    "stats": {
+      "seconds": 597.991875,
+      "timing": {
+        "original": {
+          "sum": 64280.052720000065,
+          "median": 1286.285480999999,
+          "p95": 2510.2519570000004
+        },
+        "full": {
+          "sum": 13151.425053000035,
+          "median": 250.40472900000168,
+          "p95": 541.4780860000001
+        },
+        "extra": {
+          "sum": 1089.8828000000158,
+          "median": 0,
+          "p95": 95.38327600000048
+        },
+        "passes": {
+          "sum": 28,
+          "median": 0,
+          "p95": 2
+        }
+      },
+      "peakKiB": 190264
+    },
+    "summaries": {
+      "25": {
+        "T6": {
+          "totals": {
+            "contacts": 240,
+            "detected": 57,
+            "absent": 10,
+            "clean": 47,
+            "wire": 11,
+            "total": 345,
+            "lost": 0,
+            "gained": 0,
+            "extras": 64,
+            "introduced": 0,
+            "removed": 0,
+            "shifts": 0
+          },
+          "by": {
+            "clean": {
+              "contacts": 60,
+              "detected": 11,
+              "absent": 2,
+              "clean": 9,
+              "wire": 2,
+              "total": 79,
+              "lost": 0,
+              "gained": 0,
+              "extras": 6,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "stable": {
+              "contacts": 80,
+              "detected": 18,
+              "absent": 3,
+              "clean": 15,
+              "wire": 3,
+              "total": 110,
+              "lost": 0,
+              "gained": 0,
+              "extras": 4,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "soft-anchors": {
+              "contacts": 120,
+              "detected": 35,
+              "absent": 7,
+              "clean": 28,
+              "wire": 7,
+              "total": 185,
+              "lost": 0,
+              "gained": 0,
+              "extras": 47,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "role/kick": {
+              "contacts": 48,
+              "detected": 14,
+              "absent": 1,
+              "clean": 13
+            },
+            "role/cymbal": {
+              "contacts": 48,
+              "detected": 19,
+              "absent": 0,
+              "clean": 19
+            },
+            "role/resonance": {
+              "contacts": 48,
+              "detected": 6,
+              "absent": 0,
+              "clean": 6
+            },
+            "role/joint": {
+              "contacts": 48,
+              "detected": 11,
+              "absent": 8,
+              "clean": 3
+            },
+            "role/wash": {
+              "contacts": 48,
+              "detected": 7,
+              "absent": 1,
+              "clean": 6
+            },
+            "dirty": {
+              "contacts": 60,
+              "detected": 14,
+              "absent": 3,
+              "clean": 11,
+              "wire": 4,
+              "total": 78,
+              "lost": 0,
+              "gained": 0,
+              "extras": 25,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "dirtiest": {
+              "contacts": 60,
+              "detected": 18,
+              "absent": 5,
+              "clean": 13,
+              "wire": 5,
+              "total": 92,
+              "lost": 0,
+              "gained": 0,
+              "extras": 23,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "standard": {
+              "contacts": 60,
+              "detected": 14,
+              "absent": 0,
+              "clean": 14,
+              "wire": 0,
+              "total": 96,
+              "lost": 0,
+              "gained": 0,
+              "extras": 10,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "alternate": {
+              "contacts": 80,
+              "detected": 14,
+              "absent": 2,
+              "clean": 12,
+              "wire": 3,
+              "total": 116,
+              "lost": 0,
+              "gained": 0,
+              "extras": 22,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "loud-only": {
+              "contacts": 120,
+              "detected": 22,
+              "absent": 3,
+              "clean": 19,
+              "wire": 4,
+              "total": 160,
+              "lost": 0,
+              "gained": 0,
+              "extras": 17,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "drift": {
+              "contacts": 80,
+              "detected": 25,
+              "absent": 5,
+              "clean": 20,
+              "wire": 5,
+              "total": 119,
+              "lost": 0,
+              "gained": 0,
+              "extras": 38,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            }
+          }
+        },
+        "prior": {
+          "totals": {
+            "contacts": 240,
+            "detected": 109,
+            "absent": 28,
+            "clean": 81,
+            "wire": 49,
+            "total": 407,
+            "lost": 0,
+            "gained": 62,
+            "extras": 123,
+            "introduced": 59,
+            "removed": 0,
+            "shifts": 0
+          },
+          "by": {
+            "clean": {
+              "contacts": 60,
+              "detected": 18,
+              "absent": 4,
+              "clean": 14,
+              "wire": 4,
+              "total": 90,
+              "lost": 0,
+              "gained": 11,
+              "extras": 8,
+              "introduced": 2,
+              "removed": 0,
+              "shifts": 0
+            },
+            "stable": {
+              "contacts": 80,
+              "detected": 30,
+              "absent": 6,
+              "clean": 24,
+              "wire": 7,
+              "total": 124,
+              "lost": 0,
+              "gained": 14,
+              "extras": 10,
+              "introduced": 6,
+              "removed": 0,
+              "shifts": 0
+            },
+            "soft-anchors": {
+              "contacts": 120,
+              "detected": 66,
+              "absent": 20,
+              "clean": 46,
+              "wire": 32,
+              "total": 216,
+              "lost": 0,
+              "gained": 31,
+              "extras": 85,
+              "introduced": 38,
+              "removed": 0,
+              "shifts": 0
+            },
+            "role/kick": {
+              "contacts": 48,
+              "detected": 25,
+              "absent": 5,
+              "clean": 20
+            },
+            "role/cymbal": {
+              "contacts": 48,
+              "detected": 28,
+              "absent": 0,
+              "clean": 28
+            },
+            "role/resonance": {
+              "contacts": 48,
+              "detected": 16,
+              "absent": 2,
+              "clean": 14
+            },
+            "role/joint": {
+              "contacts": 48,
+              "detected": 22,
+              "absent": 15,
+              "clean": 7
+            },
+            "role/wash": {
+              "contacts": 48,
+              "detected": 18,
+              "absent": 6,
+              "clean": 12
+            },
+            "dirty": {
+              "contacts": 60,
+              "detected": 30,
+              "absent": 12,
+              "clean": 18,
+              "wire": 24,
+              "total": 98,
+              "lost": 0,
+              "gained": 20,
+              "extras": 56,
+              "introduced": 31,
+              "removed": 0,
+              "shifts": 0
+            },
+            "dirtiest": {
+              "contacts": 60,
+              "detected": 34,
+              "absent": 10,
+              "clean": 24,
+              "wire": 19,
+              "total": 110,
+              "lost": 0,
+              "gained": 18,
+              "extras": 47,
+              "introduced": 24,
+              "removed": 0,
+              "shifts": 0
+            },
+            "standard": {
+              "contacts": 60,
+              "detected": 27,
+              "absent": 2,
+              "clean": 25,
+              "wire": 2,
+              "total": 109,
+              "lost": 0,
+              "gained": 13,
+              "extras": 12,
+              "introduced": 2,
+              "removed": 0,
+              "shifts": 0
+            },
+            "alternate": {
+              "contacts": 80,
+              "detected": 38,
+              "absent": 8,
+              "clean": 30,
+              "wire": 15,
+              "total": 144,
+              "lost": 0,
+              "gained": 28,
+              "extras": 40,
+              "introduced": 18,
+              "removed": 0,
+              "shifts": 0
+            },
+            "loud-only": {
+              "contacts": 120,
+              "detected": 43,
+              "absent": 8,
+              "clean": 35,
+              "wire": 17,
+              "total": 191,
+              "lost": 0,
+              "gained": 31,
+              "extras": 38,
+              "introduced": 21,
+              "removed": 0,
+              "shifts": 0
+            },
+            "drift": {
+              "contacts": 80,
+              "detected": 41,
+              "absent": 14,
+              "clean": 27,
+              "wire": 27,
+              "total": 139,
+              "lost": 0,
+              "gained": 20,
+              "extras": 73,
+              "introduced": 35,
+              "removed": 0,
+              "shifts": 0
+            }
+          }
+        },
+        "raw": {
+          "totals": {
+            "contacts": 240,
+            "detected": 61,
+            "absent": 10,
+            "clean": 51,
+            "wire": 11,
+            "total": 357,
+            "lost": 0,
+            "gained": 12,
+            "extras": 71,
+            "introduced": 7,
+            "removed": 0,
+            "shifts": 0
+          },
+          "by": {
+            "clean": {
+              "contacts": 60,
+              "detected": 11,
+              "absent": 2,
+              "clean": 9,
+              "wire": 2,
+              "total": 83,
+              "lost": 0,
+              "gained": 4,
+              "extras": 8,
+              "introduced": 2,
+              "removed": 0,
+              "shifts": 0
+            },
+            "stable": {
+              "contacts": 80,
+              "detected": 22,
+              "absent": 3,
+              "clean": 19,
+              "wire": 3,
+              "total": 116,
+              "lost": 0,
+              "gained": 6,
+              "extras": 11,
+              "introduced": 7,
+              "removed": 0,
+              "shifts": 0
+            },
+            "soft-anchors": {
+              "contacts": 120,
+              "detected": 36,
+              "absent": 7,
+              "clean": 29,
+              "wire": 7,
+              "total": 186,
+              "lost": 0,
+              "gained": 1,
+              "extras": 49,
+              "introduced": 2,
+              "removed": 0,
+              "shifts": 0
+            },
+            "role/kick": {
+              "contacts": 48,
+              "detected": 15,
+              "absent": 1,
+              "clean": 14
+            },
+            "role/cymbal": {
+              "contacts": 48,
+              "detected": 20,
+              "absent": 0,
+              "clean": 20
+            },
+            "role/resonance": {
+              "contacts": 48,
+              "detected": 6,
+              "absent": 0,
+              "clean": 6
+            },
+            "role/joint": {
+              "contacts": 48,
+              "detected": 13,
+              "absent": 8,
+              "clean": 5
+            },
+            "role/wash": {
+              "contacts": 48,
+              "detected": 7,
+              "absent": 1,
+              "clean": 6
+            },
+            "dirty": {
+              "contacts": 60,
+              "detected": 14,
+              "absent": 3,
+              "clean": 11,
+              "wire": 4,
+              "total": 82,
+              "lost": 0,
+              "gained": 4,
+              "extras": 25,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "dirtiest": {
+              "contacts": 60,
+              "detected": 22,
+              "absent": 5,
+              "clean": 17,
+              "wire": 5,
+              "total": 96,
+              "lost": 0,
+              "gained": 4,
+              "extras": 28,
+              "introduced": 5,
+              "removed": 0,
+              "shifts": 0
+            },
+            "standard": {
+              "contacts": 60,
+              "detected": 14,
+              "absent": 0,
+              "clean": 14,
+              "wire": 0,
+              "total": 96,
+              "lost": 0,
+              "gained": 0,
+              "extras": 10,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "alternate": {
+              "contacts": 80,
+              "detected": 14,
+              "absent": 2,
+              "clean": 12,
+              "wire": 3,
+              "total": 120,
+              "lost": 0,
+              "gained": 4,
+              "extras": 22,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "loud-only": {
+              "contacts": 120,
+              "detected": 25,
+              "absent": 3,
+              "clean": 22,
+              "wire": 4,
+              "total": 171,
+              "lost": 0,
+              "gained": 11,
+              "extras": 22,
+              "introduced": 5,
+              "removed": 0,
+              "shifts": 0
+            },
+            "drift": {
+              "contacts": 80,
+              "detected": 25,
+              "absent": 5,
+              "clean": 20,
+              "wire": 5,
+              "total": 121,
+              "lost": 0,
+              "gained": 2,
+              "extras": 38,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            }
+          }
+        },
+        "no-decay": {
+          "totals": {
+            "contacts": 240,
+            "detected": 88,
+            "absent": 11,
+            "clean": 77,
+            "wire": 12,
+            "total": 386,
+            "lost": 0,
+            "gained": 41,
+            "extras": 69,
+            "introduced": 5,
+            "removed": 0,
+            "shifts": 0
+          },
+          "by": {
+            "clean": {
+              "contacts": 60,
+              "detected": 22,
+              "absent": 3,
+              "clean": 19,
+              "wire": 3,
+              "total": 94,
+              "lost": 0,
+              "gained": 15,
+              "extras": 9,
+              "introduced": 3,
+              "removed": 0,
+              "shifts": 0
+            },
+            "stable": {
+              "contacts": 80,
+              "detected": 36,
+              "absent": 3,
+              "clean": 33,
+              "wire": 3,
+              "total": 132,
+              "lost": 0,
+              "gained": 22,
+              "extras": 6,
+              "introduced": 2,
+              "removed": 0,
+              "shifts": 0
+            },
+            "soft-anchors": {
+              "contacts": 120,
+              "detected": 60,
+              "absent": 8,
+              "clean": 52,
+              "wire": 8,
+              "total": 210,
+              "lost": 0,
+              "gained": 25,
+              "extras": 52,
+              "introduced": 5,
+              "removed": 0,
+              "shifts": 0
+            },
+            "role/kick": {
+              "contacts": 48,
+              "detected": 23,
+              "absent": 1,
+              "clean": 22
+            },
+            "role/cymbal": {
+              "contacts": 48,
+              "detected": 24,
+              "absent": 0,
+              "clean": 24
+            },
+            "role/resonance": {
+              "contacts": 48,
+              "detected": 14,
+              "absent": 1,
+              "clean": 13
+            },
+            "role/joint": {
+              "contacts": 48,
+              "detected": 18,
+              "absent": 8,
+              "clean": 10
+            },
+            "role/wash": {
+              "contacts": 48,
+              "detected": 9,
+              "absent": 1,
+              "clean": 8
+            },
+            "dirty": {
+              "contacts": 60,
+              "detected": 19,
+              "absent": 3,
+              "clean": 16,
+              "wire": 4,
+              "total": 87,
+              "lost": 0,
+              "gained": 9,
+              "extras": 27,
+              "introduced": 2,
+              "removed": 0,
+              "shifts": 0
+            },
+            "dirtiest": {
+              "contacts": 60,
+              "detected": 27,
+              "absent": 5,
+              "clean": 22,
+              "wire": 5,
+              "total": 103,
+              "lost": 0,
+              "gained": 11,
+              "extras": 23,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "standard": {
+              "contacts": 60,
+              "detected": 20,
+              "absent": 0,
+              "clean": 20,
+              "wire": 0,
+              "total": 102,
+              "lost": 0,
+              "gained": 6,
+              "extras": 10,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "alternate": {
+              "contacts": 80,
+              "detected": 23,
+              "absent": 2,
+              "clean": 21,
+              "wire": 3,
+              "total": 129,
+              "lost": 0,
+              "gained": 13,
+              "extras": 24,
+              "introduced": 2,
+              "removed": 0,
+              "shifts": 0
+            },
+            "loud-only": {
+              "contacts": 120,
+              "detected": 28,
+              "absent": 3,
+              "clean": 25,
+              "wire": 4,
+              "total": 176,
+              "lost": 0,
+              "gained": 16,
+              "extras": 17,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "drift": {
+              "contacts": 80,
+              "detected": 29,
+              "absent": 6,
+              "clean": 23,
+              "wire": 6,
+              "total": 125,
+              "lost": 0,
+              "gained": 6,
+              "extras": 39,
+              "introduced": 1,
+              "removed": 0,
+              "shifts": 0
+            }
+          }
+        },
+        "no-rescore": {
+          "totals": {
+            "contacts": 240,
+            "detected": 75,
+            "absent": 10,
+            "clean": 65,
+            "wire": 11,
+            "total": 371,
+            "lost": 0,
+            "gained": 26,
+            "extras": 64,
+            "introduced": 0,
+            "removed": 0,
+            "shifts": 0
+          },
+          "by": {
+            "clean": {
+              "contacts": 60,
+              "detected": 19,
+              "absent": 2,
+              "clean": 17,
+              "wire": 2,
+              "total": 91,
+              "lost": 0,
+              "gained": 12,
+              "extras": 6,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "stable": {
+              "contacts": 80,
+              "detected": 32,
+              "absent": 3,
+              "clean": 29,
+              "wire": 3,
+              "total": 126,
+              "lost": 0,
+              "gained": 16,
+              "extras": 4,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "soft-anchors": {
+              "contacts": 120,
+              "detected": 52,
+              "absent": 7,
+              "clean": 45,
+              "wire": 7,
+              "total": 202,
+              "lost": 0,
+              "gained": 17,
+              "extras": 47,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "role/kick": {
+              "contacts": 48,
+              "detected": 20,
+              "absent": 1,
+              "clean": 19
+            },
+            "role/cymbal": {
+              "contacts": 48,
+              "detected": 22,
+              "absent": 0,
+              "clean": 22
+            },
+            "role/resonance": {
+              "contacts": 48,
+              "detected": 10,
+              "absent": 0,
+              "clean": 10
+            },
+            "role/joint": {
+              "contacts": 48,
+              "detected": 16,
+              "absent": 8,
+              "clean": 8
+            },
+            "role/wash": {
+              "contacts": 48,
+              "detected": 7,
+              "absent": 1,
+              "clean": 6
+            },
+            "dirty": {
+              "contacts": 60,
+              "detected": 16,
+              "absent": 3,
+              "clean": 13,
+              "wire": 4,
+              "total": 82,
+              "lost": 0,
+              "gained": 4,
+              "extras": 25,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "dirtiest": {
+              "contacts": 60,
+              "detected": 23,
+              "absent": 5,
+              "clean": 18,
+              "wire": 5,
+              "total": 99,
+              "lost": 0,
+              "gained": 7,
+              "extras": 23,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "standard": {
+              "contacts": 60,
+              "detected": 17,
+              "absent": 0,
+              "clean": 17,
+              "wire": 0,
+              "total": 99,
+              "lost": 0,
+              "gained": 3,
+              "extras": 10,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "alternate": {
+              "contacts": 80,
+              "detected": 18,
+              "absent": 2,
+              "clean": 16,
+              "wire": 3,
+              "total": 124,
+              "lost": 0,
+              "gained": 8,
+              "extras": 22,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "loud-only": {
+              "contacts": 120,
+              "detected": 23,
+              "absent": 3,
+              "clean": 20,
+              "wire": 4,
+              "total": 169,
+              "lost": 0,
+              "gained": 9,
+              "extras": 17,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "drift": {
+              "contacts": 80,
+              "detected": 25,
+              "absent": 5,
+              "clean": 20,
+              "wire": 5,
+              "total": 121,
+              "lost": 0,
+              "gained": 2,
+              "extras": 38,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            }
+          }
+        },
+        "full": {
+          "totals": {
+            "contacts": 240,
+            "detected": 81,
+            "absent": 10,
+            "clean": 71,
+            "wire": 11,
+            "total": 377,
+            "lost": 0,
+            "gained": 32,
+            "extras": 64,
+            "introduced": 0,
+            "removed": 0,
+            "shifts": 0
+          },
+          "by": {
+            "clean": {
+              "contacts": 60,
+              "detected": 20,
+              "absent": 2,
+              "clean": 18,
+              "wire": 2,
+              "total": 92,
+              "lost": 0,
+              "gained": 13,
+              "extras": 6,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "stable": {
+              "contacts": 80,
+              "detected": 33,
+              "absent": 3,
+              "clean": 30,
+              "wire": 3,
+              "total": 127,
+              "lost": 0,
+              "gained": 17,
+              "extras": 4,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "soft-anchors": {
+              "contacts": 120,
+              "detected": 55,
+              "absent": 7,
+              "clean": 48,
+              "wire": 7,
+              "total": 205,
+              "lost": 0,
+              "gained": 20,
+              "extras": 47,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "role/kick": {
+              "contacts": 48,
+              "detected": 22,
+              "absent": 1,
+              "clean": 21
+            },
+            "role/cymbal": {
+              "contacts": 48,
+              "detected": 23,
+              "absent": 0,
+              "clean": 23
+            },
+            "role/resonance": {
+              "contacts": 48,
+              "detected": 11,
+              "absent": 0,
+              "clean": 11
+            },
+            "role/joint": {
+              "contacts": 48,
+              "detected": 18,
+              "absent": 8,
+              "clean": 10
+            },
+            "role/wash": {
+              "contacts": 48,
+              "detected": 7,
+              "absent": 1,
+              "clean": 6
+            },
+            "dirty": {
+              "contacts": 60,
+              "detected": 17,
+              "absent": 3,
+              "clean": 14,
+              "wire": 4,
+              "total": 83,
+              "lost": 0,
+              "gained": 5,
+              "extras": 25,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "dirtiest": {
+              "contacts": 60,
+              "detected": 25,
+              "absent": 5,
+              "clean": 20,
+              "wire": 5,
+              "total": 101,
+              "lost": 0,
+              "gained": 9,
+              "extras": 23,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "standard": {
+              "contacts": 60,
+              "detected": 19,
+              "absent": 0,
+              "clean": 19,
+              "wire": 0,
+              "total": 101,
+              "lost": 0,
+              "gained": 5,
+              "extras": 10,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "alternate": {
+              "contacts": 80,
+              "detected": 22,
+              "absent": 2,
+              "clean": 20,
+              "wire": 3,
+              "total": 128,
+              "lost": 0,
+              "gained": 12,
+              "extras": 22,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "loud-only": {
+              "contacts": 120,
+              "detected": 26,
+              "absent": 3,
+              "clean": 23,
+              "wire": 4,
+              "total": 172,
+              "lost": 0,
+              "gained": 12,
+              "extras": 17,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "drift": {
+              "contacts": 80,
+              "detected": 26,
+              "absent": 5,
+              "clean": 21,
+              "wire": 5,
+              "total": 122,
+              "lost": 0,
+              "gained": 3,
+              "extras": 38,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            }
+          }
+        }
+      },
+      "50": {
+        "T6": {
+          "totals": {
+            "contacts": 240,
+            "detected": 59,
+            "absent": 12,
+            "clean": 48,
+            "wire": 15,
+            "total": 347,
+            "lost": 0,
+            "gained": 0,
+            "extras": 62,
+            "introduced": 0,
+            "removed": 0,
+            "shifts": 0
+          },
+          "by": {
+            "clean": {
+              "contacts": 60,
+              "detected": 12,
+              "absent": 3,
+              "clean": 10,
+              "wire": 4,
+              "total": 80,
+              "lost": 0,
+              "gained": 0,
+              "extras": 5,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "stable": {
+              "contacts": 80,
+              "detected": 18,
+              "absent": 3,
+              "clean": 15,
+              "wire": 3,
+              "total": 110,
+              "lost": 0,
+              "gained": 0,
+              "extras": 4,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "soft-anchors": {
+              "contacts": 120,
+              "detected": 37,
+              "absent": 9,
+              "clean": 29,
+              "wire": 11,
+              "total": 187,
+              "lost": 0,
+              "gained": 0,
+              "extras": 45,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "role/kick": {
+              "contacts": 48,
+              "detected": 15,
+              "absent": 1,
+              "clean": 14
+            },
+            "role/cymbal": {
+              "contacts": 48,
+              "detected": 20,
+              "absent": 1,
+              "clean": 19
+            },
+            "role/resonance": {
+              "contacts": 48,
+              "detected": 6,
+              "absent": 1,
+              "clean": 6
+            },
+            "role/joint": {
+              "contacts": 48,
+              "detected": 11,
+              "absent": 8,
+              "clean": 3
+            },
+            "role/wash": {
+              "contacts": 48,
+              "detected": 7,
+              "absent": 1,
+              "clean": 6
+            },
+            "dirty": {
+              "contacts": 60,
+              "detected": 14,
+              "absent": 3,
+              "clean": 11,
+              "wire": 5,
+              "total": 78,
+              "lost": 0,
+              "gained": 0,
+              "extras": 25,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "dirtiest": {
+              "contacts": 60,
+              "detected": 19,
+              "absent": 5,
+              "clean": 14,
+              "wire": 6,
+              "total": 93,
+              "lost": 0,
+              "gained": 0,
+              "extras": 22,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "standard": {
+              "contacts": 60,
+              "detected": 14,
+              "absent": 1,
+              "clean": 13,
+              "wire": 0,
+              "total": 96,
+              "lost": 0,
+              "gained": 0,
+              "extras": 10,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "alternate": {
+              "contacts": 80,
+              "detected": 14,
+              "absent": 3,
+              "clean": 11,
+              "wire": 3,
+              "total": 116,
+              "lost": 0,
+              "gained": 0,
+              "extras": 22,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "loud-only": {
+              "contacts": 120,
+              "detected": 22,
+              "absent": 3,
+              "clean": 19,
+              "wire": 4,
+              "total": 160,
+              "lost": 0,
+              "gained": 0,
+              "extras": 17,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "drift": {
+              "contacts": 80,
+              "detected": 27,
+              "absent": 6,
+              "clean": 22,
+              "wire": 9,
+              "total": 121,
+              "lost": 0,
+              "gained": 0,
+              "extras": 36,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            }
+          }
+        },
+        "prior": {
+          "totals": {
+            "contacts": 240,
+            "detected": 112,
+            "absent": 30,
+            "clean": 82,
+            "wire": 53,
+            "total": 410,
+            "lost": 0,
+            "gained": 63,
+            "extras": 120,
+            "introduced": 58,
+            "removed": 0,
+            "shifts": 0
+          },
+          "by": {
+            "clean": {
+              "contacts": 60,
+              "detected": 19,
+              "absent": 5,
+              "clean": 14,
+              "wire": 6,
+              "total": 91,
+              "lost": 0,
+              "gained": 11,
+              "extras": 7,
+              "introduced": 2,
+              "removed": 0,
+              "shifts": 0
+            },
+            "stable": {
+              "contacts": 80,
+              "detected": 30,
+              "absent": 6,
+              "clean": 24,
+              "wire": 7,
+              "total": 124,
+              "lost": 0,
+              "gained": 14,
+              "extras": 10,
+              "introduced": 6,
+              "removed": 0,
+              "shifts": 0
+            },
+            "soft-anchors": {
+              "contacts": 120,
+              "detected": 69,
+              "absent": 22,
+              "clean": 47,
+              "wire": 36,
+              "total": 219,
+              "lost": 0,
+              "gained": 32,
+              "extras": 82,
+              "introduced": 37,
+              "removed": 0,
+              "shifts": 0
+            },
+            "role/kick": {
+              "contacts": 48,
+              "detected": 26,
+              "absent": 5,
+              "clean": 21
+            },
+            "role/cymbal": {
+              "contacts": 48,
+              "detected": 30,
+              "absent": 1,
+              "clean": 29
+            },
+            "role/resonance": {
+              "contacts": 48,
+              "detected": 16,
+              "absent": 3,
+              "clean": 13
+            },
+            "role/joint": {
+              "contacts": 48,
+              "detected": 22,
+              "absent": 15,
+              "clean": 7
+            },
+            "role/wash": {
+              "contacts": 48,
+              "detected": 18,
+              "absent": 6,
+              "clean": 12
+            },
+            "dirty": {
+              "contacts": 60,
+              "detected": 30,
+              "absent": 12,
+              "clean": 18,
+              "wire": 25,
+              "total": 98,
+              "lost": 0,
+              "gained": 20,
+              "extras": 56,
+              "introduced": 31,
+              "removed": 0,
+              "shifts": 0
+            },
+            "dirtiest": {
+              "contacts": 60,
+              "detected": 36,
+              "absent": 10,
+              "clean": 26,
+              "wire": 20,
+              "total": 112,
+              "lost": 0,
+              "gained": 19,
+              "extras": 45,
+              "introduced": 23,
+              "removed": 0,
+              "shifts": 0
+            },
+            "standard": {
+              "contacts": 60,
+              "detected": 27,
+              "absent": 3,
+              "clean": 24,
+              "wire": 2,
+              "total": 109,
+              "lost": 0,
+              "gained": 13,
+              "extras": 12,
+              "introduced": 2,
+              "removed": 0,
+              "shifts": 0
+            },
+            "alternate": {
+              "contacts": 80,
+              "detected": 38,
+              "absent": 9,
+              "clean": 29,
+              "wire": 15,
+              "total": 144,
+              "lost": 0,
+              "gained": 28,
+              "extras": 40,
+              "introduced": 18,
+              "removed": 0,
+              "shifts": 0
+            },
+            "loud-only": {
+              "contacts": 120,
+              "detected": 43,
+              "absent": 8,
+              "clean": 35,
+              "wire": 17,
+              "total": 191,
+              "lost": 0,
+              "gained": 31,
+              "extras": 38,
+              "introduced": 21,
+              "removed": 0,
+              "shifts": 0
+            },
+            "drift": {
+              "contacts": 80,
+              "detected": 44,
+              "absent": 15,
+              "clean": 29,
+              "wire": 31,
+              "total": 142,
+              "lost": 0,
+              "gained": 21,
+              "extras": 70,
+              "introduced": 34,
+              "removed": 0,
+              "shifts": 0
+            }
+          }
+        },
+        "raw": {
+          "totals": {
+            "contacts": 240,
+            "detected": 63,
+            "absent": 12,
+            "clean": 52,
+            "wire": 15,
+            "total": 361,
+            "lost": 0,
+            "gained": 14,
+            "extras": 67,
+            "introduced": 5,
+            "removed": 0,
+            "shifts": 0
+          },
+          "by": {
+            "clean": {
+              "contacts": 60,
+              "detected": 12,
+              "absent": 3,
+              "clean": 10,
+              "wire": 4,
+              "total": 86,
+              "lost": 0,
+              "gained": 6,
+              "extras": 5,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "stable": {
+              "contacts": 80,
+              "detected": 22,
+              "absent": 3,
+              "clean": 19,
+              "wire": 3,
+              "total": 118,
+              "lost": 0,
+              "gained": 8,
+              "extras": 9,
+              "introduced": 5,
+              "removed": 0,
+              "shifts": 0
+            },
+            "soft-anchors": {
+              "contacts": 120,
+              "detected": 38,
+              "absent": 9,
+              "clean": 30,
+              "wire": 11,
+              "total": 190,
+              "lost": 0,
+              "gained": 3,
+              "extras": 45,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "role/kick": {
+              "contacts": 48,
+              "detected": 16,
+              "absent": 1,
+              "clean": 15
+            },
+            "role/cymbal": {
+              "contacts": 48,
+              "detected": 21,
+              "absent": 1,
+              "clean": 20
+            },
+            "role/resonance": {
+              "contacts": 48,
+              "detected": 6,
+              "absent": 1,
+              "clean": 6
+            },
+            "role/joint": {
+              "contacts": 48,
+              "detected": 13,
+              "absent": 8,
+              "clean": 5
+            },
+            "role/wash": {
+              "contacts": 48,
+              "detected": 7,
+              "absent": 1,
+              "clean": 6
+            },
+            "dirty": {
+              "contacts": 60,
+              "detected": 14,
+              "absent": 3,
+              "clean": 11,
+              "wire": 5,
+              "total": 82,
+              "lost": 0,
+              "gained": 4,
+              "extras": 25,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "dirtiest": {
+              "contacts": 60,
+              "detected": 23,
+              "absent": 5,
+              "clean": 18,
+              "wire": 6,
+              "total": 97,
+              "lost": 0,
+              "gained": 4,
+              "extras": 27,
+              "introduced": 5,
+              "removed": 0,
+              "shifts": 0
+            },
+            "standard": {
+              "contacts": 60,
+              "detected": 14,
+              "absent": 1,
+              "clean": 13,
+              "wire": 0,
+              "total": 96,
+              "lost": 0,
+              "gained": 0,
+              "extras": 10,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "alternate": {
+              "contacts": 80,
+              "detected": 14,
+              "absent": 3,
+              "clean": 11,
+              "wire": 3,
+              "total": 120,
+              "lost": 0,
+              "gained": 4,
+              "extras": 22,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "loud-only": {
+              "contacts": 120,
+              "detected": 25,
+              "absent": 3,
+              "clean": 22,
+              "wire": 4,
+              "total": 171,
+              "lost": 0,
+              "gained": 11,
+              "extras": 22,
+              "introduced": 5,
+              "removed": 0,
+              "shifts": 0
+            },
+            "drift": {
+              "contacts": 80,
+              "detected": 27,
+              "absent": 6,
+              "clean": 22,
+              "wire": 9,
+              "total": 123,
+              "lost": 0,
+              "gained": 2,
+              "extras": 36,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            }
+          }
+        },
+        "no-decay": {
+          "totals": {
+            "contacts": 240,
+            "detected": 90,
+            "absent": 13,
+            "clean": 77,
+            "wire": 16,
+            "total": 392,
+            "lost": 0,
+            "gained": 45,
+            "extras": 63,
+            "introduced": 1,
+            "removed": 0,
+            "shifts": 0
+          },
+          "by": {
+            "clean": {
+              "contacts": 60,
+              "detected": 23,
+              "absent": 4,
+              "clean": 19,
+              "wire": 5,
+              "total": 97,
+              "lost": 0,
+              "gained": 17,
+              "extras": 6,
+              "introduced": 1,
+              "removed": 0,
+              "shifts": 0
+            },
+            "stable": {
+              "contacts": 80,
+              "detected": 36,
+              "absent": 3,
+              "clean": 33,
+              "wire": 3,
+              "total": 134,
+              "lost": 0,
+              "gained": 24,
+              "extras": 4,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "soft-anchors": {
+              "contacts": 120,
+              "detected": 62,
+              "absent": 10,
+              "clean": 52,
+              "wire": 12,
+              "total": 216,
+              "lost": 0,
+              "gained": 29,
+              "extras": 46,
+              "introduced": 1,
+              "removed": 0,
+              "shifts": 0
+            },
+            "role/kick": {
+              "contacts": 48,
+              "detected": 24,
+              "absent": 1,
+              "clean": 23
+            },
+            "role/cymbal": {
+              "contacts": 48,
+              "detected": 25,
+              "absent": 1,
+              "clean": 24
+            },
+            "role/resonance": {
+              "contacts": 48,
+              "detected": 14,
+              "absent": 2,
+              "clean": 12
+            },
+            "role/joint": {
+              "contacts": 48,
+              "detected": 18,
+              "absent": 8,
+              "clean": 10
+            },
+            "role/wash": {
+              "contacts": 48,
+              "detected": 9,
+              "absent": 1,
+              "clean": 8
+            },
+            "dirty": {
+              "contacts": 60,
+              "detected": 19,
+              "absent": 3,
+              "clean": 16,
+              "wire": 5,
+              "total": 89,
+              "lost": 0,
+              "gained": 11,
+              "extras": 25,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "dirtiest": {
+              "contacts": 60,
+              "detected": 28,
+              "absent": 5,
+              "clean": 23,
+              "wire": 6,
+              "total": 104,
+              "lost": 0,
+              "gained": 11,
+              "extras": 22,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "standard": {
+              "contacts": 60,
+              "detected": 20,
+              "absent": 1,
+              "clean": 19,
+              "wire": 0,
+              "total": 102,
+              "lost": 0,
+              "gained": 6,
+              "extras": 10,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "alternate": {
+              "contacts": 80,
+              "detected": 23,
+              "absent": 3,
+              "clean": 20,
+              "wire": 3,
+              "total": 131,
+              "lost": 0,
+              "gained": 15,
+              "extras": 22,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "loud-only": {
+              "contacts": 120,
+              "detected": 28,
+              "absent": 3,
+              "clean": 25,
+              "wire": 4,
+              "total": 176,
+              "lost": 0,
+              "gained": 16,
+              "extras": 17,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "drift": {
+              "contacts": 80,
+              "detected": 31,
+              "absent": 7,
+              "clean": 24,
+              "wire": 10,
+              "total": 127,
+              "lost": 0,
+              "gained": 6,
+              "extras": 37,
+              "introduced": 1,
+              "removed": 0,
+              "shifts": 0
+            }
+          }
+        },
+        "no-rescore": {
+          "totals": {
+            "contacts": 240,
+            "detected": 77,
+            "absent": 12,
+            "clean": 66,
+            "wire": 15,
+            "total": 373,
+            "lost": 0,
+            "gained": 26,
+            "extras": 62,
+            "introduced": 0,
+            "removed": 0,
+            "shifts": 0
+          },
+          "by": {
+            "clean": {
+              "contacts": 60,
+              "detected": 20,
+              "absent": 3,
+              "clean": 18,
+              "wire": 4,
+              "total": 92,
+              "lost": 0,
+              "gained": 12,
+              "extras": 5,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "stable": {
+              "contacts": 80,
+              "detected": 32,
+              "absent": 3,
+              "clean": 29,
+              "wire": 3,
+              "total": 126,
+              "lost": 0,
+              "gained": 16,
+              "extras": 4,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "soft-anchors": {
+              "contacts": 120,
+              "detected": 54,
+              "absent": 9,
+              "clean": 46,
+              "wire": 11,
+              "total": 204,
+              "lost": 0,
+              "gained": 17,
+              "extras": 45,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "role/kick": {
+              "contacts": 48,
+              "detected": 21,
+              "absent": 1,
+              "clean": 20
+            },
+            "role/cymbal": {
+              "contacts": 48,
+              "detected": 23,
+              "absent": 1,
+              "clean": 22
+            },
+            "role/resonance": {
+              "contacts": 48,
+              "detected": 10,
+              "absent": 1,
+              "clean": 10
+            },
+            "role/joint": {
+              "contacts": 48,
+              "detected": 16,
+              "absent": 8,
+              "clean": 8
+            },
+            "role/wash": {
+              "contacts": 48,
+              "detected": 7,
+              "absent": 1,
+              "clean": 6
+            },
+            "dirty": {
+              "contacts": 60,
+              "detected": 16,
+              "absent": 3,
+              "clean": 13,
+              "wire": 5,
+              "total": 82,
+              "lost": 0,
+              "gained": 4,
+              "extras": 25,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "dirtiest": {
+              "contacts": 60,
+              "detected": 24,
+              "absent": 5,
+              "clean": 19,
+              "wire": 6,
+              "total": 100,
+              "lost": 0,
+              "gained": 7,
+              "extras": 22,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "standard": {
+              "contacts": 60,
+              "detected": 17,
+              "absent": 1,
+              "clean": 16,
+              "wire": 0,
+              "total": 99,
+              "lost": 0,
+              "gained": 3,
+              "extras": 10,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "alternate": {
+              "contacts": 80,
+              "detected": 18,
+              "absent": 3,
+              "clean": 15,
+              "wire": 3,
+              "total": 124,
+              "lost": 0,
+              "gained": 8,
+              "extras": 22,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "loud-only": {
+              "contacts": 120,
+              "detected": 23,
+              "absent": 3,
+              "clean": 20,
+              "wire": 4,
+              "total": 169,
+              "lost": 0,
+              "gained": 9,
+              "extras": 17,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "drift": {
+              "contacts": 80,
+              "detected": 27,
+              "absent": 6,
+              "clean": 22,
+              "wire": 9,
+              "total": 123,
+              "lost": 0,
+              "gained": 2,
+              "extras": 36,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            }
+          }
+        },
+        "full": {
+          "totals": {
+            "contacts": 240,
+            "detected": 83,
+            "absent": 12,
+            "clean": 72,
+            "wire": 15,
+            "total": 379,
+            "lost": 0,
+            "gained": 32,
+            "extras": 62,
+            "introduced": 0,
+            "removed": 0,
+            "shifts": 0
+          },
+          "by": {
+            "clean": {
+              "contacts": 60,
+              "detected": 21,
+              "absent": 3,
+              "clean": 19,
+              "wire": 4,
+              "total": 93,
+              "lost": 0,
+              "gained": 13,
+              "extras": 5,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "stable": {
+              "contacts": 80,
+              "detected": 33,
+              "absent": 3,
+              "clean": 30,
+              "wire": 3,
+              "total": 127,
+              "lost": 0,
+              "gained": 17,
+              "extras": 4,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "soft-anchors": {
+              "contacts": 120,
+              "detected": 57,
+              "absent": 9,
+              "clean": 49,
+              "wire": 11,
+              "total": 207,
+              "lost": 0,
+              "gained": 20,
+              "extras": 45,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "role/kick": {
+              "contacts": 48,
+              "detected": 23,
+              "absent": 1,
+              "clean": 22
+            },
+            "role/cymbal": {
+              "contacts": 48,
+              "detected": 24,
+              "absent": 1,
+              "clean": 23
+            },
+            "role/resonance": {
+              "contacts": 48,
+              "detected": 11,
+              "absent": 1,
+              "clean": 11
+            },
+            "role/joint": {
+              "contacts": 48,
+              "detected": 18,
+              "absent": 8,
+              "clean": 10
+            },
+            "role/wash": {
+              "contacts": 48,
+              "detected": 7,
+              "absent": 1,
+              "clean": 6
+            },
+            "dirty": {
+              "contacts": 60,
+              "detected": 17,
+              "absent": 3,
+              "clean": 14,
+              "wire": 5,
+              "total": 83,
+              "lost": 0,
+              "gained": 5,
+              "extras": 25,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "dirtiest": {
+              "contacts": 60,
+              "detected": 26,
+              "absent": 5,
+              "clean": 21,
+              "wire": 6,
+              "total": 102,
+              "lost": 0,
+              "gained": 9,
+              "extras": 22,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "standard": {
+              "contacts": 60,
+              "detected": 19,
+              "absent": 1,
+              "clean": 18,
+              "wire": 0,
+              "total": 101,
+              "lost": 0,
+              "gained": 5,
+              "extras": 10,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "alternate": {
+              "contacts": 80,
+              "detected": 22,
+              "absent": 3,
+              "clean": 19,
+              "wire": 3,
+              "total": 128,
+              "lost": 0,
+              "gained": 12,
+              "extras": 22,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "loud-only": {
+              "contacts": 120,
+              "detected": 26,
+              "absent": 3,
+              "clean": 23,
+              "wire": 4,
+              "total": 172,
+              "lost": 0,
+              "gained": 12,
+              "extras": 17,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "drift": {
+              "contacts": 80,
+              "detected": 28,
+              "absent": 6,
+              "clean": 23,
+              "wire": 9,
+              "total": 124,
+              "lost": 0,
+              "gained": 3,
+              "extras": 36,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "replication": {
+    "fingerprint": "a2439b7457f889f3fde0149b7ea465d98e758207f10ba5dbe2c2e8da74e551f4",
+    "source": {
+      "fixtures.mjs": "005cc870afc8cbc25bbd1d7a9ffa116bc804b1c59fea3899fc88a650120c4c88",
+      "experiment.ts": "8e0381a429869961a69fe9002128f5836ef9930d9e46e6827af994973d0c3d89",
+      "trials.mjs": "c21d45b6d0591145c66356349e4a363417721ec6b5e5a936ec8428adefb78120",
+      "../signal.mjs": "a6a2564f5ec36976c3001f6d165d564eb83fdf444a019ea849694abbc9218683"
+    },
+    "stock": {
+      "ghost": "1da6c6f4ce12dcd354fba0a97551c9bb9f9a2cf5feae3e6b356491e8747764e2",
+      "percussion": "12db6ab34d5de9bb9e7fa8b74fba641d4e467ebe2287a9a03beaa0e06d56d02c",
+      "quiet": "2c7fab47dca7d4f669dc9c57a8934438c401e7a68b9206295e8702c949d3a149"
+    },
+    "stats": {
+      "seconds": 296.6586666666667,
+      "timing": {
+        "original": {
+          "sum": 88990.88182,
+          "median": 3045.6396039999963,
+          "p95": 9149.706884
+        },
+        "full": {
+          "sum": 15130.39680099998,
+          "median": 522.7491190000001,
+          "p95": 1625.5348559999984
+        },
+        "extra": {
+          "sum": 556.849803999954,
+          "median": 0,
+          "p95": 126.15574699999706
+        },
+        "passes": {
+          "sum": 8,
+          "median": 0,
+          "p95": 2
+        }
+      },
+      "peakKiB": 179012
+    },
+    "summaries": {
+      "25": {
+        "T6": {
+          "totals": {
+            "contacts": 120,
+            "detected": 21,
+            "absent": 3,
+            "clean": 18,
+            "wire": 4,
+            "total": 171,
+            "lost": 0,
+            "gained": 0,
+            "extras": 47,
+            "introduced": 0,
+            "removed": 0,
+            "shifts": 0
+          },
+          "by": {
+            "clean": {
+              "contacts": 30,
+              "detected": 2,
+              "absent": 0,
+              "clean": 2,
+              "wire": 0,
+              "total": 42,
+              "lost": 0,
+              "gained": 0,
+              "extras": 18,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "stable": {
+              "contacts": 40,
+              "detected": 12,
+              "absent": 1,
+              "clean": 11,
+              "wire": 1,
+              "total": 66,
+              "lost": 0,
+              "gained": 0,
+              "extras": 23,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "soft-anchors": {
+              "contacts": 80,
+              "detected": 18,
+              "absent": 2,
+              "clean": 16,
+              "wire": 2,
+              "total": 116,
+              "lost": 0,
+              "gained": 0,
+              "extras": 36,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "role/wash": {
+              "contacts": 24,
+              "detected": 4,
+              "absent": 1,
+              "clean": 3
+            },
+            "role/cymbal": {
+              "contacts": 24,
+              "detected": 1,
+              "absent": 0,
+              "clean": 1
+            },
+            "role/joint": {
+              "contacts": 24,
+              "detected": 6,
+              "absent": 2,
+              "clean": 4
+            },
+            "role/resonance": {
+              "contacts": 24,
+              "detected": 3,
+              "absent": 0,
+              "clean": 3
+            },
+            "role/kick": {
+              "contacts": 24,
+              "detected": 7,
+              "absent": 0,
+              "clean": 7
+            },
+            "dirty": {
+              "contacts": 30,
+              "detected": 6,
+              "absent": 0,
+              "clean": 6,
+              "wire": 1,
+              "total": 36,
+              "lost": 0,
+              "gained": 0,
+              "extras": 6,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "dirtiest": {
+              "contacts": 30,
+              "detected": 10,
+              "absent": 3,
+              "clean": 7,
+              "wire": 3,
+              "total": 48,
+              "lost": 0,
+              "gained": 0,
+              "extras": 17,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "standard": {
+              "contacts": 30,
+              "detected": 3,
+              "absent": 0,
+              "clean": 3,
+              "wire": 0,
+              "total": 45,
+              "lost": 0,
+              "gained": 0,
+              "extras": 6,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "alternate": {
+              "contacts": 40,
+              "detected": 3,
+              "absent": 1,
+              "clean": 2,
+              "wire": 2,
+              "total": 55,
+              "lost": 0,
+              "gained": 0,
+              "extras": 11,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "loud-only": {
+              "contacts": 40,
+              "detected": 3,
+              "absent": 1,
+              "clean": 2,
+              "wire": 2,
+              "total": 55,
+              "lost": 0,
+              "gained": 0,
+              "extras": 11,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "drift": {
+              "contacts": 40,
+              "detected": 6,
+              "absent": 1,
+              "clean": 5,
+              "wire": 1,
+              "total": 50,
+              "lost": 0,
+              "gained": 0,
+              "extras": 13,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            }
+          }
+        },
+        "prior": {
+          "totals": {
+            "contacts": 120,
+            "detected": 49,
+            "absent": 13,
+            "clean": 38,
+            "wire": 21,
+            "total": 204,
+            "lost": 0,
+            "gained": 33,
+            "extras": 76,
+            "introduced": 29,
+            "removed": 0,
+            "shifts": 0
+          },
+          "by": {
+            "clean": {
+              "contacts": 30,
+              "detected": 13,
+              "absent": 2,
+              "clean": 11,
+              "wire": 2,
+              "total": 55,
+              "lost": 0,
+              "gained": 13,
+              "extras": 20,
+              "introduced": 2,
+              "removed": 0,
+              "shifts": 0
+            },
+            "stable": {
+              "contacts": 40,
+              "detected": 22,
+              "absent": 6,
+              "clean": 17,
+              "wire": 10,
+              "total": 78,
+              "lost": 0,
+              "gained": 12,
+              "extras": 42,
+              "introduced": 19,
+              "removed": 0,
+              "shifts": 0
+            },
+            "soft-anchors": {
+              "contacts": 80,
+              "detected": 36,
+              "absent": 8,
+              "clean": 29,
+              "wire": 13,
+              "total": 137,
+              "lost": 0,
+              "gained": 21,
+              "extras": 57,
+              "introduced": 21,
+              "removed": 0,
+              "shifts": 0
+            },
+            "role/wash": {
+              "contacts": 24,
+              "detected": 9,
+              "absent": 4,
+              "clean": 5
+            },
+            "role/cymbal": {
+              "contacts": 24,
+              "detected": 5,
+              "absent": 1,
+              "clean": 5
+            },
+            "role/joint": {
+              "contacts": 24,
+              "detected": 12,
+              "absent": 7,
+              "clean": 6
+            },
+            "role/resonance": {
+              "contacts": 24,
+              "detected": 9,
+              "absent": 0,
+              "clean": 9
+            },
+            "role/kick": {
+              "contacts": 24,
+              "detected": 14,
+              "absent": 1,
+              "clean": 13
+            },
+            "dirty": {
+              "contacts": 30,
+              "detected": 10,
+              "absent": 2,
+              "clean": 8,
+              "wire": 8,
+              "total": 40,
+              "lost": 0,
+              "gained": 4,
+              "extras": 17,
+              "introduced": 11,
+              "removed": 0,
+              "shifts": 0
+            },
+            "dirtiest": {
+              "contacts": 30,
+              "detected": 15,
+              "absent": 9,
+              "clean": 8,
+              "wire": 9,
+              "total": 56,
+              "lost": 0,
+              "gained": 8,
+              "extras": 29,
+              "introduced": 12,
+              "removed": 0,
+              "shifts": 0
+            },
+            "standard": {
+              "contacts": 30,
+              "detected": 11,
+              "absent": 0,
+              "clean": 11,
+              "wire": 2,
+              "total": 53,
+              "lost": 0,
+              "gained": 8,
+              "extras": 10,
+              "introduced": 4,
+              "removed": 0,
+              "shifts": 0
+            },
+            "alternate": {
+              "contacts": 40,
+              "detected": 13,
+              "absent": 5,
+              "clean": 9,
+              "wire": 8,
+              "total": 67,
+              "lost": 0,
+              "gained": 12,
+              "extras": 19,
+              "introduced": 8,
+              "removed": 0,
+              "shifts": 0
+            },
+            "loud-only": {
+              "contacts": 40,
+              "detected": 13,
+              "absent": 5,
+              "clean": 9,
+              "wire": 8,
+              "total": 67,
+              "lost": 0,
+              "gained": 12,
+              "extras": 19,
+              "introduced": 8,
+              "removed": 0,
+              "shifts": 0
+            },
+            "drift": {
+              "contacts": 40,
+              "detected": 14,
+              "absent": 2,
+              "clean": 12,
+              "wire": 3,
+              "total": 59,
+              "lost": 0,
+              "gained": 9,
+              "extras": 15,
+              "introduced": 2,
+              "removed": 0,
+              "shifts": 0
+            }
+          }
+        },
+        "raw": {
+          "totals": {
+            "contacts": 120,
+            "detected": 24,
+            "absent": 4,
+            "clean": 20,
+            "wire": 5,
+            "total": 178,
+            "lost": 0,
+            "gained": 7,
+            "extras": 48,
+            "introduced": 1,
+            "removed": 0,
+            "shifts": 0
+          },
+          "by": {
+            "clean": {
+              "contacts": 30,
+              "detected": 2,
+              "absent": 0,
+              "clean": 2,
+              "wire": 0,
+              "total": 44,
+              "lost": 0,
+              "gained": 2,
+              "extras": 18,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "stable": {
+              "contacts": 40,
+              "detected": 12,
+              "absent": 1,
+              "clean": 11,
+              "wire": 1,
+              "total": 68,
+              "lost": 0,
+              "gained": 2,
+              "extras": 23,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "soft-anchors": {
+              "contacts": 80,
+              "detected": 19,
+              "absent": 3,
+              "clean": 16,
+              "wire": 3,
+              "total": 119,
+              "lost": 0,
+              "gained": 3,
+              "extras": 37,
+              "introduced": 1,
+              "removed": 0,
+              "shifts": 0
+            },
+            "role/wash": {
+              "contacts": 24,
+              "detected": 4,
+              "absent": 1,
+              "clean": 3
+            },
+            "role/cymbal": {
+              "contacts": 24,
+              "detected": 1,
+              "absent": 0,
+              "clean": 1
+            },
+            "role/joint": {
+              "contacts": 24,
+              "detected": 6,
+              "absent": 2,
+              "clean": 4
+            },
+            "role/resonance": {
+              "contacts": 24,
+              "detected": 3,
+              "absent": 0,
+              "clean": 3
+            },
+            "role/kick": {
+              "contacts": 24,
+              "detected": 10,
+              "absent": 1,
+              "clean": 9
+            },
+            "dirty": {
+              "contacts": 30,
+              "detected": 7,
+              "absent": 0,
+              "clean": 7,
+              "wire": 1,
+              "total": 37,
+              "lost": 0,
+              "gained": 1,
+              "extras": 6,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "dirtiest": {
+              "contacts": 30,
+              "detected": 12,
+              "absent": 4,
+              "clean": 8,
+              "wire": 4,
+              "total": 52,
+              "lost": 0,
+              "gained": 4,
+              "extras": 18,
+              "introduced": 1,
+              "removed": 0,
+              "shifts": 0
+            },
+            "standard": {
+              "contacts": 30,
+              "detected": 3,
+              "absent": 0,
+              "clean": 3,
+              "wire": 0,
+              "total": 45,
+              "lost": 0,
+              "gained": 0,
+              "extras": 6,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "alternate": {
+              "contacts": 40,
+              "detected": 5,
+              "absent": 1,
+              "clean": 4,
+              "wire": 2,
+              "total": 59,
+              "lost": 0,
+              "gained": 4,
+              "extras": 11,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "loud-only": {
+              "contacts": 40,
+              "detected": 5,
+              "absent": 1,
+              "clean": 4,
+              "wire": 2,
+              "total": 59,
+              "lost": 0,
+              "gained": 4,
+              "extras": 11,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "drift": {
+              "contacts": 40,
+              "detected": 7,
+              "absent": 2,
+              "clean": 5,
+              "wire": 2,
+              "total": 51,
+              "lost": 0,
+              "gained": 1,
+              "extras": 14,
+              "introduced": 1,
+              "removed": 0,
+              "shifts": 0
+            }
+          }
+        },
+        "no-decay": {
+          "totals": {
+            "contacts": 120,
+            "detected": 37,
+            "absent": 4,
+            "clean": 33,
+            "wire": 5,
+            "total": 192,
+            "lost": 0,
+            "gained": 21,
+            "extras": 48,
+            "introduced": 1,
+            "removed": 0,
+            "shifts": 0
+          },
+          "by": {
+            "clean": {
+              "contacts": 30,
+              "detected": 12,
+              "absent": 0,
+              "clean": 12,
+              "wire": 0,
+              "total": 54,
+              "lost": 0,
+              "gained": 12,
+              "extras": 18,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "stable": {
+              "contacts": 40,
+              "detected": 21,
+              "absent": 2,
+              "clean": 19,
+              "wire": 2,
+              "total": 77,
+              "lost": 0,
+              "gained": 11,
+              "extras": 24,
+              "introduced": 1,
+              "removed": 0,
+              "shifts": 0
+            },
+            "soft-anchors": {
+              "contacts": 80,
+              "detected": 32,
+              "absent": 3,
+              "clean": 29,
+              "wire": 3,
+              "total": 133,
+              "lost": 0,
+              "gained": 17,
+              "extras": 37,
+              "introduced": 1,
+              "removed": 0,
+              "shifts": 0
+            },
+            "role/wash": {
+              "contacts": 24,
+              "detected": 6,
+              "absent": 1,
+              "clean": 5
+            },
+            "role/cymbal": {
+              "contacts": 24,
+              "detected": 7,
+              "absent": 0,
+              "clean": 7
+            },
+            "role/joint": {
+              "contacts": 24,
+              "detected": 8,
+              "absent": 2,
+              "clean": 6
+            },
+            "role/resonance": {
+              "contacts": 24,
+              "detected": 7,
+              "absent": 1,
+              "clean": 6
+            },
+            "role/kick": {
+              "contacts": 24,
+              "detected": 9,
+              "absent": 0,
+              "clean": 9
+            },
+            "dirty": {
+              "contacts": 30,
+              "detected": 9,
+              "absent": 0,
+              "clean": 9,
+              "wire": 1,
+              "total": 39,
+              "lost": 0,
+              "gained": 3,
+              "extras": 6,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "dirtiest": {
+              "contacts": 30,
+              "detected": 11,
+              "absent": 4,
+              "clean": 7,
+              "wire": 4,
+              "total": 52,
+              "lost": 0,
+              "gained": 4,
+              "extras": 18,
+              "introduced": 1,
+              "removed": 0,
+              "shifts": 0
+            },
+            "standard": {
+              "contacts": 30,
+              "detected": 5,
+              "absent": 0,
+              "clean": 5,
+              "wire": 0,
+              "total": 47,
+              "lost": 0,
+              "gained": 2,
+              "extras": 6,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "alternate": {
+              "contacts": 40,
+              "detected": 5,
+              "absent": 1,
+              "clean": 4,
+              "wire": 2,
+              "total": 59,
+              "lost": 0,
+              "gained": 4,
+              "extras": 11,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "loud-only": {
+              "contacts": 40,
+              "detected": 5,
+              "absent": 1,
+              "clean": 4,
+              "wire": 2,
+              "total": 59,
+              "lost": 0,
+              "gained": 4,
+              "extras": 11,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "drift": {
+              "contacts": 40,
+              "detected": 11,
+              "absent": 1,
+              "clean": 10,
+              "wire": 1,
+              "total": 56,
+              "lost": 0,
+              "gained": 6,
+              "extras": 13,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            }
+          }
+        },
+        "no-rescore": {
+          "totals": {
+            "contacts": 120,
+            "detected": 25,
+            "absent": 3,
+            "clean": 22,
+            "wire": 4,
+            "total": 178,
+            "lost": 0,
+            "gained": 7,
+            "extras": 47,
+            "introduced": 0,
+            "removed": 0,
+            "shifts": 0
+          },
+          "by": {
+            "clean": {
+              "contacts": 30,
+              "detected": 4,
+              "absent": 0,
+              "clean": 4,
+              "wire": 0,
+              "total": 46,
+              "lost": 0,
+              "gained": 4,
+              "extras": 18,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "stable": {
+              "contacts": 40,
+              "detected": 14,
+              "absent": 1,
+              "clean": 13,
+              "wire": 1,
+              "total": 68,
+              "lost": 0,
+              "gained": 2,
+              "extras": 23,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "soft-anchors": {
+              "contacts": 80,
+              "detected": 22,
+              "absent": 2,
+              "clean": 20,
+              "wire": 2,
+              "total": 121,
+              "lost": 0,
+              "gained": 5,
+              "extras": 36,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "role/wash": {
+              "contacts": 24,
+              "detected": 5,
+              "absent": 1,
+              "clean": 4
+            },
+            "role/cymbal": {
+              "contacts": 24,
+              "detected": 2,
+              "absent": 0,
+              "clean": 2
+            },
+            "role/joint": {
+              "contacts": 24,
+              "detected": 6,
+              "absent": 2,
+              "clean": 4
+            },
+            "role/resonance": {
+              "contacts": 24,
+              "detected": 5,
+              "absent": 0,
+              "clean": 5
+            },
+            "role/kick": {
+              "contacts": 24,
+              "detected": 7,
+              "absent": 0,
+              "clean": 7
+            },
+            "dirty": {
+              "contacts": 30,
+              "detected": 7,
+              "absent": 0,
+              "clean": 7,
+              "wire": 1,
+              "total": 37,
+              "lost": 0,
+              "gained": 1,
+              "extras": 6,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "dirtiest": {
+              "contacts": 30,
+              "detected": 11,
+              "absent": 3,
+              "clean": 8,
+              "wire": 3,
+              "total": 50,
+              "lost": 0,
+              "gained": 2,
+              "extras": 17,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "standard": {
+              "contacts": 30,
+              "detected": 3,
+              "absent": 0,
+              "clean": 3,
+              "wire": 0,
+              "total": 45,
+              "lost": 0,
+              "gained": 0,
+              "extras": 6,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "alternate": {
+              "contacts": 40,
+              "detected": 3,
+              "absent": 1,
+              "clean": 2,
+              "wire": 2,
+              "total": 57,
+              "lost": 0,
+              "gained": 2,
+              "extras": 11,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "loud-only": {
+              "contacts": 40,
+              "detected": 3,
+              "absent": 1,
+              "clean": 2,
+              "wire": 2,
+              "total": 57,
+              "lost": 0,
+              "gained": 2,
+              "extras": 11,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "drift": {
+              "contacts": 40,
+              "detected": 8,
+              "absent": 1,
+              "clean": 7,
+              "wire": 1,
+              "total": 53,
+              "lost": 0,
+              "gained": 3,
+              "extras": 13,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            }
+          }
+        },
+        "full": {
+          "totals": {
+            "contacts": 120,
+            "detected": 27,
+            "absent": 3,
+            "clean": 24,
+            "wire": 4,
+            "total": 180,
+            "lost": 0,
+            "gained": 9,
+            "extras": 47,
+            "introduced": 0,
+            "removed": 0,
+            "shifts": 0
+          },
+          "by": {
+            "clean": {
+              "contacts": 30,
+              "detected": 5,
+              "absent": 0,
+              "clean": 5,
+              "wire": 0,
+              "total": 47,
+              "lost": 0,
+              "gained": 5,
+              "extras": 18,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "stable": {
+              "contacts": 40,
+              "detected": 14,
+              "absent": 1,
+              "clean": 13,
+              "wire": 1,
+              "total": 68,
+              "lost": 0,
+              "gained": 2,
+              "extras": 23,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "soft-anchors": {
+              "contacts": 80,
+              "detected": 22,
+              "absent": 2,
+              "clean": 20,
+              "wire": 2,
+              "total": 121,
+              "lost": 0,
+              "gained": 5,
+              "extras": 36,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "role/wash": {
+              "contacts": 24,
+              "detected": 5,
+              "absent": 1,
+              "clean": 4
+            },
+            "role/cymbal": {
+              "contacts": 24,
+              "detected": 4,
+              "absent": 0,
+              "clean": 4
+            },
+            "role/joint": {
+              "contacts": 24,
+              "detected": 6,
+              "absent": 2,
+              "clean": 4
+            },
+            "role/resonance": {
+              "contacts": 24,
+              "detected": 5,
+              "absent": 0,
+              "clean": 5
+            },
+            "role/kick": {
+              "contacts": 24,
+              "detected": 7,
+              "absent": 0,
+              "clean": 7
+            },
+            "dirty": {
+              "contacts": 30,
+              "detected": 7,
+              "absent": 0,
+              "clean": 7,
+              "wire": 1,
+              "total": 37,
+              "lost": 0,
+              "gained": 1,
+              "extras": 6,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "dirtiest": {
+              "contacts": 30,
+              "detected": 11,
+              "absent": 3,
+              "clean": 8,
+              "wire": 3,
+              "total": 50,
+              "lost": 0,
+              "gained": 2,
+              "extras": 17,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "standard": {
+              "contacts": 30,
+              "detected": 4,
+              "absent": 0,
+              "clean": 4,
+              "wire": 0,
+              "total": 46,
+              "lost": 0,
+              "gained": 1,
+              "extras": 6,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "alternate": {
+              "contacts": 40,
+              "detected": 5,
+              "absent": 1,
+              "clean": 4,
+              "wire": 2,
+              "total": 59,
+              "lost": 0,
+              "gained": 4,
+              "extras": 11,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "loud-only": {
+              "contacts": 40,
+              "detected": 5,
+              "absent": 1,
+              "clean": 4,
+              "wire": 2,
+              "total": 59,
+              "lost": 0,
+              "gained": 4,
+              "extras": 11,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "drift": {
+              "contacts": 40,
+              "detected": 8,
+              "absent": 1,
+              "clean": 7,
+              "wire": 1,
+              "total": 53,
+              "lost": 0,
+              "gained": 3,
+              "extras": 13,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            }
+          }
+        }
+      },
+      "50": {
+        "T6": {
+          "totals": {
+            "contacts": 120,
+            "detected": 22,
+            "absent": 5,
+            "clean": 17,
+            "wire": 6,
+            "total": 172,
+            "lost": 0,
+            "gained": 0,
+            "extras": 46,
+            "introduced": 0,
+            "removed": 0,
+            "shifts": 0
+          },
+          "by": {
+            "clean": {
+              "contacts": 30,
+              "detected": 3,
+              "absent": 1,
+              "clean": 2,
+              "wire": 1,
+              "total": 43,
+              "lost": 0,
+              "gained": 0,
+              "extras": 17,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "stable": {
+              "contacts": 40,
+              "detected": 13,
+              "absent": 3,
+              "clean": 10,
+              "wire": 3,
+              "total": 67,
+              "lost": 0,
+              "gained": 0,
+              "extras": 22,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "soft-anchors": {
+              "contacts": 80,
+              "detected": 19,
+              "absent": 4,
+              "clean": 15,
+              "wire": 4,
+              "total": 117,
+              "lost": 0,
+              "gained": 0,
+              "extras": 35,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "role/wash": {
+              "contacts": 24,
+              "detected": 4,
+              "absent": 1,
+              "clean": 3
+            },
+            "role/cymbal": {
+              "contacts": 24,
+              "detected": 1,
+              "absent": 0,
+              "clean": 1
+            },
+            "role/joint": {
+              "contacts": 24,
+              "detected": 6,
+              "absent": 2,
+              "clean": 4
+            },
+            "role/resonance": {
+              "contacts": 24,
+              "detected": 4,
+              "absent": 2,
+              "clean": 2
+            },
+            "role/kick": {
+              "contacts": 24,
+              "detected": 7,
+              "absent": 0,
+              "clean": 7
+            },
+            "dirty": {
+              "contacts": 30,
+              "detected": 6,
+              "absent": 1,
+              "clean": 5,
+              "wire": 2,
+              "total": 36,
+              "lost": 0,
+              "gained": 0,
+              "extras": 6,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "dirtiest": {
+              "contacts": 30,
+              "detected": 10,
+              "absent": 3,
+              "clean": 7,
+              "wire": 3,
+              "total": 48,
+              "lost": 0,
+              "gained": 0,
+              "extras": 17,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "standard": {
+              "contacts": 30,
+              "detected": 3,
+              "absent": 0,
+              "clean": 3,
+              "wire": 0,
+              "total": 45,
+              "lost": 0,
+              "gained": 0,
+              "extras": 6,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "alternate": {
+              "contacts": 40,
+              "detected": 3,
+              "absent": 1,
+              "clean": 2,
+              "wire": 2,
+              "total": 55,
+              "lost": 0,
+              "gained": 0,
+              "extras": 11,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "loud-only": {
+              "contacts": 40,
+              "detected": 3,
+              "absent": 1,
+              "clean": 2,
+              "wire": 2,
+              "total": 55,
+              "lost": 0,
+              "gained": 0,
+              "extras": 11,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "drift": {
+              "contacts": 40,
+              "detected": 6,
+              "absent": 1,
+              "clean": 5,
+              "wire": 1,
+              "total": 50,
+              "lost": 0,
+              "gained": 0,
+              "extras": 13,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            }
+          }
+        },
+        "prior": {
+          "totals": {
+            "contacts": 120,
+            "detected": 50,
+            "absent": 15,
+            "clean": 37,
+            "wire": 23,
+            "total": 205,
+            "lost": 0,
+            "gained": 33,
+            "extras": 75,
+            "introduced": 29,
+            "removed": 0,
+            "shifts": 0
+          },
+          "by": {
+            "clean": {
+              "contacts": 30,
+              "detected": 14,
+              "absent": 3,
+              "clean": 11,
+              "wire": 3,
+              "total": 56,
+              "lost": 0,
+              "gained": 13,
+              "extras": 19,
+              "introduced": 2,
+              "removed": 0,
+              "shifts": 0
+            },
+            "stable": {
+              "contacts": 40,
+              "detected": 23,
+              "absent": 8,
+              "clean": 16,
+              "wire": 12,
+              "total": 79,
+              "lost": 0,
+              "gained": 12,
+              "extras": 41,
+              "introduced": 19,
+              "removed": 0,
+              "shifts": 0
+            },
+            "soft-anchors": {
+              "contacts": 80,
+              "detected": 37,
+              "absent": 10,
+              "clean": 28,
+              "wire": 15,
+              "total": 138,
+              "lost": 0,
+              "gained": 21,
+              "extras": 56,
+              "introduced": 21,
+              "removed": 0,
+              "shifts": 0
+            },
+            "role/wash": {
+              "contacts": 24,
+              "detected": 9,
+              "absent": 4,
+              "clean": 5
+            },
+            "role/cymbal": {
+              "contacts": 24,
+              "detected": 5,
+              "absent": 1,
+              "clean": 5
+            },
+            "role/joint": {
+              "contacts": 24,
+              "detected": 12,
+              "absent": 7,
+              "clean": 6
+            },
+            "role/resonance": {
+              "contacts": 24,
+              "detected": 10,
+              "absent": 2,
+              "clean": 8
+            },
+            "role/kick": {
+              "contacts": 24,
+              "detected": 14,
+              "absent": 1,
+              "clean": 13
+            },
+            "dirty": {
+              "contacts": 30,
+              "detected": 10,
+              "absent": 3,
+              "clean": 7,
+              "wire": 9,
+              "total": 40,
+              "lost": 0,
+              "gained": 4,
+              "extras": 17,
+              "introduced": 11,
+              "removed": 0,
+              "shifts": 0
+            },
+            "dirtiest": {
+              "contacts": 30,
+              "detected": 15,
+              "absent": 9,
+              "clean": 8,
+              "wire": 9,
+              "total": 56,
+              "lost": 0,
+              "gained": 8,
+              "extras": 29,
+              "introduced": 12,
+              "removed": 0,
+              "shifts": 0
+            },
+            "standard": {
+              "contacts": 30,
+              "detected": 11,
+              "absent": 0,
+              "clean": 11,
+              "wire": 2,
+              "total": 53,
+              "lost": 0,
+              "gained": 8,
+              "extras": 10,
+              "introduced": 4,
+              "removed": 0,
+              "shifts": 0
+            },
+            "alternate": {
+              "contacts": 40,
+              "detected": 13,
+              "absent": 5,
+              "clean": 9,
+              "wire": 8,
+              "total": 67,
+              "lost": 0,
+              "gained": 12,
+              "extras": 19,
+              "introduced": 8,
+              "removed": 0,
+              "shifts": 0
+            },
+            "loud-only": {
+              "contacts": 40,
+              "detected": 13,
+              "absent": 5,
+              "clean": 9,
+              "wire": 8,
+              "total": 67,
+              "lost": 0,
+              "gained": 12,
+              "extras": 19,
+              "introduced": 8,
+              "removed": 0,
+              "shifts": 0
+            },
+            "drift": {
+              "contacts": 40,
+              "detected": 14,
+              "absent": 2,
+              "clean": 12,
+              "wire": 3,
+              "total": 59,
+              "lost": 0,
+              "gained": 9,
+              "extras": 15,
+              "introduced": 2,
+              "removed": 0,
+              "shifts": 0
+            }
+          }
+        },
+        "raw": {
+          "totals": {
+            "contacts": 120,
+            "detected": 25,
+            "absent": 6,
+            "clean": 19,
+            "wire": 7,
+            "total": 179,
+            "lost": 0,
+            "gained": 7,
+            "extras": 47,
+            "introduced": 1,
+            "removed": 0,
+            "shifts": 0
+          },
+          "by": {
+            "clean": {
+              "contacts": 30,
+              "detected": 3,
+              "absent": 1,
+              "clean": 2,
+              "wire": 1,
+              "total": 45,
+              "lost": 0,
+              "gained": 2,
+              "extras": 17,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "stable": {
+              "contacts": 40,
+              "detected": 13,
+              "absent": 3,
+              "clean": 10,
+              "wire": 3,
+              "total": 69,
+              "lost": 0,
+              "gained": 2,
+              "extras": 22,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "soft-anchors": {
+              "contacts": 80,
+              "detected": 20,
+              "absent": 5,
+              "clean": 15,
+              "wire": 5,
+              "total": 120,
+              "lost": 0,
+              "gained": 3,
+              "extras": 36,
+              "introduced": 1,
+              "removed": 0,
+              "shifts": 0
+            },
+            "role/wash": {
+              "contacts": 24,
+              "detected": 4,
+              "absent": 1,
+              "clean": 3
+            },
+            "role/cymbal": {
+              "contacts": 24,
+              "detected": 1,
+              "absent": 0,
+              "clean": 1
+            },
+            "role/joint": {
+              "contacts": 24,
+              "detected": 6,
+              "absent": 2,
+              "clean": 4
+            },
+            "role/resonance": {
+              "contacts": 24,
+              "detected": 4,
+              "absent": 2,
+              "clean": 2
+            },
+            "role/kick": {
+              "contacts": 24,
+              "detected": 10,
+              "absent": 1,
+              "clean": 9
+            },
+            "dirty": {
+              "contacts": 30,
+              "detected": 7,
+              "absent": 1,
+              "clean": 6,
+              "wire": 2,
+              "total": 37,
+              "lost": 0,
+              "gained": 1,
+              "extras": 6,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "dirtiest": {
+              "contacts": 30,
+              "detected": 12,
+              "absent": 4,
+              "clean": 8,
+              "wire": 4,
+              "total": 52,
+              "lost": 0,
+              "gained": 4,
+              "extras": 18,
+              "introduced": 1,
+              "removed": 0,
+              "shifts": 0
+            },
+            "standard": {
+              "contacts": 30,
+              "detected": 3,
+              "absent": 0,
+              "clean": 3,
+              "wire": 0,
+              "total": 45,
+              "lost": 0,
+              "gained": 0,
+              "extras": 6,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "alternate": {
+              "contacts": 40,
+              "detected": 5,
+              "absent": 1,
+              "clean": 4,
+              "wire": 2,
+              "total": 59,
+              "lost": 0,
+              "gained": 4,
+              "extras": 11,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "loud-only": {
+              "contacts": 40,
+              "detected": 5,
+              "absent": 1,
+              "clean": 4,
+              "wire": 2,
+              "total": 59,
+              "lost": 0,
+              "gained": 4,
+              "extras": 11,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "drift": {
+              "contacts": 40,
+              "detected": 7,
+              "absent": 2,
+              "clean": 5,
+              "wire": 2,
+              "total": 51,
+              "lost": 0,
+              "gained": 1,
+              "extras": 14,
+              "introduced": 1,
+              "removed": 0,
+              "shifts": 0
+            }
+          }
+        },
+        "no-decay": {
+          "totals": {
+            "contacts": 120,
+            "detected": 38,
+            "absent": 6,
+            "clean": 32,
+            "wire": 7,
+            "total": 193,
+            "lost": 0,
+            "gained": 21,
+            "extras": 47,
+            "introduced": 1,
+            "removed": 0,
+            "shifts": 0
+          },
+          "by": {
+            "clean": {
+              "contacts": 30,
+              "detected": 13,
+              "absent": 1,
+              "clean": 12,
+              "wire": 1,
+              "total": 55,
+              "lost": 0,
+              "gained": 12,
+              "extras": 17,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "stable": {
+              "contacts": 40,
+              "detected": 22,
+              "absent": 4,
+              "clean": 18,
+              "wire": 4,
+              "total": 78,
+              "lost": 0,
+              "gained": 11,
+              "extras": 23,
+              "introduced": 1,
+              "removed": 0,
+              "shifts": 0
+            },
+            "soft-anchors": {
+              "contacts": 80,
+              "detected": 33,
+              "absent": 5,
+              "clean": 28,
+              "wire": 5,
+              "total": 134,
+              "lost": 0,
+              "gained": 17,
+              "extras": 36,
+              "introduced": 1,
+              "removed": 0,
+              "shifts": 0
+            },
+            "role/wash": {
+              "contacts": 24,
+              "detected": 6,
+              "absent": 1,
+              "clean": 5
+            },
+            "role/cymbal": {
+              "contacts": 24,
+              "detected": 7,
+              "absent": 0,
+              "clean": 7
+            },
+            "role/joint": {
+              "contacts": 24,
+              "detected": 8,
+              "absent": 2,
+              "clean": 6
+            },
+            "role/resonance": {
+              "contacts": 24,
+              "detected": 8,
+              "absent": 3,
+              "clean": 5
+            },
+            "role/kick": {
+              "contacts": 24,
+              "detected": 9,
+              "absent": 0,
+              "clean": 9
+            },
+            "dirty": {
+              "contacts": 30,
+              "detected": 9,
+              "absent": 1,
+              "clean": 8,
+              "wire": 2,
+              "total": 39,
+              "lost": 0,
+              "gained": 3,
+              "extras": 6,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "dirtiest": {
+              "contacts": 30,
+              "detected": 11,
+              "absent": 4,
+              "clean": 7,
+              "wire": 4,
+              "total": 52,
+              "lost": 0,
+              "gained": 4,
+              "extras": 18,
+              "introduced": 1,
+              "removed": 0,
+              "shifts": 0
+            },
+            "standard": {
+              "contacts": 30,
+              "detected": 5,
+              "absent": 0,
+              "clean": 5,
+              "wire": 0,
+              "total": 47,
+              "lost": 0,
+              "gained": 2,
+              "extras": 6,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "alternate": {
+              "contacts": 40,
+              "detected": 5,
+              "absent": 1,
+              "clean": 4,
+              "wire": 2,
+              "total": 59,
+              "lost": 0,
+              "gained": 4,
+              "extras": 11,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "loud-only": {
+              "contacts": 40,
+              "detected": 5,
+              "absent": 1,
+              "clean": 4,
+              "wire": 2,
+              "total": 59,
+              "lost": 0,
+              "gained": 4,
+              "extras": 11,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "drift": {
+              "contacts": 40,
+              "detected": 11,
+              "absent": 1,
+              "clean": 10,
+              "wire": 1,
+              "total": 56,
+              "lost": 0,
+              "gained": 6,
+              "extras": 13,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            }
+          }
+        },
+        "no-rescore": {
+          "totals": {
+            "contacts": 120,
+            "detected": 26,
+            "absent": 5,
+            "clean": 21,
+            "wire": 6,
+            "total": 179,
+            "lost": 0,
+            "gained": 7,
+            "extras": 46,
+            "introduced": 0,
+            "removed": 0,
+            "shifts": 0
+          },
+          "by": {
+            "clean": {
+              "contacts": 30,
+              "detected": 5,
+              "absent": 1,
+              "clean": 4,
+              "wire": 1,
+              "total": 47,
+              "lost": 0,
+              "gained": 4,
+              "extras": 17,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "stable": {
+              "contacts": 40,
+              "detected": 15,
+              "absent": 3,
+              "clean": 12,
+              "wire": 3,
+              "total": 69,
+              "lost": 0,
+              "gained": 2,
+              "extras": 22,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "soft-anchors": {
+              "contacts": 80,
+              "detected": 23,
+              "absent": 4,
+              "clean": 19,
+              "wire": 4,
+              "total": 122,
+              "lost": 0,
+              "gained": 5,
+              "extras": 35,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "role/wash": {
+              "contacts": 24,
+              "detected": 5,
+              "absent": 1,
+              "clean": 4
+            },
+            "role/cymbal": {
+              "contacts": 24,
+              "detected": 2,
+              "absent": 0,
+              "clean": 2
+            },
+            "role/joint": {
+              "contacts": 24,
+              "detected": 6,
+              "absent": 2,
+              "clean": 4
+            },
+            "role/resonance": {
+              "contacts": 24,
+              "detected": 6,
+              "absent": 2,
+              "clean": 4
+            },
+            "role/kick": {
+              "contacts": 24,
+              "detected": 7,
+              "absent": 0,
+              "clean": 7
+            },
+            "dirty": {
+              "contacts": 30,
+              "detected": 7,
+              "absent": 1,
+              "clean": 6,
+              "wire": 2,
+              "total": 37,
+              "lost": 0,
+              "gained": 1,
+              "extras": 6,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "dirtiest": {
+              "contacts": 30,
+              "detected": 11,
+              "absent": 3,
+              "clean": 8,
+              "wire": 3,
+              "total": 50,
+              "lost": 0,
+              "gained": 2,
+              "extras": 17,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "standard": {
+              "contacts": 30,
+              "detected": 3,
+              "absent": 0,
+              "clean": 3,
+              "wire": 0,
+              "total": 45,
+              "lost": 0,
+              "gained": 0,
+              "extras": 6,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "alternate": {
+              "contacts": 40,
+              "detected": 3,
+              "absent": 1,
+              "clean": 2,
+              "wire": 2,
+              "total": 57,
+              "lost": 0,
+              "gained": 2,
+              "extras": 11,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "loud-only": {
+              "contacts": 40,
+              "detected": 3,
+              "absent": 1,
+              "clean": 2,
+              "wire": 2,
+              "total": 57,
+              "lost": 0,
+              "gained": 2,
+              "extras": 11,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "drift": {
+              "contacts": 40,
+              "detected": 8,
+              "absent": 1,
+              "clean": 7,
+              "wire": 1,
+              "total": 53,
+              "lost": 0,
+              "gained": 3,
+              "extras": 13,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            }
+          }
+        },
+        "full": {
+          "totals": {
+            "contacts": 120,
+            "detected": 28,
+            "absent": 5,
+            "clean": 23,
+            "wire": 6,
+            "total": 181,
+            "lost": 0,
+            "gained": 9,
+            "extras": 46,
+            "introduced": 0,
+            "removed": 0,
+            "shifts": 0
+          },
+          "by": {
+            "clean": {
+              "contacts": 30,
+              "detected": 6,
+              "absent": 1,
+              "clean": 5,
+              "wire": 1,
+              "total": 48,
+              "lost": 0,
+              "gained": 5,
+              "extras": 17,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "stable": {
+              "contacts": 40,
+              "detected": 15,
+              "absent": 3,
+              "clean": 12,
+              "wire": 3,
+              "total": 69,
+              "lost": 0,
+              "gained": 2,
+              "extras": 22,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "soft-anchors": {
+              "contacts": 80,
+              "detected": 23,
+              "absent": 4,
+              "clean": 19,
+              "wire": 4,
+              "total": 122,
+              "lost": 0,
+              "gained": 5,
+              "extras": 35,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "role/wash": {
+              "contacts": 24,
+              "detected": 5,
+              "absent": 1,
+              "clean": 4
+            },
+            "role/cymbal": {
+              "contacts": 24,
+              "detected": 4,
+              "absent": 0,
+              "clean": 4
+            },
+            "role/joint": {
+              "contacts": 24,
+              "detected": 6,
+              "absent": 2,
+              "clean": 4
+            },
+            "role/resonance": {
+              "contacts": 24,
+              "detected": 6,
+              "absent": 2,
+              "clean": 4
+            },
+            "role/kick": {
+              "contacts": 24,
+              "detected": 7,
+              "absent": 0,
+              "clean": 7
+            },
+            "dirty": {
+              "contacts": 30,
+              "detected": 7,
+              "absent": 1,
+              "clean": 6,
+              "wire": 2,
+              "total": 37,
+              "lost": 0,
+              "gained": 1,
+              "extras": 6,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "dirtiest": {
+              "contacts": 30,
+              "detected": 11,
+              "absent": 3,
+              "clean": 8,
+              "wire": 3,
+              "total": 50,
+              "lost": 0,
+              "gained": 2,
+              "extras": 17,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "standard": {
+              "contacts": 30,
+              "detected": 4,
+              "absent": 0,
+              "clean": 4,
+              "wire": 0,
+              "total": 46,
+              "lost": 0,
+              "gained": 1,
+              "extras": 6,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "alternate": {
+              "contacts": 40,
+              "detected": 5,
+              "absent": 1,
+              "clean": 4,
+              "wire": 2,
+              "total": 59,
+              "lost": 0,
+              "gained": 4,
+              "extras": 11,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "loud-only": {
+              "contacts": 40,
+              "detected": 5,
+              "absent": 1,
+              "clean": 4,
+              "wire": 2,
+              "total": 59,
+              "lost": 0,
+              "gained": 4,
+              "extras": 11,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            },
+            "drift": {
+              "contacts": 40,
+              "detected": 8,
+              "absent": 1,
+              "clean": 7,
+              "wire": 1,
+              "total": 53,
+              "lost": 0,
+              "gained": 3,
+              "extras": 13,
+              "introduced": 0,
+              "removed": 0,
+              "shifts": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "negatives": {
+    "fingerprint": "a2439b7457f889f3fde0149b7ea465d98e758207f10ba5dbe2c2e8da74e551f4",
+    "code": {
+      "negative.mjs": "8759ba8945212205cf24f4f4430c63db9f1a819ddde8655c6ad3a91dc3126e1d",
+      "fixtures.mjs": "005cc870afc8cbc25bbd1d7a9ffa116bc804b1c59fea3899fc88a650120c4c88",
+      "experiment.ts": "8e0381a429869961a69fe9002128f5836ef9930d9e46e6827af994973d0c3d89",
+      "../signal.mjs": "a6a2564f5ec36976c3001f6d165d564eb83fdf444a019ea849694abbc9218683"
+    },
+    "controls": [
+      {
+        "kind": "wire",
+        "n": 4,
+        "attacks": 103,
+        "t6": 8,
+        "wave": 8,
+        "test": 8,
+        "rescored": 0
+      },
+      {
+        "kind": "tails",
+        "n": 4,
+        "attacks": 177,
+        "t6": 9,
+        "wave": 9,
+        "test": 9,
+        "rescored": 0
+      },
+      {
+        "kind": "mixed",
+        "n": 4,
+        "attacks": 149,
+        "t6": 9,
+        "wave": 9,
+        "test": 9,
+        "rescored": 0
+      },
+      {
+        "kind": "pitched",
+        "n": 4,
+        "attacks": 114,
+        "t6": 0,
+        "wave": 0,
+        "test": 0,
+        "rescored": 0
+      }
+    ],
+    "peakKiB": 155212
+  }
+}
