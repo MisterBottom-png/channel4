@@ -1,0 +1,10 @@
+head,order,eligible,prefix50,prefix25
+T6,T6,15693,2,1
+c50_audio,head,15693,30,30
+c50_audio,head+0.5T6,15693,29,29
+c50_audio_top,head,15693,37,37
+c50_audio_top,head+0.5T6,15693,35,35
+c50_context,head,15693,22,22
+c50_context,head+0.5T6,15693,34,34
+c50_context_top,head,15693,34,34
+c50_context_top,head+0.5T6,15693,29,29

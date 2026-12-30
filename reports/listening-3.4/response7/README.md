@@ -124,11 +124,37 @@ A separate upper-voice trial therefore keeps kick as an explanation for a maskin
 
 All thirteen timing and kick witness variants returned identical events to T6 on the legacy clips. Each preserved 27/27 safety checks and the same two stricter passes. The recurrent waveform technique needs evidence within a recording. The short legacy recordings provide little.
 
+## Masked snares and cymbals
+
+[Development](paired-development.csv) · [Paired uncertainty](paired-development-paired.csv) · [Subgroups](paired-development-subgroups.csv) · [Training](paired-training.csv) · [Training subgroups](paired-training-subgroups.csv) · [Code](../../../scripts/research/listening/response7/paired.ts)
+
+Using only the upper two outputs kept the 56 clean gains and eliminated all eight new false calls at both tolerances on these 192 development backgrounds. Removing the dominant sound before evaluating a new voice accounted for nine of the gains. The final iterative step gained just one further clean response and one further clean triple. In this experiment a clean triple means that all three components match and that removing each one prevents a corresponding false response.
+
+| Matched development result | T6 | Direct | Remove known sounds | Also remove newly inferred sounds |
+|---|---:|---:|---:|---:|
+| F1 ±50 ms | 84.36% | 85.23% | 85.31% | 85.31% |
+| F1 ±25 ms | 83.81% | 84.69% | 84.76% | 84.76% |
+| New true matches in all renders at either window | 0 | 1,051 | 1,141 | 1,142 |
+| Clean interventions ±50 ms out of 2,304 | 1,245 | 1,291 | 1,300 | 1,301 |
+| Quiet snare interventions out of 384 | 74 | 80 | 82 | 83 |
+| Complete triples ±50 ms out of 192 | 36 | 41 | 45 | 46 |
+| Of those on the exact same 5 ms tick | 10 | 11 | 12 | 12 |
+| Clean triples ±50 ms | 15 | 19 | 23 | 24 |
+| Clean triples ±25 ms | 13 | 17 | 21 | 22 |
+
+The gain was 2.43 percentage points for clean responses (95% paired interval 1.56–3.43) and 4.69 points for clean triples (2.08–7.81). The 1,142 new matches include unchanged context repeated across eight versions. Treating them as independent examples would overstate the evidence.
+
+**Counterexample.** The expanded 96-background training comparison uncovered 16 additional snare errors on both timing windows. The same two cymbal-only sites in one coupled background triggered the response in each of the eight renders. The central target was unaffected. Five of six candidate snare examples in the recording also contained a kick. This is a risk for automatic reference selection even when the matched intervention count improves. The cymbal-only output added 120 correct training matches and eight clean responses without those errors. No option is cleared for deployment by these numbers.
+
 ## Larger acoustic specialists
 
 [Kick findings and failures](../../../scripts/research/listening/response7/fifty/kick/findings.md) · [221 aggregate rows](../../../scripts/research/listening/response7/fifty/kick/probes.csv) · [Jev review](../../../scripts/research/listening/response7/fifty/kick/jev.json)
 
 Four 8,776-byte kick specialists improved the ordering of genuine hits relative to 31 stress-development errors close to bass. AUC rose from 0.721 to 0.924 overall and from 0.606 to 0.904 on genuine kicks with simultaneous bass, with different best models. All 32 attempts at reducing the scores of questionable kicks either exposed fresh false calls or lost genuine strikes. One apparently attractive result removed 157 false calls but introduced 17 different ones and lost 54 genuine matches. These broad reductions failed. The conservative approach checks isolated slots separately.
+
+[Cymbal ablations](../../../scripts/research/listening/response7/fifty/cymbal/README.md) · [Development ranking](../../../scripts/research/listening/response7/fifty/cymbal/development.csv) · [Removal controls](../../../scripts/research/listening/response7/fifty/cymbal/controls.csv)
+
+Four 8,788-byte cymbal heads compare acoustic input with local T6 context and ordinary loss with an extra penalty against the most convincing missing-cymbal example. In the 32-proposal development screen the context and ranking combination added 30 matches, 27 concurrent matches and nine clean triple cymbals at both windows. The same model beat the strongest missing counterpart on 359 of 384 comparisons against 348 for T6. Ringing-tail results diverged by kit (102 to 95 out of 106 and 88 to 101 out of 109). Choosing the best 32 candidates across all recordings is a ranking diagnostic. That procedure cannot be used at runtime.
 
 ## Before the experiments
 

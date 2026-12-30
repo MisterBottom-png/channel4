@@ -1,0 +1,32 @@
+{
+  "question": "Which training-only loss comparison should be prioritized when the operating point allows no new false-positive cymbal detections?",
+  "text": "A compact polyphonic drum detector has a fixed pool of onset proposals. One target cymbal can be proposed several times within a short onset window. Negative proposals include ringing and snare noise, and the evaluation counts false calls after per-class suppression and one-to-one matching. In training, each base mixture is available with every subset of three instruments. At inference each mixture is seen once. All choices share identical network capacity and independent threshold calibration.",
+  "choices": [
+    {
+      "name": "BCE",
+      "description": "Use ordinary weighted binary cross-entropy on all proposals."
+    },
+    {
+      "name": "Focal",
+      "description": "Add focal weighting to increase the influence of individually difficult proposals."
+    },
+    {
+      "name": "Paired",
+      "description": "Add a margin on the strongest proposal scores of paired mixtures differing only in target presence."
+    },
+    {
+      "name": "Top rank",
+      "description": "Retain binary cross-entropy and rank each target event above the hardest eligible false alarm across a block of mixtures and omission controls."
+    }
+  ],
+  "response": {
+    "choice": "Top rank",
+    "confidence": 0.6,
+    "probabilities": {
+      "BCE": 0.03,
+      "Focal": 0.07,
+      "Paired": 0.2,
+      "Top rank": 0.7
+    }
+  }
+}

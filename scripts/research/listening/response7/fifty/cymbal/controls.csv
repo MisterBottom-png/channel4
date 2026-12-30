@@ -1,0 +1,11 @@
+panel,head,groups,valid,over3,overAll,ringValid,ringOver3,ringOverAll
+add-dev,T6,192,192,189,182,106,105,102
+add-dev,c50_audio,192,192,183,177,106,100,97
+add-dev,c50_audio_top,192,192,184,177,106,101,96
+add-dev,c50_context,192,192,185,175,106,99,95
+add-dev,c50_context_top,192,192,183,178,106,99,95
+kit-dev,T6,192,192,180,166,109,98,88
+kit-dev,c50_audio,192,192,183,179,109,100,99
+kit-dev,c50_audio_top,192,192,184,180,109,103,100
+kit-dev,c50_context,192,192,179,172,109,98,94
+kit-dev,c50_context_top,192,192,187,181,109,104,101
