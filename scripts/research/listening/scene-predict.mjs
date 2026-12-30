@@ -14,7 +14,7 @@ for(const [seed,k] of sceneCases(split,+n)){
  const d=l.story?.changes??changes({...a,loudness:l.observations.loudness.values},a,a,a,l.layers,l.rests)
  const fields=['arrival','release','gain','interruption','texture','rhythm','expectation','ramp','line','current','activity','quiet','recovery','pitch']
  const traces=Object.fromEntries(fields.map(k=>[k,Array.from(d[k],v=>Math.round(v*10000)/10000)]))
- result.push({seed,k,source:sha(x),hz:d.hz,traces,accepted:plan.checked,smoothed:plan.smoothing,fallback:plan.fallback,
+ result.push({seed,k,source:sha(x),hz:d.hz,traces,accepted:plan.checked,smoothed:plan.smoothing,fallback:plan.audit.fallback,suppressed:plan.audit.suppressed,attempts:plan.audit.attempts,
   rests:l.rests,anchors:plan.peaks.filter(p=>p.start>0&&p.start<a.duration).map(p=>({start:p.start,source:p.source})),
   stories:l.story?.sections,links:l.story?.links,events:l.story?.events?.filter(e=>['arrival','break','return','drop'].includes(e.type)),
   sections:a.sections.map(s=>({start:s.start,end:s.end,lift:s.launch,level:local(d.arrival,s.start)}))})

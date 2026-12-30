@@ -12,7 +12,7 @@ const code=Object.fromEntries(['features','input','tiles','voices','peaks','harm
 const rows=[]
 function estimate(pcm,label) {
  const bank=peakBank(Math.ceil(pcm.length/480),12000)
- const f=features(pcm,12000,bank),p=bank.finish(),v=voices(p,'motion')
+ const f=features(pcm,12000,bank),p=bank.finish(),v=voices(p)
  const take=q=>({chord:Array.from(q.chord.code),key:Array.from(q.key.code),tuning:q.tuningCents,strength:q.tuningEvidence})
  const revised=harmony(p,v)
  const old=harmony(p,{...v,chroma:f.chroma,bass:{...v.bass,presence:new Float32Array(v.bass.presence.length)}})
