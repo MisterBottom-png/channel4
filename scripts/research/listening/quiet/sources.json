@@ -1,0 +1,1549 @@
+{
+  "chamber": {
+    "repo": "sgossner/VSCO-2-CE",
+    "revision": "52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+    "fold": "train",
+    "license": "CC0-1.0",
+    "items": [
+      {
+        "path": "Strings/Solo Violin/Pizz/LLVln_Pizz_A4_f_RR1.wav",
+        "blob": "0068a6bd084708b278b10b1e6880cf97ffd59245",
+        "bytes": 407654,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Strings/Solo Violin/Pizz/LLVln_Pizz_A5_p_RR1.wav",
+        "blob": "a40098f5d112f566074d41204a45192f199381c9",
+        "bytes": 231858,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Strings/Solo Violin/Pizz/LLVln_Pizz_C4_p_RR2.wav",
+        "blob": "3fbea8e8d9bca978a4b2808d8e6a26da39388942",
+        "bytes": 180622,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Strings/Solo Violin/Pizz/LLVln_Pizz_E4_p_RR2.wav",
+        "blob": "1179a775b51c7842d0ad8e2d0ca9137ac71e1ef3",
+        "bytes": 244910,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Strings/Solo Violin/Pizz/LLVln_Pizz_E6_f_RR2.wav",
+        "blob": "58f3916f60314b6e17e226f5d6e3cf07b3dad81d",
+        "bytes": 179286,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Strings/Solo Violin/Pizz/LLVln_Pizz_G5_f_RR2.wav",
+        "blob": "8f481a3a43a2dcd2f13b42c047a9805df8e41be4",
+        "bytes": 246934,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Strings/Solo Violin/spic/LLVln_spic_A3_v2_rr2.wav",
+        "blob": "decce7ea868ddf499e2e611f9814f0865cdf7a2a",
+        "bytes": 315832,
+        "kind": "spiccato"
+      },
+      {
+        "path": "Strings/Solo Violin/spic/LLVln_spic_A5_v1_rr1.wav",
+        "blob": "9fa3c1afc57721aca459f95ba62e7a4f2a8c44f0",
+        "bytes": 190168,
+        "kind": "spiccato"
+      },
+      {
+        "path": "Strings/Solo Violin/spic/LLVln_spic_C4_v2_rr1.wav",
+        "blob": "9ba721d1e32ea23a21668fb93a20b8c7baba8552",
+        "bytes": 211868,
+        "kind": "spiccato"
+      },
+      {
+        "path": "Strings/Solo Violin/spic/LLVln_spic_E3_v2_rr1.wav",
+        "blob": "9b62458ed0cf1d75d3f8b9c81d0a2bdb306ceee1",
+        "bytes": 290760,
+        "kind": "spiccato"
+      },
+      {
+        "path": "Strings/Solo Violin/spic/LLVln_spic_G2_v2_rr2.wav",
+        "blob": "275e8c8daf0b552de0750fccefedc05d040513e8",
+        "bytes": 368676,
+        "kind": "spiccato"
+      },
+      {
+        "path": "Strings/Solo Violin/spic/LLVln_spic_G4_v2_rr1.wav",
+        "blob": "2ab520fa524a0d3599ae6cc08ee2645cf3482efc",
+        "bytes": 226544,
+        "kind": "spiccato"
+      },
+      {
+        "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A4_f.wav",
+        "blob": "3155c72c1f9ea1518ddb6c1a20eb5c0a094bd537",
+        "bytes": 2488526,
+        "kind": "bowed"
+      },
+      {
+        "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A6_f.wav",
+        "blob": "c296065592b8adf9e12f51af9d003b7259ecc6e2",
+        "bytes": 2052254,
+        "kind": "bowed"
+      },
+      {
+        "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C6_p.wav",
+        "blob": "33bc7e87816637462d6e174da9949eb9b5e45ef4",
+        "bytes": 2358906,
+        "kind": "bowed"
+      },
+      {
+        "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E4_f.wav",
+        "blob": "6b1bcdf57513dd089a2172adc0ddbac4a335b3a0",
+        "bytes": 2416566,
+        "kind": "bowed"
+      },
+      {
+        "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G3_p.wav",
+        "blob": "bc5f7d33610abbc3000f432562f36063f1d3d725",
+        "bytes": 2788822,
+        "kind": "bowed"
+      },
+      {
+        "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G5_f.wav",
+        "blob": "f8745db337ebf8e82d59f90cea7c0f060a3615ce",
+        "bytes": 2222106,
+        "kind": "bowed"
+      },
+      {
+        "path": "Strings/Solo Violin/Trem/LLVln_trem_A2_v2_rr1.wav",
+        "blob": "0e6cf170a98fa2d6cd87c9b0f3b742e8a1d96948",
+        "bytes": 1434720,
+        "kind": "tremolo"
+      },
+      {
+        "path": "Strings/Solo Violin/Trem/LLVln_trem_C3_v2_rr1.wav",
+        "blob": "88815cd35151089b3e19e115a85968497f51e761",
+        "bytes": 1268928,
+        "kind": "tremolo"
+      },
+      {
+        "path": "Strings/Solo Violin/Trem/LLVln_trem_C6_v2_rr1.wav",
+        "blob": "3360e3637e8d367f1cdf21c8e302eb25bfe9846c",
+        "bytes": 1666564,
+        "kind": "tremolo"
+      },
+      {
+        "path": "Strings/Solo Violin/Trem/LLVln_trem_E4_v2_rr1.wav",
+        "blob": "ae6d11a641c974641950744334b6b1a5626ac411",
+        "bytes": 1248160,
+        "kind": "tremolo"
+      },
+      {
+        "path": "Strings/Solo Violin/Trem/LLVln_trem_G2_v1_rr1.wav",
+        "blob": "4533a387820f4a07e0c52c2d76d3562681cbd6e0",
+        "bytes": 1168480,
+        "kind": "tremolo"
+      },
+      {
+        "path": "Strings/Solo Violin/Trem/LLVln_trem_G4_v2_rr1.wav",
+        "blob": "4962ef0da4b1cf48385377496f7311c3cfa84e04",
+        "bytes": 1157700,
+        "kind": "tremolo"
+      },
+      {
+        "path": "Strings/Viola Section/pizz/ViolaEns_pizz_B2_v2_rr1.wav",
+        "blob": "f173ceb40736998973ab4337bbdd465eca7f56c7",
+        "bytes": 663686,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Strings/Viola Section/pizz/ViolaEns_pizz_C2_v2_rr2.wav",
+        "blob": "51ae8e702fb269b268d997c633e20c86d9ed2153",
+        "bytes": 890594,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Strings/Viola Section/pizz/ViolaEns_pizz_E2_v2_rr2.wav",
+        "blob": "a5772b8121c095a178ee24f404dcceea9ce147fb",
+        "bytes": 375290,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Strings/Viola Section/pizz/ViolaEns_pizz_G4_v1_rr2.wav",
+        "blob": "f16c3d2c5f3f2f5ea80a4599d3721231df2a0bf0",
+        "bytes": 130316,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Strings/Viola Section/spic/Violas_spic_B4_v1_rr1.wav",
+        "blob": "f43c8dfe6acb756a3e4b4af6f66543bc683db0d7",
+        "bytes": 138912,
+        "kind": "spiccato"
+      },
+      {
+        "path": "Strings/Viola Section/spic/Violas_spic_C4_v1_rr1.wav",
+        "blob": "ddf5da12e45541bd16f2851ef2ed4c15647bec56",
+        "bytes": 157472,
+        "kind": "spiccato"
+      },
+      {
+        "path": "Strings/Viola Section/spic/Violas_spic_E2_v2_rr2.wav",
+        "blob": "222008100682dbed82f52e914c5e8da38639c90b",
+        "bytes": 214036,
+        "kind": "spiccato"
+      },
+      {
+        "path": "Strings/Viola Section/spic/Violas_spic_G2_v2_rr2.wav",
+        "blob": "af42459a70f5b51345d79a6c4520add841c23c2c",
+        "bytes": 248216,
+        "kind": "spiccato"
+      },
+      {
+        "path": "Strings/Viola Section/susvib/ViolaEns_susvib_B4_v1_1.wav",
+        "blob": "66520dad5b544b8e93c48e0f3aa941b3e85bc633",
+        "bytes": 2203118,
+        "kind": "bowed"
+      },
+      {
+        "path": "Strings/Viola Section/susvib/ViolaEns_susvib_C4_v2_1.wav",
+        "blob": "4561f010d9b6de44b121246731042d1879d38ab7",
+        "bytes": 2954936,
+        "kind": "bowed"
+      },
+      {
+        "path": "Strings/Viola Section/susvib/ViolaEns_susvib_D5_v1_1.wav",
+        "blob": "57d1de0867673e6861f318c01ed3358ffbff2996",
+        "bytes": 2087798,
+        "kind": "bowed"
+      },
+      {
+        "path": "Strings/Viola Section/susvib/ViolaEns_susvib_F3_v1_1.wav",
+        "blob": "f9e0fa27802046cf9ed1e6b5625b6a815b3c09e8",
+        "bytes": 2487818,
+        "kind": "bowed"
+      },
+      {
+        "path": "Strings/Viola Section/trem/Violas_trem_B4_v1_rr1.wav",
+        "blob": "538bcbc7af0046a58620e0100a6f4f50dbd77958",
+        "bytes": 1420528,
+        "kind": "tremolo"
+      },
+      {
+        "path": "Strings/Viola Section/trem/Violas_trem_C4_v2_rr1.wav",
+        "blob": "2683517d9d92af84561c81b06181ad8f46509017",
+        "bytes": 1518068,
+        "kind": "tremolo"
+      },
+      {
+        "path": "Strings/Viola Section/trem/Violas_trem_E2_v1_rr1.wav",
+        "blob": "e0da8dd1efbfe34fbec2baa041f070496ff2cccd",
+        "bytes": 2337132,
+        "kind": "tremolo"
+      },
+      {
+        "path": "Strings/Viola Section/trem/Violas_trem_G2_v1_rr1.wav",
+        "blob": "755e30e9eda3d4be101a1f8af2f09a352bfb54cb",
+        "bytes": 1934756,
+        "kind": "tremolo"
+      },
+      {
+        "path": "Strings/Cello Section/pizzT/pizzT_B3_v2_RR1.wav",
+        "blob": "37e30848e2c86eeb1a7fd6f704fc33b23c4afa4b",
+        "bytes": 528038,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Strings/Cello Section/pizzT/pizzT_D2_v1_RR2.wav",
+        "blob": "896b65e4cff10b895f49ecf50d3eb12bde14f341",
+        "bytes": 769676,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Strings/Cello Section/pizzT/pizzT_E3_v1_RR1.wav",
+        "blob": "e25e4b7b69df776d59a8e66ce3c3203f02ca3b59",
+        "bytes": 512792,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Strings/Cello Section/pizzT/pizzT_G1_v2_RR1.wav",
+        "blob": "9e6b7510899020e0deffdf7cd84ebc207057ec27",
+        "bytes": 884180,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Strings/Cello Section/spic/spic_B1_v2_RR2.wav",
+        "blob": "3e68292dfe615f66e42cb2da40486beec4675e80",
+        "bytes": 527474,
+        "kind": "spiccato"
+      },
+      {
+        "path": "Strings/Cello Section/spic/spic_C3_v1_RR1.wav",
+        "blob": "cc9f933429d125d89238c28baa48ff64819563d0",
+        "bytes": 399308,
+        "kind": "spiccato"
+      },
+      {
+        "path": "Strings/Cello Section/spic/spic_E3_v1_RR1.wav",
+        "blob": "4d3a8ed35407f94b2681cb63edb88bb54ffef3c7",
+        "bytes": 358880,
+        "kind": "spiccato"
+      },
+      {
+        "path": "Strings/Cello Section/spic/spic_G1_v1_RR2.wav",
+        "blob": "dc77aef2b1562bbf2e7cbf7ce886fe94b32647d3",
+        "bytes": 495434,
+        "kind": "spiccato"
+      },
+      {
+        "path": "Strings/Cello Section/susvib/susvib_B1_v3_1.wav",
+        "blob": "56c81412c60a2b04b8556dfa26a7e0127357c5cb",
+        "bytes": 3372962,
+        "kind": "bowed"
+      },
+      {
+        "path": "Strings/Cello Section/susvib/susvib_C3_v3_1.wav",
+        "blob": "a192845091cb8e669c72d3ff4a88eb1c5968e626",
+        "bytes": 3019394,
+        "kind": "bowed"
+      },
+      {
+        "path": "Strings/Cello Section/susvib/susvib_E3_v3_1.wav",
+        "blob": "7711cb67795d692b0d732eb8fd234c41d5980f42",
+        "bytes": 3278270,
+        "kind": "bowed"
+      },
+      {
+        "path": "Strings/Cello Section/susvib/susvib_G1_v1_1.wav",
+        "blob": "42a2731d11a4749c3026f0618e21a8c9370c2024",
+        "bytes": 2161700,
+        "kind": "bowed"
+      },
+      {
+        "path": "Strings/Cello Section/trem/trem_B1_v1_1.wav",
+        "blob": "2db14b5e140812631f237e00a0bd4aacdcff43b1",
+        "bytes": 2057552,
+        "kind": "tremolo"
+      },
+      {
+        "path": "Strings/Cello Section/trem/trem_D2_v1_1.wav",
+        "blob": "5ea16cf0e585b17de9a6091ecd10cbc3ef30f63a",
+        "bytes": 1837130,
+        "kind": "tremolo"
+      },
+      {
+        "path": "Strings/Cello Section/trem/trem_E3_v2_1.wav",
+        "blob": "074c54e05e9f6a5a4912636a5cb5596c39ee1871",
+        "bytes": 2130890,
+        "kind": "tremolo"
+      },
+      {
+        "path": "Strings/Cello Section/trem/trem_F4_v2_1.wav",
+        "blob": "5fa88c274ec2a5c8459b6cf4a411c2701d85ad4a",
+        "bytes": 1922408,
+        "kind": "tremolo"
+      },
+      {
+        "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_B2_v1_rr1.wav",
+        "blob": "c5bfef7aaa68a98928f172b8572711ea6ce8975d",
+        "bytes": 417472,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C1_v3_rr1.wav",
+        "blob": "eb8c1aa8049e386288b71b7678098352a0c8f037",
+        "bytes": 400396,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E2_v1_rr2.wav",
+        "blob": "0d330f46bca35ae676072455ab09bc1391ffdff7",
+        "bytes": 595380,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G#2_v1_rr1.wav",
+        "blob": "b32004f92c141a30ba5e314dd0cc1d2687b92856",
+        "bytes": 376048,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Strings/Solo Contrabass/Spic/BKCtbss_Spic_A#0_v3_rr2.wav",
+        "blob": "94be75a715e9c897afa4d470f21f48006ee46ebd",
+        "bytes": 311856,
+        "kind": "spiccato"
+      },
+      {
+        "path": "Strings/Solo Contrabass/Spic/BKCtbss_Spic_E0_v1_rr1.wav",
+        "blob": "c858fe0aeac53874ae33b98b463ad19b76b44d9c",
+        "bytes": 327036,
+        "kind": "spiccato"
+      },
+      {
+        "path": "Strings/Solo Contrabass/Spic/BKCtbss_Spic_E1_v3_rr1.wav",
+        "blob": "a48af4d19d4f79180e3a7f89506e438f1242a104",
+        "bytes": 381272,
+        "kind": "spiccato"
+      },
+      {
+        "path": "Strings/Solo Contrabass/Spic/BKCtbss_Spic_G#2_v1_rr2.wav",
+        "blob": "30ad8e0b53c87fb65bcb53ba1dfe2c1c1997736d",
+        "bytes": 353536,
+        "kind": "spiccato"
+      },
+      {
+        "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_A1_v3_rr1.wav",
+        "blob": "2829c3686a2ae6c728cd2c924679b66d850d74de",
+        "bytes": 1975160,
+        "kind": "bowed"
+      },
+      {
+        "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_D1_v3_rr1.wav",
+        "blob": "e66dde25194ee27477b4fdd31fd7726e84df2d73",
+        "bytes": 2450408,
+        "kind": "bowed"
+      },
+      {
+        "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_E2_v1_rr1.wav",
+        "blob": "8a7643452697f29cfddba49c23549fdc913a8726",
+        "bytes": 1533524,
+        "kind": "bowed"
+      },
+      {
+        "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G0_v1_rr1.wav",
+        "blob": "35ee3d675424306c55438f2130f2c05e312da3f6",
+        "bytes": 1583696,
+        "kind": "bowed"
+      },
+      {
+        "path": "Strings/Solo Contrabass/Trem/BKCtbss_Trem_B2_v1_rr1.wav",
+        "blob": "4bd5ac9b95bb34ced666a8c7f617f281c2524a8c",
+        "bytes": 1271100,
+        "kind": "tremolo"
+      },
+      {
+        "path": "Strings/Solo Contrabass/Trem/BKCtbss_Trem_E0_v1_rr1.wav",
+        "blob": "d3560d0bd9d24c341ecbba75c04ecc82861e34b2",
+        "bytes": 1876908,
+        "kind": "tremolo"
+      },
+      {
+        "path": "Strings/Solo Contrabass/Trem/BKCtbss_Trem_G#1_v1_rr1.wav",
+        "blob": "4d4f4f504dedaa7084bb8291397d4ae797758fde",
+        "bytes": 1127372,
+        "kind": "tremolo"
+      },
+      {
+        "path": "Strings/Solo Contrabass/Trem/BKCtbss_Trem_G#2_v2_rr1.wav",
+        "blob": "b2038c220b9ee2249f2993695d28a6ea4b7eabb6",
+        "bytes": 1273128,
+        "kind": "tremolo"
+      }
+    ],
+    "notice": "LICENSE",
+    "licenseGit": "670154e3538863b2d9891fd5483160fbdfc89164"
+  },
+  "upright": {
+    "repo": "sfzinstruments/karoryfer.ergo",
+    "revision": "c3232f03608e07e4e274c8ad9a1a4c32885f75c4",
+    "fold": "train",
+    "license": "CC0-1.0",
+    "items": [
+      {
+        "path": "ergo/arco/A1_3_mf.wav",
+        "blob": "a3aff2b4bb13d4d937e9412701e3839e493f3706",
+        "bytes": 516984,
+        "kind": "bowed"
+      },
+      {
+        "path": "ergo/arco/C1_1_p.wav",
+        "blob": "b74bd5a427e105e444a212429d0098e69338e3e4",
+        "bytes": 1187980,
+        "kind": "bowed"
+      },
+      {
+        "path": "ergo/arco/C3_4_mf.wav",
+        "blob": "a4dd9a1d885152e6edbc95d67c10c3e16a3d8854",
+        "bytes": 371492,
+        "kind": "bowed"
+      },
+      {
+        "path": "ergo/arco/Eb3_1_f.wav",
+        "blob": "2f5097906cff258f4a3558a9811786c2067dc998",
+        "bytes": 286464,
+        "kind": "bowed"
+      },
+      {
+        "path": "ergo/arco/Gb0_3_f.wav",
+        "blob": "0c69eb550fb341cac841408d9c14489c23b89e9a",
+        "bytes": 697864,
+        "kind": "bowed"
+      },
+      {
+        "path": "ergo/arco/Gb3_4_mf.wav",
+        "blob": "58d342882a90529ab54f5e82fd13b174bd1c8492",
+        "bytes": 305728,
+        "kind": "bowed"
+      },
+      {
+        "path": "ergo/pizz/A1_1_p.wav",
+        "blob": "15b1ccc66fc3dc6e2927bfe95e8d74cfe918917a",
+        "bytes": 716644,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "ergo/pizz/C1_2_f.wav",
+        "blob": "84996d83fef326f49bb58c28ead8dc49c0b0d47b",
+        "bytes": 967868,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "ergo/pizz/C3_2_mf.wav",
+        "blob": "49d0f1cb10be721b7a46304db01d10931db5a671",
+        "bytes": 417416,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "ergo/pizz/Eb2_3_mf.wav",
+        "blob": "c37832c7d1f3b2353473346ab322ef23ea31888b",
+        "bytes": 640324,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "ergo/pizz/Gb1_4_mf.wav",
+        "blob": "36f6f634230ca39a87e256a4e887523a91d8127d",
+        "bytes": 690260,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "ergo/pizz/Gb3_3_mf.wav",
+        "blob": "f37a723542d009cfedd554a3c0af4b2671c34876",
+        "bytes": 358308,
+        "kind": "pizzicato"
+      }
+    ],
+    "notice": "LICENSE",
+    "licenseGit": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+  },
+  "cello": {
+    "repo": "sfzinstruments/karoryfer-bigcat.cello",
+    "revision": "6fd75fbfc1dbb3109bf26220ba1adea46188a18b",
+    "fold": "validation",
+    "license": "CC0-1.0",
+    "items": [
+      {
+        "path": "Samples/sus/A1_mf_g.wav",
+        "blob": "f48799f9aa10e5b915c87a212a6bcba097bca0b6",
+        "bytes": 570270,
+        "kind": "bowed"
+      },
+      {
+        "path": "Samples/sus/A3_mp_d.wav",
+        "blob": "2fce19eba8fae8bb313db2ba5d1a32042f055f0c",
+        "bytes": 611190,
+        "kind": "bowed"
+      },
+      {
+        "path": "Samples/sus/A4_mp_d.wav",
+        "blob": "3ef5dc4d0ebdf21db8b9ddc34d2d419637cc299a",
+        "bytes": 712864,
+        "kind": "bowed"
+      },
+      {
+        "path": "Samples/sus/C1_p_g.wav",
+        "blob": "2fde7e144df8b71865efce5ef6ce1dbcefe6c72b",
+        "bytes": 877688,
+        "kind": "bowed"
+      },
+      {
+        "path": "Samples/sus/C3_f_g.wav",
+        "blob": "d6f52cffbdb66125982f823a1fca637254943f33",
+        "bytes": 637804,
+        "kind": "bowed"
+      },
+      {
+        "path": "Samples/sus/C4_p_d.wav",
+        "blob": "a127c192b140b1a84fd05388933389a997cc49d1",
+        "bytes": 663756,
+        "kind": "bowed"
+      },
+      {
+        "path": "Samples/sus/Eb1_f_g.wav",
+        "blob": "aa85d4f628b32e44b98ea2d062f769cb9778690c",
+        "bytes": 698392,
+        "kind": "bowed"
+      },
+      {
+        "path": "Samples/sus/Eb2_p_d.wav",
+        "blob": "993be546451cdf13848ade6b6c1235cf7a46923c",
+        "bytes": 670024,
+        "kind": "bowed"
+      },
+      {
+        "path": "Samples/sus/Eb3_p_d.wav",
+        "blob": "82da881b5585d276389a317ca0d74ddcc8e24da4",
+        "bytes": 585988,
+        "kind": "bowed"
+      },
+      {
+        "path": "Samples/sus/Gb1_f_d.wav",
+        "blob": "22562c6d8befbccbea6c2a1febf10f4da509e8b2",
+        "bytes": 728302,
+        "kind": "bowed"
+      },
+      {
+        "path": "Samples/sus/Gb2_p_d.wav",
+        "blob": "c4380c2afdf59c2c0baf6b9a08c18e58258f517e",
+        "bytes": 582934,
+        "kind": "bowed"
+      },
+      {
+        "path": "Samples/sus/Gb4_f_g.wav",
+        "blob": "0163ba5312c9363f577773e326d683da52ac6804",
+        "bytes": 562680,
+        "kind": "bowed"
+      },
+      {
+        "path": "Samples/pizzcato/A1_2.wav",
+        "blob": "b2a29afa53fee6faef73397f17cdfc99398fb831",
+        "bytes": 315186,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Samples/pizzcato/A2_4.wav",
+        "blob": "772a259bcf6754b16408a3c98163abc6925decd9",
+        "bytes": 358226,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Samples/pizzcato/A3_2.wav",
+        "blob": "8f8dc3213c20a6e6d1fac5604c2147d660009957",
+        "bytes": 224438,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Samples/pizzcato/C1_4.wav",
+        "blob": "70295d449f3fb87cc6de39a9b5c40563b93453f0",
+        "bytes": 659762,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Samples/pizzcato/C2_4.wav",
+        "blob": "43b6f78f5e30b74f56c4d3a16798685eb7a71e11",
+        "bytes": 314886,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Samples/pizzcato/C4_1.wav",
+        "blob": "1068096fa3dde04c5157859d988d8308bea5993a",
+        "bytes": 98930,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Samples/pizzcato/Eb1_2.wav",
+        "blob": "2a8e194402414f465eac648a6046c64aca07d20c",
+        "bytes": 451968,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Samples/pizzcato/Eb2_1.wav",
+        "blob": "4ce70d2de08961c7479c2243b8fceaf281aabb44",
+        "bytes": 223146,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Samples/pizzcato/Eb3_1.wav",
+        "blob": "dc16d1fa24abb6beb45a6e89bea85492fc77abae",
+        "bytes": 187902,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Samples/pizzcato/Gb1_1.wav",
+        "blob": "7b15df8fcad3187224e3c5a6e6471589ddb415f7",
+        "bytes": 329712,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Samples/pizzcato/Gb2_2.wav",
+        "blob": "cbf83b111348019e851a5d269975ba259e7f6166",
+        "bytes": 281732,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Samples/pizzcato/Gb3_3.wav",
+        "blob": "7163e1f652233a00195623f4b5dbd34bae312a42",
+        "bytes": 221820,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Samples/staccato/A1_mp_2.wav",
+        "blob": "d5a236eef535df7bff0e8831f8c617cddbf99084",
+        "bytes": 138248,
+        "kind": "staccato"
+      },
+      {
+        "path": "Samples/staccato/A2_p_2.wav",
+        "blob": "c10cd21cbaad48503fcbf11e93ccbf4e8260ef4d",
+        "bytes": 124050,
+        "kind": "staccato"
+      },
+      {
+        "path": "Samples/staccato/A4_f_2.wav",
+        "blob": "7835cd3e438812b2df489ab72a291b9c19f17050",
+        "bytes": 115350,
+        "kind": "staccato"
+      },
+      {
+        "path": "Samples/staccato/C1_mf_1.wav",
+        "blob": "3974a05c805011ea6c82cada04344855af47e4cd",
+        "bytes": 85958,
+        "kind": "staccato"
+      },
+      {
+        "path": "Samples/staccato/C2_p_2.wav",
+        "blob": "50c30119003130607af2117f19021e1fed2e1386",
+        "bytes": 121452,
+        "kind": "staccato"
+      },
+      {
+        "path": "Samples/staccato/C3_mf_3.wav",
+        "blob": "45126b8a691e7627c9327e614bd825d4fde98bb4",
+        "bytes": 109988,
+        "kind": "staccato"
+      },
+      {
+        "path": "Samples/staccato/C4_p_2.wav",
+        "blob": "09d181886c1609829b0589e827a867f86281f418",
+        "bytes": 93486,
+        "kind": "staccato"
+      },
+      {
+        "path": "Samples/staccato/Eb1_mf_1.wav",
+        "blob": "bd589e5fcb23c527ecc6cc8f538537056ea654a2",
+        "bytes": 107960,
+        "kind": "staccato"
+      },
+      {
+        "path": "Samples/staccato/Eb2_mp3.wav",
+        "blob": "7cf84341eccea2bddd03f549c56745ca0d8b6d44",
+        "bytes": 118424,
+        "kind": "staccato"
+      },
+      {
+        "path": "Samples/staccato/Eb3_mf_4.wav",
+        "blob": "734c3c9db6f7fc79270e9206a1bc71e8a2233c38",
+        "bytes": 115460,
+        "kind": "staccato"
+      },
+      {
+        "path": "Samples/staccato/Eb4_mp1.wav",
+        "blob": "63cb07bc9c1f08da26a867b889833de064e30078",
+        "bytes": 68508,
+        "kind": "staccato"
+      },
+      {
+        "path": "Samples/staccato/Gb2_f_2.wav",
+        "blob": "1a1239d8f60082c12ce102d4bb94e23b25b975bf",
+        "bytes": 122252,
+        "kind": "staccato"
+      },
+      {
+        "path": "Samples/staccato/Gb3_f_4.wav",
+        "blob": "51a95b028eba913708d1100ed8e2c8ee63b165ac",
+        "bytes": 129014,
+        "kind": "staccato"
+      },
+      {
+        "path": "Samples/staccato/Gb4_f_3.wav",
+        "blob": "c25399714433d3cf00c2ca1dcba4a3789659a024",
+        "bytes": 76952,
+        "kind": "staccato"
+      }
+    ],
+    "notice": "LICENSE",
+    "licenseGit": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+  },
+  "upright-acoustic": {
+    "repo": "sfzinstruments/karoryfer.meatbass",
+    "revision": "ac9e859564bda286ab5ec672d00ff1aa2fef2895",
+    "fold": "blind",
+    "license": "CC0-1.0",
+    "items": [
+      {
+        "path": "Samples/arco/a0_vl5_down.wav",
+        "blob": "f38bdd2c4f554dd0556d446e6658b83521cf02ca",
+        "bytes": 420432,
+        "kind": "bowed"
+      },
+      {
+        "path": "Samples/arco/a2_vl2_down.wav",
+        "blob": "e2bf02b33925074446642c536a7de6591bedd93e",
+        "bytes": 673812,
+        "kind": "bowed"
+      },
+      {
+        "path": "Samples/arco/a3_vl4_down.wav",
+        "blob": "17ba40ea9e113c6ee55bf32dc51ce281f573629c",
+        "bytes": 420262,
+        "kind": "bowed"
+      },
+      {
+        "path": "Samples/arco/a4_vl5_down.wav",
+        "blob": "f826cfd3e7d97248514585f946303bb8a844c1cd",
+        "bytes": 322090,
+        "kind": "bowed"
+      },
+      {
+        "path": "Samples/arco/c2_vl4_up.wav",
+        "blob": "9baf4e79359c4dc5e71b5b2720e64d4415806c40",
+        "bytes": 572584,
+        "kind": "bowed"
+      },
+      {
+        "path": "Samples/arco/c4_vl1_down.wav",
+        "blob": "a64190901b3de5048c5686297147b3704a13739f",
+        "bytes": 535098,
+        "kind": "bowed"
+      },
+      {
+        "path": "Samples/arco/eb1_vl1_down.wav",
+        "blob": "0ae3b5e0ea6f71ba525783b48b86d6443f4fb837",
+        "bytes": 1013914,
+        "kind": "bowed"
+      },
+      {
+        "path": "Samples/arco/eb2_vl3_up.wav",
+        "blob": "9d85085f017672a454d2b7acbb174fd21abf2a4b",
+        "bytes": 685600,
+        "kind": "bowed"
+      },
+      {
+        "path": "Samples/arco/eb4_vl2_down.wav",
+        "blob": "b99d543f18a3624b4f476cadc80876573808a3a8",
+        "bytes": 571692,
+        "kind": "bowed"
+      },
+      {
+        "path": "Samples/arco/gb1_vl2_down.wav",
+        "blob": "c03cd0518aed147746c80701357147c5859d3adf",
+        "bytes": 725362,
+        "kind": "bowed"
+      },
+      {
+        "path": "Samples/arco/gb2_vl3_up.wav",
+        "blob": "b22de081bda91823d7fb916de74927168a84f14e",
+        "bytes": 637842,
+        "kind": "bowed"
+      },
+      {
+        "path": "Samples/arco/gb4_vl1_up.wav",
+        "blob": "aeef74e2303e645950c8f725c3b59e7c91528557",
+        "bytes": 501204,
+        "kind": "bowed"
+      },
+      {
+        "path": "Samples/pizz/a0_vl3_rr1.wav",
+        "blob": "4be4e906af42aa227882c181e20af83026331b14",
+        "bytes": 664302,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Samples/pizz/a2_vl3_rr4.wav",
+        "blob": "9b347a9bcb446425b66d0b91dd3508dec367e8fb",
+        "bytes": 505540,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Samples/pizz/a3_vl3_rr3.wav",
+        "blob": "372e83b2576b7adffd3666b7f6df8d8105390ffd",
+        "bytes": 386472,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Samples/pizz/c3_vl1_rr2.wav",
+        "blob": "d57a0ad438e7dbea14f2b9c6fd2b619d6f4ef1f9",
+        "bytes": 505542,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Samples/pizz/c4_vl3_rr1.wav",
+        "blob": "11784ae67a02971b82866bc000eab444fe68c5f1",
+        "bytes": 333550,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Samples/pizz/eb2_vl2_rr4.wav",
+        "blob": "9c81ed37a40b3b5207d0c7efea03146a24cd9dee",
+        "bytes": 532000,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Samples/pizz/eb3_vl4_rr4.wav",
+        "blob": "ad6ed4fa79014300381e41e66245e4ade2094731",
+        "bytes": 479082,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Samples/pizz/gb2_vl2_rr3.wav",
+        "blob": "253a6708558c2e04a02ec883d6a218b4c1f75696",
+        "bytes": 532002,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Samples/pizz/perc2_rr2.wav",
+        "blob": "f84cbad6f676d783873b9b9d033b36095fb29022",
+        "bytes": 267402,
+        "kind": "pizzicato"
+      },
+      {
+        "path": "Samples/pizz/perc5_rr5.wav",
+        "blob": "dc3038c5d625404302f8d6559259b79f7a336f0e",
+        "bytes": 267400,
+        "kind": "pizzicato"
+      }
+    ],
+    "notice": "LICENSE",
+    "licenseGit": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+  },
+  "bass-vi": {
+    "repo": "sfzinstruments/karoryfer.pastabass",
+    "revision": "90135cd026db5d4fa0fe538240b4203f085f5244",
+    "fold": "blind",
+    "license": "CC0-1.0",
+    "items": [
+      {
+        "path": "samples/spaghetti/bb4_vl1_rr2.wav",
+        "blob": "5bd303abeabf21c08f0f8a7cca5a209ada8f1f76",
+        "bytes": 916424,
+        "kind": "bass"
+      },
+      {
+        "path": "samples/spaghetti/db3_vl1_rr1.wav",
+        "blob": "d1e1930b338da0e810be93dfc5e904274fa160ee",
+        "bytes": 1329862,
+        "kind": "bass"
+      },
+      {
+        "path": "samples/spaghetti/db5_vl3_rr2.wav",
+        "blob": "486e72bfad503eba413ce18ce2ed01f5fa0eb46f",
+        "bytes": 916424,
+        "kind": "bass"
+      },
+      {
+        "path": "samples/spaghetti/e2_vl2_rr1.wav",
+        "blob": "d75098d64f565ad220d1ec75d2ae1ccc33ac2d83",
+        "bytes": 1660616,
+        "kind": "bass"
+      },
+      {
+        "path": "samples/spaghetti/g2_vl1_rr1.wav",
+        "blob": "9abba776ead84497b526c484f82c8e633aa6403a",
+        "bytes": 1577926,
+        "kind": "bass"
+      },
+      {
+        "path": "samples/spaghetti/g4_vl1_rr3.wav",
+        "blob": "38b4009cd1edce33b384d5ded3a185e297151f55",
+        "bytes": 916424,
+        "kind": "bass"
+      },
+      {
+        "path": "samples/linguine/bb4_vl1_rr2.wav",
+        "blob": "cb0a7ffe2faa990fbeec8f6ffdd9c255b46fb058",
+        "bytes": 668360,
+        "kind": "bass"
+      },
+      {
+        "path": "samples/linguine/bb5_vl3_rr4.wav",
+        "blob": "b7895835a7d59902d5d8bcc891b2645105d2daf8",
+        "bytes": 502982,
+        "kind": "bass"
+      },
+      {
+        "path": "samples/linguine/db5_vl2_rr3.wav",
+        "blob": "193a6bcd476ff3e03342d88ec6e1b2bbb50557de",
+        "bytes": 502984,
+        "kind": "bass"
+      },
+      {
+        "path": "samples/linguine/e2_vl1_rr4.wav",
+        "blob": "0082c5158b7069aecb145385d6ef8476e4da7e4b",
+        "bytes": 833736,
+        "kind": "bass"
+      },
+      {
+        "path": "samples/linguine/e5_vl2_rr2.wav",
+        "blob": "765bb708edd2d276d3c5383ad23d3ec6e51c3010",
+        "bytes": 502984,
+        "kind": "bass"
+      },
+      {
+        "path": "samples/linguine/g4_vl2_rr2.wav",
+        "blob": "c4b3ab5e9f359d4caa2a6829f7e742d77452d446",
+        "bytes": 668360,
+        "kind": "bass"
+      }
+    ],
+    "notice": "LICENSE",
+    "licenseGit": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+  },
+  "brush": {
+    "repo": "sfzinstruments/karoryfer.swirly-drums",
+    "revision": "c40dafe0011cb2e54c0c220ff0fa308a11fc60f5",
+    "fold": "blind",
+    "license": "CC0-1.0",
+    "items": [
+      {
+        "path": "Samples/marching_kick/marching_kick_vl2_rr1_beater.wav",
+        "blob": "d03584befa8e34a0749fa4145babb5c2f68b39b3",
+        "bytes": 88276,
+        "kind": "kick"
+      },
+      {
+        "path": "Samples/marching_kick/marching_kick_vl2_rr4_beater.wav",
+        "blob": "99ee279bb00d6ed55c6154674ce83a4ba78758f4",
+        "bytes": 88276,
+        "kind": "kick"
+      },
+      {
+        "path": "Samples/marching_kick/marching_kick_vl4_rr4_beater.wav",
+        "blob": "7549b37eb417f2ec47647006c8f843484e7bd50e",
+        "bytes": 88276,
+        "kind": "kick"
+      },
+      {
+        "path": "Samples/marching_kick/marching_kick_vl6_rr1_beater.wav",
+        "blob": "7eb52cc94827849132dd1cc56ae8d299d8e89d30",
+        "bytes": 88276,
+        "kind": "kick"
+      },
+      {
+        "path": "Samples/marching_kick/marching_kick_vl8_rr1_beater.wav",
+        "blob": "134659d6265169c8b52f3d792f8952fc91292d55",
+        "bytes": 88276,
+        "kind": "kick"
+      },
+      {
+        "path": "Samples/marching_kick/marching_kick_vl9_rr2_beater.wav",
+        "blob": "6910d3c189014afed8e487d8d7d662080e39d8fc",
+        "bytes": 88276,
+        "kind": "kick"
+      },
+      {
+        "path": "Samples/marching_kick/marching_kick_vl11_rr2_beater.wav",
+        "blob": "b749dddcb34e45113a8fab371f4f0626bf3c13f4",
+        "bytes": 88276,
+        "kind": "kick"
+      },
+      {
+        "path": "Samples/marching_kick/marching_kick_vl13_rr1_beater.wav",
+        "blob": "ceca0050252add2e609cfedeb2dd704dbc5a5bab",
+        "bytes": 88276,
+        "kind": "kick"
+      },
+      {
+        "path": "Samples/marching_kick/marching_kick_vl14_rr3_beater.wav",
+        "blob": "d2821626f9b5719ce42150bec7c96db46777addd",
+        "bytes": 88276,
+        "kind": "kick"
+      },
+      {
+        "path": "Samples/marching_kick/marching_kick_vl15_rr2_beater.wav",
+        "blob": "806c88bb87dada4025ad458544c7d3601b103e41",
+        "bytes": 88276,
+        "kind": "kick"
+      },
+      {
+        "path": "Samples/marching_kick/marching_kick_vl17_rr2_beater.wav",
+        "blob": "aa93c2a026782bd7afe702f4d8094ffae8fff61f",
+        "bytes": 88276,
+        "kind": "kick"
+      },
+      {
+        "path": "Samples/marching_kick/marching_kick_vl19_rr2_beater.wav",
+        "blob": "afd5b8a26ce182efa37308c9ab02cfd52a4596b6",
+        "bytes": 88276,
+        "kind": "kick"
+      },
+      {
+        "path": "Samples/marching_kick/marching_kick_vl20_rr2_beater.wav",
+        "blob": "d5d90c3395ce86eaf3fa8c1f03aa32068564736f",
+        "bytes": 88276,
+        "kind": "kick"
+      },
+      {
+        "path": "Samples/marching_kick/marching_kick_vl22_rr2_beater.wav",
+        "blob": "a3188ea2a9d6c11c1586ddd602d1b988a6389523",
+        "bytes": 88276,
+        "kind": "kick"
+      },
+      {
+        "path": "Samples/snare_main/snare_hit_vl1_rr3_top.wav",
+        "blob": "52c1e2b8bad1925bd8d77d606ed23f11577a9602",
+        "bytes": 70604,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/snare_main/snare_hit_vl2_rr4_top.wav",
+        "blob": "b566df47413e7ff0602de07479deab498591f71f",
+        "bytes": 97064,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/snare_main/snare_hit_vl4_rr1_top.wav",
+        "blob": "eee2c9841ae86b77c3cc031279404faef23eb538",
+        "bytes": 97064,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/snare_main/snare_hit_vl5_rr1_top.wav",
+        "blob": "0e462a8db713d4cf8d961cd53cbaed42f69d13a8",
+        "bytes": 97064,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/snare_main/snare_hit_vl6_rr1_top.wav",
+        "blob": "79e7c8f7f0b9fddbdea77902601808cedfcc85fc",
+        "bytes": 97064,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/snare_main/snare_hit_vl7_rr3_top.wav",
+        "blob": "3e175ef2a6299f9ad5388814a06499637bb26454",
+        "bytes": 97064,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/snare_main/snare_hit_vl8_rr4_top.wav",
+        "blob": "151f725a73d89f58bf7aa50e2f601de816aa0c61",
+        "bytes": 114704,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/snare_main/snare_hit_vl10_rr1_top.wav",
+        "blob": "fc4a8679376f2c8956716c50ac593aefdc54f759",
+        "bytes": 97064,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/snare_main/snare_hit_vl11_rr2_top.wav",
+        "blob": "1f5f783a88fbdcbc95ae39a627923a4fe495fed2",
+        "bytes": 114704,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/snare_main/snare_hit_vl12_rr3_top.wav",
+        "blob": "047f7e7061ff1712a31d7b9eb20e454d05be538d",
+        "bytes": 123524,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/snare_edge/snare_edge_vl1_rr4_top.wav",
+        "blob": "fa349530c4ba2113a85485990fd3ae9cd6026237",
+        "bytes": 108642,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/snare_edge/snare_edge_vl3_rr4_top.wav",
+        "blob": "22a1f6eb0a040081160232fd2e949ddc34336f06",
+        "bytes": 108642,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/snare_edge/snare_edge_vl4_rr3_top.wav",
+        "blob": "497718d4883e310fb59e6ebb276332710cded8cd",
+        "bytes": 108642,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/snare_edge/snare_edge_vl7_rr1_top.wav",
+        "blob": "dceb4d2b63c877e579492ca4c57032d573926efa",
+        "bytes": 126282,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/snare_edge/snare_edge_vl8_rr4_top.wav",
+        "blob": "40239ea0bd28df0b4c6fdfeb863ed59fd10cc916",
+        "bytes": 143922,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/snare_edge/snare_edge_vl9_rr4_top.wav",
+        "blob": "d043c44b5845bea7fc393f7a3420c58dd9177d90",
+        "bytes": 143922,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/hat_closed/hh_closed_vl1_rr4.wav",
+        "blob": "3b9ce1c5c2bf1543f02e9d0e7c730d981b9be809",
+        "bytes": 88342,
+        "kind": "cymbals"
+      },
+      {
+        "path": "Samples/hat_closed/hh_closed_vl4_rr1.wav",
+        "blob": "86641ea2b6ea3d09c2ebe0ab7f32ba6cd99a86b2",
+        "bytes": 88342,
+        "kind": "cymbals"
+      },
+      {
+        "path": "Samples/hat_closed/hh_closed_vl5_rr2.wav",
+        "blob": "03ff1dadcbce62083587d64fef6f18183931665a",
+        "bytes": 88342,
+        "kind": "cymbals"
+      },
+      {
+        "path": "Samples/hat_closed/hh_closed_vl8_rr2.wav",
+        "blob": "a0e8fdd1dfc6c2e7a2add40de0a9398bcf0ad438",
+        "bytes": 88342,
+        "kind": "cymbals"
+      },
+      {
+        "path": "Samples/hat_closed/hh_closed_vl9_rr4.wav",
+        "blob": "3a2effc8e6dbcbb5c5c1da1c7b99ab85c9c265d8",
+        "bytes": 88342,
+        "kind": "cymbals"
+      },
+      {
+        "path": "Samples/hat_closed/hh_closed_vl11_rr3.wav",
+        "blob": "f1fc3c795c07568ed3e3f2b398664fd488b429ca",
+        "bytes": 88342,
+        "kind": "cymbals"
+      },
+      {
+        "path": "Samples/hat_open/hh_open_vl2_rr1.wav",
+        "blob": "90b622673254fc9a8938733544f1eec4c118d583",
+        "bytes": 247102,
+        "kind": "cymbals"
+      },
+      {
+        "path": "Samples/hat_open/hh_open_vl4_rr4.wav",
+        "blob": "af9a19a81530a0512954ded61ffc6bb5870d0a05",
+        "bytes": 264742,
+        "kind": "cymbals"
+      },
+      {
+        "path": "Samples/hat_open/hh_open_vl8_rr3.wav",
+        "blob": "1580fcf3171cbcac03ff46216674528958ae9897",
+        "bytes": 300022,
+        "kind": "cymbals"
+      },
+      {
+        "path": "Samples/hat_open/hh_open_vl10_rr3.wav",
+        "blob": "8273cfd66125f1021af3454efbdf2922b03966a2",
+        "bytes": 317662,
+        "kind": "cymbals"
+      },
+      {
+        "path": "Samples/hat_open/hh_open_vl14_rr1.wav",
+        "blob": "88c4865349b425b4474a087e2c8c51d1f8b7d7a3",
+        "bytes": 405862,
+        "kind": "cymbals"
+      },
+      {
+        "path": "Samples/ride/ride_vl2_rr3.wav",
+        "blob": "92d674ff2356a3e59cae398f567029b3906694d7",
+        "bytes": 451010,
+        "kind": "cymbals"
+      },
+      {
+        "path": "Samples/ride/ride_vl7_rr2.wav",
+        "blob": "c4488211c6e62e56b5a3676771db97940a4dae43",
+        "bytes": 600072,
+        "kind": "cymbals"
+      },
+      {
+        "path": "Samples/ride/ride_vl10_rr1.wav",
+        "blob": "12b42d60692b6215752ba94316e72f1053cf1d34",
+        "bytes": 688272,
+        "kind": "cymbals"
+      },
+      {
+        "path": "Samples/ride/ride_vl15_rr1.wav",
+        "blob": "c15c7c414bb9804d48f150567e67236b946f1cd7",
+        "bytes": 1102812,
+        "kind": "cymbals"
+      }
+    ],
+    "notice": "license",
+    "licenseGit": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+  },
+  "kit": {
+    "repo": "sfzinstruments/SMDrums",
+    "revision": "32cfbff5df7f33226dfd64d021a58beed8c71ba6",
+    "fold": "blind",
+    "license": "Public Domain",
+    "items": [
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Kik_Stereo/RR1/08_Kik_Stereo_RR1.wav",
+        "blob": "9351037348e81120a8189d7e91e3f068fe752560",
+        "bytes": 463906,
+        "kind": "kick"
+      },
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Kik_Stereo/RR2/01_Kik_Stereo_RR2.wav",
+        "blob": "fcce557c5cbc7ef06b5cfb07834f2bd3de23b1d9",
+        "bytes": 395494,
+        "kind": "kick"
+      },
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Kik_Stereo/RR2/09_Kik_Stereo_RR2.wav",
+        "blob": "0d70f77716db9be7ba1677e953faa190c58c5afd",
+        "bytes": 471460,
+        "kind": "kick"
+      },
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Kik_Stereo/RR3/03_Kik_Stereo_RR3.wav",
+        "blob": "ac878d05417878d184f29e30564fe900e89964ae",
+        "bytes": 436360,
+        "kind": "kick"
+      },
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Kik_Stereo/RR3/18_Kik_Stereo_RR3.wav",
+        "blob": "33fce315893c50f4cc9dd84f789ec7a175ea070b",
+        "bytes": 452704,
+        "kind": "kick"
+      },
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Kik_Stereo/RR4/05_Kik_Stereo_RR4.wav",
+        "blob": "0761d68a27741f35403d37001617a686b444321f",
+        "bytes": 456370,
+        "kind": "kick"
+      },
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Kik_Stereo/RR4/20_Kik_Stereo_RR4.wav",
+        "blob": "33994c5eab96a3c4b6d8003723db32ea99d2d042",
+        "bytes": 453124,
+        "kind": "kick"
+      },
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Kik_Stereo/RR5/11_Kik_Stereo_RR5.wav",
+        "blob": "0023066e196185c5b5fb450e99d8dfd43de7966c",
+        "bytes": 486676,
+        "kind": "kick"
+      },
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Kik_Stereo/RR5/24_Kik_Stereo_RR5.wav",
+        "blob": "06441a0d08ff14106be3074413443845a3eac4c4",
+        "bytes": 464452,
+        "kind": "kick"
+      },
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Kik_Stereo/RR6/13_Kik_Stereo_RR6.wav",
+        "blob": "ff52aeb2c57fe4293c3a3f4b846aa7af42d397fa",
+        "bytes": 466042,
+        "kind": "kick"
+      },
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Kik_Stereo/RR6/27_Kik_Stereo_RR6.wav",
+        "blob": "0e666f5f78c1f7d404aaf62ce01cb95cb48c8bef",
+        "bytes": 463714,
+        "kind": "kick"
+      },
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Kik_Stereo/RR7/15_Kik_Stereo_RR7.wav",
+        "blob": "fc1aa39eb4b3ea7a5b8abe666d0b460323ad7e73",
+        "bytes": 453550,
+        "kind": "kick"
+      },
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Kik_Stereo/RR8/04_Kik_Stereo_RR8.wav",
+        "blob": "17746c690af88f2ddccfb0b19b84ec4854e64351",
+        "bytes": 452536,
+        "kind": "kick"
+      },
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Kik_Stereo/RR8/21_Kik_Stereo_RR8.wav",
+        "blob": "91163a6cc1a2090bd7b2eead45e8910534758f4c",
+        "bytes": 452512,
+        "kind": "kick"
+      },
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Snare65_Reg_Stereo/RR1/18_Snare65_Reg_Stereo_RR1.wav",
+        "blob": "a513b8c2eb65334e3f35dd2618821be05626b347",
+        "bytes": 215296,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Snare65_Reg_Stereo/RR2/14_Snare65_Reg_Stereo_RR2.wav",
+        "blob": "b19c3afc3ae0be9f9d122dea62a0f43a9c2847ae",
+        "bytes": 238762,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Snare65_Reg_Stereo/RR2/30_Snare65_Reg_Stereo_RR2.wav",
+        "blob": "a1e46b51d9888114b09bb695c4ca7402715c3c3f",
+        "bytes": 243670,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Snare65_Reg_Stereo/RR4/01_Snare65_Reg_Stereo_RR4.wav",
+        "blob": "87b91009163af503bdaf3051eaf2b7afddc843ba",
+        "bytes": 169744,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Snare65_Reg_Stereo/RR4/25_Snare65_Reg_Stereo_RR4.wav",
+        "blob": "6575a57e0336b760bb446fa31d4048c4c99f8a4d",
+        "bytes": 246214,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Snare65_Reg_Stereo/RR5/12_Snare65_Reg_Stereo_RR5.wav",
+        "blob": "02641fb139b4f8a87db0cc7eba4c6a88f0f4581f",
+        "bytes": 212158,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Snare65_Reg_Stereo/RR6/10_Snare65_Reg_Stereo_RR6.wav",
+        "blob": "c30557feb0c569fa2a146990694b1bca96bf108f",
+        "bytes": 235102,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Snare65_Reg_Stereo/RR6/33_Snare65_Reg_Stereo_RR6.wav",
+        "blob": "16188f001bcb0cece977af47f35a0a358f033e66",
+        "bytes": 237322,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Snare65_Reg_Stereo/RR7/28_Snare65_Reg_Stereo_RR7.wav",
+        "blob": "bb05612fa760012a446ec7d9b0b6e4b19ad170da",
+        "bytes": 240736,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Snare65_Reg_Stereo/RR8/26_Snare65_Reg_Stereo_RR8.wav",
+        "blob": "3d1de6b30d8879e594f9506c772049eb29f153ce",
+        "bytes": 235420,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Snare67_NR_Stereo/RR1/06_Snare67_NR_Stereo_RR1.wav",
+        "blob": "f1b468868e9dc3b0e20d8333da7d418d703fee54",
+        "bytes": 331390,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Snare67_NR_Stereo/RR1/18_Snare67_NR_Stereo_RR1.wav",
+        "blob": "0fc720e53ff4c1b8e30460ae550a035fe96a4ea8",
+        "bytes": 373516,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Snare67_NR_Stereo/RR1/28_Snare67_NR_Stereo_RR1.wav",
+        "blob": "d85696ffafd12e00a382fce6df78c9ede4f238f6",
+        "bytes": 417502,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Snare67_NR_Stereo/RR2/09_Snare67_NR_Stereo_RR2.wav",
+        "blob": "04501857893b9bfe43b75bed65a0577d0ea1f561",
+        "bytes": 326764,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Snare67_NR_Stereo/RR2/14_Snare67_NR_Stereo_RR2.wav",
+        "blob": "ebfdc986eed35cd4cca305ad88a2359fb3e1f351",
+        "bytes": 365572,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/SMDrum Stereo (Samples)/Snare67_NR_Stereo/RR2/30_Snare67_NR_Stereo_RR2.wav",
+        "blob": "0785269faaa97b86ea8a3b56e59f5ced3f587fb0",
+        "bytes": 406978,
+        "kind": "snare"
+      },
+      {
+        "path": "Samples/SMD Cymbals Stereo (Samples)/Hi-Hat Clsd#2 (Samples)/RR1/24_Hat_Clsd#2__RR1.wav",
+        "blob": "ce6760ff020f922d8b8396b50280966a2fa42be4",
+        "bytes": 158344,
+        "kind": "cymbals"
+      },
+      {
+        "path": "Samples/SMD Cymbals Stereo (Samples)/Hi-Hat Clsd#2 (Samples)/RR1/62_Hat_Clsd#2__RR1.wav",
+        "blob": "08ad6f1114558290544db637e8ea9b82fef4c50f",
+        "bytes": 218668,
+        "kind": "cymbals"
+      },
+      {
+        "path": "Samples/SMD Cymbals Stereo (Samples)/Hi-Hat Clsd#2 (Samples)/RR2/33_Hat_Clsd#2__RR2.wav",
+        "blob": "73018c8fe370dab737220338f2f61a50380c6d6c",
+        "bytes": 210742,
+        "kind": "cymbals"
+      },
+      {
+        "path": "Samples/SMD Cymbals Stereo (Samples)/Hi-Hat Clsd#2 (Samples)/RR2/56_Hat_Clsd#2__RR2.wav",
+        "blob": "e7c7549408e61220bf69775a7fff0546096e011f",
+        "bytes": 222550,
+        "kind": "cymbals"
+      },
+      {
+        "path": "Samples/SMD Cymbals Stereo (Samples)/Hi-Hat Clsd#2 (Samples)/RR3/34_Hat_Clsd#2__RR3.wav",
+        "blob": "a3f4d92fa08c518872b23cfeea94da92679ebb16",
+        "bytes": 199726,
+        "kind": "cymbals"
+      },
+      {
+        "path": "Samples/SMD Cymbals Stereo (Samples)/Hi-Hat Clsd#2 (Samples)/RR4/16_Hat_Clsd#2__RR4.wav",
+        "blob": "564e45b4513d2b97568a3e00b47d19f067429fa2",
+        "bytes": 156766,
+        "kind": "cymbals"
+      },
+      {
+        "path": "Samples/SMD Cymbals Stereo (Samples)/Hi-Hat Clsd#2 (Samples)/RR4/50_Hat_Clsd#2__RR4.wav",
+        "blob": "8fc80004ea8d1c9c7755ab94282504be037d03f5",
+        "bytes": 239350,
+        "kind": "cymbals"
+      },
+      {
+        "path": "Samples/SMD Cymbals Stereo (Samples)/Ride (Samples)/Ride 17 (Samples)/RR3/24_Ride_17in_L_Cnt_Tip_RR3.wav",
+        "blob": "a84944da28c1ff5fc6509d502f7462a78c247b86",
+        "bytes": 3440728,
+        "kind": "cymbals"
+      },
+      {
+        "path": "Samples/SMD Cymbals Stereo (Samples)/Ride (Samples)/Ride 17 Bell (Samples)/RR2/20_Ride_Bell_17in_L_Tip_RR2.wav",
+        "blob": "4dad915e6e903d9e97da89d2c4168259743d5a8d",
+        "bytes": 2911336,
+        "kind": "cymbals"
+      },
+      {
+        "path": "Samples/SMD Cymbals Stereo (Samples)/Ride (Samples)/Ride 20 (Samples)/RR2/17_Ride_20in_R_Cnt_Tip_RR2.wav",
+        "blob": "ccb1b953853fca099d95b36662ea7d45d7511311",
+        "bytes": 3070096,
+        "kind": "cymbals"
+      },
+      {
+        "path": "Samples/SMD Cymbals Stereo (Samples)/Ride (Samples)/Ride 20 Bell (Samples)/RR3/09_Ride_Bell_20in_R_Tip_RR3.wav",
+        "blob": "9fb07af97f6e997add179279c7214ff002cacfa7",
+        "bytes": 2911336,
+        "kind": "cymbals"
+      },
+      {
+        "path": "Samples/SMD Cymbals Stereo (Samples)/Crash (Samples)/Crash 13 (Samples)/RR2/22_Crash_13in_R_edge_RR2.wav",
+        "blob": "0f3433d0cb3944745979274c570b1eecdc2478be",
+        "bytes": 2646754,
+        "kind": "cymbals"
+      },
+      {
+        "path": "Samples/SMD Cymbals Stereo (Samples)/Crash (Samples)/Crash 15 (Samples)/RR2/16_Crash_15in_L_edge_RR2.wav",
+        "blob": "8bfe07c8064271aaa54f7e291c9b4259bcb28dcd",
+        "bytes": 2539228,
+        "kind": "cymbals"
+      },
+      {
+        "path": "Samples/SMD Cymbals Stereo (Samples)/Crash (Samples)/Crash 16 (Samples)/RR3/02_Crash_16in_R_edge_RR3.wav",
+        "blob": "df882a9ca840289b9dab601e3e21b8b91a8a413e",
+        "bytes": 2514436,
+        "kind": "cymbals"
+      },
+      {
+        "path": "Samples/SMD Cymbals Stereo (Samples)/Crash (Samples)/Crash 17 (Samples)/RR3/17_Crash_17in_L_edge_RR3.wav",
+        "blob": "34d581eb033cd6a925cd6afe18697d41411fc7d3",
+        "bytes": 2911336,
+        "kind": "cymbals"
+      }
+    ],
+    "notice": "https://sfzinstruments.github.io/drums/sm_drums/",
+    "noticeSHA": "11930fee0f3de9af36cb6f9bfbed85bfb341140b4bc9e60a49ff2077888ec51d",
+    "credit": "Scott McLean, Tod Stillwell, Suleiman Ali"
+  }
+}

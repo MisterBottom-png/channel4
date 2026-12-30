@@ -1,0 +1,32 @@
+# Attack transfer round 4
+
+Written after the reference study and development-only error attribution, before changing the detector or training a new model. The same [previous decision](../percussion/DECISION.json) is mandatory, including its operating point. SHA-256 05c68bf63434d8c7aa80e92fb1675a4d7467bc000b6ec286e4fe3772e3aa6247. Its selected head has a 4,168-byte parameter payload. Training reproduced file d577da01b956fcd98b757dde550066976fa8b1efb2ad01bc18644a8c396a4138. Never overwrite this registry, fit, input snapshot, historical baselines or labels.
+
+## Splits
+
+* Use prior train inputs and independent recorded single excitations from the chamber and electric upright groups in [sources.json](sources.json). Treat VSCO and VCSL as potentially overlapping suppliers and keep **both** in the training fold. Add unmetered continuous training mixtures with independent foreground and background, noisy bowing, repeated short impulses and simultaneous attacks. Use matched clear and busy variants, ringing and silent-of-drums cases. Keep an onset after a quiet gap eligible. No unlicensed audio or music data. No BPM or piece identity features.
+* Use the earlier development splits (including the disjoint calibration trials, Gogodze selection kit, 112 continuous stress mixtures and old first, broad and pitched validation sets) and a separately recorded cello for development. Use only these sources and training to compare feature groups, proposals, architecture, thresholds and postprocessing. Keep probe seeds disjoint. No per-piece changes. Meter and gameplay thresholds are outside the experiment.
+* **Never train or tune on the previous blind bank**, even though summary performance is now known. No fitting against TimGM, blind banks, prior reserve seeds, or the 75 recordings. They retain their role in the final check. Before opening their new scores, fix one exact new decision, including all parameters, thresholds and operating points. Never switch to a better ablation on those tests.
+* Reserve two more independent kit sessions (SM Drums and Swirly), a different acoustic double bass (Meatbass) and a Bass VI (Pastabass) for a fresh blind evaluation. Withhold all samples, microphone positions, dynamics, pitches and derivatives of each source together. No prior kit among the new reserved recordings. Before any new scoring check exact content and normalized cross-fold similarity, checking the predecessor recordings too. Some producers and instrument types recur. Physical source and recording differ, even if a player or distributor might not. Use a distinct synthetic background design for blind probes when further coverage is needed. Disclose absence of human-annotated positive performances. The test material is independent recorded excitations under controlled mixing, without a commercial song, score, sequence or loop.
+* Evaluate plucked strings, short bow attacks, bowed sustain, bow changes, tremolo and simultaneous string attacks separately. Distinguish true technique tags on **isolated recordings** from synthetic modulation and joined bow strokes. The existing 75-recording veto supplies only whole-ensemble negatives. No access to their audio, predictions by individual file, annotations or feature vectors for model choice, hard-negative mining or threshold calibration. Publish counts per anonymous recording including every loss. Never infer a specific player's technique from a spectral resemblance.
+
+## Criteria
+
+Always pair references and calls per family, maximizing cardinality then minimizing timing deviation at ±50 ms. Also evaluate ±25 ms and track all unmatched calls and their rate per minute, on all and specifically negative inputs. Use exact numerical thresholds for comparisons in percentage points before display rounding.
+
+| Test | Required |
+|---|---|
+| Original and broader 32-case development sets | Mean of pooled family F ≥93 and ≥90 |
+| 540-case kit **development** | Pooled F ≥85 |
+| Continuous 112-case development stress | Pooled F ≥50, recall ≥40. Aim to keep at most 44 false calls on 56 negative trials |
+| 540 identical **diagnostic** | Pooled F ≥65.62 and ≤53 calls on 233 negative trials |
+| 1,080 historical blind | Pooled F ≥78.62, overlap F ≥78.94, ≤29 calls on 432 negative trials, snare P ≥79.38 and R ≥75 |
+| 75 performance veto | ≤118 calls on the 16 quartets, ≤196 on the 39 piano, ≤314 on all 75. Also report 20 piano/string works and any per-recording deterioration relative to both controls |
+| New independent sources | Improvement in quiet/dense attacks relative to frozen head, with no increase in pooled drumless false calls. Show both sessions individually |
+| Serialized budget | At most 10,000 bytes for the complete detector, including all classifiers it uses, header, calibration, scales, biases and thresholds. Report binary and text sizes, plus scratch, timing and integration cost |
+
+On development select an admissible model using precision/recall, robust performance across conditions, abstention and the worst failure modes. Prioritize recovering weak snares and dense overlap while maintaining low false-alarm rates on pitched signals. Reserve a margin with independent development variations. Validate actual TypeScript event output against training estimates, reproduce the selected run from scratch, compare int8 with floating controls and verify bytes and timing. Refuse admission if the fixed candidate misses any user gate or fails independent verification. Continue shipping the previously working behavior in that case. No external publication. Future independent rounds require new never-opened sources.
+
+## Diagnostic attribution
+
+In the [development trace](trace.mjs), label each missed hit by the first observable failed condition. The classes are no nearby onset, no valid feature vector, all class scores below 0.10, best class score from 0.10 to below its registered cutoff, nearby thresholded prediction removed by suppression, or contention for the same prediction. The 0.10 split describes the score distribution. It never changes detection. A weak score alone cannot separate an uninformative feature from a bad classifier. Hold hits, training data and clocks fixed in controlled feature and model experiments to investigate that. A ±50 ms proposal can accidentally be an unrelated attack, so also count ±23 ms availability. Do not equate proposal coverage with classification.
