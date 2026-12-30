@@ -78,15 +78,16 @@ export function* repriseSteps(f:Input){
       valid[i+1]=valid[i]+w
     }
     const len=Math.min(lag-1,23)
-    for(let i=len;i<=m-len;i++){
-      const a=i-len,b=i+len
+    for(let i=8;i<=m-8;i++){
+      const a=Math.max(0,i-len),b=Math.min(m,i+len)
       const l=valid[i]-valid[a],r=valid[b]-valid[i]
-      if(Math.min(l,r)<len*.71)continue
+      if(l<(i-a)*.64||r<(b-i)*.64||l+r<1.17*len)continue
       const before=(diff[i]-diff[a])/l,after=(diff[b]-diff[i])/r
       const c=(quality[i]-quality[a])/l,d=(quality[b]-quality[i])/r
       const prior=smooth(.018,.087,c-before)*(1-smooth(.012,.067,before))
       const next=smooth(.018,.087,d-after)*(1-smooth(.012,.067,after))
       if(Math.max(prior,next)<.035)continue
+      const edgeConfidence=smooth(7,14,Math.min(l,r))
       const u=(gain[i]-gain[a])/l,v=(gain[b]-gain[i])/r
       const variance=Math.max(0,(square[i]-square[a])/l-u*u+(square[b]-square[i])/r-v*v)
       const same=Math.min(prior,next)
@@ -100,9 +101,9 @@ export function* repriseSteps(f:Input){
       // If it began, the event is on the earlier one. Keep both when
       // the direction is ambiguous and corroborate in the next stage.
       const id=before<after?i+lag:i
-      const strength=clamp(change*(before<after?prior:next))
+      const strength=clamp(change*(before<after?prior:next))*edgeConfidence
       if(turn[id]<strength){turn[id]=strength;period[id]=lag/HZ}
-      const step=same*smooth(.28,.65,Math.abs(u-v))*(1-smooth(.025,.19,variance))
+      const step=edgeConfidence*same*smooth(.28,.65,Math.abs(u-v))*(1-smooth(.025,.19,variance))
       if(steady[i]<same)steady[i]=same
       if(steady[i+lag]<same)steady[i+lag]=same
       // A gain difference at only one end of a match must not invent
@@ -116,3 +117,17 @@ export function* repriseSteps(f:Input){
   return {hz:HZ,turn,steady,level,period} satisfies Reprises
 }
 export function reprises(f:Input){return run(repriseSteps(f))}
+
+/** A proposed accent may have been snapped to the next strong onset.
+ * Mark the neighborhood only for exceptionally similar active material.
+ * Actual reentry after an extended rest has independent precedence. */
+export function gainSteps(gain:Float32Array,rep:Reprises){
+  for(let i=0;i<rep.level.length;i++){
+    const v=rep.level[i]
+    if(v<=.48)continue
+    for(let j=Math.max(0,i-5);j<=Math.min(gain.length-1,i+5);j++){
+      const radius=Math.abs(j-i)
+      gain[j]=Math.max(gain[j],v*(1-.35*smooth(1,5,radius)))
+    }
+  }
+}

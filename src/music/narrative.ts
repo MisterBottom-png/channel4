@@ -1,5 +1,6 @@
 import type { Performance } from './performance.ts'
 import type { Cycle } from './cycles.ts'
+import type { Chapters } from './chapters.ts'
 import { clamp, smooth } from '../math.ts'
 import { SPECTRA_PER_SECOND } from '../spectrum.ts'
 import { peak, average } from './curves.ts'
@@ -22,6 +23,7 @@ export interface SectionContext {
   basis:'neutral'|'order'|'return'|'layer contrast'|'trajectory'
 }
 export interface Narrative {
+  chapters?:Chapters
   sections:SectionContext[]
   links:ReturnLink[]
   cycles:Cycle[]
