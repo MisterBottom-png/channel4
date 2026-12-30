@@ -49,6 +49,24 @@ export function vector(r,k){
 export function terse(r){
  return {counts:r.counts,ghost:r.ghost,bass:r.details[50].confusion.bass?.wrong[0]??0}
 }
+export function joint(sets,exact){
+ const present=development.filter(key=>exact[key])
+ if(!present.length)return []
+ return [50,25].map(d=>{
+    const v=Array(8).fill(0)
+    for(const key of present){
+       const rows=sets[key].details[d].extra.rows
+       assert.equal(rows.length,exact[key].length)
+       for(const [j,z] of rows.entries()){
+          v[0]+=z.all;v[1]+=z.shared;v[2]+=+z.true.every(Boolean)
+          if(!exact[key][j])continue
+          v[3]+=z.all;v[4]+=z.shared
+          for(const k of keys)v[k+5]+=z.found[k]
+       }
+    }
+    return v
+ })
+}
 function verifyScores(root,cache,selection,tag,scan){
  const get=t=>unseal(join(root,t+'.json')),digest=t=>sha(file(join(root,t+'.json')))
  const {lock}=held(),p=get('prior-dev-results')
@@ -58,6 +76,17 @@ function verifyScores(root,cache,selection,tag,scan){
  const scripts=stamp()
  assert.equal(v.algorithm,code('choose6.py'))
  if(v.executor)assert.equal(v.executor,code('join6.py'))
+ if(v.placement)assert.equal(v.placement,code('placement6.py'))
+ if(v.combined){
+    assert.equal(v.combined,code('simul6.py'))
+    assert.equal(v.slots,code('slots6.py'))
+    for(const [record,hash] of Object.entries(v.inputs)){
+       assert.equal(digest(record),hash)
+       const t=get(record)
+       for(const [key,d] of Object.entries(t.table))assert.equal(v.sources[key],d)
+       for(const [k,d] of Object.entries(t.code))assert.equal(code(k),d)
+    }
+ }
  assert.equal(w.script,code('wire6.mjs'))
  assert.equal(w.choice,digest(selection))
  assert.equal(test.selection,digest(selection+'-wire'))
@@ -82,12 +111,17 @@ function verifyScores(root,cache,selection,tag,scan){
        assert.deepEqual(bank.operations[i],choice.point[k])
        return bank.points[i]
     })
-    const levels=keys.map(()=>({})),sets={},float={},traced={}
+    const levels=keys.map(()=>({})),sets={},float={},traced={},exact={}
     let checked=0
     for(const [i,key] of development.entries()){
        const v=rec.sets[key]
        const {tags,target}=annotated(root,key,v)
        assert.equal(target,p.sets[key].target)
+       if(tags[0].added)exact[key]=tags.filter(t=>t.mask===7).map(t=>{
+          const simultaneous=t.added.every(q=>q.time===t.added[0].time)
+          assert.equal(simultaneous,t.sync===0)
+          return simultaneous
+       })
        const b=batch(root,cache,key)
        assert.equal(v.rows.length,tags.length)
        const {m}=priors(root,cache,key,b,lock)
@@ -129,7 +163,9 @@ function verifyScores(root,cache,selection,tag,scan){
        assert.equal(pooled.matched[k],choice.stats[k][0])
        assert.equal(pooled.clean[k],choice.stats[k][1])
     }
-    models[name]={registered,strict,bytes:row.bytes,digest:rec.digest,checked,error:rec.max,flips:rec.flips,
+    const clocks={base:joint(p.sets,exact),trial:joint(sets,exact)}
+    if(choice.clock)assert.deepEqual(clocks.trial,choice.clock)
+    models[name]={clocks,registered,strict,bytes:row.bytes,digest:rec.digest,checked,error:rec.max,flips:rec.flips,
        sets,float,traced,checks,audit,pooled}
     console.log(name,registered,strict,checked,rec.max,audit.bass,audit.q.ghost,audit.q.dense.f,JSON.stringify(pooled))
  }

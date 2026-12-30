@@ -99,7 +99,9 @@ def render(root,cache,names,tag):
     proof=sha((root/'prior-dev-results.json').read_bytes())
     match={}
     table={}
-    for name in names:
+    for arg in names:
+        name,_,extension=arg.partition('/')
+        assert extension in ('','early')
         path=root/(name+'-head.json')
         net=read(path)
         config=net['config']
@@ -109,7 +111,8 @@ def render(root,cache,names,tag):
             elif config.get('colour'):add_colour(root,cache,b)
             elif max(config['columns'])>=192:extend(b,b.x)
         y=[network(net,b) for b in banks]
-        for mode,grid in enumerate(grids):
+        choices=[(2,'early')] if extension else enumerate(grids)
+        for mode,grid in choices:
             tablepath=root/(name+'-'+grid+'.json')
             q=read(tablepath)
             assert q['lock']==locked and q['verify']==proof and q['model']==sha(path.read_bytes())

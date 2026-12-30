@@ -90,7 +90,8 @@ def rows(t):
     return [t[k] for k in ('ok','stats','slots')]
 
 def from_lower(data,names,grid):
-    keys=[key+'/'+grid for key in names]
+    keys=[key+'/'+grid if key+'/'+grid in data else key+'/hold2' for key in names]
+    assert grid=='early' or all(s.endswith('/'+grid) for s in keys)
     rows={key:data[key]['classes'][0] for key in keys}
     ref=[(k,i) for j,k in enumerate(keys) for i in range(len(rows[k]['tags'])) if not j or i]
     packet={col:np.stack([rows[k][col][i] for k,i in ref]) for col in ('ok','stats','slots')}
@@ -101,9 +102,9 @@ def from_lower(data,names,grid):
         scores[i,4],scores[i,5],-scores[i,3],-scores[i,6],int(i!=0))),dtype='i8')
     return ref,packet,order
 
-def leader(data,exact,low,top,timing,upper_only):
+def leader(data,exact,low,top,timing,upper_only,early=False):
     ref,l,order=low
-    group=top+'/'+grids[timing]
+    group=top+'/early' if early and top+'/early' in data else top+'/'+grids[timing]
     a,b=[data[group]['classes'][k] for k in (1,2)]
     v0,v1,v2=[u['stats'] for u in (l,a,b)]
     for j in (0,1,2,10):
@@ -140,9 +141,13 @@ def run(root,cache,dest,sets):
     compare={}
     reports={}
     order=[('plain',0,False),('upper1',1,True),('all1',1,False),('upper2',2,True),('all2',2,False)]
+    if any(name.endswith('/early') for name in data):
+        order.extend([('earlyUpper',2,True),('earlyAll',2,False)])
+        bottom['early']=from_lower(data,low,'early')
     for label,mode,only in order:
-        branch=bottom[grids[0 if only else mode]]
-        variants={name:leader(data,exact,branch,name,mode,only) for name in high}
+        extra=label.startswith('early')
+        branch=bottom['early' if extra and not only else grids[0 if only else mode]]
+        variants={name:leader(data,exact,branch,name,mode,only,extra) for name in high}
         reports[label]=variants
         for kind,to in [('open',compare),('protected',summary)]:
             v=max((v[kind] for v in variants.values()),key=lambda x:x['rank'])

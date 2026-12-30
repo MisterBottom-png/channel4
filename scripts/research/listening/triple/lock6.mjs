@@ -18,7 +18,9 @@ const selected='allOverlaps'
 export const route='DECISION6.json',object='candidate.json'
 export function snapshot(){
  const relevant=ls(path('.')).filter(k=>/\.(mjs|py|ts)$/.test(k))
- const files=[...relevant,'sources.json','PROTOCOL.md','FOLLOWUP.md','TRANSFER.md','PRESERVE.md','../ghost/NOMINATION.json',
+ const files=[...relevant,'sources.json','PROTOCOL.md','FOLLOWUP.md','TRANSFER.md','PRESERVE.md','EVENTS.md','SCREEN.md',
+    'student-experiment.md','margin-experiment.md',
+    'bass-experiment.md','bag-experiment.md','cymbal-experiment.md','snare-experiment.md','../ghost/NOMINATION.json',
     '../soundbank.py','../timbre_eval.py','../percussion/nuisances.mjs','../bursts.mjs','../quiet/exchange.mjs']
  return Object.fromEntries([...new Set(files)].sort().map(k=>[k,hash(path(k))]))
 }
@@ -120,6 +122,16 @@ function freeze(root,repeat,selection,tag,parity){
     assert(guard[k][1]>=guard[k][0])
  }
  assert(narrow)
+ assert.equal(search.combined,hash(path('simul6.py')))
+ assert.equal(search.slots,hash(path('slots6.py')))
+ assert.deepEqual(q.clocks.trial,w.choice.clock)
+ assert.equal(q.clocks.trial.length,2)
+ for(let i=0;i<2;i++){
+    const v=q.clocks.trial[i]
+    assert.equal(v.length,8)
+    assert(v.every((n,j)=>n>=q.clocks.base[i][j]))
+ }
+ guard.clocks=q.clocks
  const {bytes,digest,binary,wire,...study}=w
  assert.deepEqual(draft(root,root,w.choice),w)
  assert.deepEqual(draft(root,repeat,w.choice),w)

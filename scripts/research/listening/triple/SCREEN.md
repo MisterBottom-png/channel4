@@ -1,0 +1,10 @@
+# Last development comparisons before the single decision
+
+The original timing safeguard operated on an existing shortlist. It could not recover an operation excluded during the initial unprotected comparison. Test the order of application on the **same grid**, with the **same networks and cuts**. Move the full same-class spacing mask to the beginning of calibration. Keep the pre-existing strict and protected candidates unchanged and report their leaders separately. Add only operations from the pre-existing low coarse or upper four core grids. Do not change the search objective, ranking, timing windows or constraints in [the plan](PROTOCOL.md), [its follow-up](FOLLOWUP.md), [transfer](TRANSFER.md) or [timing safeguards](PRESERVE.md).
+
+Use the earlier low comparator, best prior bass alternative, all three low-motion conditional fits and both group-loss arms. For upper comparisons retain the most promising shared inter-band representation, the separated-support leader with a cymbal loss, the snare and cymbal ablation winners and the full-mixture pooled comparison. The following lists are fixed before the new calibration.
+
+* Low models are `lowpair`, `free_tail_low`, `bx6_motion_mean`, `bx6_motion_protect`, `bx6_motion_bass`, `gx6_sound_bag`, `gx6_prior_bag`.
+* Upper models are `dye_normal_high`, `dye_diff_top`, `cx6-slope`, `sx6buzz`, `ex6_full`.
+
+Two final training questions use the standard calibration and previous timing controls. Can a residual loss on the best kick proposal protect the positive above the actual operating point while rejecting the two kinds of false kicks? Can training-only teachers for each target preserve the strengths of the snare and cymbal experiments at no runtime cost? Compare at most four fits for either question. Test neither on any reserved evidence before choosing the sole export. The earlier order and repeated use of development material cannot estimate out-of-sample performance. Do not add further selection trials after these comparisons. No update to the live game.
