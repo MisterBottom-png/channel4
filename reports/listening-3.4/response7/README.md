@@ -1,6 +1,6 @@
 # Song-specific drum separation
 
-[Study protocol](../../../scripts/research/listening/response7/PROTOCOL.md) · [Frozen T6 measurements](../TRANSFER.md) · [Research code](../../../scripts/research/listening/response7)
+[Acoustic approaches and sources](../../../scripts/research/listening/response7/LITERATURE.md) · [Study protocol](../../../scripts/research/listening/response7/PROTOCOL.md) · [Frozen T6 measurements](../TRANSFER.md) · [Research code](../../../scripts/research/listening/response7)
 
 The working reference is the exact 10,000-byte T6 file. This is a separate offline research comparison. The playable Sundrift branch is unchanged.
 
@@ -21,6 +21,14 @@ On **128 paired training-source scenes**, T6 found a clean kick response on 70/1
 [All masks, ablations, timings and commands](../../../scripts/research/listening/response7/snare/README.md) · [Data](snare-training.json)
 
 On 240 quiet training targets, guarded subtraction raised matches from **59 to 83** (24.58% → 34.58%) at ±50 ms and **57 to 81** (23.75% → 33.75%) at ±25 ms. At ±50 ms, requiring the response to disappear in the removal control gives 48 → 72 (20% → 30%). On 120 further targets using training sources, matches rose by six. Neither trial introduced a new snare alarm. The separate 16-clip negative challenge retained all 26 T6 false calls. These figures do not establish independent transfer. The method missed most quiet contacts, made no gains over a ringing cymbal, and cost an additional 20.5% wall time on the first shared-host run.
+
+### Predicting the waveform on unseen blocks
+
+[All ten paths, two timing windows and three drum classes](phase-training.csv) · [Code](../../../scripts/research/listening/response7/counterpart.ts)
+
+A separate training screen used 24 backgrounds, each rendered eight ways, with 9,096 total labelled events. Fit timing and amplitude on alternating 5 ms blocks, test on the other blocks, and compare the improvement with predictions shifted to incorrect phases. The first rule increased the hit count by 195 at ±50 ms but **added 146 false calls**. The stricter rule (`quorum`) requires two supporting examples and T6 evidence of at least half the normal cutoff. It added 81 matches with zero new alarms on this training panel.
+
+The intervention result is considerably smaller. Only **184 → 185 of 288** additions (63.89% → 64.24%) met the removal check. Many background attacks occur again in all eight versions. Treating every gained hit as independent would exaggerate the evidence. The following comparisons use complete backgrounds for uncertainty estimates.
 
 ## Before the experiments
 
