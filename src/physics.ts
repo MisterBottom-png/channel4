@@ -1,3 +1,4 @@
+import type { ReleaseListener } from './release.ts'
 import { rhythm, type Chart, type Rhythm } from './analysis.ts'
 import { Course, surfaceY } from './course.ts'
 import { LIFT_EARLY, LIFT_LATE, accuracy, airValue, boostValue, emptyScore, landingValue,
@@ -361,8 +362,10 @@ export class Ride {
       const down=a.dy<0
       const dx=this.x-a.x-(down?a.dx:0)
       const dt=dx/Math.max(3,this.currentV-(down?a.vx1:a.vx0))
-      const q=releaseValue(dt,rhythm(this.chart,this.time))
+      const music=rhythm(this.chart,this.time)
+      const q=releaseValue(dt,music)
       const charge=smooth(.08,.27,this.time-this.holdStart)*smooth(.08,.43,this.pump)
+      this.releaseListener?.release(this.time,a.index+(down?1:0),dt,charge,q.center,music.mode==='beat')
       this.valley=q.center*charge
       this.releasePoints=q.release*charge
       this.timingPoints=q.rhythm*charge
@@ -462,6 +465,8 @@ export class Ride {
     this.longestAir=Math.max(this.air,this.longestAir)
     this.grounded=true
     this.groundSpeed=clamp(speed,pace*.73,pace*1.52)
+    let judged:'lift'|'unused'|'miss'|'perfect'|'smooth'=lifted?'lift':'unused'
+    let releasePaid=0,timingPaid=0
     if(this.air>.21 && controlled) {
       // A downhill contact is always playable. Matching the travel direction earns more.
       if(slope<-.085 && this.vy-waterV<2.1) {
@@ -483,7 +488,10 @@ export class Ride {
           this.liftPoints+=landingBonus
           points+=landingBonus
         }else{
-          points+=this.points('releases',this.releasePoints*m)+this.points('rhythm',this.timingPoints*m)
+          releasePaid=this.points('releases',this.releasePoints*m)
+          timingPaid=this.points('rhythm',this.timingPoints*m)
+          points+=releasePaid+timingPaid
+          judged=perfect?'perfect':'smooth'
         }
         this.accelerate((perfect?.22:.124)+.09*(lifted?this.liftPrecision:this.valley))
         this.notify(perfect?'perfect':'smooth',points,undefined,{lift:lifted,landingBonus,precision:lifted?this.liftPrecision:this.valley})
@@ -505,6 +513,7 @@ export class Ride {
       this.notify('miss')
     }
     if(this.lastMiss===this.time){this.drive*=.12;this.surge=0}
+    this.releaseListener?.end(this.time,this.lastMiss===this.time?'miss':judged,releasePaid,timingPaid)
     this.rollingCarry=this.segmentTime=this.releasePoints=this.timingPoints=this.valley=0
     this.diveLatch=false
     this.forced=false
@@ -515,6 +524,7 @@ export class Ride {
 
   /** A read-only observer can record completed simulation steps. */
   observeStep?: (firstEvent:number)=>void
+  releaseListener?:ReleaseListener
 
   /** Fixed 120 Hz physics runs on the audio clock, independent of render frame rate. */
   advance(until:number, dive:boolean) {

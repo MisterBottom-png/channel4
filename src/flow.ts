@@ -1,4 +1,5 @@
 import { beatMix, lockAt } from './music/timing.ts'
+import { portion } from './music/changes.ts'
 import type { Chart } from './analysis.ts'
 import { average, indexAt } from './music/curves.ts'
 import { clamp, lerp, smooth } from './math.ts'
@@ -36,7 +37,9 @@ function propulsion(c:Chart,t:number,shape:Dynamics) {
     .226*shape.weight(t)+.146*shape.rush(t)+.11*build
   // Keep rests quiet, while allowing a quick return when the part comes in.
   const active=.54+.46*smooth(.08,.51,activity+.21*density)
-  return clamp(active*drive)
+  const d=c.listening?.story?.changes
+  const surge=d ? .056*(portion(d.current,a,b)-.45)+.052*portion(d.ramp,a,b) : 0
+  return clamp(active*(drive+surge))
 }
 export class Tide {
   readonly interval=INTERVAL

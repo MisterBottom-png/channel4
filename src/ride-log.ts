@@ -1,3 +1,5 @@
+import { releases } from './release.ts'
+import { genuineBeat } from './arrange.ts'
 import type { Ride, BoostVerdict } from './physics.ts'
 import type { ScoreCard } from './scoring.ts'
 import type { Plan } from './terrain.ts'
@@ -52,6 +54,7 @@ export type RideReview=BoardTrace & {
  * input, playback or second simulation. Only the current run is retained. */
 export function observe(ride:Ride){
   const {course,chart}=ride
+  const capture=releases(ride)
   const peaks=course.arcs.filter(a=>a.dy<0&&a.start>0&&a.start<chart.duration)
   const trace:BoardTrace={holds:[],passes:[],contacts:[]}
   const {holds,passes,contacts}=trace
@@ -62,6 +65,7 @@ export function observe(ride:Ride){
   let prevTime=ride.time,previousDive=ride.diving
   let relative=peaks.length?course.arc(peaks[0].index).x-ride.x:0
   ride.observeStep=(firstEvent)=>{
+    capture.step()
     if(ride.diving!==previousDive){
       if(ride.diving)holds.push({start:prevTime,end:chart.duration})
       else if(holds.length)holds[holds.length-1].end=prevTime
@@ -107,11 +111,12 @@ export function observe(ride:Ride){
   return {
     boost(at:number,accepted:boolean){
       const b=rhythm(chart,at)
-      const beat=b.mode==='beat'?chart.beats[b.nearest]:null
+      const beat=b.mode==='beat'?genuineBeat(chart,at)?.time??null:null
       boosts.push({time:at,beat,offset:beat===null?null:at-beat,accepted,grade:ride.boostVerdict})
     },
     complete():RideReview{
       ride.observeStep=undefined
+      trace.releases=capture.finish()
       if(previousDive&&holds.length)holds[holds.length-1].end=Math.min(chart.duration,ride.time)
       const errors=passes.map(p=>(p.time-p.expected)*1000).sort((a,b)=>a-b)
       const half=Math.floor(errors.length/2)

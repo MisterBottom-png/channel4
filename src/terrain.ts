@@ -1,4 +1,7 @@
+import { decisions, type RideDecision, type Offer } from './decisions.ts'
+import type { Release } from './release.ts'
 import { beatMix, lockAt } from './music/timing.ts'
+import { offers, phraseShape } from './arrange.ts'
 import { dynamics } from './dynamics.ts'
 import { Tide } from './flow.ts'
 import { average, sample, type Chart } from './analysis.ts'
@@ -16,9 +19,10 @@ export const CROSSING_LIMIT=.07
 // another crest that the rider cannot reach before the final update.
 const FINISH_MARGIN=CROSSING_LIMIT+.01
 
-export type CrestSource='beat'|'bar'|'attack'|'phrase'|'arrival'|'release'|'section'|'lift'|'spacing'
+export type CrestSource='beat'|'bar'|'attack'|'phrase'|'arrival'|'release'|'section'|'lift'|'accent'|'bass'|'return'|'gesture'|'spacing'
 export interface Swell {
   source?:CrestSource
+  echo?:number
   start:number
   end:number
   height:number
@@ -36,6 +40,7 @@ export interface Adjustment {
 }
 export interface Plan {
   peaks:Swell[]
+  decisions?:RideDecision[]
   smoothing:number
   regularGrid:boolean
   guards:Adjustment[]
@@ -48,6 +53,7 @@ export interface Plan {
     rejection?:string
   }
   reference?:{
+    releases?:Release[]
     passes:{expected:number;time:number;height:number;airborne:boolean}[]
     holds:{start:number;end:number}[]
     contacts:{time:number;phase:number;kind:string}[]
@@ -68,12 +74,14 @@ interface Point {
   span:number
   repeats:number
   target:number
+  variety:number
+  refrain:number
 }
 
 /** Find a continuous path of safe crests through the complete song. Multiple
  * candidates can compete at a single beat. Unmetered passages may instead
  * follow a phrase boundary, and a neutral path always spans the recording. */
-function schedule(c:Chart,smoothing:number,shape=dynamics(c)) {
+function schedule(c:Chart,smoothing:number,shape=dynamics(c),voice=phraseShape(c)) {
   const lastPlayable=c.duration-FINISH_MARGIN
   const finish=(t:number)=>t>lastPlayable&&t<c.duration?c.duration:t
   const events=new Map<number,number>()
@@ -121,6 +129,11 @@ function schedule(c:Chart,smoothing:number,shape=dynamics(c)) {
   }
   for(const cue of c.cues)add(cue.time,1.44+1.18*cue.strength,cue.kind)
   for(const s of c.sections)add(s.start,s.launch?3.12:2.08+.68*s.novelty,s.launch?'lift':'section')
+  const bids=new Map<number,Offer>()
+  for(const [t,{weight,event}] of offers(c,events,bids)){
+    const kind=event.type
+    add(t,weight,source.get(t)??(kind==='bass'||kind==='return'?kind:kind==='attack'?'accent':'gesture'))
+  }
   // Lifts have first priority. Reserve a crest for an arrival or release
   // whenever enough room remains for *whole* safe swells on both sides.
   // Pairs closer than FAST still drive effects at their original timestamps.
@@ -130,11 +143,26 @@ function schedule(c:Chart,smoothing:number,shape=dynamics(c)) {
     if(s.launch&&s.start<=lastPlayable&&fits(s.start-mandatory[mandatory.length-1]))mandatory.push(s.start)
   }
   if(smoothing===0){
+    // When several independent sections establish a cycle, its internal
+    // returns can outrank a lone bar. Reserve no slot in a doubtful clock.
+    const cycles=c.listening?.story?.cycles??[]
     const sections=new Set(c.sections.map(s=>s.start))
     const anchors=c.cues.map(({time,strength,kind})=>({time,strength,kind}))
     for(const s of c.sections){
       if(s.start>0&&!s.launch&&!anchors.some(e=>Math.abs(e.time-s.start)<.12))
         anchors.push({time:s.start,strength:s.novelty,kind:'arrival'})
+    }
+    for(const block of cycles){
+      if(block.support<.56||block.consistency<.47)continue
+      for(const entry of block.entries){
+        if(lockAt(c,entry.start)<.65)continue
+        const level=.68*block.support+.32*entry.support
+        if(level<=.41)continue
+        add(entry.start,1.42+level,source.get(entry.start)??'phrase')
+        if(anchors.some(e=>Math.abs(e.time-entry.start)<.12))continue
+        const priority=block.support>.86&&entry.support>.56?1.77:1.04
+        anchors.push({time:entry.start,strength:priority*level,kind:'arrival'})
+      }
     }
     const priority=(e:typeof anchors[number])=>
       e.strength+(e.kind==='arrival'?.25:0)+(sections.has(e.time)?.6:0)
@@ -182,8 +210,13 @@ function schedule(c:Chart,smoothing:number,shape=dynamics(c)) {
     return clamp(CRUISE+.59*(.62-sample(c.energy,a))-.91*breathing+.62*climb+
       movement*(onset?.88:-.38)+.54*sample(c.anticipation,a),FAST,SLOW)
   }
-  const point=(t:number,w:number):Point=>({t,weight:w,previous:-1,cost:Infinity,
-    span:CRUISE,target:extent(t),repeats:0})
+  const point=(t:number,w:number):Point=>{
+    const detail=smoothing===0?voice?.aim(t):undefined
+    const peak=source.get(t)==='lift'
+    return {t,weight:w,previous:-1,cost:Infinity,span:CRUISE,repeats:0,
+      target:clamp(extent(t)+(peak?0:detail?.length??0),FAST,SLOW),
+      variety:detail?.variety??.5,refrain:detail?.repeat??0}
+  }
   const grid=[point(0,0),...Array.from(events,([t,w])=>point(t,w)).sort((a,b)=>a.t-b.t)]
   grid[0].cost=0
   let best=-1,score=Infinity,anchor=0
@@ -204,8 +237,11 @@ function schedule(c:Chart,smoothing:number,shape=dynamics(c)) {
       const jump=Math.max(0,Math.abs(span-prev.span)-1.72)
       const shift=.27*jump*jump+smoothing*(span-prev.span)**2
       const repeated=!smoothing&&c.phrases.length&&repeats>=2?Math.min(3,.8*(repeats-1)):0
+      // Repeating proportions can be intentional. When the arrangement
+      // changes strongly, prefer a different but still reachable span.
+      const vary=(.83+.34*prev.variety)*(1-.48*prev.refrain)
       const reward=current.weight*(current.weight>.94?.72:1)
-      const cost=prev.cost+regular+shift+repeated-reward*span/CRUISE
+      const cost=prev.cost+regular+shift+repeated*vary-reward*span/CRUISE
       if(cost<current.cost){
         current.repeats=repeats
         current.cost=cost
@@ -224,7 +260,8 @@ function schedule(c:Chart,smoothing:number,shape=dynamics(c)) {
     for(const t of neutral)route.push(t)
   }
   route.unshift(0)
-  return {route,source,regularGrid:best<0||smoothing>=2}
+  return {route,source,regularGrid:best<0||smoothing>=2,
+    reasons:decisions(c,route,lastPlayable,FAST,bids,mandatory,events)}
 }
 
 export function crestTimes(c:Chart,smoothing=0) {return schedule(c,smoothing).route}
@@ -241,7 +278,8 @@ export function divideRun(a:Swell,b:Swell,proposed:number){
 
 export function terrain(c:Chart,smoothing=0):Plan {
   const shape=dynamics(c)
-  const {route,source,regularGrid}=schedule(c,smoothing,shape)
+  const phrasing=phraseShape(c)
+  const {route,source,regularGrid,reasons}=schedule(c,smoothing,shape,phrasing)
   const guards:Adjustment[]=[]
   const guard=(time:number,parameter:Adjustment['parameter'],requested:number,applied:number)=>{
     if(time>=0&&time<c.duration&&Math.abs(applied-requested)>1e-7){
@@ -297,14 +335,28 @@ export function terrain(c:Chart,smoothing=0):Plan {
     const bias=.52+.074*roll+.062*shape.line(start)+.043*voice
     const margin=Math.max(11.62/dx,.39)
     const landing=prev?.source==='lift'
-    const split=lerp(clamp(ramp?.585:landing?.58:bias,margin,1-margin),.5,soften)
-    const downCurve=landing?0:(1-soften)*clamp(.24*voice-.19*turn+.14*run,-.39,.39)
-    const upCurve=(1-soften)*(ramp?-.26:clamp(.29*turn-.24*roll-.15*push,-.39,.39))
-    const height=lerp((2.72+2.56*e+1.63*bass+.47*top+emphasis+.68*rise+
+    const detail=phrasing?.expression(start)
+    const echo=!ramp&&!peak&&!landing&&start>=0&&start<c.duration?phrasing?.reprise(peaks,start):undefined
+    const bend=detail?.melody??0
+    const pull=detail?.current??.45
+    const target=bias+.028*(pull-.45)-.035*bend
+    const ratio=echo?lerp(target,echo.source.split,.77*echo.weight):target
+    const split=lerp(clamp(ramp?.585:landing?.58:ratio,margin,1-margin),.5,soften)
+    let downCurve=landing?0:(1-soften)*clamp(.24*voice-.19*turn+.14*run,-.39,.39)
+    let upCurve=(1-soften)*(ramp?-.26:clamp(.29*turn-.24*roll-.15*push,-.39,.39))
+    if(echo){
+      downCurve=lerp(downCurve,echo.source.downCurve,.76*echo.weight*(1-soften))
+      upCurve=lerp(upCurve,echo.source.upCurve,.76*echo.weight*(1-soften))
+    }
+    let height=lerp((2.72+2.56*e+1.63*bass+.47*top+emphasis+.68*rise+
       .41*tension+.97*lead-.18*resolve+1.19*drive+1.31*push+.47*run+
       (peak?1.67:0))*clamp(dx/39,.8,1.13),5.24,soften)
+    if(detail&&!peak&&!landing){
+      height+=(1-soften)*(.92*(pull-.45)-.65*detail.hush+.26*bend)
+      if(echo)height=lerp(height,echo.source.height+1.75*echo.contrast,.64*echo.weight*(1-soften))
+    }
     const bottom=lerp(.46*(1-e)+.61*turn-.55*push-.57*lead-(ramp?.78:0),.13,soften)
-    peaks.push({start,end,dx,split,height,bottom,downCurve,upCurve,source:source.get(start)??'spacing'})
+    peaks.push({start,end,dx,split,height,bottom,downCurve,upCurve,...(echo?{echo:echo.source.start}:{}),source:source.get(start)??'spacing'})
   }
   // Phase warp v=u+q*u*(1-u) has (dv/du)^2=1+q²-4q(v-.5).
   // sin²(pi*v) <= 1-4(v-.5)², so |sin(pi*v)*dv/du| <= 1+q².
@@ -327,5 +379,5 @@ export function terrain(c:Chart,smoothing=0):Plan {
         clamp(a.height,lower,Math.max(lower,Math.min(maxY,b.height+step))))
     }
   }
-  return {peaks,smoothing,regularGrid,guards}
+  return {peaks,smoothing,regularGrid,guards,...(reasons?{decisions:reasons}:{})}
 }

@@ -1,3 +1,5 @@
+import { resolve } from './decisions.ts'
+import { releases } from './release.ts'
 import { run, stage } from './music/pass.ts'
 import { lockAt } from './music/timing.ts'
 import { analysisSteps, rhythm, type Chart } from './analysis.ts'
@@ -26,6 +28,8 @@ function* verify(chart:Chart,plan:Plan) {
   }
   let maxDrift=0,maxHeight=0,last=0,maxError=0,crossings=0,maxSlope=0
   const reference:NonNullable<Plan['reference']>={passes:[],holds:[],contacts:[]}
+  const record=releases(ride)
+  ride.observeStep=record.step
   const peaks=arcs.filter(a=>a.dy<0&&a.start>0&&a.start<chart.duration)
   const launches=chart.sections.filter(s=>s.launch)
   const opportunities=peaks.filter(a=>a.end<chart.duration&&
@@ -70,6 +74,7 @@ function* verify(chart:Chart,plan:Plan) {
     ride.events.length=0
   }
   const landings=ride.smoothLandings,misses=ride.misses
+  reference.releases=record.finish()
   plan.reference=reference
   plan.checked={landings,misses,maxDrift,maxHeight,crossings,maxError,maxSlope,opportunities}
   if(chart.duration-ride.time>STEP+.00001)return 'Incomplete run'
@@ -126,7 +131,7 @@ function* fitValleys(chart:Chart,plan:Plan){
     changed++
   }
   if(!changed)return plan
-  const alternative:Plan={peaks,guards:plan.guards,regularGrid:plan.regularGrid,smoothing:plan.smoothing}
+  const alternative:Plan={peaks,guards:plan.guards,regularGrid:plan.regularGrid,smoothing:plan.smoothing,decisions:plan.decisions}
   const failure=yield* verify(chart,alternative)
   if(failure){report.rejection=failure;return plan}
   const after=releaseTargets(chart,alternative)
@@ -156,6 +161,7 @@ export function* preflightSteps(chart:Chart) {
     const suppressed=fallback?chart.sections.filter(s=>s.launch).map(s=>s.start):[]
     plan=yield* stage(fitValleys(input,plan),mid,to)
     plan.audit={initial,attempts,fallback,suppressed,failures}
+    resolve(chart,plan,first)
     return {...input,plan}
   }
   for(const smoothing of [0,1,2]){

@@ -32,7 +32,7 @@ for(const data of rows){
      launches:sections.filter(s=>s.launch).map(s=>s.start),cues,harmonic:phrases.filter(s=>s.harmonicConfidence).map(s=>s.start),
      proposals:data.proposals,coast:data.coast,legacyVoice:data.legacyVoice,
      events:story?.events,links:story?.links,roles:story?.sections,
-     peaks,crests:peaks.map(a=>a.start),passes:[0,...passes.map(a=>a.time)],holds,contacts,portal:plan.decisions,
+     peaks,crests:peaks.map(a=>a.start),passes:[0,...passes.map(a=>a.time)],holds,contacts,releases:plan.reference.releases,decisions:plan.decisions,
      checked:plan.checked,guards:plan.guards.length,attempts:plan.audit.attempts,fallback:plan.audit.fallback,suppressed:plan.audit.suppressed,
      smoothing:plan.smoothing,valleys:plan.valleys}
    predictions.push(record)
@@ -42,5 +42,5 @@ for(const data of rows){
    console.log('FAILED',id,err.message)
  }
 }
-for(const k of ['terrain','analysis','prepare','flow','physics','scoring','swell','course','audit'])code[k]=sha(file('src/'+k+'.ts'))
+for(const k of ['terrain','analysis','prepare','flow','physics','scoring','swell','course','audit','arrange','decisions','release'])code[k]=sha(file('src/'+k+'.ts'))
 seal(dest,{mode,variant,code,script:sha(file('scripts/research/listening/plan-predict.mjs')),predictions})
