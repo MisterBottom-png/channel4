@@ -1,0 +1,3050 @@
+{
+  "fingerprint": "a2439b7457f889f3fde0149b7ea465d98e758207f10ba5dbe2c2e8da74e551f4",
+  "bytes": 10000,
+  "rows": [
+    {
+      "panel": "first-validation",
+      "clips": 32,
+      "seconds": 328.5564166666667,
+      "proposals": 3623,
+      "counts": [
+        [
+          356,
+          328,
+          328,
+          328,
+          0
+        ],
+        [
+          393,
+          335,
+          334,
+          334,
+          0
+        ],
+        [
+          549,
+          511,
+          501,
+          501,
+          0
+        ]
+      ],
+      "ghost": [
+        0
+      ],
+      "bass": 0,
+      "scoreHash": "6a7b87dd0c334bb018a897b2fe792176640c84c9a8484fbd8d3bf04a8a39fe37",
+      "wall": 16779.776159,
+      "cpu": 19069.517
+    },
+    {
+      "panel": "broad-validation",
+      "clips": 32,
+      "seconds": 252.56866666666673,
+      "proposals": 2676,
+      "counts": [
+        [
+          177,
+          173,
+          166,
+          166,
+          0
+        ],
+        [
+          185,
+          168,
+          165,
+          165,
+          0
+        ],
+        [
+          174,
+          158,
+          147,
+          147,
+          0
+        ]
+      ],
+      "ghost": [
+        0
+      ],
+      "bass": 0,
+      "scoreHash": "659430c7563c021447944e2dc2f563d09d9a7b0a1662b6e1e833b2036712122f",
+      "wall": 23364.063588,
+      "cpu": 24415.62
+    },
+    {
+      "panel": "select",
+      "clips": 540,
+      "seconds": 1311.800833333332,
+      "proposals": 11684,
+      "counts": [
+        [
+          155,
+          132,
+          116,
+          115,
+          2
+        ],
+        [
+          178,
+          159,
+          143,
+          143,
+          0
+        ],
+        [
+          207,
+          186,
+          182,
+          180,
+          3
+        ]
+      ],
+      "ghost": [
+        0
+      ],
+      "bass": 4,
+      "scoreHash": "18f17f4545a1644cebb60c91f91587603a5a43393df64cba595c297328b1a3e7",
+      "wall": 37961.48623,
+      "cpu": 38424.298
+    },
+    {
+      "panel": "density-check",
+      "clips": 112,
+      "seconds": 573.8605833333332,
+      "proposals": 12453,
+      "counts": [
+        [
+          382,
+          186,
+          157,
+          155,
+          8
+        ],
+        [
+          355,
+          215,
+          176,
+          175,
+          2
+        ],
+        [
+          381,
+          270,
+          260,
+          252,
+          6
+        ]
+      ],
+      "ghost": [
+        0
+      ],
+      "bass": 11,
+      "scoreHash": "92f91592645cf44074912c2458cee27b0788b51d6d9b862105fff346c242fccf",
+      "wall": 90080.48004299999,
+      "cpu": 94519.816
+    },
+    {
+      "panel": "noise-validation",
+      "clips": 32,
+      "seconds": 239.08291666666665,
+      "proposals": 3214,
+      "counts": [
+        [
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "ghost": [
+        0
+      ],
+      "bass": 0,
+      "scoreHash": "c25511ee3ceb1187cd09a44195474d2c10976a4f4d19302a23feddc4c6306ef9",
+      "wall": 11816.769521999988,
+      "cpu": 12375.421
+    },
+    {
+      "panel": "strings-dev",
+      "clips": 96,
+      "seconds": 504.7863333333336,
+      "proposals": 15923,
+      "counts": [
+        [
+          0,
+          11,
+          0,
+          0,
+          11
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "ghost": [
+        0
+      ],
+      "bass": 0,
+      "scoreHash": "e62fcc3e709409449dd7946d9d70f8551a896baab325b384b1a1ba190ee92b53",
+      "wall": 29453.481665999978,
+      "cpu": 31016.624
+    },
+    {
+      "panel": "stress-dev",
+      "clips": 240,
+      "seconds": 1255.3785,
+      "proposals": 40524,
+      "counts": [
+        [
+          996,
+          518,
+          441,
+          440,
+          23
+        ],
+        [
+          1636,
+          605,
+          518,
+          508,
+          1
+        ],
+        [
+          1016,
+          752,
+          730,
+          683,
+          4
+        ]
+      ],
+      "ghost": [
+        74
+      ],
+      "bass": 31,
+      "scoreHash": "9e48f8344ec1c97a9d4341b2584ed63ce4e33fe8c3b187b3894822e537670fec",
+      "wall": 318565.906369,
+      "cpu": 281011.345
+    },
+    {
+      "panel": "calibrate",
+      "clips": 300,
+      "seconds": 731.7579166666667,
+      "proposals": 5855,
+      "counts": [
+        [
+          102,
+          78,
+          74,
+          74,
+          0
+        ],
+        [
+          83,
+          83,
+          67,
+          67,
+          0
+        ],
+        [
+          115,
+          92,
+          89,
+          89,
+          2
+        ]
+      ],
+      "ghost": [
+        0
+      ],
+      "bass": 0,
+      "scoreHash": "2cb00524a182c3f9180a3f997450f150d2db3cf7fcde3ece71c2c815cf1536ca",
+      "wall": 16091.646979999961,
+      "cpu": 12894.951
+    },
+    {
+      "panel": "contrast-dev",
+      "clips": 288,
+      "seconds": 732.8553333333332,
+      "proposals": 14874,
+      "counts": [
+        [
+          923,
+          660,
+          596,
+          594,
+          1
+        ],
+        [
+          912,
+          774,
+          590,
+          580,
+          1
+        ],
+        [
+          990,
+          794,
+          783,
+          757,
+          1
+        ]
+      ],
+      "ghost": [
+        63
+      ],
+      "bass": 22,
+      "scoreHash": "35306001b8feef139790c1bb12404df26df8c4ad96395567fb7501540b01c0ca",
+      "wall": 32451.49699699995,
+      "cpu": 25231.703
+    },
+    {
+      "panel": "wire-dev",
+      "clips": 288,
+      "seconds": 1016.7232499999998,
+      "proposals": 20608,
+      "counts": [
+        [
+          1593,
+          1085,
+          975,
+          958,
+          2
+        ],
+        [
+          1678,
+          952,
+          728,
+          712,
+          0
+        ],
+        [
+          1143,
+          928,
+          898,
+          858,
+          0
+        ]
+      ],
+      "ghost": [
+        498
+      ],
+      "bass": 46,
+      "scoreHash": "345c9b9ae1964f91d64e44741c498edcc13385891321f31757d9c18acfb35c50",
+      "wall": 111743.23041800002,
+      "cpu": 110806.571
+    },
+    {
+      "panel": "add-dev",
+      "clips": 1536,
+      "seconds": 1708.812000000007,
+      "proposals": 29118,
+      "counts": [
+        [
+          768,
+          691,
+          579,
+          578,
+          1
+        ],
+        [
+          1080,
+          927,
+          754,
+          752,
+          1
+        ],
+        [
+          1616,
+          1305,
+          1286,
+          1269,
+          0
+        ]
+      ],
+      "ghost": [
+        97
+      ],
+      "bass": 45,
+      "scoreHash": "fd79ed8a62badd87669d41c90fe50670749c3b38123f56c8934c2d4c2da323c0",
+      "wall": 232085.08231800003,
+      "cpu": 209210.132
+    },
+    {
+      "panel": "kit-dev",
+      "clips": 1536,
+      "seconds": 1696.1926666666616,
+      "proposals": 28055,
+      "counts": [
+        [
+          768,
+          781,
+          655,
+          651,
+          2
+        ],
+        [
+          1168,
+          842,
+          707,
+          705,
+          0
+        ],
+        [
+          1640,
+          1104,
+          1088,
+          1085,
+          0
+        ]
+      ],
+      "ghost": [
+        66
+      ],
+      "bass": 52,
+      "scoreHash": "7f7e8e44e09f99a18a53433e24a8c52e037bd5f5965ee17b8ac1ed3b52680f0b",
+      "wall": 255050.36651199998,
+      "cpu": 201896.182
+    }
+  ],
+  "checks": [
+    {
+      "shift": [
+        0,
+        0,
+        0
+      ],
+      "bass": 33,
+      "target": false,
+      "tough": {
+        "safety": true,
+        "dense": true,
+        "denseFP": false,
+        "quiet": true,
+        "empty": true,
+        "extra": false,
+        "kick": true,
+        "perClass": false,
+        "bass": false
+      },
+      "original": 0.9413347852104939,
+      "broad": 0.9220851023927352,
+      "kit": {
+        "f": 0.8697355533790402,
+        "p": 0.9230769230769231,
+        "r": 0.8222222222222222,
+        "y": 540,
+        "det": 481,
+        "t": 444,
+        "extra": 37,
+        "empty": 5,
+        "strict": 441
+      },
+      "snare": {
+        "f": 0.8520710059171598,
+        "p": 0.9,
+        "r": 0.8089887640449438,
+        "y": 178,
+        "det": 160,
+        "t": 144,
+        "extra": 16,
+        "empty": 0,
+        "strict": 144
+      },
+      "dense": {
+        "f": 0.6651860077734592,
+        "p": 0.87701317715959,
+        "r": 0.535778175313059,
+        "y": 1118,
+        "det": 683,
+        "t": 599,
+        "extra": 84,
+        "empty": 18,
+        "strict": 587
+      },
+      "mix": {
+        "f": 0.6155783414283145,
+        "p": 0.8953427524856097,
+        "r": 0.46902412280701755,
+        "y": 3648,
+        "det": 1911,
+        "t": 1711,
+        "extra": 200,
+        "empty": 29,
+        "strict": 1651
+      },
+      "ghost": 75,
+      "safety": {
+        "first": true,
+        "broad": true,
+        "kit": true,
+        "snareP": true,
+        "snareR": true,
+        "dense": true,
+        "denseR": true,
+        "denseFP": true,
+        "ghost": true,
+        "drumless": true,
+        "additional": true,
+        "early": true,
+        "instruments": true,
+        "negatives": true
+      },
+      "pass": true,
+      "pass27": true,
+      "passStrict": false
+    },
+    {
+      "shift": [
+        0,
+        0,
+        1
+      ],
+      "bass": 33,
+      "target": false,
+      "tough": {
+        "safety": true,
+        "dense": true,
+        "denseFP": false,
+        "quiet": true,
+        "empty": true,
+        "extra": false,
+        "kick": true,
+        "perClass": false,
+        "bass": false
+      },
+      "original": 0.941631763852928,
+      "broad": 0.9220851023927352,
+      "kit": {
+        "f": 0.8705882352941177,
+        "p": 0.925,
+        "r": 0.8222222222222222,
+        "y": 540,
+        "det": 480,
+        "t": 444,
+        "extra": 36,
+        "empty": 5,
+        "strict": 441
+      },
+      "snare": {
+        "f": 0.8520710059171598,
+        "p": 0.9,
+        "r": 0.8089887640449438,
+        "y": 178,
+        "det": 160,
+        "t": 144,
+        "extra": 16,
+        "empty": 0,
+        "strict": 144
+      },
+      "dense": {
+        "f": 0.6648137854363535,
+        "p": 0.8781204111600588,
+        "r": 0.5348837209302325,
+        "y": 1118,
+        "det": 681,
+        "t": 598,
+        "extra": 83,
+        "empty": 17,
+        "strict": 586
+      },
+      "mix": {
+        "f": 0.6139434336155648,
+        "p": 0.8954282711508145,
+        "r": 0.46710526315789475,
+        "y": 3648,
+        "det": 1903,
+        "t": 1704,
+        "extra": 199,
+        "empty": 29,
+        "strict": 1645
+      },
+      "ghost": 75,
+      "safety": {
+        "first": true,
+        "broad": true,
+        "kit": true,
+        "snareP": true,
+        "snareR": true,
+        "dense": true,
+        "denseR": true,
+        "denseFP": true,
+        "ghost": true,
+        "drumless": true,
+        "additional": true,
+        "early": true,
+        "instruments": true,
+        "negatives": true
+      },
+      "pass": true,
+      "pass27": true,
+      "passStrict": false
+    },
+    {
+      "shift": [
+        0,
+        0,
+        2
+      ],
+      "bass": 33,
+      "target": false,
+      "tough": {
+        "safety": true,
+        "dense": true,
+        "denseFP": false,
+        "quiet": true,
+        "empty": true,
+        "extra": false,
+        "kick": true,
+        "perClass": false,
+        "bass": false
+      },
+      "original": 0.9422274053266948,
+      "broad": 0.9198336724304618,
+      "kit": {
+        "f": 0.8705882352941177,
+        "p": 0.925,
+        "r": 0.8222222222222222,
+        "y": 540,
+        "det": 480,
+        "t": 444,
+        "extra": 36,
+        "empty": 5,
+        "strict": 441
+      },
+      "snare": {
+        "f": 0.8520710059171598,
+        "p": 0.9,
+        "r": 0.8089887640449438,
+        "y": 178,
+        "det": 160,
+        "t": 144,
+        "extra": 16,
+        "empty": 0,
+        "strict": 144
+      },
+      "dense": {
+        "f": 0.6636971046770601,
+        "p": 0.8790560471976401,
+        "r": 0.5330948121645797,
+        "y": 1118,
+        "det": 678,
+        "t": 596,
+        "extra": 82,
+        "empty": 17,
+        "strict": 584
+      },
+      "mix": {
+        "f": 0.6135544340302812,
+        "p": 0.8957894736842106,
+        "r": 0.46655701754385964,
+        "y": 3648,
+        "det": 1900,
+        "t": 1702,
+        "extra": 198,
+        "empty": 29,
+        "strict": 1643
+      },
+      "ghost": 75,
+      "safety": {
+        "first": true,
+        "broad": true,
+        "kit": true,
+        "snareP": true,
+        "snareR": true,
+        "dense": true,
+        "denseR": true,
+        "denseFP": true,
+        "ghost": true,
+        "drumless": true,
+        "additional": true,
+        "early": true,
+        "instruments": true,
+        "negatives": true
+      },
+      "pass": true,
+      "pass27": true,
+      "passStrict": false
+    },
+    {
+      "shift": [
+        0,
+        1,
+        0
+      ],
+      "bass": 33,
+      "target": false,
+      "tough": {
+        "safety": true,
+        "dense": true,
+        "denseFP": true,
+        "quiet": true,
+        "empty": true,
+        "extra": false,
+        "kick": true,
+        "perClass": false,
+        "bass": false
+      },
+      "original": 0.9403462760028066,
+      "broad": 0.9220851023927352,
+      "kit": {
+        "f": 0.8686274509803922,
+        "p": 0.9229166666666667,
+        "r": 0.8203703703703704,
+        "y": 540,
+        "det": 480,
+        "t": 443,
+        "extra": 37,
+        "empty": 5,
+        "strict": 440
+      },
+      "snare": {
+        "f": 0.8486646884272997,
+        "p": 0.89937106918239,
+        "r": 0.8033707865168539,
+        "y": 178,
+        "det": 159,
+        "t": 143,
+        "extra": 16,
+        "empty": 0,
+        "strict": 143
+      },
+      "dense": {
+        "f": 0.6644370122630993,
+        "p": 0.8816568047337278,
+        "r": 0.5330948121645797,
+        "y": 1118,
+        "det": 676,
+        "t": 596,
+        "extra": 80,
+        "empty": 18,
+        "strict": 584
+      },
+      "mix": {
+        "f": 0.6140794223826714,
+        "p": 0.8990486257928119,
+        "r": 0.4662828947368421,
+        "y": 3648,
+        "det": 1892,
+        "t": 1701,
+        "extra": 191,
+        "empty": 29,
+        "strict": 1642
+      },
+      "ghost": 74,
+      "safety": {
+        "first": true,
+        "broad": true,
+        "kit": true,
+        "snareP": true,
+        "snareR": true,
+        "dense": true,
+        "denseR": true,
+        "denseFP": true,
+        "ghost": true,
+        "drumless": true,
+        "additional": true,
+        "early": true,
+        "instruments": true,
+        "negatives": true
+      },
+      "pass": true,
+      "pass27": true,
+      "passStrict": false
+    },
+    {
+      "shift": [
+        0,
+        1,
+        1
+      ],
+      "bass": 33,
+      "target": false,
+      "tough": {
+        "safety": true,
+        "dense": true,
+        "denseFP": true,
+        "quiet": true,
+        "empty": true,
+        "extra": false,
+        "kick": true,
+        "perClass": false,
+        "bass": false
+      },
+      "original": 0.9406432546452407,
+      "broad": 0.9220851023927352,
+      "kit": {
+        "f": 0.8694798822374877,
+        "p": 0.9248434237995825,
+        "r": 0.8203703703703704,
+        "y": 540,
+        "det": 479,
+        "t": 443,
+        "extra": 36,
+        "empty": 5,
+        "strict": 440
+      },
+      "snare": {
+        "f": 0.8486646884272997,
+        "p": 0.89937106918239,
+        "r": 0.8033707865168539,
+        "y": 178,
+        "det": 159,
+        "t": 143,
+        "extra": 16,
+        "empty": 0,
+        "strict": 143
+      },
+      "dense": {
+        "f": 0.6640625,
+        "p": 0.8827893175074184,
+        "r": 0.5322003577817531,
+        "y": 1118,
+        "det": 674,
+        "t": 595,
+        "extra": 79,
+        "empty": 17,
+        "strict": 583
+      },
+      "mix": {
+        "f": 0.6124367317425886,
+        "p": 0.8991507430997877,
+        "r": 0.4643640350877193,
+        "y": 3648,
+        "det": 1884,
+        "t": 1694,
+        "extra": 190,
+        "empty": 29,
+        "strict": 1636
+      },
+      "ghost": 74,
+      "safety": {
+        "first": true,
+        "broad": true,
+        "kit": true,
+        "snareP": true,
+        "snareR": true,
+        "dense": true,
+        "denseR": true,
+        "denseFP": true,
+        "ghost": true,
+        "drumless": true,
+        "additional": true,
+        "early": true,
+        "instruments": true,
+        "negatives": true
+      },
+      "pass": true,
+      "pass27": true,
+      "passStrict": false
+    },
+    {
+      "shift": [
+        0,
+        1,
+        2
+      ],
+      "bass": 33,
+      "target": false,
+      "tough": {
+        "safety": true,
+        "dense": true,
+        "denseFP": true,
+        "quiet": true,
+        "empty": true,
+        "extra": false,
+        "kick": true,
+        "perClass": false,
+        "bass": false
+      },
+      "original": 0.9412388961190076,
+      "broad": 0.9198336724304618,
+      "kit": {
+        "f": 0.8694798822374877,
+        "p": 0.9248434237995825,
+        "r": 0.8203703703703704,
+        "y": 540,
+        "det": 479,
+        "t": 443,
+        "extra": 36,
+        "empty": 5,
+        "strict": 440
+      },
+      "snare": {
+        "f": 0.8486646884272997,
+        "p": 0.89937106918239,
+        "r": 0.8033707865168539,
+        "y": 178,
+        "det": 159,
+        "t": 143,
+        "extra": 16,
+        "empty": 0,
+        "strict": 143
+      },
+      "dense": {
+        "f": 0.6629401900503075,
+        "p": 0.8837555886736215,
+        "r": 0.5304114490161002,
+        "y": 1118,
+        "det": 671,
+        "t": 593,
+        "extra": 78,
+        "empty": 17,
+        "strict": 581
+      },
+      "mix": {
+        "f": 0.6120455778621813,
+        "p": 0.8995215311004785,
+        "r": 0.46381578947368424,
+        "y": 3648,
+        "det": 1881,
+        "t": 1692,
+        "extra": 189,
+        "empty": 29,
+        "strict": 1634
+      },
+      "ghost": 74,
+      "safety": {
+        "first": true,
+        "broad": true,
+        "kit": true,
+        "snareP": true,
+        "snareR": true,
+        "dense": true,
+        "denseR": true,
+        "denseFP": true,
+        "ghost": true,
+        "drumless": true,
+        "additional": true,
+        "early": true,
+        "instruments": true,
+        "negatives": true
+      },
+      "pass": true,
+      "pass27": true,
+      "passStrict": false
+    },
+    {
+      "shift": [
+        0,
+        2,
+        0
+      ],
+      "bass": 33,
+      "target": false,
+      "tough": {
+        "safety": true,
+        "dense": true,
+        "denseFP": true,
+        "quiet": false,
+        "empty": true,
+        "extra": true,
+        "kick": true,
+        "perClass": false,
+        "bass": false
+      },
+      "original": 0.9393523204633966,
+      "broad": 0.9220851023927352,
+      "kit": {
+        "f": 0.8686274509803922,
+        "p": 0.9229166666666667,
+        "r": 0.8203703703703704,
+        "y": 540,
+        "det": 480,
+        "t": 443,
+        "extra": 37,
+        "empty": 5,
+        "strict": 440
+      },
+      "snare": {
+        "f": 0.8486646884272997,
+        "p": 0.89937106918239,
+        "r": 0.8033707865168539,
+        "y": 178,
+        "det": 159,
+        "t": 143,
+        "extra": 16,
+        "empty": 0,
+        "strict": 143
+      },
+      "dense": {
+        "f": 0.6633165829145728,
+        "p": 0.8826151560178306,
+        "r": 0.5313059033989267,
+        "y": 1118,
+        "det": 673,
+        "t": 594,
+        "extra": 79,
+        "empty": 18,
+        "strict": 582
+      },
+      "mix": {
+        "f": 0.6127397756062252,
+        "p": 0.9014909478168264,
+        "r": 0.46408991228070173,
+        "y": 3648,
+        "det": 1878,
+        "t": 1693,
+        "extra": 185,
+        "empty": 29,
+        "strict": 1634
+      },
+      "ghost": 71,
+      "safety": {
+        "first": true,
+        "broad": true,
+        "kit": true,
+        "snareP": true,
+        "snareR": true,
+        "dense": true,
+        "denseR": true,
+        "denseFP": true,
+        "ghost": true,
+        "drumless": true,
+        "additional": true,
+        "early": true,
+        "instruments": true,
+        "negatives": true
+      },
+      "pass": true,
+      "pass27": true,
+      "passStrict": false
+    },
+    {
+      "shift": [
+        0,
+        2,
+        1
+      ],
+      "bass": 33,
+      "target": false,
+      "tough": {
+        "safety": true,
+        "dense": true,
+        "denseFP": true,
+        "quiet": false,
+        "empty": true,
+        "extra": true,
+        "kick": true,
+        "perClass": false,
+        "bass": false
+      },
+      "original": 0.9396492991058306,
+      "broad": 0.9220851023927352,
+      "kit": {
+        "f": 0.8694798822374877,
+        "p": 0.9248434237995825,
+        "r": 0.8203703703703704,
+        "y": 540,
+        "det": 479,
+        "t": 443,
+        "extra": 36,
+        "empty": 5,
+        "strict": 440
+      },
+      "snare": {
+        "f": 0.8486646884272997,
+        "p": 0.89937106918239,
+        "r": 0.8033707865168539,
+        "y": 178,
+        "det": 159,
+        "t": 143,
+        "extra": 16,
+        "empty": 0,
+        "strict": 143
+      },
+      "dense": {
+        "f": 0.6629401900503075,
+        "p": 0.8837555886736215,
+        "r": 0.5304114490161002,
+        "y": 1118,
+        "det": 671,
+        "t": 593,
+        "extra": 78,
+        "empty": 17,
+        "strict": 581
+      },
+      "mix": {
+        "f": 0.6110909749909388,
+        "p": 0.9016042780748663,
+        "r": 0.4621710526315789,
+        "y": 3648,
+        "det": 1870,
+        "t": 1686,
+        "extra": 184,
+        "empty": 29,
+        "strict": 1628
+      },
+      "ghost": 71,
+      "safety": {
+        "first": true,
+        "broad": true,
+        "kit": true,
+        "snareP": true,
+        "snareR": true,
+        "dense": true,
+        "denseR": true,
+        "denseFP": true,
+        "ghost": true,
+        "drumless": true,
+        "additional": true,
+        "early": true,
+        "instruments": true,
+        "negatives": true
+      },
+      "pass": true,
+      "pass27": true,
+      "passStrict": false
+    },
+    {
+      "shift": [
+        0,
+        2,
+        2
+      ],
+      "bass": 33,
+      "target": false,
+      "tough": {
+        "safety": true,
+        "dense": true,
+        "denseFP": true,
+        "quiet": false,
+        "empty": true,
+        "extra": true,
+        "kick": true,
+        "perClass": false,
+        "bass": false
+      },
+      "original": 0.9402449405795975,
+      "broad": 0.9198336724304618,
+      "kit": {
+        "f": 0.8694798822374877,
+        "p": 0.9248434237995825,
+        "r": 0.8203703703703704,
+        "y": 540,
+        "det": 479,
+        "t": 443,
+        "extra": 36,
+        "empty": 5,
+        "strict": 440
+      },
+      "snare": {
+        "f": 0.8486646884272997,
+        "p": 0.89937106918239,
+        "r": 0.8033707865168539,
+        "y": 178,
+        "det": 159,
+        "t": 143,
+        "extra": 16,
+        "empty": 0,
+        "strict": 143
+      },
+      "dense": {
+        "f": 0.6618141097424413,
+        "p": 0.8847305389221557,
+        "r": 0.5286225402504472,
+        "y": 1118,
+        "det": 668,
+        "t": 591,
+        "extra": 77,
+        "empty": 17,
+        "strict": 579
+      },
+      "mix": {
+        "f": 0.6106980961015412,
+        "p": 0.901981788966256,
+        "r": 0.4616228070175439,
+        "y": 3648,
+        "det": 1867,
+        "t": 1684,
+        "extra": 183,
+        "empty": 29,
+        "strict": 1626
+      },
+      "ghost": 71,
+      "safety": {
+        "first": true,
+        "broad": true,
+        "kit": true,
+        "snareP": true,
+        "snareR": true,
+        "dense": true,
+        "denseR": true,
+        "denseFP": true,
+        "ghost": true,
+        "drumless": true,
+        "additional": true,
+        "early": true,
+        "instruments": true,
+        "negatives": true
+      },
+      "pass": true,
+      "pass27": true,
+      "passStrict": false
+    },
+    {
+      "shift": [
+        1,
+        0,
+        0
+      ],
+      "bass": 31,
+      "target": false,
+      "tough": {
+        "safety": true,
+        "dense": true,
+        "denseFP": false,
+        "quiet": true,
+        "empty": true,
+        "extra": false,
+        "kick": true,
+        "perClass": false,
+        "bass": true
+      },
+      "original": 0.9413347852104939,
+      "broad": 0.9229859299602294,
+      "kit": {
+        "f": 0.8675171736997056,
+        "p": 0.9227557411273486,
+        "r": 0.8185185185185185,
+        "y": 540,
+        "det": 479,
+        "t": 442,
+        "extra": 37,
+        "empty": 5,
+        "strict": 439
+      },
+      "snare": {
+        "f": 0.8520710059171598,
+        "p": 0.9,
+        "r": 0.8089887640449438,
+        "y": 178,
+        "det": 160,
+        "t": 144,
+        "extra": 16,
+        "empty": 0,
+        "strict": 144
+      },
+      "dense": {
+        "f": 0.664071190211346,
+        "p": 0.8779411764705882,
+        "r": 0.5339892665474061,
+        "y": 1118,
+        "det": 680,
+        "t": 597,
+        "extra": 83,
+        "empty": 17,
+        "strict": 586
+      },
+      "mix": {
+        "f": 0.6147747747747748,
+        "p": 0.8969505783385909,
+        "r": 0.46765350877192985,
+        "y": 3648,
+        "det": 1902,
+        "t": 1706,
+        "extra": 196,
+        "empty": 28,
+        "strict": 1646
+      },
+      "ghost": 75,
+      "safety": {
+        "first": true,
+        "broad": true,
+        "kit": true,
+        "snareP": true,
+        "snareR": true,
+        "dense": true,
+        "denseR": true,
+        "denseFP": true,
+        "ghost": true,
+        "drumless": true,
+        "additional": true,
+        "early": true,
+        "instruments": true,
+        "negatives": true
+      },
+      "pass": true,
+      "pass27": true,
+      "passStrict": false
+    },
+    {
+      "shift": [
+        1,
+        0,
+        1
+      ],
+      "bass": 31,
+      "target": false,
+      "tough": {
+        "safety": true,
+        "dense": true,
+        "denseFP": false,
+        "quiet": true,
+        "empty": true,
+        "extra": false,
+        "kick": true,
+        "perClass": false,
+        "bass": true
+      },
+      "original": 0.941631763852928,
+      "broad": 0.9229859299602294,
+      "kit": {
+        "f": 0.8683693516699411,
+        "p": 0.9246861924686193,
+        "r": 0.8185185185185185,
+        "y": 540,
+        "det": 478,
+        "t": 442,
+        "extra": 36,
+        "empty": 5,
+        "strict": 439
+      },
+      "snare": {
+        "f": 0.8520710059171598,
+        "p": 0.9,
+        "r": 0.8089887640449438,
+        "y": 178,
+        "det": 160,
+        "t": 144,
+        "extra": 16,
+        "empty": 0,
+        "strict": 144
+      },
+      "dense": {
+        "f": 0.6636971046770601,
+        "p": 0.8790560471976401,
+        "r": 0.5330948121645797,
+        "y": 1118,
+        "det": 678,
+        "t": 596,
+        "extra": 82,
+        "empty": 16,
+        "strict": 585
+      },
+      "mix": {
+        "f": 0.613136051966799,
+        "p": 0.8970432946145723,
+        "r": 0.46573464912280704,
+        "y": 3648,
+        "det": 1894,
+        "t": 1699,
+        "extra": 195,
+        "empty": 28,
+        "strict": 1640
+      },
+      "ghost": 75,
+      "safety": {
+        "first": true,
+        "broad": true,
+        "kit": true,
+        "snareP": true,
+        "snareR": true,
+        "dense": true,
+        "denseR": true,
+        "denseFP": true,
+        "ghost": true,
+        "drumless": true,
+        "additional": true,
+        "early": true,
+        "instruments": true,
+        "negatives": true
+      },
+      "pass": true,
+      "pass27": true,
+      "passStrict": false
+    },
+    {
+      "shift": [
+        1,
+        0,
+        2
+      ],
+      "bass": 31,
+      "target": false,
+      "tough": {
+        "safety": true,
+        "dense": true,
+        "denseFP": true,
+        "quiet": true,
+        "empty": true,
+        "extra": false,
+        "kick": true,
+        "perClass": false,
+        "bass": true
+      },
+      "original": 0.9422274053266948,
+      "broad": 0.9207344999979562,
+      "kit": {
+        "f": 0.8683693516699411,
+        "p": 0.9246861924686193,
+        "r": 0.8185185185185185,
+        "y": 540,
+        "det": 478,
+        "t": 442,
+        "extra": 36,
+        "empty": 5,
+        "strict": 439
+      },
+      "snare": {
+        "f": 0.8520710059171598,
+        "p": 0.9,
+        "r": 0.8089887640449438,
+        "y": 178,
+        "det": 160,
+        "t": 144,
+        "extra": 16,
+        "empty": 0,
+        "strict": 144
+      },
+      "dense": {
+        "f": 0.6625766871165644,
+        "p": 0.88,
+        "r": 0.5313059033989267,
+        "y": 1118,
+        "det": 675,
+        "t": 594,
+        "extra": 81,
+        "empty": 16,
+        "strict": 583
+      },
+      "mix": {
+        "f": 0.6127459830294277,
+        "p": 0.8974087784241143,
+        "r": 0.46518640350877194,
+        "y": 3648,
+        "det": 1891,
+        "t": 1697,
+        "extra": 194,
+        "empty": 28,
+        "strict": 1638
+      },
+      "ghost": 75,
+      "safety": {
+        "first": true,
+        "broad": true,
+        "kit": true,
+        "snareP": true,
+        "snareR": true,
+        "dense": true,
+        "denseR": true,
+        "denseFP": true,
+        "ghost": true,
+        "drumless": true,
+        "additional": true,
+        "early": true,
+        "instruments": true,
+        "negatives": true
+      },
+      "pass": true,
+      "pass27": true,
+      "passStrict": false
+    },
+    {
+      "shift": [
+        1,
+        1,
+        0
+      ],
+      "bass": 31,
+      "target": false,
+      "tough": {
+        "safety": true,
+        "dense": true,
+        "denseFP": true,
+        "quiet": true,
+        "empty": true,
+        "extra": true,
+        "kick": true,
+        "perClass": false,
+        "bass": true
+      },
+      "original": 0.9403462760028066,
+      "broad": 0.9229859299602294,
+      "kit": {
+        "f": 0.8664047151277013,
+        "p": 0.9225941422594143,
+        "r": 0.8166666666666667,
+        "y": 540,
+        "det": 478,
+        "t": 441,
+        "extra": 37,
+        "empty": 5,
+        "strict": 438
+      },
+      "snare": {
+        "f": 0.8486646884272997,
+        "p": 0.89937106918239,
+        "r": 0.8033707865168539,
+        "y": 178,
+        "det": 159,
+        "t": 143,
+        "extra": 16,
+        "empty": 0,
+        "strict": 143
+      },
+      "dense": {
+        "f": 0.6633165829145728,
+        "p": 0.8826151560178306,
+        "r": 0.5313059033989267,
+        "y": 1118,
+        "det": 673,
+        "t": 594,
+        "extra": 79,
+        "empty": 17,
+        "strict": 583
+      },
+      "mix": {
+        "f": 0.6132706563008498,
+        "p": 0.9006903876792353,
+        "r": 0.4649122807017544,
+        "y": 3648,
+        "det": 1883,
+        "t": 1696,
+        "extra": 187,
+        "empty": 28,
+        "strict": 1637
+      },
+      "ghost": 74,
+      "safety": {
+        "first": true,
+        "broad": true,
+        "kit": true,
+        "snareP": true,
+        "snareR": true,
+        "dense": true,
+        "denseR": true,
+        "denseFP": true,
+        "ghost": true,
+        "drumless": true,
+        "additional": true,
+        "early": true,
+        "instruments": true,
+        "negatives": true
+      },
+      "pass": true,
+      "pass27": true,
+      "passStrict": false
+    },
+    {
+      "shift": [
+        1,
+        1,
+        1
+      ],
+      "bass": 31,
+      "target": false,
+      "tough": {
+        "safety": true,
+        "dense": true,
+        "denseFP": true,
+        "quiet": true,
+        "empty": true,
+        "extra": true,
+        "kick": true,
+        "perClass": true,
+        "bass": true
+      },
+      "original": 0.9406432546452407,
+      "broad": 0.9229859299602294,
+      "kit": {
+        "f": 0.8672566371681416,
+        "p": 0.9245283018867925,
+        "r": 0.8166666666666667,
+        "y": 540,
+        "det": 477,
+        "t": 441,
+        "extra": 36,
+        "empty": 5,
+        "strict": 438
+      },
+      "snare": {
+        "f": 0.8486646884272997,
+        "p": 0.89937106918239,
+        "r": 0.8033707865168539,
+        "y": 178,
+        "det": 159,
+        "t": 143,
+        "extra": 16,
+        "empty": 0,
+        "strict": 143
+      },
+      "dense": {
+        "f": 0.6629401900503075,
+        "p": 0.8837555886736215,
+        "r": 0.5304114490161002,
+        "y": 1118,
+        "det": 671,
+        "t": 593,
+        "extra": 78,
+        "empty": 16,
+        "strict": 582
+      },
+      "mix": {
+        "f": 0.6116241173275394,
+        "p": 0.9008,
+        "r": 0.4629934210526316,
+        "y": 3648,
+        "det": 1875,
+        "t": 1689,
+        "extra": 186,
+        "empty": 28,
+        "strict": 1631
+      },
+      "ghost": 74,
+      "safety": {
+        "first": true,
+        "broad": true,
+        "kit": true,
+        "snareP": true,
+        "snareR": true,
+        "dense": true,
+        "denseR": true,
+        "denseFP": true,
+        "ghost": true,
+        "drumless": true,
+        "additional": true,
+        "early": true,
+        "instruments": true,
+        "negatives": true
+      },
+      "pass": true,
+      "pass27": true,
+      "passStrict": true
+    },
+    {
+      "shift": [
+        1,
+        1,
+        2
+      ],
+      "bass": 31,
+      "target": false,
+      "tough": {
+        "safety": true,
+        "dense": true,
+        "denseFP": true,
+        "quiet": true,
+        "empty": true,
+        "extra": true,
+        "kick": true,
+        "perClass": true,
+        "bass": true
+      },
+      "original": 0.9412388961190076,
+      "broad": 0.9207344999979562,
+      "kit": {
+        "f": 0.8672566371681416,
+        "p": 0.9245283018867925,
+        "r": 0.8166666666666667,
+        "y": 540,
+        "det": 477,
+        "t": 441,
+        "extra": 36,
+        "empty": 5,
+        "strict": 438
+      },
+      "snare": {
+        "f": 0.8486646884272997,
+        "p": 0.89937106918239,
+        "r": 0.8033707865168539,
+        "y": 178,
+        "det": 159,
+        "t": 143,
+        "extra": 16,
+        "empty": 0,
+        "strict": 143
+      },
+      "dense": {
+        "f": 0.6618141097424413,
+        "p": 0.8847305389221557,
+        "r": 0.5286225402504472,
+        "y": 1118,
+        "det": 668,
+        "t": 591,
+        "extra": 77,
+        "empty": 16,
+        "strict": 580
+      },
+      "mix": {
+        "f": 0.611231884057971,
+        "p": 0.9011752136752137,
+        "r": 0.4624451754385965,
+        "y": 3648,
+        "det": 1872,
+        "t": 1687,
+        "extra": 185,
+        "empty": 28,
+        "strict": 1629
+      },
+      "ghost": 74,
+      "safety": {
+        "first": true,
+        "broad": true,
+        "kit": true,
+        "snareP": true,
+        "snareR": true,
+        "dense": true,
+        "denseR": true,
+        "denseFP": true,
+        "ghost": true,
+        "drumless": true,
+        "additional": true,
+        "early": true,
+        "instruments": true,
+        "negatives": true
+      },
+      "pass": true,
+      "pass27": true,
+      "passStrict": true
+    },
+    {
+      "shift": [
+        1,
+        2,
+        0
+      ],
+      "bass": 31,
+      "target": false,
+      "tough": {
+        "safety": true,
+        "dense": true,
+        "denseFP": true,
+        "quiet": false,
+        "empty": true,
+        "extra": true,
+        "kick": true,
+        "perClass": false,
+        "bass": true
+      },
+      "original": 0.9393523204633966,
+      "broad": 0.9229859299602294,
+      "kit": {
+        "f": 0.8664047151277013,
+        "p": 0.9225941422594143,
+        "r": 0.8166666666666667,
+        "y": 540,
+        "det": 478,
+        "t": 441,
+        "extra": 37,
+        "empty": 5,
+        "strict": 438
+      },
+      "snare": {
+        "f": 0.8486646884272997,
+        "p": 0.89937106918239,
+        "r": 0.8033707865168539,
+        "y": 178,
+        "det": 159,
+        "t": 143,
+        "extra": 16,
+        "empty": 0,
+        "strict": 143
+      },
+      "dense": {
+        "f": 0.6621923937360179,
+        "p": 0.8835820895522388,
+        "r": 0.5295169946332737,
+        "y": 1118,
+        "det": 670,
+        "t": 592,
+        "extra": 78,
+        "empty": 17,
+        "strict": 581
+      },
+      "mix": {
+        "f": 0.6119267717962661,
+        "p": 0.9031567683253077,
+        "r": 0.46271929824561403,
+        "y": 3648,
+        "det": 1869,
+        "t": 1688,
+        "extra": 181,
+        "empty": 28,
+        "strict": 1629
+      },
+      "ghost": 71,
+      "safety": {
+        "first": true,
+        "broad": true,
+        "kit": true,
+        "snareP": true,
+        "snareR": true,
+        "dense": true,
+        "denseR": true,
+        "denseFP": true,
+        "ghost": true,
+        "drumless": true,
+        "additional": true,
+        "early": true,
+        "instruments": true,
+        "negatives": true
+      },
+      "pass": true,
+      "pass27": true,
+      "passStrict": false
+    },
+    {
+      "shift": [
+        1,
+        2,
+        1
+      ],
+      "bass": 31,
+      "target": false,
+      "tough": {
+        "safety": true,
+        "dense": true,
+        "denseFP": true,
+        "quiet": false,
+        "empty": true,
+        "extra": true,
+        "kick": true,
+        "perClass": true,
+        "bass": true
+      },
+      "original": 0.9396492991058306,
+      "broad": 0.9229859299602294,
+      "kit": {
+        "f": 0.8672566371681416,
+        "p": 0.9245283018867925,
+        "r": 0.8166666666666667,
+        "y": 540,
+        "det": 477,
+        "t": 441,
+        "extra": 36,
+        "empty": 5,
+        "strict": 438
+      },
+      "snare": {
+        "f": 0.8486646884272997,
+        "p": 0.89937106918239,
+        "r": 0.8033707865168539,
+        "y": 178,
+        "det": 159,
+        "t": 143,
+        "extra": 16,
+        "empty": 0,
+        "strict": 143
+      },
+      "dense": {
+        "f": 0.6618141097424413,
+        "p": 0.8847305389221557,
+        "r": 0.5286225402504472,
+        "y": 1118,
+        "det": 668,
+        "t": 591,
+        "extra": 77,
+        "empty": 16,
+        "strict": 580
+      },
+      "mix": {
+        "f": 0.6102740969322926,
+        "p": 0.9032778076303063,
+        "r": 0.4608004385964912,
+        "y": 3648,
+        "det": 1861,
+        "t": 1681,
+        "extra": 180,
+        "empty": 28,
+        "strict": 1623
+      },
+      "ghost": 71,
+      "safety": {
+        "first": true,
+        "broad": true,
+        "kit": true,
+        "snareP": true,
+        "snareR": true,
+        "dense": true,
+        "denseR": true,
+        "denseFP": true,
+        "ghost": true,
+        "drumless": true,
+        "additional": true,
+        "early": true,
+        "instruments": true,
+        "negatives": true
+      },
+      "pass": true,
+      "pass27": true,
+      "passStrict": false
+    },
+    {
+      "shift": [
+        1,
+        2,
+        2
+      ],
+      "bass": 31,
+      "target": false,
+      "tough": {
+        "safety": true,
+        "dense": true,
+        "denseFP": true,
+        "quiet": false,
+        "empty": true,
+        "extra": true,
+        "kick": true,
+        "perClass": true,
+        "bass": true
+      },
+      "original": 0.9402449405795975,
+      "broad": 0.9207344999979562,
+      "kit": {
+        "f": 0.8672566371681416,
+        "p": 0.9245283018867925,
+        "r": 0.8166666666666667,
+        "y": 540,
+        "det": 477,
+        "t": 441,
+        "extra": 36,
+        "empty": 5,
+        "strict": 438
+      },
+      "snare": {
+        "f": 0.8486646884272997,
+        "p": 0.89937106918239,
+        "r": 0.8033707865168539,
+        "y": 178,
+        "det": 159,
+        "t": 143,
+        "extra": 16,
+        "empty": 0,
+        "strict": 143
+      },
+      "dense": {
+        "f": 0.6606842400448683,
+        "p": 0.8857142857142857,
+        "r": 0.5268336314847942,
+        "y": 1118,
+        "det": 665,
+        "t": 589,
+        "extra": 76,
+        "empty": 16,
+        "strict": 578
+      },
+      "mix": {
+        "f": 0.6098801307664367,
+        "p": 0.903659849300323,
+        "r": 0.4602521929824561,
+        "y": 3648,
+        "det": 1858,
+        "t": 1679,
+        "extra": 179,
+        "empty": 28,
+        "strict": 1621
+      },
+      "ghost": 71,
+      "safety": {
+        "first": true,
+        "broad": true,
+        "kit": true,
+        "snareP": true,
+        "snareR": true,
+        "dense": true,
+        "denseR": true,
+        "denseFP": true,
+        "ghost": true,
+        "drumless": true,
+        "additional": true,
+        "early": true,
+        "instruments": true,
+        "negatives": true
+      },
+      "pass": true,
+      "pass27": true,
+      "passStrict": false
+    },
+    {
+      "shift": [
+        2,
+        0,
+        0
+      ],
+      "bass": 30,
+      "target": false,
+      "tough": {
+        "safety": true,
+        "dense": true,
+        "denseFP": false,
+        "quiet": true,
+        "empty": true,
+        "extra": false,
+        "kick": false,
+        "perClass": false,
+        "bass": true
+      },
+      "original": 0.940826763896431,
+      "broad": 0.9229859299602294,
+      "kit": {
+        "f": 0.8619329388560157,
+        "p": 0.9219409282700421,
+        "r": 0.8092592592592592,
+        "y": 540,
+        "det": 474,
+        "t": 437,
+        "extra": 37,
+        "empty": 5,
+        "strict": 434
+      },
+      "snare": {
+        "f": 0.8520710059171598,
+        "p": 0.9,
+        "r": 0.8089887640449438,
+        "y": 178,
+        "det": 160,
+        "t": 144,
+        "extra": 16,
+        "empty": 0,
+        "strict": 144
+      },
+      "dense": {
+        "f": 0.6636971046770601,
+        "p": 0.8790560471976401,
+        "r": 0.5330948121645797,
+        "y": 1118,
+        "det": 678,
+        "t": 596,
+        "extra": 82,
+        "empty": 17,
+        "strict": 585
+      },
+      "mix": {
+        "f": 0.6133862529316255,
+        "p": 0.8970976253298153,
+        "r": 0.46600877192982454,
+        "y": 3648,
+        "det": 1895,
+        "t": 1700,
+        "extra": 195,
+        "empty": 28,
+        "strict": 1640
+      },
+      "ghost": 75,
+      "safety": {
+        "first": true,
+        "broad": true,
+        "kit": true,
+        "snareP": true,
+        "snareR": true,
+        "dense": true,
+        "denseR": true,
+        "denseFP": true,
+        "ghost": true,
+        "drumless": true,
+        "additional": true,
+        "early": true,
+        "instruments": true,
+        "negatives": true
+      },
+      "pass": true,
+      "pass27": true,
+      "passStrict": false
+    },
+    {
+      "shift": [
+        2,
+        0,
+        1
+      ],
+      "bass": 30,
+      "target": false,
+      "tough": {
+        "safety": true,
+        "dense": true,
+        "denseFP": true,
+        "quiet": true,
+        "empty": true,
+        "extra": false,
+        "kick": false,
+        "perClass": false,
+        "bass": true
+      },
+      "original": 0.9411237425388652,
+      "broad": 0.9229859299602294,
+      "kit": {
+        "f": 0.8627838104639685,
+        "p": 0.9238900634249472,
+        "r": 0.8092592592592592,
+        "y": 540,
+        "det": 473,
+        "t": 437,
+        "extra": 36,
+        "empty": 5,
+        "strict": 434
+      },
+      "snare": {
+        "f": 0.8520710059171598,
+        "p": 0.9,
+        "r": 0.8089887640449438,
+        "y": 178,
+        "det": 160,
+        "t": 144,
+        "extra": 16,
+        "empty": 0,
+        "strict": 144
+      },
+      "dense": {
+        "f": 0.6633221850613155,
+        "p": 0.8801775147928994,
+        "r": 0.5322003577817531,
+        "y": 1118,
+        "det": 676,
+        "t": 595,
+        "extra": 81,
+        "empty": 16,
+        "strict": 584
+      },
+      "mix": {
+        "f": 0.611743450767841,
+        "p": 0.8971913089560148,
+        "r": 0.46408991228070173,
+        "y": 3648,
+        "det": 1887,
+        "t": 1693,
+        "extra": 194,
+        "empty": 28,
+        "strict": 1634
+      },
+      "ghost": 75,
+      "safety": {
+        "first": true,
+        "broad": true,
+        "kit": true,
+        "snareP": true,
+        "snareR": true,
+        "dense": true,
+        "denseR": true,
+        "denseFP": true,
+        "ghost": true,
+        "drumless": true,
+        "additional": true,
+        "early": true,
+        "instruments": true,
+        "negatives": true
+      },
+      "pass": true,
+      "pass27": true,
+      "passStrict": false
+    },
+    {
+      "shift": [
+        2,
+        0,
+        2
+      ],
+      "bass": 30,
+      "target": false,
+      "tough": {
+        "safety": true,
+        "dense": true,
+        "denseFP": true,
+        "quiet": true,
+        "empty": true,
+        "extra": false,
+        "kick": false,
+        "perClass": false,
+        "bass": true
+      },
+      "original": 0.941719384012632,
+      "broad": 0.9207344999979562,
+      "kit": {
+        "f": 0.8627838104639685,
+        "p": 0.9238900634249472,
+        "r": 0.8092592592592592,
+        "y": 540,
+        "det": 473,
+        "t": 437,
+        "extra": 36,
+        "empty": 5,
+        "strict": 434
+      },
+      "snare": {
+        "f": 0.8520710059171598,
+        "p": 0.9,
+        "r": 0.8089887640449438,
+        "y": 178,
+        "det": 160,
+        "t": 144,
+        "extra": 16,
+        "empty": 0,
+        "strict": 144
+      },
+      "dense": {
+        "f": 0.6621998883305416,
+        "p": 0.8811292719167905,
+        "r": 0.5304114490161002,
+        "y": 1118,
+        "det": 673,
+        "t": 593,
+        "extra": 80,
+        "empty": 16,
+        "strict": 582
+      },
+      "mix": {
+        "f": 0.611352133044107,
+        "p": 0.8975583864118896,
+        "r": 0.4635416666666667,
+        "y": 3648,
+        "det": 1884,
+        "t": 1691,
+        "extra": 193,
+        "empty": 28,
+        "strict": 1632
+      },
+      "ghost": 75,
+      "safety": {
+        "first": true,
+        "broad": true,
+        "kit": true,
+        "snareP": true,
+        "snareR": true,
+        "dense": true,
+        "denseR": true,
+        "denseFP": true,
+        "ghost": true,
+        "drumless": true,
+        "additional": true,
+        "early": true,
+        "instruments": true,
+        "negatives": true
+      },
+      "pass": true,
+      "pass27": true,
+      "passStrict": false
+    },
+    {
+      "shift": [
+        2,
+        1,
+        0
+      ],
+      "bass": 30,
+      "target": false,
+      "tough": {
+        "safety": true,
+        "dense": true,
+        "denseFP": true,
+        "quiet": true,
+        "empty": true,
+        "extra": true,
+        "kick": false,
+        "perClass": false,
+        "bass": true
+      },
+      "original": 0.9398382546887438,
+      "broad": 0.9229859299602294,
+      "kit": {
+        "f": 0.8608094768015795,
+        "p": 0.9217758985200846,
+        "r": 0.8074074074074075,
+        "y": 540,
+        "det": 473,
+        "t": 436,
+        "extra": 37,
+        "empty": 5,
+        "strict": 433
+      },
+      "snare": {
+        "f": 0.8486646884272997,
+        "p": 0.89937106918239,
+        "r": 0.8033707865168539,
+        "y": 178,
+        "det": 159,
+        "t": 143,
+        "extra": 16,
+        "empty": 0,
+        "strict": 143
+      },
+      "dense": {
+        "f": 0.6629401900503075,
+        "p": 0.8837555886736215,
+        "r": 0.5304114490161002,
+        "y": 1118,
+        "det": 671,
+        "t": 593,
+        "extra": 78,
+        "empty": 17,
+        "strict": 582
+      },
+      "mix": {
+        "f": 0.611875452570601,
+        "p": 0.9008528784648188,
+        "r": 0.46326754385964913,
+        "y": 3648,
+        "det": 1876,
+        "t": 1690,
+        "extra": 186,
+        "empty": 28,
+        "strict": 1631
+      },
+      "ghost": 74,
+      "safety": {
+        "first": true,
+        "broad": true,
+        "kit": true,
+        "snareP": true,
+        "snareR": true,
+        "dense": true,
+        "denseR": true,
+        "denseFP": true,
+        "ghost": true,
+        "drumless": true,
+        "additional": true,
+        "early": true,
+        "instruments": true,
+        "negatives": true
+      },
+      "pass": true,
+      "pass27": true,
+      "passStrict": false
+    },
+    {
+      "shift": [
+        2,
+        1,
+        1
+      ],
+      "bass": 30,
+      "target": false,
+      "tough": {
+        "safety": true,
+        "dense": true,
+        "denseFP": true,
+        "quiet": true,
+        "empty": true,
+        "extra": true,
+        "kick": false,
+        "perClass": true,
+        "bass": true
+      },
+      "original": 0.940135233331178,
+      "broad": 0.9229859299602294,
+      "kit": {
+        "f": 0.8616600790513834,
+        "p": 0.923728813559322,
+        "r": 0.8074074074074075,
+        "y": 540,
+        "det": 472,
+        "t": 436,
+        "extra": 36,
+        "empty": 5,
+        "strict": 433
+      },
+      "snare": {
+        "f": 0.8486646884272997,
+        "p": 0.89937106918239,
+        "r": 0.8033707865168539,
+        "y": 178,
+        "det": 159,
+        "t": 143,
+        "extra": 16,
+        "empty": 0,
+        "strict": 143
+      },
+      "dense": {
+        "f": 0.6625629546726357,
+        "p": 0.8849028400597907,
+        "r": 0.5295169946332737,
+        "y": 1118,
+        "det": 669,
+        "t": 592,
+        "extra": 77,
+        "empty": 16,
+        "strict": 581
+      },
+      "mix": {
+        "f": 0.6102248005801305,
+        "p": 0.9009635974304069,
+        "r": 0.4613486842105263,
+        "y": 3648,
+        "det": 1868,
+        "t": 1683,
+        "extra": 185,
+        "empty": 28,
+        "strict": 1625
+      },
+      "ghost": 74,
+      "safety": {
+        "first": true,
+        "broad": true,
+        "kit": true,
+        "snareP": true,
+        "snareR": true,
+        "dense": true,
+        "denseR": true,
+        "denseFP": true,
+        "ghost": true,
+        "drumless": true,
+        "additional": true,
+        "early": true,
+        "instruments": true,
+        "negatives": true
+      },
+      "pass": true,
+      "pass27": true,
+      "passStrict": false
+    },
+    {
+      "shift": [
+        2,
+        1,
+        2
+      ],
+      "bass": 30,
+      "target": false,
+      "tough": {
+        "safety": true,
+        "dense": true,
+        "denseFP": true,
+        "quiet": true,
+        "empty": true,
+        "extra": true,
+        "kick": false,
+        "perClass": true,
+        "bass": true
+      },
+      "original": 0.9407308748049448,
+      "broad": 0.9207344999979562,
+      "kit": {
+        "f": 0.8616600790513834,
+        "p": 0.923728813559322,
+        "r": 0.8074074074074075,
+        "y": 540,
+        "det": 472,
+        "t": 436,
+        "extra": 36,
+        "empty": 5,
+        "strict": 433
+      },
+      "snare": {
+        "f": 0.8486646884272997,
+        "p": 0.89937106918239,
+        "r": 0.8033707865168539,
+        "y": 178,
+        "det": 159,
+        "t": 143,
+        "extra": 16,
+        "empty": 0,
+        "strict": 143
+      },
+      "dense": {
+        "f": 0.6614349775784754,
+        "p": 0.8858858858858859,
+        "r": 0.5277280858676208,
+        "y": 1118,
+        "det": 666,
+        "t": 590,
+        "extra": 76,
+        "empty": 16,
+        "strict": 579
+      },
+      "mix": {
+        "f": 0.609831307817885,
+        "p": 0.9013404825737266,
+        "r": 0.4608004385964912,
+        "y": 3648,
+        "det": 1865,
+        "t": 1681,
+        "extra": 184,
+        "empty": 28,
+        "strict": 1623
+      },
+      "ghost": 74,
+      "safety": {
+        "first": true,
+        "broad": true,
+        "kit": true,
+        "snareP": true,
+        "snareR": true,
+        "dense": true,
+        "denseR": true,
+        "denseFP": true,
+        "ghost": true,
+        "drumless": true,
+        "additional": true,
+        "early": true,
+        "instruments": true,
+        "negatives": true
+      },
+      "pass": true,
+      "pass27": true,
+      "passStrict": false
+    },
+    {
+      "shift": [
+        2,
+        2,
+        0
+      ],
+      "bass": 30,
+      "target": false,
+      "tough": {
+        "safety": true,
+        "dense": true,
+        "denseFP": true,
+        "quiet": false,
+        "empty": true,
+        "extra": true,
+        "kick": false,
+        "perClass": false,
+        "bass": true
+      },
+      "original": 0.9388442991493338,
+      "broad": 0.9229859299602294,
+      "kit": {
+        "f": 0.8608094768015795,
+        "p": 0.9217758985200846,
+        "r": 0.8074074074074075,
+        "y": 540,
+        "det": 473,
+        "t": 436,
+        "extra": 37,
+        "empty": 5,
+        "strict": 433
+      },
+      "snare": {
+        "f": 0.8486646884272997,
+        "p": 0.89937106918239,
+        "r": 0.8033707865168539,
+        "y": 178,
+        "det": 159,
+        "t": 143,
+        "extra": 16,
+        "empty": 0,
+        "strict": 143
+      },
+      "dense": {
+        "f": 0.6618141097424413,
+        "p": 0.8847305389221557,
+        "r": 0.5286225402504472,
+        "y": 1118,
+        "det": 668,
+        "t": 591,
+        "extra": 77,
+        "empty": 17,
+        "strict": 580
+      },
+      "mix": {
+        "f": 0.6105263157894737,
+        "p": 0.9033297529538131,
+        "r": 0.4610745614035088,
+        "y": 3648,
+        "det": 1862,
+        "t": 1682,
+        "extra": 180,
+        "empty": 28,
+        "strict": 1623
+      },
+      "ghost": 71,
+      "safety": {
+        "first": true,
+        "broad": true,
+        "kit": true,
+        "snareP": true,
+        "snareR": true,
+        "dense": true,
+        "denseR": true,
+        "denseFP": true,
+        "ghost": true,
+        "drumless": true,
+        "additional": true,
+        "early": true,
+        "instruments": true,
+        "negatives": true
+      },
+      "pass": true,
+      "pass27": true,
+      "passStrict": false
+    },
+    {
+      "shift": [
+        2,
+        2,
+        1
+      ],
+      "bass": 30,
+      "target": false,
+      "tough": {
+        "safety": true,
+        "dense": true,
+        "denseFP": true,
+        "quiet": false,
+        "empty": true,
+        "extra": true,
+        "kick": false,
+        "perClass": true,
+        "bass": true
+      },
+      "original": 0.9391412777917679,
+      "broad": 0.9229859299602294,
+      "kit": {
+        "f": 0.8616600790513834,
+        "p": 0.923728813559322,
+        "r": 0.8074074074074075,
+        "y": 540,
+        "det": 472,
+        "t": 436,
+        "extra": 36,
+        "empty": 5,
+        "strict": 433
+      },
+      "snare": {
+        "f": 0.8486646884272997,
+        "p": 0.89937106918239,
+        "r": 0.8033707865168539,
+        "y": 178,
+        "det": 159,
+        "t": 143,
+        "extra": 16,
+        "empty": 0,
+        "strict": 143
+      },
+      "dense": {
+        "f": 0.6614349775784754,
+        "p": 0.8858858858858859,
+        "r": 0.5277280858676208,
+        "y": 1118,
+        "det": 666,
+        "t": 590,
+        "extra": 76,
+        "empty": 16,
+        "strict": 579
+      },
+      "mix": {
+        "f": 0.608869501999273,
+        "p": 0.9034519956850054,
+        "r": 0.45915570175438597,
+        "y": 3648,
+        "det": 1854,
+        "t": 1675,
+        "extra": 179,
+        "empty": 28,
+        "strict": 1617
+      },
+      "ghost": 71,
+      "safety": {
+        "first": true,
+        "broad": true,
+        "kit": true,
+        "snareP": true,
+        "snareR": true,
+        "dense": true,
+        "denseR": true,
+        "denseFP": true,
+        "ghost": true,
+        "drumless": true,
+        "additional": true,
+        "early": true,
+        "instruments": true,
+        "negatives": true
+      },
+      "pass": true,
+      "pass27": true,
+      "passStrict": false
+    },
+    {
+      "shift": [
+        2,
+        2,
+        2
+      ],
+      "bass": 30,
+      "target": false,
+      "tough": {
+        "safety": true,
+        "dense": true,
+        "denseFP": true,
+        "quiet": false,
+        "empty": true,
+        "extra": true,
+        "kick": false,
+        "perClass": true,
+        "bass": true
+      },
+      "original": 0.9397369192655347,
+      "broad": 0.9207344999979562,
+      "kit": {
+        "f": 0.8616600790513834,
+        "p": 0.923728813559322,
+        "r": 0.8074074074074075,
+        "y": 540,
+        "det": 472,
+        "t": 436,
+        "extra": 36,
+        "empty": 5,
+        "strict": 433
+      },
+      "snare": {
+        "f": 0.8486646884272997,
+        "p": 0.89937106918239,
+        "r": 0.8033707865168539,
+        "y": 178,
+        "det": 159,
+        "t": 143,
+        "extra": 16,
+        "empty": 0,
+        "strict": 143
+      },
+      "dense": {
+        "f": 0.6603032004491859,
+        "p": 0.8868778280542986,
+        "r": 0.5259391771019678,
+        "y": 1118,
+        "det": 663,
+        "t": 588,
+        "extra": 75,
+        "empty": 16,
+        "strict": 577
+      },
+      "mix": {
+        "f": 0.6084742680487362,
+        "p": 0.9038357644516477,
+        "r": 0.45860745614035087,
+        "y": 3648,
+        "det": 1851,
+        "t": 1673,
+        "extra": 178,
+        "empty": 28,
+        "strict": 1615
+      },
+      "ghost": 71,
+      "safety": {
+        "first": true,
+        "broad": true,
+        "kit": true,
+        "snareP": true,
+        "snareR": true,
+        "dense": true,
+        "denseR": true,
+        "denseFP": true,
+        "ghost": true,
+        "drumless": true,
+        "additional": true,
+        "early": true,
+        "instruments": true,
+        "negatives": true
+      },
+      "pass": true,
+      "pass27": true,
+      "passStrict": false
+    }
+  ],
+  "audit": {
+    "q": {
+      "original": 0.9406432546452407,
+      "broad": 0.9229859299602294,
+      "kit": {
+        "f": 0.8672566371681416,
+        "p": 0.9245283018867925,
+        "r": 0.8166666666666667,
+        "y": 540,
+        "det": 477,
+        "t": 441,
+        "extra": 36,
+        "empty": 5,
+        "strict": 438
+      },
+      "snare": {
+        "f": 0.8486646884272997,
+        "p": 0.89937106918239,
+        "r": 0.8033707865168539,
+        "y": 178,
+        "det": 159,
+        "t": 143,
+        "extra": 16,
+        "empty": 0,
+        "strict": 143
+      },
+      "dense": {
+        "f": 0.6629401900503075,
+        "p": 0.8837555886736215,
+        "r": 0.5304114490161002,
+        "y": 1118,
+        "det": 671,
+        "t": 593,
+        "extra": 78,
+        "empty": 16,
+        "strict": 582
+      },
+      "mix": {
+        "f": 0.6116241173275394,
+        "p": 0.9008,
+        "r": 0.4629934210526316,
+        "y": 3648,
+        "det": 1875,
+        "t": 1689,
+        "extra": 186,
+        "empty": 28,
+        "strict": 1631
+      },
+      "ghost": 74,
+      "safety": {
+        "first": true,
+        "broad": true,
+        "kit": true,
+        "snareP": true,
+        "snareR": true,
+        "dense": true,
+        "denseR": true,
+        "denseFP": true,
+        "ghost": true,
+        "drumless": true,
+        "additional": true,
+        "early": true,
+        "instruments": true,
+        "negatives": true
+      },
+      "pass": true
+    },
+    "tough": {
+      "safety": true,
+      "dense": true,
+      "denseFP": true,
+      "quiet": true,
+      "empty": true,
+      "extra": true,
+      "kick": true,
+      "perClass": true,
+      "bass": true
+    },
+    "bass": 31,
+    "pass": true,
+    "target": false,
+    "caps": [
+      [
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        },
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        },
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        }
+      ],
+      [
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        },
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        },
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        }
+      ],
+      [
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        },
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        },
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        }
+      ],
+      [
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        },
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        },
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        }
+      ],
+      [
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        },
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        },
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        }
+      ],
+      [
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        },
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        },
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        }
+      ],
+      [
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        },
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        },
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        }
+      ],
+      [
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        },
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        },
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        }
+      ],
+      [
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        },
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        },
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        }
+      ],
+      [
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        },
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        },
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        }
+      ],
+      [
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        },
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        },
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        }
+      ],
+      [
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        },
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        },
+        {
+          "hits": 0,
+          "empty": 0,
+          "active": 0
+        }
+      ]
+    ]
+  }
+}
