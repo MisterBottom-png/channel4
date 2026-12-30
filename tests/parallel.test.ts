@@ -4,7 +4,7 @@ import {readFileSync as file} from 'node:fs'
 import {accentSignal} from './signals.ts'
 import {binary,dataSteps} from '../src/music/assets.ts'
 import {checksum} from '../src/music/integrity.ts'
-import {overlap} from '../src/music/limits.ts'
+import {overlap,poolSize} from '../src/music/limits.ts'
 import {run} from '../src/music/pass.ts'
 import {listenSteps,prepare,prepareSteps,resumeSteps,OBSERVED} from '../src/prepare.ts'
 
@@ -52,5 +52,17 @@ test('The independent worker prefix accepts the final live or acoustic guide exa
     assert.deepEqual(joined,serial)
     assert.deepEqual(joined,plan)
     assert.equal(joined.tracking.neural,!!proof)
+  }
+})
+
+test('The smallest equal-pass worker pool respects hardware and memory limits',()=>{
+  assert.equal(poolSize(4,3,8),2)
+  assert.equal(poolSize(5,3,8),3)
+  assert.equal(poolSize(1,1,1),1)
+  for(const cap of [1,2,3])for(const cores of [0,1,2,3,4,8])for(let n=1;n<80;n++){
+    const max=Math.min(n,cap,Math.max(1,cores-1)),p=poolSize(n,cap,cores)
+    assert.ok(p>=1&&p<=max)
+    assert.equal(Math.ceil(n/p),Math.ceil(n/max))
+    if(p>1)assert.ok(Math.ceil(n/(p-1))>Math.ceil(n/p))
   }
 })

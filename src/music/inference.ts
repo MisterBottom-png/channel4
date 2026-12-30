@@ -6,6 +6,7 @@ import secondURL from '../../engine/small0-b.bin?url'
 import libraryURL from '../../engine/library.bin?url'
 import manifest from '../../engine/library.json'
 import { frameCount, merge, sliceAudio, windows, type Evidence, type ModelFiles } from './beat-model.ts'
+import { poolSize } from './limits.ts'
 import { binary } from './assets.ts'
 import { readCache, type Entry } from './cache.ts'
 import { cooperate } from './pass.ts'
@@ -28,7 +29,7 @@ async function workerPool(pcm:Float32Array,files:ModelFiles,signal:AbortSignal,p
   const mobile=/iPhone|iPad|Android/i.test(navigator.userAgent)||navigator.maxTouchPoints>1
   const seconds=pcm.length/48000
   const limit=ram&&ram<=2||seconds>600?1:mobile||ram&&ram<=4||seconds>350?2:3
-  const count=Math.max(1,Math.min(limit,offsets.length,(navigator.hardwareConcurrency||2)-1))
+  const count=poolSize(offsets.length,limit,navigator.hardwareConcurrency)
   let next=0,complete=0
   let stop=()=>{}
   if(cost)cost.workers=count

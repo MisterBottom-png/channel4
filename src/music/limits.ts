@@ -51,3 +51,13 @@ export function overlap(seconds:number,cores:number,ram?:number,mobile=false){
   if(mobile||ram!==undefined&&ram<=4)return seconds<=210
   return seconds<=300
 }
+
+/** Each neural window has the same 1,500 frames once a song needs
+ * multiple windows. Use the smallest pool with the same number of
+ * passes. For four windows, two workers avoid a third model allocation
+ * and leave the feature worker a core through both passes. */
+export function poolSize(windows:number,cap:number,cores:number){
+  const limit=Math.max(1,Math.min(windows,cap,(cores||2)-1))
+  const passes=Math.ceil(windows/limit)
+  return Math.ceil(windows/passes)
+}
