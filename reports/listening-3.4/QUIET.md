@@ -99,3 +99,26 @@ Two head transports (re-thresholded control and matched string/dense training) w
 | Both | 92.27 | 89.88 | 82.82 | 57.06 / 46.78 | 35 | 46 | 56.51 | 75 |
 
 These are separate optimized operating points with the same probability calibration procedure, not identical thresholds. Each additional training population changes both exposure and number of optimization steps at 48 epochs. String examples alone can train away the very attacks of interest. Including dense positives restored recall but did not yet preserve the primary scores. In the last row, 17/684 ghost snares matched. The nearly simultaneous string group still caused 19 false kicks. No entry in this table qualifies for admission.
+
+## Matched mixtures and a playable development snapshot
+
+In [paired counterexamples](../../scripts/research/listening/quiet/counter.mjs) I held the interfering hits, tuning, non-drum attacks, room and effect settings fixed and rendered two versions, with and without a particular extra drum. The pair is jointly split, never one half in training and the other in validation. There are 432 training and 144 validation pairs. A ranking term compares proposals nearest to each introduced event on the two mixtures. Peak normalization is applied per render, not per component after mixing. An improvement can therefore also reflect robust handling of dynamics. The analysis is blind to the mixing variables and the training code never imports the test recordings.
+
+The preview uses a single 28-unit tanh network fed by 235 observations. It uses the two extra windows closest to the strike and 30 local level comparisons. Independent per-family cutoffs are 0.57, 0.70 and 0.63 at float32 precision. It takes 7,003 binary bytes or **9,428 serialized bytes** with the integrity digest, JSON and newline. The exact payload digest is `a03ea006ae7d3bc14d883851c74b7ce097a12a5154e22ea31c0b4b5520999dc4`. Its worker path and main-thread fallback both replace the small classifier, using the mathematical detector if the payload fails validation. The project’s default release is kept separate. The [preview builder](../../scripts/research/listening/quiet/preview-build.mjs) verifies the byte budget, 270,291 TypeScript probability comparisons and absence of the old head in its output.
+
+| Development only | Frozen 4,168-byte control | Preview |
+|---|---:|---:|
+| Original macro F | 93.01 | 93.09 |
+| Harder macro F | 90.35 | 90.42 |
+| Single held development kit F | 85.10 | 85.10 |
+| Dense F / R | 33.58 / 22.45 | 65.32 / 53.31 |
+| Dense unmatched calls, all / drumless | 126 / 44 | 111 / 21 |
+| New continuous mixtures F / R | 32.51 / 21.05 | 61.92 / 48.60 |
+| New continuous unmatched, all / drumless | 308 / 135 | 306 / 36 |
+| Ghost snares in that panel | 8 of 684 | 19 of 684 |
+| Independent cello clips, 96 | 124 false calls | 20 false calls |
+| Additional paired mixtures F | 64.47 | 78.10 |
+
+Only 19 ghost notes were recovered in 684 deliberately difficult examples. In the 144 separate pairs the raw score crossed the snare, kick or cymbal threshold within 23 ms on 118/388 weak introduced events, up from 66. At the same instants with those events removed this dropped from 35 to 26 false activations. These are pre-suppression local tests, not one-to-one recognized hits. The newer stress test also shows why the drumless total is insufficient. Its unmatched predictions on positive cases alone rose from 173 to 270, despite a two-call decrease across the complete panel. Treat the preview as an experiment.
+
+For the next training-only contrast, [47 snare and 15 cymbal excitations](../../scripts/research/listening/quiet/excitation.json) from [VCSL](https://github.com/sgossner/VCSL/tree/7f9e4b50cf48d03092cbcb8091c77bc67cd81409) stay on the same side as all other VCSL material (CC0 1.0, single unpitched strikes only). Checking all 648 lab excitations yields 126,161 comparisons across the different folds, maximum 0.905, no duplicates. In each arm, 2,148 additional examples carry the same 15,326 event labels by count. The generator changes the source snare and cymbal waveforms, which can move the measured physical onset within the short window and the set of available proposals. Only the original training kicks and interfering sources are used.

@@ -1,0 +1,382 @@
+{
+  "repo": "sgossner/VCSL",
+  "revision": "7f9e4b50cf48d03092cbcb8091c77bc67cd81409",
+  "fold": "train",
+  "license": "CC0-1.0",
+  "notice": "LICENSE",
+  "licenseGit": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+  "items": [
+    {
+      "path": "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitC_v1_rr1_Mid.wav",
+      "kind": "cymbals",
+      "blob": "3e4a102b031a342c58f59e9985ee6111e31b4077",
+      "bytes": 210708
+    },
+    {
+      "path": "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitC_v2_rr1_Mid.wav",
+      "kind": "cymbals",
+      "blob": "6855f948794d15bbc636996256cab0a14839e6a1",
+      "bytes": 247272
+    },
+    {
+      "path": "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitC_v3_rr1_Mid.wav",
+      "kind": "cymbals",
+      "blob": "01ede5c05d228875c65e1542972f077df5ab2e2a",
+      "bytes": 218792
+    },
+    {
+      "path": "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitC_v4_rr1_Mid.wav",
+      "kind": "cymbals",
+      "blob": "4ff2616487d9b8f38bc623dfcedc9e3b6b9f4af4",
+      "bytes": 266280
+    },
+    {
+      "path": "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitLoose_rr1_Mid.wav",
+      "kind": "cymbals",
+      "blob": "67e3077f486357a757423db004192442429c9d50",
+      "bytes": 488080
+    },
+    {
+      "path": "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitO_rr1_Mid.wav",
+      "kind": "cymbals",
+      "blob": "e55c1c8af186f34aee593b05f621aed9b11915b9",
+      "bytes": 1026612
+    },
+    {
+      "path": "Idiophones/Struck Idiophones/Suspended Cymbal 1/susCymb1_hit_f1.wav",
+      "kind": "cymbals",
+      "blob": "106a43a794c18fc88b4257c2b67a0bbcecf94607",
+      "bytes": 2046894
+    },
+    {
+      "path": "Idiophones/Struck Idiophones/Suspended Cymbal 1/susCymb1_hit_fff1.wav",
+      "kind": "cymbals",
+      "blob": "b073dd7e3a6f871e0d550fc55d829a7158570a45",
+      "bytes": 2285114
+    },
+    {
+      "path": "Idiophones/Struck Idiophones/Suspended Cymbal 1/susCymb1_hit_mp1.wav",
+      "kind": "cymbals",
+      "blob": "1a66cc768a4595533aab424baf00fddfa316cfb9",
+      "bytes": 1981318
+    },
+    {
+      "path": "Idiophones/Struck Idiophones/Suspended Cymbal 1/susCymb1_hit_pp1.wav",
+      "kind": "cymbals",
+      "blob": "c5cf725246c8d8c6550a7f5948d7eeafbcf9c2ea",
+      "bytes": 1844706
+    },
+    {
+      "path": "Idiophones/Struck Idiophones/Suspended Cymbal 2/susCymb2_hit_f1.wav",
+      "kind": "cymbals",
+      "blob": "c999040e42b3e75cbd6fd336e1e0930ea1d20b66",
+      "bytes": 2614206
+    },
+    {
+      "path": "Idiophones/Struck Idiophones/Suspended Cymbal 2/susCymb2_hit_fff1.wav",
+      "kind": "cymbals",
+      "blob": "e9b2a3cd7c380cb2e3a24363ae1a074c2805c5d4",
+      "bytes": 2788526
+    },
+    {
+      "path": "Idiophones/Struck Idiophones/Suspended Cymbal 2/susCymb2_hit_mf1.wav",
+      "kind": "cymbals",
+      "blob": "40f410de10f4e2154f12b0fb356b2ec30b90d686",
+      "bytes": 1869798
+    },
+    {
+      "path": "Idiophones/Struck Idiophones/Suspended Cymbal 2/susCymb2_hit_mp1.wav",
+      "kind": "cymbals",
+      "blob": "52d1542076129aadb4071e17f6c1258c3443456b",
+      "bytes": 1889418
+    },
+    {
+      "path": "Idiophones/Struck Idiophones/Suspended Cymbal 2/susCymb2_hit_pp1.wav",
+      "kind": "cymbals",
+      "blob": "3460fd113ce6020dada092dd0fa388801e952965",
+      "bytes": 1392874
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Legacy Snares/OldSnare/snare_f1.wav",
+      "kind": "snare",
+      "blob": "365a9a0e46a2753be2a7d2f829e928e7ff589f0a",
+      "bytes": 58134
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Legacy Snares/OldSnare/snare_ff1.wav",
+      "kind": "snare",
+      "blob": "4f1ac6ae071654afec73e5237234fd6ec6000d14",
+      "bytes": 68310
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Legacy Snares/OldSnare/snare_mf1.wav",
+      "kind": "snare",
+      "blob": "79ea59e60a52d50fe5f917f20309c3e399edaae5",
+      "bytes": 29990
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Legacy Snares/OldSnare/snare_p1.wav",
+      "kind": "snare",
+      "blob": "6f46ff012341f375194f42567bb8d7a1ccbf54a1",
+      "bytes": 21602
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Legacy Snares/OldSnare/snare_pp1.wav",
+      "kind": "snare",
+      "blob": "481c8a8dc071e1f1b2d1d8b167444493ce6daacd",
+      "bytes": 55138
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Legacy Snares/drum1/snare1_f_rr1.wav",
+      "kind": "snare",
+      "blob": "0150e2c94ad1c83b071944e3cfb286752546c894",
+      "bytes": 193630
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Legacy Snares/drum1/snare1_ff_rr1.wav",
+      "kind": "snare",
+      "blob": "0ef05b426b9a3b66a494311fdd766076335bae66",
+      "bytes": 154912
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Legacy Snares/drum1/snare1_fff_rr1.wav",
+      "kind": "snare",
+      "blob": "e32fe4ca09977a185991e925b1ef306d59d879aa",
+      "bytes": 183946
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Legacy Snares/drum1/snare1_mp_rr1.wav",
+      "kind": "snare",
+      "blob": "38ecdcd8b3dc581f196e7424177d672e38e4bdde",
+      "bytes": 135556
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Legacy Snares/drum1/snare1_p_rr1.wav",
+      "kind": "snare",
+      "blob": "fd64daa50d745c180284ea8cdcd85af764b88326",
+      "bytes": 151690
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Legacy Snares/drum1/snare1_pp_rr1.wav",
+      "kind": "snare",
+      "blob": "3969d26f82db7c114a82da5b35d6ed50baf6dba2",
+      "bytes": 106516
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Legacy Snares/drum1/snare1_ppp_rr1.wav",
+      "kind": "snare",
+      "blob": "ad43ea4f1ff7b45202971541274136a5818dfaea",
+      "bytes": 133402
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Legacy Snares/drum1/snare1_pppp_rr1.wav",
+      "kind": "snare",
+      "blob": "a942f145f2974ed3a81120897aa3ad4438c9d8cc",
+      "bytes": 35536
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Legacy Snares/drum2/snare2_f_rr1.wav",
+      "kind": "snare",
+      "blob": "2846160ea7e09521d46285811701bb1c35d29b9c",
+      "bytes": 158140
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Legacy Snares/drum2/snare2_ff_rr1.wav",
+      "kind": "snare",
+      "blob": "e6c1e95ea1c43b202243945ade61a903994b3773",
+      "bytes": 151690
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Legacy Snares/drum2/snare2_fff_rr1.wav",
+      "kind": "snare",
+      "blob": "2540bbd4938fd3a0936f9e5cc0b4cf67e42aaac2",
+      "bytes": 164590
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Legacy Snares/drum2/snare2_mf_rr1.wav",
+      "kind": "snare",
+      "blob": "ca3637097a347567d9d8e1337a725579d7de4663",
+      "bytes": 112972
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Legacy Snares/drum2/snare2_mp_rr1.wav",
+      "kind": "snare",
+      "blob": "395f9f68cb6b776d6d704fcb1b6ca40f74bdfdd2",
+      "bytes": 100060
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Legacy Snares/drum2/snare2_p_rr1.wav",
+      "kind": "snare",
+      "blob": "98e5306bd836f18f131b0bb5f6c643565e105ccf",
+      "bytes": 112972
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Legacy Snares/drum2/snare2_pp_rr1.wav",
+      "kind": "snare",
+      "blob": "09d6ef01c88d6888105f9fb594eff6f4ddb58d2a",
+      "bytes": 96838
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Legacy Snares/drum2/snare2_ppp_rr1.wav",
+      "kind": "snare",
+      "blob": "9f3db42e01255d037b956d52dea5fc652bece76c",
+      "bytes": 54892
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Legacy Snares/drum2/snare2_pppp_rr1.wav",
+      "kind": "snare",
+      "blob": "0b8596cc9893a9f52dfd9a2cf111e0567dc8c440",
+      "bytes": 45214
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Legacy Snares/drum3_marching/snare3_f_rr1.wav",
+      "kind": "snare",
+      "blob": "186c6ea2555b04b944bdb61a8382e49721822172",
+      "bytes": 151684
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Legacy Snares/drum3_marching/snare3_fff_rr1.wav",
+      "kind": "snare",
+      "blob": "bef8eee65598cf29ca61852e6adcc5c392a4b032",
+      "bytes": 622732
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Legacy Snares/drum3_marching/snare3_mp_rr1.wav",
+      "kind": "snare",
+      "blob": "e812385dac5c4a6a92764f1798e326d4cb1a83e6",
+      "bytes": 112972
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Legacy Snares/drum3_marching/snare3_p_rr1.wav",
+      "kind": "snare",
+      "blob": "6f376e2d206de0f354ee34d98eae3f7fe65d3562",
+      "bytes": 106516
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Legacy Snares/drum3_marching/snare3_pp_rr1.wav",
+      "kind": "snare",
+      "blob": "5fca1277d122545e8cdb83afb5667e03bf4eeaf0",
+      "bytes": 90382
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Legacy Snares/drum3_marching/snare3_ppp_rr1.wav",
+      "kind": "snare",
+      "blob": "547153ddb56e1845bccd7223e999c0d6e0009867",
+      "bytes": 80710
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_HitSN_v3_rr1_Mid.wav",
+      "kind": "snare",
+      "blob": "3dac9ffaeb90b28e98f45b36d52022ddc6415d94",
+      "bytes": 305304
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_HitSN_v5_rr1_Mid.wav",
+      "kind": "snare",
+      "blob": "7439fbcbbce4e29decc5220808799615ce15c22b",
+      "bytes": 240496
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_HitSN_v6_rr1_Mid.wav",
+      "kind": "snare",
+      "blob": "0f88543241a1544b7757fd71e10919216f45e655",
+      "bytes": 240660
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_HitSN_v7_rr1_Mid.wav",
+      "kind": "snare",
+      "blob": "9ee81272009a67d695836c1bd701c4e876fe1102",
+      "bytes": 271480
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_HitSN_v9_rr1_Mid.wav",
+      "kind": "snare",
+      "blob": "f1fc8acba19c7e1262a14bc18b13955f88f23032",
+      "bytes": 294868
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Snare Drum, Modern 2/Snare3M_HitSN_v2_rr1_Mid.wav",
+      "kind": "snare",
+      "blob": "75756059a526bc237109d57013df0967da0478bd",
+      "bytes": 154688
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Snare Drum, Modern 2/Snare3M_HitSN_v3_rr1_Mid.wav",
+      "kind": "snare",
+      "blob": "0f326f49fc106ab1aeb2ffee84ded5f4b6aa254f",
+      "bytes": 167176
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Snare Drum, Modern 2/Snare3M_HitSN_v4_rr1_Mid.wav",
+      "kind": "snare",
+      "blob": "dea875c8cdbf6dc617310c5c91a61c1150085b29",
+      "bytes": 165792
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Snare Drum, Modern 2/Snare3M_HitSN_v5_rr1_Mid.wav",
+      "kind": "snare",
+      "blob": "2396abbaf8e58ffc6cd12bbe23b8659e823573a7",
+      "bytes": 232712
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Snare Drum, Modern 3/Snare4_HitSN_v2_rr1_Mid.wav",
+      "kind": "snare",
+      "blob": "cbda798b8020e8bf2cf2b8a1ca47307483972cb9",
+      "bytes": 153432
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Snare Drum, Modern 3/Snare4_HitSN_v4_rr1_Mid.wav",
+      "kind": "snare",
+      "blob": "5a7e3a763fae4f7d95991845bfd4b5311cac6a13",
+      "bytes": 178720
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Snare Drum, Modern 3/Snare4_HitSN_v5_rr1_Mid.wav",
+      "kind": "snare",
+      "blob": "51c6c86acb59c4d6880a6f462daa24b5b559ffea",
+      "bytes": 177824
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Snare Drum, Rope Tension/Hi/RopeSnare_hi_sn_Main_vl1_rr1.wav",
+      "kind": "snare",
+      "blob": "e43b4c7c93e94fca0b12fa96edb2a3e56e63744c",
+      "bytes": 552596
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Snare Drum, Rope Tension/Hi/RopeSnare_hi_sn_Main_vl2_rr1.wav",
+      "kind": "snare",
+      "blob": "85b5ca4aa4d8afc41ac70556888159906847cafa",
+      "bytes": 511514
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Snare Drum, Rope Tension/Hi/RopeSnare_hi_sn_Main_vl3_rr1.wav",
+      "kind": "snare",
+      "blob": "fd83d80d30acbc11ee83642866c1f7d293bedc63",
+      "bytes": 659012
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Snare Drum, Rope Tension/Hi/RopeSnare_hi_sn_Main_vl4_rr1.wav",
+      "kind": "snare",
+      "blob": "636face9d16c505ef6038bf42035f4cfb57ffe3b",
+      "bytes": 625808
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Snare Drum, Rope Tension/Low/RopeSnare_low_sn_Main_vl1_rr1.wav",
+      "kind": "snare",
+      "blob": "c3dde4bce7dcec7c0c0eaee9e7fa06b6cbbc1ba7",
+      "bytes": 694652
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Snare Drum, Rope Tension/Low/RopeSnare_low_sn_Main_vl2_rr1.wav",
+      "kind": "snare",
+      "blob": "e7ab2c9065b7b6382d99959698c9debbf22fb634",
+      "bytes": 719612
+    },
+    {
+      "path": "Membranophones/Struck Membranophones/Snare Drum, Rope Tension/Low/RopeSnare_low_sn_Main_vl3_rr1.wav",
+      "kind": "snare",
+      "blob": "a915891365c3bed3535ce53de726054d3b042cb4",
+      "bytes": 588662
+    }
+  ]
+}
