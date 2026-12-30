@@ -41,7 +41,7 @@ function fixture(){
 }
 let browser,page
 try{
- browser=await engines[engine].launch({headless:true,timeout:180000,...opts,proxy:{server:'http://127.0.0.1:'+proxy.address().port}})
+ browser=await engines[engine].launch({headless:!process.env.HEADFUL,timeout:180000,...opts,proxy:{server:'http://127.0.0.1:'+proxy.address().port}})
  const c=await browser.newContext({viewport:{width:832,height:514},reducedMotion:'reduce'})
  c.setDefaultTimeout(480000)
  c.on('request',req=>{if(/^(https?|wss?):/i.test(req.url()))calls.push([req.method(),req.resourceType()])})
@@ -76,14 +76,17 @@ try{
    }
  },fault)
  page=await c.newPage()
- page.on('pageerror',e=>faults.push(e.message.slice(0,120)))
+ page.on('pageerror',e=>{faults.push(e.message.slice(0,120));console.log('Error',faults.at(-1))})
  page.on('console',m=>{if(m.type()==='error')faults.push(m.text().slice(0,120))})
- const p=page,click=css=>p.locator(css).click(),shown=css=>p.waitForSelector(css,{state:'visible'})
+ const p=page,click=css=>p.locator(css).click({timeout:90000}),shown=css=>p.waitForSelector(css,{state:'visible'})
  const shot=name=>p.screenshot({path:join(out,name+'.png'),animations:'disabled'})
  const start=Date.now()
  await p.goto(url,{waitUntil:'domcontentloaded'})
  await shown('#start')
+ await p.waitForFunction(()=>document.querySelector('#overlay')?.dataset.type==='error'||document.querySelector('#start')?.getClientRects().length)
+ if(await p.locator('#overlay[data-type="error"]').isVisible())throw Error(await p.locator('#dialog').innerText())
  const home=await p.evaluate(()=>window.cold)
+ console.log('Home in',Date.now()-start,'ms')
  assert.equal(home.initial,0);assert.equal(home.inferences,0)
  await click('#start')
  const pcm=fixture()
@@ -91,7 +94,11 @@ try{
  await p.waitForFunction(()=>document.querySelector('#track-title')?.textContent==='Unseen probe'&&!document.querySelector('#ride').disabled)
  console.log('Cold setup, file scheme',engine)
  await p.keyboard.press('d')
+ console.log('Requested map',await p.evaluate(()=>({waiting:!document.querySelector('#loading').hidden,focus:document.activeElement?.id})))
+ await p.waitForFunction(()=>document.querySelector('#song-plot')||!document.querySelector('#notice').hidden||document.querySelector('#overlay')?.dataset.type==='error')
+ if(!await p.locator('#song-plot').count())throw Error(await p.locator('#notice').innerText())
  await shown('#song-plot')
+ console.log('Chart in',Date.now()-start,'ms',await p.evaluate(()=>window.cold.charts))
  let info=await p.evaluate(()=>window.cold)
  if(!fault){
    assert.equal(info.charts.length,1);assert.equal(info.charts[0].neural,true)
@@ -128,7 +135,7 @@ try{
  save(join(out,'portable.json'),JSON.stringify(result,null,2)+'\n')
  console.log('Portable check passed',result.browser,transport.length)
 }catch(e){
- console.log({calls,faults,transport})
+ console.log({calls,faults,transport,state:await page?.evaluate(()=>({focus:document.activeElement?.id,info:window.cold,loading:document.querySelector('#loading')?.textContent?.trim().slice(0,90),notice:document.querySelector('#notice')?.textContent})).catch(()=>undefined)})
  await page?.screenshot({path:join(out,'problem.png'),timeout:60000}).catch(()=>{})
  throw e
 }finally{

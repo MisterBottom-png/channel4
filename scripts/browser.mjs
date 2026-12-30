@@ -264,10 +264,25 @@ async function check(kind){
       await pick('[data-action="home"]')
       await done()
       console.log(kind,'keyboard/mouse/pause')
+      // Observe from *before* decode. Slow software renderers can outlive
+      // the entire 4.4 s notification while awaiting the setup assertions.
+      await p.evaluate(()=>{
+        window.badFileNotice=new Promise(resolve=>{
+          const el=document.getElementById('notice')
+          const observer=new MutationObserver(()=>{
+            if(!el.hidden&&el.getClientRects().length&&getComputedStyle(el).visibility==='visible'){
+              observer.disconnect()
+              resolve(el.innerText)
+            }
+          })
+          observer.observe(el,{childList:true,attributes:true,subtree:true})
+          setTimeout(()=>{observer.disconnect();resolve('')},60000)
+        })
+      })
       await send(Buffer.from('invalid audio'),'Broken')
       await named('Iron Tide')
       await setup()
-      await shown('#notice')
+      assert.match(await p.evaluate(()=>window.badFileNotice),/couldn.t play.*MP3 or WAV/i)
       // Cancelling a local analysis must leave its choice intact. Choosing
       // another file after Back must prevent stale worker replies.
       await p.setInputFiles('#audio-file','tests/recordings/foundry.mp3')
