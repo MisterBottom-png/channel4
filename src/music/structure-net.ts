@@ -137,7 +137,7 @@ function concat(a:Float32Array,b:Float32Array,n:number){
   }
   return x
 }
-export function* hierarchySteps(model:Encoder,input:Float32Array,format:Format='int8',tile=128){
+export function* hierarchySteps(model:Encoder,input:Float32Array,format:Format='int8',tile=128,decode=true){
   const {layers,hidden:h}=model
   const frames=input.length/model.width
   if(!Number.isInteger(frames)||frames<1||tile<1||tile>256||!Number.isInteger(tile))throw Error('Invalid structural input')
@@ -195,6 +195,6 @@ export function* hierarchySteps(model:Encoder,input:Float32Array,format:Format='
     for(let j=i*7;j<(i+1)*7;j++)roles[j]/=norm
   }
   if(!p.every(Number.isFinite)||!roles.every(Number.isFinite))throw Error('Invalid form prediction')
-  return {p,roles,borders:recoverBorders(p,roles,model.threshold)}
+  return {p,roles,borders:decode?recoverBorders(p,roles,model.threshold):[]}
 }
 export function hierarchy(...params:Parameters<typeof hierarchySteps>){return run(hierarchySteps(...params))}

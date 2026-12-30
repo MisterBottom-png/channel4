@@ -14,7 +14,7 @@ import {run} from '../../../src/music/pass.ts'
 import {descriptorSteps} from '../../../src/music/form-input.ts'
 import {extended} from '../../../src/music/form-context.ts'
 import {attach,cycleSteps,CYCLE} from './cycle-context.ts'
-import {detailSteps,DETAIL} from './detail.ts'
+import {detailSteps,DETAIL} from '../../../src/music/form-detail.ts'
 import {proposals} from '../../../src/music/form-model.ts'
 import {recoverBorders} from '../../../src/music/form-peaks.ts'
 import {intervalSteps} from '../../../src/music/form-intervals.ts'
@@ -147,7 +147,7 @@ if(import.meta.main){
  }
  const code={}
  for(const name of ['scripts/research/listening/hierarchy-held.mjs','scripts/research/listening/hierarchy-predict.mjs',
-   'scripts/research/listening/pack-hierarchy.mjs','scripts/research/listening/cycles-trial.ts','scripts/research/listening/detail.ts',
+   'scripts/research/listening/pack-hierarchy.mjs','scripts/research/listening/cycles-trial.ts','src/music/form-detail.ts','src/music/form-pair.ts',
    'scripts/research/listening/cycle-context.ts','engine/instruments.json','src/music/form-context.ts','src/music/form-peaks.ts',
    'src/music/form-input.ts','src/music/form-intervals.ts','src/music/structure-net.ts','src/music/matrix.ts'])code[name]=sha(file(name))
  const lineage={registry:sha(file(registry)),input:sha(file(before)),control:sha(file(original)),metadata,code}

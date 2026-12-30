@@ -2,11 +2,11 @@ import {mkdirSync,writeFileSync as write,readFileSync as file} from 'node:fs'
 import {join} from 'node:path'
 import {sha,seal} from './inputs.mjs'
 import {roster} from './edges-input.mjs'
-import {detailSteps,DETAIL} from './detail.ts'
+import {detailSteps,DETAIL} from '../../../src/music/form-detail.ts'
 import {run} from '../../../src/music/pass.ts'
 const [root,base,dest,...groups]=process.argv.slice(2)
 mkdirSync(dest,{recursive:true})
-const script=sha(file('scripts/research/listening/detail.ts'))
+const script=sha(file('src/music/form-detail.ts'))
 for(const group of groups){
  const {records,descriptor,rate}=roster(root,base,group)
  const hashes={},times=[]

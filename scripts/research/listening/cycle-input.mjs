@@ -3,7 +3,7 @@ import {join} from 'node:path'
 import {sha,seal,unseal,bytes} from './inputs.mjs'
 import {roster} from './edges-input.mjs'
 import {attach,cycleSteps,CYCLE} from './cycle-context.ts'
-import {DETAIL} from './detail.ts'
+import {DETAIL} from '../../../src/music/form-detail.ts'
 import {run} from '../../../src/music/pass.ts'
 const [root,base,dest,...groups]=process.argv.slice(2)
 mkdirSync(dest,{recursive:true})

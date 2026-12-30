@@ -12,21 +12,12 @@ import {run} from '../../../src/music/pass.ts'
 import {descriptorSteps} from '../../../src/music/form-input.ts'
 import {extended} from '../../../src/music/form-context.ts'
 import {attach,cycleSteps,CYCLE} from './cycle-context.ts'
-import {detailSteps,DETAIL} from './detail.ts'
+import {detailSteps,DETAIL} from '../../../src/music/form-detail.ts'
 import {proposals} from '../../../src/music/form-model.ts'
 import {recoverBorders} from '../../../src/music/form-peaks.ts'
 
-export function input(f,d,w=DETAIL){
- if(!d)return f
- const n=d.length/w
- assert.equal(f.length,n*69)
- const a=new Float32Array(f.length+d.length)
- for(let i=0;i<n;i++){
-   a.set(f.subarray(69*i,69*i+69),(w+69)*i)
-   a.set(d.subarray(w*i,w*i+w),(w+69)*i+69)
- }
- return a
-}
+import {appendDetails} from '../../../src/music/form-pair.ts'
+export const input=(f,d,w=DETAIL)=>d?appendDetails(f,d,w):f
 function drift(expected,actual,stats){
  let maximum=0,total=0
  for(let j=0;j<actual.length;j++){
@@ -109,7 +100,7 @@ if(import.meta.main){
  for(const v of Object.values(change))if(v.n)v.mae=v.total/v.n
  const code={}
  for(const path of ['scripts/research/listening/hierarchy-predict.mjs','scripts/research/listening/pack-hierarchy.mjs',
-   'scripts/research/listening/detail.ts','scripts/research/listening/cycle-context.ts','src/music/form-input.ts','src/music/matrix.ts','src/music/structure-net.ts',
+   'src/music/form-detail.ts','src/music/form-pair.ts','scripts/research/listening/cycle-context.ts','src/music/form-input.ts','src/music/matrix.ts','src/music/structure-net.ts',
    'src/music/form-peaks.ts','src/music/form-context.ts','engine/instruments.json'])code[path]=sha(file(path))
  console.log(id,packed.threshold,change)
  seal(dest,{code,source,model:packed.digest,base:sha(file(src)),width:packed.width,group,offset,change,
