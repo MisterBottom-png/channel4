@@ -10,3 +10,46 @@
 * Hsu et al., [Separate-and-Detect](https://arxiv.org/abs/2608.01093), §3, Tables 3 and 4 and §§5.2–5.3. Onset supervision on the hidden representation is removed at inference. The onset-only auxiliary variant had the best mean F1 in its ablation. The paper also reports degradation on some broadband cymbals and high diffusion cost. Adapt the training-only task to onset versus continued resonance in controlled mixtures. All inference is on a mixed stream. No sampler, neural separation or latent diffusion is shipped.
 * Kumar et al., [Implicit Rate-Constrained Optimization](https://proceedings.mlr.press/v139/kumar21b.html), ICML 2021 §3 and eq. 5. A separate implicit threshold for each false-positive constraint can guide training. [The earlier study](GHOST.md) found that improving one smooth rate could damage another. Recompute the actual counts at fixed thresholds after class suppression and pairing. No surrogate loss licenses a false-positive overrun.
 * [StemGMD, part 1](https://zenodo.org/records/7860223) via the [DataCite record](https://api.datacite.org/dois/10.5281/zenodo.7860223) and [LarsNet documentation](https://github.com/polimi-ispl/larsnet). Zenodo returned 403. The DOI record describes CC BY 4.0, nine canonical instruments, ten sampled kits and ten single-hit velocities between 30 and 127. Multiple renders can share the same source performance. Keep all variants together. Only the documentation informed this work. No MIDI, musical recording, stem or commercial sample set was obtained from this dataset.
+
+## Reproduction before the new fits
+
+[Full panel totals](triple-baseline.json.gz) · [Per-event attribution](triple-baseline-events.json.gz) · [diagnosis](../../scripts/research/listening/triple/diagnosis.mjs) · [capacity tests](../../scripts/research/listening/triple/capacity.test.mjs)
+
+Restored the original JSON line (SHA-256 `c62159836b104b69fe7dd3199ee7384483e8aa369029a4d3c9dbaea12724ae38`). Recomputed **394,302 / 394,302** probabilities exactly, and every event on **1,960** development clips. The 131,434 candidates belong to ten heterogeneous panels, some deliberately matched with each other. These pooled counts locate failure modes. They are not independent performances or a claim about a new instrument.
+
+| Window | Instrument | Targets | Available | With spacing | With cutoffs and spacing | Matched | Recall |
+|---|---|---:|---:|---:|---:|---:|---:|
+| ±50 ms | Kick | 4,684 | 4,678 | 4,678 (99.87%) | 2,831 | 2,830 | 60.42% |
+| | Snare | 5,420 | 5,341 | 5,334 (98.41%) | 2,708 | 2,708 | 49.96% |
+| | Cymbal | 4,575 | 4,565 | 4,564 (99.76%) | 3,576 | 3,576 | 78.16% |
+| ±25 ms | Kick | 4,684 | 4,671 | 4,671 (99.72%) | 2,814 | 2,807 | 59.93% |
+| | Snare | 5,420 | 5,262 | 5,261 (97.07%) | 2,677 | 2,671 | 49.28% |
+| | Cymbal | 4,575 | 4,522 | 4,522 (98.84%) | 3,497 | 3,453 | 75.48% |
+
+The upper bounds are one-to-one assignments with access to the true times. A usable proposal does not imply the drum is audible. For spacing, accept the earliest proposal that fits the next equal-width time interval and is sufficiently far from the last accepted proposal. Exchanging a later first match with the earliest one leaves at least as much room for the rest. The test compares this count to exhaustive subset search at both tolerances and all three minimum spacings. Column six additionally restricts the available proposals to actual class scores at or above the operating point. The final assignment uses the unmodified game's ordering and strength-dependent peak replacement.
+
+For an individual miss we instead ask where its best **local** proposal disappeared. Some targets share the same proposal, so these rows need not equal the differences of the upper bounds.
+
+| ±50 ms | No proposal | Invalid | Below .10 | .10 to cutoff | Suppressed | Used by neighbor | Matched |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Kick | 6 | 0 | 548 | 1,299 | 1 | 0 | 2,830 |
+| Snare | 76 | 0 | 861 | 1,761 | 8 | 6 | 2,708 |
+| Cymbal | 10 | 0 | 331 | 658 | 0 | 0 | 3,576 |
+| 684 quiet snare subset | 27 | 0 | 328 | 251 | 4 | 0 | 74 |
+| Triple kick | 0 | 0 | 30 | 141 | 0 | 0 | 417 |
+| Triple snare | 0 | 0 | 43 | 226 | 0 | 0 | 319 |
+| Triple cymbal | 0 | 0 | 56 | 143 | 0 | 0 | 389 |
+
+On the 684, **579 / 610 (94.92%)** misses had a valid score below cutoff. At ±25 ms the same subset gave 67 missing, 550 below cutoff and 67 matched. Every missed triple drum (639 targets) was below threshold at ±50 ms. Of 588 three-class groups, all 588 admitted one common candidate even accounting for spacing between groups. At ±25 ms, 572 did. Only 123 and 122 respectively had a common proposal with all three scores high enough. Exactly 46 groups had precisely simultaneous target attacks. None happened to fall exactly on a proposal's 5 ms clock tick. Counting complete matches in-window allows three different output times. Counting a same-tick match requires a single shared output instant.
+
+| Controls on the 588 groups | Kick / snare / cymbal | Complete 50 | Same tick 50 | Complete 25 | Same tick 25 |
+|---|---:|---:|---:|---:|---:|
+| Actual 8,568 bytes | 417 / 319 / 389 | 134 | 60 | 131 | 60 |
+| Precompression float | 407 / 331 / 381 | 127 | 59 | 126 | 59 |
+| Precompression INT8 | 413 / 328 / 387 | 132 | 57 | 128 | 57 |
+| Single winner per proposal | 312 / 194 / 218 | 3 | 0 | 3 | 0 |
+| Extra suppression between classes | 255 / 161 / 167 | 0 | 0 | 0 | 0 |
+
+The first two precision controls restore the earlier floating or INT8 networks with the conditional expert and cutoff settings fixed. Compared with the compressed version, these also change the refitted output weights. They are not a pure quantization ablation. The last two controls remove independence in only one step, either logits at a proposal or class peak exclusivity within 25 ms. Preserve independent scoring and peak suppression and concentrate on evidence for an added hit.
+
+Within each clip the event ledger `path` is ordered by drum and then target index. Each row gives the candidate count, best probability in millionths (−1,000,000 for none), passing class bits at that candidate and the stage index in `source.stages`. The groups give the three class-local target indices. The errors field separately pairs extra calls at the same tolerance.
