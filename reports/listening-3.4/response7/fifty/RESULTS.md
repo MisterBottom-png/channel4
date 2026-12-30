@@ -91,3 +91,17 @@ Context removed more incorrect calls overall while recovering fewer complete tri
 The [snare follow-up](../../../../scripts/research/listening/response7/fifty/tail/README.md) held out 188,453 of 942,908 screened training proposals by group, used two disjoint folds to mine hard negatives, then tested three 11,596-byte snare heads. Both ranking methods put a single additional stress-weak target above the strongest adverse proposal in this internal check. Neither gap reached 0.125 logit. [Training table](../../../../scripts/research/listening/response7/fifty/tail/training.csv)
 
 The [bass follow-up](../../../../scripts/research/listening/response7/fifty/bassguard/README.md) held out three training panels. Requiring evidence of bass alongside weak kick evidence ranked 6 of 39 isolated false kicks below all 4,428 genuine candidates, ahead of the direct classifier (3), the extra guard loss (2) and T6 (0). The guard loss appeared much better on the same samples it had just seen during fitting. Only the separate held-out comparison is evidence about its ranking on unfamiliar inputs. These are ranks, not committed changes to detected music events. [Training table](../../../../scripts/research/listening/response7/fifty/bassguard/training.csv)
+
+## Learning the time windows
+
+[Scores](temporal.csv) · [Thresholds](temporal-operating.csv) · [Model bytes and numeric parity](temporal-parity.csv) · [Safety](temporal-gates.csv) · [Triples](temporal-triples.csv) · [Instrument changes](temporal-family.csv) · [Per panel](temporal-panels.csv)
+
+On the original 5,032 clips, letting the model learn the time contrast over eight windows increased new matches from **97 to 201** and removed false calls from **11 to 72**, at the same 46,732 bytes including T6. F1 went from 76.20% to **76.66%**. The cost was fewer complete triples (81 to 75) and fewer triples passing all three omission checks (51 to 48). T6 had 65 complete and 41 confirmed. All values in this paragraph use ±50 ms.
+
+The learned version reached 94.06% original, 92.40% harder and 87.54% kit F1. Dense F1 reached 66.82% with 74 false calls. Snare precision and recall were 90.06% and 81.46%. Stress had 25 drumless and 148 active false calls including 28 kicks near bass. The 74/684 quiet notes did not improve. It passed 27 standard and only 2 stringent threshold settings. Across five exports the largest absolute difference from the independent logit calculation was below 4e-14.
+
+## Mining the difficult errors
+
+[Scores](one-sided.csv) · [Model bytes and parity](one-sided-parity.csv) · [Thresholds](one-sided-operating.csv) · [Safety](one-sided-gates.csv) · [Triples](one-sided-triples.csv) · [Per panel](one-sided-panels.csv)
+
+The snare model trained against rival explanations (tailRivals) recovered **76/684 quiet notes (11.11%)**, two more than T6. It added four matches overall and removed six false calls. The other two snare variants remained at 74. Requiring corroborating bass evidence (bassguard-guard) added 23 matches and removed 34 false calls. False kicks near bass fell only from 31 to 29. None reached the goal of 20. Both experiments used development labels to select operating points. Results on new mixtures are reported [separately](MIXTURES.md).

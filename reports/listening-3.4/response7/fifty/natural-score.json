@@ -1,0 +1,34 @@
+{
+  "input": {
+    "question": "How should an engineer test whether a quiet acoustic strike is audible to an offline detection algorithm using completely unlabelled background recordings?",
+    "text": "General evaluation design only. A test set contains unknown music and a library of independently recorded, isolated percussion transients. An audio onset detector may infer a source from other repetitions in the recording. Every test input is processed as an isolated mixed recording. No annotations for original hits exist. Which interpretation is best supported?",
+    "choices": [
+      {
+        "name": "Paired additions and no-hit controls",
+        "description": "Render the same background at common gain with a target strike present and absent. Require a matched observation when added and no nearby detection in the control. Split repeat from unfamiliar and quiet from normal. Treat changes elsewhere as unidentified."
+      },
+      {
+        "name": "Raw counts",
+        "description": "Compare total detection counts across songs and report a higher number of events as improved recall."
+      },
+      {
+        "name": "Heuristic labels",
+        "description": "Use detector confidence and a tempo grid to infer true hit labels and score the same detector."
+      },
+      {
+        "name": "Mask fixed intervals",
+        "description": "Globally normalize each version separately, shorten crossfades and count any response near the known time."
+      }
+    ]
+  },
+  "response": {
+    "choice": "Paired additions and no-hit controls",
+    "confidence": 1,
+    "probabilities": {
+      "Paired additions and no-hit controls": 1,
+      "Raw counts": 0,
+      "Heuristic labels": 0,
+      "Mask fixed intervals": 0
+    }
+  }
+}

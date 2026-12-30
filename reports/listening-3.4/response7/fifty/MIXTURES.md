@@ -30,3 +30,11 @@ The kick and cymbal controls in the table passed both timing tolerances with pos
 The conditional filter checks whether adding a local snare waveform explains decay energy left after fitting another recurrent attack. It eliminated two distinct errors across 16 training renders. In development, it preserved **all 515 added snares at 84 distinct sites and 627 added cymbals at 100 sites**. No new false call, shifted match or lost reference appeared at either tolerance. Just one distinct snare site qualified for the competing-source comparison, and that was a correct call. The test establishes preservation on this set and gives little information about how often rejections will be right on new recordings.
 
 The conditional check added 13.28 CPU seconds to the 67.32-second waveform scan on 8,088.48 seconds of affected audio. Diagnostic replays and bookkeeping are excluded from these two numbers. The 1.64 ms per audio second for the filter is conditional on a waveform proposal, not a standalone timing estimate for a full song.
+
+### Counting the independent locations
+
+[Event and location counts](neural-development-locations.csv) · [Changed positions in the generated mixtures](neural-development-positions.csv.gz)
+
+The eight versions of each background can repeat the same success or mistake. At ±50 ms the partially shared model's 679 gains came from 99 sites in 66 backgrounds. Its 112 extra false detections came from only 16 sites in 16 backgrounds. Of these calls 96 were near a labelled bass attack. This is a timing association, insufficient to identify the cause.
+
+The kick tail model recovered 59 calls at nine sites and removed two at two sites. The independent snare rejection rule removed 85 at 16 sites. The independent cymbal model recovered 100 at 19 sites. The shared rejection-only control removed 227 at 36 sites. For these four variants no extra or lost calls were observed at either tolerance. The counts measure repeated responses to the same context. Their effective sample size is much smaller than the number of predictions.
