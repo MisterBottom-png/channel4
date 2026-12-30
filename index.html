@@ -83,7 +83,10 @@
               </div>
               <div id="listen-progress"></div>
             </div>
-            <button type="button" id="library" title="Music library (L)" aria-haspopup="dialog" aria-keyshortcuts="L"><svg><use href="#i-list"/></svg>Change song</button>
+            <button type="button" id="library" title="Music library (L)" aria-haspopup="dialog" aria-keyshortcuts="L">
+              <svg aria-hidden="true"><use href="#i-list"/></svg>Music library
+              <span>Browse or import</span><svg aria-hidden="true"><use href="#i-next"/></svg>
+            </button>
           </div>
           <button type="button" class="primary launch" id="ride" aria-busy="true" disabled>
             <svg><use href="#i-play"/></svg><span>Ride</span><svg class="speed-mark"><use href="#i-fast"/></svg>

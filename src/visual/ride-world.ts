@@ -15,6 +15,7 @@ import { wind } from './weather.ts'
 import { Drifters } from './drifters.ts'
 import { AirTrail } from './wake.ts'
 import { Spray } from './spray.ts'
+import { Silhouette } from './silhouette.ts'
 import { Liftoff, flightState } from './liftoff.ts'
 
 const _v = new T.Vector3()
@@ -34,11 +35,12 @@ class Lights {
     }
     this.mat=new T.ShaderMaterial({
       vertexShader:`
-        attribute vec3 details;varying vec3 attr;uniform float px;
+        attribute vec3 details;varying vec3 attr;uniform float px;uniform float displayScale;
         void main(){
           attr=details;
           gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
-          gl_PointSize=max(1.,details.x*px);
+          float floorSize=details.z>2.5?18.:details.z>1.5?12.:0.;
+          gl_PointSize=max(max(1.,floorSize*displayScale),details.x*px);
         }`,
       fragmentShader:`
         varying vec3 attr; uniform float beat;uniform vec3 glint;uniform vec3 surf;
@@ -50,12 +52,15 @@ class Lights {
           vec3 c;
           if(kind>1.5){
             float gem=abs(uv.x)+abs(uv.y);
-            vec3 hue=kind>2.5?vec3(1.,.51,.115):mix(surf,vec3(.3,1.,1.),.36);
-            c=hue+.62*exp(-d*4.8);
-            float mask=1.-smoothstep(.275,.375,gem);
-            float ring=1.-smoothstep(.0,.08,abs(gem-.59));
-            float rays=exp(-abs(uv.x*uv.y)*106.);
-            a*=(mask+.61*exp(-d*3.1)+.72*ring*step(2.5,kind)+rays*.19);
+            float strong=step(2.5,kind);
+            vec3 hue=mix(vec3(.31,.98,1.),vec3(1.,.71,.19),strong);
+            float aa=max(.043,.58*fwidth(gem));
+            float inside=1.-smoothstep(.486-aa,.486+aa,gem);
+            float core=1.-smoothstep(.256-aa,.256+aa,gem);
+            c=mix(vec3(.032,.045,.155),hue,inside);
+            c=mix(c,vec3(1.),core*.9);
+            float boundary=.745-.06*strong;
+            a*=1.-smoothstep(boundary-aa,boundary+aa,gem);
           }else{
             c=mix(surf+.3,vec3(1.,.8,.34),kind);
             c+=exp(-d*5.)+.16*beat;
@@ -65,8 +70,12 @@ class Lights {
         }`,
       uniforms:{...ocean.uniforms,px:{value:40}},transparent:true,depthWrite:false,blending:T.AdditiveBlending
     })
+    // Additive particles may wash out in sunlight. The cue diamonds
+    // need a real dark edge, while sharing the same live uniforms.
+    const cues=new T.ShaderMaterial({vertexShader:this.mat.vertexShader,fragmentShader:this.mat.fragmentShader,
+      uniforms:this.mat.uniforms,transparent:true,depthWrite:false})
     for(const g of [this.geo,this.motes]){
-      const p=new T.Points(g,this.mat)
+      const p=new T.Points(g,g===this.motes?cues:this.mat)
       p.frustumCulled=false
       this.group.add(p)
     }
@@ -84,7 +93,7 @@ class Lights {
         life:.29+rng()*.49,t:e.at,size:(.032+rng()*.21)*(blast?1.52:1),warm:win||blast?rng():.065})
     }
   }
-  update(r:Ride,frame:View,pixel:number) {
+  update(r:Ride,frame:View,pixel:number,size:number) {
     this.mat.uniforms.px.value=pixel
     const p=this.geo.getAttribute('position'),d=this.geo.getAttribute('details')
     let j=0
@@ -105,9 +114,14 @@ class Lights {
       if(k>=50) break
       const pulse=frame.pulse
       const note=a.beat===null
-      const lift=note?.29+.16*pulse:a.strong?.57:.406
-      l.setXYZ(k,(a.x-r.x)*r.waveScale,a.y*frame.vertical+lift,.015)
-      m.setXYZ(k,(note?.35:a.strong?.99:.55)+.35*pulse,(.66+.33*pulse)*a.opacity,note?.09:a.strong?3:2)
+      const lift=note?.29+.16*pulse:a.strong?.71:.51
+      const x=(a.x-r.x)*r.waveScale
+      // Fade a beat as it passes under the nose. Keep it on the landing
+      // slope if the rider is still airborne above it.
+      const clear=smooth(2.07*size,3.26*size,Math.hypot(x,(a.y-r.y)*frame.vertical))
+      l.setXYZ(k,x,a.y*frame.vertical+lift,.015)
+      m.setXYZ(k,note?.35+.35*pulse:(a.strong?1.02:.58)+.14*pulse,
+        (note?.66+.33*pulse:(.88+.12*pulse)*clear)*a.opacity,note?.09:a.strong?3:2)
       k++
     }
     this.motes.setDrawRange(0,k)
@@ -124,6 +138,7 @@ export class RideWorld {
   private habitat?:World
   fauna=new Fauna(this.ocean)
   liftoff=new Liftoff(this.ocean)
+  private silhouette=new Silhouette()
   drifters=new Drifters(this.ocean)
   wind=wind(this.ocean)
   trail=new AirTrail()
@@ -142,7 +157,7 @@ export class RideWorld {
   constructor(studio:Studio) {
     this.studio=studio
     this.scene.background=new T.Color('#0d1248')
-    this.scene.add(this.sky.group,this.ocean.group,this.liftoff.group,this.fauna.group,this.drifters.group,this.wind,this.trail.group,this.spray.group,this.lights.group)
+    this.scene.add(this.sky.group,this.ocean.group,this.liftoff.group,this.silhouette.mesh,this.fauna.group,this.drifters.group,this.wind,this.trail.group,this.spray.group,this.lights.group)
     this.sky.group.traverse(m=>m.layers.enable(1))
   }
   view(r:Ride,beat:Rhythm,reduced:boolean,dt:number,preview=false):View {
@@ -224,8 +239,8 @@ export class RideWorld {
     this.drifters.update(r,view,camera.position,pix)
     this.wind.visible=!reduced&&(this.ocean.uniforms.wind.value>.065||view.boost>.035)
     if(!reduced)for(const evt of fx)this.lights.add(evt)
-    this.lights.update(r,view,pix)
     const size=1.008+clamp((1.41-studio.ratio)*.65,0,.62)
+    this.lights.update(r,view,pix,size)
     const angle=Math.atan(Math.tan(r.angle)*ys/r.waveScale)
     const trick=r.trickTime<.72 && !r.grounded && !reduced ? clamp(r.trickTime/.72):0
     studio.active.pose({
@@ -235,10 +250,11 @@ export class RideWorld {
     root.position.set(0,r.y*ys+.397*size+.045*Math.sin(r.time*9.3),.15)
     root.rotation.set(-.04,-.069,angle,'ZXY')
     root.scale.setScalar(size)
-    this.liftoff.update(r,view,studio.selected,size)
+    this.liftoff.update(r,view,studio.selected,size,camera,studio.active.helmet)
     this.spray.ride(r,pix,ys,size,reduced)
     this.trail.update(r,view,studio.selected,size)
     this.ocean.reflect(studio.renderer,camera,scene)
+    this.silhouette.update(studio.renderer,camera,studio.active,studio.width,studio.height,size/view.worldPerPixel)
     studio.renderer.render(scene,camera)
   }
   project(x:number,y:number) {

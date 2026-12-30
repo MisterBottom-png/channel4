@@ -1,7 +1,7 @@
 import * as T from 'three'
-import { clamp, smooth } from '../math.ts'
+import { smooth } from '../math.ts'
 import type { Ride } from '../physics.ts'
-import { LIFT_EARLY, LIFT_LATE } from '../scoring.ts'
+import { crestCue, placeBeacon } from './beacon.ts'
 import type { Ocean, View } from './ocean.ts'
 import { cast } from './rider.ts'
 import pin from '../shaders/beacon.frag?raw'
@@ -37,6 +37,9 @@ function feathers(){
 export class Liftoff {
   group=new T.Group()
   private marker:T.Mesh
+  private box={value:new T.Vector4()}
+  private sign={value:new T.Vector4()}
+  private point=new T.Vector3()
   private wing:T.Mesh
   private color={value:new T.Color()}
   private spread={value:0}
@@ -46,13 +49,15 @@ export class Liftoff {
     this.ocean=ocean
     const base={depthWrite:false,transparent:true,side:T.DoubleSide,forceSinglePass:true}
     this.marker=new T.Mesh(new T.PlaneGeometry(1,1),new T.ShaderMaterial({
-      ...base,uniforms:ocean.uniforms,vertexShader:`
-        varying vec2 coord;
+      ...base,depthTest:false,uniforms:{box:this.box,signData:this.sign},vertexShader:`
+        uniform vec4 box;
+        varying vec2 p;
         void main(){
-          coord=uv;
-          gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+          p=vec2(3.2,3.8)*position.xy-vec2(0.,.5);
+          gl_Position=vec4(box.xy+p*box.zw,0.,1.);
         }`,fragmentShader:pin
     }))
+    this.marker.frustumCulled=false
     this.marker.renderOrder=12
     this.wing=new T.Mesh(feathers(),new T.ShaderMaterial({
       ...base,uniforms:{...ocean.uniforms,plumeColor:this.color,spread:this.spread,style:this.style},
@@ -63,32 +68,23 @@ export class Liftoff {
     this.group.add(this.marker,this.wing)
   }
 
-  update(r:Ride,v:View,index:number,size:number){
+  update(r:Ride,v:View,index:number,size:number,camera:T.PerspectiveCamera,helmet:T.Object3D){
     const u=this.ocean.uniforms
-    const next=r.nextLift
-    const left=next?next.time-r.time:Infinity
-    const approach=next&&left<=next.time-next.from+.98&&left>=-LIFT_LATE
-    const early=next&&!r.grounded&&r.lastJump>next.from
-    const visible=approach&&!early&&!r.lifting
-    this.marker.visible=!!visible
-    if(visible){
-      const peak=r.course.arc(next.arc),slope=r.course.arc(next.arc-1)
-      const width=slope.dx*r.waveScale
+    const cue=crestCue(r)
+    this.marker.visible=false
+    if(cue&&cue.phase!=='early'){
+      const peak=r.course.arc(cue.peak.arc),slope=r.course.arc(cue.peak.arc-1)
       const x=(peak.x-r.x)*r.waveScale
-      const strength=smooth(-.98,.19,r.time-next.from)
-      const ready=r.primed?1:r.liftReady?1-smooth(LIFT_EARLY,LIFT_EARLY+.23,left):0
-      u.ramp.value.set(x,width,strength,ready)
-      // Keep the gold chevrons circular as the wave recedes in perspective.
-      const distance=1+2*v.tangent/v.height*((x-v.offset)*Math.sin(v.yaw)*Math.cos(v.pitch)
-        +(v.cameraY-peak.y*v.vertical)*Math.sin(v.pitch))
-      const scale=clamp(v.height*.125,2.68,4.35)*clamp(distance,.92,1.56)
-      this.marker.rotation.set(-v.pitch,-v.yaw,0,'YXZ')
-      // Tuck the marker into the crest once the board itself reaches it.
-      // Keep the remaining signal under the board and on the controls.
-      const show=smooth(1.05,3.8,x)
-      this.marker.position.set(x,peak.y*v.vertical+scale*(.48*show-.064),-.04)
-      this.marker.scale.set(scale*.8*show,scale*show,1)
-      this.marker.visible=show>.02
+      u.ramp.value.set(x,slope.dx*r.waveScale,cue.strength,cue.charge)
+      const w=v.width/v.worldPerPixel,h=v.height/v.worldPerPixel
+      const pt=this.point.set(x,peak.y*v.vertical,0).project(camera)
+      const cx=(1+pt.x)*w*.5,cy=(1-pt.y)*h*.5
+      helmet.getWorldPosition(pt).project(camera)
+      const pos=placeBeacon(w,h,cx,cy,(1+pt.x)*w*.5,(1-pt.y)*h*.5,size/v.worldPerPixel)
+      this.marker.visible=pos.alpha>0
+      this.box.value.set(2*pos.x/w-1,1-2*pos.y/h,2*pos.radius/w,2*pos.radius/h)
+      this.sign.value.set(cue.phase==='ready'?2:cue.phase==='release'?1:0,cue.fill,
+        pos.stem,cue.strength*pos.alpha)
     }else u.ramp.value.set(0,0,0,0)
     this.wing.visible=!v.reduced&&r.lifting
     if(this.wing.visible){

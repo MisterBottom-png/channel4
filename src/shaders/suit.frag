@@ -5,6 +5,7 @@ varying float vFinish;
 uniform float time;
 uniform float pulse;
 uniform float closeup;
+uniform bool maskPass;
 uniform vec3 edge;
 uniform float style;
 
@@ -16,6 +17,10 @@ float band(float x, float center, float width) {
 }
 
 void main() {
+  if(maskPass){
+    gl_FragColor=vec4(1.);
+    return;
+  }
   // Light and tone ramps here are deliberately authored in display space.
   vec3 n=normalize(vN)*(gl_FrontFacing?1.:-1.);
   vec3 v=normalize(mix(vec3(0.,0.,1.),-normalize(vPosition),closeup));
@@ -80,8 +85,8 @@ void main() {
   if(closeup<.5&&(finish<1.5||finish>2.5)){
     float trim=1.-smoothstep(.085,.44,face);
     float fox=1.-step(.45,abs(style-1.));
-    c+=trim*vec3(.11,.24,.31)*(.65+.62*fox);
-    c+=fox*vec3(.052,.073,.085)*max(.0,n.y+.16);
+    c+=trim*vec3(.14,.28,.35)*(.85+.56*fox);
+    c+=fox*vec3(.105,.118,.145)*max(.0,n.y+.23);
   }
   gl_FragColor=vec4(clamp(c,0.,1.),1.);
 }

@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import { strict as assert } from 'node:assert'
 import { PerspectiveCamera, Vector3 } from 'three'
+import { placeBeacon } from '../src/visual/beacon.ts'
 import { frameLane, surfLens } from '../src/visual/camera.ts'
 
 const layouts=[.37,412/851,.65,.95,1.3,1.44,16/9,2,2.4,3.55]
@@ -46,5 +47,26 @@ test('Surface view is closer while showing more of the course on phone and deskt
 test('Reduced motion removes changes in lens from the current, takeoff and song accents',()=>{
   for(const ratio of layouts){
     assert.deepEqual(surfLens(ratio,-.056,-.72,0,true),surfLens(ratio,.058,1.08,1,true))
+  }
+})
+
+test('The crest marker keeps its size and clears the helmet through a late release',()=>{
+  for(const [w,h,unit] of [[392,850,21],[1440,900,40],[844,390,19],[568,320,16],[320,568,17]]){
+    const head=w*.26
+    for(const high of [.32,.45,.56]){
+      const headY=high*h
+      const far=placeBeacon(w,h,w*.85,h*.6,head,headY,unit)
+      assert.ok(far.stem>.9&&far.y<h*.6)
+      assert.equal(far.x,w*.85)
+      assert.equal(placeBeacon(w,h,w+60,h*.6,head,headY,unit).alpha,0)
+      for(let offset=2;offset>=-4;offset-=.1){
+        const p=placeBeacon(w,h,head+unit*offset,headY+unit*2.7,head,headY,unit)
+        assert.equal(p.radius,far.radius)
+        assert.equal(p.alpha,1)
+        assert.ok(p.x-p.radius>=0&&p.x+p.radius<w&&p.y-p.radius>=0)
+        assert.ok(Math.hypot(p.x-head,p.y-headY)>p.radius+1.17*unit,`${w}x${h} ${high} ${offset}`)
+        if(Math.abs(p.x-head)<=p.radius+1.6*unit)assert.equal(p.stem,0)
+      }
+    }
   }
 })

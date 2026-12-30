@@ -5,6 +5,7 @@ uniform sampler2D noiseMap;
 uniform sampler2D reflection;
 uniform sampler2D refraction;
 uniform vec2 screen;
+uniform float displayScale;
 uniform float riderHeight;
 uniform float boost;
 uniform float frequencies[16];
@@ -202,9 +203,22 @@ void main() {
     float band=frequencies[int(mod(floor(world.x*.61),16.))];
     sea+=tip*trail*(.25+.075*beat+.15*band+.24*n2);
     sea+=vec3(.79,.85,.94)*foam*(.84+.37*treble);
-    // Preserve a fine foam edge even when a slope points directly at us.
-    float rim=1.-smoothstep(.034+.39*footprint,.16+.15*spray+.93*footprint,abs(z));
-    sea=mix(sea,mix(vec3(.87,.968,1.),vec3(1.,.945,.84),sunZone),rim*.89);
+    // Compress glare only on the two shoulders of the playable lip.
+    // The thin underside stays in shadow even under the sun's reflection.
+    float px=footprint*max(.91,displayScale);
+    float seam=abs(z)/(.055+.055*spray+px);
+    float rim=1.-smoothstep(.22+.17*strands,.93+.17*spray,seam);
+    float shadowSide=mix(.32,1.,smoothstep(-.32,.19,z));
+    float shoulder=1.-smoothstep(.77,3.34+.85*n1,seam);
+    float luma=dot(sea,vec3(.21,.72,.07));
+    float glare=smoothstep(.33,1.13,luma);
+    float recess=1.-smoothstep(.14,1.82+2.6*px,abs(z));
+    sea/=1.+recess*max(.0,luma-.43)*1.54;
+    sea=mix(sea,deep*.73+vec3(.018,.046,.128),shoulder*shadowSide*(.34+.42*glare));
+    vec3 pearl=mix(vec3(.76,.994,1.),vec3(1.,.977,.86),sunZone*.67);
+    float lace=.44*spray+.28*wash+.28*strands;
+    sea=mix(sea,pearl+vec3(.11,.07,.07)*lace,rim*(.74+.26*lace));
+    sea+=pearl*shoulder*lace*lace*(.28+.18*curl);
     // Gold lives on the actual upslope only. The live crest's current
     // position is shared with the marker, even when the ride speeds up.
     if(ramp.z>.0){
@@ -216,7 +230,8 @@ void main() {
       float stripe=section*ramp.z*mix(.68,1.,ramp.w)*(1.-smoothstep(.0,4.7,abs(z)));
       vec3 amber=mix(vec3(1.,.386,.047),vec3(1.,.854,.233),fleck*.55+.41*beacon);
       sea=mix(sea,amber,clamp(stripe*(.82*veinLight+.45*absorb*fleck+.22*beacon),.0,.95));
-      sea+=vec3(.99,.74,.34)*stripe*(.47*rim+.41*fleck*veinLight+.18*beacon*absorb);
+      sea+=vec3(.99,.74,.34)*stripe*(.29*fleck*veinLight+.15*beacon*absorb);
+      sea=mix(sea,vec3(1.,.88,.41),rim*section*ramp.z);
     }
     float deck=exp(-riderHeight*.77-abs(vSurface.x)*1.12-abs(z)*2.1);
     sea*=1.-deck*.48;

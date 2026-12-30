@@ -113,7 +113,7 @@ export class Ocean {
     atmosphere:{value:new T.Vector4()},vista:{value:new T.Vector4()},skyDetail:{value:1},
     occasion:{value:new T.Vector4()},landmark:{value:new T.Vector3()},
     frequencies:{value:new Float32Array(BANDS.length)},songLine:{value:this.music.skyline},
-    refraction:{value:this.refraction.texture},screen:{value:new T.Vector2()},
+    refraction:{value:this.refraction.texture},screen:{value:new T.Vector2()},displayScale:{value:1},
     noiseMap:{value:noiseTexture()},pixel:{value:1},sunDirection:{value:new T.Vector3()},
     reflection:{value:this.mirror.texture},mirrorView:{value:new T.Matrix4()},profileMap:{value:this.curve},
     routeFrame:{value:new T.Vector3()},profile:{value:new T.Vector4()},frustum:{value:new T.Vector3()},
@@ -287,6 +287,7 @@ export class Ocean {
     const sw=Math.max(16,Math.round(w*k)),sh=Math.max(16,Math.round(h*k))
     if(sw!==subsurface.width||sh!==subsurface.height)subsurface.setSize(sw,sh)
     this.uniforms.screen.value.set(w,h)
+    this.uniforms.displayScale.value=renderer.getPixelRatio()
     const previous=scene.background
     scene.background=null
     renderer.setRenderTarget(subsurface)

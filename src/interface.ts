@@ -12,7 +12,8 @@ import { songs } from './catalog.ts'
 import type { Clip, Track } from './sound.ts'
 import { asTime, clamp } from './math.ts'
 import { average, type Rhythm } from './analysis.ts'
-import { BEST_KEY, LIFT_EARLY, LIFT_LATE, MAX_MULTIPLIER } from './scoring.ts'
+import { BEST_KEY, MAX_MULTIPLIER } from './scoring.ts'
+import { crestCue } from './visual/beacon.ts'
 import { boostTitle, boostGrade, type Ride, type RideEvent } from './physics.ts'
 import { cast } from './visual/rider.ts'
 
@@ -101,8 +102,15 @@ export function paintTrack(track:Track|Clip|undefined,index:number,pending?:stri
     (high-low>7?low+'–'+high:Math.round(summary.bpm))+' BPM'
   const duration=track?.audio.duration??song?.length
   const details=byId('track-details')
-  const info=pending?'Opening song…':[track?.genre??song?.genre,speed,duration&&asTime(duration)].filter(Boolean).join(' · ')
-  details.textContent=details.title=byId('loading-meta').textContent=info
+  const genre=track?.genre??song?.genre
+  const timing=[speed,duration&&asTime(duration)].filter(Boolean).join(' · ')
+  const info=pending?'Opening song…':[genre,timing].filter(Boolean).join(' · ')
+  details.title=byId('loading-meta').textContent=info
+  if(!pending&&genre&&timing){
+    const time=document.createElement('span')
+    time.textContent=timing
+    details.replaceChildren(genre+' ',time)
+  }else details.textContent=info
   button('listen').title='Preview '+title+(chart?' in '+name:'')
   button('listen').setAttribute('aria-label','Preview song, '+title)
 }
@@ -202,10 +210,10 @@ export function settingsPanel(sound:Sound,reduced:boolean,onToggle:(flag:boolean
 export function howTo(back:()=>void) {
   showDialog('help','How to play',
     '<div class="steps">'+
-      '<div>'+icon('list')+'<div><h3>Set up a ride</h3><p>Choose Start ride, then pick a rider and song. Play the cover to preview. Change song opens the library for your own music.</p></div></div>'+
+      '<div>'+icon('list')+'<div><h3>Set up a ride</h3><p>Choose Start ride, then pick a rider and song. Tap the cover to preview. Open Music library to browse songs or load your own.</p></div></div>'+
       '<div>'+icon('dive')+'<div><h3>Dive downhill</h3><p>Hold <kbd>Space</kbd>, the left mouse button, or the screen to dive. Lean into the slope to pick up speed.</p></div></div>'+
       '<div>'+icon('wave')+'<div><h3>Release to glide</h3><p>Let go at the bottom, then dive again at the top of your flight. Land on the downhill face. A precise release and a clean line build speed you can carry into the next wave.</p></div></div>'+
-      '<div>'+icon('spin')+'<div><h3>Gold crest · Liftoff</h3><p>Keep holding through the valley. Let go as the gold crest reaches you. Earn points at takeoff, in the air and on a clean landing. Your chain is safe in flight.</p></div></div>'+
+      '<div>'+icon('spin')+'<div><h3>Gold crest · Liftoff</h3><p>Hold through the valley while the beacon shows two down arrows. Let go when it turns gold and points up. Earn points at takeoff, in the air and on a clean landing. Your chain is safe in flight.</p></div></div>'+
       '<div>'+icon('bolt')+'<div><h3>Beat &amp; flow boosts</h3><p>Press <kbd>Shift</kbd>, right-click or tap the bolt. On a beat, earn Good, Great or Perfect for closer timing. In Flow, boost whenever charged. Both add speed and a trick, then recharge over one wave.</p></div></div>'+
       '<div>'+icon('sound')+'<div><h3>Build a streak</h3><p>Every three clean landings or liftoffs raise your multiplier, up to '+MAX_MULTIPLIER+'×. Carry speed and time releases and boosts to the music for extra points. A rough landing costs speed and resets your streak.</p></div></div>'+
     '</div><p class="fine shortcuts">In Setup, press <kbd>L</kbd> to choose a song or <kbd>B</kbd> to preview a trick.</p>'+
@@ -300,9 +308,7 @@ export function bindHud(track:Track) {
   guide.textContent=''
 }
 function liftPrompt(r:Ride){
-  const next=r.nextLift
-  const ahead=next?next.time-r.time:Infinity
-  const duration=next?Math.min(next.time-next.from,3.8):0
+  const cue=crestCue(r)
   let heading='',detail='',state='',fill=0,label='Dive'
   if(r.lifting||r.time-r.lastLiftLand<1.17){
     state=r.lifting?'flight':'landed'
@@ -311,17 +317,17 @@ function liftPrompt(r:Ride){
     fill=1
   }else if(r.time-r.lastLateLift<.94){
     state='early';heading='Crest passed';detail='Release earlier'
-  }else if(ahead<=duration&&ahead>=-LIFT_LATE){
-    fill=clamp(1-ahead/duration)
-    if(r.primed){
+  }else if(cue?.prompt){
+    fill=cue.fill
+    if(cue.phase==='ready'){
       state='release';heading='Ready';label='Glide';fill=1
-    }else if(r.time>r.lastJump&&r.lastJump>next.from&&r.time-r.lastJump<.85&&!r.grounded){
+    }else if(cue.phase==='early'&&r.time>r.lastJump&&r.time-r.lastJump<.85){
       state='early';heading='Early release';detail='Glide on'
-    }else if(!r.grounded&&r.lastJump>next.from){
+    }else if(cue.phase==='early'){
       liftCue.hidden=true
       diveLabel.textContent='Dive'
       return false
-    }else if(r.liftReady&&ahead<=LIFT_EARLY){
+    }else if(cue.phase==='release'){
       state='release';heading='Release!';fill=1;label='Let go'
     }else{
       state='approach'
@@ -373,7 +379,7 @@ export function paintHud(r:Ride,b:Rhythm,reduced:boolean) {
   let tip=''
   const touch=byId('game').classList.contains('touch')
   if(r.time<6.7 && r.smoothLandings<2) {
-    tip=r.diving?'Release in the valley to glide':!r.grounded?'Dive onto the downhill slope':
+    tip=r.diving?'Release in the valley to glide':!r.grounded?(touch?'Hold to dive downhill':'Hold Space to dive downhill'):
       touch?'Hold the screen to dive':'Hold Space or click to dive'
   } else if(r.time<10.5 && r.boosts===0) tip=flow?
     (touch?'Tap the bolt whenever charged':'Press Shift whenever charged'):
@@ -390,8 +396,10 @@ export function flash(e:RideEvent,x:number,y:number,combo:number,reduced:boolean
   const upper=e.type==='boost'||e.type==='offbeat'
   const w=window.innerWidth,h=window.innerHeight
   const portrait=h>w
-  const high=y<h*.37
-  const aside=high?Math.max(108,.31*w):upper?68:0
+  // Keep the space above the helmet clear for the release icon.
+  const ramp=!liftCue.hidden&&(liftCue.dataset.state==='approach'||liftCue.dataset.state==='release')
+  const high=y<h*.37||ramp
+  const aside=high?Math.max(118,.31*w):upper?68:0
   pivot.style.left=clamp(x+aside,82,w-82)+'px'
   pivot.style.top=clamp(y-(high?-64:upper?48:15),portrait?Math.max(224,.31*h):Math.min(h*.4,137),h*.71)+'px'
   // Several late taps in the same jump occupy one feedback slot.

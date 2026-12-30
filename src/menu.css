@@ -157,7 +157,16 @@
   box-shadow:0 .36em 1.5em #02071d24,inset 0 1px 0 #e7faff08;
 }
 .music-box {padding:.78em;gap:.77em;background:none;border:none;box-shadow:none;border-radius:0}
+#song-info {container-type:inline-size}
 #song-info strong {font-size:1.16em}
+#track-details>span::before {content:' · '}
+#song-info #track-details>span {font-size:inherit}
+@container (max-width:12.25em) {
+  #track-details>span {display:block}
+  #track-details>span::before {content:none}
+  #song-info strong {font-size:1.07em}
+  #track-details {line-height:1.23}
+}
 #song-info span {font-size:.8em}
 #listen {width:3.34em;background:#1f3462}
 #listen img {height:100%;object-fit:cover}
@@ -174,11 +183,16 @@
 #listen:focus-visible,#library:focus-visible {outline-offset:-3px}
 .skip button {width:2.22em;min-width:36px;min-height:37px}
 #library {
-  border-top:1px solid #d5e0ff2a;width:100%;gap:.55em;
-  font-size:.88em;font-weight:580;height:3em;white-space:nowrap;letter-spacing:.007em;
+  width:100%;padding:0 1em;gap:.56em;min-height:44px;height:3.05em;
+  font-size:1em;font-weight:660;white-space:nowrap;
+  border-top:1px solid #85e7ff52;
+  background:linear-gradient(110deg,#32ddff33,#399bfb17),#101d3c;
 }
-#library:hover {background:#ffffff10;color:#fff4b7}
-#library svg {color:var(--blue)}
+#library span {margin-left:auto;font-size:.81em;color:#d4e5ff;font-weight:470}
+#library svg {color:var(--blue);stroke-width:2.3}
+#library svg:last-child {width:1.04em}
+#library:is(:hover,:focus-visible) {background-color:#21476b}
+#library:is(:hover,:focus-visible) span {color:white}
 #ride {font-size:1.24em;min-height:2.98em}
 #ride[aria-busy=true]::before {animation:scanning 1.1s linear infinite}
 @keyframes scanning {from{transform:translateX(-270%) skewX(-11deg)}to{transform:translateX(120%) skewX(-11deg)}}
@@ -214,7 +228,7 @@
   .music-box {padding:.58em .63em;gap:.65em}
   #listen {width:3.2em}
   #song-info span {font-size:.845em}
-  #library {height:max(33px,2.8em)}
+  #library {height:2.8em;min-height:36px}
   #showcase {bottom:5.7%}
   #destination {font-size:14px}
   #ride {min-height:max(40px,2.7em)}
@@ -226,7 +240,7 @@
   .skip button{min-width:31px;min-height:33px}
   .music-box {gap:.46em;padding:.49em}
   #song-info span {font-size:10px}
-  #library {font-size:11.8px}
+  #library {font-size:12px;padding:0 .7em;min-height:33px}
   #destination {display:none}
 }
 @media (max-aspect-ratio:1/1){
@@ -259,9 +273,15 @@
   #destination {font-size:14px}
   #song-info span {font-size:.85em}
   #listen {width:3.16em}
-  #library {min-height:39px}
+  #library {min-height:40px}
   .music-box {padding:.73em;gap:.62em}
   #notice {font-size:14px}
+}
+@media (max-aspect-ratio:1/1) and (min-height:716px) and (min-width:361px) {
+  #listen {width:3.73em}
+  .skip button {width:2.64em;min-width:44px;min-height:44px}
+  .music-box {gap:.56em;padding:.84em .55em .84em .84em}
+  #library {min-height:48px}
 }
 @media (max-aspect-ratio:1/1) and (max-height:715px), (max-aspect-ratio:1/1) and (max-width:360px) {
   #selection,#loading {font-size:clamp(11.5px,1.9svh,14px);gap:1.6svh;bottom:var(--floor)}
@@ -376,7 +396,17 @@
   .veil[data-type=music] .track-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .track-list .track-option{font-size:13px;flex-direction:row;align-items:center;padding:.5em;gap:.1em}
   .track-list .track-option>.cover{border-radius:6px;max-width:31%;aspect-ratio:1.1}
-  .track-list .track-option .record,.track-list .track-option .album-time,.track-list .track-option .high{display:none}
-  .record-meta{padding:0 .57em}
-  .track-list .track-option .record-meta>span{font-size:.78em}
+  .track-list .track-option .record{left:.36em;top:.36em;font-size:12px;box-shadow:0 1px 5px #090b20}
+  .track-list .track-option .album-time{right:auto;left:.79em;top:auto;bottom:.79em;padding:.1em .33em;font-size:11px}
+  .track-list .track-option .high{display:none}
+  .record-meta{padding:0 .1em 0 .58em}
+  .track-list .track-option .record-meta>span{font-size:clamp(10.5px,1.43vw,12px);line-height:1.25}
+}
+@media (orientation:landscape) and (max-height:575px) and (max-width:680px) {
+  .veil[data-type=music] .track-list {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .track-list .track-option>.cover {max-width:27%;aspect-ratio:1.2}
+}
+@media (max-width:320px),(max-height:310px) {
+  #library span {display:none}
+  #library svg:last-child {margin-left:auto}
 }

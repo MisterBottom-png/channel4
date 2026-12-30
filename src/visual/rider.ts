@@ -52,6 +52,7 @@ export class Rider {
   readonly index:number
   readonly root=new T.Group()
   readonly rig:T.Object3D
+  readonly maskPass={value:false}
   private part:Record<string,T.Mesh>={}
   private paint:T.ShaderMaterial
   private scarf:T.ShaderMaterial
@@ -70,6 +71,7 @@ export class Rider {
     this.glass=this.paint.clone()
     this.scarf=this.paint.clone()
     this.scarf.uniforms.wind.value=1
+    for(const mat of [this.paint,this.scarf,this.glass])mat.uniforms.maskPass=this.maskPass
     this.rig.traverse(p=>{
       if(!(p instanceof T.Mesh))return
       const name=p.name.substring(style.name.length)
@@ -83,6 +85,7 @@ export class Rider {
     const data=await new GLTFLoader().loadAsync(cast[index].url)
     return new Rider(index,data.scene.getObjectByName(cast[index].name)!)
   }
+  get helmet(){return this.part.Helmet}
   pose(state:Pose) {
     const {index:i,part:p}=this
     const {time:t,fly,tuck,speed,pulse,hit,pitch,showcase,portrait}=state

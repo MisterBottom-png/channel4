@@ -101,6 +101,9 @@ async function check(kind){
       await visibleControls(['#ride','#library','#listen','#prev','#next','#back','#try-trick',
         ...[0,1,2].map(n=>'.rider[data-index="'+n+'"]')])
       assert.equal(await p.locator('#song-map,#quick').count(),0)
+      assert.equal(await p.getByRole('button',{name:/Music library/i}).isVisible(),true)
+      assert.equal(await p.locator('#library').getAttribute('aria-keyshortcuts'),'L')
+      assert.equal(await p.locator('#track-details').evaluate(e=>e.scrollWidth<=e.clientWidth+1),true,'Keep the duration visible')
     }
     const waiting=async()=>p.waitForFunction(()=>document.querySelector('#overlay[hidden]')&&
       document.querySelector('#loading[hidden]')&&!document.querySelector('#ride').disabled)
@@ -177,6 +180,8 @@ async function check(kind){
       await setup()
       await pick('#library')
       assert.equal(await p.locator('[data-song]').count(),6)
+      await shown('.track-option[aria-pressed=true] .record svg')
+      assert.equal(await p.locator('.track-option .album-time:visible').count(),6)
       assert.equal(await p.locator('[data-song="3"] .scene-name').isVisible(),false,'Compact library must keep scenery labels off the title')
       await snap('library')
       assert.equal(await p.locator('.track-option img.cover').count(),6)

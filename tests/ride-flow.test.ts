@@ -8,6 +8,7 @@ import { airValue, multiplierFor, releaseValue, takeoffValue, MAX_MULTIPLIER } f
 import { rhythm } from '../src/analysis.ts'
 import { terrain } from '../src/terrain.ts'
 import { routeFor } from '../src/visual/route.ts'
+import { crestCue } from '../src/visual/beacon.ts'
 import { Resonance } from '../src/visual/resonance.ts'
 import { simulate, steady } from './helpers.ts'
 
@@ -73,6 +74,37 @@ test('Marked crests require a pumped, timed release and never launch a passive b
   short.advance(12,true)
   short.advance(12.4,false)
   assert.equal(short.liftoffs,0)
+})
+
+test('The crest signal follows real charge, confirmed release, launch and expiry',()=>{
+  const chart=marked()
+  const ride=new Ride(chart),peak=ride.nextLift.time
+  const to=(delta:number,held:boolean)=>{ride.advance(peak+delta,held);return crestCue(ride)}
+  assert.equal(crestCue(ride),undefined)
+  ride.advance(ride.nextLift.from,false)
+  assert.equal(to(-.42,true)?.phase,'hold')
+  assert.equal(to(-.26,true)?.phase,'hold')
+  assert.equal(to(-.23,true)?.phase,'release')
+  assert.equal(to(-.17,false)?.phase,'ready')
+  assert.equal(ride.primed,true)
+  assert.equal(to(.02,false),undefined)
+  assert.equal(ride.lifting,true)
+
+  const late=new Ride(chart)
+  late.advance(peak-.33,true)
+  assert.equal(crestCue(late)?.phase,'hold')
+  late.advance(peak+.19,true)
+  assert.equal(crestCue(late)?.phase,'release')
+  late.advance(peak+.23,true)
+  assert.equal(crestCue(late),undefined)
+  assert.equal(late.liftoffs,0)
+
+  const idle=new Ride(chart)
+  idle.advance(peak,false)
+  // A passive board has already left the wave and cannot be prompted to let go.
+  assert.equal(crestCue(idle)?.phase,'early')
+  idle.advance(peak+.10,true)
+  assert.notEqual(crestCue(idle)?.phase,'release')
 })
 
 test('Flight score, air ticks, separate boosts and landing receipts reconcile at every multiplier',()=>{
