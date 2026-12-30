@@ -1,0 +1,32 @@
+{"bpm":120,"g":4,"mode":"dsp","path":"spectral","bsec":48,"gaplock":null,"det":120,"group":4,"meter":[4,4],"beats":[96,96,96,100],"bars":[24,24,24,100],"ms":1135}
+{"bpm":120,"g":4,"mode":"full","path":"fusion","bsec":48,"gaplock":null,"det":120,"group":4,"meter":[4,4],"beats":[96,96,96,100],"bars":[24,24,24,100],"ms":17220}
+{"bpm":120,"g":4,"rest":true,"mode":"dsp","path":"spectral","bsec":36.92,"gaplock":0,"det":120,"meter":null,"beats":[72,96,72,85.7],"bars":[0,0,18,0],"ms":889}
+{"bpm":120,"g":4,"rest":true,"mode":"full","path":"fusion","bsec":36.92,"gaplock":0,"det":120,"meter":null,"beats":[72,96,72,85.7],"bars":[0,0,18,0],"ms":18526}
+{"bpm":120,"g":5,"mode":"dsp","path":"spectral","bsec":48,"gaplock":null,"det":120,"group":5,"meter":[5,4],"beats":[96,96,96,100],"bars":[20,20,20,100],"ms":254}
+{"bpm":120,"g":5,"mode":"full","path":"fusion","bsec":48,"gaplock":null,"det":120,"group":5,"meter":[5,4],"beats":[96,96,96,100],"bars":[20,20,20,100],"ms":18059}
+{"bpm":120,"g":7,"mode":"dsp","path":"spectral","bsec":48,"gaplock":null,"det":120,"group":7,"meter":[7,4],"beats":[96,96,96,100],"bars":[14,14,14,100],"ms":1105}
+{"bpm":120,"g":7,"mode":"full","path":"fusion","bsec":48,"gaplock":null,"det":120,"group":7,"meter":[7,4],"beats":[96,96,96,100],"bars":[14,14,14,100],"ms":15977}
+{"bpm":48,"g":4,"mode":"dsp","path":"spectral","bsec":48,"gaplock":null,"det":48,"group":4,"meter":[4,4],"beats":[39,39,39,100],"bars":[10,10,10,100],"ms":888}
+{"bpm":48,"g":4,"mode":"full","path":"fusion","bsec":48,"gaplock":null,"det":48,"group":4,"meter":[4,4],"beats":[39,39,39,100],"bars":[10,10,10,100],"ms":12649}
+{"bpm":36,"g":4,"mode":"dsp","path":"spectral","bsec":45.4,"gaplock":null,"det":36,"group":4,"meter":[4,4],"beats":[29,29,29,100],"bars":[8,8,8,100],"ms":543}
+{"bpm":36,"g":4,"mode":"full","path":"fusion","bsec":45.7,"gaplock":null,"det":36,"group":4,"meter":[4,4],"beats":[29,29,29,100],"bars":[8,8,8,100],"ms":10931}
+{"bpm":72,"g":3,"mode":"dsp","path":"spectral","bsec":48,"gaplock":null,"det":72,"group":3,"meter":[3,4],"beats":[58,58,58,100],"bars":[20,20,20,100],"ms":427}
+{"bpm":72,"g":3,"mode":"full","path":"fusion","bsec":48,"gaplock":null,"det":72,"group":3,"meter":[3,4],"beats":[58,58,58,100],"bars":[20,20,20,100],"ms":12616}
+{"bpm":174,"g":4,"mode":"dsp","path":"spectral","bsec":48,"gaplock":null,"det":87,"group":2,"meter":[2,4],"beats":[70,70,139,67],"bars":[35,35,35,100],"ms":459}
+{"bpm":174,"g":4,"mode":"full","path":"fusion","bsec":48,"gaplock":null,"det":87,"group":2,"meter":[2,4],"beats":[70,70,139,67],"bars":[35,35,35,100],"ms":11105}
+{"bpm":0,"g":0,"mode":"dsp","path":"spectral","bsec":0,"gaplock":null,"det":120,"meter":null,"beats":[0,96,0,0],"bars":[0,0,0,null],"ms":357}
+{"bpm":0,"g":0,"mode":"full","path":"spectral","bsec":0,"gaplock":null,"det":120,"meter":null,"beats":[0,96,0,0],"bars":[0,0,0,null],"ms":12880}
+{"bpm":96,"g":3,"mode":"dsp","path":"spectral","bsec":48,"gaplock":null,"det":96,"group":3,"meter":[3,4],"beats":[77,77,77,100],"bars":[26,26,26,100],"ms":559}
+{"bpm":96,"g":3,"mode":"full","path":"fusion","bsec":48,"gaplock":null,"det":96,"group":3,"meter":[3,4],"beats":[77,77,77,100],"bars":[26,26,26,100],"ms":11567}
+{"bpm":160,"g":7,"mode":"dsp","path":"spectral","bsec":48,"gaplock":null,"det":80,"group":3.5,"meter":[7,8],"beats":[64,64,128,66.7],"bars":[18,18,19,97.3],"ms":409}
+{"bpm":160,"g":7,"mode":"full","path":"fusion","bsec":48,"gaplock":null,"det":80,"group":3.5,"meter":[7,8],"beats":[64,64,128,66.7],"bars":[18,18,19,97.3],"ms":12005}
+{"bpm":144,"g":5,"mode":"dsp","path":"spectral","bsec":48,"gaplock":null,"det":144,"group":5,"meter":[5,4],"beats":[115,116,115,99.6],"bars":[23,23,23,100],"ms":442}
+{"bpm":144,"g":5,"mode":"full","path":"fusion","bsec":48,"gaplock":null,"det":144,"group":5,"meter":[5,4],"beats":[115,116,115,99.6],"bars":[23,23,23,100],"ms":11034}
+{"bpm":210,"g":7,"mode":"dsp","path":"spectral","bsec":48,"gaplock":null,"det":105,"group":3.5,"meter":[7,8],"beats":[84,84,168,66.7],"bars":[23,23,24,97.9],"ms":407}
+{"bpm":210,"g":7,"mode":"full","path":"fusion","bsec":48,"gaplock":null,"det":105,"group":3.5,"meter":[7,8],"beats":[84,84,168,66.7],"bars":[23,23,24,97.9],"ms":10598}
+{ amp: 0, n: 1000, match: 1000, center: 0, up: 1000, voiced: 1000 }
+{ amp: 0.15, n: 1000, match: 1000, center: 0, up: 1000, voiced: 1000 }
+{ amp: 0.25, n: 1000, match: 738, center: 49, up: 850, voiced: 1000 }
+{ amp: 0.35, n: 1000, match: 0, center: 1000, up: 0, voiced: 1000 }
+{ amp: 0.45, n: 1000, match: 0, center: 1000, up: 0, voiced: 1000 }
+{ amp: 0.6, n: 1000, match: 0, center: 1000, up: 0, voiced: 1000 }

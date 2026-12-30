@@ -1,0 +1,295 @@
+{
+  "schema": 1,
+  "control": "060b1798a49f043a6ba7b077a31d805cb300a15a",
+  "protocol": "449ad5ee09d2a2747b5859148e7ee652637d9e62160a1c5464a67017f92db9e7",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "arch": "x64",
+    "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+    "dependencies": {
+      "@fontsource-variable/outfit": "6.0.0",
+      "@fontsource/saira": "6.0.1",
+      "three": "0.188.0",
+      "@types/three": "0.188.0",
+      "playwright": "1.62.1",
+      "typescript": "6.0.3",
+      "vite": "8.4.6"
+    }
+  },
+  "origin": "first retained decoded sample",
+  "decoder": "Web Audio 48000, gapless edit, 12000 DSP, 22050 model",
+  "profiles": [
+    "full/cadence",
+    "quick",
+    "full"
+  ],
+  "reference": "Original project production annotations. Known diagnostics.",
+  "tracks": [
+    {
+      "id": "afterglow",
+      "split": "playable",
+      "compressedSHA256": "cddbdd9fe2984dbe1ecb4030836324a633bd191ea6bd9f54649066683c845d8e",
+      "labels": null
+    },
+    {
+      "id": "iron-tide",
+      "split": "playable",
+      "compressedSHA256": "db6a67b1ef857f988a1f927bdf02d3fc5358e9b9f811d60f76680ff9154535a8",
+      "labels": null
+    },
+    {
+      "id": "neon-current",
+      "split": "playable",
+      "compressedSHA256": "91926920fadc58bae212354ee9ddf81af82990438468c0276a0663ac6d26e476",
+      "labels": null
+    },
+    {
+      "id": "paper-skies",
+      "split": "playable",
+      "compressedSHA256": "bd70e7cd9377b3c4f13271974de52ffdc0f090ce688d155240aaad4291a76b18",
+      "labels": null
+    },
+    {
+      "id": "void-signal",
+      "split": "playable",
+      "compressedSHA256": "243cab5ecdc2cd7ef8d947aac7a0e3b1b0cc93cc3d6cb0ca76589abce373ba17",
+      "labels": null
+    },
+    {
+      "id": "wild-horizon",
+      "split": "playable",
+      "compressedSHA256": "4e271307e4ddcb7afd7b6c044030d580786f6b69a1e6decb7c790315a3985ce8",
+      "labels": null
+    },
+    {
+      "id": "acoustic",
+      "split": "stress",
+      "compressedSHA256": "9e28f82b4ad9fa4044e1dcf4e05a2fc423dc0ec65004580158b1e54b98f1d5a0",
+      "labels": null
+    },
+    {
+      "id": "complex",
+      "split": "stress",
+      "compressedSHA256": "d828b63df627f2b6da2f80c55942ca5355338d92a9622fdec49f4d4c381b6f32",
+      "labels": null
+    },
+    {
+      "id": "irregular",
+      "split": "stress",
+      "compressedSHA256": "1f03ca51450feea1a6c0f0a31256f7f61a6fa1149beb595d10cff927b53391b6",
+      "labels": null
+    },
+    {
+      "id": "orchestral",
+      "split": "stress",
+      "compressedSHA256": "f3e2f76af883b1a48aff65bc45cb2fa9f55d96e6751d456ca513bd266a9dc783",
+      "labels": null
+    },
+    {
+      "id": "crossing",
+      "split": "development",
+      "compressedSHA256": "00c43b9fe725f04d0a4d8dd9a68c2ab2a1540a22d897795645a6014de37b5e36",
+      "labels": "0dd7dc178eb35c773a0c5fb24b6efe7af9957ccd85d5c9e14ea129c3c4b22e4f"
+    },
+    {
+      "id": "current",
+      "split": "development",
+      "compressedSHA256": "5821f12655603f9b190fc7439fc8ef50eae10f99b7a906ffea5f3afe359bcb39",
+      "labels": "6d55731f6c4d4f3b1432e751a8df3252cb988fa658dfc82102ac6f5b30ab5085"
+    },
+    {
+      "id": "foundry",
+      "split": "development",
+      "compressedSHA256": "cb52d4163dba58141e24e763a02d67770b8b18cc31d34b79ffa2de8713f7cb64",
+      "labels": "f110e36bafa6002deba4b69420e18052187b30a1a214a6e8f5c6a0be958672bc"
+    },
+    {
+      "id": "haze",
+      "split": "development",
+      "compressedSHA256": "438c58d744f7c1344e45a1d5c9e5af31d96647da01c1a2e21d13eced5e8c6d81",
+      "labels": "8ca39719230658055ac7b93d16a3483c8c8cf5f3c175091e5b46652390e9e3dc"
+    },
+    {
+      "id": "ion",
+      "split": "development",
+      "compressedSHA256": "2484cbd6db7e14c77b509d7d7df9ee0634e3b463d528b1ba642a4e475334381f",
+      "labels": "ba334551bb3a054cffe85d6fa9d5e33a9b31041a68e1cb82dad8eb5b87c63fde"
+    },
+    {
+      "id": "lantern",
+      "split": "development",
+      "compressedSHA256": "3e29f783ab0ad9ce92b284e2055fda3b78ac0bf2d3481a1a1e843c95d70b56d4",
+      "labels": "e1675263133fb6de3f6c78b076ded75d1a12ad68e3511ab10c486ceb5b1a0c9d"
+    },
+    {
+      "id": "azul",
+      "split": "diagnostic",
+      "compressedSHA256": "6278a9e62680c43c809ee6067bb5f22eb64bca1cd6e50fa03e1ab682cbbbffb5",
+      "labels": "aad19b8c0ccfa97862aa6402370ceac14fe3fd04c333299d5f0c250b5c53b275"
+    },
+    {
+      "id": "canopy",
+      "split": "diagnostic",
+      "compressedSHA256": "94d44cfb6ecb58146b3cdefdfad04b18378b7abfd7a21b8cbccb5224adbfe7e0",
+      "labels": "3e41cd2043f9afde2b9765fb2ed9d84ac40c086798af0356d59f85aef12d20ed"
+    },
+    {
+      "id": "clay",
+      "split": "diagnostic",
+      "compressedSHA256": "fb5004553f6a419198b9d55fd8b6d6a1e27b2f7af1bf85046e6cc428a7fcd474",
+      "labels": "e316ff33374f2473f8f8b7f18d32d6b26afa4ccf4fa3e8c7960a261b1c2e284e"
+    },
+    {
+      "id": "ember",
+      "split": "diagnostic",
+      "compressedSHA256": "e010026b393501f107b49a6951d485005d5005803c1d98c969da929517d63be8",
+      "labels": "fa67f9f20a6789f2674e98472ba2dfeb63dd0936731ba3d42a96014e8233b113"
+    },
+    {
+      "id": "parallax",
+      "split": "diagnostic",
+      "compressedSHA256": "241d3a2238b60107595f63b3c31cc15eaf039ea46b56757105d447a0aa9bae4b",
+      "labels": "dc906c45f5aca341d10b20629c4373769004260ce61315be6627a38361eec22f"
+    }
+  ],
+  "inputs": {
+    "engine/beat.c": "6db231c4cf0ca50f969976b68c62aa3a8949a1d08639e36c103292744c4287f7",
+    "engine/beat.wasm": "66bc13cb6c84138bb09c060a8c5fd6e205861fd98d8302f59b8ddfe4101a0430",
+    "engine/export.py": "07f6934c65162f19b501506c7e67b3102e58ef763b341c338c96e7dbffd348a8",
+    "engine/filter.bin": "65387722598d206ba1bd739c79bf8b9821592558b53875d85c5d0abac7079f63",
+    "engine/filter.py": "c5ada063db911f4d0059b053fc554ba939fb3debe51e109ed0ab94d6827e9c46",
+    "engine/library.bin": "8b8c768d19f513b22f2948e667965debda4fd6655f281f18d3bd1ae5fa066871",
+    "engine/library.json": "6becc1b5bdddf3279a2d60409ff7ce0b1b48c4ef436e5c37ee9ec507a9610e98",
+    "engine/library.mjs": "6ccb308342d382864f7ed2a6b9da3ff62a085b02dbdfe0698a4386f0c7ce9447",
+    "engine/small0-a.bin": "f137f5f5aae98ce10bef096e2422848ee550ae26605eec9b121dbdef4bdae2d1",
+    "engine/small0-b.bin": "6f65abdd8e311a517107c485fb1d5cfbd69e7ca2ba569f0980a143708cf8a973",
+    "package-lock.json": "64c14688a5ad6d21ba94517919cf4ecedff10e38325d0959c1d947efee8054f9",
+    "package.json": "c89e87e3ce62d5a3371cfd0a08bdeb652b76ec7ff6026eeac773c53c037668dd",
+    "scripts/benchmark.mjs": "20399400fefa459c76c8a60fec8a524a3e73902f4b98b8aac6e5a3c995ddd9c8",
+    "scripts/benchmark-entry.ts": "7102ad95353e5200cba178f51e3ae270dba69cae3940e482c24cc3c27649df15",
+    "scripts/score.mjs": "03b00c8233824e402fcb3f6be44eb7d3665f056000374638983f941b43ab816e",
+    "scripts/research/cadence.ts": "4f35f776228644c9b7b186350f713ce150d418cca9abf60c81fe17ec7035dde8",
+    "src/analysis.ts": "bfc0582a2ab3c2898c9075b5f6b74b769118addc6acb8a2314d7b1f16561a38a",
+    "src/analyzer.worker.ts": "7fc5dee2aceebbb50286ac353ebd0380d4b10b48644b73cbedc088271734b0e8",
+    "src/audit.ts": "f79d0f764cb5a693708686dab28f6adca86d09114838d1953f06c06176348ec6",
+    "src/beat.worker.ts": "99a9e1a2b5dbbd121132850105889f70fe4f8caba60efab3d92447351349f4f2",
+    "src/catalog.ts": "5d7342adc3f684c6c8530277601a2077ee658e4f38449d6fb670aaa65c9e49c4",
+    "src/course.ts": "dde3bcbc24b26815fdd81c99c02a57d0fe823703e357687362cd237df9b32c57",
+    "src/dynamics.ts": "9fef644ed19c8ce538ba98aa0425b5647637bf491732af4bcd4f81bd23c62898",
+    "src/flow.ts": "f4dc80cb9dc08853abd3f6cf5da32b2794420bd13fc89d0736791c58fac37c17",
+    "src/interface.ts": "ed71df553ce78cb4b2f13c47e2448b2eaef5ffc75f81b6a8003020266049d25f",
+    "src/main.ts": "c5b432625098e73eca754e8c3c9f0b3674d6326a8dbaefd6ebdc26b932029822",
+    "src/math.ts": "a1e8d1925ca49d4a6ef2eaa72c8e4d474415225615990aa8249251c3bc235f29",
+    "src/motion.ts": "65739fde8e4e2929208df2edee735901a957e5f6d2f33eb9d44ae8b93036acc8",
+    "src/output-clock.ts": "96943960c9b6f68214e17df2a6896ab048d6b59a310d09a03cd4c7e7784a52d7",
+    "src/physics.ts": "ed878e9c6fe2f0e6b643bb5b37bd91a8fe453a5d5a4919b4f82f2087410aeb8c",
+    "src/prepare.ts": "1d94c83427afdd90943da309e449453a527fefdd250e5b577cd72c66ae1777fc",
+    "src/ride-log.ts": "250bfbb86ec4da21f902aba1d0dd221ecd4a67517e03ce60abb6dbef64fd87fb",
+    "src/scoring.ts": "b87b998d6353f28b54b1965e390c4cd73e06b53608b0c62f33c7ad98e18898df",
+    "src/song-map.ts": "e735980c9f58ee6d659fcbf194c3f7b2b855dfd0f284347f95a28753513bc44b",
+    "src/song-plot.ts": "8ad4d08093a4dbc07b8503eee7bceee9d2ca4d94af717402f4d0c3ec19bb01f1",
+    "src/sound.ts": "5a5f8f1954ac3ea4d01232323f44fbeda7eea13f27588578d4259322a87a83f9",
+    "src/spectrum.ts": "d59c94c6519c31eaef4fce9284393e6bed1bb0504db54db5992260d2c7494c40",
+    "src/swell.ts": "5a5c3a0e5da9f54fbb51add041adc9ac27fd1b010a502d95ce88a081510cb902",
+    "src/sync-panel.ts": "c239f6b804d5597aed4af9d1cdfad1b57c0ad40d996fecec26e58d1708f3e83f",
+    "src/terrain.ts": "7a20a74af3516f4391a6fdacf7b33cb0cf4a18e9e087dfd5de67121036f5f964",
+    "src/music/beat-model.ts": "b6d1139366f479522db9d3450a1e9940a5a74bd9951246cb02ea5512b8b2504d",
+    "src/music/boundary.json": "199a5da421bcc3f7c186ed4016304ba76705ac77ccd07268c82f8bfb00794a96",
+    "src/music/contested.ts": "2ac92fb0bf34a7454b0180910a1292cd331793f1f9ef525f04f6821593242d67",
+    "src/music/context.ts": "d2dc9469770b5790297c2348f1ff990770b812ab3d2a6f54045f953e41321ef2",
+    "src/music/curves.ts": "d129761ca5a9ec0290ae3ba7c7c0c1db6acae9c5dc7d2cde30e147bb10bcaafe",
+    "src/music/excursion.ts": "809d350ac640d999399de3e7853add485036173929777753dbc26501286cdb25",
+    "src/music/features.ts": "4b7c611ba1cd8a8aa313f4be6eef85239351baf998ca3552b545542e1b50dad7",
+    "src/music/form-input.ts": "43493287871b0a4d0b3789ded63840d796730ac26c6caea11b25c69a1d8cd080",
+    "src/music/form-model.ts": "5a40b083b0b1674ec292f723922e1866a6100eeeda15b045d60963d655d862fb",
+    "src/music/form.ts": "1af71ecbce1f3ea09b46e4deee13609074e3618dbbe08c3e8662076d91e5b54f",
+    "src/music/identity.ts": "a6543da798c194c7251a658beffc1125a345cc6467ef6d7396849b210de90091",
+    "src/music/inference.ts": "67e5217e5236b8730489f858625c8649405e9f37e97bdc3ecee00bbc1b2bb9e7",
+    "src/music/infill.ts": "00e4b334d25b686530d548eca729422475c9dc7e47747fdb0d844585a06d4e04",
+    "src/music/input.ts": "fe7c76b8ccb8559d828e81f6b5586243b1b8ac4ccb2d257d2bfb1eb3cbd2a2d3",
+    "src/music/level.ts": "a4113b9abe365a67aad27cb8577b0953ba0dfab1104e4d9a2e613f695854d648",
+    "src/music/locking.ts": "b258bcb87cdfa318ed0e450f0245c5dee98f3c8e78491b7a51382e136eb638db",
+    "src/music/measure.ts": "66154317ad08a96b6ec7ed116bc085ba1a5c278c0e803f96b76842fea3f1e0f9",
+    "src/music/mel.ts": "3ef2bbbc17e768da1da9155bbbf0b8343dac4185fb70fb59f83d4301c8b8984c",
+    "src/music/mp3.ts": "d9f13c1771af94c976ca818d5ca91470dbf08ef930bb88c42a0b96a50a10da11",
+    "src/music/pulse.ts": "87d57d781b22cab78b5b2f991ee1a52747075e56bcef8539c44c190bc7cf702b",
+    "src/music/recurrence.ts": "bcc4184c4218d7a453d3c2b5b21492b7c230a84d0d51e1fc92d70b34ece8a40d",
+    "src/music/structure.ts": "40a41fb998098cd3c9631771c830ae33f9ee0c923ff7ff8738ee8047cf6b77bb",
+    "src/music/timing.ts": "120d75f7c5ca77fbbbd50745a4cdd78a4edcbb802804c63acd36695f50a2be6e",
+    "src/music/tracker.ts": "141c6909ede65e9ebdfcee5cb9cfd8203cfc10da488fde700839f0144d895f10",
+    "tests/holdout.sha256": "5e8dcb103d237772cd6301a554efa1733349aa0b99df57b6614ac08945e2fd06",
+    "tests/measurement.sha256": "656ae695341419ef1ba87bf798006ce6ac5fe69300e71ee6bd84bc42d0532ee4",
+    "tests/pipeline.sha256": "739eb4f4299d15d6df20c491dc1402451af937c28bbb0349044b47808796a564",
+    "tests/reference.sha256": "3abc5219747936aedfaec01f14338477bc4c16eb18e555f41738e183648ad88b",
+    "tests/research-snapshots.sha256": "365aa2eb5e7b6d540c4fe25aa399477d242d2c05b3de395bf66369fbc25ee9ec"
+  },
+  "units": "seconds",
+  "tolerances": {
+    "pulse": [
+      0.07,
+      0.03
+    ],
+    "sharp": 0.05,
+    "boundary": [
+      0.5,
+      3
+    ],
+    "trim": 5,
+    "cue": 0.25,
+    "rider": 0.15,
+    "crest": 0.07
+  },
+  "controls": {
+    "development": [
+      113,
+      160
+    ],
+    "training": [
+      401,
+      496
+    ],
+    "validation": [
+      601,
+      632
+    ],
+    "reserved": [
+      2003,
+      2066
+    ]
+  },
+  "tasks": [
+    "beat",
+    "bar",
+    "level",
+    "free",
+    "meter",
+    "contour",
+    "layers",
+    "harmony",
+    "form",
+    "salience",
+    "ride",
+    "resources",
+    "offline"
+  ],
+  "external": {
+    "WTC": {
+      "scored": 38,
+      "contour": 39
+    },
+    "quartet": 16,
+    "sonata": 20,
+    "jazz": 2,
+    "shortMeter": 6,
+    "newRecordings": 0
+  },
+  "gates": {
+    "beatLoss": 0.005,
+    "downbeatLoss": 0.005,
+    "signatureLoss": 0,
+    "rideFailures": 0,
+    "latencyRatio": 1.25,
+    "memoryRatio": 1.2
+  }
+}
