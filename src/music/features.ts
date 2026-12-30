@@ -129,7 +129,8 @@ function pitchPath(pitches:Float32Array,salience:Float32Array,voicing:Float32Arr
   return {register:smoothPitch,voicing:confidence,contour:blur(contour,2)}
 }
 
-function tonal(pcm:Float32Array,rate:number) {
+type SpectralTap={add(frame:number,magnitude:Float32Array):void}
+function tonal(pcm:Float32Array,rate:number,tap?:SpectralTap) {
   const fft=new Spectrum()
   const frames=Math.max(1,Math.ceil(pcm.length*SPECTRA_PER_SECOND/rate))
   const bin=rate/SIZE
@@ -146,6 +147,7 @@ function tonal(pcm:Float32Array,rate:number) {
   }
   for(let f=0;f<frames;f++){
     const mag=fft.transform(pcm,Math.round(f*rate/SPECTRA_PER_SECOND))
+    tap?.add(f,mag)
     let max=.00001,energy=.000001,power=0,cent=0,change=0
     for(let j=4;j<K;j++){
       const a=mag[j]
@@ -225,9 +227,9 @@ function tonal(pcm:Float32Array,rate:number) {
     ...pitchPath(pitches,salience,voicing)}
 }
 
-export function features(pcm:Float32Array,sampleRate:number) {
+export function features(pcm:Float32Array,sampleRate:number,tap?:SpectralTap) {
   const time=timeDomain(pcm,sampleRate)
-  const freq=tonal(pcm,sampleRate)
+  const freq=tonal(pcm,sampleRate,tap)
   const n=time.onset.length
   const up=(src:Float32Array)=>Float32Array.from({length:n},(_,i)=>{
     const x=i/COPIES,j=Math.floor(x)

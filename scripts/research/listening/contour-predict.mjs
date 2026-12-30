@@ -1,0 +1,30 @@
+/** Blinded. Never read score times or annotations in this process.
+ * Predicted values stay outside the repository. Aggregates only in reports. */
+import {voices} from '../../../src/music/voices.ts'
+import {readFileSync as file,writeFileSync as save,mkdirSync} from 'node:fs'
+import {serialize,deserialize} from 'node:v8'
+import {join} from 'node:path'
+import {sha,seal,unseal} from './inputs.mjs'
+const [cache,dest,variants='path,motion,register,blend']=process.argv.slice(2)
+const {rows,key,code}=unseal(join(cache,'manifest.json'))
+const predictions=[]
+mkdirSync(dest,{recursive:true})
+const take=a=>a.filter((_,i)=>!(i%4))
+for(const row of rows){
+ const data=file(join(cache,row.id+'.obs'))
+ if(sha(data)!==row.hash)throw Error('observation mismatch')
+ const obs=deserialize(data)
+ const out={legacy:{lead:{pitch:take(obs.register),presence:take(obs.voicing),direction:take(obs.contour)},
+   chroma:obs.chroma}}
+ const costs={}
+ for(const v of variants.split(',')){
+   const t=performance.now()
+   out[v]=voices(obs.peaks,v)
+   costs[v]=performance.now()-t
+ }
+ const bytes=serialize({signals:out,centroid:take(obs.centroid)})
+ save(join(dest,row.id+'.out'),bytes,{flag:'wx'})
+ predictions.push({...row,digest:sha(bytes),costs,tuning:obs.peaks.tuning,tuningStrength:obs.peaks.tuningStrength})
+ console.log(row.id,costs)
+}
+seal(join(dest,'manifest.json'),{code:{...code,voices:sha(file('src/music/voices.ts')),predict:sha(file('scripts/research/listening/contour-predict.mjs'))},key,predictions})
