@@ -23,7 +23,7 @@ export type { Meter, Bar } from './music/measure.ts'
 /** The recording is analyzed once, entirely offline, before a ride can start.
  * Return only the features needed by the game. FFT working arrays, temporary
  * summaries and the input waveform need not travel across the worker boundary. */
-export function* analysisSteps(pcm:Float32Array,rate:number,evidence?:Evidence,air?:SpatialAir) {
+export function* observationSteps(pcm:Float32Array,rate:number,air?:SpatialAir) {
   if(!(rate>0&&Number.isFinite(rate))||!pcm.length)throw new Error('Empty or invalid recording')
   const frames=Math.ceil(pcm.length*25/rate)
   const field=harmonicField(frames,rate,air?.pan,true)
@@ -31,6 +31,12 @@ export function* analysisSteps(pcm:Float32Array,rate:number,evidence?:Evidence,a
   const f=yield* stage(featureSteps(pcm,rate,bank),0,.36)
   const {expressive,sound}=yield* stage(layerSteps(f,bank.finish(),pcm,rate,air,field.data),.36,.63)
   const raw=yield* stage(pulseSteps(f),.63,.70)
+  return {f,expressive,sound,raw}
+}
+export type Observation=ReturnType<typeof observationSteps> extends Generator<number,infer T,void>?T:never
+/** A single join point for independent measurements of the same PCM. No
+ * inferred clock or downstream decision can start without the final guide. */
+export function* resolveSteps({f,expressive,sound,raw}:Observation,evidence?:Evidence){
   const choice=choosePulse(f,raw,evidence)
   yield .73
   const {quality,agreement,guide}=choice
@@ -45,6 +51,9 @@ export function* analysisSteps(pcm:Float32Array,rate:number,evidence?:Evidence,a
     listening:{...listening(f,raw,p,m,timing,rests,evidence),layers:sound,story,signatureVoice:mean(f.voicing)},
     tracking:{path,quality,agreement,neural:!!evidence,decisions,
       supportedBeats:guide?.times??new Float32Array(0),supportedBars:guide?.downbeats??new Float32Array(0)}}
+}
+export function* analysisSteps(pcm:Float32Array,rate:number,evidence?:Evidence,air?:SpatialAir){
+  return yield* resolveSteps(yield* observationSteps(pcm,rate,air),evidence)
 }
 export function analyze(...params:Parameters<typeof analysisSteps>){return run(analysisSteps(...params))}
 export type Chart=ReturnType<typeof analyze>&{plan?:Plan;scenerySeed?:number}

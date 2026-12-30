@@ -3,7 +3,7 @@ import { resolve } from './decisions.ts'
 import { releases } from './release.ts'
 import { run, stage } from './music/pass.ts'
 import { lockAt } from './music/timing.ts'
-import { analysisSteps, rhythm, type Chart } from './analysis.ts'
+import { observationSteps, resolveSteps, rhythm, type Chart, type Observation } from './analysis.ts'
 import { Ride, STEP } from './physics.ts'
 import { CROSSING_LIMIT, SPLIT_TRAVEL, fitFace, terrain, type Plan } from './terrain.ts'
 
@@ -278,8 +278,24 @@ export function* preflightSteps(chart:Chart) {
 
 export function preflight(chart:Chart):Chart{return run(preflightSteps(chart))}
 
-export function* prepareSteps(...params:Parameters<typeof analysisSteps>){
-  const chart=yield* stage(analysisSteps(...params),0,.84)
+/** Same clock in sequential and overlapped workers. The common feature,
+ * layer and acoustic pulse stages end at 70% of music analysis. */
+export const OBSERVED=.84*.70
+export function* listenSteps(...args:Parameters<typeof observationSteps>){
+  const steps=observationSteps(...args)
+  for(;;){
+    const step=steps.next()
+    if(step.done)return step.value
+    yield step.value*.84
+  }
+}
+export function* prepareSteps(pcm:Float32Array,rate:number,evidence?:Parameters<typeof resolveSteps>[1],
+  air?:Parameters<typeof observationSteps>[2]){
+  const input=yield* listenSteps(pcm,rate,air)
+  return yield* resumeSteps(input,evidence)
+}
+export function* resumeSteps(input:Observation,evidence?:Parameters<typeof resolveSteps>[1]){
+  const chart=yield* stage(resolveSteps(input,evidence),0,.84)
   return yield* stage(preflightSteps(chart),.84,1)
 }
-export function prepare(...params:Parameters<typeof analysisSteps>):Chart{return run(prepareSteps(...params))}
+export function prepare(...params:Parameters<typeof prepareSteps>):Chart{return run(prepareSteps(...params))}

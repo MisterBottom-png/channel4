@@ -6,7 +6,7 @@ import secondURL from '../../engine/small0-b.bin?url'
 import libraryURL from '../../engine/library.bin?url'
 import manifest from '../../engine/library.json'
 import { frameCount, merge, sliceAudio, windows, type Evidence, type ModelFiles } from './beat-model.ts'
-import { authentic } from './integrity.ts'
+import { binary } from './assets.ts'
 import { readCache, type Entry } from './cache.ts'
 import { cooperate } from './pass.ts'
 import { inputTiles } from './tiles.ts'
@@ -15,14 +15,6 @@ export { cacheEntry } from './cache.ts'
 export type Progress=(status:string,fraction?:number)=>void
 export type RunCost={workers:number;init:number[];prediction:number[];path:'cache'|'live'|'acoustic';recovered:boolean}
 let sequence=0
-async function binary(url:string,signal:AbortSignal,hash?:string){
-  const response=await fetch(url,{signal,credentials:'omit'})
-  if(!response.ok)throw new Error('Missing local analysis asset')
-  const bytes=await response.arrayBuffer()
-  if(hash&&!await authentic(bytes,hash))throw Error('Local asset failed integrity check')
-  signal.throwIfAborted()
-  return bytes
-}
 
 async function workerPool(pcm:Float32Array,files:ModelFiles,signal:AbortSignal,progress?:Progress,cost?:RunCost){
   const id=++sequence

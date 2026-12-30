@@ -8,7 +8,7 @@ import { cacheEntry, infer, type Progress, type RunCost } from './music/inferenc
 import { positionedInput, type SpatialAir } from './music/spatial.ts'
 import { transfers } from './music/listening.ts'
 import { cooperate } from './music/pass.ts'
-import { limits, allowSource, inspectSize, allowPlayback } from './music/limits.ts'
+import { limits, allowSource, inspectSize, allowPlayback, overlap } from './music/limits.ts'
 import type { Evidence } from './music/beat-model.ts'
 import { clamp } from './math.ts'
 import type { Feedback } from './physics.ts'
@@ -59,11 +59,15 @@ async function openAudio(data:ArrayBuffer,signal:AbortSignal,bundled:boolean) {
 let serial=0
 type Material={pcm:Float32Array;air:SpatialAir}
 type Trace=(step:string,data?:RunCost)=>void
-function checkWorker(id:number,input:Material,evidence:Evidence|undefined,signal:AbortSignal,notify:(q:number)=>void){
-  return new Promise<Chart>((resolve,reject)=>{
+function checkWorker(id:number,input:Material,evidence:Evidence|undefined,signal:AbortSignal,notify:(q:number)=>void,pending=false){
+  let submit:((evidence:Evidence|undefined)=>void)|undefined
+  // Resolve to a null chart on failure. In an overlapping job failure
+  // may arrive before the clock result. No unhandled pending rejection.
+  const done=new Promise<Chart>((resolve,reject)=>{
     signal.throwIfAborted()
     const worker=new AnalysisWorker()
     function cleanup(){
+      submit=undefined
       worker.onerror=worker.onmessage=worker.onmessageerror=null
       signal.removeEventListener('abort',cancel)
       worker.terminate()
@@ -79,13 +83,19 @@ function checkWorker(id:number,input:Material,evidence:Evidence|undefined,signal
     }
     worker.onerror=error=>{error.preventDefault();failed()}
     worker.onmessageerror=failed
-    // Keep ownership of the short guide evidence until the chart returns
-    // so that a worker crash cannot change the competitive interpretation.
+    // Keep ownership of the short guide until the chart returns. If the
+    // transfer fails the UI can still finish with the same interpretation.
+    if(pending)submit=proof=>{
+      try{worker.postMessage({id,resume:true,evidence:proof})}
+      catch{failed()}
+    }
     const {pcm,air}=input
-    try{worker.postMessage({id,pcm,air,rate:12000,evidence},transfers({pcm,air}))}
+    try{worker.postMessage({id,pcm,air,rate:12000,evidence,pending},transfers({pcm,air}))}
     catch{failed()}
-  })
+  }).catch(()=>null)
+  return {done,resume:(proof?:Evidence)=>submit?.(proof)}
 }
+
 export async function makeTrack(clip:Clip,signal:AbortSignal,progress?:Progress,quick?:AbortSignal,trace?:Trace):Promise<Track> {
   signal.throwIfAborted()
   const id=++serial
@@ -94,11 +104,36 @@ export async function makeTrack(clip:Clip,signal:AbortSignal,progress?:Progress,
   const cancel=()=>scan.abort()
   const cost:RunCost={path:'acoustic',workers:0,init:[],prediction:[],recovered:false}
   let source:Material|undefined
-  let high=0
+  let ticket:ReturnType<typeof checkWorker>|undefined
+  let evidence:Evidence|undefined
+  let high=0,guideFraction=0,analysisFraction=0,joined=false
   const show:Progress=(text,value=0)=>{
     if(signal.aborted)return
     high=Math.max(high,value)
     progress?.(text,high)
+  }
+  // Both jobs earn progress independently while the input is shared.
+  // A later failure or an explicit short scan still drains the same join.
+  const guidedProgress=(text:string,q=.23)=>{
+    guideFraction=Math.max(guideFraction,clamp((q-.23)/.46))
+    const value=.23+.46*guideFraction+.29*analysisFraction
+    show(text,joined?value:Math.min(.689,value))
+  }
+  let phase='',fraction=-1
+  const update=(q:number)=>{
+    const step=q<.84*.36?'features':q<.84*.63?'layers':q<.84*.74?'clock':
+      q<.84*.86?'bars':q<.84?'form':'plan'
+    const changed=phase!==step
+    if(changed){trace?.(step);phase=step}
+    if(!changed&&q<fraction+.012)return
+    fraction=q
+    analysisFraction=Math.max(q,analysisFraction)
+    const text=step==='features'||step==='layers'?'Listening for details…':step==='clock'||step==='bars'?
+      'Following the pulse…':step==='form'?'Finding the phrases…':'Checking the waves…'
+    const short=joined&&(!evidence||cost.path==='cache')&&!ticket
+    const status=q<.18&&short&&!evidence?(quick?.aborted?'Starting sooner…':'Using the acoustic scan…'):text
+    if(short)show(status,.23+.75*q)
+    else guidedProgress(status)
   }
   async function material(keep:boolean){
     trace?.('mix')
@@ -108,12 +143,22 @@ export async function makeTrack(clip:Clip,signal:AbortSignal,progress?:Progress,
     trace?.('mixed')
     return input
   }
+  async function guide(){
+    const {guide,pcm,air}=await material(true)
+    const ram=(navigator as Navigator&{deviceMemory?:number}).deviceMemory
+    const mobile=/iPhone|iPad|Android/i.test(navigator.userAgent)||navigator.maxTouchPoints>1
+    if(overlap(audio.duration,navigator.hardwareConcurrency||2,ram,mobile)){
+      trace?.('overlap')
+      update(0)
+      ticket=checkWorker(id,{pcm,air},undefined,signal,update,true)
+    }
+    return guide!
+  }
   signal.addEventListener('abort',cancel,{once:true})
   quick?.addEventListener('abort',cancel,{once:true})
-  let evidence:Evidence|undefined
   try{
     trace?.('guide')
-    if(!quick?.aborted)evidence=await infer(audio,scan.signal,entry,show,async()=>(await material(true)).guide!,cost)
+    if(!quick?.aborted)evidence=await infer(audio,scan.signal,entry,guidedProgress,guide,cost)
   }catch(e){
     if(!quick?.aborted)throw e
   }finally{
@@ -122,33 +167,20 @@ export async function makeTrack(clip:Clip,signal:AbortSignal,progress?:Progress,
   }
   signal.throwIfAborted()
   trace?.('guided',cost)
+  joined=true
+  guideFraction=1
   const input:Material=source??await material(false)
   const lite=!evidence
   const requested=lite&&quick?.aborted
   const fallback=lite&&!requested
-  let phase='',fraction=-1
-  const update=(q:number)=>{
-    const step=q<.84*.36?'features':q<.84*.63?'layers':q<.84*.74?'clock':
-      q<.84*.86?'bars':q<.84?'form':'plan'
-    const changed=phase!==step
-    if(changed){trace?.(step);phase=step}
-    if(!changed&&q<fraction+.012)return
-    fraction=q
-    const text=step==='features'||step==='layers'?'Listening for details…':step==='clock'||step==='bars'?
-      'Following the pulse…':step==='form'?'Finding the phrases…':'Checking the waves…'
-    show(q<.18&&lite?(requested?'Starting sooner…':'Using the acoustic scan…'):text,
-      (lite||cost.path==='cache'?.23:.69)+(lite||cost.path==='cache'?.75:.29)*q)
-  }
-  update(0)
-  let chart:Chart,cooperative=false
-  try {
-    chart=await checkWorker(id,input,evidence,signal,update)
-  } catch {
+  if(ticket)ticket.resume(evidence)
+  else update(0)
+  const work=ticket??checkWorker(id,input,evidence,signal,update)
+  let chart=await work.done
+  const cooperative=!chart
+  if(!chart){
     signal.throwIfAborted()
-    cooperative=true
-    // A worker can be refused either at creation or after transfer.
-    // Rebuild a detached copy only in the latter case. Never transfer
-    // or mutate samples owned by the player's AudioBuffer.
+    // Rebuild only a detached copy, never the playback AudioBuffer.
     const {pcm,air}=input.pcm.byteLength?input:await material(false)
     chart=await cooperate(prepareSteps(pcm,12000,evidence,air),signal,update)
   }

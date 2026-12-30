@@ -40,3 +40,12 @@ export function inspectSize(data:ArrayBuffer,policy:Limits){
     i+=8+size+(size&1)
   }
 }
+
+/** Share the CPU with beat inference only when a fourth or third core
+ * and working memory are available. Long inputs keep the sequential path.
+ * This changes job order only, never the number of frames analyzed. */
+export function overlap(seconds:number,cores:number,ram?:number,mobile=false){
+  if(cores<3||ram!==undefined&&ram<=2)return false
+  if(mobile||ram!==undefined&&ram<=4)return seconds<=210
+  return seconds<=300
+}
