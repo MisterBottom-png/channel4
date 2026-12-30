@@ -1,7 +1,7 @@
 /** Observation stage. Share the existing centred 2048-point transform.
  * Only five magnitude rows are live. No phase or isolated audio leaves
  * the transform. A mask weight estimates dominance, not instrumentation. */
-import { clamp, TAU } from '../math.ts'
+import { clamp, smooth, TAU } from '../math.ts'
 
 export const CANDIDATES=9
 export interface Peaks {
@@ -82,13 +82,43 @@ export function peakBank(n:number,rate:number,size=2048){
         tx+=Math.cos(note*TAU)*vote;ty+=Math.sin(note*TAU)*vote;w+=vote
       }
     }
-    tone[i]=clamp((peakPower/(e+1e-10)-.115)*2.65)*clamp(top/.0015)
+    // Noise can have many sharp random local maxima. Require power
+    // concentration as well as a large fraction of energy on peaks.
+    const sparse=smooth(.009,.034,top*top/(e+1e-12))
+    tone[i]=sparse*clamp((peakPower/(e+1e-10)-.115)*2.65)*clamp(top/.0015)
     if(tone[i]<.015)return
     const base=i*CANDIDATES
+    function propose(note:number,vote:number,power:number){
+      let at=base+CANDIDATES-1
+      if(vote<=support[at])return
+      while(at>base&&vote>support[at-1]){
+        support[at]=support[at-1];pitches[at]=pitches[at-1];magnitude[at]=magnitude[at-1];at--
+      }
+      support[at]=vote
+      pitches[at]=note
+      magnitude[at]=power
+    }
+    function part(f:number){
+      const j=Math.round(f)
+      if(j<4||j>=k-2||!maxima[j]||Math.abs(maxima[j]-f)>.23+.004*f)return 0
+      return scale[j]
+    }
     for(let j=4;j<cut;j++){
       const bin=maxima[j]
       if(!bin||bin*step<37)continue
       let stack=0,partial=0,partners=0
+      // An absent fundamental needs at least two coprime upper
+      // partials beyond the strong second, at interpolated frequencies.
+      // No audio or missing pitched samples are reconstructed.
+      const sub=bin*.5
+      if(sub*step>=42&&scale[j]>.54&&!part(sub)){
+        const third=part(3*sub),odd=Math.max(part(5*sub),part(7*sub))
+        if(third>.41&&odd>.33){
+          const value=(scale[j]+.61*third+.42*odd)*.88
+          propose(notes[j]-12,value,m[j]*.5)
+          partial=.88
+        }
+      }
       // Harmonic support uses an interpolated peak test. The tolerance
       // grows slowly at high frequencies to allow mild inharmonicity.
       for(let d=2;d<=9;d++){
@@ -111,19 +141,16 @@ export function peakBank(n:number,rate:number,size=2048){
         const width=.38+.008*bin
         if(error<width){
           const rival=scale[k]/Math.max(.15,scale[j])
+          // Prefer the fundamental when the lower peak has its own
+          // non-shared harmonic and cannot be explained by this peak.
+          const different=d===2?3:2
+          if(rival>.49&&part(maxima[k]*different)>.51)partial=Math.max(partial,.86)
           partial=Math.max(partial,clamp((rival-.47)*1.3)*(1-.55*error/width))
         }
       }
       const vote=(scale[j]+.61*stack)*(.79+.21*harmonic[j])*
         (1-.75*partial/(1+.43*partners))
-      let at=base+CANDIDATES-1
-      if(vote<=support[at])continue
-      while(at>base&&vote>support[at-1]){
-        support[at]=support[at-1];pitches[at]=pitches[at-1];magnitude[at]=magnitude[at-1];at--
-      }
-      support[at]=vote
-      pitches[at]=notes[j]
-      magnitude[at]=m[j]
+      propose(notes[j],vote,m[j])
     }
   }
   return {

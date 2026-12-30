@@ -159,7 +159,11 @@ export function voices(p:Peaks,variant:'path'|'motion'|'blend'|'register'='blend
   const trend=direction(melody.pitch,melody.presence)
   const register=direction(upper,reliability)
   const mix=variant==='register'?1:variant==='blend'?.58:0
-  if(mix)for(let i=0;i<n;i++)trend[i]=lerp(trend[i],register[i],mix)
+  if(mix)for(let i=0;i<n;i++){
+    const j=near(p,i,melody.pitch[i],.20)
+    const gliding=j>=0?motion[j]:0
+    trend[i]=lerp(trend[i],register[i],variant==='register'?mix:mix*(1-gliding))
+  }
   return {lead:{...melody,direction:trend},bass:{...bass,direction:direction(bass.pitch,bass.presence)},
     rival:{...rival,direction:direction(rival.pitch,rival.presence)},chroma}
 }

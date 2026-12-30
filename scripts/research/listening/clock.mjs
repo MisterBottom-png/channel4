@@ -4,6 +4,7 @@ import {strict as assert} from 'node:assert'
 import {moduleAt,netFiles} from './inputs.mjs'
 const root=process.argv[2]||'.'
 const {mono12k,mono48k}=await moduleAt(root,'src/music/input.ts')
+const tiled=process.argv.includes('--tiled')?(await moduleAt(root,'src/music/tiles.ts')).collectInput:undefined
 const {frameCount,windows,sliceAudio}=await moduleAt(root,'src/music/beat-model.ts')
 const {logMels}=await moduleAt(root,'src/music/mel.ts')
 const {features}=await moduleAt(root,'src/music/features.ts')
@@ -15,7 +16,9 @@ const at=[821,13577,18119,24221,67847,89889,100113,133244,147723,243777,327791,3
  1488*960-703,1488*960+1549,2976*960-1399,2976*960+5009,frames-4445,frames-399]
 const x=new Float32Array(frames)
 for(const i of at)x[i]=.8
-const y=mono12k(x),inverted=mono48k(x,x.map(z=>-z)),empty=mono48k(x,new Float32Array(frames))
+const mix=r=>tiled?tiled(x,r,true).guide:mono48k(x,r)
+const y=tiled?tiled(x).pcm:mono12k(x),inverted=mix(x.map(z=>-z)),empty=mix(new Float32Array(frames))
+if(tiled){assert.deepEqual(y,mono12k(x));assert.deepEqual(inverted,x);assert.deepEqual(empty,x)}
 const f=features(y,12000)
 const offsets=windows(frameCount(frames).length)
 const rows=at.map(i=>({i,ms:i/48,anti:inverted[i],one:empty[i]}))

@@ -1,5 +1,6 @@
 /** Blinded. Never read score times or annotations in this process.
  * Predicted values stay outside the repository. Aggregates only in reports. */
+import {registerVote} from '../../../src/music/register.ts'
 import {voices} from '../../../src/music/voices.ts'
 import {readFileSync as file,writeFileSync as save,mkdirSync} from 'node:fs'
 import {serialize,deserialize} from 'node:v8'
@@ -19,7 +20,11 @@ for(const row of rows){
  const costs={}
  for(const v of variants.split(',')){
    const t=performance.now()
-   out[v]=voices(obs.peaks,v)
+   if(v==='votes'){
+     const row=out.motion??voices(obs.peaks,'motion')
+     for(const [k,direction] of Object.entries(registerVote(obs.peaks,row.lead,out.legacy.lead.direction)))
+       out[k]={...row,lead:{...row.lead,direction}}
+   }else out[v]=voices(obs.peaks,v)
    costs[v]=performance.now()-t
  }
  const bytes=serialize({signals:out,centroid:take(obs.centroid)})
@@ -27,4 +32,4 @@ for(const row of rows){
  predictions.push({...row,digest:sha(bytes),costs,tuning:obs.peaks.tuning,tuningStrength:obs.peaks.tuningStrength})
  console.log(row.id,costs)
 }
-seal(join(dest,'manifest.json'),{code:{...code,voices:sha(file('src/music/voices.ts')),predict:sha(file('scripts/research/listening/contour-predict.mjs'))},key,predictions})
+seal(join(dest,'manifest.json'),{code:{...code,voices:sha(file('src/music/voices.ts')),vote:sha(file('src/music/register.ts')),predict:sha(file('scripts/research/listening/contour-predict.mjs'))},key,predictions})

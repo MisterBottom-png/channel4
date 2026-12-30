@@ -10,7 +10,7 @@ for(const {seed,kind,amp,digest,tuning,maps} of rows){
   let n=0,v=0,center=0,up=0,down=0,match=0,pairs=0,two=0,octaves=0,wrong=0,jumps=0,held=0,quiet=0,falseVoiced=0,err=0,lows=0,bassMatch=0
   let previous=0
   const special=amp!==null
-  const lower=special?100:10,upper=special?1100:lead.p.length-10
+  const lower=special?100:12,upper=special?1100:lead.p.length-12
   for(let i=lower;i<upper;i+=special?1:4){
     const t=i/100,b=special?69+12*Math.log2((300+20*t)/440):label[Math.round(i*.25)].lead
     const a=lead.p[i],c=rival?.p[i]??0
