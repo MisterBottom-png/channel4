@@ -119,7 +119,7 @@ def test(root,cache,models,tag,count,recipes):
         nets,alpha,origin,total=combine(root,catalog[name],weights[name],'smooth')
         path=root/(tag+'-'+name+'-cal.json')
         row=read(path)
-        assert row['model']==name and row['origin']==origin
+        assert row['model']==name and row['origin']=={**origin,'names':list(origin['names'])}
         data=[design(b,nets,alpha) for b in banks]
         for kind in recipes:
             evaluate(root,banks,data,presets(row,kind),tag,name+'_'+kind,origin,count,total+112)
