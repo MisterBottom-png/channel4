@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<title>Sundrift · Quiet snares</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<header><div class="top"><strong><span>◒</span> SUNDRIFT</strong> <span>LISTENING LAB &nbsp; / &nbsp; 05</span><a href="#veto">75 recordings ↓</a></div></header>
+<main>
+<section class="hero">
+<div><p class="tag">Drum recognition · Offline evaluation</p>
+<h1>Quiet snares</h1>
+<p class="intro" id="lead"></p>
+<p id="decision" class="decision"></p></div>
+<div class="marks" id="marks" role="img"></div>
+</section>
+<section>
+<h2>Did the gain transfer?</h2>
+<p class="note">Select a panel to compare detections with the same labels and matching rules. False calls are separated by whether a trial contained any drums.</p>
+<div class="row"><label>Panel <select id="panel"></select></label><label>Metric <select id="metric"><option value="all">All drums</option><option value="0">Kick</option><option value="1">Snare</option><option value="2">Cymbals</option></select></label><label>Match within <select id="timing"><option value="wide">±50 ms</option><option value="strict">±25 ms</option></select></label></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Test panel results"><table id="scores"></table></div>
+<p class="note" id="caption" aria-live="polite"></p>
+<p id="roll"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Overlapping drums"><table id="simultaneous"></table></div><p class="note" id="overlap"></p>
+<details><summary>How to read the tests</summary>
+<p>Development uses known examples. The repeat schedules reuse the same instruments with different timing. Fresh tests use held-out recordings of individual instruments in controlled mixes. The historical test used 1,080 trials, and the diagnostic used 540 different trials. The blind instruments were recorded separately and mixed under controlled conditions. There were no human-labelled performances with drums for this test. The classical recordings below test false alarms only.</p>
+<p>Each class can match once per event at the selected tolerance, maximizing the number of matches before minimizing timing error. The quiet-note tally uses matches from the complete snare track. A close unrelated sound can still count. A dash indicates missing coverage or an undefined rate.</p></details>
+</section>
+<section>
+<h2>Precision and recall</h2>
+<p class="note">Each line shows how the result changes as a class cutoff moves. Circles mark the saved settings at ±50 ms. Only development results appear here.</p>
+<div class="row"><label>Panel <select id="curvepanel"></select></label><label>Instrument <select id="instrument"><option value="1">Snare</option><option value="0">Kick</option><option value="2">Cymbals</option></select></label></div>
+<div class="chart"><div id="plot"></div><div><h3>Saved operating points</h3><div id="legend"></div>
+<p class="note">Precision is the share of calls that were correct. Recall is the share of true hits found. F1 combines both. Better results lie toward the upper right.</p></div></div>
+</section>
+<section>
+<h2>Where 684 quiet snare hits went</h2>
+<p class="note">These controlled notes follow louder attacks. Real soft strikes and loud strikes turned down to match are tested separately.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Breakdown of missed hits"><table id="loss"></table></div>
+<p class="note">The full-precision and eight-bit tests restore the two backbones while holding the expert and thresholds fixed. Four-bit compression includes a refitted output layer. The lossless storage step changed zero detections.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Same-background interventions"><table id="wire"></table></div>
+<p class="note">A clean hit requires a true snare match and no corresponding false snare on the same background without the added strike. The blind test includes recordings of kick-induced wire resonance. False calls by themselves cannot prove what caused them.</p>
+</section>
+<section id="veto">
+<h2>Every drumless recording</h2>
+<p class="note">A false call here is a predicted drum anywhere in a performance with no drums. Anonymous IDs remain in their original order. Positive changes mean more false calls.</p>
+<div class="row"><label>Group <select id="group"><option value="all">All 75 recordings</option><option value="net">Piano</option><option value="quartet">String quartets</option><option value="schubert">Piano and strings</option></select></label>
+<label>Compared with <select id="comparison"><option value="reference">Frozen reference</option><option value="old">Original game</option></select></label>
+<label class="toggle"><input type="checkbox" id="worse"> Show regressions only</label></div>
+<p id="count" aria-live="polite"></p><div class="scroll tall" tabindex="0" role="region" aria-label="False calls for each recording"><table id="recordings"></table></div>
+<p class="note">Calls are ordered by kick, snare and cymbals. Each row is a complete performance. The controls and candidate used identical samples.</p>
+</section>
+<section><h2>Release decision</h2>
+<p class="note" id="reason"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Release safeguards"><table id="gates"></table></div>
+<div id="speed"></div>
+<p class="note" id="source"></p></section>
+</main>
+<footer>SUNDRIFT &nbsp; / &nbsp; LOCAL RESEARCH &nbsp; / &nbsp; 30 DEC 2026</footer>
+<script id="data" type="application/json">/* PRIVATE_LOCAL_SUMMARIES */</script>
+<script>/* SCRIPT */</script>
+</body></html>

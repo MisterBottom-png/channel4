@@ -180,3 +180,24 @@ On 354.09 minutes of whole performances without drums, the original detector pro
 | All | 888 | 364 | 90 | 0.254 | 314 |
 
 Compared to the prior, 48 recordings improved, 25 tied and two worsened. Q16 gained one cymbal (0 → 1). PS17 gained ten kicks (0 → 10, vs 3 in the original). Q12 improved from 30 to 12 but exceeded the original 7. These are all the recordings with a higher **total** against either control. [Per-class ledger](ghost-veto.csv) also retains shifts inside a recording. The mark represents a distinct anonymous file in the frozen ordering, never a training tag.
+
+## Playback and resource measurements
+
+The [optional research build](../../scripts/research/listening/ghost/preview-build.mjs) substitutes only the sealed detector. It keeps the standard production build and earlier releases separate. Afterglow import in the running game produced 477 hits (237 kick, 54 snare, 186 cymbal), matching the offline detector. The game used 128 BPM, 25 waves, verified playback, touch diving and pause. That is an integration check. Neither track supplies drum annotations.
+
+[Offline browser evidence](ghost-performance.json.gz) has timing, event digests, counts, CPU readings and memory samples. In Chromium 156.0.8078.79 on the Linux cloud host every variant produced exactly the same event digest for its own 27 runs per track. Each browser context blocked network access, with zero observed network requests. Desktop worker and phone-viewport worker medians use six warm repetitions per mode after a first call, alternating model order. The 3× throttle is a separate **main-thread** experiment. The viewport is a software proxy. The game cannot infer actual handset time, energy or thermal performance from this.
+
+| Input | Desktop worker | Phone viewport | 3× main | Reference → candidate renderer CPU | Highest candidate private / increment |
+|---|---:|---:|---:|---:|---:|
+| Afterglow · 105 s | 3.48 s | 4.42 s | 13.96 s | 2.65 → 6.26 s | 166.6 / 40.1 MiB |
+| Iron Tide · 99 s | 3.64 s | 3.64 s | 15.12 s | 2.80 → 5.31 s | 165.8 / 34.3 MiB |
+
+Separate isolated workers ran twice in opposite orders, each with a cold run then two warm runs. Median warm renderer CPU rose by 136% and 90% compared to the 4,168-byte prior. Maximum sampled incremental private memory for that prior was 44.8 and 48.0 MiB. The measurement spans detector computation **after** decode, includes other activity in the same renderer group and may miss peaks (largest inter-sample gap in a candidate run 152 ms). The opt-in whole game additionally transfers 31,200 bytes of full-band observations per second. It has a real performance cost. Passing this parity check does not override the failed transfer tests.
+
+Generate a single-file, no-network comparison including both tolerances, operating points, paired observations and the entire anonymized 75-performance ledger with the following commands at project root. Supply an unused output path and existing scratch directory.
+
+```sh
+Q=scripts/research/listening/ghost
+node "$Q/display.mjs" reports/listening-3.4 "$OUT/drums.html"
+node "$Q/brief-check.mjs" "$OUT/drums.html" "$OUT" report-test
+```
