@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np,soundfile as sf,yaml
 from decode import load48
 D=Path(sys.argv[1]);R=D/'MDBDrums/MDB Drums/audio/multi-tracks'
-bad=('drum','percussion','tambourine','shaker','cymbal','cowbell','conga','bongo','clap','snare','tabla','timpani','maracas','guiro','claps','triangle','beatbox','bell','gong')
+from drumless_rule import bad
 out=D/'f32/drumless-dev';wav=D/'wav/drumless-dev';out.mkdir(parents=True,exist_ok=True);wav.mkdir(parents=True,exist_ok=True)
 info={}
 for s in json.loads(Path(__file__).with_name('locked-songs.json').read_text())['dev']:

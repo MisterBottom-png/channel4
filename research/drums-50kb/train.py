@@ -64,12 +64,12 @@ def main():
     net=Net(cfg);base=None
     if E['pre']:
         base=fit(net,Mixer(plan(D,E['pre']),backs(D,E['pre']),T,seed*7+1),S,float(kv.get('lr',.004)),log=200);torch.save(base.state_dict(),out/f'pre-{seed}.pt')
-        b=save(base,out/f'pre-{seed}.bin');n,_,_=load(b);so=dev.mdb(n,sum(FOLDS,[]));co=[dev.clip(n)];r=evalu.choose(evalu.tables(so,co));r.update(bytes=len(b),seconds=round(time.time()-t0));json.dump(r,open(out/f'pre-{seed}.json','w'));print('PRE',json.dumps(r),flush=True)
+        b=save(base,out/f'pre-{seed}.bin');n,_,_=load(b);so=dev.mdb(n,sum(FOLDS,[]));co=[dev.clip(n)];tb=evalu.tables(so,co);np.savez(out/f'pre-{seed}.npz',**tb);r=evalu.report(tb);r.update(bytes=len(b),seconds=round(time.time()-t0));json.dump(r,open(out/f'pre-{seed}.json','w'));print('PRE',json.dumps(r),flush=True)
     if E['ft']:
         so={};co=[]
         for i,f in enumerate(FOLDS):
             torch.manual_seed(seed*100+i);n=copy.deepcopy(base) if base is not None else Net(cfg)
             m=fit(n,Mixer(plan(D,E['ft'],f),backs(D,E['ft'],f),T,seed*1000+i),FS if base is not None else S,float(kv.get('flr',.0015 if base is not None else .004)),log=None)
             b=save(m,out/f'fold{i}-{seed}.bin');q,_,_=load(b);so.update(dev.mdb(q,f));co.append(dev.clip(q))
-        tb=evalu.tables(so,co);r=evalu.choose(tb);r.update(bytes=len(b),seconds=round(time.time()-t0));json.dump(r,open(out/f'cv-{seed}.json','w'));np.savez(out/f'cv-{seed}.npz',**tb);print('CV',json.dumps(r),flush=True)
+        tb=evalu.tables(so,co);r=evalu.report(tb);r.update(bytes=len(b),seconds=round(time.time()-t0));json.dump(r,open(out/f'cv-{seed}.json','w'));np.savez(out/f'cv-{seed}.npz',**tb);print('CV',json.dumps(r),flush=True)
 if __name__=='__main__':main()

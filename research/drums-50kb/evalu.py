@@ -57,7 +57,7 @@ class Dev:
         for n,h in s.clips.items():
             P=run(net,[h.x[a:a+k] for a,k in zip(h.a,h.n)]);o[n]=[(peaks(p),e) for p,e in zip(P,h.ev)]
         return o
-CUTS=np.round(np.concatenate([np.arange(.04,.2,.02),np.arange(.2,.9,.025)]),3)
+CUTS=np.round(np.concatenate([np.arange(.04,.2,.02),np.arange(.2,.9,.025),[.9,.92,.94,.955,.97,.98,.988,.993,.997]]),3)
 def table(items):
     """items: list of (peaks, events). -> array (cuts, 3 classes, [labels, detected, matched])"""
     T=np.zeros((len(CUTS),3,3))
@@ -83,6 +83,9 @@ def choose(tb,limit=10,floor=80):
         if i==old:break
     r=sc(i);r['cut']=[float(CUTS[v]) for v in i];g=lambda t:np.stack([t[i[k],k] for k in range(3)])
     r['classes']={q:[round(float(200*c[2]/max(1,c[0]+c[1])),1) for c in g(tb[q])] for q in('drum','mix','add','kit')};r['none']=[round(float(tb['none'][i[k],k,1]),2) for k in range(3)];return r
+def report(tb):
+    """best within the limits, plus the best score when false hits do not matter"""
+    r=choose(tb);f=choose(tb,1e9,0);r['free']={k:f[k] for k in('score','drum','mix','clips','fpm','prec','cut')};return r
 def tables(songs_out,clips_out):
     """songs_out: {(song,mix): ...}; clips_out: list over fold models of {set: items}, averaged"""
     t={q:table([v[:2] for (s,m),v in songs_out.items() if m==n]) for q,n in(('drum','Drum'),('mix','MIX'),('none','none'))};t['none']=t['none']/sum(v[2] for (s,m),v in songs_out.items() if m=='none')

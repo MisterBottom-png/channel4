@@ -51,7 +51,7 @@ def relabel(D):
     f.write_text(json.dumps(R));print('relabelled',len(R))
 # --- STAR Drums: real music, drums replaced. Slakh: rendered music.
 SK=dict(BD=0,SD=1,CHH=2,PHH=2,OHH=2,CRC=2,SPC=2,CHC=2,RD=2,RB=2);SKIP=dict(SS=1,CLP=1,TB=2,CB=2)
-GM={35:0,36:0,38:1,40:1,**{k:2 for k in(42,44,46,49,51,52,53,55,57,59)}};GSKIP={37:1,39:1,54:2,56:2,69:2,70:2,82:2}
+KITMAP=json.loads((here/'slakh-kits.json').read_text())['kits']
 def tidy(rows):
     """rows (t,k,velocity) -> events with weights, doubles within 30 ms removed"""
     ev=[];last=[-9]*3
@@ -78,7 +78,9 @@ def f_slakh(a):
         # a note number whose hits are almost never followed by a rise in the drum track is silent in this kit
         rise={}
         for t,n,v in N:i=int(round((t+s)*fps));rise.setdefault(n,[]).append(f[max(0,i-6):i+8].max(initial=0))
-        quiet={n for n,v in rise.items() if np.median(v)<.15};ev=tidy([(t+s,GM[n],0 if n in quiet else v) if n in GM else (t+s,GSKIP[n],0) for t,n,v in N if n in GM or n in GSKIP]);q.update(quiet=sorted(quiet))
+        quiet={n for n,v in rise.items() if np.median(v)<.15};M=KITMAP.get(r['kits'][0] if len(r['kits'])==1 else '')
+        if M is None:N=[];p=0
+        g2=[(t,M[str(n)],n,v) for t,n,v in N if str(n) in M];ev=tidy([(t+s,k%10,0 if n in quiet or k>9 else v) for t,k,n,v in g2]);q.update(quiet=sorted(quiet))
         if p>.3 and abs(s)<.09:out+=[(enc(x[:L],sr),ev,dict(src='slakh',part='mix',shift=round(s,4),peak=round(p,3),**q)),(enc(d[:L],sr),ev,dict(src='slakh',part='drums',**q))]
     if np.sqrt(np.mean(y**2))>1e-3:out.append((enc(y[:L],sr),[],dict(src='slakh',part='none',**q)))
     return out

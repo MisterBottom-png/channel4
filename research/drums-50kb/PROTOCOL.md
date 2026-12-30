@@ -9,6 +9,16 @@ Written before any training. Dates and changes are in the git history.
 * **Locked songs**: 8 of the 23 MDB songs, drawn with seed 20260850, in [locked-songs.json](locked-songs.json). Not used again until the final test. The only scores seen for them are the whole-dataset totals in Step 1.
 * **Extra real dataset**: see the data list in [DATA.md](DATA.md). It is only opened for the final test.
 
+### Extra real dataset: ENST-Drums (rules written before opening any of its sound)
+
+* The 64 or so "minus-one" recordings: three real drummers playing along to music. This is the part most papers use.
+* Drums alone = the `wet_mix` file. Full mix = 2/3 drums + 1/3 music, the usual recipe. Music without drums = the `accompaniment` file alone.
+* Labels: `bd` is kick. `sd`, `sd-` and `rs` are snare. All hi-hat and cymbal labels are cymbal, merged within 30 ms. A cross stick (`cs`) is neither right nor wrong. Toms, cowbell and sticks are not labels, so a hit there is a false hit.
+
+### 95% ranges
+
+4,000 random redraws of whole songs, or of whole clip groups (8 clips each). The same redraws are used for all detectors, so differences can be compared directly.
+
 ## Development data (the only data used for choices)
 
 * The other 15 MDB songs, drum_only and full_mix. When a model trains on MDB songs, it is scored on songs it did not train on ([folds.json](folds.json), split by song).
