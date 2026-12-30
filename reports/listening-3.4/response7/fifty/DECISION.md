@@ -1,0 +1,28 @@
+# Selecting corrections under the 50,000-byte budget
+
+[Study design](RESEARCH.md) · [Waveform comparison](../README.md) · [Original safety rules](../../../../scripts/research/listening/response7/PROTOCOL.md) · [Matched evaluation](../../../../scripts/research/listening/response7/EVALUATION.md)
+
+This additional registration covers the enlarged detector. The complete model ceiling changes from 10,000 to 50,000 decimal bytes. It includes the unchanged 7,434 packed T6 bytes, every extra neural head, calibration coefficients and thresholds, indices, scales, biases, payload integrity fields and base64/JSON encoding. Account for executable code and scratch buffers separately. No production change.
+
+## Separation of evidence
+
+* **Training** consists only of the 14 permitted training panels. All statistical feature selection and learned weights must come from these sources. No titles, kit, intervention, mask, timestamp schedule or neighboring files reach the classifier.
+* **Calibration** uses the original 12 development panels. All apparent gains on them are development gains. Retain the authoritative two-tolerance event matcher. Compare all 27 original configurations of the three class thresholds. Never use a pooled improvement to excuse a lost baseline reference, a new unmatched prediction, or more active or drumless false calls for a panel or class.
+* **Further development** uses the 192 eight-way interventions with the two development kits. They are separate mixtures. The kit families are already familiar from calibration. Use these recordings for confirmation and rejection. Do not fit a threshold to a particular failure on them. The waveform-only tests on these recordings already informed the choice to keep the upper two outputs. Report this selection explicitly.
+* **Transfer** is one precommitted comparison against T6. Keep entirely new sources sealed until inference, export and decision criteria are locked. Run previous negative, historical and browser safeguards on that same frozen detector. A failed transfer remains a failed transfer. User recordings are diagnostics only. A changed count on music cannot identify correct or false detections. No thresholds, model decisions or training depend on those recordings.
+
+## Training comparisons
+
+Use the same 200 training-selected acoustic features for the fully shared, partially shared and separate networks in the architecture comparison. Select columns by contrast against ordinary confusers, high-scoring mistakes and the paired removal of a component, with a penalty for redundant measurements. Compare the same partially shared network under ordinary weighted binary cross entropy, an extra paired ranking objective and ranking against the strongest available omission in each group. All three are independently scored classes. Additional controls exchange 22 columns for local T6 responses or add a prior log-odds connection. A separate temporal comparison replaces 78 inputs by two short contrast projections over eight unequal time windows for each of 39 band/feature combinations. Compare trainable and fixed kernels using the same initialization. These are engineering comparisons using the same seed. They do not measure random-seed uncertainty.
+
+Separate specialist designs also use the agreed [head contract](../../../../scripts/research/listening/response7/fifty/CONTRACT.md). Their training losses and input representations can differ. Keep such comparisons distinct from the architecture experiment.
+
+## Conservative operating points
+
+All new decisions use original proposals and the frozen cutoff for each class. Protect every same-class candidate that could pass a cutoff lowered by 0.01 and keep 14 ticks (70 ms) clear on either side. Give higher ranked additions precedence within that distance. For a possible rejection, require the original response to be the only protected candidate of the class in this interval. This prevents a second weak candidate from immediately replacing a removed call. Compare original and new detection sequences with independent event matching. Keep additions and rejections separate.
+
+For calibration, use a small grid of fixed prior-logit coefficients, independent of title or kit. Test unconditioned additions and simple corroboration by the original score or another drum. For an addition to be provisionally safe it must match a reference within 25 ms with no competing original proposal able to reach it at 50 ms. For a rejection require no same-class reference within 50 ms of that proposal. Labels are used only to estimate global cutoffs, never to accept a proposal at inference.
+
+Set the addition threshold **above the largest unsafe score** and the rejection threshold **below the smallest protected true score** in the respective eligible sets. Use outward rounding on a 0.125 logit grid and one extra step of margin. Compare with zero and larger margins as sensitivity diagnostics. Check exact event identities after suppression. Show the precision/recall trade-off at relaxed settings as a diagnostic only. This margin is not a statistical guarantee on a new kit. [Jev's advice](tail-calibration.json) was to choose cutoffs before testing the paired development collection.
+
+Give priority to changes with genuinely new clean interventions, especially quiet notes, and removal of supported false calls. Prefer simple rules when differences are small. Discard heads that do not independently earn their cost. Keep settings fixed when combining heads. If no larger combination generalizes safely, preserve T6 and publish the failed attempts alongside the strongest admissible diagnostic.

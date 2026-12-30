@@ -1,0 +1,34 @@
+{
+  "input": {
+    "question": "How should a cautious drum detector set one cutoff for adding missing hits when the safety requirement is zero new false events on development?",
+    "text": "Frozen classifier with strong suppression. A second offline classifier ranks original unoccupied 5 ms candidates on development clips. Different drum kits cause unknown changes in the very highest wrong scores. Training and validation data have distinct kit identities. A second independent development collection has eight matched renders per background but only two existing kit families, followed by new sealed unrelated kit families for one blind pass. A false hit in any matched render is a safety failure, and repeated versions are not independent. Which approach would be most defensible before lock for a research experiment?",
+    "choices": [
+      {
+        "name": "Worst negative with margin",
+        "description": "Use regular-spaced thresholds above the maximum wrong score on the first development set, with a predecided extra margin, then veto on the second development collection."
+      },
+      {
+        "name": "Calibrate to both",
+        "description": "Jointly choose the threshold using both development sets then run blind once."
+      },
+      {
+        "name": "Quantile safety",
+        "description": "Use a 99.99% conditional quantile from training confusers as a statistical guarantee on future instruments."
+      },
+      {
+        "name": "Single universal class cutoff",
+        "description": "Pool logits across three different classifiers and enforce one threshold."
+      }
+    ]
+  },
+  "response": {
+    "choice": "Worst negative with margin",
+    "confidence": 0.92,
+    "probabilities": {
+      "Worst negative with margin": 0.94,
+      "Calibrate to both": 0.06,
+      "Quantile safety": 0,
+      "Single universal class cutoff": 0
+    }
+  }
+}
