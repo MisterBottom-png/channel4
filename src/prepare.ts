@@ -1,10 +1,11 @@
+import { releaseAccent } from './arrange.ts'
 import { resolve } from './decisions.ts'
 import { releases } from './release.ts'
 import { run, stage } from './music/pass.ts'
 import { lockAt } from './music/timing.ts'
 import { analysisSteps, rhythm, type Chart } from './analysis.ts'
 import { Ride, STEP } from './physics.ts'
-import { CROSSING_LIMIT, fitFace, terrain, type Plan } from './terrain.ts'
+import { CROSSING_LIMIT, SPLIT_TRAVEL, fitFace, terrain, type Plan } from './terrain.ts'
 
 /** Run the same 120 Hz integrator used by the game. The reference rider
  * dives at the apex, pumps downhill, and holds marked ramps to their tip. No
@@ -124,7 +125,7 @@ function* fitValleys(chart:Chart,plan:Plan){
   const edits:typeof report.changes=[]
   const fitted=plan.peaks.slice()
   for(const m of marks){
-    if(m.error<.026||m.error>.34)continue
+    if(m.error<.021)continue
     const a=plan.peaks[m.i],b=plan.peaks[m.i+1]
     if(plan.peaks[m.i-1].source==='lift')continue
     // A neighbouring beat may require less travel than forcing a narrow
@@ -134,14 +135,28 @@ function* fitValleys(chart:Chart,plan:Plan){
     // origin by span·ds. The board travels relative to that knot.
     const response=Math.min(1.24,Math.max(.76,m.release.relative/Math.max(3,a.dx/span-m.release.water)))
     const seconds=span/(1+.70*(response-1))
+    // A long, slow swell may have room for a larger correction than a short one.
+    // Limit the search by supported geometric travel, not a tempo floor.
+    const reach=seconds*SPLIT_TRAVEL*2
+    // Evaluate the physical input at the beginning of the step as well
+    // as the unstretched musical grade at its end. Minimize the maximum
+    // of both errors. Among comparably reachable beats prefer an attack.
+    const center=(m.t+m.release.input)*.5
     let best=m.error,selected=a,target=m.goal
     for(const j of [m.nearest,m.nearest-1,m.nearest+1]){
       const goal=chart.beats[j]
-      if(!(goal>a.start&&goal<a.end&&goal<chart.duration&&Math.abs(goal-m.t)<=.34))continue
-      if(lockAt(chart,goal)<.86||lockAt(chart,(m.t+goal)/2)<.86||!(chart.tempo[j]?.confidence>.15))continue
-      const face=fitFace(a,b,a.split+(goal-m.t)/seconds)
+      if(!(goal>a.start&&goal<a.end&&goal<chart.duration&&Math.abs(goal-m.t)<=reach))continue
+      if(lockAt(chart,goal)<.86||!(chart.tempo[j]?.confidence>.15))continue
+      let continuous=true
+      for(let t=Math.min(goal,m.t)+.05;t<Math.max(goal,m.t);t+=.05){
+        if(lockAt(chart,t)<.86){continuous=false;break}
+      }
+      if(!continuous)continue
+      const face=fitFace(a,b,a.split+(goal-center)/seconds)
       const delta=(face.split-a.split)*seconds
-      const cost=Math.abs(m.t+delta-goal)+.06*Math.abs(delta)+.029*(face.bottom-a.bottom)
+      const remaining=Math.max(Math.abs(m.t+delta-goal),Math.abs(m.release.input+delta-goal))
+      const sound=remaining<=.045?releaseAccent(chart,goal):0
+      const cost=remaining+.06*Math.abs(delta)+.029*(face.bottom-a.bottom)-.042*sound
       if(cost+.001<best){best=cost;selected={...a,...face};target=goal}
     }
     if(Math.abs(selected.split-a.split)<.003)continue
@@ -150,6 +165,46 @@ function* fitValleys(chart:Chart,plan:Plan){
       bend:Math.abs(selected.upCurve-a.upCurve)+Math.abs(selected.downCurve-a.downCurve)})
   }
   if(!edits.length)return plan
+  // A second pass is optional. The first pass measured the actual
+  // response of this board to this face, including moving water, drag
+  // and the selected pump. Invert that secant where the response was
+  // well conditioned. No new beat, control or scoring opportunity.
+  function* refine(candidate:Plan,actual:typeof marks){
+    const targets=new Map(edits.map(e=>[e.index,e.target]))
+    const changes:typeof report.changes=[]
+    const peaks=candidate.peaks.slice()
+    let interest=0
+    for(const [k,m] of actual.entries()){
+      const a=plan.peaks[m.i],q=peaks[m.i]
+      if(m.error<.022||a===q||q.split===a.split)continue
+      const prior=marks[k]
+      const target=targets.get(m.i)
+      if(target===undefined||target!==m.goal)continue
+      const response=(m.t-prior.t)/(q.split-a.split)
+      const span=a.end-a.start
+      if(response<span*.5||response>span*1.6)continue
+      const dx=(target-(m.t+m.release.input)*.5)/response
+      const patch=fitFace(a,plan.peaks[m.i+1],q.split+Math.max(-.037,Math.min(.037,dx)))
+      const delta=patch.split-q.split
+      if(Math.abs(delta)*span<.012||Math.abs(m.t+delta*response-target)>m.error-.006)continue
+      peaks[m.i]={...a,...patch}
+      interest+=Math.min(m.error,Math.abs(delta*response))
+      changes.push({index:m.i,target,from:a.split,to:patch.split,fill:patch.bottom-a.bottom,
+        bend:Math.abs(patch.upCurve-a.upCurve)+Math.abs(patch.downCurve-a.downCurve)})
+    }
+    if(!changes.length||interest<.022)return candidate
+    const next={...candidate,peaks}
+    const fail=yield* stage(verify(chart,next),.70,1)
+    const result=fail?[]:releaseTargets(chart,next)
+    const rejected=fail??(aligned(result)<aligned(actual)||result.length!==actual.length||
+      result.some((m,i)=>actual[i].i!==m.i)||total(result)>=total(actual)?'No stable refinement':null)
+    report.checks.push({proposed:changes.length,rejection:rejected})
+    if(rejected)return candidate
+    const replace=new Map(changes.map(m=>[m.index,m]))
+    const full=candidate.valleys!.changes.map(e=>replace.get(e.index)??e)
+    next.valleys={...report,adjusted:full.length,after70ms:aligned(result),changes:full}
+    return next
+  }
   const blocked=new Set<number>()
   for(let trial=0;trial<2;trial++){
     const changes=edits.filter(e=>!blocked.has(e.index))
@@ -157,14 +212,14 @@ function* fitValleys(chart:Chart,plan:Plan){
     const peaks=plan.peaks.slice()
     for(const e of changes)peaks[e.index]=fitted[e.index]
     const alt:Plan={peaks,guards:plan.guards,regularGrid:plan.regularGrid,smoothing:plan.smoothing,decisions:plan.decisions}
-    const fail=yield* stage(verify(chart,alt),trial*.5,trial*.5+.5)
+    const fail=yield* stage(verify(chart,alt),trial*.35,trial*.35+.35)
     const after=fail?[]:releaseTargets(chart,alt)
     const rejection=fail??(aligned(after)<before||total(after)>=total(marks)||after.length!==marks.length||
       after.some((m,i)=>marks[i].i!==m.i)?'No consistent improvement in release timing':null)
     report.checks.push({proposed:changes.length,rejection})
     if(!rejection){
       alt.valleys={...report,adjusted:changes.length,after70ms:aligned(after),changes}
-      return alt
+      return chart.listening?.story?.performance?yield* refine(alt,after):alt
     }
     // A changed launch trajectory can spoil the next descent. Roll back
     // both adjacent edits on a lost contact, and retest the *whole* ride

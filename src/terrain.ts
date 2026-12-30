@@ -5,7 +5,7 @@ import { offers, phraseShape } from './arrange.ts'
 import { dynamics } from './dynamics.ts'
 import { Tide } from './flow.ts'
 import { average, sample, type Chart } from './analysis.ts'
-import { clamp, lerp } from './math.ts'
+import { clamp, lerp, smooth } from './math.ts'
 import { RISE_MARGIN, RUN_MARGIN } from './swell.ts'
 
 /** These are durations of a playable descent plus ascent in seconds. They
@@ -220,48 +220,66 @@ function schedule(c:Chart,smoothing:number,shape=dynamics(c),voice=phraseShape(c
       variety:detail?.variety??.5,refrain:detail?.repeat??0}
   }
   const grid=[point(0,0),...Array.from(events,([t,w])=>point(t,w)).sort((a,b)=>a.t-b.t)]
-  grid[0].cost=0
-  let best=-1,score=Infinity,anchor=0
-  for(let i=1;i<grid.length;i++){
-    const current=grid[i]
-    while(anchor+1<mandatory.length&&mandatory[anchor+1]<current.t)anchor++
-    for(let j=i-1;j>=0;j--){
-      const prev=grid[j],span=current.t-prev.t
-      if(span>SLOW+1e-8||prev.t<mandatory[anchor])break
-      if(!Number.isFinite(prev.cost)||span<FAST-1e-8||!j&&span>4.6)continue
-      const peak=source.get(current.t)==='lift'
-      const landing=prev.previous>=0&&source.get(grid[prev.previous].t)==='lift'
-      const target=lerp(peak?4.26:landing?Math.max(3.76,prev.target):prev.target,CRUISE,smoothing*.83)
-      // Let two accents rhyme, then give the next phrase room to answer.
-      // Keep a continuity cost for extreme jumps and in the safety pass.
-      const repeats=Math.abs(span-prev.span)<.21 ? prev.repeats+1 : 0
-      const regular=(span-target)**2*(.49+1.1*smoothing)
-      const jump=Math.max(0,Math.abs(span-prev.span)-1.72)
-      const shift=.27*jump*jump+smoothing*(span-prev.span)**2
-      const repeated=!smoothing&&c.phrases.length&&repeats>=2?Math.min(3,.8*(repeats-1)):0
-      // Repeating proportions can be intentional. When the arrangement
-      // changes strongly, prefer a different but still reachable span.
-      const vary=(.83+.34*prev.variety)*(1-.48*prev.refrain)
-      const reward=current.weight*(current.weight>.94?.72:1)
-      const cost=prev.cost+regular+shift+repeated*vary-reward*span/CRUISE
-      if(cost<current.cost){
-        current.repeats=repeats
-        current.cost=cost
-        current.previous=j
-        current.span=span
+  const lifts=new Set(c.sections.filter(s=>s.launch).map(s=>s.start))
+  function trace(prior?:number[]){
+    grid[0].cost=0
+    const reprises=prior&&voice?grid.map(g=>voice.repriseAim(g.t,prior,lifts)):undefined
+    let best=-1,score=Infinity,anchor=0
+    for(let i=1;i<grid.length;i++){
+      const current=grid[i]
+      if(prior){current.cost=Infinity;current.span=CRUISE;current.previous=-1;current.repeats=0}
+      while(anchor+1<mandatory.length&&mandatory[anchor+1]<current.t)anchor++
+      for(let j=i-1;j>=0;j--){
+        const prev=grid[j],span=current.t-prev.t
+        if(span>SLOW+1e-8||prev.t<mandatory[anchor])break
+        if(!Number.isFinite(prev.cost)||span<FAST-1e-8||!j&&span>4.6)continue
+        const peak=source.get(current.t)==='lift'
+        const landing=prev.previous>=0&&source.get(grid[prev.previous].t)==='lift'
+        const target=lerp(peak?4.26:landing?Math.max(3.76,prev.target):prev.target,CRUISE,smoothing*.83)
+        // Let two accents rhyme, then give the next phrase room to answer.
+        // Keep a continuity cost for extreme jumps and in the safety pass.
+        const repeats=Math.abs(span-prev.span)<.21 ? prev.repeats+1 : 0
+        const regular=(span-target)**2*(.49+1.1*smoothing)
+        const jump=Math.max(0,Math.abs(span-prev.span)-1.72)
+        const shift=.27*jump*jump+smoothing*(span-prev.span)**2
+        const repeated=!smoothing&&c.phrases.length&&repeats>=2?Math.min(3,.8*(repeats-1)):0
+        // Repeating proportions can be intentional. When the arrangement
+        // changes strongly, prefer a different but still reachable span.
+        const vary=(.83+.34*prev.variety)*(1-.48*prev.refrain)
+        const reward=current.weight*(current.weight>.94?.72:1)
+        const ordinary=!smoothing&&!peak&&!landing&&source.get(prev.t)!=='lift'
+        const ref=ordinary?reprises?.[j]:undefined
+        const aligned=ordinary?reprises?.[i]:undefined
+        const enter=aligned?aligned.weight*(1-smooth(.08,.57,Math.abs(aligned.phase))):0
+        const follow=ref?ref.weight*(Math.min(1.34,.71*(span-ref.span)**2)-.67-
+          .84*(1-smooth(.08,.57,Math.abs(ref.phase+span-ref.span)))):0
+        // Most unmarked troughs arrive near the middle of a face. Favor
+        // audible releases where an ordinary descent leaves enough room.
+        // Geometry fitting later uses the actual moving bottom and inputs.
+        const support=ordinary&&voice?.usesScore ? .73*voice.valley(prev.t,span):0
+        const cost=prev.cost+regular+shift+repeated*vary+follow-.96*enter-support-reward*span/CRUISE
+        if(cost<current.cost){
+          current.repeats=repeats
+          current.cost=cost
+          current.previous=j
+          current.span=span
+        }
       }
+      const endCost=current.cost+(current.t-c.duration)*.34
+      if(current.t>=c.duration&&endCost<score){score=endCost;best=i}
     }
-    const endCost=current.cost+(current.t-c.duration)*.34
-    if(current.t>=c.duration&&endCost<score){score=endCost;best=i}
+    const route:number[]=[]
+    if(best>=0&&smoothing<2){
+      for(let i=best;i>0;i=grid[i].previous)route.push(grid[i].t)
+      route.reverse()
+    } else {
+      for(const t of neutral)route.push(t)
+    }
+    route.unshift(0)
+    return {route,best}
   }
-  const route:number[]=[]
-  if(best>=0&&smoothing<2){
-    for(let i=best;i>0;i=grid[i].previous)route.push(grid[i].t)
-    route.reverse()
-  } else {
-    for(const t of neutral)route.push(t)
-  }
-  route.unshift(0)
+  const first=trace()
+  const {route,best}=first.best>=0&&!smoothing&&voice?.usesScore&&voice.returns?trace(first.route):first
   return {route,source,regularGrid:best<0||smoothing>=2,
     reasons:decisions(c,route,lastPlayable,FAST,bids,mandatory,events)}
 }
@@ -271,10 +289,11 @@ export function crestTimes(c:Chart,smoothing=0) {return schedule(c,smoothing).ro
 /** A small shift of the low point divides the same horizontal run between
  * the two faces. Invert the slope bound used by terrain(), including the
  * entire horizontal and vertical motion budget. Never move a crest. */
+export const SPLIT_TRAVEL=.086
 export function divideRun(a:Swell,b:Swell,proposed:number){
   const minRun=(height:number,q:number)=>RUN_MARGIN+(height-a.bottom+RISE_MARGIN)*(1+q*q)/.68
-  const lo=Math.max(.39,Math.max(11.62,minRun(a.height,a.downCurve))/a.dx,a.split-.086)
-  const hi=Math.min(.61,1-Math.max(11.62,minRun(b.height,a.upCurve))/a.dx,a.split+.086)
+  const lo=Math.max(.39,Math.max(11.62,minRun(a.height,a.downCurve))/a.dx,a.split-SPLIT_TRAVEL)
+  const hi=Math.min(.61,1-Math.max(11.62,minRun(b.height,a.upCurve))/a.dx,a.split+SPLIT_TRAVEL)
   return lo<hi?clamp(proposed,lo,hi):a.split
 }
 
@@ -288,8 +307,9 @@ export function fitFace(a:Swell,b:Swell,proposed:number) {
   if(Math.abs(proposed-ordinary)<.008)return make(ordinary)
   const depth=Math.min(a.height,b.height)-a.bottom
   const bottom=a.bottom+Math.max(0,Math.min(depth-2.71,.07*depth,.51))
-  const downCurve=proposed<a.split?.7*a.downCurve:a.downCurve
-  const upCurve=proposed>a.split?.7*a.upCurve:a.upCurve
+  const bend=lerp(.74,.35,smooth(.01,.073,Math.abs(ordinary-proposed)))
+  const downCurve=proposed<a.split?bend*a.downCurve:a.downCurve
+  const upCurve=proposed>a.split?bend*a.upCurve:a.upCurve
   const split=divideRun({...a,bottom,downCurve,upCurve},b,proposed)
   if(Math.abs(proposed-split)>=Math.abs(proposed-ordinary)-.004)return make(ordinary)
   // Use only as much of the available margin as the actual split needs.
@@ -362,11 +382,16 @@ export function terrain(c:Chart,smoothing=0):Plan {
     const echo=!ramp&&!peak&&!landing&&start>=0&&start<c.duration?phrasing?.reprise(peaks,start):undefined
     const bend=detail?.melody??0
     const pull=detail?.current??.45
-    const target=bias+.028*(pull-.45)-.035*bend
+    const expressive=detail&&!ramp&&!peak&&!landing&&start>=0&&start<c.duration
+    const weight=expressive?detail.low:0,glide=expressive?detail.glide:0
+    const staccato=expressive?detail.attacks:0,takeover=expressive?detail.handoff:0
+    // A held voice extends the ascent. A low entrance loads the descent.
+    // Avoid moving a protected liftoff ramp and either side of its landing.
+    const target=bias+.028*(pull-.45)-.035*bend+.037*weight-.051*glide
     const ratio=echo?lerp(target,echo.source.split,.77*echo.weight):target
     const split=lerp(clamp(ramp?.585:landing?.58:ratio,margin,1-margin),.5,soften)
-    let downCurve=landing?0:(1-soften)*clamp(.24*voice-.19*turn+.14*run,-.39,.39)
-    let upCurve=(1-soften)*(ramp?-.26:clamp(.29*turn-.24*roll-.15*push,-.39,.39))
+    let downCurve=landing?0:(1-soften)*clamp(.24*voice-.19*turn+.14*run+.12*weight-.14*glide+.15*takeover,-.39,.39)
+    let upCurve=(1-soften)*(ramp?-.26:clamp(.29*turn-.24*roll-.15*push-.13*glide+.10*staccato,-.39,.39))
     if(echo){
       downCurve=lerp(downCurve,echo.source.downCurve,.76*echo.weight*(1-soften))
       upCurve=lerp(upCurve,echo.source.upCurve,.76*echo.weight*(1-soften))
@@ -375,10 +400,10 @@ export function terrain(c:Chart,smoothing=0):Plan {
       .41*tension+.97*lead-.18*resolve+1.19*drive+1.31*push+.47*run+
       (peak?1.67:0))*clamp(dx/39,.8,1.13),5.24,soften)
     if(detail&&!peak&&!landing){
-      height+=(1-soften)*(.92*(pull-.45)-.65*detail.hush+.26*bend)
+      height+=(1-soften)*(.92*(pull-.45)-.65*detail.hush+.26*bend+.87*weight+.50*takeover-.24*glide)
       if(echo)height=lerp(height,echo.source.height+1.75*echo.contrast,.64*echo.weight*(1-soften))
     }
-    const bottom=lerp(.46*(1-e)+.61*turn-.55*push-.57*lead-(ramp?.78:0),.13,soften)
+    const bottom=lerp(.46*(1-e)+.61*turn-.55*push-.57*lead-.37*weight+.12*glide-(ramp?.78:0),.13,soften)
     peaks.push({start,end,dx,split,height,bottom,downCurve,upCurve,...(echo?{echo:echo.source.start}:{}),source:source.get(start)??'spacing'})
   }
   // Phase warp v=u+q*u*(1-u) has (dv/du)^2=1+q²-4q(v-.5).

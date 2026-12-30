@@ -8,10 +8,12 @@ import type { Offer } from './decisions.ts'
 import type { Swell } from './terrain.ts'
 import { clamp, lerp, smooth } from './math.ts'
 import { local, portion } from './music/changes.ts'
-import { indexAt } from './music/curves.ts'
+import { blur, indexAt } from './music/curves.ts'
 import { lockAt } from './music/timing.ts'
 
 export function priority(e:MusicalEvent){
+  // No new action from a semantic estimate without an observed attack.
+  if((e.source==='handovers'||e.source==='parts')&&e.attack<.26)return 0
   const punch=.41*e.attack+.27*e.timing+.32*e.contrast
   const exact=1-smooth(.065,.35,e.uncertainty)
   const merit=e.reliability*(.36+.64*e.salience)*(.55+.45*exact)
@@ -55,6 +57,7 @@ export function offers(c:Chart,times:Map<number,number>,bids:Map<number,Offer>){
       if(val>bonus){bonus=val;at=ordered[j]}
     }
     const base=times.get(at)
+    if(base===undefined&&(event.source==='handovers'||event.source==='parts'))continue
     const value=base!==undefined?base+worth*(base>1?.87:.60):worth*.88
     if(base!==undefined||worth>.67&&event.type!=='phrase'&&event.type!=='break'){
       bids.set(event.id,{time:at,weight:value,event})
@@ -70,19 +73,48 @@ export function phraseShape(c:Chart){
   const {changes:d}=story
   const links=story.links.filter(x=>x.support>=.58)
   const times=Float32Array.from(links,l=>l.start)
+  const score=story.performance
+  // Contrast a phrase against its neighbors. A sustained part throughout
+  // a song should not lengthen every single wave.
+  const baseline=score?blur(score.flight.map((v,i)=>.62*v+.29*score.solo[i]-.41*score.accents[i]),49):null
+  const spread=score?new Float32Array(Math.ceil(c.duration*25)):null
+  if(spread){
+    // Favor a route with room to release on a real sound. Keep the
+    // impact at its source time. This estimate carries no points.
+    for(const e of story.events){
+      if(e.type!=='attack'&&e.type!=='bass'&&e.type!=='arrival'&&e.type!=='sustain')continue
+      if(e.type==='attack'&&e.basis==='tick'||e.reliability<.51||e.attack<.13||e.uncertainty>.18)continue
+      const value=clamp(.24*e.attack+.45*e.reliability+.31*e.salience)
+      const k=e.peak*25
+      for(let j=Math.max(0,Math.floor(k-7));j<Math.min(spread.length,k+8);j++)
+        spread[j]=Math.max(spread[j],value*(1-smooth(.8,7.5,Math.abs(j-k))))
+    }
+  }
+  function valley(start:number,span:number){
+    if(!spread)return 0
+    // Prefer a supported beat near the middle of the playable span.
+    // Flying ahead of the low point is normal. Leave leeway to divide
+    // the two faces differently before verifying the actual contact.
+    const t=start+span*.48,beat=genuineBeat(c,t)
+    if(!beat)return .21*local(spread,t,25)
+    const room=1-smooth(.019,.098,Math.abs(beat.time-t)/span)
+    const accent=local(spread,beat.time,25)
+    return (.30*room-.13)+.27*room*accent
+  }
   function echo(t:number){
     const i=links.length?indexAt(times,t+.10):-1
-    let strongest=0,target=-1
+    let strongest=0,target=-1,stretch=1
     for(let j=i;j>=0&&j>=i-5;j--){
       const l=links[j]
       if(t<l.start-.11||t>l.start+(l.end-l.start)*l.aligned)continue
       const support=l.support*l.similarity
       if(support>strongest){
         strongest=support
+        stretch=l.stretch
         target=l.prior+Math.max(0,t-l.start)/l.stretch
       }
     }
-    return {strength:strongest,target}
+    return {strength:strongest,target,stretch}
   }
   function expression(t:number){
     const a=t+.12,b=t+1.88
@@ -90,9 +122,15 @@ export function phraseShape(c:Chart){
     const hush=portion(d.quiet,a,b),bass=portion(d.current,a,b)
     const melody=line*(1-smooth(.08,.38,density))
     const intensity=portion(d.drive,a,b)
-    return {length:clamp(.42*melody+.61*hush-.47*Math.max(0,density-.34),-.34,.85),
-      variety:clamp(.56*local(d.novelty,t)+.44*local(d.rhythm,t)),
-      current:bass,melody,intensity,hush}
+    const low=score?portion(score.low,a,b):0
+    const glide=score?portion(score.flight,a,b):0
+    const attacks=score?portion(score.accents,a,b):0
+    const solo=score?portion(score.solo,a,b):0
+    const handoff=score?local(score.change,t):0
+    const gesture=.62*glide+.29*solo-.41*attacks-(baseline?local(baseline,t+1):0)
+    return {length:clamp(.42*melody+.61*hush-.47*Math.max(0,density-.34)+gesture,-.48,1.08),
+      variety:clamp(.56*local(d.novelty,t)+.44*local(d.rhythm,t)+.25*handoff),
+      current:bass,melody,intensity,hush,low,glide,attacks,handoff,solo}
   }
   function aim(t:number){
     const x=expression(t),link=echo(t)
@@ -116,7 +154,48 @@ export function phraseShape(c:Chart){
     const align=1-smooth(.31,1.66,Math.abs(source.start-target))
     if(align>.06)return {source,weight:strength*align,contrast:local(d.drive,t)-local(d.drive,source.start)}
   }
-  return {aim,expression,reprise}
+  // A return is an interval relationship, not an instruction to copy an
+  // arbitrary peak. Compare a provisional path only with earlier ordinary
+  // swells, and never let this pass invent a timestamp.
+  function repriseAim(t:number,reference:number[],protectedTimes:Set<number>){
+    const {target,strength,stretch}=echo(t)
+    if(!story?.performance||target<0||strength<.42||reference.length<3)return
+    let a=0,b=reference.length-1
+    while(a+1<b){
+      const m=(a+b)>>1
+      if(reference[m]<target)a=m
+      else b=m
+    }
+    const i=target-reference[a]<=reference[b]-target?a:b
+    const base=reference[i],later=reference[i+1]
+    if(later==null||later>t||protectedTimes.has(base)||protectedTimes.has(later)||protectedTimes.has(reference[i-1]))return
+    const span=(later-base)*stretch
+    const distance=Math.abs(base-target)
+    const weight=strength*(1-smooth(.12,.83,distance))
+    if(weight>=.16)return {span,weight,phase:(target-base)*stretch}
+  }
+  return {aim,expression,reprise,repriseAim,valley,usesScore:!!score,returns:links.length>0}
+}
+
+/** Measured support at an existing target. Ordered evidence is retained on
+ * its original timebase and is never used to detune the scoring clock. */
+export function releaseAccent(c:Chart,t:number){
+  const events=c.listening?.story?.events
+  if(!events?.length)return 0
+  let i=0,hi=events.length
+  while(i<hi){
+    const j=(i+hi)>>>1
+    if(events[j].peak<t-.115)i=j+1
+    else hi=j
+  }
+  let best=0
+  for(;i<events.length&&events[i].peak<=t+.115;i++){
+    const e=events[i]
+    if(e.source!=='transients'&&e.type!=='bass'&&e.type!=='arrival'||e.basis==='tick')continue
+    const weight=e.reliability*clamp(.24+.43*e.attack+.33*e.salience)
+    best=Math.max(best,weight*(1-smooth(.015,.115,Math.abs(e.peak-t))))
+  }
+  return best
 }
 
 export function genuineBeat(c:Chart,t:number){

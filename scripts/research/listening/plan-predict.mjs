@@ -18,6 +18,11 @@ for(const data of rows){
  const chart=deserialize(raw)
  const story=chart.listening.story
  const start=performance.now()
+ if(mode==='without-orchestration'){
+   delete story.performance
+   story.events=story.events.filter(e=>e.source!=='parts'&&e.source!=='handovers')
+   story.events.forEach((v,i)=>{v.id=i})
+ }
  if(mode==='without')delete chart.listening.story
  if(mode==='without-events')chart.listening.story={...story,events:[]}
  if(mode==='without-links')chart.listening.story={...story,links:[],events:story.events.filter(e=>e.type!=='return')}
@@ -31,7 +36,8 @@ for(const data of rows){
      sections:sections.map(s=>s.start),phrases:phrases.map(s=>s.start),
      launches:sections.filter(s=>s.launch).map(s=>s.start),cues,harmonic:phrases.filter(s=>s.harmonicConfidence).map(s=>s.start),
      proposals:data.proposals,coast:data.coast,legacyVoice:data.legacyVoice,
-     events:story?.events,links:story?.links,roles:story?.sections,
+     performance:story?.performance?{phrases:story.performance.phrases,handoffs:story.performance.handovers}:null,
+          events:story?.events,links:story?.links,roles:story?.sections,
      peaks,crests:peaks.map(a=>a.start),passes:[0,...passes.map(a=>a.time)],holds,contacts,releases:plan.reference.releases,decisions:plan.decisions,
      checked:plan.checked,guards:plan.guards.length,attempts:plan.audit.attempts,fallback:plan.audit.fallback,suppressed:plan.audit.suppressed,
      smoothing:plan.smoothing,valleys:plan.valleys}
