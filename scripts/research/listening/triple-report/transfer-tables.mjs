@@ -107,7 +107,8 @@ zip('transfer',archive)
 const report=rows()
 report.text('# Sundrift · Independent and historical scores')
 const done=ready.length===order.length
-report.text((done?'[Decision and remaining limits](../TRANSFER.md)':'**Scoring in progress.** '+ready.length+' of '+order.length+' test panels are scored.')+' · [Development results](../SCORES.md) · [Frozen decision](https://github.com/MisterBottom-png/channel4/commit/c169bc1811ce1a22e8a386d650ab2edbde20a599)')
+report.text((done?'[Decision and remaining limits](../TRANSFER.md)':'**Scoring in progress.** '+ready.length+' of '+order.length+' test panels scored.')+' · [Development results](../SCORES.md) · [Frozen decision](https://github.com/MisterBottom-png/channel4/commit/c169bc1811ce1a22e8a386d650ab2edbde20a599)')
+report.text('[Unseen kits and intervals](FRESH.md) · [All development trials](EXPERIMENTS.md)')
 report.text('Each row compares the 8,568-byte frozen control and the single 10,000-byte export. Only the two fresh drum kits provide a new test. Historical scores, other reserves and replications never enter selection. The playable version is unchanged. Pairs in a cell show the control first. All differences use unrounded values.')
 const display=(a,b)=>a===b?String(a):a+' → '+b
 for(const w of windows){

@@ -1,3 +1,5 @@
 panel,tolerance_ms,clusters,frozen_f1_pct,export_f1_pct,delta_pp,ci_low_pp,ci_high_pp,added_errors,removed_errors,added_tp,lost_tp
 diagnostic,50,540,65.28%,65.08%,-0.1940,-0.6033,0.1872,3,1,0,0
 diagnostic,25,540,65.28%,65.08%,-0.1940,-0.6033,0.1872,3,1,0,0
+kit-reserve,50,384,75.84%,76.06%,0.2219,0.1258,0.3369,0,4,20,0
+kit-reserve,25,384,75.53%,75.75%,0.2223,0.1259,0.3374,0,4,20,0

@@ -4,6 +4,8 @@
 
 This branch follows ongoing offline music analysis work. The downloads below still use the frozen 8,568-byte detector. Experimental classifiers run separately from the game.
 
+**[Unseen kits](reports/listening-3.4/scores/FRESH.md)** · The locked experiment found 20 more hits and removed four false alarms in 3,072 clips. Complete triples rose from 67 to 73 of 384. The weakest class gained just three hits and its interval includes zero. [Historical and replication tests](reports/listening-3.4/scores/TESTS.md) include a regression on the 540 clips. **Keep the frozen detector.** [All development trials](reports/listening-3.4/scores/EXPERIMENTS.md) · [Earlier music benchmarks](reports/listening-3.4/scores/MUSIC.md)
+
 **Simultaneous hits.** The 10,000-byte development experiment found all three drums in 65 of 384 matched mixtures, up from 57. Across 5,032 clips F1 rose from 75.52% to 75.85% and extra calls fell from 1,602 to 1,575. Quiet snare recall stayed at 74/684 and false kicks near bass stayed at 31. See the [scorecard](reports/listening-3.4/SCORES.md) for all subgroups, harder timing checks and current evaluation status. [Selection rules](scripts/research/listening/triple/PROTOCOL.md) · [Next tests and safeguards](scripts/research/listening/triple/FOLLOWUP.md) · [Sources](scripts/research/listening/triple/SOURCES.md)
 
 ## Play Sundrift

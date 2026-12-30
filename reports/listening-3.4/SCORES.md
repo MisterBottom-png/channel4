@@ -4,6 +4,8 @@
 
 The comparison uses the frozen **8,568-byte** detector and a **10,000-byte** research export. These are development results on 5,032 clips with 21,719 labelled events. Multiple variants share a background. These scores describe controlled mixtures and do not estimate accuracy on complete songs. The playable version is unchanged.
 
+[One-time test on two unseen kits](scores/FRESH.md) · [All 114 saved fits and 17 export trials](scores/EXPERIMENTS.md)
+
 [Music, melody and structure results](scores/MUSIC.md) · [Earlier eight-sheet workbook](scores/initial-results.xlsx) · [Single transfer protocol](../../scripts/research/listening/triple/TRANSFER.md)
 
 ## What changed
