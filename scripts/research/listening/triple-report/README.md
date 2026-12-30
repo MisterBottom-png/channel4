@@ -4,7 +4,7 @@ The [decision](../../../../reports/listening-3.4/TRANSFER.md) keeps the 8,568-by
 
 ## Rebuild and verify from GitHub
 
-Use Node 24.22.3 from the repository root. The following comparison reads only the repository. It does not need the recordings, a model service, or Python.
+Use Node 24.22.3 from the repository root with the locked dependencies already installed (`npm ci` on a connected build machine, or `npm ci --offline` with a populated local cache). The verification command reads only the repository and installed packages, including the game’s `@noble/hashes` integrity helper. It does not need the recordings, a model service, or Python.
 
 ```bash
 B=scripts/research/listening/triple-report
