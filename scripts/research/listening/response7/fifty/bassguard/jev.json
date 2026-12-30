@@ -1,0 +1,43 @@
+{
+  "input": {
+    "question": "Which tiny neural verifier experiment is most informative for the extreme rejection tail when a deployment rule can only remove isolated kick proposals?",
+    "text": "Consider automatic drum transcription with fixed candidates, fixed minimum spacing and one global rejection threshold. A false kick triggered by bass guitar can be safely removed only when its score is below every genuine isolated kick, including coincident bass and weak drums. A previous single-logit classifier ranks well on average yet its lowest real scores overlap bass mistakes. Training-only annotations include nearby bass attacks and actual drums, and fixed acoustic inputs include low-pitch trajectory and harmonic persistence. No access to new waveforms or inference labels. Compare on held-out training families before any external test.",
+    "choices": [
+      {
+        "name": "Conjunctive evidence",
+        "description": "Train one shared encoder and two latent scores for kick presence and bass absence. Combine them using saturating functions so only both a confident bass attack and an absent kick can lead to rejection. Protect the low tail among genuine isolated kicks."
+      },
+      {
+        "name": "Tail weighting only",
+        "description": "Retain one logit and use large negative margins for isolated bass-only errors and a smooth worst-case penalty on all genuine isolated kicks."
+      },
+      {
+        "name": "Local repetition",
+        "description": "Match low-frequency trajectories to distant accepted kick anchors in the same clip, despite uncertain clip duration and few repeats."
+      },
+      {
+        "name": "Generic class weighting",
+        "description": "Increase the weight of all bass-negative examples in the ordinary one-logit binary cross-entropy objective."
+      }
+    ]
+  },
+  "out": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"choice\":\"Conjunctive evidence\",\"confidence\":0.44,\"probabilities\":{\"Conjunctive evidence\":0.58,\"Tail weighting only\":0.4,\"Local repetition\":0.01,\"Generic class weighting\":0.01}}"
+      }
+    ],
+    "structuredContent": {
+      "choice": "Conjunctive evidence",
+      "confidence": 0.44,
+      "probabilities": {
+        "Conjunctive evidence": 0.58,
+        "Tail weighting only": 0.4,
+        "Local repetition": 0.01,
+        "Generic class weighting": 0.01
+      }
+    },
+    "isError": false
+  }
+}

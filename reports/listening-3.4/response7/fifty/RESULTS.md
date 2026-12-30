@@ -72,3 +72,22 @@ At both 25 and 50 ms the ordinary training objective gained 67 kicks, 55 snares 
 T6 found 74 at ±50 ms and 67 at ±25 ms. Of the 610 missed at ±50 ms, 583 had a proposal within that window, 544 had one within 25 ms and 523 had enough separation from any protected original snare proposal. All 523 had eligible evidence under the ordinary partially shared model. None cleared its safety margin. Even the strongest missed contact scored below 231 potentially unsafe addition proposals on the calibration panels. For the context snare specialist, the best case had two such competitors and the median had 11,263. These ranks describe candidates before suppression. They are not predicted event-level false alarm counts.
 
 Of the 610 misses, **537 had neither a kick nor a cymbal reference within 50 ms**. Overlapping decay and melodic interference are still possible. Removing simultaneous kicks and cymbals alone leaves most of the problem unresolved. The new snare gains in the table come from other contacts.
+
+## Neighboring drum estimates and decay checks
+
+[Scores](extras.csv) · [Per instrument](extras-family.csv) · [Panels](extras-panels.csv) · [Changes](extras-changes.csv) · [Triples](extras-triples.csv) · [Gates](extras-gates.csv) · [Cutoffs](extras-cuts.csv) · [Sizes and parity](extras-parity.csv) · [Ranks](extras-precision.csv) · [Operating points](extras-operating.csv) · [Sensitivity](extras-sensitivity.csv.gz) · [Job cost](extras-cost.csv)
+
+| Input or loss change | New matches | Removed false calls | Precision | Recall | F1 | Complete triples | Confirmed triples |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Hardest paired omission, acoustic inputs | 59 | 14 | 90.15% | 65.80% | 76.08% | 75 | 46 |
+| Replace 22 inputs with T6 context | 78 | 83 | 90.56% | 65.89% | 76.28% | 70 | 45 |
+| Also add a fixed T6 prior | 70 | 42 | 90.32% | 65.85% | 76.17% | 78 | 50 |
+| Single snare model, auxiliary residual targets | 6 | 9 | 90.09% | 65.56% | 75.89% | 65 | 41 |
+
+Context removed more incorrect calls overall while recovering fewer complete triples than the acoustic control. Only one of the removed calls was among the 31 stress false kicks near bass. Adding the fixed prior increased complete triples relative to context alone and lost most of that false alarm advantage. The separate [snare experiment](../../../../scripts/research/listening/response7/fifty/snare/FINDINGS.md) uses paired reconstruction during training. It is not a third architecture result. All three new variants passed 27/27 broad safety checks and stayed at 74/684 quiet stress contacts. None lost a matched reference or introduced a new unmatched detection on the 12 calibration panels.
+
+### Focusing on the most difficult errors
+
+The [snare follow-up](../../../../scripts/research/listening/response7/fifty/tail/README.md) held out 188,453 of 942,908 screened training proposals by group, used two disjoint folds to mine hard negatives, then tested three 11,596-byte snare heads. Both ranking methods put a single additional stress-weak target above the strongest adverse proposal in this internal check. Neither gap reached 0.125 logit. [Training table](../../../../scripts/research/listening/response7/fifty/tail/training.csv)
+
+The [bass follow-up](../../../../scripts/research/listening/response7/fifty/bassguard/README.md) held out three training panels. Requiring evidence of bass alongside weak kick evidence ranked 6 of 39 isolated false kicks below all 4,428 genuine candidates, ahead of the direct classifier (3), the extra guard loss (2) and T6 (0). The guard loss appeared much better on the same samples it had just seen during fitting. Only the separate held-out comparison is evidence about its ranking on unfamiliar inputs. These are ranks, not committed changes to detected music events. [Training table](../../../../scripts/research/listening/response7/fifty/bassguard/training.csv)

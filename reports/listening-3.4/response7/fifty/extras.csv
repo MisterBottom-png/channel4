@@ -1,0 +1,5 @@
+method,hits,gain,lost,fp,introduced,removed,precision_pct,recall_pct,f1_pct,fp_per_min,nominal,checks,strict
+T6,14233,0,0,1575,0,0,90.03669,65.532483,75.854718,9.12834,True,27,2
+neighbours,14311,78,0,1492,0,83,90.558755,65.891616,76.280582,8.647291,True,27,2
+residual,14303,70,0,1533,0,42,90.319525,65.854782,76.170949,8.884917,True,27,2
+snResidual,14239,6,0,1566,0,9,90.091743,65.560109,75.892762,9.076178,True,27,2

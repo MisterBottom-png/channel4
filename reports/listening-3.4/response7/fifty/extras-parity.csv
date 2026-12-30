@@ -1,0 +1,4 @@
+method,file_bytes,packed_bytes,columns,max_macs_per_proposal,typed_matrix_bytes,digest,logits,max_logit_error,changed_clips,violations_low,moved_low,violations_nominal,moved_nominal,violations_high,moved_high
+neighbours,47484,35546,200,26144,212144,66e1bc7ada7cfc027ee4992c4481552bcb5dd37c253b1ba70f9614312ce6e829,565821,8.659739592076221e-15,156,0,0,0,0,0,0
+residual,47484,35546,200,26144,212144,cc1f73b9983d5af005f9b26565ceb94344a6baea104e49f94dbe328ad337b283,565821,1.3322676295501878e-14,114,0,0,0,0,0,0
+snResidual,25624,19150,192,10808,87376,af81d3e5c180c8a385918f537aa8d2e097c23d5e6c67e38cab078cb64f31e529,188607,1.7319479184152442e-14,19,0,0,0,0,0,0

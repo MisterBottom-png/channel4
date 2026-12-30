@@ -1,0 +1,34 @@
+{
+  "input": {
+    "question": "What is the right sampling unit for uncertainty on a matched audio intervention test with repeated renderings?",
+    "text": "This is a general statistical design question. Imagine a background recording rendered several ways by a factorial experiment with acoustic components present and absent. Similar nuisance errors may persist across every rendering. Different independent backgrounds may also share the same instrument. How should one present clustered errors without overstating generality?",
+    "choices": [
+      {
+        "name": "Conditional paired clusters",
+        "description": "Resample complete paired backgrounds jointly inside instrument strata. Report paired per-instrument deltas and unique error locations alongside total error events. Restrict conclusions to sampled instruments."
+      },
+      {
+        "name": "Independent calls",
+        "description": "Use i.i.d. binomial intervals on every event in every audio rendering."
+      },
+      {
+        "name": "Render bootstrap",
+        "description": "Draw rendered versions independently with replacement ignoring common backgrounds."
+      },
+      {
+        "name": "One representative",
+        "description": "Ignore all but one random version of each background and assume instruments are interchangeable."
+      }
+    ]
+  },
+  "response": {
+    "choice": "Conditional paired clusters",
+    "confidence": 1,
+    "probabilities": {
+      "Conditional paired clusters": 1,
+      "Independent calls": 0,
+      "Render bootstrap": 0,
+      "One representative": 0
+    }
+  }
+}
