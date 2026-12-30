@@ -59,3 +59,43 @@ I replayed the exact candidate detections on the development inputs before testi
 Before fitting, I checked 246 additional isolated, nonmusical excitations from seven banks against each other and the earlier 340. This gave 106,631 cross-fold comparisons including prior pairs, maximum absolute normalized attack correlation 0.905 within a ±20 ms lag. No pair exceeded the duplicate threshold of 0.975 and there were no exact recording duplicates. These checks complement instrument, family and session separation. They cannot establish independence from every possible source. The [inventory](../../scripts/research/listening/quiet/sources.json) specifies each file, source revision, role, content identity and rights record. SM Drums by Scott McLean, Tod Stillwell and Suleiman Ali is listed as public domain by the [distributor](https://sfzinstruments.github.io/drums/sm_drums/). The other six groups have CC0 1.0 notices at their specific repository revisions.
 
 Training adds 72 VSCO chamber attacks and 12 Ergo electric upright recordings. The development group is 38 separately recorded cello attacks. The reserve contains 45 SM Drums, 45 Swirly brush attacks, 22 Meatbass acoustic double-bass and 12 Pastabass Bass VI attacks. Several products have distributors or performers in common. None of the 75 piano, quartet and sonata recordings enter model development. No field recording is labelled by playing technique. All time-based technique probes are either isolated, technique-tagged sounds or explicit laboratory approximations.
+
+## Reproducing the string problem independently
+
+The original 75 recordings stay outside this experiment. [Source sampler](../../scripts/research/listening/quiet/collisions.mjs) and [control](../../scripts/research/listening/quiet/reference.mjs) repeat six conditions on 192 training and 96 independent development clips with no drum. Each cell below shows **kick / snare / cymbal** errors. The training figures describe what the learner can see. They do not measure transfer.
+
+| Condition | Training, frozen reference | Other cello, working game | Other cello, frozen reference |
+|---|---:|---:|---:|
+| Pizzicato | 45 / 10 / 83 | 29 / 8 / 1 | 25 / 0 / 44 |
+| Spiccato in training, staccato in development | 1 / 20 / 71 | 0 / 8 / 2 | 1 / 4 / 18 |
+| Tremolo recording in training, amplitude modulation in development | 2 / 0 / 23 | 6 / 7 / 0 | 0 / 2 / 11 |
+| Bow reversal approximation | 0 / 3 / 20 | 1 / 3 / 0 | 0 / 2 / 4 |
+| Two to four nearly simultaneous string attacks | 8 / 7 / 18 | 4 / 0 / 0 | 2 / 2 / 4 |
+| Bowed | 0 / 0 / 21 | 2 / 10 / 4 | 0 / 1 / 4 |
+| Total | 56 / 40 / 236 | 42 / 36 / 7 | 28 / 11 / 85 |
+
+A bow reversal here is a local dip with variable friction added to a sustained sample. Only one reference cymbal call coincided within 50 ms of the 112 simulated turns in the development fold. The remaining five were elsewhere in these clips. Tremolo in the development fold is 9–19 Hz envelope modulation. The multiple condition uses independent onset offsets within about 13 ms of a common trigger, followed by measured sample rise. Bright short contacts, especially pizzicato, are more concerning than the bow reversal hypothesis in this test. The result cannot identify which exact articulation occurred in a quartet recording.
+
+In a separate group of 120 matched development pairs (240 unmetered mixtures, 3,648 true attacks), the working and frozen heads respectively obtained 38.39 / 21.98 / 27.96 and 71.38 / 21.05 / 32.51 P/R/F. All unmatched calls per minute fell from 61.51 to 14.72, but drumless calls rose from 101 to 135. Of 684 intentionally weak snare strikes at 10.3–29.9% of the preceding attack gain, 134 matched with the working head, only eight with the frozen one. Snare precision on the full panel changed from 35.53 to 68.19. These low-gain strikes are controlled proxies for ghost notes. A match can occur by chance in a dense mix.
+
+## Candidate design
+
+The proposal detector, transform and family spacing stay fixed. For every original candidate, the first 137 features reproduce the selected inputs of the 4,168-byte head. [The feature experiments](../../scripts/research/listening/quiet/fields.ts) use a 19-frame ring at 10 ms spacing for a decaying binwise maximum, smoothed-energy divisive gain, adjacent-bin maximum-filtered changes, a short median-based harmonic/percussive mask and frame-to-frame coherence. An additional hypothesis compares partials with two possible harmonic series and measures deviations. These compact quantities are inspired by adaptive whitening, PCEN, SuperFlux and HPSS. They use the existing linear-frequency transform. No pitch, source isolation or harmonic estimate is treated as ground truth.
+
+Five windows spanning 70 ms before to 300 ms after the proposal summarize 34 additional measurements. Six overlapping time scales in each of six frequency/energy views compare the initial rise, preceding bed, body, ringing and longer tail. All development experiments use the same event matcher and false-alarm definitions as the [previous study](PERCUSSION.md). Learned gains and centering are folded into the first affine layer. Per-output signed INT8 weights, float32 scales and biases, input mask, shape header, family calibration, thresholds and transport bytes all count toward the size audit.
+
+### Integrity checks on the control
+
+The first replication attempt revealed five candidate-label pairs falling across the strict 23 ms training cutoff when the distance was converted to float32. This affected one or more labels on three training splits. No stored target or predictor changed. I excluded those pilots, restored the exact binary64 seconds in [the training reader](../../scripts/research/listening/quiet/local.py) and repeated the comparisons. [The control audit](../../scripts/research/listening/quiet/audit.py) now checks all 3,951 fitted values, class gains, 11 loss checkpoints, the entire 4,168-byte INT8 payload, the probability correction and event counts against the previously sealed artifacts. All matched.
+
+Two head transports (re-thresholded control and matched string/dense training) were independently decoded by [TypeScript](../../scripts/research/listening/quiet/response.ts). Float32-written probabilities differed from the worker implementation by less than 3 × 10⁻⁸ across the 270,291 proposal/class pairs per head in seven development panels. All classwise counts, including strict hits and negative calls, agreed. This checks the arithmetic. A separate offline worker test is required to establish browser cost.
+
+| Training change with 137 inputs, 28 tanh units | Original macro F | Harder macro F | Dev kit F | Dense F / R | Dense drumless | Cello calls | Other mixed F | Other mixed drumless |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Frozen at its original cutoffs | 93.01 | 90.35 | 85.10 | 33.58 / 22.45 | 44 | 124 | 32.51 | 135 |
+| Same model, new development objective | 93.30 | 90.49 | 84.06 | 34.82 / 23.70 | 44 | 110 | 33.47 | 128 |
+| Only additional strings | 92.68 | 90.54 | 83.46 | 26.90 / 16.91 | 33 | 9 | 22.99 | 62 |
+| Only 240 continuous training cases | 92.53 | 90.76 | 85.01 | 60.16 / 51.25 | 36 | 99 | 58.39 | 122 |
+| Both | 92.27 | 89.88 | 82.82 | 57.06 / 46.78 | 35 | 46 | 56.51 | 75 |
+
+These are separate optimized operating points with the same probability calibration procedure, not identical thresholds. Each additional training population changes both exposure and number of optimization steps at 48 epochs. String examples alone can train away the very attacks of interest. Including dense positives restored recall but did not yet preserve the primary scores. In the last row, 17/684 ghost snares matched. The nearly simultaneous string group still caused 19 false kicks. No entry in this table qualifies for admission.
