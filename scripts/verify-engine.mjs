@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto'
 import {strict as assert} from 'node:assert'
 import {hitPolicy,harmonicPolicy,legacyPolicy} from '../src/music/model-policy.ts'
 import {activityModel} from '../src/music/recognition.ts'
+import {pairedModel} from '../src/music/form-local.ts'
 import {unpackForm} from '../src/music/form-context.ts'
 import {parameters} from '../src/music/integrity.ts'
 const sha=data=>createHash('sha256').update(data).digest('hex')
@@ -42,6 +43,7 @@ export function verifyEngine(){
   const legacy=json('engine/structure.json')
   assert.ok(legacyPolicy(legacy),'Invalid section operating point')
   unpackForm(legacy)
+  pairedModel(json('engine/contexts.json'))
   assert.ok(harmonicPolicy(json('src/music/boundary.json')),'Changed harmonic block model')
   const family=json('engine/family.json')
   assert.equal(family.version,1)
@@ -89,7 +91,15 @@ export function models(){
        training:'Generated signal controls and CC0 isolated sounds. See ARRANGEMENT.md. No commercial recording or test-bank training.',
        credit:'Sundrift, Versilian Studios VSCO 2 CE and FreePats isolated samples (CC0). No sample bank included.',
        frontend:digest('src/music/color.ts'),preprocessing:digest('src/music/field.ts')}),
-    asset('engine/structure.json','Harmonic block and seven-way function estimates','69 harmonic and recurrence features at 4 Hz',
+    asset('engine/contexts.json','Full-song and local structure pair with seven section functions',
+      'Quarter-second summaries of 12-bin pitch-class features and recurrence, 109 / 69 inputs',
+      'INT8 per-output scales, Float32 bias. Shared signed SIMD kernel or identical scalar sums',
+      {parameters:'Project model',source:digest('scripts/research/listening/hierarchy.py'),
+       decision:digest('scripts/research/listening/STRUCTURE-LOCK.json'),
+       training:'510 McGill Billboard CC0 training matrices with section and function annotations. FORM-2.md partitions.',
+       frontend:digest('src/music/form-input.ts'),extension:digest('src/music/form-detail.ts'),
+       context:digest('src/music/form-pair.ts'),decoder:digest('src/music/form-intervals.ts')}),
+    asset('engine/structure.json','Fallback harmonic block and seven-way function estimates','69 harmonic and recurrence features at 4 Hz',
       'Fused kernels, FP16 expanded to Float32',
       {parameters:'Project model',source:digest('scripts/research/listening/fit-form.py'),
        training:'510 McGill Billboard CC0 matrices with boundary and function labels. FORM.md partitions.',

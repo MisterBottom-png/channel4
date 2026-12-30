@@ -1,11 +1,15 @@
 import { legacyPolicy } from './model-policy.ts'
 import packed from '../../engine/structure.json' with {type:'json'}
+import contextual from '../../engine/contexts.json' with {type:'json'}
+import kernel from '../../engine/instruments.json' with {type:'json'}
+import { formPairSteps,openForm,type FormPair } from './form-pair.ts'
 import family from '../../engine/family.json' with {type:'json'}
 import { checksum } from './integrity.ts'
 import { stage } from './pass.ts'
 import { descriptorSteps,WIDTH } from './form-input.ts'
 import { extended,predictSteps,unpackForm,type FormModel } from './form-context.ts'
 
+let active:FormPair|null|undefined
 let memo:FormModel|null|undefined
 let association:Float32Array|null|undefined
 
@@ -30,7 +34,28 @@ export function localFamily(){
   }
   return association
 }
-export function* localFormSteps(chroma:Float32Array,rate:number,model=localForm()){
+/** Validate the chosen blend and both byte streams before allowing a
+ * section candidate. A missing SIMD implementation uses the same codes
+ * and weights. The previous context model stays available as fallback. */
+export function pairedModel(asset=contextual){
+  if(asset.digest!=='5a022a1ce8866cd57fbf522435db4810ae5b6d5dee736b252f97d703c4f518fd')
+    throw Error('Unsupported structure package')
+  return openForm(asset,kernel.model)
+}
+export function localContext(){
+  if(active===undefined){
+    try{active=pairedModel()}catch{active=null}
+  }
+  return active??localForm()
+}
+
+export function* localFormSteps(chroma:Float32Array,rate:number,model:FormPair|FormModel|null=localContext()){
+  if(model&&'head' in model)return yield* formPairSteps(chroma,rate,model)
+  const prior=yield* previousSteps(chroma,rate,model)
+  if(prior)return {...prior,recovered:true}
+}
+
+function* previousSteps(chroma:Float32Array,rate:number,model:FormModel|null){
   if(!model)return
   const wide=model.width>WIDTH
   const {features,extra}=yield* stage(descriptorSteps(chroma,rate,wide),0,.57)

@@ -30,7 +30,7 @@ export interface Narrative {
   performance?:Performance
   families:Association[]
   changes:Changes
-  model:'context'|'acoustic'
+  model:'context'|'legacy'|'acoustic'
   association:boolean
   proposals:{time:number;support:number}[]
 }
@@ -176,6 +176,6 @@ export function* narrativeSteps(f:Features,d:Changes,l:Layers,sections:Passage[]
   },sections.map(s=>({start:s.start,end:s.end,origin:'section'})),assoc),.68,.97):[]
   const summary=outline(f,sections,d,links,prediction,estimates)
   const proposals=prediction?borders.map(time=>({time,support:prediction.p[Math.round(time*4)]})):[]
-  const narrative:Narrative={...summary,cycles:[],proposals,changes:d,links,association:!!assoc,model:prediction?'context':'acoustic'}
+  const narrative:Narrative={...summary,cycles:[],proposals,changes:d,links,association:!!assoc,model:!prediction?'acoustic':'recovered' in prediction&&prediction.recovered?'legacy':'context'}
   return narrative
 }

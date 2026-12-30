@@ -86,3 +86,27 @@ test('compatible structural peaks need a deep valley to form a close pair',()=>{
   p.fill(0);p[47]=.999;p[54]=.98;p[8]=.999
   assert.equal(edges().length,1)
 })
+
+import {pairedModel,localContext,localForm,localFormSteps} from '../src/music/form-local.ts'
+import packaged from '../engine/contexts.json' with {type:'json'}
+test('Full mode selects the locked structural pair, with a working legacy and empty fallback',()=>{
+  const ready=localContext()
+  assert.ok(ready&&'head' in ready&&ready.aux)
+  assert.equal(ready.mix,.25)
+  assert.equal(ready.cutoff,.725)
+  assert.equal(ready.method,'coherent')
+  assert.throws(()=>pairedModel({...packaged,cutoff:.70}))
+  assert.throws(()=>pairedModel({...packaged,secondary:{...packaged.secondary,data:packaged.secondary.data.slice(4)}}))
+  const prior=localForm()
+  assert.ok(prior)
+  for(const n of [1,13,75,1960]){
+    const x=Float32Array.from({length:12*n},(_,i)=>(i+i%8)**.5%1)
+    const s=run(localFormSteps(x,25))
+    assert.ok(s&&s.p.every(Number.isFinite)&&!('recovered' in s))
+    assert.deepEqual(s,run(formPairSteps(x,25,openForm(packaged))))
+    assert.equal(run(localFormSteps(x,25,null)),undefined)
+    const back=run(localFormSteps(x,25,prior))
+    assert.ok(back&&'recovered' in back&&back.recovered)
+    assert.equal(s.p.length,back.p.length)
+  }
+})
