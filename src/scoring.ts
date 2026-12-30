@@ -5,7 +5,7 @@ import { clamp, smooth } from './math.ts'
 /** One wallet, in whole points. HUD, results, replay and the observer read
  * the same awards. A score can always be reconstructed by summing events. */
 export const MAX_MULTIPLIER=6
-export const BEST_KEY='best.v3.'
+export const BEST_KEY='best.v4.'
 export const multiplierFor=(chain:number)=>Math.min(MAX_MULTIPLIER,1+Math.floor(chain/3))
 export const boostValue={perfect:215,great:145,good:80,flow:145} satisfies Record<BoostGrade,number>
 export const emptyScore=()=>({landings:0,releases:0,speed:0,rhythm:0,takeoff:0,airtime:0,return:0})

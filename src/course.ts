@@ -109,6 +109,12 @@ export class Course {
     this.placeLights()
   }
 
+  /** The immutable motion parameters used by this exact course. Scenery
+   * variation and any live state (clock, positions, player) stay separate. */
+  *motionParameters(){
+    for(const k of this.knots){yield k.phase;yield k.rate}
+  }
+
   /** No per-frame pass over the entire song. Only evaluate the arcs a
    * collision, a forecast or the current view actually needs. */
   setTime(t:number){ this.clock=t }

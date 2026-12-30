@@ -155,7 +155,10 @@ export async function makeTrack(clip:Clip,signal:AbortSignal,progress?:Progress,
   signal.throwIfAborted()
   trace?.('checked')
   chart.scenerySeed=layout
+  const {layers,story}=chart.listening
+  const reduced=layers.detail!=='shared'||story.model!=='context'||!story.association
   const notice=fallback?'Full scan unavailable. Using the acoustic course.':requested?'Using the shorter scan.':
+    reduced?'Some musical details were unavailable. Using the verified alternate course.':
     cooperative?'Background analysis unavailable. Finished on this device.':
     cost.recovered?'Rebuilt the rhythm from the song.':undefined
   const trackId=local?'local'+chart.seed+'-'+audio.length:'track'+index

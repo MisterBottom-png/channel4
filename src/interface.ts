@@ -12,7 +12,8 @@ import { songs } from './catalog.ts'
 import type { Clip, Track } from './sound.ts'
 import { asTime, clamp } from './math.ts'
 import { average, type Rhythm } from './analysis.ts'
-import { BEST_KEY, MAX_MULTIPLIER } from './scoring.ts'
+import { libraryRecord, recordScore } from './record.ts'
+import { MAX_MULTIPLIER } from './scoring.ts'
 import { crestCue } from './visual/beacon.ts'
 import { boostTitle, boostGrade, type Ride, type RideEvent } from './physics.ts'
 import { cast } from './visual/rider.ts'
@@ -161,14 +162,14 @@ export function musicPicker(active:number,local:Clip|Track|undefined,onChoose:(i
   const list=songs.map((s,i)=>{
     const selected=i===active
     const meta=coversMeta[i]
-    const best=Number(readPref(BEST_KEY+'track'+i))
+    const {best,old}=libraryRecord(readPref,i)
     return '<button type="button" class="track-option" data-song="'+i+'" aria-pressed="'+selected+'">'+
       '<img alt="" class="cover" src="'+covers[i]+'">'+
       '<span class="scene-name">'+escape(meta.name)+'</span>'+
       '<span class="album-time">'+asTime(s.length)+'</span>'+
       '<span class="record">'+(selected?icon('check'):'')+'</span>'+
       '<span class="record-meta"><strong>'+escape(s.title)+'</strong><span>'+s.genre+' · '+meta.bpm+' BPM</span></span>'+
-      (best?'<small class="high">'+icon('medal')+number(best)+'</small>':'')+'</button>'
+      (best?'<small class="high">'+icon('medal')+(old?'Past · ':'')+number(best)+'</small>':'')+'</button>'
   }).join('')
   const saved=local?'<button type="button" class="track-option local-choice" data-song="-1" aria-pressed="'+(active===-1)+'">'+
     icon('note')+'<span><strong>'+escape(local.title)+'</strong><small>Local file · '+asTime(local.audio.duration)+'</small></span>'+
@@ -245,11 +246,7 @@ function actions(handler:(id:string)=>void) {
   content.querySelectorAll<HTMLButtonElement>('[data-action]').forEach(item=>item.onclick=()=>handler(item.dataset.action!))
 }
 export function results(r:Ride,track:Track,rider:number,handler:(id:string)=>void) {
-  const key=BEST_KEY+track.id
-  const saved=Number(readPref(key))||0
-  const record=Math.max(saved,r.score)
-  if(r.score>saved) savePref(key,String(record))
-  const previous=Number(readPref('best.'+track.id))
+  const {saved,record,legacy,previous}=recordScore(readPref,savePref,r.course,r.score,track)
   const metrics=[['Clean landings',r.smoothLandings],['Best streak',r.bestChain],['Liftoffs',r.liftoffs+' / '+r.course.lifts.length],['Top speed',Math.round(r.peakSpeed*3.6)+' km/h']]
   const b=r.breakdown
   const lines=[['Landings',b.landings],['Releases',b.releases],['Speed',b.speed],['Rhythm & boosts',b.rhythm],
@@ -257,10 +254,11 @@ export function results(r:Ride,track:Track,rider:number,handler:(id:string)=>voi
   const details='<details class="score-detail"><summary>How you scored</summary>'+
     lines.map(([name,value])=>'<div><span>'+name+'</span><b>'+number(value)+'</b></div>').join('')+
     '<p>'+r.boosts+' boosts · '+r.longestAir.toFixed(1)+' s longest flight'+
+    (legacy?'<br>Earlier course · best '+number(legacy):'')+
     (previous?'<br>Previous scoring system · best '+number(previous):'')+'</p></details>'
   const html=
     '<p class="sub">'+escape(track.title)+' · '+cast[rider].name+'</p>'+
-    '<div class="final-score"><span class="overline">'+(r.score>saved?'New best':'Score')+'</span><strong>'+number(r.score)+'</strong><small>Track best  '+number(record)+'</small></div>'+
+    '<div class="final-score"><span class="overline">'+(r.score>saved?'New best':'Score')+'</span><strong>'+number(r.score)+'</strong><small>Course best  '+number(record)+'</small></div>'+
     '<div class="stats">'+metrics.map(([k,v])=>'<div><strong>'+v+'</strong><small>'+k+'</small></div>').join('')+'</div>'+
     details+'<div class="action-row">'+action('restart','repeat','Ride again',true)+action('home','home','Main menu')+'</div>'+
     '<button type="button" class="review-ride" id="review" data-action="review" title="Review your ride (D)">'+icon('wave')+'Review your ride</button>'
