@@ -1,0 +1,12 @@
+web/** -text
+Sundrift.html -text
+*.bin binary
+*.glb binary
+*.mp3 binary
+*.wasm binary
+*.webp binary
+*.woff2 binary
+*.ts text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+engine/detector.json -text

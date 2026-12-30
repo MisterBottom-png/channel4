@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 727 100" fill="none">
+  <defs>
+    <linearGradient id="sun" x1="0" x2="0.35" y1="0" y2="1">
+      <stop stop-color="#ffe358"/><stop offset=".48" stop-color="#ff9326"/><stop offset=".99" stop-color="#ff385f"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".62" stop-color="#fff"/><stop offset="1" stop-color="#d8eaff"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#sun)">
+    <path d="M37 39A46 46 0 0 1 127.5 46L7 56L21 42ZM2 67L126.8 51Q126 58 122 65L13 75ZM29 84L119.5 71Q114 79 105 85L42 90ZM63 94L97 89Q81 99 63 94Z"/>
+  </g>
+  <g transform="translate(152 10) skewX(-14)" fill="url(#ice)" fill-rule="evenodd">
+    <path d="M21 0H75L70 18H27Q22 18 22 22V26Q22 30 27 30H52Q70 30 70 47V60Q70 80 49 80H-4L1 62H43Q49 62 49 57V54Q49 49 43 49H19Q1 49 1 32V19Q1 0 21 0Z"/>
+    <path transform="translate(77)" d="M0 0H22V54Q22 61 29 61H43Q50 61 50 54V0H72V57Q72 80 48 80H24Q0 80 0 57Z"/>
+    <path transform="translate(156)" d="M0 0H22L52 44V0H74V80H52L22 36V80H0Z"/>
+    <path transform="translate(237)" d="M0 0H49Q75 0 75 24V56Q75 80 49 80H0ZM22 19V61H43Q53 61 53 51V29Q53 19 43 19Z"/>
+    <path transform="translate(319)" d="M0 0H50Q73 0 73 21V34Q73 51 58 54L77 80H51L34 56H22V80H0ZM22 18V38H43Q51 38 51 32V24Q51 18 43 18Z"/>
+    <path transform="translate(401)" d="M0 0H22V80H0Z"/>
+    <path transform="translate(430)" d="M0 0H65V19H22V32H57V51H22V80H0Z"/>
+    <path transform="translate(499)" d="M0 0H72L67 19H46V80H24V19H0Z"/>
+  </g>
+</svg>
