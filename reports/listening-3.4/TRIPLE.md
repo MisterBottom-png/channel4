@@ -53,3 +53,21 @@ On the 684, **579 / 610 (94.92%)** misses had a valid score below cutoff. At ±2
 The first two precision controls restore the earlier floating or INT8 networks with the conditional expert and cutoff settings fixed. Compared with the compressed version, these also change the refitted output weights. They are not a pure quantization ablation. The last two controls remove independence in only one step, either logits at a proposal or class peak exclusivity within 25 ms. Preserve independent scoring and peak suppression and concentrate on evidence for an added hit.
 
 Within each clip the event ledger `path` is ordered by drum and then target index. Each row gives the candidate count, best probability in millionths (−1,000,000 for none), passing class bits at that candidate and the stage index in `source.stages`. The groups give the three class-local target indices. The errors field separately pairs extra calls at the same tolerance.
+
+## Matched mixtures
+
+[Sources, license terms and partition](../../scripts/research/listening/triple/SOURCES.md) · [generator](../../scripts/research/listening/triple/mixtures.mjs) · [paired measures](../../scripts/research/listening/triple/effect.mjs)
+
+The stock check verified 196 additional isolated sounds alongside 772 earlier ones. It found no duplicate blobs or normalized signals. The highest absolute normalized cross-correlation among 343,440 comparisons across groups was 0.90577 or less (flag at >0.975). Both blind kits share a supplier and remain together. This check can find edits of the same sample, but cannot prove independent recording conditions.
+
+Each group uses one unmetered instance of all eight kick / snare / cymbal subsets. Holding a fixed background includes the previous attack when the trial includes a tail. Any preceding attack remains a **labelled** hit in all eight variants. A zero mask denies a new hit. Only a genuinely empty reference qualifies as drumless. Tone and room processing happen once per component. The gain comes from the extremal sum over all eight combinations. The final saturation curve, if any, is also identical across combinations. Relative offsets, dynamics, room, ringing type and nuisance timbre vary **between** groups. Each detector sees its own independent mixture and none of these labels. Scoring uses both tolerances, a full-clip assignment and no corrections for lag.
+
+Training has 1,120 groups (8,960 clips), including 445 distinct scenes with a quiet recorded snare contact. Among the 13,440 possible single-component comparisons there were 12,390 whose two clips both had an actual proposal within 23 ms of the added contact. Restrict only the ranking loss to those pairs. The ordinary loss still trains with the remaining available rows. The development arms each have 192 disjoint groups (1,536 clips). Gogodze is familiar from previous development, Wilkinson is new.
+
+| Frozen detector at ±50 ms | Full triples | Kick | Snare | Cymbal | All | Same output tick | All without the missing-drum alarm |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Gogodze | 192 | 137 | 111 | 93 | 31 | 8 | 20 |
+| Wilkinson | 192 | 159 | 81 | 92 | 26 | 7 | 17 |
+| Combined | 384 | 296 | 192 | 185 | 57 | 15 | 37 |
+
+Remove each hit in turn. On the three resulting pair controls, the missing kick, snare and cymbal still triggered 29, 62 and 3 false calls in the target window, respectively. Require a correct match and absence of such a false alarm and the per-class counts fall to 269, 131 and 182. Of 57 apparent successes, only **37 / 384 (9.64%)** survive that test for all three classes. This measures a response to an intervention under fixed processing, without assuming perceptual identifiability.
