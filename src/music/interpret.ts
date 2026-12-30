@@ -10,6 +10,7 @@ import type { Features } from './features.ts'
 import type { Layers } from './layers.ts'
 import type { Pulse } from './pulse.ts'
 import { stage } from './pass.ts'
+import { rotations } from './cycles.ts'
 import { changeSteps } from './changes.ts'
 import { recurrenceSteps } from './recurrence.ts'
 import { localFormSteps } from './form-local.ts'
@@ -25,9 +26,11 @@ export function* interpretSteps(f:Features,c:Context,p:Pulse,m:Measures,timing:T
   // Existing proposals remain an explicit ablation. If the optional
   // contextual head is missing, use acoustic evidence without roles.
   const proposal=override??(enhanced?yield* stage(localFormSteps(f.chroma,SPECTRA_PER_SECOND),.26,.68):undefined)
-  const s=structure(f,c,p,m,!!proposal,timing,{changes,rests,recurrence,proposal})
+  const cycles=rotations(f,m,layers,timing,changes,proposal)
+  const s=structure(f,c,p,m,!!proposal,timing,{changes,rests,recurrence,proposal,cycles})
   yield .72
   const narrative=yield* stage(narrativeSteps(f,changes,layers,s.sections,s.phrases,proposal),.72,.92)
+  narrative.cycles=cycles
   const events=yield* stage(eventSteps(f,p,timing,rests,layers,s,narrative),.92,1)
   return {s,story:{...narrative,events}}
 }

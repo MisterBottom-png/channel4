@@ -1,3 +1,4 @@
+import type { Cycle } from './cycles.ts'
 import { clamp, smooth } from '../math.ts'
 import { SPECTRA_PER_SECOND } from '../spectrum.ts'
 import { peak, average } from './curves.ts'
@@ -22,9 +23,11 @@ export interface SectionContext {
 export interface Narrative {
   sections:SectionContext[]
   links:ReturnLink[]
+  cycles:Cycle[]
   families:Association[]
   changes:Changes
   model:'context'|'acoustic'
+  association:boolean
   proposals:{time:number;support:number}[]
 }
 
@@ -169,6 +172,6 @@ export function* narrativeSteps(f:Features,d:Changes,l:Layers,sections:Passage[]
   },sections.map(s=>({start:s.start,end:s.end,origin:'section'})),assoc),.68,.97):[]
   const summary=outline(f,sections,d,links,prediction,estimates)
   const proposals=prediction?borders.map(time=>({time,support:prediction.p[Math.round(time*4)]})):[]
-  const narrative:Narrative={...summary,proposals,changes:d,links,model:prediction?'context':'acoustic'}
+  const narrative:Narrative={...summary,cycles:[],proposals,changes:d,links,association:!!assoc,model:prediction?'context':'acoustic'}
   return narrative
 }

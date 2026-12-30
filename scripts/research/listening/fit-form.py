@@ -96,7 +96,7 @@ def batch(group):
     lab=torch.full((len(group),n),-100,dtype=torch.long)
     mask=torch.zeros(len(group),n,dtype=torch.bool)
     for i,(x,y,r,_) in enumerate(group):
-        if not joint and random.random()<.5:
+        if not (joint or extra) and random.random()<.5:
             x=x.flip(1);y=y[[0,2,1,3]].flip(1)
         if random.random()<.46:
             size=max(1,int(len(r)*random.uniform(.91,1.10)))
@@ -133,14 +133,15 @@ def validate(net):
     curves=[]
     cm=torch.zeros(len(labels),len(labels))
     for x,_,r,t in dev:
-        if joint:
+        if joint or extra:
             z=net(x[None])[0]
             response=z[0]
+        if joint:
             role=z[4:].argmax(0)
             valid=r>=0
             idx=r[valid]*len(labels)+role[valid]
             cm+=idx.bincount(minlength=len(labels)**2).view(cm.shape)
-        else:
+        elif not extra:
             p,q=net(torch.stack((x,x.flip(1))))
             response=.5*(p[0]+q[0].flip(0))
         curves.append((peaks(response.sigmoid().numpy()),t))

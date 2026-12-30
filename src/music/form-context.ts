@@ -64,7 +64,7 @@ export function* predictSteps(model:FormModel,input:Float32Array){
   if(!Number.isInteger(frames)||frames<1)throw Error('Invalid form length')
   const p=new Float32Array(frames),roles=model.joint?new Float32Array(frames*functions.length):undefined
   const scratch=[new Float32Array(frames*24),new Float32Array(frames*24)]
-  const passes=model.joint?1:2
+  const passes=model.joint||model.width!==WIDTH?1:2
   for(let pass=0;pass<passes;pass++){
     let values=input
     for(let i=0;i<model.layers.length;i++){

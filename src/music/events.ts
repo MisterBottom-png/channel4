@@ -19,7 +19,7 @@ export interface MusicalEvent {
   id:number;type:MusicalKind;start:number;peak:number;end:number
   salience:number;reliability:number;uncertainty:number
   /** Untouched source record index in the indicated input lane. */
-  source:'transients'|'bassActivity'|'leadActivity'|'rests'|'cues'|'links'|'proposals'|'phrases'|'sections'|'attacks'|'changes'
+  source:'transients'|'bassActivity'|'leadActivity'|'rests'|'cues'|'links'|'proposals'|'phrases'|'sections'|'attacks'|'changes'|'cycles'
   origin:number
   basis:Meaning;contrast:number;attack:number;timing:number
   /** A request for a large peak, still conditional on verification. */
@@ -78,6 +78,16 @@ export function* eventSteps(f:Features,p:Pulse,timing:Timing,rests:Rest[],layers
     mark('phrase','phrases',i,'phrase',x.start,x.start,x.end,
       .32+.33*end+.35*confidence+.23*local(d.novelty,x.start),
       .37+.38*Math.max(end,confidence)+.17*peak(f.onset,x.start),.23-.13*peak(f.onset,x.start))
+  }
+  for(const [i,cycle] of story.cycles.entries()){
+    if(cycle.support<.54)continue
+    for(const entry of cycle.entries){
+      const t=entry.start
+      if(lockAt(timing,t)<=.65)continue
+      mark('phrase','cycles',i,'repetition',t-.18,t,Math.min(cycle.end,t+1.4),
+        .34+.30*cycle.consistency+.30*entry.support+.15*entry.accent,
+        .68*cycle.support+.32*cycle.consistency,.07+.11*(1-entry.support))
+    }
   }
   for(const [i,x] of story.proposals.entries()){
     mark('turn','proposals',i,'harmonic',x.time-.35,x.time,x.time+.65,

@@ -1,4 +1,5 @@
 import { lockAt, type Timing } from './timing.ts'
+import { anchorCycles, type Cycle } from './cycles.ts'
 import type { ContextPrediction } from './form-context.ts'
 import type { recurrence } from './recurrence.ts'
 import type { Rest } from './entrances.ts'
@@ -27,6 +28,7 @@ export interface ArrangementEvidence {
   proposal?:ContextPrediction
   recurrence?:ReturnType<typeof recurrence>
   changes?:Changes
+  cycles?:Cycle[]
   rests?:Rest[]
 }
 
@@ -184,7 +186,7 @@ function labelPassages(sections:Passage[],c:Context){
   }
 }
 
-function phrasesFor(section:Passage,idx:number,f:Features,c:Context,p:Pulse,m:Measures,pattern:Form,harmonic:Map<number,number>) {
+function phrasesFor(section:Passage,idx:number,f:Features,c:Context,p:Pulse,m:Measures,pattern:Form,harmonic:Map<number,number>,cycle?:Map<number,number>) {
   const {start,end}=section
   const candidates:{time:number;weight:number}[]=[{time:start,weight:0}]
   function add(t:number,bonus:number) {
@@ -192,7 +194,7 @@ function phrasesFor(section:Passage,idx:number,f:Features,c:Context,p:Pulse,m:Me
     const cadence=atStrip(c.cadence,t)
     const change=atStrip(c.strength,t)
     const articulation=atStrip(c.harmonicChange,t)
-    const weight=.52*change+.48*cadence+.26*articulation+.27*nearDownbeat(m,t)+.25*pattern.similarity(t)+bonus+.52*(harmonic.get(t)??0)
+    const weight=.52*change+.48*cadence+.26*articulation+.27*nearDownbeat(m,t)+.25*pattern.similarity(t)+bonus+.52*(harmonic.get(t)??0)+.72*(cycle?.get(t)??0)
     if(weight>.14)candidates.push({time:t,weight})
   }
   for(let i=indexAt(p.beats,start);i<p.tempo.length&&p.beats[i]<end;i++){
@@ -433,7 +435,12 @@ export function structure(f:Features,c:Context,p:Pulse,m:Measures,learned=false,
   // separate from launches, changes in instrumentation and releases.
   const proposals=learned ? harmonicChanges(f,m,sections,evidence?.proposal) : []
   const harmonic=new Map(proposals.map(q=>[q.time,q.probability]))
-  const phrases=sections.flatMap((s,i)=>phrasesFor(s,i,f,c,p,m,pattern,harmonic))
+  if(evidence?.cycles)anchorCycles(evidence.cycles,m.bars,sections)
+  const cycle=new Map<number,number>()
+  for(const block of evidence?.cycles??[])if(block.support>.54)for(const e of block.entries){
+    cycle.set(e.start,block.support*(.46+.54*e.support))
+  }
+  const phrases=sections.flatMap((s,i)=>phrasesFor(s,i,f,c,p,m,pattern,harmonic,cycle))
   const anticipation=new Float32Array(f.onset.length)
   const release=anticipation.map((_,i)=>atStrip(c.resolution,i/HZ))
   for(const cue of cues){
