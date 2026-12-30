@@ -65,15 +65,16 @@ const plugin=()=>({
    }
  },
  transformIndexHtml(html){return html.replace('<title>Sundrift — Ride the rhythm</title>',
-    '<meta name="robots" content="noindex"><title>Sundrift · Drum preview 2</title>')
+    '<meta name="robots" content="noindex"><title>Sundrift · Drum preview 3</title>')
     .replace('>Ride setup</h2>','>Drum preview</h2>')
-    .replace('</body>', '<!-- Preview 2 · experimental drum detector, trained on isolated CC0 lab sounds. No training audio included. -->\n</body>')}
+    .replace('</body>', '<!-- Preview 3 · instrument JSON export and experimental drum detector, trained on isolated CC0 lab sounds. No training audio included. -->\n</body>')}
 })
 await build({plugins:[plugin()],worker:{plugins:()=>[plugin()]},build:{outDir,emptyOutDir:false}})
 const js=ls(join(outDir,'assets')).filter(k=>k.endsWith('.js'))
 const text=js.map(k=>file(join(outDir,'assets',k),'utf8')).join('\n')
 const old=JSON.parse(file('engine/hits.json'))
 assert(!text.includes(old.data))
+assert(text.includes('Vocal evidence is experimental.')&&text.includes('tentative'))
 assert(text.includes(spec.candidate.digest)&&text.includes(spec.candidate.data))
 assert(file(join(outDir,'index.html'),'utf8').includes('Drum preview</h2>'))
 await standalone(outDir)

@@ -1,6 +1,7 @@
 /** Deliberately separate the shareable ride report from the in-memory
  * analysis. Never serialize a Track, decoder input, spectral frames,
  * local title, file metadata, private score key or raw model output. */
+import { instrumentReport } from './map-instruments.ts'
 import { Course } from './course.ts'
 import { Tide } from './flow.ts'
 import type { Track } from './sound.ts'
@@ -37,7 +38,7 @@ export function mapData(track:Track,links:Link[],player?:RideReview){
     reference:plan?.reference?{policy:'Dive at the apex. Release in valleys, or on marked crests, sampled at 60 Hz',
       phase:'0 to 1 down the face, negative on approach',
       pass:'Interpolated time crossing the moving crest, including in the air'}:undefined,
-    analysis:{duration,beats:c.beats.subarray(0,tempo.length),accent:c.accent.slice(0,tempo.length),
+    analysis:{duration,instruments:instrumentReport(layers,duration),beats:c.beats.subarray(0,tempo.length),accent:c.accent.slice(0,tempo.length),
       tempo,bars:c.bars,downbeats,sections,phrases,cues,timing,attacks,plan,tracking:{path,quality,agreement,neural,decisions},
       listening:{rests,pulse:{spans:pulse.spans,asserted:pulse.asserted},model,proposals,cycles,events,
         sections:story.sections,returns:story.links,phrases:performance?.phrases,handovers:performance?.handovers,

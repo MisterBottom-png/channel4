@@ -234,6 +234,7 @@ async function check(kind){
       const data=JSON.parse(file(await download.path()))
       assert.equal(data.title,'Iron Tide')
       assert.equal(data.version,5)
+      checkInstruments(data.analysis)
       assert.ok(data.analysis.listening.events.length>0)
       assert.ok(data.analysis.plan.decisions.length>0)
       assert.ok(data.analysis.plan.reference.releases.length>0)
@@ -420,6 +421,7 @@ async function check(kind){
       const [download]=await Promise.all([p.waitForEvent('download'),pick('#map-save')])
       const data=JSON.parse(file(await download.path()))
       assert.equal(data.version,5)
+      checkInstruments(data.analysis)
       assert.equal(data.title,'Local track')
       assert.ok(Array.isArray(data.player.releases))
       assert.ok(!('spectrum' in data.analysis)&&!('seed' in data.analysis))
@@ -492,3 +494,26 @@ try{
   for(const name of cases.length?cases:profiles)await check(name)
   if(out)writeFileSync(join(out,'browser.json'),JSON.stringify({engine,browser:b.version(),report},null,2))
 }finally{await b.close()}
+
+function checkInstruments({instruments:r,listening,duration}){
+  assert.equal(r.version,1)
+  assert.deepEqual(Object.keys(r.summary),['bass','guitar','piano','synth','strings','vocals','kick','snare','cymbals'])
+  assert.equal(r.summary.vocals.detected,0)
+  assert.ok(!('lanes' in r)&&!('affinity' in r))
+  const events=new Map()
+  let previous=-1
+  for(const e of r.events){
+    assert.ok(e.instrument in r.summary&&r.summary[e.instrument].available)
+    assert.ok(e.peak>=previous&&e.start>=0&&e.peak>=e.start&&e.end>=e.peak&&e.end<=duration)
+    for(const n of [e.confidence,e.onset,e.sustain,e.prominence])assert.ok(n>=0&&n<=1)
+    if(e.instrument==='vocals')assert.equal(e.status,'tentative')
+    previous=e.peak
+    events.set(e.source+':'+e.origin,e)
+  }
+  assert.equal(events.size,r.events.length)
+  assert.equal(r.events.filter(e=>e.source==='transients').length,listening.transients.length)
+  assert.equal(r.events.filter(e=>e.source==='parts'&&e.status==='detected').length,listening.parts.length)
+  for(const item of listening.events)if(['transients','parts'].includes(item.source)){
+    assert.equal(events.get(item.source+':'+item.origin)?.peak,item.peak)
+  }
+}

@@ -137,7 +137,7 @@ export function songMap(track:Track,sound:Sound,unmute:()=>void,player?:RideRevi
     '<button type="button" data-trace="test" aria-pressed="false">Reference</button></div><div id="run-summary" aria-live="polite"></div></div>':''
   showDialog('map',player?'Ride review':'Song map',
     '<div class="map-head"><div class="map-name">'+icon('wave')+'<strong>'+escape(track.title)+'</strong><span>'+escape(track.genre)+' · '+escape(world.name)+'</span></div>'+
-    '<button type="button" id="map-save" title="Save the course and timing report. Audio and imported filenames are excluded.">'+icon('upload')+'Export JSON</button></div>'+
+    '<button type="button" id="map-save" title="Save instrument detections, course and timing. Audio and imported filenames are excluded.">'+icon('upload')+'Export JSON</button></div>'+
     compare+'<div class="map-ctl"><div class="map-media">'+jumpButton('map-prev','Previous event','prev')+
     jumpButton('map-play','Play track','play')+jumpButton('map-next','Next event','next')+'</div>'+
     '<div id="map-clock"></div><input id="map-range" type="range" min="0" max="'+total+'" value="0" step=".001" aria-label="Seek through song">'+
