@@ -1,0 +1,51 @@
+{
+ "seconds": 180,
+ "bytes": 9625,
+ "node": {
+  "version": "v22.24.0",
+  "t6": {
+   "cold": 2915.419605,
+   "warm": 2999.3930899999996,
+   "peakAddedMB": 86.28125,
+   "events": 584,
+   "decisions": "dfda16fbcff5d0c5a1a43bbd45f90950f60c762a8e1d11a7621bd8f6a5590825",
+   "same": true
+  },
+  "t7": {
+   "cold": 4685.904012,
+   "warm": 4533.908183,
+   "peakAddedMB": 101.60546875,
+   "events": 1976,
+   "decisions": "de3b68dd538f662a1af92c97394bc8708333f24f2d4e417c42ecf2cfc9e08cd6",
+   "same": true
+  }
+ },
+ "browser": {
+  "version": "159.0.8154.112",
+  "t6": {
+   "cold": 2160.699999999255,
+   "warm": 2284.5,
+   "events": 584,
+   "decisions": "dfda16fbcff5d0c5a1a43bbd45f90950f60c762a8e1d11a7621bd8f6a5590825"
+  },
+  "t7": {
+   "cold": 3736.400000002235,
+   "warm": 3701.10000000149,
+   "events": 1976,
+   "decisions": "de3b68dd538f662a1af92c97394bc8708333f24f2d4e417c42ecf2cfc9e08cd6",
+   "logits": "a9c3214310f52885fa3dfd6aa3e6810e4855b9666072232acab4d809fcb63b23"
+  },
+  "requests": 0
+ },
+ "parity": {
+  "t6": {
+   "decisions": true,
+   "worstDisplayDifference": 3.3306690738754696e-16
+  },
+  "t7": {
+   "decisions": true,
+   "worstDisplayDifference": 2.220446049250313e-16
+  },
+  "logits": true
+ }
+}
