@@ -1,0 +1,15 @@
+{
+ "bytes": 9690,
+ "seconds": 180,
+ "node": "v22.24.0",
+ "chromium": "159.0.8154.112",
+ "events": 1059,
+ "sameDecisions": true,
+ "sameLogits": true,
+ "worstDisplayDifference": 2.220446049250313e-16,
+ "requests": 0,
+ "fastestMs": {
+  "node": 3993,
+  "chromium": 3161
+ }
+}
