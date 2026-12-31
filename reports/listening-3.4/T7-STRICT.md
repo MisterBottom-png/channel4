@@ -46,9 +46,22 @@ F1 at ±25 ms is within 0.5 points of these except on MDB (70.82) and E-GMD (60.
 ## What was not reached
 
 - **The goal of fewer false hits than T6 for every drum on real songs.** Cymbals on MDB are 246 against 216.
-- **Slakh:** no fewer false hits than T6 on 60 songs, 8,373 against 8,372. It finds 21% more real hits for the same number of false ones. More false cymbals and fewer false kicks and snares cancel out.
+- **Slakh:** as scored, no fewer false hits than T6 on 60 songs, 8,373 against 8,372. Much of that is the answer key, see the correction below. It finds 21% more real hits for the same number of false ones. More false cymbals and fewer false kicks and snares cancel out.
 - **Plain drum loops (IDMT):** worse than T6 in false hits, in hits found and in F1. Most of the extra false hits are snares: 541 against 293.
 - **Snares are now often missed.** Found on MDB: 32.6%, against 52.2% for the first T7 and 22.1% for T6. On Slakh, 41.8% and 26.4%, below T6's 44.4% and 31.1%.
+
+## Correction: the Slakh answer key
+
+Found after the test, by looking at the songs with the most false hits. The key lists only kicks, snares and cymbals. Hits on toms, congas, shakers and tambourines were therefore counted as false, although a drum was there. In one song, Track01564, the notes are also 0.32 seconds off from the sound. The tables above are left as they were scored. [This check](../../scripts/research/listening/t7/strict/key.py) takes both out:
+
+| False hits | T6 | First T7 | T7 strict | Retrained |
+|---|---:|---:|---:|---:|
+| Songs 1–30, as scored | 3,643 | 7,471 | 3,596 | 3,413 |
+| Songs 1–30, corrected | 1,592 | 3,930 | **1,462** | 1,697 |
+| Songs 31–60, as scored | 4,729 | not run | 4,777 | 5,448 |
+| Songs 31–60, corrected, one song left out | 1,914 | not run | **1,146** | 1,710 |
+
+Corrected, T7 strict makes 2,608 false hits against T6's 3,506, which is 26% fewer. The correction was made after seeing the results, and in songs with constant shakers some truly false hits are excused by chance, so it is a softer number than the others. The choice between strict and retrained stays the same: retrained still makes more false hits.
 
 ## The original targets
 
