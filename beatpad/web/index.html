@@ -3,108 +3,122 @@
 <head>
 <meta charset="utf-8">
 <title>Blood beat pad</title>
-<meta name="claude:search" content="A sampler, drum machine and live looper. Record sounds with the mic onto 16 pads, tap them to play, overdub a pattern over a steady beat, layer sung loops, and save the track as a WAV file. Deep red page with bone-coloured rubber pads. Also known as a beat maker, MPC or launchpad.">
+<meta name="claude:search" content="A sampler, drum machine and live looper. Hold a pad to record a sound with the mic, tap 16 pads to play, record a beat, layer sung loops, and save the track as a WAV file. On phones hard taps are louder than soft ones. Deep red page with bone-coloured rubber pads. Also known as a beat maker, MPC or launchpad.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Archivo:wght@400;600&display=swap">
 <style>
-:root{--blood:#a10f22;--deep:#2a070d;--panel:#3d0b14;--line:#6b1a27;--bone:#f4e4d3;--dim:#dcb5a6;--hot:#ffd35c}
+:root{--blood:#a10f22;--deep:#2a070d;--panel:#4a0f1a;--line:#6b1a27;--bone:#f4e4d3;--dim:#e2beb0;--hot:#ffd35c;--live:#ff4a4a}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;color-scheme:dark;background:var(--blood);color:var(--bone);font:16px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip}
+html,body{height:100%}
+body{margin:0;color-scheme:dark;background:var(--blood);color:var(--bone);font:16px/1.4 Archivo,system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
 h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0}
-h1{font-size:38px}h2{font-size:28px}h3{font-size:21px}p{margin:0}
-header,main,footer{max-width:1240px;margin:auto;padding:14px 16px}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px}
-main{display:grid;gap:14px;padding-block:0;grid-template-columns:minmax(0,1fr)}
-section{background:var(--deep);border-radius:14px;padding:16px;display:grid;gap:12px;align-content:start}
-button,select,input:not([type=range]){font:600 15px/1.15 Archivo,system-ui,sans-serif;color:var(--bone);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 14px}
+h2{font-size:26px}h3{font-size:22px;margin-top:8px}p{margin:0;color:var(--dim)}
+button,select,input:not([type=range]){font:600 15px/1.15 Archivo,system-ui,sans-serif;color:var(--bone);background:var(--panel);border:0;border-radius:10px;min-height:44px;padding:8px 14px}
 input:not([type=range]),select{font-size:16px}
 button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-button:hover{border-color:var(--dim)}
-button:disabled{opacity:.45;cursor:default}
-button[aria-pressed=true]{background:var(--bone);color:var(--deep);border-color:var(--bone)}
+button:hover{filter:brightness(1.15)}
+button:disabled{opacity:.4;cursor:default}
+button[aria-pressed=true]{background:var(--bone);color:var(--deep)}
 :focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-.rec::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:#ff4a4a;margin-right:8px}
-#say{min-height:24px;font-weight:600}
-.out{width:110px;height:10px;border-radius:5px;background:var(--deep);overflow:hidden}
-#meter{height:100%;background:var(--bone);transform:scaleX(0);transform-origin:left}#meter[data-mic=true]{background:var(--hot)}
-#transport{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-#transport button{padding-inline:4px}
-#transport .knob{grid-column:span 2}#transport .knob:nth-of-type(1){grid-column:span 4}
-.play{font-size:18px!important}
-.stage{position:relative}
-#pads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.pad{aspect-ratio:1;padding:9px;border:0;border-radius:10px;background:#cdb3a0;color:#2a070d;display:flex;flex-direction:column;justify-content:space-between;text-align:left;box-shadow:inset 0 2px 0 #fff5,inset 0 -7px 0 #0003,0 3px 0 #0006}
-.pad.low{background:var(--bone)}.pad.note{background:#eebf9f}
+.rec::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--live);margin-right:8px}
+header{display:flex;align-items:center;gap:8px;padding:8px 14px}
+header h1{font-size:26px;flex:1}
+.tabs{display:flex;background:var(--deep);border-radius:10px}
+.tabs button{background:none}.tabs button[aria-pressed=true]{background:var(--bone)}
+.more{background:var(--deep)}
+main{overflow-y:auto;width:100%;max-width:1200px;margin:auto;padding:4px 14px 14px;height:100%;overscroll-behavior:contain}
+.stage{position:relative;width:min(100%,100dvh - 284px);min-width:min(100%,250px);margin:auto}
+#pads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pad{aspect-ratio:1;padding:9px;border-radius:12px;background:var(--bone);color:var(--deep);display:flex;flex-direction:column;justify-content:space-between;text-align:left;touch-action:none;box-shadow:inset 0 2px 0 #fff5,inset 0 -7px 0 #0003,0 3px 0 #0006}
+.pad.mine{background:#ffb59a}.pad.note{background:#eebf9f}
 .pad b{overflow:hidden;overflow-wrap:anywhere;max-height:3.5em;font-size:clamp(13px,3.6vw,16px)}
-.pad kbd{font:600 13px Archivo,sans-serif;opacity:.65;display:none}
-.pad.empty{background:var(--panel);color:var(--dim);box-shadow:inset 0 0 0 2px var(--line)}
-.pad.empty b{font-weight:400;font-size:13px}
+.pad kbd{font:600 13px Archivo,sans-serif;opacity:.6;display:none}
+.pad.empty{position:relative;background:var(--deep);color:var(--dim);box-shadow:none}
+.pad.empty::before{content:"";position:absolute;inset:0;margin:auto;width:18%;aspect-ratio:1;border-radius:50%;background:var(--live);opacity:.75}
 .pad[aria-current]{outline:3px solid var(--hot);outline-offset:1px}
 .pad[data-mute]{opacity:.45}
-.pad[data-live]{background:#ff4a4a;color:#2a070d;animation:beat 1s infinite}.pad[data-live] b{font-weight:600}
-@keyframes beat{50%{background:#ff8d80}}
+.pad[data-live]{background:var(--live)!important;animation:beat 1s infinite}.pad[data-live]::before{background:#fff}
+@keyframes beat{50%{filter:brightness(1.3)}}
 #count{position:absolute;inset:0;display:grid;place-items:center;font:800 190px/1 "Big Shoulders Display",Impact,sans-serif;color:var(--hot);text-shadow:0 4px 0 var(--deep);pointer-events:none}
-.head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
-.head p{color:var(--dim);max-width:62ch;flex:1 1 300px}
-.seg,.row{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{padding-inline:11px}
-.lanes{position:relative;--n:84px}
-.lane{display:grid;grid-template-columns:var(--n) minmax(0,1fr);width:100%;min-height:32px;padding:0;border:0;border-radius:0;background:none;align-items:center;text-align:left}
-.lane span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px 0 4px;font-size:13px}
+#strip{display:flex;gap:8px;align-items:center;margin-top:12px;min-height:44px}
+#strip h2,#strip p{flex:1;overflow:hidden;text-overflow:ellipsis}#strip h2{white-space:nowrap}#strip p{color:var(--bone)}
+#strip button{background:var(--deep)}#strip button[aria-pressed=true]{background:var(--bone)}
+.panel{background:var(--deep);border-radius:14px;padding:14px;display:grid;gap:14px;align-content:start}
+.row,.seg{display:flex;flex-wrap:wrap;gap:8px}.row{justify-content:space-between}
+.lanes{position:relative;--n:76px}
+.lane{display:grid;grid-template-columns:var(--n) minmax(0,1fr);width:100%;min-height:34px;padding:0;border-radius:0;background:none;align-items:center;text-align:left}
+.lane span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:8px;font-size:14px}
 .lane[aria-current] span{color:var(--hot)}
-.lane i{position:relative;height:26px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,#0000 1px calc(100%/var(--bars)/4)),var(--panel)}
-.lane u{position:absolute;top:3px;bottom:3px;width:max(4px,calc(100%/var(--bars)/16 - 2px));margin-left:1px;border-radius:2px;background:var(--dim)}
+.lane i{position:relative;height:26px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--deep) 0 1px,#0000 1px calc(100%/var(--bars)/4)),var(--panel)}
+.lane u{position:absolute;bottom:0;width:max(4px,calc(100%/var(--bars)/16 - 2px));margin-left:1px;border-radius:2px;background:var(--dim)}
 .lane[aria-current] u{background:var(--hot)}
 .head-line{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:calc(var(--n) + (100% - var(--n))*var(--p,0));pointer-events:none}
 .steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
-.steps button{padding:0;font-size:13px;color:var(--dim)}
-.steps button:nth-child(8n+5),.steps button:nth-child(8n+6),.steps button:nth-child(8n+7),.steps button:nth-child(8n){background:#54111d}
-.steps button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:var(--deep)}
+.steps button{padding:0;font-size:14px;color:var(--dim)}
+.steps button[aria-pressed=true]{background:var(--hot);color:var(--deep)}
 .steps button[data-now]{box-shadow:inset 0 0 0 3px #fff}
-#name{flex:1 1 150px;max-width:260px}
-.wave{width:100%;height:92px;background:var(--panel);border-radius:8px}
-.wave path{stroke:var(--bone);stroke-width:3;fill:none}.wave rect{fill:var(--deep);opacity:.78}
+.loops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.loop{display:grid;gap:4px;align-content:start}
+.tile{position:relative;overflow:hidden;min-height:112px;display:grid;align-content:center;gap:6px;text-align:center}
+.tile b{font:800 24px/1 "Big Shoulders Display",Impact,sans-serif}.tile span{font-weight:400;font-size:14px}
+.tile[data-state="3"]{background:var(--hot);color:var(--deep)}
+.tile[data-state="1"],.tile[data-state="2"]{background:var(--live);color:var(--deep)}.tile[data-state="1"] span,.tile[data-state="2"] span{font-weight:600}
+.tile u{position:absolute;left:0;bottom:0;height:8px;width:0;background:#fff}
 .knobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}
 .knob{display:grid;grid-template-columns:1fr auto;font-size:14px;align-items:end}
 .knob output{font-weight:600;font-variant-numeric:tabular-nums}
 .knob input{grid-column:1/-1;width:100%;margin:0;height:36px;accent-color:var(--hot);touch-action:pan-y}
-.loop{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-top:10px;border-top:1px solid var(--line)}
-.loop>b{width:58px}.loop>span{flex:1 1 60px;color:var(--dim)}.loop .knob{flex:1 1 130px}
-.loop .bar{flex:2 1 100px;height:12px;border-radius:6px;background:var(--panel);overflow:hidden}.loop .bar u{display:block;height:100%;width:0;background:#ff4a4a}
-footer section{gap:14px}
-.files{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.shift{max-width:460px}
-.note-line{color:var(--dim);font-size:14px}
-@media(min-width:620px){#transport{grid-template-columns:repeat(4,auto) repeat(3,minmax(0,1fr))}#transport .knob:nth-of-type(n){grid-column:auto}#transport button{padding-inline:14px}#transport{column-gap:14px}.lanes{--n:110px}}
+#name{width:100%}
+.wave{width:100%;height:84px;background:var(--panel);border-radius:10px}
+.wave path{stroke:var(--bone);stroke-width:3;fill:none}.wave rect{fill:var(--deep);opacity:.78}
+nav{background:var(--deep);padding:10px 14px max(10px,env(safe-area-inset-bottom,0px));display:grid;justify-items:center;gap:8px}
+#transport{display:grid;grid-template-columns:1fr 1.5fr .8fr;gap:8px;width:100%;max-width:560px}
+#transport button{min-height:54px;font-size:16px;padding-inline:6px}
+.play{background:var(--hot)!important;color:var(--deep)}
+#transport .rec[aria-pressed=true]{background:var(--live)}#transport .rec[aria-pressed=true]::before{background:#fff}
+.out{width:100%;max-width:560px;height:4px;border-radius:2px;background:var(--panel);overflow:hidden}
+#meter{height:100%;background:var(--bone);transform:scaleX(0);transform-origin:left}#meter[data-mic=true]{background:var(--live)}
+#shade{position:fixed;inset:0;background:#1a0408b8;z-index:5}
+.sheet{position:fixed;z-index:6;left:0;right:0;bottom:0;max-width:560px;margin:auto;max-height:88%;overflow-y:auto;background:var(--deep);border-radius:18px 18px 0 0;padding:14px 16px max(20px,env(safe-area-inset-bottom,0px));display:grid;gap:12px;align-content:start;overscroll-behavior:contain}
+.sheet .top{display:flex;justify-content:space-between;align-items:center}
+.sheet .group{display:grid;gap:10px}
+.slot{position:relative;width:calc(100% - 28px);max-width:520px;margin:0 auto 8px;z-index:9}
+#hint{position:absolute;inset:0;display:grid;place-items:center;color:var(--bone);text-align:center}
+#say{position:relative;visibility:hidden;display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--bone);color:var(--deep);border-radius:12px;padding:8px 8px 8px 16px;height:52px;line-height:1.2;font-weight:600}#say[data-on=true]{visibility:visible}
+#act{background:var(--deep);flex:none}
+@media(max-width:899px){body[data-tab=pads] .side,body:not([data-tab=pads]) .stage{display:none}}
+@media(max-width:480px){header h1{position:absolute;opacity:0;pointer-events:none}header{justify-content:space-between}.tabs button{padding-inline:16px}}
+body[data-tab=beat] #loops,body[data-tab=pads] #loops,body[data-tab=loops] #beat{display:none}
 @media(min-width:760px) and (hover:hover){.pad kbd{display:block}}
-@media(min-width:900px){main{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}#transport{grid-column:1/-1}.stage,#loops{grid-column:1}#pattern,#sound{grid-column:2}.stage,#pattern{grid-row:3}#loops,#sound{grid-row:4}.steps{grid-template-columns:repeat(16,minmax(0,1fr));gap:4px}.steps button:nth-child(n+9):nth-child(-n+12){background:var(--panel)}.steps button[aria-pressed=true]{background:var(--hot)!important}}
+@media(min-width:900px){main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}.stage{margin:0 0 0 auto}.tabs [data-tab-to=pads]{display:none}body[data-tab=pads] .tabs [data-tab-to=beat]{background:var(--bone);color:var(--deep)}}
 @media(prefers-reduced-motion:reduce){.pad[data-live]{animation:none}}
-@media(max-width:619px){h1{font-size:30px}header{padding-block:8px}#transport{padding:10px 16px}#transport .rec::before{width:9px;height:9px;margin-right:4px}#transport button{font-size:14px}.stage{padding:12px}}
 </style>
 </head>
-<body>
-<header><h1>Blood beat pad</h1><div class="out" aria-hidden="true"><div id="meter"></div></div></header>
+<body data-tab="pads">
+<header><h1>Blood beat pad</h1>
+<div class="tabs" role="group" aria-label="View"><button data-tab-to="pads" aria-pressed="true">Pads</button><button data-tab-to="beat" aria-pressed="false">Beat</button><button data-tab-to="loops" aria-pressed="false">Loops</button></div>
+<button class="more" data-do="menu">Menu</button></header>
+<div class="slot"><p id="hint" hidden>Hold a red dot and make a sound to record it</p><div id="say" role="status"><span></span><button id="act" hidden></button></div></div>
 <main>
-<p id="say" role="status" style="grid-column:1/-1"></p>
-<section id="transport" aria-label="Transport"></section>
-<section class="stage"><div id="pads" role="group" aria-label="Pads"></div><div id="count" aria-hidden="true"></div>
-<p class="note-line">Tap an empty pad to record, and tap it again to stop. Press Overdub to put your taps into the pattern.</p></section>
-<section id="pattern" aria-label="Pattern"></section>
-<section id="sound" aria-label="Sound"></section>
-<section id="loops" aria-label="Loops"></section>
+<section class="stage" aria-label="Pads"><div id="pads"></div><div id="count" aria-hidden="true"></div><div id="strip"></div></section>
+<div class="side"><section class="panel" id="beat" aria-label="Beat"></section><section class="panel" id="loops" aria-label="Loops"></section></div>
 </main>
-<footer><section aria-label="Files">
-<h2>Your track</h2>
-<div class="files"><select id="passes" aria-label="Track length"><option value="1">Play once</option><option value="2">Play 2 times</option><option value="4" selected>Play 4 times</option><option value="8">Play 8 times</option></select>
-<button data-do="wav">Save as WAV</button><button data-do="project">Save project</button><button data-do="open">Open project</button>
-<button data-do="beat">New with starter beat</button><button data-do="blank">New with drums only</button></div>
-<label class="knob shift"><span>Mic timing for loops</span><output id="shift-out">0 ms</output><input type="range" id="shift" min="-150" max="300" step="5" value="0"></label>
-<p class="note-line">If your loops play back late, move this right and record again. Your work is kept in this browser. Save the project to keep a copy.</p>
-</section></footer>
+<nav aria-label="Play and record"><div class="out" aria-hidden="true"><div id="meter"></div></div><div id="transport"></div></nav>
+<div id="shade" hidden></div>
+<section class="sheet" id="edit" role="dialog" aria-label="Edit sound" hidden><div class="top"><h2>Edit sound</h2><button data-do="close">Done</button></div><div class="group" id="sound"></div></section>
+<section class="sheet" id="menu" role="dialog" aria-label="Menu" hidden><div class="top"><h2>Menu</h2><button data-do="close">Done</button></div>
+<button id="feel-on" data-do="feel" aria-pressed="false">Louder when I tap harder</button>
+<h3>Beat</h3><div class="group" id="feel"></div>
+<h3>Save</h3><div class="seg"><select id="passes" aria-label="Track length"><option value="1">Play once</option><option value="2">Play 2 times</option><option value="4" selected>Play 4 times</option><option value="8">Play 8 times</option></select><button data-do="wav">Save as WAV</button><button data-do="project">Save project</button><button data-do="open">Open project</button></div>
+<h3>Start over</h3><div class="seg"><button data-do="wipe">Delete all my recordings</button><button data-do="beat">New with starter beat</button><button data-do="blank">New with drums only</button></div>
+<h3>Loops play back late?</h3><label class="knob"><span>Move right, then record again</span><output id="shift-out">0 ms</output><input type="range" id="shift" min="-150" max="300" step="5" value="0"></label>
+<claude-share></claude-share>
+</section>
 <input type="file" id="pick" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac" hidden>
 <input type="file" id="pick-project" accept=".bloodpad,application/octet-stream" hidden>
 <script src="rig.js"></script>
+<script src="feel.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

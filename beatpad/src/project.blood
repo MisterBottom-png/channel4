@@ -1,7 +1,9 @@
 /// Saving, opening and writing the finished track. Audio is stored as 16-bit samples.
 namespace beatpad
 
-const MAGIC: u32 = 0x3144_5042 // "BPD1"
+const MAGIC: u32 = 0x3244_5042 // "BPD2"
+/// The first format, without tap strength. Its projects still open.
+const OLD: u32 = 0x3144_5042 // "BPD1"
 
 fn put_i(mut b: std.bytes.Bytes, x: i64) { b.push_u32_le(x.to_i32().to_u32()) }
 
@@ -32,6 +34,7 @@ pub fn Engine.save(e: Engine) -> std.bytes.Bytes {
         for x in [p.k.vol, p.k.pitch, p.k.from, p.k.to, p.k.echo, p.k.tone, p.k.reverse, p.k.mute] {
             put_i(mut b, x.to_i64())
         }
+        put_i(mut b, if p.mine { 1 } else { 0 })
         put_audio(mut b, p.data)
     }
     for l in e.loops {
@@ -45,6 +48,7 @@ pub fn Engine.save(e: Engine) -> std.bytes.Bytes {
         put_i(mut b, v.tick)
         put_i(mut b, v.pad.to_i64())
         put_i(mut b, v.note.to_i64())
+        put_i(mut b, v.force.to_i64())
     }
     b
 }
@@ -85,7 +89,9 @@ fn bars_of(x: i64) -> i64 { if x >= 4 { 4 } else if x >= 2 { 2 } else { 1 } }
 /// A new engine holding the saved project, running at `rate`.
 pub fn open_project(d: [u8], rate: f32) -> Engine fails { std.Malformed } {
     let r = Reader { at: 0 }
-    if r.u(d)? != MAGIC.to_u64() { fail std.Malformed { at: 0 } }
+    let kind = r.u(d)?
+    let old = kind == OLD.to_u64()
+    if !old && kind != MAGIC.to_u64() { fail std.Malformed { at: 0 } }
     let e = Engine.new(rate)
     e.bpm = r.i(d, 50, 200)?.to_i32()
     e.swing = r.i(d, 0, 100)?.to_i32()
@@ -108,7 +114,8 @@ pub fn open_project(d: [u8], rate: f32) -> Engine fails { std.Malformed } {
         k.tone = r.i(d, -100, 100)?.to_i32()
         k.reverse = r.i(d, 0, 1)?.to_i32()
         k.mute = r.i(d, 0, 1)?.to_i32()
-        e.pads[i] = Pad { name: move name, data: r.audio(d)?, rate: speed, k }
+        let mine = if old { i >= 8 || name != KIT_NAMES[i] } else { r.i(d, 0, 1)? != 0 }
+        e.pads[i] = Pad { name: move name, data: r.audio(d)?, rate: speed, k, mine }
     }
     for i in 0..LOOPS {
         let bars = bars_of(r.i(d, 1, 4)?)
@@ -122,7 +129,8 @@ pub fn open_project(d: [u8], rate: f32) -> Engine fails { std.Malformed } {
         let tick = r.i(d, 0, 4 * BAR - 1)?
         let pad = r.i(d, 0, 15)?.to_u64()
         let note = r.i(d, -48, 48)?.to_i32()
-        e.add_event(Ev { tick, pad, note, skip: false })
+        let force = if old { 100 } else { r.i(d, 1, 100)?.to_i32() }
+        e.add_event(Ev { tick, pad, note, force, skip: false })
     }
     e
 }

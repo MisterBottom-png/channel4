@@ -71,7 +71,7 @@ fn kit_sound(i: u64) -> Vec<f32> {
     }
 }
 
-const KIT_NAMES: [str; 8] = ["Kick", "Snare", "Hat", "Open hat", "Clap", "Tom", "Bass", "Chord"]
+pub const KIT_NAMES: [str; 8] = ["Kick", "Snare", "Hat", "Open hat", "Clap", "Tom", "Bass", "Chord"]
 
 /// Fill the lower two rows with the kit and lay down a beat. The upper two rows stay free.
 pub fn Engine.starter(mut e: Engine, with_beat: bool) {
@@ -89,6 +89,6 @@ pub fn Engine.starter(mut e: Engine, with_beat: bool) {
         (0, 6, 0), (3, 6, 0), (10, 6, 3), (16, 6, 0), (19, 6, 0), (26, 6, -2),
         (6, 7, 0), (22, 7, -2),
     ]
-    for h in hits { e.add_event(Ev { tick: h.0 * STEP, pad: h.1, note: h.2, skip: false }) }
-    for s in 8..15i64 { e.add_event(Ev { tick: (s * 2) * STEP, pad: 2, note: 0, skip: false }) }
+    for h in hits { e.add_event(Ev { tick: h.0 * STEP, pad: h.1, note: h.2, force: 100, skip: false }) }
+    for s in 8..15i64 { e.add_event(Ev { tick: (s * 2) * STEP, pad: 2, note: 0, force: 70, skip: false }) }
 }

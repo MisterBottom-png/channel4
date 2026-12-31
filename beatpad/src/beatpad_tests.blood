@@ -85,7 +85,8 @@ test "an overdubbed tap snaps, and is not heard twice" {
     assert e.notes.len() == 1
     let m = e.notes[0]
     assert m.a == 24
-    e.op(2, m.a, m.b, m.c)
+    e.op(2, m.a, m.b + 40 * 65536, m.c)
+    assert e.events[0].force == 40
     assert e.events.len() == 1
     assert e.events[0].skip
     e.hits = 0
@@ -97,9 +98,9 @@ test "an overdubbed tap snaps, and is not heard twice" {
 
 test "undo removes one pass, then the pass before it" {
     let e = kit()
-    e.op(2, 0, 64, 0)
-    e.op(2, 24, 64, 0)
-    e.op(2, 48, 64, 1)
+    e.op(2, 0, 6553664, 0)
+    e.op(2, 24, 6553664, 0)
+    e.op(2, 48, 6553664, 1)
     assert e.events.len() == 3
     e.op(11, 0, 0, 0)
     assert e.events.len() == 2
@@ -237,8 +238,50 @@ test "any mix of ops keeps the engine alive" (seed: u64, mut random: std.Tape) {
         let a = random.pick(70).to_i32() - 5
         let b = random.pick(1200).to_i32() - 100
         let c = random.pick(1200).to_i32() - 100
-        e.op(random.pick(30).to_u32(), a, b, c)
+        e.op(random.pick(33).to_u32(), a, b, c)
         run_mic(mut e, 1024)
-        for part in 0..5u32 { assert e.view(part).len() < 200000 }
+        for part in 0..7u32 { assert e.view(part).len() < 200000 }
     }
+}
+
+test "a soft tap is quieter than a hard one, and pressing on makes it louder" {
+    let e = kit()
+    e.op(1, 6, 0, 100)
+    let hard = run(mut e, 4800)
+    e.op(4, 0, 0, 0)
+    let _ = run(mut e, 48000)
+    e.level_out = 0.0
+    e.op(1, 6, 0, 20)
+    let soft = run(mut e, 4800)
+    assert soft < hard * 0.4
+    e.op(30, 6, 100, 0)
+    assert run(mut e, 4800) > soft * 1.5
+}
+
+test "deleting a sound takes its hits, and one undo brings both back" {
+    let e = kit()
+    e.op(3, 0, 0, 0)
+    e.op(3, 1, 4, 0)
+    e.op(17, 0, 0, 0)
+    assert e.events.len() == 1
+    e.op(11, 0, 0, 0)
+    assert e.events.len() == 2
+    assert e.pads[0].name == "Kick"
+}
+
+test "deleting my recordings leaves the drums, and one undo brings them back" {
+    let e = kit()
+    let raw: Vec<f32> = Vec.filled(4800, 0.3f32)
+    assert e.sample(8, 48000.0, raw.view_of(), "")
+    assert e.sample(2, 48000.0, raw.view_of(), "")
+    e.set_loop(1, Loop { data: Vec.filled(500, 0.5f32), bars: 1, vol: 90, mute: false })
+    e.op(3, 8, 0, 0)
+    e.op(3, 0, 0, 0)
+    e.op(31, 0, 0, 0)
+    assert e.pads[8].data.is_empty() && e.pads[2].data.is_empty() && e.loops[1].data.is_empty()
+    assert e.pads[0].name == "Kick"
+    assert e.events.len() == 1
+    e.op(11, 0, 0, 0)
+    assert e.pads[8].mine && e.pads[2].mine && e.loops[1].data.len() == 500
+    assert e.events.len() == 2
 }

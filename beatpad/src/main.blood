@@ -126,7 +126,7 @@ pub fn bp_audio(h: u64, at: i32, mut out: [f32]) {
     let _ = std.hot.try_box_put<Desk>(h, move d)
 }
 
-/// Make something for the page: `what` 0..4 is a part of the page, 100 the project file, 200 a WAV
+/// Make something for the page: `what` 0..6 is a part of the page, 100 the project file, 200 a WAV
 /// of `arg` passes. Returns its size; `bp_out` then copies it.
 @export("bp_make")
 pub fn bp_make(h: u64, what: u32, arg: u32) -> u32 {

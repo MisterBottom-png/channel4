@@ -11,9 +11,9 @@ const MAX_EVENTS: u64 = 1024
 const MAX_UNDO: u64 = 16
 const PAD_SECONDS: f32 = 10.0
 
-/// One hit in the pattern.
+/// One hit in the pattern. `force` is how hard it was struck, 1 to 100.
 @derive(Copy)
-pub struct Ev { tick: i64, pad: u64, note: i32, skip: bool }
+pub struct Ev { tick: i64, pad: u64, note: i32, force: i32 = 100, skip: bool }
 
 /// The controls of one pad. `from` and `to` are thousandths of the sound's length.
 @derive(Copy)
@@ -28,7 +28,8 @@ pub struct Knobs {
     mute: i32 = 0,
 }
 
-pub struct Pad { name: str, data: Vec<f32>, rate: f32, k: Knobs }
+/// `mine` tells the player's own sounds from the starter drums.
+pub struct Pad { name: str, data: Vec<f32>, rate: f32, k: Knobs, mine: bool = false }
 
 pub fn Pad.empty() -> Pad {
     Pad { name: "", data: [], rate: 48000.0, k: Knobs {} }
@@ -48,6 +49,8 @@ struct Voice {
     lo: f64 = 0.0,
     hi: f64 = 0.0,
     gain: f32 = 0.0,
+    force: f32 = 1.0,
+    aim: f32 = 1.0,
     send: f32 = 0.0,
     tone: f32 = 0.0,
     lp: f32 = 0.0,
@@ -60,6 +63,7 @@ pub enum Past {
     Events(Vec<Ev>),
     Pad { at: u64, pad: Pad },
     Loop { at: u64, lp: Loop },
+    Many(Vec<Past>),
 }
 
 /// A message from the audio thread to the page.
@@ -174,7 +178,7 @@ pub fn Engine.add_event(mut e: Engine, ev: Ev) {
 
 /// A hit played live. If its quantized place is still ahead of the playhead, the first pass is
 /// skipped, because the player has just heard it.
-pub fn Engine.add_live(mut e: Engine, tick: i64, pad: u64, note: i32, cycle: i32) {
+pub fn Engine.add_live(mut e: Engine, tick: i64, pad: u64, note: i32, force: i32, cycle: i32) {
     if e.live_cycle != cycle {
         e.remember_events()
         e.live_cycle = cycle
@@ -187,7 +191,7 @@ pub fn Engine.add_live(mut e: Engine, tick: i64, pad: u64, note: i32, cycle: i32
         let ahead = (swung(at, e.swing) - now + n) % n
         skip = ahead > 0 && ahead <= STEP
     }
-    e.add_event(Ev { tick: at, pad, note, skip })
+    e.add_event(Ev { tick: at, pad, note, force, skip })
 }
 
 pub fn Engine.toggle_step(mut e: Engine, pad: u64, step: i64) {
@@ -213,6 +217,32 @@ fn Engine.cut(mut e: Engine, pad: u64) {
     }
 }
 
+/// Take a pad's sound away, and its hits with it. One undo brings both back.
+pub fn Engine.wipe_pads(mut e: Engine, which: u64 -> bool) {
+    let gone: Vec<Past> = [Past.Events(e.events.clone())]
+    for at in 0..PADS {
+        if e.pads[at].data.len() < 2 || !which(at) { continue }
+        e.cut(at)
+        gone.push(.Pad { at, pad: std.mem.replace(mut e.pads[at], Pad.empty()) })
+        e.events.retain { x => x.pad != at }
+    }
+    e.live_cycle = -1
+    e.remember(.Many(move gone))
+}
+
+/// Every pad and loop the player recorded goes. The starter drums stay.
+pub fn Engine.wipe_mine(mut e: Engine) {
+    let mine: [bool; 16] = [false; 16]
+    for i in 0..PADS { mine[i] = e.pads[i].mine }
+    e.wipe_pads { at => mine[at] }
+    let .Some(.Many(all)) = e.past.try_pop() else { return }
+    for at in 0..LOOPS {
+        if e.loops[at].data.len() < 2 { continue }
+        all.push(.Loop { at, lp: std.mem.replace(mut e.loops[at], Loop.empty()) })
+    }
+    e.remember(.Many(move all))
+}
+
 pub fn Engine.set_pad(mut e: Engine, at: u64, move p: Pad) {
     e.cut(at)
     let old = std.mem.replace(mut e.pads[at], move p)
@@ -227,6 +257,10 @@ pub fn Engine.set_loop(mut e: Engine, at: u64, move l: Loop) {
 pub fn Engine.undo(mut e: Engine) {
     let .Some(p) = e.past.try_pop() else { return }
     e.live_cycle = -1
+    e.put_back(move p)
+}
+
+fn Engine.put_back(mut e: Engine, move p: Past) {
     match move p {
         .Events(old) => { e.events = move old }
         .Pad { at, pad } => {
@@ -234,11 +268,12 @@ pub fn Engine.undo(mut e: Engine) {
             let _ = std.mem.replace(mut e.pads[at], move pad)
         }
         .Loop { at, lp } => { let _ = std.mem.replace(mut e.loops[at], move lp) }
+        .Many(all) => { for x in move all { e.put_back(move x) } }
     }
 }
 
 /// Start a pad's sound. The same pad's earlier sound fades out, as on a hardware sampler.
-pub fn Engine.strike(mut e: Engine, pad: u64, note: i32) {
+pub fn Engine.strike(mut e: Engine, pad: u64, note: i32, force: i32) {
     let n = e.pads[pad].data.len()
     if n < 2 { return }
     let k = e.pads[pad].k
@@ -255,7 +290,7 @@ pub fn Engine.strike(mut e: Engine, pad: u64, note: i32) {
         on: true, pad, lo, hi,
         pos: if k.reverse != 0 { hi } else { lo },
         inc: if k.reverse != 0 { -inc } else { inc },
-        gain: v * v,
+        gain: v * v, force: loudness(force), aim: loudness(force),
         send: k.echo.to_f32() / 100.0,
         tone: k.tone.to_f32() / 100.0,
     }
@@ -263,10 +298,28 @@ pub fn Engine.strike(mut e: Engine, pad: u64, note: i32) {
     e.hits = e.hits | (1i32 << pad.to_i32())
 }
 
+/// A soft tap is about a fifth as loud as a hard one.
+fn loudness(force: i32) -> f32 {
+    let x = force.to_f32() / 100.0
+    0.12 + 0.88 * x * x
+}
+
+/// The page often learns how hard a tap was a moment after it lands, and pressing on a held pad
+/// changes it too. The newest sound of that pad glides to the new loudness.
+pub fn Engine.press(mut e: Engine, pad: u64, force: i32) {
+    for back in 1..=VOICES {
+        let i = (e.next + VOICES - back) % VOICES
+        if e.voices[i].on && e.voices[i].pad == pad && !e.voices[i].stopping {
+            e.voices[i].aim = loudness(force)
+            return
+        }
+    }
+}
+
 /// A finger on a pad: it sounds now, and is written into the pattern when overdub is on.
-pub fn Engine.tap(mut e: Engine, pad: u64, note: i32) {
+pub fn Engine.tap(mut e: Engine, pad: u64, note: i32, force: i32) {
     if e.pads[pad].data.len() < 2 { return }
-    e.strike(pad, note)
+    e.strike(pad, note, force)
     if !e.playing || !e.rec { return }
     let t = e.time.to_i64() - (e.lag_out.to_f64() * e.speed()).to_i64()
     let q = if e.quant > 1 { std.i64.div_floor(t + e.quant / 2, e.quant) * e.quant } else { t }
@@ -327,7 +380,7 @@ fn Engine.on_tick(mut e: Engine, t: i64) {
     for i in 0..e.events.len() {
         let ev = e.events[i]
         if swung(ev.tick, e.swing) == at {
-            if ev.skip { e.events[i].skip = false } else { e.strike(ev.pad, ev.note) }
+            if ev.skip { e.events[i].skip = false } else { e.strike(ev.pad, ev.note, ev.force) }
         }
     }
 }
@@ -408,7 +461,8 @@ pub fn Engine.render(mut e: Engine, mic: [f32], mut left: [f32], mut right: [f32
                 v.fade = v.fade - fade
                 if v.fade <= 0.0 { v.on = false; v.fade = 0.0 }
             }
-            s = s * v.gain * v.fade
+            v.force = v.force + (v.aim - v.force) * 0.01
+            s = s * v.gain * v.fade * v.force
             dry += s
             wet += s * v.send
             v.pos = v.pos + v.inc

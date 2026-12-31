@@ -1,8 +1,8 @@
 # Blood beat pad
 
 A sampler, step sequencer and live looper for the browser, written in [Blood](https://blood-lang.org/).
-Record a sound onto a pad, tap pads to play them, overdub a pattern, layer mic loops, and save the
-track as a WAV file.
+Hold a pad to record a sound, tap pads to play them, record a beat, layer mic loops, and save the
+track as a WAV file. On phones a harder tap is louder.
 
 ## Run it
 
@@ -27,6 +27,7 @@ and rebuilds `web/pad.wasm`.
 | `src/project.blood` | project files and the WAV writer |
 | `src/view.blood` | the page's controls, as HTML |
 | `src/main.blood` | the functions the browser calls |
+| `web/feel.js` | how hard a tap was: touch pressure, the motion sensor, or fingertip size |
 | `web/rig.js`, `web/app.js` | taps, mic, speakers and files, which browsers only give to JavaScript |
 
 The page holds one copy of the engine, and the audio thread holds another. Every change goes to the

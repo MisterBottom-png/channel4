@@ -2,15 +2,22 @@
 // This script does what a browser only lets JavaScript do: taps, the mic, the speakers and files.
 {
   const $ = id => document.getElementById(id)
-  const parts = ['transport', 'pads', 'pattern', 'sound', 'loops'].map($)
+  const parts = ['transport', 'pads', 'strip', 'beat', 'loops', 'sound', 'feel'].map($)
   const drawn = parts.map(() => '')
   const text = new TextDecoder(), bytes = s => new TextEncoder().encode(s)
-  const OP = { hit: 1, live: 2, play: 4, rec: 5, bars: 8, select: 14, arm: 18, tape: 22, tapeEnd: 23, lag: 26, tapeDrop: 27, lamp: 28 }
+  const OP = { hit: 1, live: 2, play: 4, rec: 5, bars: 8, select: 14, arm: 18, tape: 22, tapeEnd: 23, lag: 26, tapeDrop: 27, lamp: 28, press: 30, wipe: 31 }
   const KEYS = ['KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyQ', 'KeyW', 'KeyE', 'KeyR', 'Digit1', 'Digit2', 'Digit3', 'Digit4']
   const LOWER = new Set([OP.hit, OP.play, OP.rec, OP.arm, OP.tape, 9])
 
   let wasm, rig, ctx, node, starting, waiting = []
-  let mic, micTimer, state = new Int32Array(12).fill(0), taping = -1
+  let mic, micTimer, state = new Int32Array(12)
+  let rec = null // the pad recording under way: { pad, held, at }
+  const feel = new Feel((pad, force) => {
+    if (node) return node.send({ op: [OP.press, pad, force] })
+    // The sound is still starting: correct the tap that is waiting for it.
+    const hit = waiting.findLast(m => m.op[0] === OP.hit && m.op[1] === pad)
+    if (hit) hit.op[3] = force
+  })
   state[2] = -1
 
   // ---- drawing
@@ -26,6 +33,7 @@
       el.innerHTML = drawn[i] = html
       if (was) (find && el.querySelector(find) || el.querySelectorAll('button')[at])?.focus({ preventScroll: true })
     })
+    $('hint').hidden = !document.querySelector('.pad.empty') || !!document.querySelector('.pad.mine')
     lamps()
   }
 
@@ -41,11 +49,7 @@
     const step = playing && tick >= 0 ? Math.floor(tick / 24) : -1
     for (const b of document.querySelectorAll('[data-step]')) b.toggleAttribute('data-now', +b.dataset.step === step)
     for (const b of document.querySelectorAll('[data-pad]')) {
-      const live = taping === +b.dataset.pad && !b.classList.contains('note')
-      if (b.hasAttribute('data-live') === live) continue
-      b.toggleAttribute('data-live', live)
-      if (live) b.firstChild.textContent = 'Recording. Tap to stop'
-      else drawn[1] = ''
+      b.toggleAttribute('data-live', rec?.pad === +b.dataset.pad && !b.classList.contains('note'))
     }
     const take = $('take')
     if (take) take.style.width = state[7] / 10 + '%'
@@ -62,10 +66,16 @@
   }
 
   let hush
-  function say(s) {
-    $('say').textContent = s
+  // A short message, with a button when there is something to do about it.
+  function say(s, label, act) {
+    $('say').firstChild.textContent = s
+    $('say').dataset.on = !!s
+    const b = $('act')
+    b.hidden = !label
+    b.textContent = label ?? ''
+    b.onclick = () => { say(''); act() }
     clearTimeout(hush)
-    if (s) hush = setTimeout(() => $('say').textContent = '', 9000)
+    if (s && !rec) hush = setTimeout(say, 7000, '')
   }
 
   // ---- ops: first to the page's own engine, then to the one that makes the sound
@@ -128,28 +138,29 @@
     if (m.status) {
       const was = state
       state = m.status
-      taping = state[2]
       for (let i = 0; i < 16; i++) if (state[6] >> i & 1) flash(i)
       let changed = false
       for (let i = 0; i < 4; i++) if (was[8 + i] !== state[8 + i]) { rig.op(OP.lamp, i, state[8 + i]); changed = true }
       changed ? draw() : lamps()
-      if (was[2] >= 0 && state[2] < 0) draw()
     }
-    if (m.live) { op(OP.live, ...m.live); draw() }
+    if (m.live) {
+      const [tick, what, cycle] = m.live
+      feel.settled(what >> 8).then(force => { op(OP.live, tick, what + force * 65536, cycle); draw() })
+    }
     if (m.tape) {
-      taping = -1
+      rec = null
       // The last moment holds the tap that ended the recording.
       const keep = Math.max(0, m.tape.data.length - Math.round(ctx.sampleRate * .07))
       const ok = add({ pad: m.tape.pad, rate: ctx.sampleRate, data: m.tape.data.slice(0, keep), name: bytes('') })
-      say(ok ? 'Got it. Tap the pad to play it.' : 'I heard nothing. Check your mic and try again.')
+      ok ? say('Got it. Tap the pad to play it.', 'Undo', undo) : say('I heard nothing. Get closer to the mic and try again.')
       rest()
     }
-    if (m.loop) { rig.loop(m.loop); draw(); save(); say('Loop recorded.'); rest() }
+    if (m.loop) { rig.loop(m.loop); draw(); save(); say('Loop recorded.', 'Undo', undo); rest() }
     if (m.dead) {
       console.error('engine stopped', m.dead)
       ctx.close(); ctx = node = null; closeMic()
       rig.op(OP.play, 0)
-      state = new Int32Array(12); state[2] = taping = -1
+      state = new Int32Array(12); state[2] = -1; rec = null
       draw()
       say('The sound engine stopped. Your work is safe. Tap a pad to start it again.')
     }
@@ -210,24 +221,59 @@
   }
 
   let opening = false
-  async function tape(pad) {
-    if (taping >= 0) return send({ op: [OP.tapeEnd] })
+  const looping = () => state.subarray(8).some(s => s === 1 || s === 2)
+  function tape(pad, held) {
+    rec = { pad, held, at: performance.now() }
+    send({ op: [OP.tape, pad] })
+    held ? say('Recording. Let go to stop.') : say('Recording…', 'Stop', endTape)
+    lamps()
+  }
+  function endTape() { if (rec) send({ op: [OP.tapeEnd] }) }
+  function dropTape() { send({ op: [OP.tapeDrop] }); rec = null; say(''); lamps(); rest() }
+
+  // Record with a button: it runs until stopped.
+  async function tapeFree(pad) {
+    if (rec) return endTape()
     if (opening) return
-    if (state.subarray(8).some(s => s === 1 || s === 2)) return say('A loop is recording. Let it finish first.')
+    if (looping()) return say('A loop is recording. Let it finish first.')
     opening = true
-    op(OP.select, pad)
-    draw()
-    if (await openMic()) { taping = pad; send({ op: [OP.tape, pad] }); say('Recording. Tap the pad again to stop.'); lamps() }
+    if (await openMic()) tape(pad, false)
     opening = false
   }
+
+  // Record by holding a pad: it runs while the finger is down. A quick tap only chooses the pad.
+  const HOLD = 220
+  let holding = null
+  async function hold(pad, id) {
+    if (rec || opening) return
+    if (looping()) return say('A loop is recording. Let it finish first.')
+    const h = holding = { pad, id }
+    if (mic) return tape(pad, true)
+    await new Promise(r => setTimeout(r, HOLD))
+    if (holding !== h) return
+    opening = true
+    const ok = await openMic()
+    opening = false
+    if (!ok) return
+    if (holding === h) tape(pad, true)
+    else { say('The mic is ready. Hold a pad and make a sound.'); rest() }
+  }
+  function letGo(id) {
+    if (holding?.id !== id) return
+    holding = null
+    if (!rec?.held) return
+    performance.now() - rec.at < HOLD ? dropTape() : endTape()
+  }
+
   async function takeLoop(i) {
-    if (opening || taping >= 0) return
+    if (opening || rec) return
     opening = true
     if (await openMic()) {
       lag()
       op(OP.arm, i)
       if (!state[1]) op(OP.play, 2)
       draw()
+      say('Get ready…')
     }
     opening = false
   }
@@ -303,7 +349,7 @@
   }
 
   function swap(load) {
-    if (state[1] || rig.make(0)) op(OP.play, 0)
+    op(OP.play, 0)
     if (!load()) return false
     if (node) node.send({ project: rig.make(100), rate: ctx.sampleRate })
     draw()
@@ -314,44 +360,91 @@
 
   // ---- hands
 
-  function strike(b) {
+  const fingers = new Map() // pointer id -> the pad it is on
+  const undo = () => { op(11); draw() }
+
+  function strike(b, e) {
     const [pad, note] = b.dataset.hit.split(',').map(Number)
     start()
+    const force = e ? feel.tap(pad, e) : 100
+    if (!e) feel.taps.delete(pad)
     if (!b.classList.contains('note')) op(OP.select, pad)
-    op(OP.hit, pad, note)
+    op(OP.hit, pad, note, force)
     if (b.classList.contains('note')) flash(b.dataset.pad)
     draw()
+    return pad
   }
-  function press(b) {
-    if (taping >= 0) return tape(taping)
-    if (b.hasAttribute('data-empty')) tape(+b.dataset.pad)
-    else strike(b)
+  function press(b, e, id) {
+    if (rec) return rec.held || endTape()
+    if (!b.hasAttribute('data-empty')) return fingers.set(id, strike(b, e))
+    op(OP.select, +b.dataset.pad)
+    draw()
+    hold(+b.dataset.pad, id)
   }
 
   $('pads').addEventListener('pointerdown', e => {
     const b = e.target.closest('[data-pad]')
-    if (b && e.button === 0) { start(); press(b) }
+    if (b && e.button === 0) { start(); press(b, e, e.pointerId) }
   })
   $('pads').addEventListener('contextmenu', e => e.preventDefault())
-  // Some browsers only unlock sound when the finger lifts.
-  addEventListener('pointerup', () => { if (ctx && ctx.state !== 'running') ctx.resume() })
+  addEventListener('pointermove', e => { if (fingers.has(e.pointerId)) feel.hold(fingers.get(e.pointerId), e) })
+  for (const k of ['pointerup', 'pointercancel']) addEventListener(k, e => {
+    fingers.delete(e.pointerId)
+    letGo(e.pointerId)
+    // Some browsers only unlock sound when the finger lifts.
+    if (ctx && ctx.state !== 'running') ctx.resume()
+  })
+  addEventListener('blur', () => holding && letGo(holding.id))
+
+  function show(tab) {
+    document.body.dataset.tab = tab
+    for (const b of document.querySelectorAll('[data-tab-to]')) b.setAttribute('aria-pressed', b.dataset.tabTo === tab)
+  }
+  let from
+  function sheet(id) {
+    for (const s of document.querySelectorAll('.sheet')) s.hidden = s.id !== id
+    $('shade').hidden = !id
+    document.querySelector('.slot').style.zIndex = id ? 'auto' : ''
+    if (id && !rec) say('')
+    if (id) { from = document.activeElement; $(id).querySelector('button').focus() } else from?.isConnected && from.focus()
+  }
+  $('shade').onclick = () => sheet()
+
+  // Say what was removed, and offer it back.
+  const GONE = { 12: 'Beat cleared.', 17: 'Sound deleted.', 20: 'Loop deleted.', 31: 'All your recordings are deleted.' }
 
   document.addEventListener('click', e => {
     const b = e.target.closest('button')
     if (!b) return
-    if (b.dataset.pad) { if (e.detail === 0) press(b); return }
+    if (b.dataset.tabTo) return show(b.dataset.tabTo)
+    if (b.dataset.pad) {
+      // A screen reader or the Enter key.
+      if (e.detail === 0) b.hasAttribute('data-empty') ? (op(OP.select, +b.dataset.pad), draw(), tapeFree(+b.dataset.pad)) : press(b)
+      return
+    }
     if (b.dataset.do) return things[b.dataset.do]?.(b)
     if (!b.dataset.c) return
     const o = b.dataset.c.split(',').map(Number)
     if (o[0] === OP.play || o[0] === OP.rec) start()
     op(...o)
-    if (o[0] === OP.rec && o[1] && !state[1]) op(OP.play, 2) // count in
+    if (o[0] === OP.rec && o[1]) {
+      if (!state[1]) op(OP.play, 2) // count in
+      show('pads')
+      say('Tap the pads. What you play goes into the beat.')
+    }
+    if (GONE[o[0]]) say(GONE[o[0]], 'Undo', undo)
     draw()
   })
 
   let sure
   const things = {
-    mic: () => { start(); tape(chosen()) },
+    mic: () => { start(); tapeFree(chosen()) },
+    again: () => { sheet(); start(); tapeFree(chosen()) },
+    edit: () => sheet('edit'),
+    menu: () => sheet('menu'),
+    close: () => sheet(),
+    wipe: () => { op(OP.wipe); draw(); sheet(); say(GONE[31], 'Undo', undo) },
+    feel: () => localFeel() ? feelOff() : feelOn(),
     file: () => { $('pick').value = ''; $('pick').click() },
     loop: b => { start(); takeLoop(+b.dataset.i) },
     wav: async () => {
@@ -376,8 +469,38 @@
     }
     sure = null
     swap(() => { rig.x.bp_close(rig.h); rig.open(48000, starter); return true })
+    sheet()
     say('New project.')
   }
+  // ---- tap strength
+
+  const kindly = window.claude?.use?.('permissions')?.catch?.(() => null)
+  let perms = null
+  kindly?.then(p => perms = p)
+  function localFeel(set) {
+    try { if (set !== undefined) localStorage.setItem('feel', set); return localStorage.getItem('feel') === '1' } catch { return !!feel.on }
+  }
+  function feelLamp() { $('feel-on').setAttribute('aria-pressed', localFeel()) }
+  function feelOff() { localFeel('0'); feel.stop(); feelLamp() }
+  // Must start from a tap: the browser, and claude.ai, may ask the player first.
+  async function feelOn(quiet) {
+    localFeel('1')
+    try {
+      if (perms?.request) { await flush(); await perms.request(['motion']) }
+      if (window.DeviceMotionEvent?.requestPermission && await DeviceMotionEvent.requestPermission() !== 'granted') throw 0
+    } catch {
+      if (!quiet) { feelOff(); say('This browser will not share the motion sensor, so taps cannot be felt here.') }
+      return
+    }
+    feel.listen()
+    feelLamp()
+    if (quiet) return
+    await new Promise(r => setTimeout(r, 1000))
+    if (feel.moving) return say('On. Tap a pad softly, then hard.')
+    feelOff()
+    say(feel.seen.pressure.size > 2 ? 'Your screen already feels pressure, so you do not need this.' : 'No motion sensor answered, so taps cannot be felt here.')
+  }
+
   const chosen = () => +(document.querySelector('.pad[aria-current]')?.dataset.pad ?? document.querySelector('.note')?.dataset.hit.split(',')[0] ?? 0)
 
   $('pick').onchange = e => e.target.files[0] && useFile(e.target.files[0], chosen())
@@ -412,6 +535,7 @@
 
   addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return
+    if (e.code === 'Escape') return sheet()
     if (e.target.matches('input:not([type=range]),select')) return
     if (e.code === 'Space') {
       if (e.target.matches('button:focus-visible')) return
@@ -421,13 +545,14 @@
     }
     const i = KEYS.indexOf(e.code)
     const b = i >= 0 && document.querySelector(`[data-pad="${i}"]`)
-    if (b) { e.preventDefault(); start(); press(b) }
+    if (b) { e.preventDefault(); start(); press(b, null, e.code) }
   })
-  addEventListener('keyup', e => { if (e.code === 'Space' && e.target.matches('button:not(:focus-visible)')) e.preventDefault() })
+  addEventListener('keyup', e => { letGo(e.code); if (e.code === 'Space' && e.target.matches('button:not(:focus-visible)')) e.preventDefault() })
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) return
+    if (holding) letGo(holding.id)
     flush()
-    if (taping < 0 && !state.subarray(8).some(s => s === 1 || s === 2)) closeMic()
+    if (!rec && !looping()) closeMic()
   })
   addEventListener('pagehide', flush)
 
@@ -443,6 +568,10 @@
       if (!(old && rig.load(48000, old))) rig.open(48000, 1)
       try { $('shift').value = localStorage.getItem('shift') ?? 0; $('shift-out').textContent = $('shift').value + ' ms' } catch {}
       draw()
+      feelLamp()
+      if (localFeel()) addEventListener('click', () => feelOn(true), { once: true })
+      else if (matchMedia('(pointer:coarse)').matches && localStorage.getItem('feel') === null)
+        say('Want hard taps to be louder than soft ones?', 'Turn on', () => feelOn())
     } catch (e) {
       console.error(e)
       say('The beat pad could not load: ' + e.message)
