@@ -34,6 +34,9 @@ def write(name,x):
 def make(a):
     kind,name,*fs=a
     if kind=='copy':write(name,load48(fs[0]))
+    elif kind=='neuro':   # the owner's songs: the mix as given, and the same music with every drum taken out
+        import neuro
+        write('neuromix_'+name,load48(neuro.R(D)/f'songs/{name}.flac'));write('neuronone_'+name,neuro.parts(neuro.R(D),name)[2])
     elif kind=='enst':
         d,b=load48(fs[0]),load48(fs[1]);d=d if d.ndim==2 else d[:,None];b=b if b.ndim==2 else b[:,None];n=max(len(d),len(b));z=lambda x:np.pad(x,((0,n-len(x)),(0,0)));write('enstdrum_'+name,d);write('enstmix_'+name,z(d)*2/3+z(b)/3);write('enstnone_'+name,b)
     else:
@@ -45,9 +48,14 @@ def make(a):
             y=load48(d/m['stem_dir']/v['filename']);n=len(y) if np.isscalar(x) else min(len(x),len(y));x=y[:n]+(0 if np.isscalar(x) else x[:n])
         write('songnone_'+name,x)
 def names(songs):return [f'song{k}_{s}' for s in songs for k in('drum','mix','none')]
-def prepare(songs,enst):
+def neuro_truth(s):
+    import neuro
+    t=[[],[],[]]
+    for k,v in json.loads((neuro.R(D)/f'annotations/{s}/labels.json').read_text())['truth']:t[k].append(v)
+    return [sorted(t[0]),sorted(t[1]),merge(t[2])],([],[],[])
+def prepare(songs,enst,nf=()):
     for k in('wav','f32'):(D/'final'/k).mkdir(parents=True,exist_ok=True)
-    A=D/'MDBDrums/MDB Drums/audio';J=[('copy',f'songdrum_{s}',A/f'drum_only/MusicDelta_{s}_Drum.wav') for s in songs]+[('copy',f'songmix_{s}',A/f'full_mix/MusicDelta_{s}_MIX.wav') for s in songs]+[('none',s) for s in songs]+[('enst',n,w,b) for n,_,w,b in enst]
+    A=D/'MDBDrums/MDB Drums/audio';J=[('copy',f'songdrum_{s}',A/f'drum_only/MusicDelta_{s}_Drum.wav') for s in songs]+[('copy',f'songmix_{s}',A/f'full_mix/MusicDelta_{s}_MIX.wav') for s in songs]+[('none',s) for s in songs]+[('enst',n,w,b) for n,_,w,b in enst]+[('neuro',s) for s in nf]
     with Pool(4) as p:p.map(make,J,chunksize=1)
 def ours(net,cut,x,sr):
     f=np.clip(np.round(front.squash(front.bands(x,sr))*220),0,255).astype('u1').transpose(1,0,2);pk=evalu.peaks(evalu.run(net,[f])[0]);return [pk[k][pk[k][:,1]>=cut[k],0].tolist() for k in range(3)]
@@ -65,18 +73,18 @@ def rng95(C,f,n=4000,seed=1):
 F=lambda c:float(200*c[:,2].sum()/max(1,c[:,0].sum()+c[:,1].sum()))
 if __name__=='__main__':
     what=sys.argv[2]
-    if what=='prepare':prepare(LOCK['locked'],enst_items());sys.exit()
-    B=open(sys.argv[3],'rb').read();out=Path(sys.argv[4]);reh=what=='rehearse';songs=LOCK['dev'][:4] if reh else LOCK['locked'];enst=[] if reh else enst_items();assert len(B)<=50000
-    if reh:prepare(songs,[])
-    N=names(songs)+[f'{k}_{n}' for n,_,_,_ in enst for k in('enstdrum','enstmix','enstnone')];H={'new':{}};mins={}
+    if what=='prepare':prepare(LOCK['locked'],enst_items(),['N15','N16']);sys.exit()
+    B=open(sys.argv[3],'rb').read();out=Path(sys.argv[4]);reh=what=='rehearse';songs=LOCK['dev'][:4] if reh else LOCK['locked'];enst=[] if reh else enst_items();assert len(B)<=50000;nf=['N13','N14'] if reh else ['N15','N16']
+    if reh:prepare(songs,[],nf)
+    N=names(songs)+[f'{k}_{n}' for n,_,_,_ in enst for k in('enstdrum','enstmix','enstnone')]+[f'{k}_{s}' for s in nf for k in('neuromix','neuronone')];H={'new':{}};mins={}
     with Pool(4) as p:
         for n,h,d in p.imap_unordered(job,[(B,None,n) for n in N]):H['new'][n]=h;mins[n]=d/60
     tag='rehearse' if reh else 'final';wav=[str(D/f'final/wav/{n}.wav') for n in N];raw=[str(D/f'final/f32/{n}.f32') for n in N]
     subprocess.run([sys.executable,str(here/'adtof.py'),str(D/'ADTOF-pytorch'),str(D/f'final/{tag}-adtof.json'),*wav],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);H['adtof']={r['name'][:-4]:adtof_hits(r) for r in json.loads((D/f'final/{tag}-adtof.json').read_text())}
     subprocess.run(['node',str(here/'feats.mjs'),'files',str(D/f'final/{tag}-t6'),'p',*raw],check=True,stdout=subprocess.DEVNULL);m,x=fload(D/f'final/{tag}-t6');H['t6']={r['name']:triples(r['hits']) for r in m['rows']};H['t6new']={r['name']:[list(v) for v in h] for r,h in zip(m['rows'],decide(m,x,(CUT[0],CUT[1],NEWCUT)))}
-    T={f'song{k}_{s}':(mdb_truth(D,s),([],[],[])) for s in songs for k in('drum','mix')};T.update({f'{k}_{n}':enst_truth(a) for n,a,_,_ in enst for k in('enstdrum','enstmix')})
+    T={f'song{k}_{s}':(mdb_truth(D,s),([],[],[])) for s in songs for k in('drum','mix')};T.update({f'{k}_{n}':enst_truth(a) for n,a,_,_ in enst for k in('enstdrum','enstmix')});T.update({f'neuromix_{s}':neuro_truth(s) for s in nf})
     R={'file_bytes':len(B),'sha256':hashlib.sha256(B).hexdigest(),'tests':{}}
-    for test in ['songdrum','songmix']+(['enstdrum','enstmix'] if enst else []):
+    for test in ['songdrum','songmix','neuromix']+(['enstdrum','enstmix'] if enst else []):
         L=[n for n in N if n.startswith(test+'_')];row={}
         cs={k:np.array([count(T[n][0],h[n],T[n][1]) for n in L]) for k,h in H.items()}
         for k,c in cs.items():
@@ -84,7 +92,7 @@ if __name__=='__main__':
         for o in('adtof','t6','t6new'):
             j=np.random.default_rng(1).integers(len(L),size=(4000,len(L)));d=[F(cs['new'][i].sum(0))-F(cs[o][i].sum(0)) for i in j];row['new'][f'minus_{o}']=[round(float(np.percentile(d,q)),1) for q in(2.5,50,97.5)]
         row['items']=len(L);R['tests'][test]=row
-    for test in ['songnone']+(['enstnone'] if enst else []):
+    for test in ['songnone','neuronone']+(['enstnone'] if enst else []):
         L=[n for n in N if n.startswith(test+'_')];M=sum(mins[n] for n in L);R['tests'][test]=dict(minutes=round(M,1),**{k:dict(per_minute=round(sum(len(h[n][c]) for n in L for c in range(3))/M,2),kick_snare_cymbal=[round(sum(len(h[n][c]) for n in L)/M,2) for c in range(3)]) for k,h in H.items()})
     # overlap clips
     book='add-dev' if reh else 'kit-reserve'

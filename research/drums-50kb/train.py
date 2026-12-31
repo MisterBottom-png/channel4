@@ -70,7 +70,9 @@ def main():
     D,exp,seed=Path(sys.argv[1]),sys.argv[2],int(sys.argv[3]);kv=dict(a.split('=') for a in sys.argv[4:]);arch=kv.get('arch','gru');S=int(kv.get('steps',2400));FS=int(kv.get('ft',600));T=300
     torch.set_num_threads(1);torch.manual_seed(seed);E=EXP[exp];tag=kv.get('tag',f'{exp}-{arch}');out=D/'runs'/tag;out.mkdir(parents=True,exist_ok=True);cfg=ARCH[arch] if arch in ARCH else json.loads(arch);dev=evalu.Dev(D);t0=time.time()
     net=Net(cfg);base=None
-    if E['pre']:
+    if kv.get('reuse') and (out/f'pre-{seed}.pt').exists():   # step one was already done by an earlier job
+        net.load_state_dict(torch.load(out/f'pre-{seed}.pt',weights_only=True));base=net.eval();print('reused step one',flush=True)
+    elif E['pre']:
         base=fit(net,Mixer(plan(D,E['pre']),backs(D,E['pre']),T,seed*7+1),S,float(kv.get('lr',.004)),log=200);torch.save(base.state_dict(),out/f'pre-{seed}.pt')
         b=save(base,out/f'pre-{seed}.bin');n,_,_=load(b);so=dev.mdb(n,sum(FOLDS,[]));co=[dev.clip(n)];tb=evalu.tables(so,co);np.savez(out/f'pre-{seed}.npz',**tb);r=evalu.report(tb);r.update(bytes=len(b),seconds=round(time.time()-t0),neuro=dev.neuro([n],r['cut']));json.dump(r,open(out/f'pre-{seed}.json','w'));print('PRE',json.dumps(r),flush=True)
     if E['ft'] and FS>0:
@@ -80,4 +82,9 @@ def main():
             m=fit(n,Mixer(plan(D,E['ft'],f),backs(D,E['ft'],f),T,seed*1000+i),FS if base is not None else S,float(kv.get('flr',.0015 if base is not None else .004)),log=None)
             b=save(m,out/f'fold{i}-{seed}.bin');q,_,_=load(b);so.update(dev.mdb(q,f));co.append(dev.clip(q));ns.append(q)
         tb=evalu.tables(so,co);r=evalu.report(tb);r.update(bytes=len(b),seconds=round(time.time()-t0),neuro=dev.neuro(ns,r['cut']));json.dump(r,open(out/f'cv-{seed}.json','w'));np.savez(out/f'cv-{seed}.npz',**tb);print('CV',json.dumps(r),flush=True)
-if __name__=='__main__':main()
+def final():
+    """python train.py DATA EXP SEED final=k,s,c arch=.. tag=.. ft=..  : step two on all 15 development songs, from the saved step one of that run, cutoffs given"""
+    D,exp,seed=Path(sys.argv[1]),sys.argv[2],int(sys.argv[3]);kv=dict(a.split('=') for a in sys.argv[4:]);arch=kv.get('arch','gru');out=D/'runs'/kv.get('tag',f'{exp}-{arch}');torch.set_num_threads(1);torch.manual_seed(seed*100+77)
+    net=Net(ARCH[arch] if arch in ARCH else json.loads(arch));net.load_state_dict(torch.load(out/f'pre-{seed}.pt',weights_only=True));m=fit(net,Mixer(plan(D,EXP[exp]['ft']),backs(D,EXP[exp]['ft']),300,seed*1000+77),int(kv.get('ft',600)),float(kv.get('flr',.0015)),log=200)
+    b=save(m,out/f'final-{seed}.bin',[float(v) for v in kv['final'].split(',')]);print('FINAL',out/f'final-{seed}.bin',len(b))
+if __name__=='__main__':final() if any(a.startswith('final=') for a in sys.argv[4:]) else main()
