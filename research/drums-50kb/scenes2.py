@@ -1,5 +1,5 @@
 """Second set of overlap scenes: many more kits, boomy and re-tuned kicks, toms and small percussion that must not be counted.
-Writes features directly, no sound is stored. usage: python scenes2.py DATA HOURS SEED"""
+Writes features directly, no sound is stored. usage: python scenes2.py DATA HOURS SEED [high]   'high' makes the third set, where half of the kicks are tuned high"""
 import os
 for k in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS"):os.environ[k]="1"
 import sys,json
@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 from scipy.signal import lfilter
 import scenes as A
-SR=48000
+SR=48000;HIGH=0
 def load(d):
     if getattr(load,'done',0):return
     d=Path(d);A.S=json.loads((d/'clips/shots2.json').read_text());A.X=np.memmap(d/'clips/shots2.f32',dtype='<f4',mode='r');A.BY={}
@@ -20,6 +20,7 @@ def load(d):
 def tone(i,r,melodic=False,wide=.2):
     s=A.S[i];x=np.array(A.X[s['offset']:s['offset']+s['n']]);k=s['kind']
     if melodic:sp=2**r.uniform(-.42,.45)
+    elif k=='kick' and HIGH and r.random()<.5:sp=2**r.uniform(.8,1.8)   # a small bass drum tuned high
     elif k=='kick' and r.random()<.4:sp=2**r.uniform(-.35,.75)
     else:sp=2**r.uniform(-wide,wide)
     n=int((len(x)-1)/sp);x=np.interp(np.arange(n)*sp,np.arange(len(x)),x);t=np.arange(n)/SR
@@ -81,9 +82,10 @@ def scene(seed):
     return y,sorted(ev),str(kit),str(mode)
 def job(a):
     from data import enc
-    d,seeds=a;load(d);out=[]
+    global HIGH
+    d,seeds,HIGH=a;load(d);out=[]
     for s in seeds:y,ev,kit,mode=scene(s);out.append((enc(y,SR),ev,dict(src='scene2',kit=kit,mode=mode)))
     return out
 if __name__=='__main__':
     from data import shard
-    d,h,seed=sys.argv[1],float(sys.argv[2]),int(sys.argv[3]);N=int(h*3600/5.5);shard(Path(d),'scenes-b',[(d,range(seed+i,seed+min(i+32,N))) for i in range(0,N,32)],job,1)
+    d,h,seed=sys.argv[1],float(sys.argv[2]),int(sys.argv[3]);N=int(h*3600/5.5);high=len(sys.argv)>4;shard(Path(d),'scenes-c' if high else 'scenes-b',[(d,range(seed+i,seed+min(i+32,N)),high) for i in range(0,N,32)],job,1)

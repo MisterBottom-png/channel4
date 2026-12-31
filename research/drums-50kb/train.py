@@ -11,6 +11,7 @@ import evalu
 here=Path(__file__).parent;FOLDS=json.loads((here/'folds.json').read_text());FOLDS=FOLDS['folds'] if isinstance(FOLDS,dict) else FOLDS
 CV=lambda a,b,c,d:[[a,5,3],[b,3,1],[c,4,2],[d,4,2]]
 ARCH=dict(gru=dict(conv=CV(16,20,24,24),d=42,gru=[46]),gru2=dict(conv=CV(16,16,20,24),d=38,gru=[30,30]),
+ hyb=dict(conv=CV(16,18,22,22),d=46,gru=[27],tcn=T0['past10']),   # GRU first, then the 1 s blocks
  tcn10=dict(conv=CV(16,20,24,24),d=67,tcn=T0['past10']),tcn06=dict(conv=CV(16,20,24,24),d=67,tcn=T0['past06']),tcn03=dict(conv=CV(16,20,24,24),d=67,tcn=T0['past03']))
 # shares of each kind of training sound
 CLIPS=dict(clips=.35,scenes=.65);KITS=dict(egmd=1.);MUSIC=dict(star=.6,stardrums=.12,slakh=.28)
@@ -22,6 +23,7 @@ def plan(D,share,out=()):
         if k=='clips':P.append((w,'short',Shard(D,'add-train')))
         elif k=='scenes':P.append((w,'full',Shard(D,'scenes-a')))
         elif k=='scenesb':P.append((w,'full',Shard(D,'scenes-b')))
+        elif k=='scenesc':P.append((w,'full',Shard(D,'scenes-c')))
         elif k=='egmd':P.append((w,'drums',Shard(D,'egmd')))
         elif k in('star','slakh'):P.append((w,'full',Shard(D,k,lambda r:r['part']=='mix')))
         elif k=='neuro':   # the owner's neurofunk songs: hard bass without kicks, many quiet snares
@@ -71,6 +73,8 @@ EXP=dict(
  allneuro=dict(pre=dict(clips=.12,scenes=.18,egmd=.22,star=.2,stardrums=.04,slakh=.08,quiet=.06,neuro=.1),ft=dict(clips=.1,scenes=.14,egmd=.1,star=.11,slakh=.05,mdb=.38,mdbquiet=.02,quiet=.02,neuro=.08)),
  # neuro + the second scene set: more kits, boomy kicks, toms
  kits=dict(pre=dict(clips=.1,scenes=.06,scenesb=.15,egmd=.14,star=.12,stardrums=.04,slakh=.06,real=.17,quiet=.07,neuro=.09),ft=dict(clips=.07,scenes=.05,scenesb=.12,egmd=.07,star=.07,slakh=.04,real=.12,mdb=.35,mdbquiet=.02,quiet=.02,neuro=.07)),
+ # kits + high-tuned kicks, and more overlap clips in step two
+ kits2=dict(pre=dict(clips=.1,scenes=.05,scenesb=.09,scenesc=.09,egmd=.14,star=.12,stardrums=.04,slakh=.06,real=.16,quiet=.07,neuro=.08),ft=dict(clips=.12,scenes=.06,scenesb=.1,scenesc=.07,egmd=.05,star=.05,slakh=.03,real=.09,mdb=.35,mdbquiet=.02,quiet=.02,neuro=.06)),
  nomdb=dict(pre=dict(clips=.12,scenes=.2,egmd=.25,star=.22,stardrums=.04,slakh=.09,quiet=.08),ft=None),
 )
 def main():
