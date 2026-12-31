@@ -5,7 +5,7 @@ torch.set_flush_denormal(True)
 sys.path.insert(0,os.path.dirname(__file__))
 from net import Net,step as grid
 from export import layers
-root,name=sys.argv[1:3];A=dict(c=[8,14,16],h=20,g=14,outs=3,steps=3000,batch=24,frames=800,lr=4e-3,bits=0,seed=1,threads=2,mix=.5,neuro=.09,empty=.08,probe=.33,pos=1.,focal=0.,init=None,zero=None,drop=.0,wd=0.,pack='pack',planes=2,rate=0.,eq=0.,skip=None,files='',calm=0.,teach='')
+root,name=sys.argv[1:3];A=dict(c=[8,14,16],h=20,g=14,outs=3,steps=3000,batch=24,frames=800,lr=4e-3,bits=0,seed=1,threads=2,mix=.5,neuro=.09,empty=.08,probe=.33,pos=1.,focal=0.,init=None,zero=None,drop=.0,wd=0.,pack='pack',planes=2,rate=0.,eq=0.,skip=None,files='',calm=0.,teach='',cross=1.)
 A.update(json.loads(sys.argv[3]) if len(sys.argv)>3 else {});torch.set_num_threads(A['threads']);torch.manual_seed(A['seed']);rng=np.random.default_rng(A['seed'])
 os.makedirs(root+'/runs',exist_ok=True)
 groups={'mix':[],'empty':[],'neuro':[],'probe':[],'calm':[]};X=[];Y=[]
@@ -50,6 +50,9 @@ for step in range(A['steps']):
         with torch.no_grad():p=torch.stack([torch.sigmoid(q(x)) for q in teachers]).mean(0)
         full=(x[:,:,0].abs().sum(-1)>0).float()[...,None].expand_as(w);t=torch.where(w>0,.5*t+.5*p,p);w=full
     l=F.binary_cross_entropy_with_logits(z,t,reduction='none')*(1+(A['pos']-1)*t)
+    if A['cross']!=1:
+        # Moments where some other drum is hit and this one is not.
+        hit=F.max_pool1d((y>0).float().transpose(1,2),7,1,3).transpose(1,2);l=l*torch.where((y==0)&(hit<.5)&(hit.sum(-1,keepdim=True)>0),A['cross'],1.)
     if A['focal']:l=l*(t+(1-2*t)*torch.sigmoid(z)).abs()**A['focal']*2**A['focal']
     loss=(l*w).sum()/w.sum();shown=loss.item()
     if A['rate'] and step>=start:
