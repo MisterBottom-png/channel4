@@ -11,13 +11,14 @@ import numpy as np,torch
 TEST='Beatles Country1 FreeJazz Gospel Grunge Hendrix LatinJazz ModalJazz Punk SpeedMetal SwingJazz'.split()
 TRAIN='BebopJazz Disco FunkJazz FusionJazz Reggae Rock Rockabilly Shadows'.split();HALF=[TRAIN[::2],TRAIN[1::2]]
 C=lambda a,b,c:[[a,5,3],[b,4,3],[c,3,2]]
-ARCH=dict(k3=dict(conv=[[4,5,3],[5,4,3],[5,3,2]],d=11,gru=[8]),k10=dict(conv=C(10,12,13),d=22,gru=[17]),k25=dict(conv=[[14,5,3],[16,3,1],[18,4,2],[18,4,2]],d=29,gru=[28]),k50=dict(conv=[[16,5,3],[20,3,1],[24,4,2],[24,4,2]],d=42,gru=[46]))
+V=lambda a,b,c,d:[[a,5,3],[b,3,1],[c,4,2],[d,4,2]];P10=[[2,2,1],[3,3,2],[6,3,4],[8,1,8]]
+ARCH=dict(k3=dict(conv=[[4,5,3],[5,4,3],[5,3,2]],d=11,gru=[8]),k10=dict(conv=C(10,11,12),d=18,gru=[10],tcn=P10),k25=dict(conv=V(12,14,16,16),d=29,gru=[18],tcn=P10),k50=dict(conv=V(16,18,22,22),d=46,gru=[27],tcn=P10))
 def train(D,size,seed,kv):
     from train import EXP,plan,backs,fit
     from pool import Mixer
     from net import Net,save,load
     import evalu
-    torch.set_num_threads(1);torch.manual_seed(seed);out=D/'runs/mirex';out.mkdir(parents=True,exist_ok=True);E=EXP[kv.get('exp','neuro')];S=int(kv.get('steps',2400));FS=int(kv.get('ft',600));net=Net(ARCH[size])
+    torch.set_num_threads(1);torch.manual_seed(seed);out=D/'runs/mirex';out.mkdir(parents=True,exist_ok=True);E=EXP[kv.get('exp','kits2')];S=int(kv.get('steps',2400));FS=int(kv.get('ft',600));net=Net(ARCH[size])
     base=fit(net,Mixer(plan(D,E['pre'],TEST),backs(D,E['pre'],TEST),300,seed*7+1),S,.004,log=400);dev=evalu.Dev(D);so={};co=[]
     def step(hide,i):torch.manual_seed(seed*100+i);n=copy.deepcopy(base);return fit(n,Mixer(plan(D,E['ft'],hide),backs(D,E['ft'],hide),300,seed*1000+i),FS,.0015)
     for i,h in enumerate(HALF):q,_,_=load(save(step(TEST+h,i),None));so.update(dev.mdb(q,h));co.append(dev.clip(q))
