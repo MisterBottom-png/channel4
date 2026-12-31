@@ -3,6 +3,7 @@ import json
 import re
 from pathlib import Path
 from math import dist
+from evidence import add_register, aerial_checks, enrich, register_reference
 from geo import to_lest, to_wgs
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,6 +16,7 @@ def read(path):
 # Keys use zero-based research file indices. Grid readings and condition updates
 # come from research/map_reading.md. Leave ambiguous identifications separate.
 pins = {
+    'recent-13': (642619,6598547,'gone'), 'civic-12': (643216,6598896,'gone'),
     'cement-11': (643735,6598475,'standing'), 'cement-23': (643585,6598538,'standing'),
     'cement-24': (643727,6598310,'standing'), 'cement-25': (643745,6598554,'standing'),
     'cement-32': (643665,6598500,None), 'cement-33': (643610,6598568,'standing'),
@@ -32,12 +34,14 @@ pins = {
 }
 # Alternate accounts of the same site, including register entries for demolitions.
 related = {
+    'railport-0': ['books-60'],
     'registers-59': ['manor-0','manor-1','manor-2','manor-3','manor-4','manor-5','manor-8'],
     'registers-196': ['manor-41'], 'manor-26': ['registers-208'], 'civic-66': ['registers-204'],
-    'manor-9': ['registers-85','warfire-3'], 'railport-36': ['civic-47','registers-139'],
-    'railport-37': ['warfire-0'], 'railport-25': ['registers-202','cement-30'],
-    'railport-11': ['registers-102'], 'civic-25': ['cement-14'], 'civic-26': ['cement-26'],
-    'civic-18': ['cement-52'], 'civic-67': ['cement-54'], 'civic-29': ['cement-49'],
+    'recent-13': ['civic-33'], 'civic-0': ['warfire-12'], 'civic-28': ['registers-206','cement-50'],
+    'railport-11': ['registers-102','civic-45'], 'manor-9': ['registers-85','warfire-3'], 'railport-36': ['civic-47','registers-139'],
+    'railport-37': ['warfire-0','warfire-1'], 'railport-25': ['registers-202','cement-30'],
+    'civic-25': ['cement-14'], 'civic-26': ['cement-26'],
+    'civic-18': ['cement-52'], 'civic-67': ['cement-54'], 'civic-29': ['cement-49','registers-44'],
     'civic-1': ['registers-201'], 'civic-54': ['registers-200'], 'civic-3': ['registers-13'],
     'registers-38': ['cement-1'], 'registers-42': ['cement-12'], 'registers-22': ['cement-5'],
     'registers-25': ['cement-3'], 'registers-52': ['cement-4'], 'registers-145': ['cement-19'],
@@ -72,10 +76,13 @@ def year(value):
 status = {'standing':'standing','standing-altered':'standing','abandoned':'derelict',
           'ruin':'ruin','demolished':'gone','burned':'gone','blown-up':'gone',
           'bombed':'gone','built-over':'gone'}
+linked = add_register(read('data/ehr_kunda.json')['queries'], records, point)
+archive = []
 for key, row in records.items():
-    if key in secondary or not (row['coords'] or key in pins):
+    if key in secondary:
         continue
-    e,n,condition = pins[key] if key in pins else (*to_lest(*row['coords']),None)
+    unplaced = not row['coords'] and key not in pins
+    e,n,condition = pins[key] if key in pins else ((*to_lest(*row['coords']),None) if row['coords'] else (None,None,None))
     group = [row] + [records[k] for k in related.get(key,[])]
     src = [dict(c=x['cite'],u=x['url'],q=x.get('quote'),l=x.get('lang'))
            for r in group for x in r['sources']]
@@ -84,7 +91,7 @@ for key, row in records.items():
     if key in pins:
         src.insert(0,reading)
     kind = {'church':'civic','school':'civic','archaeology':'early'}.get(row['kind'],row['kind'])
-    p = point(key,e,n,n=row['name_en'],et=row['name_et'],aliases=row['other_names'],
+    fields = dict(n=row['name_en'],et=row['name_et'],aliases=row['other_names'],
               k=kind,s=condition or status.get(row['fate'],'unknown'),
               how='register' if key.startswith('registers-') else 'written',
               d='protected' if 'status: protected;' in (row['notes'] or '') else 'written',
@@ -93,6 +100,10 @@ for key, row in records.items():
               ft=row['built'],tt=row['end'],f=year(row['built']),t=year(row['end']),
               src=src,ph=ph,notes=row['notes'],
               accounts=[dict(name=r['name_et'],text=r['what'],end=r['end_how']) for r in group[1:]])
+    if unplaced:
+        archive.append(dict(id=key,unplaced=True,**fields))
+        continue
+    p = point(key,e,n,**fields)
     if p and p['f'] is None and p['ft'] in ('unknown',None,''):
         for r in group[1:]:
             if year(r['built']):
@@ -102,16 +113,14 @@ for key, row in records.items():
 # Documented activity at a site may predate its surviving buildings.
 for p in places:
     key = p['id']
+    if key in ('recent-35','recent-43','recent-51'):
+        p['s'] = 'trace'
     if key in ('registers-196','registers-59'):
         p['observed'] = 1241 if key == 'registers-196' else 1494
         p['acc'] = 'area'
         p['position'] = 'The marker identifies the present-day area. The medieval location is uncertain.'
     if p['s'] == 'standing':
         p['t'] = None
-    if key == 'railport-37':
-        p.update(tt='6 September 1938 · burned', t=1938)
-    if key == 'civic-1':
-        p['observed'] = 1928
     if key == 'civic-56':
         p['observed'] = 1883
     if key in ('civic-56','civic-61','civic-62'):
@@ -146,23 +155,52 @@ for feature in read('data/registers_etak_ruins.geojson')['features']:
               k='other',s={'foundation':'trace','ruin':'ruin'}.get(kind,'unknown'),
               how='statemap',d='none',acc='exact',poly=poly,src=[ref],see=['relief','photo2025'])
 
+enrich(places, linked)
+lookup = {p['id']:p for p in places}
 for a in read('data/lidar_confirmed.json'):
     ref = dict(c=f"Land Board · laser scans {a['last_seen']} and {a['first_gone']} · footprint {a['id']}")
-    p = nearby(a['c'],['gone','trace'],8)
+    p = lookup['recent-36'] if a['id']==70 else nearby(a['c'],['gone','trace'],8)
     if p:
         p.update(poly=a['poly'])
         p['src'].append(ref)
     else:
-        point('scan-'+str(a['id']),*a['c'],n=f"Lost structure · {a['area']:.0f} m²",
-              loc=f"Near {a['near_addr']} ({a['near_d']} m)", k='other',s='gone',
+        p = point('scan-'+str(a['id']),*a['c'],n=f"Lost structure · {a['area']:.0f} m²",
+              loc=f"Near {a['near_addr']} ({a['near_d']} m)", k='other',s='unknown' if a['yard'] else 'gone',
               how='scan',d='none',acc='exact',poly=a['poly'],src=[ref],
               t=int(a['first_gone'])-1,tt=f"Between the {a['last_seen']} and {a['first_gone']} scans",
-              observed=int(a['last_seen']),see=['photo1996','relief','photo2025'])
+              observed=min(int(y) for y,v in a['cover'].items() if v and v>=0.45))
+    p['scan'] = dict(cover=a['cover'],height=a['h90'],last=a['last_seen'],absent=a['first_gone'],
+                     area=round(a['area']),number=a['id'])
+    p['see'] = ['photo2012','photo2022','photo2025','relief']
+    if a['yard'] and p['how']=='scan':
+        p.update(n=f"Possible structure · {a['area']:.0f} m²",
+                 w='The scan detected a raised feature. It is uncertain whether this was a permanent building.')
+    if a['ehr']:
+        r = a['ehr']
+        p['src'].append(register_reference(r['code']))
+        p['crosscheck'] = (f"Nearby register entry {r['code']} · {r['name']}, {r['addr']}. "
+                           f"Recorded status: {r['state']}. The mapped feature may cover only part of this property.")
+        if r['state']=='Lammutatud' and p['how']=='scan':
+            p.update(d='written',et=r['name'],n=r['name'].capitalize()+' · '+r['addr'])
+    if a['id']==84:
+        p.update(n='Former amateur radio club · Ehitajate tn 1b',k='civic',d='written',s='unknown',
+                 w='The register describes a warehouse formerly used by a radio club. The 2018 building signal disappears by 2022 despite the register listing it as existing.')
+    if a['id']==70:
+        p.update(t=2021,tt='Building signal lost between 2018 and 2022',
+                 r='The building signal disappeared by the 2022 flight. Its register status conflicts with the scan evidence.')
+
 
 checked = {1702,1744,1049,890,910,938,1047,1033,1019,1065,528,544,517,502,565,1207,358,
            1410,1480,1310,1966,1729,2750,2770,1341,1878,1902,1522}
 for a in read('data/map1978_candidates.json'):
     i = a['i']
+    named = {1444:'registers-145',2746:'recent-29',1919:'recent-3',1940:'recent-5',
+             1697:'recent-0',1651:'recent-8',1573:'recent-2',1148:'recent-26',1250:'recent-21'}
+    if i in named:
+        p = lookup[named[i]]
+        p.setdefault('poly',a['poly'])
+        p['src'].append(dict(c=f"1978 topographic map · footprint {i}, checked against the 1996 aerial survey"))
+        p['see'] = ['map1978','photo1996','photo2012','photo2022','photo2025']
     if i not in checked:
         continue
     state = 'unknown' if i in (1341,1878,1902,1522) else 'ruin' if i==938 else 'gone'
@@ -172,8 +210,12 @@ for a in read('data/map1978_candidates.json'):
           observed=1978,t=2008 if i in (1480,1310) else None,tt='By 2009' if i in (1480,1310) else '',
           see=['map1978','photo1996','photo2025'])
 
+aerial_checks(places)
+places.sort(key=lambda p: (p['how']!='written',p['id'].startswith('ehr-')))
+print(len(places),'mapped,',len(archive),'without a pin')
+places.extend(archive)
 assert len({p['id'] for p in places}) == len(places)
 out = ROOT/'site/data/places.json'
 out.parent.mkdir(exist_ok=True)
 out.write_text(json.dumps(places,ensure_ascii=False,indent=2)+'\n')
-print(len(places),'mapped records')
+print(len(places),'total records')

@@ -7,7 +7,10 @@ from pathlib import Path
 site = Path(__file__).resolve().parents[1] / 'site'
 html = (site/'index.html').read_text()
 tiles = {}
+compact = '--compact' in sys.argv[2:]
 for path in sorted((site/'tiles').glob('*/*/*.*')):
+    if compact and int(path.parent.name) > 3:
+        continue
     mime = 'jpeg' if path.suffix == '.jpg' else 'webp'
     tiles[path.relative_to(site).as_posix()] = (
         f'data:image/{mime};base64,' + base64.b64encode(path.read_bytes()).decode())
@@ -21,4 +24,6 @@ for js in ['vendor/leaflet.js', 'app.js']:
 html = html.replace('</head>', '<script>window.atlasPlaces=' + places +
                     ';window.atlasTiles=' + json.dumps(tiles) + ';</script>\n</head>')
 html = html.replace('<body>', '<body>\n<!--\n' + (site/'vendor/LICENSE').read_text() + '\n-->')
+if compact:
+    html = html.replace('<head>', '<head><script>window.atlasMaxZoom=3;</script>')
 Path(sys.argv[1]).write_text(html)

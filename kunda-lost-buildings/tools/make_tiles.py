@@ -21,12 +21,15 @@ T = 1024
 LAYERS = {
     "today": ("pohi_vr2.png", 4, 84, False),
     "photo2025": ("photo2025.jpg", 4, 80, False),
+    "photo2022": ("of2022aero.jpg", 4, 74, False),
+    "photo2012": ("of2012aero.jpg", 4, 74, False),
     "relief": ("relief_vat.png", 4, 80, True),
     "photo1996": ("of1994-2000_2k.jpg", 4, 78, True),
     "map1978": ("nltopo_c63_10T.png", 4, 80, False),
     "photo1959": ("aero1959.jpg", 4, 80, True),
     "map1931": ("ew_25T.jpg", 3, 82, False),
     "map1897": ("yheverstakaart.jpg", 3, 82, False),
+    "map1867": ("kolmeverstakaart_alt.jpg", 2, 88, False),
 }
 
 

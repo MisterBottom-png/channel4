@@ -51,3 +51,21 @@ the filenames in `make_tiles.py`.
 Run `python3 tools/make_tiles.py MAPDIR site/tiles` with Pillow, NumPy and
 OpenCV installed. The relief tool also needs rasterio and SciPy. Leaflet
 1.9.4 is distributed under the [BSD license](site/vendor/LICENSE).
+
+## Evidence and comparisons
+
+The evidence menu includes a separate searchable collection of accounts with
+no reliable coordinates. Some refer to a wider area or overlap other records.
+The catalogue builder keeps them off the map. A place can have both register
+evidence and a scan table. The scan filter includes all 50 observations,
+including those matched to a written history. See [field notes](research/atlas-checks.md).
+
+The detail panel shows the same 160 m square in two surveys. For the portable
+version on lower-memory devices, run
+`python3 tools/standalone.py Kunda-mobile.html --compact`. It includes all
+records and layers and limits native imagery to 2 m per pixel or coarser.
+
+Additional historical WMS inputs for the tile builder are `of2012aero` and
+`of2022aero` at 1 m and `kolmeverstakaart_alt` at 4 m, each saved as JPEG.
+Use the alternate three-verst layer at this resolution. The standard layer
+returns a blank image when requested beyond its supported scale.
