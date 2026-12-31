@@ -56,3 +56,14 @@ result decides nothing about which one was primary.
 
 **Also frozen beside them:** the first T7, and the older long network with the strict
 cutoffs, which shows how much comes from the cutoffs and how much from the new training.
+
+## Outcome on development, frozen before the test
+
+The new training did not help. Under the 50% rule neither new network qualifies, because
+too few kicks are left. Of all long networks only the older `fin-a` meets every limit, so
+it is the primary (`t7-strict.bin`) and, at 75%, the milder version (`t7-mild.bin`). The
+gain therefore comes from the cutoffs and the end-of-file rule. In place of the older
+network, the better new one is frozen beside them at 75% as `retrained.bin`.
+
+`fin-a` is the file called `unguided` in the first blind table. It was picked here by the rule
+alone, but its earlier MDB score was known, so MDB counts only as a second look.

@@ -1,0 +1,64 @@
+{
+ "primary": "strict",
+ "models": {
+  "strict": {
+   "file": "t7-strict.bin",
+   "bytes": 9690,
+   "sha256": "cf61abfb3041b91abe4ad28a79e7aedca797013954416a7ed78301ea993b4b59",
+   "strict": true,
+   "cuts": [
+    -0.28125,
+    1.375,
+    0.90625
+   ]
+  },
+  "mild": {
+   "file": "t7-mild.bin",
+   "bytes": 9690,
+   "sha256": "bbbc5decfd179e2a9290adfe0c4021d2365085b77f754ec0b7ebb82739d2bfae",
+   "strict": true,
+   "cuts": [
+    -0.25,
+    1.75,
+    0.4375
+   ]
+  },
+  "retrained": {
+   "file": "retrained.bin",
+   "bytes": 9648,
+   "sha256": "50e647caa9a9a33912ff7f49a0e9505653dfc301e1a8a5bda452dd1f4bde3f86",
+   "strict": true,
+   "cuts": [
+    -1.59375,
+    -0.09375,
+    -0.21875
+   ]
+  },
+  "t7": {
+   "file": "../t7.bin",
+   "bytes": 9625,
+   "sha256": "30e5f3c0cbf66f4b6c1178933b9295ae6ab26bc82fa28ce4cb4b6af59da3e9f6",
+   "strict": false,
+   "cuts": [
+    -2.09375,
+    -0.75,
+    -0.53125
+   ]
+  }
+ },
+ "code": {
+  "detector.ts": "18d6501fc8835915582f9c03b58857ef40aee3ea4b8870eec3f9455b45f805f7",
+  "run.mjs": "8f46caa5ff73e87883a4a33c3d3514289685a86a77823c65b203b59019ccef79",
+  "score.mjs": "18e25afd9fa709d2efc40e68e45b3d4eff25ab8643af9f751dd3bb574abc079e",
+  "slakh.py": "651cdc9b24860bd167c786f4f9e799edf845dbac36a5d2c568bc88428a98ee58",
+  "../STRICT.md": "0e7844f7954aff061cdb110ade2b6fee8339120d59e125103396bef523dac648",
+  "../detector.ts": "6481094d485f3e4133c649d413db716ffbefde3050b7adc861a12cb1d06e18b8",
+  "../net.ts": "c7b4c080546b9934f039a0bd92e03b70712dda0cb97f5ce4c08548817cbed2d5",
+  "../lens.ts": "424a267566a4dce99729ca8865dcaa3c34e00dd583a62ce2125ad30f30fdc06b",
+  "../../metrics.mjs": "8a1feb1984e70cad45678d8f18cbd55eb6bc30629204ee3a51bd907dc141a893",
+  "../../triple/candidate.json": "a2439b7457f889f3fde0149b7ea465d98e758207f10ba5dbe2c2e8da74e551f4",
+  "../../percussion/generated.mjs": "d2cc2a4202e7189815944b7f90caafa9beea4801e37636e6aa4807ce362dca58",
+  "../../../../../src/music/transients.ts": "9439e1d3863ae739f9ff9ae66dc566754dba5fc8a93bc506ad9d8c63372a7aaa",
+  "../../../../../src/music/tiles.ts": "367e36362632ec6a7d24908f69f272ffbf4d65ff1e8fac40206fb15dca145994"
+ }
+}
