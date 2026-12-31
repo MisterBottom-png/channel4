@@ -1,0 +1,4 @@
+{"a-full":{"c":[12,24,32],"h":32,"g":32,"bits":0.75,"batch":16,"frames":600,"steps":1800,"threads":1},
+ "b-addon":{"c":[8,14,16],"h":20,"g":14,"outs":2,"bits":0.75,"batch":16,"frames":600,"steps":1800,"threads":1},
+ "c-norecur":{"c":[16,32,40],"h":40,"g":0,"bits":0.75,"batch":16,"frames":600,"steps":1800,"threads":1},
+ "d-nonovelty":{"c":[12,24,32],"h":32,"g":32,"bits":0.75,"batch":16,"frames":600,"steps":1800,"threads":1,"zero":1}}

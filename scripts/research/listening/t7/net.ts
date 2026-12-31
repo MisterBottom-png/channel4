@@ -3,7 +3,7 @@
  * written by train/export.py. Any changed byte stops the load. */
 import {sha256} from '@noble/hashes/sha2.js'
 import {run,stage,type Pass} from '../../../../src/music/pass.ts'
-import {bands,planes,BANDS,PLANES,FLOOR,REACH} from './lens.ts'
+import {bands,planes,BANDS,PLANES,FLOOR} from './lens.ts'
 export const LIMIT=10000
 const ensure=(q:boolean)=>{if(!q)throw Error('Invalid T7 model')}
 const LIM=15,TOP=2**24,BOT=2**16
@@ -37,17 +37,17 @@ export function open(file:Uint8Array){
  const body=file.subarray(0,-8),mark=sha256(body)
  ensure(file.subarray(-8).every((v,i)=>v===mark[i])&&body[0]===84&&body[1]===55&&body[2]===1)
  const [np,c0,c1,c2,h,g,nb,floor,reach]=body.subarray(3,12)
- ensure(np===PLANES&&nb===BANDS&&2**-floor===FLOOR&&reach*2===REACH)
+ ensure(np===PLANES&&nb===BANDS&&2**-floor===FLOOR)
  ensure([c0,c1,c2,h].every(v=>v>0&&v<=64)&&g<=64)
  const v=new DataView(body.buffer,body.byteOffset,body.length)
- const cuts=[12,13,14].map(i=>v.getInt8(i)/32),apart=Array.from(body.subarray(15,18)),slope=body[18]/256
- ensure(apart.every(a=>a>0&&a<=40))
+ const cuts=[12,13,14].map(i=>v.getInt8(i)/32),apart=Array.from(body.subarray(15,18)),slope=body[18]/256,gap=body[19]
+ ensure(apart.every(a=>a>0&&a<=40)&&gap<=40)
  const wide=c2*(nb>>3),K=3
  // [rows, columns, steps] in file order. GRU gates share one step each.
  const shape:[number,number,number][]=[[c0,np*9,c0],[c1,c0*9,c1],[c2,c1*9,c2],[h,wide,h]]
  if(g)for(let d=0;d<2;d++)for(const n of [h,g])for(let q=0;q<3;q++)shape.push([g,n,1])
  shape.push([K,h+2*g,K])
- let at=19
+ let at=20
  const steps=shape.map(([,,n])=>Array.from(body.subarray(at,at+=n),k=>2**(-k/16)))
  const sizes=g?[c0,c1,c2,h,3*g,3*g,K]:[c0,c1,c2,h,K]
  const scale=Array.from(body.subarray(at,at+=sizes.length),k=>2**(-(k-64)/16))
@@ -134,10 +134,23 @@ export function open(file:Uint8Array){
   return out
  }
  function* steps_(left:Float32Array,right=left):Pass<Float32Array>{
-  const s=yield* stage(bands(left,right) as Pass<{n:number;mag:Float32Array}>,0,.4),p=planes(s.n,s.mag)
+  const s=yield* stage(bands(left,right) as Pass<{n:number;mag:Float32Array}>,0,.4),p=planes(s.n,s.mag,reach*2)
   return yield* stage(logits(p.n,p.x),.4,1)
  }
- return {bytes:file.length,cuts,apart,slope,weights:w.reduce((a,b)=>a+b.length,0),logits,listen:steps_,hear:(l:Float32Array,r=l)=>run(steps_(l,r))}
+ return {bytes:file.length,reach:reach*2,cuts,apart,slope,gap,weights:w.reduce((a,b)=>a+b.length,0),logits,listen:steps_,hear:(l:Float32Array,r=l)=>run(steps_(l,r))}
+}
+/** Every given candidate at its own frame, plus 10 ms frames farther than
+ * gap from all of them. Index -1 marks an added frame. */
+export function clock(frames:number[],n:number,gap:number){
+ const out:{frame:number;index:number}[]=[]
+ let j=0
+ for(let t=0;t<n;t++){
+  const own=2*t
+  while(j<frames.length&&frames[j]<own)out.push({frame:frames[j],index:j++})
+  if(gap&&(!j||own-frames[j-1]>gap)&&(j===frames.length||frames[j]-own>gap))out.push({frame:own,index:-1})
+ }
+ while(j<frames.length)out.push({frame:frames[j],index:j++})
+ return out
 }
 /** One decision per unchanged candidate and class. A candidate takes the
  * strongest activation within 15 ms, reduced by its distance. Strongest

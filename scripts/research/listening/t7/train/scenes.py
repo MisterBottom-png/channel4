@@ -59,22 +59,30 @@ def notes(path,t0,t1,stretch=1.):
         t+=m.time
         if m.type=='note_on' and m.velocity>0 and m.note in NOTE and t0<=t<t1:out.append(((t-t0)*stretch,NOTE[m.note],m.velocity))
     return out
-def acoustic(rng,kit,ev,n,brush):
-    """Multi-mic one-shots. One microphone balance and one drum of each type per scene."""
-    K=KITS[kit];idx=index(kit);table=K['brush'] if brush and 'brush' in K else K['stick']
-    mics={m:db(rng.uniform(-14,3)) for m in K['mics']};fader={};cache={};out=np.zeros(n+3*SR,'f4');stems=[np.zeros(n+3*SR,'f4') for _ in range(4)];truth=[]
+def acoustic(rng,kit,ev,n,brush,wide=False):
+    """Multi-mic one-shots. One microphone balance and one drum of each type per
+    scene. Wide passes choose the kit per drum and equalize every drum."""
+    one=lambda k:(index(k),KITS[k]['brush'] if brush and 'brush' in KITS[k] else KITS[k]['stick'],{m:db(rng.uniform(-14,3)) for m in KITS[k]['mics']})
+    idx,table,mics=one(kit);own={}
+    fader={};cache={};out=np.zeros(n+3*SR,'f4');stems=[np.zeros(n+3*SR,'f4') for _ in range(4)];truth=[]
     pitch=2**(rng.normal(0,1.2)/12);art={}
     last=None
     for t,v,vel in ev:
         g=CLASS.get(v,3)
-        if v not in art:art[v]=choose(rng,[a for a in table[v] if a in idx]);fader[v]=db(rng.normal(0,2.5))
-        layers=idx[art[v]];L=sorted(layers);u=(vel/127)**.8
+        if v not in art:
+            if wide:
+                f='hat' if v in('closed','pedal','open') else v
+                if f not in own:own[f]=one(choose(rng,['rusty','unruly']))+([peak(np.exp(rng.uniform(np.log(70),np.log(12000))),rng.normal(0,5),rng.uniform(.5,2)) for _ in range(2)],2**(rng.normal(0,1.6)/12))
+            w=own['hat' if v in('closed','pedal','open') else v] if wide else (idx,table,mics,[],pitch)
+            art[v]=(choose(rng,[a for a in w[1][v] if a in w[0]]),w);fader[v]=db(rng.normal(0,3.5 if wide else 2.5))
+        name,(idx_,_,mics_,eq,pitch_)=art[v];layers=idx_[name];L=sorted(layers);u=(vel/127)**.8
         vl=L[min(len(L)-1,int(u*len(L)))];rr=choose(rng,sorted(layers[vl])[:3]);key=(v,vl,rr)
         if key not in cache:
             x=0
             for m,p in layers[vl][rr].items():
-                y=load(p)*mics[m];x=y if np.isscalar(x) else _add(x,y)
-            if v[:3]!='tom' and abs(pitch-1)>.01:x=soxr.resample(x,SR,SR/pitch,'QQ')
+                y=load(p)*mics_[m];x=y if np.isscalar(x) else _add(x,y)
+            if v[:3]!='tom' and abs(pitch_-1)>.01:x=soxr.resample(x,SR,SR/pitch_,'QQ')
+            for c in eq:x=lfilter(*c,x)
             cache[key]=(x.astype('f4'),onset(x))
         x,o=cache[key];i=int(t*SR);at=i-o
         if at<0:x=x[-at:];at=0
@@ -194,13 +202,13 @@ def master(rng,x):
     if rng.random()<.6:x=squash(x,rng.uniform(.08,.5),rng.uniform(1.5,8),rng.uniform(.002,.05),rng.uniform(.00005,.0008))
     if rng.random()<.45:d=rng.uniform(1,5);x=np.tanh(d*x/(np.abs(x).max()+1e-9))
     return (x/(np.abs(x).max()+1e-9)*db(rng.uniform(-12,-.2))).astype('f4')
-def scene(rng,row,wav,mid,store,fold):
+def scene(rng,row,wav,mid,store,fold,wide=False):
     """One performance, one treatment. Returns waveform and [time,class,velocity]."""
     dur=float(row['duration']);L=min(dur,rng.uniform(24,42) if fold=='train' else 40.);t0=0 if dur<=L+1 else float(rng.uniform(0,dur-L));n=int(L*SR)
     mode=rng.random();real=mode<dict(train=.45,dev=.3,blind=-1)[fold]
     if real:
         kit=choose(rng,['rusty','unruly']) if fold=='train' else 'gogodze'
-        d,truth=acoustic(rng,kit,notes(mid,t0,t0+L),n,rng.random()<(.5 if row['style'].startswith('jazz') else .12))
+        d,truth=acoustic(rng,kit,notes(mid,t0,t0+L),n,rng.random()<(.5 if row['style'].startswith('jazz') else .12),wide)
     else:
         kit=row['kit_name'];r=sf.info(wav).samplerate;x,_=sf.read(wav,start=int(t0*r),frames=int(L*r),dtype='float32',always_2d=True);x=x.mean(1)
         s=2**(rng.uniform(-2.5,2.5)/12) if fold=='train' and rng.random()<.6 else 1.
@@ -217,14 +225,15 @@ def scene(rng,row,wav,mid,store,fold):
         z=band(rng,n,bpm,(-t0)%(60/bpm));y+=z/rms(z) if rms(z)>1e-4 else 0
     if k>.55:
         z=store.take(rng,n);y+=z/rms(z) if rms(z)>1e-4 else 0
-    if k>.08:d=d+y/max(rms(y),1e-6)*db(rng.normal(-1,5))
+    if k>.08:d=d+y/max(rms(y),1e-6)*db(rng.normal(1.5 if wide else -1,5))
     return master(rng,d),truth,dict(kit=kit,mode='real' if real else 'egmd',backing=round(k,3),style=row['style'],id=row['id'])
 def empty(rng,store):
     n=int(rng.uniform(16,30)*SR);y=np.zeros(n,'f4');k=rng.random()
     if k<.55:z=store.take(rng,n);y+=z/max(rms(z),1e-6)
     if k>.45:z=band(rng,n,rng.uniform(65,185),rng.uniform(0,.5));y+=z/max(rms(z),1e-6)
     return master(rng,y if rms(y)>1e-5 else store.take(rng,n)),[],dict(kit='none',mode='drumless',backing=round(k,3))
-def pack(x):return np.log2(lens.bands(x)+2**-20).astype('f2')
+# TEXTURE=1 repeats the same seeded scenes and stores band texture instead.
+def pack(x):return lens.texture(x).astype('f2') if os.environ.get('TEXTURE') else np.log2(lens.bands(x)+2**-20).astype('f2')
 def main():
     root,out,fold,ps,shard,shards=sys.argv[1:7];ps,shard,shards=int(ps),int(shard),int(shards);wave=len(sys.argv)>7
     store=Store(root,fold);files=sorted(glob.glob(f'{root}/data/egmd/{fold}/*.json'));jobs=[('scene',f) for f in files]+[('empty',i) for i in range(int(len(files)*.22))]
@@ -232,7 +241,7 @@ def main():
     for i,(kind,f) in enumerate(jobs):
         if i%shards!=shard:continue
         rng=np.random.default_rng([7707,ps,i,zlib.crc32(fold.encode())])
-        if kind=='scene':x,t,m=scene(rng,json.load(open(f)),f[:-5]+'.wav',f[:-5]+'.mid',store,fold)
+        if kind=='scene':x,t,m=scene(rng,json.load(open(f)),f[:-5]+'.wav',f[:-5]+'.mid',store,fold,ps>=4)
         else:x,t,m=empty(rng,store)
         z=pack(x);feats.append(z);meta.append(dict(m,set='mix' if kind=='scene' else 'drumless',at=at,n=len(z),samples=len(x),truth=[[round(float(a),5),int(b),int(c)] for a,b,c in sorted(t)]));at+=len(z)
         if wave:waves.append((np.clip(x,-1,1)*32767).astype('<i2'))

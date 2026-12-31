@@ -13,8 +13,8 @@ for(const m of meta.slice(0,5)){
  const raw=run(python,['-I','-c',`import sys,numpy as np;sys.path.insert(0,sys.argv[1]);import lens,torch;from choose import restore;from events import pick
 torch.set_num_threads(1)
 x=np.fromfile(sys.argv[2],'<i2',${m.samples},offset=${from*2}).astype('f4')/32767
-net,_=restore(sys.argv[3],sys.argv[4])
-with torch.no_grad():sys.stdout.buffer.write(net(torch.from_numpy(lens.planes(lens.bands(x)))[None])[0].numpy().astype('<f4').tobytes())`,local(new URL('train',import.meta.url)),feat+'/mix-dev-0-1.i16',root,name],{maxBuffer:1e9})
+net,A=restore(sys.argv[3],sys.argv[4])
+with torch.no_grad():sys.stdout.buffer.write(net(torch.from_numpy(lens.planes(lens.bands(x),A.get('pack','pack')[5:] or 'mean'))[None])[0].numpy().astype('<f4').tobytes())`,local(new URL('train',import.meta.url)),feat+'/mix-dev-0-1.i16',root,name],{maxBuffer:1e9})
  const q=new Float32Array(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.length))
  const t0=performance.now(),a=t7.hear(x);time+=performance.now()-t0;seconds+=m.samples/48000
  if(q.length!==a.length)throw Error('shape')

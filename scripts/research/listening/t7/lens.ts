@@ -3,11 +3,10 @@
  * added per bin and anti-phase stereo never cancels a contact.
  *
  * Two planes per band leave this file:
- *  0 level, log2 magnitude relative to the band's own background
+ *  0 level, log2 magnitude relative to a reference taken from the recording
  *  1 novelty, rise over the frequency-local maximum 20 ms earlier
- * The background is a slow average over the finished recording, so gain
- * and equalization cancel without any stored statistics. Every constant
- * here is a fixed design choice, never a fitted parameter. */
+ * Playback gain cancels without any stored statistics. Every constant here
+ * is a fixed design choice, never a fitted parameter. */
 export const HOP=480,SIZE=1024,BANDS=40,PLANES=2,FRAME_HZ=100
 const HALF=SIZE/2
 export const FLOOR=2**-9,REACH=150
@@ -58,8 +57,11 @@ export function* bands(left:Float32Array,right=left):Generator<number,{n:number;
  return {n,mag}
 }
 export type Lens={n:number;x:Float32Array}
-/** Planes in time-major order, x[t][plane][band]. */
-export function planes(n:number,mag:Float32Array):Lens{
+/** Planes in time-major order, x[t][plane][band]. The reference level is one
+ * number per recording (reach 0), one per band and recording (reach WHOLE), or
+ * a moving band mean over +-reach frames. The model file states which. */
+export const WHOLE=510
+export function planes(n:number,mag:Float32Array,reach=REACH):Lens{
  const x=new Float32Array(n*PLANES*BANDS),lev=new Float64Array(n*BANDS)
  // Loudness reference, the 95th percentile of frame RMS over the recording.
  const rms=new Float64Array(n)
@@ -67,12 +69,13 @@ export function planes(n:number,mag:Float32Array):Lens{
  const loud=Float64Array.from(rms).sort()[Math.min(n-1,Math.floor(.95*n))]||0
  const eps=loud*FLOOR+1e-7
  for(let i=0;i<lev.length;i++)lev[i]=Math.log2(mag[i]+eps)
+ const all=reach?0:lev.reduce((a,v)=>a+v,0)/lev.length,span=reach===WHOLE?n:reach
  for(let b=0;b<BANDS;b++){
   let sum=0,lo=0,hi=0
   for(let t=0;t<n;t++){
-   while(hi<Math.min(n,t+REACH+1))sum+=lev[hi++*BANDS+b]
-   while(lo<t-REACH)sum-=lev[lo++*BANDS+b]
-   x[(t*PLANES)*BANDS+b]=(lev[t*BANDS+b]-sum/(hi-lo))*.5
+   while(hi<Math.min(n,t+span+1))sum+=lev[hi++*BANDS+b]
+   while(lo<t-span)sum-=lev[lo++*BANDS+b]
+   x[(t*PLANES)*BANDS+b]=(lev[t*BANDS+b]-(reach?sum/(hi-lo):all))*.5
    if(t>1){
     const p=(t-2)*BANDS,a=lev[p+b],l=b?lev[p+b-1]:a,r=b<BANDS-1?lev[p+b+1]:a
     x[(t*PLANES+1)*BANDS+b]=Math.max(0,lev[t*BANDS+b]-Math.max(a,l,r))*.5

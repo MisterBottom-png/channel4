@@ -1,11 +1,12 @@
 /** T7. T6's own candidate clock, a new listener for the class decision.
- * The candidate search holds no learned value, so timing is T6's timing.
+ * The candidate search holds no learned value. Every T6 candidate keeps its
+ * exact time, and new times appear only where T6 proposes nothing nearby.
  * Returns the same event records as the shipped detector. */
 import {collectInput} from '../../../../src/music/tiles.ts'
 import {transientSteps,type Transient,type Footprint} from '../../../../src/music/transients.ts'
 import {run,stage,type Pass} from '../../../../src/music/pass.ts'
 import {clamp} from '../../../../src/math.ts'
-import {open,choose} from './net.ts'
+import {open,choose,clock} from './net.ts'
 const names:Footprint[]=['impact','strike','tick']
 export function load(file:Uint8Array){
  const model=open(file)
@@ -13,15 +14,15 @@ export function load(file:Uint8Array){
   const {pcm,air}=collectInput(left,right),duration=pcm.length/12000
   const list=yield* stage(transientSteps(pcm,12000,air),0,.4)
   const act=yield* stage(model.listen(left,right),.4,.98)
-  const frames=list.map(c=>c.frame),out:Transient[]=[]
+  const times=clock(list.map(c=>c.frame),act.length/3,model.gap),frames=times.map(c=>c.frame),out:Transient[]=[]
   for(let k=0;k<3;k++){
    const {keep,score}=choose(act,frames,k,model.cuts[k],model.apart[k],model.slope)
    for(let i=0;i<frames.length;i++){
     const t=frames[i]/200
     if(!keep[i]||t>=duration)continue
-    const v=list[i].values,j=[0,12,30][k],evidence=1/(1+Math.exp(-score[i]))
-    const strength=clamp(Math.max(v[j],k===1?v[18]:k===2?v[24]:v[6]*.54))
-    const decay=Math.max(0,v[j+3])*.116+Math.max(0,v[j+2])*.049
+    const v=list[times[i].index]?.values,j=[0,12,30][k],evidence=1/(1+Math.exp(-score[i]))
+    const strength=!v?evidence:clamp(Math.max(v[j],k===1?v[18]:k===2?v[24]:v[6]*.54))
+    const decay=!v?.03:Math.max(0,v[j+3])*.116+Math.max(0,v[j+2])*.049
     out.push({kind:names[k],start:Math.max(0,t-.005),peak:t,end:Math.min(duration,t+.02+decay),strength,evidence,spread:.01+.013*(1-evidence)+.005*(1-strength)})
    }
   }

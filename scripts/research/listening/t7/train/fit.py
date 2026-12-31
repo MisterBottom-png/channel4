@@ -3,19 +3,20 @@ import sys,os,json,time,glob,math
 import numpy as np,torch,torch.nn.functional as F
 torch.set_flush_denormal(True)
 sys.path.insert(0,os.path.dirname(__file__))
-from net import Net
-root,name=sys.argv[1:3];A=dict(c=[8,14,16],h=20,g=14,outs=3,steps=3000,batch=24,frames=800,lr=4e-3,bits=0,seed=1,threads=2,mix=.5,neuro=.09,empty=.08,probe=.33,pos=1.,focal=0.,init=None,zero=None,drop=.0,wd=0.,pairs=0.,eps=0.)
+from net import Net,step as grid
+from export import layers
+root,name=sys.argv[1:3];A=dict(c=[8,14,16],h=20,g=14,outs=3,steps=3000,batch=24,frames=800,lr=4e-3,bits=0,seed=1,threads=2,mix=.5,neuro=.09,empty=.08,probe=.33,pos=1.,focal=0.,init=None,zero=None,drop=.0,wd=0.,pack='pack',planes=2,rate=0.)
 A.update(json.loads(sys.argv[3]) if len(sys.argv)>3 else {});torch.set_num_threads(A['threads']);torch.manual_seed(A['seed']);rng=np.random.default_rng(A['seed'])
 os.makedirs(root+'/runs',exist_ok=True)
 groups={'mix':[],'empty':[],'neuro':[],'probe':[]};X=[];Y=[]
-for f in sorted(glob.glob(root+'/pack/*train*.x')):
-    b=f[:-2];i=len(X);X.append(np.memmap(f,'i1','r').reshape(-1,2,40));Y.append(np.memmap(b+'.y','i1','r').reshape(-1,3))
+for f in sorted(glob.glob(root+'/'+A['pack']+'/*train*.x')):
+    b=f[:-2];i=len(X);X.append(np.memmap(f,'i1','r').reshape(-1,A['planes'],40));Y.append(np.memmap(b+'.y','i1','r').reshape(-1,3))
     for m in json.load(open(f'{root}/feat/{os.path.basename(b)}.json')):
         g='empty' if m['set']=='drumless' or m['mode']=='bed' else 'neuro' if m['set'].startswith('neuro') else 'probe' if m['set'].startswith('probe') else 'mix';groups[g].append((i,m['at'],m['n']))
 W={g:np.array([r[2] for r in v],'f8')/sum(r[2] for r in v) for g,v in groups.items() if v};names=list(W);share=np.array([A[g] for g in names]);share/=share.sum();L=A['frames']
 print(name,A,{g:round(sum(r[2] for r in v)/360000,2) for g,v in groups.items()},flush=True)
 def batch():
-    x=np.zeros((A['batch'],L,2,40),'f4');y=np.full((A['batch'],L,3),-1,'i1')
+    x=np.zeros((A['batch'],L,A['planes'],40),'f4');y=np.full((A['batch'],L,3),-1,'i1')
     for j,g in enumerate(rng.choice(len(names),A['batch'],p=share)):
         g=names[g];i,at,n=groups[g][rng.choice(len(W[g]),p=W[g])];m=min(n,L);a=at+int(rng.integers(0,n-m+1));x[j,:m]=X[i][a:a+m];y[j,:m]=Y[i][a:a+m]
     x/=20
@@ -25,7 +26,7 @@ def batch():
         if rng.random()<.25:b=int(rng.integers(0,38));x[j,:,:,b:b+int(rng.integers(1,5))]=0
     if A['zero'] is not None:x[:,:,A['zero']]=0
     return torch.from_numpy(x),torch.from_numpy(y.astype('f4'))
-net=Net(A['c'],A['h'],A['g'],A['outs'],bits=0)
+net=Net(A['c'],A['h'],A['g'],A['outs'],planes=A['planes'],bits=0)
 if A['init']:net.load_state_dict(torch.load(f"{root}/runs/{A['init']}.pt")['state'],strict=False)
 print(net.count(),flush=True)
 opt=torch.optim.AdamW(net.parameters(),lr=A['lr'],weight_decay=A['wd'],betas=(.9,.98))
@@ -37,7 +38,10 @@ for step in range(A['steps']):
     x,y=batch();y=y[...,off:];z=net(x);w=(y>=0).float();t=y.clamp_min(0)
     l=F.binary_cross_entropy_with_logits(z,t,reduction='none')*(1+(A['pos']-1)*t)
     if A['focal']:l=l*(t+(1-2*t)*torch.sigmoid(z)).abs()**A['focal']*2**A['focal']
-    loss=(l*w).sum()/w.sum()
-    opt.zero_grad();loss.backward();torch.nn.utils.clip_grad_norm_(net.parameters(),2.);opt.step();sched.step();run+=(loss.item()-run)*(.02 if step else 1)
+    loss=(l*w).sum()/w.sum();shown=loss.item()
+    if A['rate'] and step>=start:
+        # Expected code length. Log growth favours few large and many zero symbols.
+        parts,_=layers(net);loss=loss+A['rate']*sum(torch.log2(1+(q/grid(q,b,list(range(q.dim())) if one else list(range(1,q.dim())))).abs()).sum() for q,b,one in parts)/sum(q.numel() for q,_,_ in parts)
+    opt.zero_grad();loss.backward();torch.nn.utils.clip_grad_norm_(net.parameters(),2.);opt.step();sched.step();run+=(shown-run)*(.02 if step else 1)
     if step%250==249:print(step+1,round(run,5),round(time.time()-t0),'s',flush=True)
     if step%1000==999 or step+1==A['steps']:torch.save(dict(state=net.state_dict(),args=A,cfg=net.cfg),f'{root}/runs/{name}.pt')

@@ -21,6 +21,7 @@ const here=dirname(local(import.meta.url)),[config,out,shard,shards]=process.arg
 const git=(...a)=>run('git',['-C',here,...a],{encoding:'utf8',maxBuffer:1e8})
 const text=file(join(here,'frozen.json'),'utf8'),frozen=JSON.parse(text)
 if(git('show','HEAD:./frozen.json')!==text)throw Error('Freeze is not committed')
+for(const [f,h] of Object.entries(frozen.code))if(checksum(new Uint8Array(file(join(here,f))))!==h)throw Error('Changed source '+f)
 const T6=JSON.parse(file(join(here,'../triple/candidate.json'),'utf8')),t6=loadT6(T6),names=['impact','strike','tick'],loose=[t6.cuts[0],.26,.05]
 const arms=Object.entries(frozen.models).map(([name,m])=>{
  const b=new Uint8Array(file(join(here,m.file)))

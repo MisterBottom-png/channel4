@@ -1,0 +1,105 @@
+{
+ "q-song": {
+  "c": [
+   12,
+   24,
+   32
+  ],
+  "h": 32,
+  "g": 32,
+  "bits": 0.75,
+  "batch": 16,
+  "frames": 600,
+  "steps": 1800,
+  "threads": 1,
+  "pack": "pack-song"
+ },
+ "m-ternary": {
+  "c": [
+   16,
+   32,
+   40
+  ],
+  "h": 48,
+  "g": 48,
+  "bits": 2.0,
+  "batch": 16,
+  "frames": 600,
+  "steps": 1800,
+  "threads": 1
+ },
+ "p-rate": {
+  "c": [
+   16,
+   28,
+   32
+  ],
+  "h": 40,
+  "g": 40,
+  "bits": 1.25,
+  "batch": 16,
+  "frames": 600,
+  "steps": 1800,
+  "threads": 1,
+  "rate": 0.003
+ },
+ "n-gruheavy": {
+  "c": [
+   12,
+   20,
+   24
+  ],
+  "h": 36,
+  "g": 50,
+  "bits": 1.25,
+  "batch": 16,
+  "frames": 600,
+  "steps": 1800,
+  "threads": 1
+ },
+ "i-whole-s2": {
+  "c": [
+   12,
+   24,
+   32
+  ],
+  "h": 32,
+  "g": 32,
+  "bits": 0.75,
+  "batch": 16,
+  "frames": 600,
+  "steps": 1800,
+  "threads": 1,
+  "pack": "pack-whole",
+  "seed": 2
+ },
+ "a-full-s2": {
+  "c": [
+   12,
+   24,
+   32
+  ],
+  "h": 32,
+  "g": 32,
+  "bits": 0.75,
+  "batch": 16,
+  "frames": 600,
+  "steps": 1800,
+  "threads": 1,
+  "seed": 2
+ },
+ "o-convheavy": {
+  "c": [
+   20,
+   36,
+   40
+  ],
+  "h": 36,
+  "g": 28,
+  "bits": 1.25,
+  "batch": 16,
+  "frames": 600,
+  "steps": 1800,
+  "threads": 1
+ }
+}

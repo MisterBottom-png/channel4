@@ -7,6 +7,7 @@ sys.path.insert(0,os.path.dirname(__file__))
 from net import Net
 from develop import Dev,PANELS
 from events import pick,matched,f1,SEP,SLOPE
+from export import pack
 GRID=np.round(np.arange(-3.2,1.81,.2),2)
 def restore(root,name):
     d=torch.load(f'{root}/runs/{name}.pt');n=Net(**d['cfg']);n.load_state_dict(d['state']);n.bits(d['args']['bits']);n.eval();return n,d['args']
@@ -40,11 +41,11 @@ def report(C,g,classes):
     p=panel(C,g);print({k:round(float(v),2) for k,v in p.items()},'thr',[float(GRID[i]) if k in classes else 't6' for k,i in enumerate(g)])
     print('   per class  mix',[round(f1(*C[k,g[k],0,:3]),1) for k in range(3)],' neuro',[round(f1(*C[k,g[k],2,:3]),1) for k in range(3)],' hist',[round(f1(*C[k,g[k],3:6,:3].sum(0)),1) for k in range(3)])
 if __name__=='__main__':
-    torch.set_num_threads(int(os.environ.get('OMP_NUM_THREADS','2')));root=sys.argv[1];dev=Dev(root)
+    torch.set_num_threads(int(os.environ.get('OMP_NUM_THREADS','2')));root=sys.argv[1];devs={}
     for name in sys.argv[2].split(','):
-        net,A=restore(root,name);acts=dev.activations(net,torch);cl=[0,1,2] if A['outs']==3 else [1,2]
+        net,A=restore(root,name);key=A.get('pack','pack');dev=devs.setdefault(key,None) or devs.__setitem__(key,Dev(root,key,A.get('planes',2))) or devs[key];acts=dev.activations(net,torch,A.get('zero'));cl=[0,1,2] if A['outs']==3 else [1,2]
         for keep in ([False,True] if A['outs']==3 else [True]):
-            C=curves(dev,[a[:,1:] if keep and A['outs']==3 else a for a in acts],[1,2] if keep else cl);s,g=best(C,(1,2) if keep else (0,1,2));print(f"== {name} {net.count()[1]} weights {A['bits']} bits  {'T6 kick' if keep else 'own kick'}  score {s:.2f}");report(C,g,[1,2] if keep else cl)
+            C=curves(dev,[a[:,1:] if keep and A['outs']==3 else a for a in acts],[1,2] if keep else cl);s,g=best(C,(1,2) if keep else (0,1,2));size=len(pack(net,[0,0,0])[0]) if A['bits'] else 0;print(f"== {name} {net.count()[1]} weights, step {A['bits']}, {size} bytes  {'T6 kick' if keep else 'own kick'}  score {s:.2f}");report(C,g,[1,2] if keep else cl)
             if not keep:
                 m=(1.8,)  # unconstrained mixture optimum, shows the trade
                 gg=[int(np.argmax([f1(*C[k,i,0,:3]) for i in range(len(GRID))])) for k in range(3)];print('   mix-best',end=' ');report(C,gg,cl)

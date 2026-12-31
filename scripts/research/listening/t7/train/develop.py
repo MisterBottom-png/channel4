@@ -1,25 +1,28 @@
 """Development panels, never a reserve or MDB. Shared by training and ablations."""
 import json,glob,os,numpy as np
-from events import pick,matched,f1,SEP,SLOPE
+from events import pick,matched,f1,clock,SEP,SLOPE,GAP
 T6CUT=None
 PANELS=('mix','drumless','neuro','probe-first','probe-broad','probe-noise','probe-rung')
 class Dev:
-    def __init__(s,root):
+    def __init__(s,root,pack='pack',planes=2,gap=int(os.environ.get('GAP',GAP))):
         ref={}
         for f in glob.glob(root+'/t6/t6-dev-*.json'):
             for r in json.load(open(f)):ref[(r['key'],r['at'])]=r
         s.items=[]
-        for f in sorted(glob.glob(root+'/pack/*-dev-*.x')):
-            key=os.path.basename(f)[:-2];meta=json.load(open(f'{root}/feat/{key}.json'));X=np.fromfile(f,'i1').reshape(-1,2,40)
+        for f in sorted(glob.glob(root+'/'+pack+'/*-dev-*.x')):
+            key=os.path.basename(f)[:-2];meta=json.load(open(f'{root}/feat/{key}.json'));X=np.fromfile(f,'i1').reshape(-1,planes,40)
             for m in meta:
                 r=ref.get((key,m['at']))
                 if r is None:continue
                 truth=[np.array(sorted(t for t,k,v in m['truth'] if k==c and v>=12)) for c in range(3)];soft=[np.array(sorted(t for t,k,v in m['truth'] if k==c and v<12)) for c in range(3)]
-                s.items.append(dict(set=m['set'],kit=m['kit'],mode=m['mode'],x=X[m['at']:m['at']+m['n']],truth=truth,soft=soft,cand=np.array(r['frames'],'i8'),p=np.array(r['p']).reshape(-1,3),t6=[np.array([t for k,t in r['events'] if k==c]) for c in range(3)],n=m['n'],truth_all=m['truth']))
-    def activations(s,net,torch):
+                s.items.append(dict(set=m['set'],kit=m['kit'],mode=m['mode'],x=X[m['at']:m['at']+m['n']],truth=truth,soft=soft,old=np.array(r['frames'],'i8'),cand=clock(np.array(r['frames'],'i8'),m['n'],gap),p=np.array(r['p']).reshape(-1,3),t6=[np.array([t for k,t in r['events'] if k==c]) for c in range(3)],n=m['n'],truth_all=m['truth']))
+    def activations(s,net,torch,zero=None):
         net.eval();out=[]
         with torch.no_grad():
-            for it in s.items:out.append(net(torch.from_numpy(it['x'].astype('f4')/20)[None])[0].numpy().astype('f8'))
+            for it in s.items:
+                x=torch.from_numpy(it['x'].astype('f4')/20)[None]
+                if zero is not None:x[:,:,zero]=0
+                out.append(net(x)[0].numpy().astype('f8'))
         return out
     def count(s,events,tol=.05):
         """rows: item x class x (matched, detected, reference, detected on soft contacts)"""

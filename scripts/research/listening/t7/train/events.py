@@ -1,7 +1,15 @@
 """Decoder and one-to-one scorer. decode() is mirrored by detector.ts."""
 import numpy as np
 from numba import njit
-SEP=np.array([.07,.05,.05]);SLOPE=.12
+SEP=np.array([.07,.05,.05]);SLOPE=31/256;GAP=4
+def clock(cand,n,gap=GAP):
+    """Every T6 candidate at its own time, plus network frames farther than gap
+    x 5 ms from all of them. gap 0 keeps the T6 clock alone."""
+    if not gap:return cand
+    own=np.arange(n)*2
+    if not len(cand):return own
+    j=np.searchsorted(cand,own);near=np.minimum(np.abs(own-cand[np.minimum(j,len(cand)-1)]),np.abs(own-cand[np.maximum(j-1,0)]))
+    return np.sort(np.concatenate([cand,own[near>gap]]))
 @njit(cache=True)
 def pick(act,cand,thr,sep,slope):
     """Best nearby activation per unchanged T6 candidate, then strongest first."""

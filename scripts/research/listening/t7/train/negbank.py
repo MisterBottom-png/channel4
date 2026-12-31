@@ -11,7 +11,7 @@ def pcm(b,peak=True):
     return None if p<1e-3 else (x/p*.9*32767).astype(np.int16)
 def work(a):
     kind,key,f,data=a
-    try:x=pcm(io.BytesIO(data) if data is not None else data or key if False else (io.BytesIO(data) if data is not None else f['path']))
+    try:x=pcm(io.BytesIO(data) if data is not None else f['path'])
     except Exception as e:return None
     if x is None or len(x)<48000*2:return None
     return kind,key,f['fold'],x
