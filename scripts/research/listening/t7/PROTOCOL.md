@@ -61,5 +61,8 @@ Every T6 candidate keeps its exact time. A 10 ms network frame is an extra
 candidate only when no T6 candidate lies within 20 ms. A variant that uses the
 T6 candidates alone is frozen beside the primary to show the effect.
 
+Amendment before the blind run: arms are ranked with the thresholds they would ship
+with. See `DECISION.md`.
+
 The blind run happens once per frozen file. `blind.mjs` refuses to start unless
 `frozen.json` is committed and matches the model bytes.
