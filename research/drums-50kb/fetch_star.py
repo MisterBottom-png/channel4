@@ -1,6 +1,6 @@
 """STAR Drums (Zenodo 15690078), training part only: real music whose drums were replaced by 20 other kits, so hit times are exact.
 Validation and test are never read: they hold MUSDB18 songs, some of which are also in MDB Drums.
-usage: python fetch_star.py DATA texts | python fetch_star.py DATA audio [RUNS_JAMENDO RUNS_ISMIR] | python fetch_star.py DATA original"""
+usage: python fetch_star.py DATA texts | python fetch_star.py DATA audio [RUNS_JAMENDO RUNS_ISMIR] | python fetch_star.py DATA original | python fetch_star.py DATA again N"""
 import json,sys,struct,zlib,time,random,urllib.request,collections,threading
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
@@ -73,6 +73,16 @@ if __name__=='__main__':
                     run.append(f)
                 if run:jobs.append(run)
         fetch(D,jobs)
+    elif sys.argv[2]=='again':
+        # shots2.py needs a few mixes per kit once more: those with the most hits that stand alone
+        def alone(t):
+            v=sorted((float(q[0]),q[1]) for q in (l.split('\t') for l in t.read_text().split('\n')) if len(q)==3);return sum(min(3,a[0]-p[0]+3*(a[1] in('BD','LT','MT','HT'))) for p,a,b in zip(v,v[1:],v[2:]) if a[0]-p[0]>.3 and b[0]-a[0]>.3)
+        by=collections.defaultdict(list)
+        for f in F:
+            if f[3] and f[0].startswith(R) and '/audio/mix/' in f[0]:
+                p=D/'star'/f[0].split('/',1)[1];t=p.parents[2]/f'annotation/{p.stem}.txt';i,kit=p.stem.split('_mix_')
+                if t.exists() and (p.parents[1]/f'non_drum/{i}_non_drum.flac').exists():by[kit].append((-alone(t),f))
+        fetch(D,[[f] for k in sorted(by) for _,f in sorted(by[k])[:int(sys.argv[3])]])
     else:
         jobs=[]
         for s,n in zip(('mtg-jamendo','ismir04'),map(int,sys.argv[3:5] or (60,10))):

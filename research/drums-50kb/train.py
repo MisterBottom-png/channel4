@@ -21,6 +21,7 @@ def plan(D,share,out=()):
         if w<=0:continue
         if k=='clips':P.append((w,'short',Shard(D,'add-train')))
         elif k=='scenes':P.append((w,'full',Shard(D,'scenes-a')))
+        elif k=='scenesb':P.append((w,'full',Shard(D,'scenes-b')))
         elif k=='egmd':P.append((w,'drums',Shard(D,'egmd')))
         elif k in('star','slakh'):P.append((w,'full',Shard(D,k,lambda r:r['part']=='mix')))
         elif k=='neuro':   # the owner's neurofunk songs: hard bass without kicks, many quiet snares
@@ -68,6 +69,8 @@ EXP=dict(
  real=dict(pre=dict(clips=.12,scenes=.18,egmd=.18,star=.13,stardrums=.04,slakh=.07,real=.2,quiet=.08),ft=dict(clips=.08,scenes=.14,egmd=.09,star=.08,slakh=.05,real=.14,mdb=.37,mdbquiet=.02,quiet=.03)),
  neuro=dict(pre=dict(clips=.11,scenes=.16,egmd=.16,star=.12,stardrums=.04,slakh=.06,real=.17,quiet=.08,neuro=.1),ft=dict(clips=.08,scenes=.13,egmd=.08,star=.07,slakh=.04,real=.12,mdb=.36,mdbquiet=.02,quiet=.02,neuro=.08)),
  allneuro=dict(pre=dict(clips=.12,scenes=.18,egmd=.22,star=.2,stardrums=.04,slakh=.08,quiet=.06,neuro=.1),ft=dict(clips=.1,scenes=.14,egmd=.1,star=.11,slakh=.05,mdb=.38,mdbquiet=.02,quiet=.02,neuro=.08)),
+ # neuro + the second scene set: more kits, boomy kicks, toms
+ kits=dict(pre=dict(clips=.1,scenes=.06,scenesb=.15,egmd=.14,star=.12,stardrums=.04,slakh=.06,real=.17,quiet=.07,neuro=.09),ft=dict(clips=.07,scenes=.05,scenesb=.12,egmd=.07,star=.07,slakh=.04,real=.12,mdb=.35,mdbquiet=.02,quiet=.02,neuro=.07)),
  nomdb=dict(pre=dict(clips=.12,scenes=.2,egmd=.25,star=.22,stardrums=.04,slakh=.09,quiet=.08),ft=None),
 )
 def main():

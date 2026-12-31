@@ -121,5 +121,5 @@ if __name__=='__main__':
             ref=triples(rows[i]['tag']['truth']);got.append(all(any(abs(ref[q][a]-rows[i]['tag']['added'][q]['time'])<1e-9 for a,_ in match(ref[q],sorted(e[i][q]))) for q in range(3)))
         got=np.array(got);car=np.array([rows[i]['tag']['carry'] for i in np.nonzero(full)[0]]);b=np.random.default_rng(1).integers(len(got),size=(4000,len(got)))
         row[k]=dict(f1=round(r['f1'],2),range=rng95(g,F),hits=r['hits'],labels=r['labels'],false=r['false'],classes=[round(v,1) for v in r['per_class']],all_three=r['triples'],all_three_range=[int(np.percentile(got[b].sum(1),q)) for q in(2.5,97.5)],dry=r['dry'],cymbal_ringing=r['cymbal_ringing'],snare_ringing=r['snare_ringing'])
-    row['groups']=int(U.max()+1);R['tests']['clips']=row
-    out.write_text(json.dumps(R,indent=1));print(json.dumps(R)[:6000])
+    row['groups']=int(U.max()+1);import oldchecks;row['old_checks']={k:oldchecks.summary(rows,est[k],est['t6']) for k in('new','t6new','adtof')};R['tests']['clips']=row
+    out.write_text(json.dumps(R,indent=1));R['tests']['clips']['old_checks']={k:{a:b for a,b in v.items() if a!='detail'} for k,v in R['tests']['clips']['old_checks'].items()};print(json.dumps(R)[:9000])
