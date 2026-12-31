@@ -14,15 +14,21 @@ const PAD_SECONDS: f32 = 10.0
 const BACK_SECONDS: f32 = 20.0
 
 /// One hit in a pattern. `force` is how hard it was struck, 1 to 100, and `pat` which pattern, 0 to 3.
+/// `tick` is its square. `off` plays it a few ticks early or late, for feel, and `raw` remembers how
+/// far from the square the finger was. `by` says who placed it.
 @derive(Copy)
-pub struct Ev { tick: i64, pad: u64, note: i32, force: i32 = 100, skip: bool, pat: u64 = 0 }
+pub struct Ev {
+    tick: i64, pad: u64, note: i32, force: i32 = 100, skip: bool, pat: u64 = 0,
+    off: i32 = 0, raw: i32 = 0, by: i32 = PLAYED,
+}
 
 /// A finger that is down on a pad. `owed` is true until a repeat has sounded for it.
 @derive(Copy)
 struct Held { on: bool = false, pad: u64 = 0, note: i32 = 0, force: i32 = 100, owed: bool = false, gone: bool = false }
 
 /// The controls of one pad. With `gate` it sounds only while held. Pads of one `group` cut each
-/// other off. `from` and `to` are thousandths of the sound's length.
+/// other off. `base` is the sound's own note in cents once the pad is tuned to the song, 0 before
+/// that and -1 when the player does not want it. `from` and `to` are thousandths of the sound's length.
 @derive(Copy)
 pub struct Knobs {
     vol: i32 = 80,
@@ -37,6 +43,7 @@ pub struct Knobs {
     choir: i32 = 0,
     gate: i32 = 0,
     group: i32 = 0,
+    base: i32 = 0,
 }
 
 /// `mine` tells the player's own sounds from the starter drums.
@@ -75,6 +82,7 @@ struct Voice {
     on: bool = false,
     pad: u64 = 0,
     note: i32 = 0,
+    semis: i32 = 0,
     cut: Cut = Cut {},
     pos: f64 = 0.0,
     base: f64 = 0.0,
@@ -114,6 +122,8 @@ pub struct Engine {
     loops: Vec<Loop>,
     events: Vec<Ev>,
     past: Vec<Past>,
+    /// What `fix` or `finish` just did: hits moved, or what was written, and hits added.
+    told: [i32; 2],
     live_cycle: i32,
     made: i32,
 
@@ -192,7 +202,7 @@ pub fn Engine.new(rate: f32) -> Engine {
     let size = (rate * 2.0).to_u64()
     Engine {
         rate, pads, loops,
-        events: [], past: [], live_cycle: -1, made: 0,
+        events: [], past: [], told: [0, 0], live_cycle: -1, made: 0,
         bpm: 92, swing: 20, bars: 2, quant: STEP, click: false, master: 85,
         playing: false, rec: false, time: 0.0, last: -1, cycle: -1, lag_out: 0, lag_mic: 0,
         pat: 0, heard: 0, rep: 0, rep_wait: 0.0, held: [Held {}; 12],
@@ -240,7 +250,7 @@ pub fn Engine.add_event(mut e: Engine, ev: Ev) {
 
 /// A hit played live. `cycle` counts the passes times four, plus the pattern that sounded. If its quantized place is still ahead of the playhead, the first pass is
 /// skipped, because the player has just heard it.
-pub fn Engine.add_live(mut e: Engine, tick: i64, pad: u64, note: i32, force: i32, cycle: i32) {
+pub fn Engine.add_live(mut e: Engine, tick: i64, pad: u64, note: i32, force: i32, cycle: i32, raw: i32, by: i32) {
     if e.live_cycle != cycle {
         e.remember_events()
         e.live_cycle = cycle
@@ -253,7 +263,7 @@ pub fn Engine.add_live(mut e: Engine, tick: i64, pad: u64, note: i32, force: i32
         let ahead = (swung(at, e.swing) - now + n) % n
         skip = ahead > 0 && ahead <= STEP
     }
-    e.add_event(Ev { tick: at, pad, note, force, skip, pat: (cycle % 4).to_u64() })
+    e.add_event(Ev { tick: at, pad, note, force, skip, pat: (cycle % 4).to_u64(), raw, by })
 }
 
 pub fn Engine.toggle_step(mut e: Engine, pad: u64, step: i64) {
@@ -264,7 +274,7 @@ pub fn Engine.toggle_step(mut e: Engine, pad: u64, step: i64) {
     let before = e.events.len()
     e.events.retain { x => !(x.pat == pat && x.pad == pad && x.tick >= lo && x.tick < lo + STEP) }
     if e.events.len() == before {
-        e.add_event(Ev { tick: lo, pad, note: 0, skip: false, pat })
+        e.add_event(Ev { tick: lo, pad, note: 0, skip: false, pat, by: EXACT })
     }
 }
 
@@ -363,7 +373,15 @@ pub fn Engine.strike(mut e: Engine, pad: u64, note: i32, force: i32) {
     if hi - lo < 1.0 { return }
     let base = (e.pads[pad].rate / e.rate).to_f64()
     let semis = k.pitch + note
-    let sing = e.pads[pad].sung && (semis != 0 || k.tune > 0 || k.choir > 0)
+    // A tuned pad moves so that note 0 is the first note of the key.
+    let fine: f32 = 0.0
+    if k.base > 0 {
+        let home = e.key.home(k.base)
+        if e.pads[pad].sung { semis += home - (k.base + 50) / 100 } else {
+            fine = home.to_f32() - k.base.to_f32() / 100.0
+        }
+    }
+    let sing = e.pads[pad].sung && (semis != 0 || k.base > 0 || k.tune > 0 || k.choir > 0)
     let v = k.vol.to_f32() / 100.0
     for i in 0..CROWD[k.choir.to_u64()] {
         let part = part_of(k.choir, i)
@@ -371,13 +389,13 @@ pub fn Engine.strike(mut e: Engine, pad: u64, note: i32, force: i32) {
             // No note to build on, so harmonize with the first chord of the key.
             (e.key.climb(e.key.root, part.steps) - e.key.root).to_f32() + part.cents / 100.0
         }
-        let step = if semis == 0 && more == 0.0 { base } else {
-            base * std.f32.exp2((semis.to_f32() + more) / 12.0).to_f64()
+        let step = if semis == 0 && more == 0.0 && fine == 0.0 { base } else {
+            base * std.f32.exp2((semis.to_f32() + fine + more) / 12.0).to_f64()
         }
         let (left, right) = sides(part.pan)
         e.singers[e.next] = Singer {}
         e.voices[e.next] = Voice {
-            on: true, pad, note, base, step, sing, part, left, right,
+            on: true, pad, note, semis, base, step, sing, part, left, right,
             pos: -(part.late.to_f64() * e.pads[pad].rate.to_f64()),
             cut: Cut { lo, hi, back: k.reverse != 0 },
             grains: Grains.start(e.next, step),
@@ -437,15 +455,18 @@ fn Engine.repeat(mut e: Engine, at: i64) {
         e.strike(h.pad, h.note, h.force)
         e.held[i].owed = false
         if h.gone { e.held[i].on = false }
-        if at >= 0 && e.rec { e.live(at, h.pad, h.note) }
+        if at >= 0 && e.rec { e.live(at, h.pad, h.note, EVEN) }
     }
 }
 
-/// Tell the page about a hit that goes into the pattern.
-fn Engine.live(mut e: Engine, q: i64, pad: u64, note: i32) {
+/// In place of `raw`: this hit was placed by Repeat.
+pub const EVEN: i32 = 60
+
+/// Tell the page about a hit that goes into the pattern. `raw` is how far off its square it was.
+fn Engine.live(mut e: Engine, q: i64, pad: u64, note: i32, raw: i32) {
     let n = e.length()
     e.notes.push(Note {
-        kind: 1, a: (q % n).to_i32(), b: pad.to_i32() * 256 + note + 64,
+        kind: 1, a: (q % n).to_i32(), b: pad.to_i32() * 256 + note + 64 + (raw + 64) * 8388608,
         c: ((q / n) % 100000000).to_i32() * 4 + e.heard.to_i32(),
     })
 }
@@ -486,6 +507,7 @@ pub fn Engine.chop(mut e: Engine, pad: u64) {
         own.from = 0
         own.to = 1000
         own.mute = 0
+        own.base = 0
         let p = Pad { name: "${e.pads[pad].name} ${i + 1}", data: move data, rate, k: own, mine: true }
         all.push(.Pad { at: free[i], pad: std.mem.replace(mut e.pads[free[i]], move p) })
     }
@@ -552,7 +574,7 @@ pub fn Engine.tap(mut e: Engine, pad: u64, note: i32, force: i32) {
     let t = e.time.to_i64() - (e.lag_out.to_f64() * e.speed()).to_i64()
     let q = if e.quant > 1 { std.i64.div_floor(t + e.quant / 2, e.quant) * e.quant } else { t }
     if q < 0 { return }
-    e.live(q, pad, note)
+    e.live(q, pad, note, (t - q).to_i32())
 }
 
 pub fn Engine.play(mut e: Engine, how: i32) {
@@ -634,7 +656,7 @@ fn Engine.on_tick(mut e: Engine, t: i64) {
     let at = t % n
     for i in 0..e.events.len() {
         let ev = e.events[i]
-        if ev.pat == e.heard && swung(ev.tick, e.swing) == at {
+        if ev.pat == e.heard && ev.tick < n && std.i64.rem_floor(swung(ev.tick, e.swing) + ev.off.to_i64(), n) == at {
             if ev.skip { e.events[i].skip = false } else { e.strike(ev.pad, ev.note, ev.force) }
         }
     }
@@ -701,6 +723,11 @@ pub fn Engine.listen(mut e: Engine) -> u32 {
     for i in 0..PADS {
         if !e.pads[i].mine || !e.pads[i].marks.is_empty() || e.pads[i].data.len() < 512 { continue }
         let m = listen(e.pads[i].data.view_of(), e.pads[i].rate)
+        // A glass or a whistle rings higher than any voice, and several of its waves together look
+        // like one low wave. It is not sung.
+        if clear_note(e.pads[i].data.view_of(), e.pads[i].rate) > 8450 {
+            for j in 0..m.len() { m[j].hz = 0.0 }
+        }
         e.set_marks(i, move m)
         done = done | (1u32 << i.to_u32())
     }
@@ -845,7 +872,8 @@ pub fn Engine.render(mut e: Engine, mic: [f32], mut left: [f32], mut right: [f32
             }
             let s: f32 = 0.0
             if v.sing {
-                let ask = Ask { tune: e.pads[v.pad].k.tune, semis: e.pads[v.pad].k.pitch + v.note, key: e.key, part: v.part }
+                let k = e.pads[v.pad].k
+                let ask = Ask { tune: if k.base > 0 { std.num.max<i32>(k.tune, 85) } else { k.tune }, semis: v.semis, key: e.key, part: v.part }
                 s = e.singers[i].next(
                     v.cut, e.pads[v.pad].data.view_of(), e.pads[v.pad].marks, v.pos, v.base, v.base, false, ask, e.rate,
                 )

@@ -1,0 +1,492 @@
+/// Help with the beat. `fix` moves messy hits to where they were meant and adds small touches.
+/// `finish` listens to a few hits and writes hats, bass and a fill around them.
+///
+/// Both run on the page and on the audio thread with the same dice, so both end up with the same beat.
+namespace beatpad
+
+/// Who placed a hit: a finger, `fix`, `finish`, or a square or Repeat, which are always in time.
+pub const PLAYED: i32 = 0
+pub const TOUCH: i32 = 1
+pub const FILLED: i32 = 2
+pub const EXACT: i32 = 3
+
+// What a sound does in a beat.
+const THUD: i32 = 1
+const SNAP: i32 = 2
+const BRIGHT: i32 = 3
+const OPEN: i32 = 4
+const DEEP: i32 = 5
+const CHORD: i32 = 6
+const OTHER: i32 = 7
+
+struct Dice { s: u32 }
+
+@overflow(wrap)
+fn Dice.new(seed: i32) -> Dice {
+    let s = seed.to_u32() * 2654435761u32 + 0x9e37_79b9u32
+    Dice { s: if s == 0 { 1 } else { s } }
+}
+
+/// A number from 0 up to, but not including, `n`.
+@overflow(wrap)
+fn Dice.roll(mut d: Dice, n: u64) -> u64 {
+    for _ in 0..2u64 {
+        d.s = d.s ^ (d.s << 13)
+        d.s = d.s ^ (d.s >> 17)
+        d.s = d.s ^ (d.s << 5)
+    }
+    (d.s >> 8).to_u64() % n
+}
+
+/// What part does this pad play? The starter drums are known; others are judged by their sound.
+pub fn Engine.role(e: Engine, pad: u64) -> i32 {
+    let n = e.pads[pad].data.len()
+    if n < 64 { return OTHER }
+    let k = e.pads[pad].k
+    if !e.pads[pad].mine && pad < 8 {
+        return match pad { 0 => THUD, 1 => SNAP, 2 => BRIGHT, 3 => OPEN, 4 => SNAP, 5 => OTHER, 6 => DEEP, _ => CHORD }
+    }
+    if k.base > 0 { return OTHER }
+    let rate = e.pads[pad].rate
+    let from = n * k.from.to_u64() / 1000
+    let to = std.num.min<u64>(from + (rate * 0.12).to_u64(), n)
+    let dull = 1.0 - std.f32.exp(-6.2831853 * 160.0 / rate)
+    let keen = 1.0 - std.f32.exp(-6.2831853 * 4000.0 / rate)
+    let a: f32 = 0.0
+    let b: f32 = 0.0
+    let all: f32 = 0.000001
+    let deep: f32 = 0.0
+    let high: f32 = 0.0
+    for i in from..to {
+        let x = e.pads[pad].data[i]
+        a += (x - a) * dull
+        b += (x - b) * keen
+        all += x * x
+        deep += a * a
+        high += (x - b) * (x - b)
+    }
+    if deep > all * 0.4 { THUD } else if e.pads[pad].sung { OTHER } else if high > all * 0.4 { BRIGHT } else { SNAP }
+}
+
+/// The pad to use for a part: a starter drum if it is still there, else one that sounds like it.
+fn Engine.pad_for(e: Engine, want: i32) -> i32 {
+    let found = -1i32
+    for i in 0..PADS {
+        if e.pads[i].data.len() < 64 || e.pads[i].k.mute != 0 || e.role(i) != want { continue }
+        if !e.pads[i].mine { return i.to_i32() }
+        if found < 0 { found = i.to_i32() }
+    }
+    found
+}
+
+fn Engine.has(e: Engine, pat: u64, pad: u64, step: i64) -> bool {
+    e.events.any { x => x.pat == pat && x.pad == pad && x.tick / STEP == step }
+}
+
+/// How far the swing pushes this tick.
+fn push(tick: i64, swing: i32) -> i64 { swung(tick, swing) - tick }
+
+fn Engine.put(mut e: Engine, tick: i64, pad: u64, note: i32, force: i32, by: i32) {
+    if tick < 0 || tick >= e.length() { return }
+    // A hit between two squares keeps its own place, whatever the swing does to the square.
+    let off = if tick % STEP == 0 { 0i64 } else { -push(tick, e.swing) }
+    let pat = e.pat
+    let size = e.events.len()
+    e.add_event(Ev { tick, pad, note, force: std.num.clamp<i32>(force, 1, 100), skip: false, pat, off: off.to_i32(), by })
+    if e.events.len() > size { e.told[1] += 1 }
+}
+
+/// Where a finger's hit landed, in ticks, with what the player's own timing was before any snapping.
+fn landed(x: Ev) -> f32 { (x.tick + x.off.to_i64() + x.raw.to_i64()).to_f32() }
+
+/// Put messy hits where they belong, keep the player's feel, and add quiet touches.
+pub fn Engine.fix(mut e: Engine, seed: i32) {
+    let pat = e.pat
+    e.told = [0, 0]
+    if !e.events.any({ x => x.pat == pat }) { return }
+    e.remember_events()
+    e.live_cycle = -1
+    e.events.retain { x => x.pat != pat || x.by != TOUCH }
+    e.tidy()
+    e.touches(seed)
+}
+
+fn Engine.tidy(mut e: Engine) {
+    let pat = e.pat
+    let n = e.length()
+    let count = e.events.len()
+    let mine: Vec<u64> = []
+    for i in 0..count {
+        let x = e.events[i]
+        if x.pat == pat && x.by == PLAYED && x.tick < n { mine.push(i) }
+    }
+    if mine.is_empty() { return }
+
+    // Is the player always a little early or late? Then move everything back by that much.
+    let up: f32 = 0.0
+    let across: f32 = 0.0
+    for i in mine {
+        let x = e.events[i]
+        let turn = (landed(x) - push(x.tick, e.swing).to_f32()) * 6.2831853 / 24.0
+        up += std.f32.sin(turn)
+        across += std.f32.cos(turn)
+    }
+    let late: f32 = 0.0
+    let sure = std.f32.sqrt(up * up + across * across) / mine.len().to_f32()
+    if mine.len() >= 4 && sure > 0.4 {
+        late = std.f32.clamp(std.f32.atan2(up, across) * 24.0 / 6.2831853, -9.0, 9.0)
+    }
+
+    // Choose a square for each hit. Close calls go to the stronger beat, or to where the same sound
+    // falls in the other bars.
+    let steps: Vec<i64> = []
+    let left: Vec<f32> = []
+    for i in mine {
+        let x = e.events[i]
+        let at = landed(x) - late
+        let lo = (at / 24.0).floor().to_i64()
+        let best = lo
+        let least: f32 = 99.0
+        for s in lo..lo + 2 {
+            let gap = at - (s * STEP + push(std.num.max<i64>(s, 0) * STEP, e.swing)).to_f32()
+            let cost = std.f32.abs(gap) / 24.0
+            if s % 4 == 0 { cost -= 0.06 } else if s % 2 != 0 { cost += 0.06 }
+            for j in mine {
+                if j == i || e.events[j].pad != x.pad { continue }
+                let other = landed(e.events[j]) - late
+                let apart = std.f32.abs(other - at) / 384.0
+                let away = std.f32.abs(other - (s * STEP).to_f32())
+                let bars = std.f32.round(away / 384.0)
+                if bars > 0.5 && apart > 0.5 && std.f32.abs(away - bars * 384.0) < 8.0 { cost -= 0.1; break }
+            }
+            if cost < least { least = cost; best = s }
+        }
+        steps.push(best)
+        left.push(at - (best * STEP + push(std.num.max<i64>(best, 0) * STEP, e.swing)).to_f32())
+    }
+
+    // Not one hit on a main beat, and most of them just after one? Then the phone or the headphones
+    // were a whole square late. The same for early.
+    let seats: [i32; 4] = [0; 4]
+    for s in steps { seats[std.i64.rem_floor(s, 4).to_u64()] += 1 }
+    if mine.len() >= 4 && seats[0] == 0 && !e.events.any({ x => x.pat == pat && x.by == EXACT }) {
+        let all = mine.len().to_i32()
+        let move_by = if seats[1] * 10 >= all * 6 { -1i64 } else if seats[3] * 10 >= all * 6 { 1i64 } else { 0 }
+        for q in 0..steps.len() { steps[q] = steps[q] + move_by }
+        late -= move_by.to_f32() * 24.0
+    }
+
+    // The feel: how each sound usually sits on the main beats, between them, and on the odd squares.
+    // One hit that is off is a slip. A whole row that leans the same way is the player's groove.
+    let sum: Vec<f32> = Vec.filled(PADS * 3, 0.0f32)
+    let many: Vec<f32> = Vec.filled(PADS * 3, 0.0f32)
+    for q in 0..mine.len() {
+        let c = e.events[mine[q]].pad * 3 + kind_of(steps[q])
+        sum[c] += std.f32.clamp(left[q], -8.0, 8.0)
+        many[c] += 1.0
+    }
+    let gone: Vec<u64> = []
+    for q in 0..mine.len() {
+        let x = e.events[mine[q]]
+        let was = x.tick + x.off.to_i64() + push(x.tick, e.swing)
+        let c = x.pad * 3 + kind_of(steps[q])
+        let lean: i32 = if many[c] < 2.0 { 0 } else {
+            std.f32.round(std.f32.clamp(sum[c] / many[c] * 0.6, -4.0, 4.0)).to_i32()
+        }
+        let tick = std.i64.rem_floor(steps[q] * STEP, n)
+        if tick == 0 { lean = std.num.max<i32>(lean, 0) }
+        // Two hits of one sound on one square: a quick double keeps both, a slip keeps the harder.
+        for p in 0..q {
+            let y = e.events[mine[p]]
+            if y.pad != x.pad || y.note != x.note || y.tick != tick || gone.any({ g => g == mine[p] }) { continue }
+            if std.f32.abs(landed(x) - late - left[p] - (steps[p] * STEP).to_f32()) >= 9.0 && tick + 12 < n {
+                tick += 12
+                lean = -push(tick, e.swing).to_i32()
+            } else {
+                gone.push(mine[q])
+                if x.force > y.force { e.events[mine[p]].force = x.force }
+            }
+            break
+        }
+        let now = tick + lean.to_i64() + push(tick, e.swing)
+        let far = std.i64.rem_floor(now - was, n)
+        if far > 1 && far < n - 1 { e.told[0] += 1 }
+        let z = x
+        z.tick = tick
+        z.off = lean
+        z.raw = 0
+        z.by = EXACT
+        z.skip = false
+        e.events[mine[q]] = z
+    }
+    let kept: Vec<Ev> = []
+    for i in 0..count {
+        let x = e.events[i]
+        if gone.any({ g => g == i }) { continue }
+        // A hit may have landed on one that was placed by hand.
+        if x.pat == pat && kept.any({ y => y.pat == pat && y.pad == x.pad && y.note == x.note && y.tick == x.tick }) { continue }
+        kept.push(x)
+    }
+    e.events = move kept
+}
+
+fn kind_of(step: i64) -> u64 { if step % 4 == 0 { 0 } else if step % 2 == 0 { 1 } else { 2 } }
+
+/// Quiet hits between the main ones, hats that breathe, and a short roll.
+fn Engine.touches(mut e: Engine, seed: i32) {
+    let pat = e.pat
+    let n = e.length()
+    let d = Dice.new(seed)
+    let roles: Vec<i32> = []
+    for i in 0..PADS { roles.push(e.role(i)) }
+
+    // Hats that are all equally loud sound like a machine, so give them a pulse.
+    for pad in 0..PADS {
+        if roles[pad] != BRIGHT { continue }
+        let lo = 100i32
+        let hi = 1i32
+        for x in e.events {
+            if x.pat != pat || x.pad != pad { continue }
+            lo = std.num.min<i32>(lo, x.force)
+            hi = std.num.max<i32>(hi, x.force)
+        }
+        if hi - lo > 8 { continue }
+        for i in 0..e.events.len() {
+            let x = e.events[i]
+            if x.pat != pat || x.pad != pad { continue }
+            let s = x.tick / STEP
+            let share = if s % 4 == 0 { 100i32 } else if s % 2 == 0 { 78 } else { 58 }
+            e.events[i].force = std.num.max<i32>(x.force * share / 100 - d.roll(6).to_i32(), 1)
+        }
+    }
+
+    let snare = -1i32
+    let hat = -1i32
+    for x in e.events {
+        if x.pat != pat || x.tick >= n { continue }
+        if roles[x.pad] == SNAP && (snare < 0 || x.pad.to_i32() < snare) { snare = x.pad.to_i32() }
+        if roles[x.pad] == BRIGHT && hat < 0 { hat = x.pad.to_i32() }
+    }
+    if snare >= 0 {
+        let pad = snare.to_u64()
+        let spots: [i64; 5] = [7, 9, 15, 3, 11]
+        let a = d.roll(5)
+        let b = (a + 1 + d.roll(4)) % 5
+        for bar in 0..e.bars {
+            for q in [a, b] {
+                let s = bar * 16 + spots[q]
+                let taken = e.events.any { x => x.pat == pat && x.tick / STEP == s && (roles[x.pad] == THUD || roles[x.pad] == SNAP) }
+                if !taken { e.put(s * STEP, pad, 0, 24 + d.roll(10).to_i32(), TOUCH) }
+            }
+        }
+    }
+    if hat >= 0 {
+        // A roll grows out of a hat that is there already, late in every second bar.
+        let pad = hat.to_u64()
+        for bar in 0..e.bars {
+            if bar % 2 == 0 && e.bars > 1 { continue }
+            let spots: Vec<i64> = []
+            for s in bar * 16 + 6..bar * 16 + 16 { if e.has(pat, pad, s) { spots.push(s) } }
+            if spots.is_empty() { continue }
+            let at = spots[d.roll(spots.len())] * STEP
+            if d.roll(2) == 0 {
+                e.put(at + 8, pad, 0, 45, TOUCH)
+                e.put(at + 16, pad, 0, 60, TOUCH)
+            } else { e.put(at + 12, pad, 0, 50, TOUCH) }
+        }
+    }
+    if e.told[1] == 0 {
+        // Only other sounds here: answer the last one quietly.
+        let last = -1i64
+        let who = Ev { tick: 0, pad: 0, note: 0, skip: false }
+        for x in e.events { if x.pat == pat && x.tick < n && x.tick > last { last = x.tick; who = x } }
+        if last >= 0 { e.put((last / STEP * STEP + STEP * 3) % n, who.pad, who.note, 26, TOUCH) }
+    }
+}
+
+/// Write the rest of the beat around the player's own hits. Every seed gives another one.
+/// `told[0]` says what was added: 1 hats, 2 bass, 4 a fill.
+pub fn Engine.finish(mut e: Engine, seed: i32) {
+    let pat = e.pat
+    let n = e.length()
+    e.told = [0, 0]
+    if !e.events.any({ x => x.pat == pat && x.by != FILLED && x.tick < n }) { return }
+    e.remember_events()
+    e.live_cycle = -1
+    let before: Vec<Ev> = []
+    for x in e.events { if x.pat == pat && x.by == FILLED { before.push(x) } }
+    for turn in 0..8i32 {
+        e.events.retain { x => x.pat != pat || x.by != FILLED }
+        e.told = [0, 0]
+        e.write(seed + turn * 7919)
+        let same: u64 = 0
+        let made: u64 = 0
+        for x in e.events {
+            if x.pat != pat || x.by != FILLED { continue }
+            made += 1
+            if before.any({ y => y.tick == x.tick && y.pad == x.pad && y.note == x.note }) { same += 1 }
+        }
+        // Another one should really be another one.
+        if made == 0 || before.is_empty() || same * 10 < made * 9 || made * 10 < before.len() * 9 { break }
+    }
+}
+
+fn Engine.write(mut e: Engine, seed: i32) {
+    let pat = e.pat
+    let n = e.length()
+    let total = (n / STEP).to_u64()
+    let d = Dice.new(seed)
+    let kick: Vec<bool> = Vec.filled(total, false)
+    let snap: Vec<bool> = Vec.filled(total, false)
+    let hats = false
+    let deep = false
+    let kicks: u64 = 0
+    let chords: Vec<Ev> = []
+    let own_snap = -1i32
+    for x in e.events.clone() {
+        if x.pat != pat || x.tick >= n { continue }
+        let s = (x.tick / STEP).to_u64()
+        let role = e.role(x.pad)
+        if role == THUD { kick[s] = true; kicks += 1 }
+        if role == SNAP && x.by != TOUCH { snap[s] = true; own_snap = x.pad.to_i32() }
+        if role == BRIGHT || role == OPEN { hats = true }
+        if role == DEEP { deep = true }
+        if role == CHORD { chords.push(x) }
+    }
+    if kicks == 0 {
+        // No kick to follow, so follow the other hits, or else the main beats.
+        for x in e.events { if x.pat == pat && x.tick < n && x.by != TOUCH { let s = (x.tick / STEP).to_u64(); if !snap[s] { kick[s] = true; kicks += 1 } } }
+        if kicks == 0 { for s in 0..total { if s % 8 == 0 { kick[s] = true } } }
+    }
+    let four = kick[0] && kick[4] && kick[8] && kick[12]
+    let half = snap[8] && !snap[4] && !snap[12]
+    let last = e.bars - 1
+
+    if !hats { e.write_hats(mut d, four, half) }
+    if !deep { e.write_bass(mut d, kick, snap, chords) }
+
+    // The fill leads back to the start.
+    let end = last * 16
+    let hit = if own_snap >= 0 { own_snap } else { e.pad_for(SNAP) }
+    let tom = if e.pads[5].data.len() > 64 && !e.pads[5].mine { 5i32 } else { hit }
+    let kind = d.roll(5)
+    let short = e.bars == 1
+    if hit >= 0 {
+        let h = hit.to_u64()
+        let t = tom.to_u64()
+        match kind {
+            0 => { for s in (if short { 14i64 } else { 13 })..16 { if !e.has(pat, h, end + s) { e.put((end + s) * STEP, h, 0, 50 + (s - 13).to_i32() * 18, FILLED) } } }
+            1 => {
+                let fall: [i32; 4] = [5, 3, 0, -4]
+                for s in (if short { 14i64 } else { 12 })..16 { e.put((end + s) * STEP, t, if tom == hit { 0 } else { fall[(s - 12).to_u64()] }, 70 + d.roll(20).to_i32(), FILLED) }
+            }
+            2 => { for q in 0..4i64 { e.put((end + 14) * STEP + q * 12, h, 0, 35 + q.to_i32() * 15, FILLED) } }
+            3 => {
+                e.put((end + 13) * STEP, t, 0, 80, FILLED)
+                if !e.has(pat, h, end + 15) { e.put((end + 15) * STEP, h, 0, 85, FILLED) }
+            }
+            _ => {
+                e.put((end + 14) * STEP, t, if tom == hit { 0 } else { 4 }, 75, FILLED)
+                e.put((end + 15) * STEP, t, if tom == hit { 0 } else { -3 }, 85, FILLED)
+                if !short && !hats {
+                    // The hats hold their breath.
+                    let a = e.pad_for(BRIGHT)
+                    let b = e.pad_for(OPEN)
+                    e.events.retain { x => x.pat != pat || x.by != FILLED || x.tick < (end + 12) * STEP || (x.pad.to_i32() != a && x.pad.to_i32() != b) }
+                }
+            }
+        }
+    }
+    if e.events.any({ x => x.pat == pat && x.by == FILLED && x.tick >= (end + 12) * STEP && (x.pad.to_i32() == hit || x.pad.to_i32() == tom) }) { e.told[0] += 4 }
+}
+
+fn Engine.write_hats(mut e: Engine, mut d: Dice, four: bool, half: bool) {
+    let found = e.pad_for(BRIGHT)
+    let wide = e.pad_for(OPEN)
+    if found < 0 { found = wide }
+    if found < 0 { return }
+    let pad = found.to_u64()
+    // 0 eighths, 1 sixteenths, 2 between the beats, 3 broken, 4 eighths with rolls
+    let pool: [u64; 5] = if four { [2, 2, 1, 0, 3] } else if half { [4, 4, 0, 1, 3] } else { [0, 1, 4, 3, 0] }
+    let style = pool[d.roll(5)]
+    let broken: [i32; 16] = [90, 0, 0, 60, 80, 0, 65, 0, 90, 0, 0, 60, 80, 0, 65, 50]
+    let spots: [i64; 4] = [14, 6, 10, 14]
+    let open_at = spots[d.roll(4)]
+    let opens = wide >= 0 && wide != found && d.roll(4) > 0
+    for bar in 0..e.bars {
+        let roll_at = 6 + d.roll(5).to_i64() * 2
+        for s in 0..16i64 {
+            let beat = s % 4
+            let force: i32 = match style {
+                1 => if beat == 0 { 90 } else if beat == 2 { 70 } else { 42 }
+                2 => if beat == 2 { 90 } else { 0 }
+                3 => broken[s.to_u64()]
+                _ => if beat == 0 { 90 } else if beat == 2 { 68 } else { 0 }
+            }
+            let tick = (bar * 16 + s) * STEP
+            if opens && s == open_at && (e.bars == 1 || bar % 2 == 1) {
+                e.put(tick, wide.to_u64(), 0, 72, FILLED)
+                continue
+            }
+            if force == 0 { continue }
+            force -= d.roll(9).to_i32()
+            e.put(tick, pad, 0, force, FILLED)
+            if style == 4 && s == roll_at && (bar % 2 == 1 || d.roll(3) == 0 || e.bars == 1) {
+                if d.roll(2) == 0 {
+                    for q in 1..4i64 { e.put(tick + q * 12, pad, 0, 40 + q.to_i32() * 14, FILLED) }
+                } else {
+                    for q in 1..6i64 { e.put(tick + q * 8, pad, 0, 34 + q.to_i32() * 10, FILLED) }
+                }
+            }
+        }
+    }
+    e.told[0] += 1
+}
+
+fn Engine.write_bass(mut e: Engine, mut d: Dice, kick: Vec<bool>, snap: Vec<bool>, chords: Vec<Ev>) {
+    let found = e.pad_for(DEEP)
+    if found < 0 { for i in 0..PADS { if e.pads[i].mine && e.pads[i].k.base > 0 { found = i.to_i32(); break } } }
+    if found < 0 { return }
+    let pad = found.to_u64()
+    // The starter bass and chord are an A. A tuned pad plays the first note of the key.
+    let home = if e.pads[pad].k.base > 0 { e.key.root } else { 9i32 }
+    let key = if e.key.mode is .Any { Key { root: e.key.root, mode: .Minor } } else { e.key }
+    let minor: [[i32; 4]; 6] = [[0, 5, 2, 6], [0, 0, 5, 6], [0, 3, 5, 4], [0, 0, 3, 3], [0, 6, 5, 6], [0, 0, 0, 0]]
+    let major: [[i32; 4]; 6] = [[0, 4, 5, 3], [0, 5, 3, 4], [0, 3, 0, 4], [0, 0, 3, 3], [0, 0, 5, 4], [0, 0, 0, 0]]
+    let row = d.roll(6)
+    let more: [[i64; 2]; 6] = [[3, 11], [6, 14], [7, 10], [14, 14], [10, 15], [-1, -1]]
+    let extra = more[d.roll(6)]
+    let jump = d.roll(4)
+    let any = false
+    for bar in 0..e.bars {
+        let step = if key.mode is .Major { major[row][(bar * 4 / e.bars).to_u64()] } else { minor[row][(bar * 4 / e.bars).to_u64()] }
+        let tone = if step == 0 { key.root } else { key.climb(key.root, step) }
+        let count: u64 = 0
+        for s in 0..16i64 { if kick[(bar * 16 + s).to_u64()] { count += 1 } }
+        for s in 0..16i64 {
+            let at = bar * 16 + s
+            let follow = kick[at.to_u64()] || (count == 0 && s == 0)
+            let between = !follow && !snap[at.to_u64()] && (s == extra[0] || s == extra[1])
+            if !follow && !between { continue }
+            if follow && s != 0 && d.roll(10) == 0 { continue }
+            // Chords that are there already decide the note.
+            let x = tone
+            if !chords.is_empty() {
+                let near = chords[0]
+                let gap = 1i64 << 40
+                for c in chords {
+                    let back = std.i64.rem_floor(at * STEP - c.tick / STEP * STEP, e.length())
+                    if back < gap { gap = back; near = c }
+                }
+                x = near.note + (if e.pads[near.pad].k.base > 0 { e.key.root } else { 9i32 })
+            }
+            let note = (x - home + 1204) % 12 - 4
+            if between {
+                if jump == 0 { note += 12 } else if jump == 1 { note += 7 }
+            }
+            e.put(at * STEP, pad, note, if follow { 95 } else { 74 }, FILLED)
+            any = true
+        }
+    }
+    if any { e.told[0] += 2 }
+}

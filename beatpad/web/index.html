@@ -72,7 +72,8 @@ main{overflow-y:auto;width:100%;padding:0 12px 6px;overscroll-behavior:contain}
 @keyframes beat{50%{filter:brightness(1.3)}}
 .stage{position:relative}
 #count{position:absolute;inset:0 0 50px;display:grid;place-items:center;font:230px/1 var(--led);color:#ffd9c8;text-shadow:0 0 30px var(--lit),0 0 6px #000;pointer-events:none}
-#strip{display:flex;gap:8px;margin-top:10px}#strip button{flex:1;padding-inline:4px}
+.pad.home{background:radial-gradient(circle at 50% 35%,#d8383a,#7a1220 78%)}
+summary{-webkit-tap-highlight-color:#0000}#strip{display:flex;gap:8px;margin-top:10px}#strip button{flex:1;padding-inline:4px}
 /* panels */
 .panel{background:var(--well);border-radius:12px;padding:12px;display:grid;gap:12px;align-content:start;box-shadow:inset 0 3px 8px #000,0 1px 0 #ffffff30}
 .row,.seg{display:flex;flex-wrap:wrap;gap:8px}.row{justify-content:space-between}
@@ -84,7 +85,8 @@ main{overflow-y:auto;width:100%;padding:0 12px 6px;overscroll-behavior:contain}
 .lane[aria-current] span{color:var(--hot)}
 .lane i{position:relative;height:24px;background:repeating-linear-gradient(90deg,#0009 0 1px,#0000 1px calc(100%/var(--bars)/4)),#3a0a10}
 .lane u{position:absolute;bottom:0;width:max(4px,calc(100%/var(--bars)/16 - 2px));margin-left:1px;background:var(--lit)}
-.lane[aria-current] u{background:var(--hot)}
+.lane[aria-current] u{background:var(--hot)}.lane u.new,.lane[aria-current] u.new{background:#ffe6d6}
+.help{display:flex;gap:8px}.help button{flex:1;min-height:48px}
 .head-line{position:absolute;top:6px;bottom:6px;width:2px;background:#fff;left:calc(6px + var(--n) + (100% - var(--n) - 12px)*var(--p,0));pointer-events:none}
 .steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px 6px}
 .steps button{position:relative;padding:14px 0 0;min-height:48px}
@@ -197,10 +199,11 @@ body{padding:18px}.case{height:min(100%,860px);border-radius:16px;border-inline:
 <details open><summary>Make a track, step by step</summary><div><ul>
 <li><b>1. Get a beat.</b> Press Play. Change it under Beat, or press Record beat and play your own.</li>
 <li><b>2. Add your sounds.</b> Hold an empty pad and make a noise: a clap, a word, a pan.</li>
-<li><b>3. Sing.</b> Open Loops, put on headphones, tap circle 1 and sing after 4 clicks.</li>
-<li><b>4. Fix your voice.</b> Tap Voice under the loop. Pick Strong, then Choir.</li>
-<li><b>5. Make more parts.</b> Under Beat, go to B, tap Copy A here and change it.</li>
-<li><b>6. Save it.</b> Menu, then Song: A to D, then Save as WAV.</li></ul></div></details>
+<li><b>3. Get help.</b> Under Beat, press Fix my beat to clean it up, or Finish my beat to get the rest.</li>
+<li><b>4. Sing.</b> Open Loops, put on headphones, tap circle 1 and sing after 4 clicks.</li>
+<li><b>5. Fix your voice.</b> Tap Voice under the loop. Pick Strong, then Choir.</li>
+<li><b>6. Make more parts.</b> Under Beat, go to B, tap Copy A here and change it.</li>
+<li><b>7. Save it.</b> Menu, then Song: A to D, then Save as WAV.</li></ul></div></details>
 <details><summary>Pads and recording</summary><div><ul>
 <li><b>Tap</b> a pad to play it. Use many fingers at once.</li>
 <li><b>Hold</b> a pad with a red dot to record. Let go to stop. Up to 10 seconds.</li>
@@ -222,6 +225,18 @@ body{padding:18px}.case{height:min(100%,860px);border-radius:16px;border-inline:
 <li><b>A, B, C and D</b> are four beats, such as verse and chorus. While playing, a new one starts when this one ends.</li>
 <li><b>Tap tempo</b>: tap it in time with a song to set the speed.</li>
 <li>Beat length, swing, timing help and the click are in the Menu.</li></ul><button data-do="show" data-tab="beat" data-at=".pats">Show me</button></div></details>
+<details><summary>Fix my beat and Finish my beat</summary><div><ul>
+<li><b>Fix my beat</b> moves messy hits to the right place. If you always play a bit late or early on purpose, it keeps some of that. It also adds a few quiet hits and small hat rolls.</li>
+<li><b>Finish my beat</b> needs only a kick and a snare from you. It adds hats, bass and a fill that fit.</li>
+<li>Don't like it? Press <b>Try another</b> as often as you want. Your own hits stay. Undo goes back.</li>
+<li>Hits the app added are pale.</li></ul><button data-do="show" data-tab="beat" data-at=".help">Show me</button></div></details>
+<details><summary>Piano: play any sound</summary><div><ul>
+<li>Record something that rings, like a spoon on a glass, a bottle or a hum. Then tap <b>Piano</b>.</li>
+<li>The app finds its note and tunes it to your song. The 16 pads then play the notes that fit.</li>
+<li>The bright red pads are the home note. Songs like to start and end there.</li>
+<li>Tap Piano again to get your pads back. The sound stays in tune.</li>
+<li>Want it as it was? Tap Edit and turn off In tune with my song.</li>
+<li>The key of the song is under Voice.</li></ul><button data-do="show" data-tab="pads" data-at="#strip">Show me</button></div></details>
 <details><summary>Loops: sing in layers</summary><div><ul>
 <li>Tap an empty circle. It waits for the start of the beat, then records.</li>
 <li><b>Red</b> is recording, <b>yellow</b> is adding a layer, <b>green</b> is playing.</li>
@@ -232,7 +247,6 @@ body{padding:18px}.case{height:min(100%,860px);border-radius:16px;border-inline:
 <li>Record a pad or loop, then tap its <b>Voice</b> key.</li>
 <li><b>Gentle</b> helps a little, <b>Strong</b> fixes most notes, <b>Robot</b> is the hard auto-tune sound.</li>
 <li><b>Choir</b> makes eight singers from your one voice.</li>
-<li><b>Notes</b>, under the pads, plays one sound high and low across all 16 pads.</li>
 <li>Wrong notes? Tap Find it from my singing to set the key.</li></ul></div></details>
 <details><summary>Edit, chop and cut-off</summary><div><ul>
 <li>Drag knobs up or down. Start and End trim the sound.</li>

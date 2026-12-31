@@ -1,9 +1,9 @@
 /// Saving, opening and writing the finished track. Audio is stored as 16-bit samples.
 namespace beatpad
 
-/// "BPD" and the version. Version 1 had no tap strength, 2 no auto-tune, and 3 only
-/// one pattern. All still open.
-const MAGIC: u32 = 0x3444_5042
+/// "BPD" and the version. Version 1 had no tap strength, 2 no auto-tune, 3 only
+/// one pattern, and 4 no feel and no tuned pads. All still open.
+const MAGIC: u32 = 0x3544_5042
 const FIRST: u64 = 0x3144_5042
 
 fn put_i(mut b: std.bytes.Bytes, x: i64) { b.push_u32_le(x.to_i32().to_u32()) }
@@ -43,7 +43,7 @@ pub fn Engine.save(e: Engine) -> std.bytes.Bytes {
         b.push_u32_le(p.name.len().to_u32())
         b.push_str(p.name)
         put_i(mut b, p.rate.to_i64())
-        for x in [p.k.vol, p.k.pitch, p.k.from, p.k.to, p.k.echo, p.k.tone, p.k.reverse, p.k.mute, p.k.tune, p.k.choir, p.k.gate, p.k.group] {
+        for x in [p.k.vol, p.k.pitch, p.k.from, p.k.to, p.k.echo, p.k.tone, p.k.reverse, p.k.mute, p.k.tune, p.k.choir, p.k.gate, p.k.group, p.k.base] {
             put_i(mut b, x.to_i64())
         }
         put_i(mut b, if p.mine { 1 } else { 0 })
@@ -67,6 +67,9 @@ pub fn Engine.save(e: Engine) -> std.bytes.Bytes {
         put_i(mut b, v.note.to_i64())
         put_i(mut b, v.force.to_i64())
         put_i(mut b, v.pat.to_i64())
+        put_i(mut b, v.off.to_i64())
+        put_i(mut b, v.raw.to_i64())
+        put_i(mut b, v.by.to_i64())
     }
     b
 }
@@ -157,6 +160,7 @@ pub fn open_project(d: [u8], rate: f32) -> Engine fails { std.Malformed } {
             k.gate = r.i(d, 0, 1)?.to_i32()
             k.group = r.i(d, 0, 2)?.to_i32()
         }
+        if version > 4 { k.base = r.i(d, -1, 13000)?.to_i32() }
         let mine = if old { i >= 8 || name != KIT_NAMES[i] } else { r.i(d, 0, 1)? != 0 }
         e.pads[i] = Pad { name: move name, data: r.audio(d)?, rate: speed, k, mine }
         if version > 2 { e.set_marks(i, r.marks(d)?) }
@@ -183,7 +187,10 @@ pub fn open_project(d: [u8], rate: f32) -> Engine fails { std.Malformed } {
         let note = r.i(d, -48, 48)?.to_i32()
         let force = if old { 100 } else { r.i(d, 1, 100)?.to_i32() }
         let pat = if version > 3 { r.i(d, 0, 3)?.to_u64() } else { 0 }
-        e.add_event(Ev { tick, pad, note, force, skip: false, pat })
+        let off = if version > 4 { r.i(d, -24, 24)?.to_i32() } else { 0 }
+        let raw = if version > 4 { r.i(d, -24, 24)?.to_i32() } else { 0 }
+        let by = if version > 4 { r.i(d, 0, 3)?.to_i32() } else if tick % STEP == 0 { EXACT } else { PLAYED }
+        e.add_event(Ev { tick, pad, note, force, skip: false, pat, off, raw, by })
     }
     e
 }

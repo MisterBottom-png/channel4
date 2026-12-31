@@ -5,12 +5,13 @@
   const parts = ['transport', 'pads', 'strip', 'beat', 'loops', 'sound', 'feel', 'vox', 'knobs', 'lcd'].map($)
   const drawn = parts.map(() => '')
   const text = new TextDecoder(), bytes = s => new TextEncoder().encode(s)
-  const OP = { hit: 1, live: 2, play: 4, rec: 5, bars: 8, select: 14, arm: 18, tape: 22, tapeEnd: 23, lag: 26, tapeDrop: 27, lamp: 28, press: 30, wipe: 31, vox: 35, letGo: 36, repeat: 37, fx: 38, keep: 39, chop: 42, try: 44 }
+  const OP = { hit: 1, live: 2, play: 4, rec: 5, bars: 8, select: 14, arm: 18, tape: 22, tapeEnd: 23, lag: 26, tapeDrop: 27, lamp: 28, press: 30, wipe: 31, vox: 35, letGo: 36, repeat: 37, fx: 38, keep: 39, chop: 42, try: 44, fix: 45, finish: 46 }
   const KEYS = ['KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyQ', 'KeyW', 'KeyE', 'KeyR', 'Digit1', 'Digit2', 'Digit3', 'Digit4']
   const LOWER = new Set([OP.hit, OP.play, OP.rec, OP.arm, OP.tape, OP.letGo, OP.repeat, OP.try, 9])
 
   let wasm, rig, ctx, node, starting, waiting = []
   let mic, micTimer, state = new Int32Array(16)
+  let played = 0 // hits recorded into the beat since it started
   let rec = null // the pad recording under way: { pad, held, at }
   const feel = new Feel((key, force) => {
     const pad = key >> 8, note = key % 256 - 64
@@ -176,7 +177,7 @@
     }
     if (m.live) {
       const [tick, what, cycle] = m.live
-      feel.settled(what).then(force => { op(OP.live, tick, what + force * 65536, cycle); draw() })
+      feel.settled(what & 65535).then(force => { op(OP.live, tick, what + force * 65536, cycle); played++; draw() })
     }
     if (m.tape) {
       rec = null
@@ -581,6 +582,8 @@
     if (!b.dataset.c) return
     const o = b.dataset.c.split(',').map(Number)
     if (o[0] === OP.play || o[0] === OP.rec) start()
+    const done = !o[1] && (o[0] === OP.play || o[0] === OP.rec) && played > 3
+    if (o[0] === OP.play || o[0] === OP.rec) played = 0
     if (o[0] === OP.repeat) rate = o[1]
     op(...o)
     if (o[0] === OP.play) did(o[1] ? 'play' : 'stop')
@@ -590,6 +593,7 @@
       show('pads')
       say('Tap the pads. What you play goes into the beat.')
     }
+    if (done && at < 0) say('A bit messy? I can fix the timing.', 'Fix my beat', things.fix)
     // Let them hear a new voice setting at once.
     if (o[0] === 13 && o[2] >= 8 && !state[1]) { start(); live(OP.try, o[1]) }
     if (o[0] === 32 && !state[1]) { start(); op(OP.play, 1) }
@@ -612,6 +616,8 @@
     ['.play', 'Playing goes into the beat. Press Stop when done.', 'stop'],
     ['[data-tab-to=beat]', 'Beat shows every hit. Tap here to see it.', 'tab beat'],
     ['.steps', 'Tap a square to add or remove a hit.'],
+    ['[data-do=fix]', 'Fix my beat cleans up messy timing. Press it.', 'fix'],
+    ['[data-do=finish]', 'Finish my beat adds hats, bass and a fill. Press it.', 'finish'],
     ['[data-tab-to=loops]', 'Loops are for singing long parts in layers. Tap here.', 'tab loops'],
     ['[data-do=guide]', 'Done! The Guide explains everything else.'],
   ]
@@ -674,8 +680,55 @@
     await hand('beat.wav', rig.make(200), 'audio/wav')
   }
 
+  // Both engines throw the same dice, so they write the same beat.
+  function help(what) {
+    start()
+    op(what, Math.floor(Math.random() * 1e9))
+    if (!state[1]) op(OP.play, 1)
+    draw()
+    const told = rig.x.bp_told(rig.h)
+    return [Math.floor(told / 10000), told % 10000]
+  }
+  const NOTES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']
+  // Find the note of the chosen sound and tune it to the song. False when it has no clear note.
+  function tuneUp() {
+    const cents = rig.x.bp_note(rig.h, chosen())
+    op(13, chosen(), 12, cents)
+    return cents > 0 && NOTES[Math.round(cents / 100) % 12]
+  }
+  const NOT_CLEAR = 'I hear no clear note in this one, so it just plays high and low. Try a glass, a bottle or a hum.'
+
   let sure
   const things = {
+    fix: () => {
+      const [moved, added] = help(OP.fix)
+      const hits = n => n === 1 ? '1 hit' : `${n} hits`
+      say((moved ? `Fixed ${hits(moved)}` : 'Your timing was good already. I') + (moved ? ' and added ' : ' added ') + `${added} quiet ${added === 1 ? 'one' : 'ones'}.`, 'Undo', undo)
+      did('fix')
+    },
+    finish: () => {
+      const [what, added] = help(OP.finish)
+      const parts = ['hats', 'bass', 'a fill'].filter((_, i) => what >> i & 1)
+      if (!added) return say('I found no drum or bass sound to add.')
+      say(`Added ${parts.join(', ').replace(/, ([^,]*)$/, ' and $1')}. Not your thing?`, 'Try another', things.finish)
+      did('finish')
+    },
+    piano: () => {
+      if (document.querySelector('.note')) { op(16, 0); return draw() }
+      const k = tuned()
+      const note = k === '0' && tuneUp()
+      op(16, 1)
+      draw()
+      did('piano')
+      if (k !== '0') return
+      say(note ? `This sound is ${/^[AEF]/.test(note) ? 'an' : 'a'} ${note}. Now it is in tune with your song. Play it!` : NOT_CLEAR)
+    },
+    tuned: b => {
+      if (b.ariaPressed === 'true') op(13, chosen(), 12, -1)
+      else if (!tuneUp()) say(NOT_CLEAR)
+      draw()
+      if (!state[1]) { start(); live(OP.try, chosen()) }
+    },
     mic: () => { start(); tapeFree(chosen()) },
     again: () => { sheet(); start(); tapeFree(chosen()) },
     edit: () => sheet('edit'),
@@ -765,6 +818,8 @@
     say(feel.seen.pressure.size > 2 ? 'Your screen already feels pressure, so you do not need this.' : 'No motion sensor answered, so taps cannot be felt here.')
   }
 
+  // '0' not tried yet, '1' tuned, '-1' the player turned it off.
+  const tuned = () => document.querySelector('#strip [data-do=piano]')?.dataset.base
   const chosen = () => +(document.querySelector('.pad[aria-current]')?.dataset.pad ?? document.querySelector('.note')?.dataset.hit.split(',')[0] ?? 0)
 
   $('pick').onchange = e => e.target.files[0] && useFile(e.target.files[0], chosen())

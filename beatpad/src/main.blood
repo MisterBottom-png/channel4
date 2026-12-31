@@ -70,6 +70,24 @@ pub fn bp_listen(h: u64) -> u32 {
     done
 }
 
+/// The note in a pad's sound, in cents, or 0 when it has none. Slow, so only the page asks.
+@export("bp_note")
+pub fn bp_note(h: u64, pad: u32) -> i32 {
+    let .Some(d) = std.hot.try_box_take<Desk>(h) else { return 0 }
+    let note = if pad.to_u64() < PADS { d.e.find_note(pad.to_u64()) } else { 0 }
+    let _ = std.hot.try_box_put<Desk>(h, move d)
+    note
+}
+
+/// What `fix` or `finish` just did: the first number times 10000, plus the hits added.
+@export("bp_told")
+pub fn bp_told(h: u64) -> i32 {
+    let .Some(d) = std.hot.try_box_take<Desk>(h) else { return 0 }
+    let x = d.e.told[0] * 10000 + d.e.told[1]
+    let _ = std.hot.try_box_put<Desk>(h, move d)
+    x
+}
+
 /// Copy out the marks of a pad (0 to 15) or loop (16 to 19), as pairs. Returns how many numbers it has.
 @export("bp_marks")
 pub fn bp_marks(h: u64, item: u32, mut out: [f32]) -> u32 {

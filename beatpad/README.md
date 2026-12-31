@@ -4,7 +4,8 @@ A sampler, step sequencer and live looper for the browser, written in [Blood](ht
 Hold a pad to record a sound, tap pads to play them, record a beat, layer mic loops, and save the
 track as a WAV file. Voices can be auto-tuned and turned into a choir. It has held effects, note repeat,
 four patterns, loop layers and sample chopping, modelled on what hardware samplers and loop stations
-do, and a guided tour. On phones a harder tap is louder, and several fingers can play at once.
+do, and a guided tour. It can fix a
+messy beat, finish one from a few hits, and turn any ringing sound into an instrument. On phones a harder tap is louder, and several fingers can play at once.
 
 ## Run it
 
@@ -25,6 +26,8 @@ and rebuilds `web/pad.wasm`.
 |---|---|
 | `src/engine.blood` | clock, pads, repeat, patterns, chopping, mic loops, echo, output |
 | `src/fx.blood` | the six effects that work while held |
+| `src/groove.blood` | fixing a messy beat, and writing hats, bass and a fill around a few hits |
+| `src/tune.blood` | finds the note in any sound, so it can be played in tune |
 | `src/pitch.blood` | changes pitch without changing length |
 | `src/hear.blood` | finds the sung note and every wave in a recording |
 | `src/scale.blood` | keys, scales, harmony and guessing the key |

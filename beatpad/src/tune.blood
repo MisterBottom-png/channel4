@@ -1,0 +1,175 @@
+/// Turning any sound into an instrument: find the note in it, and tune it to the song.
+namespace beatpad
+
+const FRAME: u64 = 16384
+
+/// The notes of a tuned pad: the scale of the song, from one octave below its home note.
+pub fn piano_note(key: Key, i: u64) -> i32 {
+    let k = if key.mode is .Any { Key { root: key.root, mode: .Minor } } else { key }
+    let n = i.to_i32()
+    let home = k.root
+    let out = (n / 7 - 1) * 12
+    if n % 7 > 0 { out += k.climb(home, n % 7) - home }
+    out
+}
+
+/// The first note of the key that is nearest to `cents`, as a note number.
+pub fn Key.home(k: Key, cents: i32) -> i32 {
+    let x = cents.to_f32() / 100.0
+    let r = k.root.to_f32()
+    std.f32.round((x - r) / 12.0).to_i32() * 12 + k.root
+}
+
+/// The note of a pad in hundredths of a half step (6900 is the A at 440 hertz), or 0 when it has none.
+pub fn Engine.find_note(e: Engine, pad: u64) -> i32 {
+    if e.pads[pad].sung {
+        let held = held_note(e.pads[pad].marks)
+        if held > 0 { return held }
+    }
+    let n = e.pads[pad].data.len()
+    if n < 2 { return 0 }
+    let k = e.pads[pad].k
+    clear_note(e.pads[pad].data[n * k.from.to_u64() / 1000..n * k.to.to_u64() / 1000], e.pads[pad].rate)
+}
+
+/// The note a voice holds longest.
+fn held_note(m: Vec<Mark>) -> i32 {
+    let row: Vec<f32> = Vec.filled(1300, 0.0f32)
+    for i in 1..m.len() {
+        if m[i].hz <= 0.0 { continue }
+        let at = (note_of(m[i].hz) * 10.0).to_u64()
+        if at < 1300 { row[at] += m[i].at - m[i - 1].at }
+    }
+    let best: u64 = 0
+    let top: f32 = 0.0
+    let middle: f32 = 0.0
+    for i in 4..1296u64 {
+        let s: f32 = 0.0
+        let c: f32 = 0.0
+        for j in i - 4..i + 5 { s += row[j]; c += row[j] * j.to_f32() }
+        if s > top { top = s; best = i; middle = c / s }
+    }
+    if best == 0 { 0 } else { std.f32.round(middle * 10.0).to_i32() + 5 }
+}
+
+/// Split a sound into its frequencies, in place. `re.len()` is a power of two.
+fn split(mut re: Vec<f32>, mut im: Vec<f32>) {
+    let n = re.len()
+    let j: u64 = 0
+    for i in 1..n {
+        let bit = n / 2
+        while j & bit != 0 { j = j ^ bit; bit = bit / 2 }
+        j = j | bit
+        if i < j {
+            let a = re[i]
+            re[i] = re[j]
+            re[j] = a
+        }
+    }
+    let size: u64 = 2
+    while size <= n {
+        let half = size / 2
+        for k in 0..half {
+            let turn = -6.2831853 * k.to_f32() / size.to_f32()
+            let c = std.f32.cos(turn)
+            let s = std.f32.sin(turn)
+            let i = k
+            while i < n {
+                let x = re[i + half] * c - im[i + half] * s
+                let y = re[i + half] * s + im[i + half] * c
+                re[i + half] = re[i] - x
+                im[i + half] = im[i] - y
+                re[i] = re[i] + x
+                im[i] = im[i] + y
+                i += size
+            }
+        }
+        size *= 2
+    }
+}
+
+/// The note of a struck, plucked or blown thing, or 0 for noise.
+pub fn clear_note(d: [f32], rate: f32) -> i32 {
+    let len = d.len()
+    if len < 256 { return 0 }
+    // Skip the knock at the start and listen to the ring after it.
+    let loud: u64 = 0
+    for i in 0..len { if std.f32.abs(d[i]) > std.f32.abs(d[loud]) { loud = i } }
+    let from = loud + (rate * 0.01).to_u64()
+    if from + (rate * 0.03).to_u64() > len { from = 0 }
+    let n = std.num.min<u64>(len - from, FRAME)
+    let re: Vec<f32> = Vec.filled(FRAME, 0.0f32)
+    let im: Vec<f32> = Vec.filled(FRAME, 0.0f32)
+    for i in 0..n {
+        re[i] = d[from + i] * (0.5 - 0.5 * std.f32.cos(6.2831853 * i.to_f32() / n.to_f32()))
+    }
+    split(mut re, mut im)
+    let bin = rate / FRAME.to_f32()
+    let hi = std.num.min<u64>((10000.0 / bin).to_u64(), FRAME / 2 - 2)
+    let lo = std.num.max<u64>((40.0 / bin).to_u64(), 2)
+    let p: Vec<f32> = Vec.filled(FRAME / 2, 0.0f32)
+    let all: f32 = 0.0
+    let top: f32 = 0.0
+    for i in lo..hi {
+        p[i] = re[i] * re[i] + im[i] * im[i]
+        all += p[i]
+        top = std.f32.max(top, p[i])
+    }
+    if top <= 0.0 { return 0 }
+
+    // Try every strong tone, and a half and a third of it, since the lowest tone may be weak.
+    let share: [f32; 6] = [1.0, 0.8, 0.65, 0.5, 0.4, 0.3]
+    let wide = std.num.max<f32>(FRAME.to_f32() / n.to_f32(), 1.0)
+    let best: f32 = 0.0
+    let most: f32 = 0.0
+    for i in lo + 1..hi - 1 {
+        if p[i] < top * 0.003 || p[i] < p[i - 1] || p[i] < p[i + 1] { continue }
+        for part in 1..4u64 {
+            let f = i.to_f32() / part.to_f32()
+            if f * bin < 45.0 || f * bin > 5000.0 { continue }
+            let score: f32 = 0.0
+            for h in 1..7u64 {
+                let (_, v) = peak(p, f * h.to_f32(), 0.015, wide, hi)
+                score += share[h - 1] * std.f32.sqrt(v / top)
+            }
+            if score > most * 1.02 { most = score; best = f }
+        }
+    }
+    if best == 0.0 { return 0 }
+
+    // Enough of the sound has to be that note.
+    let own: f32 = 0.0
+    let at = best
+    let strong: f32 = 0.0
+    for h in 1..9u64 {
+        let mid = best * h.to_f32()
+        let reach = std.f32.max(mid * 0.015, wide * 2.0 + 1.0)
+        if mid - reach < 1.0 || mid + reach >= hi.to_f32() { continue }
+        for i in (mid - reach).to_u64()..(mid + reach).to_u64() + 1 { own += p[i] }
+        let (i, v) = peak(p, mid, 0.015, wide, hi)
+        if v > strong && i > 1 {
+            strong = v
+            let a = std.f32.log2(p[i - 1] + 0.0000000001)
+            let b = std.f32.log2(p[i] + 0.0000000001)
+            let c = std.f32.log2(p[i + 1] + 0.0000000001)
+            let bend = a - 2.0 * b + c
+            let shift: f32 = if bend < -0.000001 { std.f32.clamp(0.5 * (a - c) / bend, -0.5, 0.5) } else { 0.0 }
+            at = (i.to_f32() + shift) / h.to_f32()
+        }
+    }
+    if own < all * 0.3 { return 0 }
+    std.f32.round(note_of(at * bin) * 100.0).to_i32()
+}
+
+/// The strongest place near `mid`.
+fn peak(p: Vec<f32>, mid: f32, near: f32, wide: f32, hi: u64) -> (u64, f32) {
+    let reach = std.f32.max(mid * near, wide)
+    let from = std.f32.max(mid - reach, 0.0).to_u64()
+    let best: u64 = 0
+    let top: f32 = 0.0
+    for i in from..(mid + reach).to_u64() + 2 {
+        if i >= hi { break }
+        if p[i] > top { top = p[i]; best = i }
+    }
+    (best, top)
+}

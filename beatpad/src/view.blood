@@ -2,7 +2,7 @@
 /// and its value goes last. The page's script only passes them on.
 namespace beatpad
 
-/// Notes mode lays the chosen sound over a minor pentatonic scale, so any tap sounds right.
+/// An untuned sound is laid over a minor pentatonic scale, so any tap sounds right.
 pub const SCALE: [i32; 16] = [-12, -9, -7, -5, -2, 0, 3, 5, 7, 10, 12, 15, 17, 19, 22, 24]
 const KEYS: [str; 16] = [
     "Z", "X", "C", "V", "A", "S", "D", "F", "Q", "W", "E", "R", "1", "2", "3", "4",
@@ -104,6 +104,12 @@ fn Engine.view_pads(e: Engine, mut b: std.bytes.Bytes) {
     for row in 0..4u64 {
         for col in 0..4u64 {
             let i = (3 - row) * 4 + col
+            if e.keys && e.pads[e.sel].k.base > 0 {
+                let n = piano_note(e.key, i)
+                b.push_str("<button class=\"pad note${if n % 12 == 0 { " home" } else { "" }}\" data-pad=\"$i\" data-n=\"${i + 1}\" data-hit=\"${e.sel},$n\">")
+                b.push_str("<b>${ROOTS[((e.key.root + n + 1200) % 12).to_u64()]}</b><kbd>${KEYS[i]}</kbd></button>")
+                continue
+            }
             if e.keys {
                 let n = SCALE[i]
                 let mark = if n > 0 { "+$n" } else if n == 0 { "Root" } else { "$n" }
@@ -139,7 +145,7 @@ fn Engine.view_strip(e: Engine, mut b: std.bytes.Bytes) {
         return
     }
     if e.pads[i].mine { b.push_str("<button data-do=\"voice\" data-i=\"-1\">Voice</button>") }
-    button(mut b, "", "16,${1 - flag(e.keys)}", .Some(e.keys), "Notes")
+    b.push_str("<button data-do=\"piano\" data-base=\"${std.num.clamp<i32>(e.pads[i].k.base, -1, 1)}\" aria-pressed=\"${on(e.keys)}\">Piano</button>")
     b.push_str("<button data-do=\"edit\">Edit</button>")
     button(mut b, "del", "17,$i", .None, "Delete")
 }
@@ -154,6 +160,11 @@ fn Engine.view_beat(e: Engine, mut b: std.bytes.Bytes) {
     }
     b.push_str("</div><button data-do=\"tap\">Tap tempo</button></div>")
     slider(mut b, "bpm", "Tempo", "6", 50, 200, e.bpm, "")
+    if e.events.any({ v => v.pat == e.pat && v.tick < n }) {
+        let again = e.events.any { v => v.pat == e.pat && v.by == FILLED }
+        b.push_str("<div class=\"help\"><button data-do=\"fix\">Fix my beat</button>")
+        b.push_str("<button data-do=\"finish\">${if again { "Try another" } else { "Finish my beat" }}</button></div>")
+    }
     if !e.events.any({ v => v.pat == e.pat }) {
         for x in 0..4u64 {
             if !e.events.any({ v => v.pat == x }) { continue }
@@ -170,8 +181,8 @@ fn Engine.view_beat(e: Engine, mut b: std.bytes.Bytes) {
         b.push_str("><span>${safe(e.pads[i].name)}</span><i>")
         for v in e.events {
             if v.pat == e.pat && v.pad == i && v.tick < n {
-                let at = v.tick * 1000 / n
-                b.push_str("<u style=\"left:${at / 10}.${at % 10}%;height:${30 + v.force * 6 / 10}%\"></u>")
+                let at = std.num.clamp<i64>(v.tick + v.off.to_i64(), 0, n - 1) * 1000 / n
+                b.push_str("<u${if v.by == TOUCH || v.by == FILLED { " class=new" } else { "" }} style=\"left:${at / 10}.${at % 10}%;height:${30 + v.force * 6 / 10}%\"></u>")
             }
         }
         b.push_str("</i></button>")
@@ -276,6 +287,7 @@ fn Engine.view_sound(e: Engine, mut b: std.bytes.Bytes) {
     button(mut b, "", "13,$i,6,${1 - k.reverse}", .Some(k.reverse != 0), "Backwards")
     button(mut b, "", "13,$i,7,${1 - k.mute}", .Some(k.mute != 0), "Mute")
     button(mut b, "", "13,$i,10,${1 - k.gate}", .Some(k.gate != 0), "Only while held")
+    b.push_str("<button data-do=\"tuned\" aria-pressed=\"${on(k.base > 0)}\">In tune with my song</button>")
     b.push_str("</div><div class=\"seg\"><button data-do=\"chop\">Chop into pads</button>")
     b.push_str("<button data-do=\"again\">Record again</button><button data-do=\"file\">Use a file</button></div>")
     b.push_str("<h3>Cut-off group</h3><p>Sounds in the same group stop each other, like an open and a closed hat.</p>")
