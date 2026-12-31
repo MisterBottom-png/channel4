@@ -1,0 +1,166 @@
+/// Saving, opening and writing the finished track. Audio is stored as 16-bit samples.
+namespace beatpad
+
+const MAGIC: u32 = 0x3144_5042 // "BPD1"
+
+fn put_i(mut b: std.bytes.Bytes, x: i64) { b.push_u32_le(x.to_i32().to_u32()) }
+
+fn to_i16(x: f32) -> i32 { std.f32.round(std.f32.clamp(x, -1.0, 1.0) * 32767.0).to_i32() }
+
+fn put_audio(mut b: std.bytes.Bytes, d: Vec<f32>) {
+    b.push_u32_le(d.len().to_u32())
+    for x in d { b.push_u16_le(to_i16(x).to_u16()) }
+}
+
+pub fn Engine.save(e: Engine) -> std.bytes.Bytes {
+    let size: u64 = 65536
+    for p in e.pads { size += p.data.len() * 2 }
+    for l in e.loops { size += l.data.len() * 2 }
+    let b = std.bytes.Bytes.with_capacity(size)
+    b.push_u32_le(MAGIC)
+    put_i(mut b, e.bpm.to_i64())
+    put_i(mut b, e.swing.to_i64())
+    put_i(mut b, e.bars)
+    put_i(mut b, e.quant)
+    put_i(mut b, e.master.to_i64())
+    put_i(mut b, e.made.to_i64())
+    put_i(mut b, e.sel.to_i64())
+    for p in e.pads {
+        b.push_u32_le(p.name.len().to_u32())
+        b.push_str(p.name)
+        put_i(mut b, p.rate.to_i64())
+        for x in [p.k.vol, p.k.pitch, p.k.from, p.k.to, p.k.echo, p.k.tone, p.k.reverse, p.k.mute] {
+            put_i(mut b, x.to_i64())
+        }
+        put_audio(mut b, p.data)
+    }
+    for l in e.loops {
+        put_i(mut b, l.bars)
+        put_i(mut b, l.vol.to_i64())
+        put_i(mut b, if l.mute { 1 } else { 0 })
+        put_audio(mut b, l.data)
+    }
+    b.push_u32_le(e.events.len().to_u32())
+    for v in e.events {
+        put_i(mut b, v.tick)
+        put_i(mut b, v.pad.to_i64())
+        put_i(mut b, v.note.to_i64())
+    }
+    b
+}
+
+/// Reads a project without ever going past its end: a damaged file fails, it does not trap.
+struct Reader { at: u64 }
+
+fn Reader.take(mut r: Reader, d: [u8], n: u64) -> u64 fails { std.Malformed } {
+    if n > d.len() - r.at { fail std.Malformed { at: r.at } }
+    let at = r.at
+    r.at += n
+    at
+}
+
+fn Reader.u(mut r: Reader, d: [u8]) -> u64 fails { std.Malformed } {
+    let i = r.take(d, 4)?
+    d[i].to_u64() | (d[i + 1].to_u64() << 8) | (d[i + 2].to_u64() << 16) | (d[i + 3].to_u64() << 24)
+}
+
+fn Reader.i(mut r: Reader, d: [u8], lo: i64, hi: i64) -> i64 fails { std.Malformed } {
+    let x = r.u(d)?.to_u32().to_i32().to_i64()
+    std.num.clamp<i64>(x, lo, hi)
+}
+
+fn Reader.audio(mut r: Reader, d: [u8]) -> Vec<f32> fails { std.Malformed } {
+    let n = r.u(d)?
+    let at = r.take(d, n * 2)?
+    let out: Vec<f32> = Vec.with_capacity(n)
+    for i in 0..n {
+        let x = d[at + i * 2].to_u32() | (d[at + i * 2 + 1].to_u32() << 8)
+        out.push(x.to_u16().to_i16().to_f32() / 32767.0)
+    }
+    out
+}
+
+fn bars_of(x: i64) -> i64 { if x >= 4 { 4 } else if x >= 2 { 2 } else { 1 } }
+
+/// A new engine holding the saved project, running at `rate`.
+pub fn open_project(d: [u8], rate: f32) -> Engine fails { std.Malformed } {
+    let r = Reader { at: 0 }
+    if r.u(d)? != MAGIC.to_u64() { fail std.Malformed { at: 0 } }
+    let e = Engine.new(rate)
+    e.bpm = r.i(d, 50, 200)?.to_i32()
+    e.swing = r.i(d, 0, 100)?.to_i32()
+    e.bars = bars_of(r.i(d, 1, 4)?)
+    e.quant = r.i(d, 1, 48)?
+    e.master = r.i(d, 0, 100)?.to_i32()
+    e.made = r.i(d, 0, 1000000)?.to_i32()
+    e.sel = r.i(d, 0, 15)?.to_u64()
+    for i in 0..PADS {
+        let n = r.u(d)?
+        let at = r.take(d, n)?
+        let name = std.text.from_utf8_slice(d[at..at + n])?
+        let speed = r.i(d, 3000, 400000)?.to_f32()
+        let k = Knobs {}
+        k.vol = r.i(d, 0, 100)?.to_i32()
+        k.pitch = r.i(d, -24, 24)?.to_i32()
+        k.from = r.i(d, 0, 990)?.to_i32()
+        k.to = r.i(d, k.from.to_i64() + 10, 1000)?.to_i32()
+        k.echo = r.i(d, 0, 100)?.to_i32()
+        k.tone = r.i(d, -100, 100)?.to_i32()
+        k.reverse = r.i(d, 0, 1)?.to_i32()
+        k.mute = r.i(d, 0, 1)?.to_i32()
+        e.pads[i] = Pad { name: move name, data: r.audio(d)?, rate: speed, k }
+    }
+    for i in 0..LOOPS {
+        let bars = bars_of(r.i(d, 1, 4)?)
+        let vol = r.i(d, 0, 100)?.to_i32()
+        let mute = r.i(d, 0, 1)? != 0
+        e.loops[i] = Loop { data: r.audio(d)?, bars, vol, mute }
+    }
+    let n = r.u(d)?
+    if n > MAX_EVENTS { fail std.Malformed { at: r.at } }
+    for _ in 0..n {
+        let tick = r.i(d, 0, 4 * BAR - 1)?
+        let pad = r.i(d, 0, 15)?.to_u64()
+        let note = r.i(d, -48, 48)?.to_i32()
+        e.add_event(Ev { tick, pad, note, skip: false })
+    }
+    e
+}
+
+/// Play the pattern `passes` times into a 16-bit stereo WAV file, and let the last echo ring out.
+pub fn Engine.wav(e: Engine, passes: u32) -> std.bytes.Bytes fails { std.Malformed } {
+    let rate: u64 = 48000
+    let copy = e.save()
+    let p = open_project(copy.view_of(), rate.to_f32())?
+    let body = (p.length().to_f64() * passes.to_f64() / p.speed()).to_u64()
+    let total = body + rate * 2
+    let b = std.bytes.Bytes.with_capacity(total * 4 + 44)
+    b.push_str("RIFF")
+    b.push_u32_le((total * 4 + 36).to_u32())
+    b.push_str("WAVEfmt ")
+    b.push_u32_le(16)
+    b.push_u16_le(1)
+    b.push_u16_le(2)
+    b.push_u32_le(rate.to_u32())
+    b.push_u32_le((rate * 4).to_u32())
+    b.push_u16_le(4)
+    b.push_u16_le(16)
+    b.push_str("data")
+    b.push_u32_le((total * 4).to_u32())
+    let l: [f32; 128] = [0.0f32; 128]
+    let r: [f32; 128] = [0.0f32; 128]
+    p.play(1)
+    let done: u64 = 0
+    while done < total {
+        if done == body { p.playing = false }
+        let stop = if done < body { body } else { total }
+        let n = std.num.min<u64>(128, stop - done)
+        p.render([], mut l[0..n], mut r[0..n])
+        for i in 0..n {
+            b.push_u16_le(to_i16(l[i]).to_u16())
+            b.push_u16_le(to_i16(r[i]).to_u16())
+        }
+        done += n
+    }
+    b
+}

@@ -1,0 +1,458 @@
+/// The sound engine: pads, voices, the sequencer clock, mic loops, echo and the master output.
+namespace beatpad
+
+/// Musical time: 96 ticks to a beat, four beats to a bar, 24 ticks to a sixteenth step.
+pub const STEP: i64 = 24
+pub const BAR: i64 = 384
+pub const PADS: u64 = 16
+pub const LOOPS: u64 = 4
+const VOICES: u64 = 24
+const MAX_EVENTS: u64 = 1024
+const MAX_UNDO: u64 = 16
+const PAD_SECONDS: f32 = 10.0
+
+/// One hit in the pattern.
+@derive(Copy)
+pub struct Ev { tick: i64, pad: u64, note: i32, skip: bool }
+
+/// The controls of one pad. `from` and `to` are thousandths of the sound's length.
+@derive(Copy)
+pub struct Knobs {
+    vol: i32 = 80,
+    pitch: i32 = 0,
+    from: i32 = 0,
+    to: i32 = 1000,
+    echo: i32 = 0,
+    tone: i32 = 0,
+    reverse: i32 = 0,
+    mute: i32 = 0,
+}
+
+pub struct Pad { name: str, data: Vec<f32>, rate: f32, k: Knobs }
+
+pub fn Pad.empty() -> Pad {
+    Pad { name: "", data: [], rate: 48000.0, k: Knobs {} }
+}
+
+/// A mic loop. It is `bars` long at whatever tempo is set, so it speeds up and slows down like tape.
+pub struct Loop { data: Vec<f32>, bars: i64, vol: i32, mute: bool }
+
+pub fn Loop.empty() -> Loop { Loop { data: [], bars: 1, vol: 90, mute: false } }
+
+@derive(Copy)
+struct Voice {
+    on: bool = false,
+    pad: u64 = 0,
+    pos: f64 = 0.0,
+    inc: f64 = 0.0,
+    lo: f64 = 0.0,
+    hi: f64 = 0.0,
+    gain: f32 = 0.0,
+    send: f32 = 0.0,
+    tone: f32 = 0.0,
+    lp: f32 = 0.0,
+    fade: f32 = 1.0,
+    stopping: bool = false,
+}
+
+/// What an undo step puts back.
+pub enum Past {
+    Events(Vec<Ev>),
+    Pad { at: u64, pad: Pad },
+    Loop { at: u64, lp: Loop },
+}
+
+/// A message from the audio thread to the page.
+@derive(Copy)
+pub struct Note { kind: i32, a: i32, b: i32, c: i32 }
+
+pub struct Engine {
+    rate: f32,
+    pads: Vec<Pad>,
+    loops: Vec<Loop>,
+    events: Vec<Ev>,
+    past: Vec<Past>,
+    live_cycle: i32,
+    made: i32,
+
+    // transport
+    bpm: i32,
+    swing: i32,
+    bars: i64,
+    quant: i64,
+    click: bool,
+    master: i32,
+    playing: bool,
+    rec: bool,
+    time: f64,
+    last: i64,
+    cycle: i64,
+    lag_out: i64,
+    lag_mic: i64,
+
+    // sound
+    voices: Vec<Voice>,
+    next: u64,
+    echo_l: Vec<f32>,
+    echo_r: Vec<f32>,
+    echo_at: u64,
+    tick_env: f32,
+    tick_ph: f32,
+    tick_hz: f32,
+
+    // recording
+    pad_rec: i32,
+    tape: Vec<f32>,
+    armed: i32,
+    take_on: i32,
+    take: Vec<f32>,
+    take_at: i64,
+    take_bars: i64,
+
+    // meters and messages
+    notes: Vec<Note>,
+    hits: i32,
+    level_in: f32,
+    level_out: f32,
+
+    // what the page shows
+    sel: u64,
+    view_bar: i64,
+    keys: bool,
+    shown: [i32; 4],
+}
+
+pub fn Engine.new(rate: f32) -> Engine {
+    let pads: Vec<Pad> = []
+    for _ in 0..PADS { pads.push(Pad.empty()) }
+    let loops: Vec<Loop> = []
+    for _ in 0..LOOPS { loops.push(Loop.empty()) }
+    let size = (rate * 2.0).to_u64()
+    Engine {
+        rate, pads, loops,
+        events: [], past: [], live_cycle: -1, made: 0,
+        bpm: 92, swing: 20, bars: 2, quant: STEP, click: false, master: 85,
+        playing: false, rec: false, time: 0.0, last: -1, cycle: -1, lag_out: 0, lag_mic: 0,
+        voices: Vec.filled(VOICES, Voice {}), next: 0,
+        echo_l: Vec.filled(size, 0.0f32), echo_r: Vec.filled(size, 0.0f32), echo_at: 0,
+        tick_env: 0.0, tick_ph: 0.0, tick_hz: 1000.0,
+        pad_rec: -1, tape: [], armed: -1, take_on: -1, take: [], take_at: 0, take_bars: 1,
+        notes: [], hits: 0, level_in: 0.0, level_out: 0.0,
+        sel: 0, view_bar: 0, keys: false, shown: [0, 0, 0, 0],
+    }
+}
+
+pub fn Engine.length(e: Engine) -> i64 { e.bars * BAR }
+
+/// Ticks per audio frame.
+pub fn Engine.speed(e: Engine) -> f64 {
+    e.bpm.to_f64() * 96.0 / 60.0 / e.rate.to_f64()
+}
+
+/// Late sixteenths: every second step is pushed back by up to half a step.
+pub fn swung(tick: i64, swing: i32) -> i64 {
+    if (tick / STEP) % 2 == 1 { tick + swing.to_i64() * 12 / 100 } else { tick }
+}
+
+pub fn Engine.remember(mut e: Engine, move p: Past) {
+    if e.past.len() >= MAX_UNDO { let _ = e.past.try_remove(0) }
+    e.past.push(move p)
+}
+
+pub fn Engine.remember_events(mut e: Engine) {
+    let copy = e.events.clone()
+    e.remember(.Events(move copy))
+}
+
+pub fn Engine.add_event(mut e: Engine, ev: Ev) {
+    if e.events.len() >= MAX_EVENTS { return }
+    for x in e.events {
+        if x.tick == ev.tick && x.pad == ev.pad && x.note == ev.note { return }
+    }
+    e.events.push(ev)
+}
+
+/// A hit played live. If its quantized place is still ahead of the playhead, the first pass is
+/// skipped, because the player has just heard it.
+pub fn Engine.add_live(mut e: Engine, tick: i64, pad: u64, note: i32, cycle: i32) {
+    if e.live_cycle != cycle {
+        e.remember_events()
+        e.live_cycle = cycle
+    }
+    let n = e.length()
+    let at = tick % n
+    let skip = false
+    if e.playing && e.time >= 0.0 {
+        let now = e.time.to_i64() % n
+        let ahead = (swung(at, e.swing) - now + n) % n
+        skip = ahead > 0 && ahead <= STEP
+    }
+    e.add_event(Ev { tick: at, pad, note, skip })
+}
+
+pub fn Engine.toggle_step(mut e: Engine, pad: u64, step: i64) {
+    e.remember_events()
+    e.live_cycle = -1
+    let lo = step * STEP
+    let before = e.events.len()
+    e.events.retain { x => !(x.pad == pad && x.tick >= lo && x.tick < lo + STEP) }
+    if e.events.len() == before {
+        e.add_event(Ev { tick: lo, pad, note: 0, skip: false })
+    }
+}
+
+pub fn Engine.hush(mut e: Engine, pad: u64) {
+    for i in 0..VOICES {
+        if e.voices[i].on && e.voices[i].pad == pad { e.voices[i].stopping = true }
+    }
+}
+
+fn Engine.cut(mut e: Engine, pad: u64) {
+    for i in 0..VOICES {
+        if e.voices[i].pad == pad { e.voices[i].on = false }
+    }
+}
+
+pub fn Engine.set_pad(mut e: Engine, at: u64, move p: Pad) {
+    e.cut(at)
+    let old = std.mem.replace(mut e.pads[at], move p)
+    e.remember(.Pad { at, pad: move old })
+}
+
+pub fn Engine.set_loop(mut e: Engine, at: u64, move l: Loop) {
+    let old = std.mem.replace(mut e.loops[at], move l)
+    e.remember(.Loop { at, lp: move old })
+}
+
+pub fn Engine.undo(mut e: Engine) {
+    let .Some(p) = e.past.try_pop() else { return }
+    e.live_cycle = -1
+    match move p {
+        .Events(old) => { e.events = move old }
+        .Pad { at, pad } => {
+            e.cut(at)
+            let _ = std.mem.replace(mut e.pads[at], move pad)
+        }
+        .Loop { at, lp } => { let _ = std.mem.replace(mut e.loops[at], move lp) }
+    }
+}
+
+/// Start a pad's sound. The same pad's earlier sound fades out, as on a hardware sampler.
+pub fn Engine.strike(mut e: Engine, pad: u64, note: i32) {
+    let n = e.pads[pad].data.len()
+    if n < 2 { return }
+    let k = e.pads[pad].k
+    if k.mute != 0 { return }
+    e.hush(pad)
+    let last = (n - 1).to_f64()
+    let lo = last * k.from.to_f64() / 1000.0
+    let hi = last * k.to.to_f64() / 1000.0
+    if hi - lo < 1.0 { return }
+    let ratio = std.f32.exp2((k.pitch + note).to_f32() / 12.0)
+    let inc = (ratio * e.pads[pad].rate / e.rate).to_f64()
+    let v = k.vol.to_f32() / 100.0
+    e.voices[e.next] = Voice {
+        on: true, pad, lo, hi,
+        pos: if k.reverse != 0 { hi } else { lo },
+        inc: if k.reverse != 0 { -inc } else { inc },
+        gain: v * v,
+        send: k.echo.to_f32() / 100.0,
+        tone: k.tone.to_f32() / 100.0,
+    }
+    e.next = (e.next + 1) % VOICES
+    e.hits = e.hits | (1i32 << pad.to_i32())
+}
+
+/// A finger on a pad: it sounds now, and is written into the pattern when overdub is on.
+pub fn Engine.tap(mut e: Engine, pad: u64, note: i32) {
+    if e.pads[pad].data.len() < 2 { return }
+    e.strike(pad, note)
+    if !e.playing || !e.rec { return }
+    let t = e.time.to_i64() - (e.lag_out.to_f64() * e.speed()).to_i64()
+    let q = if e.quant > 1 { std.i64.div_floor(t + e.quant / 2, e.quant) * e.quant } else { t }
+    if q < 0 { return }
+    let n = e.length()
+    e.notes.push(Note {
+        kind: 1, a: (q % n).to_i32(), b: pad.to_i32() * 256 + note + 64, c: (q / n).to_i32(),
+    })
+}
+
+pub fn Engine.play(mut e: Engine, how: i32) {
+    if how == 0 {
+        e.playing = false
+        e.rec = false
+        e.armed = -1
+        e.take_on = -1
+        for i in 0..VOICES { e.voices[i].stopping = true }
+        return
+    }
+    e.playing = true
+    e.time = if how == 2 { -384.0 } else { 0.0 }
+    e.last = if how == 2 { -385 } else { -1 }
+    e.cycle = -1
+    e.live_cycle = -1
+}
+
+pub fn Engine.start_pad_rec(mut e: Engine, pad: i32) {
+    e.tape = []
+    e.pad_rec = pad
+}
+
+pub fn Engine.stop_pad_rec(mut e: Engine) {
+    if e.pad_rec < 0 { return }
+    e.notes.push(Note { kind: 2, a: e.pad_rec, b: e.tape.len().to_i32(), c: 0 })
+    e.pad_rec = -1
+}
+
+fn Engine.on_tick(mut e: Engine, t: i64) {
+    let n = e.length()
+    if std.i64.rem_floor(t, 96) == 0 && (e.click || t < 0) {
+        e.tick_env = 0.5
+        e.tick_ph = 0.0
+        e.tick_hz = if std.i64.rem_floor(t, BAR) == 0 { 1760.0 } else { 1100.0 }
+    }
+    if t < 0 { return }
+    let cyc = t / n
+    if cyc != e.cycle {
+        e.cycle = cyc
+        if e.armed >= 0 && t % n == 0 {
+            e.take_on = e.armed
+            e.armed = -1
+            e.take_bars = e.bars
+            e.take = Vec.filled((n.to_f64() / e.speed()).to_u64(), 0.0f32)
+            e.take_at = -e.lag_mic
+        }
+    }
+    let at = t % n
+    for i in 0..e.events.len() {
+        let ev = e.events[i]
+        if swung(ev.tick, e.swing) == at {
+            if ev.skip { e.events[i].skip = false } else { e.strike(ev.pad, ev.note) }
+        }
+    }
+}
+
+fn Engine.record(mut e: Engine, x: f32) {
+    if e.pad_rec >= 0 {
+        e.tape.push(x)
+        if e.tape.len() >= (e.rate * PAD_SECONDS).to_u64() { e.stop_pad_rec() }
+    }
+    if e.take_on >= 0 {
+        let n = e.take.len().to_i64()
+        if e.take_at >= 0 && e.take_at < n { e.take[e.take_at.to_u64()] = x }
+        e.take_at += 1
+        if e.take_at >= n {
+            let at = e.take_on
+            e.take_on = -1
+            let data = std.mem.take(mut e.take)
+            soften(mut data, 96)
+            let l = Loop { data: move data, bars: e.take_bars, vol: 90, mute: false }
+            e.set_loop(at.to_u64(), move l)
+            e.notes.push(Note { kind: 3, a: at, b: n.to_i32(), c: e.take_bars.to_i32() })
+        }
+    }
+}
+
+/// Short fades at both ends, so a sound neither starts nor stops with a click.
+pub fn soften(mut d: Vec<f32>, want: u64) {
+    let n = d.len()
+    let m = std.num.min(want, n / 2)
+    for i in 0..m {
+        let g = i.to_f32() / m.to_f32()
+        d[i] = d[i] * g
+        d[n - 1 - i] = d[n - 1 - i] * g
+    }
+}
+
+fn read_at(d: [f32], pos: f64) -> f32 {
+    let i = pos.to_u64()
+    if i + 1 >= d.len() { return if i < d.len() { d[i] } else { 0.0 } }
+    let f = (pos - i.to_f64()).to_f32()
+    d[i] + (d[i + 1] - d[i]) * f
+}
+
+/// Render one block. `mic` may be empty. `left` and `right` have the same length.
+pub fn Engine.render(mut e: Engine, mic: [f32], mut left: [f32], mut right: [f32]) {
+    let speed = e.speed()
+    let size = e.echo_l.len()
+    let delay = std.num.clamp<u64>((72.0 / speed).to_u64(), 1, size - 1)
+    let fade = 1.0f32 / (e.rate * 0.005)
+    let master = e.master.to_f32() / 100.0
+    let tick_drop = std.f32.exp(-1.0f32 / (e.rate * 0.012))
+    let peak_in: f32 = e.level_in * 0.9
+    let peak_out: f32 = e.level_out * 0.9
+    for f in 0..left.len() {
+        if e.playing {
+            let t = e.time.floor().to_i64()
+            if t != e.last {
+                e.last = t
+                e.on_tick(t)
+            }
+        }
+        let x: f32 = if f < mic.len() { mic[f] } else { 0.0 }
+        peak_in = std.f32.max(peak_in, std.f32.abs(x))
+        if e.pad_rec >= 0 || e.take_on >= 0 { e.record(x) }
+
+        let dry: f32 = 0.0
+        let wet: f32 = 0.0
+        for i in 0..VOICES {
+            let v = e.voices[i]
+            if !v.on { continue }
+            let s = read_at(e.pads[v.pad].data.view_of(), v.pos)
+            if v.tone != 0.0 {
+                let c = if v.tone < 0.0 { 1.02 + v.tone } else { v.tone * v.tone * 0.5 }
+                v.lp = v.lp + (s - v.lp) * c
+                s = if v.tone < 0.0 { v.lp } else { s - v.lp }
+            }
+            if v.stopping {
+                v.fade = v.fade - fade
+                if v.fade <= 0.0 { v.on = false; v.fade = 0.0 }
+            }
+            s = s * v.gain * v.fade
+            dry += s
+            wet += s * v.send
+            v.pos = v.pos + v.inc
+            if v.pos < v.lo || v.pos > v.hi { v.on = false }
+            e.voices[i] = v
+        }
+
+        if e.playing && e.time >= 0.0 {
+            for i in 0..LOOPS {
+                let own = e.take_on == i.to_i32()
+                let n = if own { e.take.len() } else { e.loops[i].data.len() }
+                if n < 2 || e.loops[i].mute { continue }
+                if own && e.take_at + e.lag_mic < n.to_i64() { continue }
+                let span = (if own { e.take_bars } else { e.loops[i].bars }) * BAR
+                let whole = (e.time / span.to_f64()).floor()
+                let p = (e.time / span.to_f64() - whole) * n.to_f64()
+                let g = if own { 0.9f32 } else { e.loops[i].vol.to_f32() / 100.0 }
+                dry += g * (if own { read_at(e.take.view_of(), p) } else {
+                    read_at(e.loops[i].data.view_of(), p)
+                })
+            }
+        }
+
+        // Echo: three sixteenths, bouncing left to right.
+        let back = (e.echo_at + size - delay) % size
+        let el = e.echo_l[back]
+        let er = e.echo_r[back]
+        e.echo_l[e.echo_at] = wet + er * 0.45
+        e.echo_r[e.echo_at] = el * 0.8
+        e.echo_at = (e.echo_at + 1) % size
+
+        let c: f32 = 0.0
+        if e.tick_env > 0.001 {
+            c = std.f32.sin(e.tick_ph) * e.tick_env
+            e.tick_ph += 6.2831853 * e.tick_hz / e.rate
+            e.tick_env = e.tick_env * tick_drop
+        }
+        let l = std.f32.tanh((dry + el * 0.7) * master) + c * 0.4
+        let r = std.f32.tanh((dry + er * 0.7) * master) + c * 0.4
+        left[f] = l
+        right[f] = r
+        peak_out = std.f32.max(peak_out, std.f32.max(std.f32.abs(l), std.f32.abs(r)))
+        if e.playing { e.time += speed }
+    }
+    e.level_in = peak_in
+    e.level_out = peak_out
+}

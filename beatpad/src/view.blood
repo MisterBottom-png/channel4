@@ -1,0 +1,193 @@
+/// The page, drawn as HTML. A button carries its op in `data-c`; a slider carries one in `data-r`
+/// and its value goes last. The page's script only passes them on.
+namespace beatpad
+
+/// Notes mode lays the chosen sound over a minor pentatonic scale, so any tap sounds right.
+pub const SCALE: [i32; 16] = [-12, -9, -7, -5, -2, 0, 3, 5, 7, 10, 12, 15, 17, 19, 22, 24]
+const KEYS: [str; 16] = [
+    "Z", "X", "C", "V", "A", "S", "D", "F", "Q", "W", "E", "R", "1", "2", "3", "4",
+]
+
+fn safe(s: str) -> str {
+    s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;")
+}
+
+fn on(x: bool) -> str { if x { "true" } else { "false" } }
+
+fn flag(x: bool) -> i32 { if x { 1 } else { 0 } }
+
+fn button(mut b: std.bytes.Bytes, class: str, op: str, pressed: Option<bool>, label: str) {
+    b.push_str("<button class=\"$class\" data-c=\"$op\"")
+    if pressed is .Some(p) { b.push_str(" aria-pressed=\"${on(p)}\"") }
+    b.push_str(">$label</button>")
+}
+
+fn slider(
+    mut b: std.bytes.Bytes, id: str, label: str, op: str, lo: i32, hi: i32, x: i32, unit: str,
+) {
+    b.push_str("<label class=\"knob\"><span>$label</span><output>$x$unit</output>")
+    b.push_str("<input type=\"range\" id=\"$id\" data-r=\"$op\" data-u=\"$unit\" ")
+    b.push_str("min=\"$lo\" max=\"$hi\" value=\"$x\"></label>")
+}
+
+pub fn Engine.view(e: Engine, part: u32) -> std.bytes.Bytes {
+    let b = std.bytes.Bytes.new()
+    match part {
+        0 => e.view_transport(mut b)
+        1 => e.view_pads(mut b)
+        2 => e.view_pattern(mut b)
+        3 => e.view_sound(mut b)
+        4 => e.view_loops(mut b)
+        _ => {}
+    }
+    b
+}
+
+fn Engine.view_transport(e: Engine, mut b: std.bytes.Bytes) {
+    button(mut b, "play", "4,${1 - flag(e.playing)}", .Some(e.playing), if e.playing { "Stop" } else { "Play" })
+    button(mut b, "rec", "5,${1 - flag(e.rec)}", .Some(e.rec), "Overdub")
+    button(mut b, "", "9,${1 - flag(e.click)}", .Some(e.click), "Click")
+    b.push_str("<button data-c=\"11\"${if e.past.is_empty() { " disabled" } else { "" }}>Undo</button>")
+    slider(mut b, "bpm", "Tempo", "6", 50, 200, e.bpm, "")
+    slider(mut b, "swing", "Swing", "7", 0, 100, e.swing, "%")
+    slider(mut b, "master", "Volume", "24", 0, 100, e.master, "")
+}
+
+fn Engine.view_pads(e: Engine, mut b: std.bytes.Bytes) {
+    for row in 0..4u64 {
+        for col in 0..4u64 {
+            let i = (3 - row) * 4 + col
+            if e.keys {
+                let n = SCALE[i]
+                let mark = if n > 0 { "+$n" } else if n == 0 { "Root" } else { "$n" }
+                b.push_str("<button class=\"pad note\" data-pad=\"$i\" data-hit=\"${e.sel},$n\">")
+                b.push_str("<b>$mark</b><kbd>${KEYS[i]}</kbd></button>")
+                continue
+            }
+            let empty = e.pads[i].data.len() < 2
+            let class = if empty { "pad empty" } else if i < 8 { "pad low" } else { "pad" }
+            b.push_str("<button class=\"$class\" data-pad=\"$i\"")
+            if empty { b.push_str(" data-empty") } else { b.push_str(" data-hit=\"$i,0\"") }
+            if i == e.sel { b.push_str(" aria-current=\"true\"") }
+            if e.pads[i].k.mute != 0 { b.push_str(" data-mute") }
+            b.push_str("><b>${if empty { "Tap to record" } else { safe(e.pads[i].name) }}</b>")
+            b.push_str("<kbd>${KEYS[i]}</kbd></button>")
+        }
+    }
+}
+
+fn Engine.view_pattern(e: Engine, mut b: std.bytes.Bytes) {
+    let n = e.length()
+    b.push_str("<div class=\"head\"><h2>Pattern</h2><div class=\"seg\" role=\"group\" aria-label=\"Length\">")
+    for x in [1i64, 2, 4] {
+        button(mut b, "", "8,$x", .Some(e.bars == x), if x == 1 { "1 bar" } else { "$x bars" })
+    }
+    b.push_str("</div><div class=\"seg\" role=\"group\" aria-label=\"Snap taps to\">")
+    button(mut b, "", "10,0", .Some(e.quant == 1), "Free")
+    button(mut b, "", "10,1", .Some(e.quant == STEP), "Snap 1/16")
+    button(mut b, "", "10,2", .Some(e.quant == STEP * 2), "Snap 1/8")
+    b.push_str("</div></div><div class=\"lanes\" style=\"--bars:${e.bars}\">")
+    let any = false
+    for i in 0..PADS {
+        if e.pads[i].data.len() < 2 { continue }
+        any = true
+        b.push_str("<button class=\"lane\" data-c=\"14,$i\"")
+        if i == e.sel { b.push_str(" aria-current=\"true\"") }
+        b.push_str("><span>${safe(e.pads[i].name)}</span><i>")
+        for v in e.events {
+            if v.pad == i && v.tick < n {
+                b.push_str("<u style=\"left:${v.tick * 1000 / n / 10}.${v.tick * 1000 / n % 10}%\"></u>")
+            }
+        }
+        b.push_str("</i></button>")
+    }
+    if !any { b.push_str("<p>No sounds yet. Tap a pad to record one.</p>") }
+    b.push_str("<div class=\"head-line\" id=\"line\"></div></div>")
+    if e.pads[e.sel].data.len() < 2 { return }
+
+    b.push_str("<div class=\"head\"><h3>Steps for ${safe(e.pads[e.sel].name)}</h3>")
+    if e.bars > 1 {
+        b.push_str("<div class=\"seg\" role=\"group\" aria-label=\"Bar\">")
+        for x in 0..e.bars { button(mut b, "", "15,$x", .Some(e.view_bar == x), "Bar ${x + 1}") }
+        b.push_str("</div>")
+    }
+    b.push_str("</div><div class=\"steps\">")
+    for s in 0..16i64 {
+        let step = e.view_bar * 16 + s
+        let hit = e.events.any { v => v.pad == e.sel && v.tick / STEP == step }
+        b.push_str("<button data-c=\"3,${e.sel},$step\" data-step=\"$step\" aria-pressed=\"${on(hit)}\" ")
+        b.push_str("aria-label=\"Step ${s + 1}\">${if s % 4 == 0 { "${s / 4 + 1}" } else { "" }}</button>")
+    }
+    b.push_str("</div><div class=\"row\">")
+    button(mut b, "", "25,${e.sel}", .None, "Clear these steps")
+    button(mut b, "", "12", .None, "Clear whole pattern")
+    b.push_str("</div>")
+}
+
+fn Engine.view_sound(e: Engine, mut b: std.bytes.Bytes) {
+    let i = e.sel
+    let k = e.pads[i].k
+    let n = e.pads[i].data.len()
+    if n < 2 {
+        b.push_str("<div class=\"head\"><h2>Sound</h2></div><p>This pad is empty.</p><div class=\"row\">")
+        b.push_str("<button class=\"rec\" data-do=\"mic\">Record with the mic</button>")
+        b.push_str("<button data-do=\"file\">Use a sound file</button></div>")
+        return
+    }
+    b.push_str("<div class=\"head\"><h2>Sound</h2><input id=\"name\" maxlength=\"24\" aria-label=\"Name\" ")
+    b.push_str("autocomplete=\"off\" value=\"${safe(e.pads[i].name)}\"></div>")
+    b.push_str("<svg class=\"wave\" viewBox=\"0 0 1000 100\" preserveAspectRatio=\"none\" role=\"img\" ")
+    b.push_str("aria-label=\"Shape of the sound\"><path d=\"")
+    let d = e.pads[i].data.view_of()
+    for c in 0..200u64 {
+        let lo = c * n / 200
+        let hi = std.num.max<u64>((c + 1) * n / 200, lo + 1)
+        let top: f32 = 0.0
+        let j = lo
+        let hop = std.num.max<u64>((hi - lo) / 40, 1)
+        while j < hi && j < n { top = std.f32.max(top, std.f32.abs(d[j])); j += hop }
+        let h = std.num.max<i32>((top * 48.0).to_i32(), 1)
+        b.push_str("M${c * 5 + 2} ${50 - h}v${h * 2}")
+    }
+    b.push_str("\"/><rect id=\"cut-a\" width=\"${k.from}\" height=\"100\"/>")
+    b.push_str("<rect id=\"cut-b\" x=\"${k.to}\" width=\"${1000 - k.to}\" height=\"100\"/></svg>")
+    b.push_str("<div class=\"knobs\">")
+    slider(mut b, "k-from", "Start", "13,$i,2", 0, 1000, k.from, "")
+    slider(mut b, "k-to", "End", "13,$i,3", 0, 1000, k.to, "")
+    slider(mut b, "k-vol", "Volume", "13,$i,0", 0, 100, k.vol, "")
+    slider(mut b, "k-pitch", "Pitch", "13,$i,1", -24, 24, k.pitch, "")
+    slider(mut b, "k-tone", "Tone (dark to thin)", "13,$i,5", -100, 100, k.tone, "")
+    slider(mut b, "k-echo", "Echo", "13,$i,4", 0, 100, k.echo, "")
+    b.push_str("</div><div class=\"row\">")
+    button(mut b, "", "16,${1 - flag(e.keys)}", .Some(e.keys), "Play as notes")
+    button(mut b, "", "13,$i,6,${1 - k.reverse}", .Some(k.reverse != 0), "Backwards")
+    button(mut b, "", "13,$i,7,${1 - k.mute}", .Some(k.mute != 0), "Mute")
+    b.push_str("<button data-do=\"mic\">Record over</button><button data-do=\"file\">Use a file</button>")
+    button(mut b, "", "17,$i", .None, "Empty this pad")
+    b.push_str("</div>")
+}
+
+fn Engine.view_loops(e: Engine, mut b: std.bytes.Bytes) {
+    b.push_str("<div class=\"head\"><h2>Loops</h2><p>Sing or play over the beat. A take lasts ")
+    b.push_str("${if e.bars == 1 { "1 bar" } else { "${e.bars} bars" }}, then repeats. Wear headphones, or the mic will hear the beat too.</p></div>")
+    for i in 0..LOOPS {
+        let s = e.shown[i]
+        let full = e.loops[i].data.len() > 1
+        b.push_str("<div class=\"loop\" data-state=\"$s\"><b>Loop ${i + 1}</b>")
+        if s == 1 || s == 2 {
+            b.push_str("<span>${if s == 1 { "Waiting for the first beat" } else { "Recording" }}</span>")
+            b.push_str("<i class=\"bar\"><u id=\"take\"></u></i>")
+            button(mut b, "", "18,-1", .None, "Cancel")
+        } else if full {
+            let l = e.loops[i].bars
+            b.push_str("<span>${if l == 1 { "1 bar" } else { "$l bars" }}</span>")
+            slider(mut b, "loop-$i", "Volume", "19,$i", 0, 100, e.loops[i].vol, "")
+            button(mut b, "", "21,$i,${1 - flag(e.loops[i].mute)}", .Some(e.loops[i].mute), "Mute")
+            b.push_str("<button data-do=\"loop\" data-i=\"$i\">Record over</button>")
+            button(mut b, "", "20,$i", .None, "Delete")
+        } else {
+            b.push_str("<span>Empty</span><button class=\"rec\" data-do=\"loop\" data-i=\"$i\">Record</button>")
+        }
+        b.push_str("</div>")
+    }
+}

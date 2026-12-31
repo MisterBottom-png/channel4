@@ -1,0 +1,33 @@
+# Blood beat pad
+
+A sampler, step sequencer and live looper for the browser, written in [Blood](https://blood-lang.org/).
+Record a sound onto a pad, tap pads to play them, overdub a pattern, layer mic loops, and save the
+track as a WAV file.
+
+## Run it
+
+`web/` is the finished page. Serve it and open the address it prints:
+
+```sh
+python3 -m http.server -d web 8000   # then open http://localhost:8000
+```
+
+The mic needs `localhost` or an `https://` address.
+
+## Change it
+
+Install Blood 0.0.27 and `wasm-ld` (part of LLVM's `lld`), then run `./build.sh`. It checks, tests
+and rebuilds `web/pad.wasm`.
+
+| File | Holds |
+|---|---|
+| `src/engine.blood` | clock, pads, mic loops, echo, output |
+| `src/kit.blood` | the starter drum sounds and beat |
+| `src/ops.blood` | what each button and slider does; trimming a recording |
+| `src/project.blood` | project files and the WAV writer |
+| `src/view.blood` | the page's controls, as HTML |
+| `src/main.blood` | the functions the browser calls |
+| `web/rig.js`, `web/app.js` | taps, mic, speakers and files, which browsers only give to JavaScript |
+
+The page holds one copy of the engine, and the audio thread holds another. Every change goes to the
+page's copy first and then to the audio thread as the same numbered op, so both stay equal.

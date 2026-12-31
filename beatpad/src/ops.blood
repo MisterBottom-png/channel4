@@ -1,0 +1,111 @@
+/// Every button, slider and key ends up here as a number and up to three values. The page's own
+/// copy of the engine and the one on the audio thread both get the same ops in the same order.
+namespace beatpad
+
+fn within(x: i32, lo: i32, hi: i32) -> i32 { std.num.clamp<i32>(x, lo, hi) }
+
+fn index(x: i32, n: u64) -> u64 { std.num.clamp<i32>(x, 0, n.to_i32() - 1).to_u64() }
+
+pub fn Engine.op(mut e: Engine, op: u32, a: i32, b: i32, c: i32) {
+    match op {
+        1 => e.tap(index(a, PADS), within(b, -48, 48))
+        2 => {
+            let who = std.num.max<i32>(b, 0)
+            let tick = std.num.max<i32>(a, 0).to_i64()
+            e.add_live(tick, index(who / 256, PADS), within(who % 256 - 64, -48, 48), c)
+        }
+        3 => e.toggle_step(index(a, PADS), within(b, 0, 63).to_i64())
+        4 => e.play(a)
+        5 => { e.rec = a != 0; e.live_cycle = -1 }
+        6 => e.bpm = within(a, 50, 200)
+        7 => e.swing = within(a, 0, 100)
+        8 => {
+            // Loop takes are cut to the pattern, so its length stays put while one is running.
+            if e.take_on < 0 {
+                e.bars = if a >= 4 { 4 } else if a >= 2 { 2 } else { 1 }
+                e.view_bar = std.num.min<i64>(e.view_bar, e.bars - 1)
+                e.cycle = -1
+            }
+        }
+        9 => e.click = a != 0
+        10 => e.quant = if a == 0 { 1 } else if a == 2 { STEP * 2 } else { STEP }
+        11 => e.undo()
+        12 => { e.remember_events(); e.events.clear(); e.live_cycle = -1 }
+        13 => e.turn(index(a, PADS), b, c)
+        14 => e.sel = index(a, PADS)
+        15 => e.view_bar = std.num.clamp<i64>(a.to_i64(), 0, e.bars - 1)
+        16 => e.keys = a != 0 && e.pads[e.sel].data.len() > 1
+        17 => { e.set_pad(index(a, PADS), Pad.empty()); e.keys = false }
+        18 => {
+            if a < 0 { e.armed = -1; e.take_on = -1 } else if e.take_on < 0 {
+                e.armed = index(a, LOOPS).to_i32()
+            }
+        }
+        19 => e.loops[index(a, LOOPS)].vol = within(b, 0, 100)
+        20 => e.set_loop(index(a, LOOPS), Loop.empty())
+        21 => e.loops[index(a, LOOPS)].mute = b != 0
+        22 => e.start_pad_rec(index(a, PADS).to_i32())
+        23 => e.stop_pad_rec()
+        24 => e.master = within(a, 0, 100)
+        25 => {
+            let pad = index(a, PADS)
+            e.remember_events()
+            e.live_cycle = -1
+            e.events.retain { x => x.pad != pad }
+        }
+        26 => {
+            e.lag_out = within(a, 0, 96000).to_i64()
+            e.lag_mic = within(b, 0, 96000).to_i64()
+        }
+        27 => e.pad_rec = -1
+        28 => e.shown[index(a, LOOPS)] = b
+        29 => { e.playing = a != 0 }
+        _ => {}
+    }
+}
+
+/// Set one knob of a pad.
+fn Engine.turn(mut e: Engine, pad: u64, what: i32, x: i32) {
+    let k = e.pads[pad].k
+    match what {
+        0 => k.vol = within(x, 0, 100)
+        1 => k.pitch = within(x, -24, 24)
+        2 => k.from = within(x, 0, k.to - 10)
+        3 => k.to = within(x, k.from + 10, 1000)
+        4 => k.echo = within(x, 0, 100)
+        5 => k.tone = within(x, -100, 100)
+        6 => k.reverse = within(x, 0, 1)
+        7 => { k.mute = within(x, 0, 1); if k.mute != 0 { e.hush(pad) } }
+        _ => {}
+    }
+    e.pads[pad].k = k
+}
+
+/// Turn a raw recording into a pad: cut the quiet at both ends and bring it up to level.
+/// Returns false, and leaves the pad alone, when there is nothing to hear.
+pub fn Engine.sample(mut e: Engine, pad: u64, rate: f32, raw: [f32], name: str) -> bool {
+    let top: f32 = 0.0
+    for x in raw { top = std.f32.max(top, std.f32.abs(x)) }
+    if top < 0.004 || rate < 3000.0 || rate > 400000.0 { return false }
+    let floor = top * 0.05
+    let n = raw.len()
+    let a: u64 = 0
+    while a < n && std.f32.abs(raw[a]) < floor { a += 1 }
+    let b = n
+    while b > a && std.f32.abs(raw[b - 1]) < floor { b -= 1 }
+    let lead = (rate * 0.004).to_u64()
+    let tail = (rate * 0.06).to_u64()
+    a = if a > lead { a - lead } else { 0 }
+    b = std.num.min<u64>(b + tail, n)
+    if b - a < 64 { return false }
+    let data = raw[a..b].to_vec()
+    soften(mut data, 96)
+    level(mut data)
+    let label = name.clone()
+    if label.is_empty() {
+        e.made += 1
+        label = "Sound ${e.made}"
+    }
+    e.set_pad(pad, Pad { name: move label, data: move data, rate, k: Knobs {} })
+    true
+}

@@ -1,0 +1,9 @@
+/// Beat pad: a sampler, step sequencer and live looper that runs in the browser as WebAssembly.
+Package {
+    name: "beatpad"
+    src: "src"
+    entry: "beatpad.root"
+    caps: []
+    test_caps: []
+    ffi: Ffi { symbols: ["bp_*"] }
+}

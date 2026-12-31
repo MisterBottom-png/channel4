@@ -1,0 +1,244 @@
+namespace beatpad
+
+fn run(mut e: Engine, frames: u64) -> f32 {
+    let l: [f32; 128] = [0.0f32; 128]
+    let r: [f32; 128] = [0.0f32; 128]
+    let top: f32 = 0.0
+    let left = frames
+    while left > 0 {
+        let n = std.num.min<u64>(left, 128)
+        e.render([], mut l[0..n], mut r[0..n])
+        for i in 0..n { top = std.f32.max(top, std.f32.abs(l[i])) }
+        left -= n
+    }
+    top
+}
+
+/// Render `frames` with a steady microphone signal.
+fn run_mic(mut e: Engine, frames: u64) {
+    let l: [f32; 128] = [0.0f32; 128]
+    let r: [f32; 128] = [0.0f32; 128]
+    let mic: [f32; 128] = [0.25f32; 128]
+    for _ in 0..frames / 128 { e.render(mic, mut l, mut r) }
+}
+
+fn kit() -> Engine {
+    let e = Engine.new(48000.0)
+    e.starter(false)
+    e.op(6, 120, 0, 0)
+    e.op(7, 0, 0, 0)
+    e.op(8, 1, 0, 0)
+    e
+}
+
+test "every starter sound is loud, clean and ends" {
+    let e = kit()
+    for i in 0..8i32 {
+        e.op(1, i, 0, 0)
+        let top = run(mut e, 48000)
+        assert top > 0.1
+        assert top <= 1.0
+        assert run(mut e, 48000 * 4) < 1.1
+    }
+    let _ = run(mut e, 48000 * 8)
+    assert run(mut e, 4800) < 0.001
+}
+
+test "silence stays silent" {
+    let e = Engine.new(48000.0)
+    e.op(4, 1, 0, 0)
+    assert run(mut e, 96000) == 0.0
+}
+
+test "a step plays on its beat, not before" {
+    let e = kit()
+    e.op(3, 0, 4, 0)
+    e.op(4, 1, 0, 0)
+    // At 120 beats a minute the second beat is 24000 frames in.
+    assert run(mut e, 23900) == 0.0
+    assert run(mut e, 2000) > 0.1
+}
+
+test "the pattern repeats" {
+    let e = kit()
+    e.op(3, 2, 0, 0)
+    e.op(4, 1, 0, 0)
+    let _ = run(mut e, 90000)
+    assert run(mut e, 5000) < 0.001
+    assert run(mut e, 3000) > 0.1
+}
+
+test "swing delays only every second step" {
+    assert swung(0, 100) == 0
+    assert swung(24, 100) == 36
+    assert swung(48, 100) == 48
+    assert swung(24, 0) == 24
+}
+
+test "an overdubbed tap snaps, and is not heard twice" {
+    let e = kit()
+    e.op(5, 1, 0, 0)
+    e.op(4, 1, 0, 0)
+    e.op(5, 1, 0, 0)
+    let _ = run(mut e, 5000) // 20 ticks in: nearest step is 24
+    e.op(1, 2, 0, 0)
+    assert e.notes.len() == 1
+    let m = e.notes[0]
+    assert m.a == 24
+    e.op(2, m.a, m.b, m.c)
+    assert e.events.len() == 1
+    assert e.events[0].skip
+    e.hits = 0
+    let _ = run(mut e, 3000)
+    assert e.hits == 0
+    let _ = run(mut e, 96000)
+    assert e.hits == 4
+}
+
+test "undo removes one pass, then the pass before it" {
+    let e = kit()
+    e.op(2, 0, 64, 0)
+    e.op(2, 24, 64, 0)
+    e.op(2, 48, 64, 1)
+    assert e.events.len() == 3
+    e.op(11, 0, 0, 0)
+    assert e.events.len() == 2
+    e.op(11, 0, 0, 0)
+    assert e.events.is_empty()
+    e.op(11, 0, 0, 0)
+    assert e.events.is_empty()
+}
+
+test "emptying a pad can be undone" {
+    let e = kit()
+    e.op(17, 0, 0, 0)
+    assert e.pads[0].data.is_empty()
+    e.op(11, 0, 0, 0)
+    assert e.pads[0].data.len() > 1000
+    assert e.pads[0].name == "Kick"
+}
+
+test "a recording is trimmed and made loud" {
+    let e = Engine.new(48000.0)
+    let raw: Vec<f32> = Vec.filled(48000, 0.0f32)
+    for i in 20000..24000u64 { raw[i] = 0.1 * std.f32.sin(i.to_f32() * 0.05) }
+    assert e.sample(8, 48000.0, raw.view_of(), "")
+    let n = e.pads[8].data.len()
+    assert n > 4000 && n < 8000
+    let top: f32 = 0.0
+    for x in e.pads[8].data { top = std.f32.max(top, x) }
+    assert top > 0.85 && top < 0.92
+    assert e.pads[8].name == "Sound 1"
+}
+
+test "a silent recording leaves the pad alone" {
+    let e = kit()
+    let raw: Vec<f32> = Vec.filled(48000, 0.0001f32)
+    assert !e.sample(0, 48000.0, raw.view_of(), "")
+    assert e.pads[0].name == "Kick"
+}
+
+test "a pad recording stops by itself after ten seconds" {
+    let e = Engine.new(8000.0)
+    e.op(22, 8, 0, 0)
+    run_mic(mut e, 100000)
+    assert e.pad_rec == -1
+    assert e.tape.len() == 80000
+    assert e.notes[0].kind == 2
+}
+
+test "a loop take waits for the bar, lasts exactly one pattern and then plays" {
+    let e = kit()
+    e.op(26, 1000, 2000, 0)
+    e.op(18, 1, 0, 0)
+    e.op(4, 2, 0, 0)
+    run_mic(mut e, 95872) // still counting in
+    assert e.take_on == -1 && e.armed == 1
+    run_mic(mut e, 256)
+    assert e.take_on == 1 && e.armed == -1
+    run_mic(mut e, 98432)
+    assert e.take_on == -1
+    assert e.loops[1].data.len() == 96000
+    assert e.loops[1].data[50000] == 0.25
+    e.op(4, 0, 0, 0)
+    let _ = run(mut e, 4800)
+    e.op(4, 1, 0, 0)
+    assert run(mut e, 48000) > 0.1
+}
+
+test "stop during a take keeps the loop that was there" {
+    let e = kit()
+    e.set_loop(0, Loop { data: Vec.filled(500, 0.5f32), bars: 1, vol: 90, mute: false })
+    e.op(18, 0, 0, 0)
+    e.op(4, 1, 0, 0)
+    run_mic(mut e, 1280)
+    assert e.take_on == 0
+    e.op(4, 0, 0, 0)
+    run_mic(mut e, 1280)
+    assert e.loops[0].data.len() == 500
+}
+
+test "a project survives saving and opening" {
+    let e = Engine.new(48000.0)
+    e.starter(true)
+    e.op(13, 1, 1, -7)
+    e.op(13, 1, 2, 100)
+    e.set_loop(2, Loop { data: Vec.filled(500, 0.5f32), bars: 2, vol: 33, mute: true })
+    let b = e.save()
+    let f = open_project(b.view_of(), 44100.0)?
+    assert f.events.len() == e.events.len()
+    assert f.pads[1].k.pitch == -7
+    assert f.pads[1].k.from == 100
+    assert f.pads[7].name == "Chord"
+    assert f.pads[0].data.len() == e.pads[0].data.len()
+    assert f.loops[2].vol == 33 && f.loops[2].mute && f.loops[2].bars == 2
+    assert f.save().view_of() == b.view_of()
+}
+
+test "a damaged project is refused, never a crash" (seed: u64, mut random: std.Tape) {
+    let e = Engine.new(8000.0)
+    e.set_pad(0, Pad { name: "x", data: Vec.filled(40, 0.5f32), rate: 8000.0, k: Knobs {} })
+    let b = std.bytes.Bytes.into_vec(e.save())
+    let cut = random.pick(b.len())
+    assert (try open_project(b[0..cut], 8000.0)) is .Err(_)
+    let at = random.pick(b.len())
+    b[at] = random.pick(256).to_u8()
+    if (try open_project(b.view_of(), 8000.0)) is .Ok(f) {
+        let g = f.save()
+        assert g.len() > 0
+    }
+}
+
+test "the WAV has the right size, header and sound" {
+    let e = kit()
+    e.op(3, 0, 0, 0)
+    let w = std.bytes.Bytes.into_vec(e.wav(2)?)
+    // Two bars of two seconds, plus a two second tail.
+    assert w.len() == 44 + 6 * 48000 * 4
+    assert w[0..4] == b"RIFF"
+    assert w[8..16] == b"WAVEfmt "
+    let loud = false
+    for i in 44..20000u64 { if w[i] != 0 { loud = true } }
+    assert loud
+}
+
+test "names are escaped in the page" {
+    let e = kit()
+    e.pads[0].name = "<b>\"&"
+    let page = e.view(1).to_str()?
+    assert page.contains("&lt;b&gt;&quot;&amp;")
+    assert !page.contains("<b><b>")
+}
+
+test "any mix of ops keeps the engine alive" (seed: u64, mut random: std.Tape) {
+    let e = Engine.new(8000.0)
+    e.pads[0] = Pad { name: "x", data: Vec.filled(4000, 0.5f32), rate: 8000.0, k: Knobs {} }
+    for _ in 0..random.pick(40) {
+        let a = random.pick(70).to_i32() - 5
+        let b = random.pick(1200).to_i32() - 100
+        let c = random.pick(1200).to_i32() - 100
+        e.op(random.pick(30).to_u32(), a, b, c)
+        run_mic(mut e, 1024)
+        for part in 0..5u32 { assert e.view(part).len() < 200000 }
+    }
+}

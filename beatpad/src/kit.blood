@@ -1,0 +1,94 @@
+/// The starter sounds, made from nothing but sines and noise, and the beat that opens with them.
+namespace beatpad
+
+const KIT_RATE: f32 = 48000.0
+
+struct Hiss { s: u32 }
+
+@overflow(wrap)
+fn Hiss.next(mut h: Hiss) -> f32 {
+    h.s = h.s ^ (h.s << 13)
+    h.s = h.s ^ (h.s >> 17)
+    h.s = h.s ^ (h.s << 5)
+    (h.s % 65536).to_f32() / 32768.0 - 1.0
+}
+
+fn decay(t: f32, len: f32) -> f32 { std.f32.exp(-t / len) }
+
+/// `f` gets the time in seconds and a fresh noise sample.
+fn draw(seconds: f32, f: (f32, f32) -> f32) -> Vec<f32> {
+    let n = (seconds * KIT_RATE).to_u64()
+    let out: Vec<f32> = Vec.with_capacity(n)
+    let h = Hiss { s: 0x2bad_b10d }
+    for i in 0..n { out.push(f(i.to_f32() / KIT_RATE, h.next())) }
+    soften(mut out, 48)
+    level(mut out)
+    out
+}
+
+/// Bring the loudest point to 0.9.
+pub fn level(mut d: Vec<f32>) {
+    let top: f32 = 0.0
+    for x in d { top = std.f32.max(top, std.f32.abs(x)) }
+    if top < 0.0005 { return }
+    for i in 0..d.len() { d[i] = d[i] * 0.9 / top }
+}
+
+const TAU: f32 = 6.2831853
+
+fn kit_sound(i: u64) -> Vec<f32> {
+    match i {
+        0 => draw(0.45) { t, n =>
+            std.f32.tanh(2.0 * std.f32.sin(TAU * (48.0 * t + 6.5 * (1.0 - decay(t, 0.03))))) * decay(t, 0.16) + n * 0.15 * decay(t, 0.004)
+        }
+        1 => draw(0.3) { t, n =>
+            std.f32.sin(TAU * (185.0 * t + 1.2 * (1.0 - decay(t, 0.02)))) * 0.7 * decay(t, 0.06) + n * 0.7 * decay(t, 0.075)
+        }
+        2 => draw(0.09) { t, n =>
+            (n + std.f32.signum(std.f32.sin(TAU * 7340.0 * t)) * 0.7 + std.f32.signum(std.f32.sin(TAU * 5210.0 * t)) * 0.6) * decay(t, 0.018)
+        }
+        3 => draw(0.4) { t, n =>
+            (n + std.f32.signum(std.f32.sin(TAU * 7340.0 * t)) * 0.7 + std.f32.signum(std.f32.sin(TAU * 5210.0 * t)) * 0.6) * decay(t, 0.11)
+        }
+        4 => draw(0.3) { t, n =>
+            let a = decay(t, 0.006)
+            let b = if t > 0.012 { decay(t - 0.012, 0.006) } else { 0.0 }
+            let c = if t > 0.025 { decay(t - 0.025, 0.07) } else { 0.0 }
+            n * (a + b + c)
+        }
+        5 => draw(0.4) { t, n =>
+            std.f32.sin(TAU * (92.0 * t + 2.2 * (1.0 - decay(t, 0.05)))) * decay(t, 0.13) + n * 0.05 * decay(t, 0.01)
+        }
+        6 => draw(0.6) { t, _n =>
+            let p = TAU * 55.0 * t
+            std.f32.tanh(1.8 * (std.f32.sin(p) + 0.4 * std.f32.sin(2.0 * p) * decay(t, 0.1))) * decay(t, 0.28)
+        }
+        _ => draw(0.9) { t, _n =>
+            let p = TAU * 220.0 * t
+            (std.f32.sin(p + 2.0 * decay(t, 0.12) * std.f32.sin(p * 2.0)) + 0.6 * std.f32.sin(p * 1.189207)
+                + 0.5 * std.f32.sin(p * 1.498307)) * decay(t, 0.26)
+        }
+    }
+}
+
+const KIT_NAMES: [str; 8] = ["Kick", "Snare", "Hat", "Open hat", "Clap", "Tom", "Bass", "Chord"]
+
+/// Fill the lower two rows with the kit and lay down a beat. The upper two rows stay free.
+pub fn Engine.starter(mut e: Engine, with_beat: bool) {
+    for i in 0..8u64 {
+        let k = Knobs {}
+        if i == 2 || i == 3 { k.vol = 55 }
+        if i == 7 { k.vol = 60; k.echo = 35 }
+        e.pads[i] = Pad { name: KIT_NAMES[i].clone(), data: kit_sound(i), rate: KIT_RATE, k }
+    }
+    if !with_beat { return }
+    let hits: [(i64, u64, i32); 27] = [
+        (0, 0, 0), (7, 0, 0), (10, 0, 0), (16, 0, 0), (23, 0, 0), (26, 0, 0), (29, 0, 0),
+        (4, 1, 0), (12, 1, 0), (20, 1, 0), (28, 1, 0), (28, 4, 0),
+        (0, 2, 0), (2, 2, 0), (4, 2, 0), (6, 2, 0), (8, 2, 0), (12, 2, 0), (14, 3, 0),
+        (0, 6, 0), (3, 6, 0), (10, 6, 3), (16, 6, 0), (19, 6, 0), (26, 6, -2),
+        (6, 7, 0), (22, 7, -2),
+    ]
+    for h in hits { e.add_event(Ev { tick: h.0 * STEP, pad: h.1, note: h.2, skip: false }) }
+    for s in 8..15i64 { e.add_event(Ev { tick: (s * 2) * STEP, pad: 2, note: 0, skip: false }) }
+}
