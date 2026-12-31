@@ -8,8 +8,8 @@ import {run,stage,type Pass} from '../../../../src/music/pass.ts'
 import {clamp} from '../../../../src/math.ts'
 import {open,choose,clock} from './net.ts'
 const names:Footprint[]=['impact','strike','tick']
-export function load(file:Uint8Array){
- const model=open(file)
+export function load(file:Uint8Array,limit?:number){
+ const model=open(file,limit)
  function* steps(left:Float32Array,right=left):Pass<Transient[]>{
   const {pcm,air}=collectInput(left,right),duration=pcm.length/12000
   const list=yield* stage(transientSteps(pcm,12000,air),0,.4)

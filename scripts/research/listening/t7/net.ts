@@ -32,8 +32,9 @@ function reader(data:Uint8Array){
  }}
 }
 export type Model=ReturnType<typeof open>
-export function open(file:Uint8Array){
- ensure(file.length>40&&file.length<=LIMIT)
+/** A larger limit exists only for ablation files, never for the candidate. */
+export function open(file:Uint8Array,limit=LIMIT){
+ ensure(file.length>40&&file.length<=limit)
  const body=file.subarray(0,-8),mark=sha256(body)
  ensure(file.subarray(-8).every((v,i)=>v===mark[i])&&body[0]===84&&body[1]===55&&body[2]===1)
  const [np,c0,c1,c2,h,g,nb,floor,reach]=body.subarray(3,12)

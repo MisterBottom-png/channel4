@@ -5,16 +5,16 @@ torch.set_flush_denormal(True)
 sys.path.insert(0,os.path.dirname(__file__))
 from net import Net,step as grid
 from export import layers
-root,name=sys.argv[1:3];A=dict(c=[8,14,16],h=20,g=14,outs=3,steps=3000,batch=24,frames=800,lr=4e-3,bits=0,seed=1,threads=2,mix=.5,neuro=.09,empty=.08,probe=.33,pos=1.,focal=0.,init=None,zero=None,drop=.0,wd=0.,pack='pack',planes=2,rate=0.,eq=0.,skip=None,files='')
+root,name=sys.argv[1:3];A=dict(c=[8,14,16],h=20,g=14,outs=3,steps=3000,batch=24,frames=800,lr=4e-3,bits=0,seed=1,threads=2,mix=.5,neuro=.09,empty=.08,probe=.33,pos=1.,focal=0.,init=None,zero=None,drop=.0,wd=0.,pack='pack',planes=2,rate=0.,eq=0.,skip=None,files='',calm=0.,teach='')
 A.update(json.loads(sys.argv[3]) if len(sys.argv)>3 else {});torch.set_num_threads(A['threads']);torch.manual_seed(A['seed']);rng=np.random.default_rng(A['seed'])
 os.makedirs(root+'/runs',exist_ok=True)
-groups={'mix':[],'empty':[],'neuro':[],'probe':[]};X=[];Y=[]
+groups={'mix':[],'empty':[],'neuro':[],'probe':[],'calm':[]};X=[];Y=[]
 for f in sorted(glob.glob(root+'/'+A['pack']+'/*train*.x')):
     if A['files'] and os.path.basename(f).startswith('mix') and not any(f'train-{p}-' in f for p in A['files']):continue
     b=f[:-2];i=len(X);X.append(np.memmap(f,'i1','r').reshape(-1,A['planes'],40));Y.append(np.memmap(b+'.y','i1','r').reshape(-1,3))
     for m in json.load(open(f'{root}/feat/{os.path.basename(b)}.json')):
         if A['skip']==m['mode']:continue
-        g='empty' if m['set']=='drumless' or m['mode']=='bed' else 'neuro' if m['set'].startswith('neuro') else 'probe' if m['set'].startswith('probe') else 'mix';groups[g].append((i,m['at'],m['n']))
+        g='empty' if m['set']=='drumless' or m['mode']=='bed' else 'neuro' if m['set'].startswith('neuro') else ('calm' if A['calm'] and not m['truth'] else 'probe') if m['set'].startswith('probe') else 'mix';groups[g].append((i,m['at'],m['n']))
 W={g:np.array([r[2] for r in v],'f8')/sum(r[2] for r in v) for g,v in groups.items() if v};names=list(W);share=np.array([A[g] for g in names]);share/=share.sum();L=A['frames']
 print(name,A,{g:round(sum(r[2] for r in v)/360000,2) for g,v in groups.items()},flush=True)
 def batch():
@@ -36,11 +36,19 @@ if A['init']:net.load_state_dict(torch.load(f"{root}/runs/{A['init']}.pt")['stat
 print(net.count(),flush=True)
 opt=torch.optim.AdamW(net.parameters(),lr=A['lr'],weight_decay=A['wd'],betas=(.9,.98))
 warm=max(50,A['steps']//20);sched=torch.optim.lr_scheduler.LambdaLR(opt,lambda s:min(1,(s+1)/warm)*(.02+.98*.5*(1+math.cos(math.pi*min(1,s/A['steps'])))))
+# Own earlier arms as teachers. Their averaged posterior replaces half of each
+# label and all of the ignored frames next to a hit.
+teachers=[]
+for n in filter(None,A['teach'].split(',')):
+    d=torch.load(f'{root}/runs/{n}.pt');q=Net(**d['cfg']);q.load_state_dict(d['state']);q.bits(d['args']['bits']);q.eval();teachers.append(q)
 off=3-A['outs'];t0=time.time();run=0;net.train()
 qat=A['bits'];start=0 if A['init'] else int(A['steps']*.55)
 for step in range(A['steps']):
     if qat and step==start:net.bits(qat)
     x,y=batch();y=y[...,off:];z=net(x);w=(y>=0).float();t=y.clamp_min(0)
+    if teachers:
+        with torch.no_grad():p=torch.stack([torch.sigmoid(q(x)) for q in teachers]).mean(0)
+        full=(x[:,:,0].abs().sum(-1)>0).float()[...,None].expand_as(w);t=torch.where(w>0,.5*t+.5*p,p);w=full
     l=F.binary_cross_entropy_with_logits(z,t,reduction='none')*(1+(A['pos']-1)*t)
     if A['focal']:l=l*(t+(1-2*t)*torch.sigmoid(z)).abs()**A['focal']*2**A['focal']
     loss=(l*w).sum()/w.sum();shown=loss.item()

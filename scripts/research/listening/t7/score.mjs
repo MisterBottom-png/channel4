@@ -5,7 +5,7 @@ import {pair} from '../metrics.mjs'
 const [dir,out]=process.argv.slice(2),parts=ls(dir).filter(f=>/^blind-\d+\.json$/.test(f)).map(f=>JSON.parse(file(dir+'/'+f,'utf8')))
 if(new Set(parts.map(p=>p.frozen)).size!==1)throw Error('Mixed freezes')
 const rows=parts.flatMap(p=>p.rows).sort((a,b)=>a.set<b.set?-1:a.set>b.set?1:a.clip<b.clip?-1:1),arms=Object.keys(rows[0].est),names=['kick','snare','cymbal']
-const panels={mdb:['mdb'],historical:['first-reserve','broad-reserve','noise-reserve'],neurofunk:['neuro'],egmd:['egmd'],'egmd-empty':['egmd-empty']}
+const panels={mdb:['mdb'],historical:['first-reserve','broad-reserve','noise-reserve','first-validation','broad-validation','noise-validation'],neurofunk:['neuro'],egmd:['egmd'],'egmd-empty':['egmd-empty']}
 /** matched, detected, reference */
 function counts(row,arm,tol){return [0,1,2].map(k=>{
  const ref=row.truth[k],est=row.est[arm][k],m=pair(ref,est,tol).matches;let n=est.length

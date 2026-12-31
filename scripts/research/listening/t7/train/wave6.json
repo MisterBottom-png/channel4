@@ -1,0 +1,44 @@
+{
+ "fin-c": {
+  "batch": 16,
+  "frames": 600,
+  "steps": 8000,
+  "threads": 1,
+  "pack": "pack-song",
+  "mix": 0.5,
+  "neuro": 0.09,
+  "empty": 0.08,
+  "probe": 0.26,
+  "calm": 0.07,
+  "c": [
+   16,
+   28,
+   32
+  ],
+  "h": 36,
+  "g": 36,
+  "bits": 1.25,
+  "seed": 2
+ },
+ "fin-d": {
+  "batch": 16,
+  "frames": 600,
+  "steps": 8000,
+  "threads": 1,
+  "pack": "pack-song",
+  "mix": 0.5,
+  "neuro": 0.09,
+  "empty": 0.08,
+  "probe": 0.26,
+  "calm": 0.07,
+  "c": [
+   16,
+   32,
+   36
+  ],
+  "h": 44,
+  "g": 44,
+  "bits": 2.0,
+  "seed": 2
+ }
+}
