@@ -47,11 +47,12 @@ class Net(nn.Module):
         for m in (s.c1,s.c2,s.c3,s.fc,s.g):
             if m is not None:m.bits=b
         s.out.bits=out if out is not None else (min(b,.25) if b else 0)
-    def forward(s,x):
+    def body(s,x):
         # x: batch, time, planes, bands
         x=x.transpose(1,2);x=F.max_pool2d(F.relu(s.c1(x)),(1,2));x=F.max_pool2d(F.relu(s.c2(x)),(1,2));x=F.max_pool2d(F.relu(s.c3(x)),(1,2))
         x=torch.tanh(s.fc(x.transpose(1,2).flatten(2)))
-        return s.out(x if s.g is None else torch.cat([x,s.g(x)],-1))
+        return x if s.g is None else torch.cat([x,s.g(x)],-1)
+    def forward(s,x):return s.out(s.body(x))
     def count(s):
         n=0;tot={}
         for k,m in (('c1',s.c1),('c2',s.c2),('c3',s.c3),('fc',s.fc),('g',s.g),('out',s.out)):

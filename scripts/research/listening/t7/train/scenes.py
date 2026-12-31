@@ -202,7 +202,7 @@ def master(rng,x):
     if rng.random()<.6:x=squash(x,rng.uniform(.08,.5),rng.uniform(1.5,8),rng.uniform(.002,.05),rng.uniform(.00005,.0008))
     if rng.random()<.45:d=rng.uniform(1,5);x=np.tanh(d*x/(np.abs(x).max()+1e-9))
     return (x/(np.abs(x).max()+1e-9)*db(rng.uniform(-12,-.2))).astype('f4')
-def scene(rng,row,wav,mid,store,fold,wide=False):
+def scene(rng,row,wav,mid,store,fold,wide=False,perc=False):
     """One performance, one treatment. Returns waveform and [time,class,velocity]."""
     dur=float(row['duration']);L=min(dur,rng.uniform(24,42) if fold=='train' else 40.);t0=0 if dur<=L+1 else float(rng.uniform(0,dur-L));n=int(L*SR)
     mode=rng.random();real=mode<dict(train=.45,dev=.3,blind=-1)[fold]
@@ -216,22 +216,33 @@ def scene(rng,row,wav,mid,store,fold,wide=False):
     if rng.random()<.5:d=room(rng,d)
     if rng.random()<.35:d=squash(d.astype('f4')/(np.abs(d).max()+1e-9),rng.uniform(.1,.5),rng.uniform(2,8),rng.uniform(.002,.05),rng.uniform(.0001,.001))
     d=d/rms(d)
+    # Later passes add hand percussion and note the toms: drums, but none of the three.
+    more=[];o=[]
+    if perc:
+        import perc as P
+        more=[(t,3,v) for t,k,v in notes(mid,t0,t0+L,s if not real else 1.) if k[:3]=='tom' and t<L];h=np.zeros(n,'f4')
+        if rng.random()<.8:h,o=P.layer(rng,n,float(row['bpm']),(-t0)%(60/float(row['bpm'])),fold);h*=np.sort(np.abs(d))[int(.999*n)]
     # Sections without drums teach abstention inside music.
     if rng.random()<.25:
         a=int(rng.uniform(0,.7)*n);b=min(n,a+int(rng.uniform(.12,.3)*n));w=np.ones(n,'f4');w[a:b]=0;f=960;w[max(0,a-f):a]=np.linspace(1,0,min(f,a)) if a else 1;d=d*w
-        truth=[e for e in truth if not(a-f<=e[0]*SR<b)]
+        truth,more=[[e for e in q if not(a-f<=e[0]*SR<b)] for q in (truth,more)]
+    if perc:d=d+h
     k=rng.random();y=np.zeros(n,'f4');bpm=float(row['bpm'])
     if .08<k<.62 or k>.88:
         z=band(rng,n,bpm,(-t0)%(60/bpm));y+=z/rms(z) if rms(z)>1e-4 else 0
     if k>.55:
         z=store.take(rng,n);y+=z/rms(z) if rms(z)>1e-4 else 0
     if k>.08:d=d+y/max(rms(y),1e-6)*db(rng.normal(1.5 if wide else -1,5))
-    return master(rng,d),truth,dict(kit=kit,mode='real' if real else 'egmd',backing=round(k,3),style=row['style'],id=row['id'])
-def empty(rng,store):
-    n=int(rng.uniform(16,30)*SR);y=np.zeros(n,'f4');k=rng.random()
+    return master(rng,d),truth+more+o,dict(kit=kit,mode='real' if real else 'egmd',backing=round(k,3),style=row['style'],id=row['id'])
+def empty(rng,store,fold=None):
+    n=int(rng.uniform(16,30)*SR);y=np.zeros(n,'f4');k=rng.random();o=[]
     if k<.55:z=store.take(rng,n);y+=z/max(rms(z),1e-6)
     if k>.45:z=band(rng,n,rng.uniform(65,185),rng.uniform(0,.5));y+=z/max(rms(z),1e-6)
-    return master(rng,y if rms(y)>1e-5 else store.take(rng,n)),[],dict(kit='none',mode='drumless',backing=round(k,3))
+    y=y if rms(y)>1e-5 else store.take(rng,n)
+    if fold:
+        import perc as P
+        h,o=P.layer(rng,n,rng.uniform(65,185),rng.uniform(0,.5),fold);y=y+h*np.sort(np.abs(y))[int(.999*n)]*db(rng.uniform(-3,9))
+    return master(rng,y),o,dict(kit='none',mode='drumless',backing=round(k,3))
 # TEXTURE=1 repeats the same seeded scenes and stores band texture instead.
 def pack(x):return lens.texture(x).astype('f2') if os.environ.get('TEXTURE') else np.log2(lens.bands(x)+2**-20).astype('f2')
 def main():
@@ -241,8 +252,8 @@ def main():
     for i,(kind,f) in enumerate(jobs):
         if i%shards!=shard:continue
         rng=np.random.default_rng([7707,ps,i,zlib.crc32(fold.encode())])
-        if kind=='scene':x,t,m=scene(rng,json.load(open(f)),f[:-5]+'.wav',f[:-5]+'.mid',store,fold,ps>=4)
-        else:x,t,m=empty(rng,store)
+        if kind=='scene':x,t,m=scene(rng,json.load(open(f)),f[:-5]+'.wav',f[:-5]+'.mid',store,fold,4<=ps<10 or(ps>=10 and ps%2==1),ps>=10)
+        else:x,t,m=empty(rng,store,fold if ps>=10 else None)
         z=pack(x);feats.append(z);meta.append(dict(m,set='mix' if kind=='scene' else 'drumless',at=at,n=len(z),samples=len(x),truth=[[round(float(a),5),int(b),int(c)] for a,b,c in sorted(t)]));at+=len(z)
         if wave:waves.append((np.clip(x,-1,1)*32767).astype('<i2'))
     np.concatenate(feats).tofile(f'{out}/mix-{fold}-{ps}-{shard}.f16');json.dump(meta,open(f'{out}/mix-{fold}-{ps}-{shard}.json','w'))

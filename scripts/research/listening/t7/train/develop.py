@@ -2,7 +2,7 @@
 import json,glob,os,numpy as np
 from events import pick,matched,f1,clock,SEP,SLOPE,GAP
 T6CUT=None
-PANELS=('mix','drumless','neuro','probe-first','probe-broad','probe-noise','probe-rung')
+PANELS=('mix','drumless','neuro','probe-first','probe-broad','probe-noise','probe-rung','slakh','star','perc')
 # Strict decoder: no hit within `tail` steps of 5 ms before the end.
 closed=lambda c,n,tail:c[c<=2*n-tail] if tail else c
 class Dev:

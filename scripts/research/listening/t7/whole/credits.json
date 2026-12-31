@@ -1,0 +1,1204 @@
+{
+ "note": "Songs from STAR Drums (Weber, Uhle, Müller, Lang 2025, doi 10.5334/tismir.244) used to train or choose T7. Drums were replayed by that dataset; excerpts were pitched, mixed to mono and mastered here. No audio is in this repository.",
+ "training": [
+  {
+   "title": "Merit caress",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/1009354",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_50s_autumn_kit_full"
+  },
+  {
+   "title": "Store the children",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/1009355",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "stadium_kit_full"
+  },
+  {
+   "title": "Follow the Road",
+   "artist": "Josh Woodward",
+   "page": "http://www.jamendo.com/track/1035128",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "garage_kit_lite"
+  },
+  {
+   "title": "The Dreamers",
+   "artist": "Josh Woodward",
+   "page": "http://www.jamendo.com/track/1069008",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "session_kit_full"
+  },
+  {
+   "title": "Written test",
+   "artist": "Jamyspines",
+   "page": "http://www.jamendo.com/track/1082594",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_white_kit_full"
+  },
+  {
+   "title": "Derriere_la_Couleur",
+   "artist": "Gustare Suave",
+   "page": "http://www.jamendo.com/track/1082753",
+   "licence": "http://creativecommons.org/licenses/by/2.0/fr/",
+   "kit": "garage_kit_lite"
+  },
+  {
+   "title": "Detend_le_temps",
+   "artist": "Gustare Suave",
+   "page": "http://www.jamendo.com/track/1082757",
+   "licence": "http://creativecommons.org/licenses/by/2.0/fr/",
+   "kit": "ar_modern_sparkle_kit_full"
+  },
+  {
+   "title": "fingers feeling better",
+   "artist": "Smiling Cynic",
+   "page": "http://www.jamendo.com/track/1087141",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_50s_autumn_kit_full"
+  },
+  {
+   "title": "Bags of Water",
+   "artist": "Josh Woodward",
+   "page": "http://www.jamendo.com/track/1095701",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_white_kit_full"
+  },
+  {
+   "title": "Bags of Water (Instrumental Version)",
+   "artist": "Josh Woodward",
+   "page": "http://www.jamendo.com/track/1095702",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_sparkle_kit_full"
+  },
+  {
+   "title": "Basket Droid",
+   "artist": "EspantoMusic",
+   "page": "http://www.jamendo.com/track/1123854",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "dance_one_kit_full"
+  },
+  {
+   "title": "Samson",
+   "artist": "EspantoMusic",
+   "page": "http://www.jamendo.com/track/1123869",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "stadium_kit_full"
+  },
+  {
+   "title": "Artic Sunlight",
+   "artist": "EspantoMusic",
+   "page": "http://www.jamendo.com/track/1123877",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "elektro_500_kit_full"
+  },
+  {
+   "title": "Slenderman is Watching",
+   "artist": "EspantoMusic",
+   "page": "http://www.jamendo.com/track/1123878",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_sparkle_kit_full"
+  },
+  {
+   "title": "Follow the Road",
+   "artist": "Josh Woodward",
+   "page": "http://www.jamendo.com/track/1128211",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "session_kit_full"
+  },
+  {
+   "title": "Branches",
+   "artist": "Josh Woodward",
+   "page": "http://www.jamendo.com/track/1128213",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_sparkle_kit_full"
+  },
+  {
+   "title": "Shot Down",
+   "artist": "Josh Woodward",
+   "page": "http://www.jamendo.com/track/1128217",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "stadium_kit_full"
+  },
+  {
+   "title": "Faded War",
+   "artist": "Josh Woodward",
+   "page": "http://www.jamendo.com/track/1128218",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "garage_kit_lite"
+  },
+  {
+   "title": "zero-project - 02 - Andromeda",
+   "artist": "Zero-project",
+   "page": "http://www.jamendo.com/track/1130521",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "going_deeper_kit_full"
+  },
+  {
+   "title": "zero-project - 03 - Agnus Dei",
+   "artist": "Zero-project",
+   "page": "http://www.jamendo.com/track/1130527",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "909_detailed_kit_full"
+  },
+  {
+   "title": "stand-out",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/1131098",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "session_kit_full"
+  },
+  {
+   "title": "skills-for-nothing",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/1131099",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "garage_kit_lite"
+  },
+  {
+   "title": "ablation",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/1131102",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "stadium_kit_full"
+  },
+  {
+   "title": "gold-or-widows",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/1131105",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "garage_kit_lite"
+  },
+  {
+   "title": "zero-project - 06 - Through the looking glass",
+   "artist": "Zero-project",
+   "page": "http://www.jamendo.com/track/1131565",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "dance_one_kit_full"
+  },
+  {
+   "title": "zero-project - 03 - La luna",
+   "artist": "Zero-project",
+   "page": "http://www.jamendo.com/track/1131566",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "elektro_500_kit_full"
+  },
+  {
+   "title": "zero-project - 01 - The lounge conspiracy",
+   "artist": "Zero-project",
+   "page": "http://www.jamendo.com/track/1131567",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "going_deeper_kit_full"
+  },
+  {
+   "title": "zero-project - 04 - Sulla pelle umida (feat. Roberta Volpi)",
+   "artist": "Zero-project",
+   "page": "http://www.jamendo.com/track/1131568",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "elektro_500_kit_full"
+  },
+  {
+   "title": "zero-project - 05 - Las luces ya se han apagado (feat. Lina Tsakona)",
+   "artist": "Zero-project",
+   "page": "http://www.jamendo.com/track/1131569",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "going_deeper_kit_full"
+  },
+  {
+   "title": "zero-project - 02 - Santorini (chillout version)",
+   "artist": "Zero-project",
+   "page": "http://www.jamendo.com/track/1131570",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "going_deeper_kit_full"
+  },
+  {
+   "title": "zero-project - 07 - Dream keeper (instrumental version)",
+   "artist": "Zero-project",
+   "page": "http://www.jamendo.com/track/1131571",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "elektro_500_kit_full"
+  },
+  {
+   "title": "zero-project - 08 - Evening whispers",
+   "artist": "Zero-project",
+   "page": "http://www.jamendo.com/track/1131572",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "909_detailed_kit_full"
+  },
+  {
+   "title": "zero-project - 09 - Daydream",
+   "artist": "Zero-project",
+   "page": "http://www.jamendo.com/track/1131573",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "dance_one_kit_full"
+  },
+  {
+   "title": "blind ducks",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/1131958",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_50s_autumn_kit_full"
+  },
+  {
+   "title": "Gone for better",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/1134255",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "garage_kit_lite"
+  },
+  {
+   "title": "shooters-on-the-way",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/1134756",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "stadium_kit_full"
+  },
+  {
+   "title": "too-many-lords",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/1134758",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_sparkle_kit_full"
+  },
+  {
+   "title": "shame on all",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/1136839",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_sparkle_kit_full"
+  },
+  {
+   "title": "Jazzy",
+   "artist": "Thomas Attwood",
+   "page": "http://www.jamendo.com/track/1141677",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_50s_autumn_kit_full"
+  },
+  {
+   "title": "Blue plus",
+   "artist": "Thomas Attwood",
+   "page": "http://www.jamendo.com/track/1141684",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "stadium_kit_full"
+  },
+  {
+   "title": "clone-of-shells",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/1142718",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_white_kit_full"
+  },
+  {
+   "title": "stale",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/1142721",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_sparkle_kit_full"
+  },
+  {
+   "title": "share-a-safe",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/1143218",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "stadium_kit_full"
+  },
+  {
+   "title": "descent",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/1144123",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "stadium_kit_full"
+  },
+  {
+   "title": "for-ghost",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/1144126",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "session_kit_full"
+  },
+  {
+   "title": "Cunningham Road",
+   "artist": "Evgeny Teilor",
+   "page": "http://www.jamendo.com/track/1176652",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "909_detailed_kit_full"
+  },
+  {
+   "title": "South Hills",
+   "artist": "Evgeny Teilor",
+   "page": "http://www.jamendo.com/track/1176655",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "dance_one_kit_full"
+  },
+  {
+   "title": "Sheltering Sky",
+   "artist": "Evgeny Teilor",
+   "page": "http://www.jamendo.com/track/1176657",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "going_deeper_kit_full"
+  },
+  {
+   "title": "Voxy",
+   "artist": "Evgeny Teilor",
+   "page": "http://www.jamendo.com/track/1176658",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "going_deeper_kit_full"
+  },
+  {
+   "title": "A Morning In The City",
+   "artist": "Evgeny Teilor",
+   "page": "http://www.jamendo.com/track/1176716",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "909_detailed_kit_full"
+  },
+  {
+   "title": "The Progressionist",
+   "artist": "Deanmoore",
+   "page": "http://www.jamendo.com/track/1180945",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_50s_autumn_kit_full"
+  },
+  {
+   "title": "Waves",
+   "artist": "Deanmoore",
+   "page": "http://www.jamendo.com/track/1180946",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_white_kit_full"
+  },
+  {
+   "title": "Untouchable",
+   "artist": "Deanmoore",
+   "page": "http://www.jamendo.com/track/1180947",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "session_kit_full"
+  },
+  {
+   "title": "Superimposter",
+   "artist": "Deanmoore",
+   "page": "http://www.jamendo.com/track/1180949",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "garage_kit_lite"
+  },
+  {
+   "title": "Disco On The Beach",
+   "artist": "Udder Steel",
+   "page": "http://www.jamendo.com/track/1186121",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "dance_one_kit_full"
+  },
+  {
+   "title": "zero-project - 06 - Psychodrama",
+   "artist": "Zero-project",
+   "page": "http://www.jamendo.com/track/1190621",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "going_deeper_kit_full"
+  },
+  {
+   "title": "Ozymandias",
+   "artist": "Lyvo",
+   "page": "http://www.jamendo.com/track/1210707",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "dance_one_kit_full"
+  },
+  {
+   "title": "Dove trovar le parole",
+   "artist": "Luca Marzetti",
+   "page": "http://www.jamendo.com/track/1219088",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_sparkle_kit_full"
+  },
+  {
+   "title": "Land on Asteroids",
+   "artist": "D. Scott Soriano",
+   "page": "http://www.jamendo.com/track/1225146",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "garage_kit_lite"
+  },
+  {
+   "title": "Analog Light",
+   "artist": "EspantoMusic",
+   "page": "http://www.jamendo.com/track/1261460",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "elektro_500_kit_full"
+  },
+  {
+   "title": "These Intellectuals",
+   "artist": "EspantoMusic",
+   "page": "http://www.jamendo.com/track/1261463",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "garage_kit_lite"
+  },
+  {
+   "title": "Von Night City",
+   "artist": "EspantoMusic",
+   "page": "http://www.jamendo.com/track/1261464",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "garage_kit_lite"
+  },
+  {
+   "title": "Radio Toy",
+   "artist": "Matt DeHarp",
+   "page": "http://www.jamendo.com/track/1269811",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_sparkle_kit_full"
+  },
+  {
+   "title": "Mr. BuG - Cracka (2 Dancing Bugs V-Twelve Remix)",
+   "artist": "Mr. BuG",
+   "page": "http://www.jamendo.com/track/1356320",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "going_deeper_kit_full"
+  },
+  {
+   "title": "Your india to fall (Joanna Champion Feat Martinez Hell)",
+   "artist": "Vox Siya",
+   "page": "http://www.jamendo.com/track/1359472",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "909_detailed_kit_full"
+  },
+  {
+   "title": "Martinez Hell - Our way to india (Classic limited version 9)",
+   "artist": "Martinez Hell",
+   "page": "http://www.jamendo.com/track/1359487",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "elektro_500_kit_full"
+  },
+  {
+   "title": "Losing control",
+   "artist": "J.O.R.B.I",
+   "page": "http://www.jamendo.com/track/1361334",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "dance_one_kit_full"
+  },
+  {
+   "title": "Sky_dream",
+   "artist": "Christian Petermann",
+   "page": "http://www.jamendo.com/track/1375002",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_white_kit_full"
+  },
+  {
+   "title": "Chased the Wolfman",
+   "artist": "Nito Ferri",
+   "page": "http://www.jamendo.com/track/1390981",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "going_deeper_kit_full"
+  },
+  {
+   "title": "Home Swan - Reprise",
+   "artist": "Nito Ferri",
+   "page": "http://www.jamendo.com/track/1390988",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "elektro_500_kit_full"
+  },
+  {
+   "title": "Detraque Vacation",
+   "artist": "Blank Cadenza",
+   "page": "http://www.jamendo.com/track/1417337",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_sparkle_kit_full"
+  },
+  {
+   "title": "Percusnow Delight",
+   "artist": "Blank Cadenza",
+   "page": "http://www.jamendo.com/track/1417349",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "session_kit_full"
+  },
+  {
+   "title": "Ermi-Conniption",
+   "artist": "Ermi",
+   "page": "http://www.jamendo.com/track/1418339",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "elektro_500_kit_full"
+  },
+  {
+   "title": "Heritage Place",
+   "artist": "Josh Woodward",
+   "page": "http://www.jamendo.com/track/162024",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_white_kit_full"
+  },
+  {
+   "title": "Saturday",
+   "artist": "Josh Woodward",
+   "page": "http://www.jamendo.com/track/162026",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "garage_kit_lite"
+  },
+  {
+   "title": "Mess",
+   "artist": "Sean T Wright",
+   "page": "http://www.jamendo.com/track/207461",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_white_kit_full"
+  },
+  {
+   "title": "Nothing",
+   "artist": "Sean T Wright",
+   "page": "http://www.jamendo.com/track/207464",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_sparkle_kit_full"
+  },
+  {
+   "title": "The Deceiver",
+   "artist": "Sean T Wright",
+   "page": "http://www.jamendo.com/track/207517",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_50s_autumn_kit_full"
+  },
+  {
+   "title": "Mind No. 9",
+   "artist": "Sean T Wright",
+   "page": "http://www.jamendo.com/track/207532",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "session_kit_full"
+  },
+  {
+   "title": "Innocence",
+   "artist": "Sean T Wright",
+   "page": "http://www.jamendo.com/track/207545",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "garage_kit_lite"
+  },
+  {
+   "title": "Still",
+   "artist": "Sean T Wright",
+   "page": "http://www.jamendo.com/track/207564",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_white_kit_full"
+  },
+  {
+   "title": "I Wish I Was A Letter",
+   "artist": "Sean T Wright",
+   "page": "http://www.jamendo.com/track/209073",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_50s_autumn_kit_full"
+  },
+  {
+   "title": "I Keep Wondering",
+   "artist": "Sean T Wright",
+   "page": "http://www.jamendo.com/track/209091",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "garage_kit_lite"
+  },
+  {
+   "title": "Looking Out For You",
+   "artist": "Sean T Wright",
+   "page": "http://www.jamendo.com/track/209149",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_sparkle_kit_full"
+  },
+  {
+   "title": "Tomorrow Is Another Day",
+   "artist": "Sean T Wright",
+   "page": "http://www.jamendo.com/track/209232",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_50s_autumn_kit_full"
+  },
+  {
+   "title": "Miracle ",
+   "artist": "Sean T Wright",
+   "page": "http://www.jamendo.com/track/211416",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "session_kit_full"
+  },
+  {
+   "title": "Split Personality",
+   "artist": "Sean T Wright",
+   "page": "http://www.jamendo.com/track/215555",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "garage_kit_lite"
+  },
+  {
+   "title": "Crawling",
+   "artist": "Sean T Wright",
+   "page": "http://www.jamendo.com/track/215566",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_50s_autumn_kit_full"
+  },
+  {
+   "title": "Run Into The Sun",
+   "artist": "Sean T Wright",
+   "page": "http://www.jamendo.com/track/215567",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "session_kit_full"
+  },
+  {
+   "title": "UFO",
+   "artist": "Sean T Wright",
+   "page": "http://www.jamendo.com/track/230843",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "garage_kit_lite"
+  },
+  {
+   "title": "Sweet Lullabys",
+   "artist": "Sean T Wright",
+   "page": "http://www.jamendo.com/track/230871",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_sparkle_kit_full"
+  },
+  {
+   "title": "Mind On Fire",
+   "artist": "Sean T Wright",
+   "page": "http://www.jamendo.com/track/230885",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_white_kit_full"
+  },
+  {
+   "title": "Electrical",
+   "artist": "Sean T Wright",
+   "page": "http://www.jamendo.com/track/230889",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "stadium_kit_full"
+  },
+  {
+   "title": "Supersonic Radiator",
+   "artist": "Sean T Wright",
+   "page": "http://www.jamendo.com/track/230903",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "stadium_kit_full"
+  },
+  {
+   "title": "Naked Shoulders",
+   "artist": "Sean T Wright",
+   "page": "http://www.jamendo.com/track/347562",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_50s_autumn_kit_full"
+  },
+  {
+   "title": "On The River",
+   "artist": "Sean T Wright",
+   "page": "http://www.jamendo.com/track/347841",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "stadium_kit_full"
+  },
+  {
+   "title": "zero-project - 01 - Killing earth",
+   "artist": "Zero-project",
+   "page": "http://www.jamendo.com/track/373259",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "909_detailed_kit_full"
+  },
+  {
+   "title": "zero-project - 02 - Still breathing",
+   "artist": "Zero-project",
+   "page": "http://www.jamendo.com/track/373268",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "elektro_500_kit_full"
+  },
+  {
+   "title": "zero-project - 04 - Earthbeat",
+   "artist": "Zero-project",
+   "page": "http://www.jamendo.com/track/373290",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "going_deeper_kit_full"
+  },
+  {
+   "title": "zero-project - 06 - Ephemeral living",
+   "artist": "Zero-project",
+   "page": "http://www.jamendo.com/track/373300",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "dance_one_kit_full"
+  },
+  {
+   "title": "zero-project - 07 - Epilogue",
+   "artist": "Zero-project",
+   "page": "http://www.jamendo.com/track/373302",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "909_detailed_kit_full"
+  },
+  {
+   "title": "Nothing",
+   "artist": "Blik",
+   "page": "http://www.jamendo.com/track/389523",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_50s_autumn_kit_full"
+  },
+  {
+   "title": "zero-project - 04 - Breath of freedom",
+   "artist": "Zero-project",
+   "page": "http://www.jamendo.com/track/470736",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "going_deeper_kit_full"
+  },
+  {
+   "title": "zero-project - 07 - Dawn of a new era",
+   "artist": "Zero-project",
+   "page": "http://www.jamendo.com/track/470740",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "909_detailed_kit_full"
+  },
+  {
+   "title": "Come A Little... Closer ",
+   "artist": "Sean T Wright",
+   "page": "http://www.jamendo.com/track/481709",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_50s_autumn_kit_full"
+  },
+  {
+   "title": "Yellow Flowers(original)",
+   "artist": "Blik",
+   "page": "http://www.jamendo.com/track/497847",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_50s_autumn_kit_full"
+  },
+  {
+   "title": "Curl Into A Ball",
+   "artist": "Sean T Wright",
+   "page": "http://www.jamendo.com/track/604694",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_white_kit_full"
+  },
+  {
+   "title": "One Of A Kind",
+   "artist": "Sean T Wright",
+   "page": "http://www.jamendo.com/track/604696",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_50s_autumn_kit_full"
+  },
+  {
+   "title": "I Kill The Love",
+   "artist": "Sean T Wright",
+   "page": "http://www.jamendo.com/track/604699",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_sparkle_kit_full"
+  },
+  {
+   "title": "zero-project - 02 - Gothic",
+   "artist": "Zero-project",
+   "page": "http://www.jamendo.com/track/635614",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "session_kit_full"
+  },
+  {
+   "title": "Silent Night (live)",
+   "artist": "Sean T Wright",
+   "page": "http://www.jamendo.com/track/679018",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "session_kit_full"
+  },
+  {
+   "title": "zero-project - 07 - The ride of the Dark Knight",
+   "artist": "Zero-project",
+   "page": "http://www.jamendo.com/track/682398",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_white_kit_full"
+  },
+  {
+   "title": "Let It In",
+   "artist": "Josh Woodward",
+   "page": "http://www.jamendo.com/track/683799",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "stadium_kit_full"
+  },
+  {
+   "title": "Already There",
+   "artist": "Josh Woodward",
+   "page": "http://www.jamendo.com/track/683801",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_white_kit_full"
+  },
+  {
+   "title": "A Thousand Skins (Part 2)",
+   "artist": "Josh Woodward",
+   "page": "http://www.jamendo.com/track/683805",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "session_kit_full"
+  },
+  {
+   "title": "The Handyman's Lament",
+   "artist": "Josh Woodward",
+   "page": "http://www.jamendo.com/track/683806",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_white_kit_full"
+  },
+  {
+   "title": "City",
+   "artist": "Blik",
+   "page": "http://www.jamendo.com/track/713736",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "stadium_kit_full"
+  },
+  {
+   "title": "zero-project - The eighth sin",
+   "artist": "Zero-project",
+   "page": "http://www.jamendo.com/track/745014",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "dance_one_kit_full"
+  },
+  {
+   "title": "between",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/759138",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_white_kit_full"
+  },
+  {
+   "title": "untrain bun",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/759145",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "garage_kit_lite"
+  },
+  {
+   "title": "deep sweet sliding",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/759146",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "stadium_kit_full"
+  },
+  {
+   "title": "Swimming in Turpentine (Instrumental Version)",
+   "artist": "Josh Woodward (Instrumental Versions)",
+   "page": "http://www.jamendo.com/track/764953",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_white_kit_full"
+  },
+  {
+   "title": "Already There (Instrumental Version)",
+   "artist": "Josh Woodward (Instrumental Versions)",
+   "page": "http://www.jamendo.com/track/764954",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "session_kit_full"
+  },
+  {
+   "title": "Together On Our Own (Instrumental Version)",
+   "artist": "Josh Woodward (Instrumental Versions)",
+   "page": "http://www.jamendo.com/track/764960",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "session_kit_full"
+  },
+  {
+   "title": "laundery count",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/767588",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "session_kit_full"
+  },
+  {
+   "title": "cheesecake",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/767590",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_sparkle_kit_full"
+  },
+  {
+   "title": "for dumb quartet",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/767591",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "garage_kit_lite"
+  },
+  {
+   "title": "house watch",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/767592",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "stadium_kit_full"
+  },
+  {
+   "title": "dusty floyd",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/767595",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "stadium_kit_full"
+  },
+  {
+   "title": "black star",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/767597",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_sparkle_kit_full"
+  },
+  {
+   "title": "I Want to Destroy Something Beautiful",
+   "artist": "Josh Woodward",
+   "page": "http://www.jamendo.com/track/78304",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_50s_autumn_kit_full"
+  },
+  {
+   "title": "Insomnia",
+   "artist": "Josh Woodward",
+   "page": "http://www.jamendo.com/track/78306",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "garage_kit_lite"
+  },
+  {
+   "title": "The Vagabond",
+   "artist": "Josh Woodward",
+   "page": "http://www.jamendo.com/track/78308",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_white_kit_full"
+  },
+  {
+   "title": "But It Did",
+   "artist": "Josh Woodward",
+   "page": "http://www.jamendo.com/track/78309",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "stadium_kit_full"
+  },
+  {
+   "title": "The Raven and the Swan",
+   "artist": "Josh Woodward",
+   "page": "http://www.jamendo.com/track/78310",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_50s_autumn_kit_full"
+  },
+  {
+   "title": "Omaha",
+   "artist": "Josh Woodward",
+   "page": "http://www.jamendo.com/track/78312",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_sparkle_kit_full"
+  },
+  {
+   "title": "Darien Gap",
+   "artist": "Josh Woodward",
+   "page": "http://www.jamendo.com/track/78726",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "session_kit_full"
+  },
+  {
+   "title": "Untitled",
+   "artist": "Josh Woodward",
+   "page": "http://www.jamendo.com/track/78729",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "stadium_kit_full"
+  },
+  {
+   "title": "River Went Dry",
+   "artist": "Josh Woodward",
+   "page": "http://www.jamendo.com/track/78736",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "garage_kit_lite"
+  },
+  {
+   "title": "DJ Fire-Black - White Spirit (Original Mix)",
+   "artist": "DJ Fire-Black",
+   "page": "http://www.jamendo.com/track/796003",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "909_detailed_kit_full"
+  },
+  {
+   "title": "DJ Fire-Black - Speed Limit (Original Mix)",
+   "artist": "DJ Fire-Black",
+   "page": "http://www.jamendo.com/track/796004",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "909_detailed_kit_full"
+  },
+  {
+   "title": "DJ Fire-Black - Over The Birds (Original Mix)",
+   "artist": "DJ Fire-Black",
+   "page": "http://www.jamendo.com/track/796005",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "going_deeper_kit_full"
+  },
+  {
+   "title": "DJ Fire-Black - Uplift Me (Original Mix)",
+   "artist": "DJ Fire-Black",
+   "page": "http://www.jamendo.com/track/796007",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "going_deeper_kit_full"
+  },
+  {
+   "title": "DJ Fire-Black - Intro (White Spirit)",
+   "artist": "DJ Fire-Black",
+   "page": "http://www.jamendo.com/track/796058",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "elektro_500_kit_full"
+  },
+  {
+   "title": "Swear it",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/863506",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "session_kit_full"
+  },
+  {
+   "title": "Right away",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/863507",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_white_kit_full"
+  },
+  {
+   "title": "Wreck",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/863508",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "stadium_kit_full"
+  },
+  {
+   "title": "Of dust and stuff",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/863509",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_white_kit_full"
+  },
+  {
+   "title": "Les Heures",
+   "artist": "Löhstana David",
+   "page": "http://www.jamendo.com/track/873811",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_modern_sparkle_kit_full"
+  },
+  {
+   "title": "Näetspäenninsomkopplaren",
+   "artist": "Re-Drum",
+   "page": "http://www.jamendo.com/track/889233",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "elektro_500_kit_full"
+  },
+  {
+   "title": "zero-project - 08 - The wind of oblivion",
+   "artist": "Zero-project",
+   "page": "http://www.jamendo.com/track/890487",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "going_deeper_kit_full"
+  },
+  {
+   "title": "zero-project - 10 - Back to zero",
+   "artist": "Zero-project",
+   "page": "http://www.jamendo.com/track/890527",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "909_detailed_kit_full"
+  },
+  {
+   "title": "welcome",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/935826",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "session_kit_full"
+  },
+  {
+   "title": "Mystery-coat",
+   "artist": "Abrids",
+   "page": "http://www.jamendo.com/track/976819",
+   "licence": "http://creativecommons.org/licenses/by/2.0/fr/",
+   "kit": "ar_modern_sparkle_kit_full"
+  }
+ ],
+ "choosing": [
+  {
+   "title": "Insides Outsides",
+   "artist": "Shearer",
+   "page": "http://www.jamendo.com/track/1032336",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_50s_spring_kit_full"
+  },
+  {
+   "title": "Christmas Songs - Christmas Time",
+   "artist": "Roman Ram Lobashkov",
+   "page": "http://www.jamendo.com/track/1079788",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_50s_spring_kit_full"
+  },
+  {
+   "title": "She's So Rad",
+   "artist": "MoOt",
+   "page": "http://www.jamendo.com/track/1093720",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_50s_spring_kit_full"
+  },
+  {
+   "title": "Redshift (feat. Robertha Sepulveda)",
+   "artist": "Robert Chacón",
+   "page": "http://www.jamendo.com/track/1096293",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "in_da_house_kit_full"
+  },
+  {
+   "title": "Home",
+   "artist": "Robert Chacón",
+   "page": "http://www.jamendo.com/track/1096295",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "in_da_house_kit_full"
+  },
+  {
+   "title": "Crazyshit",
+   "artist": "Daniel Bautista",
+   "page": "http://www.jamendo.com/track/1127046",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_50s_spring_kit_full"
+  },
+  {
+   "title": "Winter Sun",
+   "artist": "monotone",
+   "page": "http://www.jamendo.com/track/1221532",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_50s_spring_kit_full"
+  },
+  {
+   "title": "Avalanche",
+   "artist": "Offenbach Project",
+   "page": "http://www.jamendo.com/track/1256835",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_50s_spring_kit_full"
+  },
+  {
+   "title": "Medusa Green",
+   "artist": "sofamusik",
+   "page": "http://www.jamendo.com/track/1295986",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "in_da_house_kit_full"
+  },
+  {
+   "title": "Dino percussionist crowds",
+   "artist": "Giocol",
+   "page": "http://www.jamendo.com/track/1303966",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_50s_spring_kit_full"
+  },
+  {
+   "title": "Malk and Starjam - Arabica",
+   "artist": "Starjam",
+   "page": "http://www.jamendo.com/track/1340791",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "in_da_house_kit_full"
+  },
+  {
+   "title": "Índico",
+   "artist": "Orquesta Arrecife",
+   "page": "http://www.jamendo.com/track/1370175",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "in_da_house_kit_full"
+  },
+  {
+   "title": "Gira",
+   "artist": "Yon Cuyan",
+   "page": "http://www.jamendo.com/track/1393523",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_50s_spring_kit_full"
+  },
+  {
+   "title": "Headache (Crushed Mix)",
+   "artist": "Data Collaborate",
+   "page": "http://www.jamendo.com/track/669124",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "in_da_house_kit_full"
+  },
+  {
+   "title": "This is my live (Lup-on-Loop Remix)",
+   "artist": "Data Collaborate",
+   "page": "http://www.jamendo.com/track/669128",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "in_da_house_kit_full"
+  },
+  {
+   "title": "S'aimer trop fort",
+   "artist": "Jeremie Beul",
+   "page": "http://www.jamendo.com/track/80376",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_50s_spring_kit_full"
+  },
+  {
+   "title": "Dream again",
+   "artist": "That Was Yesterday",
+   "page": "http://www.jamendo.com/track/925698",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "kit": "ar_50s_spring_kit_full"
+  }
+ ]
+}

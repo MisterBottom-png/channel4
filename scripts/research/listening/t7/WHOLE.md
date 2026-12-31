@@ -1,0 +1,61 @@
+# T7 whole songs: train on songs, learn the other drums
+
+Written before any training on the new material and before any detector is run on the new
+test songs. The owner asked for both steps. T6, the first T7, T7 strict and the live game
+stay as they are. The complete file stays within 10,000 bytes. Same network design, same
+reader (`strict/detector.ts`).
+
+## New training material
+
+- **Computer-made songs.** Slakh2100 redux (CC BY 4.0), publisher's train part, without the
+  60 songs scored earlier. Two minutes per song, each minute with its own mastering.
+- **Real songs with replayed drums.** STAR Drums (Zenodo 15690078). Only the MTG-Jamendo
+  tracks under plain CC BY. The larger part is non-commercial or share-alike and is not used.
+- **Other drums.** VCSL (CC0): congas, darbuka, shakers, cabasa, tambourines, sleigh bells,
+  blocks, bells, triangles, toms, laid over the earlier scenes in time with the drummer.
+
+A hit on another drum is a "no" for kick, snare and cymbal. While training only, the
+network also has to say "another drum", from a part that is not in the file. Side-stick
+stays a snare as before. Claps are ignored.
+
+**Notes that lie.** Slakh's drum plug-ins do not all follow the standard note list. For each kit
+and note the drum-only track is listened to: silent notes are dropped, notes that sound like
+a kick, snare or cymbal are ignored, and only clearly different ones count as another drum.
+Songs whose notes are shifted in time against the sound are left out.
+
+## Kept apart
+
+| | Training | Choosing | Final test |
+|---|---|---|---|
+| Slakh kits | five others and the two Abbey Road Modern | funk | pop |
+| Slakh songs | train part | validation part | test part |
+| STAR kits | 10 others | 50s Spring, In Da House | 60s, 70s, 80s, Vintage (8 kits) |
+| STAR songs | CC BY, other artists | CC BY, own artists | the MUSDB18-based songs |
+| VCSL | listed above | other instruments: bongos, frame drum, large shaker, two tambourines, agogo, vibraslap, second toms | none |
+
+## Rule for cutoffs and for picking the network
+
+Development data only, on the strict detector. The limits of `STRICT.md` stay: mixtures at
+most 50% of T6's false hits for each drum, neurofunk and control at most 75% in total, at most 5 on
+drumless control clips, kicks found at least as often as T6. Added:
+
+- Slakh, STAR and other-drum panels together: at most **80%** of T7 strict's false hits
+- none of those three panels above T7 strict
+
+Among cutoffs that meet all of it, the highest mean F1 over mixtures, neurofunk, Slakh, STAR
+and other-drum panels wins. Networks are compared by that number.
+
+## Final test
+
+One run after the freeze is committed. **Main test, never scored by any detector here:** the
+STAR songs built on MUSDB18, real recordings with replayed drums, without the Music Delta
+songs, which share their music with MDB Drums. The songs whose kit is in no training or choosing
+set are the main result. The others are shown beside it. Second: Slakh test songs with the
+pop kit. Hits on other drums count as false, as a player would see them, and are also counted
+apart. Claps are neither right nor wrong. MDB, the controls, neurofunk, E-GMD, IDMT, the 60
+Slakh songs and the 75 recordings without drums are a second look.
+
+**The new network replaces T7 strict as the recommendation only if, on the main test, it makes
+fewer false hits and finds more real ones than T7 strict**, and on the second look MDB F1 stays
+at least 70%, the control at least 90% with at most 10 drumless calls, and kick F1 on both
+stays at least T6's. Otherwise T7 strict stays.
