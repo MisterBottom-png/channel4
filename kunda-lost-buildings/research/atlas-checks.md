@@ -51,3 +51,58 @@ closing. Coverage is the share of the candidate mask with a building signal.
 Heights are the 90th percentile of positive cell maxima. A survey gap
 is distinct from a measured zero. Changes may reflect temporary structures
 or classification differences. No field inspection was performed.
+
+## Bare-earth review
+
+The local relief layer uses the four Maa- ja Ruumiamet 1 m terrain sheets
+64943, 64944, 74041 and 74042. Subtracting a Gaussian-smoothed surface
+(7 m sigma) from a lightly smoothed one (0.7 m sigma) emphasises short
+changes in height. Colours saturate at ±1 m. Slopes, banks, interpolation
+and misclassified objects also produce strong signals.
+
+The automated screen found 1,725 candidate locations. This is a count of
+shapes, not structures. It searched for compact contours at ±0.18, 0.45
+and 0.95 m, screened out known building locations and nearby atlas records,
+and suppressed nearby repeats. I visually checked a subset against older
+relief, topographic maps and available photographs. Examples rejected
+include the mapped basins at the treatment site, the middle of a
+roundabout, obvious ditch segments, and repeated lips of the same quarry.
+Two additional wall-like outlines were traced by inspection near detected
+depressions. The 29 published interpretations are in terrain_review.json.
+The 1978 sheet and modern state map are context, not proof of absence.
+No use, construction date or excavation depth is assigned from relief.
+
+Measurements in data/terrain.json compare medians in a 3 m radius and
+a concentric 12–18 m ring. Two elevation models can share input flights.
+The separate LAZ measurements use class 2 ground returns, with at least
+4 centre and 30 ring points per flight. The files used are listed per
+record. The 75 usable site/flight comparisons include 28 locations with
+two or more flights. The square rise at E 641788 has only one qualifying
+flight. Agreement between flights supports a terrain difference, not
+a particular interpretation. For example, the middle bay at E 645079
+is about 1.1–1.2 m below the ring in 2012, 2018 and 2022. The ring may
+include banks, adjacent pits or roads.
+
+### Regeneration
+
+Use the input folder from the relief build. Add the four
+`_dem_1m_2017-2020.tif` sheets and the classified flights below, available
+from the same geoportal as the ground models. Each LAZ file is named
+`<square>_<year>_<type>.laz`.
+
+* 2012_tava and 2024_mets for 598645, 599643, 597644, 598644,
+  598643, 597640, 599642 and 598642.
+* 2018_tava and 2022_tava for those eight squares plus 597645, 599644,
+  599640, 596643, 598640, 599641, 596641 and 598641.
+
+Run the commands below from the project directory with NumPy, OpenCV,
+SciPy, rasterio, laspy, lazrs, Pillow and pyproj available.
+The screen uses the existing catalogue as an exclusion mask and ignores
+terrain pins. Review candidate matches again if source grids change.
+
+```sh
+python3 tools/terrain.py MAPDIR
+python3 tools/point_checks.py MAPDIR
+python3 tools/make_tiles.py MAPDIR site/tiles local
+python3 tools/build_places.py
+```

@@ -8,6 +8,7 @@
 
   var LAYERS = [
     { id: 'today', name: 'Today', sub: 'state map', maxNative: 4 },
+    { id: 'local', name: 'Local relief', sub: 'pits and banks', maxNative: 4 },
     { id: 'photo2025', name: 'Photo 2025', sub: 'air photo', maxNative: 4 },
     { id: 'photo2022', name: 'Photo 2022', sub: 'air photo', maxNative: 4 },
     { id: 'photo2012', name: 'Photo 2012', sub: 'air photo', maxNative: 4 },
@@ -24,18 +25,19 @@
     gone: { label: 'Gone', long: 'Gone', css: '--gone' },
     trace: { label: 'Traces', long: 'Traces: foundations or marks in the ground', css: '--trace' },
     ruin: { label: 'Ruin', long: 'Ruin: walls still stand', css: '--ruin' },
-    derelict: { label: 'Empty or failing', long: 'Standing, but empty or failing', css: '--derelict' },
-    unknown: { label: 'Uncertain', long: 'Present condition uncertain', css: '--unknown' },
+    derelict: { label: 'Disused', long: 'Standing, but empty or failing', css: '--derelict' },
+    unknown: { label: 'Unknown', long: 'Unknown status or origin', css: '--unknown' },
     standing: { label: 'Standing', long: 'Standing', css: '--standing' }
   };
-  var STATUS_ORDER = ['gone', 'trace', 'ruin', 'derelict', 'standing', 'unknown'];
+  var STATUS_ORDER = ['gone', 'unknown', 'ruin', 'trace', 'standing', 'derelict'];
 
   var KIND = {
+    pit: 'Pit or hollow', foundation: 'Possible foundation', rise: 'Raised feature',
     industry: 'Works and mills', housing: 'Housing', manor: 'Manor', farm: 'Farms',
     civic: 'Town life', port: 'Port and coast', railway: 'Railway', military: 'War and military',
     early: 'Earliest traces', other: 'Other'
   };
-  var KIND_ORDER = ['industry', 'housing', 'civic', 'manor', 'farm', 'port', 'railway', 'military', 'early', 'other'];
+  var KIND_ORDER = ['pit', 'foundation', 'rise', 'industry', 'housing', 'civic', 'manor', 'farm', 'port', 'railway', 'military', 'early', 'other'];
 
   var DOC = {
     protected: 'Protected monument',
@@ -44,6 +46,7 @@
     none: 'No written record found'
   };
   var HOW = {
+    terrain: 'LiDAR ground models and map comparison',
     written: 'Found in written sources',
     register: 'Found in public registers',
     scan: 'Found by comparing laser scans',
@@ -51,6 +54,7 @@
     map: 'Found on old maps and air photos'
   };
   var ACC = {
+    terrain: 'Centre of a terrain feature, approximate outline',
     source: 'See location source below',
     exact: 'Exact: the building or its footprint is identified',
     close: 'Close: within about 50 m',
@@ -105,7 +109,7 @@
   var frame = L.latLngBounds([N0, E0], [N1, E1]);
   var map = L.map('map', {
     crs: crs, zoomControl: false, attributionControl: false,
-    minZoom: 1, maxZoom: 6.5, zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 90,
+    minZoom: -0.75, maxZoom: 6.5, zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 90,
     maxBounds: frame.pad(0.15), maxBoundsViscosity: 0.9
   });
   map.createPane('traces').style.zIndex = 410;
@@ -114,7 +118,7 @@
 
   function tileLayer(def, opacity) {
     var layer = L.tileLayer('tiles/' + def.id + '/{z}/{x}_{y}.' + (def.partial ? 'webp' : 'jpg'), {
-      tileSize: 1024, minNativeZoom: 0, maxNativeZoom: Math.min(def.maxNative, window.atlasMaxZoom || 4), minZoom: 0, maxZoom: 8,
+      tileSize: 1024, minNativeZoom: 0, maxNativeZoom: Math.min(def.maxNative, window.atlasMaxZoom || 4), minZoom: -0.75, maxZoom: 8,
       bounds: frame, noWrap: true, keepBuffer: 1, opacity: opacity == null ? 1 : opacity
     });
     if (window.atlasTiles) {
@@ -134,6 +138,7 @@
     if (fromUser) $('follow').checked = false;
     $('credit').textContent = '© Maa- ja Ruumiamet' +
       (id === 'photo1959' || id === 'photo1996' ? ' · Colour shows today outside the survey' : '');
+    $('groundkey').hidden = id !== 'local';
     topId = id;
     if (topLayer) { map.removeLayer(topLayer); topLayer = null; }
     if (id !== 'today') {
@@ -143,7 +148,13 @@
       b.setAttribute('aria-pressed', b.dataset.id === id ? 'true' : 'false');
     });
     var active = document.querySelector('.lchip[aria-pressed="true"]');
-    if (active) $('layerchips').scrollLeft = active.offsetLeft - $('layerchips').offsetLeft - 8;
+    if (active) {
+      var strip = $('layerchips');
+      var left = active.offsetLeft - strip.offsetLeft;
+      if (left < strip.scrollLeft || left + active.offsetWidth > strip.scrollLeft + strip.clientWidth) {
+        strip.scrollLeft = left - strip.clientWidth / 2 + active.offsetWidth / 2;
+      }
+    }
     $('fadewrap').style.visibility = id === 'today' ? 'hidden' : 'visible';
 
   }
@@ -184,14 +195,18 @@
     return true;
   }
   function anyOn(o) { for (var k in o) if (o[k]) return true; return false; }
-  function passes(p) {
+  function passes(p, skipStatus) {
     var scope = $('scope').value;
+    if (scope === 'unidentified' && !(p.d === 'none' && (p.how === 'map' || p.how === 'scan'))) return false;
+    if (scope === 'terrain' && !p.terrain) return false;
+    if (['foundation','pit','rise'].includes(scope) && p.k !== scope) return false;
+    if (scope === 'mapped' && p.etak !== 'foundation') return false;
     if (scope === 'scan' && !p.scan) return false;
     if (scope === 'map' && p.how !== 'map' && !p.src.some(function (s) { return (s.c || '').includes('1978 topographic map · footprint'); })) return false;
     if (scope === 'sparse' && p.d !== 'none' && p.d !== 'thin') return false;
     if (scope === 'photos' && !(p.ph && p.ph.length)) return false;
     if (!filters.traces && isTrace(p)) return false;
-    if (anyOn(filters.status) && !filters.status[p.s]) return false;
+    if (!skipStatus && anyOn(filters.status) && !filters.status[p.s]) return false;
     if (anyOn(filters.kind) && !filters.kind[p.k]) return false;
     if (!inYear(p, filters.year)) return false;
     if (filters.q) {
@@ -261,7 +276,7 @@
   // ---------- list, chips, counts ----------
   function chip(container, key, label, count, colorVar, group) {
     var b = document.createElement('button');
-    b.type = 'button'; b.className = 'chip'; b.setAttribute('aria-pressed', 'false');
+    b.dataset.key = key; b.type = 'button'; b.className = 'chip'; b.setAttribute('aria-pressed', 'false');
     b.innerHTML = (colorVar ? '<span class="dot" style="--c:var(' + colorVar + ')"></span>' : '') +
       esc(label) + ' <span class="n">' + count + '</span>';
     b.addEventListener('click', function () {
@@ -280,10 +295,19 @@
 
   function refresh() {
     var index = $('scope').value === 'archive';
-    var shown = index ? archive.filter(passes) : [];
+    var shown = [], counts = {};
+    (index ? archive : places).forEach(function (p) {
+      if (!passes(p,true)) return;
+      counts[p.s] = (counts[p.s] || 0) + 1;
+      if (!anyOn(filters.status) || filters.status[p.s]) shown.push(p);
+    });
+    $('statuschips').querySelectorAll('button').forEach(function (b) {
+      b.querySelector('.n').textContent = counts[b.dataset.key] || 0;
+    });
+    $('empty').hidden = shown.length > 0;
+    var visible = new Set(shown);
     places.forEach(function (p) {
-      var ok = !index && passes(p);
-      if (ok) { shown.push(p); if (!map.hasLayer(p._group)) p._group.addTo(map); }
+      if (visible.has(p)) { if (!map.hasLayer(p._group)) p._group.addTo(map); }
       else if (map.hasLayer(p._group)) map.removeLayer(p._group);
     });
     var ol = $('list'); ol.textContent = '';
@@ -311,9 +335,10 @@
     var def = layerDefs[canvas.dataset.id];
     var z = Math.min(def.maxNative, window.atlasMaxZoom || 4);
     var resolution = 16 / Math.pow(2, z);
-    var size = 160 / resolution;
-    var left = ((p.e - E0) - 80) / resolution;
-    var top = ((N1 - p.nn) - 80) / resolution;
+    var span = p.terrain ? 80 : 160;
+    var size = span / resolution;
+    var left = ((p.e - E0) - span / 2) / resolution;
+    var top = ((N1 - p.nn) - span / 2) / resolution;
     var ctx = canvas.getContext('2d');
     ctx.scale(160 / size, 160 / size);
     for (let x = Math.max(0, Math.floor(left / 1024)); x * 1024 < left + size && x * 1024 * resolution < E1-E0; x++) {
@@ -332,23 +357,38 @@
     if (p.et && p.et !== p.n) h += '<p class="et" lang="et">' + esc(p.et) + '</p>';
     h += '<div class="pills">' +
       '<span class="pill"><span class="dot" style="--c:var(' + STATUS[p.s].css + ')"></span>' + esc(STATUS[p.s].long) + '</span>' +
-      '<span class="pill">' + esc(DOC[p.d] || '') + '</span>' +
+      '<span class="pill">' + esc(p.terrain ? 'Interpretation unverified' : DOC[p.d] || '') + '</span>' +
       '<span class="pill">' + esc(KIND[p.k] || '') + '</span></div>';
     if (!p.unplaced) {
-      var dates = p.scan ? ['photo2012','photo2022'] : ['photo1996','photo2025'];
+      var dates = p.terrain ? ['local','photo2025','map1978','relief'] : p.scan ? ['photo2012','photo2022'] : ['photo1996','photo2025'];
       h += '<div class="compare">';
       dates.forEach(function (id) {
         h += '<button type="button" class="seebtn" data-id="' + id + '"><canvas aria-hidden="true" width="160" height="160" data-id="' + id + '"></canvas>' + esc(layerDefs[id].name) + '</button>';
       });
-      h += '</div><p class="note">Same 160 m square · select a photo to enlarge. Grey areas have no coverage.</p>';
+      h += '</div><p class="note">' + (p.terrain ? 'Same 80 m square · blue is lower, rust is higher. Select a view to enlarge.' : 'Same 160 m square · select a photo to enlarge. Grey areas have no coverage.') + '</p>';
     }
     h += '<dl class="facts">';
-    h += '<dt>Built</dt><dd>' + esc(p.ft || (p.f != null ? p.f : 'not known')) + '</dd>';
-    if (p.s !== 'standing' || p.tt || p.t != null) h += '<dt>Ended</dt><dd>' + esc(p.tt || (p.t != null ? p.t : 'not known')) + '</dd>';
+    if (!p.terrain) h += '<dt>Built</dt><dd>' + esc(p.ft || (p.f != null ? p.f : 'not known')) + '</dd>';
+    if (!p.terrain && (p.s !== 'standing' || p.tt || p.t != null)) h += '<dt>Ended</dt><dd>' + esc(p.tt || (p.t != null ? p.t : 'not known')) + '</dd>';
     h += '<dt>How we know</dt><dd>' + esc(HOW[p.how] || '') + '</dd>';
     h += '<dt>Position</dt><dd>' + esc(p.unplaced ? 'No confirmed map location' : ACC[p.acc] || '') + '</dd>';
     if (p.ll) h += '<dt>Lat, lon</dt><dd>' + p.ll[0].toFixed(5) + ', ' + p.ll[1].toFixed(5) + '</dd>';
     h += '</dl>';
+    if (p.terrain) {
+      var t = p.terrain;
+      function metres(v) { return (v > 0 ? '+' : '') + v.toFixed(2) + ' m'; }
+      h += '<p>' + esc(p.w) + '</p><h2>Ground height compared with surroundings</h2>';
+      h += '<table><thead><tr><th>Ground model</th><th>Difference</th></tr></thead><tbody>';
+      h += '<tr><td>2017–2020</td><td>' + metres(t.early) + '</td></tr><tr><td>Current 1 m grid</td><td>' + metres(t.dtm) + '</td></tr></tbody></table>';
+      if (t.flights.length) {
+        h += '<table><thead><tr><th>Flight</th><th>Centre / ring points</th><th>Difference</th></tr></thead><tbody>';
+        t.flights.forEach(function (f) {
+          h += '<tr><td>' + esc(f.file.split('_')[1]) + '</td><td>' + f.core + ' / ' + f.ring + '</td><td>' + metres(f.delta) + '</td></tr>';
+        });
+        h += '</tbody></table>';
+      } else h += '<p>No individual flight met the sampling requirements here.</p>';
+      h += '<p class="note">Median height within 3 m minus the median 12–18 m away. This measures local contrast, not excavation depth. Slopes, trees and ground classification can affect the result. Models can share survey data.</p>';
+    }
     if (p.scan) {
       h += '<h2>Laser scans · ' + p.scan.area + ' m²</h2>';
       h += '<table><thead><tr><th>Flight</th><th>Building coverage</th><th>Height</th></tr></thead><tbody>';
@@ -362,7 +402,7 @@
     if (p.crosscheck) h += '<p>' + esc(p.crosscheck) + '</p>';
     if (p.position) h += '<p class="note">' + esc(p.position) + '</p>';
     if (p.observed) h += '<p>Documented here or nearby in ' + p.observed + '.</p>';
-    if (p.w) h += '<p>' + esc(p.w) + '</p>';
+    if (p.w && !p.terrain) h += '<p>' + esc(p.w) + '</p>';
     if (p.h) h += '<h2>What happened</h2><p>' + esc(p.h) + '</p>';
     if (p.r) h += '<h2>What is there now</h2><p>' + esc(p.r) + '</p>';
     if (p.loc) h += '<h2>Where</h2><p>' + esc(p.loc) + '</p>';
@@ -433,7 +473,7 @@
   }
 
   function zoomTo(p) {
-    var z = Math.max(map.getZoom(), 4.75);
+    var z = Math.max(map.getZoom(), p.terrain ? 5.75 : 4.75);
     map.flyTo([p.nn, p.e], z, { duration: 0.6 });
   }
 
@@ -452,6 +492,7 @@
       return;
     }
     var p = byId[selected];
+    if (p.terrain) { $('fade').value = 100; setLayer('local', true); }
     showDetail(p);
     if (!p.unplaced) {
       if (!map.hasLayer(p._group)) p._group.addTo(map);
@@ -531,7 +572,23 @@
   }
 
   // ---------- start ----------
-  $('scope').addEventListener('change', function () {
+  function changeScope() {
+    var value = $('scope').value;
+    if (['terrain','pit','foundation','rise'].includes(value)) {
+      $('allyears').checked = true;
+      $('fade').value = 100;
+      setLayer('local', true);
+      var bounds = L.latLngBounds(places.filter(function (p) {
+        return p.terrain && (value === 'terrain' || value === p.k);
+      }).map(function (p) { return [p.nn,p.e]; }));
+      if (bounds.isValid()) map.fitBounds(bounds, {padding:[20,55], maxZoom:4, animate:false});
+    }
+    applyYear();
+  }
+  $('scope').addEventListener('change', changeScope);
+  $('reset').addEventListener('click', function () {
+    $('scope').value = 'all';
+    if (topId === 'local') setLayer('today',false);
     $('allyears').checked = true;
     $('showtraces').checked = filters.traces = true;
     filters.q = $('q').value = '';
@@ -561,18 +618,21 @@
   catalogue.then(function (data) {
     data.forEach(function (p) {
       byId[p.id] = p;
-      p.search = [p.n,p.et,p.aliases,p.w,p.loc,p.crosscheck,p.h,
+      p.search = [p.n,p.et,p.aliases,KIND[p.k],p.w,p.loc,p.crosscheck,p.h,
         (p.accounts || []).map(function (a) { return a.name; }),
         (p.src || []).map(function (a) { return a.c; })].join(' ').toLowerCase();
       (p.unplaced ? archive : places).push(p);
     });
     $('scope').lastElementChild.textContent += ' (' + archive.length + ')';
-    var lost = places.filter(function (p) { return p.s === 'gone' || p.s === 'trace'; }).length;
-    var ruins = places.filter(function (p) { return p.s === 'ruin' || p.s === 'derelict'; }).length;
 
-    $('lede').innerHTML = '<b>' + places.length + '</b> records around the cement town. <br> <b>' + lost +
-      '</b> are gone or have left traces, <b>' + ruins + '</b> are ruins or disused. Pick a place or move the year.';
+    var terrainCount = places.filter(function (p) { return p.terrain; }).length;
+    $('lede').innerHTML = '<b>' + places.length + '</b> mapped records · <a href="?scope=terrain">' + terrainCount + ' unexplained terrain features</a>';
     buildLayers(); buildChips(); applyYear(); drawSpark();
+    var scope = new URLSearchParams(location.search).get('scope');
+    if (scope && Array.from($('scope').options).some(function (o) { return o.value === scope; })) {
+      $('scope').value = scope;
+      changeScope();
+    }
     var id = location.hash.replace(/^#/, '');
     if (id && byId[id]) {
       if (byId[id].unplaced) { $('scope').value = 'archive'; refresh(); }

@@ -24,6 +24,7 @@ LAYERS = {
     "photo2022": ("of2022aero.jpg", 4, 74, False),
     "photo2012": ("of2012aero.jpg", 4, 74, False),
     "relief": ("relief_vat.png", 4, 80, True),
+    "local": ("local.png", 4, 87, False),
     "photo1996": ("of1994-2000_2k.jpg", 4, 78, True),
     "map1978": ("nltopo_c63_10T.png", 4, 80, False),
     "photo1959": ("aero1959.jpg", 4, 80, True),

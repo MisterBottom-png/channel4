@@ -54,7 +54,7 @@ for recent, register in [(0,143),(1,144),(2,168),(3,154),(4,153),(6,171),(7,172)
 related['recent-11'] += ['registers-60','cement-56']
 secondary = {id for ids in related.values() for id in ids}
 records = {f'{file.stem}-{i}': row for file in sorted((ROOT/'research').glob('*.json'))
-           if file.stem != 'photos' for i,row in enumerate(json.loads(file.read_text()))}
+           if file.stem not in ('photos','terrain_review') for i,row in enumerate(json.loads(file.read_text()))}
 places = []
 reading = {'c':'Kunda project · Map readings from historical maps, air photos and registers'}
 
@@ -148,12 +148,12 @@ for feature in read('data/registers_etak_ruins.geojson')['features']:
     ref = dict(c=f"ETAK · {kind} {a['etak_id']}",u='https://gsavalik.envir.ee/geoserver/etak_tuletis/ows')
     p = nearby(c,['ruin','trace'],6)
     if p:
-        p.update(poly=poly)
+        p.update(poly=poly,etak=kind)
         p['src'].append(ref)
     else:
         point('etak-'+str(a['etak_id']),*c,n=f"{kind.title()} · {a['address'] or a['name'] or a['etak_id']}",
               k='other',s={'foundation':'trace','ruin':'ruin'}.get(kind,'unknown'),
-              how='statemap',d='none',acc='exact',poly=poly,src=[ref],see=['relief','photo2025'])
+              how='statemap',etak=kind,d='none',acc='exact',poly=poly,src=[ref],see=['relief','photo2025'])
 
 enrich(places, linked)
 lookup = {p['id']:p for p in places}
@@ -211,6 +211,27 @@ for a in read('data/map1978_candidates.json'):
           see=['map1978','photo1996','photo2025'])
 
 aerial_checks(places)
+# Keep terrain interpretations separate from confirmed losses and mapped foundations.
+for row in read('data/terrain.json'):
+    east, north = row['e'], row['n']
+    sheet = ('7404' if north>=6600000 else '6494')
+    sheet += str((1 if north>=6600000 else 3) + int(east>=645000))
+    files = [sheet+'_dtm_1m.tif', sheet+'_dem_1m_2017-2020.tif']
+    files += [sample['file'] for sample in row['flights']]
+    files += [sample['other'] for sample in row['flights'] if 'other' in sample]
+    sources = []
+    for file in files:
+        square = file.split('_')[0]
+        layer = 'lidar_laz_tava' if file.endswith('.laz') else 'dem_1m_geotiff'
+        url = ('https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing'
+               f'&kaardiruut={square}&andmetyyp={layer}&page_id=614')
+        sources.append(dict(c='Maa- ja Ruumiamet · '+file,u=url))
+    point(f'terrain-{int(east)}-{int(north+.5)}',east,north,n=row['name'],
+          k=row['kind'],s='unknown',how='terrain',d='none',acc='terrain',
+          poly=row['poly'],w=row['notes'],src=sources,
+          terrain={k:row[k] for k in ('early','dtm','flights')},
+          see=['local','relief','photo1959','map1978','photo1996','photo2012','photo2025','today'])
+
 places.sort(key=lambda p: (p['how']!='written',p['id'].startswith('ehr-')))
 print(len(places),'mapped,',len(archive),'without a pin')
 places.extend(archive)

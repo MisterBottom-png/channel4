@@ -29,23 +29,30 @@
         </label>
         <select id="scope" aria-label="Select evidence">
           <option value="all">All mapped records</option>
+          <option value="terrain">Unexplained terrain · LiDAR</option>
+          <option value="pit">Pits and hollows · LiDAR</option>
+          <option value="foundation">Possible foundations · LiDAR</option>
+          <option value="rise">Raised features · LiDAR</option>
+          <option value="unidentified">Unidentified building footprints</option>
+          <option value="mapped">Mapped foundations · ETAK</option>
           <option value="sparse">Little or no written history</option>
           <option value="scan">Changes in laser scans</option>
           <option value="map">Historical map footprints</option>
           <option value="photos">With archive photos</option>
           <option value="archive">Research without a map pin</option>
         </select>
-        <details id="more"><summary>Filter by condition and type</summary>
         <div class="chiprow" id="statuschips" role="group" aria-label="What is left today"></div>
+        <div class="filter-actions"><details id="more"><summary>More filters</summary>
         <div class="chiprow" id="kindchips" role="group" aria-label="Kind of place"></div>
         <label class="check"><input type="checkbox" id="showtraces" checked> <span>Also show finds from laser scans, the state map and the building register</span></label>
-        </details>
+        </details><button type="button" id="reset">Clear filters</button></div>
       </div>
-      <p class="count" id="count"></p>
+      <p class="count" id="count" aria-live="polite"></p>
+      <p id="empty" hidden>No matches. Try clearing filters or selecting All years for undated sites.</p>
       <ol id="list"></ol>
       <footer id="about">
         <h2>About this map</h2>
-        <p>Each marker represents a record. Nearby accounts may describe the same site. Hollow circles mark physical evidence without a linked written history. Outlines follow mapped or scanned features.</p><p>The laser scan tables compare the same footprint across flights. A disappearing signal alone cannot establish demolition. The timeline uses approximate dates of construction, first use or documented presence. It excludes undated records. For historic settlements and mills, the marker shows the wider area. The 1867 sheet shows the region at a broad scale. The interwar layer combines 1930 and 1931 sheets. The 2025 image uses 2024 photography where coverage ends.</p><p>Map data © Maa- ja Ruumiamet · <a href="https://leafletjs.com/">Leaflet</a></p>
+        <p>The LiDAR terrain records are reviewed shapes of uncertain origin. Blue shows ground below the surrounding surface, ivory near it, and rust above it. Colour saturates at ±1 m. Outlines show the measured feature or a manually traced rim. No building or date is inferred from shape alone.</p><p>Each marker represents a record. Nearby accounts may describe the same site. Hollow circles mark physical evidence without a linked written history. Outlines follow mapped or scanned features.</p><p>The laser scan tables compare the same footprint across flights. A disappearing signal alone cannot establish demolition. The timeline uses approximate dates of construction, first use or documented presence. It excludes undated records. For historic settlements and mills, the marker shows the wider area. The 1867 sheet shows the region at a broad scale. The interwar layer combines 1930 and 1931 sheets. The 2025 image uses 2024 photography where coverage ends.</p><p>Map data © Maa- ja Ruumiamet · <a href="https://leafletjs.com/">Leaflet</a></p>
       </footer>
     </div>
 
@@ -67,6 +74,7 @@
     </div>
 
     <button id="pins" type="button" aria-pressed="true">Hide pins</button>
+    <div id="groundkey" hidden><span>Lower</span><i></i><span>Higher</span></div>
     <div id="zoomctl">
       <button type="button" id="zin" aria-label="Zoom in">+</button>
       <button type="button" id="zout" aria-label="Zoom out">−</button>

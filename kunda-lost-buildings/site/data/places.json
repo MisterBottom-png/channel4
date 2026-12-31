@@ -8580,7 +8580,8 @@
         644059.58,
         6599613.94
       ]
-    ]
+    ],
+    "etak": "ruin"
   },
   {
     "id": "recent-35",
@@ -8649,7 +8650,8 @@
         643345.25,
         6598605.13
       ]
-    ]
+    ],
+    "etak": "foundation"
   },
   {
     "id": "recent-36",
@@ -9174,7 +9176,8 @@
         643850.29,
         6598540.39
       ]
-    ]
+    ],
+    "etak": "ruin"
   },
   {
     "id": "recent-43",
@@ -9327,7 +9330,8 @@
         643777.34,
         6596581.58
       ]
-    ]
+    ],
+    "etak": "ruin"
   },
   {
     "id": "recent-46",
@@ -9427,7 +9431,8 @@
         643022.93,
         6597538.76
       ]
-    ]
+    ],
+    "etak": "ruin"
   },
   {
     "id": "recent-48",
@@ -9494,7 +9499,8 @@
         644672.63,
         6597948.86
       ]
-    ]
+    ],
+    "etak": "ruin"
   },
   {
     "id": "recent-49",
@@ -9557,7 +9563,8 @@
         644678.07,
         6597993.67
       ]
-    ]
+    ],
+    "etak": "ruin"
   },
   {
     "id": "recent-50",
@@ -9620,7 +9627,8 @@
         644733.29,
         6596966.96
       ]
-    ]
+    ],
+    "etak": "ruin"
   },
   {
     "id": "recent-51",
@@ -9683,7 +9691,8 @@
         644695.81,
         6597371.68
       ]
-    ]
+    ],
+    "etak": "foundation"
   },
   {
     "id": "recent-52",
@@ -9754,7 +9763,8 @@
         645331.14,
         6596448.62
       ]
-    ]
+    ],
+    "etak": "ruin"
   },
   {
     "id": "warfire-17",
@@ -12596,7 +12606,8 @@
         646308.77,
         6596127.15
       ]
-    ]
+    ],
+    "etak": "ruin"
   },
   {
     "id": "registers-62",
@@ -13339,7 +13350,8 @@
         644796.84,
         6598568.79
       ]
-    ]
+    ],
+    "etak": "ruin"
   },
   {
     "id": "registers-78",
@@ -13746,7 +13758,8 @@
         644843.24,
         6598400.1
       ]
-    ]
+    ],
+    "etak": "ruin"
   },
   {
     "id": "registers-89",
@@ -14865,7 +14878,8 @@
         645793.79,
         6595780.02
       ]
-    ]
+    ],
+    "etak": "foundation"
   },
   {
     "id": "registers-121",
@@ -15009,7 +15023,8 @@
         645253.62,
         6596506.08
       ]
-    ]
+    ],
+    "etak": "foundation"
   },
   {
     "id": "registers-124",
@@ -16685,6 +16700,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -16732,6 +16748,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -16779,6 +16796,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -16842,6 +16860,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -16889,6 +16908,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -16936,6 +16956,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -16983,6 +17004,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -17030,6 +17052,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -17077,6 +17100,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -17124,6 +17148,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -17171,6 +17196,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -17218,6 +17244,7 @@
     "k": "other",
     "s": "unknown",
     "how": "statemap",
+    "etak": "cellar",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -17265,6 +17292,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -17312,6 +17340,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -17359,6 +17388,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -17406,6 +17436,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -17453,6 +17484,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -17500,6 +17532,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -17547,6 +17580,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -17594,6 +17628,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -17649,6 +17684,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -17696,6 +17732,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -17743,6 +17780,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -17790,6 +17828,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -17837,6 +17876,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -17884,6 +17924,7 @@
     "k": "other",
     "s": "unknown",
     "how": "statemap",
+    "etak": "cellar",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -17931,6 +17972,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -18034,6 +18076,7 @@
     "k": "other",
     "s": "unknown",
     "how": "statemap",
+    "etak": "cellar",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -18081,6 +18124,7 @@
     "k": "other",
     "s": "unknown",
     "how": "statemap",
+    "etak": "cellar",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -18128,6 +18172,7 @@
     "k": "other",
     "s": "unknown",
     "how": "statemap",
+    "etak": "cellar",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -18175,6 +18220,7 @@
     "k": "other",
     "s": "unknown",
     "how": "statemap",
+    "etak": "cellar",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -18222,6 +18268,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -18277,6 +18324,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -18324,6 +18372,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -18387,6 +18436,7 @@
     "k": "other",
     "s": "unknown",
     "how": "statemap",
+    "etak": "cellar",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -18434,6 +18484,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -18481,6 +18532,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -18528,6 +18580,7 @@
     "k": "other",
     "s": "unknown",
     "how": "statemap",
+    "etak": "cellar",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -18575,6 +18628,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -18622,6 +18676,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -18669,6 +18724,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -18716,6 +18772,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -18827,6 +18884,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -18874,6 +18932,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -18921,6 +18980,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -18968,6 +19028,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -19015,6 +19076,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -19062,6 +19124,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -19125,6 +19188,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -19172,6 +19236,7 @@
     "k": "other",
     "s": "unknown",
     "how": "statemap",
+    "etak": "cellar",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -19219,6 +19284,7 @@
     "k": "other",
     "s": "unknown",
     "how": "statemap",
+    "etak": "cellar",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -19266,6 +19332,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -19329,6 +19396,7 @@
     "k": "other",
     "s": "unknown",
     "how": "statemap",
+    "etak": "cellar",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -19376,6 +19444,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -19423,6 +19492,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -19470,6 +19540,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -19517,6 +19588,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -19564,6 +19636,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -19611,6 +19684,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -19666,6 +19740,7 @@
     "k": "other",
     "s": "unknown",
     "how": "statemap",
+    "etak": "cellar",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -19713,6 +19788,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -19768,6 +19844,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -19815,6 +19892,7 @@
     "k": "other",
     "s": "unknown",
     "how": "statemap",
+    "etak": "cellar",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -19862,6 +19940,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -19909,6 +19988,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -19956,6 +20036,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -20003,6 +20084,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -20050,6 +20132,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -20097,6 +20180,7 @@
     "k": "other",
     "s": "unknown",
     "how": "statemap",
+    "etak": "cellar",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -20144,6 +20228,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -20191,6 +20276,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -20238,6 +20324,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -20285,6 +20372,7 @@
     "k": "other",
     "s": "unknown",
     "how": "statemap",
+    "etak": "cellar",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -20332,6 +20420,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -20379,6 +20468,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -20434,6 +20524,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -20481,6 +20572,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -20528,6 +20620,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -20575,6 +20668,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -20622,6 +20716,7 @@
     "k": "other",
     "s": "unknown",
     "how": "statemap",
+    "etak": "cellar",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -20669,6 +20764,7 @@
     "k": "other",
     "s": "unknown",
     "how": "statemap",
+    "etak": "cellar",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -20716,6 +20812,7 @@
     "k": "other",
     "s": "unknown",
     "how": "statemap",
+    "etak": "cellar",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -20763,6 +20860,7 @@
     "k": "other",
     "s": "unknown",
     "how": "statemap",
+    "etak": "cellar",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -20810,6 +20908,7 @@
     "k": "other",
     "s": "unknown",
     "how": "statemap",
+    "etak": "cellar",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -20857,6 +20956,7 @@
     "k": "other",
     "s": "unknown",
     "how": "statemap",
+    "etak": "cellar",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -20904,6 +21004,7 @@
     "k": "other",
     "s": "unknown",
     "how": "statemap",
+    "etak": "cellar",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -20951,6 +21052,7 @@
     "k": "other",
     "s": "unknown",
     "how": "statemap",
+    "etak": "cellar",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -20998,6 +21100,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -21045,6 +21148,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -21092,6 +21196,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -21139,6 +21244,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -21186,6 +21292,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -21233,6 +21340,7 @@
     "k": "other",
     "s": "unknown",
     "how": "statemap",
+    "etak": "cellar",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -21280,6 +21388,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -21327,6 +21436,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -21374,6 +21484,7 @@
     "k": "other",
     "s": "unknown",
     "how": "statemap",
+    "etak": "cellar",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -21421,6 +21532,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -21468,6 +21580,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -21515,6 +21628,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -21562,6 +21676,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -21617,6 +21732,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -21664,6 +21780,7 @@
     "k": "other",
     "s": "ruin",
     "how": "statemap",
+    "etak": "ruin",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -21711,6 +21828,7 @@
     "k": "other",
     "s": "trace",
     "how": "statemap",
+    "etak": "foundation",
     "d": "none",
     "acc": "exact",
     "poly": [
@@ -26663,6 +26781,2673 @@
       "map1978",
       "photo1996",
       "photo2025"
+    ]
+  },
+  {
+    "id": "terrain-643664-6599305",
+    "e": 643664.5,
+    "nn": 6599304.5,
+    "ll": [
+      59.5069308,
+      26.5374804
+    ],
+    "n": "Rectangular rim above the river",
+    "k": "foundation",
+    "s": "unknown",
+    "how": "terrain",
+    "d": "none",
+    "acc": "terrain",
+    "poly": [
+      [
+        643660,
+        6599312
+      ],
+      [
+        643669,
+        6599310
+      ],
+      [
+        643666,
+        6599297
+      ],
+      [
+        643657,
+        6599299
+      ]
+    ],
+    "w": "A narrow raised perimeter encloses a lower centre just north-east of a circular hollow. The 1978 sheet marks memorial activity nearby. This could be a landscape feature or utility base. No building use is established.",
+    "src": [
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dtm_1m.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dem_1m_2017-2020.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 599643_2012_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=599643&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 599643_2018_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=599643&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 599643_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=599643&andmetyyp=lidar_laz_tava&page_id=614"
+      }
+    ],
+    "terrain": {
+      "early": -0.11,
+      "dtm": -0.09,
+      "flights": [
+        {
+          "file": "599643_2012_tava.laz",
+          "core": 12,
+          "ring": 225,
+          "delta": -0.09
+        },
+        {
+          "file": "599643_2018_tava.laz",
+          "core": 58,
+          "ring": 1398,
+          "delta": -0.09
+        },
+        {
+          "file": "599643_2022_tava.laz",
+          "core": 52,
+          "ring": 1102,
+          "delta": -0.14
+        }
+      ]
+    },
+    "see": [
+      "local",
+      "relief",
+      "photo1959",
+      "map1978",
+      "photo1996",
+      "photo2012",
+      "photo2025",
+      "today"
+    ]
+  },
+  {
+    "id": "terrain-644752-6597216",
+    "e": 644752.5,
+    "nn": 6597215.5,
+    "ll": [
+      59.4878228,
+      26.5552738
+    ],
+    "n": "Divided rectangle at the village crossroads",
+    "k": "foundation",
+    "s": "unknown",
+    "how": "terrain",
+    "d": "none",
+    "acc": "terrain",
+    "poly": [
+      [
+        644745,
+        6597228
+      ],
+      [
+        644752,
+        6597232
+      ],
+      [
+        644760,
+        6597209
+      ],
+      [
+        644752,
+        6597206
+      ]
+    ],
+    "w": "A raised oblong with a transverse line at its south end lies east of the road. The 1978 map shows a group of buildings here. The present map has no roof at this outline. A building base or walled enclosure is plausible.",
+    "src": [
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dtm_1m.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dem_1m_2017-2020.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 597644_2018_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597644&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 597644_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597644&andmetyyp=lidar_laz_tava&page_id=614"
+      }
+    ],
+    "terrain": {
+      "early": 0.44,
+      "dtm": 0.45,
+      "flights": [
+        {
+          "file": "597644_2018_tava.laz",
+          "core": 62,
+          "ring": 1359,
+          "delta": 0.38
+        },
+        {
+          "file": "597644_2022_tava.laz",
+          "core": 46,
+          "ring": 1119,
+          "delta": 0.44
+        }
+      ]
+    },
+    "see": [
+      "local",
+      "relief",
+      "photo1959",
+      "map1978",
+      "photo1996",
+      "photo2012",
+      "photo2025",
+      "today"
+    ]
+  },
+  {
+    "id": "terrain-645079-6598058",
+    "e": 645079.5,
+    "nn": 6598057.5,
+    "ll": [
+      59.4952632,
+      26.561608
+    ],
+    "n": "Four sunken bays in a row",
+    "k": "pit",
+    "s": "unknown",
+    "how": "terrain",
+    "d": "none",
+    "acc": "terrain",
+    "poly": [
+      [
+        645085.5,
+        6598060.5
+      ],
+      [
+        645080.5,
+        6598061.5
+      ],
+      [
+        645072.5,
+        6598058.5
+      ],
+      [
+        645073.5,
+        6598052.5
+      ],
+      [
+        645084.5,
+        6598055.5
+      ]
+    ],
+    "w": "A straight bank borders four dark compartments separated by raised strips. The outline marks one compartment. A similar arrangement is visible in the 1959 aerial image. No specific use can be assigned from the shape.",
+    "src": [
+      {
+        "c": "Maa- ja Ruumiamet · 64944_dtm_1m.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64944&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 64944_dem_1m_2017-2020.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64944&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598645_2012_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598645&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598645_2018_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598645&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598645_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598645&andmetyyp=lidar_laz_tava&page_id=614"
+      }
+    ],
+    "terrain": {
+      "early": -1.22,
+      "dtm": -1.19,
+      "flights": [
+        {
+          "file": "598645_2012_tava.laz",
+          "core": 5,
+          "ring": 87,
+          "delta": -1.09
+        },
+        {
+          "file": "598645_2018_tava.laz",
+          "core": 57,
+          "ring": 967,
+          "delta": -1.21
+        },
+        {
+          "file": "598645_2022_tava.laz",
+          "core": 56,
+          "ring": 927,
+          "delta": -1.2
+        }
+      ]
+    },
+    "see": [
+      "local",
+      "relief",
+      "photo1959",
+      "map1978",
+      "photo1996",
+      "photo2012",
+      "photo2025",
+      "today"
+    ]
+  },
+  {
+    "id": "terrain-645036-6598061",
+    "e": 645036.5,
+    "nn": 6598060.5,
+    "ll": [
+      59.4953048,
+      26.5608515
+    ],
+    "n": "Detached rectangular hollow",
+    "k": "pit",
+    "s": "unknown",
+    "how": "terrain",
+    "d": "none",
+    "acc": "terrain",
+    "poly": [
+      [
+        645041.5,
+        6598062.5
+      ],
+      [
+        645038.5,
+        6598064.5
+      ],
+      [
+        645031.5,
+        6598061.5
+      ],
+      [
+        645030.5,
+        6598059.5
+      ],
+      [
+        645032.5,
+        6598056.5
+      ],
+      [
+        645040.5,
+        6598059.5
+      ]
+    ],
+    "w": "West of the four bays, a single hollow has a raised edge and similar alignment. Vegetation obscures it in the latest aerial image. A connection to the bays is possible.",
+    "src": [
+      {
+        "c": "Maa- ja Ruumiamet · 64944_dtm_1m.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64944&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 64944_dem_1m_2017-2020.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64944&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598645_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598645&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598645_2024_mets.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598645&andmetyyp=lidar_laz_tava&page_id=614"
+      }
+    ],
+    "terrain": {
+      "early": -0.9,
+      "dtm": -0.91,
+      "flights": [
+        {
+          "file": "598645_2022_tava.laz",
+          "core": 55,
+          "ring": 985,
+          "delta": -0.87
+        },
+        {
+          "file": "598645_2024_mets.laz",
+          "core": 16,
+          "ring": 289,
+          "delta": -0.83
+        }
+      ]
+    },
+    "see": [
+      "local",
+      "relief",
+      "photo1959",
+      "map1978",
+      "photo1996",
+      "photo2012",
+      "photo2025",
+      "today"
+    ]
+  },
+  {
+    "id": "terrain-645095-6597992",
+    "e": 645095.5,
+    "nn": 6597991.5,
+    "ll": [
+      59.4946657,
+      26.5618457
+    ],
+    "n": "Paired southern hollows",
+    "k": "pit",
+    "s": "unknown",
+    "how": "terrain",
+    "d": "none",
+    "acc": "terrain",
+    "poly": [
+      [
+        645091.5,
+        6597990.5
+      ],
+      [
+        645098.5,
+        6597990.5
+      ],
+      [
+        645099.5,
+        6597993.5
+      ],
+      [
+        645094.5,
+        6597993.5
+      ]
+    ],
+    "w": "Two parallel rectangular depressions with bright rims lie south of the four bays. The state map shows symbols here but no roof. The outline marks the northern hollow. Their purpose is unresolved.",
+    "src": [
+      {
+        "c": "Maa- ja Ruumiamet · 64944_dtm_1m.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64944&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 64944_dem_1m_2017-2020.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64944&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 597645_2018_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597645&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 597645_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597645&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598645_2018_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598645&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598645_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598645&andmetyyp=lidar_laz_tava&page_id=614"
+      }
+    ],
+    "terrain": {
+      "early": -0.82,
+      "dtm": -0.84,
+      "flights": [
+        {
+          "file": "597645_2018_tava.laz",
+          "other": "598645_2018_tava.laz",
+          "core": 55,
+          "ring": 998,
+          "delta": -0.96
+        },
+        {
+          "file": "597645_2022_tava.laz",
+          "other": "598645_2022_tava.laz",
+          "core": 47,
+          "ring": 948,
+          "delta": -1.04
+        }
+      ]
+    },
+    "see": [
+      "local",
+      "relief",
+      "photo1959",
+      "map1978",
+      "photo1996",
+      "photo2012",
+      "photo2025",
+      "today"
+    ]
+  },
+  {
+    "id": "terrain-643648-6599282",
+    "e": 643648.5,
+    "nn": 6599281.5,
+    "ll": [
+      59.5067299,
+      26.5371827
+    ],
+    "n": "Ringed hollow near Mere Street",
+    "k": "pit",
+    "s": "unknown",
+    "how": "terrain",
+    "d": "none",
+    "acc": "terrain",
+    "poly": [
+      [
+        643646.5,
+        6599285.5
+      ],
+      [
+        643645.5,
+        6599283.5
+      ],
+      [
+        643647.5,
+        6599278.5
+      ],
+      [
+        643650.5,
+        6599278.5
+      ],
+      [
+        643652.5,
+        6599280.5
+      ],
+      [
+        643652.5,
+        6599283.5
+      ]
+    ],
+    "w": "The pit has a pronounced raised lip on the west and a rectangular feature to the north-east. The slope drops towards the river. No cause or connection with the nearby memorial is established.",
+    "src": [
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dtm_1m.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dem_1m_2017-2020.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 599643_2018_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=599643&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 599643_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=599643&andmetyyp=lidar_laz_tava&page_id=614"
+      }
+    ],
+    "terrain": {
+      "early": -1.16,
+      "dtm": -1.23,
+      "flights": [
+        {
+          "file": "599643_2018_tava.laz",
+          "core": 86,
+          "ring": 1169,
+          "delta": -1.3
+        },
+        {
+          "file": "599643_2022_tava.laz",
+          "core": 64,
+          "ring": 1031,
+          "delta": -1.28
+        }
+      ]
+    },
+    "see": [
+      "local",
+      "relief",
+      "photo1959",
+      "map1978",
+      "photo1996",
+      "photo2012",
+      "photo2025",
+      "today"
+    ]
+  },
+  {
+    "id": "terrain-644355-6598115",
+    "e": 644355.5,
+    "nn": 6598114.5,
+    "ll": [
+      59.4960219,
+      26.5488752
+    ],
+    "n": "Twin cuts on the edge of Hiiemägi",
+    "k": "pit",
+    "s": "unknown",
+    "how": "terrain",
+    "d": "none",
+    "acc": "terrain",
+    "poly": [
+      [
+        644364.5,
+        6598127.5
+      ],
+      [
+        644361.5,
+        6598128.5
+      ],
+      [
+        644354.5,
+        6598124.5
+      ],
+      [
+        644353.5,
+        6598119.5
+      ],
+      [
+        644350.5,
+        6598118.5
+      ],
+      [
+        644345.5,
+        6598109.5
+      ],
+      [
+        644345.5,
+        6598103.5
+      ],
+      [
+        644348.5,
+        6598100.5
+      ],
+      [
+        644354.5,
+        6598101.5
+      ],
+      [
+        644355.5,
+        6598104.5
+      ],
+      [
+        644360.5,
+        6598108.5
+      ],
+      [
+        644362.5,
+        6598114.5
+      ],
+      [
+        644366.5,
+        6598119.5
+      ],
+      [
+        644366.5,
+        6598124.5
+      ]
+    ],
+    "w": "Two adjoining hollows follow the track at the edge of disturbed ground. The pair is visible in the 1996 aerial photo. Excavation is plausible here, and a building origin is poorly supported.",
+    "src": [
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dtm_1m.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dem_1m_2017-2020.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598644_2012_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598644&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598644_2018_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598644&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598644_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598644&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598644_2024_mets.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598644&andmetyyp=lidar_laz_tava&page_id=614"
+      }
+    ],
+    "terrain": {
+      "early": -1.42,
+      "dtm": -1.42,
+      "flights": [
+        {
+          "file": "598644_2012_tava.laz",
+          "core": 8,
+          "ring": 52,
+          "delta": -1.43
+        },
+        {
+          "file": "598644_2018_tava.laz",
+          "core": 56,
+          "ring": 1134,
+          "delta": -1.44
+        },
+        {
+          "file": "598644_2022_tava.laz",
+          "core": 42,
+          "ring": 1101,
+          "delta": -1.42
+        },
+        {
+          "file": "598644_2024_mets.laz",
+          "core": 14,
+          "ring": 325,
+          "delta": -1.37
+        }
+      ]
+    },
+    "see": [
+      "local",
+      "relief",
+      "photo1959",
+      "map1978",
+      "photo1996",
+      "photo2012",
+      "photo2025",
+      "today"
+    ]
+  },
+  {
+    "id": "terrain-644236-6598352",
+    "e": 644236.5,
+    "nn": 6598351.5,
+    "ll": [
+      59.4981883,
+      26.5469349
+    ],
+    "n": "Small pit along a field line",
+    "k": "pit",
+    "s": "unknown",
+    "how": "terrain",
+    "d": "none",
+    "acc": "terrain",
+    "poly": [
+      [
+        644237.5,
+        6598354.5
+      ],
+      [
+        644234.5,
+        6598354.5
+      ],
+      [
+        644233.5,
+        6598348.5
+      ],
+      [
+        644238.5,
+        6598350.5
+      ]
+    ],
+    "w": "A compact depression interrupts a long linear feature. A second smaller mark lies to its south-east. A field drain or excavation could explain it.",
+    "src": [
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dtm_1m.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dem_1m_2017-2020.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598644_2012_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598644&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598644_2018_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598644&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598644_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598644&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598644_2024_mets.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598644&andmetyyp=lidar_laz_tava&page_id=614"
+      }
+    ],
+    "terrain": {
+      "early": -1.12,
+      "dtm": -1.13,
+      "flights": [
+        {
+          "file": "598644_2012_tava.laz",
+          "core": 5,
+          "ring": 168,
+          "delta": -1.09
+        },
+        {
+          "file": "598644_2018_tava.laz",
+          "core": 51,
+          "ring": 1160,
+          "delta": -0.84
+        },
+        {
+          "file": "598644_2022_tava.laz",
+          "core": 62,
+          "ring": 1245,
+          "delta": -0.92
+        },
+        {
+          "file": "598644_2024_mets.laz",
+          "core": 17,
+          "ring": 412,
+          "delta": -1.19
+        }
+      ]
+    },
+    "see": [
+      "local",
+      "relief",
+      "photo1959",
+      "map1978",
+      "photo1996",
+      "photo2012",
+      "photo2025",
+      "today"
+    ]
+  },
+  {
+    "id": "terrain-640854-6597802",
+    "e": 640854.5,
+    "nn": 6597801.5,
+    "ll": [
+      59.4943937,
+      26.4869108
+    ],
+    "n": "Cluster of round forest pits",
+    "k": "pit",
+    "s": "unknown",
+    "how": "terrain",
+    "d": "none",
+    "acc": "terrain",
+    "poly": [
+      [
+        640852.5,
+        6597804.5
+      ],
+      [
+        640850.5,
+        6597802.5
+      ],
+      [
+        640855.5,
+        6597797.5
+      ],
+      [
+        640856.5,
+        6597801.5
+      ],
+      [
+        640854.5,
+        6597804.5
+      ]
+    ],
+    "w": "Several dark circles with light rims sit among parallel forestry lines. The 2012 aerial image shows tree cover and the 2022 image shows more open ground. The pits alone do not identify their cause.",
+    "src": [
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dtm_1m.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dem_1m_2017-2020.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 597640_2018_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597640&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 597640_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597640&andmetyyp=lidar_laz_tava&page_id=614"
+      }
+    ],
+    "terrain": {
+      "early": -0.6,
+      "dtm": -0.71,
+      "flights": [
+        {
+          "file": "597640_2018_tava.laz",
+          "core": 61,
+          "ring": 1086,
+          "delta": -0.53
+        },
+        {
+          "file": "597640_2022_tava.laz",
+          "core": 86,
+          "ring": 1570,
+          "delta": -0.64
+        }
+      ]
+    },
+    "see": [
+      "local",
+      "relief",
+      "photo1959",
+      "map1978",
+      "photo1996",
+      "photo2012",
+      "photo2025",
+      "today"
+    ]
+  },
+  {
+    "id": "terrain-640850-6597712",
+    "e": 640850.5,
+    "nn": 6597711.5,
+    "ll": [
+      59.4935878,
+      26.4867814
+    ],
+    "n": "Southern pit by the forest tracks",
+    "k": "pit",
+    "s": "unknown",
+    "how": "terrain",
+    "d": "none",
+    "acc": "terrain",
+    "poly": [
+      [
+        640846.5,
+        6597715.5
+      ],
+      [
+        640848.5,
+        6597708.5
+      ],
+      [
+        640853.5,
+        6597709.5
+      ],
+      [
+        640853.5,
+        6597713.5
+      ]
+    ],
+    "w": "A circular depression with a partial raised edge sits near crossing tracks. Similar smaller features lie to the north. Forestry work is one possible explanation.",
+    "src": [
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dtm_1m.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dem_1m_2017-2020.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 597640_2018_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597640&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 597640_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597640&andmetyyp=lidar_laz_tava&page_id=614"
+      }
+    ],
+    "terrain": {
+      "early": -1.06,
+      "dtm": -1.06,
+      "flights": [
+        {
+          "file": "597640_2018_tava.laz",
+          "core": 58,
+          "ring": 1066,
+          "delta": -1.0
+        },
+        {
+          "file": "597640_2022_tava.laz",
+          "core": 51,
+          "ring": 1633,
+          "delta": -1.06
+        }
+      ]
+    },
+    "see": [
+      "local",
+      "relief",
+      "photo1959",
+      "map1978",
+      "photo1996",
+      "photo2012",
+      "photo2025",
+      "today"
+    ]
+  },
+  {
+    "id": "terrain-640740-6599930",
+    "e": 640740.5,
+    "nn": 6599929.5,
+    "ll": [
+      59.5135195,
+      26.4862919
+    ],
+    "n": "Isolated hollow in north-west woodland",
+    "k": "pit",
+    "s": "unknown",
+    "how": "terrain",
+    "d": "none",
+    "acc": "terrain",
+    "poly": [
+      [
+        640740.5,
+        6599933.5
+      ],
+      [
+        640737.5,
+        6599931.5
+      ],
+      [
+        640737.5,
+        6599929.5
+      ],
+      [
+        640740.5,
+        6599926.5
+      ],
+      [
+        640742.5,
+        6599926.5
+      ],
+      [
+        640744.5,
+        6599929.5
+      ]
+    ],
+    "w": "A round depression appears in both elevation products beneath tree cover. No corresponding roof was found on the 1978 or modern map. Natural subsidence remains possible.",
+    "src": [
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dtm_1m.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dem_1m_2017-2020.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 599640_2018_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=599640&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 599640_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=599640&andmetyyp=lidar_laz_tava&page_id=614"
+      }
+    ],
+    "terrain": {
+      "early": -0.56,
+      "dtm": -0.55,
+      "flights": [
+        {
+          "file": "599640_2018_tava.laz",
+          "core": 30,
+          "ring": 480,
+          "delta": -0.54
+        },
+        {
+          "file": "599640_2022_tava.laz",
+          "core": 11,
+          "ring": 434,
+          "delta": -0.6
+        }
+      ]
+    },
+    "see": [
+      "local",
+      "relief",
+      "photo1959",
+      "map1978",
+      "photo1996",
+      "photo2012",
+      "photo2025",
+      "today"
+    ]
+  },
+  {
+    "id": "terrain-640686-6598158",
+    "e": 640686.5,
+    "nn": 6598157.5,
+    "ll": [
+      59.4976429,
+      26.48418
+    ],
+    "n": "Pitted ground near the Ojaküla manor site",
+    "k": "pit",
+    "s": "unknown",
+    "how": "terrain",
+    "d": "none",
+    "acc": "terrain",
+    "poly": [
+      [
+        640687.5,
+        6598160.5
+      ],
+      [
+        640683.5,
+        6598157.5
+      ],
+      [
+        640685.5,
+        6598153.5
+      ],
+      [
+        640689.5,
+        6598156.5
+      ]
+    ],
+    "w": "A round hollow with a raised lip sits among smaller pits east of a road junction. The 1978 map shows open ground here. The manor is nearby but no link is established.",
+    "src": [
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dtm_1m.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dem_1m_2017-2020.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598640_2018_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598640&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598640_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598640&andmetyyp=lidar_laz_tava&page_id=614"
+      }
+    ],
+    "terrain": {
+      "early": -0.66,
+      "dtm": -0.69,
+      "flights": [
+        {
+          "file": "598640_2018_tava.laz",
+          "core": 57,
+          "ring": 1043,
+          "delta": -0.67
+        },
+        {
+          "file": "598640_2022_tava.laz",
+          "core": 43,
+          "ring": 821,
+          "delta": -0.81
+        }
+      ]
+    },
+    "see": [
+      "local",
+      "relief",
+      "photo1959",
+      "map1978",
+      "photo1996",
+      "photo2012",
+      "photo2025",
+      "today"
+    ]
+  },
+  {
+    "id": "terrain-640900-6597664",
+    "e": 640900.5,
+    "nn": 6597663.5,
+    "ll": [
+      59.4931406,
+      26.4876319
+    ],
+    "n": "Narrow trench beside a woodland path",
+    "k": "pit",
+    "s": "unknown",
+    "how": "terrain",
+    "d": "none",
+    "acc": "terrain",
+    "poly": [
+      [
+        640894.5,
+        6597663.5
+      ],
+      [
+        640907.5,
+        6597661.5
+      ],
+      [
+        640907.5,
+        6597664.5
+      ],
+      [
+        640897.5,
+        6597665.5
+      ]
+    ],
+    "w": "The elongated hollow crosses the prevailing slope at an angle to the nearby path. It may be a short drainage or extraction cut.",
+    "src": [
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dtm_1m.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dem_1m_2017-2020.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 597640_2018_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597640&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 597640_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597640&andmetyyp=lidar_laz_tava&page_id=614"
+      }
+    ],
+    "terrain": {
+      "early": -1.4,
+      "dtm": -1.4,
+      "flights": [
+        {
+          "file": "597640_2018_tava.laz",
+          "core": 24,
+          "ring": 581,
+          "delta": -0.98
+        },
+        {
+          "file": "597640_2022_tava.laz",
+          "core": 14,
+          "ring": 353,
+          "delta": -1.61
+        }
+      ]
+    },
+    "see": [
+      "local",
+      "relief",
+      "photo1959",
+      "map1978",
+      "photo1996",
+      "photo2012",
+      "photo2025",
+      "today"
+    ]
+  },
+  {
+    "id": "terrain-644046-6599514",
+    "e": 644046.5,
+    "nn": 6599513.5,
+    "ll": [
+      59.5086756,
+      26.544361
+    ],
+    "n": "Hollow on the Lontova slope",
+    "k": "pit",
+    "s": "unknown",
+    "how": "terrain",
+    "d": "none",
+    "acc": "terrain",
+    "poly": [
+      [
+        644043.5,
+        6599515.5
+      ],
+      [
+        644044.5,
+        6599510.5
+      ],
+      [
+        644049.5,
+        6599511.5
+      ],
+      [
+        644048.5,
+        6599516.5
+      ]
+    ],
+    "w": "A compact low point appears above a steep break of slope under woodland. The historical sheet shows closely spaced contours. A natural scarp or interpolation effect is possible.",
+    "src": [
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dtm_1m.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dem_1m_2017-2020.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 599644_2018_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=599644&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 599644_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=599644&andmetyyp=lidar_laz_tava&page_id=614"
+      }
+    ],
+    "terrain": {
+      "early": -1.25,
+      "dtm": -1.3,
+      "flights": [
+        {
+          "file": "599644_2018_tava.laz",
+          "core": 81,
+          "ring": 1542,
+          "delta": -1.53
+        },
+        {
+          "file": "599644_2022_tava.laz",
+          "core": 45,
+          "ring": 1024,
+          "delta": -1.27
+        }
+      ]
+    },
+    "see": [
+      "local",
+      "relief",
+      "photo1959",
+      "map1978",
+      "photo1996",
+      "photo2012",
+      "photo2025",
+      "today"
+    ]
+  },
+  {
+    "id": "terrain-643161-6596811",
+    "e": 643161.5,
+    "nn": 6596810.5,
+    "ll": [
+      59.4847309,
+      26.5269459
+    ],
+    "n": "Short hollow by the manor park pond",
+    "k": "pit",
+    "s": "unknown",
+    "how": "terrain",
+    "d": "none",
+    "acc": "terrain",
+    "poly": [
+      [
+        643165.5,
+        6596815.5
+      ],
+      [
+        643161.5,
+        6596814.5
+      ],
+      [
+        643156.5,
+        6596810.5
+      ],
+      [
+        643156.5,
+        6596807.5
+      ],
+      [
+        643158.5,
+        6596805.5
+      ],
+      [
+        643166.5,
+        6596811.5
+      ],
+      [
+        643167.5,
+        6596813.5
+      ]
+    ],
+    "w": "An elongated depression lies beside the angular pond margin beneath the tree canopy. Landscaping, drainage or a former pond edge could account for it.",
+    "src": [
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dtm_1m.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dem_1m_2017-2020.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 596643_2018_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=596643&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 596643_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=596643&andmetyyp=lidar_laz_tava&page_id=614"
+      }
+    ],
+    "terrain": {
+      "early": -0.62,
+      "dtm": -0.61,
+      "flights": [
+        {
+          "file": "596643_2018_tava.laz",
+          "core": 50,
+          "ring": 687,
+          "delta": -0.58
+        },
+        {
+          "file": "596643_2022_tava.laz",
+          "core": 71,
+          "ring": 1115,
+          "delta": -0.63
+        }
+      ]
+    },
+    "see": [
+      "local",
+      "relief",
+      "photo1959",
+      "map1978",
+      "photo1996",
+      "photo2012",
+      "photo2025",
+      "today"
+    ]
+  },
+  {
+    "id": "terrain-643307-6596717",
+    "e": 643307.5,
+    "nn": 6596716.5,
+    "ll": [
+      59.4838384,
+      26.5294579
+    ],
+    "n": "Linear hollow beside the manor road",
+    "k": "pit",
+    "s": "unknown",
+    "how": "terrain",
+    "d": "none",
+    "acc": "terrain",
+    "poly": [
+      [
+        643312.5,
+        6596723.5
+      ],
+      [
+        643310.5,
+        6596723.5
+      ],
+      [
+        643303.5,
+        6596715.5
+      ],
+      [
+        643303.5,
+        6596709.5
+      ],
+      [
+        643313.5,
+        6596719.5
+      ]
+    ],
+    "w": "This narrow depression is oblique to the road and sits near a mapped survey point. Drainage or road works are plausible. The shape does not establish a cellar.",
+    "src": [
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dtm_1m.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dem_1m_2017-2020.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 596643_2018_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=596643&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 596643_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=596643&andmetyyp=lidar_laz_tava&page_id=614"
+      }
+    ],
+    "terrain": {
+      "early": -0.83,
+      "dtm": -0.83,
+      "flights": [
+        {
+          "file": "596643_2018_tava.laz",
+          "core": 50,
+          "ring": 819,
+          "delta": -0.75
+        },
+        {
+          "file": "596643_2022_tava.laz",
+          "core": 70,
+          "ring": 1190,
+          "delta": -0.74
+        }
+      ]
+    },
+    "see": [
+      "local",
+      "relief",
+      "photo1959",
+      "map1978",
+      "photo1996",
+      "photo2012",
+      "photo2025",
+      "today"
+    ]
+  },
+  {
+    "id": "terrain-644728-6597230",
+    "e": 644728.5,
+    "nn": 6597229.5,
+    "ll": [
+      59.4879565,
+      26.55486
+    ],
+    "n": "Shallow hollow west of the divided rectangle",
+    "k": "pit",
+    "s": "unknown",
+    "how": "terrain",
+    "d": "none",
+    "acc": "terrain",
+    "poly": [
+      [
+        644725.5,
+        6597230.5
+      ],
+      [
+        644726.5,
+        6597226.5
+      ],
+      [
+        644732.5,
+        6597226.5
+      ],
+      [
+        644732.5,
+        6597230.5
+      ]
+    ],
+    "w": "A small depression lies between the village road and the raised outline to its east. Several building marks occur on the 1978 sheet here, but the road verge may also have been reworked.",
+    "src": [
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dtm_1m.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dem_1m_2017-2020.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 597644_2012_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597644&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 597644_2018_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597644&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 597644_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597644&andmetyyp=lidar_laz_tava&page_id=614"
+      }
+    ],
+    "terrain": {
+      "early": -0.21,
+      "dtm": -0.19,
+      "flights": [
+        {
+          "file": "597644_2012_tava.laz",
+          "core": 11,
+          "ring": 268,
+          "delta": -0.16
+        },
+        {
+          "file": "597644_2018_tava.laz",
+          "core": 81,
+          "ring": 1340,
+          "delta": -0.2
+        },
+        {
+          "file": "597644_2022_tava.laz",
+          "core": 71,
+          "ring": 1202,
+          "delta": -0.16
+        }
+      ]
+    },
+    "see": [
+      "local",
+      "relief",
+      "photo1959",
+      "map1978",
+      "photo1996",
+      "photo2012",
+      "photo2025",
+      "today"
+    ]
+  },
+  {
+    "id": "terrain-641712-6596414",
+    "e": 641712.5,
+    "nn": 6596413.5,
+    "ll": [
+      59.4816573,
+      26.5011322
+    ],
+    "n": "Narrow field-edge depression",
+    "k": "pit",
+    "s": "unknown",
+    "how": "terrain",
+    "d": "none",
+    "acc": "terrain",
+    "poly": [
+      [
+        641715.5,
+        6596418.5
+      ],
+      [
+        641711.5,
+        6596418.5
+      ],
+      [
+        641710.5,
+        6596407.5
+      ],
+      [
+        641714.5,
+        6596409.5
+      ]
+    ],
+    "w": "A narrow cut lies south of a raised patch along a former plot edge. The current map places buildings to the east. A ditch or former yard feature is possible.",
+    "src": [
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dtm_1m.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dem_1m_2017-2020.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 596641_2018_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=596641&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 596641_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=596641&andmetyyp=lidar_laz_tava&page_id=614"
+      }
+    ],
+    "terrain": {
+      "early": -0.78,
+      "dtm": -0.78,
+      "flights": [
+        {
+          "file": "596641_2018_tava.laz",
+          "core": 59,
+          "ring": 859,
+          "delta": -0.74
+        },
+        {
+          "file": "596641_2022_tava.laz",
+          "core": 67,
+          "ring": 1007,
+          "delta": -0.7
+        }
+      ]
+    },
+    "see": [
+      "local",
+      "relief",
+      "photo1959",
+      "map1978",
+      "photo1996",
+      "photo2012",
+      "photo2025",
+      "today"
+    ]
+  },
+  {
+    "id": "terrain-642126-6599398",
+    "e": 642126.5,
+    "nn": 6599397.5,
+    "ll": [
+      59.5082843,
+      26.5104023
+    ],
+    "n": "Raised oblong near the former barracks",
+    "k": "rise",
+    "s": "unknown",
+    "how": "terrain",
+    "d": "none",
+    "acc": "terrain",
+    "poly": [
+      [
+        642118.5,
+        6599400.5
+      ],
+      [
+        642119.5,
+        6599395.5
+      ],
+      [
+        642132.5,
+        6599394.5
+      ],
+      [
+        642134.5,
+        6599396.5
+      ],
+      [
+        642133.5,
+        6599401.5
+      ]
+    ],
+    "w": "A long rectangular rise lies west of the documented barracks location. The 1996 aerial view shows several structures in the compound. This may be an earth-covered structure, bank or a remnant of clearance.",
+    "src": [
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dtm_1m.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dem_1m_2017-2020.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 599642_2018_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=599642&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 599642_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=599642&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 599642_2024_mets.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=599642&andmetyyp=lidar_laz_tava&page_id=614"
+      }
+    ],
+    "terrain": {
+      "early": 2.08,
+      "dtm": 2.09,
+      "flights": [
+        {
+          "file": "599642_2018_tava.laz",
+          "core": 73,
+          "ring": 1127,
+          "delta": 2.12
+        },
+        {
+          "file": "599642_2022_tava.laz",
+          "core": 53,
+          "ring": 760,
+          "delta": 2.07
+        },
+        {
+          "file": "599642_2024_mets.laz",
+          "core": 8,
+          "ring": 174,
+          "delta": 2.05
+        }
+      ]
+    },
+    "see": [
+      "local",
+      "relief",
+      "photo1959",
+      "map1978",
+      "photo1996",
+      "photo2012",
+      "photo2025",
+      "today"
+    ]
+  },
+  {
+    "id": "terrain-643772-6598702",
+    "e": 643772.5,
+    "nn": 6598701.5,
+    "ll": [
+      59.5014855,
+      26.5389832
+    ],
+    "n": "Small raised rectangle off Lasteaia",
+    "k": "rise",
+    "s": "unknown",
+    "how": "terrain",
+    "d": "none",
+    "acc": "terrain",
+    "poly": [
+      [
+        643768.5,
+        6598702.5
+      ],
+      [
+        643769.5,
+        6598698.5
+      ],
+      [
+        643777.5,
+        6598699.5
+      ],
+      [
+        643776.5,
+        6598704.5
+      ],
+      [
+        643770.5,
+        6598704.5
+      ]
+    ],
+    "w": "A short, sharply bounded rise lies under trees west of the registered dwelling. The latest photo does not show a clear roof at the centre. A covered cellar or a classification error could produce this shape.",
+    "src": [
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dtm_1m.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dem_1m_2017-2020.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598643_2018_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598643&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598643_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598643&andmetyyp=lidar_laz_tava&page_id=614"
+      }
+    ],
+    "terrain": {
+      "early": 1.8,
+      "dtm": 1.77,
+      "flights": [
+        {
+          "file": "598643_2018_tava.laz",
+          "core": 38,
+          "ring": 804,
+          "delta": 1.56
+        },
+        {
+          "file": "598643_2022_tava.laz",
+          "core": 55,
+          "ring": 989,
+          "delta": 1.76
+        }
+      ]
+    },
+    "see": [
+      "local",
+      "relief",
+      "photo1959",
+      "map1978",
+      "photo1996",
+      "photo2012",
+      "photo2025",
+      "today"
+    ]
+  },
+  {
+    "id": "terrain-644792-6598618",
+    "e": 644792.5,
+    "nn": 6598617.5,
+    "ll": [
+      59.5003843,
+      26.5569222
+    ],
+    "n": "Raised block north of the path",
+    "k": "rise",
+    "s": "unknown",
+    "how": "terrain",
+    "d": "none",
+    "acc": "terrain",
+    "poly": [
+      [
+        644791.5,
+        6598624.5
+      ],
+      [
+        644789.5,
+        6598622.5
+      ],
+      [
+        644789.5,
+        6598611.5
+      ],
+      [
+        644794.5,
+        6598610.5
+      ],
+      [
+        644796.5,
+        6598611.5
+      ],
+      [
+        644796.5,
+        6598621.5
+      ],
+      [
+        644795.5,
+        6598623.5
+      ]
+    ],
+    "w": "The 1978 sheet shows a built-up patch next to the route. A narrow, high rectangular signal survives in the ground model under trees. An embankment or unfiltered structure remains possible.",
+    "src": [
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dtm_1m.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dem_1m_2017-2020.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598644_2018_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598644&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598644_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598644&andmetyyp=lidar_laz_tava&page_id=614"
+      }
+    ],
+    "terrain": {
+      "early": 1.85,
+      "dtm": 1.84,
+      "flights": [
+        {
+          "file": "598644_2018_tava.laz",
+          "core": 59,
+          "ring": 920,
+          "delta": 1.82
+        },
+        {
+          "file": "598644_2022_tava.laz",
+          "core": 47,
+          "ring": 1031,
+          "delta": 1.85
+        }
+      ]
+    },
+    "see": [
+      "local",
+      "relief",
+      "photo1959",
+      "map1978",
+      "photo1996",
+      "photo2012",
+      "photo2025",
+      "today"
+    ]
+  },
+  {
+    "id": "terrain-642994-6599178",
+    "e": 642994.5,
+    "nn": 6599177.5,
+    "ll": [
+      59.5060186,
+      26.5255733
+    ],
+    "n": "Two small rises north of Rahvamaja",
+    "k": "rise",
+    "s": "unknown",
+    "how": "terrain",
+    "d": "none",
+    "acc": "terrain",
+    "poly": [
+      [
+        642993.5,
+        6599180.5
+      ],
+      [
+        642992.5,
+        6599176.5
+      ],
+      [
+        642996.5,
+        6599175.5
+      ],
+      [
+        642997.5,
+        6599179.5
+      ]
+    ],
+    "w": "The northern of two aligned features sits near a roof visible in the 1959 image. The alignment is suggestive, but positional uncertainty prevents a building match.",
+    "src": [
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dtm_1m.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dem_1m_2017-2020.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 599642_2018_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=599642&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 599642_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=599642&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 599643_2018_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=599643&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 599643_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=599643&andmetyyp=lidar_laz_tava&page_id=614"
+      }
+    ],
+    "terrain": {
+      "early": 1.41,
+      "dtm": 1.4,
+      "flights": [
+        {
+          "file": "599642_2018_tava.laz",
+          "other": "599643_2018_tava.laz",
+          "core": 30,
+          "ring": 718,
+          "delta": 1.63
+        },
+        {
+          "file": "599642_2022_tava.laz",
+          "other": "599643_2022_tava.laz",
+          "core": 12,
+          "ring": 1037,
+          "delta": 1.43
+        }
+      ]
+    },
+    "see": [
+      "local",
+      "relief",
+      "photo1959",
+      "map1978",
+      "photo1996",
+      "photo2012",
+      "photo2025",
+      "today"
+    ]
+  },
+  {
+    "id": "terrain-641788-6599016",
+    "e": 641788.5,
+    "nn": 6599015.5,
+    "ll": [
+      59.5049713,
+      26.504186
+    ],
+    "n": "Square rise beside the east–west path",
+    "k": "rise",
+    "s": "unknown",
+    "how": "terrain",
+    "d": "none",
+    "acc": "terrain",
+    "poly": [
+      [
+        641784.5,
+        6599019.5
+      ],
+      [
+        641786.5,
+        6599009.5
+      ],
+      [
+        641791.5,
+        6599009.5
+      ],
+      [
+        641792.5,
+        6599020.5
+      ]
+    ],
+    "w": "A sharply defined high spot lies between the road and the north-west corner of a larger building. No separate footprint appears on the state map. A small outbuilding or a terrain-model artefact is possible.",
+    "src": [
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dtm_1m.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dem_1m_2017-2020.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598641_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598641&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 599641_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=599641&andmetyyp=lidar_laz_tava&page_id=614"
+      }
+    ],
+    "terrain": {
+      "early": 3.12,
+      "dtm": 3.13,
+      "flights": [
+        {
+          "file": "598641_2022_tava.laz",
+          "other": "599641_2022_tava.laz",
+          "core": 66,
+          "ring": 1194,
+          "delta": 3.14
+        }
+      ]
+    },
+    "see": [
+      "local",
+      "relief",
+      "photo1959",
+      "map1978",
+      "photo1996",
+      "photo2012",
+      "photo2025",
+      "today"
+    ]
+  },
+  {
+    "id": "terrain-644674-6597542",
+    "e": 644674.5,
+    "nn": 6597541.5,
+    "ll": [
+      59.4907735,
+      26.5541173
+    ],
+    "n": "Paired rises along a village plot line",
+    "k": "rise",
+    "s": "unknown",
+    "how": "terrain",
+    "d": "none",
+    "acc": "terrain",
+    "poly": [
+      [
+        644677.5,
+        6597542.5
+      ],
+      [
+        644673.5,
+        6597543.5
+      ],
+      [
+        644670.5,
+        6597541.5
+      ],
+      [
+        644670.5,
+        6597539.5
+      ],
+      [
+        644674.5,
+        6597538.5
+      ]
+    ],
+    "w": "Two bright patches touch a line leading into a present farmyard. A building symbol appears nearby in 1978. These might be rubble, garden features or a covered cellar.",
+    "src": [
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dtm_1m.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dem_1m_2017-2020.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 597644_2012_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597644&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 597644_2018_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597644&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 597644_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597644&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 597644_2024_mets.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597644&andmetyyp=lidar_laz_tava&page_id=614"
+      }
+    ],
+    "terrain": {
+      "early": 0.94,
+      "dtm": 0.94,
+      "flights": [
+        {
+          "file": "597644_2012_tava.laz",
+          "core": 6,
+          "ring": 159,
+          "delta": 0.69
+        },
+        {
+          "file": "597644_2018_tava.laz",
+          "core": 55,
+          "ring": 851,
+          "delta": 1.16
+        },
+        {
+          "file": "597644_2022_tava.laz",
+          "core": 98,
+          "ring": 1603,
+          "delta": 1.17
+        },
+        {
+          "file": "597644_2024_mets.laz",
+          "core": 13,
+          "ring": 317,
+          "delta": 1.3
+        }
+      ]
+    },
+    "see": [
+      "local",
+      "relief",
+      "photo1959",
+      "map1978",
+      "photo1996",
+      "photo2012",
+      "photo2025",
+      "today"
+    ]
+  },
+  {
+    "id": "terrain-644654-6597677",
+    "e": 644654.5,
+    "nn": 6597676.5,
+    "ll": [
+      59.4919912,
+      26.5538552
+    ],
+    "n": "Raised strip beside a village pond",
+    "k": "rise",
+    "s": "unknown",
+    "how": "terrain",
+    "d": "none",
+    "acc": "terrain",
+    "poly": [
+      [
+        644660.5,
+        6597684.5
+      ],
+      [
+        644650.5,
+        6597679.5
+      ],
+      [
+        644645.5,
+        6597679.5
+      ],
+      [
+        644647.5,
+        6597673.5
+      ],
+      [
+        644650.5,
+        6597670.5
+      ],
+      [
+        644657.5,
+        6597671.5
+      ],
+      [
+        644662.5,
+        6597677.5
+      ]
+    ],
+    "w": "The strip lies between the pond and a second bright patch. The 1978 map shows buildings in this group. A surviving yard bank is another explanation.",
+    "src": [
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dtm_1m.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dem_1m_2017-2020.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 597644_2012_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597644&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 597644_2018_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597644&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 597644_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597644&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 597644_2024_mets.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597644&andmetyyp=lidar_laz_tava&page_id=614"
+      }
+    ],
+    "terrain": {
+      "early": 0.72,
+      "dtm": 0.71,
+      "flights": [
+        {
+          "file": "597644_2012_tava.laz",
+          "core": 8,
+          "ring": 148,
+          "delta": 0.61
+        },
+        {
+          "file": "597644_2018_tava.laz",
+          "core": 45,
+          "ring": 953,
+          "delta": 0.72
+        },
+        {
+          "file": "597644_2022_tava.laz",
+          "core": 53,
+          "ring": 1750,
+          "delta": 0.72
+        },
+        {
+          "file": "597644_2024_mets.laz",
+          "core": 7,
+          "ring": 361,
+          "delta": 0.69
+        }
+      ]
+    },
+    "see": [
+      "local",
+      "relief",
+      "photo1959",
+      "map1978",
+      "photo1996",
+      "photo2012",
+      "photo2025",
+      "today"
+    ]
+  },
+  {
+    "id": "terrain-642248-6598383",
+    "e": 642248.5,
+    "nn": 6598382.5,
+    "ll": [
+      59.4991391,
+      26.5118842
+    ],
+    "n": "Narrow raised feature by the school grounds",
+    "k": "rise",
+    "s": "unknown",
+    "how": "terrain",
+    "d": "none",
+    "acc": "terrain",
+    "poly": [
+      [
+        642245.5,
+        6598392.5
+      ],
+      [
+        642244.5,
+        6598376.5
+      ],
+      [
+        642246.5,
+        6598372.5
+      ],
+      [
+        642250.5,
+        6598372.5
+      ],
+      [
+        642251.5,
+        6598382.5
+      ],
+      [
+        642247.5,
+        6598392.5
+      ]
+    ],
+    "w": "A short ridge stands south-east of a formal garden layout. The adjacent 1996 building and later changes in the grounds make a landscaped bank or service structure plausible.",
+    "src": [
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dtm_1m.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dem_1m_2017-2020.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598642_2018_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598642&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598642_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598642&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598642_2024_mets.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598642&andmetyyp=lidar_laz_tava&page_id=614"
+      }
+    ],
+    "terrain": {
+      "early": 2.28,
+      "dtm": 2.59,
+      "flights": [
+        {
+          "file": "598642_2018_tava.laz",
+          "core": 58,
+          "ring": 1065,
+          "delta": 2.29
+        },
+        {
+          "file": "598642_2022_tava.laz",
+          "core": 55,
+          "ring": 1120,
+          "delta": 2.43
+        },
+        {
+          "file": "598642_2024_mets.laz",
+          "core": 15,
+          "ring": 374,
+          "delta": 2.44
+        }
+      ]
+    },
+    "see": [
+      "local",
+      "relief",
+      "photo1959",
+      "map1978",
+      "photo1996",
+      "photo2012",
+      "photo2025",
+      "today"
+    ]
+  },
+  {
+    "id": "terrain-642830-6598937",
+    "e": 642830.5,
+    "nn": 6598936.5,
+    "ll": [
+      59.5039123,
+      26.5225194
+    ],
+    "n": "Built-up strip on the old track",
+    "k": "rise",
+    "s": "unknown",
+    "how": "terrain",
+    "d": "none",
+    "acc": "terrain",
+    "poly": [
+      [
+        642827.5,
+        6598947.5
+      ],
+      [
+        642825.5,
+        6598945.5
+      ],
+      [
+        642823.5,
+        6598929.5
+      ],
+      [
+        642832.5,
+        6598925.5
+      ],
+      [
+        642836.5,
+        6598931.5
+      ],
+      [
+        642838.5,
+        6598946.5
+      ]
+    ],
+    "w": "The rise belongs to a repeating pattern of banks and low sections following the track. The 1996 aerial photograph shows a different layout. Track construction is more plausible than house foundations.",
+    "src": [
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dtm_1m.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dem_1m_2017-2020.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598642_2012_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598642&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598642_2018_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598642&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598642_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598642&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598642_2024_mets.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598642&andmetyyp=lidar_laz_tava&page_id=614"
+      }
+    ],
+    "terrain": {
+      "early": 1.91,
+      "dtm": 1.9,
+      "flights": [
+        {
+          "file": "598642_2012_tava.laz",
+          "core": 7,
+          "ring": 153,
+          "delta": 1.77
+        },
+        {
+          "file": "598642_2018_tava.laz",
+          "core": 48,
+          "ring": 909,
+          "delta": 1.96
+        },
+        {
+          "file": "598642_2022_tava.laz",
+          "core": 56,
+          "ring": 1220,
+          "delta": 1.96
+        },
+        {
+          "file": "598642_2024_mets.laz",
+          "core": 10,
+          "ring": 346,
+          "delta": 2.02
+        }
+      ]
+    },
+    "see": [
+      "local",
+      "relief",
+      "photo1959",
+      "map1978",
+      "photo1996",
+      "photo2012",
+      "photo2025",
+      "today"
+    ]
+  },
+  {
+    "id": "terrain-640684-6597224",
+    "e": 640684.5,
+    "nn": 6597223.5,
+    "ll": [
+      59.4892657,
+      26.4835344
+    ],
+    "n": "Hollow beside a field boundary",
+    "k": "pit",
+    "s": "unknown",
+    "how": "terrain",
+    "d": "none",
+    "acc": "terrain",
+    "poly": [
+      [
+        640687.5,
+        6597229.5
+      ],
+      [
+        640680.5,
+        6597224.5
+      ],
+      [
+        640680.5,
+        6597216.5
+      ],
+      [
+        640685.5,
+        6597217.5
+      ],
+      [
+        640685.5,
+        6597220.5
+      ],
+      [
+        640689.5,
+        6597223.5
+      ]
+    ],
+    "w": "A shallow depression lies near a field corner west of a mapped foundation. The map shows a boundary and the aerial image shows grass. A former drainage feature is possible.",
+    "src": [
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dtm_1m.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dem_1m_2017-2020.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 597640_2012_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597640&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 597640_2018_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597640&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 597640_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597640&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 597640_2024_mets.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597640&andmetyyp=lidar_laz_tava&page_id=614"
+      }
+    ],
+    "terrain": {
+      "early": -0.43,
+      "dtm": -0.4,
+      "flights": [
+        {
+          "file": "597640_2012_tava.laz",
+          "core": 4,
+          "ring": 173,
+          "delta": -0.53
+        },
+        {
+          "file": "597640_2018_tava.laz",
+          "core": 71,
+          "ring": 1491,
+          "delta": -0.45
+        },
+        {
+          "file": "597640_2022_tava.laz",
+          "core": 55,
+          "ring": 924,
+          "delta": -0.69
+        },
+        {
+          "file": "597640_2024_mets.laz",
+          "core": 7,
+          "ring": 167,
+          "delta": -0.7
+        }
+      ]
+    },
+    "see": [
+      "local",
+      "relief",
+      "photo1959",
+      "map1978",
+      "photo1996",
+      "photo2012",
+      "photo2025",
+      "today"
+    ]
+  },
+  {
+    "id": "terrain-644042-6598152",
+    "e": 644042.5,
+    "nn": 6598151.5,
+    "ll": [
+      59.4964604,
+      26.5433786
+    ],
+    "n": "Slot on the upper slope",
+    "k": "pit",
+    "s": "unknown",
+    "how": "terrain",
+    "d": "none",
+    "acc": "terrain",
+    "poly": [
+      [
+        644035.5,
+        6598151.5
+      ],
+      [
+        644038.5,
+        6598148.5
+      ],
+      [
+        644045.5,
+        6598148.5
+      ],
+      [
+        644049.5,
+        6598152.5
+      ],
+      [
+        644037.5,
+        6598153.5
+      ]
+    ],
+    "w": "A short, narrow depression meets a faint line on open ground. Both the 1996 and recent images show ground disturbance. Drainage and extraction remain possible.",
+    "src": [
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dtm_1m.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 64943_dem_1m_2017-2020.tif",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598644_2018_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598644&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598644_2022_tava.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598644&andmetyyp=lidar_laz_tava&page_id=614"
+      },
+      {
+        "c": "Maa- ja Ruumiamet · 598644_2024_mets.laz",
+        "u": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598644&andmetyyp=lidar_laz_tava&page_id=614"
+      }
+    ],
+    "terrain": {
+      "early": -0.86,
+      "dtm": -0.87,
+      "flights": [
+        {
+          "file": "598644_2018_tava.laz",
+          "core": 56,
+          "ring": 1032,
+          "delta": -0.85
+        },
+        {
+          "file": "598644_2022_tava.laz",
+          "core": 43,
+          "ring": 1112,
+          "delta": -0.84
+        },
+        {
+          "file": "598644_2024_mets.laz",
+          "core": 8,
+          "ring": 347,
+          "delta": -0.74
+        }
+      ]
+    },
+    "see": [
+      "local",
+      "relief",
+      "photo1959",
+      "map1978",
+      "photo1996",
+      "photo2012",
+      "photo2025",
+      "today"
     ]
   },
   {

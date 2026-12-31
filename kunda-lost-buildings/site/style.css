@@ -282,3 +282,41 @@ summary { color: var(--sea); cursor: pointer; font-weight: 500; }
 }
 .compare canvas { display: block; width: 100%; background: #919b99; margin-bottom: 4px; }
 .compare + .note { font-size: 12px; margin: 4px 0 12px; }
+
+#statuschips {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px;
+}
+#statuschips .chip { justify-content: center; padding: 7px 3px; gap: 4px; }
+#statuschips .chip[aria-pressed=true] {
+  background: var(--ink); color: var(--panel); border-color: var(--ink);
+}
+#statuschips .chip[aria-pressed=true] .n { color: inherit; }
+#statuschips .dot { box-shadow: 0 0 0 1px var(--panel); }
+.filter-actions { position: relative; font-size: 14px; }
+.filter-actions summary { width: fit-content; padding: 4px 0; }
+#reset {
+  position: absolute; top: 0; right: 0; padding: 4px; background: none;
+  border: none; color: var(--sea); text-decoration: underline; cursor: pointer;
+}
+#empty { padding: 0 16px; }
+#groundkey {
+  position: absolute; left: 10px; bottom: calc(var(--tl-h) + 32px); z-index: 450;
+  background: var(--panel); border-radius: 4px; box-shadow: var(--shadow);
+  font-size: 12px; padding: 5px 8px; pointer-events: none;
+}
+#groundkey i {
+  display: inline-block; vertical-align: middle; width: 90px; height: 9px;
+  margin: 0 6px; background: linear-gradient(90deg,#14335d,#2d8dae,#eddddd,#d17e38,#6b2d18);
+}
+@media (max-width: 820px) {
+  #masthead { padding: 10px 14px 7px; }
+  .sheet-no { display: none; }
+  #lede { margin-top: 5px; font-size: 13px; }
+  .tools { padding: 8px 12px 0; }
+  #statuschips .chip { font-size: 12.5px; }
+  #groundkey i { width: 62px; }
+}
+@media (max-width: 820px) {
+  #year { font-size: 25px; white-space: nowrap; }
+  .yearbox { width: 116px; }
+}
