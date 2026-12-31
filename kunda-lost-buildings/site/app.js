@@ -10,21 +10,22 @@
     { id: 'today', name: 'Today', sub: 'state map', maxNative: 4 },
     { id: 'photo2025', name: 'Photo 2025', sub: 'air photo', maxNative: 4 },
     { id: 'relief', name: 'Laser relief', sub: 'ground shape', maxNative: 4 },
-    { id: 'photo1996', name: 'Photo 1996', sub: 'air photo', maxNative: 4 },
+    { id: 'photo1996', partial: true, name: 'Photo 1996', sub: 'air photo', maxNative: 4 },
     { id: 'map1978', name: 'Map 1978', sub: 'Soviet 1:10 000', maxNative: 4 },
-    { id: 'photo1959', name: 'Photo 1959', sub: 'air photo', maxNative: 4 },
+    { id: 'photo1959', partial: true, name: 'Photo 1959', sub: 'air photo', maxNative: 4 },
     { id: 'map1931', name: 'Map 1931', sub: 'Estonian 1:25 000', maxNative: 3 },
     { id: 'map1897', name: 'Map 1897', sub: 'Russian one-verst', maxNative: 3 }
   ];
 
   var STATUS = {
-    gone: { label: 'Gone', long: 'Gone: nothing to see above ground', css: '--gone' },
+    gone: { label: 'Gone', long: 'Gone', css: '--gone' },
     trace: { label: 'Traces', long: 'Traces: foundations or marks in the ground', css: '--trace' },
     ruin: { label: 'Ruin', long: 'Ruin: walls still stand', css: '--ruin' },
     derelict: { label: 'Empty or failing', long: 'Standing, but empty or failing', css: '--derelict' },
-    standing: { label: 'Standing', long: 'Standing and looked after', css: '--standing' }
+    unknown: { label: 'Uncertain', long: 'Present condition uncertain', css: '--unknown' },
+    standing: { label: 'Standing', long: 'Standing', css: '--standing' }
   };
-  var STATUS_ORDER = ['gone', 'trace', 'ruin', 'derelict', 'standing'];
+  var STATUS_ORDER = ['gone', 'trace', 'ruin', 'derelict', 'standing', 'unknown'];
 
   var KIND = {
     industry: 'Works and mills', housing: 'Housing', manor: 'Manor', farm: 'Farms',
@@ -41,15 +42,16 @@
   };
   var HOW = {
     written: 'Found in written sources',
-    register: 'Found in the building register',
+    register: 'Found in public registers',
     scan: 'Found by comparing laser scans',
     statemap: 'Marked as a ruin or foundation on the state map',
     map: 'Found on old maps and air photos'
   };
   var ACC = {
+    source: 'See location source below',
     exact: 'Exact: the building or its footprint is identified',
     close: 'Close: within about 50 m',
-    area: 'Rough: somewhere within about 200 m',
+    area: 'Approximate map location',
     unknown: 'Not located: the marker shows only the general area'
   };
 
@@ -65,7 +67,7 @@
   ];
 
   // slider position 0..1000 <-> year; the centuries before 1800 get the first eighth of the strip
-  var Y_MIN = 1240, Y_BREAK = 1800, Y_MAX = 2026, P_BREAK = 125, P_MAX = 1000;
+  var Y_MIN = 1241, Y_BREAK = 1800, Y_MAX = 2026, P_BREAK = 125, P_MAX = 1000;
   function posToYear(p) {
     if (p <= P_BREAK) return Math.round(Y_MIN + (Y_BREAK - Y_MIN) * p / P_BREAK);
     return Math.round(Y_BREAK + (Y_MAX - Y_BREAK) * (p - P_BREAK) / (P_MAX - P_BREAK));
@@ -106,10 +108,16 @@
   map.createPane('pick').style.zIndex = 430;
 
   function tileLayer(def, opacity) {
-    return L.tileLayer('tiles/' + def.id + '/{z}/{x}_{y}.jpg', {
+    var layer = L.tileLayer('tiles/' + def.id + '/{z}/{x}_{y}.' + (def.partial ? 'webp' : 'jpg'), {
       tileSize: 1024, minNativeZoom: 0, maxNativeZoom: def.maxNative, minZoom: 0, maxZoom: 8,
       bounds: frame, noWrap: true, keepBuffer: 1, opacity: opacity == null ? 1 : opacity
     });
+    if (window.atlasTiles) {
+      layer.getTileUrl = function (coords) {
+        return window.atlasTiles[L.TileLayer.prototype.getTileUrl.call(this, coords)];
+      };
+    }
+    return layer;
   }
   var layerDefs = {};
   LAYERS.forEach(function (d) { layerDefs[d.id] = d; });
@@ -118,6 +126,9 @@
 
   function setLayer(id, fromUser) {
     if (!layerDefs[id]) return;
+    if (fromUser) $('follow').checked = false;
+    $('credit').textContent = '© Maa- ja Ruumiamet' +
+      (id === 'photo1959' || id === 'photo1996' ? ' · Colour shows today outside the survey' : '');
     topId = id;
     if (topLayer) { map.removeLayer(topLayer); topLayer = null; }
     if (id !== 'today') {
@@ -127,7 +138,7 @@
       b.setAttribute('aria-pressed', b.dataset.id === id ? 'true' : 'false');
     });
     $('fadewrap').style.visibility = id === 'today' ? 'hidden' : 'visible';
-    if (fromUser) { $('follow').checked = false; }
+
   }
 
   LAYERS.forEach(function (d) {
@@ -151,14 +162,18 @@
   map.on('zoomend', updateScale);
 
   // ---------- data ----------
-  var places = [], byId = {}, selected = null;
+  var places = [], byId = Object.create(null), selected = null;
   var filters = { status: {}, kind: {}, q: '', traces: true, year: null };
 
   function isTrace(p) { return p.how === 'scan' || p.how === 'statemap' || p.how === 'register'; }
   function inYear(p, y) {
     if (y == null) return true;
-    if (p.f != null && p.f > y) return false;
-    if (p.t != null && p.t < y) return false;
+    var start = p.observed || p.f;
+    if (start == null || start > y) return false;
+    if (p.t == null && (p.s === 'gone' || p.s === 'trace')) {
+      return p.how === 'map' ? y <= 1996 : y === start;
+    }
+    if (p.s !== 'standing' && p.t != null && p.t < y) return false;
     return true;
   }
   function anyOn(o) { for (var k in o) if (o[k]) return true; return false; }
@@ -168,7 +183,7 @@
     if (anyOn(filters.kind) && !filters.kind[p.k]) return false;
     if (!inYear(p, filters.year)) return false;
     if (filters.q) {
-      var hay = (p.n + ' ' + (p.et || '') + ' ' + (p.w || '') + ' ' + (p.loc || '')).toLowerCase();
+      var hay = ((p.aliases || []).join(' ') + ' ' + p.n + ' ' + (p.et || '') + ' ' + (p.w || '') + ' ' + (p.loc || '')).toLowerCase();
       if (hay.indexOf(filters.q) < 0) return false;
     }
     return true;
@@ -215,7 +230,7 @@
       p._group.on('click', function (ev) { L.DomEvent.stopPropagation(ev); select(p.id, false); });
       parts.forEach(function (x) {
         if (x.options.interactive !== false) {
-          x.bindTooltip(p.n + (p.f || p.t ? ' · ' + yearsText(p) : ''), { className: 'tip', direction: 'top', sticky: true, offset: [0, -4] });
+          x.bindTooltip(esc(p.n) + (p.f || p.t ? ' · ' + yearsText(p) : ''), { className: 'tip', direction: 'top', sticky: true, offset: [0, -4] });
         }
       });
     });
@@ -271,12 +286,12 @@
       li.appendChild(b); frag.appendChild(li);
     });
     ol.appendChild(frag);
-    $('count').textContent = shown.length + ' of ' + places.length + ' places' + (filters.year != null ? ' standing in ' + filters.year : '');
+    $('count').textContent = shown.length + ' of ' + places.length + ' places' + (filters.year != null ? ' dated to ' + filters.year : '');
   }
 
   // ---------- detail ----------
   function linkOrText(text, url) {
-    return url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(text) + '</a>' : esc(text);
+    return /^https?:\/\//i.test(url) ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(text) + '</a>' : esc(text);
   }
   function showDetail(p) {
     var h = '<div class="detail">';
@@ -293,6 +308,8 @@
     h += '<dt>Position</dt><dd>' + esc(ACC[p.acc] || '') + '</dd>';
     if (p.ll) h += '<dt>Lat, lon</dt><dd>' + p.ll[0].toFixed(5) + ', ' + p.ll[1].toFixed(5) + '</dd>';
     h += '</dl>';
+    if (p.position) h += '<p class="note">' + esc(p.position) + '</p>';
+    if (p.observed) h += '<p>Documented here or nearby in ' + p.observed + '.</p>';
     if (p.w) h += '<p>' + esc(p.w) + '</p>';
     if (p.h) h += '<h2>What happened</h2><p>' + esc(p.h) + '</p>';
     if (p.r) h += '<h2>What is there now</h2><p>' + esc(p.r) + '</p>';
@@ -318,6 +335,13 @@
     } else {
       h += '<p class="note">No old ground-level photo of this place was found.</p>';
     }
+    if (p.accounts && p.accounts.length) {
+      h += '<h2>Related accounts</h2>';
+      p.accounts.forEach(function (a) {
+        h += '<details><summary>' + esc(a.name) + '</summary><p>' + esc(a.text) + ' ' + esc(a.end) + '</p></details>';
+      });
+    }
+    if (p.notes) h += '<details><summary>Research notes</summary><p>' + esc(p.notes) + '</p></details>';
     h += '<h2>Sources</h2>';
     if (p.src && p.src.length) {
       h += '<ul>';
@@ -387,7 +411,9 @@
     filters.year = all ? null : y;
     $('year').textContent = all ? 'All years' : y;
     $('era').textContent = all ? '1241 to today' : eraFor(y);
-    if (!all && $('follow').checked) setLayer(layerForYear(y), false);
+    var next = all ? 'today' : layerForYear(y);
+    if ($('follow').checked && topId !== next) setLayer(next, false);
+    if (selected && !passes(byId[selected])) select(null);
     refresh();
   }
   $('yr').addEventListener('input', function () { $('allyears').checked = false; applyYear(); });
@@ -411,8 +437,7 @@
     for (i = 0; i < n; i++) {
       var y0 = posToYear(i / n * P_MAX), y1 = posToYear((i + 1) / n * P_MAX), c = 0, l = 0;
       places.forEach(function (p) {
-        if (p.f == null) return;
-        if (p.f <= y1 && (p.t == null || p.t >= y0)) c++;
+        if (inYear(p, y0)) c++;
         if (p.t != null && p.t >= y0 && p.t < y1 + (y1 === y0 ? 1 : 0)) l++;
       });
       counts.push(c); losses.push(l); if (c > max) max = c;
@@ -442,18 +467,18 @@
   map.fitBounds([[6597300, 642300], [6600000, 644700]]);
   updateScale(); drawTicks(); syncTimelineHeight();
 
-  fetch('data/places.json').then(function (r) {
+  var catalogue = window.atlasPlaces ? Promise.resolve(window.atlasPlaces) : fetch('data/places.json').then(function (r) {
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return r.json();
-  }).then(function (data) {
+  });
+  catalogue.then(function (data) {
     places = data;
     places.forEach(function (p) { byId[p.id] = p; });
     var lost = places.filter(function (p) { return p.s === 'gone' || p.s === 'trace'; }).length;
     var ruins = places.filter(function (p) { return p.s === 'ruin' || p.s === 'derelict'; }).length;
-    var silent = places.filter(function (p) { return p.d === 'none'; }).length;
-    $('lede').innerHTML = '<b>' + places.length + '</b> places in and around the cement town: <b>' + lost +
-      '</b> are gone, <b>' + ruins + '</b> are ruins or failing, and for <b>' + silent +
-      '</b> no written record was found at all. Pick a place, or move the year.';
+
+    $('lede').innerHTML = '<b>' + places.length + '</b> records around the cement town. <br> <b>' + lost +
+      '</b> are gone or have left traces, <b>' + ruins + '</b> are ruins or disused. Pick a place or move the year.';
     buildLayers(); buildChips(); applyYear(); drawSpark();
     var id = location.hash.replace(/^#/, '');
     if (id && byId[id]) select(id, true);

@@ -55,6 +55,17 @@ def blend_2025(mapdir):
 def tiles(mapdir, outdir, name):
     src, zmax, q, grey = LAYERS[name]
     im = Image.open(os.path.join(mapdir, src)).convert("L" if grey else "RGB")
+    partial = name in ("photo1959", "photo1996")
+    if partial:
+        # Only remove large blank regions touching the survey boundary.
+        import cv2
+        a = np.asarray(im)
+        blank = (a < 6 if name == "photo1959" else a > 249).astype(np.uint8)
+        _, labels, stats, _ = cv2.connectedComponentsWithStats(blank)
+        border = np.unique(np.concatenate([labels[0], labels[-1], labels[:, 0], labels[:, -1]]))
+        gaps = [i for i in border if i and stats[i, cv2.CC_STAT_AREA] > 10000]
+        im = im.convert("RGBA")
+        im.putalpha(Image.fromarray(np.where(np.isin(labels, gaps), 0, 255).astype(np.uint8)))
     total = 0
     count = 0
     for z in range(0, zmax + 1):
@@ -65,9 +76,9 @@ def tiles(mapdir, outdir, name):
         os.makedirs(d, exist_ok=True)
         for ty in range(0, (H + T - 1) // T):
             for tx in range(0, (W + T - 1) // T):
-                tile = Image.new(lvl.mode, (T, T), 255 if grey else (255, 255, 255))
+                tile = Image.new(lvl.mode, (T, T), 0 if partial else 255 if grey else (255, 255, 255))
                 tile.paste(lvl.crop((tx * T, ty * T, min(W, (tx + 1) * T), min(H, (ty + 1) * T))), (0, 0))
-                p = os.path.join(d, "%d_%d.jpg" % (tx, ty))
+                p = os.path.join(d, "%d_%d.%s" % (tx, ty, "webp" if partial else "jpg"))
                 tile.save(p, quality=q, optimize=True)
                 total += os.path.getsize(p)
                 count += 1

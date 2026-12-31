@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -35,7 +35,7 @@
       <ol id="list"></ol>
       <footer id="about">
         <h2>About this map</h2>
-        <div id="abouttext"></div>
+        <p>Each marker represents a record. Nearby accounts may describe the same site. Hollow circles mark physical evidence without a linked written history. Outlines follow mapped or scanned features.</p><p>The timeline uses approximate dates of construction, first use or documented presence. It excludes undated records. For historic settlements and mills, the marker shows the wider area. The 2025 image uses 2024 photography where coverage ends.</p><p>Map data © Maa- ja Ruumiamet · <a href="https://leafletjs.com/">Leaflet</a></p>
       </footer>
     </div>
 
@@ -82,7 +82,7 @@
   </main>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="vendor/leaflet.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
