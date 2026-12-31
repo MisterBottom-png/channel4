@@ -238,9 +238,9 @@ test "any mix of ops keeps the engine alive" (seed: u64, mut random: std.Tape) {
         let a = random.pick(70).to_i32() - 5
         let b = random.pick(1200).to_i32() - 100
         let c = random.pick(1200).to_i32() - 100
-        e.op(random.pick(33).to_u32(), a, b, c)
+        e.op(random.pick(38).to_u32(), a, b, c)
         run_mic(mut e, 1024)
-        for part in 0..7u32 { assert e.view(part).len() < 200000 }
+        for part in 0..8u32 { assert e.view(part).len() < 200000 }
     }
 }
 
@@ -373,4 +373,160 @@ test "a short drum keeps one attack when it is shifted" {
     let first = run(mut e, 1200)
     let _ = run(mut e, 2400)
     assert run(mut e, 9000) < first * 0.8
+}
+
+/// Something like a voice: a buzz through two mouth shapes, sung at the note `f` gives for each second.
+fn sing(seconds: f32, f: f32 -> f32) -> Vec<f32> {
+    let d: Vec<f32> = []
+    let ph: f32 = 0.0
+    for i in 0..(seconds * 48000.0).to_u64() {
+        let hz = f(i.to_f32() / 48000.0)
+        ph = std.f32.fract(ph + hz / 48000.0)
+        let s: f32 = 0.0
+        for h in 1..=16u64 {
+            let q = hz * h.to_f32()
+            let a = (q - 650.0) / 160.0
+            let c = (q - 1500.0) / 250.0
+            s += std.f32.sin(6.2831853 * std.f32.fract(ph * h.to_f32())) * (1.0 / (1.0 + a * a) + 0.5 / (1.0 + c * c) + 0.1 / h.to_f32())
+        }
+        d.push(s * 0.25)
+    }
+    d
+}
+
+fn singer(tune: i32, choir: i32, note: i32, f: f32 -> f32) -> Engine {
+    let e = Engine.new(48000.0)
+    let d = sing(1.2, f)
+    assert e.sample(8, 48000.0, d.view_of(), "me")
+    assert e.listen() == 256
+    assert e.pads[8].sung
+    e.op(13, 8, 8, tune)
+    e.op(13, 8, 9, choir)
+    e.op(1, 8, note, 100)
+    e
+}
+
+fn left_of(mut e: Engine, frames: u64) -> Vec<f32> {
+    let out: Vec<f32> = []
+    let l: [f32; 128] = [0.0f32; 128]
+    let r: [f32; 128] = [0.0f32; 128]
+    for _ in 0..frames / 128 { e.render([], mut l, mut r); for x in l { out.push(x) } }
+    out
+}
+
+/// The middle of the notes heard in `d` between 0.2 and 0.9 seconds, and how far they spread.
+fn heard(d: Vec<f32>) -> (f32, f32) {
+    let m = listen(d[9600..43200], 48000.0)
+    let lo: f32 = 999.0
+    let hi: f32 = 0.0
+    for i in 4..m.len() - 8 { if m[i].hz > 0.0 { let n = note_of(m[i].hz); lo = std.f32.min(lo, n); hi = std.f32.max(hi, n) } }
+    ((lo + hi) / 2.0, hi - lo)
+}
+
+test "listening finds the sung note, and none in a drum" {
+    for hz in [98.0f32, 147.0, 233.0, 392.0, 640.0] {
+        let m = listen(sing(0.6, { _t => hz }).view_of(), 48000.0)
+        assert good_marks(m, 28800)
+        for i in 3..m.len() - 14 { assert std.f32.abs(m[i].hz - hz) < hz * 0.01 }
+    }
+    let e = kit()
+    assert !is_sung(listen(e.pads[2].data.view_of(), 48000.0))
+    assert !is_sung(listen(e.pads[4].data.view_of(), 48000.0))
+}
+
+test "robot tuning puts an off-key wobbly voice exactly on the note" {
+    // Between A and B flat, drifting: A minor has no B flat, so it must land on A (57).
+    let e = singer(100, 0, 0, { t => 224.0 + 5.0 * std.f32.sin(t * 9.0) })
+    let (n, spread) = heard(left_of(mut e, 57600))
+    assert std.f32.abs(n - 57.0) < 0.12
+    assert spread < 0.35
+}
+
+test "gentle tuning helps but leaves some of the voice" {
+    let e = singer(50, 0, 0, { t => 224.0 + 5.0 * std.f32.sin(t * 9.0) })
+    let (n, _s) = heard(left_of(mut e, 57600))
+    assert std.f32.abs(n - 57.0) < 0.3
+}
+
+test "a tuned voice lasts as long as before, and is about as loud" {
+    let plain = singer(0, 0, 0, { _t => 215.0 })
+    let tuned = singer(100, 0, 0, { _t => 215.0 })
+    let high = singer(100, 0, 12, { _t => 215.0 })
+    let power: [f32; 3] = [0.0; 3]
+    let a = left_of(mut plain, 76800)
+    let b = left_of(mut tuned, 76800)
+    let c = left_of(mut high, 76800)
+    for i in 0..57600u64 { power[0] += a[i] * a[i]; power[1] += b[i] * b[i]; power[2] += c[i] * c[i] }
+    assert power[1] > power[0] * 0.7 && power[1] < power[0] * 1.4
+    assert power[2] > power[0] * 0.4 && power[2] < power[0] * 2.5
+    for i in 60000..76800u64 { assert std.f32.abs(b[i]) < 0.001 && std.f32.abs(c[i]) < 0.001 }
+}
+
+test "notes mode moves a sung voice by the right amount" {
+    for n in [-12i32, -5, 3, 7, 12] {
+        let e = singer(0, 0, n, { _t => 220.0 })
+        let (got, _s) = heard(left_of(mut e, 57600))
+        assert std.f32.abs(got - 57.0 - n.to_f32()) < 0.15
+    }
+}
+
+test "harmony stays in the key" {
+    let k = Key {}
+    assert k.climb(57, 2) == 60 && k.climb(57, 4) == 64 && k.climb(57, 7) == 69 && k.climb(57, -7) == 45
+    assert k.climb(60, 2) == 64 && k.climb(59, 4) == 65
+    for n in 40..80i32 { assert k.has(k.nearest(n.to_f32() + 0.3)) }
+    let c = Key { root: 0, mode: .Major }
+    assert c.climb(60, 2) == 64 && c.climb(62, 2) == 65
+}
+
+test "a choir has eight singers, fills both sides and rings out" {
+    let e = singer(80, 3, 0, { _t => 218.0 })
+    assert ringing(e) == 8
+    let l: [f32; 128] = [0.0f32; 128]
+    let r: [f32; 128] = [0.0f32; 128]
+    let apart: f32 = 0.0
+    let top: f32 = 0.0
+    for _ in 0..400u64 {
+        e.render([], mut l, mut r)
+        for i in 0..128u64 { apart = std.f32.max(apart, std.f32.abs(l[i] - r[i])); top = std.f32.max(top, std.f32.abs(l[i])) }
+    }
+    assert apart > 0.1 && top > 0.2 && top <= 1.0
+    let _ = run(mut e, 48000 * 6)
+    assert run(mut e, 4800) < 0.001
+}
+
+test "the key is found from the singing" {
+    let e = Engine.new(48000.0)
+    // G A B D G: G major.
+    let d = sing(2.0, { t => if t < 0.6 { 196.0 } else if t < 0.8 { 220.0 } else if t < 1.2 { 246.9 } else if t < 1.6 { 293.7 } else { 392.0 } })
+    assert e.sample(8, 48000.0, d.view_of(), "")
+    let _ = e.listen()
+    e.op(34, 0, 0, 0)
+    assert e.key.root == 7
+    assert e.key.mode is .Major
+}
+
+test "a tuned loop is in tune, at any tempo" {
+    for bpm in [120i32, 90] {
+        let e = kit()
+        e.set_loop(0, Loop { data: sing(2.0, { _t => 224.0 }), bars: 1, vol: 90, mute: false })
+        assert e.listen() == 65536
+        e.op(32, 0, 0, 100)
+        e.op(6, bpm, 0, 0)
+        e.op(4, 1, 0, 0)
+        let _ = left_of(mut e, 96000 * 120 / bpm.to_u64())
+        let (n, spread) = heard(left_of(mut e, 57600))
+        assert std.f32.abs(n - 57.0) < 0.15
+        assert spread < 0.4
+    }
+}
+
+test "marks, key and choir survive saving" {
+    let e = singer(80, 2, 0, { _t => 218.0 })
+    e.op(33, 4, 1, 0)
+    let b = e.save()
+    let f = open_project(b.view_of(), 48000.0)?
+    assert f.pads[8].sung && f.pads[8].k.choir == 2 && f.pads[8].k.tune == 80
+    assert f.key.root == 4 && f.key.mode is .Major
+    assert f.save().view_of() == b.view_of()
 }

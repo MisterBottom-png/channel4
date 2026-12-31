@@ -39,7 +39,18 @@ class Rig {
     return !!this.lend(s.data, (p, n) =>
       this.lend(s.name, (q, m) => this.x.bp_sample(this.h, s.pad, s.rate, p, n, q, m)))
   }
-  loop(l) { this.lend(l.data, (p, n) => this.x.bp_loop(this.h, l.at, l.bars, p, n)) }
+  loop(l) { this.lend(l.data, (p, n) => this.x.bp_loop(this.h, l.at, l.bars, l.rate, p, n)) }
+  // Find the notes in new recordings. Slow, so never on the audio thread. Answers what to pass on to it.
+  listen() {
+    const done = this.x.bp_listen(this.h) >>> 0, all = []
+    for (let item = 0; item < 20; item++) {
+      if (!(done >> item & 1)) continue
+      const n = this.x.bp_marks(this.h, item, 0, 0) >>> 0
+      all.push({ item, data: this.fill(Float32Array, n, (p, m) => this.x.bp_marks(this.h, item, p, m)) })
+    }
+    return all
+  }
+  marks(m) { this.lend(m.data, (p, n) => this.x.bp_set_marks(this.h, m.item, p, n)) }
   make(what, arg = 0) {
     const n = this.x.bp_make(this.h, what, arg) >>> 0
     return this.fill(Uint8Array, n, (p, m) => this.x.bp_out(this.h, p, m))
@@ -61,6 +72,7 @@ class Player {
     if (m.op) this.rig.op(...m.op)
     if (m.name) this.rig.name(m.name)
     if (m.sample) this.rig.sample(m.sample)
+    if (m.marks) this.rig.marks(m.marks)
     if (m.project) this.rig.load(m.rate, m.project)
   }
   block(mic, left, right) {

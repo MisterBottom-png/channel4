@@ -1,9 +1,9 @@
 /// Saving, opening and writing the finished track. Audio is stored as 16-bit samples.
 namespace beatpad
 
-const MAGIC: u32 = 0x3244_5042 // "BPD2"
-/// The first format, without tap strength. Its projects still open.
-const OLD: u32 = 0x3144_5042 // "BPD1"
+/// "BPD" and the version. Version 1 had no tap strength, and 2 no auto-tune. Both still open.
+const MAGIC: u32 = 0x3344_5042
+const FIRST: u64 = 0x3144_5042
 
 fn put_i(mut b: std.bytes.Bytes, x: i64) { b.push_u32_le(x.to_i32().to_u32()) }
 
@@ -12,6 +12,14 @@ fn to_i16(x: f32) -> i32 { std.f32.round(std.f32.clamp(x, -1.0, 1.0) * 32767.0).
 fn put_audio(mut b: std.bytes.Bytes, d: Vec<f32>) {
     b.push_u32_le(d.len().to_u32())
     for x in d { b.push_u16_le(to_i16(x).to_u16()) }
+}
+
+fn put_marks(mut b: std.bytes.Bytes, m: Vec<Mark>) {
+    b.push_u32_le(m.len().to_u32())
+    for x in m {
+        b.push_u32_le(x.at.to_u32())
+        b.push_u32_le(std.f32.round(x.hz * 100.0).to_u32())
+    }
 }
 
 pub fn Engine.save(e: Engine) -> std.bytes.Bytes {
@@ -27,21 +35,28 @@ pub fn Engine.save(e: Engine) -> std.bytes.Bytes {
     put_i(mut b, e.master.to_i64())
     put_i(mut b, e.made.to_i64())
     put_i(mut b, e.sel.to_i64())
+    put_i(mut b, e.key.root.to_i64())
+    put_i(mut b, e.key.mode.number().to_i64())
     for p in e.pads {
         b.push_u32_le(p.name.len().to_u32())
         b.push_str(p.name)
         put_i(mut b, p.rate.to_i64())
-        for x in [p.k.vol, p.k.pitch, p.k.from, p.k.to, p.k.echo, p.k.tone, p.k.reverse, p.k.mute] {
+        for x in [p.k.vol, p.k.pitch, p.k.from, p.k.to, p.k.echo, p.k.tone, p.k.reverse, p.k.mute, p.k.tune, p.k.choir] {
             put_i(mut b, x.to_i64())
         }
         put_i(mut b, if p.mine { 1 } else { 0 })
         put_audio(mut b, p.data)
+        put_marks(mut b, p.marks)
     }
     for l in e.loops {
         put_i(mut b, l.bars)
         put_i(mut b, l.vol.to_i64())
         put_i(mut b, if l.mute { 1 } else { 0 })
+        put_i(mut b, l.rate.to_i64())
+        put_i(mut b, l.tune.to_i64())
+        put_i(mut b, l.choir.to_i64())
         put_audio(mut b, l.data)
+        put_marks(mut b, l.marks)
     }
     b.push_u32_le(e.events.len().to_u32())
     for v in e.events {
@@ -84,14 +99,26 @@ fn Reader.audio(mut r: Reader, d: [u8]) -> Vec<f32> fails { std.Malformed } {
     out
 }
 
+fn Reader.marks(mut r: Reader, d: [u8]) -> Vec<Mark> fails { std.Malformed } {
+    let n = r.u(d)?
+    if n > (d.len() - r.at) / 8 { fail std.Malformed { at: r.at } }
+    let out: Vec<Mark> = Vec.with_capacity(n)
+    for _ in 0..n {
+        let at = r.u(d)?.to_f32()
+        out.push(Mark { at, hz: r.u(d)?.to_f32() / 100.0 })
+    }
+    out
+}
+
 fn bars_of(x: i64) -> i64 { if x >= 4 { 4 } else if x >= 2 { 2 } else { 1 } }
 
 /// A new engine holding the saved project, running at `rate`.
 pub fn open_project(d: [u8], rate: f32) -> Engine fails { std.Malformed } {
     let r = Reader { at: 0 }
     let kind = r.u(d)?
-    let old = kind == OLD.to_u64()
-    if !old && kind != MAGIC.to_u64() { fail std.Malformed { at: 0 } }
+    if kind < FIRST || kind > MAGIC.to_u64() || kind % 0x100_0000 != FIRST % 0x100_0000 { fail std.Malformed { at: 0 } }
+    let version = kind / 0x100_0000 - 0x30
+    let old = version == 1
     let e = Engine.new(rate)
     e.bpm = r.i(d, 50, 200)?.to_i32()
     e.swing = r.i(d, 0, 100)?.to_i32()
@@ -100,6 +127,10 @@ pub fn open_project(d: [u8], rate: f32) -> Engine fails { std.Malformed } {
     e.master = r.i(d, 0, 100)?.to_i32()
     e.made = r.i(d, 0, 1000000)?.to_i32()
     e.sel = r.i(d, 0, 15)?.to_u64()
+    if version > 2 {
+        let root = r.i(d, 0, 11)?.to_i32()
+        e.key = Key { root, mode: Mode.from_number(r.i(d, 0, 2)?.to_i32()) }
+    }
     for i in 0..PADS {
         let n = r.u(d)?
         let at = r.take(d, n)?
@@ -114,14 +145,27 @@ pub fn open_project(d: [u8], rate: f32) -> Engine fails { std.Malformed } {
         k.tone = r.i(d, -100, 100)?.to_i32()
         k.reverse = r.i(d, 0, 1)?.to_i32()
         k.mute = r.i(d, 0, 1)?.to_i32()
+        if version > 2 {
+            k.tune = r.i(d, 0, 100)?.to_i32()
+            k.choir = r.i(d, 0, 3)?.to_i32()
+        }
         let mine = if old { i >= 8 || name != KIT_NAMES[i] } else { r.i(d, 0, 1)? != 0 }
         e.pads[i] = Pad { name: move name, data: r.audio(d)?, rate: speed, k, mine }
+        if version > 2 { e.set_marks(i, r.marks(d)?) }
     }
     for i in 0..LOOPS {
         let bars = bars_of(r.i(d, 1, 4)?)
         let vol = r.i(d, 0, 100)?.to_i32()
         let mute = r.i(d, 0, 1)? != 0
-        e.loops[i] = Loop { data: r.audio(d)?, bars, vol, mute }
+        let l = Loop { data: [], bars, vol, mute }
+        if version > 2 {
+            l.rate = r.i(d, 3000, 400000)?.to_f32()
+            l.tune = r.i(d, 0, 100)?.to_i32()
+            l.choir = r.i(d, 0, 3)?.to_i32()
+        }
+        l.data = r.audio(d)?
+        e.loops[i] = move l
+        if version > 2 { e.set_marks(PADS + i, r.marks(d)?) }
     }
     let n = r.u(d)?
     if n > MAX_EVENTS { fail std.Malformed { at: r.at } }

@@ -52,13 +52,46 @@ pub fn bp_sample(h: u64, pad: u32, rate: f32, audio: [f32], name: [u8]) -> bool 
 }
 
 @export("bp_loop")
-pub fn bp_loop(h: u64, at: u32, bars: i32, audio: [f32]) {
+pub fn bp_loop(h: u64, at: u32, bars: i32, rate: f32, audio: [f32]) {
     let .Some(d) = std.hot.try_box_take<Desk>(h) else { return }
     if at.to_u64() < LOOPS {
-        d.e.set_loop(at.to_u64(), Loop {
-            data: audio.to_vec(), bars: bars_of(bars.to_i64()), vol: 90, mute: false,
-        })
+        d.e.new_take(at.to_u64(), audio.to_vec(), bars_of(bars.to_i64()))
+        d.e.loops[at.to_u64()].rate = rate
     }
+    let _ = std.hot.try_box_put<Desk>(h, move d)
+}
+
+/// Listen for notes in new recordings. See `Engine.listen`.
+@export("bp_listen")
+pub fn bp_listen(h: u64) -> u32 {
+    let .Some(d) = std.hot.try_box_take<Desk>(h) else { return 0 }
+    let done = d.e.listen()
+    let _ = std.hot.try_box_put<Desk>(h, move d)
+    done
+}
+
+/// Copy out the marks of a pad (0 to 15) or loop (16 to 19), as pairs. Returns how many numbers it has.
+@export("bp_marks")
+pub fn bp_marks(h: u64, item: u32, mut out: [f32]) -> u32 {
+    let .Some(d) = std.hot.try_box_take<Desk>(h) else { return 0 }
+    let i = item.to_u64()
+    let m: Vec<Mark> = if i < PADS { d.e.pads[i].marks.clone() } else if i < PADS + LOOPS {
+        d.e.loops[i - PADS].marks.clone()
+    } else { [] }
+    for k in 0..std.num.min<u64>(m.len(), out.len() / 2) {
+        out[k * 2] = m[k].at
+        out[k * 2 + 1] = m[k].hz
+    }
+    let _ = std.hot.try_box_put<Desk>(h, move d)
+    m.len().to_u32() * 2
+}
+
+@export("bp_set_marks")
+pub fn bp_set_marks(h: u64, item: u32, pairs: [f32]) {
+    let .Some(d) = std.hot.try_box_take<Desk>(h) else { return }
+    let m: Vec<Mark> = Vec.with_capacity(pairs.len() / 2)
+    for k in 0..pairs.len() / 2 { m.push(Mark { at: pairs[k * 2], hz: pairs[k * 2 + 1] }) }
+    d.e.set_marks(item.to_u64(), move m)
     let _ = std.hot.try_box_put<Desk>(h, move d)
 }
 
@@ -126,7 +159,7 @@ pub fn bp_audio(h: u64, at: i32, mut out: [f32]) {
     let _ = std.hot.try_box_put<Desk>(h, move d)
 }
 
-/// Make something for the page: `what` 0..6 is a part of the page, 100 the project file, 200 a WAV
+/// Make something for the page: `what` 0..7 is a part of the page, 100 the project file, 200 a WAV
 /// of `arg` passes. Returns its size; `bp_out` then copies it.
 @export("bp_make")
 pub fn bp_make(h: u64, what: u32, arg: u32) -> u32 {

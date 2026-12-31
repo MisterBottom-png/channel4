@@ -2,10 +2,10 @@
 // This script does what a browser only lets JavaScript do: taps, the mic, the speakers and files.
 {
   const $ = id => document.getElementById(id)
-  const parts = ['transport', 'pads', 'strip', 'beat', 'loops', 'sound', 'feel'].map($)
+  const parts = ['transport', 'pads', 'strip', 'beat', 'loops', 'sound', 'feel', 'vox'].map($)
   const drawn = parts.map(() => '')
   const text = new TextDecoder(), bytes = s => new TextEncoder().encode(s)
-  const OP = { hit: 1, live: 2, play: 4, rec: 5, bars: 8, select: 14, arm: 18, tape: 22, tapeEnd: 23, lag: 26, tapeDrop: 27, lamp: 28, press: 30, wipe: 31 }
+  const OP = { hit: 1, live: 2, play: 4, rec: 5, bars: 8, select: 14, arm: 18, tape: 22, tapeEnd: 23, lag: 26, tapeDrop: 27, lamp: 28, press: 30, wipe: 31, vox: 35 }
   const KEYS = ['KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyQ', 'KeyW', 'KeyE', 'KeyR', 'Digit1', 'Digit2', 'Digit3', 'Digit4']
   const LOWER = new Set([OP.hit, OP.play, OP.rec, OP.arm, OP.tape, 9])
 
@@ -105,6 +105,15 @@
     if (o[0] !== OP.hit) save()
   }
 
+  // Listen for the notes in new recordings, so auto-tune and choir can use them.
+  function listen() {
+    setTimeout(() => {
+      const all = rig.listen()
+      for (const marks of all) send({ marks })
+      if (all.length) { draw(); save() }
+    }, 30)
+  }
+
   // ---- sound out
 
   function start() {
@@ -124,8 +133,8 @@
         try { await ctx.audioWorklet.addModule(u); made = true; break } catch (e) { console.warn('audio thread:', e) }
       }
     }
-    const project = rig.make(100)
     if (made) {
+      const project = rig.make(100)
       const w = new AudioWorkletNode(ctx, 'blood-pad', {
         numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2],
         channelCount: 1, channelCountMode: 'explicit', processorOptions: { wasm, project },
@@ -136,6 +145,7 @@
     } else {
       // Without an audio thread the engine runs on the page, with a bigger buffer.
       const { instance } = await WebAssembly.instantiate(wasm)
+      const project = rig.make(100)
       const p = new Player(instance, ctx.sampleRate, project, m => setTimeout(heard, 0, m))
       const s = ctx.createScriptProcessor(1024, 1, 2)
       s.onaudioprocess = e => p.block(mic ? e.inputBuffer.getChannelData(0) : null, e.outputBuffer.getChannelData(0), e.outputBuffer.getChannelData(1))
@@ -169,7 +179,7 @@
       ok ? say('Got it. Tap the pad to play it.', 'Undo', undo) : say('I heard nothing. Get closer to the mic and try again.')
       rest()
     }
-    if (m.loop) { rig.loop(m.loop); draw(); save(); say('Loop recorded.', 'Undo', undo); rest() }
+    if (m.loop) { rig.loop({ ...m.loop, rate: ctx.sampleRate }); draw(); save(); listen(); say('Loop recorded.', 'Undo', undo); rest() }
     if (m.dead) {
       console.error('engine stopped', m.dead)
       ctx.close(); ctx = node = null; closeMic()
@@ -185,6 +195,7 @@
     send({ sample })
     op(OP.select, sample.pad)
     draw()
+    listen()
     return true
   }
 
@@ -369,6 +380,7 @@
     draw()
     lag()
     save()
+    listen()
     return true
   }
 
@@ -469,6 +481,9 @@
       show('pads')
       say('Tap the pads. What you play goes into the beat.')
     }
+    // Let them hear a new voice setting at once.
+    if (o[0] === 13 && o[2] >= 8 && !state[1]) { start(); op(OP.hit, o[1], 0, 100) }
+    if (o[0] === 32 && !state[1]) { start(); op(OP.play, 1) }
     if (GONE[o[0]]) say(GONE[o[0]], 'Undo', undo)
     draw()
   })
@@ -478,6 +493,7 @@
     mic: () => { start(); tapeFree(chosen()) },
     again: () => { sheet(); start(); tapeFree(chosen()) },
     edit: () => sheet('edit'),
+    voice: b => { op(OP.vox, +b.dataset.i); draw(); sheet('voice') },
     menu: () => sheet('menu'),
     close: () => sheet(),
     wipe: () => { op(OP.wipe); draw(); sheet(); say(GONE[31], 'Undo', undo) },
@@ -562,6 +578,7 @@
       const n = bytes(r.value.trim() || 'Sound')
       rig.name(n); send({ name: n }); save(); draw()
     }
+    if (r.dataset?.s) { op(...r.dataset.s.replace('x', r.value).split(',').map(Number)); draw() }
     if (r.dataset?.r) {
       draw()
       if (r.id.startsWith('k-') && !state[1]) { start(); op(OP.hit, chosen(), 0) } // let them hear the change
@@ -606,6 +623,7 @@
       try { $('shift').value = localStorage.getItem('shift') ?? 0; $('shift-out').textContent = $('shift').value + ' ms' } catch {}
       draw()
       feelLamp()
+      listen()
       if (localFeel()) addEventListener('click', () => feelOn(true), { once: true })
       else if (matchMedia('(pointer:coarse)').matches && localStorage.getItem('feel') === null)
         say('Want hard taps to be louder than soft ones?', 'Turn on', () => feelOn())

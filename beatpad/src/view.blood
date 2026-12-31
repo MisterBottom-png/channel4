@@ -40,6 +40,7 @@ pub fn Engine.view(e: Engine, part: u32) -> std.bytes.Bytes {
         4 => e.view_loops(mut b)
         5 => e.view_sound(mut b)
         6 => e.view_feel(mut b)
+        7 => e.view_voice(mut b)
         _ => {}
     }
     b
@@ -84,6 +85,7 @@ fn Engine.view_strip(e: Engine, mut b: std.bytes.Bytes) {
         return
     }
     b.push_str("<h2>${safe(e.pads[i].name)}</h2>")
+    if e.pads[i].mine { b.push_str("<button data-do=\"voice\" data-i=\"-1\">Voice</button>") }
     button(mut b, "", "16,${1 - flag(e.keys)}", .Some(e.keys), "Notes")
     b.push_str("<button data-do=\"edit\">Edit</button>")
     button(mut b, "del", "17,$i", .None, "Delete")
@@ -126,6 +128,43 @@ fn Engine.view_beat(e: Engine, mut b: std.bytes.Bytes) {
         b.push_str("</div>")
     }
     button(mut b, "del", "12", .None, "Clear beat")
+    b.push_str("</div>")
+}
+
+const ROOTS: [str; 12] = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
+
+/// Auto-tune and choir, for the chosen pad or for a loop.
+fn Engine.view_voice(e: Engine, mut b: std.bytes.Bytes) {
+    let lp = e.vox >= 0
+    let i = if lp { e.vox.to_u64() } else { e.sel }
+    let heard = if lp { !e.loops[i].marks.is_empty() } else { !e.pads[i].marks.is_empty() }
+    let sung = if lp { e.loops[i].sung } else { e.pads[i].sung }
+    let tune = if lp { e.loops[i].tune } else { e.pads[i].k.tune }
+    let choir = if lp { e.loops[i].choir } else { e.pads[i].k.choir }
+    let op = if lp { "32,$i,0" } else { "13,$i,8" }
+    let op2 = if lp { "32,$i,1" } else { "13,$i,9" }
+    if heard && !sung {
+        b.push_str("<p>I can't hear a clear note in this one, so auto-tune has nothing to fix. Sing or hum a long “aah” close to the mic.</p>")
+    }
+    b.push_str("<h3>Auto-tune</h3><div class=\"seg even\" role=\"group\" aria-label=\"Auto-tune\">")
+    button(mut b, "", "$op,0", .Some(tune == 0), "Off")
+    button(mut b, "", "$op,50", .Some(tune > 0 && tune <= 50), "Gentle")
+    button(mut b, "", "$op,80", .Some(tune > 50 && tune < 100), "Strong")
+    button(mut b, "", "$op,100", .Some(tune == 100), "Robot")
+    b.push_str("</div><h3>Singers</h3><div class=\"seg even\" role=\"group\" aria-label=\"Singers\">")
+    button(mut b, "", "$op2,0", .Some(choir == 0), "Just me")
+    button(mut b, "", "$op2,1", .Some(choir == 1), "Double")
+    button(mut b, "", "$op2,2", .Some(choir == 2), "Harmony")
+    button(mut b, "", "$op2,3", .Some(choir == 3), "Choir")
+    b.push_str("</div><h3>Key of the song</h3><div class=\"seg\"><select id=\"root\" aria-label=\"Key\" data-s=\"33,x,${e.key.mode.number()}\">")
+    for n in 0..12u64 {
+        b.push_str("<option value=\"$n\"${if e.key.root == n.to_i32() { " selected" } else { "" }}>${ROOTS[n]}</option>")
+    }
+    b.push_str("</select>")
+    button(mut b, "", "33,${e.key.root},0", .Some(e.key.mode is .Minor), "Minor")
+    button(mut b, "", "33,${e.key.root},1", .Some(e.key.mode is .Major), "Major")
+    button(mut b, "", "33,${e.key.root},2", .Some(e.key.mode is .Any), "Any note")
+    button(mut b, "", "34", .None, "Find it from my singing")
     b.push_str("</div>")
 }
 
@@ -194,7 +233,9 @@ fn Engine.view_loops(e: Engine, mut b: std.bytes.Bytes) {
             b.push_str("<button class=\"tile\" data-state=\"${if l.mute { "4" } else { "3" }}\" data-c=\"21,$i,${1 - flag(l.mute)}\"><b>Loop ${i + 1}</b>")
             b.push_str("<span>${if l.mute { "Off. Tap to turn on" } else { "On. Tap to turn off" }}</span></button>")
             slider(mut b, "loop-$i", "Volume", "19,$i", 0, 100, l.vol, "")
+            b.push_str("<div class=\"pair\"><button data-do=\"voice\" data-i=\"$i\">Voice</button>")
             button(mut b, "del", "20,$i", .None, "Delete")
+            b.push_str("</div>")
         } else {
             b.push_str("<button class=\"tile\" data-state=\"0\" data-do=\"loop\" data-i=\"$i\"><b>Loop ${i + 1}</b><span>Tap to record</span></button>")
         }

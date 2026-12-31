@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Blood beat pad</title>
-<meta name="claude:search" content="A sampler, drum machine and live looper. Hold a pad to record a sound with the mic, tap 16 pads to play, record a beat, layer sung loops, and save the track as a WAV file. On phones hard taps are louder than soft ones. Deep red page with bone-coloured rubber pads. Also known as a beat maker, MPC or launchpad.">
+<meta name="claude:search" content="A sampler, drum machine and live looper. Hold a pad to record a sound with the mic, tap 16 pads to play, record a beat, layer sung loops, auto-tune a voice or turn it into a choir, and save the track as a WAV file. On phones hard taps are louder than soft ones. Deep red page with bone-coloured rubber pads. Also known as a beat maker, MPC or launchpad.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Archivo:wght@400;600&display=swap">
 <style>
@@ -70,6 +70,9 @@ main{overflow-y:auto;width:100%;max-width:1200px;margin:auto;padding:4px 14px 14
 .knob output{font-weight:600;font-variant-numeric:tabular-nums}
 .knob input{grid-column:1/-1;width:100%;margin:0;height:36px;accent-color:var(--hot);touch-action:pan-y}
 #name{width:100%}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pair button{padding-inline:4px}
+.even{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.even button{padding-inline:4px}
+@media(max-width:480px){#strip:has([data-do=voice]) h2{display:none}#strip:has([data-do=voice]) button{flex:1}}
 .wave{width:100%;height:84px;background:var(--panel);border-radius:10px}
 .wave path{stroke:var(--bone);stroke-width:3;fill:none}.wave rect{fill:var(--deep);opacity:.78}
 nav{background:var(--deep);padding:10px 14px max(10px,env(safe-area-inset-bottom,0px));display:grid;justify-items:center;gap:8px}
@@ -107,6 +110,7 @@ body[data-tab=beat] #loops,body[data-tab=pads] #loops,body[data-tab=loops] #beat
 <nav aria-label="Play and record"><div class="out" aria-hidden="true"><div id="meter"></div></div><div id="transport"></div></nav>
 <div id="shade" hidden></div>
 <section class="sheet" id="edit" role="dialog" aria-label="Edit sound" hidden><div class="top"><h2>Edit sound</h2><button data-do="close">Done</button></div><div class="group" id="sound"></div></section>
+<section class="sheet" id="voice" role="dialog" aria-label="Voice" hidden><div class="top"><h2>Voice</h2><button data-do="close">Done</button></div><div class="group" id="vox"></div></section>
 <section class="sheet" id="menu" role="dialog" aria-label="Menu" hidden><div class="top"><h2>Menu</h2><button data-do="close">Done</button></div>
 <button id="feel-on" data-do="feel" aria-pressed="false">Louder when I tap harder</button>
 <h3>Beat</h3><div class="group" id="feel"></div>

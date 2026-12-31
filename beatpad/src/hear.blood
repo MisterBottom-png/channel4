@@ -1,0 +1,159 @@
+/// Finding the note in a sung sound, and the exact place of every wave in it.
+namespace beatpad
+
+const LOW: f32 = 70.0
+const HIGH: f32 = 1000.0
+
+/// One wave of the sound: where it is, and the note there in hertz (0 where there is no note, as in
+/// an "s" or a breath).
+@derive(Copy)
+pub struct Mark { at: f32, hz: f32 }
+
+/// The difference between a stretch of sound and itself `lag` later: near 0 for a repeating wave,
+/// near 1 for noise.
+fn unlike(d: [f32], at: u64, lag: u64, n: u64, hop: u64) -> f32 {
+    let diff: f32 = 0.0
+    let all: f32 = 0.0000001
+    let i = at
+    let end = at + n
+    while i < end && i + lag < d.len() {
+        let a = d[i]
+        let b = d[i + lag]
+        diff += (a - b) * (a - b)
+        all += a * a + b * b
+        i += hop
+    }
+    diff / all
+}
+
+/// The note at `at`, or 0.
+fn note_at(slow: [f32], srate: f32, d: [f32], rate: f32, at: u64, ratio: u64, quiet: f32) -> f32 {
+    let n = (srate * 0.026).to_u64()
+    let s = at / ratio
+    if s + n >= slow.len() { return 0.0 }
+    let power: f32 = 0.0
+    for i in s..s + n { power += slow[i] * slow[i] }
+    if std.f32.sqrt(power / n.to_f32()) < quiet { return 0.0 }
+    let lo = (srate / HIGH).to_u64()
+    let hi = (srate / LOW).to_u64()
+    let row: Vec<f32> = Vec.with_capacity(hi - lo + 1)
+    let least: f32 = 9.0
+    for lag in lo..=hi {
+        let u = unlike(slow, s, lag, n, 1)
+        row.push(u)
+        least = std.f32.min(least, u)
+    }
+    if least > 0.16 { return 0.0 }
+    // Two waves match as well as one, so take the first dip that is about as deep as the best.
+    let pick: u64 = 0
+    for i in 1..row.len() - 1 {
+        if row[i] <= least + 0.05 && row[i] <= row[i - 1] && row[i] <= row[i + 1] { pick = i; break }
+    }
+    if pick == 0 { return 0.0 }
+    // Measure again on the full sound.
+    let near = (lo + pick) * ratio
+    let from = std.num.max<u64>(near - ratio, 2)
+    let best = near
+    let top: f32 = 9.0
+    let m = (rate * 0.02).to_u64()
+    for lag in from..=near + ratio {
+        let u = unlike(d, at, lag, m, 2)
+        if u < top { top = u; best = lag }
+    }
+    let a = unlike(d, at, best - 1, m, 2)
+    let c = unlike(d, at, best + 1, m, 2)
+    let bend = a - 2.0 * top + c
+    let shift: f32 = if bend > 0.0000001 { std.f32.clamp(0.5 * (a - c) / bend, -0.5, 0.5) } else { 0.0 }
+    rate / (best.to_f32() + shift)
+}
+
+fn middle(a: f32, b: f32, c: f32) -> f32 {
+    std.f32.max(std.f32.min(a, b), std.f32.min(std.f32.max(a, b), c))
+}
+
+/// Mark every wave from start to end. The first mark is at 0 and the last at the end.
+pub fn listen(d: [f32], rate: f32) -> Vec<Mark> {
+    let marks: Vec<Mark> = []
+    let len = d.len()
+    if len < 512 { return marks }
+    let ratio = std.num.max<u64>((rate / 12000.0).to_u64(), 1)
+    let slow: Vec<f32> = Vec.with_capacity(len / ratio + 1)
+    let loud: f32 = 0.0
+    for i in 0..len / ratio {
+        let s: f32 = 0.0
+        for k in 0..ratio { s += d[i * ratio + k] }
+        slow.push(s / ratio.to_f32())
+        loud = std.f32.max(loud, std.f32.abs(d[i * ratio]))
+    }
+    let hop = (rate * 0.01).to_u64()
+    let raw: Vec<f32> = []
+    let at: u64 = 0
+    while at < len {
+        raw.push(note_at(slow.view_of(), rate / ratio.to_f32(), d, rate, at, ratio, loud * 0.02))
+        at += hop
+    }
+    let notes: Vec<f32> = Vec.with_capacity(raw.len())
+    for i in 0..raw.len() {
+        let a = if i > 0 { raw[i - 1] } else { raw[i] }
+        let c = if i + 1 < raw.len() { raw[i + 1] } else { raw[i] }
+        notes.push(middle(a, raw[i], c))
+    }
+
+    marks.push(Mark { at: 0.0, hz: notes[0] })
+    let end = len.to_f32() - 1.0
+    let still = rate * 0.005
+    let inside = false
+    let x: f32 = 0.0
+    while true {
+        let hz = notes[std.num.min<u64>(x.to_u64() / hop, notes.len() - 1)]
+        let next = x + still
+        if hz > 0.0 {
+            let wave = rate / hz
+            next = if inside { x + follow(d, x.to_u64(), wave) } else { x + crest(d, x.to_u64(), wave) }
+        }
+        inside = hz > 0.0
+        if next >= end - 8.0 { break }
+        x = next
+        marks.push(Mark { at: x, hz: std.f32.round(hz * 100.0) / 100.0 })
+    }
+    marks.push(Mark { at: end, hz: 0.0 })
+    marks
+}
+
+/// How far to the loudest point of the first wave.
+fn crest(d: [f32], at: u64, wave: f32) -> f32 {
+    let best: u64 = 1
+    let top: f32 = -1.0
+    let from = (wave * 0.4).to_u64() + 1
+    for k in from..from + wave.to_u64() {
+        if at + k >= d.len() { break }
+        let v = std.f32.abs(d[at + k])
+        if v > top { top = v; best = k }
+    }
+    best.to_f32()
+}
+
+/// How far to the same point of the next wave.
+fn follow(d: [f32], at: u64, wave: f32) -> f32 {
+    let lo = std.num.max<u64>((wave * 0.88).to_u64(), 2)
+    let hi = (wave * 1.12).to_u64() + 1
+    let n = wave.to_u64()
+    let back = std.num.min<u64>(at, n / 2)
+    let best = wave
+    let top: f32 = 9.0
+    for lag in lo..=hi {
+        // A slight pull towards the measured length keeps it from drifting.
+        let off = std.f32.abs(lag.to_f32() - wave) / wave
+        let u = unlike(d, at - back, lag, n, 2) + off * 0.15
+        if u < top { top = u; best = lag.to_f32() }
+    }
+    best
+}
+
+/// Is this someone singing or humming, or another sound with one clear note?
+pub fn is_sung(m: Vec<Mark>) -> bool {
+    if m.len() < 8 { return false }
+    let sung: f32 = 0.0
+    for i in 1..m.len() { if m[i].hz > 0.0 { sung += m[i].at - m[i - 1].at } }
+    sung > m[m.len() - 1].at * 0.25
+}

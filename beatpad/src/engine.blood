@@ -6,7 +6,7 @@ pub const STEP: i64 = 24
 pub const BAR: i64 = 384
 pub const PADS: u64 = 16
 pub const LOOPS: u64 = 4
-const VOICES: u64 = 24
+const VOICES: u64 = 48
 const MAX_EVENTS: u64 = 1024
 const MAX_UNDO: u64 = 16
 const PAD_SECONDS: f32 = 10.0
@@ -26,17 +26,38 @@ pub struct Knobs {
     tone: i32 = 0,
     reverse: i32 = 0,
     mute: i32 = 0,
+    tune: i32 = 0,
+    choir: i32 = 0,
 }
 
 /// `mine` tells the player's own sounds from the starter drums.
-pub struct Pad { name: str, data: Vec<f32>, rate: f32, k: Knobs, mine: bool = false }
+/// `marks` says where each sung wave is, once the page has listened to the sound.
+pub struct Pad {
+    name: str,
+    data: Vec<f32>,
+    rate: f32,
+    k: Knobs,
+    mine: bool = false,
+    marks: Vec<Mark> = [],
+    sung: bool = false,
+}
 
 pub fn Pad.empty() -> Pad {
     Pad { name: "", data: [], rate: 48000.0, k: Knobs {} }
 }
 
 /// A mic loop. It is `bars` long at whatever tempo is set, so it speeds up and slows down like tape.
-pub struct Loop { data: Vec<f32>, bars: i64, vol: i32, mute: bool }
+pub struct Loop {
+    data: Vec<f32>,
+    bars: i64,
+    vol: i32,
+    mute: bool,
+    rate: f32 = 48000.0,
+    tune: i32 = 0,
+    choir: i32 = 0,
+    marks: Vec<Mark> = [],
+    sung: bool = false,
+}
 
 pub fn Loop.empty() -> Loop { Loop { data: [], bars: 1, vol: 90, mute: false } }
 
@@ -58,6 +79,11 @@ struct Voice {
     lp: f32 = 0.0,
     fade: f32 = 1.0,
     stopping: bool = false,
+    sing: bool = false,
+    part: Part = Part {},
+    left: f32 = 1.0,
+    right: f32 = 1.0,
+    hall: f32 = 0.0,
 }
 
 /// What an undo step puts back.
@@ -102,6 +128,9 @@ pub struct Engine {
     echo_l: Vec<f32>,
     echo_r: Vec<f32>,
     echo_at: u64,
+    singers: Vec<Singer>,
+    loop_singers: Vec<Singer>,
+    hall: Hall,
     tick_env: f32,
     tick_ph: f32,
     tick_hz: f32,
@@ -125,6 +154,8 @@ pub struct Engine {
     sel: u64,
     view_bar: i64,
     keys: bool,
+    key: Key,
+    vox: i32,
     shown: [i32; 4],
 }
 
@@ -141,10 +172,12 @@ pub fn Engine.new(rate: f32) -> Engine {
         playing: false, rec: false, time: 0.0, last: -1, cycle: -1, lag_out: 0, lag_mic: 0,
         voices: Vec.filled(VOICES, Voice {}), next: 0,
         echo_l: Vec.filled(size, 0.0f32), echo_r: Vec.filled(size, 0.0f32), echo_at: 0,
+        singers: Vec.filled(VOICES, Singer {}), loop_singers: Vec.filled(LOOPS * MOST, Singer {}),
+        hall: Hall.new(rate),
         tick_env: 0.0, tick_ph: 0.0, tick_hz: 1000.0,
         pad_rec: -1, tape: [], armed: -1, take_on: -1, take: [], take_at: 0, take_bars: 1,
         notes: [], hits: 0, level_in: 0.0, level_out: 0.0,
-        sel: 0, view_bar: 0, keys: false, shown: [0, 0, 0, 0],
+        sel: 0, view_bar: 0, keys: false, key: Key {}, vox: -1, shown: [0, 0, 0, 0],
     }
 }
 
@@ -274,6 +307,13 @@ fn Engine.put_back(mut e: Engine, move p: Past) {
     }
 }
 
+/// Loudness left and right for a place from -1 to 1. In the middle both are 1.
+fn sides(pan: f32) -> (f32, f32) {
+    (std.f32.min(1.0 - pan, 1.0), std.f32.min(1.0 + pan, 1.0))
+}
+
+fn room(choir: i32) -> f32 { if choir == 3 { 0.4 } else if choir == 2 { 0.25 } else if choir == 1 { 0.12 } else { 0.0 } }
+
 /// Start a pad's sound. The same note's earlier sound fades out, as on a hardware sampler; other
 /// notes of the pad ring on, so chords work.
 pub fn Engine.strike(mut e: Engine, pad: u64, note: i32, force: i32) {
@@ -292,17 +332,31 @@ pub fn Engine.strike(mut e: Engine, pad: u64, note: i32, force: i32) {
     if hi - lo < 1.0 { return }
     let base = (e.pads[pad].rate / e.rate).to_f64()
     let semis = k.pitch + note
-    let step = if semis == 0 { base } else { base * std.f32.exp2(semis.to_f32() / 12.0).to_f64() }
+    let sing = e.pads[pad].sung && (semis != 0 || k.tune > 0 || k.choir > 0)
     let v = k.vol.to_f32() / 100.0
-    e.voices[e.next] = Voice {
-        on: true, pad, note, base, step,
-        cut: Cut { lo, hi, back: k.reverse != 0 },
-        grains: Grains.start(e.next, step),
-        gain: v * v, force: loudness(force), aim: loudness(force),
-        send: k.echo.to_f32() / 100.0,
-        tone: k.tone.to_f32() / 100.0,
+    for i in 0..CROWD[k.choir.to_u64()] {
+        let part = part_of(k.choir, i)
+        let more: f32 = if sing { 0.0 } else {
+            // No note to build on, so harmonize with the first chord of the key.
+            (e.key.climb(e.key.root, part.steps) - e.key.root).to_f32() + part.cents / 100.0
+        }
+        let step = if semis == 0 && more == 0.0 { base } else {
+            base * std.f32.exp2((semis.to_f32() + more) / 12.0).to_f64()
+        }
+        let (left, right) = sides(part.pan)
+        e.singers[e.next] = Singer {}
+        e.voices[e.next] = Voice {
+            on: true, pad, note, base, step, sing, part, left, right,
+            pos: -(part.late.to_f64() * e.pads[pad].rate.to_f64()),
+            cut: Cut { lo, hi, back: k.reverse != 0 },
+            grains: Grains.start(e.next, step),
+            gain: v * v * part.gain, force: loudness(force), aim: loudness(force),
+            send: k.echo.to_f32() / 100.0,
+            tone: k.tone.to_f32() / 100.0,
+            hall: room(k.choir),
+        }
+        e.next = (e.next + 1) % VOICES
     }
-    e.next = (e.next + 1) % VOICES
     e.hits = e.hits | (1i32 << pad.to_i32())
 }
 
@@ -313,13 +367,12 @@ fn loudness(force: i32) -> f32 {
 }
 
 /// The page often learns how hard a tap was a moment after it lands, and pressing on a held pad
-/// changes it too. The newest sound of that note glides to the new loudness.
+/// changes it too. The note glides to the new loudness.
 pub fn Engine.press(mut e: Engine, pad: u64, force: i32, note: i32) {
     for back in 1..=VOICES {
         let i = (e.next + VOICES - back) % VOICES
         if e.voices[i].on && e.voices[i].pad == pad && e.voices[i].note == note && !e.voices[i].stopping {
             e.voices[i].aim = loudness(force)
-            return
         }
     }
 }
@@ -407,11 +460,77 @@ fn Engine.record(mut e: Engine, x: f32) {
             e.take_on = -1
             let data = std.mem.take(mut e.take)
             soften(mut data, 96)
-            let l = Loop { data: move data, bars: e.take_bars, vol: 90, mute: false }
-            e.set_loop(at.to_u64(), move l)
+            e.new_take(at.to_u64(), move data, e.take_bars)
             e.notes.push(Note { kind: 3, a: at, b: n.to_i32(), c: e.take_bars.to_i32() })
         }
     }
+}
+
+/// A finished take. It keeps the auto-tune and choir of the take it replaces.
+pub fn Engine.new_take(mut e: Engine, at: u64, move data: Vec<f32>, bars: i64) {
+    let (tune, choir) = (e.loops[at].tune, e.loops[at].choir)
+    e.set_loop(at, Loop { data: move data, bars, vol: 90, mute: false, rate: e.rate, tune, choir })
+}
+
+/// Listen to every recording that has not been listened to yet. Bit 0 to 15 of the answer stand for
+/// the pads and 16 to 19 for the loops that were. This is slow, so only the page does it, and passes
+/// the marks on to the audio thread.
+pub fn Engine.listen(mut e: Engine) -> u32 {
+    let done: u32 = 0
+    for i in 0..PADS {
+        if !e.pads[i].mine || !e.pads[i].marks.is_empty() || e.pads[i].data.len() < 512 { continue }
+        let m = listen(e.pads[i].data.view_of(), e.pads[i].rate)
+        e.set_marks(i, move m)
+        done = done | (1u32 << i.to_u32())
+    }
+    for i in 0..LOOPS {
+        if !e.loops[i].marks.is_empty() || e.loops[i].data.len() < 512 { continue }
+        let m = listen(e.loops[i].data.view_of(), e.loops[i].rate)
+        e.set_marks(PADS + i, move m)
+        done = done | (1u32 << (PADS + i).to_u32())
+    }
+    done
+}
+
+/// Marks must rise from the start to the end of their sound. Any others are dropped.
+pub fn good_marks(m: Vec<Mark>, len: u64) -> bool {
+    if m.len() < 2 || m[0].at != 0.0 { return false }
+    for i in 1..m.len() {
+        if !(m[i].at > m[i - 1].at && m[i].at < len.to_f32()) { return false }
+        if !(m[i].hz == 0.0 || (m[i].hz >= 40.0 && m[i].hz <= 2000.0)) { return false }
+    }
+    m[0].hz == 0.0 || (m[0].hz >= 40.0 && m[0].hz <= 2000.0)
+}
+
+pub fn Engine.set_marks(mut e: Engine, item: u64, move m: Vec<Mark>) {
+    let sung = is_sung(m)
+    if item < PADS {
+        if !good_marks(m, e.pads[item].data.len()) { return }
+        e.pads[item].marks = move m
+        e.pads[item].sung = sung
+    } else if item < PADS + LOOPS {
+        if !good_marks(m, e.loops[item - PADS].data.len()) { return }
+        e.loops[item - PADS].marks = move m
+        e.loops[item - PADS].sung = sung
+    }
+}
+
+/// Set the key to the one that best fits everything sung so far.
+pub fn Engine.find_key(mut e: Engine) {
+    let time: [f32; 12] = [0.0; 12]
+    let any = false
+    for i in 0..PADS + LOOPS {
+        let sung = if i < PADS { e.pads[i].sung } else { e.loops[i - PADS].sung }
+        if !sung { continue }
+        any = true
+        let m = if i < PADS { e.pads[i].marks.clone() } else { e.loops[i - PADS].marks.clone() }
+        for k in 1..m.len() {
+            if m[k].hz <= 0.0 { continue }
+            let n = std.f32.round(note_of(m[k].hz)).to_i32().to_u64() % 12
+            time[n] += m[k].at - m[k - 1].at
+        }
+    }
+    if any { e.key = guess_key(time) }
 }
 
 /// Short fades at both ends, so a sound neither starts nor stops with a click.
@@ -430,6 +549,29 @@ pub fn read_at(d: [f32], pos: f64) -> f32 {
     if i + 1 >= d.len() { return if i < d.len() { d[i] } else { 0.0 } }
     let f = (pos - i.to_f64()).to_f32()
     d[i] + (d[i + 1] - d[i]) * f
+}
+
+/// One frame of a tuned loop, left and right. It follows the beat, so a new tempo changes how fast
+/// it is sung and not how high.
+fn Engine.sing_loop(mut e: Engine, i: u64, p: f64, base: f64) -> (f32, f32) {
+    let span = (e.loops[i].data.len() - 1).to_f64()
+    let read = (e.loops[i].rate / e.rate).to_f64()
+    let kind = e.loops[i].choir
+    let l: f32 = 0.0
+    let r: f32 = 0.0
+    for q in 0..CROWD[kind.to_u64()] {
+        let part = part_of(kind, q)
+        let u = p - part.late.to_f64() * e.loops[i].rate.to_f64()
+        if u < 0.0 { u += span }
+        let ask = Ask { tune: e.loops[i].tune, semis: 0, key: e.key, part }
+        let s = e.loop_singers[i * MOST + q].next(
+            Cut { lo: 0.0, hi: span }, e.loops[i].data.view_of(), e.loops[i].marks, u, base, read, true, ask, e.rate,
+        ) * part.gain
+        let (a, b) = sides(part.pan)
+        l += s * a
+        r += s * b
+    }
+    (l, r)
 }
 
 /// Render one block. `mic` may be empty. `left` and `right` have the same length.
@@ -454,13 +596,28 @@ pub fn Engine.render(mut e: Engine, mic: [f32], mut left: [f32], mut right: [f32
         peak_in = std.f32.max(peak_in, std.f32.abs(x))
         if e.pad_rec >= 0 || e.take_on >= 0 { e.record(x) }
 
-        let dry: f32 = 0.0
+        let dry_l: f32 = 0.0
+        let dry_r: f32 = 0.0
+        let hall: f32 = 0.0
         let wet: f32 = 0.0
         for i in 0..VOICES {
             let v = e.voices[i]
             if !v.on { continue }
-            let s: f32 = if v.step == v.base { v.cut.read(e.pads[v.pad].data.view_of(), v.pos) } else {
-                v.grains.next(v.cut, e.pads[v.pad].data.view_of(), v.pos, v.base, v.step, e.rate.to_f64())
+            if v.pos < 0.0 {
+                e.voices[i].pos = v.pos + v.base
+                if v.stopping { e.voices[i].on = false }
+                continue
+            }
+            let s: f32 = 0.0
+            if v.sing {
+                let ask = Ask { tune: e.pads[v.pad].k.tune, semis: e.pads[v.pad].k.pitch + v.note, key: e.key, part: v.part }
+                s = e.singers[i].next(
+                    v.cut, e.pads[v.pad].data.view_of(), e.pads[v.pad].marks, v.pos, v.base, v.base, false, ask, e.rate,
+                )
+            } else if v.step == v.base {
+                s = v.cut.read(e.pads[v.pad].data.view_of(), v.pos)
+            } else {
+                s = v.grains.next(v.cut, e.pads[v.pad].data.view_of(), v.pos, v.base, v.step, e.rate.to_f64())
             }
             if v.tone != 0.0 {
                 let c = if v.tone < 0.0 { 1.02 + v.tone } else { v.tone * v.tone * 0.5 }
@@ -473,7 +630,9 @@ pub fn Engine.render(mut e: Engine, mic: [f32], mut left: [f32], mut right: [f32
             }
             v.force = v.force + (v.aim - v.force) * 0.01
             s = s * v.gain * v.fade * v.force
-            dry += s
+            dry_l += s * v.left
+            dry_r += s * v.right
+            hall += s * v.hall
             wet += s * v.send
             v.pos = v.pos + v.base
             if v.pos > v.cut.span() { v.on = false }
@@ -490,9 +649,16 @@ pub fn Engine.render(mut e: Engine, mic: [f32], mut left: [f32], mut right: [f32
                 let whole = (e.time / span.to_f64()).floor()
                 let p = (e.time / span.to_f64() - whole) * n.to_f64()
                 let g = if own { 0.9f32 } else { e.loops[i].vol.to_f32() / 100.0 }
-                dry += g * (if own { read_at(e.take.view_of(), p) } else {
-                    read_at(e.loops[i].data.view_of(), p)
-                })
+                if !own && e.loops[i].sung && (e.loops[i].tune > 0 || e.loops[i].choir > 0) {
+                    let (l, r) = e.sing_loop(i, p, n.to_f64() * speed / span.to_f64())
+                    dry_l += l * g
+                    dry_r += r * g
+                    hall += (l + r) * 0.5 * g * room(e.loops[i].choir)
+                    continue
+                }
+                let s = g * (if own { read_at(e.take.view_of(), p) } else { read_at(e.loops[i].data.view_of(), p) })
+                dry_l += s
+                dry_r += s
             }
         }
 
@@ -504,14 +670,15 @@ pub fn Engine.render(mut e: Engine, mic: [f32], mut left: [f32], mut right: [f32
         e.echo_r[e.echo_at] = el * 0.8
         e.echo_at = (e.echo_at + 1) % size
 
+        let (hl, hr) = e.hall.next(hall)
         let c: f32 = 0.0
         if e.tick_env > 0.001 {
             c = std.f32.sin(e.tick_ph) * e.tick_env
             e.tick_ph += 6.2831853 * e.tick_hz / e.rate
             e.tick_env = e.tick_env * tick_drop
         }
-        let l = std.f32.tanh((dry + el * 0.7) * master) + c * 0.4
-        let r = std.f32.tanh((dry + er * 0.7) * master) + c * 0.4
+        let l = std.f32.tanh((dry_l + el * 0.7 + hl) * master) + c * 0.4
+        let r = std.f32.tanh((dry_r + er * 0.7 + hr) * master) + c * 0.4
         left[f] = l
         right[f] = r
         peak_out = std.f32.max(peak_out, std.f32.max(std.f32.abs(l), std.f32.abs(r)))

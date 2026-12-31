@@ -2,7 +2,7 @@
 
 A sampler, step sequencer and live looper for the browser, written in [Blood](https://blood-lang.org/).
 Hold a pad to record a sound, tap pads to play them, record a beat, layer mic loops, and save the
-track as a WAV file. On phones a harder tap is louder, and several fingers can play at once.
+track as a WAV file. Voices can be auto-tuned and turned into a choir. On phones a harder tap is louder, and several fingers can play at once.
 
 ## Run it
 
@@ -23,6 +23,9 @@ and rebuilds `web/pad.wasm`.
 |---|---|
 | `src/engine.blood` | clock, pads, mic loops, echo, output |
 | `src/pitch.blood` | changes pitch without changing length |
+| `src/hear.blood` | finds the sung note and every wave in a recording |
+| `src/scale.blood` | keys, scales, harmony and guessing the key |
+| `src/choir.blood` | auto-tune, extra singers and the room they stand in |
 | `src/kit.blood` | the starter drum sounds and beat |
 | `src/ops.blood` | what each button and slider does; trimming a recording |
 | `src/project.blood` | project files and the WAV writer |
