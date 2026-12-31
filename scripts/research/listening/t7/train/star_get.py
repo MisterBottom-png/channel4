@@ -2,7 +2,9 @@
 notes. Training and development use only MTG-Jamendo tracks under plain CC BY.
 Whole kits are kept apart, and artists do not cross from training to development.
 The MUSDB18-based songs are for the final test only and never read here.
-usage: star_get.py ROOT plan | annotations | fetch"""
+The songs without drums of all plain CC BY tracks, except those by development
+artists, are also fetched. Their drum notes are then played on other real kits.
+usage: star_get.py ROOT plan | annotations | fetch | nodrums"""
 import sys,os,re,json,time,zlib,struct,urllib.request
 root,step=sys.argv[1:3];D=root+'/fresh/star';PART=32212254720;P='STAR_publication/data/training/mtg-jamendo/'
 TEST={'ar_60s_early_kit_full','ar_60s_late_kit_full','ar_70s_open_kit_full','ar_70s_tight_kit_full','ar_80s_black_kit_full','ar_80s_chrome_kit_full','ar_vintage_ebony_kit_full','ar_vintage_ivory_kit_full'}
@@ -35,15 +37,17 @@ if step=='plan':
     for o in out:
         f=('dev' if o['artist'] in dev else 'busy-artist') if o['kit'] in DEV else 'test-kit' if o['kit'] in TEST else 'same-artist' if o['artist'] in dev else 'train'
         if f in('dev','train'):keep.append(dict(o,fold=f))
+    away={o['artist'] for o in keep if o['fold']=='dev'};stem={r[0].split('/')[-1].split('_')[0]:r for r in rows if r[0].startswith(P+'audio/non_drum/') and r[3]}
+    json.dump([dict(o,row=stem[o['id']]) for o in out if o['artist'] not in away and o['id'] in stem],open(D+'/nodrums.json','w'))
     json.dump(keep,open(D+'/plan.json','w'));print(many.most_common(6));print(len(info),'CC BY,',len(out),'with a mix,',collections.Counter(k['fold'] for k in keep),collections.Counter(k['kit'] for k in keep),round(sum(k['row'][2] for k in keep)/1e9,2),'GB')
 elif step=='annotations':
     q=[r for r in rows if r[0].startswith(P+'annotation/') and r[3]];a=min(r[4] for r in q);b=max(r[4]+r[2] for r in q)+4096;print(round((b-a)/1e6,1),'MB');d=span(a,b);os.makedirs(D+'/ann',exist_ok=True)
     for r in q:open(D+'/ann/'+os.path.basename(r[0]),'wb').write(cut(d,a,r))
     print(len(q))
-else:
-    os.makedirs(D+'/mix',exist_ok=True);keep=json.load(open(D+'/plan.json'))
+elif step in('fetch','nodrums'):
+    to='mix' if step=='fetch' else 'nodrums';os.makedirs(D+'/'+to,exist_ok=True);keep=json.load(open(D+('/plan.json' if step=='fetch' else '/nodrums.json')))
     for i,k in enumerate(keep):
-        p=f'{D}/mix/{k["id"]}.flac';r=k['row']
+        p=f'{D}/{to}/{k["id"]}.flac';r=k['row']
         if os.path.exists(p):continue
         t=time.time();d=cut(span(r[4],r[4]+r[2]+1024),r[4],r);open(p+'.part','wb').write(d);os.rename(p+'.part',p);time.sleep(max(0,2.5-time.time()+t))
         if i%40==39:print(i+1,'of',len(keep),flush=True)

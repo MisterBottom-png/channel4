@@ -59,3 +59,11 @@ Slakh songs and the 75 recordings without drums are a second look.
 fewer false hits and finds more real ones than T7 strict**, and on the second look MDB F1 stays
 at least 70%, the control at least 90% with at most 10 drumless calls, and kick F1 on both
 stays at least T6's. Otherwise T7 strict stays.
+
+## Changes made while the first round trained, before any test run
+
+**Real songs, drums replayed on real recorded kits.** The songs without drums of all 333
+plain CC BY tracks that are not by a choosing-set artist, with the dataset's exact notes
+played on the two CC0 training kits already in use (`songs.py kits`). The songs are the
+same source as above. The eight test kits are still never heard: only the music part of
+those tracks is used. This gives more songs, and drums that do not come from a sample plug-in.
