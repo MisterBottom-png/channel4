@@ -73,6 +73,7 @@ class Player {
     if (m.name) this.rig.name(m.name)
     if (m.sample) this.rig.sample(m.sample)
     if (m.marks) this.rig.marks(m.marks)
+    if (m.sync) this.rig.lend(m.sync, (p, n) => this.rig.x.bp_sync(this.rig.h, m.rate, p, n))
     if (m.project) this.rig.load(m.rate, m.project)
   }
   block(mic, left, right) {
@@ -89,6 +90,7 @@ class Player {
         if (kind === 1) this.send({ live: [a, b, c] })
         if (kind === 2) this.send({ tape: { pad: a, data: this.rig.audio(-1, b) } })
         if (kind === 4) this.send({ tape: { pad: a, whole: true, data: this.rig.audio(-1, b) } })
+        if (kind === 5) this.send({ lost: true })
         if (kind === 3) this.send({ loop: { at: a, bars: c, data: this.rig.audio(a, b) } })
       }
     }

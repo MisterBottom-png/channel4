@@ -122,8 +122,16 @@ pub struct Engine {
     loops: Vec<Loop>,
     events: Vec<Ev>,
     past: Vec<Past>,
-    /// What `fix` or `finish` just did: hits moved, or what was written, and hits added.
-    told: [i32; 2],
+    /// What `fix` or `finish` just did: hits moved or parts written, hits added, and the style.
+    told: [i32; 3],
+    /// True until something else changes the beat: then `refix` may replace the last `fix`.
+    helped: bool,
+    /// How they were last asked to do it, and which of the two (its op) the page shows settings for.
+    tight: i32,
+    feel: bool,
+    style: i32,
+    busy: i32,
+    tweak: i32,
     live_cycle: i32,
     made: i32,
 
@@ -202,7 +210,7 @@ pub fn Engine.new(rate: f32) -> Engine {
     let size = (rate * 2.0).to_u64()
     Engine {
         rate, pads, loops,
-        events: [], past: [], told: [0, 0], live_cycle: -1, made: 0,
+        events: [], past: [], told: [0, 0, -1], helped: false, tight: 85, feel: false, style: -1, busy: 0, tweak: 0, live_cycle: -1, made: 0,
         bpm: 92, swing: 20, bars: 2, quant: STEP, click: false, master: 85,
         playing: false, rec: false, time: 0.0, last: -1, cycle: -1, lag_out: 0, lag_mic: 0,
         pat: 0, heard: 0, rep: 0, rep_wait: 0.0, held: [Held {}; 12],
@@ -231,6 +239,7 @@ pub fn swung(tick: i64, swing: i32) -> i64 {
 }
 
 pub fn Engine.remember(mut e: Engine, move p: Past) {
+    e.helped = false
     if e.past.len() >= MAX_UNDO { let _ = e.past.try_remove(0) }
     e.past.push(move p)
 }
@@ -327,8 +336,35 @@ pub fn Engine.set_loop(mut e: Engine, at: u64, move l: Loop) {
     e.remember(.Loop { at, lp: move old })
 }
 
+/// Do the last `fix` again with other settings, in place of it. `expected` tells the audio thread that
+/// the page has one to replace.
+pub fn Engine.refix(mut e: Engine, seed: i32, tight: i32, feel: bool, expected: bool) {
+    if e.helped { e.undo() } else if expected { e.notes.push(Note { kind: 5, a: 0, b: 0, c: 0 }); return }
+    e.fix(seed, tight, feel)
+}
+
+/// Take over the music of another engine and keep playing.
+pub fn Engine.adopt(mut e: Engine, move from: Engine) {
+    for i in 0..VOICES { e.voices[i].on = false }
+    e.pads = std.mem.take(mut from.pads)
+    e.loops = std.mem.take(mut from.loops)
+    e.events = std.mem.take(mut from.events)
+    e.past = []
+    e.helped = false
+    e.bpm = from.bpm
+    e.swing = from.swing
+    e.quant = from.quant
+    e.key = from.key
+    e.pat = from.pat
+    e.sel = from.sel
+    if e.bars != from.bars { e.set_bars(from.bars) }
+}
+
 pub fn Engine.undo(mut e: Engine) {
-    let .Some(p) = e.past.try_pop() else { return }
+    // The audio thread may have started later than the page and missed this step. Kind 5 asks for the
+    // page's state.
+    let .Some(p) = e.past.try_pop() else { e.notes.push(Note { kind: 5, a: 0, b: 0, c: 0 }); return }
+    e.helped = false
     e.live_cycle = -1
     e.put_back(move p)
 }
@@ -359,8 +395,10 @@ pub fn Engine.strike(mut e: Engine, pad: u64, note: i32, force: i32) {
     if n < 2 { return }
     let k = e.pads[pad].k
     if k.mute != 0 { return }
+    // The starter bass plays one note at a time, as a bass does.
+    let alone = pad == 6 && !e.pads[pad].mine
     for i in 0..VOICES {
-        if e.voices[i].on && e.voices[i].pad == pad && e.voices[i].note == note {
+        if e.voices[i].on && e.voices[i].pad == pad && (alone || e.voices[i].note == note) {
             e.voices[i].stopping = true
         }
         if k.group > 0 && e.voices[i].on && e.voices[i].pad != pad && e.pads[e.voices[i].pad].k.group == k.group {

@@ -27,6 +27,7 @@ and rebuilds `web/pad.wasm`.
 | `src/engine.blood` | clock, pads, repeat, patterns, chopping, mic loops, echo, output |
 | `src/fx.blood` | the six effects that work while held |
 | `src/groove.blood` | fixing a messy beat, and writing hats, bass and a fill around a few hits |
+| `src/drummers.blood`: 388 grooves and 110 fills by real drummers, made by `tools/drummers.py`.
 | `src/tune.blood` | finds the note in any sound, so it can be played in tune |
 | `src/pitch.blood` | changes pitch without changing length |
 | `src/hear.blood` | finds the sung note and every wave in a recording |
@@ -42,3 +43,10 @@ and rebuilds `web/pad.wasm`.
 
 The page holds one copy of the engine, and the audio thread holds another. Every change goes to the
 page's copy first and then to the audio thread as the same numbered op, so both stay equal.
+
+## Thanks
+
+The drummers come from the [Groove MIDI Dataset](https://magenta.tensorflow.org/datasets/groove) by Google LLC,
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), shortened and rewritten for this program. Jon Gillick,
+Adam Roberts, Jesse Engel, Douglas Eck and David Bamman, "Learning to Groove with Inverse Sequence Transformations",
+ICML 2019.

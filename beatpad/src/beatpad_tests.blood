@@ -737,7 +737,7 @@ fn play_messy(mut e: Engine, pad: i32, step: i64, off: i64, snap: bool) {
 
 fn steps_of(e: Engine, pad: u64, by: i32) -> Vec<i64> {
     let out: Vec<i64> = []
-    for s in 0..64i64 { if e.events.any({ x => x.pad == pad && x.by == by && x.tick == s * STEP }) { out.push(s) } }
+    for s in 0..64i64 { if e.events.any({ x => x.pad == pad && (x.by == by || by == EXACT && x.by == FIXED) && x.tick == s * STEP }) { out.push(s) } }
     out
 }
 
@@ -753,7 +753,7 @@ test "fixing puts a late, uneven beat back on its squares" {
             let snares: [i64; 4] = [4, 12, 20, 28]
             for s in kicks { play_messy(mut e, 0, s, late + d.roll(15).to_i64() - 7, snap) }
             for s in snares { play_messy(mut e, 1, s, late + d.roll(15).to_i64() - 7, snap) }
-            e.op(45, seed, 0, 0)
+            e.op(45, seed, 85, 0)
             if steps_of(e, 0, EXACT) == kicks.to_vec() && steps_of(e, 1, EXACT) == snares.to_vec() { right += 1 }
         }
         assert right >= 40
@@ -766,9 +766,9 @@ test "fixing keeps a groove but not a slip" {
     for s in [0i64, 8, 16, 24] { play_messy(mut e, 0, s, 0, false) }
     for s in [2i64, 6, 10, 14, 18, 22] { play_messy(mut e, 2, s, 0, false) }
     for s in [4i64, 12, 20, 28] { play_messy(mut e, 1, s, 6, false) }
-    e.op(45, 1, 0, 0)
+    e.op(45, 1, 85, 0)
     for x in e.events {
-        if x.by != EXACT { continue }
+        if x.by != FIXED { continue }
         assert x.tick % STEP == 0
         if x.pad == 1 { assert x.off >= 2 && x.off <= 4 } else { assert std.num.max<i32>(x.off, -x.off) <= 1 }
     }
@@ -776,7 +776,7 @@ test "fixing keeps a groove but not a slip" {
     // Pressing it again changes the touches, not the player's hits.
     let was = steps_of(e, 1, EXACT)
     let many = e.events.len()
-    e.op(45, 2, 0, 0)
+    e.op(45, 2, 85, 0)
     assert steps_of(e, 1, EXACT) == was
     assert e.told[0] == 0
     assert e.events.len() < many + 6
@@ -794,12 +794,12 @@ test "fixing leaves squares, fast doubles and other patterns alone" {
     for s in [0i64, 4, 8, 12] { play_messy(mut e, 1, s, 5, false) }
     play_messy(mut e, 1, 12, 17, false)
     play_messy(mut e, 1, 8, 8, false)
-    e.op(45, 3, 0, 0)
+    e.op(45, 3, 85, 0)
     assert e.events.any { x => x.pat == 0 && x.pad == 0 && x.tick == 72 && x.off == 0 }
     assert e.events.any { x => x.pat == 0 && x.pad == 2 && x.tick == 12 && x.off == 0 }
     assert e.events.any { x => x.pat == 1 && x.pad == 0 && x.tick == 120 && x.off == 0 }
     let snares: u64 = 0
-    for x in e.events { if x.pat == 1 && x.pad == 1 && x.by == EXACT { snares += 1 } }
+    for x in e.events { if x.pat == 1 && x.pad == 1 && x.by == FIXED { snares += 1 } }
     assert snares == 5 // the slip at step 8 is gone, the double after step 12 stays
 }
 
@@ -811,8 +811,8 @@ test "finishing adds hats, bass and a fill, and never touches the player's hits"
         for s in [0i32, 7, 10] { e.op(3, 0, s, 0) }
         for s in [4i32, 12] { e.op(3, 1, s, 0) }
         let n = e.length()
-        e.op(46, seed, 0, 0)
-        assert e.told[0] == 7
+        e.op(46, seed, -1, 0)
+        assert (e.told[0] & 7) == 7
         assert steps_of(e, 0, EXACT) == [0i64, 7, 10].to_vec()
         assert steps_of(e, 1, EXACT) == [4i64, 12].to_vec()
         let key = if e.key.mode is .Any { Key { root: e.key.root, mode: .Minor } } else { e.key }
@@ -821,7 +821,7 @@ test "finishing adds hats, bass and a fill, and never touches the player's hits"
             if x.pad == 6 { assert key.has(9 + x.note) }
         }
         let first = e.events.clone()
-        e.op(46, seed + 1000, 0, 0)
+        e.op(46, seed + 1000, -1, 0)
         let same: u64 = 0
         for x in e.events { if first.any({ y => y.tick == x.tick && y.pad == x.pad && y.note == x.note }) { same += 1 } }
         assert same < first.len() || e.events.len() != first.len()
@@ -838,7 +838,7 @@ test "nudged hits and tuned pads are saved" {
     let e = kit()
     play_messy(mut e, 1, 4, 6, true)
     play_messy(mut e, 1, 12, 6, true)
-    e.op(45, 4, 0, 0)
+    e.op(45, 4, 85, 0)
     e.op(13, 7, 12, 5704)
     let copy = e.save()
     let back = open_project(copy.view_of(), 48000.0)?
@@ -945,8 +945,64 @@ test "a beat that is one square late as a whole is moved back" {
     e.op(8, 2, 0, 0)
     for s in [0i64, 6, 8, 16, 24] { play_messy(mut e, 0, s, 27, true) }
     for s in [4i64, 12, 20, 28] { play_messy(mut e, 1, s, 25, true) }
-    e.op(45, 1, 0, 0)
+    e.op(45, 1, 85, 0)
     assert steps_of(e, 0, EXACT) == [0i64, 6, 8, 16, 24].to_vec()
     assert steps_of(e, 1, EXACT) == [4i64, 12, 20, 28].to_vec()
     for x in e.events { assert x.off >= -4 && x.off <= 4 || x.by == TOUCH }
+}
+
+/// A rock beat with a finger that is late by `late` ticks.
+fn rock(late: i64) -> Engine {
+    let e = kit()
+    e.op(8, 2, 0, 0)
+    for x in [(0i64, 0u64), (240, 0), (384, 0), (624, 0), (96, 1), (288, 1), (480, 1), (672, 1)] {
+        let (at, pad) = x
+        let tick = (at + late + 12) / STEP * STEP
+        let raw = (at + late - tick).to_i32()
+        e.op(2, tick.to_i32(), pad.to_i32() * 256 + 64 + 80 * 65536 + (raw + 64) * 8388608, 4)
+    }
+    e
+}
+
+test "a looser fix goes back towards the finger and undo takes it all back" {
+    let e = rock(6)
+    let first = e.events.clone()
+    e.op(45, 5, 100, 0)
+    assert e.events.all({ x => x.by != FIXED || x.off == 0 })
+    e.op(47, 5, 0, 2)
+    for x in e.events { if x.by == FIXED { assert x.off >= 4; assert x.off <= 8 } }
+    e.op(47, 5, 100, 3)
+    e.op(47, 5, 100, 2)
+    assert e.events.all({ x => x.by != FIXED || x.off == 0 })
+    e.op(11, 0, 0, 0)
+    assert e.events.len() == first.len()
+    for i in 0..first.len() { assert e.events[i].tick == first[i].tick; assert e.events[i].by == PLAYED }
+}
+
+test "every style and every amount writes something inside the pattern" {
+    for bars in [1i32, 2, 4] {
+        for style in 0..STYLES.len().to_i32() {
+            for busy in -2..3i32 {
+                let e = rock(0)
+                e.op(8, bars, 0, 0)
+                e.op(46, 77 + style * 5 + busy, style, busy)
+                assert e.told[1] > 0
+                assert e.told[2] == style
+                for x in e.events { assert x.tick >= 0; assert x.tick < e.length() || x.by != FILLED }
+            }
+        }
+    }
+}
+
+test "busier is busier" {
+    let calm: i32 = 0
+    let full: i32 = 0
+    for seed in 0..12i32 {
+        let e = rock(0)
+        e.op(46, seed, -1, -2)
+        calm += e.told[1]
+        e.op(46, seed, -1, 2)
+        full += e.told[1]
+    }
+    assert full > calm * 3 / 2
 }

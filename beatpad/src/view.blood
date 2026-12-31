@@ -164,6 +164,19 @@ fn Engine.view_beat(e: Engine, mut b: std.bytes.Bytes) {
         let again = e.events.any { v => v.pat == e.pat && v.by == FILLED }
         b.push_str("<div class=\"help\"><button data-do=\"fix\">Fix my beat</button>")
         b.push_str("<button data-do=\"finish\">${if again { "Try another" } else { "Finish my beat" }}</button></div>")
+        if e.tweak == 45 {
+            b.push_str("<div class=\"tune\"><label class=\"knob\"><span>Timing: loose to tight</span><output>${e.tight}</output>")
+            b.push_str("<input type=\"range\" id=\"tight\" min=\"0\" max=\"100\" step=\"5\" value=\"${e.tight}\"></label>")
+            b.push_str("<button data-do=\"feel-like\" aria-pressed=\"${on(e.feel)}\">Drummer feel</button></div>")
+        }
+        if again && e.tweak == 46 {
+            b.push_str("<div class=\"tune\"><select id=\"style\" aria-label=\"Style\"><option value=\"-1\">Any style</option>")
+            for x in 0..STYLES.len() {
+                b.push_str("<option value=\"$x\"${if e.style == x.to_i32() { " selected" } else { "" }}>${STYLES[x]}</option>")
+            }
+            b.push_str("</select><button data-do=\"calmer\"${if e.busy <= -2 { " disabled" } else { "" }}>Calmer</button>")
+            b.push_str("<button data-do=\"busier\"${if e.busy >= 2 { " disabled" } else { "" }}>Busier</button></div>")
+        }
     }
     if !e.events.any({ v => v.pat == e.pat }) {
         for x in 0..4u64 {

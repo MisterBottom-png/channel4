@@ -5,7 +5,7 @@
   const parts = ['transport', 'pads', 'strip', 'beat', 'loops', 'sound', 'feel', 'vox', 'knobs', 'lcd'].map($)
   const drawn = parts.map(() => '')
   const text = new TextDecoder(), bytes = s => new TextEncoder().encode(s)
-  const OP = { hit: 1, live: 2, play: 4, rec: 5, bars: 8, select: 14, arm: 18, tape: 22, tapeEnd: 23, lag: 26, tapeDrop: 27, lamp: 28, press: 30, wipe: 31, vox: 35, letGo: 36, repeat: 37, fx: 38, keep: 39, chop: 42, try: 44, fix: 45, finish: 46 }
+  const OP = { hit: 1, live: 2, play: 4, rec: 5, bars: 8, select: 14, arm: 18, tape: 22, tapeEnd: 23, lag: 26, tapeDrop: 27, lamp: 28, press: 30, wipe: 31, vox: 35, letGo: 36, repeat: 37, fx: 38, keep: 39, chop: 42, try: 44, fix: 45, finish: 46, refix: 47 }
   const KEYS = ['KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyQ', 'KeyW', 'KeyE', 'KeyR', 'Digit1', 'Digit2', 'Digit3', 'Digit4']
   const LOWER = new Set([OP.hit, OP.play, OP.rec, OP.arm, OP.tape, OP.letGo, OP.repeat, OP.try, 9])
 
@@ -179,6 +179,8 @@
       const [tick, what, cycle] = m.live
       feel.settled(what & 65535).then(force => { op(OP.live, tick, what + force * 65536, cycle); played++; draw() })
     }
+    // It missed something that was done before the sound started: give it everything again.
+    if (m.lost) send({ sync: rig.make(100), rate: 48000 })
     if (m.tape) {
       rec = null
       // The last moment holds the tap that ended the recording.
@@ -681,14 +683,21 @@
   }
 
   // Both engines throw the same dice, so they write the same beat.
-  function help(what) {
+  let seed = 1, busy = 0
+  const told = what => rig.x.bp_told(rig.h, what)
+  function help(what, a, b) {
     start()
-    op(what, Math.floor(Math.random() * 1e9))
+    op(what, seed = Math.floor(Math.random() * 1e9), a, b)
     if (!state[1]) op(OP.play, 1)
     draw()
-    const told = rig.x.bp_told(rig.h)
-    return [Math.floor(told / 10000), told % 10000]
   }
+  const tight = () => +($('tight')?.value ?? 85)
+  const feelLike = () => document.querySelector('[data-do=feel-like]')?.ariaPressed === 'true'
+  // Do the last fix again, tighter, looser or with another feel.
+  function refix(tight, feel) {
+    op(OP.refix, seed, tight, (feel ? 1 : 0) + (told(3) ? 2 : 0))
+  }
+  const STYLES = ['hip-hop', 'funk', 'soul', 'rock', 'disco', 'Latin', 'reggae', 'trap', 'house']
   const NOTES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']
   // Find the note of the chosen sound and tune it to the song. False when it has no clear note.
   function tuneUp() {
@@ -701,18 +710,24 @@
   let sure
   const things = {
     fix: () => {
-      const [moved, added] = help(OP.fix)
+      help(OP.fix, tight(), +feelLike())
+      const moved = told(0), added = told(1)
       const hits = n => n === 1 ? '1 hit' : `${n} hits`
-      say((moved ? `Fixed ${hits(moved)}` : 'Your timing was good already. I') + (moved ? ' and added ' : ' added ') + `${added} quiet ${added === 1 ? 'one' : 'ones'}.`, 'Undo', undo)
+      say((moved ? `Fixed ${hits(moved)} and added ` : 'Your timing was good already. I added ') + `${added} quiet ${added === 1 ? 'one' : 'ones'}.`, 'Undo', undo)
       did('fix')
     },
     finish: () => {
-      const [what, added] = help(OP.finish)
-      const parts = ['hats', 'bass', 'a fill'].filter((_, i) => what >> i & 1)
-      if (!added) return say('I found no drum or bass sound to add.')
-      say(`Added ${parts.join(', ').replace(/, ([^,]*)$/, ' and $1')}. Not your thing?`, 'Try another', things.finish)
+      help(OP.finish, +($('style')?.value ?? -1), busy)
+      const what = told(0), style = told(2)
+      if (!told(1)) return say('I found no drum or bass sound to add.')
+      const parts = ['hats', 'bass', 'a fill', 'chords', 'drums'].filter((_, i) => what >> i & 1)
+      const list = parts.length ? parts.join(', ').replace(/, ([^,]*)$/, ' and $1') : 'a few quiet hits'
+      say(`Added ${list}. ${style > 6 ? 'Style' : 'Real drummer'}: ${STYLES[style]}.`, 'Try another', things.finish)
       did('finish')
     },
+    calmer: () => { busy = Math.max(-2, busy - 1); things.finish() },
+    busier: () => { busy = Math.min(2, busy + 1); things.finish() },
+    'feel-like': () => { const on = !feelLike(); refix(tight(), on); draw(); say(on ? 'Now it sits and hits like a real drummer.' : 'Back to your own feel.') },
     piano: () => {
       if (document.querySelector('.note')) { op(16, 0); return draw() }
       const k = tuned()
@@ -832,6 +847,7 @@
 
   document.addEventListener('input', e => {
     const r = e.target
+    if (r.id === 'tight') { r.closest('label').querySelector('output').textContent = r.value; return }
     if (!r.dataset?.r) return
     const box = r.closest('label'), knob = box.querySelector('i')
     box.querySelector('output').textContent = r.value + r.dataset.u
@@ -846,6 +862,8 @@
       const n = bytes(r.value.trim() || 'Sound')
       rig.name(n); send({ name: n }); save(); draw()
     }
+    if (r.id === 'tight') { refix(+r.value, feelLike()); draw() }
+    if (r.id === 'style') things.finish()
     if (r.dataset?.s) { op(...r.dataset.s.replace('x', r.value).split(',').map(Number)); draw() }
     if (r.dataset?.r) {
       draw()

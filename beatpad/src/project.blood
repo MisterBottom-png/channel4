@@ -187,9 +187,9 @@ pub fn open_project(d: [u8], rate: f32) -> Engine fails { std.Malformed } {
         let note = r.i(d, -48, 48)?.to_i32()
         let force = if old { 100 } else { r.i(d, 1, 100)?.to_i32() }
         let pat = if version > 3 { r.i(d, 0, 3)?.to_u64() } else { 0 }
-        let off = if version > 4 { r.i(d, -24, 24)?.to_i32() } else { 0 }
-        let raw = if version > 4 { r.i(d, -24, 24)?.to_i32() } else { 0 }
-        let by = if version > 4 { r.i(d, 0, 3)?.to_i32() } else if tick % STEP == 0 { EXACT } else { PLAYED }
+        let off = if version > 4 { r.i(d, -48, 48)?.to_i32() } else { 0 }
+        let raw = if version > 4 { r.i(d, -60, 60)?.to_i32() } else { 0 }
+        let by = if version > 4 { r.i(d, 0, 4)?.to_i32() } else if tick % STEP == 0 { EXACT } else { PLAYED }
         e.add_event(Ev { tick, pad, note, force, skip: false, pat, off, raw, by })
     }
     e

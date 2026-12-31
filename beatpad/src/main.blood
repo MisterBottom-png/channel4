@@ -79,11 +79,21 @@ pub fn bp_note(h: u64, pad: u32) -> i32 {
     note
 }
 
-/// What `fix` or `finish` just did: the first number times 10000, plus the hits added.
+/// Take over the music of a saved project without stopping.
+@export("bp_sync")
+pub fn bp_sync(h: u64, rate: f32, project: [u8]) {
+    let .Some(d) = std.hot.try_box_take<Desk>(h) else { return }
+    let r = try open_project(project, std.f32.clamp(rate, 8000.0, 384000.0))
+    if move r is .Ok(e) { d.e.adopt(move e) }
+    let _ = std.hot.try_box_put<Desk>(h, move d)
+}
+
+/// What `fix` or `finish` just did: 0 hits moved or parts written, 1 hits added, 2 the style, 3 whether
+/// the last fix can still be replaced.
 @export("bp_told")
-pub fn bp_told(h: u64) -> i32 {
+pub fn bp_told(h: u64, what: u32) -> i32 {
     let .Some(d) = std.hot.try_box_take<Desk>(h) else { return 0 }
-    let x = d.e.told[0] * 10000 + d.e.told[1]
+    let x = if what < 3 { d.e.told[what.to_u64()] } else { flag(d.e.helped) }
     let _ = std.hot.try_box_put<Desk>(h, move d)
     x
 }

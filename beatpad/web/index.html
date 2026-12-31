@@ -86,7 +86,7 @@ summary{-webkit-tap-highlight-color:#0000}#strip{display:flex;gap:8px;margin-top
 .lane i{position:relative;height:24px;background:repeating-linear-gradient(90deg,#0009 0 1px,#0000 1px calc(100%/var(--bars)/4)),#3a0a10}
 .lane u{position:absolute;bottom:0;width:max(4px,calc(100%/var(--bars)/16 - 2px));margin-left:1px;background:var(--lit)}
 .lane[aria-current] u{background:var(--hot)}.lane u.new,.lane[aria-current] u.new{background:#ffe6d6}
-.help{display:flex;gap:8px}.help button{flex:1;min-height:48px}
+.help{display:flex;gap:8px}.help button{flex:1;min-height:48px}.tune{display:flex;gap:8px;align-items:center;margin-top:8px}.tune .knob{flex:1;margin:0}.tune select{flex:1.2;min-width:0;min-height:44px}.tune>button{flex:1;padding-inline:4px}
 .head-line{position:absolute;top:6px;bottom:6px;width:2px;background:#fff;left:calc(6px + var(--n) + (100% - var(--n) - 12px)*var(--p,0));pointer-events:none}
 .steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px 6px}
 .steps button{position:relative;padding:14px 0 0;min-height:48px}
@@ -226,8 +226,10 @@ body{padding:18px}.case{height:min(100%,860px);border-radius:16px;border-inline:
 <li><b>Tap tempo</b>: tap it in time with a song to set the speed.</li>
 <li>Beat length, swing, timing help and the click are in the Menu.</li></ul><button data-do="show" data-tab="beat" data-at=".pats">Show me</button></div></details>
 <details><summary>Fix my beat and Finish my beat</summary><div><ul>
-<li><b>Fix my beat</b> moves messy hits to the right place. If you always play a bit late or early on purpose, it keeps some of that. It also adds a few quiet hits and small hat rolls.</li>
-<li><b>Finish my beat</b> needs only a kick and a snare from you. It adds hats, bass and a fill that fit.</li>
+<li><b>Fix my beat</b> moves messy hits to the right place. It looks at the whole beat to work out what you meant. It also adds a few quiet hits and small hat rolls.</li>
+<li>Slide <b>Timing</b> to the left for looser, to the right for tighter. <b>Drummer feel</b> copies how early, late, hard or soft a real drummer plays.</li>
+<li><b>Finish my beat</b> needs only a kick and a snare from you. It finds a real drummer who played almost the same thing and borrows their hats, quiet hits and fill. Then it writes bass and chords.</li>
+<li>Pick a style, or press <b>Calmer</b> or <b>Busier</b>. Trap and house are made by the app, not by a drummer.</li>
 <li>Don't like it? Press <b>Try another</b> as often as you want. Your own hits stay. Undo goes back.</li>
 <li>Hits the app added are pale.</li></ul><button data-do="show" data-tab="beat" data-at=".help">Show me</button></div></details>
 <details><summary>Piano: play any sound</summary><div><ul>
@@ -253,6 +255,7 @@ body{padding:18px}.case{height:min(100%,860px);border-radius:16px;border-inline:
 <li><b>Chop into pads</b> cuts one recording at each new sound and puts the pieces on empty pads. Say four words, then chop them.</li>
 <li><b>Only while held</b> stops the sound when you let go. In a beat it plays to its end.</li>
 <li><b>Cut-off group</b>: sounds in one group stop each other.</li></ul><button data-do="show" data-tab="pads" data-at="#strip">Show me</button></div></details>
+<details><summary>Thanks</summary><div><p>The real drummers come from the <a href="https://magenta.tensorflow.org/datasets/groove" target="_blank" rel="noopener">Groove MIDI Dataset</a> by Google LLC, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, shortened and rewritten for this app. See Gillick and others, Learning to Groove with Inverse Sequence Transformations, 2019.</p></div></details>
 <details><summary>Keyboard keys</summary><div><ul>
 <li>Pads: 1 2 3 4, Q W E R, A S D F, Z X C V</li>
 <li>Effects: hold 5, 6, 7, 8, 9 or 0</li>

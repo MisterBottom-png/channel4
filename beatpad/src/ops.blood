@@ -90,8 +90,9 @@ pub fn Engine.op(mut e: Engine, op: u32, a: i32, b: i32, c: i32) {
         }
         42 => e.chop(index(a, PADS))
         44 => e.strike(index(a, PADS), 0, 100)
-        45 => e.fix(a)
-        46 => e.finish(a)
+        45 => e.fix(a, within(b, 0, 100), c % 2 != 0)
+        46 => e.finish(a, within(b, -1, STYLES.len().to_i32() - 1), within(c, -2, 2))
+        47 => e.refix(a, within(b, 0, 100), c % 2 != 0, c >= 2)
         _ => {}
     }
 }
