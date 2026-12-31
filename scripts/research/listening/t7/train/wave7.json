@@ -1,0 +1,25 @@
+{
+ "fin-e": {
+  "batch": 16,
+  "frames": 600,
+  "pack": "pack-song",
+  "mix": 0.5,
+  "neuro": 0.09,
+  "empty": 0.08,
+  "probe": 0.26,
+  "calm": 0.07,
+  "c": [
+   16,
+   28,
+   32
+  ],
+  "h": 36,
+  "g": 36,
+  "bits": 1.25,
+  "init": "fin-a",
+  "steps": 6500,
+  "threads": 2,
+  "lr": 0.0025,
+  "seed": 3
+ }
+}

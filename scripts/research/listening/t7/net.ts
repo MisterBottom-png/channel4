@@ -63,14 +63,15 @@ export function open(file:Uint8Array,limit=LIMIT){
  ensure(code.used>=body.length-at&&code.used<=body.length-at+8)
  /** 3x3 convolution, rectifier and pairwise band maximum. Input and output
   * are [time][band][channel]. Work is spent on nonzero inputs only. */
- function* conv(x:Float32Array,n:number,b:number,i:number,o:number,m:Float64Array,off:Float64Array):Pass<Float32Array>{
-  const half=b>>1,y=new Float32Array(n*half*o),acc=new Float64Array((b+2)*o),k=new Float64Array(9*i*o)
+ function conv(b:number,i:number,o:number,m:Float64Array,off:Float64Array){
+  const half=b>>1,acc=new Float64Array((b+2)*o),k=new Float64Array(9*i*o)
   // Input band f reaches output bands f-1, f, f+1 with kernel columns 2, 1, 0.
   // One run of 3 x o values per time offset and input channel.
   for(let u=0;u<o;u++)for(let j=0;j<i;j++)for(let q=0;q<9;q++)k[((Math.floor(q/3)*i+j)*3+2-q%3)*o+u]=m[(u*i+j)*9+q]
   const span=3*o
+  return (x:Float32Array,n:number)=>{
+  const y=new Float32Array(n*half*o)
   for(let t=0;t<n;t++){
-   if(!(t&127))yield t/n
    for(let f=0;f<b+2;f++)acc.set(off,f*o)
    for(let d=0;d<3;d++){
     const s=t+d-1
@@ -88,7 +89,9 @@ export function open(file:Uint8Array,limit=LIMIT){
    for(let f=0;f<half;f++)for(let u=0;u<o;u++){const p=(2*f+1)*o+u;y[(t*half+f)*o+u]=Math.max(0,acc[p],acc[p+o])}
   }
   return y
+  }
  }
+ const BLOCK=256,HALO=3
  function gru(x:Float32Array,n:number,out:Float32Array,width:number,to:number,m:Float64Array[],b:Float64Array,back:boolean){
   const s=new Float64Array(g),r=new Float64Array(g),z=new Float64Array(g),sig=(v:number)=>1/(1+Math.exp(-v))
   const next=new Float64Array(g)
@@ -111,18 +114,22 @@ export function open(file:Uint8Array,limit=LIMIT){
  }
  /** Class logits every 10 ms, [time][class]. */
  function* logits(n:number,lens:Float32Array):Pass<Float32Array>{
-  // Planes arrive as [time][plane][band].
-  let x=new Float32Array(lens.length)
-  for(let t=0;t<n;t++)for(let p=0;p<np;p++)for(let f=0;f<nb;f++)x[(t*nb+f)*np+p]=lens[(t*np+p)*nb+f]
-  x=yield* stage(conv(x,n,nb,np,c0,w[0],bias[0]),0,.1)
-  x=yield* stage(conv(x,n,nb>>1,c0,c1,w[1],bias[1]),.1,.45)
-  x=yield* stage(conv(x,n,nb>>2,c1,c2,w[2],bias[2]),.45,.85)
+  // Three convolutions see three frames to either side, so short blocks with
+  // that overlap give the same numbers as one pass over the song.
+  const one=conv(nb,np,c0,w[0],bias[0]),two=conv(nb>>1,c0,c1,w[1],bias[1]),three=conv(nb>>2,c1,c2,w[2],bias[2])
   const last=nb>>3,width=h+2*g,d=new Float32Array(n*h),y=new Float32Array(n*width),out=new Float32Array(n*K)
-  for(let t=0;t<n;t++)for(let u=0;u<h;u++){
-   let a=bias[3][u]
-   // The dense layer reads channels first, then bands.
-   for(let c=0;c<c2;c++)for(let f=0;f<last;f++)a+=x[(t*last+f)*c2+c]*w[3][u*wide+c*last+f]
-   y[t*width+u]=d[t*h+u]=Math.tanh(a)
+  for(let a=0;a<n;a+=BLOCK){
+   yield .9*a/n
+   const lo=Math.max(0,a-HALO),end=Math.min(n,a+BLOCK),m=Math.min(n,end+HALO)-lo,q=new Float32Array(m*nb*np)
+   // Planes arrive as [time][plane][band].
+   for(let t=0;t<m;t++)for(let p=0;p<np;p++)for(let f=0;f<nb;f++)q[(t*nb+f)*np+p]=lens[((lo+t)*np+p)*nb+f]
+   const x=three(two(one(q,m),m),m)
+   for(let t=a;t<end;t++)for(let u=0;u<h;u++){
+    let v=bias[3][u]
+    // The dense layer reads channels first, then bands.
+    for(let c=0;c<c2;c++)for(let f=0;f<last;f++)v+=x[((t-lo)*last+f)*c2+c]*w[3][u*wide+c*last+f]
+    y[t*width+u]=d[t*h+u]=Math.tanh(v)
+   }
   }
   yield .9
   if(g){
