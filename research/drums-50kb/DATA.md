@@ -10,6 +10,7 @@ Checked 2026-12-30. No sound, dataset or other people's model is stored in this 
 | [E-GMD](https://magenta.tensorflow.org/datasets/e-gmd) (training part) | Training: 918 recordings, 23.8 hours, 43 kits from an electronic drum module | Exact, from the electronic drum kit | CC BY 4.0. Cite Callender, Hawthorne and Engel 2020 |
 | [STAR Drums](https://zenodo.org/records/15690078) (training part only) | Training: real music where the drums were replaced by 20 other kits. Also music without drums | Exact, the new drums were made from the labels | Each song has its own Creative Commons licence (BY, BY-SA, BY-NC, BY-NC-SA). ISMIR04 songs: CC BY-NC-SA 1.0. Cite Weber et al. 2025 |
 | [Slakh2100](http://www.slakh.com/) (redux, training part) | Training: computer-played songs with drums. Also music without drums | Exact, from MIDI | CC BY 4.0. Cite Manilow et al. 2019 |
+| **Sundrift Neurofunk** (16 drum & bass songs made with ChatGPT, given by the project owner on 2026-12-30) | N01–N12 plus 4 new versions of each: training. N13–N14: extra check. N15–N16: final test only. The 3 songs without labels are not used | Exact, the songs are made by a program | Private file from the owner, not in this repo. No outside songs or samples in it |
 
 Several of these are non-commercial. A model trained on them is fine for this research, but should not go into a commercial product without checking again.
 

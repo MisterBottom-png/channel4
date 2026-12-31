@@ -23,6 +23,8 @@ def plan(D,share,out=()):
         elif k=='scenes':P.append((w,'full',Shard(D,'scenes-a')))
         elif k=='egmd':P.append((w,'drums',Shard(D,'egmd')))
         elif k in('star','slakh'):P.append((w,'full',Shard(D,k,lambda r:r['part']=='mix')))
+        elif k=='neuro':   # the owner's neurofunk songs: hard bass without kicks, many quiet snares
+            P+=[(w*.8,'full',Shard(D,'neuro',lambda r:r['part'] in('mix','remix'))),(w*.12,'drums',Shard(D,'neuro',lambda r:r['part']=='drums')),(w*.08,'full',Shard(D,'neuro',lambda r:r['part']=='none'))]
         elif k=='real':   # original recordings with real drummers, labels made by a program
             P+=[(w*.6,'full',Shard(D,'staro',lambda r:r['part']=='mix')),(w*.4,'drums',Shard(D,'staro',lambda r:r['part']=='drums'))]
         elif k in('stardrums','slakhdrums'):P.append((w,'drums',Shard(D,k[:-5],lambda r:r['part']=='drums')))
@@ -35,6 +37,7 @@ def plan(D,share,out=()):
 def backs(D,share,out=()):
     B=[]
     if share.get('star') or share.get('egmd') or share.get('backs'):B+=[(.5,Shard(D,'star',lambda r:r['part']=='none')),(.3,Shard(D,'slakh',lambda r:r['part']=='none'))]
+    if share.get('neuro'):B.append((.12,Shard(D,'neuro',lambda r:r['part']=='none')))
     if share.get('mdb'):B.append((.4,Shard(D,'mdb',lambda r:r['mix']=='none' and r['song'] not in out)))
     return B
 def fit(net,mixer,steps,lr,B=32,log=None,warm=.1):
@@ -59,6 +62,8 @@ EXP=dict(
  music=dict(pre=dict(star=.55,stardrums=.05,slakh=.25,quiet=.15),ft=dict(star=.3,slakh=.13,mdb=.5,quiet=.07)),
  mdb=dict(pre=None,ft=dict(mdb=.95,mdbquiet=.05)),
  real=dict(pre=dict(clips=.12,scenes=.18,egmd=.18,star=.13,stardrums=.04,slakh=.07,real=.2,quiet=.08),ft=dict(clips=.08,scenes=.14,egmd=.09,star=.08,slakh=.05,real=.14,mdb=.37,mdbquiet=.02,quiet=.03)),
+ neuro=dict(pre=dict(clips=.11,scenes=.16,egmd=.16,star=.12,stardrums=.04,slakh=.06,real=.17,quiet=.08,neuro=.1),ft=dict(clips=.08,scenes=.13,egmd=.08,star=.07,slakh=.04,real=.12,mdb=.36,mdbquiet=.02,quiet=.02,neuro=.08)),
+ allneuro=dict(pre=dict(clips=.12,scenes=.18,egmd=.22,star=.2,stardrums=.04,slakh=.08,quiet=.06,neuro=.1),ft=dict(clips=.1,scenes=.14,egmd=.1,star=.11,slakh=.05,mdb=.38,mdbquiet=.02,quiet=.02,neuro=.08)),
  nomdb=dict(pre=dict(clips=.12,scenes=.2,egmd=.25,star=.22,stardrums=.04,slakh=.09,quiet=.08),ft=None),
 )
 def main():
@@ -67,12 +72,12 @@ def main():
     net=Net(cfg);base=None
     if E['pre']:
         base=fit(net,Mixer(plan(D,E['pre']),backs(D,E['pre']),T,seed*7+1),S,float(kv.get('lr',.004)),log=200);torch.save(base.state_dict(),out/f'pre-{seed}.pt')
-        b=save(base,out/f'pre-{seed}.bin');n,_,_=load(b);so=dev.mdb(n,sum(FOLDS,[]));co=[dev.clip(n)];tb=evalu.tables(so,co);np.savez(out/f'pre-{seed}.npz',**tb);r=evalu.report(tb);r.update(bytes=len(b),seconds=round(time.time()-t0));json.dump(r,open(out/f'pre-{seed}.json','w'));print('PRE',json.dumps(r),flush=True)
+        b=save(base,out/f'pre-{seed}.bin');n,_,_=load(b);so=dev.mdb(n,sum(FOLDS,[]));co=[dev.clip(n)];tb=evalu.tables(so,co);np.savez(out/f'pre-{seed}.npz',**tb);r=evalu.report(tb);r.update(bytes=len(b),seconds=round(time.time()-t0),neuro=dev.neuro([n],r['cut']));json.dump(r,open(out/f'pre-{seed}.json','w'));print('PRE',json.dumps(r),flush=True)
     if E['ft'] and FS>0:
-        so={};co=[]
+        so={};co=[];ns=[]
         for i,f in enumerate(FOLDS):
             torch.manual_seed(seed*100+i);n=copy.deepcopy(base) if base is not None else Net(cfg)
             m=fit(n,Mixer(plan(D,E['ft'],f),backs(D,E['ft'],f),T,seed*1000+i),FS if base is not None else S,float(kv.get('flr',.0015 if base is not None else .004)),log=None)
-            b=save(m,out/f'fold{i}-{seed}.bin');q,_,_=load(b);so.update(dev.mdb(q,f));co.append(dev.clip(q))
-        tb=evalu.tables(so,co);r=evalu.report(tb);r.update(bytes=len(b),seconds=round(time.time()-t0));json.dump(r,open(out/f'cv-{seed}.json','w'));np.savez(out/f'cv-{seed}.npz',**tb);print('CV',json.dumps(r),flush=True)
+            b=save(m,out/f'fold{i}-{seed}.bin');q,_,_=load(b);so.update(dev.mdb(q,f));co.append(dev.clip(q));ns.append(q)
+        tb=evalu.tables(so,co);r=evalu.report(tb);r.update(bytes=len(b),seconds=round(time.time()-t0),neuro=dev.neuro(ns,r['cut']));json.dump(r,open(out/f'cv-{seed}.json','w'));np.savez(out/f'cv-{seed}.npz',**tb);print('CV',json.dumps(r),flush=True)
 if __name__=='__main__':main()

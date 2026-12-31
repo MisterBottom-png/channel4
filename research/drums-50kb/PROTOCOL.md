@@ -44,3 +44,7 @@ A model over either limit is reported, but it can not be chosen.
 ## Comparison with tiny-drum-onset-detector
 
 That model trained on part of MDB Drums. So the comparison uses only the 11 MIREX 2017 test songs. Some of those songs are in our development set, so this comparison uses separate copies of our models that never saw any MIREX 2017 test song. They run in the final step, after the freeze.
+
+## Changes after the first training runs
+
+* 2026-12-31: the owner gave us 16 neurofunk songs with exact labels and asked to train on them. N01–N12 are training data. N13–N14 are an extra check that is reported next to the development score but is not part of it. N15–N16 were not opened and join the final test. No locked data had been used when this was added.

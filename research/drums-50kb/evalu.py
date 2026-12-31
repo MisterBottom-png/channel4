@@ -43,6 +43,7 @@ def run(net,xs):
     return out
 class Dev:
     def __init__(s,D):
+        s.D=D
         def base(r):return r['mix'] in('Drum','MIX') or r['mix']=='none'
         s.m=Shard(D,'mdb',base);seen=set();s.rows=[]
         for i,q in enumerate(s.m.meta):
@@ -52,6 +53,17 @@ class Dev:
     def mdb(s,net,songs):
         R=[r for r in s.rows if r[1] in songs];P=run(net,[s.m.x[s.m.a[i]:s.m.a[i]+s.m.n[i]] for i,_,_ in R])
         return {(q,m):(peaks(p),s.m.ev[i],s.m.n[i]/6000) for (i,q,m),p in zip(R,P)}
+    def neuro(s,nets,cut):
+        """The two neurofunk checking songs. Extra information only, not part of the development score."""
+        try:h=Shard(s.D,'neuro-dev')
+        except FileNotFoundError:return None
+        c=np.zeros((3,3));w=[0,0]
+        for net in nets:
+            for i,p in enumerate(run(net,[h.x[a:a+k] for a,k in zip(h.a,h.n)])):
+                pk=peaks(p);ev=h.ev[i]
+                for k in range(3):
+                    r=ev[ev[:,1]==k];e=pk[k][pk[k][:,1]>=cut[k],0];c[k]+=len(r),len(e),_match(r[:,0].astype('f8'),e,.05+1e-7)
+        return dict(f1=round(float(200*c[:,2].sum()/c[:,:2].sum()),1),classes=[round(float(200*q[2]/max(1,q[0]+q[1])),1) for q in c],precision=round(float(100*c[:,2].sum()/max(1,c[:,1].sum())),1))
     def clip(s,net):
         o={}
         for n,h in s.clips.items():

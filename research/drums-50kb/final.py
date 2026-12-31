@@ -95,7 +95,7 @@ if __name__=='__main__':
     ad=D/f'final/{book}-adtof.json';import tempfile
     with tempfile.TemporaryDirectory(dir=D/'final') as td:
         # ADTOF gets the clips in one file per kit, 2 s apart, so its long view of the music stays useful
-        hop=int(np.ceil((max(c['n'] for c in C)+96000)/480)*480);k=512;files=[]
+        hop=int(np.ceil((max(c['n'] for c in C)+96000)/480)*480);k=64;files=[]
         for a in range(0,len(C),k):
             z=np.zeros(hop*min(k,len(C)-a),'<i2')
             for j,c in enumerate(C[a:a+k]):z[j*hop:j*hop+c['n']]=X[c['offset']:c['offset']+c['n']]
@@ -104,7 +104,7 @@ if __name__=='__main__':
     est['adtof']=[None]*len(C)
     for r in json.loads(ad.read_text()):
         a=int(r['name'][:-4]);h=adtof_hits(r)
-        for j in range(min(512,len(C)-a)):b=j*hop/48000;est['adtof'][a+j]=[[t-b for t in v if b-.05<=t<b+hop/48000-.05] for v in h]
+        for j in range(min(64,len(C)-a)):b=j*hop/48000;est['adtof'][a+j]=[[t-b for t in v if b-.05<=t<b+hop/48000-.05] for v in h]
     seeds=np.array([str(c['tag']['kit'])+str(c['seed']) for c in C]);U=np.unique(seeds,return_inverse=True)[1];row={}
     trip={}
     for k,e in est.items():
