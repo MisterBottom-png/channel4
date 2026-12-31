@@ -62,3 +62,21 @@ shard and `score.mjs OUT scores.json`. MDB Drums comes from
 `github.com/CarlSouthall/MDBDrums`. `scenes.py ROOT blind blind 0 i 3 wave` renders the
 E-GMD blind mixtures. A `rehearse` entry in CONFIG runs the same code on development
 material and refuses the real MDB folder.
+
+```
+tables.mjs scores.json development.json bench.json   # every table in the report
+songs.mjs OUT songs.json SUBCLASS_ANNOTATIONS        # per song, where errors land
+rescore.py events.json.gz ANNOTATIONS scores.json    # second scorer, exits 0 on a match
+filtered.mjs t7.bin filtered.json N13.wav N14.wav    # tone changes, development songs
+```
+
+## Drumless recordings
+
+`drumless.mjs AUDIO IDS.json OUT i n` for each shard, then `drumless.mjs OUT drumless.json`,
+then `positive.mjs`. The recordings are in MusicNet (Zenodo 5120004): all 39 by Kimiko
+Ishizaka, the 16 Museopen string quartets, and the Schubert solo piano items except
+1763-1766. `drumless.json` lists every id.
+
+The repository's own tests need Node 24. On Node 22 use
+`node --experimental-strip-types --test --experimental-test-isolation=none tests/*.test.ts`,
+where one test fails for lack of `Float16Array`, with or without T7.
