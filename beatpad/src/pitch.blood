@@ -1,0 +1,108 @@
+/// Real pitch: a sound goes higher or lower and keeps its length.
+///
+/// The sound is cut into short overlapping grains. Each grain is read faster or slower, which
+/// changes its pitch, but the grains themselves follow the sound at its normal speed. Before a grain
+/// starts, it is slid a few milliseconds to where its wave lines up with the grain before it, so the
+/// joins cannot be heard (this is known as WSOLA).
+namespace beatpad
+
+/// Seconds from one grain to the next. Each grain lasts twice as long.
+const HOP: f64 = 0.02
+/// How far a grain may slide either way. Both ways together span one wave of a 42 Hz bass.
+const SLIDE: f64 = 0.012
+
+/// The part of a pad that is being played. Places run from 0 to `span`, also for a sound that is
+/// played backwards.
+@derive(Copy)
+pub struct Cut { lo: f64 = 0.0, hi: f64 = 0.0, back: bool = false }
+
+pub fn Cut.span(c: Cut) -> f64 { c.hi - c.lo }
+
+/// The sound at place `u`, or silence outside the cut.
+pub fn Cut.read(c: Cut, d: [f32], u: f64) -> f32 {
+    if u < 0.0 || u > c.span() { return 0.0 }
+    read_at(d, if c.back { c.hi - u } else { c.lo + u })
+}
+
+/// As `read`, without blending between two samples: enough for comparing waves.
+fn Cut.peek(c: Cut, d: [f32], u: f64) -> f32 {
+    if u < 0.0 || u > c.span() { return 0.0 }
+    let i = (if c.back { c.hi - u } else { c.lo + u }).to_u64()
+    if i < d.len() { d[i] } else { 0.0 }
+}
+
+@derive(Copy)
+pub struct Grains {
+    old: f64 = 0.0,
+    new: f64 = 0.0,
+    at: f64 = 0.0,
+    first: bool = true,
+}
+
+/// Lining up a grain is the heavy part. Notes struck together start at different points of their
+/// first grain, so that a chord does not do all of that work in the same moment.
+pub fn Grains.start(turn: u64, step: f64) -> Grains {
+    let at = (turn % 7 * 128).to_f64()
+    Grains { at, new: -at * step }
+}
+
+/// How well the wave from `a` matches the wave from `b`, from -1 to 1.
+fn alike(c: Cut, d: [f32], a: f64, b: f64, gap: f64, points: u64) -> f32 {
+    let ab: f32 = 0.0
+    let aa: f32 = 0.000001
+    let bb: f32 = 0.000001
+    for k in 0..points {
+        let x = c.peek(d, a + k.to_f64() * gap)
+        let y = c.peek(d, b + k.to_f64() * gap)
+        ab += x * y
+        aa += x * x
+        bb += y * y
+    }
+    ab / std.f32.sqrt(aa * bb)
+}
+
+/// The best start for a grain near `want`, to carry on the wave found at `tail`.
+fn line_up(c: Cut, d: [f32], want: f64, tail: f64, rate: f64) -> f64 {
+    let gap = std.num.max<f64>(rate / 6000.0, 1.0)
+    let reach = (rate * SLIDE / gap).to_i64()
+    let best = want
+    let top: f32 = alike(c, d, want, tail, gap, 72) + 0.01
+    for k in 1..=reach {
+        for side in [-1i64, 1] {
+            let at = want + (k * side).to_f64() * gap
+            if at < 0.0 { continue }
+            let s = alike(c, d, at, tail, gap, 72)
+            if s > top { top = s; best = at }
+        }
+    }
+    let near = best
+    top = alike(c, d, near, tail, gap / 2.0, 144)
+    for k in 1..=gap.to_i64() {
+        for side in [-1i64, 1] {
+            let at = near + (k * side).to_f64()
+            if at < 0.0 { continue }
+            let s = alike(c, d, at, tail, gap / 2.0, 144)
+            if s > top { top = s; best = at }
+        }
+    }
+    best
+}
+
+/// The next sample of a sound at place `u`. `base` is how far the sound moves in one output frame at
+/// its own pitch, `step` how far at the wanted pitch.
+pub fn Grains.next(mut g: Grains, c: Cut, d: [f32], u: f64, base: f64, step: f64, rate: f64) -> f32 {
+    let hop = (rate * HOP).floor()
+    if g.at >= hop {
+        g.old = g.new
+        g.new = line_up(c, d, u, g.old + hop * step, rate * base)
+        g.at = 0.0
+        g.first = false
+    }
+    let n = g.at
+    g.at += 1.0
+    let b = c.read(d, g.new + n * step)
+    if g.first { return b }
+    let a = c.read(d, g.old + (hop + n) * step)
+    let x = (n / hop).to_f32()
+    a + (b - a) * x * x * (3.0 - 2.0 * x)
+}

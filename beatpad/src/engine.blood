@@ -45,10 +45,11 @@ struct Voice {
     on: bool = false,
     pad: u64 = 0,
     note: i32 = 0,
+    cut: Cut = Cut {},
     pos: f64 = 0.0,
-    inc: f64 = 0.0,
-    lo: f64 = 0.0,
-    hi: f64 = 0.0,
+    base: f64 = 0.0,
+    step: f64 = 0.0,
+    grains: Grains = Grains {},
     gain: f32 = 0.0,
     force: f32 = 1.0,
     aim: f32 = 1.0,
@@ -289,13 +290,14 @@ pub fn Engine.strike(mut e: Engine, pad: u64, note: i32, force: i32) {
     let lo = last * k.from.to_f64() / 1000.0
     let hi = last * k.to.to_f64() / 1000.0
     if hi - lo < 1.0 { return }
-    let ratio = std.f32.exp2((k.pitch + note).to_f32() / 12.0)
-    let inc = (ratio * e.pads[pad].rate / e.rate).to_f64()
+    let base = (e.pads[pad].rate / e.rate).to_f64()
+    let semis = k.pitch + note
+    let step = if semis == 0 { base } else { base * std.f32.exp2(semis.to_f32() / 12.0).to_f64() }
     let v = k.vol.to_f32() / 100.0
     e.voices[e.next] = Voice {
-        on: true, pad, note, lo, hi,
-        pos: if k.reverse != 0 { hi } else { lo },
-        inc: if k.reverse != 0 { -inc } else { inc },
+        on: true, pad, note, base, step,
+        cut: Cut { lo, hi, back: k.reverse != 0 },
+        grains: Grains.start(e.next, step),
         gain: v * v, force: loudness(force), aim: loudness(force),
         send: k.echo.to_f32() / 100.0,
         tone: k.tone.to_f32() / 100.0,
@@ -423,7 +425,7 @@ pub fn soften(mut d: Vec<f32>, want: u64) {
     }
 }
 
-fn read_at(d: [f32], pos: f64) -> f32 {
+pub fn read_at(d: [f32], pos: f64) -> f32 {
     let i = pos.to_u64()
     if i + 1 >= d.len() { return if i < d.len() { d[i] } else { 0.0 } }
     let f = (pos - i.to_f64()).to_f32()
@@ -457,7 +459,9 @@ pub fn Engine.render(mut e: Engine, mic: [f32], mut left: [f32], mut right: [f32
         for i in 0..VOICES {
             let v = e.voices[i]
             if !v.on { continue }
-            let s = read_at(e.pads[v.pad].data.view_of(), v.pos)
+            let s: f32 = if v.step == v.base { v.cut.read(e.pads[v.pad].data.view_of(), v.pos) } else {
+                v.grains.next(v.cut, e.pads[v.pad].data.view_of(), v.pos, v.base, v.step, e.rate.to_f64())
+            }
             if v.tone != 0.0 {
                 let c = if v.tone < 0.0 { 1.02 + v.tone } else { v.tone * v.tone * 0.5 }
                 v.lp = v.lp + (s - v.lp) * c
@@ -471,8 +475,8 @@ pub fn Engine.render(mut e: Engine, mic: [f32], mut left: [f32], mut right: [f32
             s = s * v.gain * v.fade * v.force
             dry += s
             wet += s * v.send
-            v.pos = v.pos + v.inc
-            if v.pos < v.lo || v.pos > v.hi { v.on = false }
+            v.pos = v.pos + v.base
+            if v.pos > v.cut.span() { v.on = false }
             e.voices[i] = v
         }
 

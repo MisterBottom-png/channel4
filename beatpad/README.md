@@ -22,6 +22,7 @@ and rebuilds `web/pad.wasm`.
 | File | Holds |
 |---|---|
 | `src/engine.blood` | clock, pads, mic loops, echo, output |
+| `src/pitch.blood` | changes pitch without changing length |
 | `src/kit.blood` | the starter drum sounds and beat |
 | `src/ops.blood` | what each button and slider does; trimming a recording |
 | `src/project.blood` | project files and the WAV writer |

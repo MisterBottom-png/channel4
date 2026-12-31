@@ -306,3 +306,71 @@ test "chords ring together, and a repeated note starts over" {
     for v in e.voices { if v.on && v.aim < 0.5 { soft += 1; assert v.note == 7 } }
     assert soft == 1
 }
+
+/// Play one second of a steady tone at `hz`, shifted by `semis`, and return what came out.
+fn shifted(hz: f32, semis: i32, back: i32, rate: f32) -> Vec<f32> {
+    let e = Engine.new(48000.0)
+    let d: Vec<f32> = []
+    for i in 0..rate.to_u64() { d.push(0.5 * std.f32.sin(6.2831853 * hz * i.to_f32() / rate)) }
+    e.pads[0] = Pad { name: "tone", data: move d, rate, k: Knobs { vol: 60, pitch: semis, reverse: back } }
+    e.op(1, 0, 0, 100)
+    let out: Vec<f32> = []
+    let l: [f32; 128] = [0.0f32; 128]
+    let r: [f32; 128] = [0.0f32; 128]
+    for _ in 0..500u64 {
+        e.render([], mut l, mut r)
+        for x in l { out.push(x) }
+    }
+    out
+}
+
+/// Rising zero crossings a second, between 0.1 and 0.9 seconds.
+fn pitch_of(d: Vec<f32>) -> f32 {
+    let n: u64 = 0
+    for i in 4800..43200u64 { if d[i] < 0.0 && d[i + 1] >= 0.0 { n += 1 } }
+    n.to_f32() / 0.8
+}
+
+test "pitch moves by the right amount and the length stays" {
+    for hz in [110.0f32, 220.0, 523.0] {
+        for semis in [-12i32, -5, 3, 7, 12] {
+            for back in 0..2i32 {
+                let d = shifted(hz, semis, back, 44100.0)
+                let want = hz * std.f32.exp2(semis.to_f32() / 12.0)
+                let got = pitch_of(d)
+                assert std.f32.abs(got - want) < want * 0.02 + 2.0
+                // Still sounding just before one second, and silent after it.
+                let before: f32 = 0.0
+                for i in 44000..46000u64 { before = std.f32.max(before, std.f32.abs(d[i])) }
+                let after: f32 = 0.0
+                for i in 48100..60000u64 { after = std.f32.max(after, std.f32.abs(d[i])) }
+                assert before > 0.05
+                assert after < 0.001
+            }
+        }
+    }
+}
+
+test "a shifted tone stays steady, without wobble or gaps" {
+    for semis in [-12i32, -7, -2, 2, 4, 7, 12] {
+        let d = shifted(196.0, semis, 0, 48000.0)
+        let least: f32 = 9.0
+        let most: f32 = 0.0
+        for w in 5..40u64 {
+            let top: f32 = 0.0
+            for i in w * 1000..w * 1000 + 1000 { top = std.f32.max(top, std.f32.abs(d[i])) }
+            least = std.f32.min(least, top)
+            most = std.f32.max(most, top)
+        }
+        assert least > most * 0.93
+    }
+}
+
+test "a short drum keeps one attack when it is shifted" {
+    let e = kit()
+    e.op(13, 1, 1, 12)
+    e.op(1, 1, 0, 100)
+    let first = run(mut e, 1200)
+    let _ = run(mut e, 2400)
+    assert run(mut e, 9000) < first * 0.8
+}
