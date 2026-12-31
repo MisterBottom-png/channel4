@@ -1,0 +1,146 @@
+/// Effects for the whole track that work only while a key is held, as on hardware samplers.
+/// 0 muffle, 1 thin, 2 crush, 3 stutter, 4 tape stop, 5 echo.
+namespace beatpad
+
+pub const EFFECTS: u64 = 6
+const RING: u64 = 262144
+
+/// A filter that gives both the low and the high part of a sound.
+@derive(Copy)
+struct Sieve { a: f32 = 0.0, b: f32 = 0.0 }
+
+fn Sieve.next(mut s: Sieve, x: f32, g: f32, k: f32) -> (f32, f32) {
+    let a1 = 1.0 / (1.0 + g * (g + k))
+    let v3 = x - s.b
+    let v1 = a1 * s.a + g * a1 * v3
+    let v2 = s.b + g * a1 * s.a + g * g * a1 * v3
+    s.a = 2.0 * v1 - s.a
+    s.b = 2.0 * v2 - s.b
+    (v2, x - k * v1 - v2)
+}
+
+pub struct Fx {
+    /// How strongly each effect is held, 0 to 1, and the same gliding there without a click.
+    want: [f32; 6],
+    now: [f32; 6],
+    clock: u64,
+    low_g: f32,
+    high_g: f32,
+    low: [Sieve; 2],
+    high: [Sieve; 2],
+    crushed: [f32; 2],
+    crush_left: f32,
+    /// The last few seconds of the track.
+    ring_l: Vec<f32>,
+    ring_r: Vec<f32>,
+    at: u64,
+    /// The piece that stutters.
+    bit_l: Vec<f32>,
+    bit_r: Vec<f32>,
+    bit_at: u64,
+    /// The slowing tape: how far it is behind the music, and how fast it runs.
+    behind: f64,
+    tape: f64,
+}
+
+pub fn Fx.new() -> Fx {
+    Fx {
+        want: [0.0; 6], now: [0.0; 6], clock: 0, low_g: 0.9, high_g: 0.001,
+        low: [Sieve {}; 2], high: [Sieve {}; 2], crushed: [0.0; 2], crush_left: 0.0,
+        ring_l: [], ring_r: [], at: 0, bit_l: [], bit_r: [], bit_at: 0, behind: 0.0, tape: 1.0,
+    }
+}
+
+/// Hold an effect at `amount` from 1 to 100, or let go of it with 0.
+pub fn Fx.hold(mut x: Fx, which: u64, amount: i32, speed: f64) {
+    let fresh = x.want[which] == 0.0 && amount > 0
+    x.want[which] = amount.to_f32() / 100.0
+    if !fresh || x.ring_l.is_empty() { return }
+    if which == 3 {
+        // Two sixteenths of what just played. Shorter stutters use the end of it.
+        let n = std.num.clamp<u64>((48.0 / speed).to_u64(), 64, RING / 2)
+        x.bit_l = Vec.with_capacity(n)
+        x.bit_r = Vec.with_capacity(n)
+        for i in 0..n {
+            let p = (x.at + RING - n + i) % RING
+            x.bit_l.push(x.ring_l[p])
+            x.bit_r.push(x.ring_r[p])
+        }
+        x.bit_at = 0
+    }
+    if which == 4 { x.behind = 0.0; x.tape = 1.0 }
+}
+
+fn mix(a: f32, b: f32, x: f32) -> f32 { a + (b - a) * x }
+
+/// One frame of the track, through every held effect but the echo, which the engine has already.
+pub fn Fx.next(mut x: Fx, l: f32, r: f32, rate: f32) -> (f32, f32) {
+    if x.ring_l.is_empty() {
+        x.ring_l = Vec.filled(RING, 0.0f32)
+        x.ring_r = Vec.filled(RING, 0.0f32)
+    }
+    x.ring_l[x.at] = l
+    x.ring_r[x.at] = r
+    let here = x.at
+    x.at = (x.at + 1) % RING
+
+    let busy = false
+    for i in 0..EFFECTS {
+        let to: f32 = if x.want[i] > 0.0 { 1.0 } else { 0.0 }
+        x.now[i] += (to - x.now[i]) * 200.0 / rate
+        if x.now[i] > 0.0005 { busy = true } else if to == 0.0 { x.now[i] = 0.0 }
+    }
+    if !busy { return (l, r) }
+
+    let a = l
+    let b = r
+    if x.now[3] > 0.0 && !x.bit_l.is_empty() {
+        let all = x.bit_l.len()
+        let n = if x.want[3] > 0.67 { all / 4 } else if x.want[3] > 0.34 || x.want[3] == 0.0 { all / 2 } else { all }
+        let p = x.bit_at % n
+        x.bit_at += 1
+        let edge = std.num.min<u64>(std.num.min(p, n - p), 96).to_f32() / 96.0
+        a = mix(a, x.bit_l[all - n + p] * edge, x.now[3])
+        b = mix(b, x.bit_r[all - n + p] * edge, x.now[3])
+    }
+    if x.now[4] > 0.0 {
+        let seconds = 1.6 - 1.2 * x.want[4]
+        if x.want[4] > 0.0 { x.tape = std.num.max<f64>(x.tape - 1.0 / (rate * seconds).to_f64(), 0.0) }
+        x.behind = std.num.min<f64>(x.behind + 1.0 - x.tape, (RING - 8).to_f64())
+        let back = x.behind.to_u64()
+        let f = (x.behind - back.to_f64()).to_f32()
+        let p = (here + RING - back) % RING
+        let q = (p + RING - 1) % RING
+        let g = std.f32.min(x.tape.to_f32() * 4.0, 1.0)
+        a = mix(a, mix(x.ring_l[p], x.ring_l[q], f) * g, x.now[4])
+        b = mix(b, mix(x.ring_r[p], x.ring_r[q], f) * g, x.now[4])
+    }
+    if x.now[2] > 0.0 {
+        x.crush_left -= 1.0
+        if x.crush_left <= 0.0 {
+            x.crush_left += (3.0 + x.want[2] * 18.0) * rate / 48000.0
+            let steps = 24.0 - 18.0 * x.want[2]
+            x.crushed[0] = std.f32.round(a * steps) / steps
+            x.crushed[1] = std.f32.round(b * steps) / steps
+        }
+        a = mix(a, x.crushed[0] * 0.85, x.now[2])
+        b = mix(b, x.crushed[1] * 0.85, x.now[2])
+    }
+    if x.clock % 32 == 0 {
+        let low = 1600.0 * std.f32.exp2(-3.2 * x.want[0])
+        let high = 350.0 * std.f32.exp2(3.4 * x.want[1])
+        let glide: f32 = if x.now[0] < 0.05 && x.now[1] < 0.05 { 1.0 } else { 0.1 }
+        x.low_g += (std.f32.tan(3.1415927 * low / rate) - x.low_g) * glide
+        x.high_g += (std.f32.tan(3.1415927 * high / rate) - x.high_g) * glide
+    }
+    x.clock += 1
+    if x.now[0] > 0.0 {
+        a = mix(a, x.low[0].next(a, x.low_g, 0.7).0, x.now[0])
+        b = mix(b, x.low[1].next(b, x.low_g, 0.7).0, x.now[0])
+    }
+    if x.now[1] > 0.0 {
+        a = mix(a, x.high[0].next(a, x.high_g, 0.9).1, x.now[1])
+        b = mix(b, x.high[1].next(b, x.high_g, 0.9).1, x.now[1])
+    }
+    (std.f32.clamp(a, -1.0, 1.0), std.f32.clamp(b, -1.0, 1.0))
+}

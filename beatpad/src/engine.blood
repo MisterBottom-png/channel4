@@ -7,15 +7,22 @@ pub const BAR: i64 = 384
 pub const PADS: u64 = 16
 pub const LOOPS: u64 = 4
 const VOICES: u64 = 48
-const MAX_EVENTS: u64 = 1024
+const MAX_EVENTS: u64 = 2048
 const MAX_UNDO: u64 = 16
 const PAD_SECONDS: f32 = 10.0
+/// How much of the latest playing can still be kept.
+const BACK_SECONDS: f32 = 20.0
 
-/// One hit in the pattern. `force` is how hard it was struck, 1 to 100.
+/// One hit in a pattern. `force` is how hard it was struck, 1 to 100, and `pat` which pattern, 0 to 3.
 @derive(Copy)
-pub struct Ev { tick: i64, pad: u64, note: i32, force: i32 = 100, skip: bool }
+pub struct Ev { tick: i64, pad: u64, note: i32, force: i32 = 100, skip: bool, pat: u64 = 0 }
 
-/// The controls of one pad. `from` and `to` are thousandths of the sound's length.
+/// A finger that is down on a pad. `owed` is true until a repeat has sounded for it.
+@derive(Copy)
+struct Held { on: bool = false, pad: u64 = 0, note: i32 = 0, force: i32 = 100, owed: bool = false, gone: bool = false }
+
+/// The controls of one pad. With `gate` it sounds only while held. Pads of one `group` cut each
+/// other off. `from` and `to` are thousandths of the sound's length.
 @derive(Copy)
 pub struct Knobs {
     vol: i32 = 80,
@@ -28,6 +35,8 @@ pub struct Knobs {
     mute: i32 = 0,
     tune: i32 = 0,
     choir: i32 = 0,
+    gate: i32 = 0,
+    group: i32 = 0,
 }
 
 /// `mine` tells the player's own sounds from the starter drums.
@@ -79,6 +88,7 @@ struct Voice {
     lp: f32 = 0.0,
     fade: f32 = 1.0,
     stopping: bool = false,
+    slow: bool = false,
     sing: bool = false,
     part: Part = Part {},
     left: f32 = 1.0,
@@ -121,6 +131,13 @@ pub struct Engine {
     cycle: i64,
     lag_out: i64,
     lag_mic: i64,
+    /// The pattern on show, and the one that sounds: a change waits for the end of the bar.
+    pat: u64,
+    heard: u64,
+    /// Ticks between repeats of a held pad, or 0.
+    rep: i64,
+    rep_wait: f64,
+    held: [Held; 12],
 
     // sound
     voices: Vec<Voice>,
@@ -131,6 +148,12 @@ pub struct Engine {
     singers: Vec<Singer>,
     loop_singers: Vec<Singer>,
     hall: Hall,
+    fx: Fx,
+    /// The latest playing, for keeping it afterwards.
+    back: Vec<f32>,
+    back_at: u64,
+    back_len: u64,
+    quiet: f32,
     tick_env: f32,
     tick_ph: f32,
     tick_hz: f32,
@@ -170,6 +193,8 @@ pub fn Engine.new(rate: f32) -> Engine {
         events: [], past: [], live_cycle: -1, made: 0,
         bpm: 92, swing: 20, bars: 2, quant: STEP, click: false, master: 85,
         playing: false, rec: false, time: 0.0, last: -1, cycle: -1, lag_out: 0, lag_mic: 0,
+        pat: 0, heard: 0, rep: 0, rep_wait: 0.0, held: [Held {}; 12],
+        fx: Fx.new(), back: [], back_at: 0, back_len: 0, quiet: 0.0,
         voices: Vec.filled(VOICES, Voice {}), next: 0,
         echo_l: Vec.filled(size, 0.0f32), echo_r: Vec.filled(size, 0.0f32), echo_at: 0,
         singers: Vec.filled(VOICES, Singer {}), loop_singers: Vec.filled(LOOPS * MOST, Singer {}),
@@ -206,12 +231,12 @@ pub fn Engine.remember_events(mut e: Engine) {
 pub fn Engine.add_event(mut e: Engine, ev: Ev) {
     if e.events.len() >= MAX_EVENTS { return }
     for x in e.events {
-        if x.tick == ev.tick && x.pad == ev.pad && x.note == ev.note { return }
+        if x.pat == ev.pat && x.tick == ev.tick && x.pad == ev.pad && x.note == ev.note { return }
     }
     e.events.push(ev)
 }
 
-/// A hit played live. If its quantized place is still ahead of the playhead, the first pass is
+/// A hit played live. `cycle` counts the passes times four, plus the pattern that sounded. If its quantized place is still ahead of the playhead, the first pass is
 /// skipped, because the player has just heard it.
 pub fn Engine.add_live(mut e: Engine, tick: i64, pad: u64, note: i32, force: i32, cycle: i32) {
     if e.live_cycle != cycle {
@@ -226,17 +251,18 @@ pub fn Engine.add_live(mut e: Engine, tick: i64, pad: u64, note: i32, force: i32
         let ahead = (swung(at, e.swing) - now + n) % n
         skip = ahead > 0 && ahead <= STEP
     }
-    e.add_event(Ev { tick: at, pad, note, force, skip })
+    e.add_event(Ev { tick: at, pad, note, force, skip, pat: (cycle % 4).to_u64() })
 }
 
 pub fn Engine.toggle_step(mut e: Engine, pad: u64, step: i64) {
     e.remember_events()
     e.live_cycle = -1
     let lo = step * STEP
+    let pat = e.pat
     let before = e.events.len()
-    e.events.retain { x => !(x.pad == pad && x.tick >= lo && x.tick < lo + STEP) }
+    e.events.retain { x => !(x.pat == pat && x.pad == pad && x.tick >= lo && x.tick < lo + STEP) }
     if e.events.len() == before {
-        e.add_event(Ev { tick: lo, pad, note: 0, skip: false })
+        e.add_event(Ev { tick: lo, pad, note: 0, skip: false, pat })
     }
 }
 
@@ -325,6 +351,9 @@ pub fn Engine.strike(mut e: Engine, pad: u64, note: i32, force: i32) {
         if e.voices[i].on && e.voices[i].pad == pad && e.voices[i].note == note {
             e.voices[i].stopping = true
         }
+        if k.group > 0 && e.voices[i].on && e.voices[i].pad != pad && e.pads[e.voices[i].pad].k.group == k.group {
+            e.voices[i].stopping = true
+        }
     }
     let last = (n - 1).to_f64()
     let lo = last * k.from.to_f64() / 1000.0
@@ -366,6 +395,138 @@ fn loudness(force: i32) -> f32 {
     0.12 + 0.88 * x * x
 }
 
+/// A finger goes down on a pad.
+pub fn Engine.touch(mut e: Engine, pad: u64, note: i32, force: i32) {
+    if e.pads[pad].data.len() < 2 { return }
+    let repeat = e.rep > 0
+    let others = e.held.any { h => h.on }
+    let slot: u64 = 0
+    for i in 0..12u64 {
+        if !e.held[i].on { slot = i }
+    }
+    for i in 0..12u64 {
+        if e.held[i].on && e.held[i].pad == pad && e.held[i].note == note { slot = i }
+    }
+    e.held[slot] = Held { on: true, pad, note, force, owed: repeat }
+    if !repeat { return e.tap(pad, note, force) }
+    if !others { e.rep_wait = 0.0 }
+}
+
+/// The finger lifts.
+pub fn Engine.release(mut e: Engine, pad: u64, note: i32) {
+    for i in 0..12u64 {
+        if !e.held[i].on || e.held[i].pad != pad || e.held[i].note != note { continue }
+        if e.held[i].owed { e.held[i].gone = true } else { e.held[i].on = false }
+    }
+    if e.pads[pad].k.gate == 0 { return }
+    for i in 0..VOICES {
+        if e.voices[i].on && e.voices[i].pad == pad && e.voices[i].note == note {
+            e.voices[i].stopping = true
+            e.voices[i].slow = true
+        }
+    }
+}
+
+/// Sound every held pad once more. `at` is the tick this falls on, or -1 when the beat stands still.
+fn Engine.repeat(mut e: Engine, at: i64) {
+    for i in 0..12u64 {
+        let h = e.held[i]
+        if !h.on { continue }
+        e.strike(h.pad, h.note, h.force)
+        e.held[i].owed = false
+        if h.gone { e.held[i].on = false }
+        if at >= 0 && e.rec { e.live(at, h.pad, h.note) }
+    }
+}
+
+/// Tell the page about a hit that goes into the pattern.
+fn Engine.live(mut e: Engine, q: i64, pad: u64, note: i32) {
+    let n = e.length()
+    e.notes.push(Note {
+        kind: 1, a: (q % n).to_i32(), b: pad.to_i32() * 256 + note + 64,
+        c: ((q / n) % 100000000).to_i32() * 4 + e.heard.to_i32(),
+    })
+}
+
+/// Hand over what was just played, as a recording for `pad`: one round of the pattern while it
+/// plays, else all there is.
+pub fn Engine.keep(mut e: Engine, pad: i32) {
+    if e.pad_rec >= 0 { return }
+    let n = e.back_len
+    if e.playing { n = std.num.min<u64>(n, (e.length().to_f64() / e.speed()).to_u64()) }
+    e.tape = Vec.with_capacity(n)
+    let size = std.num.max<u64>(e.back.len(), 1)
+    for i in 0..n { e.tape.push(e.back[(e.back_at + size - n + i) % size]) }
+    e.notes.push(Note { kind: 4, a: pad, b: n.to_i32(), c: 0 })
+}
+
+/// Cut a sound into pieces, one for each empty pad at most. It cuts where the sound starts anew, or
+/// into equal parts when it never does.
+pub fn Engine.chop(mut e: Engine, pad: u64) {
+    let free: Vec<u64> = []
+    for i in 0..PADS { if e.pads[i].data.len() < 2 { free.push(i) } }
+    let k = e.pads[pad].k
+    let last = e.pads[pad].data.len()
+    let lo = last * k.from.to_u64() / 1000
+    let hi = last * k.to.to_u64() / 1000
+    let rate = e.pads[pad].rate
+    let hop = (rate * 0.01).to_u64()
+    if free.len() < 2 || hi < lo + hop * 8 { return }
+    let cuts = starts(e.pads[pad].data[lo..hi], hop, free.len())
+    let all: Vec<Past> = []
+    for i in 0..cuts.len() {
+        let a = lo + cuts[i]
+        let b = if i + 1 < cuts.len() { lo + cuts[i + 1] } else { hi }
+        let data = e.pads[pad].data[a..b].to_vec()
+        soften(mut data, 64)
+        let own = k
+        own.from = 0
+        own.to = 1000
+        own.mute = 0
+        let p = Pad { name: "${e.pads[pad].name} ${i + 1}", data: move data, rate, k: own, mine: true }
+        all.push(.Pad { at: free[i], pad: std.mem.replace(mut e.pads[free[i]], move p) })
+    }
+    e.remember(.Many(move all))
+}
+
+/// Where the pieces of a sound begin.
+fn starts(d: [f32], hop: u64, most: u64) -> Vec<u64> {
+    let loud: Vec<f32> = []
+    let top: f32 = 0.0
+    for i in 0..d.len() / hop {
+        let s: f32 = 0.0
+        for j in i * hop..(i + 1) * hop { s = std.f32.max(s, std.f32.abs(d[j])) }
+        loud.push(s)
+        top = std.f32.max(top, s)
+    }
+    let found: Vec<(u64, f32)> = []
+    let since: u64 = 0
+    for i in 1..loud.len() {
+        since += 1
+        let before = loud[i - 1]
+        if i > 1 { before = std.f32.max(before, loud[i - 2]) }
+        let jump = loud[i] - before
+        if since >= 8 && i >= 8 && loud[i] > top * 0.15 && jump > before * 0.5 && jump > top * 0.08 {
+            found.push((i * hop, jump))
+            since = 0
+        }
+    }
+    let cuts: Vec<u64> = [0]
+    if found.is_empty() {
+        let n = std.num.min<u64>(most, 4)
+        for i in 1..n { cuts.push(d.len() * i / n) }
+        return cuts
+    }
+    // More starts than pads: leave out the weakest.
+    while found.len() + 1 > most {
+        let low: u64 = 0
+        for i in 0..found.len() { if found[i].1 < found[low].1 { low = i } }
+        let _ = found.try_remove(low)
+    }
+    for x in found { cuts.push(if x.0 > hop { x.0 - hop / 2 } else { x.0 }) }
+    cuts
+}
+
 /// The page often learns how hard a tap was a moment after it lands, and pressing on a held pad
 /// changes it too. The note glides to the new loudness.
 pub fn Engine.press(mut e: Engine, pad: u64, force: i32, note: i32) {
@@ -374,6 +535,9 @@ pub fn Engine.press(mut e: Engine, pad: u64, force: i32, note: i32) {
         if e.voices[i].on && e.voices[i].pad == pad && e.voices[i].note == note && !e.voices[i].stopping {
             e.voices[i].aim = loudness(force)
         }
+    }
+    for i in 0..12u64 {
+        if e.held[i].on && e.held[i].pad == pad && e.held[i].note == note { e.held[i].force = force }
     }
 }
 
@@ -385,10 +549,7 @@ pub fn Engine.tap(mut e: Engine, pad: u64, note: i32, force: i32) {
     let t = e.time.to_i64() - (e.lag_out.to_f64() * e.speed()).to_i64()
     let q = if e.quant > 1 { std.i64.div_floor(t + e.quant / 2, e.quant) * e.quant } else { t }
     if q < 0 { return }
-    let n = e.length()
-    e.notes.push(Note {
-        kind: 1, a: (q % n).to_i32(), b: pad.to_i32() * 256 + note + 64, c: (q / n).to_i32(),
-    })
+    e.live(q, pad, note)
 }
 
 pub fn Engine.play(mut e: Engine, how: i32) {
@@ -401,6 +562,7 @@ pub fn Engine.play(mut e: Engine, how: i32) {
         return
     }
     e.playing = true
+    e.heard = e.pat
     e.time = if how == 2 { -384.0 } else { 0.0 }
     e.last = if how == 2 { -385 } else { -1 }
     e.cycle = -1
@@ -425,10 +587,16 @@ fn Engine.on_tick(mut e: Engine, t: i64) {
         e.tick_ph = 0.0
         e.tick_hz = if std.i64.rem_floor(t, BAR) == 0 { 1760.0 } else { 1100.0 }
     }
+    if e.rep > 0 {
+        let at = std.i64.rem_floor(t, n)
+        let g = at - at % e.rep
+        if at == (if e.rep == STEP { swung(g, e.swing) } else { g }) { e.repeat(if t < 0 { -1 } else { t - at + g }) }
+    }
     if t < 0 { return }
     let cyc = t / n
     if cyc != e.cycle {
         e.cycle = cyc
+        e.heard = e.pat
         if e.armed >= 0 && t % n == 0 {
             e.take_on = e.armed
             e.armed = -1
@@ -440,7 +608,7 @@ fn Engine.on_tick(mut e: Engine, t: i64) {
     let at = t % n
     for i in 0..e.events.len() {
         let ev = e.events[i]
-        if swung(ev.tick, e.swing) == at {
+        if ev.pat == e.heard && swung(ev.tick, e.swing) == at {
             if ev.skip { e.events[i].skip = false } else { e.strike(ev.pad, ev.note, ev.force) }
         }
     }
@@ -460,16 +628,42 @@ fn Engine.record(mut e: Engine, x: f32) {
             e.take_on = -1
             let data = std.mem.take(mut e.take)
             soften(mut data, 96)
-            e.new_take(at.to_u64(), move data, e.take_bars)
-            e.notes.push(Note { kind: 3, a: at, b: n.to_i32(), c: e.take_bars.to_i32() })
+            let bars = e.take_bars
+            let old = e.loops[at.to_u64()]
+            if old.data.len() > 1 {
+                data = layer(old.data.view_of(), old.bars, data.view_of(), bars)
+                bars = std.num.max<i64>(old.bars, bars)
+            }
+            let size = data.len().to_i32()
+            e.new_take(at.to_u64(), move data, bars)
+            e.notes.push(Note { kind: 3, a: at, b: size, c: bars.to_i32() })
         }
     }
 }
 
-/// A finished take. It keeps the auto-tune and choir of the take it replaces.
+/// A new take on top of the loop that was there. The shorter of the two repeats.
+fn layer(old: [f32], old_bars: i64, new: [f32], new_bars: i64) -> Vec<f32> {
+    let bars = std.num.max<i64>(old_bars, new_bars)
+    let n = new.len() * (bars / new_bars).to_u64()
+    let out: Vec<f32> = Vec.with_capacity(n)
+    let step = old.len().to_f64() * (bars / old_bars).to_f64() / n.to_f64()
+    let top: f32 = 1.0
+    for i in 0..n {
+        let p = i.to_f64() * step
+        let m = old.len().to_f64()
+        let s = read_at(old, p - (p / m).floor() * m) + new[i % new.len()]
+        top = std.f32.max(top, std.f32.abs(s))
+        out.push(s)
+    }
+    if top > 1.0 { for i in 0..n { out[i] = out[i] / top } }
+    out
+}
+
+/// A finished take. It keeps the volume, auto-tune and choir of the take it replaces.
 pub fn Engine.new_take(mut e: Engine, at: u64, move data: Vec<f32>, bars: i64) {
     let (tune, choir) = (e.loops[at].tune, e.loops[at].choir)
-    e.set_loop(at, Loop { data: move data, bars, vol: 90, mute: false, rate: e.rate, tune, choir })
+    let vol = if e.loops[at].data.len() > 1 { e.loops[at].vol } else { 90 }
+    e.set_loop(at, Loop { data: move data, bars, vol, mute: false, rate: e.rate, tune, choir })
 }
 
 /// Listen to every recording that has not been listened to yet. Bit 0 to 15 of the answer stand for
@@ -574,6 +768,17 @@ fn Engine.sing_loop(mut e: Engine, i: u64, p: f64, base: f64) -> (f32, f32) {
     (l, r)
 }
 
+/// Remember this frame, unless it has been quiet for a while and nothing plays.
+fn Engine.keep_back(mut e: Engine, x: f32) {
+    if e.back.is_empty() { e.back = Vec.filled((e.rate * BACK_SECONDS).to_u64(), 0.0f32) }
+    e.quiet = if std.f32.abs(x) > 0.001 { 0.0 } else { e.quiet + 1.0 }
+    if !e.playing && e.quiet > e.rate * 0.5 { return }
+    if e.playing && e.time < 0.0 { return }
+    e.back[e.back_at] = x
+    e.back_at = (e.back_at + 1) % e.back.len()
+    e.back_len = std.num.min<u64>(e.back_len + 1, e.back.len())
+}
+
 /// Render one block. `mic` may be empty. `left` and `right` have the same length.
 pub fn Engine.render(mut e: Engine, mic: [f32], mut left: [f32], mut right: [f32]) {
     let speed = e.speed()
@@ -591,6 +796,9 @@ pub fn Engine.render(mut e: Engine, mic: [f32], mut left: [f32], mut right: [f32
                 e.last = t
                 e.on_tick(t)
             }
+        } else if e.rep > 0 && e.held.any({ h => h.on }) {
+            if e.rep_wait <= 0.0 { e.repeat(-1); e.rep_wait += e.rep.to_f64() }
+            e.rep_wait -= speed
         }
         let x: f32 = if f < mic.len() { mic[f] } else { 0.0 }
         peak_in = std.f32.max(peak_in, std.f32.abs(x))
@@ -625,7 +833,7 @@ pub fn Engine.render(mut e: Engine, mic: [f32], mut left: [f32], mut right: [f32
                 s = if v.tone < 0.0 { v.lp } else { s - v.lp }
             }
             if v.stopping {
-                v.fade = v.fade - fade
+                v.fade = v.fade - (if v.slow { fade * 0.08 } else { fade })
                 if v.fade <= 0.0 { v.on = false; v.fade = 0.0 }
             }
             v.force = v.force + (v.aim - v.force) * 0.01
@@ -641,7 +849,8 @@ pub fn Engine.render(mut e: Engine, mic: [f32], mut left: [f32], mut right: [f32
 
         if e.playing && e.time >= 0.0 {
             for i in 0..LOOPS {
-                let own = e.take_on == i.to_i32()
+                // While a layer is being added, the loop under it plays on.
+                let own = e.take_on == i.to_i32() && e.loops[i].data.len() < 2
                 let n = if own { e.take.len() } else { e.loops[i].data.len() }
                 if n < 2 || e.loops[i].mute { continue }
                 if own && e.take_at + e.lag_mic < n.to_i64() { continue }
@@ -666,7 +875,8 @@ pub fn Engine.render(mut e: Engine, mic: [f32], mut left: [f32], mut right: [f32
         let back = (e.echo_at + size - delay) % size
         let el = e.echo_l[back]
         let er = e.echo_r[back]
-        e.echo_l[e.echo_at] = wet + er * 0.45
+        wet += (dry_l + dry_r) * 0.35 * e.fx.now[5]
+        e.echo_l[e.echo_at] = wet + er * (0.45 + 0.3 * e.fx.now[5] * e.fx.want[5])
         e.echo_r[e.echo_at] = el * 0.8
         e.echo_at = (e.echo_at + 1) % size
 
@@ -677,8 +887,12 @@ pub fn Engine.render(mut e: Engine, mic: [f32], mut left: [f32], mut right: [f32
             e.tick_ph += 6.2831853 * e.tick_hz / e.rate
             e.tick_env = e.tick_env * tick_drop
         }
-        let l = std.f32.tanh((dry_l + el * 0.7 + hl) * master) + c * 0.4
-        let r = std.f32.tanh((dry_r + er * 0.7 + hr) * master) + c * 0.4
+        let (fl, fr) = e.fx.next(
+            std.f32.tanh((dry_l + el * 0.7 + hl) * master), std.f32.tanh((dry_r + er * 0.7 + hr) * master), e.rate,
+        )
+        e.keep_back((fl + fr) * 0.5)
+        let l = fl + c * 0.4
+        let r = fr + c * 0.4
         left[f] = l
         right[f] = r
         peak_out = std.f32.max(peak_out, std.f32.max(std.f32.abs(l), std.f32.abs(r)))

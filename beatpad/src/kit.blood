@@ -77,7 +77,7 @@ pub const KIT_NAMES: [str; 8] = ["Kick", "Snare", "Hat", "Open hat", "Clap", "To
 pub fn Engine.starter(mut e: Engine, with_beat: bool) {
     for i in 0..8u64 {
         let k = Knobs {}
-        if i == 2 || i == 3 { k.vol = 55 }
+        if i == 2 || i == 3 { k.vol = 55; k.group = 1 }
         if i == 7 { k.vol = 60; k.echo = 35 }
         e.pads[i] = Pad { name: KIT_NAMES[i].clone(), data: kit_sound(i), rate: KIT_RATE, k }
     }

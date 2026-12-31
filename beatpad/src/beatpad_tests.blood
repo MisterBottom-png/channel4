@@ -213,7 +213,7 @@ test "a damaged project is refused, never a crash" (seed: u64, mut random: std.T
 test "the WAV has the right size, header and sound" {
     let e = kit()
     e.op(3, 0, 0, 0)
-    let w = std.bytes.Bytes.into_vec(e.wav(2)?)
+    let w = std.bytes.Bytes.into_vec(e.wav(2, false)?)
     // Two bars of two seconds, plus a two second tail.
     assert w.len() == 44 + 6 * 48000 * 4
     assert w[0..4] == b"RIFF"
@@ -238,9 +238,9 @@ test "any mix of ops keeps the engine alive" (seed: u64, mut random: std.Tape) {
         let a = random.pick(70).to_i32() - 5
         let b = random.pick(1200).to_i32() - 100
         let c = random.pick(1200).to_i32() - 100
-        e.op(random.pick(38).to_u32(), a, b, c)
+        e.op(random.pick(46).to_u32(), a, b, c)
         run_mic(mut e, 1024)
-        for part in 0..8u32 { assert e.view(part).len() < 200000 }
+        for part in 0..10u32 { assert e.view(part).len() < 200000 }
     }
 }
 
@@ -528,5 +528,182 @@ test "marks, key and choir survive saving" {
     let f = open_project(b.view_of(), 48000.0)?
     assert f.pads[8].sung && f.pads[8].k.choir == 2 && f.pads[8].k.tune == 80
     assert f.key.root == 4 && f.key.mode is .Major
+    assert f.save().view_of() == b.view_of()
+}
+
+test "repeat plays a held pad in time and stops when it is let go" {
+    let e = kit()
+    e.op(37, 48, 0, 0)
+    e.op(1, 2, 0, 100)
+    let _ = run(mut e, 100)
+    let hits: i32 = 0
+    // Eighths at 120 beats a minute are 12000 frames apart.
+    for _ in 0..8u64 { e.hits = 0; let _ = run(mut e, 6000); if e.hits != 0 { hits += 1 } }
+    assert hits == 4 || hits == 3
+    e.op(36, 2, 0, 0)
+    let _ = run(mut e, 6000)
+    e.hits = 0
+    let _ = run(mut e, 30000)
+    assert e.hits == 0
+}
+
+test "repeats are written into the beat exactly on the grid" {
+    let e = kit()
+    e.op(4, 1, 0, 0)
+    e.op(5, 1, 0, 0)
+    e.op(37, 32, 0, 0)
+    let _ = run(mut e, 1000)
+    e.op(1, 2, 0, 100)
+    let _ = run(mut e, 48000)
+    assert e.notes.len() == 6
+    for i in 0..6u64 { assert e.notes[i].a == (i.to_i32() + 1) * 32 }
+}
+
+test "a quick tap with repeat on still sounds once" {
+    let e = kit()
+    e.op(37, 24, 0, 0)
+    e.op(1, 0, 0, 100)
+    e.op(36, 0, 0, 0)
+    assert run(mut e, 2000) > 0.1
+    let _ = run(mut e, 48000)
+    assert run(mut e, 48000) < 0.001
+}
+
+test "patterns change at the end of the round, and are edited apart" {
+    let e = kit()
+    e.op(3, 0, 0, 0)
+    e.op(40, 1, 0, 0)
+    e.op(3, 1, 0, 0)
+    assert e.events.len() == 2
+    e.op(40, 0, 0, 0)
+    e.op(4, 1, 0, 0)
+    let _ = run(mut e, 4800)
+    e.op(40, 1, 0, 0)
+    assert e.heard == 0
+    e.hits = 0
+    let _ = run(mut e, 90000)
+    assert e.hits == 0
+    let _ = run(mut e, 4800)
+    assert e.heard == 1
+    assert e.hits == 2
+    e.op(12, 0, 0, 0)
+    assert e.events.len() == 1
+    e.op(41, 0, 0, 0)
+    assert e.events.len() == 2
+}
+
+test "every held effect changes the sound, stays in range and lets go" {
+    for which in 0..6i32 {
+        let a = kit()
+        let b = kit()
+        for i in 0..16i32 { a.op(3, i % 8, i, 0); b.op(3, i % 8, i, 0) }
+        a.op(4, 1, 0, 0)
+        b.op(4, 1, 0, 0)
+        let x = left_of(mut a, 38400)
+        let y = left_of(mut b, 38400)
+        assert x == y
+        b.op(38, which, 70, 0)
+        x = left_of(mut a, 38400)
+        y = left_of(mut b, 38400)
+        let gap: f32 = 0.0
+        for i in 0..x.len() { gap = std.f32.max(gap, std.f32.abs(x[i] - y[i])); assert std.f32.abs(y[i]) <= 1.0 }
+        assert gap > 0.05
+        b.op(38, which, 0, 0)
+        let _ = left_of(mut a, 384000)
+        let _ = left_of(mut b, 384000)
+        x = left_of(mut a, 9600)
+        y = left_of(mut b, 9600)
+        for i in 0..x.len() { assert std.f32.abs(x[i] - y[i]) < 0.02 }
+    }
+}
+
+test "tape stop ends in silence" {
+    let e = kit()
+    for i in 0..16i32 { e.op(3, 6, i, 0) }
+    e.op(4, 1, 0, 0)
+    let _ = run(mut e, 24000)
+    e.op(38, 4, 80, 0)
+    let _ = run(mut e, 48000)
+    assert run(mut e, 24000) < 0.001
+}
+
+test "a second take on a loop is added to the first" {
+    let e = kit()
+    e.set_loop(1, Loop { data: Vec.filled(48000, 0.5f32), bars: 1, vol: 70, mute: false })
+    e.op(18, 1, 0, 0)
+    e.op(4, 1, 0, 0)
+    run_mic(mut e, 98000)
+    assert e.notes.len() == 1
+    let n = e.loops[1].data.len()
+    assert n == 96000
+    assert std.f32.abs(e.loops[1].data[n / 2] - 0.75) < 0.01
+    assert e.loops[1].vol == 70
+    e.op(11, 0, 0, 0)
+    assert e.loops[1].data.len() == 48000
+}
+
+test "chop finds each word, and one undo puts it back" {
+    let e = kit()
+    let d: Vec<f32> = Vec.filled(48000, 0.0f32)
+    for hit in 0..4u64 {
+        for i in 0..6000u64 { d[hit * 12000 + 600 + i] = 0.8 * std.f32.sin(i.to_f32() * 0.1) * (1.0 - i.to_f32() / 6000.0) }
+    }
+    assert e.sample(8, 48000.0, d.view_of(), "Words")
+    e.op(42, 8, 0, 0)
+    assert e.pads[9].name == "Words 1" && e.pads[12].name == "Words 4" && e.pads[13].data.is_empty()
+    for i in 9..12u64 { assert e.pads[i].data.len() > 11000 && e.pads[i].data.len() < 13000 }
+    e.op(11, 0, 0, 0)
+    assert e.pads[9].data.is_empty() && e.pads[8].data.len() > 1000
+}
+
+test "a gated pad stops when let go, and grouped pads cut each other off" {
+    let e = singer(0, 0, 0, { _t => 200.0 })
+    e.op(13, 8, 10, 1)
+    e.op(1, 8, 0, 100)
+    assert run(mut e, 4800) > 0.1
+    e.op(36, 8, 0, 0)
+    let _ = run(mut e, 9600)
+    assert run(mut e, 4800) < 0.001
+    let h = kit()
+    h.op(1, 3, 0, 100)
+    let _ = run(mut h, 480)
+    h.op(1, 2, 0, 100)
+    let _ = run(mut h, 960)
+    assert ringing(h) == 1
+}
+
+test "what was just played can be kept" {
+    let e = kit()
+    e.op(1, 0, 0, 100)
+    let _ = run(mut e, 48000)
+    e.op(39, 9, 0, 0)
+    let m = e.notes[0]
+    assert m.kind == 4 && m.a == 9
+    let top: f32 = 0.0
+    for x in e.tape { top = std.f32.max(top, std.f32.abs(x)) }
+    assert top > 0.1
+}
+
+test "a song file plays the patterns in order" {
+    let e = kit()
+    e.op(3, 0, 0, 0)
+    e.op(40, 2, 0, 0)
+    e.op(3, 1, 0, 0)
+    let one = e.wav(1, false)?
+    let song = e.wav(2, true)?
+    // Four rounds of 96000 frames and two seconds for the echo, at four bytes a frame.
+    assert one.len() == (96000 + 96000) * 4 + 44
+    assert song.len() == (4 * 96000 + 96000) * 4 + 44
+}
+
+test "patterns, gates and groups survive saving" {
+    let e = kit()
+    e.op(40, 3, 0, 0)
+    e.op(3, 4, 7, 0)
+    e.op(13, 4, 10, 1)
+    e.op(13, 4, 11, 2)
+    let b = e.save()
+    let f = open_project(b.view_of(), 48000.0)?
+    assert f.pat == 3 && f.events[0].pat == 3 && f.pads[4].k.gate == 1 && f.pads[4].k.group == 2
     assert f.save().view_of() == b.view_of()
 }

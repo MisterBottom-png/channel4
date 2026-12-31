@@ -1,8 +1,9 @@
 /// Saving, opening and writing the finished track. Audio is stored as 16-bit samples.
 namespace beatpad
 
-/// "BPD" and the version. Version 1 had no tap strength, and 2 no auto-tune. Both still open.
-const MAGIC: u32 = 0x3344_5042
+/// "BPD" and the version. Version 1 had no tap strength, 2 no auto-tune, and 3 only
+/// one pattern. All still open.
+const MAGIC: u32 = 0x3444_5042
 const FIRST: u64 = 0x3144_5042
 
 fn put_i(mut b: std.bytes.Bytes, x: i64) { b.push_u32_le(x.to_i32().to_u32()) }
@@ -36,12 +37,13 @@ pub fn Engine.save(e: Engine) -> std.bytes.Bytes {
     put_i(mut b, e.made.to_i64())
     put_i(mut b, e.sel.to_i64())
     put_i(mut b, e.key.root.to_i64())
+    put_i(mut b, e.pat.to_i64())
     put_i(mut b, e.key.mode.number().to_i64())
     for p in e.pads {
         b.push_u32_le(p.name.len().to_u32())
         b.push_str(p.name)
         put_i(mut b, p.rate.to_i64())
-        for x in [p.k.vol, p.k.pitch, p.k.from, p.k.to, p.k.echo, p.k.tone, p.k.reverse, p.k.mute, p.k.tune, p.k.choir] {
+        for x in [p.k.vol, p.k.pitch, p.k.from, p.k.to, p.k.echo, p.k.tone, p.k.reverse, p.k.mute, p.k.tune, p.k.choir, p.k.gate, p.k.group] {
             put_i(mut b, x.to_i64())
         }
         put_i(mut b, if p.mine { 1 } else { 0 })
@@ -64,6 +66,7 @@ pub fn Engine.save(e: Engine) -> std.bytes.Bytes {
         put_i(mut b, v.pad.to_i64())
         put_i(mut b, v.note.to_i64())
         put_i(mut b, v.force.to_i64())
+        put_i(mut b, v.pat.to_i64())
     }
     b
 }
@@ -129,6 +132,7 @@ pub fn open_project(d: [u8], rate: f32) -> Engine fails { std.Malformed } {
     e.sel = r.i(d, 0, 15)?.to_u64()
     if version > 2 {
         let root = r.i(d, 0, 11)?.to_i32()
+        if version > 3 { e.pat = r.i(d, 0, 3)?.to_u64(); e.heard = e.pat }
         e.key = Key { root, mode: Mode.from_number(r.i(d, 0, 2)?.to_i32()) }
     }
     for i in 0..PADS {
@@ -148,6 +152,10 @@ pub fn open_project(d: [u8], rate: f32) -> Engine fails { std.Malformed } {
         if version > 2 {
             k.tune = r.i(d, 0, 100)?.to_i32()
             k.choir = r.i(d, 0, 3)?.to_i32()
+        }
+        if version > 3 {
+            k.gate = r.i(d, 0, 1)?.to_i32()
+            k.group = r.i(d, 0, 2)?.to_i32()
         }
         let mine = if old { i >= 8 || name != KIT_NAMES[i] } else { r.i(d, 0, 1)? != 0 }
         e.pads[i] = Pad { name: move name, data: r.audio(d)?, rate: speed, k, mine }
@@ -174,16 +182,25 @@ pub fn open_project(d: [u8], rate: f32) -> Engine fails { std.Malformed } {
         let pad = r.i(d, 0, 15)?.to_u64()
         let note = r.i(d, -48, 48)?.to_i32()
         let force = if old { 100 } else { r.i(d, 1, 100)?.to_i32() }
-        e.add_event(Ev { tick, pad, note, force, skip: false })
+        let pat = if version > 3 { r.i(d, 0, 3)?.to_u64() } else { 0 }
+        e.add_event(Ev { tick, pad, note, force, skip: false, pat })
     }
     e
 }
 
-/// Play the pattern `passes` times into a 16-bit stereo WAV file, and let the last echo ring out.
-pub fn Engine.wav(e: Engine, passes: u32) -> std.bytes.Bytes fails { std.Malformed } {
+/// Play into a 16-bit stereo WAV file, and let the last echo ring out: the pattern on show `passes`
+/// times or, for the whole `song`, every pattern that has hits `passes` times each, in order.
+pub fn Engine.wav(e: Engine, passes: u32, song: bool) -> std.bytes.Bytes fails { std.Malformed } {
     let rate: u64 = 48000
     let copy = e.save()
     let p = open_project(copy.view_of(), rate.to_f32())?
+    let order: Vec<u64> = []
+    for i in 0..4u64 { if song && p.events.any({ v => v.pat == i }) { order.push(i) } }
+    if order.is_empty() { order.push(p.pat) }
+    p.pat = order[0]
+    let times = passes
+    let round = p.length().to_f64() / p.speed()
+    let passes = passes * order.len().to_u32()
     let body = (p.length().to_f64() * passes.to_f64() / p.speed()).to_u64()
     let total = body + rate * 2
     let b = std.bytes.Bytes.with_capacity(total * 4 + 44)
@@ -205,6 +222,9 @@ pub fn Engine.wav(e: Engine, passes: u32) -> std.bytes.Bytes fails { std.Malform
     let done: u64 = 0
     while done < total {
         if done == body { p.playing = false }
+        // Choose the next pattern half a round early; it starts on time by itself.
+        let turn = (done.to_f64() / round + 0.5).to_u64() / times.to_u64()
+        p.pat = order[std.num.min<u64>(turn, order.len() - 1)]
         let stop = if done < body { body } else { total }
         let n = std.num.min<u64>(128, stop - done)
         p.render([], mut l[0..n], mut r[0..n])

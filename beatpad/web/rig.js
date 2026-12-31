@@ -65,7 +65,7 @@ class Player {
     if (!this.rig.load(rate, project)) throw Error('project refused')
     this.send = send
     this.buf = this.rig.x.blood_alloc(3 * 4096 * 4, 16) >>> 0
-    this.info = this.rig.x.blood_alloc(12 * 4 + 64 * 16, 16) >>> 0
+    this.info = this.rig.x.blood_alloc(16 * 4 + 64 * 16, 16) >>> 0
     this.since = 0
   }
   hear(m) {
@@ -81,21 +81,22 @@ class Player {
     x.bp_render(this.rig.h, at, mic ? n : 0, at + 16384, n, at + 32768, n)
     left.set(new Float32Array(x.memory.buffer, at + 16384, n))
     right.set(new Float32Array(x.memory.buffer, at + 32768, n))
-    const got = x.bp_notes(this.rig.h, this.info + 48, 256)
+    const got = x.bp_notes(this.rig.h, this.info + 64, 256)
     if (got) {
-      const notes = new Int32Array(x.memory.buffer, this.info + 48, got * 4).slice()
+      const notes = new Int32Array(x.memory.buffer, this.info + 64, got * 4).slice()
       for (let i = 0; i < got; i++) {
         const [kind, a, b, c] = notes.subarray(i * 4)
         if (kind === 1) this.send({ live: [a, b, c] })
         if (kind === 2) this.send({ tape: { pad: a, data: this.rig.audio(-1, b) } })
+        if (kind === 4) this.send({ tape: { pad: a, whole: true, data: this.rig.audio(-1, b) } })
         if (kind === 3) this.send({ loop: { at: a, bars: c, data: this.rig.audio(a, b) } })
       }
     }
     this.since += n
     if (this.since >= 1024) {
       this.since = 0
-      x.bp_status(this.rig.h, this.info, 12)
-      this.send({ status: new Int32Array(x.memory.buffer, this.info, 12).slice() })
+      x.bp_status(this.rig.h, this.info, 16)
+      this.send({ status: new Int32Array(x.memory.buffer, this.info, 16).slice() })
     }
   }
 }

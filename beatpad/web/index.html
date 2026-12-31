@@ -3,121 +3,246 @@
 <head>
 <meta charset="utf-8">
 <title>Blood beat pad</title>
-<meta name="claude:search" content="A sampler, drum machine and live looper. Hold a pad to record a sound with the mic, tap 16 pads to play, record a beat, layer sung loops, auto-tune a voice or turn it into a choir, and save the track as a WAV file. On phones hard taps are louder than soft ones. Deep red page with bone-coloured rubber pads. Also known as a beat maker, MPC or launchpad.">
+<meta name="claude:search" content="A sampler, drum machine and live looper that looks like a real one: a blood-red metal case with black rubber pads, black keys that light up red, knobs, faders and a red-lit screen. Hold a pad to record a sound, tap 16 pads to play, hold effect keys, repeat pads in time, build four beats, layer sung loops, auto-tune a voice or turn it into a choir, and save the track as a WAV file. Has a guided tour and a guide. Also known as a beat maker, MPC, SP-404 or loop station.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Archivo:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Archivo:wght@400;600&family=VT323&display=swap">
 <style>
-:root{--blood:#a10f22;--deep:#2a070d;--panel:#4a0f1a;--line:#6b1a27;--bone:#f4e4d3;--dim:#e2beb0;--hot:#ffd35c;--live:#ff4a4a}
+:root{--table:#160407;--case:#a01022;--case2:#780916;--well:#2b070c;--hole:#1a0306;--bone:#f0e0cd;--ink:#2a0609;--dim:#e6c2b4;--lit:#ff5642;--hot:#ffc24a;--go:#62d06f;
+--cap:linear-gradient(#43201f,#1f0b0c);--capside:#080102;--led:VT323,"Courier New",monospace}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;color-scheme:dark;background:var(--blood);color:var(--bone);font:16px/1.4 Archivo,system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+body{margin:0;color-scheme:dark;background:var(--table);color:var(--bone);font:16px/1.4 Archivo,system-ui,sans-serif;overflow:hidden}
 h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0}
-h2{font-size:26px}h3{font-size:22px;margin-top:8px}p{margin:0;color:var(--dim)}
-button,select,input:not([type=range]){font:600 15px/1.15 Archivo,system-ui,sans-serif;color:var(--bone);background:var(--panel);border:0;border-radius:10px;min-height:44px;padding:8px 14px}
-input:not([type=range]),select{font-size:16px}
-button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-button:hover{filter:brightness(1.15)}
-button:disabled{opacity:.4;cursor:default}
-button[aria-pressed=true]{background:var(--bone);color:var(--deep)}
-:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-.rec::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--live);margin-right:8px}
-header{display:flex;align-items:center;gap:8px;padding:8px 14px}
-header h1{font-size:26px;flex:1}
-.tabs{display:flex;background:var(--deep);border-radius:10px}
-.tabs button{background:none}.tabs button[aria-pressed=true]{background:var(--bone)}
-.more{background:var(--deep)}
-main{overflow-y:auto;width:100%;max-width:1200px;margin:auto;padding:4px 14px 14px;height:100%;overscroll-behavior:contain}
-.stage{position:relative;width:min(100%,100dvh - 284px);min-width:min(100%,250px);margin:auto}
-#pads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.pad{aspect-ratio:1;padding:9px;border-radius:12px;background:var(--bone);color:var(--deep);display:flex;flex-direction:column;justify-content:space-between;text-align:left;touch-action:none;box-shadow:inset 0 2px 0 #fff5,inset 0 -7px 0 #0003,0 3px 0 #0006}
-.pad.mine{background:#ffb59a}.pad.note{background:#eebf9f}
-.pad b{overflow:hidden;overflow-wrap:anywhere;max-height:3.5em;font-size:clamp(13px,3.6vw,16px)}
-.pad kbd{font:600 13px Archivo,sans-serif;opacity:.6;display:none}
-.pad.empty{position:relative;background:var(--deep);color:var(--dim);box-shadow:none}
-.pad.empty::before{content:"";position:absolute;inset:0;margin:auto;width:18%;aspect-ratio:1;border-radius:50%;background:var(--live);opacity:.75}
-.pad[aria-current]{outline:3px solid var(--hot);outline-offset:1px}
+h2{font-size:28px}h3{font-size:22px;margin-top:8px}p{margin:0;color:var(--dim)}
+/* keys */
+button,select,input:not([type=range]){font:600 14px/1.1 Archivo,system-ui,sans-serif;color:var(--bone);background:var(--cap);border:0;border-radius:6px;min-height:42px;padding:6px 12px;box-shadow:0 3px 0 var(--capside),0 5px 5px #0007,inset 0 1px 0 #ffffff38}
+input:not([type=range]),select{font-size:16px}input:not([type=range]){background:var(--hole);box-shadow:inset 0 2px 4px #0006}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button:hover{filter:brightness(1.2)}
+button:active,button[data-on]{transform:translateY(2px);box-shadow:0 1px 0 var(--capside),0 2px 3px #0007}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true],button[data-on]{color:var(--ink);background:linear-gradient(#ff7a62,var(--lit));box-shadow:0 1px 0 #8d1f14,0 0 14px #ff553b88}
+:focus-visible,.dial input:focus-visible+i{outline:3px solid var(--hot);outline-offset:2px}
+.rec::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:#ff3b30;margin-right:7px;vertical-align:-1px;box-shadow:0 0 6px #ff3b30}
+/* the case */
+.case{height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;background:linear-gradient(100deg,#fff1 0 18%,#0000 40%),linear-gradient(var(--case),var(--case2));box-shadow:inset 0 2px 0 #ffffff38,inset 0 -3px 0 #0006}
+.top{display:flex;align-items:center;gap:8px;padding:8px 12px 6px}
+.brand{display:none;align-items:center;gap:6px;flex:1 1 100%;justify-content:space-between}
+.brand h1{font-size:30px;letter-spacing:.01em}.brand h1 small{display:block;font:400 13px/1.3 Archivo,sans-serif;color:var(--dim)}
+.top{flex-wrap:wrap}.tabs{display:flex;gap:6px;flex:1}.tabs button{flex:1;padding-inline:6px}
+#knobs,.dials{display:flex;gap:10px}
+.dial{display:grid;justify-items:center;position:relative;font-size:13px;line-height:1.25;cursor:ns-resize;touch-action:none;user-select:none;-webkit-user-select:none}
+.dial input{position:absolute;opacity:0;pointer-events:none;width:44px;height:44px;margin:0}
+.dial i{width:46px;height:46px;border-radius:50%;margin-bottom:3px;transform:rotate(var(--v));background:linear-gradient(#fff,#fff) 50% 4px/3px 13px no-repeat,radial-gradient(circle at 50% 50%,#3a2224 0 48%,#120507 50% 100%);box-shadow:0 0 0 2px #0008,inset 0 0 0 3px #2b1517}
+.dial output{font:20px/1 var(--led);color:var(--hot)}
+.dials{justify-content:space-around;flex-wrap:wrap}.dials i{width:58px;height:58px}
+#knobs .dial output{display:none}
+/* effects and screen */
+.deck{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:2px 12px 10px}
+.fx{display:grid;gap:8px;width:70px}
+.fx button{touch-action:none;min-height:40px;padding:2px;font-size:13px;border-radius:12px}
+.screen{position:relative;height:136px;border-radius:12px;padding:8px 12px;background:radial-gradient(120% 90% at 50% 0,#3d060b,#170205 75%);box-shadow:0 0 0 4px #0d0203,0 0 0 5px #ffffff2e,inset 0 0 22px #000;color:var(--lit);font:20px/1.02 var(--led);overflow:hidden}
+#lcd{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:4px;height:100%}
+#lcd b{font-weight:400;font-size:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#lcd p{color:inherit}
+.line{display:flex;justify-content:space-between;gap:8px}
+#lcd svg{width:100%;height:100%}#lcd path{stroke:var(--lit);stroke-width:8;fill:none}
+.run{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;padding-bottom:5px}.run i{height:5px;background:#5c1119}.run i:nth-child(4n+1){background:#8d1f27}.run i[data-now]{background:#ffd9c8}
+.out{position:absolute;left:0;right:0;bottom:0;height:4px}#meter{height:100%;background:var(--lit);transform:scaleX(0);transform-origin:left}#meter[data-mic=true]{background:var(--hot)}
+#say,#tour{position:absolute;inset:0;padding:8px 12px;background:#250408;display:flex;flex-direction:column;justify-content:space-between;color:#ff8a75}
+#say{visibility:hidden}#say[data-on=true]{visibility:visible}
+#say button,#tour button{min-height:38px;font-size:15px}#say button{align-self:flex-start}
+#tour div{display:flex;gap:8px}#tour button{flex:1}
+/* pads */
+main{overflow-y:auto;width:100%;padding:0 12px 6px;overscroll-behavior:contain}
+#pads,#count{width:min(100%,100dvh - 336px);min-width:min(100%,236px);margin:auto}
+#pads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:8px;border-radius:12px;background:var(--hole);box-shadow:inset 0 3px 8px #000,0 1px 0 #ffffff30;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pad{position:relative;aspect-ratio:1;padding:8px;border-radius:9px;color:var(--bone);display:flex;flex-direction:column;justify-content:space-between;text-align:left;touch-action:none;background:radial-gradient(circle at 50% 35%,#4b2023,#2d1012 75%);box-shadow:inset 0 0 0 2px #8f2a2c,inset 0 3px 3px #ffffff24,0 4px 0 #0a0102}
+.pad:active{transform:none;box-shadow:inset 0 0 0 2px var(--lit),0 2px 0 #0a0102}
+.pad.mine{background:radial-gradient(circle at 50% 35%,#b3242f,#6d0e1a 78%);box-shadow:inset 0 0 0 2px #ff6b57,inset 0 3px 3px #ffffff30,0 4px 0 #0a0102}
+.pad.note{background:radial-gradient(circle at 50% 35%,#8c1f29,#4f0c15 78%);box-shadow:inset 0 0 0 2px #ffb03a,inset 0 3px 3px #ffffff30,0 4px 0 #0a0102}
+.pad.empty{background:#260c0e;color:var(--dim);box-shadow:inset 0 0 0 2px #451518,0 4px 0 #0a0102}
+.pad.empty::before{content:"";position:absolute;inset:0;margin:auto;width:16%;aspect-ratio:1;border-radius:50%;background:var(--lit)}
+.pad b{overflow:hidden;overflow-wrap:anywhere;max-height:3.4em;font-size:clamp(13px,3.6vw,16px)}
+.pad kbd{font:600 13px Archivo,sans-serif;opacity:.75;display:none}
+.pad::after{content:attr(data-n);position:absolute;right:8px;bottom:5px;font:18px/1 var(--led);opacity:.7}
+.pad[aria-current]{outline:3px solid var(--hot);outline-offset:0;box-shadow:inset 0 0 0 2px var(--hot),0 0 16px #ffb03a70}
 .pad[data-mute]{opacity:.45}
-.pad[data-live]{background:var(--live)!important;animation:beat 1s infinite}.pad[data-live]::before{background:#fff}
+.pad[data-live]{background:var(--lit)!important;animation:beat 1s infinite}.pad[data-live]::before{background:#fff}
 @keyframes beat{50%{filter:brightness(1.3)}}
-#count{position:absolute;inset:0;display:grid;place-items:center;font:800 190px/1 "Big Shoulders Display",Impact,sans-serif;color:var(--hot);text-shadow:0 4px 0 var(--deep);pointer-events:none}
-#strip{display:flex;gap:8px;align-items:center;margin-top:12px;min-height:44px}
-#strip h2,#strip p{flex:1;overflow:hidden;text-overflow:ellipsis}#strip h2{white-space:nowrap}#strip p{color:var(--bone)}
-#strip button{background:var(--deep)}#strip button[aria-pressed=true]{background:var(--bone)}
-.panel{background:var(--deep);border-radius:14px;padding:14px;display:grid;gap:14px;align-content:start}
+.stage{position:relative}
+#count{position:absolute;inset:0 0 50px;display:grid;place-items:center;font:230px/1 var(--led);color:#ffd9c8;text-shadow:0 0 30px var(--lit),0 0 6px #000;pointer-events:none}
+#strip{display:flex;gap:8px;margin-top:10px}#strip button{flex:1;padding-inline:4px}
+/* panels */
+.panel{background:var(--well);border-radius:12px;padding:12px;display:grid;gap:12px;align-content:start;box-shadow:inset 0 3px 8px #000,0 1px 0 #ffffff30}
 .row,.seg{display:flex;flex-wrap:wrap;gap:8px}.row{justify-content:space-between}
-.lanes{position:relative;--n:76px}
-.lane{display:grid;grid-template-columns:var(--n) minmax(0,1fr);width:100%;min-height:34px;padding:0;border-radius:0;background:none;align-items:center;text-align:left}
-.lane span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:8px;font-size:14px}
+.pats button{position:relative;min-width:44px;font:800 22px/1 "Big Shoulders Display",Impact,sans-serif}.pats i{position:absolute;right:5px;top:5px;width:6px;height:6px;border-radius:50%;background:var(--hot)}.pats [aria-pressed=true] i{background:var(--ink)}
+[data-wait]{animation:beat .5s infinite}
+.lanes{position:relative;--n:76px;background:var(--hole);border-radius:8px;padding:6px;box-shadow:0 0 0 2px #0d0203}
+.lane{display:grid;grid-template-columns:var(--n) minmax(0,1fr);width:100%;min-height:32px;padding:0;border-radius:0;background:none;color:var(--dim);box-shadow:none!important;align-items:center;text-align:left}
+.lane span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:8px;font:20px/1 var(--led);color:var(--lit)}
 .lane[aria-current] span{color:var(--hot)}
-.lane i{position:relative;height:26px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--deep) 0 1px,#0000 1px calc(100%/var(--bars)/4)),var(--panel)}
-.lane u{position:absolute;bottom:0;width:max(4px,calc(100%/var(--bars)/16 - 2px));margin-left:1px;border-radius:2px;background:var(--dim)}
+.lane i{position:relative;height:24px;background:repeating-linear-gradient(90deg,#0009 0 1px,#0000 1px calc(100%/var(--bars)/4)),#3a0a10}
+.lane u{position:absolute;bottom:0;width:max(4px,calc(100%/var(--bars)/16 - 2px));margin-left:1px;background:var(--lit)}
 .lane[aria-current] u{background:var(--hot)}
-.head-line{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:calc(var(--n) + (100% - var(--n))*var(--p,0));pointer-events:none}
-.steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
-.steps button{padding:0;font-size:14px;color:var(--dim)}
-.steps button[aria-pressed=true]{background:var(--hot);color:var(--deep)}
-.steps button[data-now]{box-shadow:inset 0 0 0 3px #fff}
-.loops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.loop{display:grid;gap:4px;align-content:start}
-.tile{position:relative;overflow:hidden;min-height:112px;display:grid;align-content:center;gap:6px;text-align:center}
-.tile b{font:800 24px/1 "Big Shoulders Display",Impact,sans-serif}.tile span{font-weight:400;font-size:14px}
-.tile[data-state="3"]{background:var(--hot);color:var(--deep)}
-.tile[data-state="1"],.tile[data-state="2"]{background:var(--live);color:var(--deep)}.tile[data-state="1"] span,.tile[data-state="2"] span{font-weight:600}
-.tile u{position:absolute;left:0;bottom:0;height:8px;width:0;background:#fff}
+.head-line{position:absolute;top:6px;bottom:6px;width:2px;background:#fff;left:calc(6px + var(--n) + (100% - var(--n) - 12px)*var(--p,0));pointer-events:none}
+.steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px 6px}
+.steps button{position:relative;padding:14px 0 0;min-height:48px}
+.steps button:nth-child(8n+5),.steps button:nth-child(8n+6),.steps button:nth-child(8n+7),.steps button:nth-child(8n){background:linear-gradient(#6b2527,#3f1214)}
+.steps button::before{content:"";position:absolute;left:50%;top:7px;width:14px;height:6px;margin-left:-7px;border-radius:3px;background:#a13a35}
+.steps button[aria-pressed=true]{background:linear-gradient(#ff7a62,var(--lit))}.steps button[aria-pressed=true]::before{background:#fff}
+.steps button[data-now]{outline:3px solid #fff}
+.loops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.loop{display:grid;gap:8px;justify-items:center;align-content:start;padding:8px 4px;border-radius:10px;background:#0003;min-height:150px}
+.loop>button:not(.tile){width:100%;padding-inline:2px}
+.word{font:19px/1 var(--led);color:var(--dim);white-space:nowrap}
+.tile{--c:#5b1a20;--at:100%;width:min(76px,100%);aspect-ratio:1;border-radius:50%;padding:7px;background:conic-gradient(var(--c) var(--at),#3a0c12 0);box-shadow:0 0 0 3px #0d0203,0 4px 6px #000}
+.tile b{display:grid;place-items:center;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 30%,#4b2a2c,#1a0809);color:var(--bone);font:800 28px/1 "Big Shoulders Display",Impact,sans-serif}
+.tile[data-state="0"] b{box-shadow:inset 0 0 0 3px #c8102a}
+.tile[data-state="1"]{--c:var(--lit);animation:beat .6s infinite}.tile[data-state="2"]{--c:#ff2f2f;box-shadow:0 0 0 3px #0d0203,0 0 20px #ff2f2f}
+.tile[data-state="3"]{--c:var(--go);box-shadow:0 0 0 3px #0d0203,0 0 16px #62d06f88}.tile[data-state="5"]{--c:var(--hot);box-shadow:0 0 0 3px #0d0203,0 0 20px var(--hot)}
+.fader{display:grid;justify-items:center;font:19px/1 var(--led);color:var(--hot)}
+.fader input{writing-mode:vertical-lr;direction:rtl;height:118px;width:40px}
+input[type=range]{accent-color:var(--lit)}
+input[type=range]:not(.dial input){appearance:none;-webkit-appearance:none;background:none;margin:0}
+input::-webkit-slider-runnable-track{background:#0d0203;border-radius:4px;box-shadow:0 1px 0 #ffffff30}
+input::-moz-range-track{background:#0d0203;border-radius:4px}
+.knob input::-webkit-slider-runnable-track{height:8px}.knob input::-moz-range-track{height:8px}
+.fader input::-webkit-slider-runnable-track{width:8px}.fader input::-moz-range-track{width:8px}
+input::-webkit-slider-thumb{-webkit-appearance:none;border-radius:4px;box-shadow:0 2px 4px #000}
+input::-moz-range-thumb{border:0;border-radius:4px;box-shadow:0 2px 4px #000}
+.knob input::-webkit-slider-thumb{width:20px;height:30px;margin-top:-11px;background:linear-gradient(90deg,#4b3233 45%,#ff5642 45% 55%,#4b3233 55%)}
+.knob input::-moz-range-thumb{width:20px;height:30px;background:linear-gradient(90deg,#4b3233 45%,#ff5642 45% 55%,#4b3233 55%)}
+.fader input::-webkit-slider-thumb{width:34px;height:20px;margin-left:-13px;background:linear-gradient(#4b3233 42%,#ff5642 42% 58%,#4b3233 58%)}
+.fader input::-moz-range-thumb{width:34px;height:20px;background:linear-gradient(#4b3233 42%,#ff5642 42% 58%,#4b3233 58%)}
 .knobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}
 .knob{display:grid;grid-template-columns:1fr auto;font-size:14px;align-items:end}
-.knob output{font-weight:600;font-variant-numeric:tabular-nums}
-.knob input{grid-column:1/-1;width:100%;margin:0;height:36px;accent-color:var(--hot);touch-action:pan-y}
+.knob output{font:20px/1 var(--led);color:var(--hot)}
+.knob input{grid-column:1/-1;width:100%;height:36px;touch-action:pan-y}
 #name{width:100%}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pair button{padding-inline:4px}
 .even{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.even button{padding-inline:4px}
-@media(max-width:480px){#strip:has([data-do=voice]) h2{display:none}#strip:has([data-do=voice]) button{flex:1}}
-.wave{width:100%;height:84px;background:var(--panel);border-radius:10px}
-.wave path{stroke:var(--bone);stroke-width:3;fill:none}.wave rect{fill:var(--deep);opacity:.78}
-nav{background:var(--deep);padding:10px 14px max(10px,env(safe-area-inset-bottom,0px));display:grid;justify-items:center;gap:8px}
-#transport{display:grid;grid-template-columns:1fr 1.5fr .8fr;gap:8px;width:100%;max-width:560px}
-#transport button{min-height:54px;font-size:16px;padding-inline:6px}
-.play{background:var(--hot)!important;color:var(--deep)}
-#transport .rec[aria-pressed=true]{background:var(--live)}#transport .rec[aria-pressed=true]::before{background:#fff}
-.out{width:100%;max-width:560px;height:4px;border-radius:2px;background:var(--panel);overflow:hidden}
-#meter{height:100%;background:var(--bone);transform:scaleX(0);transform-origin:left}#meter[data-mic=true]{background:var(--live)}
-#shade{position:fixed;inset:0;background:#1a0408b8;z-index:5}
-.sheet{position:fixed;z-index:6;left:0;right:0;bottom:0;max-width:560px;margin:auto;max-height:88%;overflow-y:auto;background:var(--deep);border-radius:18px 18px 0 0;padding:14px 16px max(20px,env(safe-area-inset-bottom,0px));display:grid;gap:12px;align-content:start;overscroll-behavior:contain}
-.sheet .top{display:flex;justify-content:space-between;align-items:center}
-.sheet .group{display:grid;gap:10px}
-.slot{position:relative;width:calc(100% - 28px);max-width:520px;margin:0 auto 8px;z-index:9}
-#hint{position:absolute;inset:0;display:grid;place-items:center;color:var(--bone);text-align:center}
-#say{position:relative;visibility:hidden;display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--bone);color:var(--deep);border-radius:12px;padding:8px 8px 8px 16px;height:52px;line-height:1.2;font-weight:600}#say[data-on=true]{visibility:visible}
-#act{background:var(--deep);flex:none}
-@media(max-width:899px){body[data-tab=pads] .side,body:not([data-tab=pads]) .stage{display:none}}
-@media(max-width:480px){header h1{position:absolute;opacity:0;pointer-events:none}header{justify-content:space-between}.tabs button{padding-inline:16px}}
-body[data-tab=beat] #loops,body[data-tab=pads] #loops,body[data-tab=loops] #beat{display:none}
+.wave{width:100%;height:84px;background:var(--hole);border-radius:8px;box-shadow:0 0 0 3px #0d0203}
+.wave path{stroke:var(--lit);stroke-width:3;fill:none}.wave rect{fill:#000;opacity:.72}
+/* play and record */
+nav{padding:4px 12px max(12px,env(safe-area-inset-bottom,0px))}
+#transport{display:grid;grid-template-columns:1fr 1.45fr 1fr .8fr;gap:8px}
+#transport button{min-height:52px;font-size:15px;padding-inline:4px}#repeat{touch-action:none}
+.play::before{content:"";display:inline-block;width:12px;height:14px;margin-right:7px;vertical-align:-2px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.play[aria-pressed=true]{color:#07240d;background:linear-gradient(#8be396,var(--go));box-shadow:0 1px 0 #1d5a27,0 0 14px #62d06f88}.play[aria-pressed=true]::before{clip-path:none;width:12px;height:12px;vertical-align:-1px}
+#transport .rec{background:linear-gradient(#e2303f,#b20f22);color:#fff;box-shadow:0 3px 0 #4f0510,0 5px 5px #0007,inset 0 1px 0 #fff6}#transport .rec::before{background:#fff}
+#transport .rec[aria-pressed=true]{background:#ff3b30;color:var(--ink);box-shadow:0 1px 0 #4f0510,0 0 18px #ff3b30;animation:beat 1s infinite}
+/* sheets */
+#shade{position:fixed;inset:0;background:#0d0203b8;z-index:5}
+.sheet{position:fixed;z-index:6;left:0;right:0;bottom:0;max-width:580px;margin:auto;max-height:88%;overflow-y:auto;background:linear-gradient(#4a0c16,#33080f);border-radius:16px 16px 0 0;box-shadow:inset 0 2px 0 #ffffff30;padding:14px 16px max(20px,env(safe-area-inset-bottom,0px));display:grid;gap:12px;align-content:start;overscroll-behavior:contain}
+.sheet .head{display:flex;justify-content:space-between;align-items:center}
+.sheet .group{display:grid;gap:12px}
+#ring{position:fixed;z-index:4;border-radius:14px;border:4px solid var(--hot);pointer-events:none;animation:ring 1s infinite}
+@keyframes ring{50%{border-color:#fff}}
+details{background:#0003;border-radius:10px}
+summary{padding:13px 14px;font-weight:600;cursor:pointer}
+details div{padding:0 14px 14px;display:grid;gap:10px;justify-items:start}
+details ul{margin:0;padding-left:18px;color:var(--dim);display:grid;gap:7px}details b{color:var(--bone)}
+/* sizes */
+@media(max-width:899px){body[data-tab=pads] .side,body:not([data-tab=pads]) .stage{display:none}body[data-tab=beat] #loops,body[data-tab=loops] #beat{display:none}}
+@media(max-width:899px) and (min-height:760px){.brand{display:flex}.knob:has(#bpm){display:none}#pads,#count{width:min(100%,100dvh - 414px)}}
+@media(min-width:560px) and (max-width:899px){.case{max-width:640px;margin:auto}.fx{width:104px}}
 @media(min-width:760px) and (hover:hover){.pad kbd{display:block}}
-@media(min-width:900px){main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}.stage{margin:0 0 0 auto}.tabs [data-tab-to=pads]{display:none}body[data-tab=pads] .tabs [data-tab-to=beat]{background:var(--bone);color:var(--deep)}}
-@media(prefers-reduced-motion:reduce){.pad[data-live]{animation:none}}
+@media(min-width:900px),(min-width:640px) and (max-height:520px){
+.case{max-width:1180px;margin:auto;grid-template:"top top" auto "stage deck" auto "stage side" minmax(0,1fr) "stage nav" auto/auto minmax(0,1fr);column-gap:18px;padding:0 10px}
+.top{grid-area:top}.deck{grid-area:deck;padding-inline:0 12px}main{display:contents}.stage{grid-area:stage;padding:2px 0 12px 12px;align-self:center;display:block!important}.side{grid-area:side;overflow-y:auto;padding:0 12px 8px 2px;display:block!important}nav{grid-area:nav;padding-left:0}
+#pads,#count{width:min(52vw,100dvh - 122px);min-width:0}.tabs [data-tab-to=pads]{display:none}
+body[data-tab=pads] #loops,body[data-tab=beat] #loops,body[data-tab=loops] #beat{display:none}
+body[data-tab=pads] .tabs [data-tab-to=beat]{background:linear-gradient(#ff7a62,var(--lit))}}
+@media(max-height:520px){.pad{padding:6px}.pad b{font-size:13px;overflow-wrap:normal}.fx button{min-height:38px}.screen{height:130px}}
+@media(min-width:900px) and (min-height:600px){
+body{padding:18px}.case{height:min(100%,860px);border-radius:16px;border-inline:16px solid #351519;padding:0 6px;box-shadow:0 24px 50px #000,inset 0 2px 0 #ffffff38,inset 0 -5px 0 #0006}
+.brand{display:flex;flex:1 1 auto}.knob:has(#bpm){display:none}.brand h1{font-size:40px}.brand{gap:30px}.top{padding-block:14px 10px}.tabs{flex:0 0 200px;margin-left:24px}
+#pads{gap:12px;padding:12px}#pads,#count{width:min(50vw - 40px,min(100dvh - 36px,860px) - 158px)}.fx{width:96px}.fx button{min-height:44px}.screen{height:148px}#lcd b{font-size:28px}#say span,#tour p{font-size:23px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body data-tab="pads">
-<header><h1>Blood beat pad</h1>
+<div class="case">
+<header class="top">
+<div class="brand"><h1>Blood beat pad<small>Sampler and loop station</small></h1><div id="knobs"></div></div>
 <div class="tabs" role="group" aria-label="View"><button data-tab-to="pads" aria-pressed="true">Pads</button><button data-tab-to="beat" aria-pressed="false">Beat</button><button data-tab-to="loops" aria-pressed="false">Loops</button></div>
-<button class="more" data-do="menu">Menu</button></header>
-<div class="slot"><p id="hint" hidden>Hold a red dot and make a sound to record it</p><div id="say" role="status"><span></span><button id="act" hidden></button></div></div>
+<button data-do="guide">Guide</button><button class="more" data-do="menu">Menu</button></header>
+<section class="deck" aria-label="Effects and screen">
+<div class="fx" role="group" aria-label="Hold for an effect"><button data-fx="0">Muffle</button><button data-fx="1">Thin</button><button data-fx="2">Crush</button></div>
+<div class="screen"><div id="lcd"></div><div class="out" aria-hidden="true"><div id="meter"></div></div>
+<div id="say" role="status"><span></span><button id="act" hidden></button></div>
+<div id="tour" role="status" hidden><p></p><div><button data-do="skip">End tour</button><button data-do="next">Next</button></div></div></div>
+<div class="fx" role="group" aria-label="Hold for an effect"><button data-fx="3">Stutter</button><button data-fx="4">Tape stop</button><button data-fx="5">Echo</button></div>
+</section>
 <main>
 <section class="stage" aria-label="Pads"><div id="pads"></div><div id="count" aria-hidden="true"></div><div id="strip"></div></section>
 <div class="side"><section class="panel" id="beat" aria-label="Beat"></section><section class="panel" id="loops" aria-label="Loops"></section></div>
 </main>
-<nav aria-label="Play and record"><div class="out" aria-hidden="true"><div id="meter"></div></div><div id="transport"></div></nav>
+<nav aria-label="Play and record"><div id="transport"></div></nav>
+</div>
+<div id="ring" aria-hidden="true" hidden></div>
 <div id="shade" hidden></div>
-<section class="sheet" id="edit" role="dialog" aria-label="Edit sound" hidden><div class="top"><h2>Edit sound</h2><button data-do="close">Done</button></div><div class="group" id="sound"></div></section>
-<section class="sheet" id="voice" role="dialog" aria-label="Voice" hidden><div class="top"><h2>Voice</h2><button data-do="close">Done</button></div><div class="group" id="vox"></div></section>
-<section class="sheet" id="menu" role="dialog" aria-label="Menu" hidden><div class="top"><h2>Menu</h2><button data-do="close">Done</button></div>
+<section class="sheet" id="edit" role="dialog" aria-label="Edit sound" hidden><div class="head"><h2>Edit sound</h2><button data-do="close">Done</button></div><div class="group" id="sound"></div></section>
+<section class="sheet" id="voice" role="dialog" aria-label="Voice" hidden><div class="head"><h2>Voice</h2><button data-do="close">Done</button></div><div class="group" id="vox"></div></section>
+<section class="sheet" id="menu" role="dialog" aria-label="Menu" hidden><div class="head"><h2>Menu</h2><button data-do="close">Done</button></div>
 <button id="feel-on" data-do="feel" aria-pressed="false">Louder when I tap harder</button>
 <h3>Beat</h3><div class="group" id="feel"></div>
-<h3>Save</h3><div class="seg"><select id="passes" aria-label="Track length"><option value="1">Play once</option><option value="2">Play 2 times</option><option value="4" selected>Play 4 times</option><option value="8">Play 8 times</option></select><button data-do="wav">Save as WAV</button><button data-do="project">Save project</button><button data-do="open">Open project</button></div>
+<h3>Save</h3><div class="seg"><select id="passes" aria-label="Track length"><option value="1">This beat once</option><option value="2">This beat 2 times</option><option value="4" selected>This beat 4 times</option><option value="8">This beat 8 times</option><option value="102">Song: A to D, 2 times each</option><option value="104">Song: A to D, 4 times each</option></select><button data-do="wav">Save as WAV</button><button data-do="project">Save project</button><button data-do="open">Open project</button></div>
 <h3>Start over</h3><div class="seg"><button data-do="wipe">Delete all my recordings</button><button data-do="beat">New with starter beat</button><button data-do="blank">New with drums only</button></div>
 <h3>Loops play back late?</h3><label class="knob"><span>Move right, then record again</span><output id="shift-out">0 ms</output><input type="range" id="shift" min="-150" max="300" step="5" value="0"></label>
 <claude-share></claude-share>
+</section>
+<section class="sheet" id="guide" role="dialog" aria-label="Guide" hidden><div class="head"><h2>Guide</h2><button data-do="close">Done</button></div>
+<button data-do="tour">Start the one-minute tour</button>
+<details open><summary>Make a track, step by step</summary><div><ul>
+<li><b>1. Get a beat.</b> Press Play. Change it under Beat, or press Record beat and play your own.</li>
+<li><b>2. Add your sounds.</b> Hold an empty pad and make a noise: a clap, a word, a pan.</li>
+<li><b>3. Sing.</b> Open Loops, put on headphones, tap circle 1 and sing after 4 clicks.</li>
+<li><b>4. Fix your voice.</b> Tap Voice under the loop. Pick Strong, then Choir.</li>
+<li><b>5. Make more parts.</b> Under Beat, go to B, tap Copy A here and change it.</li>
+<li><b>6. Save it.</b> Menu, then Song: A to D, then Save as WAV.</li></ul></div></details>
+<details><summary>Pads and recording</summary><div><ul>
+<li><b>Tap</b> a pad to play it. Use many fingers at once.</li>
+<li><b>Hold</b> a pad with a red dot to record. Let go to stop. Up to 10 seconds.</li>
+<li><b>File</b> puts a sound from your phone or computer on the pad.</li>
+<li><b>Just played</b> keeps what you played a moment ago. If the beat is running, you get its last round. If not, up to 20 seconds.</li>
+<li><b>Delete</b> clears a pad. Undo brings it back.</li></ul><button data-do="show" data-tab="pads" data-at="#pads">Show me</button></div></details>
+<details><summary>Effects you hold</summary><div><ul>
+<li>The six round-cornered keys beside the screen change everything you hear <b>while you hold them</b>.</li>
+<li><b>Muffle</b> sounds like the next room. <b>Thin</b> sounds like a small radio. <b>Crush</b> sounds like an old game.</li>
+<li><b>Stutter</b> repeats the last moment. <b>Tape stop</b> slows down to nothing. <b>Echo</b> leaves a trail.</li>
+<li>Slide your finger up for more, down for less.</li>
+<li>They are for playing live, so Save as WAV leaves them out. Use Just played to keep them.</li></ul><button data-do="show" data-at=".fx">Show me</button></div></details>
+<details><summary>Repeat</summary><div><ul>
+<li>Tap <b>Repeat</b>, then hold a pad. It plays again and again in time. Good for fast hats.</li>
+<li>Pick the speed under the pads. 1/4 is slow, 1/32 is very fast, and T is a rolling three.</li>
+<li>Tap Repeat again to turn it off. If you hold it instead, it works only while you hold it.</li></ul><button data-do="show" data-at="#repeat">Show me</button></div></details>
+<details><summary>Beat: four patterns, A to D</summary><div><ul>
+<li>Choose a pad, then tap the 16 squares to place its hits.</li>
+<li><b>A, B, C and D</b> are four beats, such as verse and chorus. While playing, a new one starts when this one ends.</li>
+<li><b>Tap tempo</b>: tap it in time with a song to set the speed.</li>
+<li>Beat length, swing, timing help and the click are in the Menu.</li></ul><button data-do="show" data-tab="beat" data-at=".pats">Show me</button></div></details>
+<details><summary>Loops: sing in layers</summary><div><ul>
+<li>Tap an empty circle. It waits for the start of the beat, then records.</li>
+<li><b>Red</b> is recording, <b>yellow</b> is adding a layer, <b>green</b> is playing.</li>
+<li>Tap a green circle to sing on top of it. Undo takes the last layer off.</li>
+<li>The fader sets how loud each loop is.</li>
+<li>Loops come back late? Fix it at the bottom of the Menu.</li></ul><button data-do="show" data-tab="loops" data-at=".loops">Show me</button></div></details>
+<details><summary>Voice: auto-tune and choir</summary><div><ul>
+<li>Record a pad or loop, then tap its <b>Voice</b> key.</li>
+<li><b>Gentle</b> helps a little, <b>Strong</b> fixes most notes, <b>Robot</b> is the hard auto-tune sound.</li>
+<li><b>Choir</b> makes eight singers from your one voice.</li>
+<li><b>Notes</b>, under the pads, plays one sound high and low across all 16 pads.</li>
+<li>Wrong notes? Tap Find it from my singing to set the key.</li></ul></div></details>
+<details><summary>Edit, chop and cut-off</summary><div><ul>
+<li>Drag knobs up or down. Start and End trim the sound.</li>
+<li><b>Chop into pads</b> cuts one recording at each new sound and puts the pieces on empty pads. Say four words, then chop them.</li>
+<li><b>Only while held</b> stops the sound when you let go. In a beat it plays to its end.</li>
+<li><b>Cut-off group</b>: sounds in one group stop each other.</li></ul><button data-do="show" data-tab="pads" data-at="#strip">Show me</button></div></details>
+<details><summary>Keyboard keys</summary><div><ul>
+<li>Pads: 1 2 3 4, Q W E R, A S D F, Z X C V</li>
+<li>Effects: hold 5, 6, 7, 8, 9 or 0</li>
+<li>Play and stop: space</li></ul></div></details>
 </section>
 <input type="file" id="pick" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac" hidden>
 <input type="file" id="pick-project" accept=".bloodpad,application/octet-stream" hidden>

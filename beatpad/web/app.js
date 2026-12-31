@@ -2,15 +2,15 @@
 // This script does what a browser only lets JavaScript do: taps, the mic, the speakers and files.
 {
   const $ = id => document.getElementById(id)
-  const parts = ['transport', 'pads', 'strip', 'beat', 'loops', 'sound', 'feel', 'vox'].map($)
+  const parts = ['transport', 'pads', 'strip', 'beat', 'loops', 'sound', 'feel', 'vox', 'knobs', 'lcd'].map($)
   const drawn = parts.map(() => '')
   const text = new TextDecoder(), bytes = s => new TextEncoder().encode(s)
-  const OP = { hit: 1, live: 2, play: 4, rec: 5, bars: 8, select: 14, arm: 18, tape: 22, tapeEnd: 23, lag: 26, tapeDrop: 27, lamp: 28, press: 30, wipe: 31, vox: 35 }
+  const OP = { hit: 1, live: 2, play: 4, rec: 5, bars: 8, select: 14, arm: 18, tape: 22, tapeEnd: 23, lag: 26, tapeDrop: 27, lamp: 28, press: 30, wipe: 31, vox: 35, letGo: 36, repeat: 37, fx: 38, keep: 39, chop: 42, try: 44 }
   const KEYS = ['KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyQ', 'KeyW', 'KeyE', 'KeyR', 'Digit1', 'Digit2', 'Digit3', 'Digit4']
-  const LOWER = new Set([OP.hit, OP.play, OP.rec, OP.arm, OP.tape, 9])
+  const LOWER = new Set([OP.hit, OP.play, OP.rec, OP.arm, OP.tape, OP.letGo, OP.repeat, OP.try, 9])
 
   let wasm, rig, ctx, node, starting, waiting = []
-  let mic, micTimer, state = new Int32Array(12)
+  let mic, micTimer, state = new Int32Array(16)
   let rec = null // the pad recording under way: { pad, held, at }
   const feel = new Feel((key, force) => {
     const pad = key >> 8, note = key % 256 - 64
@@ -35,7 +35,6 @@
       el.innerHTML = drawn[i] = html
       if (was) (find && el.querySelector(find) || el.querySelectorAll('button')[at])?.focus({ preventScroll: true })
     })
-    $('hint').hidden = !document.querySelector('.pad.empty') || !!document.querySelector('.pad.mine')
     lamps()
   }
 
@@ -65,8 +64,11 @@
     for (const b of document.querySelectorAll('[data-pad]')) {
       b.toggleAttribute('data-live', rec?.pad === +b.dataset.pad && !b.classList.contains('note'))
     }
-    const take = $('take')
-    if (take) take.style.width = state[7] / 10 + '%'
+    const take = document.querySelector('.tile[data-state="2"],.tile[data-state="5"]')
+    if (take) take.style.setProperty('--at', state[7] / 10 + '%')
+    const lit = step < 0 ? -1 : step % 16
+    document.querySelectorAll('.run i').forEach((b, i) => b.toggleAttribute('data-now', i === lit))
+    for (const b of document.querySelectorAll('[data-pat]')) b.toggleAttribute('data-wait', !!playing && b.ariaPressed === 'true' && +b.dataset.pat !== state[12])
     $('count').textContent = playing && tick < 0 ? Math.ceil(-tick / 96) : ''
     $('meter').style.transform = `scaleX(${Math.min(1, (mic ? state[4] : state[5]) / 1000)})`
     $('meter').dataset.mic = !!mic
@@ -76,7 +78,7 @@
     const b = document.querySelector(`[data-pad="${i}"]`)
     if (!b) return
     b.getAnimations().forEach(a => a.cancel())
-    b.animate([{ background: '#fff6d6', transform: 'scale(.97)' }, {}], { duration: 220, easing: 'ease-out' })
+    b.animate([{ background: '#ff4433', boxShadow: '0 0 26px #ff3322', transform: 'translateY(2px)' }, {}], { duration: 220, easing: 'ease-out' })
   }
 
   let hush
@@ -89,7 +91,7 @@
     b.textContent = label ?? ''
     b.onclick = () => { say(''); act() }
     clearTimeout(hush)
-    if (s && !rec) hush = setTimeout(say, 7000, '')
+    if (s && !rec) hush = setTimeout(say, label === 'Show me' ? 60000 : 7000, '')
   }
 
   // ---- ops: first to the page's own engine, then to the one that makes the sound
@@ -98,11 +100,13 @@
     if (node) node.send(m)
     else if (m.op && LOWER.has(m.op[0])) waiting.push(m)
   }
+  // What fingers do at this moment goes only to the engine that sounds. It is not part of the project.
+  const live = (...o) => send({ op: o })
   function op(...o) {
-    if (o[0] === OP.bars && [...state.subarray(8)].includes(2)) return say('Let the loop finish first, then change the length.')
+    if (o[0] === OP.bars && [...state.subarray(8, 12)].some(x => x === 2 || x === 5)) return say('Let the loop finish first, then change the length.')
     rig.op(...o)
     send({ op: o })
-    if (o[0] !== OP.hit) save()
+    save()
   }
 
   // Listen for the notes in new recordings, so auto-tune and choir can use them.
@@ -174,9 +178,10 @@
     if (m.tape) {
       rec = null
       // The last moment holds the tap that ended the recording.
-      const keep = Math.max(0, m.tape.data.length - Math.round(ctx.sampleRate * .07))
+      const keep = Math.max(0, m.tape.data.length - (m.tape.whole ? 0 : Math.round(ctx.sampleRate * .07)))
       const ok = add({ pad: m.tape.pad, rate: ctx.sampleRate, data: m.tape.data.slice(0, keep), name: bytes('') })
-      ok ? say('Got it. Tap the pad to play it.', 'Undo', undo) : say('I heard nothing. Get closer to the mic and try again.')
+      if (ok) did('taped')
+      ok ? say(m.tape.whole ? 'Kept. Tap the pad to play it.' : 'Got it. Tap the pad to play it.', 'Undo', undo) : m.tape.whole ? say('Play something first, then keep it here.') : say('I heard nothing. Get closer to the mic and try again.')
       rest()
     }
     if (m.loop) { rig.loop({ ...m.loop, rate: ctx.sampleRate }); draw(); save(); listen(); say('Loop recorded.', 'Undo', undo); rest() }
@@ -184,7 +189,7 @@
       console.error('engine stopped', m.dead)
       ctx.close(); ctx = node = null; closeMic()
       rig.op(OP.play, 0)
-      state = new Int32Array(12); state[2] = -1; rec = null
+      state = new Int32Array(16); state[2] = -1; rec = null
       draw()
       say('The sound engine stopped. Your work is safe. Tap a pad to start it again.')
     }
@@ -246,7 +251,7 @@
   }
 
   let opening = false
-  const looping = () => state.subarray(8).some(s => s === 1 || s === 2)
+  const looping = () => state.subarray(8, 12).some(s => s === 1 || s === 2 || s === 5)
   function tape(pad, held) {
     rec = { pad, held, at: performance.now() }
     send({ op: [OP.tape, pad] })
@@ -396,7 +401,8 @@
     const force = e ? feel.tap(key, e) : 100
     if (!e) feel.taps.delete(key)
     if (!b.classList.contains('note')) op(OP.select, pad)
-    op(OP.hit, pad, note, force)
+    live(OP.hit, pad, note, force)
+    did('hit')
     if (b.classList.contains('note')) flash(b.dataset.pad)
     draw()
     return key
@@ -409,6 +415,80 @@
     hold(+b.dataset.pad, id)
   }
 
+  function lift(id) {
+    const key = fingers.get(id)
+    if (key === undefined) return
+    fingers.delete(id)
+    if (![...fingers.values()].includes(key)) live(OP.letGo, key >> 8, key % 256 - 64)
+  }
+
+  // Effects work while their key is down. Sliding the finger up makes them stronger.
+  const held = new Map() // pointer id or key -> { b, y }
+  function fxOn(id, b, y) {
+    start()
+    held.set(id, { b, y })
+    b.dataset.on = 'true'
+    live(OP.fx, +b.dataset.fx, 60, 0)
+    if (!state[1]) say('Now play something while you hold it.')
+    did('fx')
+  }
+  function fxOff(id) {
+    const h = held.get(id)
+    if (!h) return
+    held.delete(id)
+    if ([...held.values()].some(x => x.b === h.b)) return
+    delete h.b.dataset.on
+    live(OP.fx, +h.b.dataset.fx, 0, 0)
+  }
+  for (const b of document.querySelectorAll('[data-fx]')) b.addEventListener('pointerdown', e => {
+    if (e.button === 0) fxOn(e.pointerId, b, e.clientY)
+  })
+  addEventListener('pointermove', e => {
+    const h = held.get(e.pointerId)
+    if (h) live(OP.fx, +h.b.dataset.fx, Math.max(5, Math.min(100, Math.round(60 + (h.y - e.clientY) * .7))), 0)
+  })
+  for (const k of ['pointerup', 'pointercancel']) addEventListener(k, e => fxOff(e.pointerId))
+  document.querySelector('.deck').addEventListener('contextmenu', e => e.preventDefault())
+
+  // Repeat works while its key is held. A short press keeps it on until the next press.
+  let rate = 24, repeating = null
+  const repeatOn = () => $('repeat').ariaPressed === 'true'
+  function repeat(on) { start(); op(OP.repeat, on ? rate : 0); draw(); if (on) did('repeat') }
+  $('transport').addEventListener('pointerdown', e => {
+    if (e.button !== 0 || !e.target.closest('#repeat')) return
+    repeating = { id: e.pointerId, was: repeatOn(), at: performance.now() }
+    if (!repeating.was) repeat(true)
+  })
+  for (const k of ['pointerup', 'pointercancel']) addEventListener(k, e => {
+    if (repeating?.id !== e.pointerId) return
+    if (repeating.was || performance.now() - repeating.at > 350) repeat(false)
+    repeating = null
+  })
+
+  // Knobs turn by dragging up and down.
+  let turning = null
+  document.addEventListener('pointerdown', e => {
+    const d = e.target.closest?.('.dial')
+    if (!d || e.button !== 0) return
+    const r = d.querySelector('input')
+    turning = { id: e.pointerId, r, y: e.clientY, x: e.clientX, v: +r.value }
+  })
+  addEventListener('pointermove', e => {
+    if (turning?.id !== e.pointerId) return
+    const { r, v, x, y } = turning
+    const to = Math.round(Math.max(+r.min, Math.min(+r.max, v + (y - e.clientY + e.clientX - x) * (r.max - r.min) / 170)))
+    if (to === +r.value) return
+    r.value = to
+    r.dispatchEvent(new Event('input', { bubbles: true }))
+  })
+  for (const k of ['pointerup', 'pointercancel']) addEventListener(k, e => {
+    if (turning?.id !== e.pointerId) return
+    const { r, v } = turning
+    turning = null
+    // Redraw only once the browser is done with this touch: it loses the next tap if the knob vanishes.
+    if (+r.value !== v) setTimeout(() => r.dispatchEvent(new Event('change', { bubbles: true })), 40)
+  })
+
   $('pads').addEventListener('pointerdown', e => {
     const b = e.target.closest('[data-pad]')
     if (b && e.button === 0) { start(); press(b, e, e.pointerId) }
@@ -416,7 +496,7 @@
   $('pads').addEventListener('contextmenu', e => e.preventDefault())
   addEventListener('pointermove', e => { if (fingers.has(e.pointerId)) feel.hold(fingers.get(e.pointerId), e) })
   for (const k of ['pointerup', 'pointercancel']) addEventListener(k, e => {
-    fingers.delete(e.pointerId)
+    lift(e.pointerId)
     letGo(e.pointerId)
     // Some browsers only unlock sound when the finger lifts.
     if (ctx && ctx.state !== 'running') ctx.resume()
@@ -427,7 +507,7 @@
   let given = { key: null, at: -1e9 }
   addEventListener('pointerdown', e => {
     const b = e.target.closest?.('button')
-    if (!e.isPrimary && b && !b.dataset.pad) extra.set(e.pointerId, b)
+    if (!e.isPrimary && b && !b.dataset.pad && !b.dataset.fx && b.id !== 'repeat') extra.set(e.pointerId, b)
   })
   addEventListener('pointerup', e => {
     const b = extra.get(e.pointerId)
@@ -443,9 +523,14 @@
   }, true)
   addEventListener('gesturestart', e => e.preventDefault()) // no pinch zoom on iPhones
 
-  addEventListener('blur', () => holding && letGo(holding.id))
+  addEventListener('blur', () => {
+    if (holding) letGo(holding.id)
+    for (const id of [...fingers.keys()]) lift(id)
+    for (const id of [...held.keys()]) fxOff(id)
+  })
 
   function show(tab) {
+    did('tab ' + tab)
     document.body.dataset.tab = tab
     for (const b of document.querySelectorAll('[data-tab-to]')) b.setAttribute('aria-pressed', b.dataset.tabTo === tab)
   }
@@ -453,14 +538,13 @@
   function sheet(id) {
     for (const s of document.querySelectorAll('.sheet')) s.hidden = s.id !== id
     $('shade').hidden = !id
-    document.querySelector('.slot').style.zIndex = id ? 'auto' : ''
     if (id && !rec) say('')
     if (id) { from = document.activeElement; $(id).querySelector('button').focus() } else from?.isConnected && from.focus()
   }
   $('shade').onclick = () => sheet()
 
   // Say what was removed, and offer it back.
-  const GONE = { 12: 'Beat cleared.', 17: 'Sound deleted.', 20: 'Loop deleted.', 31: 'All your recordings are deleted.' }
+  const GONE = { 12: 'Beat cleared.', 17: 'Sound deleted.', 20: 'Loop deleted.', 25: 'Cleared.', 31: 'All your recordings are deleted.' }
 
   document.addEventListener('click', e => {
     const b = e.target.closest('button')
@@ -468,25 +552,96 @@
     if (b.dataset.tabTo) return show(b.dataset.tabTo)
     if (b.dataset.pad) {
       // A screen reader or the Enter key.
-      if (e.detail === 0) b.hasAttribute('data-empty') ? (op(OP.select, +b.dataset.pad), draw(), tapeFree(+b.dataset.pad)) : press(b)
+      if (e.detail === 0) {
+        if (b.hasAttribute('data-empty')) { op(OP.select, +b.dataset.pad); draw(); tapeFree(+b.dataset.pad) }
+        else { press(b, null, 'enter'); setTimeout(lift, 150, 'enter') }
+      }
+      return
+    }
+    if (b.id === 'repeat') return e.detail === 0 && repeat(!repeatOn())
+    if (b.dataset.fx) {
+      if (e.detail === 0) { fxOn('enter', b, 0); setTimeout(fxOff, 700, 'enter') }
       return
     }
     if (b.dataset.do) return things[b.dataset.do]?.(b)
     if (!b.dataset.c) return
     const o = b.dataset.c.split(',').map(Number)
     if (o[0] === OP.play || o[0] === OP.rec) start()
+    if (o[0] === OP.repeat) rate = o[1]
     op(...o)
+    if (o[0] === OP.play) did(o[1] ? 'play' : 'stop')
     if (o[0] === OP.rec && o[1]) {
+      did('rec')
       if (!state[1]) op(OP.play, 2) // count in
       show('pads')
       say('Tap the pads. What you play goes into the beat.')
     }
     // Let them hear a new voice setting at once.
-    if (o[0] === 13 && o[2] >= 8 && !state[1]) { start(); op(OP.hit, o[1], 0, 100) }
+    if (o[0] === 13 && o[2] >= 8 && !state[1]) { start(); live(OP.try, o[1]) }
     if (o[0] === 32 && !state[1]) { start(); op(OP.play, 1) }
     if (GONE[o[0]]) say(GONE[o[0]], 'Undo', undo)
     draw()
   })
+
+  // ---- the tour: each step waits until the player has done it
+
+  const STEPS = [
+    ['.pad[data-hit]', 'Tap this pad.', 'hit'],
+    ['.play', 'Good. Press Play to hear a beat.', 'play'],
+    ['[data-fx="3"]', 'Hold Stutter while it plays, then let go.', 'fx'],
+    ['#repeat', 'Tap Repeat to turn it on.', 'repeat'],
+    ['[data-pad="2"]', 'Now hold this pad down.', 'hit'],
+    ['.play', 'Nice. Press Stop.', 'stop'],
+    ['.pad.empty', 'Your turn: hold an empty pad, sing "aah", then let go.', 'taped'],
+    ['#strip [data-do=voice]', 'Voice fixes your tune or makes a choir. Try it after the tour.'],
+    ['#transport .rec', 'Press Record beat, wait for 4 clicks, then play some pads.', 'rec'],
+    ['.play', 'Playing goes into the beat. Press Stop when done.', 'stop'],
+    ['[data-tab-to=beat]', 'Beat shows every hit. Tap here to see it.', 'tab beat'],
+    ['.steps', 'Tap a square to add or remove a hit.'],
+    ['[data-tab-to=loops]', 'Loops are for singing long parts in layers. Tap here.', 'tab loops'],
+    ['[data-do=guide]', 'Done! The Guide explains everything else.'],
+  ]
+  let at = -1, aim = ''
+  const taps = []
+  function tour(i) {
+    if (at < 0 && i === 0) { op(16, 0); if (state[1]) op(OP.play, 0); if (repeatOn()) repeat(false); show('pads'); draw(); say('') }
+    if (at === 4 && repeatOn()) repeat(false)
+    while (STEPS[i] && !seen(STEPS[i][0])) i++
+    at = STEPS[i] ? i : -1
+    $('tour').hidden = at < 0
+    if (at < 0) {
+      try { localStorage.setItem('tour', '1') } catch {}
+      point('')
+      show('pads')
+      return offerFeel()
+    }
+    $('tour').firstElementChild.textContent = STEPS[at][1]
+    $('tour').querySelector('[data-do=next]').textContent = at === STEPS.length - 1 ? 'Done' : 'Next'
+    point(STEPS[at][0])
+  }
+  const seen = s => [...document.querySelectorAll(s)].find(x => x.offsetWidth)
+  function did(what) {
+    if (at < 0 || STEPS[at][2] !== what) return
+    const was = at
+    setTimeout(() => at === was && tour(at + 1), what === 'hit' && was || what === 'fx' ? 1500 : 350)
+  }
+  // A ring around the control that is being talked about.
+  function point(s) {
+    aim = s
+    if (s) seen(s)?.scrollIntoView({ block: 'nearest' })
+    requestAnimationFrame(ring)
+  }
+  function ring() {
+    const el = aim && seen(aim), r = el && el.getBoundingClientRect()
+    $('ring').hidden = !r
+    if (r) $('ring').style.cssText = `left:${r.left - 5}px;top:${r.top - 5}px;width:${r.width + 10}px;height:${r.height + 10}px`
+    if (aim) setTimeout(ring, 120)
+  }
+  function offerFeel() {
+    let asked = '1'
+    try { asked = localStorage.getItem('feel') } catch {}
+    if (matchMedia('(pointer:coarse)').matches && asked === null) say('Want hard taps to be louder than soft ones?', 'Turn on', () => feelOn())
+  }
 
   let sure
   const things = {
@@ -499,7 +654,33 @@
     wipe: () => { op(OP.wipe); draw(); sheet(); say(GONE[31], 'Undo', undo) },
     feel: () => localFeel() ? feelOff() : feelOn(),
     file: () => { $('pick').value = ''; $('pick').click() },
-    loop: b => { start(); takeLoop(+b.dataset.i) },
+    loop: b => {
+      if (b.hasAttribute('data-tuned')) return say('This loop has a voice effect. Sing the next part into another loop.')
+      start(); takeLoop(+b.dataset.i)
+    },
+    keep: () => { if (rec) return; start(); live(OP.keep, chosen()) },
+    chop: () => {
+      const free = document.querySelectorAll('.pad.empty').length
+      if (free < 2) { sheet(); return say('Chop needs at least 2 empty pads. Delete a sound first.') }
+      op(OP.chop, chosen())
+      sheet(); draw(); listen()
+      const n = free - document.querySelectorAll('.pad.empty').length
+      n ? say(`Cut into ${n} pads.`, 'Undo', undo) : say('This sound is too short to chop.')
+    },
+    tap: () => {
+      const now = performance.now()
+      if (now - (taps.at(-1) ?? 0) > 2000) taps.length = 0
+      taps.push(now)
+      if (taps.length > 5) taps.shift()
+      if (taps.length < 3) return
+      op(6, Math.max(50, Math.min(200, Math.round(60000 * (taps.length - 1) / (now - taps[0])))))
+      draw()
+    },
+    guide: () => sheet('guide'),
+    tour: () => { sheet(); tour(0) },
+    next: () => tour(at + 1),
+    skip: () => tour(-1),
+    show: b => { sheet(); if (b.dataset.tab) show(b.dataset.tab); point(b.dataset.at); setTimeout(() => at < 0 && point(''), 4000) },
     wav: async () => {
       const passes = +$('passes').value
       say('Making your track…')
@@ -567,7 +748,9 @@
   document.addEventListener('input', e => {
     const r = e.target
     if (!r.dataset?.r) return
-    r.previousElementSibling.textContent = r.value + r.dataset.u
+    const box = r.closest('label'), knob = box.querySelector('i')
+    box.querySelector('output').textContent = r.value + r.dataset.u
+    if (knob) knob.style.setProperty('--v', (r.value - r.min) * 270 / (r.max - r.min) - 135 + 'deg')
     op(...r.dataset.r.split(',').map(Number), +r.value)
     if (r.id === 'k-from') $('cut-a').setAttribute('width', r.value)
     if (r.id === 'k-to') { $('cut-b').setAttribute('x', r.value); $('cut-b').setAttribute('width', 1000 - r.value) }
@@ -581,7 +764,7 @@
     if (r.dataset?.s) { op(...r.dataset.s.replace('x', r.value).split(',').map(Number)); draw() }
     if (r.dataset?.r) {
       draw()
-      if (r.id.startsWith('k-') && !state[1]) { start(); op(OP.hit, chosen(), 0) } // let them hear the change
+      if (r.id.startsWith('k-') && !state[1]) { start(); live(OP.try, chosen()) } // let them hear the change
     }
     if (r.id === 'shift') { try { localStorage.setItem('shift', r.value) } catch {}; lag() }
   })
@@ -597,11 +780,13 @@
       document.querySelector('.play').click()
       return
     }
+    const f = ['Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0'].indexOf(e.code)
+    if (f >= 0) return fxOn(e.code, document.querySelector(`[data-fx="${f}"]`), 0)
     const i = KEYS.indexOf(e.code)
     const b = i >= 0 && document.querySelector(`[data-pad="${i}"]`)
     if (b) { e.preventDefault(); start(); press(b, null, e.code) }
   })
-  addEventListener('keyup', e => { letGo(e.code); if (e.code === 'Space' && e.target.matches('button:not(:focus-visible)')) e.preventDefault() })
+  addEventListener('keyup', e => { letGo(e.code); lift(e.code); fxOff(e.code); if (e.code === 'Space' && e.target.matches('button:not(:focus-visible)')) e.preventDefault() })
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) return
     if (holding) letGo(holding.id)
@@ -625,8 +810,10 @@
       feelLamp()
       listen()
       if (localFeel()) addEventListener('click', () => feelOn(true), { once: true })
-      else if (matchMedia('(pointer:coarse)').matches && localStorage.getItem('feel') === null)
-        say('Want hard taps to be louder than soft ones?', 'Turn on', () => feelOn())
+      let toured = '1'
+      try { toured = localStorage.getItem('tour') } catch {}
+      if (!toured) say('New here? Learn it in one minute.', 'Show me', () => tour(0))
+      else if (!localFeel()) offerFeel()
     } catch (e) {
       console.error(e)
       say('The beat pad could not load: ' + e.message)
