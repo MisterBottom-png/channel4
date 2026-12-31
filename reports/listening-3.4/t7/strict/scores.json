@@ -1,0 +1,4258 @@
+{
+ "frozen": "92077ad1e47b2a9d5ff86e5aeb70a1f10f7d7b4671603ab22459c35852f0666a",
+ "arms": [
+  "t6",
+  "strict",
+  "mild",
+  "retrained",
+  "t7"
+ ],
+ "sets": {
+  "slakh": {
+   "clips": 30,
+   "minutes": 126.26,
+   "±50 ms": {
+    "t6": {
+     "all": {
+      "found": 18955,
+      "falseHits": 3643,
+      "wanted": 36984,
+      "precision": 83.88,
+      "recall": 51.25,
+      "f1": 63.63
+     },
+     "kick": {
+      "found": 7703,
+      "falseHits": 2167,
+      "wanted": 8766,
+      "precision": 78.04,
+      "recall": 87.87,
+      "f1": 82.67
+     },
+     "snare": {
+      "found": 2687,
+      "falseHits": 703,
+      "wanted": 6059,
+      "precision": 79.26,
+      "recall": 44.35,
+      "f1": 56.87
+     },
+     "cymbal": {
+      "found": 8565,
+      "falseHits": 773,
+      "wanted": 22159,
+      "precision": 91.72,
+      "recall": 38.65,
+      "f1": 54.39
+     },
+     "drumlessCalls": 0
+    },
+    "strict": {
+     "all": {
+      "found": 23943,
+      "falseHits": 3596,
+      "wanted": 36984,
+      "precision": 86.94,
+      "recall": 64.74,
+      "f1": 74.22
+     },
+     "kick": {
+      "found": 7582,
+      "falseHits": 1933,
+      "wanted": 8766,
+      "precision": 79.68,
+      "recall": 86.49,
+      "f1": 82.95
+     },
+     "snare": {
+      "found": 2530,
+      "falseHits": 142,
+      "wanted": 6059,
+      "precision": 94.69,
+      "recall": 41.76,
+      "f1": 57.95
+     },
+     "cymbal": {
+      "found": 13831,
+      "falseHits": 1521,
+      "wanted": 22159,
+      "precision": 90.09,
+      "recall": 62.42,
+      "f1": 73.74
+     },
+     "drumlessCalls": 0
+    },
+    "mild": {
+     "all": {
+      "found": 24913,
+      "falseHits": 3975,
+      "wanted": 36984,
+      "precision": 86.24,
+      "recall": 67.36,
+      "f1": 75.64
+     },
+     "kick": {
+      "found": 7571,
+      "falseHits": 1894,
+      "wanted": 8766,
+      "precision": 79.99,
+      "recall": 86.37,
+      "f1": 83.06
+     },
+     "snare": {
+      "found": 2111,
+      "falseHits": 72,
+      "wanted": 6059,
+      "precision": 96.7,
+      "recall": 34.84,
+      "f1": 51.23
+     },
+     "cymbal": {
+      "found": 15231,
+      "falseHits": 2009,
+      "wanted": 22159,
+      "precision": 88.35,
+      "recall": 68.74,
+      "f1": 77.32
+     },
+     "drumlessCalls": 0
+    },
+    "retrained": {
+     "all": {
+      "found": 24352,
+      "falseHits": 3413,
+      "wanted": 36984,
+      "precision": 87.71,
+      "recall": 65.84,
+      "f1": 75.22
+     },
+     "kick": {
+      "found": 7498,
+      "falseHits": 1782,
+      "wanted": 8766,
+      "precision": 80.8,
+      "recall": 85.54,
+      "f1": 83.1
+     },
+     "snare": {
+      "found": 3152,
+      "falseHits": 449,
+      "wanted": 6059,
+      "precision": 87.53,
+      "recall": 52.02,
+      "f1": 65.26
+     },
+     "cymbal": {
+      "found": 13702,
+      "falseHits": 1182,
+      "wanted": 22159,
+      "precision": 92.06,
+      "recall": 61.83,
+      "f1": 73.98
+     },
+     "drumlessCalls": 0
+    },
+    "t7": {
+     "all": {
+      "found": 29381,
+      "falseHits": 7471,
+      "wanted": 36984,
+      "precision": 79.73,
+      "recall": 79.44,
+      "f1": 79.58
+     },
+     "kick": {
+      "found": 7740,
+      "falseHits": 3081,
+      "wanted": 8766,
+      "precision": 71.53,
+      "recall": 88.3,
+      "f1": 79.03
+     },
+     "snare": {
+      "found": 4085,
+      "falseHits": 1035,
+      "wanted": 6059,
+      "precision": 79.79,
+      "recall": 67.42,
+      "f1": 73.08
+     },
+     "cymbal": {
+      "found": 17556,
+      "falseHits": 3355,
+      "wanted": 22159,
+      "precision": 83.96,
+      "recall": 79.23,
+      "f1": 81.52
+     },
+     "drumlessCalls": 0
+    }
+   },
+   "paired ±50 ms": {
+    "strict - t6": {
+     "f1": 10.59,
+     "f1CI95": [
+      5.2,
+      14.98
+     ],
+     "falseHits": -47,
+     "falseHitsCI95": [
+      -972,
+      963
+     ]
+    },
+    "strict - t7": {
+     "f1": -5.36,
+     "f1CI95": [
+      -8.6,
+      -2.28
+     ],
+     "falseHits": -3875,
+     "falseHitsCI95": [
+      -5704,
+      -2461
+     ]
+    },
+    "mild - t6": {
+     "f1": 12.01,
+     "f1CI95": [
+      6.88,
+      16.42
+     ],
+     "falseHits": 332,
+     "falseHitsCI95": [
+      -743,
+      1565
+     ]
+    },
+    "mild - t7": {
+     "f1": -3.94,
+     "f1CI95": [
+      -6.51,
+      -1.61
+     ],
+     "falseHits": -3496,
+     "falseHitsCI95": [
+      -5084,
+      -2245
+     ]
+    },
+    "retrained - t6": {
+     "f1": 11.59,
+     "f1CI95": [
+      5.41,
+      16.7
+     ],
+     "falseHits": -230,
+     "falseHitsCI95": [
+      -1295,
+      655
+     ]
+    },
+    "retrained - t7": {
+     "f1": -4.36,
+     "f1CI95": [
+      -7.68,
+      -1.68
+     ],
+     "falseHits": -4058,
+     "falseHitsCI95": [
+      -6208,
+      -2332
+     ]
+    },
+    "t7 - t6": {
+     "f1": 15.95,
+     "f1CI95": [
+      10.71,
+      20.73
+     ],
+     "falseHits": 3828,
+     "falseHitsCI95": [
+      2027,
+      6121
+     ]
+    }
+   },
+   "±25 ms": {
+    "t6": {
+     "all": {
+      "found": 18859,
+      "falseHits": 3740,
+      "wanted": 36984,
+      "precision": 83.45,
+      "recall": 50.99,
+      "f1": 63.3
+     },
+     "kick": {
+      "found": 7688,
+      "falseHits": 2182,
+      "wanted": 8766,
+      "precision": 77.89,
+      "recall": 87.7,
+      "f1": 82.51
+     },
+     "snare": {
+      "found": 2664,
+      "falseHits": 727,
+      "wanted": 6059,
+      "precision": 78.56,
+      "recall": 43.97,
+      "f1": 56.38
+     },
+     "cymbal": {
+      "found": 8507,
+      "falseHits": 831,
+      "wanted": 22159,
+      "precision": 91.1,
+      "recall": 38.39,
+      "f1": 54.02
+     },
+     "drumlessCalls": 0
+    },
+    "strict": {
+     "all": {
+      "found": 23873,
+      "falseHits": 3666,
+      "wanted": 36984,
+      "precision": 86.69,
+      "recall": 64.55,
+      "f1": 74
+     },
+     "kick": {
+      "found": 7551,
+      "falseHits": 1964,
+      "wanted": 8766,
+      "precision": 79.36,
+      "recall": 86.14,
+      "f1": 82.61
+     },
+     "snare": {
+      "found": 2530,
+      "falseHits": 142,
+      "wanted": 6059,
+      "precision": 94.69,
+      "recall": 41.76,
+      "f1": 57.95
+     },
+     "cymbal": {
+      "found": 13792,
+      "falseHits": 1560,
+      "wanted": 22159,
+      "precision": 89.84,
+      "recall": 62.24,
+      "f1": 73.54
+     },
+     "drumlessCalls": 0
+    },
+    "mild": {
+     "all": {
+      "found": 24824,
+      "falseHits": 4064,
+      "wanted": 36984,
+      "precision": 85.93,
+      "recall": 67.12,
+      "f1": 75.37
+     },
+     "kick": {
+      "found": 7541,
+      "falseHits": 1924,
+      "wanted": 8766,
+      "precision": 79.67,
+      "recall": 86.03,
+      "f1": 82.73
+     },
+     "snare": {
+      "found": 2111,
+      "falseHits": 72,
+      "wanted": 6059,
+      "precision": 96.7,
+      "recall": 34.84,
+      "f1": 51.23
+     },
+     "cymbal": {
+      "found": 15172,
+      "falseHits": 2068,
+      "wanted": 22159,
+      "precision": 88,
+      "recall": 68.47,
+      "f1": 77.02
+     },
+     "drumlessCalls": 0
+    },
+    "retrained": {
+     "all": {
+      "found": 24248,
+      "falseHits": 3517,
+      "wanted": 36984,
+      "precision": 87.33,
+      "recall": 65.56,
+      "f1": 74.9
+     },
+     "kick": {
+      "found": 7473,
+      "falseHits": 1807,
+      "wanted": 8766,
+      "precision": 80.53,
+      "recall": 85.25,
+      "f1": 82.82
+     },
+     "snare": {
+      "found": 3149,
+      "falseHits": 452,
+      "wanted": 6059,
+      "precision": 87.45,
+      "recall": 51.97,
+      "f1": 65.2
+     },
+     "cymbal": {
+      "found": 13626,
+      "falseHits": 1258,
+      "wanted": 22159,
+      "precision": 91.55,
+      "recall": 61.49,
+      "f1": 73.57
+     },
+     "drumlessCalls": 0
+    },
+    "t7": {
+     "all": {
+      "found": 29282,
+      "falseHits": 7570,
+      "wanted": 36984,
+      "precision": 79.46,
+      "recall": 79.17,
+      "f1": 79.32
+     },
+     "kick": {
+      "found": 7713,
+      "falseHits": 3108,
+      "wanted": 8766,
+      "precision": 71.28,
+      "recall": 87.99,
+      "f1": 78.76
+     },
+     "snare": {
+      "found": 4084,
+      "falseHits": 1036,
+      "wanted": 6059,
+      "precision": 79.77,
+      "recall": 67.4,
+      "f1": 73.07
+     },
+     "cymbal": {
+      "found": 17485,
+      "falseHits": 3426,
+      "wanted": 22159,
+      "precision": 83.62,
+      "recall": 78.91,
+      "f1": 81.19
+     },
+     "drumlessCalls": 0
+    }
+   },
+   "paired ±25 ms": {
+    "strict - t6": {
+     "f1": 10.7,
+     "f1CI95": [
+      5.32,
+      15.09
+     ],
+     "falseHits": -74,
+     "falseHitsCI95": [
+      -1032,
+      1012
+     ]
+    },
+    "strict - t7": {
+     "f1": -5.32,
+     "f1CI95": [
+      -8.55,
+      -2.24
+     ],
+     "falseHits": -3904,
+     "falseHitsCI95": [
+      -5735,
+      -2487
+     ]
+    },
+    "mild - t6": {
+     "f1": 12.07,
+     "f1CI95": [
+      6.97,
+      16.45
+     ],
+     "falseHits": 324,
+     "falseHitsCI95": [
+      -784,
+      1632
+     ]
+    },
+    "mild - t7": {
+     "f1": -3.95,
+     "f1CI95": [
+      -6.52,
+      -1.61
+     ],
+     "falseHits": -3506,
+     "falseHitsCI95": [
+      -5096,
+      -2251
+     ]
+    },
+    "retrained - t6": {
+     "f1": 11.6,
+     "f1CI95": [
+      5.39,
+      16.64
+     ],
+     "falseHits": -223,
+     "falseHitsCI95": [
+      -1290,
+      661
+     ]
+    },
+    "retrained - t7": {
+     "f1": -4.42,
+     "f1CI95": [
+      -7.71,
+      -1.76
+     ],
+     "falseHits": -4053,
+     "falseHitsCI95": [
+      -6210,
+      -2317
+     ]
+    },
+    "t7 - t6": {
+     "f1": 16.02,
+     "f1CI95": [
+      10.82,
+      20.75
+     ],
+     "falseHits": 3830,
+     "falseHitsCI95": [
+      2017,
+      6127
+     ]
+    }
+   }
+  },
+  "idmt": {
+   "clips": 95,
+   "minutes": 23.97,
+   "±50 ms": {
+    "t6": {
+     "all": {
+      "found": 6692,
+      "falseHits": 389,
+      "wanted": 7909,
+      "precision": 94.51,
+      "recall": 84.61,
+      "f1": 89.29
+     },
+     "kick": {
+      "found": 2074,
+      "falseHits": 25,
+      "wanted": 2172,
+      "precision": 98.81,
+      "recall": 95.49,
+      "f1": 97.12
+     },
+     "snare": {
+      "found": 1378,
+      "falseHits": 293,
+      "wanted": 1499,
+      "precision": 82.47,
+      "recall": 91.93,
+      "f1": 86.94
+     },
+     "cymbal": {
+      "found": 3240,
+      "falseHits": 71,
+      "wanted": 4238,
+      "precision": 97.86,
+      "recall": 76.45,
+      "f1": 85.84
+     },
+     "drumlessCalls": 0
+    },
+    "strict": {
+     "all": {
+      "found": 6488,
+      "falseHits": 682,
+      "wanted": 7909,
+      "precision": 90.49,
+      "recall": 82.03,
+      "f1": 86.05
+     },
+     "kick": {
+      "found": 2016,
+      "falseHits": 77,
+      "wanted": 2172,
+      "precision": 96.32,
+      "recall": 92.82,
+      "f1": 94.54
+     },
+     "snare": {
+      "found": 1327,
+      "falseHits": 541,
+      "wanted": 1499,
+      "precision": 71.04,
+      "recall": 88.53,
+      "f1": 78.82
+     },
+     "cymbal": {
+      "found": 3145,
+      "falseHits": 64,
+      "wanted": 4238,
+      "precision": 98.01,
+      "recall": 74.21,
+      "f1": 84.46
+     },
+     "drumlessCalls": 0
+    },
+    "mild": {
+     "all": {
+      "found": 6652,
+      "falseHits": 556,
+      "wanted": 7909,
+      "precision": 92.29,
+      "recall": 84.11,
+      "f1": 88.01
+     },
+     "kick": {
+      "found": 2010,
+      "falseHits": 74,
+      "wanted": 2172,
+      "precision": 96.45,
+      "recall": 92.54,
+      "f1": 94.45
+     },
+     "snare": {
+      "found": 1188,
+      "falseHits": 406,
+      "wanted": 1499,
+      "precision": 74.53,
+      "recall": 79.25,
+      "f1": 76.82
+     },
+     "cymbal": {
+      "found": 3454,
+      "falseHits": 76,
+      "wanted": 4238,
+      "precision": 97.85,
+      "recall": 81.5,
+      "f1": 88.93
+     },
+     "drumlessCalls": 0
+    },
+    "retrained": {
+     "all": {
+      "found": 7272,
+      "falseHits": 474,
+      "wanted": 7909,
+      "precision": 93.88,
+      "recall": 91.95,
+      "f1": 92.9
+     },
+     "kick": {
+      "found": 2146,
+      "falseHits": 50,
+      "wanted": 2172,
+      "precision": 97.72,
+      "recall": 98.8,
+      "f1": 98.26
+     },
+     "snare": {
+      "found": 1376,
+      "falseHits": 326,
+      "wanted": 1499,
+      "precision": 80.85,
+      "recall": 91.79,
+      "f1": 85.97
+     },
+     "cymbal": {
+      "found": 3750,
+      "falseHits": 98,
+      "wanted": 4238,
+      "precision": 97.45,
+      "recall": 88.49,
+      "f1": 92.75
+     },
+     "drumlessCalls": 0
+    },
+    "t7": {
+     "all": {
+      "found": 7748,
+      "falseHits": 1600,
+      "wanted": 7909,
+      "precision": 82.88,
+      "recall": 97.96,
+      "f1": 89.8
+     },
+     "kick": {
+      "found": 2134,
+      "falseHits": 161,
+      "wanted": 2172,
+      "precision": 92.98,
+      "recall": 98.25,
+      "f1": 95.55
+     },
+     "snare": {
+      "found": 1476,
+      "falseHits": 1322,
+      "wanted": 1499,
+      "precision": 52.75,
+      "recall": 98.47,
+      "f1": 68.7
+     },
+     "cymbal": {
+      "found": 4138,
+      "falseHits": 117,
+      "wanted": 4238,
+      "precision": 97.25,
+      "recall": 97.64,
+      "f1": 97.44
+     },
+     "drumlessCalls": 0
+    }
+   },
+   "paired ±50 ms": {
+    "strict - t6": {
+     "f1": -3.24,
+     "f1CI95": [
+      -6.16,
+      -0.54
+     ],
+     "falseHits": 293,
+     "falseHitsCI95": [
+      92,
+      510
+     ]
+    },
+    "strict - t7": {
+     "f1": -3.75,
+     "f1CI95": [
+      -6.28,
+      -1.44
+     ],
+     "falseHits": -918,
+     "falseHitsCI95": [
+      -1109,
+      -735
+     ]
+    },
+    "mild - t6": {
+     "f1": -1.28,
+     "f1CI95": [
+      -3.86,
+      1.19
+     ],
+     "falseHits": 167,
+     "falseHitsCI95": [
+      -13,
+      364
+     ]
+    },
+    "mild - t7": {
+     "f1": -1.79,
+     "f1CI95": [
+      -3.93,
+      0.21
+     ],
+     "falseHits": -1044,
+     "falseHitsCI95": [
+      -1241,
+      -853
+     ]
+    },
+    "retrained - t6": {
+     "f1": 3.61,
+     "f1CI95": [
+      2.19,
+      5.05
+     ],
+     "falseHits": 85,
+     "falseHitsCI95": [
+      -39,
+      210
+     ]
+    },
+    "retrained - t7": {
+     "f1": 3.1,
+     "f1CI95": [
+      1.74,
+      4.43
+     ],
+     "falseHits": -1126,
+     "falseHitsCI95": [
+      -1336,
+      -927
+     ]
+    },
+    "t7 - t6": {
+     "f1": 0.51,
+     "f1CI95": [
+      -1.28,
+      2.42
+     ],
+     "falseHits": 1211,
+     "falseHitsCI95": [
+      949,
+      1476
+     ]
+    }
+   },
+   "±25 ms": {
+    "t6": {
+     "all": {
+      "found": 6660,
+      "falseHits": 421,
+      "wanted": 7909,
+      "precision": 94.05,
+      "recall": 84.21,
+      "f1": 88.86
+     },
+     "kick": {
+      "found": 2070,
+      "falseHits": 29,
+      "wanted": 2172,
+      "precision": 98.62,
+      "recall": 95.3,
+      "f1": 96.93
+     },
+     "snare": {
+      "found": 1372,
+      "falseHits": 299,
+      "wanted": 1499,
+      "precision": 82.11,
+      "recall": 91.53,
+      "f1": 86.56
+     },
+     "cymbal": {
+      "found": 3218,
+      "falseHits": 93,
+      "wanted": 4238,
+      "precision": 97.19,
+      "recall": 75.93,
+      "f1": 85.26
+     },
+     "drumlessCalls": 0
+    },
+    "strict": {
+     "all": {
+      "found": 6466,
+      "falseHits": 704,
+      "wanted": 7909,
+      "precision": 90.18,
+      "recall": 81.75,
+      "f1": 85.76
+     },
+     "kick": {
+      "found": 2015,
+      "falseHits": 78,
+      "wanted": 2172,
+      "precision": 96.27,
+      "recall": 92.77,
+      "f1": 94.49
+     },
+     "snare": {
+      "found": 1315,
+      "falseHits": 553,
+      "wanted": 1499,
+      "precision": 70.4,
+      "recall": 87.73,
+      "f1": 78.11
+     },
+     "cymbal": {
+      "found": 3136,
+      "falseHits": 73,
+      "wanted": 4238,
+      "precision": 97.73,
+      "recall": 74,
+      "f1": 84.22
+     },
+     "drumlessCalls": 0
+    },
+    "mild": {
+     "all": {
+      "found": 6621,
+      "falseHits": 587,
+      "wanted": 7909,
+      "precision": 91.86,
+      "recall": 83.71,
+      "f1": 87.6
+     },
+     "kick": {
+      "found": 2009,
+      "falseHits": 75,
+      "wanted": 2172,
+      "precision": 96.4,
+      "recall": 92.5,
+      "f1": 94.41
+     },
+     "snare": {
+      "found": 1175,
+      "falseHits": 419,
+      "wanted": 1499,
+      "precision": 73.71,
+      "recall": 78.39,
+      "f1": 75.98
+     },
+     "cymbal": {
+      "found": 3437,
+      "falseHits": 93,
+      "wanted": 4238,
+      "precision": 97.37,
+      "recall": 81.1,
+      "f1": 88.49
+     },
+     "drumlessCalls": 0
+    },
+    "retrained": {
+     "all": {
+      "found": 7242,
+      "falseHits": 504,
+      "wanted": 7909,
+      "precision": 93.49,
+      "recall": 91.57,
+      "f1": 92.52
+     },
+     "kick": {
+      "found": 2145,
+      "falseHits": 51,
+      "wanted": 2172,
+      "precision": 97.68,
+      "recall": 98.76,
+      "f1": 98.21
+     },
+     "snare": {
+      "found": 1361,
+      "falseHits": 341,
+      "wanted": 1499,
+      "precision": 79.96,
+      "recall": 90.79,
+      "f1": 85.04
+     },
+     "cymbal": {
+      "found": 3736,
+      "falseHits": 112,
+      "wanted": 4238,
+      "precision": 97.09,
+      "recall": 88.15,
+      "f1": 92.41
+     },
+     "drumlessCalls": 0
+    },
+    "t7": {
+     "all": {
+      "found": 7709,
+      "falseHits": 1639,
+      "wanted": 7909,
+      "precision": 82.47,
+      "recall": 97.47,
+      "f1": 89.34
+     },
+     "kick": {
+      "found": 2134,
+      "falseHits": 161,
+      "wanted": 2172,
+      "precision": 92.98,
+      "recall": 98.25,
+      "f1": 95.55
+     },
+     "snare": {
+      "found": 1461,
+      "falseHits": 1337,
+      "wanted": 1499,
+      "precision": 52.22,
+      "recall": 97.46,
+      "f1": 68
+     },
+     "cymbal": {
+      "found": 4114,
+      "falseHits": 141,
+      "wanted": 4238,
+      "precision": 96.69,
+      "recall": 97.07,
+      "f1": 96.88
+     },
+     "drumlessCalls": 0
+    }
+   },
+   "paired ±25 ms": {
+    "strict - t6": {
+     "f1": -3.1,
+     "f1CI95": [
+      -6.06,
+      -0.35
+     ],
+     "falseHits": 283,
+     "falseHitsCI95": [
+      80,
+      504
+     ]
+    },
+    "strict - t7": {
+     "f1": -3.58,
+     "f1CI95": [
+      -6.1,
+      -1.28
+     ],
+     "falseHits": -935,
+     "falseHitsCI95": [
+      -1126,
+      -749
+     ]
+    },
+    "mild - t6": {
+     "f1": -1.26,
+     "f1CI95": [
+      -3.9,
+      1.25
+     ],
+     "falseHits": 166,
+     "falseHitsCI95": [
+      -18,
+      369
+     ]
+    },
+    "mild - t7": {
+     "f1": -1.74,
+     "f1CI95": [
+      -3.87,
+      0.25
+     ],
+     "falseHits": -1052,
+     "falseHitsCI95": [
+      -1249,
+      -860
+     ]
+    },
+    "retrained - t6": {
+     "f1": 3.66,
+     "f1CI95": [
+      2.16,
+      5.15
+     ],
+     "falseHits": 83,
+     "falseHitsCI95": [
+      -46,
+      215
+     ]
+    },
+    "retrained - t7": {
+     "f1": 3.18,
+     "f1CI95": [
+      1.82,
+      4.47
+     ],
+     "falseHits": -1135,
+     "falseHitsCI95": [
+      -1345,
+      -935
+     ]
+    },
+    "t7 - t6": {
+     "f1": 0.48,
+     "f1CI95": [
+      -1.31,
+      2.41
+     ],
+     "falseHits": 1218,
+     "falseHitsCI95": [
+      953,
+      1487
+     ]
+    }
+   }
+  },
+  "control-new": {
+   "clips": 256,
+   "minutes": 35.42,
+   "±50 ms": {
+    "t6": {
+     "all": {
+      "found": 3131,
+      "falseHits": 48,
+      "wanted": 3639,
+      "precision": 98.49,
+      "recall": 86.04,
+      "f1": 91.85
+     },
+     "kick": {
+      "found": 988,
+      "falseHits": 21,
+      "wanted": 1078,
+      "precision": 97.92,
+      "recall": 91.65,
+      "f1": 94.68
+     },
+     "snare": {
+      "found": 904,
+      "falseHits": 12,
+      "wanted": 1071,
+      "precision": 98.69,
+      "recall": 84.41,
+      "f1": 90.99
+     },
+     "cymbal": {
+      "found": 1239,
+      "falseHits": 15,
+      "wanted": 1490,
+      "precision": 98.8,
+      "recall": 83.15,
+      "f1": 90.31
+     },
+     "drumlessCalls": 12
+    },
+    "strict": {
+     "all": {
+      "found": 3433,
+      "falseHits": 58,
+      "wanted": 3639,
+      "precision": 98.34,
+      "recall": 94.34,
+      "f1": 96.3
+     },
+     "kick": {
+      "found": 1070,
+      "falseHits": 33,
+      "wanted": 1078,
+      "precision": 97.01,
+      "recall": 99.26,
+      "f1": 98.12
+     },
+     "snare": {
+      "found": 1011,
+      "falseHits": 10,
+      "wanted": 1071,
+      "precision": 99.02,
+      "recall": 94.4,
+      "f1": 96.65
+     },
+     "cymbal": {
+      "found": 1352,
+      "falseHits": 15,
+      "wanted": 1490,
+      "precision": 98.9,
+      "recall": 90.74,
+      "f1": 94.64
+     },
+     "drumlessCalls": 1
+    },
+    "mild": {
+     "all": {
+      "found": 3450,
+      "falseHits": 59,
+      "wanted": 3639,
+      "precision": 98.32,
+      "recall": 94.81,
+      "f1": 96.53
+     },
+     "kick": {
+      "found": 1070,
+      "falseHits": 33,
+      "wanted": 1078,
+      "precision": 97.01,
+      "recall": 99.26,
+      "f1": 98.12
+     },
+     "snare": {
+      "found": 1001,
+      "falseHits": 7,
+      "wanted": 1071,
+      "precision": 99.31,
+      "recall": 93.46,
+      "f1": 96.3
+     },
+     "cymbal": {
+      "found": 1379,
+      "falseHits": 19,
+      "wanted": 1490,
+      "precision": 98.64,
+      "recall": 92.55,
+      "f1": 95.5
+     },
+     "drumlessCalls": 1
+    },
+    "retrained": {
+     "all": {
+      "found": 3479,
+      "falseHits": 52,
+      "wanted": 3639,
+      "precision": 98.53,
+      "recall": 95.6,
+      "f1": 97.04
+     },
+     "kick": {
+      "found": 1069,
+      "falseHits": 14,
+      "wanted": 1078,
+      "precision": 98.71,
+      "recall": 99.17,
+      "f1": 98.94
+     },
+     "snare": {
+      "found": 997,
+      "falseHits": 7,
+      "wanted": 1071,
+      "precision": 99.3,
+      "recall": 93.09,
+      "f1": 96.1
+     },
+     "cymbal": {
+      "found": 1413,
+      "falseHits": 31,
+      "wanted": 1490,
+      "precision": 97.85,
+      "recall": 94.83,
+      "f1": 96.32
+     },
+     "drumlessCalls": 1
+    },
+    "t7": {
+     "all": {
+      "found": 3561,
+      "falseHits": 162,
+      "wanted": 3639,
+      "precision": 95.65,
+      "recall": 97.86,
+      "f1": 96.74
+     },
+     "kick": {
+      "found": 1075,
+      "falseHits": 72,
+      "wanted": 1078,
+      "precision": 93.72,
+      "recall": 99.72,
+      "f1": 96.63
+     },
+     "snare": {
+      "found": 1037,
+      "falseHits": 30,
+      "wanted": 1071,
+      "precision": 97.19,
+      "recall": 96.83,
+      "f1": 97.01
+     },
+     "cymbal": {
+      "found": 1449,
+      "falseHits": 60,
+      "wanted": 1490,
+      "precision": 96.02,
+      "recall": 97.25,
+      "f1": 96.63
+     },
+     "drumlessCalls": 5
+    }
+   },
+   "paired ±50 ms": {
+    "strict - t6": {
+     "f1": 4.45,
+     "f1CI95": [
+      3.39,
+      5.53
+     ],
+     "falseHits": 10,
+     "falseHitsCI95": [
+      -13,
+      35
+     ]
+    },
+    "strict - t7": {
+     "f1": -0.44,
+     "f1CI95": [
+      -1.01,
+      0.15
+     ],
+     "falseHits": -104,
+     "falseHitsCI95": [
+      -140,
+      -71
+     ]
+    },
+    "mild - t6": {
+     "f1": 4.68,
+     "f1CI95": [
+      3.6,
+      5.79
+     ],
+     "falseHits": 11,
+     "falseHitsCI95": [
+      -12,
+      38
+     ]
+    },
+    "mild - t7": {
+     "f1": -0.21,
+     "f1CI95": [
+      -0.74,
+      0.33
+     ],
+     "falseHits": -103,
+     "falseHitsCI95": [
+      -140,
+      -70
+     ]
+    },
+    "retrained - t6": {
+     "f1": 5.19,
+     "f1CI95": [
+      4.07,
+      6.38
+     ],
+     "falseHits": 4,
+     "falseHitsCI95": [
+      -17,
+      28
+     ]
+    },
+    "retrained - t7": {
+     "f1": 0.3,
+     "f1CI95": [
+      -0.29,
+      0.89
+     ],
+     "falseHits": -110,
+     "falseHitsCI95": [
+      -147,
+      -76
+     ]
+    },
+    "t7 - t6": {
+     "f1": 4.89,
+     "f1CI95": [
+      3.75,
+      6.06
+     ],
+     "falseHits": 114,
+     "falseHitsCI95": [
+      72,
+      161
+     ]
+    }
+   },
+   "±25 ms": {
+    "t6": {
+     "all": {
+      "found": 3131,
+      "falseHits": 48,
+      "wanted": 3639,
+      "precision": 98.49,
+      "recall": 86.04,
+      "f1": 91.85
+     },
+     "kick": {
+      "found": 988,
+      "falseHits": 21,
+      "wanted": 1078,
+      "precision": 97.92,
+      "recall": 91.65,
+      "f1": 94.68
+     },
+     "snare": {
+      "found": 904,
+      "falseHits": 12,
+      "wanted": 1071,
+      "precision": 98.69,
+      "recall": 84.41,
+      "f1": 90.99
+     },
+     "cymbal": {
+      "found": 1239,
+      "falseHits": 15,
+      "wanted": 1490,
+      "precision": 98.8,
+      "recall": 83.15,
+      "f1": 90.31
+     },
+     "drumlessCalls": 12
+    },
+    "strict": {
+     "all": {
+      "found": 3433,
+      "falseHits": 58,
+      "wanted": 3639,
+      "precision": 98.34,
+      "recall": 94.34,
+      "f1": 96.3
+     },
+     "kick": {
+      "found": 1070,
+      "falseHits": 33,
+      "wanted": 1078,
+      "precision": 97.01,
+      "recall": 99.26,
+      "f1": 98.12
+     },
+     "snare": {
+      "found": 1011,
+      "falseHits": 10,
+      "wanted": 1071,
+      "precision": 99.02,
+      "recall": 94.4,
+      "f1": 96.65
+     },
+     "cymbal": {
+      "found": 1352,
+      "falseHits": 15,
+      "wanted": 1490,
+      "precision": 98.9,
+      "recall": 90.74,
+      "f1": 94.64
+     },
+     "drumlessCalls": 1
+    },
+    "mild": {
+     "all": {
+      "found": 3450,
+      "falseHits": 59,
+      "wanted": 3639,
+      "precision": 98.32,
+      "recall": 94.81,
+      "f1": 96.53
+     },
+     "kick": {
+      "found": 1070,
+      "falseHits": 33,
+      "wanted": 1078,
+      "precision": 97.01,
+      "recall": 99.26,
+      "f1": 98.12
+     },
+     "snare": {
+      "found": 1001,
+      "falseHits": 7,
+      "wanted": 1071,
+      "precision": 99.31,
+      "recall": 93.46,
+      "f1": 96.3
+     },
+     "cymbal": {
+      "found": 1379,
+      "falseHits": 19,
+      "wanted": 1490,
+      "precision": 98.64,
+      "recall": 92.55,
+      "f1": 95.5
+     },
+     "drumlessCalls": 1
+    },
+    "retrained": {
+     "all": {
+      "found": 3479,
+      "falseHits": 52,
+      "wanted": 3639,
+      "precision": 98.53,
+      "recall": 95.6,
+      "f1": 97.04
+     },
+     "kick": {
+      "found": 1069,
+      "falseHits": 14,
+      "wanted": 1078,
+      "precision": 98.71,
+      "recall": 99.17,
+      "f1": 98.94
+     },
+     "snare": {
+      "found": 997,
+      "falseHits": 7,
+      "wanted": 1071,
+      "precision": 99.3,
+      "recall": 93.09,
+      "f1": 96.1
+     },
+     "cymbal": {
+      "found": 1413,
+      "falseHits": 31,
+      "wanted": 1490,
+      "precision": 97.85,
+      "recall": 94.83,
+      "f1": 96.32
+     },
+     "drumlessCalls": 1
+    },
+    "t7": {
+     "all": {
+      "found": 3561,
+      "falseHits": 162,
+      "wanted": 3639,
+      "precision": 95.65,
+      "recall": 97.86,
+      "f1": 96.74
+     },
+     "kick": {
+      "found": 1075,
+      "falseHits": 72,
+      "wanted": 1078,
+      "precision": 93.72,
+      "recall": 99.72,
+      "f1": 96.63
+     },
+     "snare": {
+      "found": 1037,
+      "falseHits": 30,
+      "wanted": 1071,
+      "precision": 97.19,
+      "recall": 96.83,
+      "f1": 97.01
+     },
+     "cymbal": {
+      "found": 1449,
+      "falseHits": 60,
+      "wanted": 1490,
+      "precision": 96.02,
+      "recall": 97.25,
+      "f1": 96.63
+     },
+     "drumlessCalls": 5
+    }
+   },
+   "paired ±25 ms": {
+    "strict - t6": {
+     "f1": 4.45,
+     "f1CI95": [
+      3.39,
+      5.53
+     ],
+     "falseHits": 10,
+     "falseHitsCI95": [
+      -13,
+      35
+     ]
+    },
+    "strict - t7": {
+     "f1": -0.44,
+     "f1CI95": [
+      -1.01,
+      0.15
+     ],
+     "falseHits": -104,
+     "falseHitsCI95": [
+      -140,
+      -71
+     ]
+    },
+    "mild - t6": {
+     "f1": 4.68,
+     "f1CI95": [
+      3.6,
+      5.79
+     ],
+     "falseHits": 11,
+     "falseHitsCI95": [
+      -12,
+      38
+     ]
+    },
+    "mild - t7": {
+     "f1": -0.21,
+     "f1CI95": [
+      -0.74,
+      0.33
+     ],
+     "falseHits": -103,
+     "falseHitsCI95": [
+      -140,
+      -70
+     ]
+    },
+    "retrained - t6": {
+     "f1": 5.19,
+     "f1CI95": [
+      4.07,
+      6.38
+     ],
+     "falseHits": 4,
+     "falseHitsCI95": [
+      -17,
+      28
+     ]
+    },
+    "retrained - t7": {
+     "f1": 0.3,
+     "f1CI95": [
+      -0.29,
+      0.89
+     ],
+     "falseHits": -110,
+     "falseHitsCI95": [
+      -147,
+      -76
+     ]
+    },
+    "t7 - t6": {
+     "f1": 4.89,
+     "f1CI95": [
+      3.75,
+      6.06
+     ],
+     "falseHits": 114,
+     "falseHitsCI95": [
+      72,
+      161
+     ]
+    }
+   }
+  },
+  "mdb": {
+   "clips": 23,
+   "minutes": 21.81,
+   "±50 ms": {
+    "t6": {
+     "all": {
+      "found": 3209,
+      "falseHits": 1042,
+      "wanted": 7834,
+      "precision": 75.49,
+      "recall": 40.96,
+      "f1": 53.11
+     },
+     "kick": {
+      "found": 1157,
+      "falseHits": 643,
+      "wanted": 1539,
+      "precision": 64.28,
+      "recall": 75.18,
+      "f1": 69.3
+     },
+     "snare": {
+      "found": 586,
+      "falseHits": 183,
+      "wanted": 2654,
+      "precision": 76.2,
+      "recall": 22.08,
+      "f1": 34.24
+     },
+     "cymbal": {
+      "found": 1466,
+      "falseHits": 216,
+      "wanted": 3641,
+      "precision": 87.16,
+      "recall": 40.26,
+      "f1": 55.08
+     },
+     "drumlessCalls": 0
+    },
+    "strict": {
+     "all": {
+      "found": 4852,
+      "falseHits": 667,
+      "wanted": 7834,
+      "precision": 87.91,
+      "recall": 61.94,
+      "f1": 72.67
+     },
+     "kick": {
+      "found": 1274,
+      "falseHits": 387,
+      "wanted": 1539,
+      "precision": 76.7,
+      "recall": 82.78,
+      "f1": 79.63
+     },
+     "snare": {
+      "found": 865,
+      "falseHits": 34,
+      "wanted": 2654,
+      "precision": 96.22,
+      "recall": 32.59,
+      "f1": 48.69
+     },
+     "cymbal": {
+      "found": 2713,
+      "falseHits": 246,
+      "wanted": 3641,
+      "precision": 91.69,
+      "recall": 74.51,
+      "f1": 82.21
+     },
+     "drumlessCalls": 0
+    },
+    "mild": {
+     "all": {
+      "found": 4866,
+      "falseHits": 720,
+      "wanted": 7834,
+      "precision": 87.11,
+      "recall": 62.11,
+      "f1": 72.52
+     },
+     "kick": {
+      "found": 1269,
+      "falseHits": 379,
+      "wanted": 1539,
+      "precision": 77,
+      "recall": 82.46,
+      "f1": 79.64
+     },
+     "snare": {
+      "found": 727,
+      "falseHits": 25,
+      "wanted": 2654,
+      "precision": 96.68,
+      "recall": 27.39,
+      "f1": 42.69
+     },
+     "cymbal": {
+      "found": 2870,
+      "falseHits": 316,
+      "wanted": 3641,
+      "precision": 90.08,
+      "recall": 78.82,
+      "f1": 84.08
+     },
+     "drumlessCalls": 0
+    },
+    "retrained": {
+     "all": {
+      "found": 5093,
+      "falseHits": 674,
+      "wanted": 7834,
+      "precision": 88.31,
+      "recall": 65.01,
+      "f1": 74.89
+     },
+     "kick": {
+      "found": 1277,
+      "falseHits": 380,
+      "wanted": 1539,
+      "precision": 77.07,
+      "recall": 82.98,
+      "f1": 79.91
+     },
+     "snare": {
+      "found": 1068,
+      "falseHits": 61,
+      "wanted": 2654,
+      "precision": 94.6,
+      "recall": 40.24,
+      "f1": 56.46
+     },
+     "cymbal": {
+      "found": 2748,
+      "falseHits": 233,
+      "wanted": 3641,
+      "precision": 92.18,
+      "recall": 75.47,
+      "f1": 83
+     },
+     "drumlessCalls": 0
+    },
+    "t7": {
+     "all": {
+      "found": 5883,
+      "falseHits": 1703,
+      "wanted": 7834,
+      "precision": 77.55,
+      "recall": 75.1,
+      "f1": 76.3
+     },
+     "kick": {
+      "found": 1389,
+      "falseHits": 858,
+      "wanted": 1539,
+      "precision": 61.82,
+      "recall": 90.25,
+      "f1": 73.38
+     },
+     "snare": {
+      "found": 1386,
+      "falseHits": 202,
+      "wanted": 2654,
+      "precision": 87.28,
+      "recall": 52.22,
+      "f1": 65.35
+     },
+     "cymbal": {
+      "found": 3108,
+      "falseHits": 643,
+      "wanted": 3641,
+      "precision": 82.86,
+      "recall": 85.36,
+      "f1": 84.09
+     },
+     "drumlessCalls": 0
+    }
+   },
+   "paired ±50 ms": {
+    "strict - t6": {
+     "f1": 19.56,
+     "f1CI95": [
+      15.99,
+      23.53
+     ],
+     "falseHits": -375,
+     "falseHitsCI95": [
+      -671,
+      -100
+     ]
+    },
+    "strict - t7": {
+     "f1": -3.63,
+     "f1CI95": [
+      -6.94,
+      -0.85
+     ],
+     "falseHits": -1036,
+     "falseHitsCI95": [
+      -1505,
+      -646
+     ]
+    },
+    "mild - t6": {
+     "f1": 19.41,
+     "f1CI95": [
+      15.89,
+      23.23
+     ],
+     "falseHits": -322,
+     "falseHitsCI95": [
+      -616,
+      -40
+     ]
+    },
+    "mild - t7": {
+     "f1": -3.78,
+     "f1CI95": [
+      -7.33,
+      -0.7
+     ],
+     "falseHits": -983,
+     "falseHitsCI95": [
+      -1445,
+      -600
+     ]
+    },
+    "retrained - t6": {
+     "f1": 21.78,
+     "f1CI95": [
+      17.89,
+      25.83
+     ],
+     "falseHits": -368,
+     "falseHitsCI95": [
+      -722,
+      -73
+     ]
+    },
+    "retrained - t7": {
+     "f1": -1.41,
+     "f1CI95": [
+      -4.77,
+      1.16
+     ],
+     "falseHits": -1029,
+     "falseHitsCI95": [
+      -1514,
+      -613
+     ]
+    },
+    "t7 - t6": {
+     "f1": 23.19,
+     "f1CI95": [
+      17.99,
+      29.43
+     ],
+     "falseHits": 661,
+     "falseHitsCI95": [
+      325,
+      1019
+     ]
+    }
+   },
+   "betterF1ThanT6": {
+    "strict": 21,
+    "mild": 20,
+    "retrained": 21,
+    "t7": 20
+   },
+   "±25 ms": {
+    "t6": {
+     "all": {
+      "found": 3136,
+      "falseHits": 1115,
+      "wanted": 7834,
+      "precision": 73.77,
+      "recall": 40.03,
+      "f1": 51.9
+     },
+     "kick": {
+      "found": 1137,
+      "falseHits": 663,
+      "wanted": 1539,
+      "precision": 63.17,
+      "recall": 73.88,
+      "f1": 68.1
+     },
+     "snare": {
+      "found": 571,
+      "falseHits": 198,
+      "wanted": 2654,
+      "precision": 74.25,
+      "recall": 21.51,
+      "f1": 33.36
+     },
+     "cymbal": {
+      "found": 1428,
+      "falseHits": 254,
+      "wanted": 3641,
+      "precision": 84.9,
+      "recall": 39.22,
+      "f1": 53.65
+     },
+     "drumlessCalls": 0
+    },
+    "strict": {
+     "all": {
+      "found": 4728,
+      "falseHits": 791,
+      "wanted": 7834,
+      "precision": 85.67,
+      "recall": 60.35,
+      "f1": 70.82
+     },
+     "kick": {
+      "found": 1256,
+      "falseHits": 405,
+      "wanted": 1539,
+      "precision": 75.62,
+      "recall": 81.61,
+      "f1": 78.5
+     },
+     "snare": {
+      "found": 859,
+      "falseHits": 40,
+      "wanted": 2654,
+      "precision": 95.55,
+      "recall": 32.37,
+      "f1": 48.35
+     },
+     "cymbal": {
+      "found": 2613,
+      "falseHits": 346,
+      "wanted": 3641,
+      "precision": 88.31,
+      "recall": 71.77,
+      "f1": 79.18
+     },
+     "drumlessCalls": 0
+    },
+    "mild": {
+     "all": {
+      "found": 4739,
+      "falseHits": 847,
+      "wanted": 7834,
+      "precision": 84.84,
+      "recall": 60.49,
+      "f1": 70.63
+     },
+     "kick": {
+      "found": 1251,
+      "falseHits": 397,
+      "wanted": 1539,
+      "precision": 75.91,
+      "recall": 81.29,
+      "f1": 78.51
+     },
+     "snare": {
+      "found": 724,
+      "falseHits": 28,
+      "wanted": 2654,
+      "precision": 96.28,
+      "recall": 27.28,
+      "f1": 42.51
+     },
+     "cymbal": {
+      "found": 2764,
+      "falseHits": 422,
+      "wanted": 3641,
+      "precision": 86.75,
+      "recall": 75.91,
+      "f1": 80.97
+     },
+     "drumlessCalls": 0
+    },
+    "retrained": {
+     "all": {
+      "found": 4953,
+      "falseHits": 814,
+      "wanted": 7834,
+      "precision": 85.89,
+      "recall": 63.22,
+      "f1": 72.83
+     },
+     "kick": {
+      "found": 1255,
+      "falseHits": 402,
+      "wanted": 1539,
+      "precision": 75.74,
+      "recall": 81.55,
+      "f1": 78.54
+     },
+     "snare": {
+      "found": 1055,
+      "falseHits": 74,
+      "wanted": 2654,
+      "precision": 93.45,
+      "recall": 39.75,
+      "f1": 55.78
+     },
+     "cymbal": {
+      "found": 2643,
+      "falseHits": 338,
+      "wanted": 3641,
+      "precision": 88.66,
+      "recall": 72.59,
+      "f1": 79.82
+     },
+     "drumlessCalls": 0
+    },
+    "t7": {
+     "all": {
+      "found": 5688,
+      "falseHits": 1898,
+      "wanted": 7834,
+      "precision": 74.98,
+      "recall": 72.61,
+      "f1": 73.77
+     },
+     "kick": {
+      "found": 1359,
+      "falseHits": 888,
+      "wanted": 1539,
+      "precision": 60.48,
+      "recall": 88.3,
+      "f1": 71.79
+     },
+     "snare": {
+      "found": 1366,
+      "falseHits": 222,
+      "wanted": 2654,
+      "precision": 86.02,
+      "recall": 51.47,
+      "f1": 64.4
+     },
+     "cymbal": {
+      "found": 2963,
+      "falseHits": 788,
+      "wanted": 3641,
+      "precision": 78.99,
+      "recall": 81.38,
+      "f1": 80.17
+     },
+     "drumlessCalls": 0
+    }
+   },
+   "paired ±25 ms": {
+    "strict - t6": {
+     "f1": 18.92,
+     "f1CI95": [
+      15.68,
+      22.73
+     ],
+     "falseHits": -324,
+     "falseHitsCI95": [
+      -610,
+      -54
+     ]
+    },
+    "strict - t7": {
+     "f1": -2.95,
+     "f1CI95": [
+      -6.26,
+      -0.17
+     ],
+     "falseHits": -1107,
+     "falseHitsCI95": [
+      -1621,
+      -685
+     ]
+    },
+    "mild - t6": {
+     "f1": 18.73,
+     "f1CI95": [
+      15.61,
+      22.27
+     ],
+     "falseHits": -268,
+     "falseHitsCI95": [
+      -556,
+      4
+     ]
+    },
+    "mild - t7": {
+     "f1": -3.14,
+     "f1CI95": [
+      -6.7,
+      -0.06
+     ],
+     "falseHits": -1051,
+     "falseHitsCI95": [
+      -1561,
+      -638
+     ]
+    },
+    "retrained - t6": {
+     "f1": 20.93,
+     "f1CI95": [
+      17.22,
+      24.97
+     ],
+     "falseHits": -301,
+     "falseHitsCI95": [
+      -660,
+      2
+     ]
+    },
+    "retrained - t7": {
+     "f1": -0.94,
+     "f1CI95": [
+      -4.29,
+      1.55
+     ],
+     "falseHits": -1084,
+     "falseHitsCI95": [
+      -1619,
+      -636
+     ]
+    },
+    "t7 - t6": {
+     "f1": 21.87,
+     "f1CI95": [
+      16.88,
+      28.03
+     ],
+     "falseHits": 783,
+     "falseHitsCI95": [
+      363,
+      1271
+     ]
+    }
+   }
+  },
+  "control-old": {
+   "clips": 256,
+   "minutes": 35.01,
+   "±50 ms": {
+    "t6": {
+     "all": {
+      "found": 3909,
+      "falseHits": 87,
+      "wanted": 4593,
+      "precision": 97.82,
+      "recall": 85.11,
+      "f1": 91.02
+     },
+     "kick": {
+      "found": 1273,
+      "falseHits": 25,
+      "wanted": 1417,
+      "precision": 98.07,
+      "recall": 89.84,
+      "f1": 93.78
+     },
+     "snare": {
+      "found": 1156,
+      "falseHits": 14,
+      "wanted": 1420,
+      "precision": 98.8,
+      "recall": 81.41,
+      "f1": 89.27
+     },
+     "cymbal": {
+      "found": 1480,
+      "falseHits": 48,
+      "wanted": 1756,
+      "precision": 96.86,
+      "recall": 84.28,
+      "f1": 90.13
+     },
+     "drumlessCalls": 7
+    },
+    "strict": {
+     "all": {
+      "found": 4286,
+      "falseHits": 70,
+      "wanted": 4593,
+      "precision": 98.39,
+      "recall": 93.32,
+      "f1": 95.79
+     },
+     "kick": {
+      "found": 1394,
+      "falseHits": 32,
+      "wanted": 1417,
+      "precision": 97.76,
+      "recall": 98.38,
+      "f1": 98.07
+     },
+     "snare": {
+      "found": 1323,
+      "falseHits": 11,
+      "wanted": 1420,
+      "precision": 99.18,
+      "recall": 93.17,
+      "f1": 96.08
+     },
+     "cymbal": {
+      "found": 1569,
+      "falseHits": 27,
+      "wanted": 1756,
+      "precision": 98.31,
+      "recall": 89.35,
+      "f1": 93.62
+     },
+     "drumlessCalls": 1
+    },
+    "mild": {
+     "all": {
+      "found": 4311,
+      "falseHits": 79,
+      "wanted": 4593,
+      "precision": 98.2,
+      "recall": 93.86,
+      "f1": 95.98
+     },
+     "kick": {
+      "found": 1394,
+      "falseHits": 31,
+      "wanted": 1417,
+      "precision": 97.82,
+      "recall": 98.38,
+      "f1": 98.1
+     },
+     "snare": {
+      "found": 1302,
+      "falseHits": 10,
+      "wanted": 1420,
+      "precision": 99.24,
+      "recall": 91.69,
+      "f1": 95.31
+     },
+     "cymbal": {
+      "found": 1615,
+      "falseHits": 38,
+      "wanted": 1756,
+      "precision": 97.7,
+      "recall": 91.97,
+      "f1": 94.75
+     },
+     "drumlessCalls": 1
+    },
+    "retrained": {
+     "all": {
+      "found": 4331,
+      "falseHits": 92,
+      "wanted": 4593,
+      "precision": 97.92,
+      "recall": 94.3,
+      "f1": 96.07
+     },
+     "kick": {
+      "found": 1386,
+      "falseHits": 24,
+      "wanted": 1417,
+      "precision": 98.3,
+      "recall": 97.81,
+      "f1": 98.05
+     },
+     "snare": {
+      "found": 1291,
+      "falseHits": 14,
+      "wanted": 1420,
+      "precision": 98.93,
+      "recall": 90.92,
+      "f1": 94.75
+     },
+     "cymbal": {
+      "found": 1654,
+      "falseHits": 54,
+      "wanted": 1756,
+      "precision": 96.84,
+      "recall": 94.19,
+      "f1": 95.5
+     },
+     "drumlessCalls": 1
+    },
+    "t7": {
+     "all": {
+      "found": 4482,
+      "falseHits": 293,
+      "wanted": 4593,
+      "precision": 93.86,
+      "recall": 97.58,
+      "f1": 95.69
+     },
+     "kick": {
+      "found": 1406,
+      "falseHits": 107,
+      "wanted": 1417,
+      "precision": 92.93,
+      "recall": 99.22,
+      "f1": 95.97
+     },
+     "snare": {
+      "found": 1372,
+      "falseHits": 58,
+      "wanted": 1420,
+      "precision": 95.94,
+      "recall": 96.62,
+      "f1": 96.28
+     },
+     "cymbal": {
+      "found": 1704,
+      "falseHits": 128,
+      "wanted": 1756,
+      "precision": 93.01,
+      "recall": 97.04,
+      "f1": 94.98
+     },
+     "drumlessCalls": 1
+    }
+   },
+   "paired ±50 ms": {
+    "strict - t6": {
+     "f1": 4.77,
+     "f1CI95": [
+      3.8,
+      5.76
+     ],
+     "falseHits": -17,
+     "falseHitsCI95": [
+      -45,
+      11
+     ]
+    },
+    "strict - t7": {
+     "f1": 0.1,
+     "f1CI95": [
+      -0.5,
+      0.72
+     ],
+     "falseHits": -223,
+     "falseHitsCI95": [
+      -273,
+      -176
+     ]
+    },
+    "mild - t6": {
+     "f1": 4.96,
+     "f1CI95": [
+      4.03,
+      5.92
+     ],
+     "falseHits": -8,
+     "falseHitsCI95": [
+      -36,
+      21
+     ]
+    },
+    "mild - t7": {
+     "f1": 0.29,
+     "f1CI95": [
+      -0.23,
+      0.85
+     ],
+     "falseHits": -214,
+     "falseHitsCI95": [
+      -262,
+      -169
+     ]
+    },
+    "retrained - t6": {
+     "f1": 5.05,
+     "f1CI95": [
+      4.13,
+      6.02
+     ],
+     "falseHits": 5,
+     "falseHitsCI95": [
+      -21,
+      31
+     ]
+    },
+    "retrained - t7": {
+     "f1": 0.38,
+     "f1CI95": [
+      -0.21,
+      0.98
+     ],
+     "falseHits": -201,
+     "falseHitsCI95": [
+      -247,
+      -157
+     ]
+    },
+    "t7 - t6": {
+     "f1": 4.67,
+     "f1CI95": [
+      3.67,
+      5.67
+     ],
+     "falseHits": 206,
+     "falseHitsCI95": [
+      156,
+      260
+     ]
+    }
+   },
+   "±25 ms": {
+    "t6": {
+     "all": {
+      "found": 3909,
+      "falseHits": 87,
+      "wanted": 4593,
+      "precision": 97.82,
+      "recall": 85.11,
+      "f1": 91.02
+     },
+     "kick": {
+      "found": 1273,
+      "falseHits": 25,
+      "wanted": 1417,
+      "precision": 98.07,
+      "recall": 89.84,
+      "f1": 93.78
+     },
+     "snare": {
+      "found": 1156,
+      "falseHits": 14,
+      "wanted": 1420,
+      "precision": 98.8,
+      "recall": 81.41,
+      "f1": 89.27
+     },
+     "cymbal": {
+      "found": 1480,
+      "falseHits": 48,
+      "wanted": 1756,
+      "precision": 96.86,
+      "recall": 84.28,
+      "f1": 90.13
+     },
+     "drumlessCalls": 7
+    },
+    "strict": {
+     "all": {
+      "found": 4286,
+      "falseHits": 70,
+      "wanted": 4593,
+      "precision": 98.39,
+      "recall": 93.32,
+      "f1": 95.79
+     },
+     "kick": {
+      "found": 1394,
+      "falseHits": 32,
+      "wanted": 1417,
+      "precision": 97.76,
+      "recall": 98.38,
+      "f1": 98.07
+     },
+     "snare": {
+      "found": 1323,
+      "falseHits": 11,
+      "wanted": 1420,
+      "precision": 99.18,
+      "recall": 93.17,
+      "f1": 96.08
+     },
+     "cymbal": {
+      "found": 1569,
+      "falseHits": 27,
+      "wanted": 1756,
+      "precision": 98.31,
+      "recall": 89.35,
+      "f1": 93.62
+     },
+     "drumlessCalls": 1
+    },
+    "mild": {
+     "all": {
+      "found": 4311,
+      "falseHits": 79,
+      "wanted": 4593,
+      "precision": 98.2,
+      "recall": 93.86,
+      "f1": 95.98
+     },
+     "kick": {
+      "found": 1394,
+      "falseHits": 31,
+      "wanted": 1417,
+      "precision": 97.82,
+      "recall": 98.38,
+      "f1": 98.1
+     },
+     "snare": {
+      "found": 1302,
+      "falseHits": 10,
+      "wanted": 1420,
+      "precision": 99.24,
+      "recall": 91.69,
+      "f1": 95.31
+     },
+     "cymbal": {
+      "found": 1615,
+      "falseHits": 38,
+      "wanted": 1756,
+      "precision": 97.7,
+      "recall": 91.97,
+      "f1": 94.75
+     },
+     "drumlessCalls": 1
+    },
+    "retrained": {
+     "all": {
+      "found": 4331,
+      "falseHits": 92,
+      "wanted": 4593,
+      "precision": 97.92,
+      "recall": 94.3,
+      "f1": 96.07
+     },
+     "kick": {
+      "found": 1386,
+      "falseHits": 24,
+      "wanted": 1417,
+      "precision": 98.3,
+      "recall": 97.81,
+      "f1": 98.05
+     },
+     "snare": {
+      "found": 1291,
+      "falseHits": 14,
+      "wanted": 1420,
+      "precision": 98.93,
+      "recall": 90.92,
+      "f1": 94.75
+     },
+     "cymbal": {
+      "found": 1654,
+      "falseHits": 54,
+      "wanted": 1756,
+      "precision": 96.84,
+      "recall": 94.19,
+      "f1": 95.5
+     },
+     "drumlessCalls": 1
+    },
+    "t7": {
+     "all": {
+      "found": 4482,
+      "falseHits": 293,
+      "wanted": 4593,
+      "precision": 93.86,
+      "recall": 97.58,
+      "f1": 95.69
+     },
+     "kick": {
+      "found": 1406,
+      "falseHits": 107,
+      "wanted": 1417,
+      "precision": 92.93,
+      "recall": 99.22,
+      "f1": 95.97
+     },
+     "snare": {
+      "found": 1372,
+      "falseHits": 58,
+      "wanted": 1420,
+      "precision": 95.94,
+      "recall": 96.62,
+      "f1": 96.28
+     },
+     "cymbal": {
+      "found": 1704,
+      "falseHits": 128,
+      "wanted": 1756,
+      "precision": 93.01,
+      "recall": 97.04,
+      "f1": 94.98
+     },
+     "drumlessCalls": 1
+    }
+   },
+   "paired ±25 ms": {
+    "strict - t6": {
+     "f1": 4.77,
+     "f1CI95": [
+      3.8,
+      5.76
+     ],
+     "falseHits": -17,
+     "falseHitsCI95": [
+      -45,
+      11
+     ]
+    },
+    "strict - t7": {
+     "f1": 0.1,
+     "f1CI95": [
+      -0.5,
+      0.72
+     ],
+     "falseHits": -223,
+     "falseHitsCI95": [
+      -273,
+      -176
+     ]
+    },
+    "mild - t6": {
+     "f1": 4.96,
+     "f1CI95": [
+      4.03,
+      5.92
+     ],
+     "falseHits": -8,
+     "falseHitsCI95": [
+      -36,
+      21
+     ]
+    },
+    "mild - t7": {
+     "f1": 0.29,
+     "f1CI95": [
+      -0.23,
+      0.85
+     ],
+     "falseHits": -214,
+     "falseHitsCI95": [
+      -262,
+      -169
+     ]
+    },
+    "retrained - t6": {
+     "f1": 5.05,
+     "f1CI95": [
+      4.13,
+      6.02
+     ],
+     "falseHits": 5,
+     "falseHitsCI95": [
+      -21,
+      31
+     ]
+    },
+    "retrained - t7": {
+     "f1": 0.38,
+     "f1CI95": [
+      -0.21,
+      0.98
+     ],
+     "falseHits": -201,
+     "falseHitsCI95": [
+      -247,
+      -157
+     ]
+    },
+    "t7 - t6": {
+     "f1": 4.67,
+     "f1CI95": [
+      3.67,
+      5.67
+     ],
+     "falseHits": 206,
+     "falseHitsCI95": [
+      156,
+      260
+     ]
+    }
+   }
+  },
+  "neuro": {
+   "clips": 2,
+   "minutes": 3.63,
+   "±50 ms": {
+    "t6": {
+     "all": {
+      "found": 964,
+      "falseHits": 130,
+      "wanted": 2331,
+      "precision": 88.12,
+      "recall": 41.36,
+      "f1": 56.29
+     },
+     "kick": {
+      "found": 400,
+      "falseHits": 33,
+      "wanted": 428,
+      "precision": 92.38,
+      "recall": 93.46,
+      "f1": 92.92
+     },
+     "snare": {
+      "found": 174,
+      "falseHits": 49,
+      "wanted": 631,
+      "precision": 78.03,
+      "recall": 27.58,
+      "f1": 40.75
+     },
+     "cymbal": {
+      "found": 390,
+      "falseHits": 48,
+      "wanted": 1272,
+      "precision": 89.04,
+      "recall": 30.66,
+      "f1": 45.61
+     },
+     "drumlessCalls": 0
+    },
+    "strict": {
+     "all": {
+      "found": 1962,
+      "falseHits": 30,
+      "wanted": 2331,
+      "precision": 98.49,
+      "recall": 84.17,
+      "f1": 90.77
+     },
+     "kick": {
+      "found": 428,
+      "falseHits": 11,
+      "wanted": 428,
+      "precision": 97.49,
+      "recall": 100,
+      "f1": 98.73
+     },
+     "snare": {
+      "found": 377,
+      "falseHits": 11,
+      "wanted": 631,
+      "precision": 97.16,
+      "recall": 59.75,
+      "f1": 73.99
+     },
+     "cymbal": {
+      "found": 1157,
+      "falseHits": 8,
+      "wanted": 1272,
+      "precision": 99.31,
+      "recall": 90.96,
+      "f1": 94.95
+     },
+     "drumlessCalls": 0
+    },
+    "mild": {
+     "all": {
+      "found": 1975,
+      "falseHits": 33,
+      "wanted": 2331,
+      "precision": 98.36,
+      "recall": 84.73,
+      "f1": 91.03
+     },
+     "kick": {
+      "found": 428,
+      "falseHits": 11,
+      "wanted": 428,
+      "precision": 97.49,
+      "recall": 100,
+      "f1": 98.73
+     },
+     "snare": {
+      "found": 361,
+      "falseHits": 7,
+      "wanted": 631,
+      "precision": 98.1,
+      "recall": 57.21,
+      "f1": 72.27
+     },
+     "cymbal": {
+      "found": 1186,
+      "falseHits": 15,
+      "wanted": 1272,
+      "precision": 98.75,
+      "recall": 93.24,
+      "f1": 95.92
+     },
+     "drumlessCalls": 0
+    },
+    "retrained": {
+     "all": {
+      "found": 2028,
+      "falseHits": 26,
+      "wanted": 2331,
+      "precision": 98.73,
+      "recall": 87,
+      "f1": 92.5
+     },
+     "kick": {
+      "found": 427,
+      "falseHits": 13,
+      "wanted": 428,
+      "precision": 97.05,
+      "recall": 99.77,
+      "f1": 98.39
+     },
+     "snare": {
+      "found": 392,
+      "falseHits": 6,
+      "wanted": 631,
+      "precision": 98.49,
+      "recall": 62.12,
+      "f1": 76.19
+     },
+     "cymbal": {
+      "found": 1209,
+      "falseHits": 7,
+      "wanted": 1272,
+      "precision": 99.42,
+      "recall": 95.05,
+      "f1": 97.19
+     },
+     "drumlessCalls": 0
+    },
+    "t7": {
+     "all": {
+      "found": 2132,
+      "falseHits": 169,
+      "wanted": 2331,
+      "precision": 92.66,
+      "recall": 91.46,
+      "f1": 92.06
+     },
+     "kick": {
+      "found": 428,
+      "falseHits": 29,
+      "wanted": 428,
+      "precision": 93.65,
+      "recall": 100,
+      "f1": 96.72
+     },
+     "snare": {
+      "found": 463,
+      "falseHits": 103,
+      "wanted": 631,
+      "precision": 81.8,
+      "recall": 73.38,
+      "f1": 77.36
+     },
+     "cymbal": {
+      "found": 1241,
+      "falseHits": 37,
+      "wanted": 1272,
+      "precision": 97.1,
+      "recall": 97.56,
+      "f1": 97.33
+     },
+     "drumlessCalls": 0
+    }
+   },
+   "paired ±50 ms": {
+    "strict - t6": {
+     "f1": 34.48,
+     "f1CI95": [
+      28.92,
+      40.68
+     ],
+     "falseHits": -100,
+     "falseHitsCI95": [
+      -102,
+      -98
+     ]
+    },
+    "strict - t7": {
+     "f1": -1.29,
+     "f1CI95": [
+      -1.42,
+      -1.15
+     ],
+     "falseHits": -139,
+     "falseHitsCI95": [
+      -166,
+      -112
+     ]
+    },
+    "mild - t6": {
+     "f1": 34.74,
+     "f1CI95": [
+      29.46,
+      40.65
+     ],
+     "falseHits": -97,
+     "falseHitsCI95": [
+      -98,
+      -96
+     ]
+    },
+    "mild - t7": {
+     "f1": -1.03,
+     "f1CI95": [
+      -1.18,
+      -0.88
+     ],
+     "falseHits": -136,
+     "falseHitsCI95": [
+      -166,
+      -106
+     ]
+    },
+    "retrained - t6": {
+     "f1": 36.21,
+     "f1CI95": [
+      30.96,
+      42.08
+     ],
+     "falseHits": -104,
+     "falseHitsCI95": [
+      -106,
+      -102
+     ]
+    },
+    "retrained - t7": {
+     "f1": 0.44,
+     "f1CI95": [
+      0.25,
+      0.62
+     ],
+     "falseHits": -143,
+     "falseHitsCI95": [
+      -170,
+      -116
+     ]
+    },
+    "t7 - t6": {
+     "f1": 35.77,
+     "f1CI95": [
+      30.34,
+      41.83
+     ],
+     "falseHits": 39,
+     "falseHitsCI95": [
+      10,
+      68
+     ]
+    }
+   },
+   "±25 ms": {
+    "t6": {
+     "all": {
+      "found": 958,
+      "falseHits": 136,
+      "wanted": 2331,
+      "precision": 87.57,
+      "recall": 41.1,
+      "f1": 55.94
+     },
+     "kick": {
+      "found": 399,
+      "falseHits": 34,
+      "wanted": 428,
+      "precision": 92.15,
+      "recall": 93.22,
+      "f1": 92.68
+     },
+     "snare": {
+      "found": 169,
+      "falseHits": 54,
+      "wanted": 631,
+      "precision": 75.78,
+      "recall": 26.78,
+      "f1": 39.58
+     },
+     "cymbal": {
+      "found": 390,
+      "falseHits": 48,
+      "wanted": 1272,
+      "precision": 89.04,
+      "recall": 30.66,
+      "f1": 45.61
+     },
+     "drumlessCalls": 0
+    },
+    "strict": {
+     "all": {
+      "found": 1961,
+      "falseHits": 31,
+      "wanted": 2331,
+      "precision": 98.44,
+      "recall": 84.13,
+      "f1": 90.72
+     },
+     "kick": {
+      "found": 428,
+      "falseHits": 11,
+      "wanted": 428,
+      "precision": 97.49,
+      "recall": 100,
+      "f1": 98.73
+     },
+     "snare": {
+      "found": 377,
+      "falseHits": 11,
+      "wanted": 631,
+      "precision": 97.16,
+      "recall": 59.75,
+      "f1": 73.99
+     },
+     "cymbal": {
+      "found": 1156,
+      "falseHits": 9,
+      "wanted": 1272,
+      "precision": 99.23,
+      "recall": 90.88,
+      "f1": 94.87
+     },
+     "drumlessCalls": 0
+    },
+    "mild": {
+     "all": {
+      "found": 1974,
+      "falseHits": 34,
+      "wanted": 2331,
+      "precision": 98.31,
+      "recall": 84.68,
+      "f1": 90.99
+     },
+     "kick": {
+      "found": 428,
+      "falseHits": 11,
+      "wanted": 428,
+      "precision": 97.49,
+      "recall": 100,
+      "f1": 98.73
+     },
+     "snare": {
+      "found": 361,
+      "falseHits": 7,
+      "wanted": 631,
+      "precision": 98.1,
+      "recall": 57.21,
+      "f1": 72.27
+     },
+     "cymbal": {
+      "found": 1185,
+      "falseHits": 16,
+      "wanted": 1272,
+      "precision": 98.67,
+      "recall": 93.16,
+      "f1": 95.84
+     },
+     "drumlessCalls": 0
+    },
+    "retrained": {
+     "all": {
+      "found": 2027,
+      "falseHits": 27,
+      "wanted": 2331,
+      "precision": 98.69,
+      "recall": 86.96,
+      "f1": 92.45
+     },
+     "kick": {
+      "found": 427,
+      "falseHits": 13,
+      "wanted": 428,
+      "precision": 97.05,
+      "recall": 99.77,
+      "f1": 98.39
+     },
+     "snare": {
+      "found": 392,
+      "falseHits": 6,
+      "wanted": 631,
+      "precision": 98.49,
+      "recall": 62.12,
+      "f1": 76.19
+     },
+     "cymbal": {
+      "found": 1208,
+      "falseHits": 8,
+      "wanted": 1272,
+      "precision": 99.34,
+      "recall": 94.97,
+      "f1": 97.11
+     },
+     "drumlessCalls": 0
+    },
+    "t7": {
+     "all": {
+      "found": 2131,
+      "falseHits": 170,
+      "wanted": 2331,
+      "precision": 92.61,
+      "recall": 91.42,
+      "f1": 92.01
+     },
+     "kick": {
+      "found": 428,
+      "falseHits": 29,
+      "wanted": 428,
+      "precision": 93.65,
+      "recall": 100,
+      "f1": 96.72
+     },
+     "snare": {
+      "found": 463,
+      "falseHits": 103,
+      "wanted": 631,
+      "precision": 81.8,
+      "recall": 73.38,
+      "f1": 77.36
+     },
+     "cymbal": {
+      "found": 1240,
+      "falseHits": 38,
+      "wanted": 1272,
+      "precision": 97.03,
+      "recall": 97.48,
+      "f1": 97.25
+     },
+     "drumlessCalls": 0
+    }
+   },
+   "paired ±25 ms": {
+    "strict - t6": {
+     "f1": 34.78,
+     "f1CI95": [
+      29.27,
+      40.93
+     ],
+     "falseHits": -105,
+     "falseHitsCI95": [
+      -106,
+      -104
+     ]
+    },
+    "strict - t7": {
+     "f1": -1.29,
+     "f1CI95": [
+      -1.43,
+      -1.15
+     ],
+     "falseHits": -139,
+     "falseHitsCI95": [
+      -166,
+      -112
+     ]
+    },
+    "mild - t6": {
+     "f1": 35.05,
+     "f1CI95": [
+      29.81,
+      40.9
+     ],
+     "falseHits": -102,
+     "falseHitsCI95": [
+      -104,
+      -100
+     ]
+    },
+    "mild - t7": {
+     "f1": -1.02,
+     "f1CI95": [
+      -1.18,
+      -0.88
+     ],
+     "falseHits": -136,
+     "falseHitsCI95": [
+      -166,
+      -106
+     ]
+    },
+    "retrained - t6": {
+     "f1": 36.51,
+     "f1CI95": [
+      31.31,
+      42.33
+     ],
+     "falseHits": -109,
+     "falseHitsCI95": [
+      -110,
+      -108
+     ]
+    },
+    "retrained - t7": {
+     "f1": 0.44,
+     "f1CI95": [
+      0.25,
+      0.61
+     ],
+     "falseHits": -143,
+     "falseHitsCI95": [
+      -170,
+      -116
+     ]
+    },
+    "t7 - t6": {
+     "f1": 36.07,
+     "f1CI95": [
+      30.7,
+      42.08
+     ],
+     "falseHits": 34,
+     "falseHitsCI95": [
+      6,
+      62
+     ]
+    }
+   }
+  },
+  "egmd": {
+   "clips": 60,
+   "minutes": 33.72,
+   "±50 ms": {
+    "t6": {
+     "all": {
+      "found": 6759,
+      "falseHits": 1486,
+      "wanted": 13808,
+      "precision": 81.98,
+      "recall": 48.95,
+      "f1": 61.3
+     },
+     "kick": {
+      "found": 1832,
+      "falseHits": 454,
+      "wanted": 2978,
+      "precision": 80.14,
+      "recall": 61.52,
+      "f1": 69.6
+     },
+     "snare": {
+      "found": 1600,
+      "falseHits": 447,
+      "wanted": 3449,
+      "precision": 78.16,
+      "recall": 46.39,
+      "f1": 58.22
+     },
+     "cymbal": {
+      "found": 3327,
+      "falseHits": 585,
+      "wanted": 7381,
+      "precision": 85.05,
+      "recall": 45.08,
+      "f1": 58.92
+     },
+     "drumlessCalls": 0
+    },
+    "strict": {
+     "all": {
+      "found": 7461,
+      "falseHits": 942,
+      "wanted": 13808,
+      "precision": 88.79,
+      "recall": 54.03,
+      "f1": 67.18
+     },
+     "kick": {
+      "found": 2233,
+      "falseHits": 290,
+      "wanted": 2978,
+      "precision": 88.51,
+      "recall": 74.98,
+      "f1": 81.19
+     },
+     "snare": {
+      "found": 1643,
+      "falseHits": 147,
+      "wanted": 3449,
+      "precision": 91.79,
+      "recall": 47.64,
+      "f1": 62.72
+     },
+     "cymbal": {
+      "found": 3585,
+      "falseHits": 505,
+      "wanted": 7381,
+      "precision": 87.65,
+      "recall": 48.57,
+      "f1": 62.51
+     },
+     "drumlessCalls": 0
+    },
+    "mild": {
+     "all": {
+      "found": 8002,
+      "falseHits": 1057,
+      "wanted": 13808,
+      "precision": 88.33,
+      "recall": 57.95,
+      "f1": 69.99
+     },
+     "kick": {
+      "found": 2228,
+      "falseHits": 286,
+      "wanted": 2978,
+      "precision": 88.62,
+      "recall": 74.82,
+      "f1": 81.14
+     },
+     "snare": {
+      "found": 1366,
+      "falseHits": 122,
+      "wanted": 3449,
+      "precision": 91.8,
+      "recall": 39.61,
+      "f1": 55.34
+     },
+     "cymbal": {
+      "found": 4408,
+      "falseHits": 649,
+      "wanted": 7381,
+      "precision": 87.17,
+      "recall": 59.72,
+      "f1": 70.88
+     },
+     "drumlessCalls": 0
+    },
+    "retrained": {
+     "all": {
+      "found": 8847,
+      "falseHits": 1191,
+      "wanted": 13808,
+      "precision": 88.14,
+      "recall": 64.07,
+      "f1": 74.2
+     },
+     "kick": {
+      "found": 2255,
+      "falseHits": 376,
+      "wanted": 2978,
+      "precision": 85.71,
+      "recall": 75.72,
+      "f1": 80.41
+     },
+     "snare": {
+      "found": 1947,
+      "falseHits": 187,
+      "wanted": 3449,
+      "precision": 91.24,
+      "recall": 56.45,
+      "f1": 69.75
+     },
+     "cymbal": {
+      "found": 4645,
+      "falseHits": 628,
+      "wanted": 7381,
+      "precision": 88.09,
+      "recall": 62.93,
+      "f1": 73.42
+     },
+     "drumlessCalls": 0
+    },
+    "t7": {
+     "all": {
+      "found": 10161,
+      "falseHits": 1853,
+      "wanted": 13808,
+      "precision": 84.58,
+      "recall": 73.59,
+      "f1": 78.7
+     },
+     "kick": {
+      "found": 2414,
+      "falseHits": 592,
+      "wanted": 2978,
+      "precision": 80.31,
+      "recall": 81.06,
+      "f1": 80.68
+     },
+     "snare": {
+      "found": 2247,
+      "falseHits": 314,
+      "wanted": 3449,
+      "precision": 87.74,
+      "recall": 65.15,
+      "f1": 74.78
+     },
+     "cymbal": {
+      "found": 5500,
+      "falseHits": 947,
+      "wanted": 7381,
+      "precision": 85.31,
+      "recall": 74.52,
+      "f1": 79.55
+     },
+     "drumlessCalls": 0
+    }
+   },
+   "paired ±50 ms": {
+    "strict - t6": {
+     "f1": 5.88,
+     "f1CI95": [
+      3.19,
+      8.53
+     ],
+     "falseHits": -544,
+     "falseHitsCI95": [
+      -836,
+      -250
+     ]
+    },
+    "strict - t7": {
+     "f1": -11.52,
+     "f1CI95": [
+      -13.7,
+      -9.38
+     ],
+     "falseHits": -911,
+     "falseHitsCI95": [
+      -1136,
+      -713
+     ]
+    },
+    "mild - t6": {
+     "f1": 8.69,
+     "f1CI95": [
+      6.33,
+      10.97
+     ],
+     "falseHits": -429,
+     "falseHitsCI95": [
+      -745,
+      -100
+     ]
+    },
+    "mild - t7": {
+     "f1": -8.71,
+     "f1CI95": [
+      -10.48,
+      -7
+     ],
+     "falseHits": -796,
+     "falseHitsCI95": [
+      -969,
+      -638
+     ]
+    },
+    "retrained - t6": {
+     "f1": 12.9,
+     "f1CI95": [
+      10.58,
+      15.04
+     ],
+     "falseHits": -295,
+     "falseHitsCI95": [
+      -597,
+      29
+     ]
+    },
+    "retrained - t7": {
+     "f1": -4.5,
+     "f1CI95": [
+      -5.76,
+      -3.2
+     ],
+     "falseHits": -662,
+     "falseHitsCI95": [
+      -843,
+      -494
+     ]
+    },
+    "t7 - t6": {
+     "f1": 17.4,
+     "f1CI95": [
+      14.63,
+      20
+     ],
+     "falseHits": 367,
+     "falseHitsCI95": [
+      0,
+      774
+     ]
+    }
+   },
+   "±25 ms": {
+    "t6": {
+     "all": {
+      "found": 5938,
+      "falseHits": 2308,
+      "wanted": 13808,
+      "precision": 72.01,
+      "recall": 43,
+      "f1": 53.85
+     },
+     "kick": {
+      "found": 1589,
+      "falseHits": 697,
+      "wanted": 2978,
+      "precision": 69.51,
+      "recall": 53.36,
+      "f1": 60.37
+     },
+     "snare": {
+      "found": 1400,
+      "falseHits": 648,
+      "wanted": 3449,
+      "precision": 68.36,
+      "recall": 40.59,
+      "f1": 50.94
+     },
+     "cymbal": {
+      "found": 2949,
+      "falseHits": 963,
+      "wanted": 7381,
+      "precision": 75.38,
+      "recall": 39.95,
+      "f1": 52.23
+     },
+     "drumlessCalls": 0
+    },
+    "strict": {
+     "all": {
+      "found": 6675,
+      "falseHits": 1728,
+      "wanted": 13808,
+      "precision": 79.44,
+      "recall": 48.34,
+      "f1": 60.11
+     },
+     "kick": {
+      "found": 2006,
+      "falseHits": 517,
+      "wanted": 2978,
+      "precision": 79.51,
+      "recall": 67.36,
+      "f1": 72.93
+     },
+     "snare": {
+      "found": 1446,
+      "falseHits": 344,
+      "wanted": 3449,
+      "precision": 80.78,
+      "recall": 41.93,
+      "f1": 55.2
+     },
+     "cymbal": {
+      "found": 3223,
+      "falseHits": 867,
+      "wanted": 7381,
+      "precision": 78.8,
+      "recall": 43.67,
+      "f1": 56.19
+     },
+     "drumlessCalls": 0
+    },
+    "mild": {
+     "all": {
+      "found": 7121,
+      "falseHits": 1938,
+      "wanted": 13808,
+      "precision": 78.61,
+      "recall": 51.57,
+      "f1": 62.28
+     },
+     "kick": {
+      "found": 2001,
+      "falseHits": 513,
+      "wanted": 2978,
+      "precision": 79.59,
+      "recall": 67.19,
+      "f1": 72.87
+     },
+     "snare": {
+      "found": 1180,
+      "falseHits": 308,
+      "wanted": 3449,
+      "precision": 79.3,
+      "recall": 34.21,
+      "f1": 47.8
+     },
+     "cymbal": {
+      "found": 3940,
+      "falseHits": 1117,
+      "wanted": 7381,
+      "precision": 77.91,
+      "recall": 53.38,
+      "f1": 63.35
+     },
+     "drumlessCalls": 0
+    },
+    "retrained": {
+     "all": {
+      "found": 7889,
+      "falseHits": 2150,
+      "wanted": 13808,
+      "precision": 78.58,
+      "recall": 57.13,
+      "f1": 66.16
+     },
+     "kick": {
+      "found": 2011,
+      "falseHits": 621,
+      "wanted": 2978,
+      "precision": 76.41,
+      "recall": 67.53,
+      "f1": 71.69
+     },
+     "snare": {
+      "found": 1728,
+      "falseHits": 406,
+      "wanted": 3449,
+      "precision": 80.97,
+      "recall": 50.1,
+      "f1": 61.9
+     },
+     "cymbal": {
+      "found": 4150,
+      "falseHits": 1123,
+      "wanted": 7381,
+      "precision": 78.7,
+      "recall": 56.23,
+      "f1": 65.59
+     },
+     "drumlessCalls": 0
+    },
+    "t7": {
+     "all": {
+      "found": 9019,
+      "falseHits": 2999,
+      "wanted": 13808,
+      "precision": 75.05,
+      "recall": 65.32,
+      "f1": 69.84
+     },
+     "kick": {
+      "found": 2160,
+      "falseHits": 847,
+      "wanted": 2978,
+      "precision": 71.83,
+      "recall": 72.53,
+      "f1": 72.18
+     },
+     "snare": {
+      "found": 1987,
+      "falseHits": 577,
+      "wanted": 3449,
+      "precision": 77.5,
+      "recall": 57.61,
+      "f1": 66.09
+     },
+     "cymbal": {
+      "found": 4872,
+      "falseHits": 1575,
+      "wanted": 7381,
+      "precision": 75.57,
+      "recall": 66.01,
+      "f1": 70.47
+     },
+     "drumlessCalls": 0
+    }
+   },
+   "paired ±25 ms": {
+    "strict - t6": {
+     "f1": 6.26,
+     "f1CI95": [
+      3.42,
+      8.96
+     ],
+     "falseHits": -580,
+     "falseHitsCI95": [
+      -942,
+      -222
+     ]
+    },
+    "strict - t7": {
+     "f1": -9.73,
+     "f1CI95": [
+      -11.98,
+      -7.65
+     ],
+     "falseHits": -1271,
+     "falseHitsCI95": [
+      -1607,
+      -970
+     ]
+    },
+    "mild - t6": {
+     "f1": 8.43,
+     "f1CI95": [
+      5.87,
+      10.9
+     ],
+     "falseHits": -370,
+     "falseHitsCI95": [
+      -760,
+      28
+     ]
+    },
+    "mild - t7": {
+     "f1": -7.56,
+     "f1CI95": [
+      -9.2,
+      -5.97
+     ],
+     "falseHits": -1061,
+     "falseHitsCI95": [
+      -1331,
+      -826
+     ]
+    },
+    "retrained - t6": {
+     "f1": 12.31,
+     "f1CI95": [
+      9.64,
+      14.78
+     ],
+     "falseHits": -158,
+     "falseHitsCI95": [
+      -547,
+      255
+     ]
+    },
+    "retrained - t7": {
+     "f1": -3.68,
+     "f1CI95": [
+      -4.99,
+      -2.39
+     ],
+     "falseHits": -849,
+     "falseHitsCI95": [
+      -1073,
+      -645
+     ]
+    },
+    "t7 - t6": {
+     "f1": 15.99,
+     "f1CI95": [
+      12.77,
+      18.99
+     ],
+     "falseHits": 691,
+     "falseHitsCI95": [
+      196,
+      1241
+     ]
+    }
+   }
+  },
+  "egmd-empty": {
+   "clips": 13,
+   "minutes": 5.27,
+   "±50 ms": {
+    "t6": {
+     "all": {
+      "found": 0,
+      "falseHits": 95,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "kick": {
+      "found": 0,
+      "falseHits": 40,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "snare": {
+      "found": 0,
+      "falseHits": 19,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "cymbal": {
+      "found": 0,
+      "falseHits": 36,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "drumlessCalls": 95
+    },
+    "strict": {
+     "all": {
+      "found": 0,
+      "falseHits": 8,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "kick": {
+      "found": 0,
+      "falseHits": 4,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "snare": {
+      "found": 0,
+      "falseHits": 2,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "cymbal": {
+      "found": 0,
+      "falseHits": 2,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "drumlessCalls": 8
+    },
+    "mild": {
+     "all": {
+      "found": 0,
+      "falseHits": 8,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "kick": {
+      "found": 0,
+      "falseHits": 4,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "snare": {
+      "found": 0,
+      "falseHits": 1,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "cymbal": {
+      "found": 0,
+      "falseHits": 3,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "drumlessCalls": 8
+    },
+    "retrained": {
+     "all": {
+      "found": 0,
+      "falseHits": 26,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "kick": {
+      "found": 0,
+      "falseHits": 6,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "snare": {
+      "found": 0,
+      "falseHits": 14,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "cymbal": {
+      "found": 0,
+      "falseHits": 6,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "drumlessCalls": 26
+    },
+    "t7": {
+     "all": {
+      "found": 0,
+      "falseHits": 41,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "kick": {
+      "found": 0,
+      "falseHits": 5,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "snare": {
+      "found": 0,
+      "falseHits": 29,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "cymbal": {
+      "found": 0,
+      "falseHits": 7,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "drumlessCalls": 41
+    }
+   },
+   "paired ±50 ms": {
+    "strict - t6": {
+     "f1": 0,
+     "f1CI95": [
+      0,
+      0
+     ],
+     "falseHits": -87,
+     "falseHitsCI95": [
+      -150,
+      -34
+     ]
+    },
+    "strict - t7": {
+     "f1": 0,
+     "f1CI95": [
+      0,
+      0
+     ],
+     "falseHits": -33,
+     "falseHitsCI95": [
+      -72,
+      0
+     ]
+    },
+    "mild - t6": {
+     "f1": 0,
+     "f1CI95": [
+      0,
+      0
+     ],
+     "falseHits": -87,
+     "falseHitsCI95": [
+      -148,
+      -36
+     ]
+    },
+    "mild - t7": {
+     "f1": 0,
+     "f1CI95": [
+      0,
+      0
+     ],
+     "falseHits": -33,
+     "falseHitsCI95": [
+      -70,
+      0
+     ]
+    },
+    "retrained - t6": {
+     "f1": 0,
+     "f1CI95": [
+      0,
+      0
+     ],
+     "falseHits": -69,
+     "falseHitsCI95": [
+      -124,
+      -17
+     ]
+    },
+    "retrained - t7": {
+     "f1": 0,
+     "f1CI95": [
+      0,
+      0
+     ],
+     "falseHits": -15,
+     "falseHitsCI95": [
+      -37,
+      1
+     ]
+    },
+    "t7 - t6": {
+     "f1": 0,
+     "f1CI95": [
+      0,
+      0
+     ],
+     "falseHits": -54,
+     "falseHitsCI95": [
+      -98,
+      -10
+     ]
+    }
+   },
+   "±25 ms": {
+    "t6": {
+     "all": {
+      "found": 0,
+      "falseHits": 95,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "kick": {
+      "found": 0,
+      "falseHits": 40,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "snare": {
+      "found": 0,
+      "falseHits": 19,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "cymbal": {
+      "found": 0,
+      "falseHits": 36,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "drumlessCalls": 95
+    },
+    "strict": {
+     "all": {
+      "found": 0,
+      "falseHits": 8,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "kick": {
+      "found": 0,
+      "falseHits": 4,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "snare": {
+      "found": 0,
+      "falseHits": 2,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "cymbal": {
+      "found": 0,
+      "falseHits": 2,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "drumlessCalls": 8
+    },
+    "mild": {
+     "all": {
+      "found": 0,
+      "falseHits": 8,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "kick": {
+      "found": 0,
+      "falseHits": 4,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "snare": {
+      "found": 0,
+      "falseHits": 1,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "cymbal": {
+      "found": 0,
+      "falseHits": 3,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "drumlessCalls": 8
+    },
+    "retrained": {
+     "all": {
+      "found": 0,
+      "falseHits": 26,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "kick": {
+      "found": 0,
+      "falseHits": 6,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "snare": {
+      "found": 0,
+      "falseHits": 14,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "cymbal": {
+      "found": 0,
+      "falseHits": 6,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "drumlessCalls": 26
+    },
+    "t7": {
+     "all": {
+      "found": 0,
+      "falseHits": 41,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "kick": {
+      "found": 0,
+      "falseHits": 5,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "snare": {
+      "found": 0,
+      "falseHits": 29,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "cymbal": {
+      "found": 0,
+      "falseHits": 7,
+      "wanted": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0
+     },
+     "drumlessCalls": 41
+    }
+   },
+   "paired ±25 ms": {
+    "strict - t6": {
+     "f1": 0,
+     "f1CI95": [
+      0,
+      0
+     ],
+     "falseHits": -87,
+     "falseHitsCI95": [
+      -150,
+      -34
+     ]
+    },
+    "strict - t7": {
+     "f1": 0,
+     "f1CI95": [
+      0,
+      0
+     ],
+     "falseHits": -33,
+     "falseHitsCI95": [
+      -72,
+      0
+     ]
+    },
+    "mild - t6": {
+     "f1": 0,
+     "f1CI95": [
+      0,
+      0
+     ],
+     "falseHits": -87,
+     "falseHitsCI95": [
+      -148,
+      -36
+     ]
+    },
+    "mild - t7": {
+     "f1": 0,
+     "f1CI95": [
+      0,
+      0
+     ],
+     "falseHits": -33,
+     "falseHitsCI95": [
+      -70,
+      0
+     ]
+    },
+    "retrained - t6": {
+     "f1": 0,
+     "f1CI95": [
+      0,
+      0
+     ],
+     "falseHits": -69,
+     "falseHitsCI95": [
+      -124,
+      -17
+     ]
+    },
+    "retrained - t7": {
+     "f1": 0,
+     "f1CI95": [
+      0,
+      0
+     ],
+     "falseHits": -15,
+     "falseHitsCI95": [
+      -37,
+      1
+     ]
+    },
+    "t7 - t6": {
+     "f1": 0,
+     "f1CI95": [
+      0,
+      0
+     ],
+     "falseHits": -54,
+     "falseHitsCI95": [
+      -98,
+      -10
+     ]
+    }
+   }
+  }
+ }
+}
