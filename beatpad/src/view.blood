@@ -127,15 +127,15 @@ fn Engine.view_pads(e: Engine, mut b: std.bytes.Bytes) {
 /// The line under the pads: what you can do with the chosen one.
 fn Engine.view_strip(e: Engine, mut b: std.bytes.Bytes) {
     let i = e.sel
+    if e.pads[i].data.len() < 2 {
+        b.push_str("<button class=\"rec\" data-do=\"mic\">Record</button><button data-do=\"file\">File</button>")
+        b.push_str("<button data-do=\"keep\">Just played</button>")
+        return
+    }
     if e.rep > 0 {
         for x in [(96i32, "1/4"), (48, "1/8"), (32, "1/8 T"), (24, "1/16"), (12, "1/32")] {
             button(mut b, "", "37,${x.0}", .Some(e.rep == x.0.to_i64()), x.1)
         }
-        return
-    }
-    if e.pads[i].data.len() < 2 {
-        b.push_str("<button class=\"rec\" data-do=\"mic\">Record</button><button data-do=\"file\">File</button>")
-        b.push_str("<button data-do=\"keep\">Just played</button>")
         return
     }
     if e.pads[i].mine { b.push_str("<button data-do=\"voice\" data-i=\"-1\">Voice</button>") }

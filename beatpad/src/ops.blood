@@ -19,14 +19,7 @@ pub fn Engine.op(mut e: Engine, op: u32, a: i32, b: i32, c: i32) {
         5 => { e.rec = a != 0; e.live_cycle = -1 }
         6 => e.bpm = within(a, 50, 200)
         7 => e.swing = within(a, 0, 100)
-        8 => {
-            // Loop takes are cut to the pattern, so its length stays put while one is running.
-            if e.take_on < 0 {
-                e.bars = if a >= 4 { 4 } else if a >= 2 { 2 } else { 1 }
-                e.view_bar = std.num.min<i64>(e.view_bar, e.bars - 1)
-                e.cycle = -1
-            }
-        }
+        8 => e.set_bars(if a >= 4 { 4 } else if a >= 2 { 2 } else { 1 })
         9 => e.click = a != 0
         10 => e.quant = if a == 0 { 1 } else if a == 2 { STEP * 2 } else { STEP }
         11 => e.undo()
@@ -41,7 +34,7 @@ pub fn Engine.op(mut e: Engine, op: u32, a: i32, b: i32, c: i32) {
             e.keys = false
         }
         18 => {
-            if a < 0 { e.armed = -1; e.take_on = -1 } else if e.take_on < 0 {
+            if a < 0 { e.end_take() } else if e.take_on < 0 {
                 e.armed = index(a, LOOPS).to_i32()
             }
         }
@@ -140,6 +133,7 @@ pub fn Engine.sample(mut e: Engine, pad: u64, rate: f32, raw: [f32], name: str) 
     let data = raw[a..b].to_vec()
     soften(mut data, 96)
     level(mut data)
+    settle(mut data)
     let label = name.clone()
     if label.is_empty() {
         e.made += 1

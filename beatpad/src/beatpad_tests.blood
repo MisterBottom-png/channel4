@@ -160,7 +160,7 @@ test "a loop take waits for the bar, lasts exactly one pattern and then plays" {
     run_mic(mut e, 98432)
     assert e.take_on == -1
     assert e.loops[1].data.len() == 96000
-    assert e.loops[1].data[50000] == 0.25
+    assert std.f32.abs(e.loops[1].data[50000] - 0.25) < 0.0001
     e.op(4, 0, 0, 0)
     let _ = run(mut e, 4800)
     e.op(4, 1, 0, 0)
@@ -706,4 +706,24 @@ test "patterns, gates and groups survive saving" {
     let f = open_project(b.view_of(), 48000.0)?
     assert f.pat == 3 && f.events[0].pat == 3 && f.pads[4].k.gate == 1 && f.pads[4].k.group == 2
     assert f.save().view_of() == b.view_of()
+}
+
+test "a new beat length waits for the loop take, and is not forgotten" {
+    let e = kit()
+    e.op(18, 0, 0, 0)
+    e.op(4, 1, 0, 0)
+    run_mic(mut e, 9600)
+    e.op(8, 4, 0, 0)
+    assert e.bars == 1
+    e.op(4, 0, 0, 0)
+    assert e.bars == 4
+}
+
+test "a track made in small pieces is the same as in one go" {
+    let e = Engine.new(48000.0)
+    e.starter(true)
+    let whole = e.wav(1, true)?
+    let t = e.track(1, true)?
+    while t.step(777) {}
+    assert t.b.view_of() == whole.view_of()
 }

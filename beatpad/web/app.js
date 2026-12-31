@@ -70,8 +70,9 @@
     document.querySelectorAll('.run i').forEach((b, i) => b.toggleAttribute('data-now', i === lit))
     for (const b of document.querySelectorAll('[data-pat]')) b.toggleAttribute('data-wait', !!playing && b.ariaPressed === 'true' && +b.dataset.pat !== state[12])
     $('count').textContent = playing && tick < 0 ? Math.ceil(-tick / 96) : ''
-    $('meter').style.transform = `scaleX(${Math.min(1, (mic ? state[4] : state[5]) / 1000)})`
-    $('meter').dataset.mic = !!mic
+    const hearing = mic && (rec || looping())
+    $('meter').style.transform = `scaleX(${Math.min(1, (hearing ? state[4] : state[5]) / 1000)})`
+    $('meter').dataset.mic = !!hearing
   }
 
   function flash(i) {
@@ -84,6 +85,7 @@
   let hush
   // A short message, with a button when there is something to do about it.
   function say(s, label, act) {
+    if (s && !$('menu').hidden) sheet() // it covers the screen on a phone
     $('say').firstChild.textContent = s
     $('say').dataset.on = !!s
     const b = $('act')
@@ -164,8 +166,9 @@
 
   function heard(m) {
     if (m.status) {
-      const was = state
+      const was = state, busy = looping()
       state = m.status
+      if (busy && !looping() && !rec) rest() // also when a take was cancelled
       for (let i = 0; i < 16; i++) if (state[6] >> i & 1) flash(i)
       let changed = false
       for (let i = 0; i < 4; i++) if (was[8 + i] !== state[8 + i]) { rig.op(OP.lamp, i, state[8 + i]); changed = true }
@@ -221,6 +224,7 @@
       const source = ctx.createMediaStreamSource(stream)
       source.connect(node)
       mic = { stream, source }
+      stream.getAudioTracks()[0].onended = () => { if (mic?.stream !== stream) return; endTape(); closeMic(); say('The mic was disconnected.') }
       lag()
       return true
     } catch (e) {
@@ -381,6 +385,11 @@
   function swap(load) {
     op(OP.play, 0)
     if (!load()) return false
+    // Whatever was being recorded belonged to the old project.
+    rec = holding = null
+    fingers.clear()
+    for (const id of [...held.keys()]) fxOff(id)
+    if (mic) rest()
     if (node) node.send({ project: rig.make(100), rate: ctx.sampleRate })
     draw()
     lag()
@@ -409,7 +418,7 @@
   }
   function press(b, e, id) {
     if (rec) return rec.held || endTape()
-    if (!b.hasAttribute('data-empty')) return fingers.set(id, strike(b, e))
+    if (!b.hasAttribute('data-empty')) { lift(id); return fingers.set(id, strike(b, e)) }
     op(OP.select, +b.dataset.pad)
     draw()
     hold(+b.dataset.pad, id)
@@ -424,8 +433,11 @@
 
   // Effects work while their key is down. Sliding the finger up makes them stronger.
   const held = new Map() // pointer id or key -> { b, y }
+  // Keep hearing from a mouse that leaves the window, or its release would be missed.
+  const grab = (b, e) => { try { b.setPointerCapture(e.pointerId) } catch {} }
   function fxOn(id, b, y) {
     start()
+    fxOff(id)
     held.set(id, { b, y })
     b.dataset.on = 'true'
     live(OP.fx, +b.dataset.fx, 60, 0)
@@ -441,7 +453,7 @@
     live(OP.fx, +h.b.dataset.fx, 0, 0)
   }
   for (const b of document.querySelectorAll('[data-fx]')) b.addEventListener('pointerdown', e => {
-    if (e.button === 0) fxOn(e.pointerId, b, e.clientY)
+    if (e.button === 0) { grab(b, e); fxOn(e.pointerId, b, e.clientY) }
   })
   addEventListener('pointermove', e => {
     const h = held.get(e.pointerId)
@@ -457,6 +469,7 @@
   $('transport').addEventListener('pointerdown', e => {
     if (e.button !== 0 || !e.target.closest('#repeat')) return
     repeating = { id: e.pointerId, was: repeatOn(), at: performance.now() }
+    grab($('transport'), e)
     if (!repeating.was) repeat(true)
   })
   for (const k of ['pointerup', 'pointercancel']) addEventListener(k, e => {
@@ -471,6 +484,7 @@
     const d = e.target.closest?.('.dial')
     if (!d || e.button !== 0) return
     const r = d.querySelector('input')
+    grab(document.documentElement, e)
     turning = { id: e.pointerId, r, y: e.clientY, x: e.clientX, v: +r.value }
   })
   addEventListener('pointermove', e => {
@@ -491,7 +505,7 @@
 
   $('pads').addEventListener('pointerdown', e => {
     const b = e.target.closest('[data-pad]')
-    if (b && e.button === 0) { start(); press(b, e, e.pointerId) }
+    if (b && e.button === 0) { start(); grab(b, e); press(b, e, e.pointerId) }
   })
   $('pads').addEventListener('contextmenu', e => e.preventDefault())
   addEventListener('pointermove', e => { if (fingers.has(e.pointerId)) feel.hold(fingers.get(e.pointerId), e) })
@@ -643,6 +657,23 @@
     if (matchMedia('(pointer:coarse)').matches && asked === null) say('Want hard taps to be louder than soft ones?', 'Turn on', () => feelOn())
   }
 
+  let making = false
+  async function writeWav() {
+    const passes = +$('passes').value
+    say('Making your track…')
+    await new Promise(r => setTimeout(r, 50))
+    const h = rig.h
+    let far = 0
+    for (let arg = passes; far < 1000; arg = 0) {
+      const until = performance.now() + 60
+      do { far = rig.x.bp_track(h, arg, 12000); arg = 0 } while (far < 1000 && performance.now() < until)
+      say(`Making your track: ${far / 10 | 0}%`)
+      await new Promise(r => setTimeout(r))
+      if (rig.h !== h) return say('Not saved, because the project changed.')
+    }
+    await hand('beat.wav', rig.make(200), 'audio/wav')
+  }
+
   let sure
   const things = {
     mic: () => { start(); tapeFree(chosen()) },
@@ -682,11 +713,10 @@
     skip: () => tour(-1),
     show: b => { sheet(); if (b.dataset.tab) show(b.dataset.tab); point(b.dataset.at); setTimeout(() => at < 0 && point(''), 4000) },
     wav: async () => {
-      const passes = +$('passes').value
-      say('Making your track…')
-      await new Promise(r => setTimeout(r, 50))
-      const w = rig.make(200, passes)
-      await hand('beat.wav', w, 'audio/wav')
+      if (making) return
+      making = true
+      try { await writeWav() } catch (e) { console.error(e); say('The track could not be made. Try fewer rounds.') }
+      making = false
     },
     project: () => hand('beat.bloodpad', rig.make(100), 'application/octet-stream'),
     open: () => { $('pick-project').value = ''; $('pick-project').click() },

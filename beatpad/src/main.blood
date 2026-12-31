@@ -2,9 +2,9 @@
 namespace beatpad
 
 /// An engine, and the last thing it made for the page to pick up with `bp_out`.
-struct Desk { e: Engine, out: Vec<u8> }
+struct Desk { e: Engine, out: Vec<u8>, track: Option<Track> }
 
-fn new_desk(move e: Engine) -> u64 { std.hot.box_new<Desk>(Desk { e: move e, out: [] }) }
+fn new_desk(move e: Engine) -> u64 { std.hot.box_new<Desk>(Desk { e: move e, out: [], track: .None }) }
 
 @export("bp_open")
 pub fn bp_open(rate: f32, starter: u32) -> u64 {
@@ -161,13 +161,36 @@ pub fn bp_audio(h: u64, at: i32, mut out: [f32]) {
     let _ = std.hot.try_box_put<Desk>(h, move d)
 }
 
-/// Make something for the page: `what` 0..9 is a part of the page, 100 the project file, 200 a WAV
-/// of `arg` passes, or of the whole song with 100 added. Returns its size; `bp_out` then copies it.
+/// Write the track as a WAV file, `frames` at a time. `arg` is the number of passes, with 100 added
+/// for the whole song, or 0 to go on. Returns how far it is in thousandths.
+@export("bp_track")
+pub fn bp_track(h: u64, arg: u32, frames: u32) -> u32 {
+    let .Some(d) = std.hot.try_box_take<Desk>(h) else { return 1000 }
+    if arg > 0 {
+        let made = try d.e.track(std.num.clamp<u32>(arg % 100, 1, 16), arg >= 100)
+        d.track = match move made { .Ok(t) => .Some(move t), .Err(_) => .None }
+    }
+    let far: u32 = 1000
+    let track = std.mem.replace(mut d.track, .None)
+    if move track is .Some(t) {
+        let more = t.step(frames.to_u64())
+        if more { far = std.num.min<u64>(t.done * 1000 / t.total, 999).to_u32() }
+        d.track = .Some(move t)
+    }
+    let _ = std.hot.try_box_put<Desk>(h, move d)
+    far
+}
+
+/// Make something for the page: `what` 0..9 is a part of the page, 100 the project file, 200 the
+/// track that `bp_track` finished. Returns its size; `bp_out` then copies it.
 @export("bp_make")
-pub fn bp_make(h: u64, what: u32, arg: u32) -> u32 {
+pub fn bp_make(h: u64, what: u32) -> u32 {
     let .Some(d) = std.hot.try_box_take<Desk>(h) else { return 0 }
     let made = if what == 100 { d.e.save() } else if what == 200 {
-        d.e.wav(std.num.clamp<u32>(arg % 100, 1, 16), arg >= 100) ?? std.bytes.Bytes.new()
+        match std.mem.replace(mut d.track, .None) {
+            .Some(t) => std.mem.replace(mut t.b, std.bytes.Bytes.new())
+            .None => std.bytes.Bytes.new()
+        }
     } else { d.e.view(what) }
     d.out = std.bytes.Bytes.into_vec(move made)
     let n = d.out.len().to_u32()

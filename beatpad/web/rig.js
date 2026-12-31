@@ -51,8 +51,8 @@ class Rig {
     return all
   }
   marks(m) { this.lend(m.data, (p, n) => this.x.bp_set_marks(this.h, m.item, p, n)) }
-  make(what, arg = 0) {
-    const n = this.x.bp_make(this.h, what, arg) >>> 0
+  make(what) {
+    const n = this.x.bp_make(this.h, what) >>> 0
     return this.fill(Uint8Array, n, (p, m) => this.x.bp_out(this.h, p, m))
   }
   audio(at, count) { return this.fill(Float32Array, count, (p, n) => this.x.bp_audio(this.h, at, p, n)) }

@@ -166,6 +166,8 @@ pub struct Engine {
     take: Vec<f32>,
     take_at: i64,
     take_bars: i64,
+    /// A new beat length that waits until the loop take is over, or 0.
+    next_bars: i64,
 
     // meters and messages
     notes: Vec<Note>,
@@ -200,7 +202,7 @@ pub fn Engine.new(rate: f32) -> Engine {
         singers: Vec.filled(VOICES, Singer {}), loop_singers: Vec.filled(LOOPS * MOST, Singer {}),
         hall: Hall.new(rate),
         tick_env: 0.0, tick_ph: 0.0, tick_hz: 1000.0,
-        pad_rec: -1, tape: [], armed: -1, take_on: -1, take: [], take_at: 0, take_bars: 1,
+        pad_rec: -1, tape: [], armed: -1, take_on: -1, take: [], take_at: 0, take_bars: 1, next_bars: 0,
         notes: [], hits: 0, level_in: 0.0, level_out: 0.0,
         sel: 0, view_bar: 0, keys: false, key: Key {}, vox: -1, shown: [0, 0, 0, 0],
     }
@@ -479,6 +481,7 @@ pub fn Engine.chop(mut e: Engine, pad: u64) {
         let b = if i + 1 < cuts.len() { lo + cuts[i + 1] } else { hi }
         let data = e.pads[pad].data[a..b].to_vec()
         soften(mut data, 64)
+        settle(mut data)
         let own = k
         own.from = 0
         own.to = 1000
@@ -556,8 +559,7 @@ pub fn Engine.play(mut e: Engine, how: i32) {
     if how == 0 {
         e.playing = false
         e.rec = false
-        e.armed = -1
-        e.take_on = -1
+        e.end_take()
         for i in 0..VOICES { e.voices[i].stopping = true }
         return
     }
@@ -567,6 +569,30 @@ pub fn Engine.play(mut e: Engine, how: i32) {
     e.last = if how == 2 { -385 } else { -1 }
     e.cycle = -1
     e.live_cycle = -1
+}
+
+/// Set how many bars a pattern has. Loop takes are cut to it, so it stays put while one runs.
+pub fn Engine.set_bars(mut e: Engine, bars: i64) {
+    if e.take_on >= 0 { e.next_bars = bars; return }
+    e.bars = bars
+    e.view_bar = std.num.min<i64>(e.view_bar, bars - 1)
+    e.cycle = -1
+}
+
+pub fn Engine.end_take(mut e: Engine) {
+    e.armed = -1
+    e.take_on = -1
+    if e.next_bars > 0 {
+        let bars = e.next_bars
+        e.next_bars = 0
+        e.set_bars(bars)
+    }
+}
+
+/// Round samples the way a saved project does, so that the page's copy, the one that sounds and one
+/// opened from a file all hold exactly the same.
+pub fn settle(mut d: Vec<f32>) {
+    for i in 0..d.len() { d[i] = to_i16(d[i]).to_f32() / 32767.0 }
 }
 
 pub fn Engine.start_pad_rec(mut e: Engine, pad: i32) {
@@ -625,7 +651,7 @@ fn Engine.record(mut e: Engine, x: f32) {
         e.take_at += 1
         if e.take_at >= n {
             let at = e.take_on
-            e.take_on = -1
+            e.end_take()
             let data = std.mem.take(mut e.take)
             soften(mut data, 96)
             let bars = e.take_bars
@@ -634,6 +660,7 @@ fn Engine.record(mut e: Engine, x: f32) {
                 data = layer(old.data.view_of(), old.bars, data.view_of(), bars)
                 bars = std.num.max<i64>(old.bars, bars)
             }
+            settle(mut data)
             let size = data.len().to_i32()
             e.new_take(at.to_u64(), move data, bars)
             e.notes.push(Note { kind: 3, a: at, b: size, c: bars.to_i32() })
