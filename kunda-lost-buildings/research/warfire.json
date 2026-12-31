@@ -1,0 +1,496 @@
+[
+  {
+    "name_et": "Kunda raudteejaama hoone (põles 6. septembril 1938)",
+    "name_en": "Kunda railway station building (burned 6 September 1938)",
+    "other_names": [
+      "Kunda jaamahoone",
+      "Kundan rautatieasema"
+    ],
+    "kind": "railway",
+    "what": "Station building at the Kunda end of the Rakvere–Kunda branch line. On Tuesday 6 September 1938 a big fire at the station destroyed the station building; the Finnish news telegram adds that a bank office, a large shop and the luggage store burned too.",
+    "built": "not found (et.wikipedia 'Kunda' says the railway and Kunda station came into use in 1905; I found no date for this building)",
+    "fate": "burned",
+    "end": "6 September 1938 (a Tuesday; telegram dated Tallinn 7 Sept says 'on Tuesday')",
+    "end_how": "Fire, cause not known (\"Tulen irtipääsyn syytä ei tiedetä\"). Damage given as 35,000 kroons (Finnish telegram) or 40,000 kroons (Eesti Tuletõrje, for station building and cooperative warehouse together).",
+    "location_text": "At Kunda railway station (\"Kundan rautatieasemalla\"). The sources do not say how the burned building relates to the former station building that stands today.",
+    "coords": null,
+    "coords_source": "",
+    "remains_today": "Not established. A 'Kunda endine jaamahoone' (former station building) stands today (photo on et.wikipedia 'Kunda'); whether it is the 1938 building repaired, or a new one built after the fire, I could not find out.",
+    "sources": [
+      {
+        "cite": "Eesti Tuletõrje: tuletõrje kuukiri, nr 4 (171), 25.04.1939, list of the big fires of 1938 (scan page 20)",
+        "url": "http://www.digar.ee/id/et/nlib-digar:320713",
+        "quote": "Septembrikuus: […] Haapsalus Paralepa restoran; Kundas jaamahoone ja tarvitajateühingu kaubaladu, kahju 40.000 kr.",
+        "lang": "et"
+      },
+      {
+        "cite": "Savo (Kuopio), no. 206, 8.9.1938, p. 5: «Suuri tulipalo Virossa Kundassa» (STT telegram, Tallinn 7.9.)",
+        "url": "https://digi.kansalliskirjasto.fi/sanomalehti/binding/2090114?page=5",
+        "quote": "Tiistaina raivosi Kundan rautatieasemalla suuri tulipalo, joka tuhosi myös erään pankin konttorin, suuren myymälän ja matkatavaramakasiinin. Vahinkojen arvioidaan nousevan 35.000 kruunuun. Tulen irtipääsyn syytä ei tiedetä.",
+        "lang": "fi"
+      },
+      {
+        "cite": "Salmetar, no. 100, 8.9.1938, p. 1: «Raivoisa tulipalo Kundassa Virossa» (same STT telegram; also printed the same day in Uusi Suomi no. 241 p. 12, Aamulehti no. 241 p. 10, Karjala no. 241 p. 11 and others)",
+        "url": "https://digi.kansalliskirjasto.fi/sanomalehti/binding/2084991?page=1",
+        "quote": "Raivoisa tulipalo Kundassa Virossa.",
+        "lang": "fi"
+      }
+    ],
+    "photos": [],
+    "confidence": "high",
+    "notes": "MY CONCLUSION: the date 6 September 1938 is worked out from 'Tuesday' in a telegram dated 7 September 1938. CONFLICT: damage 35,000 kr (telegram, first estimate) against 40,000 kr (fire-brigade monthly, 1939). The Estonian daily papers of 7–8 September 1938 (Virumaa Teataja, Päevaleht, Postimees) must have fuller reports with the cause and the owner of each part, but they are on dea.digar.ee, which I did not open (bot challenge). PHOTOS: searched Ajapaik, the National Archives photo database and digar; no photograph of the fire or of the burned station found. HANDOFF to the railway thread: check whether the present 'former station building' is a post-1938 rebuild."
+  },
+  {
+    "name_et": "Kunda tarvitajateühingu kaubaladu jaama juures (põles 6. septembril 1938)",
+    "name_en": "Kunda consumers' cooperative goods warehouse at the station (burned 6 September 1938)",
+    "other_names": [
+      "tarvitajateühingu kaubaladu",
+      "suuri myymälä (large shop)",
+      "pankin konttori (bank office)",
+      "matkatavaramakasiini (luggage store)"
+    ],
+    "kind": "civic",
+    "what": "Goods warehouse of the Kunda consumers' cooperative, burned in the same fire as the station building. The Finnish telegram lists the losses differently: a bank office, a large shop and the luggage store.",
+    "built": "not found",
+    "fate": "burned",
+    "end": "6 September 1938",
+    "end_how": "Destroyed in the station fire; cause unknown. Joint damage with the station building 40,000 kr (Eesti Tuletõrje).",
+    "location_text": "At or next to Kunda railway station; exact plot not given in the sources.",
+    "coords": null,
+    "coords_source": "",
+    "remains_today": "unknown",
+    "sources": [
+      {
+        "cite": "Eesti Tuletõrje: tuletõrje kuukiri, nr 4 (171), 25.04.1939 (scan page 20)",
+        "url": "http://www.digar.ee/id/et/nlib-digar:320713",
+        "quote": "Kundas jaamahoone ja tarvitajateühingu kaubaladu, kahju 40.000 kr.",
+        "lang": "et"
+      },
+      {
+        "cite": "Savo, no. 206, 8.9.1938, p. 5 (STT telegram, Tallinn 7.9.)",
+        "url": "https://digi.kansalliskirjasto.fi/sanomalehti/binding/2090114?page=5",
+        "quote": "…suuri tulipalo, joka tuhosi myös erään pankin konttorin, suuren myymälän ja matkatavaramakasiinin.",
+        "lang": "fi"
+      }
+    ],
+    "photos": [],
+    "confidence": "medium",
+    "notes": "MY CONCLUSION: the 'large shop' of the Finnish telegram and the 'cooperative goods warehouse' of the Estonian list are probably the same cooperative premises, and the bank office and luggage store may have been rooms in the station complex; the sources do not say this outright. Which bank had the office is not stated. No photograph found."
+  },
+  {
+    "name_et": "Kunda tsemendivabriku tsemendiveski (põles veebruaris 1923)",
+    "name_en": "Cement mill of the Port-Kunda cement works (burned February 1923)",
+    "other_names": [
+      "tsemendiveski"
+    ],
+    "kind": "industry",
+    "what": "The cement mill (grinding department) of the works then in use. It burned in February 1923 and had to be rebuilt; 1923 is named as the one year in the early 1920s when the works was not fully in working order.",
+    "built": "not stated in the source (the works running in 1923 was the 'third factory' of 1912 — see notes)",
+    "fate": "burned",
+    "end": "February 1923",
+    "end_how": "Fire; then rebuilt (\"tuli taastada\").",
+    "location_text": "Inside the cement works at Kunda; the source does not say which building.",
+    "coords": null,
+    "coords_source": "",
+    "remains_today": "unknown",
+    "sources": [
+      {
+        "cite": "Punane Kunda 1870: [ajaloost ja tänapäevast]. Rakvere Koduloomuuseum / Eesti Raamat, Tallinn 1968, p. 67 (scan page 70)",
+        "url": "http://www.digar.ee/id/et/nlib-digar:651732",
+        "quote": "Kuid järgnevail aastail oli tehas juba täiesti töökorras (välja arvatud 1923. aasta, mil veebruaris põlenud tsemendiveski tuli taastada).",
+        "lang": "et"
+      }
+    ],
+    "photos": [],
+    "confidence": "medium",
+    "notes": "Only this one sentence found; no day, cause or damage figure. MY CONCLUSION (not in the source): since the third factory (1912) was the one working in 1923, the burned mill was most likely its cement mill, not the old five-storey clinker mill of the first factory in the river valley. Newspapers of February 1923 (Virumaa Teataja / 'Wirulane', Päevaleht) should report it; they are on dea.digar.ee, not opened. The same page mentions a 1921 breakdown ('avarii') of the turbogenerator 'Laval' in the power station. No photograph found."
+  },
+  {
+    "name_et": "Kunda mõisa peahoone (Virumaa Rahvaülikooli peahoone), põletati 1941",
+    "name_en": "Kunda manor main building (main building of the Virumaa folk high school), burned 1941",
+    "other_names": [
+      "Kunda mõisa härrastemaja",
+      "Virumaa Rahvaülikool",
+      "Gut Kunda Herrenhaus",
+      "Port Kundan moisio"
+    ],
+    "kind": "manor",
+    "what": "Main house of Kunda manor, south of the town. From 1925 to 1940 it housed the Virumaa Rahvaülikool (the first folk high school in Estonia, consecrated on Sunday 6 December 1925 according to a Finnish paper). It was burned down in the summer of 1941 and has been a ruin ever since.",
+    "built": "not researched here (manor thread). et.wikipedia: manor first mentioned 1443; the stone outbuildings date from the 1870s–1880s.",
+    "fate": "ruin",
+    "end": "summer 1941 (no day found; before the Germans reached Kunda on 7 August 1941)",
+    "end_how": "Set on fire. Lindmäe (2002): burned down by local Bolsheviks. et.wikipedia: set on fire by retreating Soviet troops. See notes for the conflict.",
+    "location_text": "Kunda manor centre, today Linnuse village, Viru-Nigula parish, on the Kunda river south of Kunda town (\"Kunda läheduses asunud\").",
+    "coords": [
+      59.481944,
+      26.525556
+    ],
+    "coords_source": "et.wikipedia article 'Kunda mõis', Coordinate template (NS=59.481944, EW=26.525556) — a point for the manor centre, not surveyed for the main building itself",
+    "remains_today": "Ruin (\"Hoone on siiani varemeis\"). Wikimedia Commons has a photo 'Kunda mõisa varemed.JPG' captioned 'Kunda mõisa härrastemaja varemed'.",
+    "sources": [
+      {
+        "cite": "Herbert Lindmäe, Suvesõda Virumaal 1941. Tartu 2002, chapter on Kunda town (scan page 388 of the digar copy)",
+        "url": "http://www.digar.ee/id/et/nlib-digar:334767",
+        "quote": "Kunda linn sai suvesõjas vähe kannatada. Küll põletasid kohalikud enamlased maha Kunda läheduses asunud Virumaa Rahvaülikooli peahoone. (733).",
+        "lang": "et"
+      },
+      {
+        "cite": "Herbert Lindmäe, Suvesõda Virumaal 1941. Tartu 2002, list of sources, no. 733 (scan page 546) — the newspaper article his statement rests on; NOT opened by me (dea.digar.ee)",
+        "url": "http://www.digar.ee/id/et/nlib-digar:334767",
+        "quote": "733. Ühe kommunistliku hävitustöö varemed. - Virumaa Teataja, 29. august 1942.",
+        "lang": "et"
+      },
+      {
+        "cite": "et.wikipedia, «Kunda mõis» (raw wikitext read 31.12.2026); sentence carries no reference",
+        "url": "https://et.wikipedia.org/wiki/Kunda_m%C3%B5is",
+        "quote": "Aastatel 1924–1940 paiknes endises mõisakeskuses Virumaa Rahvaülikool. […] 1941. aastal süütasid taganevad Nõukogude väed endise mõisa peahoone. Hoone on siiani varemeis.",
+        "lang": "et"
+      },
+      {
+        "cite": "Karjalainen (Joensuu), no. 138, 8.12.1925, p. 2: opening of the folk high school in the manor's former main building",
+        "url": "https://digi.kansalliskirjasto.fi/sanomalehti/binding/1415433?page=2",
+        "quote": "Wiron ensimmäinen kansanopisto wihitty wiime sunnuntaina Port Kundassa.",
+        "lang": "fi"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Kunda_m%C3%B5isa_varemed.JPG",
+        "holder": "Wikimedia Commons",
+        "date": "recent (date not checked)",
+        "caption": "Kunda mõisa härrastemaja varemed — ruins of the main house (file name taken from et.wikipedia)"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Kunda_m%C3%B5is_1912_(cropped).tif",
+        "holder": "Wikimedia Commons",
+        "date": "1912",
+        "caption": "Kunda mõis 1912. aastal — the manor house before the fire (file name taken from et.wikipedia; original holder not checked)"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Kunda_m%C3%B5is,_Sprengler.jpg",
+        "holder": "Wikimedia Commons",
+        "date": "1894",
+        "caption": "Kunda mõis, pencil drawing by Theodor Albert Sprengel (1894)"
+      }
+    ],
+    "confidence": "medium",
+    "notes": "CONFLICT ON WHO: Lindmäe says 'kohalikud enamlased' (local Bolsheviks), citing Virumaa Teataja of 29 August 1942 — a newspaper printed under German occupation, so the wording may be propaganda; et.wikipedia says 'taganevad Nõukogude väed' (retreating Soviet troops) without a source. NO DAY: neither gives the date; the Virumaa Teataja article of 29.08.1942 ('Ühe kommunistliku hävitustöö varemed') probably does and should be read by someone with access to dea.digar.ee. MY CONCLUSION: the fire belongs to the last days before 7 August 1941, when the destruction battalion men and the Red Army left Kunda. The building is the only one in or near Kunda that sources I opened name as burned in 1941; Lindmäe says outright that the town itself suffered little, and that in Kunda parish the buildings of only one farm burned that summer (scan page 445). The head of the school, Jaan Ruus, was deported with his family (Lindmäe, same page). This entry overlaps the manor thread — they should hold the building history; I give only the 1941 evidence. A 17th-century double burning of the manor (1644, 1658) is stated by et.wikipedia citing the Kunda Külaselts page; not checked by me."
+  },
+  {
+    "name_et": "Sild Kunda jõel tsemendivabriku juures (õhkimiskatse augustis 1941)",
+    "name_en": "Bridge over the Kunda river by the cement works (attempt to blow it up, August 1941)",
+    "other_names": [
+      "broen over Kunda-floden",
+      "en anden bro ved fabrikken"
+    ],
+    "kind": "other",
+    "what": "River bridge next to the cement works. During the Soviet retreat in August 1941 Red Army sappers tried to blow up the works and the bridge over the Kunda river; according to the works director's report they had to turn to 'another bridge by the factory', and each party sent onto it with explosives was shot by German machine-gunners lying in a potato patch on the far bank. The bridge was not destroyed.",
+    "built": "not found",
+    "fate": "unknown",
+    "end": "not destroyed in 1941; attempt dated only 'August 1941' (the Germans reached Kunda on 7 August 1941)",
+    "end_how": "Demolition attempt failed; sappers shot on the bridge (5–6 attempts according to hearsay recorded in November 1941).",
+    "location_text": "\"Broen over Kunda-floden\" and \"en anden bro ved fabrikken\" — a bridge over the Kunda river beside the cement works. The source does not name the bridge or the road.",
+    "coords": null,
+    "coords_source": "",
+    "remains_today": "unknown (which bridge is meant was not established)",
+    "sources": [
+      {
+        "cite": "Joachim Lund, «F.L. Smidth & Co. og spørgsmålet om den gamle konsekvente linie», Arbejderhistorie nr. 4, 2001, pp. 94–120, p. 102–103",
+        "url": "https://sfah.dk/assets/uploads/tidsskrift/Aargang-2000-2004/2001-4/AH2001-4-J_Lund.pdf",
+        "quote": "Allerede under tilbagetrækningen i august 1941 havde pionerer fra den Røde Hær forsøgt at sprænge fabriksanlægget og broen over Kunda-floden i luften.",
+        "lang": "da"
+      },
+      {
+        "cite": "Joachim Lund, «F.L. Smidth & Co. og spørgsmålet om den gamle konsekvente linie», Arbejderhistorie nr. 4, 2001, pp. 94–120, note 28 (from Th. Hansen's travel report of 13.11.1941, F.L. Smidth company archive)",
+        "url": "https://sfah.dk/assets/uploads/tidsskrift/Aargang-2000-2004/2001-4/AH2001-4-J_Lund.pdf",
+        "quote": "Hver gang de russiske pionerer kom frem på broen, blev de skudt ned af et par maskingeværskytter, der lå i en kartoffelhave på den anden side af broen. Bolchevikkerne skal en 5-6 gange have forsøgt at få folk med sprængstof ud på broen, og de blev alle skudt",
+        "lang": "da"
+      }
+    ],
+    "photos": [],
+    "confidence": "low",
+    "notes": "Second-hand: director Theodor Hansen was not in Kunda in August 1941; he wrote down what he was told on his visit of 7 October–9 November 1941 ('skal … have forsøgt' = 'are said to have tried'). No Estonian or German source for this fight found. MY CONCLUSION: the candidates are the road bridge(s) in the river valley between the old works and the town; I could not tell which. Not to be mixed up with the railway bridge of the Tallinn–Narva main line over the Kunda river at Kabala, about 20 km south, which is a different place. No photograph tied to this event found."
+  },
+  {
+    "name_et": "Kunda tsemenditehase jõujaam ja masinapark (evakueeriti juulis 1941)",
+    "name_en": "Power station and machinery of the Kunda cement works (stripped and evacuated, July 1941)",
+    "other_names": [
+      "Kunda jõujaam",
+      "turbogeneraator «Laval»",
+      "remondi-mehaanika töökoda",
+      "kotivabrik"
+    ],
+    "kind": "industry",
+    "what": "In July 1941 the Soviet authorities stopped the works, took the most valuable equipment apart and sent it to the Soviet rear: the 2650 kW 'Laval' turbogenerator of the power station, 75 % of the equipment of the repair and machine shop, the machines of the bag factory, non-ferrous metal and the locomotives. The buildings were left standing; a German situation report of 19 August 1942 calls the works structurally fully intact. Replacement machinery came by train from Copenhagen on 2 July 1942; the big turbine ran again on 7 August 1942.",
+    "built": "not researched here (works thread)",
+    "fate": "standing-altered",
+    "end": "July 1941 (Lund: 2 July 1941 is the date kept as the 'anniversary of the Bolsheviks' evacuation of Port Kunda's machines'; the power station was already stopped by 14 July 1941)",
+    "end_how": "Dismantled and evacuated by order of the Soviet authorities; not burned or blown up.",
+    "location_text": "Cement works (third factory, power station, workshops, bag factory) in Kunda town.",
+    "coords": null,
+    "coords_source": "",
+    "remains_today": "not researched here (works thread)",
+    "sources": [
+      {
+        "cite": "Punane Kunda 1870: [ajaloost ja tänapäevast]. Rakvere Koduloomuuseum / Eesti Raamat, Tallinn 1968, p. 102 (scan page 113)",
+        "url": "http://www.digar.ee/id/et/nlib-digar:651732",
+        "quote": "Hinnalisemad seadmed monteeriti lahti ja saadeti Nõukogude Liidu tagalasse, nende hulgas 2650 kW võimsusega turbogeneraator «Laval», 75 protsenti remondi-mehaanika töökoja seadmetest, kotivabriku masinad, värviline metall, vedurid jne.",
+        "lang": "et"
+      },
+      {
+        "cite": "Herbert Lindmäe, Suvesõda Virumaal 1941. Tartu 2002 (scan page 310): forest brothers' sabotage plan on the night of 14 July 1941 failed because the Kunda power station was not running",
+        "url": "http://www.digar.ee/id/et/nlib-digar:334767",
+        "quote": "Selleks ühendasid nad Rakvere-Vaeküla vahel antennitraadiga Kunda kõrgepingeliini raudtee telefoni-ja telegraafiliiniga. Plaan ebaõnnestus, sest Kunda jõujaam oli seisatud.",
+        "lang": "et"
+      },
+      {
+        "cite": "Punane Kunda 1870: [ajaloost ja tänapäevast]. Rakvere Koduloomuuseum / Eesti Raamat, Tallinn 1968, p. 104 (scan page 115)",
+        "url": "http://www.digar.ee/id/et/nlib-digar:651732",
+        "quote": "1942. aasta veebruaris rakendati lokomobiili jõul tööle tsemendi veski. Alles augustis suudeti käiku lasta jõujaam, mis võimaldas kogu tehasel tegevust alustada.",
+        "lang": "et"
+      }
+    ],
+    "photos": [],
+    "confidence": "high",
+    "notes": "This is 'destruction' of the plant, not of buildings. CONTRADICTS a possible common belief that the works was blown up or burned in 1941: both the Soviet-era works history and the Danish company papers say it was stripped, and the German report quoted by Lund (2001, p. 102; Generalkommissar in Riga, Hauptabteilung Technik, Lagebericht of 19.08.1942) says 'das Werk Port-Kunda … das baulich ganz erhalten ist'. Dates of restart from Lund 2001 (p. 104–107): machinery train from Copenhagen arrived 2 July 1942, big turbine in use 7 August, power station and cement mill started 8 August, kiln II 26 August 1942. Lund also quotes the 1946 Copenhagen trial that the works 'var blevet ødelagt af russerne i militær interesse'."
+  },
+  {
+    "name_et": "Kunda laager (Vaivara koonduslaagri välilaager): juutide laager Vanamõisa põlevkivikarjääri juures",
+    "name_en": "Kunda camp of the Vaivara concentration camp system: the 'Jewish camp' at the closed oil-shale quarry at Vanamõisa",
+    "other_names": [
+      "Port Kunda (USHMM encyclopedia entry)",
+      "Vanamõisa koonduslaager",
+      "Vainamoisa",
+      "KZ-Aussenkommando Kunda",
+      "Arbeitslager Kunda"
+    ],
+    "kind": "other",
+    "what": "Wooden barracks in the woods at a closed oil-shale quarry at Vanamõisa, used from October 1943 as the camp for Jewish prisoners who worked for the Port-Kunda cement works: they were marched every day to the limestone quarries at Aru ('Arro') and 'Allofer' and the oil-shale quarry at Ubja; at times some were sent to the cement works itself. First group about 60 men and 10 women from the Vilnius ghetto on 10 October 1943, then up to 200 from the Kaunas ghetto transport of 28 October 1943; a Soviet interrogation of a survivor (A. M. Krein, 4.10.1944) gives about 250 prisoners.",
+    "built": "barracks: not known. A workers' settlement of the Vanamõisa mine existed before the war (its workers' houses were taken over and repaired for Aru quarry workers in 1941).",
+    "fate": "unknown",
+    "end": "July or August 1944 (camp given up; survivors taken to Tallinn and by ship to Stutthof)",
+    "end_how": "Evacuated. USHMM entry: shortly before the evacuation elderly people and children were taken away and shot in the woods (no number given).",
+    "location_text": "\"In the woods at a closed-down oil-shale quarry at Vainamoisa [Vanamõisa], approximately 11 kilometers (6.8 miles) outside Port Kunda\" — i.e. NOT in Kunda town but inland near Ubja, outside the 4 km study area. Exact spot of the barracks not given in any source I opened.",
+    "coords": null,
+    "coords_source": "",
+    "remains_today": "unknown — not checked on the ground or on maps",
+    "sources": [
+      {
+        "cite": "Joachim Lund, «Port Kunda», in: USHMM Encyclopedia of Camps and Ghettos 1933–1945, vol. I, part B (2009), pp. 1505–1506",
+        "url": "https://museum.jewish.ee/history/Holocaust/Vaivara%20encyclopedia.pdf",
+        "quote": "One was the “Jewish Camp” situated in the woods at a closed-down oil-shale quarry at Vainamoisa, approximately 11 kilometers (6.8 miles) outside Port Kunda. Every day, the Jews were marched from their wooden barracks to the limestone quarries at Arro and Allofer and the oil-shale quarry at Ubja",
+        "lang": "en"
+      },
+      {
+        "cite": "Joachim Lund, «Port Kunda», in: USHMM Encyclopedia of Camps and Ghettos 1933–1945, vol. I, part B (2009), pp. 1505–1506",
+        "url": "https://museum.jewish.ee/history/Holocaust/Vaivara%20encyclopedia.pdf",
+        "quote": "On October 10, 1943, the first contingent of Jewish prisoners—approximately 60 men and 10 women—arrived from the ghetto of Vilnius and were put behind barbed wire. Shortly thereafter, they were joined by up to 200 Jewish prisoners who were among those evacuated from the Kaunas ghetto on October 28.",
+        "lang": "en"
+      },
+      {
+        "cite": "Joachim Lund, «F.L. Smidth & Co. og spørgsmålet om den gamle konsekvente linie», Arbejderhistorie nr. 4, 2001, pp. 94–120, p. 112–113 (note 65: Copenhagen City Court record 477/1946; note 69: interrogation of A. M. Krein, 4.10.1944)",
+        "url": "https://sfah.dk/assets/uploads/tidsskrift/Aargang-2000-2004/2001-4/AH2001-4-J_Lund.pdf",
+        "quote": "Den 10. oktober ankom 200 jødiske fanger til fabrikken under bevogtning af SS og blev anbragt bag pigtråd.",
+        "lang": "da"
+      },
+      {
+        "cite": "Riho Västrik, Meelis Maripuu, «Vaivara Concentration Camp in 1943–1944», in: Estonia 1940–1945. Reports of the Estonian International Commission for the Investigation of Crimes Against Humanity, Tallinn 2006, pp. 719–738 (PDF copy on the Klooga memorial site), p. 721 (list of field and subsidiary camps: no. 10 Kunda) and p. 728",
+        "url": "https://klooga.nazismvictims.ee/wp-content/uploads/2019/12/KZ-Vaivara.pdf",
+        "quote": "On 1 November 1943 one company from the 290th (Estonian) Defence Battalion (headed by a German captain, Vincenti), which was made up of Estonian Russians, was added and they were detached to guard the Ereda and Kunda camps.",
+        "lang": "en"
+      },
+      {
+        "cite": "Punane Kunda 1870: [ajaloost ja tänapäevast]. Rakvere Koduloomuuseum / Eesti Raamat, Tallinn 1968, p. 104 (scan page 115)",
+        "url": "http://www.digar.ee/id/et/nlib-digar:651732",
+        "quote": "Peale selle rakendati Kunda tehases, peamiselt aga Ubja põlevkivikaevanduses, Vanamõisa koonduslaagris vaevlevate juutide ja mustlaste tööjõudu.",
+        "lang": "et"
+      },
+      {
+        "cite": "Punane Kunda 1870: [ajaloost ja tänapäevast]. Rakvere Koduloomuuseum / Eesti Raamat, Tallinn 1968, p. 101 (scan page 112) — the pre-war workers' houses of the Vanamõisa mine",
+        "url": "http://www.digar.ee/id/et/nlib-digar:651732",
+        "quote": "Aru paemurru töölistele võeti üle Vanamõisa kaevanduse tööliselamud, mis remonditi.",
+        "lang": "et"
+      }
+    ],
+    "photos": [],
+    "confidence": "medium",
+    "notes": "OUT OF AREA but it is what the literature calls the Kunda camp, so it is listed. CONFLICTS: (1) number in the first transport — USHMM entry: about 70 (60 men, 10 women) on 10 October 1943, then up to 200 more; Lund's own 2001 article: 200 on 10 October. (2) Guards — USHMM entry: 'Training and Reserve Battalion 20 of the Estonian SS' under a German SS-Unterscharführer B.; Västrik & Maripuu: a company of the 290th Defence (police) Battalion from 1 November 1943. (3) Dates — a camp database quoted by Lund (German-Russian Museum Karlshorst) lists a 'Zwangsarbeitslager für Juden 1941–Sep. 1943' and a 'KZ-Lager (Aussenkommando des KZ Vaivara) 15. Sep. 1943–Aug. 1944' at Kunda; Lund's sources support only the second, from October 1943. (4) Total — 'as many as 500 people might have worked at Port Kunda's limestone and oil-shale quarries' in summer 1944 (USHMM) against 'about 250 prisoners' (Krein). Victim numbers for the shooting before evacuation are NOT given anywhere I read; do not put a figure on the map. MY CONCLUSION (not stated in any source): the camp probably used or stood beside the pre-war workers' settlement of the Vanamõisa experimental mine. 'Allofer' is the source's spelling of a quarry name I could not identify. Dworzecki's 'Jewish Camps in Estonia 1942–1944' (Jerusalem 1970) and Lund's book 'Hitlers spisekammer' (2005) were not available to me. No photograph of the camp found."
+  },
+  {
+    "name_et": "Mustlaste (romade) laager tsemenditehase territooriumil: kivimaja",
+    "name_en": "Roma camp on the cement works grounds: a stone house",
+    "other_names": [
+      "Gypsy camp at Port Kunda",
+      "Zigeunerlager Port-Kunda"
+    ],
+    "kind": "other",
+    "what": "A stone house on the factory grounds where interned Roma families lived under Estonian guards. About 40 local Roma, more than half of them women, were put to work at the factory in September 1942; they did the heaviest work, reloading the oil shale as it arrived from the quarries. One Roma man was shot while trying to escape. The survivors were let go the day before the Red Army arrived in 1944.",
+    "built": "not known",
+    "fate": "unknown",
+    "end": "camp use ended September 1944 (\"released on the day before the arrival of the Red Army\"; Soviet troops reached Kunda on 21 September 1944 according to the 1968 works history)",
+    "end_how": "Prisoners released; the house itself was not destroyed (\"still standing in 2006\").",
+    "location_text": "\"A stone house (still standing in 2006) on the factory grounds\" of the Port-Kunda cement works. The source does not say which house.",
+    "coords": null,
+    "coords_source": "",
+    "remains_today": "Standing in 2006 according to the source; present state and identity not established.",
+    "sources": [
+      {
+        "cite": "Joachim Lund, «Port Kunda», in: USHMM Encyclopedia of Camps and Ghettos 1933–1945, vol. I, part B (2009), pp. 1505–1506",
+        "url": "https://museum.jewish.ee/history/Holocaust/Vaivara%20encyclopedia.pdf",
+        "quote": "The other camp was a stone house (still standing in 2006) on the factory grounds, where the Gypsy families lived. Guarded by Estonians, they carried out the most exhausting work at the plant, reloading the oil shale as it arrived from the quarries outside Port Kunda.",
+        "lang": "en"
+      },
+      {
+        "cite": "Joachim Lund, «Port Kunda», in: USHMM Encyclopedia of Camps and Ghettos 1933–1945, vol. I, part B (2009), pp. 1505–1506",
+        "url": "https://museum.jewish.ee/history/Holocaust/Vaivara%20encyclopedia.pdf",
+        "quote": "In September 1942, 40 local Roma (Gypsies), who had been interned by the occupation authorities, more than half of whom were women, were set to work at the factory.",
+        "lang": "en"
+      },
+      {
+        "cite": "Joachim Lund, «Port Kunda», in: USHMM Encyclopedia of Camps and Ghettos 1933–1945, vol. I, part B (2009), pp. 1505–1506",
+        "url": "https://museum.jewish.ee/history/Holocaust/Vaivara%20encyclopedia.pdf",
+        "quote": "At the time of the Danish administration from 1941 to 1944, one Gypsy was shot while trying to escape. The surviving Gypsies were released on the day before the arrival of the Red Army in the summer of 1944.",
+        "lang": "en"
+      }
+    ],
+    "photos": [],
+    "confidence": "medium",
+    "notes": "Rests on one author (Joachim Lund), who used the F.L. Smidth company archive and 1997 interviews with Kunda residents Pauline Kroon, Ursel Onk and Arnold Emme (by the Danish journalist Lisbeth Jessen; printed in 'Magtens bog', Copenhagen 2002, pp. 876–896 — not seen by me). That chapter is the place to look for which house it was. The source says 'summer of 1944' for the Red Army's arrival; the date was 21 September 1944. The Soviet-era works history lumps Jews and Roma together in the 'Vanamõisa concentration camp'. HANDOFF to the works/town threads: ask in Kunda which stone house on the old works grounds held the Roma families. No photograph found."
+  },
+  {
+    "name_et": "Kunda töölaager (sõjavangid ja Tšehhoslovakkiast toodud töölised), 1942",
+    "name_en": "Labour camp at Kunda for prisoners of war and workers brought from Czechoslovakia, 1942",
+    "other_names": [
+      "Kunda töölaager"
+    ],
+    "kind": "other",
+    "what": "A guarded labour camp at Kunda during the German occupation. A Soviet-era local-history article names prisoners of war in 'the Kunda and Tamsalu labour camps' and says the occupiers brought workers from Czechoslovakia to Kunda in spring 1942; one of them, Alois Piterna, was shot by a police guard as he went for a piece of bread left by a local, and Karel Ficka escaped 'from the camp' in summer 1942.",
+    "built": "not known",
+    "fate": "unknown",
+    "end": "not known (after summer 1942)",
+    "end_how": "not known",
+    "location_text": "At Kunda; the source gives no place for the camp.",
+    "coords": null,
+    "coords_source": "",
+    "remains_today": "unknown",
+    "sources": [
+      {
+        "cite": "Rakvere rajoonis Suure Sotsialistliku Oktoobrirevolutsiooni 50. aastapäevale pühendatud kodu-uurijate seminar-kokkutulek 3.–7. juuli 1967. Tallinn 1967, p. 123 (scan page 127), article on the occupation years in Rakvere district",
+        "url": "http://www.digar.ee/id/et/nlib-digar:640936",
+        "quote": "1942. aasta kevadel tõid okupandid Kundasse töölisi Tšehhoslovakkiast. […] Karel Fickal aga õnnestus 1942. a. suvel laagrist põgeneda ning ta varjas end okupatsiooni lõpuni Tallinnas.",
+        "lang": "et"
+      },
+      {
+        "cite": "Rakvere rajoonis Suure Sotsialistliku Oktoobrirevolutsiooni 50. aastapäevale pühendatud kodu-uurijate seminar-kokkutulek 3.–7. juuli 1967. Tallinn 1967, p. 123 (scan page 127)",
+        "url": "http://www.digar.ee/id/et/nlib-digar:640936",
+        "quote": "Rahva vastupanu õhutajaiks olid nii kohalikud inimesed kui ka Rakvere koonduslaagris, Tapa sõjavangilaagris, Kunda ja Tamsalu töölaagrites vaevlevad sõjavangid.",
+        "lang": "et"
+      }
+    ],
+    "photos": [],
+    "confidence": "low",
+    "notes": "One Soviet-era source, no location, no numbers. It may be the same guarded quarters as other forced-labour housing of the works (the Danish company papers used by Lund speak of Ingrian refugees until April 1943, 'young Ukrainians' and prisoners of war as labour, and of a fenced factory site with a 22-man 'Werkschutz' from June 1942), but that is MY GUESS. Not confirmed by any German or archival source I opened."
+  },
+  {
+    "name_et": "Kunda tsemenditehas: Nõukogude õhurünnak 31. augustil 1942",
+    "name_en": "Kunda cement works: Soviet air raid of 31 August 1942",
+    "other_names": [
+      "luftangreb på fabrikken",
+      "Port-Kunda"
+    ],
+    "kind": "industry",
+    "what": "First Soviet air attack on the cement works, three weeks after production had restarted. Soviet bombers damaged the works; director Th. Hansen put the damage at 21,955 marks. Which buildings were hit is not stated.",
+    "built": "not researched here (works thread)",
+    "fate": "bombed",
+    "end": "31 August 1942",
+    "end_how": "Bombed from the air; damaged, not destroyed (damage 21,955 marks).",
+    "location_text": "Cement works in Kunda town; point of impact not stated.",
+    "coords": null,
+    "coords_source": "",
+    "remains_today": "not established",
+    "sources": [
+      {
+        "cite": "Punane Kunda 1870: [ajaloost ja tänapäevast]. Rakvere Koduloomuuseum / Eesti Raamat, Tallinn 1968, p. 104 (scan page 115)",
+        "url": "http://www.digar.ee/id/et/nlib-digar:651732",
+        "quote": "Nõukogude pommituslennukid vigastasid 31. augustil sooritatud õhurünnakuga tehast. T. Hansen hindas tekitatud kahju 21955 margale.",
+        "lang": "et"
+      },
+      {
+        "cite": "Joachim Lund, «F.L. Smidth & Co. og spørgsmålet om den gamle konsekvente linie», Arbejderhistorie nr. 4, 2001, pp. 94–120, p. 104 (note 30: letter of Sicherungsdivision 207, 11.8.1942, refusing anti-aircraft guns for Port-Kunda)",
+        "url": "https://sfah.dk/assets/uploads/tidsskrift/Aargang-2000-2004/2001-4/AH2001-4-J_Lund.pdf",
+        "quote": "Den 31. august 1942 foretog det sovjetiske luftvåben sit første luftangreb på fabrikken – tre uger efter at den tyske Wehrmacht havde forsikret den tyske Gebietskommissar i Tallin, Litzmann, om, at der ikke var fare på færde",
+        "lang": "da"
+      }
+    ],
+    "photos": [],
+    "confidence": "high",
+    "notes": "Two independent sources agree on the day. Lund calls it the 'first' raid, which suggests later ones; I found no dates for others at the works. The same article says that on the night of 1–2 November 1941 '6-7 large Russian ships' shelled the small cement works at Aseri, apparently taking it for Port Kunda (Aseri is out of area). No photograph of bomb damage found."
+  },
+  {
+    "name_et": "Kunda sadam: Nõukogude õhurünnak laevadele 4. juulil 1944",
+    "name_en": "Kunda port: Soviet air raid on ships, 4 July 1944",
+    "other_names": [],
+    "kind": "port",
+    "what": "Soviet aircraft bombed German ships in Kunda harbour on 4 July 1944, using information from a local partisan group led by A. Rattik. Damage to the pier or port buildings is not stated.",
+    "built": "not researched here (port thread)",
+    "fate": "unknown",
+    "end": "4 July 1944",
+    "end_how": "Air raid on ships in the harbour; effect on port structures not stated.",
+    "location_text": "Kunda harbour (\"Kunda sadamas\").",
+    "coords": null,
+    "coords_source": "",
+    "remains_today": "not established",
+    "sources": [
+      {
+        "cite": "Rakvere rajoonis Suure Sotsialistliku Oktoobrirevolutsiooni 50. aastapäevale pühendatud kodu-uurijate seminar-kokkutulek 3.–7. juuli 1967. Tallinn 1967, p. 125 (scan page 129)",
+        "url": "http://www.digar.ee/id/et/nlib-digar:640936",
+        "quote": "Selle partisanigrupi andmeid kasutades pommitas Nõukogude lennuvägi 4. juulil 1944 fašistide laevu Kunda sadamas.",
+        "lang": "et"
+      }
+    ],
+    "photos": [],
+    "confidence": "low",
+    "notes": "One Soviet-era local-history source; no ship names, no losses, nothing on the pier. Not confirmed from German or Soviet naval records by me."
+  },
+  {
+    "name_et": "Kunda tsemenditehas septembris 1944: sakslaste süütamiskatse põlevate vagunitega",
+    "name_en": "Kunda cement works, September 1944: German attempt to burn the works with burning wagons",
+    "other_names": [
+      "hävituskomando",
+      "Kivimägi"
+    ],
+    "kind": "industry",
+    "what": "When the Germans left in September 1944 a small military party stayed behind with the task of destroying the works. Just before leaving they filled railway wagons with incendiary material, set them alight and let them roll in between the factory buildings. Engine driver Ernst Koidu and his assistant Rudolf Rästa coupled the burning wagons to their locomotive and pulled them away to Kivimäe, away from the works, before the buildings caught fire. The works was saved; it was left in disorder but not destroyed, and the first production line ran again on 24 October 1944.",
+    "built": "not researched here (works thread)",
+    "fate": "standing-altered",
+    "end": "September 1944 (just before the Soviet arrival on 21 September 1944)",
+    "end_how": "Arson attempt failed; no building reported burned or blown up.",
+    "location_text": "Cement works in Kunda; the wagons were taken to \"tehasest eemal asuvale Kivimäele\" (Kivimägi, away from the works).",
+    "coords": null,
+    "coords_source": "",
+    "remains_today": "not researched here (works thread)",
+    "sources": [
+      {
+        "cite": "Punane Kunda 1870: [ajaloost ja tänapäevast]. Rakvere Koduloomuuseum / Eesti Raamat, Tallinn 1968, p. 105 (scan page 116)",
+        "url": "http://www.digar.ee/id/et/nlib-digar:651732",
+        "quote": "Selleks et töölistega mitte kokku puutuda, täideti vagunid süüteainega, pandi need põlema ja lasti veereda tehasehoonete vahele.",
+        "lang": "et"
+      },
+      {
+        "cite": "Punane Kunda 1870: [ajaloost ja tänapäevast]. Rakvere Koduloomuuseum / Eesti Raamat, Tallinn 1968, p. 105 (scan page 116)",
+        "url": "http://www.digar.ee/id/et/nlib-digar:651732",
+        "quote": "Veel enne kui tehasehooned süttida jõudsid, olid nad veduriga jõudnud põlevate vagunite juurde, haakisid need veduri järele ja viisid tehasest eemal asuvale Kivimäele. Tehas oli päästetud.",
+        "lang": "et"
+      },
+      {
+        "cite": "Rakvere rajoonis Suure Sotsialistliku Oktoobrirevolutsiooni 50. aastapäevale pühendatud kodu-uurijate seminar-kokkutulek 3.–7. juuli 1967. Tallinn 1967, p. 125 (scan page 129)",
+        "url": "http://www.digar.ee/id/et/nlib-digar:640936",
+        "quote": "A. Rattiku grupp võitles kuni okupatsiooniaja lõpuni ning võttis Nõukogude armee lähenemisel 1944. aasta septembris oma kaitse alla Kunda tsemenditehase ja Ubja kaevanduse.",
+        "lang": "et"
+      }
+    ],
+    "photos": [],
+    "confidence": "medium",
+    "notes": "CONTRADICTS the idea that the retreating Germans blew up the Kunda works in 1944: the works history says the attempt failed and names the two men who stopped it. It is a Soviet-era account (1968) built on workers' memories, so the heroic detail should be treated with care, but the outcome fits the fast restart (24 October 1944) and the Danish company's later statement of what it lost. I found NO source for demolitions at the port, the railway or the bridges in Kunda in September 1944; that is a gap, not proof that nothing happened. The same history says the railway was 'restored' by 1 December 1944 without saying what had been broken."
+  }
+]

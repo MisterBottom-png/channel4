@@ -1,0 +1,184 @@
+[
+ {
+  "name_et": "Kunda tuletorn (1909. a puittorn paekivist alusel)",
+  "name_en": "Kunda lighthouse of 1909 (wooden tower on a limestone base)",
+  "other_names": [
+   "Kunda tuletorn",
+   "Kunda fyr",
+   "Маяк Кунда",
+   "Leuchtturm Kunda",
+   "navigation mark no. 068 (Veeteede Amet list)"
+  ],
+  "kind": "port",
+  "what": "Square wooden lighthouse narrowing upwards, standing on a ground floor of dressed limestone; white tower, red lantern and roof. It showed a white, red and green sector light that led ships into Kunda bay and the harbour.",
+  "built": "1909",
+  "fate": "burned",
+  "end": "1999",
+  "end_how": "The light was put out of use and the lantern and optics were taken down before 1997; the tower served as a day mark only. The abandoned wooden part burned down to the stone base in 1999 (sources say 'summer 1999' or 'May 1999').",
+  "location_text": "On the sea shore by the old harbour, Lontova side of Kunda; built 'a couple of hundred metres' from the site of the first (1896) lighthouse.",
+  "coords": [
+   59.5183,
+   26.545
+  ],
+  "coords_source": "Eesti Meremuuseum blog and the 1998 stamp text give 59°31′.1 N, 26°32′.7 E (converted here to decimal degrees; precision about 0.1′ = 100–180 m). Estonian Wikipedia gives 59°31′7″ N, 26°32′39″ E.",
+  "remains_today": "The limestone ground floor (sokkel) still stands as a ruin; it is a protected monument (heritage register no. 15700, 'Kunda tuletorn', per search-engine result; the register site itself was not opened).",
+  "sources": [
+   {
+    "cite": "Eesti Meremuuseum, blog 'Kunda tuletorn postmargil', 11.03.2023",
+    "url": "https://meremuuseum.ee/blog/2023/03/11/kunda-tuletorn-postmargil/",
+    "quote": "Hävinud rajatise vahetas 1909. aastal välja peaaegu endise kujuga puittuletorn, mis rajati varasemast asukohast paarsada meetrit eemale.",
+    "lang": "et"
+   },
+   {
+    "cite": "Eesti Meremuuseum, same blog, quoting 'Eesti Loots' (ed. Johan Mey, 1927)",
+    "url": "https://meremuuseum.ee/blog/2023/03/11/kunda-tuletorn-postmargil/",
+    "quote": "Kunda tuletorn kujutab endast neljanurgelist ülalt kitsaks minevat puutorni, mis seisab kivist alusseintel. Torn on valge, latern ja katus – punane, asub merekaldal sadama ligidal. Kõrgus merepinnast 18,6 m ja maapinnast 17 m.",
+    "lang": "et"
+   },
+   {
+    "cite": "Eesti Meremuuseum, same blog",
+    "url": "https://meremuuseum.ee/blog/2023/03/11/kunda-tuletorn-postmargil/",
+    "quote": "1997. aastal oli Kunda tuletorn kasutusel veel päevamärgina. Optika ja latern olid demonteeritud. [...] 1999. aasta suvel põles muinsuskaitsealune 90 aastane Kunda tuletorn kivivundamendini maha",
+    "lang": "et"
+   },
+   {
+    "cite": "Eesti Rahva Muuseum, virtual exhibition 'Tuletornide lugu markidel' (2020)",
+    "url": "https://www.erm.ee/naitused/tuletornid/",
+    "quote": "Kunda tuletorn hävis tules 1999. aasta mais. Varemed on muinsuskaitse all.",
+    "lang": "et"
+   },
+   {
+    "cite": "Estonian Wikipedia, 'Kunda tuletorn' (read 31.12.2026)",
+    "url": "https://et.wikipedia.org/wiki/Kunda_tuletorn",
+    "quote": "(summary) hävis tulekahjus 1999. aasta suvel; Veeteede Ameti nimekirjas number 068",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://meremuuseum.ee/blog/2023/03/11/kunda-tuletorn-postmargil/",
+    "holder": "Eesti Meremuuseum",
+    "date": "1999",
+    "caption": "Kunda tuletorn põlemas. Foto: Eesti Meremuuseum (the tower on fire)"
+   },
+   {
+    "url": "https://www.erm.ee/naitused/tuletornid/",
+    "holder": "private collection of Mati Õun (repro shown by ERM and Meremuuseum)",
+    "date": "9.08.1941 (ERM) / 7.08.1941 (Meremuuseum)",
+    "caption": "Drawing by German front artist H. Raebirger: the German front at the Kunda lighthouse; the Wehrmacht used the tower as an observation post"
+   },
+   {
+    "url": "http://www.margid.ee/eesti-margid/1979-eesti-1998-kunda-tuletorn-mnh.html",
+    "holder": "Eesti Post (stamp no. 144-01-1998, artist Roman Matkiewicz)",
+    "date": "12.03.1998",
+    "caption": "3.60-kroon stamp 'Kunda tuletorn' with a historical chart fragment showing the railway branch to the harbour"
+   }
+  ],
+  "confidence": "high",
+  "notes": "Conflict: month of the fire is 'summer 1999' (Meremuuseum, Wikipedia, heritage register snippet) or 'May 1999' (ERM, travel magazine GoTravel). The Meremuuseum says its collections hold the building drawings of the tower. In August 1941 the tower was used by the Wehrmacht as an observation post (ERM caption). Own conclusion: the 1998 stamp chart fragment that shows 'the railway branch to Kunda harbour' is a secondary drawing, not a period map."
+ },
+ {
+  "name_et": "Kunda esimene puittuletorn (1896)",
+  "name_en": "First Kunda lighthouse (wooden, 1896)",
+  "other_names": [
+   "Kunda sadama tuletorn"
+  ],
+  "kind": "port",
+  "what": "The first lighthouse in Kunda harbour, a wooden tower. It did not last long and was replaced in 1909 by a new tower of almost the same shape on another site.",
+  "built": "1896",
+  "fate": "demolished",
+  "end": "by 1909",
+  "end_how": "Sources only say its life 'was not long' and call it a 'destroyed structure' (hävinud rajatis) replaced in 1909; how it was lost is not stated.",
+  "location_text": "In Kunda harbour, in the gap between the two harbour bridges (piers), next to the sea-rescue station.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "unknown; the old harbour shore was rebuilt in 1993–94",
+  "sources": [
+   {
+    "cite": "Eesti Meremuuseum, blog 'Kunda tuletorn postmargil', 11.03.2023",
+    "url": "https://meremuuseum.ee/blog/2023/03/11/kunda-tuletorn-postmargil/",
+    "quote": "1896. aastal ehitati Kunda sadamasse, kahe sadamasilla vahekohale, varem asutatud päästejaama (hävis tulekahjus 1923. aastal) kõrvale puidust tuletorn. Selle iga polnud aga kuigi pikk.",
+    "lang": "et"
+   },
+   {
+    "cite": "Eesti Rahva Muuseum, 'Tuletornide lugu markidel'",
+    "url": "https://www.erm.ee/naitused/tuletornid/",
+    "quote": "1896. aastal ehitati Kunda sadamasse puittuletorn, mille iga polnud küll kuigi pikk.",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "No photograph identified as the 1896 tower was found. Own conclusion: postcards of the harbour dated before 1909 that show a tower between the piers would show this one."
+ },
+ {
+  "name_et": "Kunda puitsihtmärgid (1859, uuendatud 1893)",
+  "name_en": "Kunda leading marks of 1859 (lower and upper wooden beacons, renewed 1893)",
+  "other_names": [
+   "Kunda sihtmärgid",
+   "Kunda alumine ja ülemine märk"
+  ],
+  "kind": "port",
+  "what": "A pair of wooden leading marks (day beacons) on the high bank of the Kunda river, set up after the Letipea beacon was lost, to lead ships between the Uhtju islands and the Selggrund shoal to the Kunda bay anchorage. Posts with lath stays; the lower mark carried a barrel set upright, the upper one a barrel set crosswise.",
+  "built": "1859",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "Renewed in 1893 and given tall stone bases. Later fate not found.",
+  "location_text": "On the high bank of the Kunda river (Kunda jõe kõrgel kaldal), near the river mouth; exact spots not given.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "unknown",
+  "sources": [
+   {
+    "cite": "Eesti Meremuuseum, blog 'Kunda tuletorn postmargil', 11.03.2023",
+    "url": "https://meremuuseum.ee/blog/2023/03/11/kunda-tuletorn-postmargil/",
+    "quote": "1859. aastal püstitatigi siia puidust sihtmärgid [...] Märgid olid latt-tugedega puitpostid, alumise märgi tipus oli tünder püstloodis, ülemisel ristloodis. 1893. aastal puitsihtmärke uuendati ning neile tehti kivist kõrged alused.",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "Own conclusion: the 'tall stone bases' of 1893 may survive on the river bank; not checked on the ground. The stone base of the 1909 lighthouse is a different structure."
+ },
+ {
+  "name_et": "Kunda jõe kalda tulepaak (1805)",
+  "name_en": "Beacon on the Kunda river bank (1805)",
+  "other_names": [
+   "Kunda tulepaak"
+  ],
+  "kind": "port",
+  "what": "A beacon (tulepaak) put up on the bank of the Kunda river when the harbour was founded, to help ships enter the bay.",
+  "built": "1805",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "Not found. Leading marks replaced its function from 1859.",
+  "location_text": "Bank of the Kunda river near its mouth.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "unknown",
+  "sources": [
+   {
+    "cite": "Eesti Meremuuseum, blog 'Kunda tuletorn postmargil', 11.03.2023",
+    "url": "https://meremuuseum.ee/blog/2023/03/11/kunda-tuletorn-postmargil/",
+    "quote": "1805. aastal ehitas laevamaaklerifirma „Thomas Clayhills & Son“ Lontova (hiljem Kunda sadam) sadama ja samal aastal tekkis jõesuudmesse asula. Kunda jõe kaldale ehitati siis tulepaak, mis hõlbustas lahte sissesõitu.",
+    "lang": "et"
+   },
+   {
+    "cite": "Uno Trumm, 'Lontova – Kunda vanim tööstuspiirkond', Virumaa Teataja 11.03.2021, republished by Heidelberg Materials Kunda",
+    "url": "https://www.kunda.heidelbergmaterials.ee/et/lontova",
+    "quote": "1813. aastast pärit Kunda lahe ja rannaala kaardil on kujutatud Kaldaveski ja sadamasse sissesõiduteed juhatavad meremärgid, mingeid sadamarajatisi veel ei olnud.",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://www.kunda.heidelbergmaterials.ee/sites/default/files/assets/images/53/5c/kunda_laht_ja_rannaala_1813.jpg",
+    "holder": "published by Heidelberg Materials Kunda with Uno Trumm's article (archive of origin not stated on the page)",
+    "date": "1813",
+    "caption": "Map of Kunda bay and shore, 1813: shows the Kaldaveski sawmill and the sea marks that lead into the harbour; no harbour works yet"
+   }
+  ],
+  "confidence": "low",
+  "notes": "Conflict: the Meremuuseum says the firm Thomas Clayhills & Son built the harbour in 1805; Uno Trumm (using archive maps) says the 1805 permit went to manor owner P. J. Schwenghelm, that an 1813 map shows only sea marks and no harbour works, and that Schnackenburg started building the harbour in 1815."
+ }
+]

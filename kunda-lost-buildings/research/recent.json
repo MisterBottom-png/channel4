@@ -1,0 +1,479 @@
+[
+ {
+  "name_et": "Aia tn 4 korterelamu (\"plahvatusmaja\")",
+  "name_en": "Aia tn 4 apartment house (the 'explosion house')",
+  "other_names": [],
+  "kind": "housing",
+  "what": "Three-storey brick-faced apartment house with 18 flats in the Soviet-period town district west of the old centre. A gas explosion in one flat in the night of 10–11 April 2014 made it unsafe; it stood half-ruined for two years and was then pulled down.",
+  "built": "1960 (first use, building register)",
+  "fate": "demolished",
+  "end": "2015–2016 (demolition permit 17.06.2015; complete-demolition notice 03.10.2016)",
+  "end_how": "Gas-cylinder explosion and fire in the night before 11 April 2014; 11 people were in the house, five taken to hospital. Demolition was decided in 2014, delayed by a district-heating pipe running through the house, and paid by insurance; the mayor said in May 2015 that work would start the following week. The register notice of complete demolition is dated 03.10.2016.",
+  "location_text": "Aia tn 4, Kunda linn (north side of Aia tänav, west part of town)",
+  "coords": [
+   59.501795,
+   26.515912
+  ],
+  "coords_source": "Ehitisregister (EHR) building 108004215: centroid of the registered footprint polygon, converted from L-EST97 (EPSG:3301) to WGS84 with pyproj",
+  "remains_today": "Empty plot. In September 2026 Viru-Nigula municipality decided to acquire the apartment ownerships that still exist on paper for the destroyed houses Aia tn 4 and Mäe tn 23.",
+  "sources": [
+   {
+    "cite": "Eva Samolberg, \"Plahvatuse sündmuskohal: kõik on klaasikilde täis, inimesi majale ligi ei lasta\", Virumaa Teataja (online), 11.04.2014",
+    "url": "https://virumaateataja.postimees.ee/2758558/plahvatuse-sundmuskohal-koik-on-klaasikilde-tais-inimesi-majale-ligi-ei-lasta",
+    "quote": "Ööl vastu tänast toimus Kundas kortermajas gaasiplahvatus, milles sai tõsisemalt vigastada korteris viibinud mees. Plahvatuse hetkel oli hoones 11 inimest, kellest viis toimetati haiglasse […] Praegu on maja varisemisohtlik, inimesi sinna ligi ei lasta.",
+    "lang": "et"
+   },
+   {
+    "cite": "\"Soojatoru takistab plahvatuses kannatanud maja lammutustöid\", Virumaa Teataja, 19.11.2014 (paywalled, lead read)",
+    "url": "https://virumaateataja.postimees.ee/2996903/soojatoru-takistab-plahvatuses-kannatanud-maja-lammutustoid",
+    "quote": "Aprillis Kundas rängas gaasiplahvatuses kannatada saanud korterelamu seisab endiselt poollagunenuna […] Kunda linnapea Jüri Landberg selgitas, et Aia tänaval asuva hoone lammutamist takistab läbi maja kulgev soojatoru.",
+    "lang": "et"
+   },
+   {
+    "cite": "\"Kunda plahvatusmaja kaob maamunalt\", Virumaa Teataja, 15.05.2015 (paywalled, lead read)",
+    "url": "https://virumaateataja.postimees.ee/3190815/kunda-plahvatusmaja-kaob-maamunalt",
+    "quote": "Mullu aprillis gaasiplahvatuse tõttu ülirängalt kannatada saanud suur korterelamu Kundas lammutatakse, linnapea Jüri Landbergi sõnul peaksid tööd algama järgmisel nädalal […] Maja lammutamise maksab kinni kindlustus",
+    "lang": "et"
+   },
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004215: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004215",
+    "quote": "nimetus: elamu 18-korteriline; seisund: Lammutatud; esmane kasutus: 1960; korruseid: 3; ehitisealune pind: 330.0 m2; Ehitusloa taotlus ehitise lammutamiseks nr 1511299/00734 (17.06.2015); Ehitusluba ehitise lammutamiseks nr 1512299/00604 (17.06.2015); Ehitise täieliku lammutamise teatis nr 1611582/0",
+    "lang": "et"
+   },
+   {
+    "cite": "Viru-Nigula Valla Teataja, September 2026 (municipal newsletter, PDF from viru-nigula.ee/vallaleht), council news",
+    "url": "https://viru-nigula.ee/vallaleht",
+    "quote": "Vald omandab Kundas kahe hävinud korterelamuga seotud korteriomandid […] Aia tn 4 ja Mäe tn 23 […] Hooned on hävinud",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://f9.pmo.ee/iWHR92A_fFor_4lwjFsBjx9MvyA=/1920x1080/smart/nginx/o/2014/04/12/2954512t1hc95b.jpg",
+    "holder": "Virumaa Teataja / Postimees Grupp (photo Marianne Loorents)",
+    "date": "April 2014",
+    "caption": "Ground-level press photo: «Selles Kunda korterelamus toimus gaasiplahvatus.» (the damaged house)"
+   },
+   {
+    "url": "https://f8.pmo.ee/a754IusN1Ybel8cuBVjL0t0SBbA=/1920x1080/smart/nginx/o/2014/06/11/3109051t1hab68.jpg",
+    "holder": "Virumaa Teataja / Postimees Grupp (photo Marianne Loorents)",
+    "date": "June 2014",
+    "caption": "Ground-level press photo of the damaged house, with article «Kunda plahvatusmaja lammutamise otsust pole veel vastu võetud» (12.06.2014)"
+   },
+   {
+    "url": "https://f10.pmo.ee/kxRa7HU5uMs6gu5B1upwctI373s=/1920x1080/smart/nginx/o/2015/05/14/4065141t1he114.jpg",
+    "holder": "Virumaa Teataja / Postimees Grupp (photo Marianne Loorents)",
+    "date": "May 2015",
+    "caption": "«Mullu aprillis gaasiplahvatuse tõttu kannatada saanud korterelamu Kundas lammutatakse»"
+   }
+  ],
+  "confidence": "high",
+  "notes": "The house number 4 is named in VT 12.06.2014 («Aia 4 maja Kundas, kus aprillis toimus võimas plahvatus») and in the register. A 2019 VT article (22.04.2019) says the house had 18 flats, which matches the register name 'elamu 18-korteriline'. The exact month when the walls came down was not found in an open source: the mayor expected a start in late May 2015, the register notice is dated 03.10.2016, and the ETAK map database dropped the building polygon on 05.10.2016 (that is a map-update date). Register caveat: the 'first use' year is the register's value and may be approximate; the dates given are the dates of register documents (permit, notice), so the real work may have happened some weeks or months earlier."
+ },
+ {
+  "name_et": "Ehitajate tn 5 korterelamu (\"tondiloss\")",
+  "name_en": "Ehitajate tn 5 apartment house ('ghost house')",
+  "other_names": [],
+  "kind": "housing",
+  "what": "Two-storey plastered 16-flat apartment house in the western housing district, long unused. Pulled down by the town with state (KredEx) support for demolishing empty dwellings.",
+  "built": "1960 (first use, building register; inventoried 23.03.1990)",
+  "fate": "demolished",
+  "end": "2015 (demolition permit 20.02.2015; complete-demolition notice 06.10.2015)",
+  "end_how": "Demolished by Kunda town with a KredEx grant covering 70% of a project budgeted at 24,480 euros. Town official Urmas Lepik: repair would have cost more than a new building.",
+  "location_text": "Ehitajate tn 5, Kunda linn",
+  "coords": [
+   59.502001,
+   26.502217
+  ],
+  "coords_source": "Ehitisregister (EHR) building 108004366: centroid of the registered footprint polygon, converted from L-EST97 (EPSG:3301) to WGS84 with pyproj",
+  "remains_today": "Nothing of the house. The address Ehitajate tn 5 now also carries the register entry of a social and health centre (EHR 108004369).",
+  "sources": [
+   {
+    "cite": "\"Kunda linn vabaneb tondilossist\", Virumaa Teataja, 20.03.2015 (paywalled, lead and caption read)",
+    "url": "https://virumaateataja.postimees.ee/3128699/kunda-linn-vabaneb-tondilossist",
+    "quote": "Kunda linnavalitsus sai Kredexilt toetust, et lammutada Ehitajate 5 asuv kasutuseta elamu. Toetust saadi 70% kogu projekti maksumusest, milleks on linn arvestanud 24 480 eurot […] Hoone on amortiseerunud ja selle remont oleks kulukam kui uue hoone ehitamine",
+    "lang": "et"
+   },
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004366: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004366",
+    "quote": "nimetus: elamu 16-korteriline; seisund: Lammutatud; esmane kasutus: 1960; korruseid: 2; ehitisealune pind: 472.0 m2; Ehitusloa taotlus ehitise lammutamiseks nr 1511299/00259 (20.02.2015); Ehitusluba ehitise lammutamiseks nr 1512299/00194 (20.02.2015); Ehitise täieliku lammutamise teatis nr 1511518/0",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://f11.pmo.ee/O2BXbwreicIowJl7V8c5bJGt3xQ=/1920x1080/smart/nginx/o/2015/03/19/3886529t1h07c0.jpg",
+    "holder": "Virumaa Teataja (credited only as «Foto: Internet»)",
+    "date": "before March 2015",
+    "caption": "Photo printed with the article, caption «Kunda linnavalitsus sai Kredexilt toetust, et lammutada Ehitajate 5 asuv kasutuseta elamu.» Not checked whether it shows this very house."
+   }
+  ],
+  "confidence": "high",
+  "notes": "A VT brief of 11.06.2015 («Lammutusjäätmed lähevad mänguväljakule», paywalled) says the town wanted to use rubble from a building it was demolishing as fill for a playground; I could not confirm from the open text that this was Ehitajate 5. The ETAK map database dropped the building polygon on 10.02.2016 (map-update date). This is the only Kunda demolition for which I found the KredEx support named in the press. Register caveat: the 'first use' year is the register's value and may be approximate; the dates given are the dates of register documents (permit, notice), so the real work may have happened some weeks or months earlier."
+ },
+ {
+  "name_et": "Jaama tn 5 tehase tööliselamu",
+  "name_en": "Jaama tn 5 cement-works workers' house",
+  "other_names": [],
+  "kind": "housing",
+  "what": "Two-storey wooden house with six flats, called in the press an old workers' dwelling of the cement works. Empty for more than ten years, then taken down by conscripts of the Defence Forces' engineer battalion as a training exercise.",
+  "built": "1948 (first use, building register) – so a post-war works dwelling, or an older house re-registered after the war (not checked)",
+  "fate": "demolished",
+  "end": "9–10 December 2019 (demolition permit 30.12.2019; complete-demolition notice 09.01.2020)",
+  "end_how": "Taken apart with heavy machinery by Pioneer Battalion (pioneeripataljon) conscripts at the end of their machine-operator course, by agreement with Viru-Nigula municipality. The wood was sorted for reuse. The ground was levelled and joined to the park next door.",
+  "location_text": "Jaama tn 5, Kunda linn (north side of Jaama tänav, next to the park, old factory settlement)",
+  "coords": [
+   59.500538,
+   26.533814
+  ],
+  "coords_source": "Ehitisregister (EHR) building 108004305: centroid of the registered footprint polygon, converted from L-EST97 (EPSG:3301) to WGS84 with pyproj",
+  "remains_today": "Levelled ground, part of the neighbouring park. The neighbouring house Jaama tn 3 (three flats, first use 1948) still stands in the register.",
+  "sources": [
+   {
+    "cite": "Katrin Uuspõld, \"Ajateenijad lammutasid Kundas mahajäetud elamu\", Virumaa Teataja (online), 10.12.2019",
+    "url": "https://virumaateataja.postimees.ee/6846673/ajateenijad-lammutasid-kundas-mahajaetud-elamu",
+    "quote": "Kundas Jaama tänaval üle kümne aasta tühjana seisnud tehase vana tööliselamu sobis pioneeridele õppematerjaliks hästi. […] Esmaspäeval alanud ja täna jätkuvate lammutustööde järel tehakse Jaama tänavas asunud hoone maapind siledaks ning see jääb kõrval asuva pargi osaks.",
+    "lang": "et"
+   },
+   {
+    "cite": "Anu Viita-Neuhaus, \"Kundas lammutati mahajäetud maja\", Virumaa Teataja, 03.01.2020 (photo caption)",
+    "url": "https://virumaateataja.postimees.ee/6863264/kundas-lammutati-mahajaetud-maja",
+    "quote": "Ajateenijad lõhkasid õppusel Kundas üle kümne aasta tühjana seisnud maja. Foto: Viru-Nigula vald",
+    "lang": "et"
+   },
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004305: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004305",
+    "quote": "nimetus: elamu 6-korteriline; seisund: Lammutatud; esmane kasutus: 1948; korruseid: 2; ehitisealune pind: 244.0 m2; Ehitise täieliku lammutamise teatis nr 2011582/00096 (09.01.2020); Ehitusloa taotlus nr 1811271/10725 (28.05.2018); Ehitusluba nr 1912271/38099 (30.12.2019)",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://f8.pmo.ee/a337Y3Yd5rWAvrnaAOFsCGXiC2M=/1920x1080/smart/nginx/o/2019/12/10/12800696t1h3a25.jpg",
+    "holder": "Virumaa Teataja / Postimees Grupp (photo Liis Vaksmann)",
+    "date": "9–10 December 2019",
+    "caption": "Ground-level photo of the demolition: «Pioneeripataljoni ajateenijad panid mehhanismijuhi eriala baaskursuse lõpuharjutusel oma oskused proovile ja lammutasid mahajäetud elamu Kundas.»"
+   },
+   {
+    "url": "https://f12.pmo.ee/diiedMQM-p7Rj4wNO95pHtStvb4=/1920x1080/smart/nginx/o/2020/01/02/12846302t1ha593.jpg",
+    "holder": "Viru-Nigula vald (printed in Virumaa Teataja 03.01.2020)",
+    "date": "December 2019",
+    "caption": "Ground-level photo: «Ajateenijad lõhkasid õppusel Kundas üle kümne aasta tühjana seisnud maja.»"
+   }
+  ],
+  "confidence": "medium",
+  "notes": "The press does not give the house number. I matched it to Jaama tn 5 because the register has exactly one demolished dwelling on Jaama tänav with papers dated December 2019 – January 2020, and the ETAK map database dropped the residential polygon at 'Jaama tn 5' on 13.02.2020. The January 2020 caption says the conscripts 'blew up' (lõhkasid) the house, while the December 2019 article describes dismantling with machines; the article text is the better source. The register permit is dated after the work (30.12.2019). No older photo of the house in use was found. Register caveat: the 'first use' year is the register's value and may be approximate; the dates given are the dates of register documents (permit, notice), so the real work may have happened some weeks or months earlier."
+ },
+ {
+  "name_et": "Mäe tn 27 kaheksa korteriga puitelamu",
+  "name_en": "Mäe tn 27 wooden eight-flat house",
+  "other_names": [],
+  "kind": "housing",
+  "what": "Two-storey plastered wooden house with eight flats, one of a row of such houses (Mäe tn 21–29) on the north-west edge of town. Burned on 26 January 2008 with two deaths; the ruin was pulled down at once.",
+  "built": "1960 (first use, building register; inventoried 28.07.1965)",
+  "fate": "burned",
+  "end": "26 January 2008 (fire); ruin demolished February–March 2008",
+  "end_how": "House fire on Saturday 26 January 2008; a second body was found in the ruins a week later. Rescuers and the town government decided to pull the ruin down to prevent collapse. Register: demolition permit application 03.02.2008, permit 05.03.2008, liquidation notice 24.03.2008.",
+  "location_text": "Mäe tn 27, Kunda linn (north side of Mäe tänav, west end)",
+  "coords": [
+   59.503482,
+   26.507298
+  ],
+  "coords_source": "Ehitisregister (EHR) building 108004430: centroid of the registered footprint polygon, converted from L-EST97 (EPSG:3301) to WGS84 with pyproj",
+  "remains_today": "Empty plot between the standing houses Mäe tn 25 and Mäe tn 29.",
+  "sources": [
+   {
+    "cite": "\"Kundas leiti tulekahjukohalt teine hukkunu\", Virumaa Teataja (online), 02.02.2008",
+    "url": "https://virumaateataja.postimees.ee/2312913/kundas-leiti-tulekahjukohalt-teine-hukkunu",
+    "quote": "maja muutus tulekahju tagajärjel kasutamiskõlbmatuks ja varisemise vältimiseks otsustasid päästjad koostöös Kunda linnavalitsusega varemed lammutada",
+    "lang": "et"
+   },
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004430: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004430",
+    "quote": "nimetus: elamu 8-korteriline; seisund: Lammutatud; esmane kasutus: 1960; korruseid: 2; ehitisealune pind: 258.0 m2; Ehitusloa taotlus ehitise lammutamiseks nr 98 (03.02.2008); Ehitusluba ehitise lammutamiseks nr 100 (05.03.2008); Ehitise teatis ehitise likvideerimise kohta nr 153 (24.03.2008)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "The article does not give the house number. I matched the fire to Mäe tn 27 because the register's demolition papers for this house are dated 03.02.2008 – 24.03.2008, right after the fire, and no other Kunda dwelling has demolition papers from early 2008. The street of the fire should be checked in the original fire reports of 26–28 January 2008 (not read). No photo found. Register caveat: the 'first use' year is the register's value and may be approximate; the dates given are the dates of register documents (permit, notice), so the real work may have happened some weeks or months earlier."
+ },
+ {
+  "name_et": "Mäe tn 23 kaheksa korteriga elamu",
+  "name_en": "Mäe tn 23 eight-flat house",
+  "other_names": [],
+  "kind": "housing",
+  "what": "Two-storey plastered eight-flat house in the Mäe tänav row (Mäe tn 21–29). Empty and awaiting demolition when it burned; the remains were cleared in 2016.",
+  "built": "1960 (first use, building register)",
+  "fate": "burned",
+  "end": "10 October 2015 (fire, probably this house); cleared 2016 (demolition permit 08.07.2016; complete-demolition notice 03.10.2016)",
+  "end_how": "Empty house set on fire; after the fire the dangerous shell was fenced off and later demolished by the town. A second fatal fire in an abandoned house on Mäe tänav followed in the night before 2 November 2016.",
+  "location_text": "Mäe tn 23, Kunda linn (north side of Mäe tänav)",
+  "coords": [
+   59.503591,
+   26.508719
+  ],
+  "coords_source": "Ehitisregister (EHR) building 108004423: centroid of the registered footprint polygon, converted from L-EST97 (EPSG:3301) to WGS84 with pyproj",
+  "remains_today": "Empty plot; ETAK mapped a bare foundation here from 05.10.2016 and dropped it on 31.08.2018. The apartment ownerships still existed on paper in 2026, when the municipality decided to acquire them.",
+  "sources": [
+   {
+    "cite": "\"Kundas hävis tules tühi elumaja, hoone lammutatakse\", Virumaa Teataja, 13.10.2015 (paywalled, lead read)",
+    "url": "https://virumaateataja.postimees.ee/3359857/kundas-havis-tules-tuhi-elumaja-hoone-lammutatakse",
+    "quote": "Läinud laupäeva hilisõhtul kell 22.57 said päästjad taas väljakutse Kunda linna Mäe tänavale, kus põles lahtise leegiga kasutuseta kahekorruseline lammutamisele minev maja. […] Varisemisohtlik hoone piirati ohulintidega.",
+    "lang": "et"
+   },
+   {
+    "cite": "Toomas Herm, \"Kundas võttis tuli inimeselt elu\", Virumaa Teataja (online), 02.11.2016",
+    "url": "https://virumaateataja.postimees.ee/3894651/kundas-vottis-tuli-inimeselt-elu",
+    "quote": "Ööl vastu tänast põles Kundas Mäe tänaval mahajäetud maja. Kustutustööde käigus leiti hoonest hukkunu, 54aastane meesterahvas.",
+    "lang": "et"
+   },
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004423: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004423",
+    "quote": "nimetus: elamu 8-korteriline; seisund: Lammutatud; esmane kasutus: 1960; korruseid: 2; ehitisealune pind: 255.0 m2; Ehitise täieliku lammutamise teatis nr 1611582/01641 (03.10.2016); Ehitusloa taotlus nr 1611271/11261 (28.06.2016); Ehitusluba nr 1612271/08392 (08.07.2016)",
+    "lang": "et"
+   },
+   {
+    "cite": "Viru-Nigula Valla Teataja, September 2026 (municipal newsletter), council news",
+    "url": "https://viru-nigula.ee/vallaleht",
+    "quote": "Vald omandab Kundas kahe hävinud korterelamuga seotud korteriomandid […] Aia tn 4 ja Mäe tn 23 […] Hooned on hävinud",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://f10.pmo.ee/7TkT_3cTBlqB2kx2288ZiKKh3Ao=/1200x630/filters:format(webp)/nginx/o/2016/11/02/6026955t1h2edb.jpg",
+    "holder": "Virumaa Teataja / Postimees Grupp",
+    "date": "2 November 2016",
+    "caption": "Press photo printed with the report of the fatal fire in an abandoned house on Mäe tänav (not checked which house it shows)"
+   }
+  ],
+  "confidence": "medium",
+  "notes": "Neither fire report names the house number. The match of the 10 October 2015 fire to Mäe tn 23 is my conclusion: it is the only two-storey house on Mäe tänav with demolition papers from 2016. But the fatal fire of 2 November 2016 happened one month AFTER the register's complete-demolition notice for Mäe tn 23 (03.10.2016), so that fire was in another abandoned house on the street – most likely the corner house at Loode/Mäe (see that entry) or one of Mäe tn 4, 4a, 6. This needs the rescue service's reports. Register caveat: the 'first use' year is the register's value and may be approximate; the dates given are the dates of register documents (permit, notice), so the real work may have happened some weeks or months earlier."
+ },
+ {
+  "name_et": "Loode ja Mäe tänava nurga kaheksa korteriga puitelamu",
+  "name_en": "Wooden eight-flat house at the corner of Loode and Mäe streets",
+  "other_names": [],
+  "kind": "housing",
+  "what": "Two-storey plastered wooden house with eight flats, east end of the Mäe tänav row. Abandoned; the municipality had tried for four years to get it demolished when it was set on fire twice within nine hours in May 2021 and burned down to its brick chimneys.",
+  "built": "1960 (first use, building register)",
+  "fate": "burned",
+  "end": "19–20 May 2021 (fires); ruin cleared by 2023",
+  "end_how": "First fire reported 19 May 2021 at 16.54 (a fire lit on the first-floor floorboards, put out); at about 01.15 on 20 May the whole house was in flames. Arson suspected. Only the chimneys were left. ETAK mapped it as a ruin from 24.09.2021 and dropped the polygon on 28.03.2023; the register entry was deleted ('Kustutatud').",
+  "location_text": "Corner of Loode tänav and Mäe tänav, Kunda linn. The register entry has no address; the nearest address point found by reverse geocoding the footprint is Loode tn 3; in the house row it stood next to Mäe tn 21.",
+  "coords": [
+   59.503615,
+   26.509951
+  ],
+  "coords_source": "Ehitisregister (EHR) building 108004425: centroid of the registered footprint polygon, converted from L-EST97 (EPSG:3301) to WGS84 with pyproj",
+  "remains_today": "Cleared plot (no building polygon in ETAK since March 2023).",
+  "sources": [
+   {
+    "cite": "Veiki Ojaperv, \"Kundas süüdati bürokraatia hammasrataste vahele jäänud maja\", Virumaa Teataja, 20.05.2021 (paywalled, lead and caption read)",
+    "url": "https://virumaateataja.postimees.ee/7252901/kundas-suudati-burokraatia-hammasrataste-vahele-jaanud-maja",
+    "quote": "Kolmapäeva öösel põles Kundas Loode ja Mäe tänava nurga peal mahajäetud elamu, mida Viru-Nigula vald juba neli viimast aastat lammutada on püüdnud. […] Peale teist põlengut ei jäänud mahajäetud hoonest peale kivist korstnate suurt midagi järele.",
+    "lang": "et"
+   },
+   {
+    "cite": "Aivar Ojaperv, \"Kunda öisele suurpõlengule eelnes tulekahju õhtul, kahtlustatakse süütamist\", Virumaa Teataja (online), 20.05.2021",
+    "url": "https://virumaateataja.postimees.ee/7252386/kunda-oisele-suurpolengule-eelnes-tulekahju-ohtul-kahtlustatakse-suutamist",
+    "quote": "kahekorruselisest mahajäetud puidust kortermajast […] kaheksa korteriga majas",
+    "lang": "et"
+   },
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004425: register data and document list, read 31.12.2026 through the public register API; entry without address, status 'Kustutatud' (deleted)",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004425",
+    "quote": "nimetus: elamu 8-korteriline; seisund: Kustutatud; esmane kasutus: 1960; korruseid: 2; ehitisealune pind: 254.0 m2",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://f11.pmo.ee/l9ixHjYCACK2WSKyS1pCLT-qTok=/1920x1080/smart/nginx/o/2021/05/20/13791892t1hd8d8.jpg",
+    "holder": "Virumaa Teataja / Postimees Grupp (photo Marianne Loorents)",
+    "date": "20 May 2021",
+    "caption": "Ground-level photo of the burned ruin: «Peale teist põlengut ei jäänud mahajäetud hoonest peale kivist korstnate suurt midagi järele.»"
+   },
+   {
+    "url": "https://f11.pmo.ee/dB7eHaMTutiZy9OtiI3owObvEik=/1920x1080/smart/nginx/o/2021/05/20/13790708t1hf3a2.jpg",
+    "holder": "Virumaa Teataja (photo credited to Päästeamet, the Rescue Board)",
+    "date": "20 May 2021",
+    "caption": "Photo of the night fire, printed with the report of the two fires"
+   }
+  ],
+  "confidence": "medium",
+  "notes": "The press gives only the street corner. The link to register entry 108004425 (eight-flat house, first use 1960, wooden walls, no address, deleted) is my conclusion from its footprint position at the Loode/Mäe corner and from the ETAK history of the same footprint (residential, then 'ruin' from September 2021, gone in March 2023). The old house number was probably Mäe tn 19 (the next houses are 21, 23, 25, 27, 29) but I found no source that says so. No photo of the house before the fire was found. Register caveat: the 'first use' year is the register's value and may be approximate; the dates given are the dates of register documents (permit, notice), so the real work may have happened some weeks or months earlier."
+ },
+ {
+  "name_et": "Mäe tn 4 ühekorruseline kaheksa korteriga elamu (\"barakk\")",
+  "name_en": "Mäe tn 4 single-storey eight-flat house ('barrack')",
+  "other_names": [],
+  "kind": "housing",
+  "what": "One of three long single-storey plastered houses with eight flats each (Mäe tn 4, 4a, 6), built for the builders and workers of the new cement works and town at the end of the 1950s. Local press called them barracks. Abandoned by the 2010s, set on fire, cleared in 2018.",
+  "built": "1959 (first use, building register; the group was inventoried in 1967–1968)",
+  "fate": "demolished",
+  "end": "2018 (demolition permit 04.06.2018; complete-demolition notice 25.09.2018)",
+  "end_how": "Stood empty; 'abandoned barracks' on Mäe tänav, a building of about 30 x 12 m, were set on fire on 16 June 2015. All three houses got demolition permits on 04.06.2018 and complete-demolition notices on 25.09.2018. ETAK had it as a residential building until the polygon was dropped on 16.01.2019.",
+  "location_text": "Mäe tn 4, Kunda linn (register address). The plot is today addressed Kalda tn 9 (nearest address found by reverse geocoding the old footprint); south side of Mäe tänav near its east end, between Mäe tänav and Kalda tänav.",
+  "coords": [
+   59.501073,
+   26.520147
+  ],
+  "coords_source": "Ehitisregister (EHR) building 108004362: centroid of the registered footprint polygon, converted from L-EST97 (EPSG:3301) to WGS84 with pyproj",
+  "remains_today": "Cleared ground; no building polygon in ETAK.",
+  "sources": [
+   {
+    "cite": "Anu Viita-Neuhaus, \"Kundas süüdati mahajäetud hoone\", Virumaa Teataja (online), 17.06.2015",
+    "url": "https://virumaateataja.postimees.ee/3228033/kundas-suudati-mahajaetud-hoone",
+    "quote": "16.juunil kell 20.01 sai häirekeskus teate, et Kundas Mäe tänaval põlevad mahajäetud barakid.",
+    "lang": "et"
+   },
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004362: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004362",
+    "quote": "nimetus: elamu 8-korteriline; seisund: Lammutatud; esmane kasutus: 1959; korruseid: 1; ehitisealune pind: 314.0 m2; Ehitise täieliku lammutamise teatis nr 1811582/02288 (25.09.2018); Ehitusloa taotlus nr 1811271/08493 (26.04.2018); Ehitusluba nr 1812271/12652 (04.06.2018)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "The fire report of June 2015 does not give house numbers. That the 'barracks' were the Mäe tn 4 / 4a / 6 group is my conclusion: these are the only single-storey multi-flat houses on Mäe tänav, each footprint is about 314–318 m2 (close to the reported 30 x 12 m), and ETAK showed Mäe tn 6 as a ruin from 2013. Which of the three burned in 2015 is not known. Who paid for the 2018 clearance was not found (no press report found; the municipal newsletters of 2018 were not reachable). No photo found; the photo printed with the 2015 report is a stock picture dated 2008. Register caveat: the 'first use' year is the register's value and may be approximate; the dates given are the dates of register documents (permit, notice), so the real work may have happened some weeks or months earlier."
+ },
+ {
+  "name_et": "Mäe tn 4a ühekorruseline kaheksa korteriga elamu (\"barakk\")",
+  "name_en": "Mäe tn 4a single-storey eight-flat house ('barrack')",
+  "other_names": [],
+  "kind": "housing",
+  "what": "One of three long single-storey plastered houses with eight flats each (Mäe tn 4, 4a, 6), built for the builders and workers of the new cement works and town at the end of the 1950s. Local press called them barracks. Abandoned by the 2010s, set on fire, cleared in 2018.",
+  "built": "1959 (first use, building register; the group was inventoried in 1967–1968)",
+  "fate": "demolished",
+  "end": "2018 (demolition permit 04.06.2018; complete-demolition notice 25.09.2018)",
+  "end_how": "Stood empty; 'abandoned barracks' on Mäe tänav, a building of about 30 x 12 m, were set on fire on 16 June 2015. All three houses got demolition permits on 04.06.2018 and complete-demolition notices on 25.09.2018. ETAK reclassified it from residential to 'ruin' on 13.09.2018 and dropped it on 11.02.2022.",
+  "location_text": "Mäe tn 4a, Kunda linn (register address). The plot is today addressed Kalda tn 7 (nearest address found by reverse geocoding the old footprint); south side of Mäe tänav near its east end, between Mäe tänav and Kalda tänav.",
+  "coords": [
+   59.501322,
+   26.520519
+  ],
+  "coords_source": "Ehitisregister (EHR) building 108004222: centroid of the registered footprint polygon, converted from L-EST97 (EPSG:3301) to WGS84 with pyproj",
+  "remains_today": "Cleared ground; no building polygon in ETAK.",
+  "sources": [
+   {
+    "cite": "Anu Viita-Neuhaus, \"Kundas süüdati mahajäetud hoone\", Virumaa Teataja (online), 17.06.2015",
+    "url": "https://virumaateataja.postimees.ee/3228033/kundas-suudati-mahajaetud-hoone",
+    "quote": "16.juunil kell 20.01 sai häirekeskus teate, et Kundas Mäe tänaval põlevad mahajäetud barakid.",
+    "lang": "et"
+   },
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004222: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004222",
+    "quote": "nimetus: elamu 8-korteriline; seisund: Lammutatud; esmane kasutus: 1959; korruseid: 1; ehitisealune pind: 318.0 m2; Ehitise täieliku lammutamise teatis nr 1811582/02287 (25.09.2018); Ehitusloa taotlus nr 1811271/08496 (26.04.2018); Ehitusluba nr 1812271/12654 (04.06.2018)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "The fire report of June 2015 does not give house numbers. That the 'barracks' were the Mäe tn 4 / 4a / 6 group is my conclusion: these are the only single-storey multi-flat houses on Mäe tänav, each footprint is about 314–318 m2 (close to the reported 30 x 12 m), and ETAK showed Mäe tn 6 as a ruin from 2013. Which of the three burned in 2015 is not known. Who paid for the 2018 clearance was not found (no press report found; the municipal newsletters of 2018 were not reachable). No photo found; the photo printed with the 2015 report is a stock picture dated 2008. Register caveat: the 'first use' year is the register's value and may be approximate; the dates given are the dates of register documents (permit, notice), so the real work may have happened some weeks or months earlier."
+ },
+ {
+  "name_et": "Mäe tn 6 ühekorruseline kaheksa korteriga elamu (\"barakk\")",
+  "name_en": "Mäe tn 6 single-storey eight-flat house ('barrack')",
+  "other_names": [],
+  "kind": "housing",
+  "what": "One of three long single-storey plastered houses with eight flats each (Mäe tn 4, 4a, 6), built for the builders and workers of the new cement works and town at the end of the 1950s. Local press called them barracks. Abandoned by the 2010s, set on fire, cleared in 2018.",
+  "built": "1959 (first use, building register; the group was inventoried in 1967–1968)",
+  "fate": "demolished",
+  "end": "2018 (demolition permit 04.06.2018; complete-demolition notice 25.09.2018)",
+  "end_how": "Stood empty; 'abandoned barracks' on Mäe tänav, a building of about 30 x 12 m, were set on fire on 16 June 2015. All three houses got demolition permits on 04.06.2018 and complete-demolition notices on 25.09.2018. ETAK already showed it as a 'ruin' on 24.04.2013 and dropped the polygon on 11.02.2022.",
+  "location_text": "Mäe tn 6, Kunda linn (register address). The plot is today addressed Kalda tn 11 (nearest address found by reverse geocoding the old footprint); south side of Mäe tänav near its east end, between Mäe tänav and Kalda tänav.",
+  "coords": [
+   59.501354,
+   26.519399
+  ],
+  "coords_source": "Ehitisregister (EHR) building 108004363: centroid of the registered footprint polygon, converted from L-EST97 (EPSG:3301) to WGS84 with pyproj",
+  "remains_today": "Cleared ground; no building polygon in ETAK.",
+  "sources": [
+   {
+    "cite": "Anu Viita-Neuhaus, \"Kundas süüdati mahajäetud hoone\", Virumaa Teataja (online), 17.06.2015",
+    "url": "https://virumaateataja.postimees.ee/3228033/kundas-suudati-mahajaetud-hoone",
+    "quote": "16.juunil kell 20.01 sai häirekeskus teate, et Kundas Mäe tänaval põlevad mahajäetud barakid.",
+    "lang": "et"
+   },
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004363: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004363",
+    "quote": "nimetus: elamu; seisund: Lammutatud; esmane kasutus: 1959; korruseid: 1; ehitisealune pind: 314.0 m2; Ehitise täieliku lammutamise teatis nr 1811582/02289 (25.09.2018); Ehitusloa taotlus nr 1811271/08499 (26.04.2018); Ehitusluba nr 1812271/12649 (04.06.2018)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "The fire report of June 2015 does not give house numbers. That the 'barracks' were the Mäe tn 4 / 4a / 6 group is my conclusion: these are the only single-storey multi-flat houses on Mäe tänav, each footprint is about 314–318 m2 (close to the reported 30 x 12 m), and ETAK showed Mäe tn 6 as a ruin from 2013. Which of the three burned in 2015 is not known. Who paid for the 2018 clearance was not found (no press report found; the municipal newsletters of 2018 were not reachable). No photo found; the photo printed with the 2015 report is a stock picture dated 2008. Register caveat: the 'first use' year is the register's value and may be approximate; the dates given are the dates of register documents (permit, notice), so the real work may have happened some weeks or months earlier."
+ },
+ {
+  "name_et": "Staadioni tn 5 kaheksa korteriga elamu",
+  "name_en": "Staadioni tn 5 eight-flat house",
+  "other_names": [],
+  "kind": "housing",
+  "what": "Two-storey plastered eight-flat house near the stadium, same type as the Mäe tänav row. Demolished 2020–2021.",
+  "built": "1962 (first use, building register)",
+  "fate": "demolished",
+  "end": "2020–2021 (demolition permit application 03.07.2020; demolition notices 20.07.2020 and 09.08.2021; permit 07.05.2021)",
+  "end_how": "Demolished under a municipal demolition permit. No press report was found; the reason (empty, decayed) is assumed from the pattern of the other cases, not documented.",
+  "location_text": "Staadioni tn 5, Kunda linn",
+  "coords": [
+   59.503003,
+   26.522977
+  ],
+  "coords_source": "Ehitisregister (EHR) building 108004383: centroid of the registered footprint polygon, converted from L-EST97 (EPSG:3301) to WGS84 with pyproj",
+  "remains_today": "Empty plot; ETAK dropped the residential polygon on 23.09.2021.",
+  "sources": [
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004383: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004383",
+    "quote": "nimetus: elamu 8-korteriline; seisund: Lammutatud; esmane kasutus: 1962; korruseid: 2; ehitisealune pind: 257.0 m2; Ehitise täieliku lammutamise teatis nr 2011582/02157 (20.07.2020); Ehitise täieliku lammutamise teatis nr 2111582/02483 (09.08.2021)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "Known only from the building register and the ETAK history. Worth checking in Viru-Nigula municipal government orders of 2020–2021 and in the municipal newsletter of those years (not reachable from here), also whether state demolition support was used. No photo found. Register caveat: the 'first use' year is the register's value and may be approximate; the dates given are the dates of register documents (permit, notice), so the real work may have happened some weeks or months earlier."
+ },
+ {
+  "name_et": "Pargi tn 24 kaheksa korteriga puitelamu",
+  "name_en": "Pargi tn 24 wooden eight-flat house",
+  "other_names": [],
+  "kind": "housing",
+  "what": "Two-storey wooden eight-flat house on Pargi tänav. Gone by 2014 at the latest; possibly the abandoned wooden house on Pargi tänav that burned in December 2001.",
+  "built": "1959 (first use, building register)",
+  "fate": "demolished",
+  "end": "before 05.03.2014 (date of the register's liquidation notice); possibly after the fire of 10–11 December 2001",
+  "end_how": "The register only has a liquidation notice dated 05.03.2014, one of a batch of notices of that day that cleaned up records of buildings already gone. A fire in an abandoned two-storey wooden house on Pargi tänav, used by homeless people, was reported on 13 December 2001.",
+  "location_text": "Pargi tn 24, Kunda linn (register address; no footprint in the register)",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked on the ground. The register has no footprint for the house.",
+  "sources": [
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004226: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004226",
+    "quote": "nimetus: elamu 8-korteriline; seisund: Lammutatud; esmane kasutus: 1959; korruseid: 2; ehitisealune pind: 254.0 m2; Ehitise teatis ehitise likvideerimise kohta nr 209 (05.03.2014)",
+    "lang": "et"
+   },
+   {
+    "cite": "Toomas Herm, \"Kundas põles kodutute elamu\", Virumaa Teataja, 13.12.2001",
+    "url": "https://virumaateataja.postimees.ee/2407333/kundas-poles-kodutute-elamu",
+    "quote": "Ööl vastu teisipäeva põles Kundas Pargi tänavas asotsiaalide pelgupaigaks kujunenud mahajäetud puumaja, tules said kannatada kolm inimest. […] Kunda kahekorruselises puust elumajas põles esimesel korrusel korter.",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "The link between the 2001 fire and Pargi tn 24 is only a guess: it is the one two-storey wooden multi-flat house on Pargi tänav that the register shows as demolished. The 2001 report also says homeless people caused 'a couple of fires a year' in Kunda and that one in 2000 ended with a death – those houses are not identified. No coordinates: the register has no footprint. No photo found. Register caveat: the 'first use' year is the register's value and may be approximate; the dates given are the dates of register documents (permit, notice), so the real work may have happened some weeks or months earlier."
+ }
+]

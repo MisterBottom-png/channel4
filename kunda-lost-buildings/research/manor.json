@@ -1,0 +1,369 @@
+[
+ {
+  "name_et": "Kunda mõisa vesiveski",
+  "name_en": "Kunda manor watermill",
+  "other_names": [
+   "Kunda vesiveski",
+   "Kunda mõisa veski",
+   "Wassermühle (Gut Kunda)",
+   "R. Grimmi kohvitööstus / Taarde kohvitööstus (worked in the mill rooms 1923–1940)"
+  ],
+  "kind": "manor",
+  "what": "Large water-powered flour mill of dressed limestone with small corner turrets on the gables, the main building of the manor's 'industrial complex'. A turbine room under the middle of the mill drove, through an underground shaft, a sawmill and the threshing machine next door. From 1923 to 1940 a coffee (substitute) factory also worked in the mill rooms.",
+  "built": "by the end of the 1850s (the act dates the complex as a whole to 1859–1895); small annex on the east side 1934",
+  "fate": "standing",
+  "end": "",
+  "end_how": "Milling stopped at the end of the 1980s; machinery mostly removed since.",
+  "location_text": "Linnuse küla, Viru-Nigula vald. North side of the Kunda–Malla–Ojaküla road, on the left (west) bank of the Kunda river, just below the road bridge; cadastral unit Mõisa (90202:001:0059). The ruined main house is on the south side of the same road. The mill stands by the river at the dam.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Stands, empty. State-protected monument since 29.04.2024 (as part of 'Kunda mõisa tööstushoonete kompleks'). Condition given in the act as satisfactory.",
+  "sources": [
+   {
+    "cite": "Kultuuriministri käskkiri 16.04.2024 nr 72 «Kunda mõisa tööstushoonete kompleksi kultuurimälestiseks tunnistamine», Riigi Teataja III, 19.04.2024, 4",
+    "url": "https://www.riigiteataja.ee/akt/319042024004",
+    "quote": "1850. aastate lõpuks ehitati Kunda jõe vasakule kaldale hüdroenergial töötav tööstushoonete kompleks, kuhu kuulusid vesiveski ja masinarehi ning hiljem lisandusid ka viinavabrik ja hüdroelektrijaam.",
+    "lang": "et"
+   },
+   {
+    "cite": "Kultuuriministri käskkiri 16.04.2024 nr 72 «Kunda mõisa tööstushoonete kompleksi kultuurimälestiseks tunnistamine», Riigi Teataja III, 19.04.2024, 4",
+    "url": "https://www.riigiteataja.ee/akt/319042024004",
+    "quote": "1923.–1940. aastani töötas vesiveski ruumides ka Rudolf Grimmi (alates 1938. aastast Taarde) kohvitööstus. 1934. aastal tehti hoone idaküljele u 1,5 m ulatuses püüliveski tarbeks vastav juurdeehitis.",
+    "lang": "et"
+   },
+   {
+    "cite": "Kultuuriministri käskkiri 16.04.2024 nr 72 «Kunda mõisa tööstushoonete kompleksi kultuurimälestiseks tunnistamine», Riigi Teataja III, 19.04.2024, 4",
+    "url": "https://www.riigiteataja.ee/akt/319042024004",
+    "quote": "Veski oli oma algses funktsioonis kasutusel 1980. aastate lõpuni, viinavabrikut kasutati peaasjalikult betoonist kaevurõngaste ja kraavitruupide valmistamiseks ning masinarehte vilja kuivatamiseks ja ilmselt ka hoidmiseks.",
+    "lang": "et"
+   },
+   {
+    "cite": "Eesti mõisaportaal (mois.ee), «Kunda mõis» (portaali koostaja Valdo Praust)",
+    "url": "https://www.mois.ee/viru/kunda.shtml",
+    "quote": "19. sajandil püstitati mõisa hulk kõrvalhooneid, sh mitmeid stiilseid historitsistlikke ehitisi. Mõisa peahoone on varemetes, samuti suur osa kõrvalhooneid.",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://www.mois.ee/pic_viru/kunda_ves.gif",
+    "holder": "mois.ee (Eesti mõisaportaal)",
+    "date": "undated (recent)",
+    "caption": "Kunda mõisa vesiveski"
+   }
+  ],
+  "confidence": "high",
+  "notes": "Dates are from the 2024 heritage act (based on the expert report by H. Kuningas, 2021), which I could read; the expert report itself sits in the heritage register, which refuses automated access, so I did not see it. Et.wikipedia says the mill, distillery and dairy were built 'in the 1870s–1880s'; the act's 'by the end of the 1850s' for the mill is the better-founded date. My own reading of the 1858 atlas (EAA.1317.1.2 l.4): the stone mill is not yet drawn there; the left bank by the bridge has a 'Braukuche' and an 'Ochsenstall' instead, and the General-Charte of 1858 shows an uncoloured (planned?) T-shaped outline near the river. So the mill was most likely built in or just after 1858. Shown on maps: 1913 estate map EAA.3724.4.1612 l.1 (buildings drawn, not named); 1931 plan of the mill's backwater area ERA.1112.3.279."
+ },
+ {
+  "name_et": "Kunda mõisa vesiveski pais ja kanalid",
+  "name_en": "Dam and canal system of the Kunda manor watermill",
+  "other_names": [
+   "Kunda mõisa pais",
+   "Kunda veskipais",
+   "veejuhe ja kunstlikud kärestikud (1895)"
+  ],
+  "kind": "manor",
+  "what": "Mill dam across the Kunda river with a headrace canal from behind the dam to the mill turbine, a tailrace on to the small hydro-electric station, and two artificial rapids built on that channel in 1895. A reinforced-concrete pier and slab were added to the dam after the Second World War.",
+  "built": "dam and canals with the mill, late 1850s; two artificial rapids 1895; concrete pier and slab probably after 1945",
+  "fate": "standing-altered",
+  "end": "",
+  "end_how": "Water power is no longer used.",
+  "location_text": "Linnuse küla, Viru-Nigula vald. North side of the Kunda–Malla–Ojaküla road, on the left (west) bank of the Kunda river, just below the road bridge; cadastral unit Mõisa (90202:001:0059). The ruined main house is on the south side of the same road. The dam crosses the river; its far end and the old mill ruin are on the right bank, cadastral unit Kuusemäe (90202:001:0016).",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Dam (with Soviet-period concrete parts) and canals survive and are part of the 2024 monument. The Environmental Board objected to protecting the dam because of fish passage; dam level in the act: 41.32 m (EH2000).",
+  "sources": [
+   {
+    "cite": "Kultuuriministri käskkiri 16.04.2024 nr 72 «Kunda mõisa tööstushoonete kompleksi kultuurimälestiseks tunnistamine», Riigi Teataja III, 19.04.2024, 4",
+    "url": "https://www.riigiteataja.ee/akt/319042024004",
+    "quote": "Paisu tagant viis kanal vee veejuhtmesse, sealt vesiveski turbiini ning sealt edasi veejuhet mööda hüdroelektrijaama, kus paiknesid 10 hj turbiin ja dünamo.",
+    "lang": "et"
+   },
+   {
+    "cite": "Kultuuriministri käskkiri 16.04.2024 nr 72 «Kunda mõisa tööstushoonete kompleksi kultuurimälestiseks tunnistamine», Riigi Teataja III, 19.04.2024, 4",
+    "url": "https://www.riigiteataja.ee/akt/319042024004",
+    "quote": "1895. aastal rajati hüdroelektrijaama viivale veejuhtmele kaks kunstlikku kärestikku.",
+    "lang": "et"
+   },
+   {
+    "cite": "Kultuuriministri käskkiri 16.04.2024 nr 72 «Kunda mõisa tööstushoonete kompleksi kultuurimälestiseks tunnistamine», Riigi Teataja III, 19.04.2024, 4",
+    "url": "https://www.riigiteataja.ee/akt/319042024004",
+    "quote": "Arvatavasti Teise maailmasõja järgsel perioodil rajati paisule jõe keskele raudbetoonist toetussammas ja paigaldati raudbetoonist plaat.",
+    "lang": "et"
+   },
+   {
+    "cite": "Rahvusarhiiv ERA.1112.3.279 leht 1: «Kunda vesiveski paisutuse piirkonna plaan Wirumaal», [1931], 1:4200",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=215013",
+    "quote": "Kunda vesiveski paisutuse piirkonna plaan Wirumaal",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "high",
+  "notes": "The 1931 backwater plan (ERA.1112.3.279) is digitised. Shown on maps: 1913 estate map EAA.3724.4.1612 l.1 (buildings drawn, not named); 1931 plan of the mill's backwater area ERA.1112.3.279."
+ },
+ {
+  "name_et": "Kunda mõisa vana vesiveski vare (1831. aasta veski)",
+  "name_en": "Ruin of the old Kunda manor watermill (mill of 1831)",
+  "other_names": [
+   "vana veski vare",
+   "Kunda mõisa vana veski"
+  ],
+  "kind": "manor",
+  "what": "Watermill built in 1831 on a right-hand arm of the Kunda river (an arm that no longer exists), replacing an older mill. The spring flood of 1853 destroyed most of it; one wall was left standing. Its ruin is part of the 2024 monument.",
+  "built": "1831",
+  "fate": "ruin",
+  "end": "1853",
+  "end_how": "Largely destroyed by the spring flood of 1853; only one wall stayed up.",
+  "location_text": "Right (east) bank of the Kunda river opposite the manor mill, at the far end of the dam; cadastral unit Kuusemäe (90202:001:0016), Linnuse küla.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "A ruin ('vana veski vare'), protected since 2024 as part of the manor's industrial complex.",
+  "sources": [
+   {
+    "cite": "Kultuuriministri käskkiri 16.04.2024 nr 72 «Kunda mõisa tööstushoonete kompleksi kultuurimälestiseks tunnistamine», Riigi Teataja III, 19.04.2024, 4",
+    "url": "https://www.riigiteataja.ee/akt/319042024004",
+    "quote": "1831. aastal ehitati mõisa juurde jõele (jõe parempoolsele harule, mida enam ei ole) vana asemel uus vesiveski, mis aga 1853. aastal kevadise suurvee tõttu suuremas osas hävines, püsti jäi vaid üks sein.",
+    "lang": "et"
+   },
+   {
+    "cite": "Kultuuriministri käskkiri 16.04.2024 nr 72 «Kunda mõisa tööstushoonete kompleksi kultuurimälestiseks tunnistamine», Riigi Teataja III, 19.04.2024, 4",
+    "url": "https://www.riigiteataja.ee/akt/319042024004",
+    "quote": "Osa tööstushoonete kompleksist (vesiveski pais ja vana vesiveski vare) ulatub Kunda jõe paremale kaldale (katastriüksusele Kuusemäe; KÜ 90202:001:0016).",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "high",
+  "notes": "My reading of the maps (a conclusion, not stated in a source): the undated park plan EAA.1317.1.2 l.2 ('19th century, first half') and the 1858 atlas both show the river split around islands at the manor ('Weski Saar' = Mill Island on the 1858 General-Charte), which fits a mill on a side arm. No photograph of the ruin was found."
+ },
+ {
+  "name_et": "Kunda mõisa varasemad vesiveskid (1494, 1686, 18. saj lõpp)",
+  "name_en": "Earlier watermills of Kunda manor (1494, 1686, late 18th century)",
+  "other_names": [
+   "Kunda veski (1494)"
+  ],
+  "kind": "manor",
+  "what": "Written record of a manor watermill on the Kunda river goes back to 1494. In 1686 the manor had two large stone mills with one pair of stones each; at the end of the 18th century one mill with three pairs of stones stood on the river by the manor. The mill of 1831 replaced it.",
+  "built": "first mentioned 1494; two stone mills in 1686; one three-pair mill at the end of the 18th century",
+  "fate": "unknown",
+  "end": "replaced 1831",
+  "end_how": "Replaced by the new mill of 1831.",
+  "location_text": "On the Kunda river by the manor; exact sites not stated in the sources I could open.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Nothing identified.",
+  "sources": [
+   {
+    "cite": "Kultuuriministri käskkiri 16.04.2024 nr 72 «Kunda mõisa tööstushoonete kompleksi kultuurimälestiseks tunnistamine», Riigi Teataja III, 19.04.2024, 4",
+    "url": "https://www.riigiteataja.ee/akt/319042024004",
+    "quote": "Esimesed kirjalikud teated Kunda mõisa vesiveskist pärinevad 1494. aastast. 1686. aastal oli mõisal kaks suurt kivist ühe käiguga vesiveskit. 18. sajandi lõpul oli Kunda mõisa juures jõel kolme kivipaariga vesiveski.",
+    "lang": "et"
+   },
+   {
+    "cite": "Rahvusarhiiv, Kinnistute register: Kunda mõis, kinnistu nr 65 (Rakvere-Paide kinnistusamet, Mõisad)",
+    "url": "https://www.ra.ee/apps/kinnistud/index.php/et/kinnistud/view?id=7799",
+    "quote": "31.07.1494 Kunda läheb Clawes, Clawesi p Mexi käest Hinrick Tödweni valdusesse",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "1494 is the year of the sale deed Mex -> Tödwen (estate register, EAA.854.2.116), so the first mill mention most likely comes from that deed - my inference. The estate register also lists a manor inventory of 10.07.1688 (EAA.1.2.842), not digitised online as far as I could see. Where the second mill of 1686 stood is not stated."
+ },
+ {
+  "name_et": "Kunda mõisa saeveski",
+  "name_en": "Kunda manor sawmill",
+  "other_names": [
+   "puidust saeveski"
+  ],
+  "kind": "manor",
+  "what": "Single-storey wooden sawmill that stood between the watermill and the threshing barn. It was driven by the underground shaft from the mill's turbine room.",
+  "built": "second half of the 19th century (after the mill of the late 1850s; exact year not given)",
+  "fate": "demolished",
+  "end": "unknown (gone by 2024; the act lists it among losses after buildings fell out of use)",
+  "end_how": "'Destroyed' - how is not said.",
+  "location_text": "Linnuse küla, Viru-Nigula vald. North side of the Kunda–Malla–Ojaküla road, on the left (west) bank of the Kunda river, just below the road bridge; cadastral unit Mõisa (90202:001:0059). The ruined main house is on the south side of the same road. Between the watermill and the threshing barn (masinarehi).",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Nothing above ground reported.",
+  "sources": [
+   {
+    "cite": "Kultuuriministri käskkiri 16.04.2024 nr 72 «Kunda mõisa tööstushoonete kompleksi kultuurimälestiseks tunnistamine», Riigi Teataja III, 19.04.2024, 4",
+    "url": "https://www.riigiteataja.ee/akt/319042024004",
+    "quote": "Samuti on hävinud vesiveski ja masinarehe hoonete vahel paiknenud ühekordne puidust saeveski ja viinavabriku idapoolse otsa juures paiknenud puidust aidahoone.",
+    "lang": "et"
+   },
+   {
+    "cite": "Kultuuriministri käskkiri 16.04.2024 nr 72 «Kunda mõisa tööstushoonete kompleksi kultuurimälestiseks tunnistamine», Riigi Teataja III, 19.04.2024, 4",
+    "url": "https://www.riigiteataja.ee/akt/319042024004",
+    "quote": "Nii saeveskit kui ka rehepeksumasinat käivitas vesiveski keskosa all paiknenud turbiiniruumist alanud maa-alune transmissioonivõll.",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "No photograph that names the sawmill was found. It may be visible on general views of the mill group; none identified so far."
+ },
+ {
+  "name_et": "Kunda mõisa masinarehi",
+  "name_en": "Kunda manor threshing barn with machine (masinarehi)",
+  "other_names": [
+   "masinarehi",
+   "rehi",
+   "viljakuivati (Soviet period)"
+  ],
+  "kind": "manor",
+  "what": "Limestone threshing barn whose threshing machine was driven by water power through an underground shaft from the mill. In the Soviet period it served for drying (and probably storing) grain and was heavily rebuilt in 1974–1977.",
+  "built": "by the end of the 1850s (with the mill)",
+  "fate": "standing-altered",
+  "end": "",
+  "end_how": "Rebuilt 1974–1977.",
+  "location_text": "Linnuse küla, Viru-Nigula vald. North side of the Kunda–Malla–Ojaküla road, on the left (west) bank of the Kunda river, just below the road bridge; cadastral unit Mõisa (90202:001:0059). The ruined main house is on the south side of the same road. Next to the watermill (the wooden sawmill stood between the two).",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Stands, much altered; part of the 2024 monument. Condition in the act: satisfactory.",
+  "sources": [
+   {
+    "cite": "Kultuuriministri käskkiri 16.04.2024 nr 72 «Kunda mõisa tööstushoonete kompleksi kultuurimälestiseks tunnistamine», Riigi Teataja III, 19.04.2024, 4",
+    "url": "https://www.riigiteataja.ee/akt/319042024004",
+    "quote": "Ajavahemikus 1974–77 ehitati masinarehi oluliselt ümber.",
+    "lang": "et"
+   },
+   {
+    "cite": "Kultuuriministri käskkiri 16.04.2024 nr 72 «Kunda mõisa tööstushoonete kompleksi kultuurimälestiseks tunnistamine», Riigi Teataja III, 19.04.2024, 4",
+    "url": "https://www.riigiteataja.ee/akt/319042024004",
+    "quote": "1850. aastate lõpuks ehitati Kunda jõe vasakule kaldale hüdroenergial töötav tööstushoonete kompleks, kuhu kuulusid vesiveski ja masinarehi ning hiljem lisandusid ka viinavabrik ja hüdroelektrijaam.",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "high",
+  "notes": "The 1858 atlas still shows older threshing barns elsewhere ('Rige' west of the cattle yard, a second 'Riege' on the right bank) - see their own entries."
+ },
+ {
+  "name_et": "Kunda mõisa viinavabrik",
+  "name_en": "Kunda manor distillery",
+  "other_names": [
+   "viinavabrik",
+   "piiritusevabrik",
+   "Brennerei (Gut Kunda)"
+  ],
+  "kind": "manor",
+  "what": "Limestone distillery in the same style as the mill (dressed stone, corner turrets on the gables). First run by a wood-fired steam boiler, later also by water power through an underground shaft from the hydro station. In the Soviet period concrete well rings and culvert pipes were cast in it.",
+  "built": "after the mill, between 1859 and 1895 (the act: 'added later'); et.wikipedia: 1870s–1880s",
+  "fate": "standing",
+  "end": "",
+  "end_how": "Out of use since Estonia regained independence.",
+  "location_text": "Linnuse küla, Viru-Nigula vald. North side of the Kunda–Malla–Ojaküla road, on the left (west) bank of the Kunda river, just below the road bridge; cadastral unit Mõisa (90202:001:0059). The ruined main house is on the south side of the same road. East part of the group; a wooden granary stood at its east end.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Stands, empty; part of the 2024 monument. Condition in the act: satisfactory.",
+  "sources": [
+   {
+    "cite": "Kultuuriministri käskkiri 16.04.2024 nr 72 «Kunda mõisa tööstushoonete kompleksi kultuurimälestiseks tunnistamine», Riigi Teataja III, 19.04.2024, 4",
+    "url": "https://www.riigiteataja.ee/akt/319042024004",
+    "quote": "Viinavabriku jõuallikaks oli algselt puuküttel töötav aurukatel, hiljem kasutati lisaks ka veejõudu.",
+    "lang": "et"
+   },
+   {
+    "cite": "Kultuuriministri käskkiri 16.04.2024 nr 72 «Kunda mõisa tööstushoonete kompleksi kultuurimälestiseks tunnistamine», Riigi Teataja III, 19.04.2024, 4",
+    "url": "https://www.riigiteataja.ee/akt/319042024004",
+    "quote": "Ka hüdroelektrijaam ja viinavabrik olid omavahel ühendatud maa-aluse transmissioonivõlliga.",
+    "lang": "et"
+   },
+   {
+    "cite": "Vikipeedia (et), artikkel «Kunda mõis» (loetud 31.12.2026)",
+    "url": "https://et.wikipedia.org/wiki/Kunda_m%C3%B5is",
+    "quote": "1870.–1880. aastatel",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://www.mois.ee/pic_viru/kunda_vin.gif",
+    "holder": "mois.ee (Eesti mõisaportaal)",
+    "date": "undated (recent)",
+    "caption": "Kunda mõisa viinavabrik"
+   }
+  ],
+  "confidence": "high",
+  "notes": "Predecessor: the 1858 atlas marks a 'Braukuche' (brew-/still-house) on the left bank near the bridge - see separate entry. The exact building year of the stone distillery was not found."
+ },
+ {
+  "name_et": "Kunda mõisa viinavabriku puidust ait",
+  "name_en": "Wooden granary at the Kunda manor distillery",
+  "other_names": [
+   "puidust aidahoone"
+  ],
+  "kind": "manor",
+  "what": "Wooden storehouse (granary) that stood at the east end of the distillery.",
+  "built": "unknown (19th century)",
+  "fate": "demolished",
+  "end": "unknown (gone by 2024)",
+  "end_how": "'Destroyed' - how is not said.",
+  "location_text": "Linnuse küla, Viru-Nigula vald. North side of the Kunda–Malla–Ojaküla road, on the left (west) bank of the Kunda river, just below the road bridge; cadastral unit Mõisa (90202:001:0059). The ruined main house is on the south side of the same road. At the east end of the distillery.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Nothing reported.",
+  "sources": [
+   {
+    "cite": "Kultuuriministri käskkiri 16.04.2024 nr 72 «Kunda mõisa tööstushoonete kompleksi kultuurimälestiseks tunnistamine», Riigi Teataja III, 19.04.2024, 4",
+    "url": "https://www.riigiteataja.ee/akt/319042024004",
+    "quote": "Samuti on hävinud vesiveski ja masinarehe hoonete vahel paiknenud ühekordne puidust saeveski ja viinavabriku idapoolse otsa juures paiknenud puidust aidahoone.",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "Known to me only from this one sentence of the heritage act. No photograph found."
+ },
+ {
+  "name_et": "Kunda mõisa hüdroelektrijaam",
+  "name_en": "Kunda manor hydro-electric station",
+  "other_names": [
+   "mõisa elektrijaam",
+   "hüdroelektrijaam (1894–95)"
+  ],
+  "kind": "manor",
+  "what": "Small plain limestone power house on the tailrace below the mill, with a 10 hp turbine and a dynamo. It lit the manor house and the industrial buildings. This is a different plant from the cement factory's hydro station lower down the river.",
+  "built": "probably 1894–1895",
+  "fate": "abandoned",
+  "end": "",
+  "end_how": "Probably unused from the Soviet period, when the buildings got mains electricity.",
+  "location_text": "Linnuse küla, Viru-Nigula vald. North side of the Kunda–Malla–Ojaküla road, on the left (west) bank of the Kunda river, just below the road bridge; cadastral unit Mõisa (90202:001:0059). The ruined main house is on the south side of the same road. Downstream of the mill on the channel leading from the mill turbine.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Stands in poor condition; part of the 2024 monument.",
+  "sources": [
+   {
+    "cite": "Kultuuriministri käskkiri 16.04.2024 nr 72 «Kunda mõisa tööstushoonete kompleksi kultuurimälestiseks tunnistamine», Riigi Teataja III, 19.04.2024, 4",
+    "url": "https://www.riigiteataja.ee/akt/319042024004",
+    "quote": "Hüdroelektrijaam valmis tõenäoliselt 1894.–95. aastal.",
+    "lang": "et"
+   },
+   {
+    "cite": "Kultuuriministri käskkiri 16.04.2024 nr 72 «Kunda mõisa tööstushoonete kompleksi kultuurimälestiseks tunnistamine», Riigi Teataja III, 19.04.2024, 4",
+    "url": "https://www.riigiteataja.ee/akt/319042024004",
+    "quote": "Elektrit kasutati mõisa häärberis ja tööstushoonetes valgustuse sisse seadmiseks.",
+    "lang": "et"
+   },
+   {
+    "cite": "Kultuuriministri käskkiri 16.04.2024 nr 72 «Kunda mõisa tööstushoonete kompleksi kultuurimälestiseks tunnistamine», Riigi Teataja III, 19.04.2024, 4",
+    "url": "https://www.riigiteataja.ee/akt/319042024004",
+    "quote": "Hüdroelektrijaam jäi tõenäoliselt kasutuseta nõukogude ajal, mil hooneid varustati juba elektrivõrgust.",
+    "lang": "et"
+   },
+   {
+    "cite": "Vikipeedia (et), artikkel «Kunda mõis» (loetud 31.12.2026)",
+    "url": "https://et.wikipedia.org/wiki/Kunda_m%C3%B5is",
+    "quote": "1893. aastal rajati mõisas hüdroelektrijaam, mis oli esimene Eestis ja Baltimaades",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "CONFLICT: et.wikipedia's 'Kunda mõis' article says a hydro station 'in the manor' was built in 1893 and was the first in Estonia and the Baltics, with a 260 hp turbine. That description fits the cement factory's station on the lower Kunda river (another researcher's thread), not this 10 hp manor plant, which the heritage act dates to 'probably 1894–95'. My conclusion: the Wikipedia article mixes the two plants."
+ }
+]
