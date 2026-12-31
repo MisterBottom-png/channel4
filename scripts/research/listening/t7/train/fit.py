@@ -5,13 +5,15 @@ torch.set_flush_denormal(True)
 sys.path.insert(0,os.path.dirname(__file__))
 from net import Net,step as grid
 from export import layers
-root,name=sys.argv[1:3];A=dict(c=[8,14,16],h=20,g=14,outs=3,steps=3000,batch=24,frames=800,lr=4e-3,bits=0,seed=1,threads=2,mix=.5,neuro=.09,empty=.08,probe=.33,pos=1.,focal=0.,init=None,zero=None,drop=.0,wd=0.,pack='pack',planes=2,rate=0.)
+root,name=sys.argv[1:3];A=dict(c=[8,14,16],h=20,g=14,outs=3,steps=3000,batch=24,frames=800,lr=4e-3,bits=0,seed=1,threads=2,mix=.5,neuro=.09,empty=.08,probe=.33,pos=1.,focal=0.,init=None,zero=None,drop=.0,wd=0.,pack='pack',planes=2,rate=0.,eq=0.,skip=None,files='')
 A.update(json.loads(sys.argv[3]) if len(sys.argv)>3 else {});torch.set_num_threads(A['threads']);torch.manual_seed(A['seed']);rng=np.random.default_rng(A['seed'])
 os.makedirs(root+'/runs',exist_ok=True)
 groups={'mix':[],'empty':[],'neuro':[],'probe':[]};X=[];Y=[]
 for f in sorted(glob.glob(root+'/'+A['pack']+'/*train*.x')):
+    if A['files'] and os.path.basename(f).startswith('mix') and not any(f'train-{p}-' in f for p in A['files']):continue
     b=f[:-2];i=len(X);X.append(np.memmap(f,'i1','r').reshape(-1,A['planes'],40));Y.append(np.memmap(b+'.y','i1','r').reshape(-1,3))
     for m in json.load(open(f'{root}/feat/{os.path.basename(b)}.json')):
+        if A['skip']==m['mode']:continue
         g='empty' if m['set']=='drumless' or m['mode']=='bed' else 'neuro' if m['set'].startswith('neuro') else 'probe' if m['set'].startswith('probe') else 'mix';groups[g].append((i,m['at'],m['n']))
 W={g:np.array([r[2] for r in v],'f8')/sum(r[2] for r in v) for g,v in groups.items() if v};names=list(W);share=np.array([A[g] for g in names]);share/=share.sum();L=A['frames']
 print(name,A,{g:round(sum(r[2] for r in v)/360000,2) for g,v in groups.items()},flush=True)
@@ -24,6 +26,9 @@ def batch():
     x[:,:,0]+=rng.normal(0,.06,(A['batch'],1,40))
     for j in range(A['batch']):
         if rng.random()<.25:b=int(rng.integers(0,38));x[j,:,:,b:b+int(rng.integers(1,5))]=0
+    if A['eq']:
+        # Random smooth equalizer in dB on the level plane, centred like 'whole'.
+        for j in range(A['batch']):q=np.interp(np.arange(40),np.linspace(0,39,7),rng.normal(0,A['eq']/6.02,7));x[j,:,0]+=(q-q.mean())*.5*rng.random()*1.5
     if A['zero'] is not None:x[:,:,A['zero']]=0
     return torch.from_numpy(x),torch.from_numpy(y.astype('f4'))
 net=Net(A['c'],A['h'],A['g'],A['outs'],planes=A['planes'],bits=0)

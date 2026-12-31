@@ -1,0 +1,68 @@
+{
+ "t-tex": {
+  "c": [
+   12,
+   24,
+   32
+  ],
+  "h": 32,
+  "g": 32,
+  "bits": 0.75,
+  "batch": 16,
+  "frames": 600,
+  "steps": 1800,
+  "threads": 1,
+  "pack": "pack-song-tex",
+  "planes": 3,
+  "files": "01"
+ },
+ "r-wide": {
+  "c": [
+   12,
+   24,
+   32
+  ],
+  "h": 32,
+  "g": 32,
+  "bits": 0.75,
+  "batch": 16,
+  "frames": 600,
+  "steps": 1800,
+  "threads": 1,
+  "pack": "pack-song",
+  "files": "01234567"
+ },
+ "t-base": {
+  "c": [
+   12,
+   24,
+   32
+  ],
+  "h": 32,
+  "g": 32,
+  "bits": 0.75,
+  "batch": 16,
+  "frames": 600,
+  "steps": 1800,
+  "threads": 1,
+  "pack": "pack-song",
+  "files": "01"
+ },
+ "u-nokits": {
+  "c": [
+   12,
+   24,
+   32
+  ],
+  "h": 32,
+  "g": 32,
+  "bits": 0.75,
+  "batch": 16,
+  "frames": 600,
+  "steps": 1800,
+  "threads": 1,
+  "pack": "pack-song",
+  "files": "0123",
+  "skip": "real"
+ }
+}

@@ -42,7 +42,10 @@ neither right nor wrong for any arm.
 Development score = 0.6 x mixture F1 + 0.4 x neurofunk F1, less 2 per point the
 code-only control falls under 91, 0.25 per drumless control call above 8 and
 0.01 per drumless mixture call above 60. The best grid thresholds of an arm set
-its score. Highest score that fits 10,000 bytes is frozen, together with a few
+its score. The final file then takes thresholds on a 1/32 grid from the middle
+of the plateau within 0.05 of the best score, with the drumless limit tightened
+from 8 to 5 calls. T6 makes 7 calls on 195 development clips and 7 on the 104
+blind ones, so the blind panel is harder and needs the margin. Highest score that fits 10,000 bytes is frozen, together with a few
 named ablations that are descriptive only.
 
 ## Gates
@@ -51,6 +54,12 @@ Real music (MDB) at least 70. Historical control at least 90. At most 10 calls
 on the control's drumless clips. Kick F1 not below T6 on the control beyond one
 point and not below T6 on MDB. File at most 10,000 bytes. Missing any gate keeps
 T6 as the production recommendation.
+
+## Clock
+
+Every T6 candidate keeps its exact time. A 10 ms network frame is an extra
+candidate only when no T6 candidate lies within 20 ms. A variant that uses the
+T6 candidates alone is frozen beside the primary to show the effect.
 
 The blind run happens once per frozen file. `blind.mjs` refuses to start unless
 `frozen.json` is committed and matches the model bytes.

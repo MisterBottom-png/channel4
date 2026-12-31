@@ -38,7 +38,7 @@ export function open(file:Uint8Array){
  ensure(file.subarray(-8).every((v,i)=>v===mark[i])&&body[0]===84&&body[1]===55&&body[2]===1)
  const [np,c0,c1,c2,h,g,nb,floor,reach]=body.subarray(3,12)
  ensure(np===PLANES&&nb===BANDS&&2**-floor===FLOOR)
- ensure([c0,c1,c2,h].every(v=>v>0&&v<=64)&&g<=64)
+ ensure([c0,c1,c2,h].every(v=>v>0&&v<=64)&&[c0,c1,c2].every(v=>v%4===0)&&g<=64)
  const v=new DataView(body.buffer,body.byteOffset,body.length)
  const cuts=[12,13,14].map(i=>v.getInt8(i)/32),apart=Array.from(body.subarray(15,18)),slope=body[18]/256,gap=body[19]
  ensure(apart.every(a=>a>0&&a<=40)&&gap<=40)
@@ -64,7 +64,10 @@ export function open(file:Uint8Array){
   * are [time][band][channel]. Work is spent on nonzero inputs only. */
  function* conv(x:Float32Array,n:number,b:number,i:number,o:number,m:Float64Array,off:Float64Array):Pass<Float32Array>{
   const half=b>>1,y=new Float32Array(n*half*o),acc=new Float64Array((b+2)*o),k=new Float64Array(9*i*o)
-  for(let u=0;u<o;u++)for(let j=0;j<i;j++)for(let q=0;q<9;q++)k[(q*i+j)*o+u]=m[(u*i+j)*9+q]
+  // Input band f reaches output bands f-1, f, f+1 with kernel columns 2, 1, 0.
+  // One run of 3 x o values per time offset and input channel.
+  for(let u=0;u<o;u++)for(let j=0;j<i;j++)for(let q=0;q<9;q++)k[((Math.floor(q/3)*i+j)*3+2-q%3)*o+u]=m[(u*i+j)*9+q]
+  const span=3*o
   for(let t=0;t<n;t++){
    if(!(t&127))yield t/n
    for(let f=0;f<b+2;f++)acc.set(off,f*o)
@@ -74,10 +77,10 @@ export function open(file:Uint8Array){
     for(let f=0;f<b;f++)for(let j=0;j<i;j++){
      const a=x[(s*b+f)*i+j]
      if(a===0)continue
-     // Input band f reaches output bands f-1, f, f+1 with kernel columns 2, 1, 0.
-     for(let q=0;q<3;q++){
-      const from=((d*3+2-q)*i+j)*o,to=(f+q)*o
-      for(let u=0;u<o;u++)acc[to+u]+=a*k[from+u]
+     const from=(d*i+j)*span,to=f*o
+     for(let u=0;u<span;u+=4){
+      acc[to+u]+=a*k[from+u];acc[to+u+1]+=a*k[from+u+1]
+      acc[to+u+2]+=a*k[from+u+2];acc[to+u+3]+=a*k[from+u+3]
      }
     }
    }
