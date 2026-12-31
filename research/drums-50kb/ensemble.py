@@ -1,10 +1,10 @@
 """How good is the average of several of our networks? (Not a candidate: it is over 50 KB. It shows what a teacher could add.)
-usage: python ensemble.py DATA pre|cv RUN:SEED RUN:SEED ..."""
+usage: python ensemble.py DATA pre|cv|cvtwice RUN:SEED RUN:SEED ...      (cvtwice: every network also hears the file 5 ms later)"""
 import sys,json
 import numpy as np,torch,evalu
 from net import load
 from pathlib import Path
-torch.set_num_threads(1);D,kind,*R=sys.argv[1:];dev=evalu.Dev(D);F=json.loads(Path('folds.json').read_text())['folds']
+torch.set_num_threads(1);D,kind,*R=sys.argv[1:];dev=evalu.Dev(D,kind.endswith('twice'));kind=kind[:2] if kind.startswith('cv') else kind;F=json.loads(Path('folds.json').read_text())['folds']
 run0=evalu.run
 def many(nets,xs):
     P=[run0(n,xs) for n in nets];return [np.mean([p[i] for p in P],0) for i in range(len(xs))]

@@ -42,8 +42,9 @@ def run(net,xs):
             for i,q in zip(J,p):out[i]=q
     return out
 class Dev:
-    def __init__(s,D):
-        s.D=D
+    def __init__(s,D,twice=False):
+        """twice: run every file a second time, read 5 ms later, and average (see half.py)"""
+        s.D=D;s.half=np.load(Path(D)/'shards/half.npz') if twice else None
         def base(r):return r['mix'] in('Drum','MIX') or r['mix']=='none'
         s.m=Shard(D,'mdb',base);seen=set();s.rows=[]
         for i,q in enumerate(s.m.meta):
@@ -52,6 +53,9 @@ class Dev:
         s.clips={n:Shard(D,n) for n in('add-dev','kit-dev')}
     def mdb(s,net,songs):
         R=[r for r in s.rows if r[1] in songs];P=run(net,[s.m.x[s.m.a[i]:s.m.a[i]+s.m.n[i]] for i,_,_ in R])
+        if s.half is not None:
+            from half import join
+            P=[join(p,q) for p,q in zip(P,run(net,[s.half[f'{q}|{m}'] for _,q,m in R]))]
         return {(q,m):(peaks(p),s.m.ev[i],s.m.n[i]/6000) for (i,q,m),p in zip(R,P)}
     def neuro(s,nets,cut):
         """The two neurofunk checking songs. Extra information only, not part of the development score."""
@@ -67,7 +71,11 @@ class Dev:
     def clip(s,net):
         o={}
         for n,h in s.clips.items():
-            P=run(net,[h.x[a:a+k] for a,k in zip(h.a,h.n)]);o[n]=[(peaks(p),e) for p,e in zip(P,h.ev)]
+            P=run(net,[h.x[a:a+k] for a,k in zip(h.a,h.n)])
+            if s.half is not None:
+                from half import join
+                z=s.half[n];c=np.concatenate([[0],np.cumsum(h.n)]);P=[join(p,q) for p,q in zip(P,run(net,[z[a:b] for a,b in zip(c,c[1:])]))]
+            o[n]=[(peaks(p),e) for p,e in zip(P,h.ev)]
         return o
 CUTS=np.round(np.concatenate([np.arange(.04,.2,.02),np.arange(.2,.9,.025),[.9,.92,.94,.955,.97,.98,.988,.993,.997]]),3)
 def table(items):
