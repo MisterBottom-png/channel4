@@ -28,7 +28,14 @@ def label(x,rows):
             if abs(u[i]-s)<.025 and g>0:y[a+i,k]=1;w[a+i,k]=g
     return y,w
 def source(name):
-    x=np.load(D/f'cand/{name}.npy',mode='r');rows=json.loads((D/f'cand/{name}.json').read_text());y,w=label(x,rows);return np.array(x[:,COL],'f4'),np.array(x[:,1:4],'f4'),y,w
+    x=np.load(D/f'cand/{name}.npy',mmap_mode='r');rows=json.loads((D/f'cand/{name}.json').read_text());y,w=label(x,rows);return x[:,COL],np.array(x[:,1:4],'f4'),y,w   # x stays on disk
+class Rows:
+    """Several feature tables one after the other, read from disk only where needed."""
+    def __init__(s,L):s.L=L;s.o=np.cumsum([0]+[len(a) for a in L])
+    def __len__(s):return int(s.o[-1])
+    def take(s,j):
+        """j sorted"""
+        c=np.searchsorted(j,s.o);return np.concatenate([np.asarray(a[j[c[i]:c[i+1]]-s.o[i]],'f4') for i,a in enumerate(s.L) if c[i+1]>c[i]])
 m,X=fload(D/'feat/mdb-dev');mr=[]
 for q in m['rows']:s=q['name'].split('_')[1];mr.append(dict(q,song=s,mix=q['name'].split('_')[-1],ev=[[t,k,1] for k,l in enumerate(mdb_truth(D,s)) for t in l]))
 my,mw=label(X,mr);mx=np.array(X[:,COL],'f4');mp=np.array(X[:,1:4],'f4')
@@ -43,11 +50,11 @@ class Head(nn.Module):
         z=s.seq((x-s.mu)/s.sd);return z+l if s.skip else z
 def fit(x,p,y,w,g,cols,units,ks,steps,lr=.002,l1=0,init=None):
     h=Head(cols,units,len(ks),kind=='special') if init is None else copy.deepcopy(init);c=torch.tensor(cols)
-    if init is None:i=r.choice(len(x),min(60000,len(x)),replace=False);v=torch.from_numpy(x[np.sort(i)][:,cols]);h.mu.copy_(v.mean(0));h.sd.copy_(v.std(0)+.02)
+    if init is None:i=r.choice(len(x),min(30000,len(x)),replace=False);v=torch.from_numpy(x.take(np.sort(i))[:,cols]);h.mu.copy_(v.mean(0));h.sd.copy_(v.std(0)+.02)
     o=torch.optim.AdamW(h.parameters(),lr=lr,weight_decay=.02);q=np.cumsum(g/g.sum());n=len(x);ema=copy.deepcopy(h)
     for i in range(steps):
         for a in o.param_groups:a['lr']=lr*min(1,(i+1)/100)*(.02+.98*.5*(1+math.cos(math.pi*i/steps)))
-        j=np.sort(np.minimum(n-1,np.searchsorted(q,r.random(1024))));a=torch.from_numpy(x[j][:,cols]);a=a+.05*h.sd*torch.randn_like(a);l=torch.from_numpy(logit(p[j][:,ks]).astype('f4'))
+        j=np.sort(np.minimum(n-1,np.searchsorted(q,r.random(1024))));a=torch.from_numpy(x.take(j)[:,cols]);a=a+.05*h.sd*torch.randn_like(a);l=torch.from_numpy(logit(p[j][:,ks]).astype('f4'))
         z=h(a,l);e=(TF.binary_cross_entropy_with_logits(z,torch.from_numpy(y[j][:,ks]),reduction='none')*torch.from_numpy(w[j][:,ks])).mean()
         if l1:e=e+l1*(h.seq[0].weight.pow(2).sum(0)+1e-8).sqrt().sum()
         e.backward();o.step();o.zero_grad()
@@ -88,7 +95,7 @@ def tab(rows,x,P,evs):
     return T
 devs={k:fload(D/'feat'/f) for k,f in(('add','add-dev'),('kit','kit-dev'),('none','drumless-dev'))};col={k:np.array(x[:,COL],'f4') for k,(_,x) in devs.items()};evs={k:[[[t,c,1] for c,t in q['tag']['truth']] for q in devs[k][0]['rows']] for k in('add','kit')}
 def assemble(E,size=1.):   # sources get equal say, except real songs
-    x=np.concatenate([e[0] for e in E]);p=np.concatenate([e[1] for e in E]);y=np.concatenate([e[2] for e in E]);w=np.concatenate([e[3] for e in E]);g=np.concatenate([np.full(len(e[0]),e[4]/len(e[0])) for e in E]);return x,p,y,w,g
+    x=Rows([e[0] for e in E]);p=np.concatenate([e[1] for e in E]);y=np.concatenate([e[2] for e in E]);w=np.concatenate([e[3] for e in E]);g=np.concatenate([np.full(len(e[0]),e[4]/len(e[0])) for e in E]);return x,p,y,w,g
 base=None;steps=6000 if kind=='mlp' else 4000
 if extra:
     share=dict(clips=[.4,.3,.3],all=[.25,.15,.15,.15,.2,.1])[train];_,_,base=model(*assemble([(*e,s) for e,s in zip(extra,share)]),steps)
