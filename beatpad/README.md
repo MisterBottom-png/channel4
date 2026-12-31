@@ -27,7 +27,7 @@ and rebuilds `web/pad.wasm`.
 | `src/engine.blood` | clock, pads, repeat, patterns, chopping, mic loops, echo, output |
 | `src/fx.blood` | the six effects that work while held |
 | `src/groove.blood` | fixing a messy beat, and writing hats, bass and a fill around a few hits |
-| `src/drummers.blood`: 388 grooves and 110 fills by real drummers, made by `tools/drummers.py`.
+| `src/drummers.blood` | 388 grooves and 110 fills by real drummers, made by `tools/drummers.py` |
 | `src/tune.blood` | finds the note in any sound, so it can be played in tune |
 | `src/pitch.blood` | changes pitch without changing length |
 | `src/hear.blood` | finds the sung note and every wave in a recording |
