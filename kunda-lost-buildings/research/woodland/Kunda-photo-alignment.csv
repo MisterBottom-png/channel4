@@ -1,0 +1,19 @@
+frame,archive_id,image_orientation,role,easting_EST97,northing_EST97,raw_pixel_x_from_left,raw_pixel_y_from_top,page1_crop_x,page1_crop_y,local_pixels_per_metre,distance_to_two_point_estimate_m,source
+T-8147,214613,as stored,house,640734.5,6597744.5,3244,329,214,154,1.562,,https://fotoladu.maaruum.ee/download_arhiiv.php?id=214613
+T-8147,214613,as stored,track junction,640978.5,6597693.5,3626,404,596,229,1.562,,https://fotoladu.maaruum.ee/download_arhiiv.php?id=214613
+T-8147,214613,as stored,lower road (sensitivity test only),640792.5,6597562.5,3339,591,309,416,1.562,,https://fotoladu.maaruum.ee/download_arhiiv.php?id=214613
+T-8147,214613,as stored,estimated G from two points,640900.5,6597662.5,3504.8,453.9,474.8,278.9,1.562,0.0,https://fotoladu.maaruum.ee/download_arhiiv.php?id=214613
+T-8147,214613,as stored,estimated G from three points,640900.5,6597662.5,3502.1,447.7,472.1,272.7,1.562,4.3,https://fotoladu.maaruum.ee/download_arhiiv.php?id=214613
+T-8147,214613,as stored,visual dark area,,,3544,430,514,255,1.562,29.4,https://fotoladu.maaruum.ee/download_arhiiv.php?id=214613
+C464-632,227887,as stored,house,640734.5,6597744.5,4794.0,5299.0,-136.0,49.0,3.181,,https://fotoladu.maaruum.ee/download_arhiiv.php?id=227887
+C464-632,227887,as stored,track junction,640978.5,6597693.5,5573.1,5447.4,643.1,197.4,3.181,,https://fotoladu.maaruum.ee/download_arhiiv.php?id=227887
+C464-632,227887,as stored,lower road (sensitivity test only),640792.5,6597562.5,5009.2,5851.8,79.2,601.8,3.181,,https://fotoladu.maaruum.ee/download_arhiiv.php?id=227887
+C464-632,227887,as stored,estimated G from two points,640900.5,6597662.5,5326.7,5550.5,396.7,300.5,3.181,0.0,https://fotoladu.maaruum.ee/download_arhiiv.php?id=227887
+C464-632,227887,as stored,estimated G from three points,640900.5,6597662.5,5329.3,5541.0,399.3,291.0,3.181,3.1,https://fotoladu.maaruum.ee/download_arhiiv.php?id=227887
+C464-632,227887,as stored,visual dark area,,,5340,5572,410,322,3.181,8.0,https://fotoladu.maaruum.ee/download_arhiiv.php?id=227887
+KP468-26,181975,rotate stored image 90 degrees clockwise,house,640734.5,6597744.5,4404.5,5259.4,34.5,129.4,2.363,,https://fotoladu.maaruum.ee/download_arhiiv.php?id=181975
+KP468-26,181975,rotate stored image 90 degrees clockwise,track junction,640978.5,6597693.5,4983.6,5366.9,613.6,236.9,2.363,,https://fotoladu.maaruum.ee/download_arhiiv.php?id=181975
+KP468-26,181975,rotate stored image 90 degrees clockwise,lower road (sensitivity test only),640792.5,6597562.5,4564.0,5668.5,194.0,538.5,2.363,,https://fotoladu.maaruum.ee/download_arhiiv.php?id=181975
+KP468-26,181975,rotate stored image 90 degrees clockwise,estimated G from two points,640900.5,6597662.5,4801.0,5444.2,431.0,314.2,2.363,0.0,https://fotoladu.maaruum.ee/download_arhiiv.php?id=181975
+KP468-26,181975,rotate stored image 90 degrees clockwise,estimated G from three points,640900.5,6597662.5,4802.2,5437.4,432.2,307.4,2.363,2.9,https://fotoladu.maaruum.ee/download_arhiiv.php?id=181975
+KP468-26,181975,rotate stored image 90 degrees clockwise,visual dark area,,,4818,5480,448,350,2.363,16.8,https://fotoladu.maaruum.ee/download_arhiiv.php?id=181975

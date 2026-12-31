@@ -1,0 +1,270 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::3301"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "pk_objekt_metsas.25249",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          662144.9279,
+          6430046.9884
+        ]
+      },
+      "geometry_name": "shape",
+      "properties": {
+        "sys_id": 10836,
+        "versioon": 1617139047456.0,
+        "id": -248831953,
+        "nimi": "Teise Maailmasõja aegne saksa sõjaväe laagriplats",
+        "tyyp": "Sõjalised objektid keskajast, eelmistest sajanditest",
+        "kood": "285:MIL:001",
+        "kolvik": "Metsamaa",
+        "ulatus": 200,
+        "seisund": "Tüüp määratav, objektist või tema esialgsest funktsionaalsusest säilinud alla 20%",
+        "inimmojud": "Prahistamine, prügi mahapanek",
+        "ohud": null,
+        "lahteandmed": "Kohalik elanik, metsatöötaja",
+        "parimused": null,
+        "varasemkir": null,
+        "markused": "Saksa sõjavägi oli Kanepi lähedal laagris väikestes nelinurksetes punkrites. Punkritest on säilinud maasse kaevatud süvendid, puitosad tarvitasid kohalikud elanikud pärast saksa väeosa lahkumist kütteks. Iga kolme punkri peale oli üks prügiauk.",
+        "foto": "https://pk.rmk.ee/parandkultuur/TN/TN358.jpg",
+        "kaart": null,
+        "invent": "Triin Kusmin",
+        "invent_kpv": "2009-02-16T00:00:00Z",
+        "koosseis": null,
+        "maakond": "Põlva maakond",
+        "vald": "Kanepi vald",
+        "kyla": "Erastvere küla"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "pk_objekt_metsas.18851",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          483192.1997,
+          6498180.2003
+        ]
+      },
+      "geometry_name": "shape",
+      "properties": {
+        "sys_id": 26934,
+        "versioon": 1720822981038.0,
+        "id": 1769298513,
+        "nimi": "Sõjaväe muldonnid",
+        "tyyp": "Okupatsiooniaja objektid",
+        "kood": "195:OKU:001",
+        "kolvik": "Metsamaa",
+        "ulatus": 40,
+        "seisund": "Maastikul on säilinud märgid, kuid ei luba üheselt määrata tüüpi",
+        "inimmojud": null,
+        "ohud": null,
+        "lahteandmed": "Kohalik elanik, metsatöötaja",
+        "parimused": "II Maailmasõja ajal olid siin muldonnides venelased. veel 50ndatel olid augud nii sügavad, et lapsed said mängimas käia ja laskemoona otsida",
+        "varasemkir": null,
+        "markused": null,
+        "foto": "https://pk.rmk.ee/parandkultuur/IK/IK029.jpg",
+        "kaart": null,
+        "invent": "Indrek Kaisel",
+        "invent_kpv": "2006-05-02T00:00:00Z",
+        "koosseis": null,
+        "maakond": "Pärnu maakond",
+        "vald": "Lääneranna vald",
+        "kyla": "Kinksi küla"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "pk_objekt_metsas.29025",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          721310.9517,
+          6423568.9965
+        ]
+      },
+      "geometry_name": "shape",
+      "properties": {
+        "sys_id": 1079,
+        "versioon": 1617139057934.0,
+        "id": -1911631923,
+        "nimi": "Sesniki kartulikoopad",
+        "tyyp": "Keldrid",
+        "kood": "934:KEL:002",
+        "kolvik": "Metsamaa",
+        "ulatus": 50,
+        "seisund": "Objektist või tema esialgsest funktsionaalsusest säilinud 50-90%",
+        "inimmojud": null,
+        "ohud": null,
+        "lahteandmed": "Kohalik elanik, metsatöötaja",
+        "parimused": "Aukudes hoiti seemnekartulit üle talve.",
+        "varasemkir": null,
+        "markused": "Künka peal näha paarkümmend paarimeetrise läbimõõduga auku.",
+        "foto": "https://pk.rmk.ee/parandkultuur/TV/TV115.jpg",
+        "kaart": null,
+        "invent": "Toomas Valk",
+        "invent_kpv": "2010-05-26T00:00:00Z",
+        "koosseis": null,
+        "maakond": "Võru maakond",
+        "vald": "Setomaa vald",
+        "kyla": "Sesniki küla"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "pk_objekt_metsas.21414",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          617038.96511882,
+          6449959.93280766
+        ]
+      },
+      "geometry_name": "shape",
+      "properties": {
+        "sys_id": 21922,
+        "versioon": 1617139037057.0,
+        "id": -458859566,
+        "nimi": "Kartulikoopad",
+        "tyyp": "Keldrid",
+        "kood": "797:KEL:001",
+        "kolvik": "Metsamaa",
+        "ulatus": 30,
+        "seisund": "Objektist või tema esialgsest funktsionaalsusest säilinud 50-90%",
+        "inimmojud": null,
+        "ohud": null,
+        "lahteandmed": "Kohalik elanik, metsatöötaja",
+        "parimused": "EW ajal olid siin Obriku küla talude kartulikoopad (K. Ilves, 33).",
+        "varasemkir": null,
+        "markused": "Liivasel, kuival metsaalal mitmed augud läbimööduga 3-5 m.",
+        "foto": "https://pk.rmk.ee/parandkultuur/VS/VS622.jpg",
+        "kaart": null,
+        "invent": "Väino Suigusaar",
+        "invent_kpv": "2011-05-17T00:00:00Z",
+        "koosseis": null,
+        "maakond": "Viljandi maakond",
+        "vald": "Viljandi vald",
+        "kyla": "Järveküla"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "pk_objekt_metsas.33598",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          620953.9622,
+          6441785.0284
+        ]
+      },
+      "geometry_name": "shape",
+      "properties": {
+        "sys_id": 36235,
+        "versioon": 1617139070458.0,
+        "id": -2077031918,
+        "nimi": "Saksa punkrid",
+        "tyyp": "Sõjalised objektid I ja II Maailmasõjast, Vabadussõjast",
+        "kood": "613:MMS:002",
+        "kolvik": "Metsamaa",
+        "ulatus": 10,
+        "seisund": "Maastikul on säilinud märgid, kuid ei luba üheselt määrata tüüpi",
+        "inimmojud": "Metsa raie",
+        "ohud": "Kaevetööd, pinnase purustamine",
+        "lahteandmed": "Kohalik elanik, metsatöötaja",
+        "parimused": "Omakaitse mehed olid koos sakslastega Pikasillast eemal. Mahtus sisse umbes 25 meest. Seinad ja lagi võisid olla puust, pealt mullaga kaetud. (E. Maasik, 82)",
+        "varasemkir": null,
+        "markused": "Kaks kõrvuti asetsevat, 2 m sügavust auku vahekaugusega 30 m. Mullavallid Emajõe poole, sissekäik vastasküljelt. Asukoht ligikaudne.",
+        "foto": "https://pk.rmk.ee/parandkultuur/VS/VS161.jpg",
+        "kaart": null,
+        "invent": "Väino Suigusaar",
+        "invent_kpv": "2009-10-29T00:00:00Z",
+        "koosseis": null,
+        "maakond": "Valga maakond",
+        "vald": "Tõrva vald",
+        "kyla": "Pikasilla küla"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "pk_objekt_metsas.32394",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          699187.03940906,
+          6438743.06492921
+        ]
+      },
+      "geometry_name": "shape",
+      "properties": {
+        "sys_id": 19368,
+        "versioon": 1720822980605.0,
+        "id": 1870259566,
+        "nimi": "Vene sõdurite punkrid",
+        "tyyp": "Sõjalised objektid I ja II Maailmasõjast, Vabadussõjast",
+        "kood": "879:MMS:003",
+        "kolvik": "Metsamaa",
+        "ulatus": 50,
+        "seisund": "Tüüp määratav, objektist või tema esialgsest funktsionaalsusest säilinud alla 20%",
+        "inimmojud": null,
+        "ohud": null,
+        "lahteandmed": "Kohalik elanik, metsatöötaja",
+        "parimused": "1942. aasta augustis seadsid umbes 50 Vene sõdurit sisse baasi, kus nad elasid umbes kaks kuud. Lähedal asus ka välihaigla.",
+        "varasemkir": null,
+        "markused": "Säilinud viie onni asemed.",
+        "foto": "https://pk.rmk.ee/parandkultuur/PH/PH252.jpg",
+        "kaart": null,
+        "invent": "Paul Hunt",
+        "invent_kpv": "2010-07-14T00:00:00Z",
+        "koosseis": null,
+        "maakond": "Põlva maakond",
+        "vald": "Räpina vald",
+        "kyla": "Võika küla"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "pk_objekt_metsas.27163",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          480435.9002,
+          6563337.0004
+        ]
+      },
+      "geometry_name": "shape",
+      "properties": {
+        "sys_id": 22335,
+        "versioon": 1617139052754.0,
+        "id": -860261924,
+        "nimi": "Kõlgumäe kartuliaugud",
+        "tyyp": "Keldrid",
+        "kood": "531:KEL:004",
+        "kolvik": "Metsamaa",
+        "ulatus": 40,
+        "seisund": "Objektist või tema esialgsest funktsionaalsusest säilinud 50-90%",
+        "inimmojud": "Prahistamine, prügi mahapanek",
+        "ohud": null,
+        "lahteandmed": "Kohalik elanik, metsatöötaja",
+        "parimused": null,
+        "varasemkir": null,
+        "markused": "Kõrgemas liivakünkas asuvad kartuliaugud on hästi säilinud ja erinevalt teistest Nõva kandi kartuliaukudest, siin on 6 auku kivivooderdisega. Leidub ka vooderdamata auke, kokku on kartuliauke 10 ringis. Sügavus on neil enamasti 1,5 m",
+        "foto": "https://pk.rmk.ee/parandkultuur/TN/TN276.jpg",
+        "kaart": null,
+        "invent": "Triin Kusmin",
+        "invent_kpv": "2007-06-19T00:00:00Z",
+        "koosseis": null,
+        "maakond": "Lääne maakond",
+        "vald": "Lääne-Nigula vald",
+        "kyla": "Nõva küla"
+      }
+    }
+  ]
+}

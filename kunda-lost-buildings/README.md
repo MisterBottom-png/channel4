@@ -1,5 +1,11 @@
 # Lost buildings of Kunda
 
+## Woodland investigation
+
+[Read the complete research archive](research/woodland/README.md) for aerial photos, wartime records, LiDAR, comparisons with seven Estonian sites and reproducible analysis.
+
+## Running the map
+
 Serve the checked-in site from this directory with
 `python3 -m http.server 8000 --directory site --bind 127.0.0.1` and visit
 http://127.0.0.1:8000/. No build step or API key is needed.

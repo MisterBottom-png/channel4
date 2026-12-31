@@ -1,0 +1,17 @@
+To: carto@nara.gov
+Subject: RG 373 German aerial photography — Kunda, Estonia — 59N026E
+
+Dear Cartographic Branch,
+
+Could you please confirm coverage and advise on access or reproduction costs for German aerial photographs of woodland west of Kunda, Estonia? The area is just southeast of the Selja road crossing of the Toolse River, near Tigapõllu and Ojaküla. The central point is approximately 59.494 N, 26.487 E (WGS84). The study area extends about 250 metres in each direction.
+
+Using the overlays in NAID 46707862 (M1765 roll 306), I identified the following possible exposures. My priority is the June 1944 coverage, followed by the July 1941 photographs for comparison.
+
+26 June 1944 — GX 4129 SD, NAID 175796111, plot 00110, near exposure 182. Please check exposures 176–182 for coverage.
+2 July 1941 — GX 18581 SK, NAID 175801082, plot 00088, exposure 109.
+30 July 1941 — GX 1017 SK, NAID 175792219, plot 00096, exposure 57.
+30 July 1941 — GX 958 SG, NAID 175792129, plot 00093, near exposure 120. Please check 119–121.
+
+I am researching whether a group of banked earthworks visible on present-day LiDAR existed in 1941 or 1944. If there are overlapping vertical frames suitable for stereoscopic comparison, please include their references. Please advise on existing digital copies or reproduction options before any costs are incurred.
+
+Thank you.
