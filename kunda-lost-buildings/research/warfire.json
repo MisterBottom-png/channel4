@@ -36,9 +36,28 @@
         "lang": "fi"
       }
     ],
-    "photos": [],
+    "photos": [
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=136061",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.297.0.54882",
+        "date": "1920s",
+        "caption": "Vaade Kunda III tsemenditehasele ja vanale raudteejaamale (ees vasakul). Paremal depoo ja keskel kontorihoone. — seen by me: view from a roof over the tracks; front left a long, low, dark timber building beside the track with a low loading platform next to it (the 'old railway station' of the caption); centre the stone office building with a tower; right the depot"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=158620",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.497.0.150224",
+        "date": "1940",
+        "caption": "Jaama tänav Kunda alevis. (Station street two years after the fire; caption only, not viewed; other frames EFA.497.0.150204 and EFA.497.0.150195)"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=158588",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.497.0.150192",
+        "date": "1940",
+        "caption": "Vaade Kunda alevile. Keskel tsemenditehase \"Port Kunda\" vabriku kontorihoone, ees vasakul depoo, tagaplaanil ametnike elumaja ja raudtee sadamasse. (caption only, not viewed)"
+      }
+    ],
     "confidence": "high",
-    "notes": "MY CONCLUSION: the date 6 September 1938 is worked out from 'Tuesday' in a telegram dated 7 September 1938. CONFLICT: damage 35,000 kr (telegram, first estimate) against 40,000 kr (fire-brigade monthly, 1939). The Estonian daily papers of 7–8 September 1938 (Virumaa Teataja, Päevaleht, Postimees) must have fuller reports with the cause and the owner of each part, but they are on dea.digar.ee, which I did not open (bot challenge). PHOTOS: searched Ajapaik, the National Archives photo database and digar; no photograph of the fire or of the burned station found. HANDOFF to the railway thread: check whether the present 'former station building' is a post-1938 rebuild."
+    "notes": "MY CONCLUSION: the date 6 September 1938 is worked out from 'Tuesday' in a telegram dated 7 September 1938. CONFLICT: damage 35,000 kr (telegram, first estimate) against 40,000 kr (fire-brigade monthly, 1939). The Estonian daily papers of 7–8 September 1938 (Virumaa Teataja, Päevaleht, Postimees) must have fuller reports with the cause and the owner of each part, but they are on dea.digar.ee, which I did not open (bot challenge). PHOTOS: I searched only the captions of the National Archives photo database (Meediateek, query 'Kunda', 1,501 records). It has NO photograph of the fire or of the burned station, but one 1920s view names 'the old railway station (front left)': a long low timber building. MY CONCLUSION, not stated by the archive: that 'old station' is the building that burned in 1938, because the caption (written later) calls it old. Ajapaik, MUIS and Wikimedia Commons were NOT searched for the station. HANDOFF to the railway thread: check whether the present 'former station building' is a post-1938 rebuild."
   },
   {
     "name_et": "Kunda tarvitajateühingu kaubaladu jaama juures (põles 6. septembril 1938)",
@@ -75,7 +94,7 @@
     ],
     "photos": [],
     "confidence": "medium",
-    "notes": "MY CONCLUSION: the 'large shop' of the Finnish telegram and the 'cooperative goods warehouse' of the Estonian list are probably the same cooperative premises, and the bank office and luggage store may have been rooms in the station complex; the sources do not say this outright. Which bank had the office is not stated. No photograph found."
+    "notes": "MY CONCLUSION: the 'large shop' of the Finnish telegram and the 'cooperative goods warehouse' of the Estonian list are probably the same cooperative premises, and the bank office and luggage store may have been rooms in the station complex; the sources do not say this outright. Which bank had the office is not stated. No photograph found in the National Archives photo database (the only place searched)."
   },
   {
     "name_et": "Kunda tsemendivabriku tsemendiveski (põles veebruaris 1923)",
@@ -103,7 +122,7 @@
     ],
     "photos": [],
     "confidence": "medium",
-    "notes": "Only this one sentence found; no day, cause or damage figure. MY CONCLUSION (not in the source): since the third factory (1912) was the one working in 1923, the burned mill was most likely its cement mill, not the old five-storey clinker mill of the first factory in the river valley. Newspapers of February 1923 (Virumaa Teataja / 'Wirulane', Päevaleht) should report it; they are on dea.digar.ee, not opened. The same page mentions a 1921 breakdown ('avarii') of the turbogenerator 'Laval' in the power station. No photograph found."
+    "notes": "Only this one sentence found; no day, cause or damage figure. MY CONCLUSION (not in the source): since the third factory (1912) was the one working in 1923, the burned mill was most likely its cement mill, not the old five-storey clinker mill of the first factory in the river valley. Newspapers of February 1923 (Virumaa Teataja / 'Wirulane', Päevaleht) should report it; they are on dea.digar.ee, not opened. The same page mentions a 1921 breakdown ('avarii') of the turbogenerator 'Laval' in the power station. The fire-brigade jubilee album of 1929 (see the barrel-workshop dryer entry) does not name this fire; it speaks of frequent fires and explosions in 1924–25 and of one big winter fire at −20°, undated — February 1923 would fit a winter fire, but the album does not say so (MY REMARK). No photograph of the mill fire found in the National Archives photo database (the only place searched); the October 1944 series there has a view captioned 'Kunda tsemenditehase jahuveski' (EFA.217.0.175102: a tall stone mill building with two chimneys); whether that building has anything to do with the mill that burned in 1923 I cannot say."
   },
   {
     "name_et": "Kunda mõisa peahoone (Virumaa Rahvaülikooli peahoone), põletati 1941",
@@ -115,7 +134,7 @@
       "Port Kundan moisio"
     ],
     "kind": "manor",
-    "what": "Main house of Kunda manor, south of the town. From 1925 to 1940 it housed the Virumaa Rahvaülikool (the first folk high school in Estonia, consecrated on Sunday 6 December 1925 according to a Finnish paper). It was burned down in the summer of 1941 and has been a ruin ever since.",
+    "what": "Main house of Kunda manor, south of the town. From the mid-1920s to 1940 it housed the Virumaa Rahvaülikool, the first folk high school in Estonia (et.wikipedia: 1924–1940; a Finnish paper reports its consecration on Sunday 6 December 1925). It was burned down in the summer of 1941 and has been a ruin ever since.",
     "built": "not researched here (manor thread). et.wikipedia: manor first mentioned 1443; the stone outbuildings date from the 1870s–1880s.",
     "fate": "ruin",
     "end": "summer 1941 (no day found; before the Germans reached Kunda on 7 August 1941)",
@@ -171,10 +190,70 @@
         "holder": "Wikimedia Commons",
         "date": "1894",
         "caption": "Kunda mõis, pencil drawing by Theodor Albert Sprengel (1894)"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=1142300",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EAA.3742.1.548.1",
+        "date": "05.11.1939",
+        "caption": "Vaade Kunda rahvaülikooli peahoonele — GROUND-LEVEL, BEFORE THE FIRE, seen by me as a small preview: two-storey plastered house with a columned porch carrying a balcony, a gable with a round clock or window above, metal roof with dormers"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=1142302",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EAA.3742.1.548.3",
+        "date": "06.05.1940",
+        "caption": "Kunda rahvaülikooli õpilased peale lõpuaktust peahoone ees — the last dated view before the fire that I found (caption only, not viewed; a second frame is EAA.3742.1.548.4)"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=258151",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.683.1.11072",
+        "date": "1938 (Karl Laane)",
+        "caption": "Kunda mõisahoone. — GROUND-LEVEL, BEFORE THE FIRE, seen by me as a small preview: the front from the drive; two-storey middle block with a columned porch and balcony under a gable, a wing with a steep roof, round dormers and a tall chimney on the left"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=1067722",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.602.10.111894",
+        "date": "1934–1939",
+        "caption": "Kunda mõisa peahoone. (caption only, not viewed)"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=1067721",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.602.10.111893",
+        "date": "1924–1929",
+        "caption": "Virumaa Rahvaülikooli maja, Kunda mõisa peahoone. (caption only, not viewed)"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=244515",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.598.0.186825",
+        "date": "1933",
+        "caption": "Virumaa rahvaülikool Kunda mõisas. (caption only, not viewed; second frame EFA.598.0.186827)"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=118241",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.38.0.39139",
+        "date": "1920–1940 (Karl Laane)",
+        "caption": "Virumaa rahvaülikooli hoone Kundas. (caption only, not viewed)"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=660146",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.114.A.259.800",
+        "date": "undated (War of Independence period by its subject)",
+        "caption": "I Diviisi ohvitserid Kunda mõisa peahoone ees. (caption only, not viewed)"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=41290",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.683.0.205570",
+        "date": "14.09.1986 (Karl Laane)",
+        "caption": "Kunda mõisahoone varemed. — THE RUIN, seen by me as a small preview: roofless stone walls with tall chimney stacks, trees growing inside, a boarded lean-to built against the wall on the left"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=850177",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.697.10.31724",
+        "date": "13.05.2015 (Urve Rukki)",
+        "caption": "Kunda mõisa varemed. (caption only, not viewed; five frames EFA.697.10.31724–31728, the last one 'Samba detail' = detail of a column)"
       }
     ],
     "confidence": "medium",
-    "notes": "CONFLICT ON WHO: Lindmäe says 'kohalikud enamlased' (local Bolsheviks), citing Virumaa Teataja of 29 August 1942 — a newspaper printed under German occupation, so the wording may be propaganda; et.wikipedia says 'taganevad Nõukogude väed' (retreating Soviet troops) without a source. NO DAY: neither gives the date; the Virumaa Teataja article of 29.08.1942 ('Ühe kommunistliku hävitustöö varemed') probably does and should be read by someone with access to dea.digar.ee. MY CONCLUSION: the fire belongs to the last days before 7 August 1941, when the destruction battalion men and the Red Army left Kunda. The building is the only one in or near Kunda that sources I opened name as burned in 1941; Lindmäe says outright that the town itself suffered little, and that in Kunda parish the buildings of only one farm burned that summer (scan page 445). The head of the school, Jaan Ruus, was deported with his family (Lindmäe, same page). This entry overlaps the manor thread — they should hold the building history; I give only the 1941 evidence. A 17th-century double burning of the manor (1644, 1658) is stated by et.wikipedia citing the Kunda Külaselts page; not checked by me."
+    "notes": "CONFLICT ON WHO: Lindmäe says 'kohalikud enamlased' (local Bolsheviks), citing Virumaa Teataja of 29 August 1942 — a newspaper printed under German occupation, so the wording may be propaganda; et.wikipedia says 'taganevad Nõukogude väed' (retreating Soviet troops) without a source. NO DAY: neither gives the date; the Virumaa Teataja article of 29.08.1942 ('Ühe kommunistliku hävitustöö varemed') probably does and should be read by someone with access to dea.digar.ee. MY CONCLUSION: the fire belongs to the last days before 7 August 1941, when the destruction battalion men and the Red Army left Kunda. The building is the only one in or near Kunda that sources I opened name as burned in 1941; Lindmäe says outright that the town itself suffered little, and that in Kunda parish the buildings of only one farm burned that summer (scan page 445). The head of the school, Jaan Ruus, was deported with his family (Lindmäe, same page). This entry overlaps the manor thread — they should hold the building history; I give only the 1941 evidence. A 17th-century double burning of the manor (1644, 1658) is stated by et.wikipedia citing the Kunda Külaselts page; not checked by me. EARLIER WAR DAMAGE? On 11 January 1919 the manor, held by some 80–100 Red Army men, was taken by the Estonian landing force 'after a longer artillery preparation' by the ships' guns (A. Vaga 1923, p. 133: «Hiljem wõetakse pikema suurtükitulega ettewalmistamise järele ka Kunda mõis»; Pitka 1921, p. 98; Oll 2018, p. 176, says it was stormed at 15:00). None of them says whether the house was hit; it was in use again as the folk high school from 1925. PHOTOS: the National Archives photo database has a good run of views of the house from the 1920s to 6 May 1940 and of the ruin from 1986 and 2015 (listed above; I looked at three small previews only). I found NO photograph of the fire or of the fresh ruin in 1941–44."
   },
   {
     "name_et": "Sild Kunda jõel tsemendivabriku juures (õhkimiskatse augustis 1941)",
@@ -207,9 +286,40 @@
         "lang": "da"
       }
     ],
-    "photos": [],
+    "photos": [
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=232787",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.217.0.175100",
+        "date": "10.1944",
+        "caption": "Kunda jõe sild. — seen by me: bridge on high stone abutments with one stone pier in mid-river and slanting struts under the deck, water rushing through below (it may be the dam bridge of the works' hydro station — MY GUESS), smoking works chimneys behind; the bridge is whole. Photograph of the Soviet damage commission"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=232788",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.217.0.175101",
+        "date": "10.1944",
+        "caption": "Kunda jõe sild ja tsemenditehas. — seen by me: apparently the same bridge from further off, with houses in the valley below it and the works (four conical kiln stacks, chimneys) behind"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=158595",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.497.0.150199",
+        "date": "1940",
+        "caption": "Kunda alevi Sauka sild. Tagaplaanil vasakul tsemenditehase \"Port Kunda\" 2. vabrik ja paremal 1. vabrik. (caption only, not viewed — a named bridge by the works one year before the event)"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=135796",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.292.0.54617",
+        "date": "undated",
+        "caption": "Üle vaade Kunda jõe silla Kunda tsemenditehasele. (caption only, not viewed)"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=923041",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, ERA.5152.1.133.58",
+        "date": "1920s–1930s (Karl Orviku)",
+        "caption": "Kunda tsemenditehas. Üle Kunda jõe viival sillal inimesed vagonettide ja hobusega. (caption only, not viewed — a works tramway bridge)"
+      }
+    ],
     "confidence": "low",
-    "notes": "Second-hand: director Theodor Hansen was not in Kunda in August 1941; he wrote down what he was told on his visit of 7 October–9 November 1941 ('skal … have forsøgt' = 'are said to have tried'). No Estonian or German source for this fight found. MY CONCLUSION: the candidates are the road bridge(s) in the river valley between the old works and the town; I could not tell which. Not to be mixed up with the railway bridge of the Tallinn–Narva main line over the Kunda river at Kabala, about 20 km south, which is a different place. No photograph tied to this event found."
+    "notes": "Second-hand: director Theodor Hansen was not in Kunda in August 1941; he wrote down what he was told on his visit of 7 October–9 November 1941 ('skal … have forsøgt' = 'are said to have tried'). No Estonian or German source for this fight found. MY CONCLUSION: the candidates are the road bridge(s) in the river valley between the old works and the town; I could not tell which. Not to be mixed up with the railway bridge of the Tallinn–Narva main line over the Kunda river at Kabala, about 20 km south, which is a different place. PHOTOS: none tied to the event. The Soviet damage commission photographed 'the Kunda river bridge' by the works in October 1944, standing and whole, and a 1940 photograph names a 'Sauka sild' with factories 1 and 2 behind it; that these are the bridge of Hansen's story is MY GUESS only. In January 1919 an army history speaks of 'both bridges over the Semmi river' at Kunda falling into Estonian hands (A. Vaga 1923, p. 133: «mõlemad sillad üle Semmi jõe») — so there were two bridges by the works then ('Semmi jõgi' is apparently that book's name for the Kunda river — MY READING)."
   },
   {
     "name_et": "Kunda tsemenditehase jõujaam ja masinapark (evakueeriti juulis 1941)",
@@ -250,7 +360,26 @@
         "lang": "et"
       }
     ],
-    "photos": [],
+    "photos": [
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=232780",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.217.0.175093",
+        "date": "10.1944",
+        "caption": "Kunda tsemenditehase elektrijõujaam. — GROUND-LEVEL, seen by me: long one-storey limestone hall joined to a taller gabled block with a round window and a lattice mast on its roof; three conical kiln stacks behind; walls, roof and windows whole. Photograph of the Soviet damage commission"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=232791",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.217.0.175104",
+        "date": "10.1944",
+        "caption": "Kunda kosk ja tagavara elektrijaam. (the reserve power station at the waterfall; caption only, not viewed)"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=136050",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.297.0.54871",
+        "date": "1935",
+        "caption": "Grupp töölisi Kunda jõujaamas. (caption only, not viewed)"
+      }
+    ],
     "confidence": "high",
     "notes": "This is 'destruction' of the plant, not of buildings. CONTRADICTS a possible common belief that the works was blown up or burned in 1941: both the Soviet-era works history and the Danish company papers say it was stripped, and the German report quoted by Lund (2001, p. 102; Generalkommissar in Riga, Hauptabteilung Technik, Lagebericht of 19.08.1942) says 'das Werk Port-Kunda … das baulich ganz erhalten ist'. Dates of restart from Lund 2001 (p. 104–107): machinery train from Copenhagen arrived 2 July 1942, big turbine in use 7 August, power station and cement mill started 8 August, kiln II 26 August 1942. Lund also quotes the 1946 Copenhagen trial that the works 'var blevet ødelagt af russerne i militær interesse'."
   },
@@ -460,11 +589,11 @@
       "Kivimägi"
     ],
     "kind": "industry",
-    "what": "When the Germans left in September 1944 a small military party stayed behind with the task of destroying the works. Just before leaving they filled railway wagons with incendiary material, set them alight and let them roll in between the factory buildings. Engine driver Ernst Koidu and his assistant Rudolf Rästa coupled the burning wagons to their locomotive and pulled them away to Kivimäe, away from the works, before the buildings caught fire. The works was saved; it was left in disorder but not destroyed, and the first production line ran again on 24 October 1944.",
+    "what": "When the Germans left in September 1944 a small military party stayed behind with the task of destroying the works. Just before leaving they filled railway wagons with incendiary material, set them alight and let them roll in between the factory buildings. Engine driver Ernst Koidu and his assistant Rudolf Rästa coupled the burning wagons to their locomotive and pulled them away to Kivimäe, away from the works, before the buildings caught fire. The works was saved; it was left in disorder but not destroyed, and the first production line ran again on 24 October 1944. In that same month the Soviet damage commission photographed the works: the buildings stand and chimneys smoke, and one caption speaks of the repair of a 'destroyed boiler'.",
     "built": "not researched here (works thread)",
     "fate": "standing-altered",
     "end": "September 1944 (just before the Soviet arrival on 21 September 1944)",
-    "end_how": "Arson attempt failed; no building reported burned or blown up.",
+    "end_how": "Arson attempt failed; no building reported burned or blown up. One boiler was 'destroyed' and under repair in October 1944 (photo caption; by whom or how is not said).",
     "location_text": "Cement works in Kunda; the wagons were taken to \"tehasest eemal asuvale Kivimäele\" (Kivimägi, away from the works).",
     "coords": null,
     "coords_source": "",
@@ -487,10 +616,703 @@
         "url": "http://www.digar.ee/id/et/nlib-digar:640936",
         "quote": "A. Rattiku grupp võitles kuni okupatsiooniaja lõpuni ning võttis Nõukogude armee lähenemisel 1944. aasta septembris oma kaitse alla Kunda tsemenditehase ja Ubja kaevanduse.",
         "lang": "et"
+      },
+      {
+        "cite": "Punane Kunda 1870: [ajaloost ja tänapäevast]. Rakvere Koduloomuuseum / Eesti Raamat, Tallinn 1968, p. 106 (scan page 117) — state of the works when the Soviet troops arrived on 21 September 1944",
+        "url": "http://www.digar.ee/id/et/nlib-digar:651732",
+        "quote": "Sakslaste kiire taganemine oli võimaldanud töölistel tehase küll hävingust päästa, kuid kõikjal valitses laos. Tehast polnud viimastel aastatel remonditud, seadmed olid korrast ära ja jõujaam seisis. Raudtee ja veerev koosseis vajasid põhjalikku remonti.",
+        "lang": "et"
+      },
+      {
+        "cite": "Rahvusarhiiv, photo EFA.217.0.175096, 10.1944, fond of the ESSR Republican Commission for investigating the crimes and damage of the German occupiers (caption in the Meediateek database)",
+        "url": "https://www.meediateek.ee/photo/view?id=232783",
+        "quote": "Purustatud katla remont Kunda tsemenditehases.",
+        "lang": "et"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=232783",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.217.0.175096",
+        "date": "10.1944",
+        "caption": "Purustatud katla remont Kunda tsemenditehases. — seen by me: timber scaffolding round a tall structure next to a high chimney, rail tracks in front, the brick buildings around it whole. THE ONLY PICTURE OF WAR DAMAGE AT THE WORKS I FOUND"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=232779",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.217.0.175092",
+        "date": "10.1944",
+        "caption": "Kunda tsemenditehas. — GROUND-LEVEL, seen by me: stone gabled hall with a round window, tall chimneys and conical kiln stacks, smoke rising; buildings whole"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=232784",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.217.0.175097",
+        "date": "10.1944",
+        "caption": "Kunda tsemenditehas. — seen by me: works with smoking chimneys and four conical kiln stacks, a heap of stone beside the tracks"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=232782",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.217.0.175095",
+        "date": "10.1944",
+        "caption": "Kunda tsemenditehase töötav osa. — seen by me: three conical kiln chimneys, one smoking; buildings whole"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=232798",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.217.0.175111",
+        "date": "10.1944",
+        "caption": "Kunda tsemenditehase tsemenditorn. — GROUND-LEVEL, seen by me: tall round silo tower joined to a square tower, beside a long low store with rows of dormers along the railway; whole"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=232797",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.217.0.175110",
+        "date": "10.1944",
+        "caption": "Kunda tsemenditehase peakontor. — GROUND-LEVEL, seen by me: stone office building with a steep tiled roof, dormers and a clock tower topped by a railed platform; whole"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=232789",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.217.0.175102",
+        "date": "10.1944",
+        "caption": "Kunda tsemenditehase jahuveski. — seen by me: tall four- or five-storey stone mill building with two tall chimneys and lower buildings around it; whole"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=232796",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.217.0.175109",
+        "date": "10.1944",
+        "caption": "Ametnike elumaja Kundas. — GROUND-LEVEL, seen by me: big three-storey stone house with a mansard roof; on the roof at each end a timber platform with a ladder (wartime look-out posts? my guess); whole"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=232785",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.217.0.175098",
+        "date": "10.1944",
+        "caption": "Kunda tsemenditehase töölismajad. — seen by me: a distant row of low workers' houses with many chimneys across a fenced field; whole"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=232781",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.217.0.175094",
+        "date": "10.1944",
+        "caption": "Põlevkivi mahalaadimine Kunda tsemenditehase katlamaja kütteks. (caption only, not viewed)"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=232786",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.217.0.175099",
+        "date": "10.1944",
+        "caption": "Kivide klompimine Kunda tsemenditehase vabriku jaoks. (caption only, not viewed)"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=232792",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.217.0.175105",
+        "date": "10.1944",
+        "caption": "Kunda elektrijaama tamm. (caption only, not viewed; also EFA.217.0.175106 same caption, EFA.217.0.175103 and 175107 'Kunda kosk', EFA.217.0.175104 'Kunda kosk ja tagavara elektrijaam')"
+      }
+    ],
+    "confidence": "medium",
+    "notes": "CONTRADICTS the idea that the retreating Germans blew up the Kunda works in 1944: the works history says the attempt failed and names the two men who stopped it. It is a Soviet-era account (1968) built on workers' memories, so the heroic detail should be treated with care, but the outcome fits the fast restart (24 October 1944) and the Danish company's later statement of what it lost. I found NO source for demolitions at the port, the railway or the bridges in Kunda in September 1944; that is a gap, not proof that nothing happened. The same history says the railway was 'restored' by 1 December 1944 without saying what had been broken. PHOTO EVIDENCE: the National Archives hold 20 photographs of Kunda taken in October 1944 for the ESSR Republican Commission on the crimes and damage of the German occupiers (EFA.217.0.175092–175111; photographer not named). I looked at 13 of them: every building shown is whole and the chimneys smoke; the river bridge by the works stands. Only one caption names damage — 'repair of the destroyed boiler'. So the pictures agree with the written account: no demolition of buildings, but a boiler wrecked (by the retreating Germans, by neglect or by an air raid — NOT stated). The commission's written damage acts for Kunda should say what was claimed as destroyed; I did not look for them (I believe its papers are fond ERA.R-364 in the National Archives — that number is from my memory, NOT from a source I opened). A landing of the Baltic Fleet at Kunda on 21 September 1944 is mentioned by the 1967 seminar volume (p. 126) without any detail."
+  },
+  {
+    "name_et": "Kunda kirik (süüdati 23. detsembril 1918)",
+    "name_en": "Kunda church (set on fire on 23 December 1918)",
+    "other_names": [
+      "Kunda kirik",
+      "Kunda vana puukirik",
+      "Kunda alevi kirik"
+    ],
+    "kind": "church",
+    "what": "A church at Kunda that caught fire on 23 December 1918, the day of the first Estonian naval landing at Kunda (gunboat Lembit with the patrol boats Laine and Lood; the British cruiser Calypso and destroyer Wakeful joined the shelling). A 1923 army history only says the church 'catches fire' during the day; the 2018 naval study says the landing party itself, on leaving, set fire to the church and to wooden sheds on its own initiative.",
+    "built": "not found. The present Kunda church dates from 1927/28 according to et.wikipedia 'Kunda', so an older church is meant; the National Archives date a photograph of 'Kunda alevi kirik' to 1904–1918 and one of 'Kunda vana puukirik' (the old wooden church) to 1918.",
+    "fate": "burned",
+    "end": "23 December 1918",
+    "end_how": "Set on fire by members of the Estonian landing party as they left (Oll 2018, from the report of the British naval captain Thesiger); 'catches fire' during the ship bombardment (Vaga 1923). Whether it burned down completely is not stated.",
+    "location_text": "At Kunda (\"Kunda kirik\"); the sources do not say where it stood.",
+    "coords": null,
+    "coords_source": "",
+    "remains_today": "unknown",
+    "sources": [
+      {
+        "cite": "Arto Oll, Eesti merevägi Vabadussõjas 1918–1920 (doctoral thesis, Tallinn University, 2018), p. 151 (note 774: Captain Thesiger's explanatory letter to the Admiralty, 23.07.1920, TNA FO 371/3634, 91–94)",
+        "url": "http://www.digar.ee/id/et/nlib-digar:405582",
+        "quote": "Lahkudes kasutasid dessandis osalenud omavoliliselt põletatud maa taktikat ning süütasid Kunda kiriku ja puukuurid.",
+        "lang": "et"
+      },
+      {
+        "cite": "A. Vaga, Wiru wäerind wabadussõjas. I (1923), p. 90 (scan page 92)",
+        "url": "http://www.digar.ee/id/et/nlib-digar:602820",
+        "quote": "Samal ajal ilmuwad Kunda alla ka kaks Inglise miinilaewa, kes ka pommitamisest osa wõtawad. Kunda kirik läheb põlema.",
+        "lang": "et"
+      },
+      {
+        "cite": "Arto Oll, Eesti merevägi Vabadussõjas 1918–1920 (doctoral thesis, Tallinn University, 2018), p. 151",
+        "url": "http://www.digar.ee/id/et/nlib-digar:405582",
+        "quote": "Dessandi maalesaatmist valmistas ette pool tundi kestnud Lembitu suurtükituli, mis oli suunatud Kunda sadama ja vabriku pihta.",
+        "lang": "et"
+      },
+      {
+        "cite": "Rahvusarhiiv, photo EFA.297.0.54867, dated 1918 (caption in the Meediateek database) — evidence that Kunda had an 'old wooden church'",
+        "url": "https://www.meediateek.ee/photo/view?id=136046",
+        "quote": "Kunda vana puukirik.",
+        "lang": "et"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=136046",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.297.0.54867",
+        "date": "1918",
+        "caption": "Kunda vana puukirik. (the old wooden church; caption only, NOT viewed by me — the most likely picture of the church that burned)"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=158604",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.497.0.150208",
+        "date": "1904–1918",
+        "caption": "Kunda alevi kirik. (caption only, not viewed; the date range ends in the year of the fire)"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=158596",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.497.0.150200",
+        "date": "1910–1918",
+        "caption": "Kunda töölisasula Eliase kabel. (the Elias chapel of the workers' settlement; caption only, not viewed — a second candidate, see notes)"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=158624",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.497.0.150228",
+        "date": "1925",
+        "caption": "Kunda alevi kiriku avatseremoonia. (opening of the new church; caption only, not viewed; also EFA.497.0.150184 'Kunda alevi kiriku pühitsemise tseremoonia', dated 1920–1929)"
+      }
+    ],
+    "confidence": "medium",
+    "notes": "NOT IN THE COMMON ACCOUNT: local and Soviet-era histories I read (the 1968 works history, et.wikipedia) do not mention a church fire in 1918. CONFLICT on cause: Vaga (1923) lets the reader think of the bombardment; Oll (2018), using a British naval report, says the Estonian landing party lit it. WHICH CHURCH: not said by the written sources. MY CONCLUSION from the photo captions of the National Archives: it was most likely the 'old wooden church' of the settlement (photographs dated 1918 and 1904–1918; a new church was opened in the 1920s — the archive dates the opening ceremony 1925, et.wikipedia gives 1927/28 for the building, a CONFLICT I could not settle). A second candidate is the 'Elias chapel of the workers' settlement' (photo dated 1910–1918), presumably Orthodox. I did not view these photographs (found in my saved caption list after the stop order) and do not know where either building stood. Worth checking by the town-buildings thread, in the photographs themselves and in Päevaleht / Tallinna Teataja of late December 1918."
+  },
+  {
+    "name_et": "Puukuurid Kundas (süüdati 23. detsembril 1918)",
+    "name_en": "Wooden sheds at Kunda (set on fire on 23 December 1918)",
+    "other_names": [
+      "puukuurid"
+    ],
+    "kind": "other",
+    "what": "Wooden sheds set on fire together with the church by the Estonian landing party when it left Kunda in the afternoon of 23 December 1918. Number, owner and use are not stated.",
+    "built": "not known",
+    "fate": "burned",
+    "end": "23 December 1918",
+    "end_how": "Set on fire by members of the landing party on their own initiative (\"omavoliliselt\").",
+    "location_text": "At Kunda; not stated more exactly. The party was taken back on board at about 15:00.",
+    "coords": null,
+    "coords_source": "",
+    "remains_today": "unknown",
+    "sources": [
+      {
+        "cite": "Arto Oll, Eesti merevägi Vabadussõjas 1918–1920 (doctoral thesis, Tallinn University, 2018), p. 151",
+        "url": "http://www.digar.ee/id/et/nlib-digar:405582",
+        "quote": "Lahkudes kasutasid dessandis osalenud omavoliliselt põletatud maa taktikat ning süütasid Kunda kiriku ja puukuurid. Kella 15 paiku viidi dessantsalgad Lembitule tagasi ja sõideti koos vahilaevadega Tallinnasse.",
+        "lang": "et"
+      }
+    ],
+    "photos": [],
+    "confidence": "low",
+    "notes": "One sentence in one source. MY GUESS (not in the source): sheds at the harbour or the works, since that is where the party was."
+  },
+  {
+    "name_et": "Kunda sadamasild ja sadam laevasuurtükkide tule all (23.12.1918, 10.–11.01.1919)",
+    "name_en": "Kunda harbour pier and port under ship gunfire (23 December 1918 and 10–11 January 1919)",
+    "other_names": [
+      "Kunda sadamasild",
+      "Port-Kunda sadama sild"
+    ],
+    "kind": "port",
+    "what": "The harbour pier of Kunda and the ground around it were shelled by Estonian warships before each landing: on 23 December 1918 (Lembit fired for half an hour at the harbour and the factory) and on 10 and 11 January 1919 (Laine and Lood fired their small quick-firing guns at the pier and its surroundings while Lembit and Lennuk fired at the factory and houses). Damage to the pier is not reported in any source I read; the troops landed on the pier right after the fire.",
+    "built": "not researched here (port thread)",
+    "fate": "unknown",
+    "end": "shelled 23 December 1918, 10 and 11 January 1919",
+    "end_how": "Ship gunfire; damage not stated.",
+    "location_text": "Kunda harbour, the pier (\"sadamasild\").",
+    "coords": null,
+    "coords_source": "",
+    "remains_today": "not researched here (port thread)",
+    "sources": [
+      {
+        "cite": "A. Vaga, Wiru wäerind wabadussõjas. I (1923), p. 132 (scan page 134); the scan's text reads '16. jaanuaril', other sources give 10 January",
+        "url": "http://www.digar.ee/id/et/nlib-digar:602820",
+        "quote": "Warsi ühinewad nendega sadamasillale lähemale sõites ka „Laine\" ja „Lood\", oma wähematest kiirlaskjatest suurtükkidest sadama silda pommitades.",
+        "lang": "et"
+      },
+      {
+        "cite": "Arto Oll, Eesti merevägi Vabadussõjas 1918–1920 (doctoral thesis, Tallinn University, 2018), p. 175 (11 January 1919)",
+        "url": "http://www.digar.ee/id/et/nlib-digar:405582",
+        "quote": "Orkestri mängitud Eesti riigihümni saatel alustasid Lembit ja Lennuk Kunda vabriku ning majade (kust varem oli taganevat Pauluse dessantpataljoni tulistatud) tulistamist. Vahilaevad Laine ja Lood avasid omakorda suurtükitule Kunda sadamasilla ümbrusele.",
+        "lang": "et"
+      },
+      {
+        "cite": "Johan Pitka, Minu mälestused suure ilmasõja algusest Eesti vabadussõja lõpuni (1921), p. 95 (scan page 99)",
+        "url": "http://www.digar.ee/id/et/nlib-digar:443102",
+        "quote": "„Laine'' ja „Lood\" sõitsid silla lähedale ja avasid oma väikestest kiirlaskesuurtükkidest tule sadama silla ümbrusse, kuna laevad ,,Moonsund\" ja „Vladimir\" dessandiga silla ääre sõitsid",
+        "lang": "et"
+      },
+      {
+        "cite": "Johan Pitka, Minu mälestused suure ilmasõja algusest Eesti vabadussõja lõpuni (1921), p. 73 (scan page 77) — the first landing, 23 December 1918",
+        "url": "http://www.digar.ee/id/et/nlib-digar:443102",
+        "quote": "kuna „Lembit“ suurtükitule Kunda vabriku ja selle ümbruskonna peale avas ja aurik „Laine\", mille peal osa dessandist ja kaks väikest suurtükki, sadama silla ümbrust pommitama hakkas",
+        "lang": "et"
       }
     ],
     "photos": [],
     "confidence": "medium",
-    "notes": "CONTRADICTS the idea that the retreating Germans blew up the Kunda works in 1944: the works history says the attempt failed and names the two men who stopped it. It is a Soviet-era account (1968) built on workers' memories, so the heroic detail should be treated with care, but the outcome fits the fast restart (24 October 1944) and the Danish company's later statement of what it lost. I found NO source for demolitions at the port, the railway or the bridges in Kunda in September 1944; that is a gap, not proof that nothing happened. The same history says the railway was 'restored' by 1 December 1944 without saying what had been broken."
+    "notes": "The shelling is well attested (three sources); DAMAGE IS NOT. Also on 14 December 1918 a British squadron with Pitka on board the cruiser Cardiff shelled Red Army positions in Kunda bay (Oll, p. 149). Oll, p. 81, lists the Kunda sea-rescue station among those whose lifeboats were so damaged in the war that they could not put to sea (cause not given). HANDOFF to the port thread."
+  },
+  {
+    "name_et": "Kunda tsemendivabrik ja töölisasula laevasuurtükkide tule all (23.12.1918, 10.–11.01.1919)",
+    "name_en": "Kunda cement works and workers' settlement under ship gunfire (23 December 1918 and 10–11 January 1919)",
+    "other_names": [
+      "Kunda vabrik",
+      "Port-Kunda vabrik",
+      "töölisasula"
+    ],
+    "kind": "industry",
+    "what": "The cement works, the workers' settlement beside it and houses in the settlement were targets of Estonian (and on 23 December 1918 also British) ship guns, because the Red Army force in Kunda was quartered in the works. On 11 January 1919 Lembit and Lennuk fired at the factory and at the houses from which the retreating landing battalion had been shot at the day before; the works and the settlement were taken without a fight by 13:00. No source I read names a building destroyed.",
+    "built": "not researched here (works thread)",
+    "fate": "unknown",
+    "end": "shelled 23 December 1918, 10 and 11 January 1919",
+    "end_how": "Ship gunfire (high explosive and shrapnel); damage not stated.",
+    "location_text": "Cement works and the workers' settlement next to it, Kunda.",
+    "coords": null,
+    "coords_source": "",
+    "remains_today": "not researched here (works thread)",
+    "sources": [
+      {
+        "cite": "Vabadussõja merevõitlused: mehed ja laevad (2020; author not checked by me), p. 22 (scan page 23)",
+        "url": "http://www.digar.ee/id/et/nlib-digar:457886",
+        "quote": "Kunda vabriku ja selle lähedase töölisasula tulistamine (seda tegid ka Briti hävitajad) läks asja ette — seal oli eri andmeil 160–300 punaväelast, kellest põhiosa põgenes rongiga Rakvere poole.",
+        "lang": "et"
+      },
+      {
+        "cite": "Arto Oll, Eesti merevägi Vabadussõjas 1918–1920 (doctoral thesis, Tallinn University, 2018), p. 174 (10 January 1919)",
+        "url": "http://www.digar.ee/id/et/nlib-digar:405582",
+        "quote": "Meredessandi maabumist valmistas ette Lembitu ja Lennuki suurtükituli Kunda vabriku ümbrusele ning Laine ja Lood tulistasid sadamapiirkonda.",
+        "lang": "et"
+      },
+      {
+        "cite": "Punane Kunda 1870: [ajaloost ja tänapäevast]. Rakvere Koduloomuuseum / Eesti Raamat, Tallinn 1968, p. 65 (scan page 68) — Soviet-era version of the second landing",
+        "url": "http://www.digar.ee/id/et/nlib-digar:651732",
+        "quote": "Alles järgmisel päeval murti laevasuurtükkide tugeva tule toetusel punaväelaste vastupanu.",
+        "lang": "et"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=665757",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.198.A.293.225",
+        "date": "1919",
+        "caption": "Vabadussõda. Laiarööpaliste soomusrongide poolt kasutatatav Kunda tsemenditehasele kuuluv mootordresiin. (caption only, not viewed — the works' motor trolley taken into army use, not damage)"
+      }
+    ],
+    "confidence": "medium",
+    "notes": "Shelling attested; damage NOT found. Losses of men as given by the sources: 23 December 1918 — four Red Army men killed, eight prisoners, no Estonian losses (Oll p. 151); 10 January 1919 — three killed and four wounded in the landing battalion (Oll p. 174) or two killed and about ten wounded (Vaga p. 132): the sources differ. On 11 January the post-office tower in the settlement was used as the observation post for directing ship fire (Oll p. 176; Pitka p. 97) — see the separate entry on the post-office tower, the one building for which damage is recorded."
+  },
+  {
+    "name_et": "Postkontori torn kellaga Kunda alevis (šrapnellitabamused 11. jaanuaril 1919)",
+    "name_en": "Clock tower on the post office in Kunda settlement (riddled by shrapnel, 11 January 1919)",
+    "other_names": [
+      "postkontori torn",
+      "vaatetorn",
+      "tornikell"
+    ],
+    "kind": "civic",
+    "what": "A tower with a large clock on top of the building that housed the post office in 1919. The Red Army seems to have used it as a look-out; on 11 January 1919, once the works buildings were taken, the Estonian naval commander Johan Pitka set up his own observation post in it and ran a telephone line to the harbour to direct the ships' guns. Climbing it, he found the upper part of the tower shot through all over by the Estonian ships' shrapnel, while the big tower clock was unharmed and still ticking.",
+    "built": "not known",
+    "fate": "unknown",
+    "end": "damaged 11 January 1919 (shrapnel holes in the upper part); not destroyed",
+    "end_how": "Shrapnel fire from the Estonian ships (\"meie schrapnellidega\") before the landing of 11 January, perhaps also on 10 January and 23 December (the source does not say which day).",
+    "location_text": "\"Postkontori peal olev torn\" — the tower on the post office, in the settlement by the works (Oll: \"alevi postkontori torn\"); the ships' fire on the manor was directed from it. No address given.",
+    "coords": null,
+    "coords_source": "",
+    "remains_today": "unknown — see notes for a likely identification",
+    "sources": [
+      {
+        "cite": "Johan Pitka, Minu mälestused suure ilmasõja algusest Eesti vabadussõja lõpuni (1921), p. 97 (scan page 101)",
+        "url": "http://www.digar.ee/id/et/nlib-digar:443102",
+        "quote": "Niipea kui vabriku hooned meie kätte langesid, seadsime postkontori peal olevasse torni vaatepunkti üles, kus ka nähtavasti vaenlase vaatepunkt olnud.",
+        "lang": "et"
+      },
+      {
+        "cite": "Johan Pitka, Minu mälestused suure ilmasõja algusest Eesti vabadussõja lõpuni (1921), p. 97 (scan page 101)",
+        "url": "http://www.digar.ee/id/et/nlib-digar:443102",
+        "quote": "Kui ma eeltähendatud torni ülesronisin, leidsin, et torni ülemine osa meie schrapnellidega tihedalt läbi oli lastud. Imelikul kombel oli aga suur torni kell terveks jäänud ja tiksus rahulikult edasi.",
+        "lang": "et"
+      },
+      {
+        "cite": "Arto Oll, Eesti merevägi Vabadussõjas 1918–1920 (doctoral thesis, Tallinn University, 2018), p. 176",
+        "url": "http://www.digar.ee/id/et/nlib-digar:405582",
+        "quote": "Alevi postkontori torni seati üles vaatluspunkt, kust hakati juhtima suurtükituld. Laevastikuga suhtlemiseks veeti tornist telefoniliinid sadamasse.",
+        "lang": "et"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=232797",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.217.0.175110",
+        "date": "10.1944",
+        "caption": "Kunda tsemenditehase peakontor. — seen by me: stone office building with a clock tower topped by a railed platform. The only clock tower I saw in Kunda photographs; see notes"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=136061",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.297.0.54882",
+        "date": "1920s",
+        "caption": "Vaade Kunda III tsemenditehasele ja vanale raudteejaamale (ees vasakul). Paremal depoo ja keskel kontorihoone. — seen by me: the office building with its tower in the middle of the view, the sea on the horizon"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=276884",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.436.3.9095",
+        "date": "1900–1920",
+        "caption": "Vaade Kundale. Esiplaanil tsemenditehase Port Kunda kontorihoone ja raudtee sadamasse. (caption only, not viewed)"
+      }
+    ],
+    "confidence": "medium",
+    "notes": "The damage is first-hand (Pitka's own memoirs, printed 1921). MY CONCLUSION, not stated by any source: the 'post office with a tower and a big clock' is the head-office building of the cement works, which has a clock tower with a platform in the 1944 photograph and is shown beside the railway to the harbour in a view of 1900–1920 (by its caption); the post office would then have been a room in the works office in 1919. If so the building survived both wars (whole in October 1944). To be checked by the works/town threads."
+  },
+  {
+    "name_et": "Kunda Vabadussõja mälestussammas (rist)",
+    "name_en": "Kunda War of Independence memorial (cross)",
+    "other_names": [
+      "Kunda vabadusrist",
+      "Vabadussõjas langenute mälestusmärk"
+    ],
+    "kind": "other",
+    "what": "Cross-shaped memorial to those who fell in the War of Independence. Opened on 15 July 1923. Lindmäe lists it among the monuments of Virumaa that were left unbroken in the first Soviet year, 1940–41; according to et.wikipedia it was broken up in 1960 and a rebuilt copy was opened on 23 June 1998.",
+    "built": "opened 15 July 1923",
+    "fate": "demolished",
+    "end": "1960 (et.wikipedia; no day given); copy opened 23 June 1998",
+    "end_how": "Broken up (\"lõhuti\") in the Soviet period; who ordered it is not stated in the sources I read.",
+    "location_text": "In Kunda town; no street address in the sources I read. et.wikipedia gives coordinates 59° 29′ 46″ N, 26° 30′ 30″ E.",
+    "coords": [
+      59.496111,
+      26.508333
+    ],
+    "coords_source": "et.wikipedia article 'Kunda Vabadussõja mälestussammas' (59° 29′ 46″ N, 26° 30′ 30″ E, read through the WebFetch tool); converted to decimal by me",
+    "remains_today": "A restored copy stands (opened 23 June 1998); photographed in 2015 (National Archives).",
+    "sources": [
+      {
+        "cite": "Herbert Lindmäe, Suvesõda Virumaal 1941. Tartu 2002, section 'Lõhkumata jäänud Vabadussõja mälestussambad' (scan page 94)",
+        "url": "http://www.digar.ee/id/et/nlib-digar:334767",
+        "quote": "Kunda mälestussammas. Vabadussõjas langenute ristikujuline mälestusmärk avati Kundas 15. juulil 1923.",
+        "lang": "et"
+      },
+      {
+        "cite": "et.wikipedia, «Kunda Vabadussõja mälestussammas» (read 31.12.2026 through the WebFetch tool, which returned this sentence as a quotation; its only reference is the heritage register entry no. 27125, which I did not open)",
+        "url": "https://et.wikipedia.org/wiki/Kunda_Vabaduss%C3%B5ja_m%C3%A4lestussammas",
+        "quote": "Mälestussammas avati 15. juulil 1923 ja lõhuti 1960. aastal.",
+        "lang": "et"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=850135",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.697.10.31682",
+        "date": "13.05.2015 (Urve Rukki)",
+        "caption": "Kunda Vabadussõja mälestussammas. (the restored monument; caption only, not viewed; a second frame is EFA.697.10.31683)"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Kunda_vabadusrist.jpg",
+        "holder": "Wikimedia Commons",
+        "date": "not checked",
+        "caption": "Kunda vabadusrist — file name taken from ru.wikipedia 'Кунда' and et.wikipedia; not viewed"
+      }
+    ],
+    "confidence": "medium",
+    "notes": "UNUSUAL: most War of Independence monuments were destroyed in 1940–41 or soon after 1944; this one is listed by Lindmäe among those left unbroken in the first Soviet year, and et.wikipedia dates its destruction as late as 1960. The 1960 date and the 1998 reopening rest on et.wikipedia alone (heritage register not opened: register.muinas.ee refuses automated access). I found NO period photograph of the 1923 cross; the National Archives photo database has only 2015 views. Not checked: whether the 1998 copy stands on the original spot."
+  },
+  {
+    "name_et": "Kunda-Malla valla Vabadussõjas langenute mälestustahvel Kunda vallamaja seinal",
+    "name_en": "Memorial plaque to the fallen of Kunda-Malla parish on the wall of the Kunda parish hall",
+    "other_names": [
+      "Kunda-Malla mälestustahvel"
+    ],
+    "kind": "civic",
+    "what": "Plaque to the men of Kunda-Malla parish who fell in the War of Independence, fixed to the wall of the Kunda parish hall (vallamaja). In the first Soviet year the parish secretary Mihkel Andre took it off the wall and hid it in the attic of the parish hall.",
+    "built": "not stated",
+    "fate": "unknown",
+    "end": "taken down 1940–41 (no date given)",
+    "end_how": "Removed and hidden by the parish secretary; later fate not stated.",
+    "location_text": "On the wall of the Kunda parish hall (\"Kunda vallamaja seinal\"); the source does not say where the parish hall stood.",
+    "coords": null,
+    "coords_source": "",
+    "remains_today": "unknown",
+    "sources": [
+      {
+        "cite": "Herbert Lindmäe, Suvesõda Virumaal 1941. Tartu 2002 (scan page 97)",
+        "url": "http://www.digar.ee/id/et/nlib-digar:334767",
+        "quote": "Mälestustahvel Vabadussõjas langenud Kunda-Malla valla meestele paiknes Kunda vallamaja seinal. Mälestustahvli võttis seinalt maha ja peitis vallamaja pööningule vallasekretär Mihkel Andre.",
+        "lang": "et"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=1150065",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, ERA.5165.1.675.15",
+        "date": "1960s–1980s",
+        "caption": "Vaade Kunda-Malla vallamajale (the parish hall building, photographed in Soviet times; caption only, not viewed)"
+      }
+    ],
+    "confidence": "medium",
+    "notes": "Lindmäe gives no date of unveiling or of removal and does not say whether it was put back in 1941. The National Archives photo database has a view of the 'Kunda-Malla vallamaja' from the 1960s–1980s, so the building outlived the war; I did not view it and do not know where it stands. No photograph of the plaque found. HANDOFF to the town thread: where was the Kunda parish hall, and does it stand?"
+  },
+  {
+    "name_et": "Vabadussõja ajal hukatud kommunistide haud Kukerpallimäe männikus (ümbermatmine 3. novembril 1940); Kunda vennashaud",
+    "name_en": "Grave of communists executed during the War of Independence, in the pine wood on Kukerpallimägi (reburial 3 November 1940); the 'Kunda brothers' grave'",
+    "other_names": [
+      "Kunda vennashaud",
+      "Mälestussammas nõukogude võimu eest langenuile Kundas",
+      "Kukerpallimägi"
+    ],
+    "kind": "other",
+    "what": "Soviet-era memorial grave. On 3 November 1940 the remains of five communists executed during the War of Independence were dug up at their burial places (by Siberiküla, by Tigapõllu forest and below Kolgamets), brought to Kunda in five red coffins and buried at a public meeting in the pine wood on Kukerpallimägi. A photograph of a 'memorial to those who fell for Soviet power, in Kunda' was printed in 1967, and the National Archives hold three 1959 photographs titled 'Kunda vennashaud' showing a low block-shaped monument with two plaques and a relief emblem among pines.",
+    "built": "grave 3 November 1940; monument: date not found (standing by 1959 if the photographs show this grave)",
+    "fate": "unknown",
+    "end": "not known",
+    "end_how": "not known — I found nothing on whether the monument was removed after 1991",
+    "location_text": "\"Kukerpallimäe männimetsa tukka\" — the pine wood on Kukerpallimägi, Kunda. No more exact place in the source.",
+    "coords": null,
+    "coords_source": "",
+    "remains_today": "unknown",
+    "sources": [
+      {
+        "cite": "Herbert Lindmäe, Suvesõda Virumaal 1941. Tartu 2002 (scan page 59)",
+        "url": "http://www.digar.ee/id/et/nlib-digar:334767",
+        "quote": "Esimene taoline toimus 3. novembril Kundas. Oma matmiskohtadest Siberiküla ja Tigapõllu metsa juures ning Kolgametsa all kaevati ümbermatmiseks välja 23 aasta eest Vabadussõja ajal hukatud viie kommunisti jäänused ja toodi need viies punases kirstus Kundasse.",
+        "lang": "et"
+      },
+      {
+        "cite": "Herbert Lindmäe, Suvesõda Virumaal 1941. Tartu 2002 (scan page 59)",
+        "url": "http://www.digar.ee/id/et/nlib-digar:334767",
+        "quote": "Enamlased maeti miitingu korras Kukerpallimäe männimetsa tukka.",
+        "lang": "et"
+      },
+      {
+        "cite": "Rakvere rajoonis Suure Sotsialistliku Oktoobrirevolutsiooni 50. aastapäevale pühendatud kodu-uurijate seminar-kokkutulek 3.–7. juuli 1967. Tallinn 1967, picture caption on p. 117 (scan page 121)",
+        "url": "http://www.digar.ee/id/et/nlib-digar:640936",
+        "quote": "Mälestussammas nõukogude võimu eest langenuile Kundas. H. JOONUKSI foto.",
+        "lang": "et"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=731124",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, ERA.5056.1.113.6.1",
+        "date": "1959",
+        "caption": "Kunda vennashaud. Vaade eest — seen by me as a small preview: a low rectangular block monument with two inscribed plaques and a relief emblem between them, pine trees behind"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=731123",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, ERA.5056.1.113.5.1",
+        "date": "1959",
+        "caption": "Kunda vennashaud. Üldplaan — seen by me as a small preview: the block monument on a low stepped base, two benches in front, steps on the left, pine wood behind"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=731125",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, ERA.5056.1.113.6.2",
+        "date": "1959",
+        "caption": "Kunda vennashaud. Vaade tagant — seen by me as a small preview: plain plastered block with an overhanging top slab, from behind"
+      },
+      {
+        "url": "http://www.digar.ee/id/et/nlib-digar:640936",
+        "holder": "National Library of Estonia (digar), 1967 seminar volume, p. 117",
+        "date": "1967 or earlier (photo H. Joonuks)",
+        "caption": "Mälestussammas nõukogude võimu eest langenuile Kundas — printed photograph; the scan text gives only the caption, I did not view the picture"
+      }
+    ],
+    "confidence": "low",
+    "notes": "MY CONCLUSION, not stated in any source: the 1940 grave on Kukerpallimägi, the 'Kunda vennashaud' photographed in 1959 (pines in the picture) and the 'memorial to those fallen for Soviet power' photographed by H. Joonuks are probably one and the same site. It could also be that the 1959 'brothers' grave' holds Red Army dead of 1941/1944 — the plaques in the archive photographs would settle it (I saw only a small preview and could not read them). Lindmäe writes 'executed 23 years ago during the War of Independence'; counted from 1940 that gives 1917, which does not fit the war (1918–1920) — the year of the executions is therefore NOT clear from this source. Dates of building, rebuilding or removal of the monument: NOT FOUND."
+  },
+  {
+    "name_et": "Kunda vangilaager (uue tsemenditehase ehitusel, 1957–1960)",
+    "name_en": "Kunda prison camp (prisoners building the new cement works, 1957–1960)",
+    "other_names": [
+      "Kunda vangilaager"
+    ],
+    "kind": "other",
+    "what": "Soviet prison camp whose inmates worked on building the new cement works. Prisoners were 331 of the 1,318 builders (25 %). Because prison labour was inefficient and the building was declared an all-Union Komsomol shock project, a joint decision of the ESSR Council of Ministers and the bureau of the Central Committee of the Estonian Communist Party of 1 March 1960 ended the use of prisoners and closed the camp.",
+    "built": "by 1957 (start of building of the new works; opening date of the camp not found)",
+    "fate": "unknown",
+    "end": "closed by decision of 1 March 1960",
+    "end_how": "Closed by government and party decision; what became of the barracks is not stated.",
+    "location_text": "At Kunda, serving the building site of the new works. The place of the camp and its barracks is NOT given in the source I read.",
+    "coords": null,
+    "coords_source": "",
+    "remains_today": "unknown",
+    "sources": [
+      {
+        "cite": "et.wikipedia, «Kunda tsemenditehas» (raw wikitext read 31.12.2026), citing Maie Pihlamägi, «Eesti NSV tööstuse areng seitseaastakul (1959–1965) rahvamajanduse nõukogu reformi taustal», Acta Historica Tallinnensia 19 (2013), p. 115 — Pihlamägi's article itself NOT opened by me",
+        "url": "https://et.wikipedia.org/wiki/Kunda_tsemenditehas",
+        "quote": "Uue tehase ehitusel aastail 1957–1960 kasutati koos vaba tööjõuga ka kinnipeetavate oma, mis moodustas 25% (331 inimest) ehitajate üldarvust (1318).",
+        "lang": "et"
+      },
+      {
+        "cite": "et.wikipedia, «Kunda tsemenditehas» (raw wikitext read 31.12.2026), citing Maie Pihlamägi, «Eesti NSV tööstuse areng seitseaastakul (1959–1965) rahvamajanduse nõukogu reformi taustal», Acta Historica Tallinnensia 19 (2013), p. 115 — Pihlamägi's article itself NOT opened by me",
+        "url": "https://et.wikipedia.org/wiki/Kunda_tsemenditehas",
+        "quote": "lõpetati Eesti NSV Ministrite Nõukogu ning EKP Keskkomitee Büroo 1. märtsi 1960. aasta ühisotsusega kinnipeetavate tööjõu kasutamine ja likvideeriti Kunda vangilaager.",
+        "lang": "et"
+      }
+    ],
+    "photos": [],
+    "confidence": "low",
+    "notes": "SECOND-HAND: I read only the Wikipedia sentence; the cited article (https://kirj.ee/public/Acta_hist/2013/issue_1/acta-2013-19-115-146.pdf) must be opened before this goes on the map as fact. This is NOT the camp for German prisoners of war of 1944–49 that the task asks about: for that I found nothing at all (no camp number, no barracks, no source). No photograph found."
+  },
+  {
+    "name_et": "Nõukogude piirivalve vaatlustorn Kunda rannas",
+    "name_en": "Soviet border-guard watchtower on Kunda beach",
+    "other_names": [
+      "Nõukogude Armee piirivalve torn Kunda plaažil"
+    ],
+    "kind": "military",
+    "what": "Wooden watchtower of the Soviet border guard on the beach at Kunda: a small boarded cabin on a four-legged braced timber frame, standing on a grassy dune with fence posts beside it. Photographed in 1992, just after the Soviet period.",
+    "built": "not known (Soviet period)",
+    "fate": "unknown",
+    "end": "still standing in 1992; later fate not found",
+    "end_how": "not known",
+    "location_text": "\"Kunda plaažil\" — on the beach at Kunda; no more exact place in the caption.",
+    "coords": null,
+    "coords_source": "",
+    "remains_today": "unknown",
+    "sources": [
+      {
+        "cite": "Rahvusarhiiv, photo EFA.332.0.159346, photographer P. Tooming, 1992 (caption in the Meediateek database)",
+        "url": "https://www.meediateek.ee/photo/view?id=216966",
+        "quote": "Nõukogude Armee piirivalve torn Kunda plaažil.",
+        "lang": "et"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=216966",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.332.0.159346",
+        "date": "1992 (P. Tooming)",
+        "caption": "Nõukogude Armee piirivalve torn Kunda plaažil. — seen by me as a small preview: wooden cabin on a four-legged timber tower on a dune"
+      }
+    ],
+    "confidence": "medium",
+    "notes": "The only Soviet military structure at Kunda for which I found evidence. NOT FOUND: the border-guard post (kordon) building, any coastal battery, radar or missile site, and dates of their abandonment. A web-search snippet (not opened) pointed to National Archives map records about land in Kunda village council given to a military unit and the border guard in 1968 (ra.ee/kaardid ids 208218, 134831, 208222, 107837, 136708, 104663; ERA.R-1.5.796, ERA.R-1.16.114) — these should be opened. Pre-war Estonian border-guard photos in the same database (out of area or unplaced): 'Mahu kordon Kunda lähedal' (EFA.104.0.40453), 'Kunda rajooni Toolse kordoni hoone' 1931–32 (EFA.127.A.40.12)."
+  },
+  {
+    "name_et": "Kunda tsemenditehase tünnitsehhi kuivati (tulekahju 1920. aastatel)",
+    "name_en": "Drying house of the barrel workshop of the Kunda cement works (fire in the 1920s)",
+    "other_names": [
+      "tünnitsehhi kuivati",
+      "tünnivabriku kuivati"
+    ],
+    "kind": "industry",
+    "what": "By its name, the drying house of the works' barrel workshop (cement was sold in wooden barrels). The photographs show limestone walls, a sheet-metal roof and a round chimney; one view has a one-storey front along a narrow track, another a two-storey side with a small lean-to and stacks of sawn wood beside it — whether these are two sides of one building I cannot tell. Three photographs by Joh. Pihlik show a fire in it (smoke coming through the roof, firemen in helmets on ladders and on the roof, hoses across a narrow track) and the men on the damaged roof afterwards.",
+    "built": "not known",
+    "fate": "burned",
+    "end": "1920s (the archive dates the photographs only '1920-ndad')",
+    "end_how": "Fire; the photographs show a damaged roof but standing walls, so the building was probably repaired (my reading of the pictures).",
+    "location_text": "In the cement works, at the barrel workshop (tünnitsehh); exact spot not given.",
+    "coords": null,
+    "coords_source": "",
+    "remains_today": "unknown",
+    "sources": [
+      {
+        "cite": "Rahvusarhiiv, photos EFA.297.0.54864 and EFA.297.0.54865, photographer Joh. Pihlik, 1920s (captions in the Meediateek database)",
+        "url": "https://www.meediateek.ee/photo/view?id=136043",
+        "quote": "Tulekahju Kunda tsemenditehase tünnitsehhi kuivatis.",
+        "lang": "et"
+      },
+      {
+        "cite": "Rahvusarhiiv, photo EFA.297.0.54862, photographer Joh. Pihlik, 1920s",
+        "url": "https://www.meediateek.ee/photo/view?id=136041",
+        "quote": "Pärast tulekahju Kunda tsemenditehase tünnitsehhi kuivatis.",
+        "lang": "et"
+      },
+      {
+        "cite": "Eesti Üleriiklise Tuletõrje Liidu 10. a. juubelialbum 1919–1929 (1929), entry «Kunda vabriku vabatahtlik tuletõrje ühing» (scan page 118) — background on fires at the works in these years",
+        "url": "http://www.digar.ee/id/et/nlib-digar:308539",
+        "quote": "Kõige raskem aeg oli tuletõrjel 1924. ja 1925. a. kus vabrik hakkas põlevakiviga kui mittetuntud mineraalkütteainega, töötama, mille läbi vabrikus tihti plahvatused tekkisid. Tulekahjud olid sagedased.",
+        "lang": "et"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=136043",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.297.0.54864",
+        "date": "1920s (Joh. Pihlik)",
+        "caption": "Tulekahju Kunda tsemenditehase tünnitsehhi kuivatis. — GROUND-LEVEL, seen by me: one-storey limestone building, smoke through the metal roof, firemen on ladders and roof, onlookers, hoses and a narrow track in front"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=136044",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.297.0.54865",
+        "date": "1920s (Joh. Pihlik)",
+        "caption": "Tulekahju Kunda tsemenditehase tünnitsehhi kuivatis. — GROUND-LEVEL, seen by me: the yard side; two-storey limestone building with a small lean-to and a round chimney, firemen on ladders and on the roof, smoke at the far end, a crowd working a hand pump, stacks of sawn wood in an open shed on the left"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=136041",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.297.0.54862",
+        "date": "1920s (Joh. Pihlik)",
+        "caption": "Pärast tulekahju Kunda tsemenditehase tünnitsehhi kuivatis. — seen by me: about twenty men standing on the torn sheet-metal roof next to a round chimney"
+      }
+    ],
+    "confidence": "medium",
+    "notes": "Date open: the jubilee album says the works' fire brigade (founded 20 October 1914) had its hardest time in 1924 and 1925, with frequent explosions and fires after the switch to oil-shale fuel, and tells of one big winter fire at −20° that took five hours and sent 7 of 62 firemen to hospital. The photographs show summer clothing and no snow, so they are NOT that winter fire (my reading). Whether the dryer fire is the same event as any fire named in newspapers I could not check. HANDOFF to the works thread: locate the barrel workshop and its dryer on a works plan."
+  },
+  {
+    "name_et": "Kunda Töölismaja (endine direktori elamu) — hävituspataljoni staap 1941",
+    "name_en": "Kunda Workers' House (the former director's residence) — headquarters of the destruction battalion, 1941",
+    "other_names": [
+      "Töölismaja",
+      "direktori mõis",
+      "Direktorite mõis",
+      "maja, kus asus Kunda ametiühing ja parteikomitee 1941"
+    ],
+    "kind": "civic",
+    "what": "Two-storey house used by director Th. Hansen; after he left in 1940 it was made the Kunda Workers' House: the upper floor for the workers' organisations, the ground floor a canteen and a children's day home. In the summer of 1941 the staff of the Kunda destruction battalion sat here, and some twenty older men stayed to guard it until the night of 6 August 1941. The Soviet damage commission photographed it in October 1944 as 'the house where the Kunda trade union and party committee were in 1941'; the picture shows it undamaged.",
+    "built": "not researched here (works/town threads)",
+    "fate": "standing",
+    "end": "not destroyed",
+    "end_how": "Not damaged in 1941 or 1944 as far as the October 1944 photograph shows.",
+    "location_text": "In Kunda town, in the director's park (1940 caption: \"direktori mõisahoone ja park\"). No street address in the sources I read.",
+    "coords": null,
+    "coords_source": "",
+    "remains_today": "Standing, as far as captions show: an undated archive photograph is captioned 'Kunda tsemenditehase direktori elumaja (praegu klubi)' (director's house, now the club), a 2015 one 'Direktorite mõis (Kunda tsemenditehase direktori elamu) Kundas'. I did not view these two.",
+    "sources": [
+      {
+        "cite": "Punane Kunda 1870: [ajaloost ja tänapäevast]. Rakvere Koduloomuuseum / Eesti Raamat, Tallinn 1968, p. 96 (scan page 99)",
+        "url": "http://www.digar.ee/id/et/nlib-digar:651732",
+        "quote": "Seepärast muudeti pärast direktor Hanseni Kundast lahkumist tema kasutuses olnud kahekordne hoone Kunda Töölismajaks. Selle ülemine korrus anti organisatsioonide kasutusse, alumisel korrusel avati Kunda naiskomisjoni poolt söökla ja laste päevakodu.",
+        "lang": "et"
+      },
+      {
+        "cite": "Punane Kunda 1870: [ajaloost ja tänapäevast]. Rakvere Koduloomuuseum / Eesti Raamat, Tallinn 1968, p. 102 (scan page 113)",
+        "url": "http://www.digar.ee/id/et/nlib-digar:651732",
+        "quote": "Kiiresti formeeriti hävituspataljon, mille staap asus Töölismajas. […] «Üksnes paarkümmend vanemat meest jäi kohapeale Töölismaja kaitseks ja korrapidajaks,» meenutab vana tööline A. Timm.",
+        "lang": "et"
+      },
+      {
+        "cite": "Rahvusarhiiv, photo EFA.217.0.175108, 10.1944, fond of the ESSR Republican Commission for investigating the crimes and damage of the German occupiers (caption in the Meediateek database)",
+        "url": "https://www.meediateek.ee/photo/view?id=232795",
+        "quote": "Maja, kus asus Kunda ametiühing ja parteikomitee 1941.a.",
+        "lang": "et"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=232795",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.217.0.175108",
+        "date": "10.1944",
+        "caption": "Maja, kus asus Kunda ametiühing ja parteikomitee 1941.a. — GROUND-LEVEL, seen by me: two-storey stone house with round-arched windows and a balcony over the door, on a grassy rise; undamaged"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=158649",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.497.0.150253",
+        "date": "1940",
+        "caption": "Kunda alevi vaade. Tsemenditehase \"Port Kunda\" direktori mõisahoone ja park. (caption only, not viewed)"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=850137",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.697.10.31684",
+        "date": "13.05.2015 (Urve Rukki)",
+        "caption": "Direktorite mõis (Kunda tsemenditehase direktori elamu) Kundas. (caption only, not viewed)"
+      },
+      {
+        "url": "https://www.meediateek.ee/photo/view?id=136063",
+        "holder": "Rahvusarhiiv (National Archives of Estonia), Meediateek, EFA.297.0.54884",
+        "date": "undated",
+        "caption": "Kunda tsemenditehase direktori elumaja (praegu klubi). (caption only, not viewed)"
+      }
+    ],
+    "confidence": "low",
+    "notes": "MY CONCLUSION, not stated in one place by any source: that the Töölismaja of the 1968 history, the house in the 1944 commission photograph and the 'director's manor' of the 1940 and 2015 photographs are the same building. It rests on (a) the 1968 text (the director's two-storey house became the Workers' House, its upper floor given to the workers' organisations) and (b) the 1944 caption and picture (a two-storey house of a grand kind, said to have held the trade union and the party committee in 1941). Standing building — it belongs to the town/works threads; listed here only as the 1941 headquarters site."
   }
 ]

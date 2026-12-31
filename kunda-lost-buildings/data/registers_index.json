@@ -1,0 +1,2872 @@
+{
+ "note": "One row per entry of research/registers.json, in the same order (i = position, starting at 0): which official list the entry comes from, its number in that list, the list's own type and status words, metres from 59.50 N 26.53 E. Made on 2026-12-31.",
+ "rows": [
+  {
+   "i": 0,
+   "name_et": "Kunda tuletorn",
+   "coords": [
+    59.518479,
+    26.544182
+   ],
+   "fate": "standing-altered",
+   "list": "kultuurimälestis",
+   "id": "15700",
+   "type": "Ehitismälestis",
+   "status": "protected",
+   "dist_m": 2210
+  },
+  {
+   "i": 1,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.49072,
+    26.47061
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10697",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 3519
+  },
+  {
+   "i": 2,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.487793,
+    26.586615
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10768",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 3484
+  },
+  {
+   "i": 3,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.483291,
+    26.582393
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10771",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 3504
+  },
+  {
+   "i": 4,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.483161,
+    26.588002
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10769",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 3784
+  },
+  {
+   "i": 5,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.482637,
+    26.477418
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10791",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 3552
+  },
+  {
+   "i": 6,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.480891,
+    26.517888
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10691",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 2237
+  },
+  {
+   "i": 7,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.482372,
+    26.51813
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10690",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 2076
+  },
+  {
+   "i": 8,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.484489,
+    26.470989
+   ],
+   "fate": "demolished",
+   "list": "kultuurimälestis",
+   "id": "10793",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 3763
+  },
+  {
+   "i": 9,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.47533,
+    26.526462
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10686",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 2756
+  },
+  {
+   "i": 10,
+   "name_et": "Kunda tsemendivabriku ametnike elamu.",
+   "coords": [
+    59.501174,
+    26.536103
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "28735",
+   "type": "Ehitismälestis",
+   "status": "protected",
+   "dist_m": 370
+  },
+  {
+   "i": 11,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.489756,
+    26.467598
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10698",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 3715
+  },
+  {
+   "i": 12,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.487409,
+    26.472068
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10794",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 3569
+  },
+  {
+   "i": 13,
+   "name_et": "Kunda vana kalmistu",
+   "coords": [
+    59.499889,
+    26.5056
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "5768",
+   "type": "Ajaloomälestis",
+   "status": "protected",
+   "dist_m": 1256
+  },
+  {
+   "i": 14,
+   "name_et": "Asulakoht",
+   "coords": [
+    59.478147,
+    26.529919
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10775",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 2301
+  },
+  {
+   "i": 15,
+   "name_et": "Lohukivi",
+   "coords": [
+    59.481223,
+    26.564165
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10854",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 2850
+  },
+  {
+   "i": 16,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.487602,
+    26.471941
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10795",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 3567
+  },
+  {
+   "i": 17,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.482869,
+    26.491535
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10797",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 2897
+  },
+  {
+   "i": 18,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.487812,
+    26.587703
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10767",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 3540
+  },
+  {
+   "i": 19,
+   "name_et": "Kivikalme",
+   "coords": [
+    59.493788,
+    26.518528
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10289",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 862
+  },
+  {
+   "i": 20,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.47665,
+    26.531091
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10779",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 2602
+  },
+  {
+   "i": 21,
+   "name_et": "Kunda tsemendivabriku kontori hoone",
+   "coords": [
+    59.500703,
+    26.53646
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "28733",
+   "type": "Ehitismälestis",
+   "status": "protected",
+   "dist_m": 374
+  },
+  {
+   "i": 22,
+   "name_et": "Kunda tsemendivabriku klinkerveski hoone",
+   "coords": [
+    59.499735,
+    26.540558
+   ],
+   "fate": "ruin",
+   "list": "kultuurimälestis",
+   "id": "28731",
+   "type": "Ehitismälestis",
+   "status": "protected",
+   "dist_m": 599
+  },
+  {
+   "i": 23,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.482744,
+    26.513193
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10689",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 2145
+  },
+  {
+   "i": 24,
+   "name_et": "Kivikalme",
+   "coords": [
+    59.481497,
+    26.520161
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10685",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 2100
+  },
+  {
+   "i": 25,
+   "name_et": "Kunda tsemendivabriku Dietz-ahju korsten nr. 1 .",
+   "coords": [
+    59.499907,
+    26.539913
+   ],
+   "fate": "abandoned",
+   "list": "kultuurimälestis",
+   "id": "28729",
+   "type": "Ehitismälestis",
+   "status": "protected",
+   "dist_m": 562
+  },
+  {
+   "i": 26,
+   "name_et": "Kultusekivi \"Mustkivi\"",
+   "coords": [
+    59.499231,
+    26.599683
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10787",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 3948
+  },
+  {
+   "i": 27,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.473807,
+    26.529129
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10687",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 2919
+  },
+  {
+   "i": 28,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.476443,
+    26.522418
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10688",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 2659
+  },
+  {
+   "i": 29,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.475704,
+    26.529006
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10778",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 2707
+  },
+  {
+   "i": 30,
+   "name_et": "Kiviaja asulakoht \"Lammasmägi\"",
+   "coords": [
+    59.461377,
+    26.539944
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10776",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 4279
+  },
+  {
+   "i": 31,
+   "name_et": "Muistsed põllud",
+   "coords": [
+    59.492415,
+    26.468168
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10700",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 3277
+  },
+  {
+   "i": 32,
+   "name_et": "Kivikalme",
+   "coords": [
+    59.482085,
+    26.520414
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10684",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 2040
+  },
+  {
+   "i": 33,
+   "name_et": "Kunda tsemendivabriku 19/20 saj. vahetuse tsemendiklinkri šahtahju korstnate alused.",
+   "coords": [
+    59.499661,
+    26.534717
+   ],
+   "fate": "ruin",
+   "list": "kultuurimälestis",
+   "id": "28727",
+   "type": "Ehitismälestis",
+   "status": "protected",
+   "dist_m": 270
+  },
+  {
+   "i": 34,
+   "name_et": "Kivikalme",
+   "coords": [
+    59.484994,
+    26.46532
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10798",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 3982
+  },
+  {
+   "i": 35,
+   "name_et": "Kunda tsemendivabriku hüdroelektrijaama hoone, tamm ja algne turbiin koos ülekandemehhanismiga",
+   "coords": [
+    59.502773,
+    26.542321
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "28726",
+   "type": "Ehitismälestis",
+   "status": "protected",
+   "dist_m": 763
+  },
+  {
+   "i": 36,
+   "name_et": "Vabadussõja mälestussammas",
+   "coords": [
+    59.496111,
+    26.508364
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "27125",
+   "type": "Ajaloomälestis",
+   "status": "protected",
+   "dist_m": 1287
+  },
+  {
+   "i": 37,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.484736,
+    26.579254
+   ],
+   "fate": "unknown",
+   "list": "kultuurimälestis",
+   "id": "10772",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 3268
+  },
+  {
+   "i": 38,
+   "name_et": "Kunda tsemendivabriku pudelahi ja pudelahjude alused",
+   "coords": [
+    59.499288,
+    26.539959
+   ],
+   "fate": "ruin",
+   "list": "kultuurimälestis",
+   "id": "28728",
+   "type": "Ehitismälestis",
+   "status": "protected",
+   "dist_m": 570
+  },
+  {
+   "i": 39,
+   "name_et": "Kivikalme",
+   "coords": [
+    59.484517,
+    26.484105
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10790",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 3107
+  },
+  {
+   "i": 40,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.481714,
+    26.477467
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10792",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 3607
+  },
+  {
+   "i": 41,
+   "name_et": "Kivikalme",
+   "coords": [
+    59.484301,
+    26.466775
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10799",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 3974
+  },
+  {
+   "i": 42,
+   "name_et": "Kunda tsemendivabriku tünnivabrikuhoone",
+   "coords": [
+    59.500037,
+    26.52952
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "28732",
+   "type": "Ehitismälestis",
+   "status": "protected",
+   "dist_m": 27
+  },
+  {
+   "i": 43,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.484001,
+    26.592063
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10770",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 3943
+  },
+  {
+   "i": 44,
+   "name_et": "Kunda tsemendivabriku direktori elamu",
+   "coords": [
+    59.50038,
+    26.53974
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "28734",
+   "type": "Ehitismälestis",
+   "status": "protected",
+   "dist_m": 554
+  },
+  {
+   "i": 45,
+   "name_et": "Lohukivi \"Urikivi\"",
+   "coords": [
+    59.485759,
+    26.55677
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10856",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 2195
+  },
+  {
+   "i": 46,
+   "name_et": "Lohukivi",
+   "coords": [
+    59.491393,
+    26.554826
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10855",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 1702
+  },
+  {
+   "i": 47,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.480561,
+    26.582802
+   ],
+   "fate": "unknown",
+   "list": "kultuurimälestis",
+   "id": "10773",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 3694
+  },
+  {
+   "i": 48,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.480481,
+    26.515993
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10692",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 2315
+  },
+  {
+   "i": 49,
+   "name_et": "Kivikalme",
+   "coords": [
+    59.484949,
+    26.482836
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10789",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 3140
+  },
+  {
+   "i": 50,
+   "name_et": "Kivikalme",
+   "coords": [
+    59.483025,
+    26.47698
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10788",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 3525
+  },
+  {
+   "i": 51,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.482015,
+    26.492444
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10796",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 2923
+  },
+  {
+   "i": 52,
+   "name_et": "Kunda tsemendivabriku Dietz-ahju korsten nr 2.",
+   "coords": [
+    59.499937,
+    26.540691
+   ],
+   "fate": "abandoned",
+   "list": "kultuurimälestis",
+   "id": "28730",
+   "type": "Ehitismälestis",
+   "status": "protected",
+   "dist_m": 606
+  },
+  {
+   "i": 53,
+   "name_et": "Kiviaja esemete leiukoht",
+   "coords": [
+    59.486217,
+    26.541631
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10777",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 1671
+  },
+  {
+   "i": 54,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.489484,
+    26.467226
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10699",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 3744
+  },
+  {
+   "i": 55,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.476689,
+    26.530546
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10781",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 2597
+  },
+  {
+   "i": 56,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.476725,
+    26.529974
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10782",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 2593
+  },
+  {
+   "i": 57,
+   "name_et": "Ohvrikoht Hiiemägi",
+   "coords": [
+    59.49689,
+    26.547975
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10290",
+   "type": "Arheoloogia-, ajalooline looduslik pühapaik",
+   "status": "protected",
+   "dist_m": 1076
+  },
+  {
+   "i": 58,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.476231,
+    26.530264
+   ],
+   "fate": "standing",
+   "list": "kultuurimälestis",
+   "id": "10780",
+   "type": "Arheoloogiamälestis",
+   "status": "protected",
+   "dist_m": 2648
+  },
+  {
+   "i": 59,
+   "name_et": "Kunda mõisa tööstushoonete kompleks",
+   "coords": [
+    59.485348,
+    26.530539
+   ],
+   "fate": "ruin",
+   "list": "kultuurimälestis",
+   "id": "31165",
+   "type": "Ehitismälestis",
+   "status": "protected",
+   "dist_m": 1560
+  },
+  {
+   "i": 60,
+   "name_et": "Kunda tsemenditehase saun",
+   "coords": [
+    59.499179,
+    26.538167
+   ],
+   "fate": "standing-altered",
+   "list": "pärandkultuur",
+   "id": "903:KOK:001",
+   "type": "Kodukultuuri näited eelmises iseseisvusajast",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 50-90%",
+   "dist_m": 472
+  },
+  {
+   "i": 61,
+   "name_et": "Lõpe talukoht",
+   "coords": [
+    59.477557,
+    26.581722
+   ],
+   "fate": "ruin",
+   "list": "pärandkultuur",
+   "id": "903:TAK:001",
+   "type": "Põlised talukohad",
+   "status": "Tüüp määratav, objektist või tema esialgsest funktsionaalsusest säilinud alla 20%",
+   "dist_m": 3853
+  },
+  {
+   "i": 62,
+   "name_et": "Liivaküla vana kool ja mälestuskivi",
+   "coords": [
+    59.488573,
+    26.554826
+   ],
+   "fate": "standing-altered",
+   "list": "pärandkultuur",
+   "id": "902:KOO:005",
+   "type": "Koolihooned",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 50-90%",
+   "dist_m": 1897
+  },
+  {
+   "i": 63,
+   "name_et": "Kunda linna tähiskivi",
+   "coords": [
+    59.500334,
+    26.520107
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "345:MAL:002",
+   "type": "Mälestuskivid",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 561
+  },
+  {
+   "i": 64,
+   "name_et": "Tellisetehas",
+   "coords": [
+    59.50911,
+    26.535089
+   ],
+   "fate": "demolished",
+   "list": "pärandkultuur",
+   "id": "903:SAT:001",
+   "type": "Savitööstused, savitöngid, telliseahjud",
+   "status": "Hävinud, objektist pole maastikul jälgi säilinud",
+   "dist_m": 1055
+  },
+  {
+   "i": 65,
+   "name_et": "Mälestuskivi kirjanik Jüri Parijõe sünnikohas",
+   "coords": [
+    59.474394,
+    26.554577
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "902:MAL:002",
+   "type": "Mälestuskivid",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 3175
+  },
+  {
+   "i": 66,
+   "name_et": "Kunda-Malla vallamaja",
+   "coords": [
+    59.494807,
+    26.570008
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "902:VAL:001",
+   "type": "Vallamajad",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 2339,
+   "xx_century_architecture_no": "1110",
+   "rural_architecture_parishhouse_id": "78"
+  },
+  {
+   "i": 67,
+   "name_et": "Talukoht",
+   "coords": [
+    59.475693,
+    26.482398
+   ],
+   "fate": "ruin",
+   "list": "pärandkultuur",
+   "id": "902:TAK:016",
+   "type": "Põlised talukohad",
+   "status": "Tüüp määratav, objektist või tema esialgsest funktsionaalsusest säilinud alla 20%",
+   "dist_m": 3822
+  },
+  {
+   "i": 68,
+   "name_et": "Raudsild",
+   "coords": [
+    59.484732,
+    26.531829
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "902:KIS:006",
+   "type": "Kivisillad ja -truubid, rippsillad, puitsillad",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 1704
+  },
+  {
+   "i": 69,
+   "name_et": "Vesiveski",
+   "coords": [
+    59.485173,
+    26.529936
+   ],
+   "fate": "standing-altered",
+   "list": "pärandkultuur",
+   "id": "902:VEV:008",
+   "type": "Vesiveskid, veskitammid",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 50-90%",
+   "dist_m": 1652
+  },
+  {
+   "i": 70,
+   "name_et": "Küla- ja karjatänav",
+   "coords": [
+    59.480527,
+    26.483516
+   ],
+   "fate": "ruin",
+   "list": "pärandkultuur",
+   "id": "902:KAT:003",
+   "type": "Külatänavad, karjatanumad",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 20-50%",
+   "dist_m": 3373
+  },
+  {
+   "i": 71,
+   "name_et": "Talukoht",
+   "coords": [
+    59.476941,
+    26.483388
+   ],
+   "fate": "ruin",
+   "list": "pärandkultuur",
+   "id": "902:TAK:015",
+   "type": "Põlised talukohad",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 20-50%",
+   "dist_m": 3684
+  },
+  {
+   "i": 72,
+   "name_et": "Talukoht",
+   "coords": [
+    59.480241,
+    26.483646
+   ],
+   "fate": "ruin",
+   "list": "pärandkultuur",
+   "id": "902:TAK:012",
+   "type": "Põlised talukohad",
+   "status": "Tüüp määratav, objektist või tema esialgsest funktsionaalsusest säilinud alla 20%",
+   "dist_m": 3427
+  },
+  {
+   "i": 73,
+   "name_et": "Raudkaktku metsavahikoht",
+   "coords": [
+    59.511185,
+    26.575891
+   ],
+   "fate": "ruin",
+   "list": "pärandkultuur",
+   "id": "902:VKK:009",
+   "type": "Vahtkondade kordonid",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 20-50%",
+   "dist_m": 2882
+  },
+  {
+   "i": 74,
+   "name_et": "Kivisild",
+   "coords": [
+    59.480862,
+    26.49024
+   ],
+   "fate": "standing-altered",
+   "list": "pärandkultuur",
+   "id": "902:KIS:007",
+   "type": "Kivisillad ja -truubid, rippsillad, puitsillad",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 50-90%",
+   "dist_m": 3102
+  },
+  {
+   "i": 75,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.497407,
+    26.560153
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "903:KIV:028",
+   "type": "Pärimustega kivid, ohvri- ja kultusekivid",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 1733
+  },
+  {
+   "i": 76,
+   "name_et": "Hoburaudtee tamm",
+   "coords": [
+    59.492129,
+    26.536963
+   ],
+   "fate": "ruin",
+   "list": "pärandkultuur",
+   "id": "902:RTR:001",
+   "type": "Raudteerajatised",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 20-50%",
+   "dist_m": 621
+  },
+  {
+   "i": 77,
+   "name_et": "Meremärk",
+   "coords": [
+    59.499931,
+    26.556914
+   ],
+   "fate": "ruin",
+   "list": "pärandkultuur",
+   "id": "345:MEM:002",
+   "type": "Vanad meremärgid",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 20-50%",
+   "dist_m": 1525
+  },
+  {
+   "i": 78,
+   "name_et": "Järvekriidi karjäär",
+   "coords": [
+    59.482566,
+    26.543971
+   ],
+   "fate": "ruin",
+   "list": "pärandkultuur",
+   "id": "902:KAR:003",
+   "type": "Kruusa-, liiva-, savi- ja fosvoriidikarjäärid",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 20-50%",
+   "dist_m": 1735
+  },
+  {
+   "i": 79,
+   "name_et": "Kureliiva talukoht",
+   "coords": [
+    59.482183,
+    26.472998
+   ],
+   "fate": "ruin",
+   "list": "pärandkultuur",
+   "id": "902:TAK:017",
+   "type": "Põlised talukohad",
+   "status": "Tüüp määratav, objektist või tema esialgsest funktsionaalsusest säilinud alla 20%",
+   "dist_m": 3791
+  },
+  {
+   "i": 80,
+   "name_et": "Vabadussõjas ja II maailmasõjas hukkunute ning terroriohvrite ühishaud",
+   "coords": [
+    59.506195,
+    26.536286
+   ],
+   "fate": "demolished",
+   "list": "pärandkultuur",
+   "id": "903:MAL:004",
+   "type": "Mälestuskivid",
+   "status": "Hävinud, objektist pole maastikul jälgi säilinud",
+   "dist_m": 777,
+   "former_monument_no": "5767",
+   "monument_status": "not in the register layer on 2026-12-31"
+  },
+  {
+   "i": 81,
+   "name_et": "Vesiveski",
+   "coords": [
+    59.48542,
+    26.531103
+   ],
+   "fate": "ruin",
+   "list": "pärandkultuur",
+   "id": "902:VEV:007",
+   "type": "Vesiveskid, veskitammid",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 20-50%",
+   "dist_m": 1626
+  },
+  {
+   "i": 82,
+   "name_et": "Hansu rehielamu Ojakülas",
+   "coords": [
+    59.48248,
+    26.496805
+   ],
+   "fate": "ruin",
+   "list": "pärandkultuur",
+   "id": "902:REE:008",
+   "type": "Rehielamud",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 20-50%",
+   "dist_m": 2710
+  },
+  {
+   "i": 83,
+   "name_et": "Kunda-Aru paemurd",
+   "coords": [
+    59.474289,
+    26.487673
+   ],
+   "fate": "ruin",
+   "list": "pärandkultuur",
+   "id": "902:PAM:004",
+   "type": "Paemurrud",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 20-50%",
+   "dist_m": 3327
+  },
+  {
+   "i": 84,
+   "name_et": "Vana tee",
+   "coords": [
+    59.49178,
+    26.571295
+   ],
+   "fate": "ruin",
+   "list": "pärandkultuur",
+   "id": "902:MET:001",
+   "type": "Põlised metsateed, jalgrajad, hobuseteed",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 20-50%",
+   "dist_m": 2409
+  },
+  {
+   "i": 85,
+   "name_et": "Kunda mõisa peahoone",
+   "coords": [
+    59.482021,
+    26.525607
+   ],
+   "fate": "ruin",
+   "list": "pärandkultuur",
+   "id": "902:MOA:003",
+   "type": "Mõisaarhitektuuri objektid",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 20-50%",
+   "dist_m": 2018
+  },
+  {
+   "i": 86,
+   "name_et": "Metsataimla",
+   "coords": [
+    59.511465,
+    26.574464
+   ],
+   "fate": "standing-altered",
+   "list": "pärandkultuur",
+   "id": "902:MTI:001",
+   "type": "Vanad metsataimlad",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 50-90%",
+   "dist_m": 2824
+  },
+  {
+   "i": 87,
+   "name_et": "Meremärk",
+   "coords": [
+    59.498435,
+    26.557598
+   ],
+   "fate": "ruin",
+   "list": "pärandkultuur",
+   "id": "345:MEM:001",
+   "type": "Vanad meremärgid",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 20-50%",
+   "dist_m": 1573
+  },
+  {
+   "i": 88,
+   "name_et": "Siberi küla",
+   "coords": [
+    59.470602,
+    26.553711
+   ],
+   "fate": "demolished",
+   "list": "pärandkultuur",
+   "id": "902:KON:001",
+   "type": "Vanad kohanimed",
+   "status": "Hävinud, objektist pole maastikul jälgi säilinud",
+   "dist_m": 3540
+  },
+  {
+   "i": 89,
+   "name_et": "Talukoht",
+   "coords": [
+    59.47788,
+    26.483103
+   ],
+   "fate": "ruin",
+   "list": "pärandkultuur",
+   "id": "902:TAK:014",
+   "type": "Põlised talukohad",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 20-50%",
+   "dist_m": 3624
+  },
+  {
+   "i": 90,
+   "name_et": "Muinaspõllud",
+   "coords": [
+    59.480556,
+    26.482816
+   ],
+   "fate": "ruin",
+   "list": "pärandkultuur",
+   "id": "902:MUP:002",
+   "type": "Muinaspõllud",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 20-50%",
+   "dist_m": 3372
+  },
+  {
+   "i": 91,
+   "name_et": "Kelder",
+   "coords": [
+    59.484605,
+    26.531872
+   ],
+   "fate": "standing-altered",
+   "list": "pärandkultuur",
+   "id": "902:KEL:004",
+   "type": "Keldrid",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 50-90%",
+   "dist_m": 1719
+  },
+  {
+   "i": 92,
+   "name_et": "Tigapõllu metsavahikoht",
+   "coords": [
+    59.496749,
+    26.490837
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "903:VKK:001",
+   "type": "Vahtkondade kordonid",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 2247
+  },
+  {
+   "i": 93,
+   "name_et": "Sakslaste kasarmu koht",
+   "coords": [
+    59.490514,
+    26.571821
+   ],
+   "fate": "ruin",
+   "list": "pärandkultuur",
+   "id": "902:MMS:001",
+   "type": "Sõjalised objektid I ja II Maailmasõjast, Vabadussõjast",
+   "status": "Tüüp määratav, objektist või tema esialgsest funktsionaalsusest säilinud alla 20%",
+   "dist_m": 2595
+  },
+  {
+   "i": 94,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.479372,
+    26.580782
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "903:KIV:035",
+   "type": "Pärimustega kivid, ohvri- ja kultusekivid",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 3683
+  },
+  {
+   "i": 95,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.48918,
+    26.510577
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "903:KIV:143",
+   "type": "Pärimustega kivid, ohvri- ja kultusekivid",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 1632
+  },
+  {
+   "i": 96,
+   "name_et": "Talukoht",
+   "coords": [
+    59.480796,
+    26.483298
+   ],
+   "fate": "ruin",
+   "list": "pärandkultuur",
+   "id": "902:TAK:011",
+   "type": "Põlised talukohad",
+   "status": "Tüüp määratav, objektist või tema esialgsest funktsionaalsusest säilinud alla 20%",
+   "dist_m": 3403
+  },
+  {
+   "i": 97,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.489797,
+    26.51781
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "903:KIV:021",
+   "type": "Pärimustega kivid, ohvri- ja kultusekivid",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 1330
+  },
+  {
+   "i": 98,
+   "name_et": "Kunda metsavahikoht",
+   "coords": [
+    59.46665,
+    26.555092
+   ],
+   "fate": "standing-altered",
+   "list": "pärandkultuur",
+   "id": "902:VKK:010",
+   "type": "Vahtkondade kordonid",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 50-90%",
+   "dist_m": 3978
+  },
+  {
+   "i": 99,
+   "name_et": "Ojaküla karjamõis",
+   "coords": [
+    59.497729,
+    26.483151
+   ],
+   "fate": "demolished",
+   "list": "pärandkultuur",
+   "id": "902:MOA:004",
+   "type": "Mõisaarhitektuuri objektid",
+   "status": "Hävinud, objektist pole maastikul jälgi säilinud",
+   "dist_m": 2665
+  },
+  {
+   "i": 100,
+   "name_et": "Varulennuväli",
+   "coords": [
+    59.499049,
+    26.570673
+   ],
+   "fate": "standing-altered",
+   "list": "pärandkultuur",
+   "id": "902:OKU:001",
+   "type": "Okupatsiooniaja objektid",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 50-90%",
+   "dist_m": 2307
+  },
+  {
+   "i": 101,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.497659,
+    26.590028
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "903:KIV:128",
+   "type": "Pärimustega kivid, ohvri- ja kultusekivid",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 3411
+  },
+  {
+   "i": 102,
+   "name_et": "Hotell Neu London",
+   "coords": [
+    59.509526,
+    26.547561
+   ],
+   "fate": "standing-altered",
+   "list": "pärandkultuur",
+   "id": "903:KOK:002",
+   "type": "Kodukultuuri näited eelmises iseseisvusajast",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 50-90%",
+   "dist_m": 1455
+  },
+  {
+   "i": 103,
+   "name_et": "Talukoht",
+   "coords": [
+    59.479538,
+    26.483277
+   ],
+   "fate": "ruin",
+   "list": "pärandkultuur",
+   "id": "902:TAK:013",
+   "type": "Põlised talukohad",
+   "status": "Tüüp määratav, objektist või tema esialgsest funktsionaalsusest säilinud alla 20%",
+   "dist_m": 3493
+  },
+  {
+   "i": 104,
+   "name_et": "Kunda tsemenditehase tähiskivi",
+   "coords": [
+    59.499186,
+    26.527531
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "345:MAL:001",
+   "type": "Mälestuskivid",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 166
+  },
+  {
+   "i": 105,
+   "name_et": "Aiandi koht",
+   "coords": [
+    59.491165,
+    26.525153
+   ],
+   "fate": "ruin",
+   "list": "pärandkultuur",
+   "id": "902:PNL:004",
+   "type": "Pärandkultuuri märgid NL ajast",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 20-50%",
+   "dist_m": 1022
+  },
+  {
+   "i": 106,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.478367,
+    26.57472
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "903:KIV:036",
+   "type": "Pärimustega kivid, ohvri- ja kultusekivid",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 3497
+  },
+  {
+   "i": 107,
+   "name_et": "Tigapõllu metsavahikoht",
+   "coords": [
+    59.516492,
+    26.477027
+   ],
+   "fate": "ruin",
+   "list": "pärandkultuur",
+   "id": "902:VKK:011",
+   "type": "Vahtkondade kordonid",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 20-50%",
+   "dist_m": 3517
+  },
+  {
+   "i": 108,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.481997,
+    26.574712
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "903:KIV:047",
+   "type": "Pärimustega kivid, ohvri- ja kultusekivid",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 3231
+  },
+  {
+   "i": 109,
+   "name_et": "Villavere karjamõis",
+   "coords": [
+    59.487279,
+    26.589346
+   ],
+   "fate": "standing-altered",
+   "list": "pärandkultuur",
+   "id": "902:MTH:003",
+   "type": "Muud mõisaaegsed tootmishooned",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 50-90%",
+   "dist_m": 3649
+  },
+  {
+   "i": 110,
+   "name_et": "Meierei",
+   "coords": [
+    59.482291,
+    26.526545
+   ],
+   "fate": "standing-altered",
+   "list": "pärandkultuur",
+   "id": "902:MEI:004",
+   "type": "Meiereid",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 50-90%",
+   "dist_m": 1983
+  },
+  {
+   "i": 111,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.496029,
+    26.597978
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "903:KIV:041",
+   "type": "Pärimustega kivid, ohvri- ja kultusekivid",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 3876
+  },
+  {
+   "i": 112,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.489006,
+    26.567187
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "903:KIV:030",
+   "type": "Pärimustega kivid, ohvri- ja kultusekivid",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 2437
+  },
+  {
+   "i": 113,
+   "name_et": "Turbavõtukohad",
+   "coords": [
+    59.467102,
+    26.507306
+   ],
+   "fate": "ruin",
+   "list": "pärandkultuur",
+   "id": "903:TVK:001",
+   "type": "Turbavõtukohad",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 20-50%",
+   "dist_m": 3694
+  },
+  {
+   "i": 114,
+   "name_et": "Sammastega kiviaed",
+   "coords": [
+    59.483452,
+    26.526467
+   ],
+   "fate": "standing-altered",
+   "list": "pärandkultuur",
+   "id": "902:AED:001",
+   "type": "Kiviaiad, tarad",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 50-90%",
+   "dist_m": 1832
+  },
+  {
+   "i": 115,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.492553,
+    26.50655
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "903:KIV:019",
+   "type": "Pärimustega kivid, ohvri- ja kultusekivid",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 1566
+  },
+  {
+   "i": 116,
+   "name_et": "Lontova poolmõis",
+   "coords": [
+    59.509721,
+    26.54443
+   ],
+   "fate": "standing-altered",
+   "list": "pärandkultuur",
+   "id": "903:MOA:003",
+   "type": "Mõisaarhitektuuri objektid",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 50-90%",
+   "dist_m": 1357
+  },
+  {
+   "i": 117,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.493117,
+    26.56225
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "903:KIV:029",
+   "type": "Pärimustega kivid, ohvri- ja kultusekivid",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 1982
+  },
+  {
+   "i": 118,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.489657,
+    26.510064
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "903:KIV:023",
+   "type": "Pärimustega kivid, ohvri- ja kultusekivid",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 1613
+  },
+  {
+   "i": 119,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.490551,
+    26.513592
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "903:KIV:020",
+   "type": "Pärimustega kivid, ohvri- ja kultusekivid",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 1404
+  },
+  {
+   "i": 120,
+   "name_et": "Vandsimäe talukoht",
+   "coords": [
+    59.474705,
+    26.572749
+   ],
+   "fate": "ruin",
+   "list": "pärandkultuur",
+   "id": "903:TAK:006",
+   "type": "Põlised talukohad",
+   "status": "Tüüp määratav, objektist või tema esialgsest funktsionaalsusest säilinud alla 20%",
+   "dist_m": 3716
+  },
+  {
+   "i": 121,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.487299,
+    26.564445
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "903:KIV:032",
+   "type": "Pärimustega kivid, ohvri- ja kultusekivid",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 2411
+  },
+  {
+   "i": 122,
+   "name_et": "Laane talukoht",
+   "coords": [
+    59.483121,
+    26.535259
+   ],
+   "fate": "ruin",
+   "list": "pärandkultuur",
+   "id": "903:AST:002",
+   "type": "Asundustalud",
+   "status": "Tüüp määratav, objektist või tema esialgsest funktsionaalsusest säilinud alla 20%",
+   "dist_m": 1904
+  },
+  {
+   "i": 123,
+   "name_et": "Uustalu talukoht",
+   "coords": [
+    59.4812,
+    26.563509
+   ],
+   "fate": "ruin",
+   "list": "pärandkultuur",
+   "id": "903:AST:003",
+   "type": "Asundustalud",
+   "status": "Tüüp määratav, objektist või tema esialgsest funktsionaalsusest säilinud alla 20%",
+   "dist_m": 2827
+  },
+  {
+   "i": 124,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.485693,
+    26.512563
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "903:KIV:024",
+   "type": "Pärimustega kivid, ohvri- ja kultusekivid",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 1875
+  },
+  {
+   "i": 125,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.488866,
+    26.517176
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "903:KIV:022",
+   "type": "Pärimustega kivid, ohvri- ja kultusekivid",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 1437
+  },
+  {
+   "i": 126,
+   "name_et": "Kaliküla karjamõis",
+   "coords": [
+    59.493883,
+    26.465545
+   ],
+   "fate": "ruin",
+   "list": "pärandkultuur",
+   "id": "903:MOA:004",
+   "type": "Mõisaarhitektuuri objektid",
+   "status": "Tüüp määratav, objektist või tema esialgsest funktsionaalsusest säilinud alla 20%",
+   "dist_m": 3714
+  },
+  {
+   "i": 127,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.491979,
+    26.506985
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "903:KIV:025",
+   "type": "Pärimustega kivid, ohvri- ja kultusekivid",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 1580
+  },
+  {
+   "i": 128,
+   "name_et": "Kunda küla allikas",
+   "coords": [
+    59.48593,
+    26.55537
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "903:ALL:001",
+   "type": "Hiie- ja raviallikad",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 2127
+  },
+  {
+   "i": 129,
+   "name_et": "Kasemäe allikas",
+   "coords": [
+    59.501055,
+    26.51949
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "903:ALL:002",
+   "type": "Hiie- ja raviallikad",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 606
+  },
+  {
+   "i": 130,
+   "name_et": "Kunda vana sadama laod",
+   "coords": [
+    59.520545,
+    26.540218
+   ],
+   "fate": "demolished",
+   "list": "pärandkultuur",
+   "id": "903:MTH:001",
+   "type": "Muud mõisaaegsed tootmishooned",
+   "status": "Hävinud, objektist pole maastikul jälgi säilinud",
+   "dist_m": 2361
+  },
+  {
+   "i": 131,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.473625,
+    26.527862
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "903:KIV:026",
+   "type": "Pärimustega kivid, ohvri- ja kultusekivid",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 2941
+  },
+  {
+   "i": 132,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.480645,
+    26.583633
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "903:KIV:034",
+   "type": "Pärimustega kivid, ohvri- ja kultusekivid",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 3726
+  },
+  {
+   "i": 133,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.483763,
+    26.586818
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "903:KIV:132",
+   "type": "Pärimustega kivid, ohvri- ja kultusekivid",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 3693
+  },
+  {
+   "i": 134,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.483377,
+    26.47644
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "903:KIV:018",
+   "type": "Pärimustega kivid, ohvri- ja kultusekivid",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 3555
+  },
+  {
+   "i": 135,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.488785,
+    26.563303
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "903:KIV:031",
+   "type": "Pärimustega kivid, ohvri- ja kultusekivid",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 2263
+  },
+  {
+   "i": 136,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.497438,
+    26.576973
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "903:KIV:042",
+   "type": "Pärimustega kivid, ohvri- ja kultusekivid",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 2676
+  },
+  {
+   "i": 137,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.4824,
+    26.586662
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "903:KIV:142",
+   "type": "Pärimustega kivid, ohvri- ja kultusekivid",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 3762
+  },
+  {
+   "i": 138,
+   "name_et": "Kultusekivi",
+   "coords": [
+    59.488496,
+    26.573101
+   ],
+   "fate": "standing",
+   "list": "pärandkultuur",
+   "id": "903:KIV:033",
+   "type": "Pärimustega kivid, ohvri- ja kultusekivid",
+   "status": "Objekt hästi või väga hästi säilinud",
+   "dist_m": 2758
+  },
+  {
+   "i": 139,
+   "name_et": "Kunda raudteejaam",
+   "coords": [
+    59.499913,
+    26.531773
+   ],
+   "fate": "standing-altered",
+   "list": "pärandkultuur",
+   "id": "903:RTR:001",
+   "type": "Raudteerajatised",
+   "status": "Objektist või tema esialgsest funktsionaalsusest säilinud 50-90%",
+   "dist_m": 101,
+   "xx_century_architecture_no": "1171"
+  },
+  {
+   "i": 140,
+   "name_et": "Lobribasseinid, (no address) 120844683",
+   "coords": null,
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "120844683",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 141,
+   "name_et": "Angaar, (no address) 120846445",
+   "coords": null,
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "120846445",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 142,
+   "name_et": "Korsten2, (no address) 220847319",
+   "coords": null,
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "220847319",
+   "type": "rajatis",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 143,
+   "name_et": "elamu 18-korteriline, Kunda linn, Aia tn 4",
+   "coords": [
+    59.501795,
+    26.515912
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108004215",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 144,
+   "name_et": "elamu 16-korteriline, Kunda linn, Ehitajate tn 5",
+   "coords": [
+    59.502001,
+    26.502217
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108004366",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 145,
+   "name_et": "katlamaja, Kunda linn, Jaama tn 12",
+   "coords": null,
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108033849",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 146,
+   "name_et": "õlipumpla, Kunda linn, Jaama tn 12",
+   "coords": null,
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108033867",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 147,
+   "name_et": "Soojusvarustuse pumbamaja, Kunda linn, Jaama tn 12",
+   "coords": null,
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108043638",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 148,
+   "name_et": "R-Kiosk 3314, Kunda linn, Kasemäe tn",
+   "coords": null,
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "120280239",
+   "type": "hoone",
+   "status": "Kustutatud",
+   "dist_m": null
+  },
+  {
+   "i": 149,
+   "name_et": "Jaotuskapp, sidekanalisatsioon, Kunda linn, Koidu tn, Koidu/Loode ristmik",
+   "coords": null,
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "120310906",
+   "type": "hoone",
+   "status": "Kustutatud",
+   "dist_m": null
+  },
+  {
+   "i": 150,
+   "name_et": "elamu, Kunda linn, Lontova tee 14",
+   "coords": [
+    59.509502,
+    26.548459
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108004062",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 151,
+   "name_et": "elamu, Kunda linn, Lõuna tn 1",
+   "coords": null,
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108004188",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 152,
+   "name_et": "raamatukogu, Kunda linn, Mäe tn 11",
+   "coords": [
+    59.502784,
+    26.514252
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108004404",
+   "type": "hoone",
+   "status": "Kustutatud",
+   "dist_m": null
+  },
+  {
+   "i": 153,
+   "name_et": "elamu 8-korteriline, Kunda linn, Mäe tn 23",
+   "coords": [
+    59.503591,
+    26.508719
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108004423",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 154,
+   "name_et": "elamu 8-korteriline, Kunda linn, Mäe tn 27",
+   "coords": [
+    59.503482,
+    26.507297
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108004430",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 155,
+   "name_et": "elamu 8-korteriline, Kunda linn, Pargi tn 24",
+   "coords": null,
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108004226",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 156,
+   "name_et": "hoone, Kunda linn, Rakvere mnt 11",
+   "coords": [
+    59.497497,
+    26.524815
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108003975",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 157,
+   "name_et": "elamu, Kunda linn, Rakvere mnt 3",
+   "coords": null,
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108003970",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 158,
+   "name_et": "elamu, Kunda linn, Rakvere mnt 5",
+   "coords": [
+    59.496141,
+    26.524075
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108003972",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 159,
+   "name_et": "elamu, Kunda linn, Rakvere mnt 7",
+   "coords": null,
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108003967",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 160,
+   "name_et": "rannamaja, Kunda linn, Ranna tee",
+   "coords": null,
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "120542760",
+   "type": "hoone",
+   "status": "Kustutatud",
+   "dist_m": null
+  },
+  {
+   "i": 161,
+   "name_et": "vesivarustuse torustik 475 m, Kunda linn, Sadama tee 27",
+   "coords": null,
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "220522866",
+   "type": "rajatis",
+   "status": "Kustutatud",
+   "dist_m": null
+  },
+  {
+   "i": 162,
+   "name_et": "väävelhappe ladu, Kunda linn, Sauna tn 4",
+   "coords": null,
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108033887",
+   "type": "hoone",
+   "status": "Kustutatud",
+   "dist_m": null
+  },
+  {
+   "i": 163,
+   "name_et": "elamu, Kunda linn, Selja tee 15",
+   "coords": [
+    59.494184,
+    26.510837
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108003995",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 164,
+   "name_et": "elamu, Kunda linn, Selja tee 3a",
+   "coords": [
+    59.496114,
+    26.521868
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108004338",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 165,
+   "name_et": "politseijaoskond, Kunda linn, Võidu tn 4",
+   "coords": null,
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108004500",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 166,
+   "name_et": "pumbamaja nr.1, Kunda linn, Aia tn 2a",
+   "coords": [
+    59.501061,
+    26.515647
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108004256",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 167,
+   "name_et": "Olmehoone, Kunda linn, Jaama tn 2",
+   "coords": [
+    59.496918,
+    26.527915
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "120844712",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 168,
+   "name_et": "elamu 6-korteriline, Kunda linn, Jaama tn 5",
+   "coords": [
+    59.500533,
+    26.533707
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108004305",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 169,
+   "name_et": "Ülemine liitsihimärk, Kunda linn, Madala",
+   "coords": [
+    59.509965,
+    26.561783
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "221365144",
+   "type": "rajatis",
+   "status": "Kustutatud",
+   "dist_m": null
+  },
+  {
+   "i": 170,
+   "name_et": "Alumine liitsihimärk, Kunda linn, Madala",
+   "coords": [
+    59.517895,
+    26.556644
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "221365149",
+   "type": "rajatis",
+   "status": "Kustutatud",
+   "dist_m": null
+  },
+  {
+   "i": 171,
+   "name_et": "elamu 8-korteriline, Kunda linn, Mäe tn 4",
+   "coords": [
+    59.501073,
+    26.520147
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108004362",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 172,
+   "name_et": "elamu 8-korteriline, Kunda linn, Mäe tn 4a",
+   "coords": [
+    59.501323,
+    26.520519
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108004222",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 173,
+   "name_et": "elamu, Kunda linn, Mäe tn 6",
+   "coords": [
+    59.501353,
+    26.519399
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108004363",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 174,
+   "name_et": "Grillkiosk, Kunda linn, Pargi tn 9",
+   "coords": null,
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108042685",
+   "type": "hoone",
+   "status": "Kustutatud",
+   "dist_m": null
+  },
+  {
+   "i": 175,
+   "name_et": "ladu, Kunda linn, Rakvere mnt 23",
+   "coords": null,
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108004090",
+   "type": "hoone",
+   "status": "Kustutatud",
+   "dist_m": null
+  },
+  {
+   "i": 176,
+   "name_et": "Kauplus, Kunda linn, Rakvere mnt 23",
+   "coords": null,
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "120559682",
+   "type": "hoone",
+   "status": "Kustutatud",
+   "dist_m": null
+  },
+  {
+   "i": 177,
+   "name_et": "ranna kiosk, Kunda linn, Ranna tee 1",
+   "coords": null,
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108043315",
+   "type": "hoone",
+   "status": "Kustutatud",
+   "dist_m": null
+  },
+  {
+   "i": 178,
+   "name_et": "elamu, Kunda linn, Sadama tee 17",
+   "coords": [
+    59.513373,
+    26.540456
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108004124",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 179,
+   "name_et": "Suvila, Kunda linn, Sadama tee 18",
+   "coords": [
+    59.518784,
+    26.54268
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108040135",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 180,
+   "name_et": "suitsutuskoda, Kunda linn, Sadama tee 2",
+   "coords": null,
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108004533",
+   "type": "hoone",
+   "status": "Kustutatud",
+   "dist_m": null
+  },
+  {
+   "i": 181,
+   "name_et": "paadikuur, Kunda linn, Sadama tee 26",
+   "coords": [
+    59.519796,
+    26.542242
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108004532",
+   "type": "hoone",
+   "status": "Kustutatud",
+   "dist_m": null
+  },
+  {
+   "i": 182,
+   "name_et": "kõrtsihoone, Kunda linn, Sadama tee 6",
+   "coords": null,
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108004531",
+   "type": "hoone",
+   "status": "Kustutatud",
+   "dist_m": null
+  },
+  {
+   "i": 183,
+   "name_et": "elamu, Kunda linn, Sadama tn 1",
+   "coords": [
+    59.518568,
+    26.542603
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108004191",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 184,
+   "name_et": "üksikelamu, Kunda linn, Sadama tn 2",
+   "coords": [
+    59.518478,
+    26.543351
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108004513",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 185,
+   "name_et": "elamu, Kunda linn, Sadama tn 3",
+   "coords": [
+    59.518497,
+    26.543788
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108004341",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 186,
+   "name_et": "elamu 10-korteriline, Kunda linn, Sadama tn 4",
+   "coords": [
+    59.518068,
+    26.544393
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108004344",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 187,
+   "name_et": "saun, Kunda linn, Sauna tn 2",
+   "coords": [
+    59.499177,
+    26.538076
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108004299",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 188,
+   "name_et": "Külalistemaja, Kunda linn, Selja tee 15",
+   "coords": [
+    59.493939,
+    26.510961
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "120790953",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 189,
+   "name_et": "elamu 8-korteriline, Kunda linn, Staadioni tn 5",
+   "coords": [
+    59.503002,
+    26.522977
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108004383",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 190,
+   "name_et": "Vana kasarmu, Kunda linn, Toolse tee 15",
+   "coords": [
+    59.508565,
+    26.511051
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "121350993",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 191,
+   "name_et": "kiirtoitlustus- ja müügikiosk, Kunda linn, Uus-Sadama tee 2a",
+   "coords": null,
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "108040168",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 192,
+   "name_et": "Garaaz-kaalumaja, Kunda linn, Uus-Sadama tee 4",
+   "coords": [
+    59.521535,
+    26.542644
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "120570823",
+   "type": "hoone",
+   "status": "Lammutatud",
+   "dist_m": null
+  },
+  {
+   "i": 193,
+   "name_et": "Kuivlasti ( E) terminal, Kunda linn, Uus-Sadama tee 8",
+   "coords": [
+    59.520965,
+    26.545016
+   ],
+   "fate": "demolished",
+   "list": "ehitisregister",
+   "id": "220274777",
+   "type": "rajatis",
+   "status": "Kustutatud",
+   "dist_m": null
+  },
+  {
+   "i": 194,
+   "name_et": "Kunda endise tsemendivabriku kompleks (miljööväärtuslik ala nr 1)",
+   "coords": [
+    59.500978,
+    26.538761
+   ],
+   "fate": "ruin",
+   "list": "üldplaneering: miljööväärtuslik ala",
+   "id": "1",
+   "type": "miljööväärtuslik ala",
+   "status": "in the new general plan (documents of 2026-11)",
+   "dist_m": 508
+  },
+  {
+   "i": 195,
+   "name_et": "Kunda mõisakompleksi pae- ja maakiviehitised (miljööväärtuslik ala nr 5)",
+   "coords": [
+    59.482708,
+    26.524941
+   ],
+   "fate": "ruin",
+   "list": "üldplaneering: miljööväärtuslik ala",
+   "id": "5",
+   "type": "miljööväärtuslik ala",
+   "status": "in the new general plan (documents of 2026-11)",
+   "dist_m": 1946
+  },
+  {
+   "i": 196,
+   "name_et": "Kunda ridaküla koos paekivist hoonestusega (miljööväärtuslik ala nr 15)",
+   "coords": [
+    59.490989,
+    26.554059
+   ],
+   "fate": "standing",
+   "list": "üldplaneering: miljööväärtuslik ala",
+   "id": "15",
+   "type": "miljööväärtuslik ala",
+   "status": "in the new general plan (documents of 2026-11)",
+   "dist_m": 1691
+  },
+  {
+   "i": 197,
+   "name_et": "Siberi ridaküla koos paekivist hoonestusega (miljööväärtuslik ala nr 16)",
+   "coords": [
+    59.47298,
+    26.554063
+   ],
+   "fate": "standing",
+   "list": "üldplaneering: miljööväärtuslik ala",
+   "id": "16",
+   "type": "miljööväärtuslik ala",
+   "status": "in the new general plan (documents of 2026-11)",
+   "dist_m": 3302
+  },
+  {
+   "i": 198,
+   "name_et": "Lontova sadama hoonestus",
+   "coords": [
+    59.509776,
+    26.549527
+   ],
+   "fate": "standing",
+   "list": "XX sajandi arhitektuuripärand",
+   "id": "1119",
+   "type": "väärtuslik üksikobjekt (üldplaneering)",
+   "status": "Elumaja (register state 20.11.2019)",
+   "dist_m": 1551
+  },
+  {
+   "i": 199,
+   "name_et": "Elamu, Lasteaia tn 2",
+   "coords": [
+    59.501542,
+    26.539358
+   ],
+   "fate": "abandoned",
+   "list": "XX sajandi arhitektuuripärand",
+   "id": "1206",
+   "type": "väärtuslik üksikobjekt (üldplaneering)",
+   "status": "Ei kasutata (register state 20.11.2019)",
+   "dist_m": null
+  },
+  {
+   "i": 200,
+   "name_et": "Veetorn-elamu, Kasemäe tn 17",
+   "coords": [
+    59.499996,
+    26.513592
+   ],
+   "fate": "standing",
+   "list": "XX sajandi arhitektuuripärand",
+   "id": "1246",
+   "type": "väärtuslik üksikobjekt (üldplaneering)",
+   "status": "Elumaja (register state 20.11.2019)",
+   "dist_m": 929
+  },
+  {
+   "i": 201,
+   "name_et": "EELK Kunda Kolmekuninga kirik",
+   "coords": [
+    59.503857,
+    26.535802
+   ],
+   "fate": "standing",
+   "list": "XX sajandi arhitektuuripärand",
+   "id": "1729",
+   "type": "väärtuslik üksikobjekt (üldplaneering)",
+   "status": "Sakraalhoone (register state 20.11.2019)",
+   "dist_m": 541
+  },
+  {
+   "i": 202,
+   "name_et": "Kunda sadama needitud raudteesild",
+   "coords": [
+    59.514099,
+    26.536769
+   ],
+   "fate": "standing",
+   "list": "üldplaneering: pärandkultuuriobjekti ettepanek",
+   "id": "",
+   "type": "ettepanek pärandkultuuri registrisse lisamiseks",
+   "status": "proposal in the new general plan",
+   "dist_m": 1616
+  },
+  {
+   "i": 203,
+   "name_et": "Borodini linnaosa",
+   "coords": null,
+   "fate": "demolished",
+   "list": "Kunda linna üldplaneering 2001 (text)",
+   "id": "",
+   "type": "named in the plan text",
+   "status": "demolished before 2001",
+   "dist_m": null
+  },
+  {
+   "i": 204,
+   "name_et": "Jõe tänava barakk-tüüpi elamud",
+   "coords": [
+    59.499084,
+    26.542176
+   ],
+   "fate": "standing",
+   "list": "Kunda linna üldplaneering 2001 (text)",
+   "id": "",
+   "type": "named in the plan text",
+   "status": "standing in 2001; part of milieu-value area no. 1 in the new plan",
+   "dist_m": null
+  },
+  {
+   "i": 205,
+   "name_et": "Lontova barakid",
+   "coords": null,
+   "fate": "unknown",
+   "list": "Kunda linna üldplaneering 2001 (text)",
+   "id": "",
+   "type": "named in the plan text",
+   "status": "in poor condition in 2001",
+   "dist_m": null
+  },
+  {
+   "i": 206,
+   "name_et": "Kunda klubi, Lasteaia tn 4",
+   "coords": [
+    59.501985,
+    26.540689
+   ],
+   "fate": "standing-altered",
+   "list": "Kunda linna üldplaneering 2001 (text)",
+   "id": "",
+   "type": "named in the plan text",
+   "status": "standing; building register state Olemas",
+   "dist_m": null
+  },
+  {
+   "i": 207,
+   "name_et": "Kunda rahvamaja (hiljem Kunda II Keskkooli hoone), Rahvamaja tn",
+   "coords": null,
+   "fate": "standing",
+   "list": "Kunda linna üldplaneering 2001 (text)",
+   "id": "",
+   "type": "named in the plan text",
+   "status": "called a 'cultural monument of local importance' in the 2001 plan",
+   "dist_m": null
+  },
+  {
+   "i": 208,
+   "name_et": "Strandhof mõis",
+   "coords": [
+    59.4941312,
+    26.521637
+   ],
+   "fate": "unknown",
+   "list": "Eesti põhikaart: huvipunktid (kultuurilugu)",
+   "id": "",
+   "type": "mõisa asukoht",
+   "status": "andmeseis 26.11.2024",
+   "dist_m": 807
+  },
+  {
+   "i": 209,
+   "name_et": "Villavere karjamõis",
+   "coords": [
+    59.4870824,
+    26.58984
+   ],
+   "fate": "unknown",
+   "list": "Eesti põhikaart: huvipunktid (kultuurilugu)",
+   "id": "",
+   "type": "mõisa asukoht",
+   "status": "andmeseis 26.11.2024",
+   "dist_m": 3683
+  }
+ ]
+}

@@ -164,13 +164,13 @@
    {
     "cite": "Rahvusarhiiv, Kinnistute register: Kunda mõis, kinnistu nr 65 (Rakvere-Paide kinnistusamet, Mõisad)",
     "url": "https://www.ra.ee/apps/kinnistud/index.php/et/kinnistud/view?id=7799",
-    "quote": "31.07.1494 Kunda läheb Clawes, Clawesi p Mexi käest Hinrick Tödweni valdusesse",
+    "quote": "Kunda läheb Clawes, Clawesi p Mexi käest Hinrick Tödweni valdusesse",
     "lang": "et"
    }
   ],
   "photos": [],
   "confidence": "medium",
-  "notes": "1494 is the year of the sale deed Mex -> Tödwen (estate register, EAA.854.2.116), so the first mill mention most likely comes from that deed - my inference. The estate register also lists a manor inventory of 10.07.1688 (EAA.1.2.842), not digitised online as far as I could see. Where the second mill of 1686 stood is not stated."
+  "notes": "1494 is the year of the sale deed Mex -> Tödwen (estate register: 'müügileping', dated 31.07.1494, ref. EAA.854.2.116), so the first mill mention most likely comes from that deed - my inference. The estate register also lists a manor inventory of 10.07.1688 (EAA.1.2.842), not digitised online as far as I could see. Where the second mill of 1686 stood is not stated."
  },
  {
   "name_et": "Kunda mõisa saeveski",
@@ -276,7 +276,7 @@
    {
     "cite": "Vikipeedia (et), artikkel «Kunda mõis» (loetud 31.12.2026)",
     "url": "https://et.wikipedia.org/wiki/Kunda_m%C3%B5is",
-    "quote": "1870.–1880. aastatel",
+    "quote": "1870.–1880. aastatel rajati Girard de Soucantonide poolt võimsad, jõuliselt liigendatud paekivist seinte ja tuudordekooriga […] hooned: viinavabriku, vesiveski ja meierei.",
     "lang": "et"
    }
   ],
@@ -365,5 +365,1685 @@
   "photos": [],
   "confidence": "medium",
   "notes": "CONFLICT: et.wikipedia's 'Kunda mõis' article says a hydro station 'in the manor' was built in 1893 and was the first in Estonia and the Baltics, with a 260 hp turbine. That description fits the cement factory's station on the lower Kunda river (another researcher's thread), not this 10 hp manor plant, which the heritage act dates to 'probably 1894–95'. My conclusion: the Wikipedia article mixes the two plants."
+ },
+ {
+  "name_et": "Kunda mõisa peahoone (härrastemaja)",
+  "name_en": "Main house of Kunda manor",
+  "other_names": [
+   "Kunda mõisa härrastemaja",
+   "Gut Kunda, Herrenhaus",
+   "Virumaa Rahvaülikooli hoone (1925–1940)",
+   "Kunda mõisa varemed"
+  ],
+  "kind": "manor",
+  "what": "Early-classicist stone main house of the 1770s: a long building whose middle and two end parts were two storeys high and carried low triangular gables; a later postcard shows the middle gable resting on four columns, with a lawn in front. It had electric light from the manor's own small hydro station (1894–95). After the 1919 land reform the state let the Virumaa folk high school use it (school opened 1925; thorough repair in summer 1935). Burned in 1941; a ruin ever since.",
+  "built": "1770s (mois.ee); main house already drawn U-shaped with a parterre on the 19th-century park plan and the 1858 atlas",
+  "fate": "ruin",
+  "end": "1941 (only dated statement found by me: et.wikipedia; a ruin on a photograph of 1957)",
+  "end_how": "Set on fire in 1941 - et.wikipedia says by retreating Soviet troops (sentence without a footnote). Not rebuilt.",
+  "location_text": "Linnuse küla, Viru-Nigula vald: the manor core on the left (west) bank of the Kunda river, south of the Kunda–Malla–Ojaküla road. The house stands at the south end of the core, with the park and the former garden to the north and west of it.",
+  "coords": [
+   59.48194,
+   26.52556
+  ],
+  "coords_source": "et.wikipedia article «Kunda mõis», infobox coordinates 59°28′55″N 26°31′32″E (converted to decimal). registers.json (another researcher) has a register point for 'Kunda mõisa peahoone'.",
+  "remains_today": "Roofless limestone walls ('Kunda mõisa varemed') in the overgrown park. Not part of the 2024 monument, which covers only the industrial buildings north of the road.",
+  "sources": [
+   {
+    "cite": "Eesti mõisaportaal (mois.ee), «Kunda mõis» (portaali koostaja Valdo Praust)",
+    "url": "https://www.mois.ee/viru/kunda.shtml",
+    "quote": "1770tel aastatel püstitati Kunda mõisa varaklassitsistlik peahoone, mille külg- ja keskosa olid kahekorruselised. Kahekorruselistel osadel ehk külg- ja keskrisaliitidel olid lamedad kolmnurkfrontoonid.",
+    "lang": "et"
+   },
+   {
+    "cite": "Eesti mõisaportaal (mois.ee), «Kunda mõis» (portaali koostaja Valdo Praust)",
+    "url": "https://www.mois.ee/viru/kunda.shtml",
+    "quote": "Mõisa peahoone on varemetes, samuti suur osa kõrvalhooneid.",
+    "lang": "et"
+   },
+   {
+    "cite": "Vikipeedia (et), artikkel «Kunda mõis» (loetud 31.12.2026)",
+    "url": "https://et.wikipedia.org/wiki/Kunda_m%C3%B5is",
+    "quote": "1941. aastal süütasid taganevad Nõukogude väed endise mõisa peahoone.",
+    "lang": "et"
+   },
+   {
+    "cite": "Vikipeedia (et), artikkel «Kunda mõis» (loetud 31.12.2026)",
+    "url": "https://et.wikipedia.org/wiki/Kunda_m%C3%B5is",
+    "quote": "Hoone on siiani varemeis.",
+    "lang": "et"
+   },
+   {
+    "cite": "Vikipeedia (et), artikkel «Kunda mõis» (loetud 31.12.2026)",
+    "url": "https://et.wikipedia.org/wiki/Kunda_m%C3%B5is",
+    "quote": "Aastatel 1924–1940 paiknes endises mõisakeskuses Virumaa Rahvaülikool.",
+    "lang": "et"
+   },
+   {
+    "cite": "Virumaa Rahvaülikool: 1925–1935. [Kunda]: Virumaa Rahvaülikool, 1936 (DIGAR, PDF-faili lk 13)",
+    "url": "https://www.digar.ee/arhiiv/et/raamatud/19816",
+    "quote": "Neist osutub rahvaülikoolile kõige kohasemaks endine Kunda mõisa härrastemaja, mille kasutamiseks Vabariigi valitsuselt luba saadakse.",
+    "lang": "et"
+   },
+   {
+    "cite": "Virumaa Rahvaülikool: 1925–1935. [Kunda]: Virumaa Rahvaülikool, 1936 (DIGAR, PDF-faili lk 18)",
+    "url": "https://www.digar.ee/arhiiv/et/raamatud/19816",
+    "quote": "Muuseas äratas riigivanema tähelpanu rahvaülikooli remonti vajav hoone ja tema mõjuval kaasabil saigi 1935. a. suvel asuda koolihoone põhjalikumale remonteerimisele.",
+    "lang": "et"
+   },
+   {
+    "cite": "Eesti Rahva Muuseum, ERM Fk 1523:4376: Gustav Vilbaste, foto «Kunda mõisa varemed. Linnuse k, Viru-Nigula khk» (MUIS)",
+    "url": "https://www.muis.ee/museaalView/760478",
+    "quote": "Kunda mõisa varemed. Linnuse k, Viru-Nigula khk […] 1957 pildistamine",
+    "lang": "et"
+   },
+   {
+    "cite": "Virumaa Muuseumid, RM F 74:20: postkaart «Kunda mõisa härrastemaja» (MUIS)",
+    "url": "https://www.muis.ee/museaalView/2119628",
+    "quote": "Kunda mõisa härrastemaja. Kolme mansardiga hoone, keskmine neist toetub neljale sambale. Ees muruväljak.",
+    "lang": "et"
+   },
+   {
+    "cite": "Kultuuriministri käskkiri 16.04.2024 nr 72 «Kunda mõisa tööstushoonete kompleksi kultuurimälestiseks tunnistamine», Riigi Teataja III, 19.04.2024, 4",
+    "url": "https://www.riigiteataja.ee/akt/319042024004",
+    "quote": "Kunda mõisa tööstushoonete kompleks paikneb Kunda-Malla-Ojaküla teest põhjapool (katastriüksusel Mõisa; KÜ 90202:001:0059) ning mõisa südamik koos varemetes peahoonega teest lõunapool.",
+    "lang": "et"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.2 leht 4: «Hand Atlas des privaten Gutes Kunda» (mõõtnud Ströhm, kaardistanud R. A. Starck 1858), tahvel «HOF KUNDA», 1:4200",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=288",
+    "quote": "HOF KUNDA.",
+    "lang": "de"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.2 leht 2: [Karte von dem zum Gute Kunda gehörigen Parke], 19. saj I pool, [1:1000]",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=289",
+    "quote": "[Karte von dem zum Gute Kunda gehörigen Parke]",
+    "lang": "de"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://www.muis.ee/museaalView/1745864",
+    "holder": "Virumaa Muuseumid SA, RM F 641:80",
+    "date": "postmark 1916",
+    "caption": "Postcard 'Gut Kunda' (Verlag: Handelshaus P. J. Kirsch, Kunda): ground-level view of the manor house"
+   },
+   {
+    "url": "https://www.muis.ee/museaalView/2119628",
+    "holder": "Virumaa Muuseumid SA, RM F 74:20",
+    "date": "undated; ink note 'Endine Kunda mõis' (so after 1919 - my inference)",
+    "caption": "Postcard 'Kunda mõisa härrastemaja', maker Aadu Rätsep: front with the four-column middle gable and lawn"
+   },
+   {
+    "url": "https://www.muis.ee/museaalView/2142651",
+    "holder": "Virumaa Muuseumid SA, RM F 75:14",
+    "date": "undated (MUIS names W. J. K. Zahn, 1800–1871, as author; a postcard, so the date needs checking)",
+    "caption": "Postcard 'Kunda mõisa härrastemaja'"
+   },
+   {
+    "url": "https://www.muis.ee/museaalView/761777",
+    "holder": "Eesti Rahva Muuseum, ERM Fk 1523:2444",
+    "date": "1925",
+    "caption": "Gustav Vilbaste: 'Kunda Rahvaülikooli õpilased' (folk high school students; building in the background not checked)"
+   },
+   {
+    "url": "https://www.muis.ee/museaalView/760478",
+    "holder": "Eesti Rahva Muuseum, ERM Fk 1523:4376",
+    "date": "1957",
+    "caption": "Gustav Vilbaste: 'Kunda mõisa varemed. Linnuse k, Viru-Nigula khk' - the house already a ruin"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=41290",
+    "holder": "Rahvusarhiiv, EFA.683.0.205570 (seen through Ajapaik no. 1187960)",
+    "date": "undated",
+    "caption": "Karl Laane: 'Kunda mõisahoone varemed.'"
+   },
+   {
+    "url": "https://www.muis.ee/museaalView/2983191",
+    "holder": "Tallinna Linnamuuseum, TLM F 10018:26",
+    "date": "c. 1980",
+    "caption": "Peeter Tooming: 'Kunda mõisa varemed' (in copyright)"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Kunda_m%C3%B5is_1912_(cropped).tif",
+    "holder": "Wikimedia Commons (file named in the et.wikipedia article; Commons page not opened by me)",
+    "date": "1912",
+    "caption": "'Kunda mõis 1912. aastal'"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Kunda_m%C3%B5is,_Sprengler.jpg",
+    "holder": "Wikimedia Commons (file named in the et.wikipedia article; Commons page not opened by me)",
+    "date": "1894",
+    "caption": "Pencil drawing of Kunda manor by Theodor Albert Sprengel"
+   },
+   {
+    "url": "https://www.mois.ee/pic_viru/kunda.gif",
+    "holder": "mois.ee (Eesti mõisaportaal)",
+    "date": "undated (recent)",
+    "caption": "Ruin of the main house"
+   },
+   {
+    "url": "https://ajapaik.ee/?album=40355",
+    "holder": "Ajapaik album 'Kunda mõis' (7 photos from MUIS and Fotis, with user-placed map points)",
+    "date": "various",
+    "caption": "Album gathering the photographs above"
+   }
+  ],
+  "confidence": "medium",
+  "notes": "WHEN AND HOW DESTROYED - what I could and could not settle. (1) The only dated statement I opened is et.wikipedia: burned in 1941 by retreating Soviet troops; that sentence has no footnote. (2) Hard check on the latest possible date: Vilbaste photographed it as a ruin in 1957, so any account that puts the loss later than the 1950s is wrong. (3) I found NO source giving 1944 or a later date; the task brief says such versions exist, but none of mois.ee, et.wikipedia, the heritage act or the photo records I opened states one. (4) The wars-and-fires researcher found more (see warfire.json): H. Lindmäe, 'Suvesõda Virumaal 1941' (2002), says 'local Bolsheviks' burned the folk high school's main building, citing Virumaa Teataja 29.08.1942 - I did not open either. My conclusion: 1941 stands; who lit the fire (retreating troops or local activists) is not settled; the exact day is still missing. School dates differ slightly: et.wikipedia says the school was here 1924–1940; the school's own 1936 book covers 1925–1935 (school society founded earlier, teaching began 1925). mois.ee gives the 1770s for the house; no building document was seen. Maps showing the house: park plan EAA.1317.1.2 l.2; 1858 atlas EAA.1317.1.2 l.4 and General-Charte EAA.1317.1.3; 1913 map EAA.3724.4.1612 l.1."
+ },
+ {
+  "name_et": "Kunda mõisa varasem peahoone (enne 1770. aastaid) ja küsimus kindlustatud mõisamajast",
+  "name_en": "Earlier manor house of Kunda (before the 1770s) and the question of a fortified house",
+  "other_names": [
+   "Kundis (1443)",
+   "Hof Kunda (medieval vassal manor)"
+  ],
+  "kind": "manor",
+  "what": "The manor is first named in 1443; the village already in the Danish census book (1241). The estate register starts with a sale in 1494. et.wikipedia says the manor burned down twice in the 17th century, in 1644 and 1658. The present ruin is the house of the 1770s; nothing I opened describes the older house or houses. I found no source that speaks of a fortified house, tower or stronghold at Kunda manor.",
+  "built": "manor first mentioned 1443; earlier houses of unknown date",
+  "fate": "unknown",
+  "end": "1644 and 1658 (fires, per et.wikipedia); replaced by the 1770s house",
+  "end_how": "Burned down twice in the 17th century (et.wikipedia, no footnote on the sentence).",
+  "location_text": "Presumably at the manor core in today's Linnuse küla; no source seen gives the site of the older house.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Nothing identified.",
+  "sources": [
+   {
+    "cite": "Eesti mõisaportaal (mois.ee), «Kunda mõis» (portaali koostaja Valdo Praust)",
+    "url": "https://www.mois.ee/viru/kunda.shtml",
+    "quote": "Kunda mõisat (saksa k Kunda) on esmamainitud 1443. aastal. Koht on saanud nime Gundiste järgi, kellele mõis oli keskajal läänistatud.",
+    "lang": "et"
+   },
+   {
+    "cite": "Eesti kohanimeraamat (EKI/Võru Instituut, veebiväljaanne), märksõna «Kunda 1»",
+    "url": "https://www.eki.ee/dict/knr/index.cgi?Q=Kunda&F=M&C06=et",
+    "quote": "1241 Gundas (tõenäoliselt küla), 1443 Kundis (mõis), 1647 Kunda.",
+    "lang": "et"
+   },
+   {
+    "cite": "Eesti kohanimeraamat (EKI/Võru Instituut, veebiväljaanne), märksõna «Kunda 1»",
+    "url": "https://www.eki.ee/dict/knr/index.cgi?Q=Kunda&F=M&C06=et",
+    "quote": "Kunda mõisast on teateid XV saj-st, praegu on see ↑Linnuse küla piires. 1726 on mainitud nii küla kui ka mõisat.",
+    "lang": "et"
+   },
+   {
+    "cite": "Vikipeedia (et), artikkel «Kunda mõis» (loetud 31.12.2026)",
+    "url": "https://et.wikipedia.org/wiki/Kunda_m%C3%B5is",
+    "quote": "17. sajandil põles mõis kaks korda maha (1644. ja 1658. aastal).",
+    "lang": "et"
+   },
+   {
+    "cite": "Rahvusarhiiv, Kinnistute register: Kunda mõis, kinnistu nr 65 (Rakvere-Paide kinnistusamet, Mõisad)",
+    "url": "https://www.ra.ee/apps/kinnistud/index.php/et/kinnistud/view?id=7799",
+    "quote": "Kunda läheb Clawes, Clawesi p Mexi käest Hinrick Tödweni valdusesse",
+    "lang": "et"
+   },
+   {
+    "cite": "Rahvusarhiiv, Kinnistute register: Kunda mõis, kinnistu nr 65 (Rakvere-Paide kinnistusamet, Mõisad)",
+    "url": "https://www.ra.ee/apps/kinnistud/index.php/et/kinnistud/view?id=7799",
+    "quote": "1592. a Arvid Henrichson Tawest ajab Jürgen Drollshageni vägivallaga mõisast välja. 27.09.1599 Tawest hukatakse kuningas Sigismundi käsul ja mõis võetakse kroonule.",
+    "lang": "et"
+   },
+   {
+    "cite": "Eesti kohanimeraamat (EKI/Võru Instituut, veebiväljaanne), märksõna «Linnuse 2»",
+    "url": "https://www.eki.ee/dict/knr/index.cgi?Q=Linnuse&F=M&C06=et",
+    "quote": "Asunduste kaotamisel 1939. a paiku jagati Kunda asundus mitmeks külaks: Hiie, Kabeli, Linnuse ja Pari (u 1900 Парри). 1977 liideti neist Hiie ja Pari Linnuse külaga, Kabeli jäi eraldi.",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "THE 'LINNUSE' QUESTION. What the sources say: the village name Linnuse ('of the stronghold') is not old. The place-name dictionary says it was given about 1939, when Kunda asundus (the settlement made from the manor's land) was split into the villages Hiie, Kabeli, Linnuse and Pari; its source is a proposal of the Viru county government of 31.03.1939 (ERA.14.2.720), which I could not open. The dictionary does not say why the name was chosen. What I did NOT find: any medieval or later source for a castle, tower house or hill-fort at the manor; the stone-age site Lammasmägi nearby is a settlement site, not a fort, in everything I read. So a stronghold here is unproven; the 1939 file is where the reason for the name should be. Not opened: Baltisches Historisches Ortslexikon, the 1688 inventory (EAA.1.2.842), BBLD (server error). Owners in order are listed in manor.md from the estate register."
+ },
+ {
+  "name_et": "Kunda mõisa karjakastell (Viehburg), hiljem tööhobuste tallid",
+  "name_en": "Cattle yard ('Viehburg') of Kunda manor, later the work-horse stables",
+  "other_names": [
+   "Viehburg",
+   "VIEH BURG",
+   "Tööhobuse talled (1920s note on the 1913 map)",
+   "karjakastell"
+  ],
+  "kind": "manor",
+  "what": "Large square farm yard closed on four sides by long buildings, west of the main house. The 1858 atlas and the General-Charte call it 'Viehburg' (cattle yard). On the 1913 estate map the same square is drawn in red with a grey inner court, and a later Estonian hand has written 'Tööhobuse talled' (work-horse stables) beside it.",
+  "built": "before 1858 (already on the park plan dated to the first half of the 19th century)",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "Not found.",
+  "location_text": "Linnuse küla, Viru-Nigula vald: the manor core on the left (west) bank of the Kunda river, south of the Kunda–Malla–Ojaküla road. West of the main house and its oval forecourt, at the west edge of the core where the field road leaves towards the west (1858 atlas; 1913 map).",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked on the ground or on a modern map. mois.ee says in general that 'a large part of the outbuildings' are in ruins.",
+  "sources": [
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.2 leht 4: «Hand Atlas des privaten Gutes Kunda» (mõõtnud Ströhm, kaardistanud R. A. Starck 1858), tahvel «HOF KUNDA», 1:4200",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=288",
+    "quote": "VIEH BURG.",
+    "lang": "de"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.3 leht 1: «General-Charte des privaten Gutes Kunda», R. A. Starck 1858, u 1:8500",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=225912",
+    "quote": "Viehburg",
+    "lang": "de"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.3724.4.1612 leht 1: «Karte von dem ... Majoratgute Kunda», Chr. Brauer 1913 (mõõdetud 1909–1912; tükeldamiskava kinnitatud 18.12.1923), 1:8400, hilisemate eestikeelsete käsikirjaliste märkustega (maareformi aeg, 1920. aastad)",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=19479",
+    "quote": "Tööhobuse talled",
+    "lang": "et"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.2 leht 2: [Karte von dem zum Gute Kunda gehörigen Parke], 19. saj I pool, [1:1000]",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=289",
+    "quote": "[Karte von dem zum Gute Kunda gehörigen Parke]",
+    "lang": "de"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "That the 1858 'Viehburg' and the 1913 square 'Tööhobuse talled' are one and the same building is my reading of the two maps (same shape, same place). No photograph that names this building was found (the museum photo search was not finished - see manor.md)."
+ },
+ {
+  "name_et": "Kunda mõisa rehi (Riege) karjakastellist läänes",
+  "name_en": "Threshing barn ('Riege') west of the cattle yard",
+  "other_names": [
+   "Rige",
+   "Riege"
+  ],
+  "kind": "manor",
+  "what": "Threshing barn standing apart from the core, on the field road west of the cattle yard. Named on both maps of 1858. It is older than the water-driven threshing barn (masinarehi) by the mill.",
+  "built": "before 1858",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "Not found.",
+  "location_text": "Linnuse küla, Viru-Nigula vald: the manor core on the left (west) bank of the Kunda river, south of the Kunda–Malla–Ojaküla road. West of the 'Viehburg', beside the road leading west from it (1858 atlas).",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked.",
+  "sources": [
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.2 leht 4: «Hand Atlas des privaten Gutes Kunda» (mõõtnud Ströhm, kaardistanud R. A. Starck 1858), tahvel «HOF KUNDA», 1:4200",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=288",
+    "quote": "Rige.",
+    "lang": "de"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.3 leht 1: «General-Charte des privaten Gutes Kunda», R. A. Starck 1858, u 1:8500",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=225912",
+    "quote": "Riege",
+    "lang": "de"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Known to me only from the two 1858 maps. No photograph that names this building was found (the museum photo search was not finished - see manor.md)."
+ },
+ {
+  "name_et": "Kunda mõisa teine rehi (Riege) jõe paremal kaldal",
+  "name_en": "Second threshing barn ('Riege') on the right bank",
+  "other_names": [
+   "Riege (rechtes Ufer)"
+  ],
+  "kind": "manor",
+  "what": "A second building labelled 'Riege' on the 1858 General-Charte, on the right (east) bank of the river north-east of the bridge.",
+  "built": "before 1858",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "Not found.",
+  "location_text": "Right (east) bank of the Kunda river, north-east of the manor bridge (1858 General-Charte, sheet 2).",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked.",
+  "sources": [
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.3 leht 1: «General-Charte des privaten Gutes Kunda», R. A. Starck 1858, u 1:8500",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=225912",
+    "quote": "Riege",
+    "lang": "de"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Single map label. Whether it is the same building as the T-shaped right-bank building called 'Loomalaut' on the 1913 map is not known. No photograph that names this building was found (the museum photo search was not finished - see manor.md)."
+ },
+ {
+  "name_et": "Kunda mõisa küün (Scheune)",
+  "name_en": "Barn ('Scheune', later 'Küün') at Kunda manor",
+  "other_names": [
+   "Scheune",
+   "Küün"
+  ],
+  "kind": "manor",
+  "what": "Barn at the road fork north of the cattle yard: 'Scheune' on the 1858 atlas. The 1913 map shows a red building in about the same place with the later Estonian note 'Küün' (barn), and next to it a small building noted as a dwelling ('elumaja' - reading uncertain).",
+  "built": "before 1858",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "Not found.",
+  "location_text": "Linnuse küla, Viru-Nigula vald: the manor core on the left (west) bank of the Kunda river, south of the Kunda–Malla–Ojaküla road. North of the 'Viehburg', between it and the 'Rige', at the fork of the field roads (1858 atlas); on the 1913 map by the road north of the square stable yard.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked.",
+  "sources": [
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.2 leht 4: «Hand Atlas des privaten Gutes Kunda» (mõõtnud Ströhm, kaardistanud R. A. Starck 1858), tahvel «HOF KUNDA», 1:4200",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=288",
+    "quote": "Scheune.",
+    "lang": "de"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.3724.4.1612 leht 1: «Karte von dem ... Majoratgute Kunda», Chr. Brauer 1913 (mõõdetud 1909–1912; tükeldamiskava kinnitatud 18.12.1923), 1:8400, hilisemate eestikeelsete käsikirjaliste märkustega (maareformi aeg, 1920. aastad)",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=19479",
+    "quote": "Küün",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "That the 1858 'Scheune' and the 1913 'Küün' are the same building is my guess from position only. Another researcher (books.json) found that hay barns were burned at Kunda in autumn 1905; whether this barn was one of them is unknown. No photograph that names this building was found (the museum photo search was not finished - see manor.md)."
+ },
+ {
+  "name_et": "Kunda mõisa Herberge (teenijate- või töölistemaja)",
+  "name_en": "'Herberge' (lodging house for manor people) at Kunda manor",
+  "other_names": [
+   "HERBERGE"
+  ],
+  "kind": "manor",
+  "what": "Building labelled 'HERBERGE' on the 1858 atlas, south of the formal garden along the road. In Baltic German estate usage a Herberge was a dwelling for manor servants, labourers or officials.",
+  "built": "before 1858",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "Not found.",
+  "location_text": "Linnuse küla, Viru-Nigula vald: the manor core on the left (west) bank of the Kunda river, south of the Kunda–Malla–Ojaküla road. South of the grid-shaped garden, on the road that runs along the south side of the core (1858 atlas).",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked.",
+  "sources": [
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.2 leht 4: «Hand Atlas des privaten Gutes Kunda» (mõõtnud Ströhm, kaardistanud R. A. Starck 1858), tahvel «HOF KUNDA», 1:4200",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=288",
+    "quote": "HERBERGE.",
+    "lang": "de"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Single map label. Possibly one of the '11 workers' dwellings with 57 flats' of the manor that went to the settlement council in 1920 (found by another researcher, books.json) - not verified. No building called manager's house (valitsejamaja) was named in any source I opened. No photograph that names this building was found (the museum photo search was not finished - see manor.md)."
+ },
+ {
+  "name_et": "Kunda mõisa pruulikoda/viinaköök (Braukuche)",
+  "name_en": "Brew- and still-house ('Braukuche') of Kunda manor",
+  "other_names": [
+   "Braukuche",
+   "Brauküche"
+  ],
+  "kind": "manor",
+  "what": "Long building labelled 'Braukuche' (brewing/distilling kitchen) on the 1858 atlas, on the left bank near the bridge, with an orchard behind. It is the forerunner of the stone distillery of the later 19th century.",
+  "built": "before 1858",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "Probably replaced when the stone distillery was built (my inference).",
+  "location_text": "Linnuse küla, Viru-Nigula vald: the manor core on the left (west) bank of the Kunda river, south of the Kunda–Malla–Ojaküla road. Left bank close to the road bridge, next to the 'Ochsenstall' (1858 atlas).",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked.",
+  "sources": [
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.2 leht 4: «Hand Atlas des privaten Gutes Kunda» (mõõtnud Ströhm, kaardistanud R. A. Starck 1858), tahvel «HOF KUNDA», 1:4200",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=288",
+    "quote": "Braukuche.",
+    "lang": "de"
+   },
+   {
+    "cite": "Kultuuriministri käskkiri 16.04.2024 nr 72 «Kunda mõisa tööstushoonete kompleksi kultuurimälestiseks tunnistamine», Riigi Teataja III, 19.04.2024, 4",
+    "url": "https://www.riigiteataja.ee/akt/319042024004",
+    "quote": "Viinavabriku jõuallikaks oli algselt puuküttel töötav aurukatel, hiljem kasutati lisaks ka veejõudu.",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Single map label; the link to the later distillery is my inference. No photograph that names this building was found (the museum photo search was not finished - see manor.md)."
+ },
+ {
+  "name_et": "Kunda mõisa härjatall (Ochsenstall)",
+  "name_en": "Ox stable ('Ochsenstall') of Kunda manor",
+  "other_names": [
+   "Ochsenstall"
+  ],
+  "kind": "manor",
+  "what": "Long building labelled 'Ochsenstall' on the 1858 atlas, beside the 'Braukuche' on the left bank near the bridge. Oxen were commonly fattened on distillery slops, which explains the pairing.",
+  "built": "before 1858",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "Not found.",
+  "location_text": "Linnuse küla, Viru-Nigula vald: the manor core on the left (west) bank of the Kunda river, south of the Kunda–Malla–Ojaküla road. Left bank near the road bridge, beside the 'Braukuche' (1858 atlas).",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked.",
+  "sources": [
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.2 leht 4: «Hand Atlas des privaten Gutes Kunda» (mõõtnud Ströhm, kaardistanud R. A. Starck 1858), tahvel «HOF KUNDA», 1:4200",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=288",
+    "quote": "Ochsenstall.",
+    "lang": "de"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Single map label. No photograph that names this building was found (the museum photo search was not finished - see manor.md)."
+ },
+ {
+  "name_et": "Kunda mõisa «Fabrik» jõe paremal kaldal (1858)",
+  "name_en": "'Fabrik' on the right bank at Kunda manor (1858)",
+  "other_names": [
+   "Fabrik"
+  ],
+  "kind": "manor",
+  "what": "T-shaped building labelled 'Fabrik' on both 1858 maps, on the right (east) bank by the bridge, next to the smithy. What it made is not said. On the 1913 map a T-shaped building in about this place carries the later Estonian note 'Loomalaut' (cattle barn).",
+  "built": "before 1858",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "Not found.",
+  "location_text": "Right (east) bank of the Kunda river at the manor bridge, north side of the road (1858 atlas and General-Charte).",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked.",
+  "sources": [
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.2 leht 4: «Hand Atlas des privaten Gutes Kunda» (mõõtnud Ströhm, kaardistanud R. A. Starck 1858), tahvel «HOF KUNDA», 1:4200",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=288",
+    "quote": "Fabrik.",
+    "lang": "de"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.3 leht 1: «General-Charte des privaten Gutes Kunda», R. A. Starck 1858, u 1:8500",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=225912",
+    "quote": "Fabrik",
+    "lang": "de"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.3724.4.1612 leht 1: «Karte von dem ... Majoratgute Kunda», Chr. Brauer 1913 (mõõdetud 1909–1912; tükeldamiskava kinnitatud 18.12.1923), 1:8400, hilisemate eestikeelsete käsikirjaliste märkustega (maareformi aeg, 1920. aastad)",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=19479",
+    "quote": "Loomalaut",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Open question, my own thoughts only: it could be the works that stood at the old right-bank mill arm (the 1831 mill was wrecked in 1853), or the brickworks another researcher found for the early 1860s (books.json) - but 1858 is too early for that. Nothing I opened says. No photograph that names this building was found (the museum photo search was not finished - see manor.md)."
+ },
+ {
+  "name_et": "Kunda mõisa sepikoda (Schmiede)",
+  "name_en": "Smithy ('Schmiede') of Kunda manor",
+  "other_names": [
+   "Schmiede"
+  ],
+  "kind": "manor",
+  "what": "Two small buildings labelled 'Schmiede' on the 1858 maps, on the right bank by the bridge next to the 'Fabrik'.",
+  "built": "before 1858",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "Not found.",
+  "location_text": "Right (east) bank of the Kunda river at the manor bridge, beside the 'Fabrik' (1858 atlas and General-Charte).",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked.",
+  "sources": [
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.2 leht 4: «Hand Atlas des privaten Gutes Kunda» (mõõtnud Ströhm, kaardistanud R. A. Starck 1858), tahvel «HOF KUNDA», 1:4200",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=288",
+    "quote": "Schmiede.",
+    "lang": "de"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.3 leht 1: «General-Charte des privaten Gutes Kunda», R. A. Starck 1858, u 1:8500",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=225912",
+    "quote": "Schmiede",
+    "lang": "de"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Map labels only. No photograph that names this building was found (the museum photo search was not finished - see manor.md)."
+ },
+ {
+  "name_et": "Kunda mõisa loomalaut jõe paremal kaldal",
+  "name_en": "Cattle barn on the right bank at Kunda manor",
+  "other_names": [
+   "Loomalaut (1920s note on the 1913 map)"
+  ],
+  "kind": "manor",
+  "what": "Large T-shaped building on the right bank just below the bridge on the 1913 estate map, with the later Estonian note 'Loomalaut' (cattle barn).",
+  "built": "before 1913",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "Not found.",
+  "location_text": "Right (east) bank of the Kunda river opposite the mill group, parcel no. 65 of the 1923 parcelling plan drawn on the 1913 map.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked. This is the bank where the 2024 act places the 'old mill ruin' (cadastral unit Kuusemäe).",
+  "sources": [
+   {
+    "cite": "Rahvusarhiiv EAA.3724.4.1612 leht 1: «Karte von dem ... Majoratgute Kunda», Chr. Brauer 1913 (mõõdetud 1909–1912; tükeldamiskava kinnitatud 18.12.1923), 1:8400, hilisemate eestikeelsete käsikirjaliste märkustega (maareformi aeg, 1920. aastad)",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=19479",
+    "quote": "Loomalaut",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Single map note. May be the rebuilt 1858 'Fabrik' (same place, same T shape) - my reading. No photograph that names this building was found (the museum photo search was not finished - see manor.md)."
+ },
+ {
+  "name_et": "Kunda mõisa tuuleveski",
+  "name_en": "Windmill of Kunda manor",
+  "other_names": [
+   "Windmühle (map sign)"
+  ],
+  "kind": "manor",
+  "what": "A windmill sign with a small building north-west of the cattle yard on the 1858 General-Charte.",
+  "built": "before 1858",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "Not found.",
+  "location_text": "Linnuse küla, Viru-Nigula vald: the manor core on the left (west) bank of the Kunda river, south of the Kunda–Malla–Ojaküla road. North-west of the 'Viehburg', in the manor field (1858 General-Charte, sheet 2).",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked.",
+  "sources": [
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.3 leht 1: «General-Charte des privaten Gutes Kunda», R. A. Starck 1858, u 1:8500",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=225912",
+    "quote": "Viehburg",
+    "lang": "de"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "The map has only the conventional sign, no word; the quote is the nearest label. I read the sign myself on a zoomed image, so treat this as uncertain. Not on the 1913 map as far as I looked. No photograph that names this building was found (the museum photo search was not finished - see manor.md)."
+ },
+ {
+  "name_et": "Kunda mõisa park, tiigid ja väävliallikas (Schwefel Quelle)",
+  "name_en": "Kunda manor park with ponds and the 'sulphur spring'",
+  "other_names": [
+   "PARK",
+   "Schwefel Quelle",
+   "Kunda põlispuud (protected trees)"
+  ],
+  "kind": "manor",
+  "what": "Large landscape park between the house and the river. The 19th-century park plan shows winding paths, two rectangular ponds, a flagpole on a mound, footbridges to the river islands and a big square garden laid out in a grid with a small pavilion-like mark in the middle. The 1858 General-Charte marks a 'Schwefel Quelle' (sulphur spring) at the river bank in the park. The 1913 map still shows the paths, the ponds and the garden grid.",
+  "built": "first half of the 19th century or earlier (park plan dated by the archive to the first half of the 19th century)",
+  "fate": "abandoned",
+  "end": "",
+  "end_how": "Overgrown after the house burned; old trees are under nature protection.",
+  "location_text": "Linnuse küla, Viru-Nigula vald: the manor core on the left (west) bank of the Kunda river, south of the Kunda–Malla–Ojaküla road. Between the main house, the road and the river; the sulphur spring at the river bank.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Park trees protected as 'Kunda põlispuud' (KLO1200006). State of ponds, mound and spring not checked.",
+  "sources": [
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.2 leht 2: [Karte von dem zum Gute Kunda gehörigen Parke], 19. saj I pool, [1:1000]",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=289",
+    "quote": "[Karte von dem zum Gute Kunda gehörigen Parke]",
+    "lang": "de"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.2 leht 4: «Hand Atlas des privaten Gutes Kunda» (mõõtnud Ströhm, kaardistanud R. A. Starck 1858), tahvel «HOF KUNDA», 1:4200",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=288",
+    "quote": "PARK.",
+    "lang": "de"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.3 leht 1: «General-Charte des privaten Gutes Kunda», R. A. Starck 1858, u 1:8500",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=225912",
+    "quote": "Schwefel Quelle",
+    "lang": "de"
+   },
+   {
+    "cite": "Vikipeedia (et), artikkel «Kunda mõis» (loetud 31.12.2026)",
+    "url": "https://et.wikipedia.org/wiki/Kunda_m%C3%B5is",
+    "quote": "Hoonestuse liidab tervikuks suur vabakujunduslik park.",
+    "lang": "et"
+   },
+   {
+    "cite": "Kultuuriministri käskkiri 16.04.2024 nr 72 «Kunda mõisa tööstushoonete kompleksi kultuurimälestiseks tunnistamine», Riigi Teataja III, 19.04.2024, 4",
+    "url": "https://www.riigiteataja.ee/akt/319042024004",
+    "quote": "Mõisa katastriüksus asub kaitstavatel loodusobjektidel Kunda põlispuud (keskkonnaregistri kood KLO1200006) ja Kunda jõe hoiuala (KLO2000063)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "The park plan (EAA.1317.1.2 l.2, about 1:1000) is the most detailed drawing of the core but has no names on it. Greenhouses were asked about: no map label or text naming a greenhouse was found; the park plan shows a building with an inner court north of the garden and a row of small outbuildings whose use is unknown."
+ },
+ {
+  "name_et": "Kunda mõisa sillad üle Kunda jõe",
+  "name_en": "Bridges over the Kunda river at the manor",
+  "other_names": [
+   "mõisa maanteesild",
+   "jalgsillad Weski saarele"
+  ],
+  "kind": "manor",
+  "what": "The road from the manor to Kunda village crosses the river at the mill. The 19th-century park plan draws two wooden road bridges (the river ran in two arms here) and several footbridges to the islands; the 1858 General-Charte names the island 'Weski Saar' (Mill Island).",
+  "built": "before the mid-19th century",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "The right-hand river arm no longer exists (heritage act), so one of the two road bridges must have gone with it - my inference.",
+  "location_text": "On today's Kunda–Malla–Ojaküla road where it crosses the Kunda river at the manor mill.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "A road bridge is still there (the act speaks of the road and of both banks); the old wooden bridges and footbridges were not traced.",
+  "sources": [
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.2 leht 2: [Karte von dem zum Gute Kunda gehörigen Parke], 19. saj I pool, [1:1000]",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=289",
+    "quote": "[Karte von dem zum Gute Kunda gehörigen Parke]",
+    "lang": "de"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.3 leht 1: «General-Charte des privaten Gutes Kunda», R. A. Starck 1858, u 1:8500",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=225912",
+    "quote": "Weski Saar",
+    "lang": "de"
+   },
+   {
+    "cite": "Kultuuriministri käskkiri 16.04.2024 nr 72 «Kunda mõisa tööstushoonete kompleksi kultuurimälestiseks tunnistamine», Riigi Teataja III, 19.04.2024, 4",
+    "url": "https://www.riigiteataja.ee/akt/319042024004",
+    "quote": "1831. aastal ehitati mõisa juurde jõele (jõe parempoolsele harule, mida enam ei ole) vana asemel uus vesiveski",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Drawn, not named, on the maps. No photograph that names this building was found (the museum photo search was not finished - see manor.md)."
+ },
+ {
+  "name_et": "Kunda mõisa hoonerühm silla juures maantee idaküljel (1913)",
+  "name_en": "Group of long buildings east of the road by the bridge (1913 map)",
+  "other_names": [],
+  "kind": "manor",
+  "what": "Three or four long parallel buildings in a comb-like group on the left bank, east of the road just south of the bridge, on the 1913 estate map. No name is written on them. They stand where the 1858 atlas has the 'Braukuche' and 'Ochsenstall'.",
+  "built": "before 1913",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "Not found.",
+  "location_text": "Linnuse küla, Viru-Nigula vald: the manor core on the left (west) bank of the Kunda river, south of the Kunda–Malla–Ojaküla road. East of the road, immediately south of the river bridge, parcel no. 4/13 area of the 1923 parcelling plan on the 1913 map.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked.",
+  "sources": [
+   {
+    "cite": "Rahvusarhiiv EAA.3724.4.1612 leht 1: «Karte von dem ... Majoratgute Kunda», Chr. Brauer 1913 (mõõdetud 1909–1912; tükeldamiskava kinnitatud 18.12.1923), 1:8400, hilisemate eestikeelsete käsikirjaliste märkustega (maareformi aeg, 1920. aastad)",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=19479",
+    "quote": "A. DER HOF KUNDA.",
+    "lang": "de"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Unnamed on the map; listed so that the map-maker knows buildings stood here. Could be stables, labourers' houses or stores. No photograph that names this building was found (the museum photo search was not finished - see manor.md)."
+ },
+ {
+  "name_et": "Kunda mõisa meierei",
+  "name_en": "Dairy of Kunda manor",
+  "other_names": [
+   "meierei"
+  ],
+  "kind": "manor",
+  "what": "A dairy, said by et.wikipedia to be one of the limestone 'Tudor-style' buildings the Girard de Soucantons put up in the 1870s–1880s together with the distillery and the mill.",
+  "built": "1870s–1880s (et.wikipedia)",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "Not found.",
+  "location_text": "Kunda manor, Linnuse küla; which building it was is not said.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Unknown. The 2024 heritage act lists mill, distillery, threshing barn and hydro station but no dairy.",
+  "sources": [
+   {
+    "cite": "Vikipeedia (et), artikkel «Kunda mõis» (loetud 31.12.2026)",
+    "url": "https://et.wikipedia.org/wiki/Kunda_m%C3%B5is",
+    "quote": "1870.–1880. aastatel rajati Girard de Soucantonide poolt võimsad, jõuliselt liigendatud paekivist seinte ja tuudordekooriga […] hooned: viinavabriku, vesiveski ja meierei.",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Only this one mention. The act's fuller list does not have a dairy, so either the dairy is one of the lost outbuildings or Wikipedia means the building the act calls the threshing barn. Unresolved. No photograph that names this building was found (the museum photo search was not finished - see manor.md)."
+ },
+ {
+  "name_et": "Rannamõisa karjamõis (Hoflage Strandhof)",
+  "name_en": "Rannamõisa (Strandhof) cattle manor of Kunda",
+  "other_names": [
+   "Strandhof",
+   "Strandhoff",
+   "Hoflage Strandhof",
+   "Rannamõis",
+   "Rannaküla karjamõis (1840 deed)"
+  ],
+  "kind": "manor",
+  "what": "Outlying farm (karjamõis) of Kunda manor north-north-west of the manor core, on the way to the coast. Named with Kaliküla as one of the manor's two cattle manors in the pledge deed of 1814. The 1913 map draws a square yard building with smaller buildings and a later Estonian note 'Rannamõis'.",
+  "built": "before 1814",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "Not found by me.",
+  "location_text": "West of the Kunda river, between the manor core and the cement factory, beside the road running north from the manor (1858 General-Charte 'Hoflage STRANDHOF'; 1913 map 'Rannamõis'). Atlas plate: EAA.1317.1.1 l.15 'Strandhoff. Kolga mets. Taf: No 2' (not viewed).",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked.",
+  "sources": [
+   {
+    "cite": "Rahvusarhiiv, Kinnistute register: Kunda mõis, kinnistu nr 65 (Rakvere-Paide kinnistusamet, Mõisad)",
+    "url": "https://www.ra.ee/apps/kinnistud/index.php/et/kinnistud/view?id=7799",
+    "quote": "Rüütelkonnasekretär Peter Jakob von Schwengelm pandib Kunda mõisa Peterburgi kaupmehele Johann Valentin Schnackenburgile koos karjamõisatega Rannamõisa ja Kaliküla, ilma inventarita 10 aastaks alates 25.04.1814.",
+    "lang": "et"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.3 leht 1: «General-Charte des privaten Gutes Kunda», R. A. Starck 1858, u 1:8500",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=225912",
+    "quote": "Hoflage STRANDHOF",
+    "lang": "de"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.3724.4.1612 leht 1: «Karte von dem ... Majoratgute Kunda», Chr. Brauer 1913 (mõõdetud 1909–1912; tükeldamiskava kinnitatud 18.12.1923), 1:8400, hilisemate eestikeelsete käsikirjaliste märkustega (maareformi aeg, 1920. aastad)",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=19479",
+    "quote": "Rannamõis",
+    "lang": "et"
+   },
+   {
+    "cite": "Rahvusarhiiv ERA.T-3.24.1657 leht 1: «Kunda mõisa maa-ala situatsiooni plaan», 1923, 1:16800",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=110264",
+    "quote": "Rannamõis",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "Another researcher (books.json) found a 1968 book that calls a former manor stable turned into flats 'the so-called Rannamõis', unfit to live in by the late 1950s; whether that is this farmstead is for the merge to decide. The second cattle manor, Kaliküla (Hoflage Kalliküll, plate EAA.1317.1.1 l.12), lies outside the 4 km area. No photograph was found; photo archives were not searched for this item."
+ },
+ {
+  "name_et": "Lontova poolmõis (Blücher)",
+  "name_en": "Lontova half-manor (Blücher)",
+  "other_names": [
+   "Blücher",
+   "Blüchern",
+   "BLUECHER",
+   "maakoht Blücher"
+  ],
+  "kind": "manor",
+  "what": "Small estate at the mouth of the Kunda river that belonged to Kunda manor: first Lontova village, later a half-manor called Blücher in German. In 1840 it was sold to Johann Karl Girard de Soucanton as a separate deed, one day before the Kunda pledge. On the 1913 map 'Blüchern' is left white, i.e. it was not part of the entailed Kunda estate then.",
+  "built": "village older; called Blücher by the early 19th century (lease of 1806 mentioned in the 1840 deed)",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "Not researched here (port/town thread).",
+  "location_text": "At the mouth of the Kunda river (Lontova), on the coast road; 1858 General-Charte 'BLUECHER', 1913 map 'Blüchern'.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "See registers.json (another researcher): 'Lontova poolmõis' is listed there as standing-altered with a register point.",
+  "sources": [
+   {
+    "cite": "Eesti kohanimeraamat (EKI/Võru Instituut, veebiväljaanne), märksõna «Kunda 2»",
+    "url": "https://www.eki.ee/dict/knr/index.cgi?Q=Kunda&F=M&C06=et",
+    "quote": "Kunda mõisale kuulus Kunda jõe suudmes Lontova küla, hilisem poolmõis (sks Blücher).",
+    "lang": "et"
+   },
+   {
+    "cite": "Eesti kohanimeraamat (EKI/Võru Instituut, veebiväljaanne), märksõna «Kunda 2»",
+    "url": "https://www.eki.ee/dict/knr/index.cgi?Q=Kunda&F=M&C06=et",
+    "quote": "On arvatud, et Lontova nimi tuleneb kunagise võõrastemaja London nimest.",
+    "lang": "et"
+   },
+   {
+    "cite": "Rahvusarhiiv, Kinnistute register: Kunda mõis, kinnistu nr 65 (Rakvere-Paide kinnistusamet, Mõisad)",
+    "url": "https://www.ra.ee/apps/kinnistud/index.php/et/kinnistud/view?id=7799",
+    "quote": "Kunda mõisa külge kuuluva maakoha Blücher",
+    "lang": "et"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.3 leht 1: «General-Charte des privaten Gutes Kunda», R. A. Starck 1858, u 1:8500",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=225912",
+    "quote": "BLUECHER",
+    "lang": "de"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.3724.4.1612 leht 1: «Karte von dem ... Majoratgute Kunda», Chr. Brauer 1913 (mõõdetud 1909–1912; tükeldamiskava kinnitatud 18.12.1923), 1:8400, hilisemate eestikeelsete käsikirjaliste märkustega (maareformi aeg, 1920. aastad)",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=19479",
+    "quote": "Blüchern",
+    "lang": "de"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "Short entry only. HANDOFF: lies in the town/port area covered by other researchers; listed here because it stood on manor land and is named on the manor's own map. The place-name dictionary also records the idea that the name Lontova comes from a former inn called 'London' - an inn lead for the port thread."
+ },
+ {
+  "name_et": "Kunda mõisa telliselööja koht (Ziegler) ja saviaugud jõesuudme lähedal",
+  "name_en": "Brick-maker's place ('Ziegler') with clay pits near the river mouth",
+  "other_names": [
+   "N: 32. Ziegler",
+   "Ziegelei (?)",
+   "mõisa tellisetehas (?)",
+   "Lehmgruben"
+  ],
+  "kind": "industry",
+  "what": "Plot no. 32 'Ziegler' (brick-maker) on the 1913 estate map, with a large and several small buildings and, around it, the irregular yellow patches that the map's legend calls 'Lehmgruben' (clay pits). This is the only place on the estate map where a brick-maker is named.",
+  "built": "before 1913",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "Not found.",
+  "location_text": "As drawn on the 1913 estate map: on the left (west) side of the lower Kunda river near its mouth, north of the cement-factory land and beside the road to the port (today inside Kunda town). Exact present-day address not worked out - compare with a modern map. Plot N 32 lies west of plot N 31 'Fischer' and north-west of the 'Kirschbude'.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked.",
+  "sources": [
+   {
+    "cite": "Rahvusarhiiv EAA.3724.4.1612 leht 1: «Karte von dem ... Majoratgute Kunda», Chr. Brauer 1913 (mõõdetud 1909–1912; tükeldamiskava kinnitatud 18.12.1923), 1:8400, hilisemate eestikeelsete käsikirjaliste märkustega (maareformi aeg, 1920. aastad)",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=19479",
+    "quote": "N: 32. Ziegler.",
+    "lang": "de"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.3724.4.1612 leht 1: «Karte von dem ... Majoratgute Kunda», Chr. Brauer 1913 (mõõdetud 1909–1912; tükeldamiskava kinnitatud 18.12.1923), 1:8400, hilisemate eestikeelsete käsikirjaliste märkustega (maareformi aeg, 1920. aastad)",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=19479",
+    "quote": "Lehmgruben",
+    "lang": "de"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "My reading: 'Ziegler' here is a trade (brick- or tile-maker), not a surname, because the neighbouring plots are named the same way ('Fischer', 'Kirschbude', 'Cholerahospital'). Another researcher (books.json) found that a modern brickworks was built 'at Kunda manor' in the early 1860s; this plot may be its site, but nothing I opened ties the two together. Lime kilns were asked about: I found no lime kiln named on the maps I viewed. No photograph was found; photo archives were not searched for this item. HANDOFF: lies in the town/port area covered by other researchers; listed here because it stood on manor land and is named on the manor's own map."
+ },
+ {
+  "name_et": "Kõrts Kunda jõe alamjooksul (1913. a kaardil)",
+  "name_en": "Inn ('kõrts') on the lower Kunda river (1913 map)",
+  "other_names": [
+   "kõrts",
+   "Krug"
+  ],
+  "kind": "other",
+  "what": "A plot with buildings by the river marked with the later Estonian note 'kõrts' (inn) on the 1913 estate map, close to the 'Kirschbude'.",
+  "built": "before 1913",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "Not found by me.",
+  "location_text": "As drawn on the 1913 estate map: on the left (west) side of the lower Kunda river near its mouth, north of the cement-factory land and beside the road to the port (today inside Kunda town). Exact present-day address not worked out - compare with a modern map. North-east of the 'Kirschbude', nearest of the group to the river.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked. registers.json (another researcher) has a deleted register record 'kõrtsihoone, Kunda linn, Sadama tee 6' - possibly this inn; not verified.",
+  "sources": [
+   {
+    "cite": "Rahvusarhiiv EAA.3724.4.1612 leht 1: «Karte von dem ... Majoratgute Kunda», Chr. Brauer 1913 (mõõdetud 1909–1912; tükeldamiskava kinnitatud 18.12.1923), 1:8400, hilisemate eestikeelsete käsikirjaliste märkustega (maareformi aeg, 1920. aastad)",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=19479",
+    "quote": "kõrts",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "The word before 'kõrts' on the map is hard to read. No inn at the manor core itself is named on the 1858 atlas or the 1913 map. Other inn leads: the place-name dictionary has an inn 'Arrokül' (Aruküla) in 1871 and the supposed inn 'London' at Lontova. No photograph was found; photo archives were not searched for this item. HANDOFF: lies in the town/port area covered by other researchers; listed here because it stood on manor land and is named on the manor's own map."
+ },
+ {
+  "name_et": "Kabel (Kapelle) Kunda jõe alamjooksul (1913. a kaardil)",
+  "name_en": "Chapel ('Kapelle') on the lower Kunda river (1913 map)",
+  "other_names": [
+   "Kapelle"
+  ],
+  "kind": "church",
+  "what": "A small building in its own fenced plot marked 'Kapelle' on the 1913 estate map, at the edge of the river bank (the map colours pine wood around it), south-east of the 'Kirschbude'. What kind of chapel it was (burial chapel, Orthodox or Lutheran prayer chapel) is not said on the map.",
+  "built": "before 1913",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "Not found.",
+  "location_text": "As drawn on the 1913 estate map: on the left (west) side of the lower Kunda river near its mouth, north of the cement-factory land and beside the road to the port (today inside Kunda town). Exact present-day address not worked out - compare with a modern map. Between the 'Kirschbude' (N 36) and the 'Cholerahospital' (N 35), at the edge of the river bank.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked.",
+  "sources": [
+   {
+    "cite": "Rahvusarhiiv EAA.3724.4.1612 leht 1: «Karte von dem ... Majoratgute Kunda», Chr. Brauer 1913 (mõõdetud 1909–1912; tükeldamiskava kinnitatud 18.12.1923), 1:8400, hilisemate eestikeelsete käsikirjaliste märkustega (maareformi aeg, 1920. aastad)",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=19479",
+    "quote": "Kapelle",
+    "lang": "de"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.3724.4.1612 leht 1: «Karte von dem ... Majoratgute Kunda», Chr. Brauer 1913 (mõõdetud 1909–1912; tükeldamiskava kinnitatud 18.12.1923), 1:8400, hilisemate eestikeelsete käsikirjaliste märkustega (maareformi aeg, 1920. aastad)",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=19479",
+    "quote": "Kirchhof",
+    "lang": "de"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "THE GIRARD DE SOUCANTON CHAPEL AND BURIAL GROUND - NOT FOUND. I searched the web for the family's chapel or burial place at Kunda and found nothing, and none of mois.ee, et.wikipedia, the estate register or the heritage act mentions one. This 'Kapelle' is the only chapel I saw on the manor's maps; I cannot say it was the family's. The 1913 legend has a sign for 'Kirchhof' (graveyard, rows of crosses); I did not find that sign near the manor core on the parts of the map I zoomed, but I did not scan the whole map. Burial places of earlier owners: nothing found. Separate lead: the field name Kabeliväli south-west of the manor (see that entry). No photograph was found; photo archives were not searched for this item. HANDOFF: lies in the town/port area covered by other researchers; listed here because it stood on manor land and is named on the manor's own map."
+ },
+ {
+  "name_et": "Koolerahaigla (Cholerahospital) Kunda jõe alamjooksul",
+  "name_en": "Cholera hospital on the lower Kunda river (1913 map)",
+  "other_names": [
+   "N: 35 Cholerahospital"
+  ],
+  "kind": "civic",
+  "what": "Plot no. 35 'Cholerahospital' with one small building on the 1913 estate map - an isolation hospital for cholera cases on manor land near the port and factory.",
+  "built": "before 1913",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "Not found.",
+  "location_text": "As drawn on the 1913 estate map: on the left (west) side of the lower Kunda river near its mouth, north of the cement-factory land and beside the road to the port (today inside Kunda town). Exact present-day address not worked out - compare with a modern map. South of the 'Kapelle', beside the road.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked.",
+  "sources": [
+   {
+    "cite": "Rahvusarhiiv EAA.3724.4.1612 leht 1: «Karte von dem ... Majoratgute Kunda», Chr. Brauer 1913 (mõõdetud 1909–1912; tükeldamiskava kinnitatud 18.12.1923), 1:8400, hilisemate eestikeelsete käsikirjaliste märkustega (maareformi aeg, 1920. aastad)",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=19479",
+    "quote": "N: 35 Cholerahospital",
+    "lang": "de"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Known to me only from this map label. No photograph was found; photo archives were not searched for this item. HANDOFF: lies in the town/port area covered by other researchers; listed here because it stood on manor land and is named on the manor's own map."
+ },
+ {
+  "name_et": "Viinamonopoli pood (Branntwein-Monopolbude)",
+  "name_en": "State spirits monopoly shop ('Branntwein-Monopolbude')",
+  "other_names": [
+   "N 34 Branntwein-Monopolbude",
+   "kroonu viinapood"
+  ],
+  "kind": "civic",
+  "what": "Plot no. 34 'Branntwein-Monopolbude' with a group of small buildings and gardens on the 1913 estate map: the shop of the Russian state spirits monopoly (introduced in Estland in 1900).",
+  "built": "between 1900 and 1913 (my inference from the monopoly's dates)",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "Not found.",
+  "location_text": "As drawn on the 1913 estate map: on the left (west) side of the lower Kunda river near its mouth, north of the cement-factory land and beside the road to the port (today inside Kunda town). Exact present-day address not worked out - compare with a modern map. The southernmost plot of the group, at a road fork next to the cement-factory land.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked.",
+  "sources": [
+   {
+    "cite": "Rahvusarhiiv EAA.3724.4.1612 leht 1: «Karte von dem ... Majoratgute Kunda», Chr. Brauer 1913 (mõõdetud 1909–1912; tükeldamiskava kinnitatud 18.12.1923), 1:8400, hilisemate eestikeelsete käsikirjaliste märkustega (maareformi aeg, 1920. aastad)",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=19479",
+    "quote": "N 34 Branntwein-Monopolbude",
+    "lang": "de"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Known to me only from this map label. No photograph was found; photo archives were not searched for this item. HANDOFF: lies in the town/port area covered by other researchers; listed here because it stood on manor land and is named on the manor's own map."
+ },
+ {
+  "name_et": "Kirschi pood (Kirschbude)",
+  "name_en": "Kirsch's shop ('Kirschbude')",
+  "other_names": [
+   "N. 36. Kirschbude",
+   "Handelshaus P. J. Kirsch, Kunda"
+  ],
+  "kind": "civic",
+  "what": "Plot no. 36 'Kirschbude' with several buildings and a garden on the 1913 estate map - the shop of the trading house P. J. Kirsch, which also published a 1916 postcard of the manor.",
+  "built": "before 1913",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "Not found.",
+  "location_text": "As drawn on the 1913 estate map: on the left (west) side of the lower Kunda river near its mouth, north of the cement-factory land and beside the road to the port (today inside Kunda town). Exact present-day address not worked out - compare with a modern map. In the middle of the group, north-west of the 'Kapelle'. Next to it plot N 37 with a hard-to-read Estonian note (perhaps '... saun').",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked.",
+  "sources": [
+   {
+    "cite": "Rahvusarhiiv EAA.3724.4.1612 leht 1: «Karte von dem ... Majoratgute Kunda», Chr. Brauer 1913 (mõõdetud 1909–1912; tükeldamiskava kinnitatud 18.12.1923), 1:8400, hilisemate eestikeelsete käsikirjaliste märkustega (maareformi aeg, 1920. aastad)",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=19479",
+    "quote": "N. 36. Kirschbude",
+    "lang": "de"
+   },
+   {
+    "cite": "Virumaa Muuseumid, RM F 641:80: postkaart «Kunda mõis» (MUIS)",
+    "url": "https://www.muis.ee/museaalView/1745864",
+    "quote": "Verlag: Handelshaus P.J. Kirsch, Kunda",
+    "lang": "de"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "That 'Kirschbude' means the shop of the firm P. J. Kirsch is my inference from the postcard imprint. No photograph was found; photo archives were not searched for this item. HANDOFF: lies in the town/port area covered by other researchers; listed here because it stood on manor land and is named on the manor's own map."
+ },
+ {
+  "name_et": "Kalurikoht (Fischer) Kunda jõe suudme lähedal",
+  "name_en": "Fisherman's place ('Fischer') near the river mouth",
+  "other_names": [
+   "N 31 Fischer"
+  ],
+  "kind": "farm",
+  "what": "Plot no. 31 'Fischer' (fisherman) on the 1913 estate map, a small ring-fenced field by the road with buildings beside it.",
+  "built": "before 1913",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "Not found.",
+  "location_text": "As drawn on the 1913 estate map: on the left (west) side of the lower Kunda river near its mouth, north of the cement-factory land and beside the road to the port (today inside Kunda town). Exact present-day address not worked out - compare with a modern map. The northernmost plot of the group, east of the 'Ziegler' plot.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked.",
+  "sources": [
+   {
+    "cite": "Rahvusarhiiv EAA.3724.4.1612 leht 1: «Karte von dem ... Majoratgute Kunda», Chr. Brauer 1913 (mõõdetud 1909–1912; tükeldamiskava kinnitatud 18.12.1923), 1:8400, hilisemate eestikeelsete käsikirjaliste märkustega (maareformi aeg, 1920. aastad)",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=19479",
+    "quote": "N 31 Fischer",
+    "lang": "de"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Map label only. No photograph was found; photo archives were not searched for this item. HANDOFF: lies in the town/port area covered by other researchers; listed here because it stood on manor land and is named on the manor's own map."
+ },
+ {
+  "name_et": "Lähta küla (Lächtall)",
+  "name_en": "Lähta village (Lächtall)",
+  "other_names": [
+   "Lähta",
+   "Lehta",
+   "Лехта",
+   "Lächtall",
+   "Lehtal."
+  ],
+  "kind": "farm",
+  "what": "Village on Kunda manor land west of the cement works. The 1913 map draws it as a dense row of small houses labelled 'Lächtall'; the place-name dictionary says the town's new quarter (Uuslinn) now stands on its site.",
+  "built": "unknown; on maps c. 1900 and 1913",
+  "fate": "built-over",
+  "end": "20th century",
+  "end_how": "Built over by the Uuslinn part of Kunda town (place-name dictionary).",
+  "location_text": "West of the old cement works, on the site of today's Uuslinn quarter of Kunda town; on the 1913 map west of the white 'Zementfabrik' block.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked; the name does not survive as a village.",
+  "sources": [
+   {
+    "cite": "Eesti kohanimeraamat (EKI/Võru Instituut, veebiväljaanne), märksõna «Kunda 2»",
+    "url": "https://www.eki.ee/dict/knr/index.cgi?Q=Kunda&F=M&C06=et",
+    "quote": "Uuslinna kohal oli varem Lähta küla (u 1900 Лехта).",
+    "lang": "et"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.3724.4.1612 leht 1: «Karte von dem ... Majoratgute Kunda», Chr. Brauer 1913 (mõõdetud 1909–1912; tükeldamiskava kinnitatud 18.12.1923), 1:8400, hilisemate eestikeelsete käsikirjaliste märkustega (maareformi aeg, 1920. aastad)",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=19479",
+    "quote": "Lächtall.",
+    "lang": "de"
+   },
+   {
+    "cite": "Rahvusarhiiv ERA.T-3.24.1657 leht 1: «Kunda mõisa maa-ala situatsiooni plaan», 1923, 1:16800",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=110264",
+    "quote": "Lehtal.",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "The 1913 map shows the houses one by one (not zoomed by me). HANDOFF: lies in the town/port area covered by other researchers; listed here because it stood on manor land and is named on the manor's own map."
+ },
+ {
+  "name_et": "Maageranna (Magerand) metsavahikoht",
+  "name_en": "Magerand forester's place",
+  "other_names": [
+   "Maageranna",
+   "Mageranna",
+   "Mäggerand (1796)",
+   "Magerand"
+  ],
+  "kind": "farm",
+  "what": "Former forester's place of Kunda manor west of Lontova, later a factory settlement. The manor atlas has its own plate 'Magerand. No 4'.",
+  "built": "named 1796",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "Not researched.",
+  "location_text": "West of Lontova on the coast (place-name dictionary); 1858 General-Charte 'Magerand'; atlas plate EAA.1317.1.1 l.4 (not viewed).",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked.",
+  "sources": [
+   {
+    "cite": "Eesti kohanimeraamat (EKI/Võru Instituut, veebiväljaanne), märksõna «Kunda 2»",
+    "url": "https://www.eki.ee/dict/knr/index.cgi?Q=Kunda&F=M&C06=et",
+    "quote": "Lontovast läänes on Maageranna, ka Mageranna (1796 Mäggerand, 1913 Magerand), endine metsavahikoht ja vabrikuasula.",
+    "lang": "et"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.3 leht 1: «General-Charte des privaten Gutes Kunda», R. A. Starck 1858, u 1:8500",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=225912",
+    "quote": "Magerand",
+    "lang": "de"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Short entry; atlas plate not viewed. HANDOFF: lies in the town/port area covered by other researchers; listed here because it stood on manor land and is named on the manor's own map."
+ },
+ {
+  "name_et": "Raudkatku (Raudkatko) talukoht",
+  "name_en": "Raudkatko farmstead",
+  "other_names": [
+   "Raudkatko",
+   "Rautkatko",
+   "Gesinde Raudkatko",
+   "Raudkatku"
+  ],
+  "kind": "farm",
+  "what": "A single farmstead (Gesinde) of Kunda manor in the forest north of Kunda village and east of Hiiemägi. The manor atlas draws its buildings and fields and has a separate sheet 'Feldern nebst dem Gesinde Raudkatko'. On the 1913 map 'Raudkatko' (plot no. 59) has several buildings and a pit or pond beside it.",
+  "built": "before 1858",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "Not found.",
+  "location_text": "North-east of Hiiemägi, between the cement-factory land and Kunda village, on the border with Malla (atlas plate 'Dorf Kunda'; 1913 map plot 59).",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked.",
+  "sources": [
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.1 leht 9: [Karte von dem zu dem Gut Kunda gehörigen Laendereien. Dorf Kunda. Taf: No 10], 19. saj II pool, 1:4200 (Kunda mõisa atlase tahvel)",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=267073",
+    "quote": "RAUDKATKO METS",
+    "lang": "de"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.3 leht 1: «General-Charte des privaten Gutes Kunda», R. A. Starck 1858, u 1:8500",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=225912",
+    "quote": "Rautkatko",
+    "lang": "de"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.3724.4.1612 leht 1: «Karte von dem ... Majoratgute Kunda», Chr. Brauer 1913 (mõõdetud 1909–1912; tükeldamiskava kinnitatud 18.12.1923), 1:8400, hilisemate eestikeelsete käsikirjaliste märkustega (maareformi aeg, 1920. aastad)",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=19479",
+    "quote": "Raudkatko",
+    "lang": "de"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.1 leht 11: [Karte von dem zu dem Gut Kunda gehörigen Feldern nebst dem Gesinde Raudkatko], 19. saj II pool, [1:4200]",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=268",
+    "quote": "Feldern nebst dem Gesinde Raudkatko",
+    "lang": "de"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Another researcher (books.json) notes a house at Raudkatku that was under state protection in 1977 (childhood home of Alice Tisler). Sheet EAA.1317.1.1 l.11 not viewed. No photograph was found; photo archives were not searched for this item."
+ },
+ {
+  "name_et": "Metliko (Mätliko) koht jõe paremal kaldal",
+  "name_en": "Metliko (Mätliko) place on the right bank",
+  "other_names": [
+   "METLIKO",
+   "No 1. Mätliko"
+  ],
+  "kind": "farm",
+  "what": "Fields called 'Metliko' on the right bank opposite the manor in 1858; on the 1913 map a small holding 'No 1. Mätliko' with a house and a second building stands there, on the road from the manor bridge towards Kunda village.",
+  "built": "holding with buildings by 1913",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "Not found.",
+  "location_text": "Right (east) bank of the Kunda river, a few hundred metres east of the manor bridge, south side of the road (1913 map).",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked.",
+  "sources": [
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.2 leht 4: «Hand Atlas des privaten Gutes Kunda» (mõõtnud Ströhm, kaardistanud R. A. Starck 1858), tahvel «HOF KUNDA», 1:4200",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=288",
+    "quote": "METLIKO",
+    "lang": "de"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.3724.4.1612 leht 1: «Karte von dem ... Majoratgute Kunda», Chr. Brauer 1913 (mõõdetud 1909–1912; tükeldamiskava kinnitatud 18.12.1923), 1:8400, hilisemate eestikeelsete käsikirjaliste märkustega (maareformi aeg, 1920. aastad)",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=19479",
+    "quote": "No 1. Mätliko.",
+    "lang": "de"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Map labels only. No photograph was found; photo archives were not searched for this item."
+ },
+ {
+  "name_et": "Turbaküün (Torf Scheune) Kunda mõisa soos",
+  "name_en": "Peat barn ('Torf Scheune') in the manor's bog",
+  "other_names": [
+   "Torf Scheune"
+  ],
+  "kind": "manor",
+  "what": "A barn for dried peat drawn and named in a bog on the 1858 General-Charte.",
+  "built": "before 1858",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "Not found.",
+  "location_text": "In a bog on sheet 2 of the 1858 General-Charte (near the lower left of that sheet image). I did not work out where this is on the ground; it may lie outside the 4 km area.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked.",
+  "sources": [
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.3 leht 1: «General-Charte des privaten Gutes Kunda», R. A. Starck 1858, u 1:8500",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=225912",
+    "quote": "Torf Scheune",
+    "lang": "de"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Seen by chance in a mis-aimed map crop; position on the ground not established. No photograph was found; photo archives were not searched for this item."
+ },
+ {
+  "name_et": "Savi-, mergli-, liiva- ja turbavõtukohad Kunda mõisa maal (1913. a kaardi leppemärgid)",
+  "name_en": "Clay, marl, sand and peat diggings on Kunda manor land (signs on the 1913 map)",
+  "other_names": [
+   "Lehmgruben",
+   "Mergelstich",
+   "Sandgruben",
+   "Torfstich",
+   "Fliesbruch"
+  ],
+  "kind": "industry",
+  "what": "The legend of the 1913 estate map has separate signs for clay pits, marl diggings, sand pits, peat cuttings and limestone quarry. Seen on the map by me: clay pits round the brick-maker's plot near the river mouth; a sand pit at the south end of Hiiemägi ('Jemäggi', reserve land no. 60b); and, in the low ground east of the manor between the river and Kunda village (plots 15a, 17, 63, 43), water-filled pits and cutting patterns that by the legend are marl or peat diggings.",
+  "built": "19th–early 20th century",
+  "fate": "abandoned",
+  "end": "",
+  "end_how": "Not researched.",
+  "location_text": "Three places on the 1913 map: (1) by plot N 32 'Ziegler' near the river mouth; (2) south end of Hiiemägi; (3) the flat ground east of the manor core across the river, towards Lammasmägi and Kunda village.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked.",
+  "sources": [
+   {
+    "cite": "Rahvusarhiiv EAA.3724.4.1612 leht 1: «Karte von dem ... Majoratgute Kunda», Chr. Brauer 1913 (mõõdetud 1909–1912; tükeldamiskava kinnitatud 18.12.1923), 1:8400, hilisemate eestikeelsete käsikirjaliste märkustega (maareformi aeg, 1920. aastad)",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=19479",
+    "quote": "Lehmgruben",
+    "lang": "de"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.3724.4.1612 leht 1: «Karte von dem ... Majoratgute Kunda», Chr. Brauer 1913 (mõõdetud 1909–1912; tükeldamiskava kinnitatud 18.12.1923), 1:8400, hilisemate eestikeelsete käsikirjaliste märkustega (maareformi aeg, 1920. aastad)",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=19479",
+    "quote": "Mergelstich",
+    "lang": "de"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.3724.4.1612 leht 1: «Karte von dem ... Majoratgute Kunda», Chr. Brauer 1913 (mõõdetud 1909–1912; tükeldamiskava kinnitatud 18.12.1923), 1:8400, hilisemate eestikeelsete käsikirjaliste märkustega (maareformi aeg, 1920. aastad)",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=19479",
+    "quote": "Sandgruben",
+    "lang": "de"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.3724.4.1612 leht 1: «Karte von dem ... Majoratgute Kunda», Chr. Brauer 1913 (mõõdetud 1909–1912; tükeldamiskava kinnitatud 18.12.1923), 1:8400, hilisemate eestikeelsete käsikirjaliste märkustega (maareformi aeg, 1920. aastad)",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=19479",
+    "quote": "Torfstich",
+    "lang": "de"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.3724.4.1612 leht 1: «Karte von dem ... Majoratgute Kunda», Chr. Brauer 1913 (mõõdetud 1909–1912; tükeldamiskava kinnitatud 18.12.1923), 1:8400, hilisemate eestikeelsete käsikirjaliste märkustega (maareformi aeg, 1920. aastad)",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=19479",
+    "quote": "Jemäggi.",
+    "lang": "de"
+   },
+   {
+    "cite": "Rahvusarhiiv ERA.T-3.24.1657 leht 1: «Kunda mõisa maa-ala situatsiooni plaan», 1923, 1:16800",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=110264",
+    "quote": "Malla paemurd",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Which of the east-bank patterns is marl and which is peat I could not tell from the zoom I had - treat as a lead. The 1923 situation plan names the limestone quarries 'Malla paemurd' and 'Aro paemurd' (cement thread). et.wikipedia says gravel digging before the war and in the Soviet period destroyed about a fifth of Hiiemägi (see that entry)."
+ },
+ {
+  "name_et": "Kunda küla (vana küla, atlase tahvlil 22 talukohta)",
+  "name_en": "Kunda village (the old village; 22 farm plots on the manor atlas)",
+  "other_names": [
+   "Dorf Kunda",
+   "Gundas (1241)",
+   "Cundis",
+   "Kundes",
+   "Kunda-küla"
+  ],
+  "kind": "farm",
+  "what": "The village that gave the manor its name, east of the river about 2 km from the manor core. Named in the Danish census book as a 15-ploughland village; vassals 'de Cundis / de Kundes' are named in 1287 and 1325. The manor atlas plate 'Dorf KUNDA' draws the village as one street with farmsteads on both sides, each house and yard drawn and numbered 1 to 22. Finds of an ancient settlement were made in the field at the corner of the manor's garden, which et.wikipedia takes as the 13th-century village site.",
+  "built": "first mentioned 1241 (place-name dictionary) or 1242 (et.wikipedia)",
+  "fate": "standing-altered",
+  "end": "",
+  "end_how": "Still a village; the old farm row has not been compared with today's houses.",
+  "location_text": "Kunda küla, Viru-Nigula vald, east of the Kunda river and of Hiiemägi; on the atlas plate the village street runs north–south with the 'Dorfs Feld' to the east and manor fields to the west.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Village exists. Which of the 22 farmsteads of the atlas survive was not checked.",
+  "sources": [
+   {
+    "cite": "Eesti kohanimeraamat (EKI/Võru Instituut, veebiväljaanne), märksõna «Kunda 1»",
+    "url": "https://www.eki.ee/dict/knr/index.cgi?Q=Kunda&F=M&C06=et",
+    "quote": "1241 Gundas (tõenäoliselt küla), 1443 Kundis (mõis), 1647 Kunda.",
+    "lang": "et"
+   },
+   {
+    "cite": "Vikipeedia (et), artikkel «Kunda küla» (loetud 31.12.2026 WebFetchi kaudu)",
+    "url": "https://et.wikipedia.org/wiki/Kunda_k%C3%BCla",
+    "quote": "Kunda küla märgiti Taani Hindamisraamatusse aastal 1242 15-adramaalise külana",
+    "lang": "et"
+   },
+   {
+    "cite": "Vikipeedia (et), artikkel «Kunda küla» (loetud 31.12.2026 WebFetchi kaudu)",
+    "url": "https://et.wikipedia.org/wiki/Kunda_k%C3%BCla",
+    "quote": "1287. aastal on küla omanikuna mainitud rüütel Luderus de Buxhoevedenit ja tema vasalli Nicolaus de Cundist.",
+    "lang": "et"
+   },
+   {
+    "cite": "Vikipeedia (et), artikkel «Kunda küla» (loetud 31.12.2026 WebFetchi kaudu)",
+    "url": "https://et.wikipedia.org/wiki/Kunda_k%C3%BCla",
+    "quote": "1325. aastal aga mainitakse Hannekinus de Kundest, viimase järglast.",
+    "lang": "et"
+   },
+   {
+    "cite": "Vikipeedia (et), artikkel «Kunda küla» (loetud 31.12.2026 WebFetchi kaudu)",
+    "url": "https://et.wikipedia.org/wiki/Kunda_k%C3%BCla",
+    "quote": "Kunda mõisa rohuaia nurgal asuvalt põllult on leitud muinasasula jälgi",
+    "lang": "et"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.1 leht 9: [Karte von dem zu dem Gut Kunda gehörigen Laendereien. Dorf Kunda. Taf: No 10], 19. saj II pool, 1:4200 (Kunda mõisa atlase tahvel)",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=267073",
+    "quote": "Dorf KUNDA.",
+    "lang": "de"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "Year conflict: 1241 (place-name dictionary) against 1242 (et.wikipedia) for the Danish census book entry; the census itself is usually dated about 1241. The atlas plate is the best source for pinning the old farmsteads: numbers 1–22 are written on the house plots (1–11 on the east side, 12–20 on the west, as far as I could read). Farm names are not on the plate. Not digitised but listed: farm plans of Dorf Kunda 1880–90 (EAA.2486.1.3409) and land-reform sheets 'Virumaa Kunda mõis, Kunda küla' 1924 (ERA.62.28.24240). The 1913 map marks a 'Hofsstelle' at the village. No old photographs of the village were looked for. Wikipedia text was read through a fetch tool that can shorten sentences; the quotes are as it returned them and should be re-checked against the page before printing."
+ },
+ {
+  "name_et": "Kunda küla vana koolimaja (1864)",
+  "name_en": "Old schoolhouse of Kunda village (1864)",
+  "other_names": [
+   "Kunda küla koolimaja",
+   "Kunda rahvamaja (1948)",
+   "Kunda Külaseltsi maja"
+  ],
+  "kind": "school",
+  "what": "Village schoolhouse built by Kunda manor in 1864 on the ruins of an older military building; the oldest school of the district (a first school was founded in the village in 1786). In 1948 it was turned into a community house (rahvamaja), later kolkhoz flats; the village society, founded in 2003, repaired it and added a second floor and sauna in 2011.",
+  "built": "1864",
+  "fate": "standing-altered",
+  "end": "",
+  "end_how": "School use ended (schools merged 1920); rebuilt 1948 and again in the 2000s.",
+  "location_text": "Kunda küla, Viru-Nigula vald (house of the Kunda Külaselts); exact plot not established by me.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Stands, renovated, used by the village society.",
+  "sources": [
+   {
+    "cite": "Vikipeedia (et), artikkel «Kunda küla» (loetud 31.12.2026 WebFetchi kaudu)",
+    "url": "https://et.wikipedia.org/wiki/Kunda_k%C3%BCla",
+    "quote": "Maja valmis 1864. aastal Kunda mõisa poolt endise sõjaväehoone varemetele ning see oli ka piirkonna vanim kool.",
+    "lang": "et"
+   },
+   {
+    "cite": "Vikipeedia (et), artikkel «Kunda küla» (loetud 31.12.2026 WebFetchi kaudu)",
+    "url": "https://et.wikipedia.org/wiki/Kunda_k%C3%BCla",
+    "quote": "Esimene rahvakool … asutati Kunda külasse 1786. aastal.",
+    "lang": "et"
+   },
+   {
+    "cite": "Vikipeedia (et), artikkel «Kunda küla» (loetud 31.12.2026 WebFetchi kaudu)",
+    "url": "https://et.wikipedia.org/wiki/Kunda_k%C3%BCla",
+    "quote": "Kunda valla täitevkomitee pidas uue rahvamaja sobivaimaks paigaks Kunda küla vana koolimaja…",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "All from et.wikipedia 'Kunda küla', whose references are H. Elstrok, 'Kunda, Mahu, Viru-Nigula' (1999), L. Andresen on Kunda school history, Viru Sõna 1948 and others - none opened by me. Another researcher (books.json) has a 'Kunda mõisakool' (manor school) from a 1977 book; whether it is this house is open. A 1933 plan 'Sarapiku koolikoht nr. A107' (ERA.T-3.22.1798, digitised) shows that a school plot was also cut out of manor land - not viewed. No photographs looked for. Wikipedia text was read through a fetch tool that can shorten sentences; the quotes are as it returned them and should be re-checked against the page before printing."
+ },
+ {
+  "name_et": "Endine sõjaväehoone Kunda külas (varemed enne 1864)",
+  "name_en": "Former military building in Kunda village (in ruins before 1864)",
+  "other_names": [
+   "sõjaväehoone varemed"
+  ],
+  "kind": "military",
+  "what": "An older 'military building' whose ruins the manor used as the base for the village schoolhouse of 1864. What it was (coast-guard or cordon house, barracks, magazine) and when it was built or ruined is not said.",
+  "built": "unknown",
+  "fate": "built-over",
+  "end": "before 1864",
+  "end_how": "In ruins; the schoolhouse was built on them in 1864.",
+  "location_text": "Under or at the old schoolhouse of Kunda village.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Presumably parts of the walls inside the schoolhouse; not verified.",
+  "sources": [
+   {
+    "cite": "Vikipeedia (et), artikkel «Kunda küla» (loetud 31.12.2026 WebFetchi kaudu)",
+    "url": "https://et.wikipedia.org/wiki/Kunda_k%C3%BCla",
+    "quote": "Maja valmis 1864. aastal Kunda mõisa poolt endise sõjaväehoone varemetele ning see oli ka piirkonna vanim kool.",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Single sentence in et.wikipedia; its source was not opened. This is the only 'military' structure of early Kunda that turned up; it is in the village, not at Linnuse, so it does not explain the name Linnuse. Lead: the school histories cited by Wikipedia (Elstrok 1999; Andresen). Wikipedia text was read through a fetch tool that can shorten sentences; the quotes are as it returned them and should be re-checked against the page before printing."
+ },
+ {
+  "name_et": "Paidla küla (hävitatud 18. sajandi keskel)",
+  "name_en": "Paidla village (destroyed in the mid-18th century)",
+  "other_names": [
+   "Paydola (1241)",
+   "Paidla (1692)",
+   "Paidel (1744)"
+  ],
+  "kind": "farm",
+  "what": "Ancient village on Kunda manor land, named in 1241, that the manor did away with in the mid-18th century. Its cottagers were moved to the sandy ground south of Kunda village, where the cottagers' village Siberi (Liivaküla) grew up.",
+  "built": "named 1241",
+  "fate": "demolished",
+  "end": "mid-18th century",
+  "end_how": "Village 'destroyed' by the manor and its people resettled (place-name dictionary).",
+  "location_text": "Not stated in the source I opened. Only the new place is given: sands south of Kunda village (Siberi / Liivaküla).",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Nothing known.",
+  "sources": [
+   {
+    "cite": "Eesti kohanimeraamat (EKI/Võru Instituut, veebiväljaanne), märksõna «Siberi 1»",
+    "url": "https://www.eki.ee/dict/knr/index.cgi?Q=Siberi&F=M&C06=et",
+    "quote": "Kunda mõisa vabatküla tekkis XVIII saj keskpaiku, kui hävitati muistne küla (1241 Paydola, 1692 Paidla, 1744 Paidel) ja selle saunikud asustati liivamaadele Kunda külast lõuna poole.",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "Where Paidla stood is the gap; 17th-century Swedish maps or the 1688 manor inventory (EAA.1.2.842) should show it. The same dictionary entry says cement workers' houses (Tussulinn, Siberilinn) grew up at Siberi in the 19th century - handoff to the cement/town threads."
+ },
+ {
+  "name_et": "Kunda asundus (1919–1939) ja selle jagamine küladeks Linnuse, Hiie, Kabeli ja Pari",
+  "name_en": "Kunda settlement (asundus, 1919–1939) and its split into the villages Linnuse, Hiie, Kabeli and Pari",
+  "other_names": [
+   "Kunda asundus",
+   "Kunda-mõisa",
+   "Linnuse küla",
+   "Hiie küla",
+   "Pari küla (Парри)",
+   "Kabeli küla"
+  ],
+  "kind": "other",
+  "what": "After the land law of 1919 the manor became state land. The parcelling plan was drawn onto the 1913 estate map by senior surveyor A. Sarap and approved on 18.12.1923; holdings and plots were surveyed through the 1920s and 1930s. The main house went to the folk high school, the mill kept working (with a coffee factory in it), and land was leased to the cement works. About 1939 the settlement was divided into four villages; Hiie and Pari were joined to Linnuse in 1977. In the Soviet period the manor buildings belonged to the local collective farm.",
+  "built": "1919 (land law); parcelling plan approved 18.12.1923",
+  "fate": "standing-altered",
+  "end": "c. 1939 (settlement name dropped)",
+  "end_how": "Split into villages when the 'asundus' settlements were abolished as a place type.",
+  "location_text": "The former manor land round the manor core: today Linnuse küla (with the manor core and Lammasmägi) and Kabeli küla (south-west of the manor), Viru-Nigula vald.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Villages Linnuse and Kabeli.",
+  "sources": [
+   {
+    "cite": "Rahvusarhiiv, Kinnistute register: Kunda mõis, kinnistu nr 65 (Rakvere-Paide kinnistusamet, Mõisad)",
+    "url": "https://www.ra.ee/apps/kinnistud/index.php/et/kinnistud/view?id=7799",
+    "quote": "maaseadus Kinnistamise kuupäev 15.06.1925 Tehingu kuupäev 25.10.1919",
+    "lang": "et"
+   },
+   {
+    "cite": "Kultuuriministri käskkiri 16.04.2024 nr 72 «Kunda mõisa tööstushoonete kompleksi kultuurimälestiseks tunnistamine», Riigi Teataja III, 19.04.2024, 4",
+    "url": "https://www.riigiteataja.ee/akt/319042024004",
+    "quote": "Kunda mõis, sh härrastemaja ning mõisatööstuse hoonestus, riigistati 1919. aastal.",
+    "lang": "et"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.3724.4.1612 leht 1: «Karte von dem ... Majoratgute Kunda», Chr. Brauer 1913 (mõõdetud 1909–1912; tükeldamiskava kinnitatud 18.12.1923), 1:8400, hilisemate eestikeelsete käsikirjaliste märkustega (maareformi aeg, 1920. aastad)",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=19479",
+    "quote": "Planeerimise Peakomisjoni poolt kinnitud 18.12.23",
+    "lang": "et"
+   },
+   {
+    "cite": "Eesti kohanimeraamat (EKI/Võru Instituut, veebiväljaanne), märksõna «Linnuse 2»",
+    "url": "https://www.eki.ee/dict/knr/index.cgi?Q=Linnuse&F=M&C06=et",
+    "quote": "Asunduste kaotamisel 1939. a paiku jagati Kunda asundus mitmeks külaks: Hiie, Kabeli, Linnuse ja Pari (u 1900 Парри). 1977 liideti neist Hiie ja Pari Linnuse külaga, Kabeli jäi eraldi.",
+    "lang": "et"
+   },
+   {
+    "cite": "Kultuuriministri käskkiri 16.04.2024 nr 72 «Kunda mõisa tööstushoonete kompleksi kultuurimälestiseks tunnistamine», Riigi Teataja III, 19.04.2024, 4",
+    "url": "https://www.riigiteataja.ee/akt/319042024004",
+    "quote": "Nõukogude perioodil kuulus mõisakompleks Viru-Nigula kolhoosile.",
+    "lang": "et"
+   },
+   {
+    "cite": "Rahvusarhiiv ERA.T-34.4-1.427 leht 1 (kaardi pealkiri), 1961, 1:10000",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=107837",
+    "quote": "Rakvere rajoonis Kunda külanõukogus asuva Kunda põllumajandusliku artelli maakasutuse plaan",
+    "lang": "et"
+   },
+   {
+    "cite": "Rahvusarhiiv ERA.T-3.24.1657 leht 1 (kaardi pealkiri), 1923, 1:16800",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=110264",
+    "quote": "Kunda mõisa maa-ala situatsiooni plaan",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "What I read on the maps myself (no text source): the 1923 situation plan marks land leased from Kunda manor to the cement works for 36 years from 1 May 1927 (plots 43, 43a–i) and was approved in 1927. Soviet period: the heritage act says the complex belonged to the 'Viru-Nigula kolhoos'; a 1961 land-use plan is titled for the 'Kunda põllumajanduslik artell' (collective farm) - names of the farm changed over time and I did not sort this out. What was pulled down or added at the manor core in the Soviet years was NOT established, apart from the rebuilding of the threshing barn (1974–77) and the concrete parts of the dam. Another researcher (books.json) found that 11 manor dwellings with 57 flats went to the Kunda settlement council in 1920. Digitised plans to mine: ERA.T-3.22.344 (1930, manor land inside the borough), ERA.T-3.22.1797/1798/2088 (holdings 'Kodu', 'Sarapiku koolikoht', 'Sarapiku'), ERA.T-3.22.2782 (Siberi-Liiva village plots); not digitised: ERA.62.28.24240 (18 sheets, 1923–25)."
+ },
+ {
+  "name_et": "Kunda Lammasmägi (kiviaja asulakoht)",
+  "name_en": "Kunda Lammasmägi (Stone Age settlement site)",
+  "other_names": [
+   "Lammasmägi",
+   "Kunda kultuuri nimimuistis"
+  ],
+  "kind": "archaeology",
+  "what": "Low hill, about 117 × 74 m, once an island in the ancient Kunda lake, with a Stone Age settlement that gave its name to the Kunda culture. Found by Constantin Grewingk in 1886 during marl digging for the cement works; dug by Indreko (1933–37), L. Jaanits (1949, 1961), K. Jaanits and T. Moora (1981), Sander and Kriiska (2013–14). A settlement site - none of the texts I read calls it a stronghold.",
+  "built": "settlement c. 8700–1750 BC (et.wikipedia)",
+  "fate": "standing",
+  "end": "",
+  "end_how": "",
+  "location_text": "Linnuse küla, south-east of the manor core in the old lake basin east of the river.",
+  "coords": [
+   59.46139,
+   26.53972
+  ],
+  "coords_source": "et.wikipedia article «Kunda Lammasmägi», coordinates 59°27′41″N 26°32′23″E (converted). registers.json (another researcher) has the register point.",
+  "remains_today": "Protected archaeological monument (register no. 10776 per et.wikipedia).",
+  "sources": [
+   {
+    "cite": "Vikipeedia (et), artikkel «Kunda Lammasmägi» (loetud 31.12.2026 WebFetchi kaudu)",
+    "url": "https://et.wikipedia.org/wiki/Kunda_Lammasm%C3%A4gi",
+    "quote": "Kunda Lammasmägi on üks enimuuritumaid kiviaegseid muistised Eestis.",
+    "lang": "et"
+   },
+   {
+    "cite": "Eesti kohanimeraamat (EKI/Võru Instituut, veebiväljaanne), märksõna «Linnuse 2»",
+    "url": "https://www.eki.ee/dict/knr/index.cgi?Q=Linnuse&F=M&C06=et",
+    "quote": "Linnuse külla jääb Kunda mõisa süda ja küla juures on Kunda Lammasmägi",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "Short entry as asked. The village name Linnuse is NOT explained by this site in any source I opened. Excavation photographs (Indreko 1930s) certainly exist in museum collections but were not searched. Wikipedia text was read through a fetch tool that can shorten sentences; the quotes are as it returned them and should be re-checked against the page before printing."
+ },
+ {
+  "name_et": "Kunda Hiiemägi (ohvrikoht) ja kivikalmed",
+  "name_en": "Kunda Hiiemägi (sacred hill) and its stone graves",
+  "other_names": [
+   "Hiiemägi",
+   "Jemäggi (1913 map)",
+   "IID= MÄGGI (atlas plate)",
+   "Ohvrikoht Hiiemägi",
+   "Kunda Hiiemägi I tarandkalme"
+  ],
+  "kind": "archaeology",
+  "what": "Moraine ridge about 1.7 km long and 0.4 km wide between the cement works and Kunda village: an ancient place of offering and burial. Five stone graves are reported; the early tarand grave 'Hiiemägi I' (11 enclosures, 32 burials, about 730–410 BC) was dug in 2004–2006. The manor cleared the sacred wood in the 18th–19th century and farmed the hill as manor field; gravel digging before the war and in Soviet times destroyed about a fifth of the ridge. On the 1913 map the hill is manor reserve land with a sand pit at its south end.",
+  "built": "graves from the 1st millennium BC",
+  "fate": "standing-altered",
+  "end": "",
+  "end_how": "About one fifth dug away for gravel (et.wikipedia).",
+  "location_text": "North-east of the manor, east of the river, between the cement-factory land and Kunda village ('Jemäggi', plot 60b on the 1913 map).",
+  "coords": [
+   59.49694,
+   26.54778
+  ],
+  "coords_source": "et.wikipedia article «Kunda hiiemägi», coordinates 59°29′49″N 26°32′52″E (converted). registers.json (another researcher) has the register point.",
+  "remains_today": "Protected monument 'Ohvrikoht Hiiemägi' (register no. 10290 per et.wikipedia; protected since 1925). A wind-farm plan was annulled by the Supreme Court on 17.10.2007 (et.wikipedia).",
+  "sources": [
+   {
+    "cite": "Vikipeedia (et), artikkel «Kunda hiiemägi» (loetud 31.12.2026 WebFetchi kaudu)",
+    "url": "https://et.wikipedia.org/wiki/Kunda_hiiem%C3%A4gi",
+    "quote": "Hiiemägi on muistne ohverdamiskoht ja matmispaik",
+    "lang": "et"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.3724.4.1612 leht 1: «Karte von dem ... Majoratgute Kunda», Chr. Brauer 1913 (mõõdetud 1909–1912; tükeldamiskava kinnitatud 18.12.1923), 1:8400, hilisemate eestikeelsete käsikirjaliste märkustega (maareformi aeg, 1920. aastad)",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=19479",
+    "quote": "Jemäggi.",
+    "lang": "de"
+   },
+   {
+    "cite": "Rahvusarhiiv EAA.1317.1.1 leht 9: [Karte von dem zu dem Gut Kunda gehörigen Laendereien. Dorf Kunda. Taf: No 10], 19. saj II pool, 1:4200 (Kunda mõisa atlase tahvel)",
+    "url": "https://kaardid.ra.ee/index.php/et/map/view?id=267073",
+    "quote": "HOF'S FELD und IID= MÄGGI",
+    "lang": "de"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "Facts on graves, digs and gravel loss are from et.wikipedia (which cites Jonuks 2005, Eesti Loodus 3/2005, Jung 1910, Kõivupuu 2011 - not opened by me). The map spellings are my readings. No chapel site on Hiiemägi was found in what I read. Wikipedia text was read through a fetch tool that can shorten sentences; the quotes are as it returned them and should be re-checked against the page before printing."
+ },
+ {
+  "name_et": "Kabeliväli (Kabeli) Kunda mõisast edelas",
+  "name_en": "Kabeliväli ('chapel field') south-west of Kunda manor",
+  "other_names": [
+   "Kabeliväli",
+   "Kabeli küla"
+  ],
+  "kind": "other",
+  "what": "Field name south-west of the manor on which the settlement village Kabeli was formed about 1939; the name was already on the 1931 topographic map. The place-name dictionary derives it from a nature name with the word 'kabel' (chapel) and says nothing about an actual chapel or graveyard.",
+  "built": "name on record by 1931",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "",
+  "location_text": "Kabeli küla, Viru-Nigula vald, south-west of the manor core.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "A village; no chapel site identified.",
+  "sources": [
+   {
+    "cite": "Eesti kohanimeraamat (EKI/Võru Instituut, veebiväljaanne), märksõna «Kabeli 1»",
+    "url": "https://www.eki.ee/dict/knr/index.cgi?Q=Kabeli&F=M&C06=et",
+    "quote": "Kabeli on asundusküla Kunda mõisast edelas endisel Kabeliväljal. Moodustati Kunda asunduse osast 1939. a paiku, ent esines nimena juba varem, nt 1931. a topokaardil.",
+    "lang": "et"
+   },
+   {
+    "cite": "Eesti kohanimeraamat (EKI/Võru Instituut, veebiväljaanne), märksõna «Kabeli 1»",
+    "url": "https://www.eki.ee/dict/knr/index.cgi?Q=Kabeli&F=M&C06=et",
+    "quote": "Nimi on saadud loodusnime järgi sõnast kabel : kabeli.",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "LEAD, not a find: a 'chapel field' next to a manor often marks a manor chapel or burial ground, so this is the first place to look for the Girard de Soucanton (or older owners') burial place - but no source I opened says so. Check the 1:25 000 topographic sheet Kunda of 1930 (ERA.T-6.3.93) and the 1913 estate map south-west of the core for a graveyard sign."
  }
 ]

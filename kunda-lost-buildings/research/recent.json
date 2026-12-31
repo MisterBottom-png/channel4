@@ -38,13 +38,13 @@
    {
     "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004215: register data and document list, read 31.12.2026 through the public register API",
     "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004215",
-    "quote": "nimetus: elamu 18-korteriline; seisund: Lammutatud; esmane kasutus: 1960; korruseid: 3; ehitisealune pind: 330.0 m2; Ehitusloa taotlus ehitise lammutamiseks nr 1511299/00734 (17.06.2015); Ehitusluba ehitise lammutamiseks nr 1512299/00604 (17.06.2015); Ehitise täieliku lammutamise teatis nr 1611582/0",
+    "quote": "nimetus: elamu 18-korteriline; seisund: Lammutatud; esmane kasutus: 1960; korruseid: 3; ehitisealune pind: 330.0 m2; Ehitise täieliku lammutamise teatis nr 1611582/01642 (03.10.2016); Ehitusluba ehitise lammutamiseks nr 1512299/00604 (17.06.2015)",
     "lang": "et"
    },
    {
-    "cite": "Viru-Nigula Valla Teataja, September 2026 (municipal newsletter, PDF from viru-nigula.ee/vallaleht), council news",
+    "cite": "Viru-Nigula Valla Teataja, September 2026 (municipal newsletter, PDF from viru-nigula.ee/vallaleht), municipal government news, item «Vald omandab Kundas kahe hävinud korterelamuga seotud korteriomandid»",
     "url": "https://viru-nigula.ee/vallaleht",
-    "quote": "Vald omandab Kundas kahe hävinud korterelamuga seotud korteriomandid […] Aia tn 4 ja Mäe tn 23 […] Hooned on hävinud",
+    "quote": "Vallavalitsus otsustas omandada Aia tn 4 ja Mäe tn 23 kinnistutel registreeritud korteriomandid. Hooned on hävinud ning omandamise eesmärk on korrastada kinnistute õiguslik olukord.",
     "lang": "et"
    }
   ],
@@ -98,7 +98,7 @@
    {
     "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004366: register data and document list, read 31.12.2026 through the public register API",
     "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004366",
-    "quote": "nimetus: elamu 16-korteriline; seisund: Lammutatud; esmane kasutus: 1960; korruseid: 2; ehitisealune pind: 472.0 m2; Ehitusloa taotlus ehitise lammutamiseks nr 1511299/00259 (20.02.2015); Ehitusluba ehitise lammutamiseks nr 1512299/00194 (20.02.2015); Ehitise täieliku lammutamise teatis nr 1511518/0",
+    "quote": "nimetus: elamu 16-korteriline; seisund: Lammutatud; esmane kasutus: 1960; korruseid: 2; ehitisealune pind: 472.0 m2; Ehitise täieliku lammutamise teatis nr 1511518/00526 (06.10.2015); Ehitusluba ehitise lammutamiseks nr 1512299/00194 (20.02.2015)",
     "lang": "et"
    }
   ],
@@ -146,7 +146,7 @@
    {
     "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004305: register data and document list, read 31.12.2026 through the public register API",
     "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004305",
-    "quote": "nimetus: elamu 6-korteriline; seisund: Lammutatud; esmane kasutus: 1948; korruseid: 2; ehitisealune pind: 244.0 m2; Ehitise täieliku lammutamise teatis nr 2011582/00096 (09.01.2020); Ehitusloa taotlus nr 1811271/10725 (28.05.2018); Ehitusluba nr 1912271/38099 (30.12.2019)",
+    "quote": "nimetus: elamu 6-korteriline; seisund: Lammutatud; esmane kasutus: 1948; korruseid: 2; ehitisealune pind: 244.0 m2; Ehitise täieliku lammutamise teatis nr 2011582/00096 (09.01.2020); Ehitusluba nr 1912271/38099 (30.12.2019); Ehitusloa taotlus nr 1811271/10725 (28.05.2018)",
     "lang": "et"
    }
   ],
@@ -187,14 +187,14 @@
   "sources": [
    {
     "cite": "\"Kundas leiti tulekahjukohalt teine hukkunu\", Virumaa Teataja (online), 02.02.2008",
-    "url": "https://virumaateataja.postimees.ee/2312913/kundas-leiti-tulekahjukohalt-teine-hukkunu",
+    "url": "https://virumaateataja.postimees.ee/2312913/kundas-leiti-tulekahjukohalt-teine-hukkunu-video",
     "quote": "maja muutus tulekahju tagajärjel kasutamiskõlbmatuks ja varisemise vältimiseks otsustasid päästjad koostöös Kunda linnavalitsusega varemed lammutada",
     "lang": "et"
    },
    {
     "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004430: register data and document list, read 31.12.2026 through the public register API",
     "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004430",
-    "quote": "nimetus: elamu 8-korteriline; seisund: Lammutatud; esmane kasutus: 1960; korruseid: 2; ehitisealune pind: 258.0 m2; Ehitusloa taotlus ehitise lammutamiseks nr 98 (03.02.2008); Ehitusluba ehitise lammutamiseks nr 100 (05.03.2008); Ehitise teatis ehitise likvideerimise kohta nr 153 (24.03.2008)",
+    "quote": "nimetus: elamu 8-korteriline; seisund: Lammutatud; esmane kasutus: 1960; korruseid: 2; ehitisealune pind: 258.0 m2; Ehitise teatis ehitise likvideerimise kohta nr 153 (24.03.2008); Ehitusluba ehitise lammutamiseks nr 100 (05.03.2008); Ehitusloa taotlus ehitise lammutamiseks nr 98 (03.02.2008)",
     "lang": "et"
    }
   ],
@@ -235,13 +235,13 @@
    {
     "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004423: register data and document list, read 31.12.2026 through the public register API",
     "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004423",
-    "quote": "nimetus: elamu 8-korteriline; seisund: Lammutatud; esmane kasutus: 1960; korruseid: 2; ehitisealune pind: 255.0 m2; Ehitise täieliku lammutamise teatis nr 1611582/01641 (03.10.2016); Ehitusloa taotlus nr 1611271/11261 (28.06.2016); Ehitusluba nr 1612271/08392 (08.07.2016)",
+    "quote": "nimetus: elamu 8-korteriline; seisund: Lammutatud; esmane kasutus: 1960; korruseid: 2; ehitisealune pind: 255.0 m2; Ehitise täieliku lammutamise teatis nr 1611582/01641 (03.10.2016); Ehitusluba nr 1612271/08392 (08.07.2016); Ehitusloa taotlus nr 1611271/11261 (28.06.2016)",
     "lang": "et"
    },
    {
-    "cite": "Viru-Nigula Valla Teataja, September 2026 (municipal newsletter), council news",
+    "cite": "Viru-Nigula Valla Teataja, September 2026 (municipal newsletter, PDF from viru-nigula.ee/vallaleht), municipal government news, item «Vald omandab Kundas kahe hävinud korterelamuga seotud korteriomandid»",
     "url": "https://viru-nigula.ee/vallaleht",
-    "quote": "Vald omandab Kundas kahe hävinud korterelamuga seotud korteriomandid […] Aia tn 4 ja Mäe tn 23 […] Hooned on hävinud",
+    "quote": "Vallavalitsus otsustas omandada Aia tn 4 ja Mäe tn 23 kinnistutel registreeritud korteriomandid. Hooned on hävinud ning omandamise eesmärk on korrastada kinnistute õiguslik olukord.",
     "lang": "et"
    }
   ],
@@ -337,7 +337,7 @@
    {
     "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004362: register data and document list, read 31.12.2026 through the public register API",
     "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004362",
-    "quote": "nimetus: elamu 8-korteriline; seisund: Lammutatud; esmane kasutus: 1959; korruseid: 1; ehitisealune pind: 314.0 m2; Ehitise täieliku lammutamise teatis nr 1811582/02288 (25.09.2018); Ehitusloa taotlus nr 1811271/08493 (26.04.2018); Ehitusluba nr 1812271/12652 (04.06.2018)",
+    "quote": "nimetus: elamu 8-korteriline; seisund: Lammutatud; esmane kasutus: 1959; korruseid: 1; ehitisealune pind: 314.0 m2; Ehitise täieliku lammutamise teatis nr 1811582/02288 (25.09.2018); Ehitusluba nr 1812271/12652 (04.06.2018); Ehitusloa taotlus nr 1811271/08493 (26.04.2018)",
     "lang": "et"
    }
   ],
@@ -372,7 +372,7 @@
    {
     "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004222: register data and document list, read 31.12.2026 through the public register API",
     "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004222",
-    "quote": "nimetus: elamu 8-korteriline; seisund: Lammutatud; esmane kasutus: 1959; korruseid: 1; ehitisealune pind: 318.0 m2; Ehitise täieliku lammutamise teatis nr 1811582/02287 (25.09.2018); Ehitusloa taotlus nr 1811271/08496 (26.04.2018); Ehitusluba nr 1812271/12654 (04.06.2018)",
+    "quote": "nimetus: elamu 8-korteriline; seisund: Lammutatud; esmane kasutus: 1959; korruseid: 1; ehitisealune pind: 318.0 m2; Ehitise täieliku lammutamise teatis nr 1811582/02287 (25.09.2018); Ehitusluba nr 1812271/12654 (04.06.2018); Ehitusloa taotlus nr 1811271/08496 (26.04.2018)",
     "lang": "et"
    }
   ],
@@ -407,7 +407,7 @@
    {
     "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004363: register data and document list, read 31.12.2026 through the public register API",
     "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004363",
-    "quote": "nimetus: elamu; seisund: Lammutatud; esmane kasutus: 1959; korruseid: 1; ehitisealune pind: 314.0 m2; Ehitise täieliku lammutamise teatis nr 1811582/02289 (25.09.2018); Ehitusloa taotlus nr 1811271/08499 (26.04.2018); Ehitusluba nr 1812271/12649 (04.06.2018)",
+    "quote": "nimetus: elamu; seisund: Lammutatud; esmane kasutus: 1959; korruseid: 1; ehitisealune pind: 314.0 m2; Ehitise täieliku lammutamise teatis nr 1811582/02289 (25.09.2018); Ehitusluba nr 1812271/12649 (04.06.2018); Ehitusloa taotlus nr 1811271/08499 (26.04.2018)",
     "lang": "et"
    }
   ],
@@ -436,7 +436,7 @@
    {
     "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004383: register data and document list, read 31.12.2026 through the public register API",
     "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004383",
-    "quote": "nimetus: elamu 8-korteriline; seisund: Lammutatud; esmane kasutus: 1962; korruseid: 2; ehitisealune pind: 257.0 m2; Ehitise täieliku lammutamise teatis nr 2011582/02157 (20.07.2020); Ehitise täieliku lammutamise teatis nr 2111582/02483 (09.08.2021)",
+    "quote": "nimetus: elamu 8-korteriline; seisund: Lammutatud; esmane kasutus: 1962; korruseid: 2; ehitisealune pind: 257.0 m2; Ehitise täieliku lammutamise teatis nr 2011582/02157 (20.07.2020); Ehitise täieliku lammutamise teatis nr 2111582/02483 (09.08.2021); Ehitusluba nr 2112271/15159 (07.05.2021)",
     "lang": "et"
    }
   ],
@@ -475,5 +475,1390 @@
   "photos": [],
   "confidence": "low",
   "notes": "The link between the 2001 fire and Pargi tn 24 is only a guess: it is the one two-storey wooden multi-flat house on Pargi tänav that the register shows as demolished. The 2001 report also says homeless people caused 'a couple of fires a year' in Kunda and that one in 2000 ended with a death – those houses are not identified. No coordinates: the register has no footprint. No photo found. Register caveat: the 'first use' year is the register's value and may be approximate; the dates given are the dates of register documents (permit, notice), so the real work may have happened some weeks or months earlier."
+ },
+ {
+  "name_et": "Sauna tn 2 saun",
+  "name_en": "Bathhouse at Sauna tn 2",
+  "other_names": [],
+  "kind": "civic",
+  "what": "Two-storey plastered bathhouse (register name 'saun') from which Sauna tänav has its name, in the old factory settlement east of the centre. Demolished in summer 2021 together with its shed.",
+  "built": "1913 (first use, building register)",
+  "fate": "demolished",
+  "end": "June–July 2021 (demolition permit 18.12.2020; start-of-works notice 16.06.2021; complete-demolition notice 20.07.2021)",
+  "end_how": "Demolished under a municipal permit; no press report found, so the owner and the reason are not known to me.",
+  "location_text": "Sauna tn 2, Kunda linn",
+  "coords": [
+   59.499186,
+   26.538137
+  ],
+  "coords_source": "Ehitisregister (EHR) building 108004299: centroid of the registered footprint polygon, converted from L-EST97 (EPSG:3301) to WGS84 with pyproj",
+  "remains_today": "Nothing mapped: ETAK dropped the 504 m2 building polygon (height 10 m) at Sauna tn 2 on 23.08.2021.",
+  "sources": [
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004299: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004299",
+    "quote": "nimetus: saun; seisund: Lammutatud; esmane kasutus: 1913; korruseid: 2; ehitisealune pind: 475.0 m2; Ehitise täieliku lammutamise teatis nr 2111582/02237 (20.07.2021); Ehitusluba nr 2012271/43352 (18.12.2020); Ehitamise alustamise teatis nr 2111581/06925 (16.06.2021)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "Pre-1945 building lost in 2021 – tell the researchers of the cement works and of the pre-1945 town (handoff): a 1913 bathhouse in the factory settlement is very likely the works' bathhouse, but I found no source that says who built it. Known to me only from the building register and the ETAK map history. No photo found; a ground-level photo should be looked for in the Kunda cement museum and on Ajapaik. Register caveat: the dates given are the dates of register documents (permit, notice); the real work may have happened earlier."
+ },
+ {
+  "name_et": "Kunda vana bussijaam (hiljem politseimaja), Võidu tn 4",
+  "name_en": "Old Kunda bus station (later police building), Võidu tn 4",
+  "other_names": [],
+  "kind": "civic",
+  "what": "Single-storey pink plastered building in the town centre, built as the bus station and later owned and used by the police; with gaping window openings by 2002, it was called the town's 'stain of shame' and nicknamed 'the monument to the police reform'.",
+  "built": "Soviet period (year not found)",
+  "fate": "demolished",
+  "end": "January 2003 (work began 8 January 2003)",
+  "end_how": "The constable's office left the building in 2002 (it was to move to the AS Kunda Vesi house on Pargi tänav by 1 June 2002). Demolition began on 8 January 2003 and was to take a couple of weeks; the town paid 10,000 kroons and the Ministry of the Interior 29,000 kroons (figures as I noted them from the article).",
+  "location_text": "Võidu tn 4, Kunda linn (register address of the 'politseijaoskond'); town centre",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Nothing. The town's development plan of the time foresaw a new bus station by the school.",
+  "sources": [
+   {
+    "cite": "Aarne Mäe, \"Kunda linn vabaneb lõpuks häbiplekist\", Virumaa Teataja, 10.01.2003",
+    "url": "https://virumaateataja.postimees.ee/2420497/kunda-linn-vabaneb-lopuks-habiplekist",
+    "quote": "Üleeile löödi kopp sisse kaua Kunda ilmet rikkunud bussijaama hoonele, kus mulluseni asus ka linna politsei. Vana roosa hoone, mida paljud linna häbiplekiks pidasid, lammutatakse maatasa paari nädala jooksul.",
+    "lang": "et"
+   },
+   {
+    "cite": "Valdo Einmann, \"Konstaablipunkt lahkub Kunda haigutavate aknaavadega bussijaamast\", Virumaa Teataja, 15.03.2002",
+    "url": "https://virumaateataja.postimees.ee/2410353/konstaablipunkt-lahkub-kunda-haigutavate-aknaavadega-bussijaamast",
+    "quote": "Konstaablipunkt lahkub Kunda haigutavate aknaavadega bussijaamast (headline)",
+    "lang": "et"
+   },
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004500: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004500",
+    "quote": "nimetus: politseijaoskond; seisund: Lammutatud; korruseid: 1; ehitisealune pind: 158.0 m2",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "The press does not give the address. The match with the register entry 'politseijaoskond', Võidu tn 4 (single storey, 158 m2, brick and block, plastered, status demolished, inventoried 14.10.2001) is my conclusion. The register has no footprint, so no coordinates. No photo found in the two articles' open pages."
+ },
+ {
+  "name_et": "Kunda vana kino",
+  "name_en": "Old Kunda cinema",
+  "other_names": [],
+  "kind": "civic",
+  "what": "The town's old cinema building. Pulled down in summer 2003 to make room for a shopping centre of the OG Elektra chain (owner Oleg Gross).",
+  "built": "not found (Soviet period or earlier)",
+  "fate": "demolished",
+  "end": "Demolition began 30 July 2003",
+  "end_how": "Workmen began demolishing the old cinema on 30 July 2003; a single-storey shopping centre with 1,500 m2 of sales area was to be built on the plot the next year.",
+  "location_text": "Kunda linn; the plot of the OG Elektra (Grossi) shopping centre built after 2003. Street address not found in the sources I read.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Built over by the shopping centre (as planned in 2003; I did not check that the shop was built on exactly this plot).",
+  "sources": [
+   {
+    "cite": "\"Kunda kinole löödi kopp sisse\", Virumaa Teataja (online), 31.07.2003",
+    "url": "https://virumaateataja.postimees.ee/2427485/kunda-kinole-loodi-kopp-sisse",
+    "quote": "Eile alustasid töömehed Kunda vana kinohoone lammutamist. Endise kino krundile peaks järgmisel aastal kerkima moodne kaubanduskeskus.",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "Address, year of building and name of the cinema were not found; the building register sweep of Kunda did not show a demolished 'kino'. To place it: find the address of the Grossi shop in Kunda and check the 1990s air photos. No photo found."
+ },
+ {
+  "name_et": "Kunda lasketiir (Lähta tee)",
+  "name_en": "Kunda shooting range (Lähta tee)",
+  "other_names": [],
+  "kind": "other",
+  "what": "Soviet-period shooting range with a range building and a large earth bank on Lähta tee, next to the motocross track, close to the town centre. Closed for years; the roof of the range building was falling in.",
+  "built": "Soviet period (year not found)",
+  "fate": "demolished",
+  "end": "2010",
+  "end_how": "The range building was unfit for the new waste station, so it was pulled down and a new building put up (by November 2010); the big earth bank of the range was carted away to cover the closed Kunda landfill.",
+  "location_text": "Lähta tee 1, Kunda linn (today the waste station, jäätmejaam)",
+  "coords": [
+   59.503321,
+   26.523893
+  ],
+  "coords_source": "Maa-amet ETAK topographic database, building polygon etak_id 463949, layer e_401_hoone_ka (history layer etak_ajalugu:e_401_hoone_ka_h) (WFS gsavalik.envir.ee): polygon centroid L-EST97 x=642910.7, y=6598873.6, converted to WGS84 with pyproj. This 280 m2 polygon at Lähta tee 1 was dropped from the map on 24.04.2013; that it is the old range building (and not another shed) is my reading, not stated by a source",
+  "remains_today": "Built over by the Kunda waste station (register: 'Jäätmejaam', Lähta tee 1, EHR 108037115).",
+  "sources": [
+   {
+    "cite": "Andres Pulver, \"Jäätmed annavad Kunda lasketiirule uue elu\", Virumaa Teataja, 03.11.2010",
+    "url": "https://virumaateataja.postimees.ee/336325/jaatmed-annavad-kunda-lasketiirule-uue-elu",
+    "quote": "Lasketiir, kuhu jäätmejaam rajatakse, on olnud suletud juba aastaid ja lasketiiru hoone katus oli Aroni sõnul sisse kukkumas. […] “Ka lasketiiru suur vall viidi prügila katteks,” märkis Allar Aron.",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://f11.pmo.ee/agzCgx2eE1mbrXfy2ABwF7BK7FE=/1920x1080/smart/nginx/o/2010/11/01/458381t1h5691.jpg",
+    "holder": "Virumaa Teataja / Postimees Grupp (photo Arvet Mägi)",
+    "date": "November 2010",
+    "caption": "Shows the NEW waste-station building, not the range: «Sirje Liiskmaa sõnul ehitatakse jäätmejaama olmehoonesse ka dušinurk.»"
+   }
+  ],
+  "confidence": "medium",
+  "notes": "From my notes of the same article (not quoted word for word here): the old house was demolished because it did not suit the waste station, and the last shooting there was about the 1980s. No photo of the range itself was found."
+ },
+ {
+  "name_et": "Piirivalve vaatetorn Kunda linnas",
+  "name_en": "Border-guard observation tower in Kunda town",
+  "other_names": [],
+  "kind": "military",
+  "what": "Soviet-period steel observation tower of the border guard in Kunda town, one of 27 towers on a 2004 list of 56 old border-guard objects to be scrapped.",
+  "built": "Soviet period (year not found)",
+  "fate": "demolished",
+  "end": "between October 2006 and August 2007",
+  "end_how": "In 2004 the Kunda and Rutja towers were taken off the scrapping list because the Virumaa museums foundation wanted them (my note from the 2004 article). All the same, under a contract signed in October 2006 the firm OÜ Mesako dismantled two towers in Lääne-Virumaa: at Vainupea and in Kunda town.",
+  "location_text": "Kunda linn; exact place not found",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Nothing known.",
+  "sources": [
+   {
+    "cite": "Kadri Haavajõe, \"Piirivalvetornide saatus on lahtine\", Virumaa Teataja, 08.08.2007",
+    "url": "https://virumaateataja.postimees.ee/2305337/piirivalvetornide-saatus-on-lahtine",
+    "quote": "Siseministeeriumi haldusalas olev Põhja piirivalvepiirkond sõlmis mullu oktoobris lepingu OÜga Mesako seitsmeteistkümne torni lammutamiseks. Lepingu järgi demonteeris Mesako OÜ Lääne-Virumaal kaks vaatetorni: Vainupeal ja Kunda linnas.",
+    "lang": "et"
+   },
+   {
+    "cite": "\"Ministeerium laseb piirivalvetornid tükeldada vanarauaks\", Virumaa Teataja / Postimees (Marko Püüa), 19.08.2004",
+    "url": "https://virumaateataja.postimees.ee/2263763/ministeerium-laseb-piirivalvetornid-tukeldada-vanarauaks",
+    "quote": "Ministeerium laseb piirivalvetornid tükeldada vanarauaks (headline)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "Where in Kunda the tower stood (port, cordon at Toolse tee 15, shore) is not said in the two articles. The 2004 article also tells of a tower at Männiküla cut up by mistake on land of the Kunda port director. No photo found."
+ },
+ {
+  "name_et": "Kunda kordoni vana kasarmu, Toolse tee 15",
+  "name_en": "Old barracks of the Kunda border-guard cordon, Toolse tee 15",
+  "other_names": [],
+  "kind": "military",
+  "what": "Single-storey brick barracks building (register name 'Vana kasarmu', old barracks) on the plot of the Kunda cordon; the same plot has the 'Kordoni olmehoone' (cordon service building, first use 1989, rebuilt 2012) and a store from 1962.",
+  "built": "1990 (first use, building register) – built at the very end of the Soviet period",
+  "fate": "demolished",
+  "end": "August–October 2021 (building permit 18.12.2020; start-of-works notice 05.08.2021; complete-demolition notice 05.10.2021)",
+  "end_how": "Demolished by the owner under a permit of December 2020. On 5 August 2021, the day of the start notice, Virumaa Teataja printed «Kundas suletakse politseimaja» (paywalled; I read only that a decayed house was being closed) – probably about this site, not confirmed.",
+  "location_text": "Toolse tee 15, Kunda linn (north-west edge of town)",
+  "coords": [
+   59.508493,
+   26.511004
+  ],
+  "coords_source": "Ehitisregister (EHR) building 121350993: centroid of the registered footprint polygon, converted from L-EST97 (EPSG:3301) to WGS84 with pyproj",
+  "remains_today": "Gone: ETAK dropped the 609 m2 polygon (height 8 m) at Toolse tee 15 on 28.10.2021. The other cordon buildings stand.",
+  "sources": [
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 121350993: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/121350993",
+    "quote": "nimetus: Vana kasarmu; seisund: Lammutatud; esmane kasutus: 1990; korruseid: 1; ehitisealune pind: 561.2 m2; Ehitise täieliku lammutamise teatis nr 2111582/03101 (05.10.2021); Ehitusluba nr 2012271/43344 (18.12.2020); Ehitamise alustamise teatis nr 2111581/08880 (05.08.2021)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "Known only from the building register and the ETAK map history; whether it was built for Soviet border troops or for another user is not stated in the register. Leads not read: VT 05.08.2021 «Kundas suletakse politseimaja» (Toomas Herm, paywalled) and VT 2013 «Kunda kordon mälestab hukkunud töökaaslast». No photo found. Register caveat: the dates given are the dates of register documents (permit, notice); the real work may have happened earlier."
+ },
+ {
+  "name_et": "Toolse laager (Kunda tsemenditehase endine pioneerilaager)",
+  "name_en": "Toolse camp (former pioneer camp of the Kunda cement works)",
+  "other_names": [],
+  "kind": "other",
+  "what": "Summer camp of about 2 hectares at Toolse, some 4 km west of Kunda: seven cabins, a pavilion, a canteen, a sauna and a dwelling. It belonged to the cement works, later to the Kunda school and the town of Kunda, though it lay in Vihula municipality.",
+  "built": "Soviet period (year not found)",
+  "fate": "standing-altered",
+  "end": "Closed as a town camp in June 2010; stood unused for some years; new private owners from October 2016",
+  "end_how": "The town debated its future in 2004. The lease to the non-profit Pylades Laagrikeskus ended on 17 June 2010; the camp, with under 30 places, needed at least 3 million kroons of repairs and was left without a keeper. After two idle summers new owners took it over in October 2016 and began repairs in 2017.",
+  "location_text": "Toolse küla (in 2004–2010 Vihula vald; now Haljala vald), about 4 km west of Kunda; address not found",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Standing and in private use again since 2017 (state after 2017 not checked).",
+  "sources": [
+   {
+    "cite": "\"Kunda linnavalitsus vaeb Toolse laagri tulevikku\", Virumaa Teataja, 05.05.2004",
+    "url": "https://virumaateataja.postimees.ee/2259555/kunda-linnavalitsus-vaeb-toolse-laagri-tulevikku",
+    "quote": "seitse kämpingut, paviljon, söökla, saun ja elumaja […] Kunda linnale kuuluvas, kuid Vihula valla territooriumil asuvas Toolse laagris",
+    "lang": "et"
+   },
+   {
+    "cite": "\"Omanikuta jäänud Toolse laager ootab uusi ideid\", Virumaa Teataja, 20.07.2010",
+    "url": "https://virumaateataja.postimees.ee/289362/omanikuta-jaanud-toolse-laager-ootab-uusi-ideid",
+    "quote": "Omanikuta jäänud Toolse laager ootab uusi ideid (headline; photo caption: «Toolse noortelaager. Foto: Arvet Mägi/Virumaa Teataja»)",
+    "lang": "et"
+   },
+   {
+    "cite": "\"Toolse vana pioneerilaager puhkeb uuele elule\", Virumaa Teataja, 26.05.2017",
+    "url": "https://virumaateataja.postimees.ee/4124725/toolse-vana-pioneerilaager-puhkeb-uuele-elule",
+    "quote": "Toolse vana pioneerilaager puhkeb uuele elule (headline; caption: «Silver Ehaviir (vasakul) ja Juri Tihhonov rassivad koos abilistega Toolsel igal vabal hetkel.»)",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://f8.pmo.ee/77smQXrMEeNXHmw6ulYVy2auvYM=/1920x1080/smart/nginx/o/2010/07/20/405621t1hb273.jpg",
+    "holder": "Virumaa Teataja / Postimees Grupp (photo Arvet Mägi)",
+    "date": "July 2010",
+    "caption": "Ground-level photo: «Toolse noortelaager.»"
+   },
+   {
+    "url": "https://f7.pmo.ee/lt2-UHnX1YfrTlY4wBaaETo258o=/1920x1080/filters:focal(257x61:499x425)/nginx/o/2017/05/25/6708543t1h7545.jpg",
+    "holder": "Virumaa Teataja / Postimees Grupp (photo Meelis Meilbaum)",
+    "date": "May 2017",
+    "caption": "New owners repairing the camp: «Silver Ehaviir (vasakul) ja Juri Tihhonov rassivad koos abilistega Toolsel igal vabal hetkel.»"
+   }
+  ],
+  "confidence": "medium",
+  "notes": "At the edge of the 4 km study area and outside Kunda town, but it is Kunda's own pioneer camp, so it is listed. Not lost – reused. The details of 2004 and 2010 are from my reading notes of the two articles; only the phrases in quotation marks are word for word."
+ },
+ {
+  "name_et": "Koidu tn 13 endine noortemaja",
+  "name_en": "Koidu tn 13, former youth house",
+  "other_names": [],
+  "kind": "civic",
+  "what": "Single-storey old house (336 m2) used until about 2023 as the Kunda youth centre. The register gives first use 1894, which would make it one of the oldest houses of the upper town. After the youth centre moved to Mäe tn 11 the municipality tried for more than two years to sell it.",
+  "built": "1894 (first use, building register; inventoried 27.03.2000; rebuilt 2009)",
+  "fate": "standing",
+  "end": "Unused from about 2023; sold by the municipality in November 2025",
+  "end_how": "Auctions failed again and again for lack of bidders: starting price 99,000 euros (2023), 80,000 (January 2024), 50,000 (April and June 2024); a buyer offered 30,000 in August 2024; the sale at 30,000 euros was confirmed in November 2025.",
+  "location_text": "Koidu tn 13, Kunda linn",
+  "coords": [
+   59.501969,
+   26.520358
+  ],
+  "coords_source": "Ehitisregister (EHR) building 108004084: centroid of the registered footprint polygon, converted from L-EST97 (EPSG:3301) to WGS84 with pyproj",
+  "remains_today": "Standing (register status 'Olemas'); state and new use after the 2025 sale not known – an old building to watch.",
+  "sources": [
+   {
+    "cite": "Viru-Nigula Valla Teataja, June 2024 (municipal newsletter), municipal government decisions of May 2024",
+    "url": "https://viru-nigula.ee/vallaleht",
+    "quote": "Endise noortemaja kinnistu on eelnevalt mitmel korral olnud avalikul elektroonilisel enampakkumisel, alandatud on ka alghinda. Huviliste puudumisel on enampakkumised seni nurjunud.",
+    "lang": "et"
+   },
+   {
+    "cite": "Viru-Nigula Valla Teataja, September 2024 (municipal newsletter)",
+    "url": "https://viru-nigula.ee/vallaleht",
+    "quote": "Kuna noortekeskus tegutseb nüüd aadressil Mäe tn 11, siis Koidu tn 13 asuv hoonestatud kinnistu ei ole vallale enam vajalik talle pandud ülesannete täitmiseks.",
+    "lang": "et"
+   },
+   {
+    "cite": "Viru-Nigula Valla Teataja, November 2025 (municipal newsletter), municipal government decisions",
+    "url": "https://viru-nigula.ee/vallaleht",
+    "quote": "Otsustati kinnitada avaliku elektroonilise enampakkumise tulemused ning võõrandada kinnistu Kunda linnas Koidu tn 13 hinnaga 30 000€.",
+    "lang": "et"
+   },
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004084: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004084",
+    "quote": "nimetus: Eluhoone; seisund: Olemas; esmane kasutus: 1894; korruseid: 1; ehitisealune pind: 336.0 m2; Ehitusluba ehitise rekonstrueerimiseks nr 142 (05.11.2009); Kirjaliku nõusoleku taotlus ehitise tehnosüsteemide muutmiseks nr 140 (09.07.2013)",
+    "lang": "et"
+   },
+   {
+    "cite": "\"Kas Kunda noortekeskusest saab veinikelder ja Aseri rahvamajast kirik\", Virumaa Teataja, 14.03.2023 (paywalled, lead read)",
+    "url": "https://virumaateataja.postimees.ee/7732254/kas-kunda-noortekeskusest-saab-veinikelder-ja-aseri-rahvamajast-kirik",
+    "quote": "Kas Kunda noortekeskusest saab veinikelder ja Aseri rahvamajast kirik (headline)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "Not lost; listed as an endangered old building (item 4 of the task). The year 1894 comes only from the register and should be checked by the pre-1945 researcher (handoff): what was this house before it was a youth house? No photo found."
+ },
+ {
+  "name_et": "Lähta tee 2 garaažid (peremehetu ehitis)",
+  "name_en": "Lähta tee 2 garages (ownerless building)",
+  "other_names": [],
+  "kind": "other",
+  "what": "Brick garage row of 20 boxes built in 1977 on state land that was never formalised. Declared ownerless in 2024 at the request of the users and taken over by the municipality.",
+  "built": "1977 (newsletter and building register; inventoried 14.12.1977)",
+  "fate": "standing",
+  "end": "Standing; declared ownerless 2024",
+  "end_how": "Council decision no. 135 of 27.06.2024 began the taking-over of the ownerless building; the municipality became owner by a council decision of 26.09.2024.",
+  "location_text": "Lähta tee 2, Kunda linn (cadastral unit 90301:001:0301)",
+  "coords": [
+   59.50333,
+   26.525319
+  ],
+  "coords_source": "Ehitisregister (EHR) building 108004452: centroid of the registered footprint polygon, converted from L-EST97 (EPSG:3301) to WGS84 with pyproj",
+  "remains_today": "Standing and in use by garage users (2024).",
+  "sources": [
+   {
+    "cite": "Viru-Nigula Valla Teataja, August 2024 (municipal newsletter), notice «Peremehetu ehitise hõivamise teade»",
+    "url": "https://viru-nigula.ee/vallaleht",
+    "quote": "Viru-Nigula Vallavolikogu 27. juuni 2024 otsusega 135 „Peremehetu vara hõivamise algatamine“ võeti arvele peremehetu ehitistena Viru-Nigula vallas Kunda linnas Lähta tee 2 asuv garaaž. Ehitise omanike kohta andmed puuduvad.",
+    "lang": "et"
+   },
+   {
+    "cite": "Viru-Nigula Valla Teataja, October 2024 (municipal newsletter)",
+    "url": "https://viru-nigula.ee/vallaleht",
+    "quote": "Otsustati tunnistada peremehetuks Kunda linnas, Lähta tee 2 asuv hoone (garaaž, ehitisregistri kood 108004452, ehitisealune pind 446 m², katastritunnus 90301:001:0301). […] 1977. a ehitatud garaažikompleks koosneb 20 garaažiboksist",
+    "lang": "et"
+   },
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004452: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004452",
+    "quote": "nimetus: garaaž; seisund: Olemas; esmane kasutus: 1977; korruseid: 1; ehitisealune pind: 449.0 m2",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "high",
+  "notes": "Not lost and not abandoned – it is the only Kunda building that the 2024–2026 municipal newsletters call ownerless, so it is listed for completeness. No photo found."
+ },
+ {
+  "name_et": "Pumbamaja nr 1, Aia tn 2a",
+  "name_en": "Pump house no. 1, Aia tn 2a",
+  "other_names": [],
+  "kind": "other",
+  "what": "Small single-storey plastered brick pump house (58 m2) of the town's water system, next to the Aia tänav apartment houses.",
+  "built": "Soviet period (year not in the register)",
+  "fate": "demolished",
+  "end": "Demolition permit 14.09.2008; year of the work not found",
+  "end_how": "The register shows a demolition permit of 14.09.2008 and status 'demolished'; a data-correction notice was filed on 02.01.2026.",
+  "location_text": "Aia tn 2a, Kunda linn",
+  "coords": [
+   59.501061,
+   26.515648
+  ],
+  "coords_source": "Ehitisregister (EHR) building 108004256: centroid of the registered footprint polygon, converted from L-EST97 (EPSG:3301) to WGS84 with pyproj",
+  "remains_today": "Not checked.",
+  "sources": [
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004256: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004256",
+    "quote": "nimetus: pumbamaja nr.1; seisund: Lammutatud; korruseid: 1; ehitisealune pind: 58.0 m2; Ehitusluba ehitise lammutamiseks nr 115 (14.09.2008); Ehitusloa taotlus ehitise lammutamiseks nr 113 (11.09.2008)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Minor technical building, known from the register only. No photo found. Register caveat: the dates given are the dates of register documents (permit, notice); the real work may have happened earlier."
+ },
+ {
+  "name_et": "Rakvere mnt 11 hoone",
+  "name_en": "Building at Rakvere mnt 11",
+  "other_names": [],
+  "kind": "housing",
+  "what": "Two-storey plastered brick building (93 m2) on the Rakvere road, at the south edge of the old settlement by the works.",
+  "built": "1930 (first use, building register)",
+  "fate": "demolished",
+  "end": "2016 (demolition permit 23.05.2016; complete-demolition notice 02.09.2016)",
+  "end_how": "Demolished under a permit of May 2016. ETAK dropped a 140 m2 building polygon at Rakvere mnt 11 on 14.09.2016.",
+  "location_text": "Rakvere mnt 11, Kunda linn",
+  "coords": [
+   59.497464,
+   26.524782
+  ],
+  "coords_source": "Ehitisregister (EHR) building 108003975: centroid of the registered footprint polygon, converted from L-EST97 (EPSG:3301) to WGS84 with pyproj",
+  "remains_today": "Not checked on the ground.",
+  "sources": [
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108003975: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003975",
+    "quote": "nimetus: hoone; seisund: Lammutatud; esmane kasutus: 1930; korruseid: 2; ehitisealune pind: 93.0 m2; Ehitise täieliku lammutamise teatis nr 1611582/01337 (02.09.2016); Ehitusluba nr 1612271/03458 (23.05.2016); Ehitusloa taotlus nr 1611271/03136 (17.04.2016)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "Pre-1945 building – handoff to the researcher of the town before 1945. Use and owner not found (register name only 'hoone'). Known from the building register (and the ETAK map history where said) only; no press report and no photo found. Register caveat: 'first use' years may be approximate, and the dates are those of register documents – a liquidation notice can record a building that had been gone for years."
+ },
+ {
+  "name_et": "Rakvere mnt 5 elamu",
+  "name_en": "Dwelling at Rakvere mnt 5",
+  "other_names": [],
+  "kind": "housing",
+  "what": "Single-storey dwelling (96 m2) with a garage and a cowshed on the Rakvere road.",
+  "built": "1930 (first use, building register)",
+  "fate": "demolished",
+  "end": "2014 (liquidation notice 14.11.2014; demolition permit 18.11.2014)",
+  "end_how": "Removed from the register in November 2014 together with its outbuildings.",
+  "location_text": "Rakvere mnt 5, Kunda linn",
+  "coords": [
+   59.496154,
+   26.524065
+  ],
+  "coords_source": "Ehitisregister (EHR) building 108003972: centroid of the registered footprint polygon, converted from L-EST97 (EPSG:3301) to WGS84 with pyproj",
+  "remains_today": "Not checked on the ground.",
+  "sources": [
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108003972: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003972",
+    "quote": "nimetus: elamu; seisund: Lammutatud; esmane kasutus: 1930; korruseid: 1; ehitisealune pind: 96.0 m2; Ehitise teatis ehitise likvideerimise kohta nr 1411513/00354 (14.11.2014); Ehitusluba ehitise lammutamiseks nr 1412299/00129 (18.11.2014)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "Pre-1945 house – handoff to the researcher of the town before 1945. Known from the building register (and the ETAK map history where said) only; no press report and no photo found. Register caveat: 'first use' years may be approximate, and the dates are those of register documents – a liquidation notice can record a building that had been gone for years."
+ },
+ {
+  "name_et": "Rakvere mnt 3 elamu",
+  "name_en": "Dwelling at Rakvere mnt 3",
+  "other_names": [],
+  "kind": "housing",
+  "what": "Single-storey plastered wooden dwelling (116 m2) on the Rakvere road.",
+  "built": "1928 (first use, building register)",
+  "fate": "demolished",
+  "end": "before 05.03.2014 (liquidation notice)",
+  "end_how": "Recorded as liquidated on 05.03.2014. The liquidation notice is one of a batch dated 05.03.2014 that cleaned up records of buildings already gone, so the house may have disappeared well before 2014.",
+  "location_text": "Rakvere mnt 3, Kunda linn (no footprint in the register)",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked on the ground.",
+  "sources": [
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108003970: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003970",
+    "quote": "nimetus: elamu; seisund: Lammutatud; esmane kasutus: 1928; korruseid: 1; ehitisealune pind: 116.0 m2; Ehitise teatis ehitise likvideerimise kohta nr 210 (05.03.2014)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Pre-1945 house – handoff. No coordinates: the register has no footprint. Known from the building register (and the ETAK map history where said) only; no press report and no photo found. Register caveat: 'first use' years may be approximate, and the dates are those of register documents – a liquidation notice can record a building that had been gone for years."
+ },
+ {
+  "name_et": "Rakvere mnt 7 elamu",
+  "name_en": "Dwelling at Rakvere mnt 7",
+  "other_names": [],
+  "kind": "housing",
+  "what": "Small single-storey wooden dwelling (60 m2) on the Rakvere road.",
+  "built": "1927 (first use, building register)",
+  "fate": "demolished",
+  "end": "before 05.03.2014 (liquidation notice)",
+  "end_how": "Recorded as liquidated on 05.03.2014. The liquidation notice is one of a batch dated 05.03.2014 that cleaned up records of buildings already gone, so the house may have disappeared well before 2014.",
+  "location_text": "Rakvere mnt 7, Kunda linn (no footprint in the register)",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked on the ground.",
+  "sources": [
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108003967: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003967",
+    "quote": "nimetus: elamu; seisund: Lammutatud; esmane kasutus: 1927; korruseid: 1; ehitisealune pind: 60.0 m2; Ehitise teatis ehitise likvideerimise kohta nr 211 (05.03.2014)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Pre-1945 house – handoff. No coordinates: the register has no footprint. Known from the building register (and the ETAK map history where said) only; no press report and no photo found. Register caveat: 'first use' years may be approximate, and the dates are those of register documents – a liquidation notice can record a building that had been gone for years."
+ },
+ {
+  "name_et": "Selja tee 15 elamu",
+  "name_en": "Dwelling at Selja tee 15",
+  "other_names": [],
+  "kind": "housing",
+  "what": "Two-storey dwelling with brick facing (80 m2) with a shed and two cowsheds, on the road to Selja at the south-west edge of town.",
+  "built": "1931 (first use, building register)",
+  "fate": "demolished",
+  "end": "between 2012 and 2016 (ETAK shows only a foundation from 23.04.2013; demolition permit 10.12.2015; complete-demolition notice 13.07.2016)",
+  "end_how": "The topographic database reclassified the house from 'residential' to 'foundation' on 23.04.2013, so it was down, or burned out, by the 2012–2013 mapping; the paperwork followed in 2015–2016.",
+  "location_text": "Selja tee 15, Kunda linn",
+  "coords": [
+   59.494184,
+   26.510867
+  ],
+  "coords_source": "Ehitisregister (EHR) building 108003995: centroid of the registered footprint polygon, converted from L-EST97 (EPSG:3301) to WGS84 with pyproj",
+  "remains_today": "Two bare foundations are still mapped by ETAK on the plot (89 m2 and 66 m2).",
+  "sources": [
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108003995: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003995",
+    "quote": "nimetus: elamu; seisund: Lammutatud; esmane kasutus: 1931; korruseid: 2; ehitisealune pind: 80.0 m2; Ehitise täieliku lammutamise teatis nr 1611582/00907 (13.07.2016); Ehitusluba ehitise lammutamiseks nr 1512299/01226 (10.12.2015)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "Pre-1945 house – handoff. How it was lost (fire or demolition) is not known. Known from the building register (and the ETAK map history where said) only; no press report and no photo found. Register caveat: 'first use' years may be approximate, and the dates are those of register documents – a liquidation notice can record a building that had been gone for years."
+ },
+ {
+  "name_et": "Selja tee 3a elamu",
+  "name_en": "Dwelling at Selja tee 3a",
+  "other_names": [],
+  "kind": "housing",
+  "what": "Small two-storey plastered dwelling (66 m2).",
+  "built": "1962 (first use, building register)",
+  "fate": "demolished",
+  "end": "2014–2015 (written consent 03.12.2014; liquidation notice 27.02.2015)",
+  "end_how": "Removed under a written consent of December 2014.",
+  "location_text": "Selja tee 3a, Kunda linn",
+  "coords": [
+   59.496115,
+   26.521868
+  ],
+  "coords_source": "Ehitisregister (EHR) building 108004338: centroid of the registered footprint polygon, converted from L-EST97 (EPSG:3301) to WGS84 with pyproj",
+  "remains_today": "Not checked on the ground.",
+  "sources": [
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004338: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004338",
+    "quote": "nimetus: elamu; seisund: Lammutatud; esmane kasutus: 1962; korruseid: 2; ehitisealune pind: 66.0 m2; Ehitise teatis ehitise likvideerimise kohta nr 1511513/00518 (27.02.2015); Kirjalik nõusolek väikeehitise lammutamiseks nr 1412199/00060 (03.12.2014)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Soviet-period private house; minor. Known from the building register (and the ETAK map history where said) only; no press report and no photo found. Register caveat: 'first use' years may be approximate, and the dates are those of register documents – a liquidation notice can record a building that had been gone for years."
+ },
+ {
+  "name_et": "Lõuna tn 1 elamu",
+  "name_en": "Dwelling at Lõuna tn 1",
+  "other_names": [],
+  "kind": "housing",
+  "what": "Two-storey wooden dwelling with brick facing (91 m2).",
+  "built": "1962 (first use, building register)",
+  "fate": "demolished",
+  "end": "before 22.04.2009 (liquidation notice)",
+  "end_how": "Recorded as liquidated on 22.04.2009; reason not found.",
+  "location_text": "Lõuna tn 1, Kunda linn (no footprint in the register)",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked on the ground.",
+  "sources": [
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004188: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004188",
+    "quote": "nimetus: elamu; seisund: Lammutatud; esmane kasutus: 1962; korruseid: 2; ehitisealune pind: 91.0 m2; Ehitise teatis ehitise likvideerimise kohta nr 173 (22.04.2009)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "No coordinates: the register has no footprint. Known from the building register (and the ETAK map history where said) only; no press report and no photo found. Register caveat: 'first use' years may be approximate, and the dates are those of register documents – a liquidation notice can record a building that had been gone for years."
+ },
+ {
+  "name_et": "Lontova tee 14 elamu",
+  "name_en": "Dwelling at Lontova tee 14",
+  "other_names": [],
+  "kind": "housing",
+  "what": "Single-storey dwelling (121 m2) in Lontova, the old settlement between the town and the port.",
+  "built": "not in the register",
+  "fate": "demolished",
+  "end": "between 2010 and 2013 (demolition permit 30.08.2010; ETAK shows only a foundation from 18.04.2013; complete-demolition notice 28.04.2017)",
+  "end_how": "Demolition permit of August 2010; mapped as a bare foundation from April 2013; the foundation polygon was dropped from ETAK on 04.12.2025.",
+  "location_text": "Lontova tee 14, Kunda linn",
+  "coords": [
+   59.509501,
+   26.548459
+  ],
+  "coords_source": "Ehitisregister (EHR) building 108004062: centroid of the registered footprint polygon, converted from L-EST97 (EPSG:3301) to WGS84 with pyproj",
+  "remains_today": "Nothing mapped since December 2025.",
+  "sources": [
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004062: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004062",
+    "quote": "nimetus: elamu; seisund: Lammutatud; korruseid: 1; ehitisealune pind: 121.0 m2; Ehitise täieliku lammutamise teatis nr 1711582/01087 (28.04.2017); Ehitusluba ehitise lammutamiseks nr 155 (30.08.2010); Ehitusloa taotlus ehitise lammutamiseks nr 153 (23.08.2010)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Year of building unknown – possibly an old Lontova house; handoff to the port/Lontova researcher. Known from the building register (and the ETAK map history where said) only; no press report and no photo found. Register caveat: 'first use' years may be approximate, and the dates are those of register documents – a liquidation notice can record a building that had been gone for years."
+ },
+ {
+  "name_et": "Sadama tn 4 kümne korteriga palkelamu",
+  "name_en": "Sadama tn 4, ten-flat log house",
+  "other_names": [],
+  "kind": "housing",
+  "what": "Long single-storey plastered log house with ten flats (545 m2) with three sheds – the largest dwelling of the port settlement.",
+  "built": "1948 (first use, building register) – possibly an older port or works barrack re-registered after the war (not checked)",
+  "fate": "demolished",
+  "end": "2022–2023 (demolition permit 22.04.2022; complete-demolition notice 25.10.2023)",
+  "end_how": "ETAK reclassified the house from 'residential' to 'ruin' on 16.06.2022 and dropped the polygon on 23.10.2025; the register's complete-demolition notice is dated 25.10.2023.",
+  "location_text": "Sadama tn 4, Kunda linn (port settlement)",
+  "coords": [
+   59.518069,
+   26.544393
+  ],
+  "coords_source": "Ehitisregister (EHR) building 108004344: centroid of the registered footprint polygon, converted from L-EST97 (EPSG:3301) to WGS84 with pyproj",
+  "remains_today": "Nothing mapped.",
+  "sources": [
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004344: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004344",
+    "quote": "nimetus: elamu 10-korteriline; seisund: Lammutatud; esmane kasutus: 1948; korruseid: 1; ehitisealune pind: 545.0 m2; Ehitise täieliku lammutamise teatis nr 2311582/02289 (25.10.2023); Ehitusluba nr 2212271/12240 (22.04.2022); Ehitusloa taotlus nr 2211271/12566 (14.04.2022)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "A ten-flat log 'barrack' by the port is worth a photo search (Ajapaik, port and cement museum collections). The houses Sadama tn 1, 2, 3 and 4 by the port were all cleared in 2020–2023, which looks like one clearance of the old port settlement (for port development – my guess, no source). Handoff to the port researcher. Known from the building register (and the ETAK map history where said) only; no press report and no photo found. Register caveat: 'first use' years may be approximate, and the dates are those of register documents – a liquidation notice can record a building that had been gone for years."
+ },
+ {
+  "name_et": "Sadama tn 2 üksikelamu",
+  "name_en": "Sadama tn 2, single-family house",
+  "other_names": [],
+  "kind": "housing",
+  "what": "Single-storey house (144 m2) in the port settlement; by the register the oldest of the cleared port houses.",
+  "built": "1910 (first use, building register; inventoried 26.05.1993)",
+  "fate": "demolished",
+  "end": "2020–2022 (demolition permit 19.08.2020; complete-demolition notice 25.05.2022)",
+  "end_how": "Demolished under a permit of August 2020; ETAK dropped the residential polygon (169 m2, height 7 m) on 16.06.2022.",
+  "location_text": "Sadama tn 2, Kunda linn (port settlement)",
+  "coords": [
+   59.518478,
+   26.543352
+  ],
+  "coords_source": "Ehitisregister (EHR) building 108004513: centroid of the registered footprint polygon, converted from L-EST97 (EPSG:3301) to WGS84 with pyproj",
+  "remains_today": "Nothing mapped.",
+  "sources": [
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004513: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004513",
+    "quote": "nimetus: üksikelamu; seisund: Lammutatud; esmane kasutus: 1910; korruseid: 1; ehitisealune pind: 144.0 m2; Ehitise täieliku lammutamise teatis nr 2211582/01388 (25.05.2022); Ehitusluba nr 2012271/26446 (19.08.2020); Ehitusloa taotlus nr 2011271/17150 (21.07.2020)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "Pre-1945 building (1910 by the register) lost in 2022. The houses Sadama tn 1, 2, 3 and 4 by the port were all cleared in 2020–2023, which looks like one clearance of the old port settlement (for port development – my guess, no source). Handoff to the port researcher. Known from the building register (and the ETAK map history where said) only; no press report and no photo found. Register caveat: 'first use' years may be approximate, and the dates are those of register documents – a liquidation notice can record a building that had been gone for years."
+ },
+ {
+  "name_et": "Sadama tn 3 elamu",
+  "name_en": "Sadama tn 3 dwelling",
+  "other_names": [],
+  "kind": "housing",
+  "what": "Single-storey dwelling (116 m2) with a shed and a sauna in the port settlement.",
+  "built": "1968 (first use, building register)",
+  "fate": "demolished",
+  "end": "2020–2021 (demolition permit 19.08.2020; complete-demolition notice 02.02.2021)",
+  "end_how": "Demolished under a permit of August 2020; ETAK dropped the residential polygon on 01.03.2021.",
+  "location_text": "Sadama tn 3, Kunda linn (port settlement)",
+  "coords": [
+   59.518497,
+   26.543788
+  ],
+  "coords_source": "Ehitisregister (EHR) building 108004341: centroid of the registered footprint polygon, converted from L-EST97 (EPSG:3301) to WGS84 with pyproj",
+  "remains_today": "Nothing mapped.",
+  "sources": [
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004341: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004341",
+    "quote": "nimetus: elamu; seisund: Lammutatud; esmane kasutus: 1968; korruseid: 1; ehitisealune pind: 116.0 m2; Ehitise täieliku lammutamise teatis nr 2111582/00273 (02.02.2021); Ehitusluba nr 2012271/26446 (19.08.2020); Ehitusloa taotlus nr 2011271/17150 (21.07.2020)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "The houses Sadama tn 1, 2, 3 and 4 by the port were all cleared in 2020–2023, which looks like one clearance of the old port settlement (for port development – my guess, no source). Handoff to the port researcher. Known from the building register (and the ETAK map history where said) only; no press report and no photo found. Register caveat: 'first use' years may be approximate, and the dates are those of register documents – a liquidation notice can record a building that had been gone for years."
+ },
+ {
+  "name_et": "Sadama tn 1 elamu",
+  "name_en": "Sadama tn 1 dwelling",
+  "other_names": [],
+  "kind": "housing",
+  "what": "Small single-storey dwelling (57 m2) in the port settlement.",
+  "built": "1940 (first use, building register)",
+  "fate": "demolished",
+  "end": "2020–2021 (building notice 21.04.2020; complete-demolition notice 05.08.2021)",
+  "end_how": "Demolished under a building notice of April 2020.",
+  "location_text": "Sadama tn 1, Kunda linn (port settlement)",
+  "coords": [
+   59.518568,
+   26.542602
+  ],
+  "coords_source": "Ehitisregister (EHR) building 108004191: centroid of the registered footprint polygon, converted from L-EST97 (EPSG:3301) to WGS84 with pyproj",
+  "remains_today": "Nothing mapped.",
+  "sources": [
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004191: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004191",
+    "quote": "nimetus: elamu; seisund: Lammutatud; esmane kasutus: 1940; korruseid: 1; ehitisealune pind: 57.0 m2; Ehitise täieliku lammutamise teatis nr 2111582/02449 (05.08.2021); Ehitusteatis nr 2011201/08716 (21.04.2020)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "The houses Sadama tn 1, 2, 3 and 4 by the port were all cleared in 2020–2023, which looks like one clearance of the old port settlement (for port development – my guess, no source). Handoff to the port researcher. Known from the building register (and the ETAK map history where said) only; no press report and no photo found. Register caveat: 'first use' years may be approximate, and the dates are those of register documents – a liquidation notice can record a building that had been gone for years."
+ },
+ {
+  "name_et": "Sadama tee 17 elamu",
+  "name_en": "Sadama tee 17 dwelling",
+  "other_names": [],
+  "kind": "housing",
+  "what": "Small single-storey dwelling (70 m2) on the port road.",
+  "built": "1959 (first use, building register)",
+  "fate": "demolished",
+  "end": "between 2007 and 2013 (demolition permit 11.09.2007; ETAK shows only a foundation from 18.04.2013; complete-demolition notice 30.08.2021)",
+  "end_how": "Demolition permit of September 2007; mapped as a bare foundation from April 2013; the paperwork was closed in 2021.",
+  "location_text": "Sadama tee 17, Kunda linn",
+  "coords": [
+   59.513371,
+   26.540449
+  ],
+  "coords_source": "Ehitisregister (EHR) building 108004124: centroid of the registered footprint polygon, converted from L-EST97 (EPSG:3301) to WGS84 with pyproj",
+  "remains_today": "A bare foundation (69 m2) is still mapped by ETAK.",
+  "sources": [
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004124: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004124",
+    "quote": "nimetus: elamu; seisund: Lammutatud; esmane kasutus: 1959; korruseid: 1; ehitisealune pind: 70.0 m2; Ehitise täieliku lammutamise teatis nr 2111582/02676 (30.08.2021); Ehitusluba ehitise lammutamiseks nr 89 (11.09.2007); Ehitusloa taotlus ehitise lammutamiseks nr 90 (11.09.2007)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Minor. Handoff to the port researcher. Known from the building register (and the ETAK map history where said) only; no press report and no photo found. Register caveat: 'first use' years may be approximate, and the dates are those of register documents – a liquidation notice can record a building that had been gone for years."
+ },
+ {
+  "name_et": "Lontova tee 8 pikk puitelamu (vare)",
+  "name_en": "Lontova tee 8, long wooden dwelling (ruin)",
+  "other_names": [],
+  "kind": "housing",
+  "what": "Long single-storey wooden dwelling of 530 m2 – by its size a multi-family workers' house – with sheds, in Lontova between the town and the port. The register still lists it as existing, but the topographic database shows it as a ruin.",
+  "built": "1961 (first use, building register) – possibly older (not checked)",
+  "fate": "ruin",
+  "end": "Ruin by April 2023 (ETAK reclassified it from 'residential' to 'ruin' on 12.04.2023); the 185 m2 shed beside it has been mapped as a ruin since 13.09.2018",
+  "end_how": "Abandoned and decayed; no report of a fire or a demolition order found.",
+  "location_text": "Lontova tee 8, Kunda linn (plot shared with Lontova tee 10)",
+  "coords": [
+   59.509641,
+   26.544437
+  ],
+  "coords_source": "Maa-amet ETAK topographic database, building polygon etak_id 301550, layer e_401_hoone_ka (current, type 'Vare') (WFS gsavalik.envir.ee): polygon centroid L-EST97 x=644046.7, y=6599621.1, converted to WGS84 with pyproj",
+  "remains_today": "Ruin of 566 m2 mapped by ETAK, with a second ruin of 185 m2 (etak_id 295083) about 40 m to the south-east. The neighbouring Lontova tee 10 (dwelling of 1961 and a shop building) is still in the register as existing.",
+  "sources": [
+   {
+    "cite": "Maa-amet ETAK topographic database, layers e_401_hoone_ka and etak_ajalugu:e_401_hoone_ka_h, WFS https://gsavalik.envir.ee/geoserver/ows, read December 2026",
+    "url": "https://gsavalik.envir.ee/geoserver/ows",
+    "quote": "etak_id 301550: tyyp_tekst 'Elu- või ühiskondlik hoone' (2012-02-02) → 'Vare' (2023-04-12); etak_id 295083: 'Kõrval- või tootmishoone' → 'Vare' (2018-09-13)",
+    "lang": "et"
+   },
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004351: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004351",
+    "quote": "nimetus: elamu; seisund: Olemas; esmane kasutus: 1961; korruseid: 1; ehitisealune pind: 530.0 m2",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "Standing ruin today (item 3 of the task); source kind: state map database plus building register, no press or urbex source found. What the house was (port or lime-works workers' barrack?) is for the port/Lontova researcher (handoff). No photo found."
+ },
+ {
+  "name_et": "Posti tn 2 elamu (vundament)",
+  "name_en": "Posti tn 2 dwelling (foundation)",
+  "other_names": [],
+  "kind": "housing",
+  "what": "Single-storey wooden dwelling (93 m2) in the old centre near the cement museum. The register still calls it existing, with a partial-demolition permit of 2006; the topographic database has shown only a foundation since 2013.",
+  "built": "1948 (first use, building register; inventoried 27.09.1967)",
+  "fate": "demolished",
+  "end": "between 2006 and 2013 (permit for partial demolition 08.11.2006; ETAK 'foundation' from 24.04.2013)",
+  "end_how": "Partly demolished under a permit of November 2006; by the 2013 map update only a foundation was left.",
+  "location_text": "Posti tn 2, Kunda linn",
+  "coords": [
+   59.500801,
+   26.531273
+  ],
+  "coords_source": "Maa-amet ETAK topographic database, building polygon etak_id 302727, layer e_401_hoone_ka (current, type 'Vundament') (WFS gsavalik.envir.ee): polygon centroid L-EST97 x=643339.0, y=6598608.8, converted to WGS84 with pyproj",
+  "remains_today": "Bare foundation of 88 m2 mapped by ETAK.",
+  "sources": [
+   {
+    "cite": "Maa-amet ETAK topographic database, layers e_401_hoone_ka and etak_ajalugu:e_401_hoone_ka_h, WFS https://gsavalik.envir.ee/geoserver/ows, read December 2026",
+    "url": "https://gsavalik.envir.ee/geoserver/ows",
+    "quote": "etak_id 302727: tyyp_tekst 'Elu- või ühiskondlik hoone' (2012-02-02) → 'Vundament' (2013-04-24)",
+    "lang": "et"
+   },
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004334: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004334",
+    "quote": "nimetus: elamu; seisund: Olemas; esmane kasutus: 1948; korruseid: 1; ehitisealune pind: 93.0 m2; Ehitusluba ehitise osaliseks lammutamiseks nr 78 (08.11.2006); Ehitusloa taotlus ehitise osaliseks lammutamiseks nr 79 (07.11.2006)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "The register footprint of the dwelling lies about 25 m from the ETAK foundation polygon, so it is not fully certain that both describe the same building. No photo found."
+ },
+ {
+  "name_et": "Jõe tn 3 puitelamu",
+  "name_en": "Jõe tn 3 wooden dwelling",
+  "other_names": [],
+  "kind": "housing",
+  "what": "Single-storey wooden dwelling of 236 m2 (by its size a multi-family house) by the river in the old factory settlement.",
+  "built": "1968 (first use, building register) – possibly older (not checked)",
+  "fate": "unknown",
+  "end": "No longer mapped as a building since 29.03.2023",
+  "end_how": "ETAK dropped the residential polygon (297 m2, height 6 m) on 29.03.2023. The register still lists the house as existing and shows a building permit application of 04.07.2023 and a permit of 01.08.2023 (kind of work not stated in the document names).",
+  "location_text": "Jõe tn 3, Kunda linn",
+  "coords": [
+   59.498184,
+   26.540723
+  ],
+  "coords_source": "Ehitisregister (EHR) building 108004286: centroid of the registered footprint polygon, converted from L-EST97 (EPSG:3301) to WGS84 with pyproj",
+  "remains_today": "Not known – check the newest air photo.",
+  "sources": [
+   {
+    "cite": "Maa-amet ETAK topographic database, history layer etak_ajalugu:e_401_hoone_ka_h, WFS https://gsavalik.envir.ee/geoserver/ows, read December 2026",
+    "url": "https://gsavalik.envir.ee/geoserver/ows",
+    "quote": "etak_id 296658: tyyp_tekst 'Elu- või ühiskondlik hoone', alates 2012-02-02, kuni 2023-03-29 (not in the current layer)",
+    "lang": "et"
+   },
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 108004286: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004286",
+    "quote": "nimetus: elamu; seisund: Olemas; esmane kasutus: 1968; korruseid: 1; ehitisealune pind: 236.0 m2; Ehitusluba nr 2312271/06227 (01.08.2023); Ehitusloa taotlus nr 2311271/11525 (04.07.2023)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Whether the house was demolished, burned or is being rebuilt is not known; listed so that it can be checked on air photos of 2022–2024. No photo found."
+ },
+ {
+  "name_et": "Tsemenditehase 80 m korsten (ristviide)",
+  "name_en": "80 m chimney of the cement works (cross-reference)",
+  "other_names": [],
+  "kind": "industry",
+  "what": "80-metre chimney of the Soviet-period 'Punane Kunda' works, built in the mid-1960s, unused for years and dangerous.",
+  "built": "mid-1960s (Virumaa Teataja 2020)",
+  "fate": "demolished",
+  "end": "Work began Monday 23 November 2020 and was to take about two weeks",
+  "end_how": "Taken down piece by piece by OÜ Otike with two cranes and a demolition robot, not blasted, because of the equipment standing next to it.",
+  "location_text": "Cement works site, Jaama tn 2, Kunda linn; exact position of the chimney on the site not stated",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Gone.",
+  "sources": [
+   {
+    "cite": "\"Kundas lammutatakse ohtlik kõrge korsten\", Virumaa Teataja, 25.11.2020 (paywalled, lead read)",
+    "url": "https://virumaateataja.postimees.ee/7117685/kundas-lammutatakse-ohtlik-korge-korsten",
+    "quote": "Osaühing Otike alustas esmaspäeval Kunda tsemenditehase 1960. aastate keskel ehitatud 80 meetrit kõrge korstna lammutustöid, milleks kulub umbes kaks nädalat.",
+    "lang": "et"
+   },
+   {
+    "cite": "Veiki Ojaperv, \"Tsemenditehas lammutab variseva korstna\", Virumaa Teataja, 27.11.2020 (paywalled, lead and caption read)",
+    "url": "https://virumaateataja.postimees.ee/7119519/tsemenditehas-lammutab-variseva-korstna",
+    "quote": "Kunda tsemenditehas lammutab 80 meetri kõrguse aastaid kasutuna seisnud ohtliku korstna. Et ehitise kõrval on palju seadmeid ja tehnikat, otsustati lõhkamise asemel korsten tükk tüki haaval kraanade abiga maatasa teha.",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://virumaateataja.postimees.ee/7119519/tsemenditehas-lammutab-variseva-korstna",
+    "holder": "Virumaa Teataja / Postimees Grupp (photo Ain Liiva)",
+    "date": "November 2020",
+    "caption": "Photo on the article page: «Korstent lammutatakse kahe kraana ja lammutusroboti abil.»"
+   },
+   {
+    "url": "https://virumaateataja.postimees.ee/7117685/kundas-lammutatakse-ohtlik-korge-korsten",
+    "holder": "Virumaa Teataja / Postimees Grupp (photo Marianne Loorents)",
+    "date": "November 2020 or earlier",
+    "caption": "Photo on the article page: «Kunda tsemenditehase korstnad.»"
+   }
+  ],
+  "confidence": "high",
+  "notes": "An ERR photo gallery of the same demolition exists (https://www.err.ee/1191319/galerii-kundas-lammutatakse-tsemenditehase-korstent) – found in search results but NOT opened by me. CROSS-REFERENCE ONLY: the cement works belong to another researcher's thread; this entry just records what the 2020–2026 press, municipal papers and registers say, so that the threads can be joined."
+ },
+ {
+  "name_et": "Tsemenditehase lobribasseinid (ristviide)",
+  "name_en": "Slurry basins of the cement works (cross-reference)",
+  "other_names": [],
+  "kind": "industry",
+  "what": "Slurry basins ('Lobribasseinid') of the wet-process works built for the new 'Punane Kunda' plant: a concrete, brick and block structure of 4,066 m2 – the largest single structure cleared on the works site in recent years.",
+  "built": "1960 (first use, building register)",
+  "fate": "demolished",
+  "end": "2022–2023 (permit application 31.05.2022; permit 08.07.2022; complete-demolition notice 12.04.2023)",
+  "end_how": "Demolished by the works under a permit of July 2022. ETAK dropped the 4,056 m2 polygon on 17.04.2023.",
+  "location_text": "Cement works site, Jaama tn 2, Kunda linn (north-east part of the site)",
+  "coords": [
+   59.498156,
+   26.53086
+  ],
+  "coords_source": "Maa-amet ETAK topographic database, building polygon etak_id 294993, layer e_401_hoone_ka (history layer etak_ajalugu:e_401_hoone_ka_h) (WFS gsavalik.envir.ee): polygon centroid L-EST97 x=643326.7, y=6598313.5, converted to WGS84 with pyproj; ETAK links this polygon to register code 120844683",
+  "remains_today": "Gone.",
+  "sources": [
+   {
+    "cite": "Ehitisregister (EHR, Estonian Building Register), building 120844683: register data and document list, read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120844683",
+    "quote": "nimetus: Lobribasseinid; seisund: Lammutatud; esmane kasutus: 1960; ehitisealune pind: 4066.3 m2; Ehitise täieliku lammutamise teatis nr 2311582/00703 (12.04.2023); Ehitusluba nr 2212271/18213 (08.07.2022); Ehitusloa taotlus nr 2211271/18628 (31.05.2022)",
+    "lang": "et"
+   },
+   {
+    "cite": "Maa-amet ETAK topographic database, layers e_401_hoone_ka and etak_ajalugu:e_401_hoone_ka_h, WFS https://gsavalik.envir.ee/geoserver/ows, read December 2026",
+    "url": "https://gsavalik.envir.ee/geoserver/ows",
+    "quote": "etak_id 294993: tyyp_tekst 'Kõrval- või tootmishoone', ehr_gid 120844683, alates 2012-02-02, kuni 2023-04-17 (not in the current layer)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "Other works buildings cleared at Jaama tn 2 according to the register: 'Angaar' (sheet-metal hangar, first use 1979, 551 m2; permit 02.06.2023, complete-demolition notice 31.01.2024; EHR 120846445) and 'Olmehoone' (staff building, first use 1982, 227 m2; permit 19.08.2020, notice 03.03.2025; EHR 120844712). ETAK also dropped big unnamed works polygons on 17–22.11.2017 (2,257 m2 at x 643217.5 y 6597957.6; 1,226 m2 at 643324.9, 6598314.2; 1,391 m2 at 643302.8, 6598292.0), on 24.04.2013 (765 m2 at 643015.1, 6598093.9) and, mapped as a ruin since 2012, a 932 m2 polygon at 643524.8, 6598380.8 dropped on 10.02.2022. No photo found. CROSS-REFERENCE ONLY: the cement works belong to another researcher's thread; this entry just records what the 2020–2026 press, municipal papers and registers say, so that the threads can be joined."
+ },
+ {
+  "name_et": "Tsemenditehase 4. pöördahju liin (kavandatud lammutus, ristviide)",
+  "name_en": "Rotary-kiln line no. 4 of the cement works (planned demolition, cross-reference)",
+  "other_names": [],
+  "kind": "industry",
+  "what": "The worn-out, disused line of rotary kiln no. 4 of the Soviet-period works with its buildings and structures, including the 'cold-end' building of the kiln lines.",
+  "built": "Soviet period; the newest works was finished in four stages, the last in 1974 (et.wikipedia) – that kiln 4 belongs to the last stage is my reading",
+  "fate": "standing",
+  "end": "Demolition permitted in July 2024; whether and when the work was done is not known to me",
+  "end_how": "Demolit OÜ applied on 18.06.2024 for a permit to demolish the cold-end building of the kiln lines, with a demolition project by Haustec OÜ for kiln line 4 and its buildings; the municipal government decided on 4 July 2024 to issue the permit. Owner: Heidelberg Materials Kunda AS.",
+  "location_text": "Cement works site, Jaama tn 2, Kunda linn",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked – planned demolition as of 2024 (item 4 of the task).",
+  "sources": [
+   {
+    "cite": "et.wikipedia, article «Kunda tsemenditehas», read with WebFetch on 31.12.2026",
+    "url": "https://et.wikipedia.org/wiki/Kunda_tsemenditehas",
+    "quote": "neljas ehk kõige uuem tehas valmis neljas etapis ja lõplikult 1974. aastal.",
+    "lang": "et"
+   },
+   {
+    "cite": "Viru-Nigula Valla Teataja, August 2024 (municipal newsletter), municipal government sitting of 4 July 2024, item 8",
+    "url": "https://viru-nigula.ee/vallaleht",
+    "quote": "Otsustati väljastada ehitusluba Kunda linnas, Jaama tn 2 kinnistul amortiseerunud ja kasutusest väljas 4. pöördahju liini ja sellega seotud hoonete, rajatiste lammutamiseks. Demolit OÜ esitas 18.06.2024 vallavalitsusele ehitusloa taotluse […] ahjuliinide külmotsa hoone lammutamiseks.",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "Fate set to 'standing' because I have only the permit, not a report of the work. CROSS-REFERENCE ONLY: the cement works belong to another researcher's thread; this entry just records what the 2020–2026 press, municipal papers and registers say, so that the threads can be joined."
+ },
+ {
+  "name_et": "Kunda 110 kV alajaama vana jaotlahoone, Tööstuse tn 4 (kavandatud lammutus)",
+  "name_en": "Old switchgear building of the Kunda 110 kV substation, Tööstuse tn 4 (planned demolition)",
+  "other_names": [],
+  "kind": "industry",
+  "what": "Switchgear building of the old 110 kV substation that fed the works and the town.",
+  "built": "Soviet period (year not found)",
+  "fate": "standing",
+  "end": "Planned: Elering asked for design conditions on 01.04.2024 to rebuild the substation; the old switchgear is to be dismantled and its building demolished",
+  "end_how": "Planned demolition as part of rebuilding the substation with a new control building. In December 2025 ETAK mapped a new 75 m2 foundation on the plot (register code 121440206), so building work had begun; the fate of the old building is not known to me.",
+  "location_text": "Tööstuse tn 4, Kunda linn (plot also addressed Rakvere mnt 1 // Tööstuse tn 6)",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not checked.",
+  "sources": [
+   {
+    "cite": "Viru-Nigula Valla Teataja, June 2024 (municipal newsletter), municipal government decisions, item 26",
+    "url": "https://viru-nigula.ee/vallaleht",
+    "quote": "Elering AS esitas 01.04.2024 vallavalitsusele projekteerimistingimuste taotluse […] Taotluse kohaselt kavandatakse olemasoleva alajaama rekonstrueerimine ja uue juhtimishoone püstitamine. Vana jaotla demonteeritakse ja jaotlahoone lammutatakse.",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "Planned demolition (item 4 of the task). No photo found."
+ },
+ {
+  "name_et": "Jaama ja Sauna tänava vahelise kvartali väravahoone ja betoonaed",
+  "name_en": "Gatehouse and massive concrete fence of the quarter between Jaama and Sauna streets",
+  "other_names": [],
+  "kind": "industry",
+  "what": "Gatehouse and a massive concrete fence of an industrial yard next to the cement works (the yard of AS Lajos in 1999), in the quarter between Jaama tänav and Sauna tänav.",
+  "built": "Soviet period (year not found)",
+  "fate": "demolished",
+  "end": "between 1999 and 2024",
+  "end_how": "The 1999 detail plan of the quarter foresaw a fuel station, partial removal of the gatehouse and concrete fence, a boiler house and the demolition of a worn-out chimney. By March 2024 the fuel station was built and the gatehouse and part of the fence were gone; the plan was then being repealed because AS Lajos had moved and OÜ Country had bought plots.",
+  "location_text": "Quarter between Jaama tänav and Sauna tänav, Kunda linn (industrial area beside the cement works); exact spot not stated",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Gatehouse gone; part of the fence gone. Whether the 'worn-out chimney' named in the plan was demolished is not said.",
+  "sources": [
+   {
+    "cite": "Viru-Nigula Valla Teataja, March 2024 (municipal newsletter), notice on repealing the detail plan «Kunda linna Jaama ja Sauna tn vahelise kvartali detailplaneering» (Kunda Linnavalitsus 10.02.1999)",
+    "url": "https://viru-nigula.ee/vallaleht",
+    "quote": "Tänaseks on DP osaliselt ellu viidud – rajatud on kütusetankla, likvideeritud on betoonist massiivse aia osa ning väravahoone, korrastatud on olemasolevaid hooneid.",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "The chimney and boiler house named in the 1999 plan are a lead for the cement-works researcher: which chimney stood in this quarter in 1999? No photo found."
+ },
+ {
+  "name_et": "Jaama tn 15 ja 17 varemed (tuvastamata; ristviide)",
+  "name_en": "Ruins at Jaama tn 15 and 17 (unidentified; cross-reference)",
+  "other_names": [],
+  "kind": "industry",
+  "what": "Group of four masonry ruins on the river side of the old factory settlement, about 120 m east of Sauna tänav: three on the plot Jaama tn 15 (731 m2, 259 m2 and 75 m2) and one on Jaama tn 17 (263 m2; the register lists it without a name as a two-storey building of natural stone, 272 m2).",
+  "built": "not known",
+  "fate": "ruin",
+  "end": "Ruins since before 2012 (three of the four were already classed as ruins when the ETAK database began; the 75 m2 one was added to the map in March 2023)",
+  "end_how": "Not known from my sources.",
+  "location_text": "Jaama tn 15 and Jaama tn 17, Kunda linn (between Sauna tänav and the Kunda river)",
+  "coords": [
+   59.499787,
+   26.540401
+  ],
+  "coords_source": "Maa-amet ETAK topographic database, building polygon etak_id 472126, layer e_401_hoone_ka (current layer) (WFS gsavalik.envir.ee): polygon centroid L-EST97 x=643859.9, y=6598515.4, converted to WGS84 with pyproj",
+  "remains_today": "Standing ruins (ETAK class 'Vare'): etak_id 472126 (731 m2; x 643859.9, y 6598515.4), 740574 (259 m2; 643864.7, 6598479.4), 8889558 (75 m2; 643875.5, 6598525.7) and 462139 (263 m2; 643856.2, 6598386.7; register code 120252911).",
+  "sources": [
+   {
+    "cite": "Maa-amet ETAK topographic database, layers e_401_hoone_ka (current) and etak_ajalugu:e_401_hoone_ka_h (history since 2012), WFS https://gsavalik.envir.ee/geoserver/ows, read December 2026; plot names from the Maa-amet In-ADS reverse geocoder",
+    "url": "https://gsavalik.envir.ee/geoserver/ows",
+    "quote": "etak_id 472126, 740574, 8889558 (plot Jaama tn 15) and 462139 (plot Jaama tn 17, ehr_gid 120252911): tyyp_tekst 'Vare'",
+    "lang": "et"
+   },
+   {
+    "cite": "Ehitisregister (EHR), building 120252911 (Jaama tn 17), read 31.12.2026 through the public register API",
+    "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120252911",
+    "quote": "nimetus: -; seisund: Olemas; korruseid: 2; ehitisealune pind: 271.9 m2; välisseina liik: looduslik kivi",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "By their place these are very likely remains of the oldest cement works or of the manor's industry by the river (et.wikipedia mentions «Kunda tsemendivabriku klinkerveski hoone varemed»), but I did not prove which ruin is which. For the cement-works researcher – cross-reference only. The coordinates are those of the largest ruin. Source kind: state topographic map database only (the 'ruin' and 'foundation' classes are set by map makers from air photos); no press, urban-exploration or real-estate source found. Identity of the building NOT established – listed so that it can be checked on air photos and on the ground. ETAK history starts in 2012, so 'ruin since 2012' means 'already a ruin when the database began'. No photo found."
+ },
+ {
+  "name_et": "Tööstuse tn 8 / 10 suure hoone vundament",
+  "name_en": "Foundation of a large building at Tööstuse tn 8 / 10",
+  "other_names": [],
+  "kind": "industry",
+  "what": "Bare foundation of 1,581 m2 at the south end of the industrial area, on the plot of the big warehouse complex ('laomajanduse kompleks', register code 108004289).",
+  "built": "not known",
+  "fate": "unknown",
+  "end": "Mapped as a building in 2012, as a bare foundation since 29.04.2013",
+  "end_how": "Not known: demolished, or a building never finished (the 2012 class may also have been a mapping error).",
+  "location_text": "Tööstuse tn 8 // 10, Kunda linn",
+  "coords": [
+   59.486254,
+   26.517183
+  ],
+  "coords_source": "Maa-amet ETAK topographic database, building polygon etak_id 466396, layer e_401_hoone_ka (current layer) (WFS gsavalik.envir.ee): polygon centroid L-EST97 x=642602.3, y=6596959.3, converted to WGS84 with pyproj",
+  "remains_today": "Foundation mapped by ETAK (last map update 2018).",
+  "sources": [
+   {
+    "cite": "Maa-amet ETAK topographic database, layers e_401_hoone_ka (current) and etak_ajalugu:e_401_hoone_ka_h (history since 2012), WFS https://gsavalik.envir.ee/geoserver/ows, read December 2026; plot names from the Maa-amet In-ADS reverse geocoder",
+    "url": "https://gsavalik.envir.ee/geoserver/ows",
+    "quote": "etak_id 466396: tyyp_tekst 'Kõrval- või tootmishoone' (2012-02-02) → 'Vundament' (2013-04-29)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Source kind: state topographic map database only (the 'ruin' and 'foundation' classes are set by map makers from air photos); no press, urban-exploration or real-estate source found. Identity of the building NOT established – listed so that it can be checked on air photos and on the ground. ETAK history starts in 2012, so 'ruin since 2012' means 'already a ruin when the database began'. No photo found."
+ },
+ {
+  "name_et": "Lepiku tee 20 vana puhastusseadmete hoone (vare, kadunud)",
+  "name_en": "Old treatment-plant building at Lepiku tee 20 (ruin, gone)",
+  "other_names": [],
+  "kind": "industry",
+  "what": "Building of 267 m2 in the forest north of the town, on or beside the plot Lepiku tee 20, where the register lists a laboratory, a screen house ('võrehoone', first use 1974), a liquid-chlorine store, a blower house, a pump house and a store – by these names the Soviet-period water-treatment plant of the town (my reading of the names).",
+  "built": "1974? (first-use year of the 'võrehoone' on the plot; not proven for this building)",
+  "fate": "unknown",
+  "end": "Ruin by April 2013; no longer mapped from 31.08.2018",
+  "end_how": "Decayed; the ruin polygon was dropped from the map in 2018 – cleared or just overgrown, not known.",
+  "location_text": "Lepiku tee 20, Kunda linn (nearest address by reverse geocoding)",
+  "coords": [
+   59.507923,
+   26.520689
+  ],
+  "coords_source": "Maa-amet ETAK topographic database, building polygon etak_id 313263, layer etak_ajalugu:e_401_hoone_ka_h (history layer; polygon no longer in the current map) (WFS gsavalik.envir.ee): polygon centroid L-EST97 x=642710.1, y=6599379.1, converted to WGS84 with pyproj",
+  "remains_today": "Nothing mapped at this spot. About 150 m to the north-east a bare foundation of 265 m2 is still mapped on forest land (etak_id 4299462; x 642818.9, y 6599488.3).",
+  "sources": [
+   {
+    "cite": "Maa-amet ETAK topographic database, layers e_401_hoone_ka (current) and etak_ajalugu:e_401_hoone_ka_h (history since 2012), WFS https://gsavalik.envir.ee/geoserver/ows, read December 2026; plot names from the Maa-amet In-ADS reverse geocoder",
+    "url": "https://gsavalik.envir.ee/geoserver/ows",
+    "quote": "etak_id 313263: tyyp_tekst 'Kõrval- või tootmishoone' (2012-02-02) → 'Vare' (2013-04-18); kuni 2018-08-31 (not in the current layer)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "The register entries for Lepiku tee 20 (codes 108004245–108004251) all have status 'Olemas' and share one placeholder coordinate, so they cannot be matched to single footprints. Source kind: state topographic map database only (the 'ruin' and 'foundation' classes are set by map makers from air photos); no press, urban-exploration or real-estate source found. Identity of the building NOT established – listed so that it can be checked on air photos and on the ground. ETAK history starts in 2012, so 'ruin since 2012' means 'already a ruin when the database began'. No photo found."
+ },
+ {
+  "name_et": "Mätliku suur tootmishoone vare (Linnuse küla)",
+  "name_en": "Ruin of a large production building at Mätliku (Linnuse küla)",
+  "other_names": [],
+  "kind": "farm",
+  "what": "Ruin of 576 m2 south of Kunda, about 2 km from the town centre. By size and place probably a Soviet-period farm building (my guess).",
+  "built": "not known",
+  "fate": "ruin",
+  "end": "Classed as a building in 2012, as a ruin since 29.04.2013",
+  "end_how": "Abandoned and decayed.",
+  "location_text": "Plot Mätliku, Linnuse küla, Viru-Nigula vald",
+  "coords": [
+   59.482292,
+   26.537666
+  ],
+  "coords_source": "Maa-amet ETAK topographic database, building polygon etak_id 301207, layer e_401_hoone_ka (current layer) (WFS gsavalik.envir.ee): polygon centroid L-EST97 x=643778.8, y=6596561.9, converted to WGS84 with pyproj",
+  "remains_today": "Ruin mapped by ETAK (last map update 2020).",
+  "sources": [
+   {
+    "cite": "Maa-amet ETAK topographic database, layers e_401_hoone_ka (current) and etak_ajalugu:e_401_hoone_ka_h (history since 2012), WFS https://gsavalik.envir.ee/geoserver/ows, read December 2026; plot names from the Maa-amet In-ADS reverse geocoder",
+    "url": "https://gsavalik.envir.ee/geoserver/ows",
+    "quote": "etak_id 301207: tyyp_tekst 'Kõrval- või tootmishoone' (2012-02-02) → 'Vare' (2013-04-29)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Source kind: state topographic map database only (the 'ruin' and 'foundation' classes are set by map makers from air photos); no press, urban-exploration or real-estate source found. Identity of the building NOT established – listed so that it can be checked on air photos and on the ground. ETAK history starts in 2012, so 'ruin since 2012' means 'already a ruin when the database began'. No photo found."
+ },
+ {
+  "name_et": "Raudteeääre hoone vare (Linnuse küla)",
+  "name_en": "Ruined building at Raudteeääre (Linnuse küla)",
+  "other_names": [],
+  "kind": "other",
+  "what": "Ruin of 752 m2 beside the railway south of the cement works ('Raudteeääre' means 'beside the railway').",
+  "built": "not known",
+  "fate": "unknown",
+  "end": "Ruin in 2012; bare foundation from 29.04.2013; no longer mapped from 03.06.2022",
+  "end_how": "Decayed; the foundation polygon was dropped from the map in 2022 – cleared or overgrown, not known.",
+  "location_text": "Plot Raudteeääre, Linnuse küla, Viru-Nigula vald",
+  "coords": [
+   59.484313,
+   26.519203
+  ],
+  "coords_source": "Maa-amet ETAK topographic database, building polygon etak_id 306041, layer etak_ajalugu:e_401_hoone_ka_h (history layer; polygon no longer in the current map) (WFS gsavalik.envir.ee): polygon centroid L-EST97 x=642724.8, y=6596747.5, converted to WGS84 with pyproj",
+  "remains_today": "Nothing mapped.",
+  "sources": [
+   {
+    "cite": "Maa-amet ETAK topographic database, layers e_401_hoone_ka (current) and etak_ajalugu:e_401_hoone_ka_h (history since 2012), WFS https://gsavalik.envir.ee/geoserver/ows, read December 2026; plot names from the Maa-amet In-ADS reverse geocoder",
+    "url": "https://gsavalik.envir.ee/geoserver/ows",
+    "quote": "etak_id 306041: tyyp_tekst 'Vare' (2012-02-02) → 'Vundament' (2013-04-29); kuni 2022-06-03 (not in the current layer)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "A building by the railway – for the railway researcher to identify (handoff). Source kind: state topographic map database only (the 'ruin' and 'foundation' classes are set by map makers from air photos); no press, urban-exploration or real-estate source found. Identity of the building NOT established – listed so that it can be checked on air photos and on the ground. ETAK history starts in 2012, so 'ruin since 2012' means 'already a ruin when the database began'. No photo found."
+ },
+ {
+  "name_et": "Aiandi vare (Linnuse küla)",
+  "name_en": "Ruin at Aiandi (Linnuse küla)",
+  "other_names": [],
+  "kind": "farm",
+  "what": "Ruin of 194 m2 on the plot Aiandi ('of the market garden') just south of the town, about 1 km from the centre – by the plot name possibly a building of a former market garden (my guess).",
+  "built": "not known",
+  "fate": "ruin",
+  "end": "Ruin since before 2012",
+  "end_how": "Not known.",
+  "location_text": "Plot Aiandi, Linnuse küla, Viru-Nigula vald",
+  "coords": [
+   59.491332,
+   26.525224
+  ],
+  "coords_source": "Maa-amet ETAK topographic database, building polygon etak_id 466136, layer e_401_hoone_ka (current layer) (WFS gsavalik.envir.ee): polygon centroid L-EST97 x=643036.3, y=6597541.7, converted to WGS84 with pyproj",
+  "remains_today": "Ruin mapped by ETAK (last map update 2018).",
+  "sources": [
+   {
+    "cite": "Maa-amet ETAK topographic database, layers e_401_hoone_ka (current) and etak_ajalugu:e_401_hoone_ka_h (history since 2012), WFS https://gsavalik.envir.ee/geoserver/ows, read December 2026; plot names from the Maa-amet In-ADS reverse geocoder",
+    "url": "https://gsavalik.envir.ee/geoserver/ows",
+    "quote": "etak_id 466136: tyyp_tekst 'Vare' (current layer)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Source kind: state topographic map database only (the 'ruin' and 'foundation' classes are set by map makers from air photos); no press, urban-exploration or real-estate source found. Identity of the building NOT established – listed so that it can be checked on air photos and on the ground. ETAK history starts in 2012, so 'ruin since 2012' means 'already a ruin when the database began'. No photo found."
+ },
+ {
+  "name_et": "Loarviku taluhoone vare (Kunda küla)",
+  "name_en": "Ruined farm building at Loarviku (Kunda küla)",
+  "other_names": [],
+  "kind": "farm",
+  "what": "Farm building in Kunda village, east of the river: a 267 m2 part classed as a ruin since 2013 and, right beside it, a 163 m2 dwelling part (register code 108043821, 'Loarviku/1') dropped from the map in 2018 – probably one long farmhouse with its barn end (my reading of the two polygons).",
+  "built": "not known",
+  "fate": "ruin",
+  "end": "Barn part a ruin by 25.04.2013; dwelling part no longer mapped from 13.09.2018",
+  "end_how": "Abandoned and decayed.",
+  "location_text": "Plot Loarviku, Kunda küla, Viru-Nigula vald",
+  "coords": [
+   59.494322,
+   26.554478
+  ],
+  "coords_source": "Maa-amet ETAK topographic database, building polygon etak_id 294730, layer e_401_hoone_ka (current layer) (WFS gsavalik.envir.ee): polygon centroid L-EST97 x=644679.9, y=6597937.3, converted to WGS84 with pyproj",
+  "remains_today": "Ruin of 267 m2 mapped by ETAK (last map update 2018).",
+  "sources": [
+   {
+    "cite": "Maa-amet ETAK topographic database, layers e_401_hoone_ka (current) and etak_ajalugu:e_401_hoone_ka_h (history since 2012), WFS https://gsavalik.envir.ee/geoserver/ows, read December 2026; plot names from the Maa-amet In-ADS reverse geocoder",
+    "url": "https://gsavalik.envir.ee/geoserver/ows",
+    "quote": "etak_id 294730: tyyp_tekst 'Kõrval- või tootmishoone' (2012-02-02) → 'Vare' (2013-04-25); etak_id 4307017 ('Elu- või ühiskondlik hoone', ehr_gid 108043821): kuni 2018-09-13",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Source kind: state topographic map database only (the 'ruin' and 'foundation' classes are set by map makers from air photos); no press, urban-exploration or real-estate source found. Identity of the building NOT established – listed so that it can be checked on air photos and on the ground. ETAK history starts in 2012, so 'ruin since 2012' means 'already a ruin when the database began'. No photo found."
+ },
+ {
+  "name_et": "Pisba-Hansu vare (Kunda küla)",
+  "name_en": "Ruin at Pisba-Hansu (Kunda küla)",
+  "other_names": [],
+  "kind": "farm",
+  "what": "Ruin of 249 m2 on the farm plot Pisba-Hansu in Kunda village, about 65 m north of the Loarviku ruin.",
+  "built": "not known",
+  "fate": "ruin",
+  "end": "Ruin since before 2012",
+  "end_how": "Not known.",
+  "location_text": "Plot Pisba-Hansu, Kunda küla, Viru-Nigula vald",
+  "coords": [
+   59.494921,
+   26.554348
+  ],
+  "coords_source": "Maa-amet ETAK topographic database, building polygon etak_id 302203, layer e_401_hoone_ka (current layer) (WFS gsavalik.envir.ee): polygon centroid L-EST97 x=644670.0, y=6598003.7, converted to WGS84 with pyproj",
+  "remains_today": "Ruin mapped by ETAK (last map update 2018).",
+  "sources": [
+   {
+    "cite": "Maa-amet ETAK topographic database, layers e_401_hoone_ka (current) and etak_ajalugu:e_401_hoone_ka_h (history since 2012), WFS https://gsavalik.envir.ee/geoserver/ows, read December 2026; plot names from the Maa-amet In-ADS reverse geocoder",
+    "url": "https://gsavalik.envir.ee/geoserver/ows",
+    "quote": "etak_id 302203: tyyp_tekst 'Vare' (current layer)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Source kind: state topographic map database only (the 'ruin' and 'foundation' classes are set by map makers from air photos); no press, urban-exploration or real-estate source found. Identity of the building NOT established – listed so that it can be checked on air photos and on the ground. ETAK history starts in 2012, so 'ruin since 2012' means 'already a ruin when the database began'. No photo found."
+ },
+ {
+  "name_et": "Oru elamu vare (Kunda küla)",
+  "name_en": "Ruined dwelling at Oru (Kunda küla)",
+  "other_names": [],
+  "kind": "farm",
+  "what": "Small dwelling (81 m2) on the plot Oru in Kunda village that became a ruin in the last few years.",
+  "built": "not known",
+  "fate": "ruin",
+  "end": "Classed as a dwelling until 2023, as a ruin since 01.02.2023",
+  "end_how": "Abandoned and decayed (or burned – not known).",
+  "location_text": "Plot Oru, Kunda küla, Viru-Nigula vald",
+  "coords": [
+   59.485641,
+   26.554692
+  ],
+  "coords_source": "Maa-amet ETAK topographic database, building polygon etak_id 300110, layer e_401_hoone_ka (current layer) (WFS gsavalik.envir.ee): polygon centroid L-EST97 x=644728.8, y=6596971.4, converted to WGS84 with pyproj",
+  "remains_today": "Ruin mapped by ETAK.",
+  "sources": [
+   {
+    "cite": "Maa-amet ETAK topographic database, layers e_401_hoone_ka (current) and etak_ajalugu:e_401_hoone_ka_h (history since 2012), WFS https://gsavalik.envir.ee/geoserver/ows, read December 2026; plot names from the Maa-amet In-ADS reverse geocoder",
+    "url": "https://gsavalik.envir.ee/geoserver/ows",
+    "quote": "etak_id 300110: tyyp_tekst 'Elu- või ühiskondlik hoone' (2012-02-02) → 'Vare' (2023-02-01)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Source kind: state topographic map database only (the 'ruin' and 'foundation' classes are set by map makers from air photos); no press, urban-exploration or real-estate source found. Identity of the building NOT established – listed so that it can be checked on air photos and on the ground. ETAK history starts in 2012, so 'ruin since 2012' means 'already a ruin when the database began'. No photo found."
+ },
+ {
+  "name_et": "Kooli kinnistu vundament (Kunda küla)",
+  "name_en": "Foundation on the plot Kooli (Kunda küla)",
+  "other_names": [],
+  "kind": "school",
+  "what": "Bare foundation of 162 m2 on a plot named Kooli ('of the school') in Kunda village. The plot name suggests the site of a former village school, but I found no source for that.",
+  "built": "not known",
+  "fate": "unknown",
+  "end": "Foundation since before 2012 (already a bare foundation when the ETAK database began)",
+  "end_how": "Not known.",
+  "location_text": "Plot Kooli, Kunda küla, Viru-Nigula vald",
+  "coords": [
+   59.489281,
+   26.554235
+  ],
+  "coords_source": "Maa-amet ETAK topographic database, building polygon etak_id 6206694, layer e_401_hoone_ka (current layer) (WFS gsavalik.envir.ee): polygon centroid L-EST97 x=644687.5, y=6597375.6, converted to WGS84 with pyproj",
+  "remains_today": "Foundation mapped by ETAK (last map update 2018).",
+  "sources": [
+   {
+    "cite": "Maa-amet ETAK topographic database, layers e_401_hoone_ka (current) and etak_ajalugu:e_401_hoone_ka_h (history since 2012), WFS https://gsavalik.envir.ee/geoserver/ows, read December 2026; plot names from the Maa-amet In-ADS reverse geocoder",
+    "url": "https://gsavalik.envir.ee/geoserver/ows",
+    "quote": "etak_id 6206694: tyyp_tekst 'Vundament' (current layer)",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Kind set to 'school' only because of the plot name – a lead for the researcher of pre-1945 buildings (was the Kunda village school here?). Source kind: state topographic map database only (the 'ruin' and 'foundation' classes are set by map makers from air photos); no press, urban-exploration or real-estate source found. Identity of the building NOT established – listed so that it can be checked on air photos and on the ground. ETAK history starts in 2012, so 'ruin since 2012' means 'already a ruin when the database began'. No photo found."
+ },
+ {
+  "name_et": "Katku tootmishoone vare ja vundamendid (Siberi küla)",
+  "name_en": "Ruin and foundations at Katku (Siberi küla)",
+  "other_names": [],
+  "kind": "farm",
+  "what": "Group of one ruin (326 m2) and two bare foundations (249 m2 and 189 m2) on the neighbouring plots Katku, Katkuvõsa and Katkumetsa in Siberi village, about 2.9 km south-east of Kunda centre – by size and grouping probably a former farm complex (my guess).",
+  "built": "not known",
+  "fate": "ruin",
+  "end": "The 326 m2 building classed as a ruin since 29.04.2013; the foundations are older",
+  "end_how": "Abandoned and decayed.",
+  "location_text": "Plots Katku, Katkuvõsa and Katkumetsa, Siberi küla, Viru-Nigula vald",
+  "coords": [
+   59.480767,
+   26.565066
+  ],
+  "coords_source": "Maa-amet ETAK topographic database, building polygon etak_id 296703, layer e_401_hoone_ka (current layer) (WFS gsavalik.envir.ee): polygon centroid L-EST97 x=645337.0, y=6596451.2, converted to WGS84 with pyproj",
+  "remains_today": "Ruin etak_id 296703 (x 645337.0, y 6596451.2) and foundations etak_id 291766 (645243.4, 6596498.5) and 302331 (645510.2, 6596367.0).",
+  "sources": [
+   {
+    "cite": "Maa-amet ETAK topographic database, layers e_401_hoone_ka (current) and etak_ajalugu:e_401_hoone_ka_h (history since 2012), WFS https://gsavalik.envir.ee/geoserver/ows, read December 2026; plot names from the Maa-amet In-ADS reverse geocoder",
+    "url": "https://gsavalik.envir.ee/geoserver/ows",
+    "quote": "etak_id 296703: tyyp_tekst 'Kõrval- või tootmishoone' (2012-02-02) → 'Vare' (2013-04-29); etak_id 291766 and 302331: 'Vundament'",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Source kind: state topographic map database only (the 'ruin' and 'foundation' classes are set by map makers from air photos); no press, urban-exploration or real-estate source found. Identity of the building NOT established – listed so that it can be checked on air photos and on the ground. ETAK history starts in 2012, so 'ruin since 2012' means 'already a ruin when the database began'. No photo found."
+ },
+ {
+  "name_et": "Kunda haigla (nüüd hooldekodu)",
+  "name_en": "Kunda hospital (now a care home)",
+  "other_names": [],
+  "kind": "civic",
+  "what": "The Soviet-period hospital of Kunda. It is NOT lost: the hospital was closed soon after 1991 and the building now houses a care home.",
+  "built": "not found",
+  "fate": "standing-altered",
+  "end": "Hospital closed soon after Estonia regained independence (early 1990s); building reused",
+  "end_how": "Closed as a hospital in the early 1990s; reused as a care home.",
+  "location_text": "Kunda linn; address not found in the source I read",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Standing, in use as a care home (2017).",
+  "sources": [
+   {
+    "cite": "Eva Klaas, \"Kui igas suuremas maakohas oli haigla ...\", Virumaa Teataja, 04.11.2017 (paywalled, lead and photo caption read)",
+    "url": "https://virumaateataja.postimees.ee/4299111/kui-igas-suuremas-maakohas-oli-haigla",
+    "quote": "Kunda haigla suleti varsti pärast Eesti taasiseseisvumist. Nüüd tegutseb kunagises haiglahoones hooldekodu. Foto: Marianne Loorents",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://virumaateataja.postimees.ee/4299111/kui-igas-suuremas-maakohas-oli-haigla",
+    "holder": "Virumaa Teataja / Postimees Grupp (photo Marianne Loorents)",
+    "date": "2017",
+    "caption": "Ground-level photo of the former hospital building on the article page, caption as quoted"
+   }
+  ],
+  "confidence": "medium",
+  "notes": "Listed to answer the task's question about the old hospital: the Soviet-period hospital building stands. Where the older (pre-war) works hospital stood and what became of it I did not find – a question for the pre-1945 researcher. The full article (paywalled) may say more."
+ },
+ {
+  "name_et": "Kunda vangilaager (uue tsemenditehase ehitajate laager)",
+  "name_en": "Kunda prison camp (camp of the builders of the new cement works)",
+  "other_names": [],
+  "kind": "other",
+  "what": "Camp of prisoners whose labour was used, beside free workers, to build the new 'Punane Kunda' cement works in 1957–1960. A camp of this kind had barracks and fences; nothing about its buildings or place was found.",
+  "built": "by 1957 (prisoners worked on the new works in 1957–1960)",
+  "fate": "unknown",
+  "end": "1960 (the use of prisoners' labour was ended and the camp liquidated by a joint decision of 1 March 1960)",
+  "end_how": "Closed in 1960 when the building of the new works was declared an all-Union Komsomol shock project (March 1960).",
+  "location_text": "Kunda; place not found",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not known.",
+  "sources": [
+   {
+    "cite": "et.wikipedia, article «Kunda tsemenditehas», read with the WebFetch tool on 31.12.2026 (the tool returns extracted text, so the wording should be re-checked on the page); the article cites Maie Pihlamägi, Acta Historica Tallinnensia 2013, 19, p. 115 (not opened by me)",
+    "url": "https://et.wikipedia.org/wiki/Kunda_tsemenditehas",
+    "quote": "Uue tehase ehitusel aastail 1957–1960 kasutati koos vaba tööjõuga ka kinnipeetavate oma […] 1. märtsi 1960. aasta ühisotsusega […] likvideeriti Kunda vangilaager",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "A lost Soviet-period complex that town histories seldom mention. Best next source: Maie Pihlamägi's article in Acta Historica Tallinnensia 2013 (https://kirj.ee/public/Acta_hist/2013/issue_1/acta-2013-19-115-146.pdf, not opened). The single-storey 'barracks' Mäe tn 4, 4a, 6 (first use 1959) stood in the district built at that time, but I have no source linking them to the camp. No photo found."
  }
 ]

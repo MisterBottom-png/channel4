@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lost buildings of Kunda</title>
+<meta name="claude:search" content="An interactive map of old, ruined, demolished and poorly recorded buildings in the cement town of Kunda on the north coast of Estonia, from the Middle Ages to today. You pick a place from the list or the map, move a year slider, and switch between today's map, new and old air photos, a laser-scan relief and maps from 1897, 1931 and 1978. Each place has a short history, its fate, sources and links to old photos. Also called a lost-buildings atlas or a then-and-now town map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <aside id="panel" aria-label="Places">
+    <header id="masthead">
+      <p class="sheet-no">Kunda · Lääne-Viru · 59.50° N 26.53° E</p>
+      <h1>Lost buildings of Kunda</h1>
+      <p class="lede" id="lede">Loading the places…</p>
+    </header>
+
+    <div id="listview">
+      <div class="tools">
+        <label class="search">
+          <span class="visually-hidden">Search places</span>
+          <input id="q" type="search" placeholder="Search: kiln, school, Lontova…" autocomplete="off">
+        </label>
+        <div class="chiprow" id="statuschips" role="group" aria-label="What is left today"></div>
+        <div class="chiprow" id="kindchips" role="group" aria-label="Kind of place"></div>
+        <label class="check"><input type="checkbox" id="showtraces" checked> <span>Also show finds from laser scans, the state map and the building register</span></label>
+      </div>
+      <p class="count" id="count"></p>
+      <ol id="list"></ol>
+      <footer id="about">
+        <h2>About this map</h2>
+        <div id="abouttext"></div>
+      </footer>
+    </div>
+
+    <article id="detail" hidden>
+      <button type="button" id="back" class="back">← All places</button>
+      <div id="detailbody"></div>
+    </article>
+  </aside>
+
+  <main id="stage">
+    <div id="map" aria-label="Map of Kunda"></div>
+
+    <div id="layerbar" role="group" aria-label="Map layer">
+      <div class="layerchips" id="layerchips"></div>
+      <label class="fade" id="fadewrap">
+        <span>Fade</span>
+        <input type="range" id="fade" min="0" max="100" value="100" aria-label="Fade the chosen layer into today's map">
+      </label>
+    </div>
+
+    <div id="zoomctl">
+      <button type="button" id="zin" aria-label="Zoom in">+</button>
+      <button type="button" id="zout" aria-label="Zoom out">−</button>
+    </div>
+
+    <div id="scale" aria-hidden="true"><span id="scalebar"></span><span id="scaletext"></span></div>
+    <p id="credit">Maps, air photos, laser scans: Estonian Land Board (Maa- ja Ruumiamet)</p>
+
+    <section id="timeline" aria-label="Year">
+      <div class="yearbox">
+        <output id="year" for="yr">All years</output>
+        <span id="era"></span>
+      </div>
+      <div class="track">
+        <canvas id="spark" height="46" aria-hidden="true"></canvas>
+        <input type="range" id="yr" min="0" max="1000" value="1000" step="1" aria-label="Year">
+        <div class="ticks" id="ticks" aria-hidden="true"></div>
+      </div>
+      <div class="timebtns">
+        <label class="check"><input type="checkbox" id="allyears" checked> <span>All years</span></label>
+        <label class="check"><input type="checkbox" id="follow" checked> <span>Match map to year</span></label>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

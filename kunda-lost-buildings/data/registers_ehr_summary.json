@@ -1,0 +1,7008 @@
+{
+ "source": "Ehitisregister (EHR), public search API https://livekluster.ehr.ee/api/building/v2/buildingSearchPageable and document lists https://livekluster.ehr.ee/api/document/v1/document/building/<ehr_code>, read 2026-12-31",
+ "scope": "Address searches 'Kunda linn', 'Kunda küla' and 'Viru-Nigula vald, Linnuse küla' (Kunda manor lies in Linnuse küla); the raw result, with eight more villages, is in ehr_kunda.json",
+ "note": "First-use years are the register's claim; many come from Soviet-period inventory files. The year 1948 is given to many houses that other sources date earlier, so it looks like a post-war inventory date rather than a building date (a conclusion drawn here, not a statement of the register). EHR has no state 'ruined'; states are Olemas (exists), Kavandatav (planned), Püstitamisel (under construction), Lammutatud (demolished), Kustutatud (record deleted), Realiseerimata (not carried out).",
+ "records": 1768,
+ "by_state": {
+  "Olemas": 1497,
+  "Lammutatud": 77,
+  "Kustutatud": 23,
+  "Kavandatav": 97,
+  "Püstitamisel": 73,
+  "Realiseerimata": 1
+ },
+ "by_state_per_search": {
+  "Kunda linn": {
+   "Olemas": 1301,
+   "Lammutatud": 77,
+   "Kustutatud": 22,
+   "Kavandatav": 85,
+   "Püstitamisel": 62,
+   "Realiseerimata": 1
+  },
+  "Kunda küla": {
+   "Olemas": 55,
+   "Kavandatav": 3,
+   "Kustutatud": 1
+  },
+  "Viru-Nigula vald, Linnuse küla": {
+   "Olemas": 141,
+   "Püstitamisel": 11,
+   "Kavandatav": 9
+  }
+ },
+ "by_first_use_decade": {
+  "1840s": 1,
+  "1870s": 3,
+  "1880s": 2,
+  "1890s": 9,
+  "1900s": 6,
+  "1910s": 6,
+  "1920s": 28,
+  "1930s": 45,
+  "1940s": 56,
+  "1950s": 66,
+  "1960s": 195,
+  "1970s": 66,
+  "1980s": 43,
+  "1990s": 49,
+  "2000s": 100,
+  "2010s": 74,
+  "2020s": 51,
+  "no year": 968
+ },
+ "first_use_1945_or_earlier": [
+  {
+   "ehr_code": "108004083",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Koidu tn 11",
+   "name": "seltsimaja",
+   "first_use": "1844",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Klubi, rahvamaja",
+   "footprint_m2": "240.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.5018,
+    26.521103
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004083"
+  },
+  {
+   "ehr_code": "120270577",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Jaama tn 15",
+   "name": "pudelahi ja pudelahjude alused",
+   "first_use": "1870",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Ajalooline või kaitse all olev  hoone",
+   "footprint_m2": "147.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.49933,
+    26.539826
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120270577"
+  },
+  {
+   "ehr_code": "120270587",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Jaama tn 15",
+   "name": "veski",
+   "first_use": "1870",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Ajalooline või kaitse all olev  hoone",
+   "footprint_m2": "320.0",
+   "floors": "2",
+   "monument": [
+    "Ehitis on mälestis: 28729,28731"
+   ],
+   "coords": [
+    59.499816,
+    26.540323
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120270587"
+  },
+  {
+   "ehr_code": "120270584",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Jaama tn 16",
+   "name": "tootmishoone",
+   "first_use": "1870",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Ehitusmaterjalide ja -toodete tööstuse hoone",
+   "footprint_m2": "1027.0",
+   "floors": "4",
+   "monument": null,
+   "coords": [
+    59.500127,
+    26.538698
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120270584"
+  },
+  {
+   "ehr_code": "108022118",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda küla, Uuetoa",
+   "name": "elamu",
+   "first_use": "1888",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "255.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.490605,
+    26.554761
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108022118"
+  },
+  {
+   "ehr_code": "108004326",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Lasteaia tn 4",
+   "name": "klubi",
+   "first_use": "1888",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Klubi, rahvamaja",
+   "footprint_m2": "650.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.501985,
+    26.540689
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004326"
+  },
+  {
+   "ehr_code": "108004257",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Jõe tn 2",
+   "name": "elamu ",
+   "first_use": "1890",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Muu kolme või enama korteriga elamu",
+   "footprint_m2": "536.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.497893,
+    26.541265
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004257"
+  },
+  {
+   "ehr_code": "108004323",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Mere tn 1",
+   "name": "elamu",
+   "first_use": "1890",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Muu kolme või enama korteriga elamu",
+   "footprint_m2": "421.3",
+   "floors": "2",
+   "monument": [
+    "Ehitis on mälestis: 28735"
+   ],
+   "coords": [
+    59.501174,
+    26.536056
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004323"
+  },
+  {
+   "ehr_code": "220804228",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Jõe tn 21",
+   "name": "Äravoolu kanal",
+   "first_use": "1893",
+   "state": "Olemas",
+   "type": "rajatis",
+   "use": "Hüdroelektrijaama rajatis",
+   "footprint_m2": "182.0",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220804228"
+  },
+  {
+   "ehr_code": "220804236",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Jõe tn 21",
+   "name": "Äravoolu tunnel",
+   "first_use": "1893",
+   "state": "Olemas",
+   "type": "rajatis",
+   "use": "Hüdroelektrijaama rajatis",
+   "footprint_m2": "625.0",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220804236"
+  },
+  {
+   "ehr_code": "220804257",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Jõe tn 21",
+   "name": "Kivipais koos ülevoolu ja põhjalasuga",
+   "first_use": "1893",
+   "state": "Olemas",
+   "type": "rajatis",
+   "use": "Hüdroelektrijaama rajatis",
+   "footprint_m2": "842.0",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220804257"
+  },
+  {
+   "ehr_code": "220804272",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Jõe tn 21",
+   "name": "Juurdevoolu kanal",
+   "first_use": "1893",
+   "state": "Olemas",
+   "type": "rajatis",
+   "use": "Hüdroelektrijaama rajatis",
+   "footprint_m2": "61.0",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220804272"
+  },
+  {
+   "ehr_code": "220804307",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Jõe tn 21",
+   "name": "Paisjärv",
+   "first_use": "1893",
+   "state": "Olemas",
+   "type": "rajatis",
+   "use": "Hüdroelektrijaama rajatis",
+   "footprint_m2": "9733.0",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220804307"
+  },
+  {
+   "ehr_code": "220804311",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Jõe tn 21",
+   "name": "Kivitrepp",
+   "first_use": "1893",
+   "state": "Olemas",
+   "type": "rajatis",
+   "use": "Hüdroelektrijaama rajatis",
+   "footprint_m2": "31.8",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220804311"
+  },
+  {
+   "ehr_code": "108004084",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Koidu tn 13",
+   "name": "Eluhoone",
+   "first_use": "1894",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "336.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.50202,
+    26.520431
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004084"
+  },
+  {
+   "ehr_code": "108003991",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Raudkatku tn 3",
+   "name": "elamu",
+   "first_use": "1900",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "223.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.501781,
+    26.551603
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003991"
+  },
+  {
+   "ehr_code": "108004402",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Rakvere mnt 35",
+   "name": "üksikelamu",
+   "first_use": "1905",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "156.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.50526,
+    26.533988
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004402"
+  },
+  {
+   "ehr_code": "108004047",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Koidu tn 9a",
+   "name": "üksikelamu",
+   "first_use": "1906",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "333.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.501615,
+    26.521833
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004047"
+  },
+  {
+   "ehr_code": "120846727",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Jaama tn 2",
+   "name": "Varemed",
+   "first_use": "1909",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Muu erihoone",
+   "footprint_m2": "963.5",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.498698,
+    26.534422
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120846727"
+  },
+  {
+   "ehr_code": "120853871",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Jaama tn 2",
+   "name": "kaevumaja",
+   "first_use": "1909",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Kaevumaja",
+   "footprint_m2": "91.7",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.499712,
+    26.535053
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120853871"
+  },
+  {
+   "ehr_code": "220864066",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Jaama tn 2",
+   "name": "Kunda tsemendivabriku korsta alus ja varemed",
+   "first_use": "1909",
+   "state": "Olemas",
+   "type": "rajatis",
+   "use": "Muu nimetamata tööstusharu rajatis",
+   "footprint_m2": "155.1",
+   "floors": "",
+   "monument": null,
+   "coords": [
+    59.499662,
+    26.53473
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220864066"
+  },
+  {
+   "ehr_code": "108004513",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sadama tn 2",
+   "name": "üksikelamu",
+   "first_use": "1910",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "144.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.518478,
+    26.543351
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004513"
+  },
+  {
+   "ehr_code": "220553657",
+   "address": "Lääne-Viru maakond, Kunda linn, Jaama,Tammiku põik,Uus-Sadama tee",
+   "name": "kanal. kollektor",
+   "first_use": "1912",
+   "state": "Olemas",
+   "type": "rajatis",
+   "use": "Reovee kollektor ",
+   "footprint_m2": "1650.0",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220553657"
+  },
+  {
+   "ehr_code": "220553617",
+   "address": "Lääne-Viru maakond, Kunda linn, Kalevi-Rahvamaja",
+   "name": "veetrass",
+   "first_use": "1913",
+   "state": "Olemas",
+   "type": "rajatis",
+   "use": "Magistraalveetorustik",
+   "footprint_m2": "560.0",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220553617"
+  },
+  {
+   "ehr_code": "108003983",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Rahvamaja tn 7",
+   "name": "elamu",
+   "first_use": "1913",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "44.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.504798,
+    26.526744
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003983"
+  },
+  {
+   "ehr_code": "108004299",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sauna tn 2",
+   "name": "saun",
+   "first_use": "1913",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Ilu- ja isikuteenuste  hoone",
+   "footprint_m2": "475.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.499177,
+    26.538076
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004299"
+  },
+  {
+   "ehr_code": "108004061",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Kalmistu põik 1",
+   "name": "Leinamaja",
+   "first_use": "1917",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Muu erihoone",
+   "footprint_m2": "115.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.498686,
+    26.506844
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004061"
+  },
+  {
+   "ehr_code": "108003946",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Mageranna tee 3",
+   "name": "elamu",
+   "first_use": "1922",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "113.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.503712,
+    26.525779
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003946"
+  },
+  {
+   "ehr_code": "108003947",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Mageranna tee 3",
+   "name": "majandushoone",
+   "first_use": "1922",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "60.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.503835,
+    26.525297
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003947"
+  },
+  {
+   "ehr_code": "108004031",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Turu tn 3",
+   "name": "elamu",
+   "first_use": "1922",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "53.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.50146,
+    26.526161
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004031"
+  },
+  {
+   "ehr_code": "108003921",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Kalevi tn 5",
+   "name": "elamu",
+   "first_use": "1923",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "80.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.502038,
+    26.526837
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003921"
+  },
+  {
+   "ehr_code": "108003922",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Kalevi tn 5",
+   "name": "majandushoone",
+   "first_use": "1923",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "63.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.502141,
+    26.526576
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003922"
+  },
+  {
+   "ehr_code": "108003925",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Kungla tn 2",
+   "name": "elamu",
+   "first_use": "1923",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "110.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.502492,
+    26.527673
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003925"
+  },
+  {
+   "ehr_code": "108003926",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Kungla tn 2",
+   "name": "maj.hoone",
+   "first_use": "1923",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "29.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.502637,
+    26.527633
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003926"
+  },
+  {
+   "ehr_code": "108003931",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Kungla tn 4",
+   "name": "elamu",
+   "first_use": "1923",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "79.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.502908,
+    26.527049
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003931"
+  },
+  {
+   "ehr_code": "108003932",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Kungla tn 4",
+   "name": "majandushoone",
+   "first_use": "1923",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "54.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.502995,
+    26.527086
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003932"
+  },
+  {
+   "ehr_code": "108003976",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Rakvere mnt 15",
+   "name": "elamu",
+   "first_use": "1923",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "137.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.498115,
+    26.525307
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003976"
+  },
+  {
+   "ehr_code": "108004038",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Kalda tn 12",
+   "name": "elamu",
+   "first_use": "1924",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "91.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.501644,
+    26.518574
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004038"
+  },
+  {
+   "ehr_code": "108003915",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Kalevi tn 3",
+   "name": "elamu",
+   "first_use": "1924",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "86.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.501973,
+    26.526065
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003915"
+  },
+  {
+   "ehr_code": "108004029",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Turu tn 1",
+   "name": "elamu",
+   "first_use": "1924",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "92.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.50118,
+    26.525899
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004029"
+  },
+  {
+   "ehr_code": "108003917",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Kalevi tn 4",
+   "name": "elamu",
+   "first_use": "1925",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "123.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.501723,
+    26.527494
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003917"
+  },
+  {
+   "ehr_code": "108003985",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Kasemäe tn 6",
+   "name": "elamu",
+   "first_use": "1925",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "73.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.49988,
+    26.523367
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003985"
+  },
+  {
+   "ehr_code": "108003928",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Kungla tn 3",
+   "name": "elamu",
+   "first_use": "1925",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "68.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.502644,
+    26.5267
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003928"
+  },
+  {
+   "ehr_code": "108004081",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Rakvere mnt 25",
+   "name": "elamu",
+   "first_use": "1926",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "108.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.50078,
+    26.527336
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004081"
+  },
+  {
+   "ehr_code": "108003967",
+   "address": "Lääne-Viru maakond, Kunda linn, Rakvere mnt 7",
+   "name": "elamu",
+   "first_use": "1927",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "60.0",
+   "floors": "1",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003967"
+  },
+  {
+   "ehr_code": "108003970",
+   "address": "Lääne-Viru maakond, Kunda linn, Rakvere mnt 3",
+   "name": "elamu",
+   "first_use": "1928",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "116.0",
+   "floors": "1",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003970"
+  },
+  {
+   "ehr_code": "120296354",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Jaama tn 8",
+   "name": "vana depoo",
+   "first_use": "1928",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Garaaž",
+   "footprint_m2": "579.6",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.500331,
+    26.535875
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120296354"
+  },
+  {
+   "ehr_code": "108004023",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Koidu tn 18",
+   "name": "elamu",
+   "first_use": "1928",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "56.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.503022,
+    26.51938
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004023"
+  },
+  {
+   "ehr_code": "108004021",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Koidu tn 19",
+   "name": "elamu",
+   "first_use": "1928",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "89.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.502716,
+    26.519017
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004021"
+  },
+  {
+   "ehr_code": "108003978",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Rakvere mnt 27",
+   "name": "üksikelamu",
+   "first_use": "1928",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "123.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.501425,
+    26.528166
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003978"
+  },
+  {
+   "ehr_code": "108004027",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Koidu tn 20",
+   "name": "elamu",
+   "first_use": "1929",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "78.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.503335,
+    26.518501
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004027"
+  },
+  {
+   "ehr_code": "108004028",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Koidu tn 20",
+   "name": "kuur",
+   "first_use": "1929",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "45.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.50352,
+    26.518409
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004028"
+  },
+  {
+   "ehr_code": "108004025",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Koidu tn 21",
+   "name": "elamu",
+   "first_use": "1929",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "64.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.503041,
+    26.5182
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004025"
+  },
+  {
+   "ehr_code": "108003903",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Koidu tn 25",
+   "name": "elamu",
+   "first_use": "1929",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "132.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.50344,
+    26.516996
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003903"
+  },
+  {
+   "ehr_code": "108003904",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Koidu tn 25",
+   "name": "maj.hoone",
+   "first_use": "1929",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "121.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.503388,
+    26.516677
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003904"
+  },
+  {
+   "ehr_code": "220553668",
+   "address": "Lääne-Viru maakond, Kunda linn, Kalevi,Rahvamaja tn",
+   "name": "kanal. kollektor",
+   "first_use": "1930",
+   "state": "Olemas",
+   "type": "rajatis",
+   "use": "Reovee kollektor ",
+   "footprint_m2": "390.0",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220553668"
+  },
+  {
+   "ehr_code": "108003975",
+   "address": "Lääne-Viru maakond, Kunda linn, Rakvere mnt 11",
+   "name": "hoone",
+   "first_use": "1930",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "93.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.497497,
+    26.524815
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003975"
+  },
+  {
+   "ehr_code": "108003972",
+   "address": "Lääne-Viru maakond, Kunda linn, Rakvere mnt 5",
+   "name": "elamu",
+   "first_use": "1930",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "96.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.496141,
+    26.524075
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003972"
+  },
+  {
+   "ehr_code": "108003923",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Kalevi tn 7",
+   "name": "elamu",
+   "first_use": "1930",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "87.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.502099,
+    26.527496
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003923"
+  },
+  {
+   "ehr_code": "108003924",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Kalevi tn 7",
+   "name": "majandushoone",
+   "first_use": "1930",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "61.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.502204,
+    26.527241
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003924"
+  },
+  {
+   "ehr_code": "108003941",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Koidu tn 79",
+   "name": "elamu",
+   "first_use": "1930",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "120.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.504564,
+    26.502838
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003941"
+  },
+  {
+   "ehr_code": "108003942",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Koidu tn 79",
+   "name": "kuur",
+   "first_use": "1930",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "94.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.504601,
+    26.503324
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003942"
+  },
+  {
+   "ehr_code": "220582756",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Raudteetranspordi",
+   "name": "tee nr 20",
+   "first_use": "1930",
+   "state": "Olemas",
+   "type": "rajatis",
+   "use": "Raudtee",
+   "footprint_m2": "720.8",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220582756"
+  },
+  {
+   "ehr_code": "108033193",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Linnuse küla, Hiietalu",
+   "name": "elamu",
+   "first_use": "1930",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "82.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.490054,
+    26.538825
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108033193"
+  },
+  {
+   "ehr_code": "108003995",
+   "address": "Lääne-Viru maakond, Kunda linn, Selja tee 15",
+   "name": "elamu",
+   "first_use": "1931",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "80.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.494184,
+    26.510837
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003995"
+  },
+  {
+   "ehr_code": "108022507",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda küla, Pisba-Hansu",
+   "name": "elamu",
+   "first_use": "1931",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "76.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.494781,
+    26.554139
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108022507"
+  },
+  {
+   "ehr_code": "108004265",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Jaama tn 19",
+   "name": "elamu",
+   "first_use": "1931",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "575.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.497943,
+    26.543266
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004265"
+  },
+  {
+   "ehr_code": "108003987",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Kasemäe tn 3",
+   "name": "elamu 3-korteriline",
+   "first_use": "1931",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "106.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.499429,
+    26.524394
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003987"
+  },
+  {
+   "ehr_code": "108004001",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sadama tee 7",
+   "name": "elamu",
+   "first_use": "1931",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "106.3",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.512035,
+    26.54004
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004001"
+  },
+  {
+   "ehr_code": "108003940",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Tähe tn 4",
+   "name": "elamu",
+   "first_use": "1931",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "129.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.502859,
+    26.507368
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003940"
+  },
+  {
+   "ehr_code": "120798349",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Tähe tn 4",
+   "name": "Puukuur",
+   "first_use": "1931",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "54.4",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.502918,
+    26.507013
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120798349"
+  },
+  {
+   "ehr_code": "108003911",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Kalevi tn 1",
+   "name": "elamu",
+   "first_use": "1932",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "100.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.501871,
+    26.524809
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003911"
+  },
+  {
+   "ehr_code": "108003912",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Kalevi tn 1",
+   "name": "laut",
+   "first_use": "1932",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "43.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.501979,
+    26.525121
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003912"
+  },
+  {
+   "ehr_code": "108003913",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Kalevi tn 1",
+   "name": "kuur",
+   "first_use": "1932",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "37.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.501979,
+    26.525121
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003913"
+  },
+  {
+   "ehr_code": "108003914",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Kalevi tn 1",
+   "name": "kuur",
+   "first_use": "1932",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "26.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.501979,
+    26.525121
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003914"
+  },
+  {
+   "ehr_code": "108004035",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Laane tn 2",
+   "name": "elamu",
+   "first_use": "1932",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "88.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.507947,
+    26.519462
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004035"
+  },
+  {
+   "ehr_code": "108003992",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Raudkatku tn 1",
+   "name": "elamu",
+   "first_use": "1932",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "78.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.50029,
+    26.555441
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003992"
+  },
+  {
+   "ehr_code": "108004004",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sadama tee 5",
+   "name": "elamu",
+   "first_use": "1932",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "99.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.511761,
+    26.539928
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004004"
+  },
+  {
+   "ehr_code": "108004016",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Koidu tn 12",
+   "name": "elamu",
+   "first_use": "1933",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "72.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.50245,
+    26.5214
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004016"
+  },
+  {
+   "ehr_code": "108003951",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Lembitu tn 1",
+   "name": "elamu",
+   "first_use": "1933",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "100.7",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.502487,
+    26.526051
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003951"
+  },
+  {
+   "ehr_code": "108004011",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sadama tee 9",
+   "name": "elamu",
+   "first_use": "1934",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "144.6",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.512333,
+    26.540115
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004011"
+  },
+  {
+   "ehr_code": "108003999",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Selja tee 10",
+   "name": "elamu",
+   "first_use": "1935",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "89.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.495967,
+    26.514439
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003999"
+  },
+  {
+   "ehr_code": "108003948",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Selja tee 12",
+   "name": "elamu",
+   "first_use": "1935",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "96.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.497188,
+    26.513252
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003948"
+  },
+  {
+   "ehr_code": "108022146",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Linnuse küla, Kivitoa",
+   "name": "elamu",
+   "first_use": "1935",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "72.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.484701,
+    26.534797
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108022146"
+  },
+  {
+   "ehr_code": "108003905",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Koidu tn 27",
+   "name": "elamu",
+   "first_use": "1936",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "99.9",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.503657,
+    26.51644
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003905"
+  },
+  {
+   "ehr_code": "108003906",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Koidu tn 27",
+   "name": "majandushoone",
+   "first_use": "1936",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "35.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.503399,
+    26.516223
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003906"
+  },
+  {
+   "ehr_code": "108003901",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Aia tn 6",
+   "name": "elamu",
+   "first_use": "1937",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "95.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.502766,
+    26.516981
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003901"
+  },
+  {
+   "ehr_code": "108004009",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sadama tee 13",
+   "name": "elamu",
+   "first_use": "1937",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "70.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.512854,
+    26.540259
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004009"
+  },
+  {
+   "ehr_code": "108004013",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Spordi tn 7",
+   "name": "elamu",
+   "first_use": "1937",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "77.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.503534,
+    26.520103
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004013"
+  },
+  {
+   "ehr_code": "108004014",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Spordi tn 7",
+   "name": "kuur",
+   "first_use": "1937",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "23.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.503545,
+    26.519696
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004014"
+  },
+  {
+   "ehr_code": "108004015",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Spordi tn 7",
+   "name": "kuur",
+   "first_use": "1937",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "31.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.503545,
+    26.519696
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004015"
+  },
+  {
+   "ehr_code": "108004019",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Koidu tn 14",
+   "name": "elamu",
+   "first_use": "1938",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "81.1",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.502561,
+    26.520615
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004019"
+  },
+  {
+   "ehr_code": "108022125",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda küla, Allika",
+   "name": "elamu",
+   "first_use": "1939",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "235.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.487465,
+    26.55506
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108022125"
+  },
+  {
+   "ehr_code": "108037460",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda küla, Kooli",
+   "name": "elamu",
+   "first_use": "1939",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "72.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.489478,
+    26.554562
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108037460"
+  },
+  {
+   "ehr_code": "108022497",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda küla, Pihlaka",
+   "name": "elamu",
+   "first_use": "1939",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "113.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.486952,
+    26.555903
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108022497"
+  },
+  {
+   "ehr_code": "108003954",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Koidu põik 7",
+   "name": "elamu",
+   "first_use": "1939",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "109.7",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.502038,
+    26.517484
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003954"
+  },
+  {
+   "ehr_code": "108003907",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Koidu tn 31",
+   "name": "elamu",
+   "first_use": "1939",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "75.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.503956,
+    26.515685
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003907"
+  },
+  {
+   "ehr_code": "108003908",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Koidu tn 31",
+   "name": "majandushoone",
+   "first_use": "1939",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "29.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.503811,
+    26.515545
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003908"
+  },
+  {
+   "ehr_code": "108003979",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Rahvamaja tn 3",
+   "name": "elamu",
+   "first_use": "1939",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "127.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.503152,
+    26.527833
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003979"
+  },
+  {
+   "ehr_code": "108030500",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Linnuse küla, Mõisakalda",
+   "name": "elamu 6-korteriline",
+   "first_use": "1939",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Muu kolme või enama korteriga elamu",
+   "footprint_m2": "202.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.48276,
+    26.529034
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108030500"
+  },
+  {
+   "ehr_code": "108003934",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Kalda tn 5",
+   "name": "elamu",
+   "first_use": "1940",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "91.3",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.501811,
+    26.519587
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003934"
+  },
+  {
+   "ehr_code": "108003935",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Kalda tn 5",
+   "name": "majandushoone",
+   "first_use": "1940",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "46.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.50175,
+    26.51987
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003935"
+  },
+  {
+   "ehr_code": "108004191",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sadama tn 1",
+   "name": "elamu",
+   "first_use": "1940",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "57.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.518568,
+    26.542603
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004191"
+  },
+  {
+   "ehr_code": "108003910",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Koidu tn 35",
+   "name": "elamu",
+   "first_use": "1941",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "70.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.504027,
+    26.515069
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003910"
+  },
+  {
+   "ehr_code": "108003960",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Mageranna tee 2",
+   "name": "elamu",
+   "first_use": "1945",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Muu kolme või enama korteriga elamu",
+   "footprint_m2": "189.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.504213,
+    26.525877
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003960"
+  }
+ ],
+ "removed_demolished_or_deleted": [
+  {
+   "ehr_code": "120846445",
+   "address": "",
+   "name": "Angaar",
+   "first_use": "1979",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Muu laohoone",
+   "footprint_m2": "550.7",
+   "floors": "1",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120846445",
+   "documents": [
+    {
+     "type": "Andmete esitamise teatis",
+     "number": "1711525/10730",
+     "date": "2017-12-03"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/787559",
+     "date": "2017-12-19"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/546982",
+     "date": "2020-03-13"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "2211524/221817",
+     "date": "2022-11-25"
+    },
+    {
+     "type": "Ehitusloa taotlus",
+     "number": "2311271/08952",
+     "date": "2023-05-16"
+    },
+    {
+     "type": "Ehitusluba",
+     "number": "2312271/04524",
+     "date": "2023-06-02"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2411582/00195",
+     "date": "2024-01-31"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2411522/28878",
+     "date": "2024-05-29"
+    }
+   ]
+  },
+  {
+   "ehr_code": "220847319",
+   "address": "",
+   "name": "Korsten2",
+   "first_use": "1959",
+   "state": "Lammutatud",
+   "type": "rajatis",
+   "use": "Ehitusmaterjalide ja -toodete tööstuse rajatis",
+   "footprint_m2": "66.1",
+   "floors": "0",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220847319",
+   "documents": [
+    {
+     "type": "Andmete esitamise teatis",
+     "number": "1711525/10960",
+     "date": "2017-12-11"
+    },
+    {
+     "type": "Ehitusloa taotlus",
+     "number": "2011271/23481",
+     "date": "2020-09-30"
+    },
+    {
+     "type": "Ehitusluba",
+     "number": "2012271/33453",
+     "date": "2020-10-09"
+    },
+    {
+     "type": "Ehitamise alustamise teatis",
+     "number": "2011581/11460",
+     "date": "2020-12-02"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2211522/11133",
+     "date": "2022-04-28"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2211582/01576",
+     "date": "2022-06-21"
+    }
+   ]
+  },
+  {
+   "ehr_code": "120844683",
+   "address": "",
+   "name": "Lobribasseinid",
+   "first_use": "1960",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Ehitusmaterjalide ja -toodete tööstuse hoone",
+   "footprint_m2": "4066.3",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120844683",
+   "documents": [
+    {
+     "type": "Andmete esitamise teatis",
+     "number": "1711525/10200",
+     "date": "2017-11-16"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1811524/10743",
+     "date": "2018-03-15"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1811524/38753",
+     "date": "2018-09-25"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/546244",
+     "date": "2020-03-13"
+    },
+    {
+     "type": "Ehitusloa taotlus",
+     "number": "2211271/18628",
+     "date": "2022-05-31"
+    },
+    {
+     "type": "Ehitusluba",
+     "number": "2212271/18213",
+     "date": "2022-07-08"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "2211524/154269",
+     "date": "2022-11-25"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2311582/00703",
+     "date": "2023-04-12"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2411522/28855",
+     "date": "2024-05-29"
+    }
+   ]
+  },
+  {
+   "ehr_code": "220517212",
+   "address": "",
+   "name": "käimla",
+   "first_use": null,
+   "state": "Kustutatud",
+   "type": "rajatis",
+   "use": "",
+   "footprint_m2": "",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220517212",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "902/662(E)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "902/662(E)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/215377",
+     "date": "2017-10-28"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/440610",
+     "date": "2020-01-09"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2211522/28436",
+     "date": "2022-05-02"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004215",
+   "address": "Lääne-Viru maakond, Kunda linn, Aia tn 4",
+   "name": "elamu 18-korteriline",
+   "first_use": "1960",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Muu kolme või enama korteriga elamu",
+   "footprint_m2": "330.0",
+   "floors": "3",
+   "monument": null,
+   "coords": [
+    59.501795,
+    26.515912
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004215",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/153(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/153(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri ehitise aresti/keelu teatis",
+     "number": "345/153(E1-K10)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri ehitise aresti/keelu teatis",
+     "number": "345/153(E1-K12)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri ehitise aresti/keelu teatis",
+     "number": "345/153(E1-K13)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri ehitise aresti/keelu teatis",
+     "number": "345/153(E1-K14)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri ehitise aresti/keelu teatis",
+     "number": "345/153(E1-K15)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri ehitise aresti/keelu teatis",
+     "number": "345/153(E1-K18)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri ehitise aresti/keelu teatis",
+     "number": "345/153(E1-K2)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri ehitise aresti/keelu teatis",
+     "number": "345/153(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise aresti/keelu teatis",
+     "number": "352",
+     "date": "2004-02-06"
+    },
+    {
+     "type": "Ehitise aresti/keelu teatis",
+     "number": "1005664",
+     "date": "2004-04-05"
+    },
+    {
+     "type": "Ehitise aresti/keelu teatis",
+     "number": "1006279",
+     "date": "2004-04-15"
+    },
+    {
+     "type": "Vallasasja omaniku teatis",
+     "number": "2297",
+     "date": "2004-04-26"
+    },
+    {
+     "type": "Vallasasja omaniku teatis",
+     "number": "2733",
+     "date": "2004-05-12"
+    },
+    {
+     "type": "Ehitise aresti/keelu teatis",
+     "number": "1009318",
+     "date": "2004-05-19"
+    },
+    {
+     "type": "Ehitise aresti/keelu teatis",
+     "number": "1009785",
+     "date": "2004-05-24"
+    },
+    {
+     "type": "Ehitise aresti/keelu teatis",
+     "number": "1009786",
+     "date": "2004-05-24"
+    },
+    {
+     "type": "Ehitise aresti/keelu teatis",
+     "number": "1009787",
+     "date": "2004-05-24"
+    },
+    {
+     "type": "Ehitise aresti/keelu teatis",
+     "number": "1009789",
+     "date": "2004-05-24"
+    },
+    {
+     "type": "Ehitise aresti/keelu teatis",
+     "number": "1009790",
+     "date": "2004-05-24"
+    },
+    {
+     "type": "Ehitise aresti/keelu teatis",
+     "number": "1226",
+     "date": "2004-05-28"
+    },
+    {
+     "type": "Ehitise aresti/keelu teatis",
+     "number": "1013410",
+     "date": "2004-07-14"
+    },
+    {
+     "type": "Vallasasja omaniku teatis",
+     "number": "4936",
+     "date": "2004-08-12"
+    },
+    {
+     "type": "Vallasasja omaniku teatis",
+     "number": "5550",
+     "date": "2004-09-08"
+    },
+    {
+     "type": "Vallasasja omaniku teatis",
+     "number": "344",
+     "date": "2004-10-06"
+    },
+    {
+     "type": "Vallasasja omaniku teatis",
+     "number": "6499",
+     "date": "2004-10-21"
+    },
+    {
+     "type": "Vallasasja omaniku teatis",
+     "number": "6498",
+     "date": "2004-10-21"
+    },
+    {
+     "type": "Vallasasja omaniku teatis",
+     "number": "6613",
+     "date": "2005-06-19"
+    },
+    {
+     "type": "Kinnistamisavalduse esitamise teatis",
+     "number": "2472",
+     "date": "2006-04-12"
+    },
+    {
+     "type": "Ehitise teatis",
+     "number": "97212",
+     "date": "2014-08-18"
+    },
+    {
+     "type": "Ehitusloa taotlus ehitise lammutamiseks",
+     "number": "1511299/00734",
+     "date": "2015-06-17"
+    },
+    {
+     "type": "Ehitusluba ehitise lammutamiseks",
+     "number": "1512299/00604",
+     "date": "2015-06-17"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "1611582/01642",
+     "date": "2016-10-03"
+    },
+    {
+     "type": "Andmete esitamise teatis piirangute muutmiseks",
+     "number": "2611527/00037",
+     "date": "2026-10-30"
+    }
+   ]
+  },
+  {
+   "ehr_code": "220508679",
+   "address": "Lääne-Viru maakond, Kunda linn, Eha tn 9",
+   "name": "kuur",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "rajatis",
+   "use": "Muu nimetamata rajatis",
+   "footprint_m2": "14.0",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220508679",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/122(E)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise teatis ehitise likvideerimise kohta",
+     "number": "100",
+     "date": "2008-03-18"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/428784",
+     "date": "2020-01-09"
+    }
+   ]
+  },
+  {
+   "ehr_code": "220508680",
+   "address": "Lääne-Viru maakond, Kunda linn, Eha tn 9",
+   "name": "kuur",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "rajatis",
+   "use": "Muu nimetamata rajatis",
+   "footprint_m2": "7.0",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220508680",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/122(E)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise teatis ehitise likvideerimise kohta",
+     "number": "101",
+     "date": "2008-03-18"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/428785",
+     "date": "2020-01-09"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004366",
+   "address": "Lääne-Viru maakond, Kunda linn, Ehitajate tn 5",
+   "name": "elamu 16-korteriline",
+   "first_use": "1960",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Muu kolme või enama korteriga elamu",
+   "footprint_m2": "472.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.502001,
+    26.502217
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004366",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/262(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/262(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Vallasasja omaniku teatis",
+     "number": "1931",
+     "date": "2004-04-11"
+    },
+    {
+     "type": "Ehitise teatis",
+     "number": "276299",
+     "date": "2014-08-18"
+    },
+    {
+     "type": "Ehitusloa taotlus ehitise lammutamiseks",
+     "number": "1511299/00259",
+     "date": "2015-02-20"
+    },
+    {
+     "type": "Ehitusluba ehitise lammutamiseks",
+     "number": "1512299/00194",
+     "date": "2015-02-20"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "1511518/00526",
+     "date": "2015-10-06"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/475351",
+     "date": "2020-03-13"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "2311524/141174",
+     "date": "2023-08-23"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2411522/9018599",
+     "date": "2024-07-07"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2411522/9018600",
+     "date": "2024-07-07"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2411522/9018601",
+     "date": "2024-07-07"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2411522/9018602",
+     "date": "2024-07-07"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2411522/9018603",
+     "date": "2024-07-07"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2411522/9018604",
+     "date": "2024-07-07"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2411522/9018605",
+     "date": "2024-07-07"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2411522/9018606",
+     "date": "2024-07-07"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2411522/9018607",
+     "date": "2024-07-07"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2411522/9018608",
+     "date": "2024-07-07"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2411522/9018609",
+     "date": "2024-07-07"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2411522/9018610",
+     "date": "2024-07-07"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2411522/9018611",
+     "date": "2024-07-07"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2411522/9018612",
+     "date": "2024-07-07"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2411522/9018613",
+     "date": "2024-07-07"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2411522/9018614",
+     "date": "2024-07-07"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2411522/9018615",
+     "date": "2024-07-07"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2411522/9018616",
+     "date": "2024-07-07"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108043638",
+   "address": "Lääne-Viru maakond, Kunda linn, Jaama tn 12",
+   "name": "Soojusvarustuse pumbamaja",
+   "first_use": "2003",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Katlamaja, boilerjaam",
+   "footprint_m2": "57.0",
+   "floors": "1",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108043638",
+   "documents": [
+    {
+     "type": "Ehitusloa taotlus ehitise püstitamiseks",
+     "number": "22011",
+     "date": "2002-09-23"
+    },
+    {
+     "type": "Ehitusluba ehitise püstitamiseks",
+     "number": "22011",
+     "date": "2002-09-23"
+    },
+    {
+     "type": "Ehitise teatis",
+     "number": "7",
+     "date": "2003-05-12"
+    },
+    {
+     "type": "Kasutusloa taotlus ehitise püstitamisel",
+     "number": "2",
+     "date": "2003-07-28"
+    },
+    {
+     "type": "Kasutusluba ehitise püstitamisel",
+     "number": "2",
+     "date": "2003-07-28"
+    },
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/233(E3)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/233(E3)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitusloa taotlus ehitise lammutamiseks",
+     "number": "86",
+     "date": "2007-06-24"
+    },
+    {
+     "type": "Ehitusluba ehitise lammutamiseks",
+     "number": "85",
+     "date": "2007-06-27"
+    },
+    {
+     "type": "Ehitise teatis ehitise likvideerimise kohta",
+     "number": "105",
+     "date": "2008-03-18"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "1911522/55592",
+     "date": "2019-11-19"
+    }
+   ]
+  },
+  {
+   "ehr_code": "220027883",
+   "address": "Lääne-Viru maakond, Kunda linn, Jaama tn 12",
+   "name": "basseinid",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "rajatis",
+   "use": "Muu nimetamata rajatis",
+   "footprint_m2": "92.0",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220027883",
+   "documents": [
+    {
+     "type": "Ehitise teatis",
+     "number": "8",
+     "date": "2003-05-12"
+    },
+    {
+     "type": "Ehitise teatis ehitise likvideerimise kohta",
+     "number": "106",
+     "date": "2008-03-18"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/21741",
+     "date": "2020-01-09"
+    }
+   ]
+  },
+  {
+   "ehr_code": "220521167",
+   "address": "Lääne-Viru maakond, Kunda linn, Jaama tn 12",
+   "name": "basseinid",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "rajatis",
+   "use": "Muu nimetamata rajatis",
+   "footprint_m2": "92.0",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220521167",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/233(E)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/233(E)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise teatis ehitise likvideerimise kohta",
+     "number": "107",
+     "date": "2008-03-18"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/434160",
+     "date": "2020-01-09"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108033849",
+   "address": "Lääne-Viru maakond, Kunda linn, Jaama tn 12",
+   "name": "katlamaja",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Katlamaja, boilerjaam",
+   "footprint_m2": "2541.0",
+   "floors": "5",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108033849",
+   "documents": [
+    {
+     "type": "Ehitise teatis",
+     "number": "5",
+     "date": "2003-05-12"
+    },
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/233(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/233(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitusloa taotlus ehitise lammutamiseks",
+     "number": "84",
+     "date": "2007-06-28"
+    },
+    {
+     "type": "Ehitusluba ehitise lammutamiseks",
+     "number": "83",
+     "date": "2007-06-28"
+    },
+    {
+     "type": "Ehitise teatis ehitise likvideerimise kohta",
+     "number": "103",
+     "date": "2008-03-18"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2411522/9069338",
+     "date": "2024-12-01"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108033867",
+   "address": "Lääne-Viru maakond, Kunda linn, Jaama tn 12",
+   "name": "õlipumpla",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Muu laohoone",
+   "footprint_m2": "39.0",
+   "floors": "1",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108033867",
+   "documents": [
+    {
+     "type": "Ehitise teatis",
+     "number": "6",
+     "date": "2003-05-12"
+    },
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/233(E2)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/233(E2)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitusloa taotlus ehitise lammutamiseks",
+     "number": "85",
+     "date": "2007-06-20"
+    },
+    {
+     "type": "Ehitusluba ehitise lammutamiseks",
+     "number": "84",
+     "date": "2007-06-27"
+    },
+    {
+     "type": "Ehitise teatis ehitise likvideerimise kohta",
+     "number": "104",
+     "date": "2008-03-18"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/21551",
+     "date": "2020-01-09"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004302",
+   "address": "Lääne-Viru maakond, Kunda linn, Jaama tn 3",
+   "name": "kuur",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "90.0",
+   "floors": "1",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004302",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/227(E2)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Vallasasja omaniku teatis",
+     "number": "6055",
+     "date": "2006-08-28"
+    },
+    {
+     "type": "Ehitise teatis ehitise likvideerimise kohta",
+     "number": "64",
+     "date": "2006-09-19"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/24057",
+     "date": "2020-01-09"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004303",
+   "address": "Lääne-Viru maakond, Kunda linn, Jaama tn 3",
+   "name": "kuur",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "52.0",
+   "floors": "1",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004303",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/227(E3)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Vallasasja omaniku teatis",
+     "number": "6055",
+     "date": "2006-08-28"
+    },
+    {
+     "type": "Ehitise teatis ehitise likvideerimise kohta",
+     "number": "65",
+     "date": "2006-09-19"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/23957",
+     "date": "2020-01-09"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004304",
+   "address": "Lääne-Viru maakond, Kunda linn, Jaama tn 3",
+   "name": "kuur",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "23.0",
+   "floors": "1",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004304",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/227(E4)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Vallasasja omaniku teatis",
+     "number": "6055",
+     "date": "2006-08-28"
+    },
+    {
+     "type": "Ehitise teatis ehitise likvideerimise kohta",
+     "number": "66",
+     "date": "2006-09-19"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/23958",
+     "date": "2020-01-09"
+    }
+   ]
+  },
+  {
+   "ehr_code": "120280239",
+   "address": "Lääne-Viru maakond, Kunda linn, Kasemäe tn",
+   "name": "R-Kiosk 3314",
+   "first_use": "1995",
+   "state": "Kustutatud",
+   "type": "hoone",
+   "use": "",
+   "footprint_m2": "6.0",
+   "floors": "1",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120280239",
+   "documents": [
+    {
+     "type": "Ehitise teatis",
+     "number": "47",
+     "date": "2005-04-14"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "1911522/37178",
+     "date": "2019-10-22"
+    }
+   ]
+  },
+  {
+   "ehr_code": "220523119",
+   "address": "Lääne-Viru maakond, Kunda linn, Koidu tn 39",
+   "name": "kelder",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "rajatis",
+   "use": "Muu nimetamata rajatis",
+   "footprint_m2": "21.0",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220523119",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/97(E3)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise teatis ehitise likvideerimise kohta",
+     "number": "176",
+     "date": "2009-05-18"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/439273",
+     "date": "2020-01-09"
+    }
+   ]
+  },
+  {
+   "ehr_code": "120310906",
+   "address": "Lääne-Viru maakond, Kunda linn, Koidu tn, Koidu/Loode ristmik",
+   "name": "Jaotuskapp, sidekanalisatsioon",
+   "first_use": "2006",
+   "state": "Kustutatud",
+   "type": "hoone",
+   "use": "",
+   "footprint_m2": "4.0",
+   "floors": "1",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120310906",
+   "documents": [
+    {
+     "type": "Ehitusloa taotlus ehitise püstitamiseks",
+     "number": "74",
+     "date": "2006-08-23"
+    },
+    {
+     "type": "Ehitusluba ehitise püstitamiseks",
+     "number": "73",
+     "date": "2006-08-23"
+    },
+    {
+     "type": "Kasutusloa taotlus ehitise püstitamisel",
+     "number": "39",
+     "date": "2006-10-11"
+    },
+    {
+     "type": "Kasutusluba ehitise püstitamisel",
+     "number": "39",
+     "date": "2006-10-25"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "1911522/37218",
+     "date": "2019-10-22"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004062",
+   "address": "Lääne-Viru maakond, Kunda linn, Lontova tee 14",
+   "name": "elamu",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "121.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.509502,
+    26.548459
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004062",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/74(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/74(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitusloa taotlus ehitise lammutamiseks",
+     "number": "153",
+     "date": "2010-08-23"
+    },
+    {
+     "type": "Ehitusluba ehitise lammutamiseks",
+     "number": "155",
+     "date": "2010-08-30"
+    },
+    {
+     "type": "Ehitise teatis",
+     "number": "101162",
+     "date": "2014-08-18"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1611524/14036",
+     "date": "2016-03-23"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "1711582/01087",
+     "date": "2017-04-28"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004188",
+   "address": "Lääne-Viru maakond, Kunda linn, Lõuna tn 1",
+   "name": "elamu",
+   "first_use": "1962",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "91.0",
+   "floors": "2",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004188",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/135(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/135(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise teatis ehitise likvideerimise kohta",
+     "number": "173",
+     "date": "2009-04-22"
+    }
+   ]
+  },
+  {
+   "ehr_code": "220508691",
+   "address": "Lääne-Viru maakond, Kunda linn, Lõuna tn 1",
+   "name": "kaev",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "rajatis",
+   "use": "Kaev",
+   "footprint_m2": "",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220508691",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/135(E)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/135(E)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise teatis ehitise likvideerimise kohta",
+     "number": "174",
+     "date": "2009-04-22"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004405",
+   "address": "Lääne-Viru maakond, Kunda linn, Mäe tn 11",
+   "name": "kuur",
+   "first_use": "1962",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "43.0",
+   "floors": "1",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004405",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/289(E3)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/289(E3)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Kirjaliku nõusoleku taotlus väikeehitise täielikuks lammutamiseks",
+     "number": "117",
+     "date": "2008-08-27"
+    },
+    {
+     "type": "Kirjalik nõusolek väikeehitise lammutamiseks",
+     "number": "118",
+     "date": "2008-09-04"
+    },
+    {
+     "type": "Ehitise teatis ehitise likvideerimise kohta",
+     "number": "169",
+     "date": "2008-09-04"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/316548",
+     "date": "2020-01-09"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004404",
+   "address": "Lääne-Viru maakond, Kunda linn, Mäe tn 11",
+   "name": "raamatukogu",
+   "first_use": "1962",
+   "state": "Kustutatud",
+   "type": "hoone",
+   "use": "Raamatukogu",
+   "footprint_m2": "453.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.502784,
+    26.514252
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004404",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/289(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/289(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1611524/14842",
+     "date": "2016-03-25"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "1611522/21102",
+     "date": "2016-08-23"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "1911522/22464",
+     "date": "2019-10-05"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/475352",
+     "date": "2020-03-13"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2411522/9071147",
+     "date": "2024-12-01"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004423",
+   "address": "Lääne-Viru maakond, Kunda linn, Mäe tn 23",
+   "name": "elamu 8-korteriline",
+   "first_use": "1960",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Muu kolme või enama korteriga elamu",
+   "footprint_m2": "255.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.503591,
+    26.508719
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004423",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/304(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/304(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Vallasasja omaniku teatis",
+     "number": "164",
+     "date": "2004-01-11"
+    },
+    {
+     "type": "Vallasasja omaniku teatis",
+     "number": "7234",
+     "date": "2004-12-19"
+    },
+    {
+     "type": "Vallasasja omaniku teatis",
+     "number": "1500",
+     "date": "2005-03-14"
+    },
+    {
+     "type": "Ehitise pandi teatis",
+     "number": "1500",
+     "date": "2005-03-14"
+    },
+    {
+     "type": "Kinnistamisavalduse esitamise teatis",
+     "number": "5181",
+     "date": "2006-07-19"
+    },
+    {
+     "type": "Ehitise pandi teatis",
+     "number": "3346",
+     "date": "2006-11-14"
+    },
+    {
+     "type": "Ehitise teatis",
+     "number": "101942",
+     "date": "2014-08-18"
+    },
+    {
+     "type": "Ehitusloa taotlus",
+     "number": "1611271/11261",
+     "date": "2016-06-28"
+    },
+    {
+     "type": "Ehitusluba",
+     "number": "1612271/08392",
+     "date": "2016-07-08"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "1611582/01641",
+     "date": "2016-10-03"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004430",
+   "address": "Lääne-Viru maakond, Kunda linn, Mäe tn 27",
+   "name": "elamu 8-korteriline",
+   "first_use": "1960",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Muu kolme või enama korteriga elamu",
+   "footprint_m2": "258.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.503482,
+    26.507297
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004430",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/310(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/310(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitusloa taotlus ehitise lammutamiseks",
+     "number": "98",
+     "date": "2008-02-03"
+    },
+    {
+     "type": "Ehitusluba ehitise lammutamiseks",
+     "number": "100",
+     "date": "2008-03-05"
+    },
+    {
+     "type": "Ehitise teatis ehitise likvideerimise kohta",
+     "number": "153",
+     "date": "2008-03-24"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004226",
+   "address": "Lääne-Viru maakond, Kunda linn, Pargi tn 24",
+   "name": "elamu 8-korteriline",
+   "first_use": "1959",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Muu kolme või enama korteriga elamu",
+   "footprint_m2": "254.0",
+   "floors": "2",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004226",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/166(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/166(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise teatis ehitise likvideerimise kohta",
+     "number": "209",
+     "date": "2014-03-05"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108040155",
+   "address": "Lääne-Viru maakond, Kunda linn, Rakvere mnt 11",
+   "name": "Majandushoone",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "80.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.497363,
+    26.524642
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108040155",
+   "documents": [
+    {
+     "type": "Ehitusloa taotlus ehitise püstitamiseks",
+     "number": "98004",
+     "date": "1998-06-16"
+    },
+    {
+     "type": "Ehitusluba ehitise püstitamiseks",
+     "number": "98004",
+     "date": "1998-06-16"
+    },
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/34(E2)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitusloa taotlus",
+     "number": "1611271/03136",
+     "date": "2016-04-17"
+    },
+    {
+     "type": "Ehitusluba",
+     "number": "1612271/03458",
+     "date": "2016-05-23"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1611524/29206",
+     "date": "2016-05-24"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1611524/29248",
+     "date": "2016-05-25"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "1611582/01337",
+     "date": "2016-09-02"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/24682",
+     "date": "2020-01-09"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108003975",
+   "address": "Lääne-Viru maakond, Kunda linn, Rakvere mnt 11",
+   "name": "hoone",
+   "first_use": "1930",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "93.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.497497,
+    26.524815
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003975",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/34(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitusloa taotlus",
+     "number": "1611271/03136",
+     "date": "2016-04-17"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "1611522/12955",
+     "date": "2016-05-02"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1611524/23505",
+     "date": "2016-05-04"
+    },
+    {
+     "type": "Ehitusluba",
+     "number": "1612271/03458",
+     "date": "2016-05-23"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1611524/29268",
+     "date": "2016-05-25"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "1611582/01337",
+     "date": "2016-09-02"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108003970",
+   "address": "Lääne-Viru maakond, Kunda linn, Rakvere mnt 3",
+   "name": "elamu",
+   "first_use": "1928",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "116.0",
+   "floors": "1",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003970",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/32(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/32(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise teatis ehitise likvideerimise kohta",
+     "number": "210",
+     "date": "2014-03-05"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108003972",
+   "address": "Lääne-Viru maakond, Kunda linn, Rakvere mnt 5",
+   "name": "elamu",
+   "first_use": "1930",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "96.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.496141,
+    26.524075
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003972",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/33(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise teatis",
+     "number": "103761",
+     "date": "2014-08-18"
+    },
+    {
+     "type": "Ehitise teatis ehitise likvideerimise kohta",
+     "number": "1411513/00354",
+     "date": "2014-11-14"
+    },
+    {
+     "type": "Ehitusloa taotlus ehitise lammutamiseks",
+     "number": "1411299/00142",
+     "date": "2014-11-18"
+    },
+    {
+     "type": "Ehitusluba ehitise lammutamiseks",
+     "number": "1412299/00129",
+     "date": "2014-11-18"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/475342",
+     "date": "2020-03-13"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108003973",
+   "address": "Lääne-Viru maakond, Kunda linn, Rakvere mnt 5",
+   "name": "garaaž",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Muu transpordihoone, nagu näiteks tuletorn",
+   "footprint_m2": "41.0",
+   "floors": "1",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003973",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/33(E2)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise teatis ehitise likvideerimise kohta",
+     "number": "1411513/00357",
+     "date": "2014-11-14"
+    },
+    {
+     "type": "Ehitusloa taotlus ehitise lammutamiseks",
+     "number": "1411299/00144",
+     "date": "2014-11-18"
+    },
+    {
+     "type": "Ehitusluba ehitise lammutamiseks",
+     "number": "1412299/00130",
+     "date": "2014-11-18"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/475343",
+     "date": "2020-03-13"
+    }
+   ]
+  },
+  {
+   "ehr_code": "220509109",
+   "address": "Lääne-Viru maakond, Kunda linn, Rakvere mnt 5",
+   "name": "kaev",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "rajatis",
+   "use": "Kaev",
+   "footprint_m2": "",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220509109",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/33(E)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise teatis ehitise likvideerimise kohta",
+     "number": "1411513/00355",
+     "date": "2014-11-14"
+    },
+    {
+     "type": "Ehitusloa taotlus ehitise lammutamiseks",
+     "number": "1411299/00139",
+     "date": "2014-11-18"
+    },
+    {
+     "type": "Ehitusluba ehitise lammutamiseks",
+     "number": "1412299/00128",
+     "date": "2014-11-18"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108003974",
+   "address": "Lääne-Viru maakond, Kunda linn, Rakvere mnt 5",
+   "name": "laut",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "25.0",
+   "floors": "1",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003974",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/33(E3)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitusloa taotlus ehitise lammutamiseks",
+     "number": "1411299/00146",
+     "date": "2014-11-18"
+    },
+    {
+     "type": "Ehitusluba ehitise lammutamiseks",
+     "number": "1412299/00131",
+     "date": "2014-11-18"
+    },
+    {
+     "type": "Ehitise teatis ehitise likvideerimise kohta",
+     "number": "1511513/00521",
+     "date": "2015-02-27"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/25281",
+     "date": "2020-01-09"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/475344",
+     "date": "2020-03-13"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108003967",
+   "address": "Lääne-Viru maakond, Kunda linn, Rakvere mnt 7",
+   "name": "elamu",
+   "first_use": "1927",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "60.0",
+   "floors": "1",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003967",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/30(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/30(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise teatis ehitise likvideerimise kohta",
+     "number": "211",
+     "date": "2014-03-05"
+    }
+   ]
+  },
+  {
+   "ehr_code": "120542760",
+   "address": "Lääne-Viru maakond, Kunda linn, Ranna tee",
+   "name": "rannamaja",
+   "first_use": "2003",
+   "state": "Kustutatud",
+   "type": "hoone",
+   "use": "",
+   "footprint_m2": "42.0",
+   "floors": "1",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120542760",
+   "documents": [
+    {
+     "type": "Ehitise omanike ja tehniliste andmete teatis",
+     "number": "94",
+     "date": "2007-08-23"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "1911522/37331",
+     "date": "2019-10-23"
+    }
+   ]
+  },
+  {
+   "ehr_code": "220522866",
+   "address": "Lääne-Viru maakond, Kunda linn, Sadama tee 27",
+   "name": "vesivarustuse torustik 475 m",
+   "first_use": null,
+   "state": "Kustutatud",
+   "type": "rajatis",
+   "use": "",
+   "footprint_m2": "",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220522866",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/408(E2)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/408(E2)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "1911522/65024",
+     "date": "2019-12-13"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108033887",
+   "address": "Lääne-Viru maakond, Kunda linn, Sauna tn 4",
+   "name": "väävelhappe ladu",
+   "first_use": null,
+   "state": "Kustutatud",
+   "type": "hoone",
+   "use": "Muu laohoone",
+   "footprint_m2": "102.0",
+   "floors": "1",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108033887",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/358(E4)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/21553",
+     "date": "2020-01-09"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/576348",
+     "date": "2020-11-24"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108003995",
+   "address": "Lääne-Viru maakond, Kunda linn, Selja tee 15",
+   "name": "elamu",
+   "first_use": "1931",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "80.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.494184,
+    26.510837
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003995",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/44(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise teatis",
+     "number": "98219",
+     "date": "2014-08-18"
+    },
+    {
+     "type": "Ehitusloa taotlus ehitise lammutamiseks",
+     "number": "1511299/01449",
+     "date": "2015-12-10"
+    },
+    {
+     "type": "Ehitusluba ehitise lammutamiseks",
+     "number": "1512299/01226",
+     "date": "2015-12-10"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1511524/92615",
+     "date": "2015-12-11"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "1611582/00907",
+     "date": "2016-07-13"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108003996",
+   "address": "Lääne-Viru maakond, Kunda linn, Selja tee 15",
+   "name": "kuur",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "22.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.494162,
+    26.511203
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003996",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/44(E4)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitusteatis ehitise lammutamiseks",
+     "number": "1511206/00091",
+     "date": "2015-09-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1511524/76381",
+     "date": "2015-10-02"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "1611582/00907",
+     "date": "2016-07-13"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/24799",
+     "date": "2020-01-09"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108003997",
+   "address": "Lääne-Viru maakond, Kunda linn, Selja tee 15",
+   "name": "laut",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "72.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.49393,
+    26.510533
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003997",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/44(E6)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitusloa taotlus ehitise lammutamiseks",
+     "number": "1511299/01454",
+     "date": "2015-12-10"
+    },
+    {
+     "type": "Ehitusluba ehitise lammutamiseks",
+     "number": "1512299/01228",
+     "date": "2015-12-10"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1511524/92620",
+     "date": "2015-12-11"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1511524/95191",
+     "date": "2015-12-30"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "1611582/00907",
+     "date": "2016-07-13"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/307932",
+     "date": "2020-01-09"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108003998",
+   "address": "Lääne-Viru maakond, Kunda linn, Selja tee 15",
+   "name": "laut",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "26.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.493939,
+    26.510961
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003998",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/44(E7)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitusteatis ehitise lammutamiseks",
+     "number": "1511206/00090",
+     "date": "2015-09-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1511524/76354",
+     "date": "2015-10-02"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1511524/83625",
+     "date": "2015-10-30"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "1611582/00907",
+     "date": "2016-07-13"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/307933",
+     "date": "2020-01-09"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004338",
+   "address": "Lääne-Viru maakond, Kunda linn, Selja tee 3a",
+   "name": "elamu",
+   "first_use": "1962",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Kahe korteriga elamu",
+   "footprint_m2": "66.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.496114,
+    26.521868
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004338",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/250(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/250(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise teatis",
+     "number": "199696",
+     "date": "2014-08-18"
+    },
+    {
+     "type": "Kirjaliku nõusoleku taotlus väikeehitise täielikuks lammutamiseks",
+     "number": "1411199/00076",
+     "date": "2014-12-03"
+    },
+    {
+     "type": "Kirjalik nõusolek väikeehitise lammutamiseks",
+     "number": "1412199/00060",
+     "date": "2014-12-03"
+    },
+    {
+     "type": "Ehitise teatis ehitise likvideerimise kohta",
+     "number": "1511513/00518",
+     "date": "2015-02-27"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/304453",
+     "date": "2020-01-09"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/475348",
+     "date": "2020-03-13"
+    }
+   ]
+  },
+  {
+   "ehr_code": "220508709",
+   "address": "Lääne-Viru maakond, Kunda linn, Selja tee 3a",
+   "name": "kaev",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "rajatis",
+   "use": "Kaev",
+   "footprint_m2": "",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220508709",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/250(E)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/250(E)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Kirjaliku nõusoleku taotlus väikeehitise täielikuks lammutamiseks",
+     "number": "1411199/00075",
+     "date": "2014-12-03"
+    },
+    {
+     "type": "Kirjalik nõusolek väikeehitise lammutamiseks",
+     "number": "1412199/00058",
+     "date": "2014-12-03"
+    },
+    {
+     "type": "Ehitise teatis ehitise likvideerimise kohta",
+     "number": "1511513/00520",
+     "date": "2015-02-27"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004500",
+   "address": "Lääne-Viru maakond, Kunda linn, Võidu tn 4",
+   "name": "politseijaoskond",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Büroohoone",
+   "footprint_m2": "158.0",
+   "floors": "1",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004500",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/357(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/357(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/24098",
+     "date": "2020-01-09"
+    }
+   ]
+  },
+  {
+   "ehr_code": "221495546",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Aia tn 2a",
+   "name": "Puurkaev 2773",
+   "first_use": "1971",
+   "state": "Lammutatud",
+   "type": "rajatis",
+   "use": "Puurkaev",
+   "footprint_m2": "0.1",
+   "floors": "",
+   "monument": null,
+   "coords": [
+    59.501117,
+    26.515343
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/221495546",
+   "documents": [
+    {
+     "type": "Andmete esitamise teatis",
+     "number": "2511525/46855",
+     "date": "2025-10-15"
+    },
+    {
+     "type": "Ehitusteatis",
+     "number": "2511201/52164",
+     "date": "2025-10-16"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2511582/03967",
+     "date": "2025-11-10"
+    },
+    {
+     "type": "Andmete esitamise teatis",
+     "number": "2611525/00027",
+     "date": "2026-01-02"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004256",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Aia tn 2a",
+   "name": "pumbamaja nr.1",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Kaevumaja",
+   "footprint_m2": "58.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.501061,
+    26.515647
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004256",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/189(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/189(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri ehitise pandi teatis",
+     "number": "345/189(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitusloa taotlus ehitise lammutamiseks",
+     "number": "113",
+     "date": "2008-09-11"
+    },
+    {
+     "type": "Ehitusluba ehitise lammutamiseks",
+     "number": "115",
+     "date": "2008-09-14"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/258300",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/24602",
+     "date": "2020-01-09"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "2411524/124414",
+     "date": "2024-04-15"
+    },
+    {
+     "type": "Andmete esitamise teatis",
+     "number": "2611525/00028",
+     "date": "2026-01-02"
+    }
+   ]
+  },
+  {
+   "ehr_code": "120844712",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Jaama tn 2",
+   "name": "Olmehoone",
+   "first_use": "1982",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Muu tööstushoone",
+   "footprint_m2": "226.9",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.496918,
+    26.527915
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120844712",
+   "documents": [
+    {
+     "type": "Andmete esitamise teatis",
+     "number": "1711525/10230",
+     "date": "2017-11-16"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1811524/20192",
+     "date": "2018-06-07"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/546254",
+     "date": "2020-03-13"
+    },
+    {
+     "type": "Ehitusloa taotlus",
+     "number": "2011271/16334",
+     "date": "2020-07-13"
+    },
+    {
+     "type": "Ehitusluba",
+     "number": "2012271/26432",
+     "date": "2020-08-19"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "2011524/36982",
+     "date": "2020-08-20"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "2211524/154276",
+     "date": "2022-11-25"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2511582/00252",
+     "date": "2025-03-03"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004305",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Jaama tn 5",
+   "name": "elamu 6-korteriline",
+   "first_use": "1948",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "244.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.500533,
+    26.533707
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004305",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/228(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/228(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise teatis",
+     "number": "288336",
+     "date": "2014-08-18"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1611524/14072",
+     "date": "2016-03-23"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/258816",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Ehitusloa taotlus",
+     "number": "1811271/10725",
+     "date": "2018-05-28"
+    },
+    {
+     "type": "Ehitise omaniku teatis",
+     "number": "1911542/00294",
+     "date": "2019-02-21"
+    },
+    {
+     "type": "Ehitise omaniku teatis",
+     "number": "1911542/00295",
+     "date": "2019-02-21"
+    },
+    {
+     "type": "Ehitise omaniku teatis",
+     "number": "1911542/00537",
+     "date": "2019-04-24"
+    },
+    {
+     "type": "Ehitusluba",
+     "number": "1912271/38099",
+     "date": "2019-12-30"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2011582/00096",
+     "date": "2020-01-09"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2111522/07727",
+     "date": "2021-03-29"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004306",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Jaama tn 5",
+   "name": "kuurid",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "85.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.500705,
+    26.53361
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004306",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/228(E2)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/261919",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Ehitusloa taotlus",
+     "number": "1811271/10725",
+     "date": "2018-05-28"
+    },
+    {
+     "type": "Ehitusluba",
+     "number": "1912271/38099",
+     "date": "2019-12-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1911524/81383",
+     "date": "2019-12-31"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2011582/00096",
+     "date": "2020-01-09"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/23959",
+     "date": "2020-01-09"
+    }
+   ]
+  },
+  {
+   "ehr_code": "220517815",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Kasemäe tn 5",
+   "name": "kelder",
+   "first_use": null,
+   "state": "Kustutatud",
+   "type": "rajatis",
+   "use": "Muu nimetamata rajatis",
+   "footprint_m2": "140.0",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220517815",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/65(E)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/257421",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/441785",
+     "date": "2020-01-09"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2111522/139476",
+     "date": "2021-11-08"
+    }
+   ]
+  },
+  {
+   "ehr_code": "220508667",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Koidu tn 29",
+   "name": "kasvuhoone",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "rajatis",
+   "use": "Muu nimetamata rajatis",
+   "footprint_m2": "13.0",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220508667",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/111(E)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/247257",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "1811582/00917",
+     "date": "2018-04-23"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/439359",
+     "date": "2020-01-09"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004049",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Koidu tn 9a",
+   "name": "kuur",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "49.0",
+   "floors": "1",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004049",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/66(E5)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/66(E5)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/255746",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/311779",
+     "date": "2020-01-09"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/568459",
+     "date": "2020-06-25"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004131",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Lontova tee 4",
+   "name": "kuur",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "30.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.509102,
+    26.540651
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004131",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/106(E2)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/259107",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Ehitusteatis",
+     "number": "1711201/24103",
+     "date": "2017-12-22"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/788144",
+     "date": "2017-12-23"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "1811582/00832",
+     "date": "2018-04-16"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/330877",
+     "date": "2020-01-09"
+    }
+   ]
+  },
+  {
+   "ehr_code": "221365149",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Madala",
+   "name": "Alumine liitsihimärk",
+   "first_use": "1994",
+   "state": "Kustutatud",
+   "type": "rajatis",
+   "use": "Navigatsioonimärk, v.a majakas",
+   "footprint_m2": "6.0",
+   "floors": "",
+   "monument": null,
+   "coords": [
+    59.517895,
+    26.556644
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/221365149",
+   "documents": [
+    {
+     "type": "Andmete esitamise teatis",
+     "number": "2111525/02089",
+     "date": "2021-04-28"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2211522/23058",
+     "date": "2022-04-28"
+    },
+    {
+     "type": "Andmete esitamise teatis",
+     "number": "2211525/06454",
+     "date": "2022-08-04"
+    }
+   ]
+  },
+  {
+   "ehr_code": "221365144",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Madala",
+   "name": "Ülemine liitsihimärk",
+   "first_use": "1994",
+   "state": "Kustutatud",
+   "type": "rajatis",
+   "use": "Navigatsioonimärk, v.a majakas",
+   "footprint_m2": "10.4",
+   "floors": "",
+   "monument": null,
+   "coords": [
+    59.509965,
+    26.561783
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/221365144",
+   "documents": [
+    {
+     "type": "Andmete esitamise teatis",
+     "number": "2111525/02088",
+     "date": "2021-04-27"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2111522/108284",
+     "date": "2021-04-28"
+    },
+    {
+     "type": "Andmete esitamise teatis",
+     "number": "2211525/06451",
+     "date": "2022-08-04"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "2411524/238724",
+     "date": "2024-04-18"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004362",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Mäe tn 4",
+   "name": "elamu 8-korteriline",
+   "first_use": "1959",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "314.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.501073,
+    26.520147
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004362",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/259(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/259(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Vallasasja omaniku teatis",
+     "number": "4173",
+     "date": "2004-07-11"
+    },
+    {
+     "type": "Ehitise teatis",
+     "number": "100011",
+     "date": "2014-08-18"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/256193",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Ehitusloa taotlus",
+     "number": "1811271/08493",
+     "date": "2018-04-26"
+    },
+    {
+     "type": "Ehitise omaniku teatis",
+     "number": "1811542/00429",
+     "date": "2018-05-03"
+    },
+    {
+     "type": "Ehitusluba",
+     "number": "1812271/12652",
+     "date": "2018-06-04"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1811524/38844",
+     "date": "2018-09-25"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "1811582/02288",
+     "date": "2018-09-25"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/475349",
+     "date": "2020-03-13"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004222",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Mäe tn 4a",
+   "name": "elamu 8-korteriline",
+   "first_use": "1959",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "318.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.501323,
+    26.520519
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004222",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/162(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/162(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise teatis",
+     "number": "101196",
+     "date": "2014-08-18"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/256195",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Ehitusloa taotlus",
+     "number": "1811271/08496",
+     "date": "2018-04-26"
+    },
+    {
+     "type": "Ehitise omaniku teatis",
+     "number": "1811542/00427",
+     "date": "2018-05-03"
+    },
+    {
+     "type": "Ehitusluba",
+     "number": "1812271/12654",
+     "date": "2018-06-04"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "1811582/02287",
+     "date": "2018-09-25"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/475346",
+     "date": "2020-03-13"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004363",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Mäe tn 6",
+   "name": "elamu",
+   "first_use": "1959",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "314.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.501353,
+    26.519399
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004363",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/260(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/260(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Vallasasja omaniku teatis",
+     "number": "1339",
+     "date": "2004-03-10"
+    },
+    {
+     "type": "Vallasasja omaniku teatis",
+     "number": "5520",
+     "date": "2004-09-26"
+    },
+    {
+     "type": "Vallasasja omaniku teatis",
+     "number": "363",
+     "date": "2004-12-15"
+    },
+    {
+     "type": "Vallasasja omaniku teatis",
+     "number": "1025338",
+     "date": "2004-12-29"
+    },
+    {
+     "type": "Vallasasja omaniku teatis",
+     "number": "610",
+     "date": "2006-01-30"
+    },
+    {
+     "type": "Ehitise teatis",
+     "number": "88647",
+     "date": "2014-08-18"
+    },
+    {
+     "type": "Ehitise omaniku teatis",
+     "number": "1711542/00148",
+     "date": "2017-01-24"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/260337",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Ehitusloa taotlus",
+     "number": "1811271/08499",
+     "date": "2018-04-26"
+    },
+    {
+     "type": "Ehitise omaniku teatis",
+     "number": "1811542/00428",
+     "date": "2018-05-03"
+    },
+    {
+     "type": "Ehitusluba",
+     "number": "1812271/12649",
+     "date": "2018-06-04"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "1811582/02289",
+     "date": "2018-09-25"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/475350",
+     "date": "2020-03-13"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004379",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Pargi tn 20",
+   "name": "kuur",
+   "first_use": null,
+   "state": "Kustutatud",
+   "type": "hoone",
+   "use": "",
+   "footprint_m2": "87.0",
+   "floors": "1",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004379",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/269(E2)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/247236",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "1911522/64423",
+     "date": "2019-12-06"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108042685",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Pargi tn 9",
+   "name": "Grillkiosk",
+   "first_use": null,
+   "state": "Kustutatud",
+   "type": "hoone",
+   "use": "Muu kaubandushoone",
+   "footprint_m2": "25.0",
+   "floors": "1",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108042685",
+   "documents": [
+    {
+     "type": "Ehitusloa taotlus ehitise püstitamiseks",
+     "number": "21004",
+     "date": "2001-07-10"
+    },
+    {
+     "type": "Ehitusluba ehitise püstitamiseks",
+     "number": "21004",
+     "date": "2001-07-10"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/29(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise teatis",
+     "number": "98205",
+     "date": "2014-08-18"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/11314",
+     "date": "2017-02-28"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/256836",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "1911522/36516",
+     "date": "2019-10-15"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/24685",
+     "date": "2020-01-09"
+    }
+   ]
+  },
+  {
+   "ehr_code": "120559682",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Rakvere mnt 23",
+   "name": "Kauplus",
+   "first_use": null,
+   "state": "Kustutatud",
+   "type": "hoone",
+   "use": "Kaubandushoone",
+   "footprint_m2": "1164.1",
+   "floors": "2",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120559682",
+   "documents": [
+    {
+     "type": "Ehitusloa taotlus ehitise püstitamiseks",
+     "number": "107",
+     "date": "2008-07-02"
+    },
+    {
+     "type": "Ehitusluba ehitise püstitamiseks",
+     "number": "109",
+     "date": "2008-07-03"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/11537",
+     "date": "2017-02-28"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/260860",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "1911522/36665",
+     "date": "2019-10-16"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/424984",
+     "date": "2020-01-09"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004090",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Rakvere mnt 23",
+   "name": "ladu",
+   "first_use": null,
+   "state": "Kustutatud",
+   "type": "hoone",
+   "use": "Muu laohoone",
+   "footprint_m2": "149.0",
+   "floors": "1",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004090",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/88(E2)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/88(E2)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise aresti/keelu teatis",
+     "number": "2477",
+     "date": "2004-10-11"
+    },
+    {
+     "type": "Ehitise aresti/keelu teatis",
+     "number": "6603",
+     "date": "2006-09-24"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/261183",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "1911522/36673",
+     "date": "2019-10-16"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/24821",
+     "date": "2020-01-09"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108003971",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Rakvere mnt 3",
+   "name": "kuur",
+   "first_use": null,
+   "state": "Kustutatud",
+   "type": "hoone",
+   "use": "",
+   "footprint_m2": "35.0",
+   "floors": "1",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108003971",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/32(E2)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/32(E2)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/250773",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "1911522/64334",
+     "date": "2019-12-06"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108039697",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Rakvere mnt 7",
+   "name": "kuur-pesuköök",
+   "first_use": null,
+   "state": "Kustutatud",
+   "type": "hoone",
+   "use": "",
+   "footprint_m2": "29.0",
+   "floors": "1",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108039697",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/30(E2)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/30(E2)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/259707",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "1911522/64331",
+     "date": "2019-12-06"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108043315",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Ranna tee 1",
+   "name": "ranna kiosk",
+   "first_use": null,
+   "state": "Kustutatud",
+   "type": "hoone",
+   "use": "Muu kaubandushoone",
+   "footprint_m2": "50.0",
+   "floors": "1",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108043315",
+   "documents": [
+    {
+     "type": "Ehitise teatis",
+     "number": "22003",
+     "date": "2002-04-24"
+    },
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/414(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/414(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/11313",
+     "date": "2017-02-28"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/263005",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "1911522/36531",
+     "date": "2019-10-15"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/337901",
+     "date": "2020-01-09"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004124",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sadama tee 17",
+   "name": "elamu",
+   "first_use": "1959",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "70.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.513373,
+    26.540456
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004124",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/103(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/103(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitusloa taotlus ehitise lammutamiseks",
+     "number": "90",
+     "date": "2007-09-11"
+    },
+    {
+     "type": "Ehitusluba ehitise lammutamiseks",
+     "number": "89",
+     "date": "2007-09-11"
+    },
+    {
+     "type": "Ehitise teatis",
+     "number": "202309",
+     "date": "2014-08-18"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1611524/14026",
+     "date": "2016-03-23"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/262882",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2111582/02676",
+     "date": "2021-08-30"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108040135",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sadama tee 18",
+   "name": "Suvila",
+   "first_use": "1948",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Suvila, aiamaja",
+   "footprint_m2": "40.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.518784,
+    26.54268
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108040135",
+   "documents": [
+    {
+     "type": "Ehitusloa taotlus ehitise püstitamiseks",
+     "number": "2034",
+     "date": "1995-06-21"
+    },
+    {
+     "type": "Ehitusluba ehitise püstitamiseks",
+     "number": "2034",
+     "date": "1995-06-21"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/221(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise teatis",
+     "number": "97213",
+     "date": "2014-08-18"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1611524/52813",
+     "date": "2016-09-28"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1611524/65227",
+     "date": "2016-11-11"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/248412",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "1911522/59394",
+     "date": "2019-11-27"
+    },
+    {
+     "type": "Ehitusteatis",
+     "number": "2011201/08716",
+     "date": "2020-04-21"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2111522/06914",
+     "date": "2021-03-29"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2111582/03033",
+     "date": "2021-09-29"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004533",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sadama tee 2",
+   "name": "suitsutuskoda",
+   "first_use": null,
+   "state": "Kustutatud",
+   "type": "hoone",
+   "use": "",
+   "footprint_m2": "40.0",
+   "floors": "1",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004533",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/394(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/394(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/255727",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "1911522/64324",
+     "date": "2019-12-06"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004532",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sadama tee 26",
+   "name": "paadikuur",
+   "first_use": null,
+   "state": "Kustutatud",
+   "type": "hoone",
+   "use": "Muu erihoone",
+   "footprint_m2": "163.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.519796,
+    26.542242
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004532",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/393(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1611524/65232",
+     "date": "2016-11-11"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/260888",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "1911522/07680",
+     "date": "2019-03-26"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/23706",
+     "date": "2020-01-09"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/475354",
+     "date": "2020-03-13"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2211522/02915",
+     "date": "2022-02-19"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004531",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sadama tee 6",
+   "name": "kõrtsihoone",
+   "first_use": null,
+   "state": "Kustutatud",
+   "type": "hoone",
+   "use": "",
+   "footprint_m2": "216.0",
+   "floors": "1",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004531",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/392(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/392(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise teatis",
+     "number": "203",
+     "date": "2013-12-08"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/252049",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1811524/30145",
+     "date": "2018-08-10"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1911524/51488",
+     "date": "2019-09-14"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "1911522/64328",
+     "date": "2019-12-06"
+    }
+   ]
+  },
+  {
+   "ehr_code": "220509124",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sadama tee 7",
+   "name": "kelder",
+   "first_use": null,
+   "state": "Kustutatud",
+   "type": "rajatis",
+   "use": "Muu nimetamata rajatis",
+   "footprint_m2": "20.0",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220509124",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/46(E)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/46(E)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/256736",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/427827",
+     "date": "2020-01-09"
+    },
+    {
+     "type": "Andmete esitamise teatis",
+     "number": "2311525/18316",
+     "date": "2023-08-30"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004191",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sadama tn 1",
+   "name": "elamu",
+   "first_use": "1940",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "57.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.518568,
+    26.542603
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004191",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/137(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise teatis",
+     "number": "100018",
+     "date": "2014-08-18"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/258068",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Ehitusteatis",
+     "number": "2011201/08716",
+     "date": "2020-04-21"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2111582/02449",
+     "date": "2021-08-05"
+    }
+   ]
+  },
+  {
+   "ehr_code": "220508693",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sadama tn 1",
+   "name": "kaev",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "rajatis",
+   "use": "Kaev",
+   "footprint_m2": "",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220508693",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/137(E)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/247298",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Ehitusteatis",
+     "number": "2011201/08716",
+     "date": "2020-04-21"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2111582/03033",
+     "date": "2021-09-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2211522/09434",
+     "date": "2022-04-28"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108039719",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sadama tn 1",
+   "name": "kuur-pesuköök",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "21.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.518548,
+    26.542827
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108039719",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/137(E2)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/251352",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/21558",
+     "date": "2020-01-09"
+    },
+    {
+     "type": "Ehitusteatis",
+     "number": "2011201/08716",
+     "date": "2020-04-21"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "2011524/19385",
+     "date": "2020-04-28"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "2011524/20202",
+     "date": "2020-05-07"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2111582/02448",
+     "date": "2021-08-05"
+    }
+   ]
+  },
+  {
+   "ehr_code": "220508719",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sadama tn 2",
+   "name": "käimla",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "rajatis",
+   "use": "Muu nimetamata rajatis",
+   "footprint_m2": "1.0",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220508719",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/370(E)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/247297",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/429758",
+     "date": "2020-01-09"
+    },
+    {
+     "type": "Ehitusloa taotlus",
+     "number": "2011271/17150",
+     "date": "2020-07-21"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2211582/01390",
+     "date": "2022-05-25"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004513",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sadama tn 2",
+   "name": "üksikelamu",
+   "first_use": "1910",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "144.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.518478,
+    26.543351
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004513",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/370(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise teatis",
+     "number": "274493",
+     "date": "2014-08-18"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/258233",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "1911522/38531",
+     "date": "2019-11-05"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/564516",
+     "date": "2020-04-17"
+    },
+    {
+     "type": "Ehitusloa taotlus",
+     "number": "2011271/17150",
+     "date": "2020-07-21"
+    },
+    {
+     "type": "Ehitusluba",
+     "number": "2012271/26446",
+     "date": "2020-08-19"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "2211524/03430",
+     "date": "2022-01-15"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2211582/01388",
+     "date": "2022-05-25"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004341",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sadama tn 3",
+   "name": "elamu",
+   "first_use": "1968",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "116.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.518497,
+    26.543788
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004341",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/252(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/252(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri ehitise pandi teatis",
+     "number": "345/252(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise pandi teatis",
+     "number": "3589",
+     "date": "2005-05-30"
+    },
+    {
+     "type": "Ehitise teatis",
+     "number": "102270",
+     "date": "2014-08-18"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1611524/14020",
+     "date": "2016-03-23"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/260848",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1811524/38742",
+     "date": "2018-09-25"
+    },
+    {
+     "type": "Ehitusloa taotlus",
+     "number": "2011271/17150",
+     "date": "2020-07-21"
+    },
+    {
+     "type": "Ehitusluba",
+     "number": "2012271/26446",
+     "date": "2020-08-19"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "2011524/36999",
+     "date": "2020-08-20"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2111582/00273",
+     "date": "2021-02-02"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2111522/07519",
+     "date": "2021-03-29"
+    }
+   ]
+  },
+  {
+   "ehr_code": "220518355",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sadama tn 3",
+   "name": "kelder",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "rajatis",
+   "use": "Muu nimetamata rajatis",
+   "footprint_m2": "25.0",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220518355",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/252(E)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/252(E)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri ehitise pandi teatis",
+     "number": "345/252(E)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise pandi teatis",
+     "number": "3589",
+     "date": "2005-05-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/249490",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/426378",
+     "date": "2020-01-09"
+    },
+    {
+     "type": "Ehitusloa taotlus",
+     "number": "2011271/17150",
+     "date": "2020-07-21"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2111582/00273",
+     "date": "2021-02-02"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004342",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sadama tn 3",
+   "name": "kuur",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "42.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.518571,
+    26.543617
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004342",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/252(E2)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/252(E2)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri ehitise pandi teatis",
+     "number": "345/252(E2)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise pandi teatis",
+     "number": "3589",
+     "date": "2005-05-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/246680",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/23650",
+     "date": "2020-01-09"
+    },
+    {
+     "type": "Ehitusloa taotlus",
+     "number": "2011271/17150",
+     "date": "2020-07-21"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "2011524/36998",
+     "date": "2020-08-20"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2111582/00273",
+     "date": "2021-02-02"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004343",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sadama tn 3",
+   "name": "saun",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "26.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.518602,
+    26.543756
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004343",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/252(E3)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/252(E3)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri ehitise pandi teatis",
+     "number": "345/252(E3)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise pandi teatis",
+     "number": "3589",
+     "date": "2005-05-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/254033",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/23651",
+     "date": "2020-01-09"
+    },
+    {
+     "type": "Ehitusloa taotlus",
+     "number": "2011271/17150",
+     "date": "2020-07-21"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "2011524/37206",
+     "date": "2020-08-22"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2111582/00273",
+     "date": "2021-02-02"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004344",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sadama tn 4",
+   "name": "elamu 10-korteriline",
+   "first_use": "1948",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Üksikelamu",
+   "footprint_m2": "545.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.518068,
+    26.544393
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004344",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/253(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise teatis",
+     "number": "275508",
+     "date": "2014-08-18"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/258044",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2111522/80026",
+     "date": "2021-03-29"
+    },
+    {
+     "type": "Ehitusloa taotlus",
+     "number": "2211271/12566",
+     "date": "2022-04-14"
+    },
+    {
+     "type": "Ehitusluba",
+     "number": "2212271/12240",
+     "date": "2022-04-22"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2311582/02289",
+     "date": "2023-10-25"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2411522/20481",
+     "date": "2024-05-29"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004345",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sadama tn 4",
+   "name": "kuur",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "70.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.518017,
+    26.544055
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004345",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/253(E2)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/247153",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/304454",
+     "date": "2020-01-09"
+    },
+    {
+     "type": "Ehitusloa taotlus",
+     "number": "2211271/12566",
+     "date": "2022-04-14"
+    },
+    {
+     "type": "Ehitusluba",
+     "number": "2212271/12240",
+     "date": "2022-04-22"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "2211524/18520",
+     "date": "2022-04-23"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2211582/01389",
+     "date": "2022-05-25"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004346",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sadama tn 4",
+   "name": "kuur",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "38.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.518316,
+    26.544372
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004346",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/253(E3)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/249421",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/23652",
+     "date": "2020-01-09"
+    },
+    {
+     "type": "Ehitusloa taotlus",
+     "number": "2211271/12566",
+     "date": "2022-04-14"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "2211524/18521",
+     "date": "2022-04-23"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2211582/01391",
+     "date": "2022-05-25"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004347",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sadama tn 4",
+   "name": "kuur",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "35.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.517858,
+    26.544658
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004347",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/253(E4)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/261920",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/23653",
+     "date": "2020-01-09"
+    },
+    {
+     "type": "Ehitusloa taotlus",
+     "number": "2211271/12566",
+     "date": "2022-04-14"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "2211524/18522",
+     "date": "2022-04-23"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2211582/01392",
+     "date": "2022-05-25"
+    }
+   ]
+  },
+  {
+   "ehr_code": "220521239",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sadama tn 4",
+   "name": "käimla",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "rajatis",
+   "use": "Muu nimetamata rajatis",
+   "footprint_m2": "6.0",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220521239",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/253(E5)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/251552",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/440453",
+     "date": "2020-01-09"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2211582/01393",
+     "date": "2022-05-25"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2211582/01412",
+     "date": "2022-05-26"
+    }
+   ]
+  },
+  {
+   "ehr_code": "220521240",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sadama tn 4",
+   "name": "käimla",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "rajatis",
+   "use": "Muu nimetamata rajatis",
+   "footprint_m2": "6.0",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220521240",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/253(E6)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/251550",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/440454",
+     "date": "2020-01-09"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2211582/01409",
+     "date": "2022-05-26"
+    }
+   ]
+  },
+  {
+   "ehr_code": "220521241",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sadama tn 4",
+   "name": "käimla",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "rajatis",
+   "use": "Muu nimetamata rajatis",
+   "footprint_m2": "5.0",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220521241",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/253(E7)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/251551",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/433759",
+     "date": "2020-01-09"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2211582/01410",
+     "date": "2022-05-26"
+    }
+   ]
+  },
+  {
+   "ehr_code": "220521242",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sadama tn 4",
+   "name": "käimla",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "rajatis",
+   "use": "Muu nimetamata rajatis",
+   "footprint_m2": "5.0",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220521242",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/253(E8)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/251553",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/433760",
+     "date": "2020-01-09"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2211582/01411",
+     "date": "2022-05-26"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004300",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sauna tn 2",
+   "name": "kuur",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "26.0",
+   "floors": "1",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004300",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/223(E2)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/223(E2)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/258242",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/24056",
+     "date": "2020-01-09"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "2111524/48225",
+     "date": "2021-12-19"
+    },
+    {
+     "type": "Andmete esitamise teatis",
+     "number": "2311525/05641",
+     "date": "2023-03-15"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2411522/20480",
+     "date": "2024-05-29"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004299",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sauna tn 2",
+   "name": "saun",
+   "first_use": "1913",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Ilu- ja isikuteenuste  hoone",
+   "footprint_m2": "475.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.499177,
+    26.538076
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004299",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/223(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/223(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise teatis",
+     "number": "101512",
+     "date": "2014-08-18"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1611524/14077",
+     "date": "2016-03-23"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/248382",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1811524/38608",
+     "date": "2018-09-25"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/24055",
+     "date": "2020-01-09"
+    },
+    {
+     "type": "Ehitusloa taotlus",
+     "number": "2011271/30491",
+     "date": "2020-12-15"
+    },
+    {
+     "type": "Ehitusluba",
+     "number": "2012271/43352",
+     "date": "2020-12-18"
+    },
+    {
+     "type": "Ehitamise alustamise teatis",
+     "number": "2111581/06925",
+     "date": "2021-06-16"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2111582/02237",
+     "date": "2021-07-20"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "2311524/114386",
+     "date": "2023-05-23"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2311522/13895",
+     "date": "2023-09-22"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "2411524/237883",
+     "date": "2024-04-18"
+    }
+   ]
+  },
+  {
+   "ehr_code": "220524107",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Sauna tn 4",
+   "name": "basseinid",
+   "first_use": null,
+   "state": "Kustutatud",
+   "type": "rajatis",
+   "use": "Reoveepuhasti",
+   "footprint_m2": "92.0",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220524107",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/358(E3)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/251184",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/425640",
+     "date": "2020-01-09"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/576349",
+     "date": "2020-11-24"
+    }
+   ]
+  },
+  {
+   "ehr_code": "120790953",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Selja tee 15",
+   "name": "Külalistemaja",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Hotell, motell, külalistemaja",
+   "footprint_m2": "438.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.493939,
+    26.510961
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120790953",
+   "documents": [
+    {
+     "type": "Ehitusloa taotlus",
+     "number": "1611271/11637",
+     "date": "2016-06-20"
+    },
+    {
+     "type": "Ehitusluba",
+     "number": "1612271/22436",
+     "date": "2016-11-29"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/261528",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1811524/10737",
+     "date": "2018-03-15"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "1911522/21424",
+     "date": "2019-09-25"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/525847",
+     "date": "2020-03-13"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2411522/9072002",
+     "date": "2024-12-01"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108004383",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Staadioni tn 5",
+   "name": "elamu 8-korteriline",
+   "first_use": "1962",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Muu kolme või enama korteriga elamu",
+   "footprint_m2": "257.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.503002,
+    26.522977
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108004383",
+   "documents": [
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/273(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/273(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Ehitise teatis",
+     "number": "194470",
+     "date": "2014-08-18"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/248950",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1811524/38639",
+     "date": "2018-09-25"
+    },
+    {
+     "type": "Ehitusloa taotlus",
+     "number": "2011271/15545",
+     "date": "2020-07-03"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2011582/02157",
+     "date": "2020-07-20"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/570522",
+     "date": "2020-08-12"
+    },
+    {
+     "type": "Ehitusluba",
+     "number": "2112271/15159",
+     "date": "2021-05-07"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2111582/02483",
+     "date": "2021-08-09"
+    }
+   ]
+  },
+  {
+   "ehr_code": "121350993",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Toolse tee 15",
+   "name": "Vana kasarmu",
+   "first_use": "1990",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Muu erihoone",
+   "footprint_m2": "561.2",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.508565,
+    26.511051
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/121350993",
+   "documents": [
+    {
+     "type": "Andmete esitamise teatis",
+     "number": "2011525/08255",
+     "date": "2020-12-07"
+    },
+    {
+     "type": "Ehitusloa taotlus",
+     "number": "2011271/31340",
+     "date": "2020-12-10"
+    },
+    {
+     "type": "Ehitusluba",
+     "number": "2012271/43344",
+     "date": "2020-12-18"
+    },
+    {
+     "type": "Ehitamise alustamise teatis",
+     "number": "2111581/08880",
+     "date": "2021-08-05"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2111582/03101",
+     "date": "2021-10-05"
+    }
+   ]
+  },
+  {
+   "ehr_code": "121292921",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Tähe tn 2a",
+   "name": "Kuur",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "179.7",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.503274,
+    26.507053
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/121292921",
+   "documents": [
+    {
+     "type": "Andmete esitamise teatis",
+     "number": "1911525/09388",
+     "date": "2019-06-14"
+    },
+    {
+     "type": "Ehitise omaniku teatis",
+     "number": "1911542/00769",
+     "date": "2019-06-14"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "1911522/39544",
+     "date": "2019-11-12"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "1911522/64421",
+     "date": "2019-12-06"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2011582/01531",
+     "date": "2020-05-25"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "2311524/51142",
+     "date": "2023-02-02"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2411522/9017686",
+     "date": "2024-07-07"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2411522/9017687",
+     "date": "2024-07-07"
+    }
+   ]
+  },
+  {
+   "ehr_code": "121292923",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Tähe tn 4b",
+   "name": "Kuur",
+   "first_use": null,
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Elamu, kooli vms abihoone",
+   "footprint_m2": "153.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.50286,
+    26.507811
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/121292923",
+   "documents": [
+    {
+     "type": "Andmete esitamise teatis",
+     "number": "1911525/09390",
+     "date": "2019-06-14"
+    },
+    {
+     "type": "Ehitise omaniku teatis",
+     "number": "1911542/00768",
+     "date": "2019-06-14"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "1911522/64416",
+     "date": "2019-12-06"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2011582/01530",
+     "date": "2020-05-25"
+    }
+   ]
+  },
+  {
+   "ehr_code": "108040168",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Uus-Sadama tee 2a",
+   "name": "kiirtoitlustus- ja müügikiosk",
+   "first_use": "1997",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Muu toitlustushoone",
+   "footprint_m2": "1.0",
+   "floors": "2",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/108040168",
+   "documents": [
+    {
+     "type": "Ehitusloa taotlus ehitise laiendamiseks",
+     "number": "97001",
+     "date": "1997-04-13"
+    },
+    {
+     "type": "Ehitusluba ehitise laiendamiseks",
+     "number": "97001",
+     "date": "1997-04-13"
+    },
+    {
+     "type": "Ehitusloa taotlus ehitise laiendamiseks",
+     "number": "2",
+     "date": "2003-05-12"
+    },
+    {
+     "type": "Ehitusluba ehitise laiendamiseks",
+     "number": "2",
+     "date": "2003-05-12"
+    },
+    {
+     "type": "Hooneregistri ehitise teatis",
+     "number": "345/409(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Hooneregistri vallasasja omanike teatis",
+     "number": "345/409(E1)",
+     "date": "2003-12-30"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/11318",
+     "date": "2017-02-28"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/250538",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "1911522/16532",
+     "date": "2019-08-05"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/24683",
+     "date": "2020-01-09"
+    }
+   ]
+  },
+  {
+   "ehr_code": "120570823",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Uus-Sadama tee 4",
+   "name": "Garaaz-kaalumaja",
+   "first_use": "2009",
+   "state": "Lammutatud",
+   "type": "hoone",
+   "use": "Garaaž",
+   "footprint_m2": "254.0",
+   "floors": "2",
+   "monument": null,
+   "coords": [
+    59.521535,
+    26.542644
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120570823",
+   "documents": [
+    {
+     "type": "Ehitusloa taotlus ehitise püstitamiseks",
+     "number": "122",
+     "date": "2009-01-07"
+    },
+    {
+     "type": "Ehitusluba ehitise püstitamiseks",
+     "number": "126",
+     "date": "2009-01-22"
+    },
+    {
+     "type": "Kasutusloa taotlus ehitise püstitamisel",
+     "number": "65",
+     "date": "2009-01-27"
+    },
+    {
+     "type": "Kasutusluba ehitise püstitamisel",
+     "number": "60",
+     "date": "2009-02-01"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "1711524/261860",
+     "date": "2017-10-29"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "1811522/12808",
+     "date": "2018-09-11"
+    },
+    {
+     "type": "Ehitusloa taotlus",
+     "number": "1911271/11768",
+     "date": "2019-06-05"
+    },
+    {
+     "type": "Ehitusluba",
+     "number": "1912271/16488",
+     "date": "2019-06-21"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "1911522/32463",
+     "date": "2019-10-06"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2011522/432704",
+     "date": "2020-01-09"
+    },
+    {
+     "type": "Ehitise täieliku lammutamise teatis",
+     "number": "2111582/00222",
+     "date": "2021-01-29"
+    }
+   ]
+  },
+  {
+   "ehr_code": "220274777",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Uus-Sadama tee 8",
+   "name": "Kuivlasti ( E) terminal",
+   "first_use": "2005",
+   "state": "Kustutatud",
+   "type": "rajatis",
+   "use": "Muu sadama juurde kuuluv rajatis",
+   "footprint_m2": "5715.0",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.520965,
+    26.545016
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220274777",
+   "documents": [
+    {
+     "type": "Ehitusloa taotlus ehitise püstitamiseks",
+     "number": "44",
+     "date": "2004-11-24"
+    },
+    {
+     "type": "Ehitusluba ehitise püstitamiseks",
+     "number": "44",
+     "date": "2004-11-30"
+    },
+    {
+     "type": "Kasutusloa taotlus ehitise püstitamisel",
+     "number": "23",
+     "date": "2005-09-22"
+    },
+    {
+     "type": "Kasutusluba ehitise püstitamisel",
+     "number": "23",
+     "date": "2005-10-03"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "1811522/12806",
+     "date": "2018-09-11"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "1911522/30313",
+     "date": "2019-10-06"
+    },
+    {
+     "type": "Ehitusloa taotlus",
+     "number": "2011271/20307",
+     "date": "2020-08-26"
+    },
+    {
+     "type": "Ehitusluba",
+     "number": "2012271/30616",
+     "date": "2020-09-21"
+    },
+    {
+     "type": "Ehitamise alustamise teatis",
+     "number": "2011581/09054",
+     "date": "2020-09-21"
+    },
+    {
+     "type": "Kasutusloa taotlus",
+     "number": "2011371/26184",
+     "date": "2020-12-22"
+    },
+    {
+     "type": "Kasutusluba",
+     "number": "2112371/01597",
+     "date": "2021-01-22"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "2211524/261193",
+     "date": "2022-12-31"
+    },
+    {
+     "type": "Registri paranduskanne",
+     "number": "2311522/27178",
+     "date": "2023-09-22"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "2411524/86674",
+     "date": "2024-02-28"
+    },
+    {
+     "type": "Aadressiandmete muutmiskanne ADS-i infosüsteemist",
+     "number": "2411524/122970",
+     "date": "2024-04-15"
+    },
+    {
+     "type": "Andmete esitamise teatis",
+     "number": "2411525/12843",
+     "date": "2024-05-20"
+    }
+   ]
+  }
+ ],
+ "records_named_as_ruins": [
+  {
+   "ehr_code": "120846727",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Jaama tn 2",
+   "name": "Varemed",
+   "first_use": "1909",
+   "state": "Olemas",
+   "type": "hoone",
+   "use": "Muu erihoone",
+   "footprint_m2": "963.5",
+   "floors": "1",
+   "monument": null,
+   "coords": [
+    59.498698,
+    26.534422
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/120846727"
+  },
+  {
+   "ehr_code": "220864066",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Jaama tn 2",
+   "name": "Kunda tsemendivabriku korsta alus ja varemed",
+   "first_use": "1909",
+   "state": "Olemas",
+   "type": "rajatis",
+   "use": "Muu nimetamata tööstusharu rajatis",
+   "footprint_m2": "155.1",
+   "floors": "",
+   "monument": null,
+   "coords": [
+    59.499662,
+    26.53473
+   ],
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220864066"
+  },
+  {
+   "ehr_code": "220516705",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Linnuse küla, Kivitoa",
+   "name": "varemed",
+   "first_use": null,
+   "state": "Olemas",
+   "type": "rajatis",
+   "use": "Muu nimetamata rajatis",
+   "footprint_m2": "160.0",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220516705"
+  },
+  {
+   "ehr_code": "220520083",
+   "address": "Lääne-Viru maakond, Viru-Nigula vald, Linnuse küla, Sillaotsa",
+   "name": "vare",
+   "first_use": null,
+   "state": "Olemas",
+   "type": "rajatis",
+   "use": "Muu nimetamata rajatis",
+   "footprint_m2": "302.0",
+   "floors": "",
+   "monument": null,
+   "coords": null,
+   "url": "https://livekluster.ehr.ee/ui/ehr/v1/building/220520083"
+  }
+ ]
+}

@@ -52,6 +52,12 @@
     "url": "https://et.wikipedia.org/wiki/Kunda_tuletorn",
     "quote": "(summary) hävis tulekahjus 1999. aasta suvel; Veeteede Ameti nimekirjas number 068",
     "lang": "et"
+   },
+   {
+    "cite": "Finlands Allmänna Tidning 2.09.1910, no. 202, p. 1 (notice to mariners, dated Helsingfors 29 August 1910)",
+    "url": "https://digi.kansalliskirjasto.fi/sanomalehti/binding/622484?page=1",
+    "quote": "I Finska viken fyren Port Kunda har förändrat sitt sken och lyser nu på följande sätt: Med tindrande grönt utmärkes Galjoniemi ref; med tindrande rödt Tålsburg ref; samt med tindrande hvitt visas inloppet till bukten.",
+    "lang": "sv"
    }
   ],
   "photos": [
@@ -68,14 +74,26 @@
     "caption": "Drawing by German front artist H. Raebirger: the German front at the Kunda lighthouse; the Wehrmacht used the tower as an observation post"
    },
    {
-    "url": "http://www.margid.ee/eesti-margid/1979-eesti-1998-kunda-tuletorn-mnh.html",
-    "holder": "Eesti Post (stamp no. 144-01-1998, artist Roman Matkiewicz)",
+    "url": "https://www.filateelia.ee/foorum/viewtopic.php?t=3285",
+    "holder": "Eesti Post stamp no. 144-01-1998, designer Roman Matkiewicz (shown on the filateelia.ee forum)",
     "date": "12.03.1998",
-    "caption": "3.60-kroon stamp 'Kunda tuletorn' with a historical chart fragment showing the railway branch to the harbour"
+    "caption": "Stamp \"Kunda tuletorn\" with a chart fragment"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=1004325",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. ERA.5414.0.334806 (Veeteede Amet fond)",
+    "date": "1960s",
+    "caption": "Kunda tuletorn. (ground-level photo; seen: tapered square board-clad tower with gallery and railing, small light on top, stone ground floor, low outbuilding, fence)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=158606",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.497.0.150210",
+    "date": "archive date 1940",
+    "caption": "Kunda sadam. (seen: the white lighthouse behind a crowd and cars at the harbour)"
    }
   ],
   "confidence": "high",
-  "notes": "Conflict: month of the fire is 'summer 1999' (Meremuuseum, Wikipedia, heritage register snippet) or 'May 1999' (ERM, travel magazine GoTravel). The Meremuuseum says its collections hold the building drawings of the tower. In August 1941 the tower was used by the Wehrmacht as an observation post (ERM caption). Own conclusion: the 1998 stamp chart fragment that shows 'the railway branch to Kunda harbour' is a secondary drawing, not a period map."
+  "notes": "Conflict: month of the fire is 'summer 1999' (Meremuuseum, Wikipedia, heritage register snippet) or 'May 1999' (ERM, travel magazine GoTravel). The Meremuuseum says its collections hold the building drawings of the tower. In August 1941 the tower was used by the Wehrmacht as an observation post (ERM caption). Own conclusion: the 1998 stamp chart fragment that shows 'the railway branch to Kunda harbour' is a secondary drawing, not a period map. In August 1910 the light was changed to flashing green over the 'Galjoniemi' reef, flashing red over the Toolse (Tolsburg) reef and flashing white for the way into the bay (Finnish notice to mariners). A 1960s photo from the Waterways Board fond shows the tower still complete with a small light on top."
  },
  {
   "name_et": "Kunda esimene puittuletorn (1896)",
@@ -136,7 +154,14 @@
     "lang": "et"
    }
   ],
-  "photos": [],
+  "photos": [
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=136060",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.297.0.54881",
+    "date": "1911",
+    "caption": "J. Kirsch: Vaade Kunda sadamale. (postcard; seen: an open timber tower among the harbour buildings – it may be a leading mark, a signal mast or the lighthouse frame; own reading, not proven)"
+   }
+  ],
   "confidence": "medium",
   "notes": "Own conclusion: the 'tall stone bases' of 1893 may survive on the river bank; not checked on the ground. The stone base of the 1909 lighthouse is a different structure."
  },
@@ -180,5 +205,2131 @@
   ],
   "confidence": "low",
   "notes": "Conflict: the Meremuuseum says the firm Thomas Clayhills & Son built the harbour in 1805; Uno Trumm (using archive maps) says the 1805 permit went to manor owner P. J. Schwenghelm, that an 1813 map shows only sea marks and no harbour works, and that Schnackenburg started building the harbour in 1815."
+ },
+ {
+  "name_et": "Kunda vana sadam (Port-Kunda, Lontova sadam)",
+  "name_en": "Old Port Kunda harbour (1805–1940s)",
+  "other_names": [
+   "Port-Kunda",
+   "Port Kunda",
+   "Lontova sadam",
+   "Kunda kaubasadam",
+   "Порт-Кунда"
+  ],
+  "kind": "port",
+  "what": "The old trading harbour at the mouth of the Kunda river. The permit came on 3 March 1805 by ukase of Alexander I (asked for by manor owner P. J. von Schwenghelm). A customs point followed in 1812. Real harbour works began in 1815 under J. V. L. von Schnackenburg and are said to have cost up to 200,000 roubles; 23 ships called in 1815. First it shipped sawn timber, grain and spirits (timber mainly to London); from the 1870s it served the cement works: coal, coke, anthracite and barrel timber in, cement out. The harbour and its stores belonged to the Tallinn firm Thomas Clayhills & Son until it was joined to the cement works at the start of 1922 (3 officials, 50 workers). It had two loading piers with narrow-gauge tracks, coal stores, cement sheds, an office, a customs house, a rescue station and a lighthouse (each has its own entry).",
+  "built": "1805 (permit); harbour works from 1815",
+  "fate": "built-over",
+  "end": "1940 (cargo traffic ended); wrecked in 1941 or 1944 (sources differ); new port on the site 1993–94",
+  "end_how": "Cargo work stopped in 1940. Eesti Entsüklopeedia says the old harbour was destroyed in 1941; Mehis Helme says retreating German troops wrecked the harbour and its narrow-gauge railway in 1944 so badly that they were never rebuilt. The harbour then lay unused for about fifty years. Kunda Nordic Tsement built a new port on the same site from spring 1993 to September 1994 (first ship 2 May 1994, opened 2 September 1994): a mole, two quays (176 m and 40 m), a sea channel 2,225 m long, a 2.8 km road from the works and a bridge over the Kunda river. Steel pipe piles were used for the quay wall.",
+  "location_text": "Shore of Kunda bay at the mouth of the Kunda river, north of Lontova; the same site as today's Kunda port (Uus-Sadama tee).",
+  "coords": [
+   59.5211,
+   26.5414
+  ],
+  "coords_source": "Estonian Wikipedia 'Kunda sadam' gives 59°31′16″N 26°32′29″E for today's port, which the builders say was put on the old site. For comparison, the In-ADS address point of Uus-Sadama tee 2 is 59.521056, 26.541653.",
+  "remains_today": "Nothing old could be made out in the 23 construction photos taken by Harald Leppikson in 1993: they show a new boulder mole, steel pipe piles and a new concrete pier. No source I opened says which old remains were cleared or covered in 1993–94. This is a gap.",
+  "sources": [
+   {
+    "cite": "Uno Trumm, \"Lontova – Kunda vanim tööstuspiirkond\", Virumaa Teataja 11.03.2021, republished on the Heidelberg Materials Kunda website",
+    "url": "https://www.kunda.heidelbergmaterials.ee/et/lontova",
+    "quote": "Taotlus rahuldati 3. märtsil 1805 keiser Aleksander I ukaasiga, millega lubati sisse vedada soola, rauda ja heeringaid ning välja kõiki mõisates toodetavaid saadusi.",
+    "lang": "et"
+   },
+   {
+    "cite": "Uno Trumm, \"Lontova – Kunda vanim tööstuspiirkond\", Virumaa Teataja 11.03.2021, republished on the Heidelberg Materials Kunda website",
+    "url": "https://www.kunda.heidelbergmaterials.ee/et/lontova",
+    "quote": "Sadama maksumuseks olevat kujunenud kuni 200 000 rubla. 1815. aastal oli saeveski juures umbes 20 maja rohkem kui 300 elanikuga. Sadamasse tuli 23 laeva, mis vedasid sisse ja välja 40 000 rubla eest kaupu.",
+    "lang": "et"
+   },
+   {
+    "cite": "\"Kunda sadama ajalugu\", history text of Kunda Nordic Tsement (company page now gone; read in the blog copy \"Tsemenditootmise ja sadama ajalugu\", 2010)",
+    "url": "http://punanenokia.blogspot.com/2010/04/tsemenditootmise-ja-sadama-ajalugu.html",
+    "quote": "Jõesuudme kõrvale ehitati sadamasild ja Port-Kunda sadam alustas tööd. 1812.a. asutati tollipunkt, mille kaudu võis välismaalt sisse tuua soola, heeringat ja kivisütt.",
+    "lang": "et"
+   },
+   {
+    "cite": "Punane Kunda 1870: ajaloost ja tänapäevast (koost. O. Karma), Tallinn: Eesti Raamat, 1968, digar viewer page 10 (printed p. 7)",
+    "url": "https://www.digar.ee/viewer/et/nlib-digar:651732",
+    "quote": "Kuna Kunda sadam koos ladudega kuulus Thomas Clayhillsi firmale, siis ka laadimistööd ja transport toimusid viimase vahendusel (sealhulgas ka koksi ja kivisöe import).",
+    "lang": "et"
+   },
+   {
+    "cite": "Punane Kunda 1870: ajaloost ja tänapäevast (koost. O. Karma), Tallinn: Eesti Raamat, 1968, digar viewer page 73 (printed p. 70)",
+    "url": "https://www.digar.ee/viewer/et/nlib-digar:651732",
+    "quote": "1922. aasta algul liideti tehasega Kunda sadam, kus töötas tollal 3 ametnikku ja 50 töölist.",
+    "lang": "et"
+   },
+   {
+    "cite": "\"Kunda sadama ajalugu\", history text of Kunda Nordic Tsement (company page now gone; read in the blog copy \"Tsemenditootmise ja sadama ajalugu\", 2010)",
+    "url": "http://punanenokia.blogspot.com/2010/04/tsemenditootmise-ja-sadama-ajalugu.html",
+    "quote": "Kunda kaubasadama tegevus lõppes 1940.aastal.",
+    "lang": "et"
+   },
+   {
+    "cite": "Eesti Entsüklopeedia, article \"Kunda\"",
+    "url": "http://entsyklopeedia.ee/artikkel/kunda2",
+    "quote": "1993–94 rajas KNT 1941. aastal hävitatud vana sadama asemele uue, mis kanti 1. VI 2001 rahvusvahelisse sadamate registrisse.",
+    "lang": "et"
+   },
+   {
+    "cite": "Mehis Helme, raudtee.eu, page on the Kunda works narrow-gauge railway (read through WebFetch)",
+    "url": "https://www.raudtee.eu/?main=17&sub=287&stat=288&tlink=156",
+    "quote": "Taganevad Saksa väed purustasid 1944.a. kitsarööpmelise raudtee ja sadama sedavõrd, et neid hiljem ei taastatud.",
+    "lang": "et"
+   },
+   {
+    "cite": "Kunda Sadam AS website, history text (read through WebFetch)",
+    "url": "https://kundasadam.ee/",
+    "quote": "Kunda kaubasadama tegevus lõppes 1940. aastal ning sadam jäi pooleks sajandiks kasutuseta.",
+    "lang": "et"
+   },
+   {
+    "cite": "\"Kunda sadama taassünd – elu ja surma küsimus\" (text from the book \"Kunda tsement – 140\"), Virumaa Teataja 8.10.2014",
+    "url": "https://virumaateataja.postimees.ee/2946179/kunda-sadama-taassund-elu-ja-surma-kusimus",
+    "quote": "Sadama rajamise käigus ehitati 2,8kilomeetrine maantee tehasest sadamasse, sild üle Kunda jõe, muul ja kaks kaid (176 meetri pikkune põhisildumisliin ja 40 meetrit pikk tehnoloogiline kai) ning merekanal",
+    "lang": "et"
+   },
+   {
+    "cite": "\"Kunda sadama taassünd – elu ja surma küsimus\" (text from the book \"Kunda tsement – 140\"), Virumaa Teataja 8.10.2014",
+    "url": "https://virumaateataja.postimees.ee/2946179/kunda-sadama-taassund-elu-ja-surma-kusimus",
+    "quote": "siis tee sadam sinna, kus see juba oli,” räägib ehitusdirektor Lembit Kaljuvee. “Siis ma istusin nelja jalaga sellele ajaloolise asukoha variandile selga.",
+    "lang": "et"
+   },
+   {
+    "cite": "Borgåbladet 13.07.1935, p. 4 (report of a sailing trip; OCR text)",
+    "url": "https://digi.kansalliskirjasto.fi/sanomalehti/binding/1960915?page=4",
+    "quote": "Dessutom är Port Kundas hamn omöjlig att landa i vid nordlig storm och nästa hamn är först Reval.",
+    "lang": "sv"
+   },
+   {
+    "cite": "Fiskeritidskrift för Finland, 1.10.1908, p. 45 (letter from Martinsaari; OCR text as given by the library)",
+    "url": "https://digi.kansalliskirjasto.fi/aikakausi/binding/876189?page=45",
+    "quote": "fruktansvärd storm blefvo de finska fiskejakter, som begifvit sig att sälja strömming till Estland, i Port Kundas hamn. Fem jakter frän Högland drefvo i land",
+    "lang": "sv"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=136049",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.297.0.54870",
+    "date": "1911",
+    "caption": "Kunda sadam. (seen in the image: plank-decked pier with several narrow-gauge tracks, a hut and a crane jib at the outer end, sailing ships on both sides, a log-crib structure at left)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=136060",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.297.0.54881",
+    "date": "1911",
+    "caption": "J. Kirsch: Vaade Kunda sadamale. (postcard \"Port Kunda\"; seen: long warehouses, houses and an open timber tower)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=60443",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. IKMF.472",
+    "date": "1911 (copy)",
+    "caption": "Kunda sadamakai purjekatega 1911, koopia (seen: tracks fanning out on the pier deck, a hut on the pier, sailing vessels)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=158606",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.497.0.150210 (Kalju Küngas collection, repro)",
+    "date": "archive date 1940; cars look late 1930s",
+    "caption": "Kunda sadam. (seen: crowd and cars on the narrow-gauge tracks at the shore; white lighthouse and a long white warehouse behind)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=158623",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.497.0.150227",
+    "date": "archive date 1940",
+    "caption": "Kunda sadam. (seen: tracks curving onto a pier, laid-up wooden boats, a small ship at the second pier)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=158629",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.497.0.150233",
+    "date": "archive date 1940",
+    "caption": "Kunda sadam. (seen: harbour yard with barrels, horse carts, sheds and a stone house with a chimney)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=158635",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.497.0.150239",
+    "date": "archive date 1940",
+    "caption": "Kunda sadam. (seen: view along tracks to the sea from a raised wooden trestle; white tile-roofed house; piers beyond)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=158646",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.497.0.150250",
+    "date": "archive date 1940",
+    "caption": "Kunda sadam. (seen: pier with broken plank decking and small huts)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=158607",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.497.0.150211",
+    "date": "archive date 1940",
+    "caption": "Laevad Kunda reidil."
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=276926",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.436.3.9137",
+    "date": "1920–1940",
+    "caption": "Laev talvekorteris Kunda sadamas. (second frame: id 276927, EFA.436.3.9138)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=213110",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.332.0.155491",
+    "date": "20th century",
+    "caption": "Laevad Kunda sadamas. (seen: sailing boat full of people leaving a log-crib pier)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=700892",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EAA.2111.1.15285.1",
+    "date": "1920s–1930s",
+    "caption": "Mootorpaadid Kunda sadamas (seen: log-crib side of a pier in rough sea)"
+   },
+   {
+    "url": "https://vana.visionest.institute/wp-content/uploads/2023/07/KLA_Fn1_163_OK-scaled.jpeg",
+    "holder": "Kunda linnaarhiiv, glass negative KLA Fn1 163 (published by Visionest Journal)",
+    "date": "early 20th century",
+    "caption": "Caption by Uno Trumm: \"Fotol üks kahest sadamasillast.\" (one of the two harbour piers)"
+   },
+   {
+    "url": "https://www.raudtee.eu/?main=17&sub=287&stat=288&tlink=156",
+    "holder": "raudtee.eu (collections of R. Kalda and A. Kirss)",
+    "date": "1931 and undated",
+    "caption": "\"Kunda sadam 1931\" and three photos \"Kunda sadam\" shown on the page (not downloaded)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=489936",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.546.0.217978–218000 (ids 489936–489958)",
+    "date": "1993",
+    "caption": "Harald Leppikson: Kunda sadam. 23 photos of the building of the new port (new mole, pipe piles, pier; no old structures seen)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=216175",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.516.0.158555",
+    "date": "02.1994",
+    "caption": "M. Eelmäe: Ehitustööd Kunda sadamas."
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=217202",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.516.0.159582",
+    "date": "04.1993",
+    "caption": "Avo Seidelberg: Kunda sadama tee ehitus."
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=1243405",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. ERA.6107.1.83.73",
+    "date": "2.09.1994",
+    "caption": "Ilmar Öpik Kunda sadama pidulikul taasavamisel."
+   }
+  ],
+  "confidence": "medium",
+  "notes": "Conflicts. (1) Founding: the Meremuuseum says the firm Thomas Clayhills & Son built the harbour in 1805; Trumm says the 1805 permit went to the manor owner, that an 1813 map shows only sea marks and no harbour works, and that building began in 1815; WeskiWiki (quoting Eesti kohanimeraamat) says enlargement began in 1803. (2) End: 'activity ended 1940' (KNC, Kunda Sadam AS), 'destroyed in 1941' (Eesti Entsüklopeedia), 'wrecked by retreating Germans in 1944' (M. Helme). The 1968 works history 'Punane Kunda' does not mention the harbour's destruction at all. Finnish newspapers name Port Kunda as a freight destination from 1846 (Wasa Tidning 11.07.1846, snippet) and report storm losses there in 1885, 1908, 1921, 1925 and 1927 (mostly snippets). Own conclusion: the harbour was an open roadstead with piers, unsafe in northerly storms. In 1998 a rail link to the new port was discussed (Wikipedia), and in 2004 a new 6.5–8 km port railway (Virumaa Teataja 21.10.2004); nothing was built as far as the sources go."
+ },
+ {
+  "name_et": "Kunda sadamasillad (kaks laadimissilda)",
+  "name_en": "The two loading piers (harbour bridges) of Port Kunda",
+  "other_names": [
+   "sadamasillad",
+   "sadamasild",
+   "sadamakai"
+  ],
+  "kind": "port",
+  "what": "Two piers ('harbour bridges') running out into the bay, built as log cribs ('palkkärgkastid') with plank decks. By 1911 a pier carried several narrow-gauge tracks with points, a small hut and a crane at the outer end; sailing ships lay on both sides. The first lighthouse (1896) and the rescue station stood in the gap between the two piers.",
+  "built": "1805 per Meremuuseum ('two existing log-crib piers were rebuilt'); per Trumm no harbour works yet in 1813, building from 1815",
+  "fate": "unknown",
+  "end": "1940s",
+  "end_how": "Out of use from 1940; wrecked in the war (1941 per Eesti Entsüklopeedia, 1944 per M. Helme). A photo with the archive date 1940 already shows broken plank decking. The 1993–94 port was built on the same site.",
+  "location_text": "Old harbour at the Kunda river mouth; two piers side by side, with the 1896 lighthouse and the rescue station between them.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not visible in the 1993 construction photos. Whether crib remains lie under water or under the new port is not stated anywhere I looked.",
+  "sources": [
+   {
+    "cite": "Eesti Meremuuseum, blog \"Kunda tuletorn postmargil\", 11.03.2023",
+    "url": "https://meremuuseum.ee/blog/2023/03/11/kunda-tuletorn-postmargil/",
+    "quote": "Kaldale rajati laohoone ja rekonstrueeriti kaks olemasolevat palkkärgkastidest sadamasilda.",
+    "lang": "et"
+   },
+   {
+    "cite": "Eesti Meremuuseum, blog \"Kunda tuletorn postmargil\", 11.03.2023",
+    "url": "https://meremuuseum.ee/blog/2023/03/11/kunda-tuletorn-postmargil/",
+    "quote": "1896. aastal ehitati Kunda sadamasse, kahe sadamasilla vahekohale, varem asutatud päästejaama (hävis tulekahjus 1923. aastal) kõrvale puidust tuletorn.",
+    "lang": "et"
+   },
+   {
+    "cite": "Ants Vill, \"Tsemendipealinn Kunda sajanditagustel piltsõnumitel\", Visionest Journal; captions by Uno Trumm (exhibition \"Kunda ajalugu klaasnegatiividel\", glass negatives of Kunda linnaarhiiv, KLA Fn1)",
+    "url": "https://app.visionest.institute/et/journal/tsemendipealinn-kunda-sajanditagustel-piltsonumitel",
+    "quote": "Fotol üks kahest sadamasillast.",
+    "lang": "et"
+   },
+   {
+    "cite": "Uno Trumm, \"Lontova – Kunda vanim tööstuspiirkond\", Virumaa Teataja 11.03.2021, republished on the Heidelberg Materials Kunda website",
+    "url": "https://www.kunda.heidelbergmaterials.ee/et/lontova",
+    "quote": "1813. aastast pärit Kunda lahe ja rannaala kaardil on kujutatud Kaldaveski ja sadamasse sissesõiduteed juhatavad meremärgid, mingeid sadamarajatisi veel ei olnud.",
+    "lang": "et"
+   },
+   {
+    "cite": "Viru-Nigula vald, web page \"Looduskaunid ja ajaloolised kohad\"",
+    "url": "https://www.viru-nigula.ee/looduskaunid-ja-ajaloolised-kohad",
+    "quote": "ehitada hotell külalistele ja hoone tolliametile, rajada Kunda jõele veel teine saeveski ning jõesuudme lähedale sadamamuul. Kõigele sellele pandi nimeks Neu London",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=136049",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.297.0.54870",
+    "date": "1911",
+    "caption": "Kunda sadam. (seen: pier with tracks, hut and crane jib)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=60443",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. IKMF.472",
+    "date": "1911 (copy)",
+    "caption": "Kunda sadamakai purjekatega 1911, koopia"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=158623",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.497.0.150227",
+    "date": "archive date 1940",
+    "caption": "Kunda sadam. (seen: both piers, tracks curving onto the nearer one)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=158646",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.497.0.150250",
+    "date": "archive date 1940",
+    "caption": "Kunda sadam. (seen: pier with broken decking)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=700892",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EAA.2111.1.15285.1",
+    "date": "1920s–1930s",
+    "caption": "Mootorpaadid Kunda sadamas (seen: log-crib pier side)"
+   },
+   {
+    "url": "https://vana.visionest.institute/wp-content/uploads/2023/07/KLA_Fn1_163_OK-scaled.jpeg",
+    "holder": "Kunda linnaarhiiv, glass negative KLA Fn1 163 (published by Visionest Journal)",
+    "date": "early 20th century",
+    "caption": "\"Fotol üks kahest sadamasillast.\""
+   }
+  ],
+  "confidence": "medium",
+  "notes": "Schnackenburg's plan of the 1810s also named a harbour mole ('sadamamuul') near the river mouth (Viru-Nigula page). Whether a stone mole separate from the two piers was ever built is not clear from what I read; the 'long harbour mole' seen today from Kronkskallas is the 1993–94 one. What the photos show is my own reading. Lengths and exact dates of the two piers were not found."
+ },
+ {
+  "name_et": "Sadama laohoone (1805)",
+  "name_en": "Harbour warehouse of 1805",
+  "other_names": [
+   "laohoone",
+   "Clayhillsi laod"
+  ],
+  "kind": "port",
+  "what": "A warehouse put up on the shore when the harbour was founded. Later the harbour \"with its stores\" belonged to the firm Thomas Clayhills & Son.",
+  "built": "1805",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "",
+  "location_text": "On the shore at the old harbour, Kunda river mouth; exact spot not given.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "unknown",
+  "sources": [
+   {
+    "cite": "Eesti Meremuuseum, blog \"Kunda tuletorn postmargil\", 11.03.2023",
+    "url": "https://meremuuseum.ee/blog/2023/03/11/kunda-tuletorn-postmargil/",
+    "quote": "Kaldale rajati laohoone ja rekonstrueeriti kaks olemasolevat palkkärgkastidest sadamasilda.",
+    "lang": "et"
+   },
+   {
+    "cite": "Punane Kunda 1870: ajaloost ja tänapäevast (koost. O. Karma), Tallinn: Eesti Raamat, 1968, digar viewer page 10 (printed p. 7)",
+    "url": "https://www.digar.ee/viewer/et/nlib-digar:651732",
+    "quote": "Kuna Kunda sadam koos ladudega kuulus Thomas Clayhillsi firmale",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=136060",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.297.0.54881",
+    "date": "1911",
+    "caption": "J. Kirsch: Vaade Kunda sadamale. (seen: long warehouses at the shore; which, if any, is the 1805 one is not known)"
+   }
+  ],
+  "confidence": "low",
+  "notes": "Known from one sentence. Not found: size, material, later use, when it went."
+ },
+ {
+  "name_et": "Sadama paekivist söelaod (kaks)",
+  "name_en": "Two large limestone coal stores at the harbour",
+  "other_names": [
+   "söelaod"
+  ],
+  "kind": "port",
+  "what": "Two large coal stores built of limestone at the harbour for the imported coal and coke of the cement works.",
+  "built": "by the early 20th century ('eelmise sajandi alguses')",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "",
+  "location_text": "Old harbour, Kunda river mouth; exact spots not given.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "unknown",
+  "sources": [
+   {
+    "cite": "\"Kunda sadama ajalugu\", history text of Kunda Nordic Tsement (company page now gone; read in the blog copy \"Tsemenditootmise ja sadama ajalugu\", 2010)",
+    "url": "http://punanenokia.blogspot.com/2010/04/tsemenditootmise-ja-sadama-ajalugu.html",
+    "quote": "Eelmise sajandi alguses oli sadamasse ehitatud kaks suurt paekivist söeladu ja neli tsemendikuuri.",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=158629",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.497.0.150233",
+    "date": "archive date 1940",
+    "caption": "Kunda sadam. (seen: harbour yard with sheds and a stone house with a chimney; not sure these are the coal stores)"
+   }
+  ],
+  "confidence": "low",
+  "notes": "No photo could be tied to the coal stores for certain. If stone walls survive anywhere in the old harbour area, these stores are a likely source; not checked."
+ },
+ {
+  "name_et": "Sadama tsemendikuurid (tsemendilaod)",
+  "name_en": "Cement sheds at the harbour",
+  "other_names": [
+   "tsemendikuurid",
+   "tsemenditehase Port-Kunda laod"
+  ],
+  "kind": "port",
+  "what": "Sheds where barrelled cement waited for ships. The company history speaks of four cement sheds; an archive photo shows a row of at least six large gabled wooden sheds with roof vents and a track beside them.",
+  "built": "by the early 20th century",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "",
+  "location_text": "Old harbour, beside the narrow-gauge tracks; exact spots not given.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "unknown",
+  "sources": [
+   {
+    "cite": "\"Kunda sadama ajalugu\", history text of Kunda Nordic Tsement (company page now gone; read in the blog copy \"Tsemenditootmise ja sadama ajalugu\", 2010)",
+    "url": "http://punanenokia.blogspot.com/2010/04/tsemenditootmise-ja-sadama-ajalugu.html",
+    "quote": "Eelmise sajandi alguses oli sadamasse ehitatud kaks suurt paekivist söeladu ja neli tsemendikuuri.",
+    "lang": "et"
+   },
+   {
+    "cite": "Meediateek, archive caption of photo EFA.497.0.150220",
+    "url": "https://www.meediateek.ee/photo/view?id=158616",
+    "quote": "Tsemenditehases Port - Kunda toodetud tsemendi laod Kunda sadamas.",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=158616",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.497.0.150220",
+    "date": "1900–1930",
+    "caption": "Tsemenditehases Port-Kunda toodetud tsemendi laod Kunda sadamas. (seen: row of 6 or more gabled wooden sheds with roof vents, track at right)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=276917",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.436.3.9128",
+    "date": "1920–1940",
+    "caption": "Tsemenditehase Port-Kunda laod. (seen: narrow-gauge flat wagons and tippers, timber stacks, long sheds; place not stated in the caption)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=158606",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.497.0.150210",
+    "date": "archive date 1940",
+    "caption": "Kunda sadam. (seen: a long white warehouse behind the lighthouse)"
+   }
+  ],
+  "confidence": "medium",
+  "notes": "Conflict: 'four cement sheds' in the company text against six or more sheds in the photo; they may be different dates. What the photos show is my own reading."
+ },
+ {
+  "name_et": "Kunda sadama tollihoone (tollimaja)",
+  "name_en": "Customs house of Port Kunda",
+  "other_names": [
+   "tollimaja",
+   "tollihoone",
+   "tollipunkt",
+   "tullstationen Port Kunda"
+  ],
+  "kind": "civic",
+  "what": "Customs point of the harbour, set up in 1812; Schnackenburg planned a building for the customs office in his 'Neu London' scheme. An archive photo captioned 'Kunda sadama tollihoone' shows a two-storey board-clad wooden building on a stone base, with a flagpole and a sign over the door, under a wooded slope. Today a yellow house at Lontova tee 16 is called the customs building.",
+  "built": "customs point 1812; the building date was not found",
+  "fate": "standing",
+  "end": "",
+  "end_how": "",
+  "location_text": "Lontova; today's 'customs building' is Lontova tee 16, next to the old hotel (Lontova tee 12).",
+  "coords": [
+   59.509422,
+   26.549674
+  ],
+  "coords_source": "In-ADS address point of 'Kunda linn, Lontova tee 16' (the house Wikipedia calls the customs building). It is not proven that the building in the old photo is this house.",
+  "remains_today": "Lontova tee 16 stands and is lived in: the building register lists it as an 8-flat dwelling.",
+  "sources": [
+   {
+    "cite": "\"Kunda sadama ajalugu\", history text of Kunda Nordic Tsement (company page now gone; read in the blog copy \"Tsemenditootmise ja sadama ajalugu\", 2010)",
+    "url": "http://punanenokia.blogspot.com/2010/04/tsemenditootmise-ja-sadama-ajalugu.html",
+    "quote": "1812.a. asutati tollipunkt, mille kaudu võis välismaalt sisse tuua soola, heeringat ja kivisütt.",
+    "lang": "et"
+   },
+   {
+    "cite": "Estonian Wikipedia, \"Lontova\" (the page gives no source notes; read through WebFetch)",
+    "url": "https://et.wikipedia.org/wiki/Lontova",
+    "quote": "Hotelli varemete (Lontova tee 12) kõrval on ilus eestiaegne kollane maja Lontova tee 16, mida nimetatakse tollihooneks",
+    "lang": "et"
+   },
+   {
+    "cite": "Viru-Nigula vald, web page \"Looduskaunid ja ajaloolised kohad\"",
+    "url": "https://www.viru-nigula.ee/looduskaunid-ja-ajaloolised-kohad",
+    "quote": "Alles on hulk väga vana ja omapärast arhitektuuri (nn Valge maja ehk kunagine Londoni hotell, tollimaja, sadamakontor jne)",
+    "lang": "et"
+   },
+   {
+    "cite": "Meediateek, archive caption of photo EFA.497.0.150197",
+    "url": "https://www.meediateek.ee/photo/view?id=158593",
+    "quote": "Kunda sadama tollihoone.",
+    "lang": "et"
+   },
+   {
+    "cite": "Ehitisregister (Estonian building register), public record of building 108004354",
+    "url": "https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108004354",
+    "quote": "lahiaadress: Lontova tee 16; nimetus: elamu 8-korteriline; seisundTxt: Olemas; esmaneKasutus: 1948",
+    "lang": "et"
+   },
+   {
+    "cite": "Maa-amet (Estonian Land Board), address data system In-ADS, address search",
+    "url": "https://inaadress.maaamet.ee/inaadress/gazetteer?address=Lontova+tee+16+Kunda",
+    "quote": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Lontova tee 16; viitepunkt_b 59.509422, viitepunkt_l 26.549674",
+    "lang": "et"
+   },
+   {
+    "cite": "Hufvudstadsbladet 19.08.1923, p. 6 (only the search snippet of the Finnish National Library was read, not the whole page)",
+    "url": "https://digi.kansalliskirjasto.fi/sanomalehti/binding/1396239?page=6",
+    "quote": "Tullmyndigheterna i Port Kunda ha nämligen tagit för vana att icke klarera in de",
+    "lang": "sv"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=158593",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.497.0.150197 (Kalju Küngas collection, repro)",
+    "date": "archive date 1940",
+    "caption": "Kunda sadama tollihoone. (seen: two-storey board-clad wooden house on a stone base, flagpole, sign over the door, people on the steps)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=60488",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. IKMF.517",
+    "date": "1918",
+    "caption": "Kunda tolliülem Benjamin Anueri 1918 (portrait of the customs chief, not the building)"
+   }
+  ],
+  "confidence": "low",
+  "notes": "Own conclusion, not proven: the wooden house in the photo and Lontova tee 16 may be the same building, or the customs office may have moved. Wikipedia calls Lontova tee 16 'eestiaegne' (built in 1918–40); the building register gives first use 1948, a date that for old houses often only marks a Soviet-time inventory. A ground check of Lontova tee 16 against the photo would settle it. Finnish papers mention the customs station at Port Kunda in 1866, 1923 and 1924 (snippets)."
+ },
+ {
+  "name_et": "Kunda sadama kontor (sadamakontor)",
+  "name_en": "Harbour office of Port Kunda",
+  "other_names": [
+   "sadamakontor"
+  ],
+  "kind": "port",
+  "what": "Office of the harbour, which belonged to the firm Thomas Clayhills & Son until 1922 and then to the cement works. An archive photo captioned 'Kunda sadama kontor' shows a one-storey wooden house with a glazed, ornamented veranda and a picket fence, on a street under a wooded slope.",
+  "built": "not found",
+  "fate": "standing",
+  "end": "",
+  "end_how": "",
+  "location_text": "Lontova, near the old harbour; the house was not identified by address.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "The Viru-Nigula municipality page lists the 'sadamakontor' among old buildings still standing in Lontova (page text of about 2006 or later).",
+  "sources": [
+   {
+    "cite": "Meediateek, archive caption of photo EFA.497.0.150191",
+    "url": "https://www.meediateek.ee/photo/view?id=158587",
+    "quote": "Kunda sadama kontor.",
+    "lang": "et"
+   },
+   {
+    "cite": "Viru-Nigula vald, web page \"Looduskaunid ja ajaloolised kohad\"",
+    "url": "https://www.viru-nigula.ee/looduskaunid-ja-ajaloolised-kohad",
+    "quote": "Alles on hulk väga vana ja omapärast arhitektuuri (nn Valge maja ehk kunagine Londoni hotell, tollimaja, sadamakontor jne), kuid kõik see seisab hetkel tumma mälestusmärgina möödunud aegadele.",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=158587",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.497.0.150191 (Kalju Küngas collection, repro)",
+    "date": "archive date 1940",
+    "caption": "Kunda sadama kontor. (seen: one-storey wooden house with a glazed decorative veranda, picket fence, wooded slope behind)"
+   }
+  ],
+  "confidence": "low",
+  "notes": "Which present house this is was not found; compare the veranda in the photo with houses on Lontova tee and Sadama tee. A telephone line joined works, harbour and manor from 1879 (Punane Kunda 1968, printed p. 10)."
+ },
+ {
+  "name_et": "Neu Londoni hotell ehk Valge maja (Lontova tee 12)",
+  "name_en": "Neu London hotel, the \"White House\" (Lontova tee 12)",
+  "other_names": [
+   "Valge maja",
+   "Londoni hotell",
+   "Neu London",
+   "Uus London"
+  ],
+  "kind": "civic",
+  "what": "Hotel of the 'Neu London' (New London) scheme of J. V. L. von Schnackenburg, who held Kunda manor from 1814. He wanted a seaside resort for rich people of the capital, with a hotel, a customs building, a second sawmill and a harbour mole. Local speech turned Neu London into Lontova. Later the house was called the White House and served as a dwelling. The building register lists Lontova tee 12 as a two-storey dwelling with a ground area of 620 m².",
+  "built": "1810s–1820s (Schnackenburg's time; no exact year found)",
+  "fate": "ruin",
+  "end": "not found",
+  "end_how": "Wikipedia speaks of 'the ruins of the hotel (Lontova tee 12)'. The municipality page lists the White House among old buildings still there, 'frozen' and unused. The building register still lists the house as existing. When it was emptied was not found.",
+  "location_text": "Lontova tee 12, Kunda (Lontova), beside Lontova tee 16.",
+  "coords": [
+   59.509507,
+   26.547595
+  ],
+  "coords_source": "In-ADS address point of 'Kunda linn, Lontova tee 12' (building register code 108004050).",
+  "remains_today": "A long two-storey building is still on the register at this address; Wikipedia calls it a ruin. Present state not checked.",
+  "sources": [
+   {
+    "cite": "Viru-Nigula vald, web page \"Looduskaunid ja ajaloolised kohad\"",
+    "url": "https://www.viru-nigula.ee/looduskaunid-ja-ajaloolised-kohad",
+    "quote": "ehitada hotell külalistele ja hoone tolliametile, rajada Kunda jõele veel teine saeveski ning jõesuudme lähedale sadamamuul. Kõigele sellele pandi nimeks Neu London – Uus London, mis kohalike poolt meelepärasemaks – Lontovaks kohendati.",
+    "lang": "et"
+   },
+   {
+    "cite": "Estonian Wikipedia, \"Lontova\" (the page gives no source notes; read through WebFetch)",
+    "url": "https://et.wikipedia.org/wiki/Lontova",
+    "quote": "Muuhulgas ehitati hotell Neu London, mis rahvasuus muutus Lontovaks.",
+    "lang": "et"
+   },
+   {
+    "cite": "Estonian Wikipedia, \"Lontova\" (the page gives no source notes; read through WebFetch)",
+    "url": "https://et.wikipedia.org/wiki/Lontova",
+    "quote": "Hotelli varemete (Lontova tee 12) kõrval on ilus eestiaegne kollane maja Lontova tee 16, mida nimetatakse tollihooneks",
+    "lang": "et"
+   },
+   {
+    "cite": "Viru-Nigula vald, web page \"Looduskaunid ja ajaloolised kohad\"",
+    "url": "https://www.viru-nigula.ee/looduskaunid-ja-ajaloolised-kohad",
+    "quote": "Alles on hulk väga vana ja omapärast arhitektuuri (nn Valge maja ehk kunagine Londoni hotell, tollimaja, sadamakontor jne)",
+    "lang": "et"
+   },
+   {
+    "cite": "Ehitisregister (Estonian building register), public record of building 108004050",
+    "url": "https://livekluster.ehr.ee/api/building/v2/buildingData?ehr_code=108004050",
+    "quote": "lahiaadress: Lontova tee 12; nimetus: elamu; seisundTxt: Olemas; esmaneKasutus: 1961; maxKorrusteArv: 2; ehitisalunePind: 620.0",
+    "lang": "et"
+   },
+   {
+    "cite": "Maa-amet (Estonian Land Board), address data system In-ADS, address search",
+    "url": "https://inaadress.maaamet.ee/inaadress/gazetteer?address=Lontova+tee+12+Kunda",
+    "quote": "Lääne-Viru maakond, Viru-Nigula vald, Kunda linn, Lontova tee 12; viitepunkt_b 59.509507, viitepunkt_l 26.547595",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=1059022",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. ERA.T-2.4-1.6921.31.1 (set .31–.34, ids 1059022–1059029)",
+    "date": "1977",
+    "caption": "Kunda, Lontova tee 12, elamu. Vaade põhjast. Eight survey photos of 1977: views from north, north-west, north-east, east, west, and of the sheds (captions read; images not viewed)"
+   }
+  ],
+  "confidence": "low",
+  "notes": "Conflict on the present state: 'ruins' (Wikipedia, no source given) against 'still there' (municipality page) and 'exists' (building register). The register's first-use year 1961 cannot be the building date if this is the old hotel; such years often mark a Soviet-time inventory or rebuild. The 1977 photo set suggests the house was surveyed as a dwelling then; the file ERA.T-2.4-1.6921 probably holds a survey or project and deserves a look. Nothing I read says the house was already a ruin in the 1930s, so it is a weak candidate for the 'Vrm.' mark on the 1930s map."
+ },
+ {
+  "name_et": "Ametnike elamu Lontovas (Lontova tee 1)",
+  "name_en": "Officials' dwelling in Lontova (given as Lontova tee 1)",
+  "other_names": [],
+  "kind": "housing",
+  "what": "A historicist dwelling for officials from the early 20th century, facing the house called the customs building.",
+  "built": "early 20th century",
+  "fate": "standing",
+  "end": "",
+  "end_how": "",
+  "location_text": "Lontova tee, opposite Lontova tee 16. Wikipedia gives the address as Lontova tee 1, but the address system has no such address today.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Said to stand (Wikipedia); not checked.",
+  "sources": [
+   {
+    "cite": "Estonian Wikipedia, \"Lontova\" (the page gives no source notes; read through WebFetch)",
+    "url": "https://et.wikipedia.org/wiki/Lontova",
+    "quote": "selle vastas on Lontova tee 1 historitsistlik ametnike elamu 20. sajandi algusest.",
+    "lang": "et"
+   },
+   {
+    "cite": "Punane Kunda 1870: ajaloost ja tänapäevast (koost. O. Karma), Tallinn: Eesti Raamat, 1968, digar viewer page 13 (printed p. 10)",
+    "url": "https://www.digar.ee/viewer/et/nlib-digar:651732",
+    "quote": "Lontova elamuid kasutati tsemenditehase ametnike korteritena.",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "No photo found. An In-ADS search for 'Lontova tee 1' returns only Lontova tee 15 (59.509900, 26.549569), which does lie across the road from no. 16; own guess, not proven, that this is the house meant."
+ },
+ {
+  "name_et": "Sadamakonstaabel Karl Öpiku pere maja Lontovas",
+  "name_en": "House of harbour constable Karl Öpik and his family in Lontova",
+  "other_names": [
+   "Öpikute sünnikodu"
+  ],
+  "kind": "housing",
+  "what": "The house near the harbour where the family of Karl Öpik, constable of Port Kunda, lived in 1888–1900 and where Ernst, Oskar, Leeni and Armin Öpik were born.",
+  "built": "before 1888",
+  "fate": "standing",
+  "end": "",
+  "end_how": "",
+  "location_text": "Lontova, close to the harbour; address not given by the source (the page shows a picture of the house).",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "'Still standing' according to the municipality page.",
+  "sources": [
+   {
+    "cite": "Viru-Nigula vald, web page \"Looduskaunid ja ajaloolised kohad\"",
+    "url": "https://www.viru-nigula.ee/looduskaunid-ja-ajaloolised-kohad",
+    "quote": "Aastail 1888–1900 elas sadama vahetus läheduses Lontova alevikus Kunda sadama konstaabli ametit pidanud Karl Öpiku maailmakuulsaks saanud pere. Praegugi veel on alles maja (pildil), kus tulid ilmale Ernst, Oskar, Leeni ja Armin.",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://www.viru-nigula.ee/looduskaunid-ja-ajaloolised-kohad",
+    "holder": "Viru-Nigula vald website",
+    "date": "undated (modern)",
+    "caption": "Picture of the Öpik house on the page (not downloaded)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=1243405",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. ERA.6107.1.83.73",
+    "date": "2.09.1994",
+    "caption": "Ilmar Öpik Kunda sadama pidulikul taasavamisel (family link only; not the house)"
+   }
+  ],
+  "confidence": "medium",
+  "notes": "Shows that the harbour had its own constable in the 1880s–1890s. Address and any memorial plaque were not found."
+ },
+ {
+  "name_et": "Lontova sadamaasula elamud (Blücher, Neu London)",
+  "name_en": "Lontova harbour settlement and its dwellings (Blücher, Neu London)",
+  "other_names": [
+   "Lontova",
+   "Blücher",
+   "Neu London",
+   "Väike-London",
+   "Väike-Lontova",
+   "Vana-Kunda"
+  ],
+  "kind": "housing",
+  "what": "The oldest part of Kunda town: the village by the harbour and the Kaldaveski sawmill. About 20 houses with over 300 people stood by the sawmill in 1815. Schnackenburg named the area Blücher after the Prussian field marshal; sailors called it Little London. The 1897 census counted 109 people in the harbour district. Around 1919–20 the harbour district with 18 dwellings belonged to the firm Thomas Clayhills & Son; in 1922 the cement works rented 17 dwellings with 43 flats there and owned them from 1932. The houses were used as flats for works officials. Named buildings: the Neu London hotel, the customs house, the harbour office, the Estonian-time border guard cordon and an old ETKVL (consumer co-op) shop.",
+  "built": "from 1805; about 20 houses by 1815",
+  "fate": "standing",
+  "end": "",
+  "end_how": "",
+  "location_text": "Lontova, east of the Kunda river on the coastal lowland, along Lontova tee and Sadama tee.",
+  "coords": [
+   59.509722,
+   26.545555
+  ],
+  "coords_source": "Estonian Wikipedia 'Lontova' (settlement point).",
+  "remains_today": "'A number of very old and odd buildings' still stand, unused or lived in (municipality page).",
+  "sources": [
+   {
+    "cite": "Uno Trumm, \"Lontova – Kunda vanim tööstuspiirkond\", Virumaa Teataja 11.03.2021, republished on the Heidelberg Materials Kunda website",
+    "url": "https://www.kunda.heidelbergmaterials.ee/et/lontova",
+    "quote": "Schnackenburg nimetas sadama ja Kaldaveskiga piirneva ala Blücheriks Leipzigi ja Waterloo lahinguis silma paistnud Preisi feldmarssali Gebhard Leberecht von Blücheri auks.",
+    "lang": "et"
+   },
+   {
+    "cite": "Punane Kunda 1870: ajaloost ja tänapäevast (koost. O. Karma), Tallinn: Eesti Raamat, 1968, digar viewer page 69 (printed p. 66)",
+    "url": "https://www.digar.ee/viewer/et/nlib-digar:651732",
+    "quote": "Lontovaks (sakslaste poolt Blücheriks) nimetatud Kunda sadama piirkond koos seal asuva 18 elamuga kuulus omaette üksusena Clayhillsi firmale.",
+    "lang": "et"
+   },
+   {
+    "cite": "Punane Kunda 1870: ajaloost ja tänapäevast (koost. O. Karma), Tallinn: Eesti Raamat, 1968, digar viewer page 235 (printed p. 209)",
+    "url": "https://www.digar.ee/viewer/et/nlib-digar:651732",
+    "quote": "Neist tsemenditehasele kuulus otseselt 70 maja 425 korteriga ja rendi alusel Lontovas asuvad 17 elamut 43 korteriga (alates 1932. aastast kuulusid needki tehasele).",
+    "lang": "et"
+   },
+   {
+    "cite": "Punane Kunda 1870: ajaloost ja tänapäevast (koost. O. Karma), Tallinn: Eesti Raamat, 1968, digar viewer page 235 (printed p. 209)",
+    "url": "https://www.digar.ee/viewer/et/nlib-digar:651732",
+    "quote": "Elu Kunda sadamas näis meremeestele niivõrd vilgas, et nad hakkasid seda, ilmselt ka pooleldi naljameeli, nimetama Väike-Londoniks, rannikumurdes Väike-Lontovaks.",
+    "lang": "et"
+   },
+   {
+    "cite": "Punane Kunda 1870: ajaloost ja tänapäevast (koost. O. Karma), Tallinn: Eesti Raamat, 1968, digar viewer page 31",
+    "url": "https://www.digar.ee/viewer/et/nlib-digar:651732",
+    "quote": "Sadama piilkonnas loetleti 109 elanikku, nendest 57 meest ja 52 naist.",
+    "lang": "et"
+   },
+   {
+    "cite": "Estonian Wikipedia, \"Lontova\" (the page gives no source notes; read through WebFetch)",
+    "url": "https://et.wikipedia.org/wiki/Lontova",
+    "quote": "Seal asuvad Neu Londoni hotell, eestiaegne piirivalvekordon, vana ETKVL pood ja muud asutused.",
+    "lang": "et"
+   },
+   {
+    "cite": "Eesti Entsüklopeedia, article \"Kunda\"",
+    "url": "http://entsyklopeedia.ee/artikkel/kunda2",
+    "quote": "koosneb kolmest asumist: sadamapiirkonnast (33 ha) ning Sadama ja Lontova tee äärsest elamulinnaosast.",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=136060",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.297.0.54881",
+    "date": "1911",
+    "caption": "J. Kirsch: Vaade Kunda sadamale. (postcard; houses of the harbour settlement)"
+   },
+   {
+    "url": "https://www.kunda.heidelbergmaterials.ee/sites/default/files/assets/images/53/5c/kunda_laht_ja_rannaala_1813.jpg",
+    "holder": "published with Uno Trumm's article (archive not stated on the page)",
+    "date": "1813",
+    "caption": "Map of Kunda bay and shore, 1813"
+   }
+  ],
+  "confidence": "medium",
+  "notes": "The 17–18 Clayhills dwellings are the main group of old houses to look for on Lontova tee and Sadama tee; I could not list them one by one. Maps to check: EAA.4924.1.4292 sheet 2 'Special Karte des vom Gute Kunda abgetheilten Landstückes Port Kunda' and sheet 1 of 1817 (named by WeskiWiki; not opened), and the 1888 map WeskiWiki shows. Wikipedia also says Lontova was called Vana-Kunda and was joined to Kunda in the early 20th century; the 1968 book says the settlement got borough rights together with Lontova in 1920."
+ },
+ {
+  "name_et": "Piirivalve Kunda kordon Lontovas (1920.–1930. aastad)",
+  "name_en": "Estonian border guard cordon in Lontova (1920s–1930s)",
+  "other_names": [
+   "Kunda piirivalvekordon",
+   "Piirivalve Kunda jaoskond"
+  ],
+  "kind": "military",
+  "what": "Cordon (post) of the Estonian Border Guard at Kunda harbour. It existed by 1923, when a German ship's captain shot and wounded the cordon chief, Õunapuu, in a fight over customs duty. A 1938 photo caption names 'Piirivalve Kunda jaoskond'. The nearest other posts were at Toolse, Karepa and Rutja; a photo also names a Mahu cordon 'near Kunda'.",
+  "built": "by 1923",
+  "fate": "standing",
+  "end": "1940 (the Estonian border guard was closed down by the Soviet occupation)",
+  "end_how": "",
+  "location_text": "Lontova; Wikipedia lists an 'Estonian-time border guard cordon' among the buildings there, without an address.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Said to stand in Lontova (Wikipedia); which house it is was not found.",
+  "sources": [
+   {
+    "cite": "Letipea ja Lood: artiklite kogumik (2018), digar viewer p. 39 (retelling a 1923 article of the Virumaa daily paper)",
+    "url": "https://www.digar.ee/viewer/et/nlib-digar:348079",
+    "quote": "Õnneks ametnikud pääsesid ja läksid abi kutsuma lähimast Kunda piirivalvekordonist.",
+    "lang": "et"
+   },
+   {
+    "cite": "Letipea ja Lood: artiklite kogumik (2018), digar viewer p. 39",
+    "url": "https://www.digar.ee/viewer/et/nlib-digar:348079",
+    "quote": "Laevakapten kasutas oma relva ja tulistas Kunda kordoni ülem Õunapuud.",
+    "lang": "et"
+   },
+   {
+    "cite": "Estonian Wikipedia, \"Lontova\" (the page gives no source notes; read through WebFetch)",
+    "url": "https://et.wikipedia.org/wiki/Lontova",
+    "quote": "Seal asuvad Neu Londoni hotell, eestiaegne piirivalvekordon, vana ETKVL pood ja muud asutused.",
+    "lang": "et"
+   },
+   {
+    "cite": "Meediateek, archive caption of photo EFA.651.0.399917",
+    "url": "https://www.meediateek.ee/photo/view?id=838479",
+    "quote": "Piirivalve Kunda jaoskonna piirivalvur Jaak Kõu (VR III/3 1924.aastast)",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=838479",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.651.0.399917",
+    "date": "1938",
+    "caption": "Piirivalve Kunda jaoskonna piirivalvur Jaak Kõu (portrait; no building)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=576408",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.127.A.40.12",
+    "date": "1931–1932",
+    "caption": "Piirivalve Tallinna jaoskonna Kunda rajooni Toolse kordoni hoone. (the neighbouring Toolse cordon, outside the area; shows what such a building looked like)"
+   }
+  ],
+  "confidence": "low",
+  "notes": "No photo of the Kunda cordon building was found. The 1923 newspaper story should be findable in the Estonian newspaper portal (title given as 'Saksa meremeeste vägivallategu Kundas'); I did not use that portal. Also seen: photo 'Mahu kordon Kunda lähedal' (EFA.104.0.40453), outside the area."
+ },
+ {
+  "name_et": "Kunda piirivalvekordon (nõukogude aeg ja 1990.–2000. aastad)",
+  "name_en": "Kunda border guard post of the Soviet period and after (closed about 2009)",
+  "other_names": [
+   "Kunda kordon",
+   "застава Кунда"
+  ],
+  "kind": "military",
+  "what": "Border guard post ('Kunda kordon') of the Soviet border troops; a conscript who served there in 1985–1987 also worked at the Letipea radar station. Conscripts did building work at the post. After 1991 the Estonian border guard used a Kunda cordon; when it was closed the men buried its flag at Letipea (dug up again in November 2024, '15 years later').",
+  "built": "not found (Soviet period)",
+  "fate": "unknown",
+  "end": "about 2009 as a border guard post",
+  "end_how": "Closed as a cordon about 2009 (worked out from the 2024 article). What became of the buildings was not found.",
+  "location_text": "Kunda; the address was not found in what I read.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "The 2018 book says the conscripts' building work 'can still be admired at the Kunda cordon', so buildings stood then.",
+  "sources": [
+   {
+    "cite": "Letipea ja Lood: artiklite kogumik (2018), digar viewer p. 41",
+    "url": "https://www.digar.ee/viewer/et/nlib-digar:348079",
+    "quote": "endine ajateenija NL piirvalvest kes oli teenistuses Kunda kordonis ja suures osas Letipea radarjaamas aastatel 1985- 1987.",
+    "lang": "et"
+   },
+   {
+    "cite": "Letipea ja Lood: artiklite kogumik (2018), digar viewer p. 42",
+    "url": "https://www.digar.ee/viewer/et/nlib-digar:348079",
+    "quote": "Põhiliselt kasutati neid ehitustöödel. Ka praegu on võimalik imetleda nende ehitusalast kvaliteeti ja nutikust Kunda kordonis.",
+    "lang": "et"
+   },
+   {
+    "cite": "\"Kunda kordoni Letipeale maetud varandus saab koha muuseumis\", Virumaa Teataja 27.11.2024 (opening lines)",
+    "url": "https://virumaateataja.postimees.ee/8143473/kunda-kordoni-letipeale-maetud-varandus-saab-koha-muuseumis",
+    "quote": "Kunda piirivalvekordoni sulgemise järel langetasid seal töötanud piirivalvurid lipu ja otsustasid selle kindlas kohas mälestuseks maasse kaevata. Nüüd, 15 aastat hiljem",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Short entry; another researcher covers the wars and military sites. Leads not opened: Wikipedia/Wikiwand \"NSV Liidu piirivalve Eestis\" (a search result names a post at Kunda, a radar station, and watchtowers at Vainupea and in Kunda town) and the forum thread \"Vene rajatised Virumaal\" on militaar.net (forum = lead only). Letipea itself (radar station, 1976 shooting memorial) is outside the 4 km area."
+ },
+ {
+  "name_et": "Nõukogude piirivalve vaatlustorn Kunda rannas",
+  "name_en": "Soviet border guard watchtower on Kunda beach",
+  "other_names": [
+   "piirivalve torn Kunda plaažil"
+  ],
+  "kind": "military",
+  "what": "Timber watchtower of the Soviet border guard on the beach: a cabin on braced timber legs with a ladder, standing on a grassy dune.",
+  "built": "not found (Soviet period)",
+  "fate": "unknown",
+  "end": "after 1992",
+  "end_how": "Still standing when photographed in 1992; later fate not found.",
+  "location_text": "'Kunda plaaž' (Kunda beach) per the photo caption; exact spot not given.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "unknown",
+  "sources": [
+   {
+    "cite": "Meediateek, archive caption of photo EFA.332.0.159346 (P. Tooming, 1992)",
+    "url": "https://www.meediateek.ee/photo/view?id=216966",
+    "quote": "Nõukogude Armee piirivalve torn Kunda plaažil.",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=216966",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.332.0.159346",
+    "date": "1992",
+    "caption": "P. Tooming: Nõukogude Armee piirivalve torn Kunda plaažil. (ground-level photo of the tower)"
+   }
+  ],
+  "confidence": "medium",
+  "notes": "Known from one photo. In August 1941 the Wehrmacht used the Kunda lighthouse as an observation post (see the 1909 lighthouse entry). Searchlight positions: nothing found."
+ },
+ {
+  "name_et": "Kunda merepäästejaam",
+  "name_en": "Sea-rescue station at Port Kunda",
+  "other_names": [
+   "päästejaam"
+  ],
+  "kind": "port",
+  "what": "Sea-rescue (lifeboat) station in the harbour. It stood there before 1896, when the first lighthouse was built beside it between the two piers.",
+  "built": "before 1896",
+  "fate": "burned",
+  "end": "1923",
+  "end_how": "Destroyed by fire in 1923.",
+  "location_text": "In the old harbour, in the gap between the two piers, beside the 1896 lighthouse.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "nothing known; the shore was rebuilt in 1993–94",
+  "sources": [
+   {
+    "cite": "Eesti Meremuuseum, blog \"Kunda tuletorn postmargil\", 11.03.2023",
+    "url": "https://meremuuseum.ee/blog/2023/03/11/kunda-tuletorn-postmargil/",
+    "quote": "1896. aastal ehitati Kunda sadamasse, kahe sadamasilla vahekohale, varem asutatud päästejaama (hävis tulekahjus 1923. aastal) kõrvale puidust tuletorn.",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "No photo identified. A Finnish search for 'räddningsstation' with Port Kunda gave nothing. Own conclusion: the fire of 1923 would leave a ruin near the piers, so this is one candidate for the 'Vrm.' on the 1930s map (see that entry). A new rescue station was built at Letipea in 1930 (Letipea ja Lood, p. 21), outside the area."
+ },
+ {
+  "name_et": "Kunda sadamakraana",
+  "name_en": "Harbour crane of Port Kunda",
+  "other_names": [
+   "sadamakraana"
+  ],
+  "kind": "port",
+  "what": "Crane at the harbour, driven by electricity that came by overhead line from the Kunda hydro-electric plant (built 1893), which also lit the Lontova settlement.",
+  "built": "after 1893",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "",
+  "location_text": "Old harbour; a crane jib stands at the outer end of a pier in the 1911 photo.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "unknown",
+  "sources": [
+   {
+    "cite": "\"Vana tsemendivabrik ja hüdroelektrijaam ootavad reedel ekskursante\", Virumaa Teataja 20.09.2018",
+    "url": "https://virumaateataja.postimees.ee/6409941/vana-tsemendivabrik-ja-hudroelektrijaam-ootavad-reedel-ekskursante",
+    "quote": "Lisaks tsemendivabriku vajaduste katmisele andis elektrijaam õhuliini kaudu voolu ka sadamakraanale ja Lontova asumile.",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=136049",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.297.0.54870",
+    "date": "1911",
+    "caption": "Kunda sadam. (seen: a crane jib at the outer end of the pier; own reading)"
+   }
+  ],
+  "confidence": "medium",
+  "notes": "Type, maker and date of the crane were not found. The overhead power line from the hydro plant to the harbour was a structure of its own (poles are seen in the 1911 photo)."
+ },
+ {
+  "name_et": "Suursaare–Port-Kunda meretelegraafikaabli maabumiskoht (1900)",
+  "name_en": "Landing of the Hogland–Port Kunda submarine telegraph cable (1900)",
+  "other_names": [
+   "telegrafkabeln från Hogland till Port Kunda"
+  ],
+  "kind": "other",
+  "what": "In July 1900 Finnish papers carried a notice about the telegraph cable from the island of Hogland (Suursaari) to Port Kunda on the Estonian coast, naming the navy steamer 'Samojed' (the snippet cuts off the verb, so 'was laying it' is my reading), and said the telegraph line from Port Kunda to Wesenberg (Rakvere) was about to be finished. A 1906 snippet speaks of a link 'with Port Kunda on the Russian side'.",
+  "built": "1900",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "",
+  "location_text": "Port Kunda shore; the landing place and any cable hut were not found.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "unknown",
+  "sources": [
+   {
+    "cite": "Kristinestads Tidning 28.07.1900, no. 59, p. 2 (only the search snippet of the Finnish National Library was read, not the whole page)",
+    "url": "https://digi.kansalliskirjasto.fi/sanomalehti/binding/534959?page=2",
+    "quote": "telegrafkabeln från Hogland till Port Kunda å estländska kusten.",
+    "lang": "sv"
+   },
+   {
+    "cite": "Kristinestads Tidning 28.07.1900, no. 59, p. 2 (only the search snippet of the Finnish National Library was read, not the whole page)",
+    "url": "https://digi.kansalliskirjasto.fi/sanomalehti/binding/534959?page=2",
+    "quote": "Så snart telegraflinjen Port Kunda till staden Wesenberg blifwit slutförd",
+    "lang": "sv"
+   },
+   {
+    "cite": "Östra Finland 14.04.1906, no. 86, p. 3 (only the search snippet of the Finnish National Library was read, not the whole page)",
+    "url": "https://digi.kansalliskirjasto.fi/sanomalehti/binding/758560?page=3",
+    "quote": "äro förenade med Port Kunda på ryska sidan samt en telefonledning mellan norra och södra fyren",
+    "lang": "sv"
+   },
+   {
+    "cite": "Punane Kunda 1870: ajaloost ja tänapäevast (koost. O. Karma), Tallinn: Eesti Raamat, 1968, digar viewer page 13 (printed p. 10)",
+    "url": "https://www.digar.ee/viewer/et/nlib-digar:651732",
+    "quote": "1877. aastal seati Kundasse sisse ka telegraafi abijaam. 1879. aastal loodi telefoniühendus tehase ja sadama ning samuti Kunda mõisa vahel.",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Only search snippets were read for the Finnish items; the same news ran in about 15 papers on 24–28 July 1900. The full notice should name the ship and the landing point. Not found in any Estonian source I opened."
+ },
+ {
+  "name_et": "Kaldaveski (Kunda ehk Lontova saeveski)",
+  "name_en": "Kaldaveski water sawmill at Lontova (1805–1858)",
+  "other_names": [
+   "Kaldaveski",
+   "Lontova saeveski",
+   "Kunda saeveski"
+  ],
+  "kind": "industry",
+  "what": "Water-driven sawmill built in 1805 by manor owner P. J. von Schwenghelm near the mouth of the Kunda river, under the klint bank (hence 'Bank Mill'). The mill dam was 6.4 m (21 feet) high. Outbuildings: a dwelling house, a workers' barracks and a smithy. It sawed 24,000 planks and boards in 1815, mostly for London, and issued its own token money in 1815 and 1818.",
+  "built": "1805",
+  "fate": "demolished",
+  "end": "1858 (stopped work)",
+  "end_how": "Stopped in 1858 because the forests of the manors around Kunda had been cut down. WeskiWiki gives its state as 'completely gone'; when the buildings were pulled down was not found.",
+  "location_text": "Kunda river below the klint, by Lontova bridge; WeskiWiki gives the address 'Kunda linn, Lontova tee 2'.",
+  "coords": [
+   59.509214,
+   26.538453
+  ],
+  "coords_source": "WeskiWiki 'Kunda saeveski': 'BL: 59.509214, 26.538453'; the same page gives the presumed dam site as 59.507825, 26.539441.",
+  "remains_today": "Nothing of the building, per WeskiWiki. Traces of the 6.4 m dam were not checked.",
+  "sources": [
+   {
+    "cite": "Uno Trumm, \"Lontova – Kunda vanim tööstuspiirkond\", Virumaa Teataja 11.03.2021, republished on the Heidelberg Materials Kunda website",
+    "url": "https://www.kunda.heidelbergmaterials.ee/et/lontova",
+    "quote": "1805. aastal rajas Schwenghelm Kunda jõe suudmealale veeenergiat kasutava saeveski. Kuna see ehitati klindikalda alla, kutsus kohalik rahvas seda Kaldaveskiks. Veski tamm oli 6,4 meetri (21 jalga) kõrgune, selle juurde kuulusid kõrvalhooned: elumaja, tööliskasarm ja sepikoda.",
+    "lang": "et"
+   },
+   {
+    "cite": "Uno Trumm, \"Lontova – Kunda vanim tööstuspiirkond\", Virumaa Teataja 11.03.2021, republished on the Heidelberg Materials Kunda website",
+    "url": "https://www.kunda.heidelbergmaterials.ee/et/lontova",
+    "quote": "Saeveski töötas kuni 1858. aastani ning lõpetas siis tegevuse, kuna Kunda ümbruse ja jõgikonna mõisate metsamassiivid olid laastatud.",
+    "lang": "et"
+   },
+   {
+    "cite": "WeskiWiki, \"Kunda saeveski\" (Lontova saeveski)",
+    "url": "https://weskiwiki.ee/index.php/Kunda_saeveski",
+    "quote": "Paisu oletatav asukoht 59.507825, 26.539441 Seisukord Hoone seisukord: hävinud täielikult",
+    "lang": "et"
+   },
+   {
+    "cite": "Punane Kunda 1870: ajaloost ja tänapäevast (koost. O. Karma), Tallinn: Eesti Raamat, 1968, digar viewer page 235 (printed p. 209)",
+    "url": "https://www.digar.ee/viewer/et/nlib-digar:651732",
+    "quote": "Samal aastal alustati ka jõele kaldanõlvaku alla suurema saeveski — Kaldaveski ehitamist. Saetud metsamaterjal veeti purjelaevadel peamiselt Inglismaale, Londonisse.",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://www.kunda.heidelbergmaterials.ee/sites/default/files/assets/images/53/5c/kunda_laht_ja_rannaala_1813.jpg",
+    "holder": "published with Uno Trumm's article (archive not stated on the page)",
+    "date": "1813",
+    "caption": "Map of Kunda bay and shore, 1813, showing the Kaldaveski"
+   },
+   {
+    "url": "https://weskiwiki.ee/index.php/Kunda_saeveski",
+    "holder": "WeskiWiki (veskivaramu, R.V.)",
+    "date": "09.2021",
+    "caption": "\"Vaade Lontova sillalt saeveski asukoha suunas\" – modern view from Lontova bridge towards the mill site; the page also shows \"Lontova sadam, asula, veski 1888. a. kaardil\""
+   }
+  ],
+  "confidence": "medium",
+  "notes": "No picture of the mill itself is known to me. The dwelling, barracks and smithy have no separate record. Own conclusion: the sawmill ruin (out of use since 1858) is another candidate for old ruins by the river. The 1968 book says the cement works of 1870 was put 'about a verst upstream of the former sawmill'. Archive maps named by WeskiWiki: EAA.4924.1.4292 sheets 1–2."
+ },
+ {
+  "name_et": "Teine saeveski Kunda jõel Lontovas",
+  "name_en": "Second sawmill on the Kunda river at Lontova (1810s)",
+  "other_names": [
+   "teine saeveski"
+  ],
+  "kind": "industry",
+  "what": "A second sawmill built beside the Kaldaveski in the decade after 1805, when timber export grew; it was part of Schnackenburg's Neu London plan.",
+  "built": "1810s",
+  "fate": "unknown",
+  "end": "by 1858–1870",
+  "end_how": "The sawmills stopped when the forests within reach of the river were used up.",
+  "location_text": "Kunda river at Lontova, beside the Kaldaveski.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "unknown",
+  "sources": [
+   {
+    "cite": "Punane Kunda 1870: ajaloost ja tänapäevast (koost. O. Karma), Tallinn: Eesti Raamat, 1968, digar viewer page 235 (printed p. 209)",
+    "url": "https://www.digar.ee/viewer/et/nlib-digar:651732",
+    "quote": "Järgneval aastakümnel laienes metsamaterjalide väljavedu ja saeveskile ehitati kõrvale veel teine.",
+    "lang": "et"
+   },
+   {
+    "cite": "Viru-Nigula vald, web page \"Looduskaunid ja ajaloolised kohad\"",
+    "url": "https://www.viru-nigula.ee/looduskaunid-ja-ajaloolised-kohad",
+    "quote": "rajada Kunda jõele veel teine saeveski ning jõesuudme lähedale sadamamuul.",
+    "lang": "et"
+   },
+   {
+    "cite": "\"Kunda sadama ajalugu\", history text of Kunda Nordic Tsement (company page now gone; read in the blog copy \"Tsemenditootmise ja sadama ajalugu\", 2010)",
+    "url": "http://punanenokia.blogspot.com/2010/04/tsemenditootmise-ja-sadama-ajalugu.html",
+    "quote": "Sadama ehitamisega kaasnes suurte saeveskite ehitus Kunda jõe kallastele, mille toodang – lauad ja plangud veeti peamiselt Londonisse",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Trumm writes of one sawmill only; the 1968 book and the company text speak of two or more. No map evidence opened."
+ },
+ {
+  "name_et": "Köievabrik",
+  "name_en": "\"Köievabrik\" (Rope Factory): rope works and/or long workers' house",
+  "other_names": [
+   "köievabrik"
+  ],
+  "kind": "industry",
+  "what": "Two statements that may be about the same building. The encyclopedia says sawmills and a rope factory were set up in the harbour settlement after 1805. The 1968 works history says that among the first houses built for year-round cement workers the longer one was nicknamed 'Köievabrik': a low one-storey building with 20 one-room flats in a row.",
+  "built": "rope factory: after 1805; workers' house: 1870s",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "",
+  "location_text": "Not given. The rope factory is placed in the Lontova harbour settlement; the workers' house is named right after the Lontova dwellings in the 1968 text.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "unknown",
+  "sources": [
+   {
+    "cite": "Eesti Entsüklopeedia, article \"Kunda\"",
+    "url": "http://entsyklopeedia.ee/artikkel/kunda2",
+    "quote": "1805 hakati sealset sadamat Aleksander I käsul laiendama, sinna tekkis alevik, kuhu rajati saeveskeid ja köievabrik.",
+    "lang": "et"
+   },
+   {
+    "cite": "Punane Kunda 1870: ajaloost ja tänapäevast (koost. O. Karma), Tallinn: Eesti Raamat, 1968, digar viewer page 13 (printed p. 10)",
+    "url": "https://www.digar.ee/viewer/et/nlib-digar:651732",
+    "quote": "Neist pikem ehitus sai nimetuseks «Köievabrik». Sellesse madalasse ühekordsesse hoonesse oli paigutatud reastikku 20 ühetoalist korterit.",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Own conclusion, not proven: either the old ropewalk was turned into workers' flats, or a new long house was only nicknamed after a ropewalk because of its shape. The 1968 text calls it one of the buildings that 'had to be built new'. Worth passing to the cement-works and town researchers."
+ },
+ {
+  "name_et": "Kunda sadamaraudtee (tehase kitsarööpmeline raudtee)",
+  "name_en": "Narrow-gauge railway from the cement works to the harbour (1886–1944/1958)",
+  "other_names": [
+   "sadamaraudtee",
+   "kitsarööpmeline raudtee sadamasse",
+   "siseraudtee",
+   "«piilu» raudtee"
+  ],
+  "kind": "railway",
+  "what": "Narrow-gauge line of about 3 km from the cement works down to the harbour, built in 1886 to move cement and coal. Horses pulled the wagons until 1905, then a small steam engine nicknamed 'piilu'. Mehis Helme gives the gauge as 762 mm (750 mm is also listed), the steam years as 1903–1944 and the engines as Orenstein & Koppel no. 1134 (1903) and no. 4843 (1911; now at the Lavassaare railway museum). The same narrow-gauge net ran inside the works and to the clay pit. On the harbour pier the tracks fanned out with points.",
+  "built": "1886 (horse-drawn); steam from 1905 (1903 per M. Helme)",
+  "fate": "demolished",
+  "end": "1944 (harbour line wrecked); last narrow-gauge tracks of the works removed in autumn 1958",
+  "end_how": "Helme and Wikipedia: retreating German troops wrecked the narrow-gauge line and the harbour in 1944 and they were not rebuilt. The 1968 works history adds that the internal narrow-gauge railway, 'built more than 70 years ago', was replaced step by step by lorries (also for clay from the pit) and finally done away with in autumn 1958.",
+  "location_text": "From the cement works on the Kunda river to the harbour at the river mouth, about 3 km, crossing the river on a bridge (two bridges are spoken of); a branch went to the clay pit.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "A riveted iron bridge over the Kunda river survives beside the 1993–94 port road bridge (own entry). Old trackbed: not checked on maps or on the ground. Own conclusion: because the new port road crosses the river right beside the old railway bridge, the road follows the old line at least there.",
+  "sources": [
+   {
+    "cite": "Punane Kunda 1870: ajaloost ja tänapäevast (koost. O. Karma), Tallinn: Eesti Raamat, 1968, digar viewer page 23 (printed p. 20)",
+    "url": "https://www.digar.ee/viewer/et/nlib-digar:651732",
+    "quote": "1886. aastal ehitati sadamasse kitsarööpmeline raudtee, et kergendada kasvavat tsemendi ja kivisöe transporti. Vagonette veeti hobustega kuni 1905. aastani, mil võeti kasutusele väike vedur.",
+    "lang": "et"
+   },
+   {
+    "cite": "Ants Vill, \"Tsemendipealinn Kunda sajanditagustel piltsõnumitel\", Visionest Journal; captions by Uno Trumm (exhibition \"Kunda ajalugu klaasnegatiividel\", glass negatives of Kunda linnaarhiiv, KLA Fn1)",
+    "url": "https://app.visionest.institute/et/journal/tsemendipealinn-kunda-sajanditagustel-piltsonumitel",
+    "quote": "Aastal 1886 ehitati vabrikust sadamasse kitsarööpmeline raudtee. Kuni aastani 1905 veeti vagonette hobustega, kuid sealt edasi väikse auruveduriga.",
+    "lang": "et"
+   },
+   {
+    "cite": "Estonian Wikipedia, \"Kunda raudteejaam\" (read through WebFetch)",
+    "url": "https://et.wikipedia.org/wiki/Kunda_raudteejaam",
+    "quote": "Aastatel 1903–1944 kulges tsemenditehasest ka 3 km pikkune kitsarööpmeline raudteeharu karjääri ja sadamasse.",
+    "lang": "et"
+   },
+   {
+    "cite": "Mehis Helme, raudtee.eu, page on the Kunda works narrow-gauge railway (read through WebFetch)",
+    "url": "https://www.raudtee.eu/?main=17&sub=287&stat=288&tlink=156",
+    "quote": "Taganevad Saksa väed purustasid 1944.a. kitsarööpmelise raudtee ja sadama sedavõrd, et neid hiljem ei taastatud.",
+    "lang": "et"
+   },
+   {
+    "cite": "Punane Kunda 1870: ajaloost ja tänapäevast (koost. O. Karma), Tallinn: Eesti Raamat, 1968, digar viewer page 135 (printed p. 124)",
+    "url": "https://www.digar.ee/viewer/et/nlib-digar:651732",
+    "quote": "1958. aasta sügisel likvideeriti lõplikult üle 70 aasta tagasi transpordi hõlbustamiseks rajatud siseraudtee.",
+    "lang": "et"
+   },
+   {
+    "cite": "Aivar Ojaperv, \"Kunda ajaloohuvilised aitasid sadamaraudtee sildadesse selguse tuua\", Virumaa Teataja 18.11.2020 (paywalled; opening lines only)",
+    "url": "https://virumaateataja.postimees.ee/7112428/kunda-ajaloohuvilised-aitasid-sadamaraudtee-sildadesse-selguse-tuua",
+    "quote": "umbes kolme kilomeetri pikkusel kitsarööpmelisel raudteel oli tegelikult kaks silda.",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://vana.visionest.institute/wp-content/uploads/2023/07/i1-kunda-11.jpg",
+    "holder": "Kunda linnaarhiiv, glass negative (published by Visionest Journal)",
+    "date": "early 20th century",
+    "caption": "Photo shown with the caption on the 1886 narrow-gauge railway to the harbour"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=158611",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.497.0.150215",
+    "date": "1905–1940",
+    "caption": "Kunda sadama raudtee vedur tsemenditehase \"Port Kunda\" savikarjääris. (image could not be downloaded)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=276884",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.436.3.9095",
+    "date": "1900–1920",
+    "caption": "Vaade Kundale. Esiplaanil tsemenditehase Port Kunda kontorihoone ja raudtee sadamasse. (image could not be downloaded)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=158588",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.497.0.150192",
+    "date": "archive date 1940",
+    "caption": "Vaade Kunda alevile. Keskel tsemenditehase \"Port Kunda\" vabriku kontorihoone, ees vasakul depoo, tagaplaanil ametnike elumaja ja raudtee sadamasse. (seen: timber yard with curving narrow-gauge tracks)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=60443",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. IKMF.472",
+    "date": "1911 (copy)",
+    "caption": "Kunda sadamakai purjekatega 1911, koopia (seen: tracks and points on the pier deck)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=158635",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.497.0.150239",
+    "date": "archive date 1940",
+    "caption": "Kunda sadam. (seen: tracks running to the sea, photographed from a raised wooden trestle)"
+   },
+   {
+    "url": "https://www.raudtee.eu/?main=17&sub=287&stat=288&tlink=156",
+    "holder": "raudtee.eu (M. Helme)",
+    "date": "1931",
+    "caption": "\"Kunda vedurid 1931.a.\" – the narrow-gauge engines at the depot (shown on the page; not downloaded)"
+   },
+   {
+    "url": "https://f11.pmo.ee/Wl8mdQFT3OeMAMHZrLp-E0SG6e0=/1200x630/filters:format(webp)/nginx/o/2020/11/17/13482059t1hc2a6.jpg",
+    "holder": "private collection (published by Virumaa Teataja 18.11.2020)",
+    "date": "undated",
+    "caption": "\"Kunagise Kunda sadamaraudtee üldvaade. Foto: Erakogu\" (general view of the former harbour railway)"
+   }
+  ],
+  "confidence": "medium",
+  "notes": "Conflicts: start of steam 1905 (1968 book, Trumm) or 1903 (Helme, Wikipedia; 1903 is the build year of the first O&K engine). End: 'wrecked 1944, not rebuilt' (Helme) against 'internal railway finally removed in autumn 1958' (1968 book); they fit if the harbour branch died in 1944 and the works and clay-pit tracks lived on until 1958 (own conclusion). Virumaa Teataja wrote in 2020 that the line ran 'still 80 years ago', i.e. until about 1940. One harbour photo seems taken from a raised wooden loading trestle (own reading). A reader's piece 'Kunda kitsarööpmelise raudtee ajaloost' (Virumaa Teataja 12.11.2020) is behind a paywall and was not read."
+ },
+ {
+  "name_et": "Sadamaraudtee needitud raudsild üle Kunda jõe",
+  "name_en": "Riveted iron bridge of the harbour railway over the Kunda river",
+  "other_names": [
+   "vana raudteesild",
+   "sadamaraudtee sild"
+  ],
+  "kind": "railway",
+  "what": "Bridge of riveted iron members that carried the narrow-gauge harbour railway over the Kunda river; a rare type in Estonia. In 2020 Viru-Nigula municipality planned to ask for heritage protection for it.",
+  "built": "not found (the harbour railway dates from 1886; railway historian M. Helme did not know this bridge)",
+  "fate": "standing",
+  "end": "1940s as a railway bridge",
+  "end_how": "Out of use since the harbour railway stopped. It was repainted when the new port road was built (1993–94).",
+  "location_text": "Over the Kunda river on the old line from the works to the harbour, right beside the road bridge of the 1993–94 port road.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Stands in good state beside the new road bridge (2020).",
+  "sources": [
+   {
+    "cite": "Aivar Ojaperv, \"Vana raudteesild plaanitakse kaitse alla anda\", Virumaa Teataja 6.11.2020 (paywalled; only the opening lines could be read)",
+    "url": "https://virumaateataja.postimees.ee/7103311/vana-raudteesild-plaanitakse-kaitse-alla-anda",
+    "quote": "Veel 80 aastat tagasi viis Kunda tsemenditehase juurest sadamasse kitsarööpmeline raudtee. Sellel asunud sild on säilinud, ja kuna see on omapärase konstruktsiooniga, tahab kohalik omavalitsus taotleda sellele muinsuskaitsealuse objekti staatust.",
+    "lang": "et"
+   },
+   {
+    "cite": "Aivar Ojaperv, \"Vana raudteesild plaanitakse kaitse alla anda\", Virumaa Teataja 6.11.2020 (paywalled; only the opening lines could be read)",
+    "url": "https://virumaateataja.postimees.ee/7103311/vana-raudteesild-plaanitakse-kaitse-alla-anda",
+    "quote": "kui Kunda sadamasse ehitati uut teed, sai ka sild uue värvkatte. Praegu asuvadki uus maanteesild ja vana raudteesild sõbralikult kõrvuti.",
+    "lang": "et"
+   },
+   {
+    "cite": "Aivar Ojaperv, \"Kunda ajaloohuvilised aitasid sadamaraudtee sildadesse selguse tuua\", Virumaa Teataja 18.11.2020 (paywalled; opening lines only)",
+    "url": "https://virumaateataja.postimees.ee/7112428/kunda-ajaloohuvilised-aitasid-sadamaraudtee-sildadesse-selguse-tuua",
+    "quote": "Raudteeajaloolane Mehis Helme nägi hiljutist artiklit illustreerinud tänapäevast fotot praeguseni säilinud needitud raudteesillast ja tunnistas, et talle on rajatis võõras",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://virumaateataja.postimees.ee/7103311/vana-raudteesild-plaanitakse-kaitse-alla-anda",
+    "holder": "Virumaa Teataja",
+    "date": "2020",
+    "caption": "Modern photo of the riveted bridge with the article (not downloaded)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=923070",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. ERA.5152.1.133.59a",
+    "date": "1920s–1930s",
+    "caption": "Karl Orviku: Rööbastega sild ja läbi kõrge nõlva või jõekalda kaevatud tee (a bridge with rails; which bridge is not stated; image could not be downloaded)"
+   }
+  ],
+  "confidence": "medium",
+  "notes": "Whether heritage protection was granted was not checked. The two articles are behind a paywall; only the opening lines were read, so the second article's answer to 'which bridge was where' is missing. Doubt raised there: the limestone bridge may at some time have been replaced by the iron one."
+ },
+ {
+  "name_et": "Sadamaraudtee paekivivõlviga sild",
+  "name_en": "Limestone arch bridge of the harbour railway",
+  "other_names": [
+   "paekividest võlviga sild"
+  ],
+  "kind": "railway",
+  "what": "A bridge with a limestone arch on the narrow-gauge harbour railway, known from old photos held by railway historian Mehis Helme. Local history people said in 2020 that the 3 km line in fact had two bridges.",
+  "built": "not found",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "",
+  "location_text": "On the narrow-gauge line between the cement works and the harbour; place not given in the lines I could read.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "unknown",
+  "sources": [
+   {
+    "cite": "Aivar Ojaperv, \"Kunda ajaloohuvilised aitasid sadamaraudtee sildadesse selguse tuua\", Virumaa Teataja 18.11.2020 (paywalled; opening lines only)",
+    "url": "https://virumaateataja.postimees.ee/7112428/kunda-ajaloohuvilised-aitasid-sadamaraudtee-sildadesse-selguse-tuua",
+    "quote": "tema käsutuses olevatel fotodel on sellel raudteel asunud sild hoopis paekividest võlviga. Tekkis kahtlus, kas paekividest silda mitte ei asendatud omal ajal raudsillaga.",
+    "lang": "et"
+   },
+   {
+    "cite": "Aivar Ojaperv, \"Kunda ajaloohuvilised aitasid sadamaraudtee sildadesse selguse tuua\", Virumaa Teataja 18.11.2020 (paywalled; opening lines only)",
+    "url": "https://virumaateataja.postimees.ee/7112428/kunda-ajaloohuvilised-aitasid-sadamaraudtee-sildadesse-selguse-tuua",
+    "quote": "võtsid lehetoimetusega ühendust kaks kohalikku ajaloohuvilist ja selgitasid, et umbes kolme kilomeetri pikkusel kitsarööpmelisel raudteel oli tegelikult kaks silda.",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=923044",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. ERA.5152.1.133.61",
+    "date": "1920s–1930s",
+    "caption": "Karl Orviku: Sild üle jõe, läbi järsu nõlvaga kaevandatav tee (karjaaär?) (may show one of the railway bridges; image could not be downloaded)"
+   },
+   {
+    "url": "https://www.raudtee.eu/?main=17&sub=287&stat=288&tlink=156",
+    "holder": "raudtee.eu (M. Helme)",
+    "date": "undated",
+    "caption": "Helme's photos of the line (page read through WebFetch; the arch bridge photo itself was not identified)"
+   }
+  ],
+  "confidence": "low",
+  "notes": "The rest of the 18.11.2020 article (paywalled) should say where the second bridge was and whether it survives. Uno Trumm is tagged in that article."
+ },
+ {
+  "name_et": "Vabrikusild hoburaudteega üle Kunda jõe (paissild, Sillaküla sild)",
+  "name_en": "Bridge with the horse railway over the Kunda river at the first cement factory (dam bridge)",
+  "other_names": [
+   "Kunda jõe sild",
+   "paissild",
+   "raudteesild",
+   "Sillaküla sild"
+  ],
+  "kind": "industry",
+  "what": "Bridge over the Kunda river at the first cement factory. A view of the late 1870s shows it carrying the horse railway, with the dam of the cement-mill turbine under it. The horse railway of about 2 km brought clay and marl from the Mätliku pit over this bridge; the workers' settlement Sillaküla ('Bridge village') grew at its east end. Photos of 1925–30, 1940 and October 1944 show a deck on tall stone piers with strutting, above a weir.",
+  "built": "1870s (on a view of the late 1870s)",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "",
+  "location_text": "Kunda river at the first cement factory (old works area); Sillaküla lay at the east end.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Not confirmed. Own conclusion: this is the place of today's road bridge with a dam under it, where a small hydro plant was started in 2003.",
+  "sources": [
+   {
+    "cite": "\"Kunda varjatud saladused\", Virumaa Teataja 9.02.2023 (photo caption; the article is behind a paywall)",
+    "url": "https://virumaateataja.postimees.ee/7708767/kunda-varjatud-saladused",
+    "quote": "Vaade I vabrikule 1870. aastate lõpul, paremal pudelahjud, tsemendiveski ja sepikoda, vasakul tooraine ettevalmistamise osakond, keskel sild hoburaudteega ja tsemendiveski turbiini pais silla all.",
+    "lang": "et"
+   },
+   {
+    "cite": "Ants Vill, \"Tsemendipealinn Kunda sajanditagustel piltsõnumitel\", Visionest Journal; captions by Uno Trumm (exhibition \"Kunda ajalugu klaasnegatiividel\", glass negatives of Kunda linnaarhiiv, KLA Fn1)",
+    "url": "https://app.visionest.institute/et/journal/tsemendipealinn-kunda-sajanditagustel-piltsonumitel",
+    "quote": "Tooraine kaevandati Mätliku savi- ja merglikarjääris, sealt viis vabrikusse umbes kahe kilomeetri pikkune hoburaudtee. Vabriku juures asus raudteesild, mille idapoolse otsa juurde kujunes töölisasula – Sillaküla.",
+    "lang": "et"
+   },
+   {
+    "cite": "Ants Vill, \"Tsemendipealinn Kunda sajanditagustel piltsõnumitel\", Visionest Journal; captions by Uno Trumm (exhibition \"Kunda ajalugu klaasnegatiividel\", glass negatives of Kunda linnaarhiiv, KLA Fn1)",
+    "url": "https://app.visionest.institute/et/journal/tsemendipealinn-kunda-sajanditagustel-piltsonumitel",
+    "quote": "Vaade hoburaudteele üle Kunda jõe viival sillal ja Sillakülas. Silla tagant jõe äärest paistab Poolakate maja.",
+    "lang": "et"
+   },
+   {
+    "cite": "Meediateek, archive caption of photo EFA.297.0.54868",
+    "url": "https://www.meediateek.ee/photo/view?id=136047",
+    "quote": "Kunda hüdroelektrijaama paissild ja tsemendivabrik „ Port Kunda “ silla taga saun, ees paremal esimese vabriku pudelahi.",
+    "lang": "et"
+   },
+   {
+    "cite": "\"Paar kilomeetrit uputavast jõest\", Virumaa Teataja 31.01.2016",
+    "url": "https://virumaateataja.postimees.ee/3521511/paar-kilomeetrit-uputavast-joest",
+    "quote": "2003. aastal käivitas IMG Energy Kunda maanteesilla all oleval paisul hüdroelektrijaama",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=136047",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.297.0.54868",
+    "date": "1925–1930",
+    "caption": "Kunda hüdroelektrijaama paissild ja tsemendivabrik „Port Kunda“; silla taga saun, ees paremal esimese vabriku pudelahi. (seen: bridge on tall stone piers over a weir)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=135796",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.292.0.54617",
+    "date": "1940 (newspaper print)",
+    "caption": "Üle vaade Kunda jõe silla Kunda tsemenditehasele. (seen: the same bridge with bottle kilns behind)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=232787",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.217.0.175100",
+    "date": "10.1944",
+    "caption": "Kunda jõe sild. (seen: the bridge and weir after the war front passed)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=232788",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.217.0.175101",
+    "date": "10.1944",
+    "caption": "Kunda jõe sild ja tsemenditehas."
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=923041",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. ERA.5152.1.133.58",
+    "date": "1920s–1930s",
+    "caption": "Karl Orviku: Kunda tsemenditehas. Üle Kunda jõe viival sillal inimesed vagonettide ja hobusega. (image could not be downloaded)"
+   },
+   {
+    "url": "https://vana.visionest.institute/wp-content/uploads/2023/07/i1-kunda-8.jpg",
+    "holder": "Kunda linnaarhiiv, glass negative (published by Visionest Journal)",
+    "date": "early 20th century",
+    "caption": "Vaade hoburaudteele üle Kunda jõe viival sillal ja Sillakülas (file name as listed with the article; the link was not tested)"
+   }
+  ],
+  "confidence": "medium",
+  "notes": "The archive caption calls it the dam bridge of the hydro-electric plant, but the hydro plant of 1893 stands about half a kilometre downstream of the first factory (Virumaa Teataja 20.09.2018); the dam under this bridge is the older cement-mill turbine dam. The bridge, Sillaküla, the 'Poles' house' and the 'bachelors' barracks' named in Trumm's caption belong to the cement-works researcher: handed off. That all these captions mean one and the same bridge is my own reading of the pictures and texts."
+ },
+ {
+  "name_et": "Sauka sild",
+  "name_en": "Sauka bridge in Kunda (name from a photo caption)",
+  "other_names": [
+   "Kunda alevi Sauka sild"
+  ],
+  "kind": "other",
+  "what": "Road bridge named only in an archive caption: 'Sauka bridge of Kunda borough; behind, left, the 2nd factory and right, the 1st factory'. Seen in the photo: a cobbled deck with heavy post-and-rail parapets, people walking, factory chimneys beyond.",
+  "built": "not found",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "",
+  "location_text": "Over the Kunda river between the 2nd and 1st cement factories (from the caption).",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "unknown",
+  "sources": [
+   {
+    "cite": "Meediateek, archive caption of photo EFA.497.0.150199",
+    "url": "https://www.meediateek.ee/photo/view?id=158595",
+    "quote": "Kunda alevi Sauka sild . Tagaplaanil vasakul tsemenditehase \"Port Kunda \" 2. vabrik ja paremal 1. vabrik.",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=158595",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.497.0.150199 (Kalju Küngas collection, repro)",
+    "date": "archive date 1940",
+    "caption": "Kunda alevi Sauka sild. (ground-level view along the bridge deck)"
+   }
+  ],
+  "confidence": "low",
+  "notes": "Own reading: this may be the deck of the same factory bridge (see the dam bridge entry) seen lengthwise; not proven. The name 'Sauka' was not found anywhere else."
+ },
+ {
+  "name_et": "Lontova sild",
+  "name_en": "Lontova bridge over the Kunda river",
+  "other_names": [],
+  "kind": "other",
+  "what": "Road bridge over the Kunda river at Lontova, by the site of the old Kaldaveski sawmill. A photo of February 1994 shows a low concrete road bridge with a lorry on it.",
+  "built": "not found",
+  "fate": "standing",
+  "end": "",
+  "end_how": "",
+  "location_text": "Kunda river at Lontova (Lontova tee), near Lontova tee 2.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "In use. Scientists say the bridge itself holds back the river; in hard winters the river leaves its bed near the bridge and threatens houses (2016).",
+  "sources": [
+   {
+    "cite": "Meediateek, archive caption of photo EFA.516.0.158553 (M. Eelmäe, 02.1994)",
+    "url": "https://www.meediateek.ee/photo/view?id=216173",
+    "quote": "Lontova sild Kunda jõel.",
+    "lang": "et"
+   },
+   {
+    "cite": "\"Paar kilomeetrit uputavast jõest\", Virumaa Teataja 31.01.2016",
+    "url": "https://virumaateataja.postimees.ee/3521511/paar-kilomeetrit-uputavast-joest",
+    "quote": "Lontova sild on mõne teadlase hinnangul juba ise päris oluliseks takistuseks vee liikumisele ning silla olemasolu võib aidata kaasa jäätumisest tingitud üleujutustele.",
+    "lang": "et"
+   },
+   {
+    "cite": "WeskiWiki, \"Kunda saeveski\" (Lontova saeveski)",
+    "url": "https://weskiwiki.ee/index.php/Kunda_saeveski",
+    "quote": "Vaade Lontova sillalt saeveski asukoha suunas",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=216173",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.516.0.158553",
+    "date": "02.1994",
+    "caption": "M. Eelmäe: Lontova sild Kunda jõel. (seen: low concrete road bridge, lorry)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=738954",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EAA.1770.1.112.90",
+    "date": "1927",
+    "caption": "Veljesto suvepäevad Kunda rannas. Vaade kaugusest jõe sillale (a river bridge near the beach in 1927; which bridge is not stated; image not viewed)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=738989",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EAA.1770.1.112.113",
+    "date": "1927",
+    "caption": "Veljesto suvepäevad Kunda rannas. Suplejad silla juures vees (image not viewed)"
+   }
+  ],
+  "confidence": "medium",
+  "notes": "No building date found for this bridge or for any earlier bridge, ford or ferry at Lontova. The 1927 captions prove a bridge over the river near the beach then; it may be an older Lontova bridge or a harbour-railway bridge. The 2016 article counts three dams, two water intakes and \"several bridges\" on less than 2 km of river inside the town."
+ },
+ {
+  "name_et": "Palkpurre Kunda ranna lähedal (1927)",
+  "name_en": "Log footbridge near Kunda beach (1927 photos)",
+  "other_names": [
+   "purre",
+   "palkpurre"
+  ],
+  "kind": "other",
+  "what": "A footbridge made of logs, on which members of the students' society Veljesto were photographed during their summer days at Kunda beach in 1927.",
+  "built": "by 1927",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "",
+  "location_text": "Kunda beach area, probably over the Kunda river or a side channel near its mouth; not stated.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "unknown",
+  "sources": [
+   {
+    "cite": "Meediateek, archive caption of photo EAA.1770.1.112.75",
+    "url": "https://www.meediateek.ee/photo/view?id=738880",
+    "quote": "Eesti üliõpilaste seltsi \"Veljesto\" suvepäevad Kunda rannas. Osavõtjad palkidest purde peal",
+    "lang": "et"
+   },
+   {
+    "cite": "Meediateek, archive caption of photo EAA.1770.1.112.78",
+    "url": "https://www.meediateek.ee/photo/view?id=738886",
+    "quote": "Eesti üliõpilaste seltsi \"Veljesto\" suvepäevad Kunda rannas. Kolm neidu ja kaks noormeest palkpurde peal",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=738880",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EAA.1770.1.112.75",
+    "date": "1927",
+    "caption": "Osavõtjad palkidest purde peal (image not viewed)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=738886",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EAA.1770.1.112.78",
+    "date": "1927",
+    "caption": "Kolm neidu ja kaks noormeest palkpurde peal (image not viewed)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=738951",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EAA.1770.1.112.88",
+    "date": "1927",
+    "caption": "Noored vaguni trepil (young people on the steps of a railway wagon; image not viewed)"
+   }
+  ],
+  "confidence": "low",
+  "notes": "Captions only; the images were not viewed before work stopped. The whole 1927 set EAA.1770.1.112 is ground-level photography of the beach and river mouth and deserves a look."
+ },
+ {
+  "name_et": "Varemed sadama lähedal (1930. aastate kaardi „Vrm.“) – tuvastamata",
+  "name_en": "Ruins near the port (\"Vrm.\" on the 1930s map) – not identified",
+  "other_names": [
+   "Vrm.",
+   "kivivaremed Kunda rannas"
+  ],
+  "kind": "other",
+  "what": "Ruins marked 'Vrm.' (varemed) near the port on the 1930s map. I could not open that map or any text that names them. One independent trace: in 1927 the students' society Veljesto was photographed at 'stone ruins' at Kunda beach.",
+  "built": "not known",
+  "fate": "ruin",
+  "end": "",
+  "end_how": "",
+  "location_text": "Near the old port and beach at the mouth of the Kunda river; exact spot not established.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "unknown",
+  "sources": [
+   {
+    "cite": "Meediateek, archive caption of photo EAA.1770.1.112.76",
+    "url": "https://www.meediateek.ee/photo/view?id=738881",
+    "quote": "Eesti üliõpilaste seltsi \"Veljesto\" suvepäevad Kunda rannas. Grupifoto kivivaremete taustal",
+    "lang": "et"
+   },
+   {
+    "cite": "Meediateek, archive caption of photo EAA.1770.1.112.109",
+    "url": "https://www.meediateek.ee/photo/view?id=738984",
+    "quote": "Eesti üliõpilaste seltsi \"Veljesto\" suvepäevad Kunda rannas. Grupifoto kivivaremete juures",
+    "lang": "et"
+   },
+   {
+    "cite": "Eesti Meremuuseum, blog \"Kunda tuletorn postmargil\", 11.03.2023",
+    "url": "https://meremuuseum.ee/blog/2023/03/11/kunda-tuletorn-postmargil/",
+    "quote": "varem asutatud päästejaama (hävis tulekahjus 1923. aastal)",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=738881",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EAA.1770.1.112.76",
+    "date": "1927",
+    "caption": "Grupifoto kivivaremete taustal (group photo with stone ruins behind; image not viewed)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=738984",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EAA.1770.1.112.109",
+    "date": "1927",
+    "caption": "Grupifoto kivivaremete juures (image not viewed)"
+   }
+  ],
+  "confidence": "low",
+  "notes": "NOT SOLVED. Own list of candidates, none proven: (1) the sea-rescue station between the piers, burned in 1923; (2) the Kaldaveski sawmill, idle since 1858, or the second sawmill; (3) the tall stone bases given to the leading marks in 1893; (4) a limestone coal store; (5) the Neu London hotel, if it stood empty. The two 1927 photos would show what stone ruins stood at the beach four years after the rescue station fire. Next step: view those photos and open the 1:50 000 topographic sheet of the 1930s in the National Archives map register or the Land Board's historic maps."
+ },
+ {
+  "name_et": "Tsemenditehase savikarjäär (saviauk) estakaadiga",
+  "name_en": "Clay pit of the cement works with its wooden trestle",
+  "other_names": [
+   "saviauk",
+   "savikarjäär"
+  ],
+  "kind": "industry",
+  "what": "Clay pit of the cement works, served by the narrow-gauge railway: the harbour railway's engine was photographed in the pit. A photo of August 1897 shows the pit face with a track at the bottom. A photo with the archive date 1940 shows a wooden trestle bridge across the pit, a small steam engine with tipper wagons below and a farmhouse on the rim.",
+  "built": "by 1897",
+  "fate": "unknown",
+  "end": "narrow-gauge haulage ended by autumn 1958; later use of the pit not found",
+  "end_how": "From the 1950s clay was hauled by lorry instead of rail.",
+  "location_text": "Not given in the captions; on the narrow-gauge branch that M. Helme describes as running to the quarry and the harbour.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "unknown",
+  "sources": [
+   {
+    "cite": "Meediateek, archive caption of photo EAA.1423.1.126.5",
+    "url": "https://www.meediateek.ee/photo/view?id=611558",
+    "quote": "Vaade Kunda tsemendivabriku saviaugule",
+    "lang": "et"
+   },
+   {
+    "cite": "Meediateek, archive caption of photo EFA.497.0.150215",
+    "url": "https://www.meediateek.ee/photo/view?id=158611",
+    "quote": "Kunda sadama raudtee vedur tsemenditehase \" Port Kunda \" savikarjääris.",
+    "lang": "et"
+   },
+   {
+    "cite": "Punane Kunda 1870: ajaloost ja tänapäevast (koost. O. Karma), Tallinn: Eesti Raamat, 1968, digar viewer page 135 (printed p. 124)",
+    "url": "https://www.digar.ee/viewer/et/nlib-digar:651732",
+    "quote": "Siitpeale hakati tehase sisetranspordiks kasutatavat kitsarööpmelist raudteed järk-järgult asendama autotranspordiga, kaasa arvatud sa vi vedu karjäärist.",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=611558",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EAA.1423.1.126.5",
+    "date": "08.1897",
+    "caption": "Vaade Kunda tsemendivabriku saviaugule (seen: stepped clay face, birch wood on top, track at the bottom)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=158642",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.497.0.150246",
+    "date": "archive date 1940",
+    "caption": "Tsemenditehase Port-Kunda savikarjäär (seen: wooden trestle across the pit, steam engine and tipper wagons below)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=158611",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.497.0.150215",
+    "date": "1905–1940",
+    "caption": "Kunda sadama raudtee vedur savikarjääris (image could not be downloaded)"
+   }
+  ],
+  "confidence": "medium",
+  "notes": "Which pit this is (a pit by Lontova or the Mätliku pit) is not said in the captions. The quote keeps the scanning error 'sa vi vedu' of the digital text. No brickworks at Lontova was found in any source; the only brickworks found is the manor one (own entry)."
+ },
+ {
+  "name_et": "Mätliku savi- ja merglikarjäär ning hoburaudtee vabrikusse",
+  "name_en": "Mätliku clay and marl pit and its horse railway to the first factory",
+  "other_names": [
+   "Mätliku karjäär",
+   "hoburaudtee"
+  ],
+  "kind": "industry",
+  "what": "The pit where the first cement factory dug its raw material (clay and marl). A horse railway of about 2 km brought it to the works over the factory bridge.",
+  "built": "1870s",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "",
+  "location_text": "Mätliku, about 2 km from the first factory by the horse railway; the place was not located by me.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "unknown",
+  "sources": [
+   {
+    "cite": "Ants Vill, \"Tsemendipealinn Kunda sajanditagustel piltsõnumitel\", Visionest Journal; captions by Uno Trumm (exhibition \"Kunda ajalugu klaasnegatiividel\", glass negatives of Kunda linnaarhiiv, KLA Fn1)",
+    "url": "https://app.visionest.institute/et/journal/tsemendipealinn-kunda-sajanditagustel-piltsonumitel",
+    "quote": "Tooraine kaevandati Mätliku savi- ja merglikarjääris, sealt viis vabrikusse umbes kahe kilomeetri pikkune hoburaudtee.",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Belongs mainly to the cement-works researcher; kept here because the horse railway is the oldest railway in Kunda (older than the 1886 harbour line; own conclusion from the late-1870s view of the bridge with the horse railway)."
+ },
+ {
+  "name_et": "Kunda mõisa tellisetehas (1860. aastate algus)",
+  "name_en": "Brickworks of Kunda manor (early 1860s)",
+  "other_names": [
+   "tellisetehas"
+  ],
+  "kind": "industry",
+  "what": "A brickworks with up-to-date equipment built at Kunda manor in the early 1860s; the 1968 works history thinks it may have led to early cement trials.",
+  "built": "early 1860s",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "",
+  "location_text": "'At Kunda manor' (Kunda mõisasse); exact site not given.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "unknown",
+  "sources": [
+   {
+    "cite": "Punane Kunda 1870: ajaloost ja tänapäevast (koost. O. Karma), Tallinn: Eesti Raamat, 1968, digar viewer page 256 (printed p. 230)",
+    "url": "https://www.digar.ee/viewer/et/nlib-digar:651732",
+    "quote": "1860-ndate aastate algul ehitati Kunda mõisasse kaasaja tehnikaga varustatud tellisetehas. Ka see võis põhjustada analoogilisi katsetusi.",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Handoff to the manor researcher. This is the only brickworks I found; none was found at Lontova. The next footnote of the book cites «Baltische Wochenschrift» 1864, pp. 805–807 (not opened)."
+ },
+ {
+  "name_et": "Rakvere–Kunda raudtee (laiarööpmeline tööstusraudtee)",
+  "name_en": "Rakvere–Kunda railway (broad-gauge works railway, 1896)",
+  "other_names": [
+   "Kunda–Rakvere eraraudtee",
+   "Kunda raudtee",
+   "ветка Раквере–Кунда"
+  ],
+  "kind": "railway",
+  "what": "Private broad-gauge railway of the cement works from Rakvere to Kunda: 18.7 km (given as 19 or 20 km; 37 km with sidings). Built in 1895–96 and opened on 26 November 1896. It joined the works to the main line at Rakvere and to its limestone quarry 5–6 versts from Kunda by the Rakvere road. Manor owner John Girard fought the plan. Stops on the line were Ubja (branch to the oil-shale mine) and Aru (quarry); both seem to lie outside the 4 km area. Passenger trains ran between the wars (two days a week in the 1930s) and in the 1950s. After the war traffic started again by 1 December 1944; the line was repaired in 1956 after an accident and rebuilt for the new works around 1958–60. AS Kunda Trans bought it at the end of 1998.",
+  "built": "1895–1896 (opened 26.11.1896)",
+  "fate": "abandoned",
+  "end": "spring 2020 (trains stopped)",
+  "end_how": "Trains stopped in spring 2020 when clinker burning at Kunda ended. The owner said the unused track would not be lifted (November 2020).",
+  "location_text": "From Rakvere north to Kunda; in Kunda it ends at the station and the works sidings.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "Track in place but unused (2020). Sidings and depot at the works: state not checked.",
+  "sources": [
+   {
+    "cite": "Punane Kunda 1870: ajaloost ja tänapäevast (koost. O. Karma), Tallinn: Eesti Raamat, 1968, digar viewer page 28",
+    "url": "https://www.digar.ee/viewer/et/nlib-digar:651732",
+    "quote": "õige aeg on ehitada Rakverest Kundasse laiarööpmeline raudtee, mis ühtlasi ühendaks tehast ka paekarjääriga. See valmis 1895.—1896. aastal",
+    "lang": "et"
+   },
+   {
+    "cite": "Estonian Wikipedia, \"Rakvere–Kunda raudtee\" (read through WebFetch)",
+    "url": "https://et.wikipedia.org/wiki/Rakvere–Kunda_raudtee",
+    "quote": "Rakvere–Kunda raudteelõik on pea 20 kilomeetri pikkune (18,7 km) laiarööpmeline tööstusraudtee",
+    "lang": "et"
+   },
+   {
+    "cite": "\"Teine tehas\", history page on the Heidelberg Materials Kunda website",
+    "url": "https://www.kunda.heidelbergmaterials.ee/et/teinetehas",
+    "quote": "Kolm aastat hiljem ehitati Kunda-Rakvere laiarööpmeline raudtee, et vedada paekivi karjäärist tehasesse ja transportida tsementi Rakvere raudteejaama",
+    "lang": "et"
+   },
+   {
+    "cite": "Estonian Wikipedia, \"Rakvere–Kunda raudtee\" (read through WebFetch)",
+    "url": "https://et.wikipedia.org/wiki/Rakvere–Kunda_raudtee",
+    "quote": "Eesti esimesel iseseisvusperioodil ja ka 1950. aastatel sõitsid Rakvere ja Kunda vahel regulaarsed reisirongid.",
+    "lang": "et"
+   },
+   {
+    "cite": "Punane Kunda 1870: ajaloost ja tänapäevast (koost. O. Karma), Tallinn: Eesti Raamat, 1968, digar viewer page 118 (printed p. 107)",
+    "url": "https://www.digar.ee/viewer/et/nlib-digar:651732",
+    "quote": "1. detsembriks oli raudtee taastatud, osa vedureid ja vaguneid remonditud ja Rakvere—Kunda raudteel algas uuesti liiklus.",
+    "lang": "et"
+   },
+   {
+    "cite": "Punane Kunda 1870: ajaloost ja tänapäevast (koost. O. Karma), Tallinn: Eesti Raamat, 1968, digar viewer page 139 (printed p. 128)",
+    "url": "https://www.digar.ee/viewer/et/nlib-digar:651732",
+    "quote": "Samuti remonditi Kunda—Rakvere raudtee, kus liiklus tee avarii tõttu pikemat aega seisis.",
+    "lang": "et"
+   },
+   {
+    "cite": "\"Majandus: 100-aastane Kunda raudtee teenib usinalt kasumit\", Virumaa Teataja 8.12.2005",
+    "url": "https://virumaateataja.postimees.ee/2280823/majandus-100-aastane-kunda-raudtee-teenib-usinalt-kasumit",
+    "quote": "Kunda ja Rakvere vaheline raudteelõik on 20 km, koos haruteedega 37 km pikkune",
+    "lang": "et"
+   },
+   {
+    "cite": "Estonian Wikipedia, \"Rakvere–Kunda raudtee\" (read through WebFetch)",
+    "url": "https://et.wikipedia.org/wiki/Rakvere–Kunda_raudtee",
+    "quote": "2020. aasta kevadel jäi raudtee seisma",
+    "lang": "et"
+   },
+   {
+    "cite": "Estonian Wikipedia, \"Rakvere–Kunda raudtee\" (read through WebFetch), citing Virumaa Teataja 27.11.2020",
+    "url": "https://et.wikipedia.org/wiki/Rakvere–Kunda_raudtee",
+    "quote": "kasutuseta raudteed üles võtma ei hakata",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://jrbwyntctxawaburkyny.supabase.co/storage/v1/object/public/media/journal/11101/KLA_Fn1_123_OK-scaled.jpeg",
+    "holder": "Kunda linnaarhiiv, glass negative KLA Fn1 123 (published by Visionest Journal)",
+    "date": "early 20th century",
+    "caption": "Caption by Uno Trumm: \"Rongiõnnetus Kunda-Rakvere laiarööpmelisel raudteel\" (train accident on the broad-gauge line)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=136052",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.297.0.54873",
+    "date": "undated",
+    "caption": "Kunda tsemenditehase auruvedur. (seen: broad-gauge tank engine at a water column, the clock-tower office behind)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=665757",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.198.A.293.225",
+    "date": "1919",
+    "caption": "Vabadussõda. Laiarööpaliste soomusrongide poolt kasutatatav Kunda tsemenditehasele kuuluv mootordresiin."
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=457259",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. ERA.4996.1.267.224",
+    "date": "1919–1920",
+    "caption": "Kunda tsemendivabrikust saadud laiarööpmeline mootordresiin"
+   }
+  ],
+  "confidence": "high",
+  "notes": "CONTRADICTS A COMMON ACCOUNT: the line of 1896 was broad gauge from the start. The 1968 works history, the company history, M. Helme, Wikipedia, Trumm's photo caption and 1919 photos of the works' broad-gauge draisine all agree. I found no conversion from narrow to broad gauge; the only narrow gauge at Kunda was the works-to-harbour and clay-pit line. One church web page was seen in search results calling the line narrow-gauge; not opened. End of passenger trains: no date found. Own conclusion: the hourly Kunda–Rakvere bus from 1960 (1968 book, viewer p. 241) marks the end of the need. A Virumaa Teataja piece of 11.12.2018 is titled 'Reisirong läks Kundasse teisipäeval, laupäeval ja tarwidust mööda' (paywalled). In 2005 the paper noted a Demidov-works rail of 1898 still in the track."
+ },
+ {
+  "name_et": "Kunda raudteejaama hoone (1939)",
+  "name_en": "Kunda railway station building of 1939",
+  "other_names": [
+   "Kunda jaamahoone",
+   "Põdra pubi"
+  ],
+  "kind": "railway",
+  "what": "Stone station building with a gable roof, finished in 1939. It held a waiting room, ticket office, luggage room, a shop and a bank. A pub (Põdra pubi) has worked in it since 2000. The old platform survives on the back side.",
+  "built": "1939",
+  "fate": "standing-altered",
+  "end": "passenger use ended with the passenger trains (date not found)",
+  "end_how": "",
+  "location_text": "Kunda railway station, at the Kunda end of the Rakvere–Kunda line.",
+  "coords": [
+   59.4933,
+   26.5247
+  ],
+  "coords_source": "Estonian Wikipedia 'Kunda raudteejaam': 59°29′36″N 26°31′29″E.",
+  "remains_today": "Standing, used as a pub since 2000; platform kept at the back.",
+  "sources": [
+   {
+    "cite": "Estonian Wikipedia, \"Kunda raudteejaam\" (read through WebFetch)",
+    "url": "https://et.wikipedia.org/wiki/Kunda_raudteejaam",
+    "quote": "1939. aastal valmis Kunda jaamahoone.",
+    "lang": "et"
+   },
+   {
+    "cite": "Estonian Wikipedia, \"Kunda raudteejaam\" (read through WebFetch)",
+    "url": "https://et.wikipedia.org/wiki/Kunda_raudteejaam",
+    "quote": "Viilkatusega kivihoones asus reisijate ooteruum, piletikassa, pagasiruum, kauplus ja pank.",
+    "lang": "et"
+   },
+   {
+    "cite": "Estonian Wikipedia, \"Kunda raudteejaam\" (read through WebFetch)",
+    "url": "https://et.wikipedia.org/wiki/Kunda_raudteejaam",
+    "quote": "alates 2000. aastast tegutseb seal Põdra pubi.",
+    "lang": "et"
+   },
+   {
+    "cite": "Estonian Wikipedia, \"Kunda raudteejaam\" (read through WebFetch)",
+    "url": "https://et.wikipedia.org/wiki/Kunda_raudteejaam",
+    "quote": "Hoone tagaküljel on säilinud ka kunagine perroon.",
+    "lang": "et"
+   },
+   {
+    "cite": "Estonian Wikipedia, \"Kunda raudteejaam\" (read through WebFetch)",
+    "url": "https://et.wikipedia.org/wiki/Kunda_raudteejaam",
+    "quote": "1930. aastail käis reisirong Kundasse kahel päeval nädalas.",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "medium",
+  "notes": "No ground-level period photograph of the 1939 building was found before work stopped. Leads not opened: podrapubi.ee, Virumaa Teataja pieces of 2018–2019 by A. Ojaperv (Wikipedia references), and the register record that Wikipedia links (no. 1171). The architect was not found. The station address was not confirmed; an In-ADS test of 'Jaama tn 11' gave a different building and is not used."
+ },
+ {
+  "name_et": "Kunda vana raudteejaam (enne 1939)",
+  "name_en": "Old Kunda railway station (before 1939)",
+  "other_names": [
+   "vana raudteejaam"
+  ],
+  "kind": "railway",
+  "what": "The station that came with the railway in 1896. A 1920s photo is captioned: 'View of Kunda III cement factory and the old railway station (front left). At right the depot and in the middle the office building.' Seen in the image: tracks with wagons and a long dark building at the left.",
+  "built": "1896 (station opened with the line; date of the building not found)",
+  "fate": "unknown",
+  "end": "replaced by the 1939 station building",
+  "end_how": "",
+  "location_text": "Beside the third cement factory, its office building and the engine depot (old works area).",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "unknown",
+  "sources": [
+   {
+    "cite": "Meediateek, archive caption of photo EFA.297.0.54882",
+    "url": "https://www.meediateek.ee/photo/view?id=136061",
+    "quote": "Vaade Kunda III tsemenditehasele ja vanale raudteejaamale (ees vasakul). Paremal depoo ja keskel kontorihoone.",
+    "lang": "et"
+   },
+   {
+    "cite": "Estonian Wikipedia, \"Kunda raudteejaam\" (read through WebFetch)",
+    "url": "https://et.wikipedia.org/wiki/Kunda_raudteejaam",
+    "quote": "Kunda jaam rajati 1896. aastal ühes Rakvere‒Kunda raudteelõiguga",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=136061",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.297.0.54882",
+    "date": "1920s",
+    "caption": "Vaade Kunda III tsemenditehasele ja vanale raudteejaamale (ees vasakul). Paremal depoo ja keskel kontorihoone. (ground-level view)"
+   }
+  ],
+  "confidence": "low",
+  "notes": "Own conclusion: the caption's 'old station' means the passenger and goods station by the works before the 1939 building was put up on another site; the long building at the left may be a goods shed. Goods sheds, water tower and turntable: nothing found by name."
+ },
+ {
+  "name_et": "Kunda vana veduridepoo",
+  "name_en": "Old engine depot of the Kunda works railway",
+  "other_names": [
+   "depoo",
+   "veduridepoo"
+  ],
+  "kind": "railway",
+  "what": "Engine shed of the works railway beside the works office: a stone building with arched doors (1920s photo). An early photo shows an engine and a motor draisine in front of it with the depot head Richard Heinrich Damberg (later Tammet). A new engine and wagon depot was begun in 1964 and finished in 1966.",
+  "built": "not found (there by the early 20th century)",
+  "fate": "unknown",
+  "end": "replaced by the new depot of 1964–66",
+  "end_how": "",
+  "location_text": "Old works area, beside the office building of the cement works and the old station.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "unknown",
+  "sources": [
+   {
+    "cite": "Ants Vill, \"Tsemendipealinn Kunda sajanditagustel piltsõnumitel\", Visionest Journal; captions by Uno Trumm (exhibition \"Kunda ajalugu klaasnegatiividel\", glass negatives of Kunda linnaarhiiv, KLA Fn1)",
+    "url": "https://app.visionest.institute/et/journal/tsemendipealinn-kunda-sajanditagustel-piltsonumitel",
+    "quote": "Depoo ees on vedur ja mootordresiin, dresiini tagaistmel parempoolne on depoo juhataja Richard Heinrich Damberg (eestistatult Tammet)",
+    "lang": "et"
+   },
+   {
+    "cite": "Meediateek, archive caption of photo EFA.297.0.54882",
+    "url": "https://www.meediateek.ee/photo/view?id=136061",
+    "quote": "Paremal depoo ja keskel kontorihoone.",
+    "lang": "et"
+   },
+   {
+    "cite": "Punane Kunda 1870: ajaloost ja tänapäevast (koost. O. Karma), Tallinn: Eesti Raamat, 1968, digar viewer page 190",
+    "url": "https://www.digar.ee/viewer/et/nlib-digar:651732",
+    "quote": "1964. aastal alustati uue veduridepoo ehitamist",
+    "lang": "et"
+   },
+   {
+    "cite": "Punane Kunda 1870: ajaloost ja tänapäevast (koost. O. Karma), Tallinn: Eesti Raamat, 1968, digar viewer page 219",
+    "url": "https://www.digar.ee/viewer/et/nlib-digar:651732",
+    "quote": "1966. aastal valmis uus veduri-vagunidepoo",
+    "lang": "et"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=136061",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.297.0.54882",
+    "date": "1920s",
+    "caption": "Vaade Kunda III tsemenditehasele ja vanale raudteejaamale (ees vasakul). Paremal depoo ja keskel kontorihoone. (seen: stone depot with arched doors at right)"
+   },
+   {
+    "url": "https://vana.visionest.institute/wp-content/uploads/2023/07/i1-kunda-6.jpg",
+    "holder": "Kunda linnaarhiiv, glass negative (published by Visionest Journal)",
+    "date": "early 20th century",
+    "caption": "Depoo ees on vedur ja mootordresiin (file name as listed with the article; the link was not tested)"
+   },
+   {
+    "url": "https://www.raudtee.eu/?main=17&sub=287&stat=288&tlink=156",
+    "holder": "raudtee.eu (M. Helme)",
+    "date": "1931",
+    "caption": "\"Kunda vedurid 1931.a.\" (engines at the depot; not downloaded)"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=158588",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.497.0.150192",
+    "date": "archive date 1940",
+    "caption": "Vaade Kunda alevile ... ees vasakul depoo"
+   },
+   {
+    "url": "https://www.meediateek.ee/photo/view?id=136052",
+    "holder": "Rahvusarhiiv (National Archives of Estonia), shown in Meediateek, ref. EFA.297.0.54873",
+    "date": "undated",
+    "caption": "Kunda tsemenditehase auruvedur. (seen: engine at a water column; own reading)"
+   }
+  ],
+  "confidence": "medium",
+  "notes": "A water column for engines is seen in one photo (own reading). In autumn 1944 engine driver Ernst Koidu and his helper Rudolf Rästa pulled burning wagons out of the works with their engine (1968 book, viewer p. 116): handoff to the wars researcher."
+ },
+ {
+  "name_et": "1941. aasta tööliselamute alusmüürid sadamatee ääres ja üle jõe",
+  "name_en": "Foundations of workers' houses begun in 1941 by the harbour road and across the river",
+  "other_names": [],
+  "kind": "housing",
+  "what": "New housing areas were planned in 1941 on the hillside across the river and along the road to the harbour. In the first half of 1941 the ground was prepared and drained there and part of the foundation walls was built; the war stopped the work.",
+  "built": "first half of 1941 (foundations only)",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "",
+  "location_text": "'Across the river on the hillside and beside the road leading to the harbour'; no closer place given.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "unknown; later houses may stand on them",
+  "sources": [
+   {
+    "cite": "Punane Kunda 1870: ajaloost ja tänapäevast (koost. O. Karma), Tallinn: Eesti Raamat, 1968, digar viewer page 112 (printed p. 101)",
+    "url": "https://www.digar.ee/viewer/et/nlib-digar:651732",
+    "quote": "Uued elamurajoonid planeeriti ka üle jõe mäeküljele ja sadamasse viiva tee äärde. 1941. aasta I poolel tehti seal pinnase ettevalmistustöid ja drenaažkuivendust ning ehitati valmis osa alusmüüre.",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Handoff to the town-buildings researcher. Found only in the 1968 works history."
+ },
+ {
+  "name_et": "Ujula Kunda jõel (1949)",
+  "name_en": "River swimming place on the Kunda river (1949)",
+  "other_names": [
+   "ujula"
+  ],
+  "kind": "other",
+  "what": "A swimming place built on the Kunda river by voluntary work in 1949, when 117 people took swimming courses.",
+  "built": "1949",
+  "fate": "unknown",
+  "end": "",
+  "end_how": "",
+  "location_text": "On the Kunda river; place not given.",
+  "coords": null,
+  "coords_source": "",
+  "remains_today": "unknown",
+  "sources": [
+   {
+    "cite": "Punane Kunda 1870: ajaloost ja tänapäevast (koost. O. Karma), Tallinn: Eesti Raamat, 1968, digar viewer page 254 (printed p. 228)",
+    "url": "https://www.digar.ee/viewer/et/nlib-digar:651732",
+    "quote": "Ujumiskursustest võtsid samal aastal osa 117 inimest. Kunda jõele ehitati ühiskondlikus korras ujula.",
+    "lang": "et"
+   }
+  ],
+  "photos": [],
+  "confidence": "low",
+  "notes": "Other bathing traces: Schnackenburg planned a seaside resort at Kunda beach in the 1810s (Viru-Nigula page); students held summer days at Kunda beach in 1927 and bathed 'by the bridge' (photo captions); the 1960s town plan foresaw a bathing beach by the sea (1968 book, viewer p. 243). No bathing house or summer building was found by name."
  }
 ]
