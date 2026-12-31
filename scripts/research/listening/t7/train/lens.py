@@ -34,7 +34,7 @@ def planes(mag,how='mean'):
     """how: 'whole' one level per recording, 'song' one per band and recording,
     'mean' moving band mean, 'peak' moving band maximum (ablation only)."""
     n=len(mag);rms=np.sqrt((mag.astype('f8')**2).mean(1))
-    loud=np.sort(rms)[min(n-1,int(.95*n))];lev=np.log2(mag.astype('f8')+loud*FLOOR+1e-7);x=np.zeros((n,PLANES,BANDS),'f4')
+    loud=np.sort(rms)[min(n-1,int(.95*n))];lev=np.log2(mag.astype('f8')+loud*FLOOR+1e-12);x=np.zeros((n,PLANES,BANDS),'f4')
     if how=='whole':ref=lev.mean()
     elif how=='song':ref=lev.mean(0)
     elif how=='peak':

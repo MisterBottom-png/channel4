@@ -67,7 +67,7 @@ export function planes(n:number,mag:Float32Array,reach=REACH):Lens{
  const rms=new Float64Array(n)
  for(let t=0;t<n;t++){let e=0;for(let b=0;b<BANDS;b++)e+=mag[t*BANDS+b]**2;rms[t]=Math.sqrt(e/BANDS)}
  const loud=Float64Array.from(rms).sort()[Math.min(n-1,Math.floor(.95*n))]||0
- const eps=loud*FLOOR+1e-7
+ const eps=loud*FLOOR+1e-12
  for(let i=0;i<lev.length;i++)lev[i]=Math.log2(mag[i]+eps)
  const all=reach?0:lev.reduce((a,v)=>a+v,0)/lev.length,span=reach===WHOLE?n:reach
  for(let b=0;b<BANDS;b++){
