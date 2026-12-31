@@ -34,3 +34,25 @@ MDB and the old control have been scored with T7 once already, so they are a sec
 not a blind test. New material, never scored by any detector here, is added:
 control clips from the held-out ranges with new seeds, and E-GMD test performances that
 were not picked before, on the six blind kits. One run after the freeze is committed.
+
+## Changes made while training ran, before any scoring on test material
+
+**End of file.** A look at the code-only development clips showed T7 calling a kick on the
+click made when a ringing sound is cut off at the end of a file. The strict detector
+gives no hit in the last 40 to 50 ms. It has its own `strict/detector.ts`, so the frozen T7
+code keeps its hashes.
+
+**Test material.** Only 11 E-GMD test performances were left, too few to say much. They are
+replaced by two sources never used in this project: IDMT-SMT-Drums V2 (Zenodo 7544164,
+CC BY-NC-ND, scoring only), 95 loops from real, sampled and electronic kits, and the first
+30 songs of the Slakh2100 redux archive (CC BY 4.0 at its source), full arrangements with
+exact drum notes. Side-stick and clap notes in Slakh are neither right nor wrong. The new
+control clips stay as planned.
+
+**A milder second version.** Fewer calls also means fewer real hits found. The same network
+is frozen a second time with 75% instead of 50% on the mixtures and every other limit
+the same. It is there to show the trade. The 50% version is the primary, and the
+result decides nothing about which one was primary.
+
+**Also frozen beside them:** the first T7, and the older long network with the strict
+cutoffs, which shows how much comes from the cutoffs and how much from the new training.

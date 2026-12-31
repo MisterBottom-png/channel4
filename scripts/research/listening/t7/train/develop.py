@@ -3,8 +3,10 @@ import json,glob,os,numpy as np
 from events import pick,matched,f1,clock,SEP,SLOPE,GAP
 T6CUT=None
 PANELS=('mix','drumless','neuro','probe-first','probe-broad','probe-noise','probe-rung')
+# Strict decoder: no hit within `tail` steps of 5 ms before the end.
+closed=lambda c,n,tail:c[c<=2*n-tail] if tail else c
 class Dev:
-    def __init__(s,root,pack='pack',planes=2,gap=int(os.environ.get('GAP',GAP))):
+    def __init__(s,root,pack='pack',planes=2,gap=int(os.environ.get('GAP',GAP)),tail=0):
         ref={}
         for f in glob.glob(root+'/t6/t6-dev-*.json'):
             for r in json.load(open(f)):ref[(r['key'],r['at'])]=r
@@ -15,7 +17,7 @@ class Dev:
                 r=ref.get((key,m['at']))
                 if r is None:continue
                 truth=[np.array(sorted(t for t,k,v in m['truth'] if k==c and v>=12)) for c in range(3)];soft=[np.array(sorted(t for t,k,v in m['truth'] if k==c and v<12)) for c in range(3)]
-                s.items.append(dict(set=m['set'],kit=m['kit'],mode=m['mode'],x=X[m['at']:m['at']+m['n']],truth=truth,soft=soft,old=np.array(r['frames'],'i8'),cand=clock(np.array(r['frames'],'i8'),m['n'],gap),p=np.array(r['p']).reshape(-1,3),t6=[np.array([t for k,t in r['events'] if k==c]) for c in range(3)],n=m['n'],truth_all=m['truth']))
+                s.items.append(dict(set=m['set'],kit=m['kit'],mode=m['mode'],x=X[m['at']:m['at']+m['n']],truth=truth,soft=soft,old=np.array(r['frames'],'i8'),cand=closed(clock(np.array(r['frames'],'i8'),m['n'],gap),m['n'],tail),p=np.array(r['p']).reshape(-1,3),t6=[np.array([t for k,t in r['events'] if k==c]) for c in range(3)],n=m['n'],truth_all=m['truth']))
     def activations(s,net,torch,zero=None):
         net.eval();out=[]
         with torch.no_grad():
