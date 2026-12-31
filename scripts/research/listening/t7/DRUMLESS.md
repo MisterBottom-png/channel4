@@ -2,7 +2,7 @@
 
 Kept apart from `PROTOCOL.md`, whose text is part of the freeze.
 
-The project's standing release check was missing from the gates above: 75 whole
+The project's standing release check was missing from the gates in `PROTOCOL.md`: 75 whole
 recordings without drums, 354 minutes, never used here for training or selection.
 The frozen T7 file is run on them once beside T6, by `drumless.mjs`. The caps are the
 ones already in force: 196 calls on 39 piano pieces, 118 on 16 quartets, 314 in all.
