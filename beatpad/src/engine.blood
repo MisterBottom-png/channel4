@@ -44,6 +44,7 @@ pub fn Loop.empty() -> Loop { Loop { data: [], bars: 1, vol: 90, mute: false } }
 struct Voice {
     on: bool = false,
     pad: u64 = 0,
+    note: i32 = 0,
     pos: f64 = 0.0,
     inc: f64 = 0.0,
     lo: f64 = 0.0,
@@ -272,13 +273,18 @@ fn Engine.put_back(mut e: Engine, move p: Past) {
     }
 }
 
-/// Start a pad's sound. The same pad's earlier sound fades out, as on a hardware sampler.
+/// Start a pad's sound. The same note's earlier sound fades out, as on a hardware sampler; other
+/// notes of the pad ring on, so chords work.
 pub fn Engine.strike(mut e: Engine, pad: u64, note: i32, force: i32) {
     let n = e.pads[pad].data.len()
     if n < 2 { return }
     let k = e.pads[pad].k
     if k.mute != 0 { return }
-    e.hush(pad)
+    for i in 0..VOICES {
+        if e.voices[i].on && e.voices[i].pad == pad && e.voices[i].note == note {
+            e.voices[i].stopping = true
+        }
+    }
     let last = (n - 1).to_f64()
     let lo = last * k.from.to_f64() / 1000.0
     let hi = last * k.to.to_f64() / 1000.0
@@ -287,7 +293,7 @@ pub fn Engine.strike(mut e: Engine, pad: u64, note: i32, force: i32) {
     let inc = (ratio * e.pads[pad].rate / e.rate).to_f64()
     let v = k.vol.to_f32() / 100.0
     e.voices[e.next] = Voice {
-        on: true, pad, lo, hi,
+        on: true, pad, note, lo, hi,
         pos: if k.reverse != 0 { hi } else { lo },
         inc: if k.reverse != 0 { -inc } else { inc },
         gain: v * v, force: loudness(force), aim: loudness(force),
@@ -305,11 +311,11 @@ fn loudness(force: i32) -> f32 {
 }
 
 /// The page often learns how hard a tap was a moment after it lands, and pressing on a held pad
-/// changes it too. The newest sound of that pad glides to the new loudness.
-pub fn Engine.press(mut e: Engine, pad: u64, force: i32) {
+/// changes it too. The newest sound of that note glides to the new loudness.
+pub fn Engine.press(mut e: Engine, pad: u64, force: i32, note: i32) {
     for back in 1..=VOICES {
         let i = (e.next + VOICES - back) % VOICES
-        if e.voices[i].on && e.voices[i].pad == pad && !e.voices[i].stopping {
+        if e.voices[i].on && e.voices[i].pad == pad && e.voices[i].note == note && !e.voices[i].stopping {
             e.voices[i].aim = loudness(force)
             return
         }

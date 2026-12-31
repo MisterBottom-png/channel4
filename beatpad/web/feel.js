@@ -5,13 +5,13 @@
 // With none of these every tap counts as full strength. Each player's own range is learned as they go.
 class Feel {
   constructor(changed) {
-    this.changed = changed // (pad, force) when a later reading says a tap was harder
+    this.changed = changed // (key, force) when a later reading says a tap was harder
     this.seen = { pressure: new Set(), size: new Set() }
     this.range = { pressure: [1, 0], size: [1e9, 0] }
     this.jolts = []
     this.hardest = 2
     this.moving = false
-    this.taps = new Map() // pad -> { force, until, source }
+    this.taps = new Map() // key (one pad and note) -> { force, until, source }
   }
   // Learn the span between this player's lightest and hardest touch, and place `x` in it.
   place(kind, x) {

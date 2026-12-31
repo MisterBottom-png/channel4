@@ -12,10 +12,11 @@
   let wasm, rig, ctx, node, starting, waiting = []
   let mic, micTimer, state = new Int32Array(12)
   let rec = null // the pad recording under way: { pad, held, at }
-  const feel = new Feel((pad, force) => {
-    if (node) return node.send({ op: [OP.press, pad, force] })
+  const feel = new Feel((key, force) => {
+    const pad = key >> 8, note = key % 256 - 64
+    if (node) return node.send({ op: [OP.press, pad, force, note] })
     // The sound is still starting: correct the tap that is waiting for it.
-    const hit = waiting.findLast(m => m.op[0] === OP.hit && m.op[1] === pad)
+    const hit = waiting.findLast(m => m.op[0] === OP.hit && m.op[1] === pad && m.op[2] === note)
     if (hit) hit.op[3] = force
   })
   state[2] = -1
@@ -27,6 +28,7 @@
       if (el === skip) return
       const html = text.decode(rig.make(i))
       if (html === drawn[i]) return
+      if (i === 1 && el.children.length) { drawn[i] = html; return patch(el, html) }
       const was = el.contains(document.activeElement) ? document.activeElement : null
       const find = was && (was.id ? '#' + was.id : ['data-pad', 'data-step', 'data-c', 'data-do'].filter(k => was.hasAttribute(k)).map(k => `[${k}="${was.getAttribute(k)}"]`)[0])
       const at = was ? [...el.querySelectorAll('button')].indexOf(was) : -1
@@ -35,6 +37,18 @@
     })
     $('hint').hidden = !document.querySelector('.pad.empty') || !!document.querySelector('.pad.mine')
     lamps()
+  }
+
+  // Change the pads without replacing them: a phone can lose a finger whose button disappears.
+  const sheetOf = document.createElement('template')
+  function patch(el, html) {
+    sheetOf.innerHTML = html
+    ;[...sheetOf.content.children].forEach((want, i) => {
+      const b = el.children[i]
+      for (const a of [...b.attributes]) if (!want.hasAttribute(a.name)) b.removeAttribute(a.name)
+      for (const a of want.attributes) if (b.getAttribute(a.name) !== a.value) b.setAttribute(a.name, a.value)
+      for (const j of [0, 1]) if (b.children[j].textContent !== want.children[j].textContent) b.children[j].textContent = want.children[j].textContent
+    })
   }
 
   // What moves with the music, without redrawing anything.
@@ -145,7 +159,7 @@
     }
     if (m.live) {
       const [tick, what, cycle] = m.live
-      feel.settled(what >> 8).then(force => { op(OP.live, tick, what + force * 65536, cycle); draw() })
+      feel.settled(what).then(force => { op(OP.live, tick, what + force * 65536, cycle); draw() })
     }
     if (m.tape) {
       rec = null
@@ -360,19 +374,20 @@
 
   // ---- hands
 
-  const fingers = new Map() // pointer id -> the pad it is on
+  const fingers = new Map() // pointer id -> the pad and note it is on
   const undo = () => { op(11); draw() }
 
   function strike(b, e) {
     const [pad, note] = b.dataset.hit.split(',').map(Number)
     start()
-    const force = e ? feel.tap(pad, e) : 100
-    if (!e) feel.taps.delete(pad)
+    const key = pad * 256 + note + 64 // the same number the engine gives a live hit
+    const force = e ? feel.tap(key, e) : 100
+    if (!e) feel.taps.delete(key)
     if (!b.classList.contains('note')) op(OP.select, pad)
     op(OP.hit, pad, note, force)
     if (b.classList.contains('note')) flash(b.dataset.pad)
     draw()
-    return pad
+    return key
   }
   function press(b, e, id) {
     if (rec) return rec.held || endTape()
@@ -394,6 +409,28 @@
     // Some browsers only unlock sound when the finger lifts.
     if (ctx && ctx.state !== 'running') ctx.resume()
   })
+  // Browsers only send a click for the first finger. Give the others one too, so Play works while
+  // pads are held.
+  const extra = new Map()
+  let given = { key: null, at: -1e9 }
+  addEventListener('pointerdown', e => {
+    const b = e.target.closest?.('button')
+    if (!e.isPrimary && b && !b.dataset.pad) extra.set(e.pointerId, b)
+  })
+  addEventListener('pointerup', e => {
+    const b = extra.get(e.pointerId)
+    extra.delete(e.pointerId)
+    if (!b?.isConnected || !b.contains(document.elementFromPoint(e.clientX, e.clientY))) return
+    given = { key: b.dataset.c?.split(',')[0] ?? b, at: performance.now() }
+    b.click()
+  })
+  addEventListener('pointercancel', e => extra.delete(e.pointerId))
+  addEventListener('click', e => {
+    const b = e.target.closest?.('button')
+    if (e.isTrusted && b && performance.now() - given.at < 400 && given.key === (b.dataset.c?.split(',')[0] ?? b)) e.stopPropagation()
+  }, true)
+  addEventListener('gesturestart', e => e.preventDefault()) // no pinch zoom on iPhones
+
   addEventListener('blur', () => holding && letGo(holding.id))
 
   function show(tab) {

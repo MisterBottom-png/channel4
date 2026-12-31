@@ -2,7 +2,7 @@
 
 A sampler, step sequencer and live looper for the browser, written in [Blood](https://blood-lang.org/).
 Hold a pad to record a sound, tap pads to play them, record a beat, layer mic loops, and save the
-track as a WAV file. On phones a harder tap is louder.
+track as a WAV file. On phones a harder tap is louder, and several fingers can play at once.
 
 ## Run it
 

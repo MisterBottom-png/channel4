@@ -285,3 +285,24 @@ test "deleting my recordings leaves the drums, and one undo brings them back" {
     assert e.pads[8].mine && e.pads[2].mine && e.loops[1].data.len() == 500
     assert e.events.len() == 2
 }
+
+fn ringing(e: Engine) -> u64 {
+    let n: u64 = 0
+    for v in e.voices { if v.on && !v.stopping { n += 1 } }
+    n
+}
+
+test "chords ring together, and a repeated note starts over" {
+    let e = kit()
+    e.op(1, 7, 0, 100)
+    e.op(1, 7, 3, 100)
+    e.op(1, 7, 7, 100)
+    e.op(1, 0, 0, 100)
+    assert ringing(e) == 4
+    e.op(1, 7, 3, 100)
+    assert ringing(e) == 4
+    e.op(30, 7, 20, 7)
+    let soft: u64 = 0
+    for v in e.voices { if v.on && v.aim < 0.5 { soft += 1; assert v.note == 7 } }
+    assert soft == 1
+}
