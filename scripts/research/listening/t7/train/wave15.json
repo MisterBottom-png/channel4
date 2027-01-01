@@ -1,0 +1,60 @@
+{
+ "snare-c": {
+  "batch": 16,
+  "frames": 600,
+  "pack": "pack-song",
+  "slakh": 0.1,
+  "perc": 0.04,
+  "neuro": 0.06,
+  "empty": 0.02,
+  "probe": 0.13,
+  "calm": 0.04,
+  "c": [
+   16,
+   28,
+   32
+  ],
+  "h": 36,
+  "g": 36,
+  "bits": 1.25,
+  "steps": 4500,
+  "threads": 2,
+  "lr": 0.0015,
+  "aux": 0.1,
+  "init": "snare-a",
+  "seed": 61,
+  "mix": 0.38,
+  "star": 0.23,
+  "both": 1.7,
+  "kneg": 2.5
+ },
+ "snare-d": {
+  "batch": 16,
+  "frames": 600,
+  "pack": "pack-song",
+  "slakh": 0.1,
+  "perc": 0.04,
+  "neuro": 0.06,
+  "empty": 0.02,
+  "probe": 0.13,
+  "calm": 0.04,
+  "c": [
+   16,
+   28,
+   32
+  ],
+  "h": 36,
+  "g": 36,
+  "bits": 1.25,
+  "steps": 4500,
+  "threads": 2,
+  "lr": 0.001,
+  "aux": 0.1,
+  "init": "snare-a",
+  "seed": 62,
+  "mix": 0.38,
+  "star": 0.23,
+  "both": 2.0,
+  "kneg": 3.0
+ }
+}

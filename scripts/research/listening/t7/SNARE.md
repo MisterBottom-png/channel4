@@ -51,3 +51,8 @@ The other earlier sets are shown as a second look.
 
 **The new songs as built** (`refs.py`), before any detector ran on them: 78 songs, 78 artists.
 Two of the 80 drawn have no notes in the dataset. Answer key sha256 `6638cacd2464a68ffbfa3d2fab641da05f8cfde68e94f310b28defb0f25187b5`.
+
+**First training (`wave14.json`): no network meets the rule.** With the second form of the kick
+limit, `snare-a` misses one limit, control F1 at least 95. The control clips had been only 4% of
+its training (26% for T7 strict). It is continued for 4,500 steps with 13% (`wave15.json`). The
+rule stays as written.
