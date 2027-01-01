@@ -1,0 +1,56 @@
+{
+ "whole-e": {
+  "batch": 16,
+  "frames": 600,
+  "pack": "pack-song",
+  "mix": 0.48,
+  "slakh": 0.09,
+  "star": 0.21,
+  "perc": 0.06,
+  "neuro": 0.05,
+  "empty": 0.04,
+  "probe": 0.04,
+  "calm": 0.03,
+  "c": [
+   16,
+   28,
+   32
+  ],
+  "h": 36,
+  "g": 36,
+  "bits": 1.25,
+  "steps": 5000,
+  "threads": 2,
+  "lr": 0.0015,
+  "aux": 0.1,
+  "init": "whole-c2",
+  "seed": 41
+ },
+ "whole-f": {
+  "batch": 16,
+  "frames": 600,
+  "pack": "pack-song",
+  "mix": 0.48,
+  "slakh": 0.09,
+  "star": 0.21,
+  "perc": 0.06,
+  "neuro": 0.05,
+  "empty": 0.06,
+  "probe": 0.04,
+  "calm": 0.05,
+  "c": [
+   16,
+   28,
+   32
+  ],
+  "h": 36,
+  "g": 36,
+  "bits": 1.25,
+  "steps": 5000,
+  "threads": 2,
+  "lr": 0.002,
+  "aux": 0.1,
+  "init": "whole-b",
+  "seed": 42
+ }
+}

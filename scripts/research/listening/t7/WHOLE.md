@@ -71,3 +71,12 @@ those tracks is used. This gives more songs, and drums that do not come from a s
 **Round two was interrupted** at step 7,000 of 12,000 and not scored. It was continued from
 the saved weights for the remaining 5,000 steps (`wave12.json`), starting at the learning rate it
 had reached. The optimizer's own state was not saved, so it warmed up again.
+
+**Round two: no version met the rule.** Every version of rounds one and two, and eight blends
+with the older networks (`blend.py`), missed one limit on the choosing songs: kicks found on the
+mix panel (52 to 63% at the allowed false hits, 64.5% needed; the one that reached it, `whole-b`,
+made too many calls on drumless clips). The limit stays as written.
+
+**Round three** (`wave13.json`) continues `whole-c2` and `whole-b` with the share of practice
+mixes back at about half, as it was for T7 strict. Its result is judged by the same rule.
+If it also fails, no new network is frozen and the song test stays unopened.
