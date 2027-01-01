@@ -1,0 +1,52 @@
+KUNDA WOODLANDS, ESTONIA  /  PHOTO SEARCH  /  UNSENT
+US National Archives, Record Group 373, degree square 59N026E
+Index set M1765, roll 306, https://catalog.archives.gov/id/46707862
+This is a research checklist. No contact or order has been made.
+
+Area of interest (WGS 84, approximate, for coverage checks)
+South group and separate cut     59.4941 N   26.4875 E
+North group                      59.4991 N   26.4803 E
+A single rectangle around both   59.4925–59.5006 N   26.4770–26.4900 E
+
+First priority for the 1941 question
+2 July 1941   GX 18581 SK   exposure 109   index 00088
+https://catalog.archives.gov/id/175801082
+Both groups fall well inside the outline drawn on the flight plot.
+30 July 1941   GX 1017 SK   exposure 57   index 00096
+https://catalog.archives.gov/id/175792219
+Both groups fall well inside the drawn outline.
+
+First priority for the 1944 question
+26 June 1944   GX 4129 SD   exposures 180, 181, 182   index 00110
+https://catalog.archives.gov/id/175796111
+The drawn footprint for 182 clips the area, with the southern group
+just inside and the northern group just outside. The plot marks
+176 and 182. I interpolated 177–181. Check 180 and 181 for both groups.
+Check 178 and 179 as well, especially for the northern group. Actual
+view directions, exposure spacing and margins require confirmation.
+
+Additional 1941 leads
+30 July 1941   GX 958 SK   exposures 74 and 73   index 00094
+https://catalog.archives.gov/id/175792130
+The drawn footprints are 71 and 75. Interpolating between them puts
+74 over both groups. 73 is a less certain option near the edge.
+30 July 1941   GX 958 SG   exposure 120 and neighbours   index 00093
+https://catalog.archives.gov/id/175792129
+Both groups are close to an edge. On the drawing only the southern
+group is just inside. Check 119–121 if the other runs are incomplete.
+
+A flight plot shows approximate coverage. It cannot show pits. The
+file records above did not provide the photographs for inspection.
+A listed run does not guarantee that each frame survives. Ask for
+the sharpest available scan with image borders and fiducials retained,
+frame/date identifiers, camera or scale information, and overlapping
+frames covering both places. For a cost estimate only, ask for existing
+digital versions and any charges before placing an order.
+
+If scans become available, check the exact orientation and photograph
+scale. Align on stationary road junctions, the bridge site and enduring
+parcel corners. Check unused control points and report their offsets.
+Evaluate snow, trees, canopy gaps and shadow before trying to date an
+earthwork. A feature hidden by trees cannot be marked absent. A visible
+feature on 2 or 30 July 1941 would predate the local August fighting.
+Presence by June 1944 alone would still leave earlier builders possible.

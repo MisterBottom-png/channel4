@@ -2,7 +2,7 @@
 
 ## Woodland investigation
 
-[Read the complete research archive](research/woodland/README.md) for aerial photos, wartime records, LiDAR, comparisons with seven Estonian sites and reproducible analysis.
+[Read the complete research archive](research/woodland/README.md) for the two Ojaküla groups, wartime records, aerial photographs, LiDAR, international comparisons and reproducible measurements. [Open the latest field study](research/woodland/investigation/README.md) or use the [Treasure walking map](https://treasure.vitautas.eu/#ojakyla-camp).
 
 ## Running the map
 

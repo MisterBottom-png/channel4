@@ -2,14 +2,24 @@
 
 [Live atlas](https://building.kunda.vitautas.eu/) · [Map source and offline builds](../../README.md) · [Earlier atlas research](../)
 
-Six banked hollows (A–F) and a longer cut (G) lie near the Toolse River. **Their age and use remain unknown.** Repeated openings in the banks suggest possible entrances. The strongest single shape match came from a potato-storage site at Järveküla. Two small military samples also matched closely. The larger military groups form much tighter rows. Neither the shapes nor a nearby wartime bridge crossing establish a military camp here.
+## [Latest investigation and field atlas](investigation/README.md)
 
-[![Six pits and the separate cut](figures/Kunda-woodland.png)](figures/Kunda-woodland.png)
+[North on Treasure](https://treasure.vitautas.eu/#ojakyla-camp) · [South on Treasure](https://treasure.vitautas.eu/#ojakyla-south) · [Archive evidence](investigation/ARCHIVES.md) · [International comparison](investigation/COMPARISONS.md) · [Data and methods](investigation/METHODS.md)
+
+**Two groups of earthworks are visible near Ojaküla. Their date and use remain unknown.** The investigation covers nine broad northern pits, nine narrow cuts, six southern pits and a separate long cut on private land. The two groups show different patterns. The current evidence cannot establish a military camp, an army or a date.
+
+[![The two groups in the Toolse woods](investigation/figures/Kunda-two-groups.jpg)](investigation/figures/Kunda-two-groups.jpg)
+
+The reports below record earlier stages of the work. The [updated interpretation](investigation/README.md) takes precedence where newer surveys or archives changed a conclusion. In particular, the orienteering sheets cover the northern pits. The early work focused on [the southern group](figures/Kunda-woodland.png).
 
 ## Evidence
 
 | Report | Supporting material |
 | --- | --- |
+| [Two groups, 2019 and 2021](investigation/README.md) | [Standalone atlas](investigation/field/Kunda-field-atlas.html) · [Field guide](investigation/field/Kunda-field-map.pdf) · [Figures](investigation/figures/) |
+| [July 1941 search](reports/Kunda-July-1941.pdf) | [Five flight diagrams and projections](investigation/ARCHIVES.md) · [Unsent checklist](investigation/Archive-priorities.txt) |
+| [Soviet records](reports/Kunda-Soviet-records.pdf) | [German naval files and imagery register](investigation/documents/) |
+| [International report](international/Kunda-international.pdf) | [Data and calculation](international/README.md) · [Expanded comparison](investigation/COMPARISONS.md) |
 | [Wartime maps, unit diaries and flight plots](reports/Kunda-archive-report.pdf) | [Original images and catalogue extracts](sources/) |
 | [Search for the 26 June 1944 flight and prior discoveries](reports/Kunda-1944-search.pdf) | [Flight diagram](sources/m1765-306-00110.jpg) · [Unsent archive request](Kunda-photo-request.txt) |
 | [Soviet photographs from 1951, 1968 and 1990](reports/Kunda-aerial-evidence.pdf) | [Comparison](figures/Kunda-aerial-comparison.png) · [Control points](Kunda-photo-alignment.csv) |
@@ -20,10 +30,10 @@ The comparison includes 55 reference depressions. Site designations come from [E
 
 ## Sources and gaps
 
-* [NARA flight index](https://catalog.archives.gov/id/46707862) supplies the four M1765 roll 306 diagrams. The [GX 4129 SD print record](https://catalog.archives.gov/id/175796111) is the lead for frame 182. The June plot puts the woods near the edge. No actual 1944 exposure was obtained. No archive enquiry was sent.
+* [NARA flight index](https://catalog.archives.gov/id/46707862) supplies the five selected M1765 roll 306 diagrams. The [GX 4129 SD print record](https://catalog.archives.gov/id/175796111) is the lead for frame 182. The June plot puts the woods near the edge. No actual 1944 exposure was obtained. No archive enquiry was sent.
 * NARA [254th Division](https://catalog.archives.gov/id/347357664?objectPage=944) images k944–945 and [291st Division](https://catalog.archives.gov/id/347516275?objectPage=183) images d183 and d185 document regional events.
-* [Fotoladu](https://fotoladu.maaruum.ee/) supplied the three raw aerial frames. File numbers match archive IDs in the alignment CSV. The 1990 frame is rotated clockwise for the measurements. The dark marks in 1968 are ambiguous.
-* [NCAP](https://airphotofinder.ncap.org/map) supplied the 59N026E footprint catalogue. [Luftfoto](https://www.luftfoto.ru/lk/search_zdj2.html?lang=EN) yielded no indexed coverage. [Kunda–Tigapõllu 9210](https://app.orienteerumine.ee/kaart/db/kaart/9210.gif) and [2003017](https://app.orienteerumine.ee/kaart/db/kaart/2003017.gif) stop short of the woods.
+* [Fotoladu](https://fotoladu.maaruum.ee/) supplied the first three raw aerial frames. File numbers match archive IDs in the alignment CSV. The 1990 frame is rotated clockwise for the measurements. The dark marks in 1968 are ambiguous.
+* [NCAP](https://airphotofinder.ncap.org/map) supplied the 59N026E footprint catalogue. [Luftfoto](https://www.luftfoto.ru/lk/search_zdj2.html?lang=EN) yielded no indexed coverage. [Kunda–Tigapõllu 9210](https://app.orienteerumine.ee/kaart/db/kaart/9210.gif) and [2003017](https://app.orienteerumine.ee/kaart/db/kaart/2003017.gif) cover the northern sites and stop short of A–G. See [the registered comparison](investigation/figures/Kunda-1992-map-check.jpg).
 * Regional EELIS forest heritage and protected monument extracts cover EPSG:3301 bounds 636000,6593800 to 645500,6602000. Neither identified the cluster. Absence from the public layers does not rule out prior local knowledge.
 * Maa- ja Ruumiamet supplied the historical map images and laser data. The ZIP lists original survey tiles. [Kunda tile 597640](https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=597640&andmetyyp=lidar_laz_tava&page_id=614) covers the study area. The repository keeps the classified ground returns used for the comparison. Full regional LAZ tiles remain at the source. Source material retains its original attribution and terms.
 

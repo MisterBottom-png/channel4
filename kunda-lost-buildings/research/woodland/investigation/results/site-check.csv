@@ -1,0 +1,253 @@
+target,group,site,n,r
+A2022,EE potatoes,Lauga,27,0.29137
+A2022,EE potatoes,Hindaste,12,0.1489
+A2022,EE potatoes,Mustametsa,3,0.46156
+A2022,EE potatoes,Magasimaa,4,0.37145
+A2022,EE potatoes,Nohipalo,2,0.51851
+A2022,EE potatoes,Jarvekula,2,0.64599
+A2022,EE potatoes,Kolgumae,2,0.65812
+A2022,EE potatoes,Sesniki,11,0.32658
+A2022,EE potatoes,median across sites,8,0.41651
+A2022,EE 5,Lauga,27,0.29137
+A2022,EE 5,Hindaste,12,0.1489
+A2022,EE 5,Mustametsa,3,0.46156
+A2022,EE 5,Magasimaa,4,0.37145
+A2022,EE 5,Nohipalo,2,0.51851
+A2022,EE 5,median across sites,5,0.37145
+A2022,EE military,Erastvere,22,0.40563
+A2022,EE military,Kinksi,14,0.48646
+A2022,EE military,Voika,2,0.78849
+A2022,EE military,Pikasilla,2,0.71658
+A2022,EE military,median across sites,4,0.60152
+A2022,Soviet,4,1,-0.06117
+A2022,Soviet,5,1,0.0404
+A2022,Soviet,9,4,0.65849
+A2022,Soviet,14,3,0.29144
+A2022,Soviet,15,5,0.18689
+A2022,Soviet,16,1,-0.12682
+A2022,Soviet,17,2,0.65172
+A2022,Soviet,18,14,0.51307
+A2022,Soviet,24,7,0.11022
+A2022,Soviet,26,1,0.404
+A2022,Soviet,28,2,0.46801
+A2022,Soviet,33,3,0.82272
+A2022,Soviet,35,1,0.77026
+A2022,Soviet,38,1,-0.31841
+A2022,Soviet,39,1,0.74777
+A2022,Soviet,43,11,0.62687
+A2022,Soviet,44,15,0.61856
+A2022,Soviet,45,3,0.60893
+A2022,Soviet,48,6,0.78372
+A2022,Soviet,52,3,0.73702
+A2022,Soviet,55,1,0.6971
+A2022,Soviet,56,1,0.40828
+A2022,Soviet,57,1,0.30297
+A2022,Soviet,median across sites,23,0.51307
+A2022,Finnish,58,3,0.45881
+A2022,Finnish,59,1,0.49906
+A2022,Finnish,60,10,0.64546
+A2022,Finnish,median across sites,3,0.49906
+A2022,Skogby,1,1,0.47382
+A2022,Skogby,2,1,0.86274
+A2022,Skogby,3,1,0.79805
+A2022,Skogby,4,1,0.75739
+A2022,Skogby,5,1,0.88691
+A2022,Skogby,6,1,0.8331
+A2022,Skogby,7,1,0.29338
+A2022,Skogby,8,1,0.769
+A2022,Skogby,9,1,0.64398
+A2022,Skogby,10,1,0.54697
+A2022,Skogby,11,1,0.80678
+A2022,Skogby,12,1,0.71425
+A2022,Skogby,median across sites,12,0.7632
+A2022,Sikonummi,60,33,0.38809
+A2022,Sikonummi,median across sites,1,0.38809
+N2022,EE potatoes,Lauga,27,0.27498
+N2022,EE potatoes,Hindaste,12,0.1119
+N2022,EE potatoes,Mustametsa,3,0.45797
+N2022,EE potatoes,Magasimaa,4,0.40505
+N2022,EE potatoes,Nohipalo,2,0.47394
+N2022,EE potatoes,Jarvekula,2,0.54291
+N2022,EE potatoes,Kolgumae,2,0.66675
+N2022,EE potatoes,Sesniki,11,0.31367
+N2022,EE potatoes,median across sites,8,0.43151
+N2022,EE 5,Lauga,27,0.27498
+N2022,EE 5,Hindaste,12,0.1119
+N2022,EE 5,Mustametsa,3,0.45797
+N2022,EE 5,Magasimaa,4,0.40505
+N2022,EE 5,Nohipalo,2,0.47394
+N2022,EE 5,median across sites,5,0.40505
+N2022,EE military,Erastvere,22,0.34288
+N2022,EE military,Kinksi,14,0.31728
+N2022,EE military,Voika,2,0.72212
+N2022,EE military,Pikasilla,2,0.73907
+N2022,EE military,median across sites,4,0.5325
+N2022,Soviet,4,1,-0.04428
+N2022,Soviet,5,1,0.10473
+N2022,Soviet,9,4,0.69208
+N2022,Soviet,14,3,0.35723
+N2022,Soviet,15,5,0.18045
+N2022,Soviet,16,1,-0.17525
+N2022,Soviet,17,2,0.75721
+N2022,Soviet,18,14,0.6024
+N2022,Soviet,24,7,0.10848
+N2022,Soviet,26,1,0.46973
+N2022,Soviet,28,2,0.53165
+N2022,Soviet,33,3,0.80642
+N2022,Soviet,35,1,0.74845
+N2022,Soviet,38,1,-0.24132
+N2022,Soviet,39,1,0.77727
+N2022,Soviet,43,11,0.6736
+N2022,Soviet,44,15,0.66171
+N2022,Soviet,45,3,0.55786
+N2022,Soviet,48,6,0.74675
+N2022,Soviet,52,3,0.65374
+N2022,Soviet,55,1,0.73013
+N2022,Soviet,56,1,0.33934
+N2022,Soviet,57,1,0.27983
+N2022,Soviet,median across sites,23,0.55786
+N2022,Finnish,58,3,0.52853
+N2022,Finnish,59,1,0.41054
+N2022,Finnish,60,10,0.63413
+N2022,Finnish,median across sites,3,0.52853
+N2022,Skogby,1,1,0.51361
+N2022,Skogby,2,1,0.89615
+N2022,Skogby,3,1,0.8286
+N2022,Skogby,4,1,0.85499
+N2022,Skogby,5,1,0.90771
+N2022,Skogby,6,1,0.92114
+N2022,Skogby,7,1,0.08672
+N2022,Skogby,8,1,0.74324
+N2022,Skogby,9,1,0.77787
+N2022,Skogby,10,1,0.6557
+N2022,Skogby,11,1,0.83858
+N2022,Skogby,12,1,0.84437
+N2022,Skogby,median across sites,12,0.83359
+N2022,Sikonummi,60,33,0.35849
+N2022,Sikonummi,median across sites,1,0.35849
+A2018,EE potatoes,Lauga,27,0.29399
+A2018,EE potatoes,Hindaste,12,0.15618
+A2018,EE potatoes,Mustametsa,3,0.45914
+A2018,EE potatoes,Magasimaa,4,0.37671
+A2018,EE potatoes,Nohipalo,2,0.54023
+A2018,EE potatoes,Jarvekula,2,0.6605
+A2018,EE potatoes,Kolgumae,2,0.66211
+A2018,EE potatoes,Sesniki,11,0.32972
+A2018,EE potatoes,median across sites,8,0.41793
+A2018,EE 5,Lauga,27,0.29399
+A2018,EE 5,Hindaste,12,0.15618
+A2018,EE 5,Mustametsa,3,0.45914
+A2018,EE 5,Magasimaa,4,0.37671
+A2018,EE 5,Nohipalo,2,0.54023
+A2018,EE 5,median across sites,5,0.37671
+A2018,EE military,Erastvere,22,0.41033
+A2018,EE military,Kinksi,14,0.49576
+A2018,EE military,Voika,2,0.77
+A2018,EE military,Pikasilla,2,0.71683
+A2018,EE military,median across sites,4,0.6063
+A2018,Soviet,4,1,-0.06494
+A2018,Soviet,5,1,0.03917
+A2018,Soviet,9,4,0.6478
+A2018,Soviet,14,3,0.27395
+A2018,Soviet,15,5,0.18466
+A2018,Soviet,16,1,-0.11895
+A2018,Soviet,17,2,0.6223
+A2018,Soviet,18,14,0.52087
+A2018,Soviet,24,7,0.1188
+A2018,Soviet,26,1,0.39572
+A2018,Soviet,28,2,0.4696
+A2018,Soviet,33,3,0.81311
+A2018,Soviet,35,1,0.77551
+A2018,Soviet,38,1,-0.32553
+A2018,Soviet,39,1,0.74661
+A2018,Soviet,43,11,0.63563
+A2018,Soviet,44,15,0.61236
+A2018,Soviet,45,3,0.62865
+A2018,Soviet,48,6,0.7809
+A2018,Soviet,52,3,0.74738
+A2018,Soviet,55,1,0.69769
+A2018,Soviet,56,1,0.40745
+A2018,Soviet,57,1,0.31514
+A2018,Soviet,median across sites,23,0.52087
+A2018,Finnish,58,3,0.45434
+A2018,Finnish,59,1,0.49687
+A2018,Finnish,60,10,0.64614
+A2018,Finnish,median across sites,3,0.49687
+A2018,Skogby,1,1,0.47267
+A2018,Skogby,2,1,0.86179
+A2018,Skogby,3,1,0.78845
+A2018,Skogby,4,1,0.74367
+A2018,Skogby,5,1,0.88416
+A2018,Skogby,6,1,0.82951
+A2018,Skogby,7,1,0.3126
+A2018,Skogby,8,1,0.77034
+A2018,Skogby,9,1,0.63494
+A2018,Skogby,10,1,0.52498
+A2018,Skogby,11,1,0.80872
+A2018,Skogby,12,1,0.69618
+A2018,Skogby,median across sites,12,0.757
+A2018,Sikonummi,60,33,0.39056
+A2018,Sikonummi,median across sites,1,0.39056
+N2018,EE potatoes,Lauga,27,0.25594
+N2018,EE potatoes,Hindaste,12,0.09538
+N2018,EE potatoes,Mustametsa,3,0.45685
+N2018,EE potatoes,Magasimaa,4,0.38258
+N2018,EE potatoes,Nohipalo,2,0.47827
+N2018,EE potatoes,Jarvekula,2,0.60393
+N2018,EE potatoes,Kolgumae,2,0.71197
+N2018,EE potatoes,Sesniki,11,0.32132
+N2018,EE potatoes,median across sites,8,0.41971
+N2018,EE 5,Lauga,27,0.25594
+N2018,EE 5,Hindaste,12,0.09538
+N2018,EE 5,Mustametsa,3,0.45685
+N2018,EE 5,Magasimaa,4,0.38258
+N2018,EE 5,Nohipalo,2,0.47827
+N2018,EE 5,median across sites,5,0.38258
+N2018,EE military,Erastvere,22,0.35203
+N2018,EE military,Kinksi,14,0.37167
+N2018,EE military,Voika,2,0.75308
+N2018,EE military,Pikasilla,2,0.76607
+N2018,EE military,median across sites,4,0.56237
+N2018,Soviet,4,1,-0.05259
+N2018,Soviet,5,1,0.10604
+N2018,Soviet,9,4,0.6628
+N2018,Soviet,14,3,0.32304
+N2018,Soviet,15,5,0.14639
+N2018,Soviet,16,1,-0.17263
+N2018,Soviet,17,2,0.75116
+N2018,Soviet,18,14,0.58001
+N2018,Soviet,24,7,0.05899
+N2018,Soviet,26,1,0.45891
+N2018,Soviet,28,2,0.47808
+N2018,Soviet,33,3,0.84361
+N2018,Soviet,35,1,0.75548
+N2018,Soviet,38,1,-0.25863
+N2018,Soviet,39,1,0.78382
+N2018,Soviet,43,11,0.67461
+N2018,Soviet,44,15,0.65091
+N2018,Soviet,45,3,0.57854
+N2018,Soviet,48,6,0.77204
+N2018,Soviet,52,3,0.68626
+N2018,Soviet,55,1,0.73281
+N2018,Soviet,56,1,0.32507
+N2018,Soviet,57,1,0.28984
+N2018,Soviet,median across sites,23,0.57854
+N2018,Finnish,58,3,0.54899
+N2018,Finnish,59,1,0.41494
+N2018,Finnish,60,10,0.64161
+N2018,Finnish,median across sites,3,0.54899
+N2018,Skogby,1,1,0.52002
+N2018,Skogby,2,1,0.91514
+N2018,Skogby,3,1,0.84299
+N2018,Skogby,4,1,0.87048
+N2018,Skogby,5,1,0.91117
+N2018,Skogby,6,1,0.92859
+N2018,Skogby,7,1,0.11218
+N2018,Skogby,8,1,0.76074
+N2018,Skogby,9,1,0.75829
+N2018,Skogby,10,1,0.65217
+N2018,Skogby,11,1,0.87194
+N2018,Skogby,12,1,0.85279
+N2018,Skogby,median across sites,12,0.84789
+N2018,Sikonummi,60,33,0.35635
+N2018,Sikonummi,median across sites,1,0.35635
