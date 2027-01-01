@@ -67,3 +67,7 @@ plain CC BY tracks that are not by a choosing-set artist, with the dataset's exa
 played on the two CC0 training kits already in use (`songs.py kits`). The songs are the
 same source as above. The eight test kits are still never heard: only the music part of
 those tracks is used. This gives more songs, and drums that do not come from a sample plug-in.
+
+**Round two was interrupted** at step 7,000 of 12,000 and not scored. It was continued from
+the saved weights for the remaining 5,000 steps (`wave12.json`), starting at the learning rate it
+had reached. The optimizer's own state was not saved, so it warmed up again.
