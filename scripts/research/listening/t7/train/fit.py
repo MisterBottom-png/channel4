@@ -5,7 +5,7 @@ torch.set_flush_denormal(True)
 sys.path.insert(0,os.path.dirname(__file__))
 from net import Net,step as grid
 from export import layers
-root,name=sys.argv[1:3];A=dict(c=[8,14,16],h=20,g=14,outs=3,steps=3000,batch=24,frames=800,lr=4e-3,bits=0,seed=1,threads=2,mix=.5,neuro=.09,empty=.08,probe=.33,pos=1.,focal=0.,init=None,zero=None,drop=.0,wd=0.,pack='pack',planes=2,rate=0.,eq=0.,skip=None,files='',calm=0.,teach='',cross=1.,slakh=0.,star=0.,perc=0.,aux=0.)
+root,name=sys.argv[1:3];A=dict(c=[8,14,16],h=20,g=14,outs=3,steps=3000,batch=24,frames=800,lr=4e-3,bits=0,seed=1,threads=2,mix=.5,neuro=.09,empty=.08,probe=.33,pos=1.,focal=0.,init=None,zero=None,drop=.0,wd=0.,pack='pack',planes=2,rate=0.,eq=0.,skip=None,files='',calm=0.,teach='',cross=1.,slakh=0.,star=0.,perc=0.,aux=0.,both=1.,kneg=1.)
 A.update(json.loads(sys.argv[3]) if len(sys.argv)>3 else {});torch.set_num_threads(A['threads']);torch.manual_seed(A['seed']);rng=np.random.default_rng(A['seed'])
 os.makedirs(root+'/runs',exist_ok=True)
 groups={'mix':[],'empty':[],'neuro':[],'probe':[],'calm':[],'slakh':[],'star':[],'perc':[]};X=[];Y=[];O=[]
@@ -56,6 +56,10 @@ for step in range(A['steps']):
     if A['cross']!=1:
         # Moments where some other drum is hit and this one is not.
         hit=F.max_pool1d((torch.cat([y,o],-1)>0).float().transpose(1,2),7,1,3).transpose(1,2);l=l*torch.where((y==0)&(hit[...,:y.shape[-1]]<.5)&(hit.sum(-1,keepdim=True)>0),A['cross'],1.)
+    if A['both']!=1 or A['kneg']!=1:
+        # A snare together with another drum, and "no kick" where another drum is hit.
+        near=F.max_pool1d((torch.cat([y,o],-1)>0).float().transpose(1,2),7,1,3).transpose(1,2);m=torch.ones_like(l)
+        m[...,1]=torch.where((y[...,1]>0)&(near[...,[0,2,3]].amax(-1)>0),A['both'],1.);m[...,0]=torch.where((y[...,0]==0)&(near[...,0]<.5)&(near[...,1:].amax(-1)>0),A['kneg'],1.);l=l*m
     if A['focal']:l=l*(t+(1-2*t)*torch.sigmoid(z)).abs()**A['focal']*2**A['focal']
     loss=(l*w).sum()/w.sum();shown=loss.item()
     if A['aux']:
