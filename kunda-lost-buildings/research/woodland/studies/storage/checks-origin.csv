@@ -1,0 +1,7 @@
+code,e,n,tiles,source
+680:KEL:004,498945.0998,6548709.9999,548498_2024,https://gsavalik.envir.ee/geoserver/eelis/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=eelis:pk_objekt_metsas&outputFormat=application/json&CQL_FILTER=kood%3D%27680%3AKEL%3A004%27
+680:KEL:003,498955,6548749.9004,548498_2024,https://gsavalik.envir.ee/geoserver/eelis/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=eelis:pk_objekt_metsas&outputFormat=application/json&CQL_FILTER=kood%3D%27680%3AKEL%3A003%27
+504:KEL:003,518503.8005,6532229.2002,532518_2024,https://gsavalik.envir.ee/geoserver/eelis/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=eelis:pk_objekt_metsas&outputFormat=application/json&CQL_FILTER=kood%3D%27504%3AKEL%3A003%27
+865:KEL:005,670012.8221,6388290.6611,388669_2023 388670_2023,https://gsavalik.envir.ee/geoserver/eelis/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=eelis:pk_objekt_metsas&outputFormat=application/json&CQL_FILTER=kood%3D%27865%3AKEL%3A005%27
+713:KEL:001,657009.00756782,6512177.02279026,512656_2022 512657_2022,https://gsavalik.envir.ee/geoserver/eelis/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=eelis:pk_objekt_metsas&outputFormat=application/json&CQL_FILTER=kood%3D%27713%3AKEL%3A001%27
+353:KEL:002,597011.0005,6612714.0997,612596_2022 612597_2022,https://gsavalik.envir.ee/geoserver/eelis/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=eelis:pk_objekt_metsas&outputFormat=application/json&CQL_FILTER=kood%3D%27353%3AKEL%3A002%27

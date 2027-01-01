@@ -1,0 +1,7 @@
+code,coverage,radius,minima,largest_response,source
+680:KEL:004,1.0,5,0,0.1685,https://gsavalik.envir.ee/geoserver/eelis/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=eelis:pk_objekt_metsas&outputFormat=application/json&CQL_FILTER=kood%3D%27680%3AKEL%3A004%27
+680:KEL:003,1.0,5,0,0.0204,https://gsavalik.envir.ee/geoserver/eelis/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=eelis:pk_objekt_metsas&outputFormat=application/json&CQL_FILTER=kood%3D%27680%3AKEL%3A003%27
+504:KEL:003,1.0,4,0,0.0281,https://gsavalik.envir.ee/geoserver/eelis/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=eelis:pk_objekt_metsas&outputFormat=application/json&CQL_FILTER=kood%3D%27504%3AKEL%3A003%27
+865:KEL:005,1.0,10,0,0.1301,https://gsavalik.envir.ee/geoserver/eelis/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=eelis:pk_objekt_metsas&outputFormat=application/json&CQL_FILTER=kood%3D%27865%3AKEL%3A005%27
+713:KEL:001,1.0,20,9,0.5904,https://gsavalik.envir.ee/geoserver/eelis/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=eelis:pk_objekt_metsas&outputFormat=application/json&CQL_FILTER=kood%3D%27713%3AKEL%3A001%27
+353:KEL:002,1.0,10,0,0.1442,https://gsavalik.envir.ee/geoserver/eelis/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=eelis:pk_objekt_metsas&outputFormat=application/json&CQL_FILTER=kood%3D%27353%3AKEL%3A002%27

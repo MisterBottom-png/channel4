@@ -1,0 +1,10 @@
+# Preserve archival checksums, including the original line endings of data tables.
+* -text
+*.npz binary
+*.npy binary
+*.geojson -text
+*.jpg binary
+*.png binary
+*.tif binary
+*.html -diff
+field-visit/rights/Soil-map-terms.txt -text -diff

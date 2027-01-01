@@ -1,0 +1,147 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Яма N3 в Кунда. Землянка или погреб?</title>
+<style>
+*{box-sizing:border-box}body{--ink:#112f37;--fern:#046457;--fi:#a73616;--ee:#125980;--muted:#425861;--line:#c7d2ca;--paper:#fbf9f1;color:var(--ink);background:var(--paper);margin:0;font:17px/1.53 system-ui,sans-serif}
+article,header div{max-width:860px;margin:auto;padding:21px clamp(14px,4vw,36px)}header{color:#fffaf0;background:var(--ink)}header div{padding-block:26px 31px}header b{display:block;color:#a6e2cc;font-size:.81rem;letter-spacing:.085em;text-transform:uppercase}h1{font-size:clamp(2rem,5.1vw,3rem);letter-spacing:-.04em;line-height:1.04;margin:.38em 0}header p{max-width:680px;margin:.7em 0 0;font-size:1.06em;line-height:1.42}a{color:var(--fern);font-weight:600;text-decoration-thickness:1px;text-underline-offset:.18em}
+h2{font-size:clamp(1.35rem,3.8vw,1.8rem);line-height:1.14;letter-spacing:-.03em;margin:1.15em 0 .58em}h3{margin:1em 0 .4em;font-size:1.15em}p{margin:.5em 0 .9em}b,h3{color:var(--fern)}.note,footer{font-size:.89em;color:var(--muted);margin:.65em 0 1em}section,footer{border-top:1px solid var(--line);margin:1.5em 0 .5em}
+summary{cursor:pointer;color:var(--fern);font-weight:700;padding:.5em 0}details{margin:.85em 0}table{border-collapse:collapse;font-size:.95em;width:100%;font-variant-numeric:tabular-nums}td,th{padding:.51em .1em;border-bottom:1px solid var(--line);text-align:right}th{color:var(--fern)}th:first-child,td:first-child{text-align:left}caption{color:var(--muted);text-align:left;font-size:.92em;margin:5px 0 8px}blockquote{margin:1em 0;border-left:.23em solid var(--fi);padding:.1em 0 .1em .82em;font-weight:600}footer{padding-top:1em;line-height:1.55}li{margin:8px 0}ul{padding-left:1.22em}
+#choose{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:9px 0}button,select{min-height:44px;background:transparent;color:var(--ink);font:inherit;font-weight:650;font-size:1rem;border:1px solid #99b4ac;border-radius:6px;cursor:pointer;padding:4px}button:hover{background:#e5eee7}button[aria-pressed=true]{color:white;background:var(--fi);border-color:var(--fi)}
+.maps{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}canvas{display:block;width:100%;height:auto}.ee{color:var(--ee)}.fi{color:var(--fi)}.maps b,.maps span{display:block;font-weight:700;line-height:1.17;margin:0 0 7px}.maps span{font-size:.83em;font-weight:500;min-height:1.25em}
+.keys,.opts{font-size:.89em;display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;margin:.6em 0}.opts{justify-content:space-between}.opts label{display:flex;align-items:center;gap:.45em;min-height:42px;cursor:pointer}input{accent-color:var(--fern)}input[type=checkbox]{width:1.25em;height:1.25em;margin:0}input[type=range]{width:100%;margin:0;cursor:pointer;height:36px}.keys i{display:inline-block;height:.88em;width:.88em;margin-right:.37em;vertical-align:baseline;border-radius:2px}.wrap{background:#eef1e8;padding:14px 17px;border-radius:7px}.wrap p:last-child{margin-bottom:0}#pinfo{font-size:.97em}#measures tr td:first-child{width:48%}#measures tr td:nth-child(2){color:var(--ee);font-weight:600}#measures tr td:last-child{color:var(--fi);font-weight:600}#plot{max-width:685px;margin:0 auto}output{display:block;text-align:center;font-weight:650;font-size:.93em;font-variant-numeric:tabular-nums}.nums{font-variant-numeric:tabular-nums}#chart[hidden],#measures[hidden]{display:none}
+@media(max-width:550px){body{font-size:16px}article{padding-top:12px}.maps{gap:7px;font-size:.95em}.maps span{min-height:2.4em}table{font-size:.87em}#choose{gap:4px}.opts{gap:4px 10px}.wrap{padding:10px 11px}.keys{gap:5px 14px}}@media print{.maps,table,.wrap,#plot{break-inside:avoid}header{color:#112f37;background:white}header b{color:#086258}#choose,.opts,input[type=range]{display:none}}
+#compare{width:100%;padding:7px 10px;background:#fffef9}.maps{grid-template-columns:repeat(2,minmax(0,1fr))}.maps canvas{margin-bottom:6px;border:1px solid #d5dad4}.maps b{font-size:clamp(.85rem,3.8vw,1.15rem)}.maps span{min-height:1em}.keys{gap:4px 12px}#axis{width:100%;background:#fffef9}.wrap{margin:1rem 0}.wrap h3{margin-top:0}.wrap a{display:inline-block;margin:.15em 0 .45em}.wrap p{margin-bottom:.55em}.status{background:#e8f0e9;padding:.8rem 1rem;margin:1.3rem 0;border-radius:.45rem}.same{color:#154b42}.note a{font-size:inherit}img{width:100%;height:auto;display:block;margin:1em auto}.mini{font-size:.92em;line-height:1.37}.legend{font-size:.94rem;margin-bottom:.3em;display:block}.keys span{white-space:nowrap}td,th{line-height:1.31}h2:first-child{margin-top:14px}.mapimage{margin-top:16px}
+@media(max-width:425px){#measures tr td:first-child{width:43%}.maps b{letter-spacing:-.03em}.maps span{font-size:.82rem}th,td{font-size:.91rem}#plot{margin-top:.5em}th{font-size:.84rem}.wide{font-size:.81rem}#read{min-height:2.4em;font-size:.86em}.keys{font-size:.79rem}.wrap{padding:.75em}td{padding:9px 0}.name{white-space:normal}}
+</style></head>
+<body><header><div><b>Кунда &nbsp; / &nbsp; Оякюла &nbsp; · &nbsp; Яма N3</b><h1>Землянка или погреб?</h1><p>Ближайший аналог по форме и валу — землянка № 5 в Скогбю. У картофельных ям тоже бывает спуск с одной стороны. Главное отличие N3 проявляется на остальных сторонах.</p></div></header>
+<article>
+<h2>Сравни рельеф</h2>
+<label class="legend" for="compare">Объект справа</label>
+<select id="compare"></select>
+<div class="opts"><label>Съёмка N3 <select id="when"><option value="N2021">2021</option><option value="N2019">2019</option></select></label><label><input id="dots" type="checkbox">Точки скана</label></div>
+<div class="maps">
+<div><b class="ee">Кунда · N3</b><canvas id="est" width="600" height="600" aria-label="План рельефа N3"></canvas><span class="ee" id="eleg"></span></div>
+<div><b class="fi" id="fhead">Скогбю</b><canvas id="fin" width="600" height="600" aria-label="Рельеф второго объекта"></canvas><span class="fi" id="fleg"></span></div>
+</div>
+<div class="keys"><span><i style="background:#1d7391"></i>Яма</span><span><i style="background:#c08248"></i>Возвышение</span><span><i style="background:#142f37;height:3px"></i>Контур −20 см</span></div>
+<p class="note">Каждый план охватывает 18 × 18 м. Вниз обращена низкая сторона выемки. Углы отсчитаны от севера координатной сетки.</p>
+<div id="chart"><h2>Разрез через край</h2><label for="axis" class="legend">Профиль на обоих планах</label><select id="axis"><option value="0">Вниз · через низкую сторону</option><option value="1">Влево · поперёк</option><option value="2">Вверх · к противоположному краю</option><option value="3">Вправо · поперёк</option></select>
+<p class="note">Двигай ползунок. Цветные точки на планах и графике показывают одно расстояние от центра. Ноль — уровень земли.</p>
+<canvas id="plot" width="1024" height="495" aria-label="Два профиля от центра выемки к отмеченной стороне"></canvas>
+<input type="range" min="0" max="90" value="50" step="1" id="d" aria-label="Расстояние от центра в десятых долях метра"><output for="d" id="read"></output>
+</div>
+<div class="wrap"><h3 id="fieldTitle"></h3><p id="field"></p><a id="reg"></a><p id="pinfo"></p></div>
+<div id="measures"><h2>Промеры по лазерным сканам</h2>
+<table><thead><tr><th>Показатель</th><th class="ee">N3</th><th class="fi" id="other"></th></tr></thead><tbody id="metrics"></tbody></table>
+<p class="note">Границу выемки провёл на 20 см ниже местного уровня земли. Высота гребня — медиана максимальной высоты по 360 направлениям от центра дна до 8,5 м. Перепад показывает, насколько низкая сторона ниже этой медианы. Площадь включает откосы и возможный спуск.</p></div>
+<section><h2>Что отличает N3</h2>
+<p><b>Край.</b> По данным 2021 года, в 91% направлений от центра N3 поверхность поднимается хотя бы на 30 см над местным уровнем земли. В 2019 году получилось 92%. У Скогбю № 5 это 75%, у Ярвекюла № 1 — 31%, у Сиконумми № 1 — 21%. Процент описывает охват возвышениями. На холмах в него могут попадать естественные склоны.</p>
+<p><b>Спуск.</b> Низкая сторона N3 в обеих съёмках совпадает с точностью до градуса, 201–202°, юг-юго-запад. Примерно в 4,5 м от центра поперечная ширина ложбины на половине перепада около 1,4 м. Это ширина сохранившейся ложбины. Размер двери неизвестен. Через 5 м от центра поверхность уже выходит к уровню земли. Длинного подхода, как у № 11 в Скогбю, здесь не видно.</p>
+<p>У Ярвекюла № 1 при изменении области, по которой считаем окружающий уровень земли, минимум перемещается с 2° на 219°. У N3 остаётся на 201° в 2021 году. Даже у обследованных землянок Скогбю нижний край совпал с известным направлением двери только в четырёх случаях из шести, для которых можно выделить выемку.</p>
+<p><b>Контур.</b> Между 45 и 75% глубины у N3 прослеживаются сравнительно прямые стороны и скруглённые углы. У Ярвекюла № 1 и Сиконумми № 1 на этих уровнях лучше подходит овал. Такой же результат даёт и более редкий скан Скогбю № 5, хотя при осмотре там описана прямоугольная камера. Восстанавливать план стен по одному скану рискованно.</p>
+<p><b>Твои фото 9–10.</b> Просвет у края и маленькая ель согласуются с одним местом. Связь именно с N3 пока предположительная. Плоское дно, ровные стенки и один спуск примерно к тропе у нескольких ям известны с твоих слов. На фото травой и кустами закрыта большая часть дна. Пни со спилами подтверждают рубку, датировать ими сооружение нельзя.</p>
+</section>
+<section>
+<h2>Что известно о картофельных ямах</h2>
+<p><b>Эстония.</b> В <a href="{{797:KEL:001}}">Ярвекюла</a> крестьяне из Обрику хранили картофель в лесу. В <a href="{{531:KEL:007}}">Хиндасте</a> четыре крупных хранилища были облицованы камнем и достигали почти 2 м глубины. В <a href="https://www.visithaapsalu.com/rannarootsi/kolgumae-kartuliaugud/">Кылгумяэ</a> использовали солому, жерди, песок и землю. У <a href="{{865:KEL:005}}">Скоуди</a> упоминается маленькая дверь. В <a href="{{192:KEL:002}}">Ууэ-Каристе</a> у двух погребов входы со стороны озера и отдельные отверстия в потолке для засыпки картофеля.</p>
+<p><b>Финляндия.</b> В <a href="https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000013264">Сиконумми</a> назначение участка установлено со слов местного исследователя. <a href="https://www.kyppi.fi/palveluikkuna/raportti/read/asp/hae_liite.aspx?id=211375&amp;kansio_id=543&amp;ttyyppi=pdf#page=68">На фото 46 отчёта 2008 года</a> показаны остатки одной картофельной ямы. Её точное соответствие одному из 33 углублений не установлено. На хуторе <a href="https://puumala.fi/wp-content/uploads/Liehtalan-historiaa.pdf#page=3">Лиехтала</a> яму на зиму накрывали досками и соломой. При реставрации в 2010 году обновили внутренний деревянный каркас. Поэтому и обработанное дерево само по себе мало скажет о военном назначении.</p>
+<p class="status"><b>Разные типы хранилищ.</b> Небольшую яму, которую накрывали сверху, легко отличить от N3 по масштабу. Труднее отличить большой погреб, куда регулярно заходили. У него тоже могли быть ровное дно, дверь и обвалованная крыша. В доступной выборке мало таких надёжно привязанных обрушившихся погребов.</p>
+<details><summary>Как проверены отдельные ямы и записи</summary>
+<p>В деревне Kuijõe два круглых каменных хранилища Аннийюри нанесены по отдельности. Одна <a href="{{680:KEL:003}}">яма частично закрыта известняковой плитой</a>, у <a href="{{680:KEL:004}}">другой</a> также отмечена облицовка. В пределах 5 м от каждой отметки съёмка 2024 года не дала изолированного минимума с откликом от 22 см. Причиной может быть сохранность покрытия или положение метки. Не стал произвольно выбирать более далёкие ямы.</p>
+<p>Дополнительно проверены <a href="{{504:KEL:003}}">Ванамарди</a>, <a href="{{865:KEL:005}}">Скоуди</a>, <a href="{{353:KEL:002}}">Вийнисту</a> и <a href="{{713:KEL:001}}">Калливере</a>. В Калливере в пределах 20 м выделилось девять локальных минимумов, а в записи указаны два хранилища. Без привязки их нельзя уверенно выбрать из девяти. Соседний с Сиконумми участок <a href="https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000013260">Пелто-Хеммола</a> исключён из основной выборки, там хранение картофеля только предполагается.</p></details>
+</section>
+<section><h2>Выдерживает ли вывод проверку?</h2>
+<p>Для общего сравнения я взял более редкие сканы N3 за 2018 и 2022 годы и сетку 0,5 м. Сравнил поверхность в радиусе 8 м, поворачивая планы с шагом 5° без изменения горизонтального размера. Коэффициент сходства от −1 до 1 показывает, совпадают ли подъёмы и понижения. Он может быть высоким у двух ям разной глубины.</p>
+<table class="mini"><caption>Медиана сходства с N3 по годам съёмки Кунда</caption><thead><tr><th>Группа</th><th>Точек</th><th>2018</th><th>2022</th></tr></thead><tbody>
+<tr><td>Скогбю</td><td>7</td><td>0,870</td><td>0,855</td></tr>
+<tr><td>Хранение, Эстония</td><td>63</td><td>0,291</td><td>0,291</td></tr>
+<tr><td>Сиконумми</td><td>33</td><td>0,338</td><td>0,328</td></tr>
+</tbody></table>
+<p class="note">Здесь у Скогбю учтены все семь отметок, включая № 6 со слабым сигналом. Участки хранения подтверждены в реестрах. Найденные лазером минимумы могут включать соседние ямы, природные неровности и детали одной большой выемки. Порядковые номера хранилищ введены здесь для сравнения.</p>
+<p>Восемь участков Эстонии представлены неравномерно. Если взять по одной медиане от каждого участка, общая медиана для 2022 года вырастает с 0,29 до 0,41. Разница со Скогбю сохраняется. Если убрать общую чашеобразную форму и сравнить только неравномерности по окружности при том же повороте, различия сокращаются до 0,39 для Скогбю, 0,30 для Эстонии и 0,28 для Сиконумми.</p>
+<h3>Где хозяйственные ямы особенно похожи</h3>
+<p>У Лауга № 2 сходство с N3 достигает 0,87, а у Сиконумми № 3 — 0,83. У Скогбю № 5 оно составляет 0,95. В Лауга площадь на карте локального рельефа почти совпала с N3. Но при измерении от поверхности земли глубина всего 0,43 м. В Сиконумми № 3 контур на −20 см уходит за радиус 9 м. Надёжно отделить его от соседнего понижения не удалось. В обоих случаях по ослаблению гребня и уклона выделились три сектора.</p>
+<p>Один пологий сектор, как у N3, обнаружился у 13 из 43 пригодных для такой проверки углублений Эстонии и 7 из 30 в Сиконумми. В Скогбю — у 6 из 7 отметок. Это результат расчёта на сглаженном рельефе. Число настоящих дверей из него не следует.</p>
+<details><summary>Два метода и влияние плотности точек</summary>
+<p>В первом методе из сглаженной поверхности вычитается местный фон. Стандартные отклонения двух фильтров составляют 0,5 и 4 м. На 35% локальной глубины площади N3 и Лауга № 2 составили 30,5 и 30,75 м². У Сиконумми № 3 даже после удаления кругового профиля сходство 0,55, немного выше, чем 0,53 у Скогбю № 5. По асимметрии единственного победителя нет.</p>
+<p>Во втором методе строится наклонная плоскость по окружающему кольцу радиусом 9–15 м. Глубина измерена по пятому процентилю высот внутри контура −20 см. Изолированные контуры площадью от 1 м² в пределах радиуса 9 м удалось измерить для 32 эстонских и 19 финских понижений на участках хранения и для шести землянок. Для этих объектов поворот определён только низкой стороной. Именно их размеры показаны в интерактивном сравнении. Даже у естественной впадины есть самая низкая сторона.</p>
+<p>Проредил модель N3 по расположению точек других съёмок. Для каждого примера использовал два года и 36 углов поворота. При плотности как в Ярвекюла № 1 медианная высота гребня N3 осталась 0,62 м, глубина 1,55 м. При плотности Сиконумми № 1 — 0,58 и 1,50 м. В отдельных случаях редкие точки сильно искажают направление спуска. Тест учитывает интервалы между точками, но не ошибки классификации земли под растительностью.</p>
+</details>
+</section>
+<section><h2>Погреб, который могли построить военные</h2>
+<p>В Ульясте, примерно в 23 км от N3, в 2009 году внесли в реестр <a href="{{702:KEL:001}}">Keldrimägi, 702:KEL:001</a>. В описании отмечен погреб в холме, устьем к югу. По рассказу местного жителя, во время Второй мировой немецкие военные устроили там большой картофельный погреб. Это свидетельство записано в разделе преданий. Военного документа о постройке в карточке нет.</p>
+<img class="mapimage" src="data:image/png;base64,SECOND_IMAGE" alt="На плане севером вверх компактная N3 и длинное углубление в холме в Ульясте с поворотом на южном конце">
+<p>На скане видна продолговатая выемка с изгибом у южного конца. Она ориентирована примерно на юго-восток. При изменении уровня среза с 35 до 55% локальной глубины отношение длины к ширине в Ульясте остаётся в пределах 3,76–4,05, у N3 — около 1,2. На гребне холма трудно восстановить прежнюю поверхность. Здесь сравниваю только пропорции следа, включая вероятный подход.</p>
+<blockquote>У N3 компактная выемка и высокий вал почти со всех сторон. В этом она ближе к земляному укрытию в Скогбю. Устройство крупного хозяйственного погреба остаётся возможным. Даже если погреб был военным, он мог служить для хранения продовольствия.</blockquote>
+</section>
+<footer><h3>Источники и пределы вывода</h3>
+<p>Эстонский реестр наследия EELIS. Открытые записи ведут к исходным данным в формате GeoJSON.</p>
+<p><a href="{{879:KEL:003}}">Лауга</a> · <a href="{{531:KEL:007}}">Хиндасте</a> · <a href="{{353:KEL:004}}">Мустаметса</a> · <a href="{{887:KEL:002}}">Магасимаа</a> · <a href="{{879:KEL:007}}">Нохипало</a> · <a href="{{797:KEL:001}}">Ярвекюла</a> · <a href="{{531:KEL:004}}">Кылгумяэ</a> · <a href="{{934:KEL:002}}">Сесники</a>.</p>
+<p>Финляндия. <a href="https://www.kyppi.fi/palveluikkuna/raportti/read/asp/hae_liite.aspx?id=211375&amp;kansio_id=543&amp;ttyyppi=pdf#page=67">Tapani Rostedt, 2008, стр. 67–68</a>. <a href="https://www.kyppi.fi/palveluikkuna/mjhanke/read/asp/r_hanke_det.aspx?HANKE_ID=12211">Повторное обследование Скогбю, 2018</a>. <a href="https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000031357">Korsu 5</a>. Укрепление относилось к линии обороны у Ханко 1940–1941 годов. Дата и строители N3 неизвестны.</p>
+<p>Лазерные данные <a href="https://geoportaal.maaruum.ee/index.php?lang_id=1&amp;plugin_act=otsing&amp;kaardiruut=598640&amp;andmetyyp=lidar_laz_tava&amp;page_id=614">Maa- ja Ruumiamet</a> и <a href="https://www.nic.funet.fi/index/geodata/mml/laserkeilaus/2008_latest/">National Land Survey of Finland / CSC, 2008 и 2011</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Выделены фрагменты поверхности, рассчитаны профили и повёрнуты планы. <a href="https://github.com/MisterBottom-png/channel4/tree/dfd6cf13fdf039cd2e4bd4ceab5cfd534bc2b670/kunda-lost-buildings/research/woodland/investigation">Исходные исследования Кунда</a>.</p></footer></article>
+<script type="application/json" id="data">DATAHERE</script>
+<script>
+const $=id=>document.getElementById(id), db=JSON.parse($('data').textContent),fmt=(x,n=1)=>(Math.abs(x)<0.5*10**(-n)?0:Number(x)).toFixed(n).replace('.',',').replace('-','−');
+const southern='#135985',northern='#aa3b18';
+const select=$('compare');
+for (const [k,v] of Object.entries(db)) if (v.info) select.add(new Option(v.info[0], k));
+const palette=[[0,9,57,85],[.31,36,125,151],[.52,140,195,203],[.606,242,239,216],[.616,246,239,213],[.758,223,181,125],[.89,179,105,50],[1,134,66,34]];
+function color(x){let t=Math.max(0,Math.min(1,(x+1.8)/2.95)),j=1;while(palette[j][0]<t&&j<7)j++;let l=palette[j-1],r=palette[j],m=(t-l[0])/(r[0]-l[0]);return [1,2,3].map(i=>Math.round(l[i]+(r[i]-l[i])*m))}
+function terrain(k){
+ const a=db[k],dots=$('dots').checked,ck='render'+dots;if(a[ck])return a[ck];
+ const g=Uint8Array.from(atob(a.grid),c=>c.charCodeAt(0)),size=600,s=size/18, off=document.createElement('canvas');off.width=off.height=size;
+ const c=off.getContext('2d'),out=c.createImageData(600,600);
+ const lut=Array.from({length:256},(_,i)=>color(i/80-1.9));
+ for(let j=0;j<size;j++)for(let i=0;i<size;i++){
+  const y=j*.3,x=i*.3,iy=Math.floor(y),ix=Math.floor(x),u=x-ix,v=y-iy,o=iy*181+ix;
+  const raw=(1-v)*((1-u)*g[o]+u*g[o+1])+v*((1-u)*g[o+181]+u*g[o+182]),col=lut[Math.round(raw)],pos=4*(j*600+i);
+  out.data[pos]=col[0];out.data[pos+1]=col[1];out.data[pos+2]=col[2];out.data[pos+3]=255;
+ }
+ c.putImageData(out,0,0);
+ for(const lev of [-.2,.2,-.8]){
+  const h=(lev+1.9)*80+.001;c.strokeStyle=lev===-.2?'#12333f':lev===.2?'#884d24a8':'#12333f77';c.lineWidth=lev===-.2?2.9:1.55;c.beginPath();
+  for(let j=0;j<180;j++)for(let i=0;i<180;i++){
+   const k=j*181+i,ns=[g[k],g[k+1],g[k+182],g[k+181]],xo=[i,i+1,i+1,i],yo=[j,j,j+1,j+1],p=[];
+   for(let a=0;a<4;a++){let b=(a+1)%4;if((ns[a]<h)!=(ns[b]<h)){
+    let m=(h-ns[a])/(ns[b]-ns[a]);p.push([(xo[a]+m*(xo[b]-xo[a]))/.3,(yo[a]+m*(yo[b]-yo[a]))/.3]);
+   }}
+   if(p.length>1){c.moveTo(...p[0]);c.lineTo(...p[1]);if(p.length>3){c.moveTo(...p[2]);c.lineTo(...p[3])}}
+  }c.stroke();
+ }
+ if(dots)for(const [x,y] of a.points){c.beginPath();c.arc(300+x*s,300+y*s,a.density<2?3.45:1.75,0,2*Math.PI);c.fillStyle='#132230c2';c.fill();if(a.density<2){c.strokeStyle='#fffef2';c.lineWidth=1.5;c.stroke()}}
+ c.fillStyle='#fffdf1df';c.fillRect(12,11,201,65);c.fillStyle='#12333f';c.fillRect(28,60,s*5,5);c.textAlign='center';c.font='bold 34px system-ui';c.fillText('5 м',111,49);
+ a[ck]=off;return off
+}
+function showCanvas(id,key,d,col){
+ const c=$(id).getContext('2d'),s=600/18;c.drawImage(terrain(key),0,0);
+ c.save();c.translate(300,300);c.rotate(Number($('axis').value)*Math.PI/2);
+ c.beginPath();c.moveTo(0,0);c.lineTo(0,300);c.lineWidth=7;c.strokeStyle='#fffef7';c.stroke();c.setLineDash([11,6]);c.lineWidth=4;c.strokeStyle=col;c.stroke();c.setLineDash([]);c.beginPath();c.arc(0,d*s/10,13,0,Math.PI*2);c.fillStyle=col;c.fill();c.strokeStyle='white';c.lineWidth=4;c.stroke();c.restore();
+}
+function graph(){
+ const nkey=$('when').value, fkey=select.value,n=db[nkey],f=db[fkey],j=+$('d').value;
+ const sector=+$('axis').value;
+ n.profile=n.section[sector];f.profile=f.section[sector];
+ showCanvas('est',nkey,j,southern);showCanvas('fin',fkey,j,northern);
+ const c=$('plot').getContext('2d');c.clearRect(0,0,1024,495);
+ const X=i=>130+9.4*i,Y=a=>roundfactor(a);
+ const upper=Math.max(1.15,...n.profile,...f.profile)+.04,lower=Math.min(-1.75,...n.profile,...f.profile)-.04;
+ const roundfactor=a=>24+397*(upper-a)/(upper-lower);
+ c.font='32px system-ui';c.fillStyle='#3c575f';c.lineWidth=2;c.textAlign='center';
+ for(let i=0;i<=9;i++){c.beginPath();c.moveTo(X(i*10),24);c.lineTo(X(i*10),421);c.strokeStyle='#dae0d8';c.stroke();c.fillText(i===9?'9 м':String(i),X(i*10),469)}
+ c.textAlign='right';
+ for(let m of [-1.5,-1,-.5,0,.5,1]){c.beginPath();c.moveTo(130,Y(m));c.lineTo(976,Y(m));c.strokeStyle=m===0?'#364c54':'#c3d1c9';c.lineWidth=m===0?3:2;c.stroke();c.fillText((m===0?'0':fmt(m))+(m===-1.5?' м':''),111,Y(m)+10)}
+ c.beginPath();c.moveTo(X(j),24);c.lineTo(X(j),421);c.strokeStyle='#3c575f';c.setLineDash([8,5]);c.stroke();c.setLineDash([]);
+ for(const [a,col] of [[f.profile,northern],[n.profile,southern]]){c.beginPath();a.forEach((y,i)=>i===0?c.moveTo(X(i),Y(y)):c.lineTo(X(i),Y(y)));c.strokeStyle=col;c.lineWidth=7;c.stroke();c.beginPath();c.arc(X(j),Y(a[j]),12,0,Math.PI*2);c.fillStyle=col;c.fill();c.lineWidth=3;c.strokeStyle='#fff';c.stroke()}
+ $('read').innerHTML=fmt(j/10)+' м &nbsp; <span class="ee">N3 &nbsp;'+fmt(n.profile[j],2)+' м</span> &nbsp; <span class="fi">'+f.info[0]+' &nbsp;'+fmt(f.profile[j],2)+' м</span>'
+}
+function update(){
+ const left=db[$('when').value],right=db[select.value],i=right.info;
+ $('fhead').textContent=i[0];$('other').textContent=i[0];$('eleg').textContent='Минимум '+left.ang+'°';$('fleg').textContent='Минимум '+right.ang+'°';
+ $('fieldTitle').textContent=i[1];$('field').textContent=i[2];$('reg').textContent='Запись '+right.id;$('reg').href=right.url;$('pinfo').textContent=i[3];
+ $('metrics').innerHTML=[['Площадь','cut_area',' м²',1],['Глубина','depth',' м',2],['Гребень','med_m',' м',2],['Низкая сторона','low_m',' м',2],['Перепад','contrast',' м',2],['Охват от +30 см','arc','%',0],['Точек на м²','density','',2]].map(([name,k,s,n])=>'<tr><td>'+name+'</td><td>'+fmt(left[k],n)+s+'</td><td>'+fmt(right[k],n)+s+'</td></tr>').join('');
+ graph();
+}
+for (const e of ['compare','when','dots']) $(e).addEventListener('change',update);
+$('axis').addEventListener('change',graph);$('d').addEventListener('input',graph);
+update()
+</script></body></html>

@@ -1,0 +1,10 @@
+key,year,tile,EPSG,E,N,survey_object_2017,register,direction,doorway_m,field_size_m,field_bank_m,field_depth_m,trench_length_m,url
+N2019,2019,598640,3301,640389.5,6598362.5,,,,,,,,,https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598640&andmetyyp=lidar_laz_tava&page_id=614
+N2021,2021,598640,3301,640389.5,6598362.5,,,,,,,,,https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=598640&andmetyyp=lidar_laz_tava&page_id=614
+K1,2011,K3443D1,3067,292895.0,6649066.0,6,1000031353,N,1.5,4x6,0.8,3,,https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000031353
+K2,2011,K3443D1,3067,292862.0,6649049.0,7,1000031354,NE,1.0,diameter 6,0.7,1.5,,https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000031354
+K3,2011,K3443D1,3067,292889.0,6649038.0,8,1000031355,E,1.8,3x5,0.8,2.5,,https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000031355
+K4,2011,K3443D1,3067,292942.0,6649032.0,9,1000031356,N,1.0,diameter 8,0.5,2,,https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000031356
+K5,2011,K3443D1,3067,292938.0,6649005.0,10,1000031357,NE,1.0,4x5,0.7,2,,https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000031357
+K6,2011,K3443D1,3067,292555.0,6648322.0,18,1000031366,NW,0.8,4x5,0.2,,5,https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000031366
+K11,2011,K3443D1,3067,292402.0,6648297.0,24,1000031371,NE,1.0,7x7,low,3,4,https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000031371

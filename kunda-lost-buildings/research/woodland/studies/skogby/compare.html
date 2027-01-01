@@ -1,0 +1,139 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N3 у Кунда и семь землянок Скогбю</title>
+<style>
+*{box-sizing:border-box}body{--ink:#112f37;--fern:#046457;--fi:#a73616;--ee:#125980;--muted:#425861;--line:#c7d2ca;--paper:#fbf9f1;color:var(--ink);background:var(--paper);margin:0;font:17px/1.53 system-ui,sans-serif}
+article,header div{max-width:860px;margin:auto;padding:21px clamp(14px,4vw,36px)}header{color:#fffaf0;background:var(--ink)}header div{padding-block:26px 31px}header b{display:block;color:#a6e2cc;font-size:.81rem;letter-spacing:.085em;text-transform:uppercase}h1{font-size:clamp(2rem,5.1vw,3rem);letter-spacing:-.04em;line-height:1.04;margin:.38em 0}header p{max-width:680px;margin:.7em 0 0;font-size:1.06em;line-height:1.42}a{color:var(--fern);font-weight:600;text-decoration-thickness:1px;text-underline-offset:.18em}
+h2{font-size:clamp(1.35rem,3.8vw,1.8rem);line-height:1.14;letter-spacing:-.03em;margin:1.15em 0 .58em}h3{margin:1em 0 .4em;font-size:1.15em}p{margin:.5em 0 .9em}b,h3{color:var(--fern)}.note,footer{font-size:.89em;color:var(--muted);margin:.65em 0 1em}section,footer{border-top:1px solid var(--line);margin:1.5em 0 .5em}
+summary{cursor:pointer;color:var(--fern);font-weight:700;padding:.5em 0}details{margin:.85em 0}table{border-collapse:collapse;font-size:.95em;width:100%;font-variant-numeric:tabular-nums}td,th{padding:.51em .1em;border-bottom:1px solid var(--line);text-align:right}th{color:var(--fern)}th:first-child,td:first-child{text-align:left}caption{color:var(--muted);text-align:left;font-size:.92em;margin:5px 0 8px}blockquote{margin:1em 0;border-left:.23em solid var(--fi);padding:.1em 0 .1em .82em;font-weight:600}footer{padding-top:1em;line-height:1.55}li{margin:8px 0}ul{padding-left:1.22em}
+#choose{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:9px 0}button,select{min-height:44px;background:transparent;color:var(--ink);font:inherit;font-weight:650;font-size:1rem;border:1px solid #99b4ac;border-radius:6px;cursor:pointer;padding:4px}button:hover{background:#e5eee7}button[aria-pressed=true]{color:white;background:var(--fi);border-color:var(--fi)}
+.maps{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}canvas{display:block;width:100%;height:auto}.ee{color:var(--ee)}.fi{color:var(--fi)}.maps b,.maps span{display:block;font-weight:700;line-height:1.17;margin:0 0 7px}.maps span{font-size:.83em;font-weight:500;min-height:1.25em}
+.keys,.opts{font-size:.89em;display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;margin:.6em 0}.opts{justify-content:space-between}.opts label{display:flex;align-items:center;gap:.45em;min-height:42px;cursor:pointer}input{accent-color:var(--fern)}input[type=checkbox]{width:1.25em;height:1.25em;margin:0}input[type=range]{width:100%;margin:0;cursor:pointer;height:36px}.keys i{display:inline-block;height:.88em;width:.88em;margin-right:.37em;vertical-align:baseline;border-radius:2px}.wrap{background:#eef1e8;padding:14px 17px;border-radius:7px}.wrap p:last-child{margin-bottom:0}#pinfo{font-size:.97em}#measures tr td:first-child{width:48%}#measures tr td:nth-child(2){color:var(--ee);font-weight:600}#measures tr td:last-child{color:var(--fi);font-weight:600}#plot{max-width:685px;margin:0 auto}output{display:block;text-align:center;font-weight:650;font-size:.93em;font-variant-numeric:tabular-nums}.nums{font-variant-numeric:tabular-nums}#chart[hidden],#measures[hidden]{display:none}
+@media(max-width:550px){body{font-size:16px}article{padding-top:12px}.maps{gap:7px;font-size:.95em}.maps span{min-height:2.4em}table{font-size:.87em}#choose{gap:4px}.opts{gap:4px 10px}.wrap{padding:10px 11px}.keys{gap:5px 14px}}@media print{.maps,table,.wrap,#plot{break-inside:avoid}header{color:#112f37;background:white}header b{color:#086258}#choose,.opts,input[type=range]{display:none}}
+</style></head>
+<body><header><div><b>Кунда &nbsp; / &nbsp; Оякюла &nbsp; · &nbsp; Кадры 9–10</b><h1>N3 и землянки Скогбю</h1><p>Ближе всего по сочетанию формы, площади и положения прохода оказалась землянка № 5. У N3 подход короче, а гребень вала выше. Фотографии пока привязаны к N3 предположительно.</p></div></header>
+<article>
+<strong>Выбери землянку Скогбю</strong>
+<div id="choose" role="group" aria-label="Номер по реестру Финляндии"></div>
+<div class="opts"><label>Съёмка N3 <select id="when"><option value="N2021">2021</option><option value="N2019">2019</option></select></label><label><input id="dots" type="checkbox">Точки скана</label></div>
+<div class="maps">
+<div><b class="ee">Кунда · N3</b><canvas id="est" width="600" height="600" aria-label="План рельефа N3"></canvas><span class="ee" id="eleg"></span></div>
+<div><b class="fi" id="fhead">Скогбю</b><canvas id="fin" width="600" height="600" aria-label="Рельеф выбранной землянки"></canvas><span class="fi" id="fleg"></span></div>
+</div>
+<div class="keys"><span><i style="background:#1d7391"></i>Яма</span><span><i style="background:#c08248"></i>Вал</span><span><i style="background:#142f37;height:3px"></i>Контур −20 см</span></div>
+<p class="note">Оба квадрата по 18 × 18 м. Планы повёрнуты. Слева вниз направлен спуск N3, справа внизу расположена сторона входа по финскому реестру. На финских планах точек земли значительно меньше. Рельеф между точками рассчитан по соседним высотам.</p>
+<div class="wrap" aria-live="polite">
+<strong class="fi" id="fieldTitle"></strong><p id="field"></p>
+<a id="reg">Открыть запись реестра</a><p id="pinfo"></p>
+</div>
+<div id="measures">
+<h2>Что показывает лазерная съёмка</h2>
+<table><thead><tr><th>Измерение</th><th class="ee">N3</th><th class="fi" id="other"></th></tr></thead><tbody id="metrics"></tbody></table>
+<p class="note">Финские сканы относятся к 2011 году. Глубина от продолжения окружающей поверхности исключает высоту вала. Площадь на 20 см ниже неё захватывает часть спуска. Медиана высоты гребня по кругу описывает обычную высоту вала. Вход и самое низкое место могут находиться на разных сторонах.</p></div>
+<div id="chart"><h2>Профиль от центра до внешней стороны вала</h2><p class="note">Передвигай ползунок. На графике и планах отмечено одно и то же расстояние от центра каждой ямы по направлению вниз на плане.</p>
+<canvas id="plot" width="1024" height="495" aria-label="Два профиля от центра выемки к отмеченной стороне"></canvas>
+<input type="range" min="0" max="90" value="50" step="1" id="d" aria-label="Расстояние от центра в десятых долях метра"><output for="d" id="read"></output>
+<p class="note">Ноль по высоте соответствует окружающей земле. Положительные значения означают подъём над ней. Линия к финскому входу проведена по центру указанной в реестре стороны света. Ход мог изгибаться.</p></div>
+<section><h2>Как устроена яма N3</h2>
+<p><b>Форма.</b> На кадрах 9 и 10 совпадают ель в углублении, пни и тонкая наклонная ветка. На переднем плане виден просвет между бровками. Кусты скрывают дно. Ровные стенки и дно описаны посетителем для группы ям. К конкретному кадру это наблюдение не привязано.</p>
+<p>На сканах у N3 видны прямые участки стенок и скруглённые углы. На четырёх уровнях глубины я подобрал контур по одному году и проверил на другом. Среднее отклонение у скруглённого прямоугольника было около 11 см, у эллипса около 20 см. Это описание сохранившейся выемки.</p>
+<p><b>Возможный вход.</b> В 2019 и 2021 годах высота гребня опускается примерно на полметра относительно обычного уровня вала с одной стороны, на юге-юго-западе. На расстоянии 4,5 м от центра ширина углубления по половине перепада до более низкого из двух бортов около 1,4 м в обеих съёмках. Если немного повернуть сечение, от 196° до 206°, ширина в этом месте меняется от 1,3 до 1,8 м. Первоначальную ширину двери по этому измерению восстановить нельзя.</p>
+<p>На расстоянии около 5 м от центра по оси спуска поверхность выходит к уровню местности. К 6 м она поднимается ещё на 14–16 см. Узкая траншея, непрерывно уходящая за вал, по этой линии не прослеживается. Примерно в 16 м от центра проходит современная тропа. Направление к ней отличается от направления спуска примерно на 15°.</p>
+<p><b>Валы.</b> От окружающей земли до обычного гребня N3 около 0,68 м. На отдельных участках вал поднимается примерно до метра. По двум осям поперечник вместе с валом около 16 м. В первом отчёте 2017 года у нынешней землянки № 5 внешний диаметр тоже оценивали в 16 м. В 2018 году у неё описали прямоугольную выемку 4 × 5 м внутри вала. Эти разные размеры показывают, почему по диаметру вала нельзя определять размер помещения.</p>
+</section>
+<section>
+<h2>Проверка по семи известным входам</h2>
+<p>В 2018 году финские исследователи повторно обследовали часть укреплений линии Харпарског, построенных в 1940–1941 годах. В реестре у семи землянок из этой выборки указаны сторона входа и ширина проёма. Здесь используются номера <i>Skogby Korsu</i> из реестра. Старый номер нужен для поиска фотографий в первом отчёте.</p>
+<table class="nums"><thead><tr><th>Реестр</th><th>Вход</th><th>Низ вала</th><th>Отчёт 2017</th></tr></thead><tbody id="control"></tbody></table>
+<p class="note">Нажми номер в первом столбце, чтобы открыть запись археологов. Номер в последнем столбце ведёт к странице с полевой фотографией. Ссылки открываются через интернет.</p>
+<p>У № 1, 4, 5 и 11 нижняя точка попала в указанный сектор шириной 45°. У № 2 и 3 — в другую сторону. У № 6 рельеф по выбранному критерию не удалось выделить, хотя при осмотре там нашли бревенчатые стены. При расчёте по исходным высотам без поправки на общий уклон совпали только № 5 и 11. Направление у N3 осталось прежним.</p>
+<p><b>Самое полезное отличие.</b> У № 6 и 11 задокументированы траншеи к входу длиной 5 и 4 м соответственно. У № 1–5 известны проёмы, но отдельные длинные подходы в кратких записях не описаны. Отсутствие такой траншеи у N3 само по себе не исключает землянку.</p>
+<blockquote>У N3 есть признаки целенаправленной выемки грунта с удобным доступом с одной стороны. Землянка без длинного хода остаётся правдоподобной версией. Подобный доступ мог быть и у погреба. Дата, строители и назначение неизвестны.</blockquote>
+</section>
+<details><summary>Насколько близок именно № 5</summary>
+<p>При совмещении нижней части вала N3 с указанной в реестре стороной входа № 5 корреляция высот в радиусе 8 м получилась около 0,91. Размеры не растягивались. После вычитания среднего профиля по кругу на каждом радиусе сходство отдельных выступов, углов и выемок осталось умеренным, около 0,39. Это лучший результат среди шести доступных сравнений по этому правилу. У № 11 он составил около 0,34.</p>
+<p>У N3 на глубине 20 см самая низкая часть вала смещена относительно длинной оси охватывающего прямоугольника на 24°, у № 5 примерно на 25°. На более глубоких уровнях совпадение осей нарушается. Смена направления сечения тоже влияет на результаты.</p>
+<p>Сходство площадей зависит от глубины среза. На глубине 20 см получилось 41,8 и 42,1 м², на 40 см уже 37,0 и 30,7 м² соответственно. Во втором случае различие заметно. На скане часть подхода у № 5 длиннее, а нижняя часть выемки меньше. По полному рельефу № 4 даёт почти такой же результат, как № 5. Если изменить угол совмещения даже в пределах известного сектора входа, порядок сходства меняется. Коэффициенты сходства не выражают вероятность военного происхождения.</p></details>
+<details><summary>Плотность сканов и проверка устойчивости</summary>
+<p>В радиусе 6 м от расчётного центра N3 насчитывается 1821 точка земли за 2021 год. У № 5 их 49. При такой разнице скан из Финляндии легко сглаживает углы и участки вала. Входы и деревянные детали надёжнее описаны в полевых карточках. Для № 6 я не стал подставлять соседнее углубление.</p>
+<p>Я повторил расчёт на N3, используя только высоты в местах, где были точки у шести финских землянок, с поворотами через 10° для двух лет. В 335 из 432 вариантов найденный низ вала остался в пределах 22,5° от исходного направления. Медианная высота вала снизилась примерно с 0,68 до 0,56 м. Это проверка чувствительности к прореживанию, а не 432 разных наблюдения.</p>
+<p>При изменении центра, радиуса и сглаживания на полных снимках N3 все 54 расчёта дали направления от 196 до 204°. По секторам пошагово измерялась наибольшая высота гребня. Низкое место искалось без подсказки из реестра. Две поверхности Кунда с шагом расчёта 10 см построены из наземных точек 2019 и 2021 годов. Шаг расчёта не отражает реальное разрешение скана.</p></details>
+<details><summary>Как проверить результат на местности</summary><p>Для надёжной привязки полезен один широкий снимок с тропы и ещё один с противоположной стороны, с записью координат камеры и направления. Для проверки входа важен общий вид снаружи вдоль спуска. Если сохранились брёвна, особенно информативно их положение по отношению к углам и друг к другу. Ровные спилы возле вырубки сами по себе ничего не датируют.</p><p>Осматривай с устойчивой поверхности, без расчистки и перемещения древесины. Подозрительные боеприпасы не трогай. Отойди и позвони 112.</p></details>
+<footer><strong>Материалы и источники</strong><ul>
+<li><a href="https://www.kyppi.fi/palveluikkuna/mjhanke/read/asp/r_hanke_det.aspx?HANKE_ID=12211">Museovirasto, обследование 2018 года</a>. John Lagerstedt и Johanna Roiha. Индивидуальные карточки приведены в таблице.</li>
+<li><a href="https://www.kyppi.fi/palveluikkuna/mjhanke/read/asp/hae_liite.aspx?id=116511&amp;ttyyppi=pdf&amp;kansio_id=710#page=11">Timo Jussila, Skogby, 2017, с. 11–17</a>. Фотографии доступны в оригинале.</li>
+<li><a href="https://geoportaal.maaruum.ee/index.php?lang_id=1&amp;plugin_act=otsing&amp;kaardiruut=598640&amp;andmetyyp=lidar_laz_tava&amp;page_id=614">Maa- ja Ruumiamet, Эстония</a>. Лист 598640, съёмки <i>madal</i>, 2019 и 2021 годы. Тропа по ETAK.</li>
+<li><a href="https://www.nic.funet.fi/index/geodata/mml/laserkeilaus/2008_latest/2011/K344/1/">National Land Survey of Finland через CSC / Paituli</a>, K3443D1, 2011 год. Обработка исходных точек и моделирование рельефа по <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+<li><a href="https://github.com/MisterBottom-png/channel4/tree/dfd6cf13fdf039cd2e4bd4ceab5cfd534bc2b670/kunda-lost-buildings/research/woodland/investigation">Исходная работа по Кунда</a>. Фото 9–10 относятся к двум последним подборкам. N3 — условный номер ямы на карте. Совпадение деревьев в кадре с кронами на скане не подтверждает координаты однозначно.</li>
+</ul>Планы и разрезы рассчитаны по данным рельефа. Личные фотографии в файл не включены.</footer>
+</article>
+<script type="application/json" id="data">DATAHERE</script>
+<script>
+const $=id=>document.getElementById(id), db=JSON.parse($('data').textContent),fmt=(x,n=1)=>Number(x).toFixed(n).replace('.',',').replace('-','−');
+const list=[1,2,3,4,5,6,11],regBase="https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=";
+const report="https://mikroliitti.fi/Arkisto/Raasepori/Raasepori%20Skogby%20muinaisj-inv%202017.pdf#page=";
+const ofs=['С','СВ','В','ЮВ','Ю','ЮЗ','З','СЗ'],southern='#135985',northern='#aa3b18';
+const compass=(d)=>ofs[d/45];
+let selected=5;
+list.forEach((v,j)=>{
+ const s=db['K'+v],b=document.createElement('button');b.textContent=v;b.type='button';b.setAttribute('aria-label','Землянка № '+v);b.onclick=()=>{selected=v;update()};$('choose').appendChild(b);
+ const cell=(value)=>'<td>'+value+'</td>';
+ $('control').insertAdjacentHTML('beforeend','<tr>'+cell('<a href="'+regBase+s.reg+'">№ '+v+'</a>')+cell(compass(s.ang)+' · '+fmt([1.5,1,1.8,1,1,.8,1][j])+' м')+cell(s.az===undefined?'—':s.az+'°')+cell('<a href="'+report+[11,11,12,12,12,15,17][j]+'">№ '+[6,7,8,9,10,18,24][j]+'</a>')+'</tr>');
+});
+const palette=[[0,9,57,85],[.31,36,125,151],[.52,140,195,203],[.606,242,239,216],[.616,246,239,213],[.758,223,181,125],[.89,179,105,50],[1,134,66,34]];
+function color(x){let t=Math.max(0,Math.min(1,(x+1.8)/2.95)),j=1;while(palette[j][0]<t&&j<7)j++;let l=palette[j-1],r=palette[j],m=(t-l[0])/(r[0]-l[0]);return [1,2,3].map(i=>Math.round(l[i]+(r[i]-l[i])*m))}
+function terrain(k){
+ const a=db[k],dots=$('dots').checked,ck='render'+dots;if(a[ck])return a[ck];
+ const g=Uint8Array.from(atob(a.grid),c=>c.charCodeAt(0)),size=600,s=size/18, off=document.createElement('canvas');off.width=off.height=size;
+ const c=off.getContext('2d'),out=c.createImageData(600,600);
+ const lut=Array.from({length:256},(_,i)=>color(i/80-1.9));
+ for(let j=0;j<size;j++)for(let i=0;i<size;i++){
+  const y=j*.3,x=i*.3,iy=Math.floor(y),ix=Math.floor(x),u=x-ix,v=y-iy,o=iy*181+ix;
+  const raw=(1-v)*((1-u)*g[o]+u*g[o+1])+v*((1-u)*g[o+181]+u*g[o+182]),col=lut[Math.round(raw)],pos=4*(j*600+i);
+  out.data[pos]=col[0];out.data[pos+1]=col[1];out.data[pos+2]=col[2];out.data[pos+3]=255;
+ }
+ c.putImageData(out,0,0);
+ for(const lev of [-.2,.2,-.8]){
+  const h=(lev+1.9)*80+.001;c.strokeStyle=lev===-.2?'#12333f':lev===.2?'#884d24a8':'#12333f77';c.lineWidth=lev===-.2?2.9:1.55;c.beginPath();
+  for(let j=0;j<180;j++)for(let i=0;i<180;i++){
+   const k=j*181+i,ns=[g[k],g[k+1],g[k+182],g[k+181]],xo=[i,i+1,i+1,i],yo=[j,j,j+1,j+1],p=[];
+   for(let a=0;a<4;a++){let b=(a+1)%4;if((ns[a]<h)!=(ns[b]<h)){
+    let m=(h-ns[a])/(ns[b]-ns[a]);p.push([(xo[a]+m*(xo[b]-xo[a]))/.3,(yo[a]+m*(yo[b]-yo[a]))/.3]);
+   }}
+   if(p.length>1){c.moveTo(...p[0]);c.lineTo(...p[1]);if(p.length>3){c.moveTo(...p[2]);c.lineTo(...p[3])}}
+  }c.stroke();
+ }
+ if(dots)for(const [x,y] of a.points){c.beginPath();c.arc(300+x*s,300+y*s,k[0]==='K'?3.45:1.75,0,2*Math.PI);c.fillStyle='#132230c2';c.fill();if(k[0]==='K'){c.strokeStyle='#fffef2';c.lineWidth=1.5;c.stroke()}}
+ c.fillStyle='#fffdf1df';c.fillRect(12,11,201,65);c.fillStyle='#12333f';c.fillRect(28,60,s*5,5);c.textAlign='center';c.font='bold 34px system-ui';c.fillText('5 м',111,49);
+ a[ck]=off;return off
+}
+function showCanvas(id,key,d,col){
+ const c=$(id).getContext('2d'),s=600/18;c.drawImage(terrain(key),0,0);if(!db[key].profile)return;
+ c.beginPath();c.moveTo(300,300);c.lineTo(300,600);c.lineWidth=7;c.strokeStyle='#fffef7';c.stroke();c.setLineDash([11,6]);c.lineWidth=4;c.strokeStyle=col;c.stroke();c.setLineDash([]);c.beginPath();c.arc(300,300+d*s/10,13,0,Math.PI*2);c.fillStyle=col;c.fill();c.strokeStyle='white';c.lineWidth=4;c.stroke()
+}
+function graph(){
+ const nkey=$('when').value,fkey='K'+selected,n=db[nkey],f=db[fkey],j=+$('d').value;
+ showCanvas('est',nkey,j,southern);showCanvas('fin',fkey,j,northern);
+ if(!f.profile)return;
+ const c=$('plot').getContext('2d');c.clearRect(0,0,1024,495);
+ const X=i=>130+9.4*i,Y=a=>126-a*162;
+ c.font='32px system-ui';c.fillStyle='#3c575f';c.lineWidth=2;c.textAlign='center';
+ for(let i=0;i<=9;i++){c.beginPath();c.moveTo(X(i*10),24);c.lineTo(X(i*10),421);c.strokeStyle='#dae0d8';c.stroke();c.fillText(i===9?'9 м':String(i),X(i*10),469)}
+ c.textAlign='right';
+ for(let m of [-1.5,-1,-.5,0,.5]){c.beginPath();c.moveTo(130,Y(m));c.lineTo(976,Y(m));c.strokeStyle=m===0?'#364c54':'#c3d1c9';c.lineWidth=m===0?3:2;c.stroke();c.fillText((m===0?'0':fmt(m))+(m===-1.5?' м':''),111,Y(m)+10)}
+ c.beginPath();c.moveTo(X(j),24);c.lineTo(X(j),421);c.strokeStyle='#3c575f';c.setLineDash([8,5]);c.stroke();c.setLineDash([]);
+ for(const [a,col] of [[f.profile,northern],[n.profile,southern]]){c.beginPath();a.forEach((y,i)=>i===0?c.moveTo(X(i),Y(y)):c.lineTo(X(i),Y(y)));c.strokeStyle=col;c.lineWidth=7;c.stroke();c.beginPath();c.arc(X(j),Y(a[j]),12,0,Math.PI*2);c.fillStyle=col;c.fill();c.lineWidth=3;c.strokeStyle='#fff';c.stroke()}
+ $('read').innerHTML=fmt(j/10)+' м &nbsp; <span class="ee">N3 &nbsp;'+fmt(n.profile[j],2)+' м</span> &nbsp; <span class="fi">№ '+selected+' &nbsp;'+fmt(f.profile[j],2)+' м</span>'
+}
+function update(){
+ const n=db[$('when').value],f=db['K'+selected];
+ [...$('choose').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(list[j]===selected)));
+ $('fhead').textContent='Скогбю · № '+selected;$('fleg').textContent='Вход по реестру · '+compass(f.ang);
+ $('eleg').textContent='Низ вала · '+n.az+'°';$('other').textContent='№ '+selected;
+ $('fieldTitle').textContent='№ '+selected+' по обследованию 2018 года';$('field').textContent=f.info[0];$('pinfo').textContent=f.info[1];$('reg').href=regBase+f.reg;
+ $('chart').hidden=$('measures').hidden=!f.profile;
+ $('metrics').innerHTML=f.profile?[['Площадь','cut_area',' м²',1],['Глубина','depth',' м',2],['Вал, медиана','med_m',' м',2],['Низ вала','low_m',' м',2],['Перепад','contrast',' м',2],['Точек в радиусе 6 м','count6','',0]].map(([s,k,w,p])=>'<tr><td>'+s+'</td><td>'+fmt(n[k],p)+w+'</td><td>'+fmt(f[k],p)+w+'</td></tr>').join(''):'';
+ graph();
+}
+$('when').onchange=update;$('d').oninput=graph;$('dots').onchange=graph;update();
+</script></body></html>
