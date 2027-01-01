@@ -1,5 +1,7 @@
 # Sundrift · Research
 
+**[T7 Snares ghost-note audit](reports/listening-3.4/ghost-audit/README.md)** · The latest version caught 15 of 684 quiet snare hits. The game and T6 each caught 74. The report separates quiet-note recall, matched removal controls and false calls.
+
 **Archived on 30 December 2026.** [Conclusions, measurements and unfinished work](reports/listening-3.4/response7/fifty/stopped/README.md) · [Current game files on main](https://github.com/MisterBottom-png/channel4/tree/main/sundrift) · [Play Sundrift 3.4](https://sundrift.vitautas.eu/)
 
 [Song-specific separation study](reports/listening-3.4/response7/README.md) · [T6 reference and controls](scripts/research/listening/response7/PROTOCOL.md)
