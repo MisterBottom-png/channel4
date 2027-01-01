@@ -1,5 +1,7 @@
 # T7 on whole songs: better on songs, not accepted
 
+> Later round: [T7 snares](T7-SNARE.md) replaced T7 strict as the recommended T7.
+
 **The new network beats T7 strict on the song test: 27% fewer false hits and 7% more real ones on 19 real songs with unseen kits. It is not accepted, because it scores 89.58 on the old control and the rule, written before training, asks for 90.** T7 strict stays the recommendation. T6, both earlier T7 files and the live game are unchanged.
 
 [Rule, written first](../../scripts/research/listening/t7/WHOLE.md) · [Frozen hashes](../../scripts/research/listening/t7/whole/frozen.json) · [Scores](t7/whole/scores.json) · [75 recordings](t7/whole/drumless.json) · [Browser](t7/whole/browser.json) · [Song credits](../../scripts/research/listening/t7/whole/credits.json) · [T7 strict report](T7-STRICT.md)

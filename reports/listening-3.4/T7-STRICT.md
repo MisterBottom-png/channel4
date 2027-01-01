@@ -1,5 +1,7 @@
 # T7 strict: fewer false hits
 
+> Later round: [T7 snares](T7-SNARE.md) replaced T7 strict as the recommended T7.
+
 **T7 strict makes 49 to 82% fewer false hits than the first T7 on music with drums, and finds 8 to 27% fewer real ones.** Against T6 the result is mixed: far fewer false hits on real recordings, neurofunk and E-GMD, about the same number on 60 rendered songs, and more on plain drum loops. It is a complete file of 9,690 bytes. T6, the first T7 and the live game are unchanged.
 
 [Rule, written first](../../scripts/research/listening/t7/STRICT.md) · [Confirmation rule](../../scripts/research/listening/t7/strict/CONFIRM.md) · [Frozen hashes](../../scripts/research/listening/t7/strict/frozen.json) · [Scores](t7/strict/scores.json) · [Confirmation](t7/strict/confirm.json) · [75 recordings](t7/strict/drumless.json) · [Browser](t7/strict/browser.json) · [First T7 report](T7.md)
