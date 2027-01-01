@@ -1,0 +1,12 @@
+map_year,used_for_fit,landmark,est_easting,est_northing,image_px_e,image_px_s,residual_m
+2003,True,west track / main road,640440,6598179,660,1181,5.8
+2003,True,east track / main road,640673,6598119,756,1210,10.9
+2003,True,triangle apex,640640,6598199,742,1181,2.7
+2003,True,forest trail crossing,640808,6598296,811,1149,5.5
+2003,False,distant building check,641065,6598078,910,1227,38.1
+2003,False,distant river check,640215,6598299,589,1152,71.0
+1992,True,west track / main road,640440,6598179,447,732,6.4
+1992,True,east track / main road,640673,6598119,509,751,9.6
+1992,True,triangle apex,640640,6598199,500,732,3.9
+1992,True,forest trail crossing,640808,6598296,543,710,5.4
+1992,False,distant river check,640215,6598299,404,720,94.6
