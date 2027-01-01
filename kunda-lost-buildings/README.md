@@ -1,5 +1,11 @@
 # Lost buildings of Kunda
 
+## Kunda in the Second World War
+
+[Open the wartime walking map](https://treasure.vitautas.eu/) · [Search the WWII archive](https://treasure.vitautas.eu/#archive) · [Research guide and sources](research/README.md)
+
+The archive connects the building records to wartime diaries, newspapers, testimony, photographs and map sheets. It includes events with no reliable address and keeps the Ojaküla earthworks undated.
+
 ## Woodland investigation
 
 [Read the complete research archive](research/woodland/README.md) for the two Ojaküla groups, wartime records, aerial photographs, LiDAR, international comparisons and reproducible measurements. [Open the latest field study](research/woodland/investigation/README.md) or use the [Treasure walking map](https://treasure.vitautas.eu/#ojakyla-camp).
