@@ -1,0 +1,66 @@
+{
+ "primary": "snare",
+ "models": {
+  "snare": {
+   "file": "t7-snare.bin",
+   "bytes": 9722,
+   "sha256": "7a5f7fb6fbb3ad28b49d66f1af9d59d909b1ec185bf322c10126858a063e34bc",
+   "strict": true,
+   "cuts": [
+    -0.4375,
+    1.84375,
+    0.90625
+   ]
+  },
+  "whole": {
+   "file": "../whole/t7-whole.bin",
+   "bytes": 9716,
+   "sha256": "113d901b43297379aceccf14524ce6825de7c77c71f29d3c4e7f3d936163f7f8",
+   "strict": true,
+   "cuts": [
+    -0.625,
+    2.25,
+    1.125
+   ]
+  },
+  "strict": {
+   "file": "../strict/t7-strict.bin",
+   "bytes": 9690,
+   "sha256": "cf61abfb3041b91abe4ad28a79e7aedca797013954416a7ed78301ea993b4b59",
+   "strict": true,
+   "cuts": [
+    -0.28125,
+    1.375,
+    0.90625
+   ]
+  },
+  "t7": {
+   "file": "../t7.bin",
+   "bytes": 9625,
+   "sha256": "30e5f3c0cbf66f4b6c1178933b9295ae6ab26bc82fa28ce4cb4b6af59da3e9f6",
+   "strict": false,
+   "cuts": [
+    -2.09375,
+    -0.75,
+    -0.53125
+   ]
+  }
+ },
+ "code": {
+  "run.mjs": "fd7025ddaf82e17213a8e953e213d87014dbf3a622f1f188e96a1569f8074563",
+  "score.mjs": "eec68e4cad95dab7ffd60cfbf0d47d945dc753c2bd3cfbd4a99f20bbb1aa0948",
+  "refs.py": "350876629bb1fc7af45649519832cb25043887668da52faae840179f3ed94af6",
+  "../SNARE.md": "79e73783545e0f2937af21505c801e4aaf86d11ea3f85d95bc0f6a62725a6a7d",
+  "../strict/detector.ts": "18d6501fc8835915582f9c03b58857ef40aee3ea4b8870eec3f9455b45f805f7",
+  "../train/songs.py": "b4fa04d0b7258942a262db36be639afa1fb8e33e58ec577170cad6d76aaa801d",
+  "../train/notes.py": "a788917062cfea485e68fc10eb50e3688b6da11e97fcae8bdd4b19569b07caf4",
+  "../detector.ts": "6481094d485f3e4133c649d413db716ffbefde3050b7adc861a12cb1d06e18b8",
+  "../net.ts": "c7b4c080546b9934f039a0bd92e03b70712dda0cb97f5ce4c08548817cbed2d5",
+  "../lens.ts": "424a267566a4dce99729ca8865dcaa3c34e00dd583a62ce2125ad30f30fdc06b",
+  "../../metrics.mjs": "8a1feb1984e70cad45678d8f18cbd55eb6bc30629204ee3a51bd907dc141a893",
+  "../../triple/candidate.json": "a2439b7457f889f3fde0149b7ea465d98e758207f10ba5dbe2c2e8da74e551f4",
+  "../../percussion/generated.mjs": "d2cc2a4202e7189815944b7f90caafa9beea4801e37636e6aa4807ce362dca58",
+  "../../../../../src/music/transients.ts": "9439e1d3863ae739f9ff9ae66dc566754dba5fc8a93bc506ad9d8c63372a7aaa",
+  "../../../../../src/music/tiles.ts": "367e36362632ec6a7d24908f69f272ffbf4d65ff1e8fac40206fb15dca145994"
+ }
+}

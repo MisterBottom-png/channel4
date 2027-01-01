@@ -56,3 +56,10 @@ Two of the 80 drawn have no notes in the dataset. Answer key sha256 `6638cacd246
 limit, `snare-a` misses one limit, control F1 at least 95. The control clips had been only 4% of
 its training (26% for T7 strict). It is continued for 4,500 steps with 13% (`wave15.json`). The
 rule stays as written.
+
+**Follow-up (`wave15.json`): one network meets the rule.** The first search stepped over a narrow
+valid range of the kick cutoff, so every cutoff on the 1/32 grid is now tried, for every network of
+this round and the last. None meets the first form of the kick limit. With the second form, only
+`snare-d` does: cutoffs -0.4375, 1.84375, 0.90625, 9,722 bytes, 65.0 against 61.6 for T7 strict by
+the number that compares networks. The margin is thin: mean kick F1 83.49, needed 83.47. Six
+blends were tried and failed. `snare-d` is frozen as the one candidate.
