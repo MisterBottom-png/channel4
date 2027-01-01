@@ -45,10 +45,10 @@ test('redirects, service worker, permissions and asset errors', async () => {
   assert.equal(res.status,503);
   assert.equal(res.headers.get('Cache-Control'),'no-store');
 });
-test('the offline cache carries every woodland layer, code and metadata file', () => {
+test('the offline cache carries every woodland and wartime layer, code and metadata file', () => {
   const sw = file('public/sw.js').toString();
   for (const url of Object.keys(files)) {
-    if (/^\/(js|css)\/|^\/img\/woods-/.test(url)) assert.ok(sw.includes("'" + url.slice(1) + "'"),url);
+    if (/^\/(js|css)\/|^\/img\/(?:woods-|sheet-|archive\/)/.test(url)) assert.ok(sw.includes("'" + url.slice(1) + "'"),url);
   }
   for (const group of ['north','south']) for (const y of [2021,2019,2014,2025]) {
     assert.ok(files[`/img/woods-${group}-${y}.webp`]);

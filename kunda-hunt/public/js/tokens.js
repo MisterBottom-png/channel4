@@ -3,6 +3,13 @@ export const RED = '#c4281b', DARK = '#23261f', GREY = '#6f6c5e', PAPER = '#fff4
 export const colour = s => s === 's' ? RED : s === 'u' ? GREY : DARK;
 /* f = filled, l = line; 24 by 24 */
 const ART = {
+  bridge: ['l','M2 7h20M2 11h20M4 7V4m8 3V4m8 3V4M3 11v5m18-5v5M6 17a6 6 0 0 1 12 0M2 20q4-2 7 0t6 0q4-2 7 0'],
+  works: ['l','M3 21V10l7-4v5l6-4v5l2-9h3v18zM7 16h1m4 0h1m4 0h1'],
+  mill: ['l','M12 3a9 9 0 1 1-9 9 9 9 0 0 1 9-9M12 1v22M1 12h22M4 4l16 16M20 4 4 20','f','M12 9a3 3 0 1 0 .1 0Z'],
+  beacon: ['l','M5 22h14M7 22l2-12h6l2 12M6 10h12M9 10V5l3-3 3 3v5M3 5l2 1m16-1-2 1M9 15h6'],
+  school: ['l','M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1zM12 6v14M6 10h2m8 0h2M6 14h2m8 0h2'],
+  cinema: ['l','M2 4h20v16H2zM7 4v16M17 4v16M2 10h5m-5 5h5m10-5h5m-5 5h5M7 12h10'],
+  monument: ['l','M3 21h18M6 17h12v4H6zM9 17l1-14h4l1 14'],
   woods: ['l', 'M9 2 3 11h3l-4 6h14l-4-6h3zM9 17v4M16 5l5 8h-2l3 5h-5M18 18v3'],
   flag: ['l', 'M6 22V3', 'f', 'M6 3.5h13.5l-3.6 4.2 3.6 4.3H6z'],
   house: ['f', 'M12 3 2 11.4l1.6 1.8L5 12v9h5.4v-5.6h3.2V21H19v-9l1.4 1.2 1.6-1.8z'],

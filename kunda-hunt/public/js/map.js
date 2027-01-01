@@ -89,7 +89,7 @@ export class MapView {
     const far = Math.hypot(dx, dy), nx = Math.max(0, -this.X(o.x), this.X(o.x) - w), ny = Math.max(0, -this.Y(o.y), this.Y(o.y) - h);
     const near = Math.hypot(nx, ny), full = far < R * EDGE, none = R < 4 || near > R;
     cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.imageSmoothingQuality = 'high'; this.used = [];
-    if (!full) { this.#today(cx); this.#keepOut(cx); this.#labels(cx); }
+    if (!full) { this.#today(cx); const sheet = this.wartime?.(cx); this.#keepOut(cx); if (!sheet) this.#labels(cx); }
     if (full) { this.#before(cx); this.#keepOut(cx); }
     else if (!none) {
       const p = this.#torn(R, near, far); cx.save(); cx.shadowColor = 'rgba(50,28,8,.55)'; cx.shadowBlur = 10 * dpr; cx.fillStyle = '#efe6d0'; cx.fill(p); cx.restore();

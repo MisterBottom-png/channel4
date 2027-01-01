@@ -1,3 +1,5 @@
+import {createArchive,entrance,archiveLink,storyPicture,mapLinks} from './archive.js';
+import {editions,sheetYears} from './edition.js';
 import {AREA, toMap, inArea, dist, bearing, turn} from './geo.js';
 import {Routes, onLine, ahead} from './routes.js';
 import {MapView, FACE} from './map.js';
@@ -53,13 +55,13 @@ function strip() {
 function browseCard() {
   const old = mem.walk && byId(mem.walk.id);
   card(`${old ? `<div id="carry"><button class="big" data-act="resume">${t('carry', lab(old))}</button><button class="alt" data-act="forget" aria-label="${t('endOld')}">${sign('close')}</button></div>` : ''}
-  <div id="per" role="group" aria-label="${t('period')}">${[t('all'), '1940–41', '1941–44', '1944–45', t('woods')].map((s, i) => `<button data-p="${i}" aria-pressed="${i === per}"${i > 0 && i < 4 ? ` aria-label="${i === 2 ? t('g') : t('s')}, ${s}" style="--c:${i === 2 ? DARK : colour('s')}"` : ''}>${s}</button>`).join('')}</div><div id="strip"></div>`);
+  ${entrance()}<div id="per" role="group" aria-label="${t('period')}">${[t('all'), '1940–41', '1941–44', '1944–45', t('woods')].map((s, i) => `<button data-p="${i}" aria-pressed="${i === per}"${i > 0 && i < 4 ? ` aria-label="${i === 2 ? t('g') : t('s')}, ${s}" style="--c:${i === 2 ? DARK : colour('s')}"` : ''}>${s}</button>`).join('')}</div><div id="strip"></div>`);
   strip();
 }
 const chips = p => p.woods ? `<div class="chips"><span class="u">${t("undated")}</span><span>${t("useUnknown")}</span></div>` : `<div class="chips">${[...new Set(p.stays.map(x => x.s))].map(s => `<span class="${s}">${t(s)}</span>`).join('')}<span>${t(p.sure)}</span></div>`;
 function placeCard(p) {
   const f = mem.found[p.id];
-  card(`<div class="head${f && !QUIET.has(p.id) ? ' got' : ''}">${tok(p)}<div><h2 tabindex="-1">${name(p)}</h2><p class="hi">${hi(p)}</p></div>${shut('list')}</div>${chips(p)}
+  card(`<div class="head${f && !QUIET.has(p.id) ? ' got' : ''}">${tok(p)}<div><h2 tabindex="-1">${name(p)}</h2><p class="hi">${hi(p)}</p></div>${shut('list')}</div>${chips(p)}${archiveLink(p)}
   ${f ? `<p class="warn"><span></span><span>${t('visited', new Date(f).toLocaleDateString(t('date'), {day: 'numeric', month: 'long', year: 'numeric'}))}</span></p>` : ''}
   <div class="side" style="grid-template-columns:minmax(0,1fr) auto"><button class="big" data-act="walk">${QUIET.has(p.id) ? '' : cross()}${t('walk')}</button><button class="alt" data-act="story">${sign('book')}${p.woods ? t('scans') : t('story')}</button></div>`);
 }
@@ -70,7 +72,7 @@ function planCard(note = '') {
   <div class="from"><button data-act="gps" aria-pressed="${from === 'me'}">${sign('me')}${from === 'busy' ? t('looking') : t('me')}</button><button data-act="town" aria-pressed="${from === 'town' || from === 'busy'}">${sign('town')}${t('town')}</button><em>${t('tapMap')}</em></div>
   ${note ? warn(note, true) : ''}
   ${r ? `<div class="side"><button class="big" data-act="go">${QUIET.has(p.id) ? '' : cross()}${t('go')}</button><button class="alt" data-act="sim" aria-label="${t('preview')}" title="${t('preview')}">${sign('play')}</button><button class="alt" data-act="steps" aria-label="${t('steps')}" title="${t('steps')}">${sign('steps')}</button></div>
-  ${p.woods ? warn(t('paths'), true) : ''}${p.id === 'harbour' ? warn(t('port'), true) : ''}${r.big > 60 ? warn(t('cars', metres(r.big)), true) : ''}${r.yard > 15 ? warn(t('startYard', metres(r.yard)), true) : ''}${r.fenced ? warn(t('fenced', metres(r.after)), true) : r.loose ? warn(t('near', metres(r.after))) : r.after > 25 && p.sure !== 'area' ? warn(t('offPath', metres(r.after))) : ''}<p class="warn"><i class="bars"></i><span>${t('stripes')}</span></p>` : ''}`);
+  ${p.id === 'river-power' && r.pieces.some(q => q.e.name === 'Jaama') ? warn(t('viaRiver')) : ''}${p.woods ? warn(t('paths'), true) : ''}${['harbour','lighthouse','port-railway'].includes(p.id) ? warn(t('port'), true) : ''}${r.big > 60 ? warn(t('cars', metres(r.big)), true) : ''}${r.yard > 15 ? warn(t('startYard', metres(r.yard)), true) : ''}${r.fenced ? warn(t('fenced', metres(r.after)), true) : p.viewpoint ? warn(t('viewpoint')) : r.loose ? warn(t('near', metres(r.after))) : r.after > 25 && p.sure !== 'area' ? warn(t('offPath', metres(r.after))) : ''}<p class="warn"><i class="bars"></i><span>${t('stripes')}</span></p>` : ''}`);
 }
 function walkCard() {
   const s = walk.sim;
@@ -96,10 +98,12 @@ function story(p) {
   const pic = p.pic, r = ru(p), S = STORY[p.id][lang()], ring = (a, c, w) => (a || []).map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="${q[2]}" fill="none" stroke="${c}" stroke-width="${w}"/>`).join('');
   const more = (a, b) => a === b ? '' : `<details><summary>${t('more')}</summary><p>${b}</p></details>`;
   sheet(`${p.woods ? '' : tok(p)}<h2${p.woods ? ' class="wood-title"' : ''}>${name(p)}</h2>
-  ${p.woods ? woodland(p) : ''}
+  ${!walk ? archiveLink(p) : ''}
+  ${p.woods ? woodland(p) : !pic ? storyPicture(p) : ''}
   ${pic ? `<figure><svg viewBox="0 0 ${pic.w} ${pic.h}" role="img" aria-label="${r?.alt || pic.alt}"><image href="${pic.f}" width="${pic.w}" height="${pic.h}"/>${ring(pic.o, '#fff', 4)}${ring(pic.r, '#ff4a33', 6)}</svg><figcaption>${r?.cap || pic.cap}</figcaption></figure>` : ''}
   ${p.stays.map((x, i) => `<div class="stay"><h3><em class="${x.s}">${x.p === 3 && x.s === 'g' ? t('pow') : t(x.s)}</em>${when(p, i)}</h3><p>${short(p)[i]}</p>${more(short(p)[i], full(p, i))}</div>`).join('')}
   ${p.now ? `<div class="stay"><h3><em class="t">${t('today')}</em></h3><p>${S.now}</p>${more(S.now, r?.full || p.now)}</div>` : ''}
+  ${!walk ? mapLinks(p) : ''}
   <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=${p.ll}">${t('gmaps')}</a>
   <details><summary>${t('sources')}</summary><ul>${p.src.map(s => `<li><a href="${s[1]}">${r ? sourceRu(s[0]) : s[0]}</a></li>`).join('')}</ul></details>`);
 }
@@ -110,7 +114,7 @@ function note(html, ms = 9000) { clearTimeout(noteOff); $('note').innerHTML = ht
 /* ---------- moving between the screens ---------- */
 /** Room that the cards take from the map: top, right, bottom, left. */
 function pad(extra = 34) {
-  const wide = innerWidth >= 820, c = $('card').getBoundingClientRect(), top = [$('top'), $('step')].map(e => e.offsetWidth ? e.getBoundingClientRect().bottom : 0);
+  const wide = innerWidth >= 820, c = $(edition.year ? 'edition' : 'card').getBoundingClientRect(), top = [$('top'), $('step')].map(e => e.offsetWidth ? e.getBoundingClientRect().bottom : 0);
   return [Math.max(...top) + extra, extra + (wide ? 60 : 0), wide ? extra : Math.min(map.h * .62, map.h - c.top) + extra, wide ? c.right + extra : extra];
 }
 const look = (at, s, ms) => map.fly(map.fit([at], pad(0), s), ms);
@@ -127,9 +131,47 @@ function overview() {
 }
 const home = ms => map.fly(overview(), ms);
 const world = (ms = 0) => base === 'old' ? map.spread(map.v.x, map.v.y, 60000, ms) : map.spread(map.world.x, map.world.y, 0, ms);
-const zoomFor = p => Math.max(Math.min(map.v.s, .5), p.far ? .07 : .17);
+const zoomFor = p => Math.max(Math.min(map.v.s, .5), p.far ? .07 : p.town && p.sure !== 'area' ? .4 : .17);
 function hash(id) { if (location.hash.slice(1) === id) openHash(); else location.hash = id; }
-function openHash() { if (walk || mode === 'plan') return; const p = byId(location.hash.slice(1)); p ? goPlace(p) : goList(); }
+// The book is a view over the map, so closing it preserves zoom and filters.
+// A numbered sheet has its own URL. Choosing a walking stop restores today's map.
+const archive = createArchive(()=>ACT.lang(),()=>{
+  const back = edition.year ? editionPath(edition.year) : pin?.id || 'all';
+  history.replaceState(null,'','#'+back);
+  archive.open(back);
+});
+function editionPath(y) {
+  const at = edition.target;
+  return 'map-'+y+(at && sheetYears(at.at).includes(Number(y)) ? '/'+at.id : '');
+}
+const edition = editions(map, action=>{
+  if (action==='exit') hash(edition.target?.id || 'all');
+  else if (action==='maps') hash('maps');
+  else hash(editionPath(action));
+}, ()=>frameEdition(edition.target));
+function frameEdition(target) {
+  const centre = target?.at || (edition.year===1942 ? [17550,8220] : [17280,7510]);
+  look(centre, target ? (edition.year===1942 ? .14 : .22) : innerWidth<820 ? .105 : .18, 300);
+}
+function openHash() {
+  if (walk || mode === 'plan') return;
+  const path = location.hash.slice(1);
+  if ($('sheet').open) $('sheet').close();
+  if (archive.open(path)) return;
+  const layer = /^map-(1942|1944)(?:\/([a-z0-9-]+))?$/.exec(path);
+  if (layer) {
+    const requested = byId(layer[2]), initial = !edition.year;
+    const target = requested && sheetYears(requested.at).includes(+layer[1]) ? requested : null;
+    const leavingTarget = !!edition.target && !target;
+    base = 'now';
+    if (initial) { per = 0; paintPins(); goList(); }
+    edition.show(Number(layer[1]),target);
+    if (target || initial || leavingTarget) frameEdition(target);
+    return;
+  }
+  if (edition.year) edition.show(0);
+  const p = byId(path); p ? goPlace(p) : goList();
+}
 function leave() { peek = false; plan = null; walk = null; stopGps(); lock(false); age(0); }
 const focus = () => document.querySelector('#card h2')?.focus({preventScroll: true});
 function goList() { const was = mode; leave(); pin = null; to('browse'); browseCard(); ctl(); world(); if (was !== 'browse') home(); }
@@ -151,7 +193,7 @@ function makeRoute(at, p) {
   const r = roads.find(at, p.at, p.sure === 'area' ? 45 : 0); if (!r) return null;
   // a place known only roughly: the X marks its middle, so nobody has to leave the path for it
   // a place inside a yard or a fence: the walk ends on the path outside it
-  r.fenced = p.sure !== 'area' && !!land?.cross(r.pts.at(-1), p.at); r.loose = r.fenced || (p.sure === 'area' && r.after > 45); if (r.fenced || p.sure === 'area') r.steps.at(-1).off = 0; r.tail = r.loose ? 0 : r.after;
+  r.fenced = p.sure !== 'area' && !!land?.cross(r.pts.at(-1), p.at); r.loose = !!p.viewpoint || r.fenced || (p.sure === 'area' && r.after > 45); if (r.loose || p.sure === 'area') r.steps.at(-1).off = 0; r.tail = r.loose ? 0 : r.after;
   r.dots = []; let s = 0; const step = Math.max(7, r.len / 2600); for (let i = 1; i < r.pts.length; i++) { const a = r.pts[i - 1], b = r.pts[i], L = r.cum[i] - r.cum[i - 1]; while (s <= r.cum[i]) { const k = L ? (s - r.cum[i - 1]) / L : 0; r.dots.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, s]); s += step; } } r.dots.push([...r.pts.at(-1), r.len]);
   r.span = Math.max(250, dist(at, p.at), ...r.pts.map(q => dist(q, p.at))); return r;
 }
@@ -250,7 +292,7 @@ function route(cx, r, done) {
   const line = p => { cx.beginPath(); p.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); };
   for (const q of runs) if (q.key < 2) { cx.lineCap = 'round'; line(q.p); cx.globalAlpha = q.key & 1 ? .5 : 1; cx.strokeStyle = '#fff'; cx.lineWidth = 11; cx.stroke(); cx.strokeStyle = q.key & 1 ? '#7d94ad' : BLUE; cx.lineWidth = 6.8; cx.stroke(); cx.globalAlpha = 1; }
   for (const q of runs) if (q.key > 1) { cx.lineCap = 'butt'; line(q.p); cx.strokeStyle = 'rgba(247,236,208,.78)'; cx.lineWidth = 10; cx.stroke(); cx.globalAlpha = q.key & 1 ? .34 : 1; cx.setLineDash([14, 8]); cx.lineDashOffset = q.from * s; cx.strokeStyle = RED; cx.lineWidth = 6; cx.stroke(); cx.setLineDash([]); cx.globalAlpha = 1; }
-  const e = r.pts.at(-1), a = r.pts[0]; if (r.after > 8 && !r.fenced) { const go = () => { cx.beginPath(); cx.moveTo(map.X(e[0]), map.Y(e[1])); cx.lineTo(map.X(pin.at[0]), map.Y(pin.at[1])); cx.setLineDash([.1, 11]); cx.stroke(); }; cx.lineCap = 'round'; cx.strokeStyle = 'rgba(247,236,208,.85)'; cx.lineWidth = 9; go(); cx.strokeStyle = RED; cx.lineWidth = 5.6; go(); cx.setLineDash([]); }
+  const e = r.pts.at(-1), a = r.pts[0]; if (r.after > 8 && !r.fenced && !pin.viewpoint) { const go = () => { cx.beginPath(); cx.moveTo(map.X(e[0]), map.Y(e[1])); cx.lineTo(map.X(pin.at[0]), map.Y(pin.at[1])); cx.setLineDash([.1, 11]); cx.stroke(); }; cx.lineCap = 'round'; cx.strokeStyle = 'rgba(247,236,208,.85)'; cx.lineWidth = 9; go(); cx.strokeStyle = RED; cx.lineWidth = 5.6; go(); cx.setLineDash([]); }
   if (!walk || walk.before === 0) { cx.beginPath(); cx.arc(map.X(a[0]), map.Y(a[1]), 8, 0, 7); cx.fillStyle = '#fff'; cx.fill(); cx.lineWidth = 5; cx.strokeStyle = DARK; cx.stroke(); }
 }
 const XP = new Path2D(CROSS);
@@ -278,7 +320,7 @@ map.avoid = () => { layPins(); return rects; };
 map.onPaint = () => { if (map.used && !map.laid) layPins(); map.laid = false; };
 const box = (id, m = 4) => { const e = $(id); if (!e?.offsetWidth) return []; const r = e.getBoundingClientRect(); return [[r.left - m, r.top - m, r.right + m, r.bottom + m]]; };
 function layPins() {
-  map.laid = true; const v = map.v, w = map.w, h = map.h; rects = ['name', 'lang', 'info', 'step', 'ctl', 'credit', 'note', 'card'].flatMap(i => box(i));
+  map.laid = true; const v = map.v, w = map.w, h = map.h; rects = ['name', 'lang', 'info', 'step', 'ctl', 'credit', 'note', 'card', 'edition'].flatMap(i => box(i));
   for (const p of PL) btn[p.id].style.display = 'none'; for (const g of grp) g.style.display = 'none';
   const at = p => [map.X(p[0]), map.Y(p[1])], off = (x, y) => x < -30 || y < -30 || x > w + 30 || y > h + 30, spot = (x, y, r) => { const q = [x - r, y - r, x + r, y + r]; rects.push(q); return q; };
   const put = (p, x, y, own, sel) => { const b = btn[p.id]; b.style.display = ''; b.className = (sel ? 'sel ' : '') + (mem.found[p.id] && !QUIET.has(p.id) ? 'got' : ''); b.style.transform = `translate(${x}px,${y}px)`; label(b, x, y, lw[p.id], sel, own, sel ? 9 : 0); };
@@ -286,14 +328,15 @@ function layPins() {
     if (pin) spot(...at(pin.at), 26); if (walk?.pos) spot(...at(walk.pos), 15);
     if (walk) { const seen = PL.filter(p => p !== pin && walk.facts.has(p.id)).map(p => [p, ...at(p.at)]).filter(q => !off(q[1], q[2]) && !(walk.pos && Math.hypot(q[1] - map.X(walk.pos[0]), q[2] - map.Y(walk.pos[1])) < 36)).map(q => [...q, spot(q[1], q[2], 19)]); for (const [p, x, y, own] of seen) put(p, x, y, own); } return;
   }
-  const vis = shown(), G = [];
-  for (const p of pin && vis.includes(pin) ? [pin, ...vis.filter(q => q !== pin)] : vis) { const T = p.town && p !== pin && v.s < .05, [x, y] = at(T ? TOWN : p.at), g = p !== pin && G.find(q => q.m[0] !== pin && (T ? q.T : !q.T && Math.hypot(q.x - x, q.y - y) < 33)); g ? g.m.push(p) : G.push({x, y, T, m: [p]}); }
-  const own = new Map(); for (const g of G) own.set(g, spot(g.x, g.y, g.m[0] === pin ? 28 : 19)); let gi = 0;
+  if (edition.hidePins) return;
+  const vis = shown(), G = [], selected = pin || edition.target;
+  for (const p of selected && vis.includes(selected) ? [selected, ...vis.filter(q => q !== selected)] : vis) { const T = p.town && p !== selected && v.s < .05, [x, y] = at(T ? TOWN : p.at), g = p !== selected && G.find(q => q.m[0] !== selected && (T ? q.T : !q.T && Math.hypot(q.x - x, q.y - y) < 33)); g ? g.m.push(p) : G.push({x, y, T, m: [p]}); }
+  const own = new Map(); for (const g of G) own.set(g, spot(g.x, g.y, g.m[0] === selected ? 28 : 19)); let gi = 0;
   for (const g of G) {
-    if (off(g.x, g.y)) continue; if (g.m.length === 1) { put(g.m[0], g.x, g.y, own.get(g), g.m[0] === pin); continue; }
+    if (off(g.x, g.y)) continue; if (g.m.length === 1) { put(g.m[0], g.x, g.y, own.get(g), g.m[0] === selected); continue; }
     let b = grp[gi]; if (!b) { b = document.createElement('button'); b.className = 'grp'; b.innerHTML = '<i></i><span></span>'; $('pins').append(b); grp.push(b); } gi++;
     b.style.display = ''; b.m = g.m; b.firstChild.textContent = g.m.length; b.setAttribute('aria-label', t('group', g.m.length, g.m.map(name).join(', '))); b.style.transform = `translate(${g.x}px,${g.y}px)`;
-    if (g.m.every(p => p.town)) { b.lastChild.textContent = t('kundaTown'); label(b, g.x, g.y, lw.town, false, own.get(g), 2); } else b.lastChild.style.display = 'none';
+    if (g.T && g.m.every(p => p.town)) { b.lastChild.textContent = t('kundaTown'); label(b, g.x, g.y, lw.town, false, own.get(g), 2); } else b.lastChild.style.display = 'none';
   }
 }
 function paintPins() { for (const p of PL) { btn[p.id].firstChild.innerHTML = tok(p); btn[p.id].lastChild.textContent = lab(p); btn[p.id].setAttribute('aria-label', name(p)); } }
@@ -302,7 +345,7 @@ function paintPins() { for (const p of PL) { btn[p.id].firstChild.innerHTML = to
 function speak() {
   document.documentElement.lang = lang(); document.title = t('title'); document.querySelector('h1').textContent = t('title'); $('credit').textContent = t('credit'); $('map').setAttribute('aria-label', t('mapLabel'));
   $('lang').textContent = lang() === 'ru' ? 'EN' : 'RU'; $('lang').setAttribute('aria-label', t('lang')); $('lang').lang = lang() === 'ru' ? 'en' : 'ru'; for (const [i, k] of [['zin', 'zin'], ['zout', 'zout'], ['me', 'locate'], ['info', 'info']]) $(i).setAttribute('aria-label', t(k)); document.querySelector('#sheet .shut').setAttribute('aria-label', t('close'));
-  ctl(); count(); paintPins(); measure(); map.draw();
+  ctl(); count(); paintPins(); measure(); edition.draw(); map.draw();
 }
 
 /* ---------- buttons ---------- */
@@ -310,7 +353,17 @@ const ACT = {
   list: () => { if (mode === 'found') { mode = 'place'; history.replaceState(null, '', '#all'); goList(); } else hash('all'); }, place: () => goPlace(pin), walk: () => goPlan(), story: () => story(pin),
   town: () => start(TOWN, 'town'), gps: () => { if (from === 'busy') return; find(); planCard(); }, go: () => begin(false), sim: () => begin(true), end: () => { const p = pin; if (!walk?.sim) { mem.walk = null; keep(); } goPlace(p); }, here: () => arrive(), close: () => $('sheet').close(),
   play: () => { if (walk.t >= 1) walk.t = 0; walk.play = !walk.play; walk.follow = true; ctl(); playSign(); }, steps: () => stepSheet(walk?.r || plan, walk ? walk.step ?? 0 : -1),
-  info: () => sheet(INFO[lang()](SRC, PL.length)), lang: () => { setLang(lang() === 'ru' ? 'en' : 'ru'); mem.lang = lang(); keep(); speak(); pin ? placeCard(pin) : browseCard(); },
+  info: () => sheet(entrance()+INFO[lang()](SRC, PL.length)),
+  lang: () => {
+    setLang(lang() === 'ru' ? 'en' : 'ru');
+    const url = new URL(location.href);
+    if (url.searchParams.has('lang')) {
+      url.searchParams.set('lang',lang());
+      history.replaceState(null,'',url);
+    }
+    mem.lang = lang(); keep(); speak();
+    if (mode === 'found') goPlace(pin); else pin ? placeCard(pin) : browseCard();
+  },
   forget: () => { mem.walk = null; keep(); browseCard(); },
   resume: b => { const s = mem.walk; b.textContent = t('looking'); locate(m => { pin = byId(s.id); const r = roads && makeRoute(m.at, pin); if (!r) { pin = null; browseCard(); return; } plan = r; begin(false, s); }, n => { pin = byId(s.id); to('plan'); start(TOWN, 'town'); planCard(n); }); }
 };
@@ -336,19 +389,19 @@ $('zin').onclick = () => zoom(1.7); $('zout').onclick = () => zoom(1 / 1.7);
 $('me').onclick = () => { if (walk) { walk.follow = true; ctl(); if (walk.pos) look(walk.pos, walk.scale || .62); return; } locate(m => look(m.at, Math.max(map.v.s, .2)), n => note(n, 6000)); };
 map.onTap = (x, y) => { if (mode === 'plan') start([x, y], 'tap'); };
 addEventListener('hashchange', openHash);
-addEventListener('keydown', e => { if (e.key === 'Escape' && mode === 'place' && !$('sheet').open) hash('all'); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && (mode === 'place' || edition.year) && !document.querySelector('dialog[open]')) hash(edition.target?.id || 'all'); });
 
 /* ---------- save for walking without signal ---------- */
 let state = null; const saved = s => { if (s) state = s; if (state && $('saved')) $('saved').textContent = state.done >= state.all ? t('saved') : state.fail ? t('part') : t('saving', Math.round(state.done / state.all * 100)); };
 if ('serviceWorker' in navigator) {
-  const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !walk && !$('sheet').open) location.reload(); });
+  const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !walk && !document.querySelector('dialog[open]')) location.reload(); });
   navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => { navigator.serviceWorker.addEventListener('message', e => { if (e.data?.all) saved(e.data); }); r.active?.postMessage('save'); }).catch(() => {});
 }
 
 /* ---------- start ---------- */
-speak(); const first = byId(location.hash.slice(1)); browseCard(); map.onSize = () => { Object.assign(map.v, overview()); map.clamp(); };
-if (map.w) map.onSize(); first ? goPlace(first) : goList();
-Promise.all(['750 18px ', '850 30px '].map(f => document.fonts?.load(f + FACE, 'Aõ Жя'))).then(() => { measure(); if (mode === 'browse') home(1); map.draw(); });
+speak(); browseCard(); map.onSize = () => { Object.assign(map.v, overview()); map.clamp(); };
+if (map.w) map.onSize(); goList(); if (location.hash) openHash();
+Promise.all(['750 18px ', '850 30px '].map(f => document.fonts?.load(f + FACE, 'Aõ Жя'))).then(() => { measure(); if (mode === 'browse' && !edition.year) home(1); map.draw(); });
 const get = f => fetch(f).then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
 get('now.json').then(d => map.setNow(d)).catch(() => note(t('broken'), 0));
 Promise.all([get('roads.json'), get('land.json')]).then(([d, l]) => { land = new Land(l); map.setLand(land); roads = new Routes(d, land); map.setRoads(roads); measureWalks(); if (mode === 'plan' && start.wait) start(...start.wait); }).catch(() => { broken = true; if (mode === 'plan') planCard(t('broken')); });

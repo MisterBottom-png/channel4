@@ -1,3 +1,5 @@
+import {WAR_PLACES, WAR_YEARS} from './war-stops.js';
+import {SOURCES} from './war-sources.js';
 // Based on "Soldiers in wartime Kunda". Ojaküla uses the newer woodland survey.
 const WOODLAND='https://github.com/MisterBottom-png/channel4/tree/claude/funny-mayer-ndx5lw/kunda-lost-buildings/research/woodland';
 export const RESEARCH=WOODLAND+'/investigation';
@@ -13,7 +15,7 @@ export const SRC={
  wiki:['Estonian Wikipedia: German occupation, coast defence','https://et.wikipedia.org/wiki/Saksa_okupatsioon_Eestis_(1941%E2%80%931944)'],
  navy:['Collection of Soviet navy papers, 1941 (PDF, in Russian)','https://tallinskij-perehod.ru/upload_files/pdf/zubkov_proriv_kbf.pdf'],
  border:['Soviet border guard reports, July 1941 (forum, in Russian)','https://www.pogranec.ru/showthread.php?t=34882&page=30'],
- camps:['US Holocaust Memorial Museum encyclopedia: Port Kunda camps','https://muse.jhu.edu/document/2343'],
+ camps:['US Holocaust Memorial Museum encyclopedia: Port Kunda camps',SOURCES.ushmm[2]],
  dk:['Danish war history site: the cement plant and forced labour (in Danish)','https://dengang.dk/dansk-cementfabrik-med-tvangsarbejdere/'],
  old:['Pre-war Estonian maps, 1:25 000 and 1:50 000 (Land and Spatial Development Board)','https://geoportaal.maaruum.ee/est/teenused/avalik-wms-teenus-p65.html']};
 const dig=(n,c)=>[n,'https://dea.digar.ee/?a=d&d='+c], db=(n,c)=>['War History Database: '+n,DB+c], reg=(n,c)=>['State heritage register: '+n,EE+c];
@@ -45,10 +47,10 @@ export const PL=[
  src:[SRC.old,SRC.posts,dig('Virumaa Teataja, 11 June 1943','virumaavana19430611.1.2'),dig('Päevaleht, 11 November 1930','paevalehtew19301111.2.30.1')]},
 {id:'cement-plant-camp',name:'Cement plant guards',lab:'Cement plant',e:643580,n:6598460,r:300,ll:'59.49938,26.53543',sure:'area',town:1,sub:'Plant guard and a prison camp, 1942–44',
  stays:[{p:2,s:'g',w:'1942 to summer 1944',t:'From early summer 1942 the plant had its own guard of 22 men with sentry posts. Soviet planes first bombed it on 31 August 1942. In September 1942 about 40 Roma people were locked up in a stone house on the plant grounds and made to work in the plant. Their guards were Estonians. In February 1944 the Germans took over running the plant.'}],
- now:'The stone house was still standing in 2006. The sources do not say which one it is, so the pin is on the wartime plant. The camp for Jewish prisoners was 10 km away, at Vanamõisa.',
+ now:'The stone house was reported still standing in 2006. The sources do not say which one it is, so the pin is on the wartime plant. Jewish prisoners were held at Vanamõisa, about 11 km from Port Kunda.',
  src:[SRC.camps,SRC.dk,['Joachim Lund: Port Kunda Cement and forced labour (in Danish)','https://www.researchgate.net/publication/307877778_FL_Smidth_Co_og_sporgsmalet_om_den_gamle_konsekvente_linie']]},
 {id:'radar-train',name:'German radar train',lab:'Radar train',e:643150,n:6598430,r:300,ll:'59.49926,26.52782',sure:'area',town:1,sub:'Seven men living in a railway wagon, spring 1944',
- stays:[{p:2,s:'g',w:'Spring 1944',t:'A German radar on railway wagons was first set up in Kunda. Two German sergeants and five Estonians lived in one of the wagons. Soviet planes found it and kept attacking, so it was moved to Sangaste. The source does not name the siding, so the pin is on the old station.'}],
+ stays:[{p:2,s:'g',w:'Spring 1944',t:'A German radar on railway wagons was first set up in Kunda. Two German sergeants and five Estonians lived in one of the wagons. Soviet planes found it and kept attacking, so it was moved to Sangaste. The source does not name the siding, so the pin marks the railway area. The radar and the railway guns of Blücher were separate installations.'}],
  src:[SRC.air]},
 {id:'lontova',name:'Lontova',lab:'Lontova',e:644230,n:6599790,r:500,ll:'59.51109,26.54778',sure:'area',town:1,sub:'Soviet 11th Rifle Division, 7 August 1941',
  stays:[{p:1,s:'s',w:'7 August 1941',t:'On the day Kunda fell, the Soviet 11th Rifle Division was at Lontova. Its headquarters was at Kalvi manor. By the next day it had pulled back to the Pada river.'}],
@@ -64,8 +66,8 @@ export const PL=[
  src:[['Ground measurements and archive notes',RESEARCH],['Early aerial photographs near G',RESEARCH.replace('/tree/','/blob/')+'/figures/Kunda-G-1951-1959.jpg'],['Laser scan of the ground (Maa- ja Ruumiamet)','https://geoportaal.maaruum.ee/est/ruumiandmed/korgusandmed-p114.html'],['Photographs (Fotoladu)','https://fotoladu.maaruum.ee/'],SRC.old]},
 {id:'toolse-battery',name:'Toolse gun battery',lab:'Toolse battery',e:637921,n:6601691,ll:'59.53025,26.43766',sure:'spot',sub:'Soviet 1941, German 1944, Soviet 1945',
  stays:[
- {p:1,s:'s',w:'June to August 1941',t:'This was Soviet navy battery no. 123, with four 130 mm guns. By one account the guns came from the warship Leningrad. They were pulled up Rohna hill on big sledges. Armed sailors stood at the road forks, and villagers could pass below the hill only if they faced the sea. On 6 August the guns fired at Haljala and hit some of their own retreating men. The crew then wrecked the guns and left for Narva. Two farmhouses close to the battery were blown up.'},
- {p:2,s:'g',w:'By May 1944',t:'The Germans put captured Soviet guns back on the hill. A list from May 1944 has the 7th battery of Naval Artillery Battalion 532 at Kunda. Sources give the guns as 130 mm or 152 mm. An earlier German battery, no. 502, was in place near Kunda by 13 August 1941, 3 km north of Selja village. That could be this same hill.'},
+ {p:1,s:'s',w:'June to August 1941',t:'One account identifies Soviet naval battery no. 123 with four 130 mm guns. The military database warns of inaccuracies in that account. By one account the guns came from the warship Leningrad. They were pulled up Rohna hill on big sledges. Armed sailors stood at the road forks, and villagers could pass below the hill only if they faced the sea. On 6 August the guns fired at Haljala and hit some of their own retreating men. The crew then wrecked the guns and left for Narva. Two farmhouses close to the battery were blown up.'},
+ {p:2,s:'g',w:'By May 1944',t:'Accounts also describe German use of captured Soviet guns on the hill. A list from May 1944 has the 7th battery of Naval Artillery Battalion 532 at Kunda. Sources give the guns as 130 mm or 152 mm. An earlier German battery, no. 502, was in place near Kunda by 13 August 1941, 3 km north of Selja village. That could be this same hill.'},
  {p:3,s:'s',w:'1945',t:'A plan from April 1945 gives the Baltic Fleet 20 hectares of farm land on the hill. Soviet battery no. 613, with two 130 mm guns, was ready by the summer.'}],
  now:'Five gun pits with trenches are still there, in thick young forest just east of the Selja road, about 300 m south of the junction with the Toolse–Karepa road. Behind them is a sixth, square pit. It may have been a dugout for the crew.',
  pic:{f:'img/scan-toolse.webp',w:1000,h:860,alt:'Laser scan of the ground at Toolse with five gun pits and one square pit circled',cap:'Laser scan of the ground. Red rings: the five gun pits, all facing the sea. White ring: the square pit behind them. The picture is about 200 m wide.',r:[[148,105,72],[314,277,72],[330,430,72],[522,420,72],[712,580,82]],o:[[542,780,64]]},
@@ -76,10 +78,10 @@ export const PL=[
  src:[reg('Toolse station','1092165085'),SRC.border,SRC.posts,dig('Virumaa Teataja, 30 December 1999','virumaateataja19991230.2.34.1'),dig('Virumaa Teataja, 22 July 1943','virumaavana19430722.1.3')]},
 {id:'army-hq',name:'Soviet 8th Army headquarters',lab:'8th Army HQ',e:647500,n:6601900,r:1400,ll:'59.52889,26.60694',sure:'area',sub:'Forest northeast of town, 2 to 6 August 1941',
  stays:[{p:1,s:'s',w:'2 to 6 August 1941',t:'The command post of the whole Soviet 8th Army moved to the woods northeast of Kunda on 2 August. It left on the evening of 6 August, the day before the Germans came. A Soviet report of 3 August places it in the forest east of Kunda. No source gives the exact spot, so the circle only shows the right area.'}],
- now:'The laser scan shows no group of dugouts in these woods. The staff was here for only four days.',
+ now:'The survey did not identify a group of dugouts here. The staff was here for only four days.',
  src:[SRC.war,SRC.staff]},
 {id:'malla-barracks',name:'German barracks in Malla wood',lab:'Malla barracks',e:645678,n:6597550,ll:'59.49051,26.57182',sure:'spot',sub:'Small German barracks, pit still visible',
- stays:[{p:2,s:'g',w:'No date recorded',t:'The Germans dug a pit in this wood, laid a limestone base and built a small wooden barracks on it. This comes from a local resident and is in the state heritage register.'}],
+ stays:[{p:2,s:'g',w:'No date recorded',t:'According to a local witness, German soldiers dug a pit in this wood, laid a limestone base and built a small wooden barracks on it. This comes from a local resident and is in the state heritage register.'}],
  now:'The 10 by 10 metre pit and the base can still be seen, about 500 m south of the road 20 crossroads by Kõrtsi. The laser scan shows about ten more pits like it in the same wood. If they belong together, this was a whole camp. Nobody has confirmed that. There was a Soviet reserve airfield about 1 km to the north after the war, so some pits could be from that time.',
  pic:{f:'img/scan-malla.webp',w:1140,h:855,alt:'Laser scan of Malla wood with the recorded barracks pit and eleven similar pits circled',cap:'Laser scan of the ground. Red ring: the recorded barracks. White rings: similar pits that no source explains. The picture is about 320 m wide.',r:[[321,613,34]],o:[[97,92,28],[399,91,28],[654,67,28],[321,193,28],[478,234,28],[601,301,28],[768,250,28],[986,224,28],[1081,215,28],[957,420,28],[185,461,28]]},
  src:[reg('site of the Germans’ barracks','-1519563503'),db('Malla reserve airfield','lv-1310')]},
@@ -90,14 +92,14 @@ export const PL=[
  stays:[{p:1,s:'s',w:'July 1940 to August 1941',t:'Soviet border guards built a wooden watchtower on the shore. A guard sat in it all day and watched the village and the sea. Local fishing boats had to be kept locked up by the lighthouse. The pin is on the pre-war border guard station, where the men most likely lived. A Soviet man, Ivan Benin, fell in a fight near here on 28 August 1941.'}],
  now:'Three U-shaped earth banks show on the laser scan in the wood to the south. Their age is unknown and they may be from the Cold War.',
  src:[dig('Virumaa Teataja, 9 May 1942','virumaavana19420509.1.3'),SRC.old,SRC.posts,db('Ivan Benin memorial, Letipea','lv-1260')]},
-{id:'kunda-manor',name:'Kunda manor',lab:'Kunda manor',e:643095,n:6596510,ll:'59.48206,26.52557',sure:'likely',sub:'Burned by a Soviet destruction battalion, 1941',
- stays:[{p:1,s:'s',w:'Summer 1941',t:'The main house was a folk high school until 1940. A Soviet destruction battalion burned it down in 1941, so those men were here. Soviet border guards were often put up in empty farms and manors, so troops may also have lived here. No source found so far says so.'}],
+{id:'kunda-manor',name:'Kunda manor',lab:'Kunda manor',e:643095,n:6596510,ll:'59.48206,26.52557',sure:'likely',sub:'The 1941 fire and the conflicting accounts',
+ stays:[{p:1,s:'s',w:'Summer 1941',t:'The folk high school used the main house until 1940. It burned in the summer of 1941. A newspaper account cited by Lindmäe blamed local Bolsheviks. A later account blamed retreating Soviet troops. The exact date and the unit responsible remain uncertain.'}],
  now:'The main house is still a ruin.',
- src:[SRC.posts,['Õpetajate Leht: the Virumaa folk high school in Kunda manor','https://www.opleht.ee/2015/08/mis-meile-muljet-avaldas/'],['Estonian Wikipedia: Kunda manor','https://et.wikipedia.org/wiki/Kunda_m%C3%B5is']]},
+ src:[[SOURCES.summer[0],SOURCES.summer[2]],[SOURCES.manor[0],SOURCES.manor[2]],['Õpetajate Leht: the Virumaa folk high school in Kunda manor','https://www.opleht.ee/2015/08/mis-meile-muljet-avaldas/'],['Estonian Wikipedia: Kunda manor','https://et.wikipedia.org/wiki/Kunda_m%C3%B5is']]},
 
 {id:'vanamoisa-camp',far:1,name:'Vanamõisa prison camp',lab:'Vanamõisa camp',e:639522,n:6590179,ll:'59.42646,26.45847',sure:'spot',sub:'Camp guards 1943–44, then German prisoners',
  stays:[
- {p:2,s:'g',w:'October 1943 to summer 1944',t:'Jewish men and women were held here in wooden barracks in the woods and forced to work in the mine and the cement plant. The guards were men of an Estonian SS training battalion under a few German SS men. Another study names a company of the 290th Estonian Defence Battalion as guards from 1 November 1943. One Danish article puts this camp at the cement plant itself.'},
+ {p:2,s:'g',w:'October 1943 to summer 1944',t:'Jewish prisoners lived under guard in wooden barracks at Vanamõisa. They were forced to work at the Ubja oil-shale workings and the Aru and Aluvere limestone quarries. Some were also sent to the cement plant. The US Holocaust Memorial Museum names an Estonian SS training unit and German SS personnel. Another study records a company of the 290th Estonian Defence Battalion from 1 November 1943. The camp on the factory grounds held Roma families.'},
  {p:3,s:'g',w:'After the war, until 1950',t:'German soldiers were held here as prisoners of war.'}],
  src:[SRC.camps,['Study of the Vaivara camps (PDF)','https://klooga.nazismvictims.ee/wp-content/uploads/2019/12/KZ-Vaivara.pdf'],SRC.dk,db('Vanamõisa camp','lv-0440'),reg('oil works housing','-1713092027')]},
 {id:'sami-trenches',far:1,name:'Sämi trenches',lab:'Sämi trenches',e:647761,n:6585279,r:1200,ll:'59.37972,26.60017',sure:'area',sub:'Soviet line on the Kunda river, August 1941',
@@ -114,9 +116,10 @@ export const PL=[
  src:[reg('trenches at Unukse','-1249060544'),SRC.war]},
 {id:'haljala',far:1,name:'Haljala',lab:'Haljala',e:628573,n:6590311,r:900,ll:'59.43111,26.26578',sure:'area',sub:'German command posts 1941 and 1944',
  stays:[{p:2,s:'g',w:'August 1941 and from February 1944',t:'The German 254th Infantry Division, whose men took Kunda, had its command post here on the evening of 7 August 1941. From February 1944 the German naval commander for Estonia was based here.'}],
- src:[SRC.war,SRC.coast]}
+ src:[SRC.war,SRC.coast]},
+...WAR_PLACES
 ];
 /* The year a walk to each pin ends in. A question mark means that no source gives the year. */
-export const YEAR={'town-units':1941, 'school':1943, 'harbour':1941, 'kunda-post':1940, 'cement-plant-camp':1942, 'radar-train':1944, 'lontova':1941, 'ojakyla-camp':'????','ojakyla-south':'????','toolse-battery':1941, 'toolse-post':1940, 'army-hq':1941, 'malla-barracks':'194?','malla-guns':1941, 'letipea-post':1940, 'kunda-manor':1941, 'vanamoisa-camp':1943, 'sami-trenches':1941, 'pada-manor':1941, 'kalvi-manor':1941, 'unukse-trenches':'194?','haljala':1941};
-/* Places where prisoners or families taken for deportation were held. They get a quiet ending, with no X and no stamp. */
-export const QUIET=new Set(['cement-plant-camp','vanamoisa-camp','kunda-post']);
+export const YEAR={'town-units':1941, 'school':1943, 'harbour':1941, 'kunda-post':1940, 'cement-plant-camp':1942, 'radar-train':1944, 'lontova':1941, 'ojakyla-camp':'????','ojakyla-south':'????','toolse-battery':1941, 'toolse-post':1940, 'army-hq':1941, 'malla-barracks':'194?','malla-guns':1941, 'letipea-post':1940, 'kunda-manor':1941, 'vanamoisa-camp':1943, 'sami-trenches':1941, 'pada-manor':1941, 'kalvi-manor':1941, 'unukse-trenches':'194?','haljala':1941,...WAR_YEARS};
+/* Sites of detention, deportation or remembrance. They get a quiet ending, with no X and no stamp. */
+export const QUIET=new Set(['cement-plant-camp','vanamoisa-camp','kunda-post','manor-mill','memorial']);

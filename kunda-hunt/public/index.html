@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wartime Kunda</title>
-<meta name="description" content="A treasure map of wartime Kunda, Estonia. Pick a place, walk there, and the map turns from today into the war years. Карта сокровищ военной Кунды.">
+<meta name="description" content="A treasure map of wartime Kunda, Estonia. Explore 38 walks, WWII photographs, maps and a bilingual archive of Kunda in 1940–45. Карта сокровищ военной Кунды.">
 <meta property="og:title" content="Wartime Kunda · Военная Кунда">
-<meta property="og:description" content="Pick a place, walk there, and the map turns into the 1940s.">
+<meta property="og:description" content="Walk wartime Kunda through records, photographs, German maps and LiDAR surveys.">
 <meta property="og:image" content="https://treasure.vitautas.eu/img/icon-512.png">
 <meta name="theme-color" content="#39452a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,6 +14,7 @@
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="font/head-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/archive.css">
 </head>
 <body data-mode="browse">
 <div id="map" role="application">
@@ -38,9 +39,12 @@
     </div>
   </div>
   <div id="note" role="status" hidden></div>
+  <section id="edition" class="case" hidden></section>
   <section id="card" class="case" tabindex="-1"></section>
 </div>
 <dialog id="sheet"><button class="shut" data-act="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button><div id="page"></div></dialog>
+<dialog id="archive-panel" aria-labelledby="archive-title"></dialog>
+<dialog id="exhibit" aria-labelledby="picture-title"></dialog>
 <noscript>This map needs JavaScript.</noscript>
 <script type="module" src="js/app.js"></script>
 </body>

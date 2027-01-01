@@ -5,7 +5,15 @@ import {Land} from '../public/js/land.js'; const J = f => JSON.parse(fs.readFile
 const L = new Land(J('land.json')), R = new Routes(J('roads.json'), L), at = p => [p.e - AREA.e, AREA.n - p.n], town = [643500 - AREA.e, AREA.n - 6598900];
 const routes = PL.map(p => [p, R.find(town, at(p))]);
 test('GPS degrees land on the right spot of the map', () => { for (const p of PL) { const [a, b] = p.ll.split(',').map(Number), [e, n] = toGrid(a, b); assert.ok(Math.hypot(e - p.e, n - p.n) < 1.5, `${p.id} is off by ${Math.hypot(e - p.e, n - p.n)}`); } });
-test('every pin can be reached from town', () => { for (const [p, r] of routes) { assert.ok(r, p.id); const air = dist(town, at(p)); assert.ok(r.len + r.before + r.after >= air - 2, p.id); assert.ok(r.len < air * 2.2 + 400, `${p.id} ${r.len} ${air}`); } });
+test('every pin can be reached from town', () => { for (const [p, r] of routes) { assert.ok(r, p.id); const air = dist(town, at(p)); assert.ok(r.len + r.before + r.after >= air - 2, p.id); if (p.id === 'river-power') {
+    // The river separates the station from the centre. The route
+    // uses Jaama and returns north along Jõe on the opposite bank.
+    const roads = r.pieces.map(q => q.e.name);
+    assert.ok(roads.includes('Jaama') && roads.indexOf('Jõe') > roads.indexOf('Jaama'));
+    assert.ok(r.len < 1750 && r.after < 25 && r.yard === 0);
+    continue;
+  }
+  assert.ok(r.len < air * 2.2 + 400, `${p.id} ${r.len} ${air}`); } });
 test('the line has no jumps and its pieces add up', () => { for (const [p, r] of routes) { const sum = r.pieces.reduce((s, q) => s + q.len, 0); assert.ok(Math.abs(sum - r.len) < 1, p.id); for (let i = 1; i < r.pieces.length; i++) assert.ok(dist(r.pieces[i - 1].pts.at(-1), r.pieces[i].pts[0]) < 1, `${p.id} gap at ${i}`); } });
 test('steps come in order and cover the whole walk', () => { for (const [p, r] of routes) { if (r.len < 1) { assert.equal(p.id, 'town-units'); continue; /* the walks start on this pin */ } let a = -1; for (const s of r.steps) { assert.ok(s.at >= a, p.id); a = s.at; } assert.equal(r.steps[0].icon, 'start'); assert.ok(r.steps.at(-1).last); assert.ok(Math.abs(r.steps.reduce((s, q) => s + q.len, 0) - r.len) < 1, p.id); } });
 test('the walk keeps off big roads', () => { for (const [p, r] of routes) assert.ok(r.big < 700, `${p.id}: ${Math.round(r.big)} m on a big road`); });

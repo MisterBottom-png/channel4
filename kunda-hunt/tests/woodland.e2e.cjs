@@ -20,7 +20,7 @@ async function check(browser, lang, width) {
   await page.context().setOffline(true);
   await page.reload();
   await page.waitForSelector('#per');
-  assert.equal(await page.innerText('#count'), '1/22');
+  assert.equal(await page.innerText('#count'), '1/38');
   await page.click('#per [data-p="4"]');
   assert.equal(await page.locator('#strip .stop').count(), 2);
   assert.equal(await page.locator('#strip .got').count(), 1);
@@ -87,7 +87,7 @@ async function check(browser, lang, width) {
   await page.click('#per [data-p="1"]');
   assert.equal(await page.locator('#strip [data-go^=ojakyla]').count(), 0);
   await page.click('#per [data-p="0"]');
-  assert.equal(await page.locator('#strip .stop').count(),22);
+  assert.equal(await page.locator('#strip .stop').count(),38);
   assert.deepEqual(errors, []);
   await page.context().close();
   console.log('Verified offline', lang, width);

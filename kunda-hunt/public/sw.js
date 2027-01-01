@@ -1,6 +1,32 @@
-// Keeps the whole page and both maps on the phone. Raise V when any file but the map pictures changes.
-const V = 'page-7', TILES = 'tiles-1';
-const CORE = ['./', 'css/app.css', 'js/app.js', 'js/plates.js', 'js/woodland.js', 'js/map.js', 'js/routes.js', 'js/geo.js', 'js/places.js', 'js/stories.js', 'js/text.js', 'js/tokens.js', 'js/land.js', 'now.json', 'roads.json', 'land.json', 'old/tiles.json', 'font/head-latin.woff2', 'font/head-latin-ext.woff2', 'font/head-cyrillic.woff2', 'font/body-latin.woff2', 'font/body-latin-ext.woff2', 'font/body-cyrillic.woff2', 'manifest.webmanifest', 'img/icon.svg', 'img/icon-180.png', 'img/icon-192.png', 'img/woods-north-2014.webp', 'img/woods-north-2019.webp', 'img/woods-north-2021.webp', 'img/woods-north-2025.webp', 'img/woods-south-2014.webp', 'img/woods-south-2019.webp', 'img/woods-south-2021.webp', 'img/woods-south-2025.webp', 'img/scan-malla.webp', 'img/scan-toolse.webp'];
+// Keeps the archive, photographs and maps on the phone. Raise V when any file but the map pictures changes.
+const V = 'page-8', TILES = 'tiles-1';
+const CORE = [
+  './', 'css/app.css', 'js/app.js',
+  'js/plates.js', 'js/woodland.js', 'js/map.js',
+  'js/routes.js', 'js/geo.js', 'js/places.js',
+  'js/stories.js', 'js/text.js', 'js/tokens.js',
+  'js/land.js', 'now.json', 'roads.json',
+  'land.json', 'old/tiles.json', 'font/head-latin.woff2',
+  'font/head-latin-ext.woff2', 'font/head-cyrillic.woff2', 'font/body-latin.woff2',
+  'font/body-latin-ext.woff2', 'font/body-cyrillic.woff2', 'manifest.webmanifest',
+  'img/icon.svg', 'img/icon-180.png', 'img/icon-192.png',
+  'img/woods-north-2014.webp', 'img/woods-north-2019.webp', 'img/woods-north-2021.webp',
+  'img/woods-north-2025.webp', 'img/woods-south-2014.webp', 'img/woods-south-2019.webp',
+  'img/woods-south-2021.webp', 'img/woods-south-2025.webp', 'img/scan-malla.webp',
+  'img/scan-toolse.webp', 'css/archive.css', 'js/archive.js',
+  'js/chronicle.js', 'js/edition.js', 'js/exhibits.js',
+  'js/museum.js', 'js/sheets.js', 'js/war-sources.js',
+  'js/war-stops.js', 'img/archive/beacon.webp', 'img/archive/comparison.webp',
+  'img/archive/cooperage.webp', 'img/archive/dam.webp', 'img/archive/diary.webp',
+  'img/archive/directions.webp', 'img/archive/flight.webp', 'img/archive/harbour.webp',
+  'img/archive/hollows.webp', 'img/archive/house.webp', 'img/archive/manor.webp',
+  'img/archive/orders.webp', 'img/archive/patch.webp', 'img/archive/profiles.webp',
+  'img/archive/rail.webp', 'img/archive/railway.webp', 'img/archive/school.webp',
+  'img/archive/sight.webp', 'img/archive/town.webp', 'img/archive/union.webp',
+  'img/archive/wire.webp', 'img/archive/works.webp', 'img/sheet-karepa.webp',
+  'img/sheet-kunda.webp', 'img/sheet-ostland.webp', 'img/sheet-wesenberg.webp',
+  'img/icon-512.png'
+];
 const isTile = u => /\/old\/[abc]\/\d+_\d+\.webp$/.test(u);
 addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(CORE.map(u => new Request(u, {cache: 'reload'})))).then(() => skipWaiting())));
 addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== V && n !== TILES).map(n => caches.delete(n)))).then(() => clients.claim())));
