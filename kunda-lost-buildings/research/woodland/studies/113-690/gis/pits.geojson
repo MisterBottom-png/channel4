@@ -1,0 +1,293 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.48818186099873,
+          59.49489162797966
+        ]
+      },
+      "properties": {
+        "id": "A",
+        "source": "Maa- ja Ruumiamet, 2019 / 2021",
+        "origin": "unknown",
+        "road_est_m": 150,
+        "R19_m": 3.302,
+        "R21_m": 3.467
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.487739464968925,
+          59.494711349255375
+        ]
+      },
+      "properties": {
+        "id": "B",
+        "source": "Maa- ja Ruumiamet, 2019 / 2021",
+        "origin": "unknown",
+        "road_est_m": 180,
+        "R19_m": 4.427,
+        "R21_m": 4.342
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.48658959465905,
+          59.49461537276044
+        ]
+      },
+      "properties": {
+        "id": "C",
+        "source": "Maa- ja Ruumiamet, 2019 / 2021",
+        "origin": "unknown",
+        "road_est_m": 220,
+        "R19_m": 4.072,
+        "R21_m": 4.206
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.488445487825967,
+          59.4945102980363
+        ]
+      },
+      "properties": {
+        "id": "D",
+        "source": "Maa- ja Ruumiamet, 2019 / 2021",
+        "origin": "unknown",
+        "road_est_m": 180,
+        "R19_m": 3.883,
+        "R21_m": 3.847
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.486898202540633,
+          59.494390386488455
+        ]
+      },
+      "properties": {
+        "id": "E",
+        "source": "Maa- ja Ruumiamet, 2019 / 2021",
+        "origin": "unknown",
+        "road_est_m": 230,
+        "R19_m": 4.904,
+        "R21_m": 4.808
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.48677451004404,
+          59.493590608215754
+        ]
+      },
+      "properties": {
+        "id": "F",
+        "source": "Maa- ja Ruumiamet, 2019 / 2021",
+        "origin": "unknown",
+        "road_est_m": 320,
+        "R19_m": 6.389,
+        "R21_m": 6.519
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.4876405423141,
+          59.49313773545086
+        ]
+      },
+      "properties": {
+        "id": "G",
+        "source": "Maa- ja Ruumiamet, 2019 / 2021",
+        "origin": "unknown",
+        "road_est_m": 340,
+        "R19_m": 10.032,
+        "R21_m": 10.108
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.479655062221017,
+          59.50003646138324
+        ]
+      },
+      "properties": {
+        "id": "N1",
+        "source": "Maa- ja Ruumiamet, 2019 / 2021",
+        "origin": "unknown",
+        "road_est_m": 230,
+        "R19_m": 5.608,
+        "R21_m": 5.58
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.481041668288636,
+          59.49966905918353
+        ]
+      },
+      "properties": {
+        "id": "N2",
+        "source": "Maa- ja Ruumiamet, 2019 / 2021",
+        "origin": "unknown",
+        "road_est_m": 230,
+        "R19_m": 6.073,
+        "R21_m": 5.948
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.479074216455157,
+          59.49958031019799
+        ]
+      },
+      "properties": {
+        "id": "N3",
+        "source": "Maa- ja Ruumiamet, 2019 / 2021",
+        "origin": "unknown",
+        "road_est_m": 170,
+        "R19_m": 4.669,
+        "R21_m": 4.838
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.478403836566347,
+          59.49935039313009
+        ]
+      },
+      "properties": {
+        "id": "N4",
+        "source": "Maa- ja Ruumiamet, 2019 / 2021",
+        "origin": "unknown",
+        "road_est_m": 120,
+        "R19_m": 7.424,
+        "R21_m": 7.225
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.481346187686224,
+          59.499241167972066
+        ]
+      },
+      "properties": {
+        "id": "N5",
+        "source": "Maa- ja Ruumiamet, 2019 / 2021",
+        "origin": "unknown",
+        "road_est_m": 200,
+        "R19_m": 8.023,
+        "R21_m": 7.931
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.4799603241525,
+          59.49888998741034
+        ]
+      },
+      "properties": {
+        "id": "N6",
+        "source": "Maa- ja Ruumiamet, 2019 / 2021",
+        "origin": "unknown",
+        "road_est_m": 130,
+        "R19_m": 4.368,
+        "R21_m": 4.342
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.481511521945233,
+          59.49884284161211
+        ]
+      },
+      "properties": {
+        "id": "N7",
+        "source": "Maa- ja Ruumiamet, 2019 / 2021",
+        "origin": "unknown",
+        "road_est_m": 170,
+        "R19_m": 5.597,
+        "R21_m": 5.532
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.48096008006127,
+          59.49830530561033
+        ]
+      },
+      "properties": {
+        "id": "N8",
+        "source": "Maa- ja Ruumiamet, 2019 / 2021",
+        "origin": "unknown",
+        "road_est_m": 100,
+        "R19_m": 7.058,
+        "R21_m": 6.972
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.48020083013771,
+          59.49831060596706
+        ]
+      },
+      "properties": {
+        "id": "N9",
+        "source": "Maa- ja Ruumiamet, 2019 / 2021",
+        "origin": "unknown",
+        "road_est_m": 80,
+        "R19_m": 7.269,
+        "R21_m": 7.185
+      }
+    }
+  ]
+}
