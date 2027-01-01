@@ -1,0 +1,233 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::3301"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "pk_objekt_metsas.7549",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          689117.94175087,
+          6426329.93416197
+        ]
+      },
+      "geometry_name": "shape",
+      "properties": {
+        "sys_id": 19270,
+        "versioon": 1617139006861.0,
+        "id": -2053659566,
+        "nimi": "Lauga talu kartulikoopad",
+        "tyyp": "Keldrid",
+        "kood": "879:KEL:003",
+        "kolvik": "Metsamaa",
+        "ulatus": 50,
+        "seisund": "Tüüp määratav, objektist või tema esialgsest funktsionaalsusest säilinud alla 20%",
+        "inimmojud": null,
+        "ohud": null,
+        "lahteandmed": "Kohalik elanik, metsatöötaja",
+        "parimused": null,
+        "varasemkir": null,
+        "markused": "Üle metsa hajali üle 20 erinevas suuruses augu, koopaid on kasutatud esimese Eesti Vabariigi aegu.",
+        "foto": "https://pk.rmk.ee/parandkultuur/PH/PH098.jpg",
+        "kaart": null,
+        "invent": "Paul Hunt",
+        "invent_kpv": "2010-06-22T00:00:00Z",
+        "koosseis": null,
+        "maakond": "Põlva maakond",
+        "vald": "Räpina vald",
+        "kyla": "Jõeveere küla"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "pk_objekt_metsas.35273",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          490514.0003,
+          6555413.8998
+        ]
+      },
+      "geometry_name": "shape",
+      "properties": {
+        "sys_id": 22355,
+        "versioon": 1720822981351.0,
+        "id": 1837205146,
+        "nimi": "Kartuliaugud",
+        "tyyp": "Keldrid",
+        "kood": "531:KEL:007",
+        "kolvik": "Metsamaa",
+        "ulatus": 50,
+        "seisund": "Objektist või tema esialgsest funktsionaalsusest säilinud 20-50%",
+        "inimmojud": null,
+        "ohud": null,
+        "lahteandmed": "Leitud juhuslikult välitöödel",
+        "parimused": null,
+        "varasemkir": null,
+        "markused": "Teeäärses liivakünkas asub rohkesti vooderdamata kartuliauke, neli suuremat kartuliauku on maakividega vooderdatud, ligi 2m sügavad ja meenutavad keldreid",
+        "foto": "https://pk.rmk.ee/parandkultuur/TN/TN298.jpg",
+        "kaart": null,
+        "invent": "Triin Kusmin",
+        "invent_kpv": "2007-06-20T00:00:00Z",
+        "koosseis": null,
+        "maakond": "Lääne maakond",
+        "vald": "Lääne-Nigula vald",
+        "kyla": "Hindaste küla"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "pk_objekt_metsas.39232",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          590915.97950526,
+          6594293.98231063
+        ]
+      },
+      "geometry_name": "shape",
+      "properties": {
+        "sys_id": 15961,
+        "versioon": 1720822982113.0,
+        "id": 1966476252,
+        "nimi": "Kartuliaugud",
+        "tyyp": "Keldrid",
+        "kood": "353:KEL:004",
+        "kolvik": "Metsamaa",
+        "ulatus": 50,
+        "seisund": "Tüüp määratav, objektist või tema esialgsest funktsionaalsusest säilinud alla 20%",
+        "inimmojud": null,
+        "ohud": null,
+        "lahteandmed": "Kohalik elanik, metsatöötaja",
+        "parimused": "Siinsetel liivastel alade oli tavaks matta tavekartul jaokaupa liivaseljandikesse kaevatud aukudesse. Pealt olid augud kaetud laudade või plankudega, sellele pandud peale oksi jm kattematerjali.",
+        "varasemkir": null,
+        "markused": "Antud kohas on 50 m alal ca 10 kartuliauku.",
+        "foto": "https://pk.rmk.ee/parandkultuur/MO/MO344.jpg",
+        "kaart": null,
+        "invent": "Maarja Orusalu",
+        "invent_kpv": "2015-12-29T00:00:00Z",
+        "koosseis": null,
+        "maakond": "Harju maakond",
+        "vald": "Kuusalu vald",
+        "kyla": "Mustametsa küla"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "pk_objekt_metsas.13790",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          617412.6729,
+          6604303.995
+        ]
+      },
+      "geometry_name": "shape",
+      "properties": {
+        "sys_id": 30512,
+        "versioon": 1720822974329.0,
+        "id": 457309249,
+        "nimi": "Magasimaa kartulikoopad",
+        "tyyp": "Keldrid",
+        "kood": "887:KEL:002",
+        "kolvik": "Metsamaa",
+        "ulatus": 44,
+        "seisund": "Tüüp määratav, objektist või tema esialgsest funktsionaalsusest säilinud alla 20%",
+        "inimmojud": null,
+        "ohud": null,
+        "lahteandmed": "Kohalik elanik, metsatöötaja",
+        "parimused": "Magasimaal elas vanasti viis peret kuni 1932. aastal jaotati need kohad kõik ära. (S. Teppe)",
+        "varasemkir": null,
+        "markused": "Liivases künkas on selgelt ära tuntavad 10 keldri asemed.",
+        "foto": "https://pk.rmk.ee/parandkultuur/TN/TN234.jpg",
+        "kaart": null,
+        "invent": "Triin Kusmin",
+        "invent_kpv": "2006-08-10T00:00:00Z",
+        "koosseis": null,
+        "maakond": "Lääne-Viru maakond",
+        "vald": "Haljala vald",
+        "kyla": "Tepelvälja küla"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "pk_objekt_metsas.14614",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          695001.93984328,
+          6423900.99750508
+        ]
+      },
+      "geometry_name": "shape",
+      "properties": {
+        "sys_id": 19462,
+        "versioon": 1617139052707.0,
+        "id": 46559566,
+        "nimi": "Kartulikoopad",
+        "tyyp": "Keldrid",
+        "kood": "879:KEL:007",
+        "kolvik": "Metsamaa",
+        "ulatus": 30,
+        "seisund": "Objektist või tema esialgsest funktsionaalsusest säilinud 20-50%",
+        "inimmojud": null,
+        "ohud": "Kaevetööd, pinnase purustamine",
+        "lahteandmed": "Kohalik elanik, metsatöötaja",
+        "parimused": null,
+        "varasemkir": null,
+        "markused": "Lähestikku asuvad kolm kartulikoobast.",
+        "foto": "https://pk.rmk.ee/parandkultuur/PH/PH301.jpg",
+        "kaart": null,
+        "invent": "Paul Hunt",
+        "invent_kpv": "2010-07-22T00:00:00Z",
+        "koosseis": null,
+        "maakond": "Põlva maakond",
+        "vald": "Räpina vald",
+        "kyla": "Nohipalo küla"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "pk_objekt_metsas.21414",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          617038.96511882,
+          6449959.93280766
+        ]
+      },
+      "geometry_name": "shape",
+      "properties": {
+        "sys_id": 21922,
+        "versioon": 1617139037057.0,
+        "id": -458859566,
+        "nimi": "Kartulikoopad",
+        "tyyp": "Keldrid",
+        "kood": "797:KEL:001",
+        "kolvik": "Metsamaa",
+        "ulatus": 30,
+        "seisund": "Objektist või tema esialgsest funktsionaalsusest säilinud 50-90%",
+        "inimmojud": null,
+        "ohud": null,
+        "lahteandmed": "Kohalik elanik, metsatöötaja",
+        "parimused": "EW ajal olid siin Obriku küla talude kartulikoopad (K. Ilves, 33).",
+        "varasemkir": null,
+        "markused": "Liivasel, kuival metsaalal mitmed augud läbimööduga 3-5 m.",
+        "foto": "https://pk.rmk.ee/parandkultuur/VS/VS622.jpg",
+        "kaart": null,
+        "invent": "Väino Suigusaar",
+        "invent_kpv": "2011-05-17T00:00:00Z",
+        "koosseis": null,
+        "maakond": "Viljandi maakond",
+        "vald": "Viljandi vald",
+        "kyla": "Järveküla"
+      }
+    }
+  ]
+}
