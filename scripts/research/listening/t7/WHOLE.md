@@ -27,7 +27,7 @@ Songs whose notes are shifted in time against the sound are left out.
 
 | | Training | Choosing | Final test |
 |---|---|---|---|
-| Slakh kits | five others and the two Abbey Road Modern | funk | pop |
+| Slakh kits | four others and the two Abbey Road Modern | funk | pop |
 | Slakh songs | train part | validation part | test part |
 | STAR kits | 10 others | 50s Spring, In Da House | 60s, 70s, 80s, Vintage (8 kits) |
 | STAR songs | CC BY, other artists | CC BY, own artists | the MUSDB18-based songs |
@@ -80,3 +80,13 @@ made too many calls on drumless clips). The limit stays as written.
 **Round three** (`wave13.json`) continues `whole-c2` and `whole-b` with the share of practice
 mixes back at about half, as it was for T7 strict. Its result is judged by the same rule.
 If it also fails, no new network is frozen and the song test stays unopened.
+
+**Round three: one version met the rule.** `whole-e` (cutoffs -0.625, 2.25, 1.125, 9,716 bytes)
+meets every limit, `whole-f` does not. On the choosing songs its mean F1 is 65.4 against 69.4
+for T7 strict: about half the false hits, more hits found on songs, fewer on the older mixes,
+the control and the other-drum scenes. It is frozen as the one candidate.
+
+**Test songs as built, before any detector ran on them** (`refs.py`): 19 real songs with unseen
+kits, 16 with kits also used for training or choosing, 13 Slakh pop-kit songs, 57 of the 60 older
+Slakh songs. Three Slakh songs are left out because their notes do not line up with the sound.
+Answer key sha256 `531a792c6bae3991ae445fbcbf8d9c765d77f6216b5e85c488c52e9a371e2f78`.
