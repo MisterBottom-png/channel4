@@ -1,4 +1,4 @@
 rights/Soil-map-terms.txt -text -diff
 field/leaflet.js -diff
-field/leaflet.css -diff
+field/leaflet.css -text -diff
 field/Kunda-field-atlas.html -diff

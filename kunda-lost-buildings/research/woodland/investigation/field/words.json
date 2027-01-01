@@ -1,0 +1,18 @@
+{
+ "A":["Square hollow","Is the floor level, lumpy or hidden? Include both southern corners in a side view.","The 2013 scan has much lower points here than the 2014 one. Logging, debris and the way the returns were classified could all matter."],
+ "B":["West recess","Does the west side slope away, form a step or close into a continuous bank?","Include the space between A and B if both can be seen. A worn path or a fallen tree can break the bank."],
+ "C":["Low western bank","Follow the rim with the camera. Does the southwest side have a gap that continues outside?","The track lies on the opposite side to the lowest part of this bank. Photograph their relationship."],
+ "D":["Short return","Can you see two straight sides meeting at a corner? Include the southwest bank.","Look for a difference between the bank beside the track and the one on the far side. A photo from the path is enough."],
+ "E":["Narrow end","Is there a continuous slope on the south side, or just a dip in the top of the bank?","A second view at right angles would show whether the hollow narrows toward an end."],
+ "F":["Side extension","Look northwest from firm ground. Does the outline turn a corner or run into a forestry furrow?","This opening is larger than A–E. A wide shot can show whether the surface grooves cross the bank or stop at it."],
+ "G":["Long cut","Private parcel. Skip G if access is unclear. Only photograph from a safe, lawful viewpoint.","The 1959 aerial pair shows a pale patch nearby. It is wider than this cut. Look for an elongated trough, a side heap or a broader disturbed surface."],
+ "N1":["Northern edge","Is the south side lower? Compare it with the opposite bank without entering.","This is the weakest match to a pit symbol on the old orienteering map. Include both the outline and any nearby track."],
+ "N2":["Two low points","Can you see dips on both the north and south sides? Is one visibly broader?","The lowest side changes with the estimated ground slope. A photograph of the full perimeter is more useful than one facing a single gap."],
+ "N3":["Oblique hollow","Compare the southwest side and its opposite. Can you see the bank continue behind it?","A wide shot toward the next hollow can test whether the clear spaces line up."],
+ "N4":["Western edge","Look for a side spur at the south end. Can a narrow depression be seen nearby?","The opening measures nearly 11 m along its longest axis. Check for fallen trunks or runoff across that axis."],
+ "N5":["Eastern hollow","Does the lower side face the same way as those of the next two hollows?","A view across the banks is useful for distinguishing separate rings from connecting embankments."],
+ "N6":["Broad floor","Compare the southern dip with the opposite rim. Is the change abrupt or gradual?","This opening is nearly as wide as it is long. A view across both sides can show whether the edges are straight."],
+ "N7":["West-facing dip","Can you see a continuous bank on the south side and a lower part toward the west?","The main low point is west, unlike most of this group. Check whether a path or a fallen tree crosses it."],
+ "N8":["Southern pair · east","From the track, photograph the southern edge. Is the outline similar to N9?","The two centres are about 43 m apart. A single wide view may show how the banks relate to the track."],
+ "N9":["Southern pair · west","Compare the dip on the south with the one at N8. Can you see the ground between them?","If a flat gap continues outward, show where it ends. Leave snow, soil and branches as you find them."]
+}

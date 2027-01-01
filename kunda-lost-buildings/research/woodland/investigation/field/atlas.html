@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Kunda • Woodland field atlas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#112f32">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<style>@@VENDOR_CSS@@</style>
+<style>@@CSS@@</style></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 42 39" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 19C5 6 22 0 30 4S41 25 33 32 0 36 3 19ZM9 19C11 10 23 6 28 10S35 24 29 28 7 28 9 19ZM16 19C18 14 24 13 25 16S29 21 24 23 14 23 16 19Z"/></svg><div><h1>Kunda</h1><span>Woodland field atlas</span></div></div>
+<nav aria-label="Guides and notes"><button id="safety">Field guide</button><button id="notes">Notes<span id="count"></span></button></nav>
+</header>
+<main>
+<section id="viewer" aria-label="Interactive relief map">
+<div class="tools">
+<div id="groups" role="group" aria-label="Show a group"><button data-area="s" aria-pressed="true">South</button><button data-area="n">North</button><button data-area="a">Both</button></div>
+<label class="sel"><select id="layer" aria-label="Map layer">
+<optgroup label="Laser relief"><option value="2021">2021 relief</option><option value="2019">2019 relief</option></optgroup>
+<optgroup label="Air photographs"><option value="2025">2025 photo</option><option value="2014">2014 photo</option><option value="2013">2013 photo</option></optgroup>
+<optgroup label="Historical maps"><option value="1970">1970 map</option><option value="1948">1948 map</option><option value="1931">1930–31 map</option><option value="1897">1897 map</option></optgroup>
+</select></label></div>
+<div class="mapwrap">
+<div id="map" aria-label="Woodland map, north up. Pan or zoom. Use the site buttons to jump to a hollow."></div>
+<div class="mapbtns">
+<button id="pins" aria-pressed="true">Hide pins</button><button id="cuts" aria-pressed="false" hidden>Show slots</button>
+</div>
+<div class="zoom" aria-label="Zoom controls"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="fit" aria-label="Show selected group" title="Fit group"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/><circle cx="10" cy="10" r="2"/></svg></button></div>
+<div class="north"><b>N</b><svg width="17" height="22" viewBox="0 0 17 22" fill="currentColor" aria-hidden="true"><path d="M8.5 0L17 22L8.5 16L0 22Z"/></svg></div>
+<div class="scale"><span id="metres"></span><i id="bar"></i></div>
+<div class="attrib">Maa- ja Ruumiamet · Leaflet</div>
+
+</div>
+<div class="fader" id="fader" hidden><label for="blend">Relief</label><input id="blend" type="range" min="0" max="100" step="1" value="100" aria-label="Blend layer with 2021 relief"><span id="year"></span></div>
+<div id="key"><i></i><span id="mapsay"></span></div>
+</section>
+<aside aria-label="Hollow details">
+<div id="picker" role="group" aria-label="Choose a hollow"></div>
+<article id="card">
+<div class="head"><div class="hint" id="loc"></div><button id="focus">Zoom to pit</button></div>
+<h2 id="name" aria-live="polite"></h2>
+<p id="question"></p>
+<div class="actions"><a id="open" target="_blank" rel="noopener noreferrer">Google Maps <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 13L13 3M5 3H13V11"/></svg></a><button id="write">Add note</button></div>
+<div class="stats">
+<button id="expand" aria-label="Enlarge 2021 close-up"><img alt="" id="thumb"><span>+</span></button>
+<dl><dt>Opening</dt><dd id="cut"></dd><dt>Depth below ground</dt><dd id="depth"></dd><dt>Near the bottom</dt><dd id="bed"></dd></dl></div>
+<div class="line"><span id="coords"></span><button id="copy">Copy</button></div>
+<p class="why" id="why"></p><small>Laser estimates from April 2021. Tap the image for the scale and method. All pins are approximate.</small>
+<div class="tip">Stay on firm ground. Leave everything in place. If you see possible munitions or human remains, withdraw and call <b>112</b> from safety.</div>
+</article></aside>
+</main>
+<dialog id="guide" aria-labelledby="guidetitle"><div class="dismiss"><strong id="guidetitle">Field guide</strong><button class="close">Close</button></div>
+<h2>A first visit</h2>
+<p>Start with the six southern hollows. You can learn a lot from the track. The northern group is about 660 m away in a straight line. The gaps between them are not a route.</p>
+<h3>Stay outside the hollows</h3>
+<p>Watch for snow, unstable edges and forestry work. Obey signs. The orange area marks one private parcel near G. Other private land may be unmarked. There is no need to enter any parcel or leave the tracks for this survey.</p>
+<p>Do not dig, probe, clear, handle finds or enter enclosed spaces. For possible munitions or human remains, move away by the same safe way, keep others back and call <b>112</b> from safety.</p>
+<h3>Three useful views</h3><ol><li>Say the letter and the direction you face. Include the whole outline and the path in one view.</li><li>From a second safe angle, show how the bank meets the surrounding ground. Include both low and high sides.</li><li>Record visible surface details as they lie. Distinguish an obscured floor from a floor with no visible features. Leave snow, moss and branches undisturbed.</li></ol>
+<h3>Reading the map</h3><p>North is up. Labels point to approximate centres. Your phone’s position in trees may be off by several metres. No location tracking is used. Google Maps opens separately and may need a connection. Records entered in Notes stay on this device unless you share them.</p>
+<p>In the north, “Show slots” marks nine smaller, elongated depressions. These are separate observations. Their use is unknown. Historical map sheets can be displaced by tens of metres. A blank spot under trees proves very little.</p>
+<details><summary>Sources and measurements</summary>
+<p>Maa- ja Ruumiamet, Estonia. 2019 and 2021 low-altitude ground returns, sheets 597640 and 598640. The shaded relief combines height above or below nearby terrain with oblique light. Close-ups use the 2021 survey and a local ground plane. The inferred low side of the bank need not be an entrance.</p>
+<p>Orthophotos from of2013aero, of2014asulad and of2025asulad. Historical sheets 2–37 and 3–37 (1897), II–37 (1930), III–37 (1931), O3517gb and O3517bg (1948), C5927Av3 (1970). WMS layers yheverstakaart, ew_25T, nltopo_vanem_25T and nltopo_c63_10T. All layers share a rectangle of 800 × 900 m in L-EST97. The cadastre overlay marks only the clipped portion of the parcel at G.</p><pre>@@LICENSE@@</pre></details>
+</dialog>
+<dialog id="detail" aria-labelledby="detailtitle"><div class="dismiss"><strong id="detailtitle"></strong><button class="close">Close</button></div>
+<div class="big"><img alt="Relative height colours, north up" id="bigimg"><b>N ↑</b><i>5 m</i></div>
+<div class="ramp"><span>Lower</span><i></i><span>Higher</span></div>
+<p id="rim"></p>
+<p class="muted">Each image spans 22 m. Opening dimensions use the outline 20 cm below nearby ground. Depth uses the lower 5th percentile inside it. The bottom estimate is taken 20 cm above that level. All figures are approximate.</p>
+</dialog>
+<dialog id="journal" aria-labelledby="booktitle"><div class="dismiss"><strong id="booktitle">Observation book</strong><button class="close">Close</button></div>
+<label for="which">Hollow</label><select id="which"></select>
+<p class="prompt" id="ask"></p><label for="entry">What can you actually see?</label>
+<textarea id="entry" rows="6" placeholder="Direction, time, snow or cover, bank shape, neighbouring features, photo numbers…"></textarea>
+<p id="saved" role="status"></p><div class="actions"><button id="save">Export all notes</button><button id="clip">Copy notes</button></div>
+<div id="backup" hidden><label for="textout">Select text and copy</label><textarea id="textout" readonly rows="6"></textarea></div>
+<p class="muted">Notes never leave this browser through the atlas. Export before closing the file. Some phone viewers forget local changes.</p>
+</dialog>
+<noscript>To use this map, save the HTML file and open it in a browser with JavaScript enabled. The separate labelled image and PDF work without it.</noscript>
+<script>@@VENDOR_JS@@</script>
+<script>
+const sites=@@SITES@@,slots=@@CUTS@@,parcel=@@BOUNDARY@@,layers=@@LAYERS@@;
+@@SCRIPT@@
+</script></body></html>
