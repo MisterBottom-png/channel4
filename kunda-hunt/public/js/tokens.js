@@ -3,6 +3,7 @@ export const RED = '#c4281b', DARK = '#23261f', GREY = '#6f6c5e', PAPER = '#fff4
 export const colour = s => s === 's' ? RED : s === 'u' ? GREY : DARK;
 /* f = filled, l = line; 24 by 24 */
 const ART = {
+  woods: ['l', 'M9 2 3 11h3l-4 6h14l-4-6h3zM9 17v4M16 5l5 8h-2l3 5h-5M18 18v3'],
   flag: ['l', 'M6 22V3', 'f', 'M6 3.5h13.5l-3.6 4.2 3.6 4.3H6z'],
   house: ['f', 'M12 3 2 11.4l1.6 1.8L5 12v9h5.4v-5.6h3.2V21H19v-9l1.4 1.2 1.6-1.8z'],
   anchor: ['l', 'M12 7.4V21M4.6 13.4c.4 4.8 3.8 7.4 7.4 7.4s7-2.6 7.4-7.4M8 11h8M14.2 5a2.2 2.2 0 1 1-4.4 0 2.2 2.2 0 0 1 4.4 0z'],

@@ -5,6 +5,6 @@
   "routes": [{"pattern": "treasure.vitautas.eu", "custom_domain": true}],
   "workers_dev": true,
   "preview_urls": false,
-  "rules": [{"type": "Data", "globs": ["**/*.bin"], "fallthrough": false}],
+  "assets": {"directory": "./dist/assets", "binding": "ASSETS", "run_worker_first": true, "html_handling": "none"},
   "kv_namespaces": [{"binding": "TILES", "id": "0e3f65130d9c4728bb9bc3abb71b1ee7"}]
 }

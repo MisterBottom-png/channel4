@@ -1,4 +1,4 @@
-// Serves the walking map. The page files are inside this Worker, the pre-war map tiles come from KV storage.
+// Serves the walking map. ASSETS holds the page and LiDAR views. The pre-war tiles stay in KV.
 import files from './files.js';
 const SAFE = {'X-Content-Type-Options': 'nosniff', 'Permissions-Policy': 'geolocation=(self), accelerometer=(self), gyroscope=(self), magnetometer=(self), screen-wake-lock=(self)'};
 const HOME = 'https://treasure.vitautas.eu';
@@ -12,7 +12,10 @@ export default {
     if (f) {
       const etag = `"${f[2]}"`, headers = {'Content-Type': f[1], 'Cache-Control': 'public, max-age=0, must-revalidate', ETag: etag, ...SAFE};
       if ((req.headers.get('If-None-Match') || '').split(',').some(t => t.trim().replace(/^W\//, '') === etag)) return new Response(null, {status: 304, headers});
-      return new Response(body(f[0]), {headers});
+      if (req.method === 'HEAD') return new Response(null, {headers});
+      const file = await env.ASSETS.fetch(new URL(f[0], req.url).href);
+      if (!file.ok) return new Response('Asset unavailable', {status: 503, headers: {...SAFE, 'Cache-Control': 'no-store'}});
+      return new Response(file.body, {headers});
     }
     if (path === '/index.html') return Response.redirect(new URL('/', req.url), 301);
     if (/^\/old\/[abc]\/\d{1,2}_\d{1,2}\.webp$/.test(path)) {

@@ -2,6 +2,7 @@ import {AREA, toMap, inArea, dist, bearing, turn} from './geo.js';
 import {Routes, onLine, ahead} from './routes.js';
 import {MapView, FACE} from './map.js';
 import {Land} from './land.js';
+import {woodland, selectPlate} from './woodland.js';
 import {PL, SRC, YEAR, QUIET} from './places.js';
 import {STORY, sourceRu} from './stories.js';
 import {t, lang, setLang, compass, metres, minutes, stepText, INFO} from './text.js';
@@ -22,7 +23,9 @@ setLang(new URLSearchParams(location.search).get('lang') || mem.lang || ((naviga
 const ru = p => lang() === 'ru' ? STORY[p.id].ru : null;
 const name = p => ru(p)?.name || p.name, lab = p => ru(p)?.lab || p.lab, hi = p => STORY[p.id][lang()].hi, short = p => STORY[p.id][lang()].b;
 const when = (p, i) => ru(p)?.w[i] || p.stays[i].w, full = (p, i) => ru(p)?.t[i] || p.stays[i].t;
-const sidesOf = p => [...new Set(p.stays.filter(x => !per || x.p === per).map(x => x.s))];
+const matches = (p, x) => per === 4 ? !!p.woods : !per || x.p === per;
+const visible = p => p.stays.some(x => matches(p,x));
+const sidesOf = p => [...new Set(p.stays.filter(x => matches(p,x)).map(x => x.s))];
 const tok = p => token(STORY[p.id].icon, sidesOf(p).length ? sidesOf(p) : p.stays.map(x => x.s), p.sure);
 
 /* mode: browse, place, plan, walk, found */
@@ -30,7 +33,7 @@ let mode = 'browse', per = 0, base = 'now', pin = null, plan = null, walk = null
 const map = new MapView($('map'), () => { if (walk) { walk.follow = false; ctl(); } });
 
 /* ---------- the card at the bottom ---------- */
-const shown = () => PL.filter(p => !per || p.stays.some(x => x.p === per));
+const shown = () => PL.filter(visible);
 const card = html => { $('card').innerHTML = html; $('card').scrollTop = 0; };
 const shut = act => `<button class="shut" data-act="${act}" aria-label="${t('close')}">${sign('close')}</button>`;
 const warn = (s, loud) => `<p class="warn${loud ? ' loud' : ''}">${sign('warn')}<span>${s}</span></p>`;
@@ -44,20 +47,21 @@ function measureWalks() {
 }
 function strip() {
   const el = $('strip'); if (!el) return; const x = el.scrollLeft;
+  el.classList.toggle('two-stops', per === 4);
   el.innerHTML = shown().sort((a, b) => metresTo(a) - metresTo(b)).map(p => `<button class="stop${mem.found[p.id] && !QUIET.has(p.id) ? ' got' : ''}" data-go="${p.id}"><b>${lab(p)}</b>${tok(p)}<span>${metres(metresTo(p))}</span></button>`).join(''); el.scrollLeft = x;
 }
 function browseCard() {
   const old = mem.walk && byId(mem.walk.id);
   card(`${old ? `<div id="carry"><button class="big" data-act="resume">${t('carry', lab(old))}</button><button class="alt" data-act="forget" aria-label="${t('endOld')}">${sign('close')}</button></div>` : ''}
-  <div id="per" role="group" aria-label="${t('period')}">${[t('all'), '1940–41', '1941–44', '1944–45'].map((s, i) => `<button data-p="${i}" aria-pressed="${i === per}"${i ? ` aria-label="${i === 2 ? t('g') : t('s')}, ${s}" style="--c:${i === 2 ? DARK : colour('s')}"` : ''}>${s}</button>`).join('')}</div><div id="strip"></div>`);
+  <div id="per" role="group" aria-label="${t('period')}">${[t('all'), '1940–41', '1941–44', '1944–45', t('woods')].map((s, i) => `<button data-p="${i}" aria-pressed="${i === per}"${i > 0 && i < 4 ? ` aria-label="${i === 2 ? t('g') : t('s')}, ${s}" style="--c:${i === 2 ? DARK : colour('s')}"` : ''}>${s}</button>`).join('')}</div><div id="strip"></div>`);
   strip();
 }
-const chips = p => `<div class="chips">${[...new Set(p.stays.map(x => x.s))].map(s => `<span class="${s}">${t(s)}</span>`).join('')}<span>${t(p.sure)}</span></div>`;
+const chips = p => p.woods ? `<div class="chips"><span class="u">${t("undated")}</span><span>${t("useUnknown")}</span></div>` : `<div class="chips">${[...new Set(p.stays.map(x => x.s))].map(s => `<span class="${s}">${t(s)}</span>`).join('')}<span>${t(p.sure)}</span></div>`;
 function placeCard(p) {
   const f = mem.found[p.id];
   card(`<div class="head${f && !QUIET.has(p.id) ? ' got' : ''}">${tok(p)}<div><h2 tabindex="-1">${name(p)}</h2><p class="hi">${hi(p)}</p></div>${shut('list')}</div>${chips(p)}
   ${f ? `<p class="warn"><span></span><span>${t('visited', new Date(f).toLocaleDateString(t('date'), {day: 'numeric', month: 'long', year: 'numeric'}))}</span></p>` : ''}
-  <div class="side" style="grid-template-columns:minmax(0,1fr) auto"><button class="big" data-act="walk">${QUIET.has(p.id) ? '' : cross()}${t('walk')}</button><button class="alt" data-act="story">${sign('book')}${t('story')}</button></div>`);
+  <div class="side" style="grid-template-columns:minmax(0,1fr) auto"><button class="big" data-act="walk">${QUIET.has(p.id) ? '' : cross()}${t('walk')}</button><button class="alt" data-act="story">${sign('book')}${p.woods ? t('scans') : t('story')}</button></div>`);
 }
 function planCard(note = '') {
   const r = plan, p = pin;
@@ -66,7 +70,7 @@ function planCard(note = '') {
   <div class="from"><button data-act="gps" aria-pressed="${from === 'me'}">${sign('me')}${from === 'busy' ? t('looking') : t('me')}</button><button data-act="town" aria-pressed="${from === 'town' || from === 'busy'}">${sign('town')}${t('town')}</button><em>${t('tapMap')}</em></div>
   ${note ? warn(note, true) : ''}
   ${r ? `<div class="side"><button class="big" data-act="go">${QUIET.has(p.id) ? '' : cross()}${t('go')}</button><button class="alt" data-act="sim" aria-label="${t('preview')}" title="${t('preview')}">${sign('play')}</button><button class="alt" data-act="steps" aria-label="${t('steps')}" title="${t('steps')}">${sign('steps')}</button></div>
-  ${p.id === 'harbour' ? warn(t('port'), true) : ''}${r.big > 60 ? warn(t('cars', metres(r.big)), true) : ''}${r.yard > 15 ? warn(t('startYard', metres(r.yard)), true) : ''}${r.fenced ? warn(t('fenced', metres(r.after)), true) : r.loose ? warn(t('near', metres(r.after))) : r.after > 25 && p.sure !== 'area' ? warn(t('offPath', metres(r.after))) : ''}<p class="warn"><i class="bars"></i><span>${t('stripes')}</span></p>` : ''}`);
+  ${p.woods ? warn(t('paths'), true) : ''}${p.id === 'harbour' ? warn(t('port'), true) : ''}${r.big > 60 ? warn(t('cars', metres(r.big)), true) : ''}${r.yard > 15 ? warn(t('startYard', metres(r.yard)), true) : ''}${r.fenced ? warn(t('fenced', metres(r.after)), true) : r.loose ? warn(t('near', metres(r.after))) : r.after > 25 && p.sure !== 'area' ? warn(t('offPath', metres(r.after))) : ''}<p class="warn"><i class="bars"></i><span>${t('stripes')}</span></p>` : ''}`);
 }
 function walkCard() {
   const s = walk.sim;
@@ -82,7 +86,7 @@ function foundCard(p, sim, fenced) {
   const next = sim ? null : PL.filter(q => q !== p && !mem.found[q.id]).sort((a, b) => dist(a.at, p.at) - dist(b.at, p.at))[0];
   card(`<div class="hit">${quiet ? tok(p) : cross('boom')}<div><h2 tabindex="-1">${quiet ? t('quiet') : p.sure === 'area' ? t('hitArea') : t('hit')}</h2><p>${typeof y === 'number' ? t('year', y) : t('noYear')}</p></div>${shut('list')}</div>
   <p style="margin-top:10px;font-size:20px;line-height:1.25"><b>${name(p)}.</b> ${short(p)[i]}</p>
-  <div class="side" style="grid-template-columns:minmax(0,1fr)${sim ? ' auto' : ''}"><button class="big" data-act="story">${sign('book')}${t('story')}</button>${sim ? `<button class="alt" data-act="place">${t('close')}</button>` : ''}</div>
+  <div class="side" style="grid-template-columns:minmax(0,1fr)${sim ? ' auto' : ''}"><button class="big" data-act="story">${sign('book')}${p.woods ? t('scans') : t('story')}</button>${sim ? `<button class="alt" data-act="place">${t('close')}</button>` : ''}</div>
   ${next ? `<button class="alt" style="width:100%;margin-top:9px" data-go="${next.id}">${t('next')}: ${lab(next)}</button>` : ''}${fenced ? warn(t('lookOnly'), true) : ''}${warn(sim ? `${t('wasPreview')}. ${t('dig')}` : `${t('found', n, PL.length)}. ${t('dig')}`)}`);
 }
 
@@ -91,7 +95,8 @@ function sheet(html) { $('page').innerHTML = html; const d = $('sheet'); if (!d.
 function story(p) {
   const pic = p.pic, r = ru(p), S = STORY[p.id][lang()], ring = (a, c, w) => (a || []).map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="${q[2]}" fill="none" stroke="${c}" stroke-width="${w}"/>`).join('');
   const more = (a, b) => a === b ? '' : `<details><summary>${t('more')}</summary><p>${b}</p></details>`;
-  sheet(`${tok(p)}<h2>${name(p)}</h2>
+  sheet(`${p.woods ? '' : tok(p)}<h2${p.woods ? ' class="wood-title"' : ''}>${name(p)}</h2>
+  ${p.woods ? woodland(p) : ''}
   ${pic ? `<figure><svg viewBox="0 0 ${pic.w} ${pic.h}" role="img" aria-label="${r?.alt || pic.alt}"><image href="${pic.f}" width="${pic.w}" height="${pic.h}"/>${ring(pic.o, '#fff', 4)}${ring(pic.r, '#ff4a33', 6)}</svg><figcaption>${r?.cap || pic.cap}</figcaption></figure>` : ''}
   ${p.stays.map((x, i) => `<div class="stay"><h3><em class="${x.s}">${x.p === 3 && x.s === 'g' ? t('pow') : t(x.s)}</em>${when(p, i)}</h3><p>${short(p)[i]}</p>${more(short(p)[i], full(p, i))}</div>`).join('')}
   ${p.now ? `<div class="stay"><h3><em class="t">${t('today')}</em></h3><p>${S.now}</p>${more(S.now, r?.full || p.now)}</div>` : ''}
@@ -114,7 +119,13 @@ const age = a => document.documentElement.style.setProperty('--age', a.toFixed(1
 function count() { $('count').textContent = `${Object.keys(mem.found).filter(byId).length}/${PL.length}`; $('count').setAttribute('aria-label', t('found', Object.keys(mem.found).filter(byId).length, PL.length)); }
 function ctl() { $('me').classList.toggle('on', !!walk?.follow); const o = walk ? peek : base === 'old', b = $('old'); b.setAttribute('aria-pressed', String(o)); b.setAttribute('aria-label', walk || o ? t('now') : t('old')); b.title = b.getAttribute('aria-label'); }
 const HOME = [[637300, 6596300], [648000, 6604600]].map(([e, n]) => [e - AREA.e, AREA.n - n]);
-const home = ms => map.fly(map.fit(HOME, pad(26), .16), ms);
+function overview() {
+  if (per !== 4) return map.fit(HOME, pad(26), .16);
+  const space = pad(60);
+  if (innerWidth < 820) space[1] += 42; // clear the zoom and location controls
+  return map.fit(shown().map(p => p.at), space, .6);
+}
+const home = ms => map.fly(overview(), ms);
 const world = (ms = 0) => base === 'old' ? map.spread(map.v.x, map.v.y, 60000, ms) : map.spread(map.world.x, map.world.y, 0, ms);
 const zoomFor = p => Math.max(Math.min(map.v.s, .5), p.far ? .07 : .17);
 function hash(id) { if (location.hash.slice(1) === id) openHash(); else location.hash = id; }
@@ -122,7 +133,7 @@ function openHash() { if (walk || mode === 'plan') return; const p = byId(locati
 function leave() { peek = false; plan = null; walk = null; stopGps(); lock(false); age(0); }
 const focus = () => document.querySelector('#card h2')?.focus({preventScroll: true});
 function goList() { const was = mode; leave(); pin = null; to('browse'); browseCard(); ctl(); world(); if (was !== 'browse') home(); }
-function goPlace(p) { leave(); pin = p; if (per && !p.stays.some(x => x.p === per)) { per = 0; paintPins(); } to('place'); placeCard(p); ctl(); world(); look(p.at, zoomFor(p)); focus(); }
+function goPlace(p) { leave(); pin = p; if (!visible(p)) { per = 0; paintPins(); } to('place'); placeCard(p); ctl(); world(); look(p.at, zoomFor(p)); focus(); }
 /** Plan a walk to the chosen pin. It starts where you are if the phone knows that, else in the middle of town. */
 let asked = 0;
 function goPlan() { to('plan'); if (me && Date.now() - me.t < 18e4) return start(me.at, 'me'); start(TOWN, 'busy'); find(); focus(); }
@@ -182,8 +193,9 @@ function moved(p, acc, dir) {
 function trespass(p, acc) { const w = walk, e = onLine(w.r.pts, p, w.r.cum); w.inside = land && acc <= 25 && e.d > 8 && land.at(p) ? (w.inside || 0) + 1 : 0; if (w.inside === 2 && Date.now() - (w.told || 0) > 45e3) { w.told = Date.now(); navigator.vibrate?.([200, 100, 200]); note(`<b>${t('inYard')}</b>${t('goBack')}`, 12000); } }
 function again(p, acc) { const w = walk, r = makeRoute(p, pin); w.off = 0; if (!r) return; w.before += w.along; w.along = 0; w.r = r; w.joined = false; plan = r; w.fresh = true; setTimeout(() => { if (walk === w) w.fresh = false; }, 5000); moved(p, acc, null); }
 function hud(toPin) {
-  const w = walk, r = w.r, target = typeof YEAR[pin.id] === 'number' ? YEAR[pin.id] : 1941, left = Math.max(0, r.len - w.along) + r.tail;
-  $('year').textContent = Math.round(THIS_YEAR - (THIS_YEAR - target) * w.q); $('left').innerHTML = `<b>${metres(left)}</b>${minutes(left)}`; $('trail').style.setProperty('--q', w.sim ? w.t : w.q);
+  const w = walk, r = w.r, target = YEAR[pin.id], left = Math.max(0, r.len - w.along) + r.tail;
+  $('year').classList.toggle('undated', !!pin.woods);
+  $('year').textContent = typeof target === 'number' ? Math.round(THIS_YEAR - (THIS_YEAR - target) * w.q) : pin.woods ? t('undated') : target; $('left').innerHTML = `<b>${metres(left)}</b>${minutes(left)}`; $('trail').style.setProperty('--q', w.sim ? w.t : w.q);
   let i = r.steps.findIndex(s => s.at > w.along + 4); if (i < 0) i = r.steps.length - 1; w.step = i; stepCard(i, toPin);
 }
 function stepCard(i, toPin) {
@@ -200,7 +212,7 @@ function facts(p) {
   const w = walk, gone = w.before + w.along, gap = Math.min(350, w.r.len / 9); if (gone - w.lastFact < gap && gone >= w.lastFact) return;
   const by = PL.filter(q => q !== pin && !w.facts.has(q.id) && dist(q.at, p) < 220).sort((a, b) => dist(a.at, p) - dist(b.at, p))[0], show = (id, html) => { w.facts.add(id); w.lastFact = gone; note(html, w.sim ? 5000 : 14000); };
   if (by) return show(by.id, `<button data-more="${by.id}">${tok(by)}<span><b>${name(by)}</b>${hi(by)}</span></button>`);
-  if (w.before + w.r.len < 900) return; const i = PAST.findIndex((q, i) => w.q >= q[0] && w.q < q[0] + .14 && !w.facts.has('y' + i));
+  if (pin.woods || w.before + w.r.len < 900) return; const i = PAST.findIndex((q, i) => w.q >= q[0] && w.q < q[0] + .14 && !w.facts.has('y' + i));
   if (i >= 0) show('y' + i, `<b>${t('past')[i][0]}</b>${t('past')[i][1]}`);
 }
 function arrive() {
@@ -305,7 +317,15 @@ const ACT = {
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-act]'); if (a) return ACT[a.dataset.act]?.(a);
   const m = e.target.closest('[data-more]') || (walk && e.target.closest('#pins [data-go]')); if (m) return story(byId(m.dataset.more || m.dataset.go));
-  const q = e.target.closest('#per button'); if (q) { per = +q.dataset.p === per ? 0 : +q.dataset.p; paintPins(); browseCard(); map.draw(); return; }
+  const item = e.target.closest('.plate button'); if (item) return selectPlate(item);
+  const q = e.target.closest('#per button');
+  if (q) {
+    const prev = per;
+    per = +q.dataset.p === per ? 0 : +q.dataset.p;
+    paintPins(); browseCard();
+    if (per === 4 || prev === 4) home();
+    map.draw(); return;
+  }
   const g = e.target.closest('[data-go]'); if (g) { if (mode === 'found') mode = 'place'; return hash(g.dataset.go); }
   const c = e.target.closest('.grp'); if (c) return map.fly(map.fit(c.m.map(p => p.at), pad(40), .3));
   if (e.target === $('sheet')) $('sheet').close();
@@ -326,7 +346,7 @@ if ('serviceWorker' in navigator) {
 }
 
 /* ---------- start ---------- */
-speak(); const first = byId(location.hash.slice(1)); browseCard(); map.onSize = () => { Object.assign(map.v, map.fit(HOME, pad(26), .16)); map.clamp(); };
+speak(); const first = byId(location.hash.slice(1)); browseCard(); map.onSize = () => { Object.assign(map.v, overview()); map.clamp(); };
 if (map.w) map.onSize(); first ? goPlace(first) : goList();
 Promise.all(['750 18px ', '850 30px '].map(f => document.fonts?.load(f + FACE, 'Aõ Жя'))).then(() => { measure(); if (mode === 'browse') home(1); map.draw(); });
 const get = f => fetch(f).then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });

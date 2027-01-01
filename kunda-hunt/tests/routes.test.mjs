@@ -23,3 +23,13 @@ test('every pin has a year', () => { for (const p of PL) assert.ok(YEAR[p.id]); 
 test('every place is told in both languages', () => { const nums = x => (x.match(/\d+/g) || []).filter(n => n.length > 1).sort().join(); for (const p of PL) { const {en, ru} = STORY[p.id]; for (const s of [en, ru]) { assert.ok(s.hi, p.id); assert.equal(s.b.length, p.stays.length, p.id); assert.equal(!!s.now, !!p.now, p.id); } assert.equal(ru.w.length, p.stays.length); p.stays.forEach((x, i) => assert.equal(nums(ru.t[i]), nums(x.t), `numbers in ${p.id} ${i}`)); if (p.now) assert.equal(nums(ru.full), nums(p.now), p.id); assert.equal(!!ru.cap, !!p.pic, p.id); assert.equal(!!ru.tag, !!p.tag, p.id); for (const s of p.src) assert.match(sourceRu(s[0]), /[а-я]/, s[0]); } assert.deepEqual(Object.keys(WORDS.en).sort(), Object.keys(WORDS.ru).sort()); });
 test('every step can be said in both languages', () => { for (const l of ['en', 'ru']) { setLang(l); for (const [, r] of routes) for (const s of r.steps) assert.ok(!/undefined|NaN/.test(stepText(s)) && stepText(s).length > 3, stepText(s)); } setLang('en'); });
 if (process.env.SHOW) for (const [p, r] of routes) if (process.env.SHOW === 'all' || process.env.SHOW === p.id) console.log(`\n${p.name}: ${(r.len / 1000).toFixed(1)} km, big ${Math.round(r.big)}, soft ${(r.soft / 1000).toFixed(1)}, last bit ${Math.round(r.after)} m\n` + r.steps.map(s => `  ${String(Math.round(s.at)).padStart(6)}  ${stepText(s)}`).join('\n'));
+test('the two undated woodland stops finish on paths and stay out of dated filters', () => {
+  const woods = routes.filter(([p]) => p.woods);
+  assert.deepEqual(woods.map(([p]) => p.id), ['ojakyla-camp', 'ojakyla-south']);
+  for (const [p,r] of woods) {
+    assert.equal(YEAR[p.id], '????');
+    assert.ok(p.stays.every(x => x.p === 0 && x.s === 'u'));
+    assert.ok(r.after < 3 && !L.at(at(p)) && !L.cross(r.pts.at(-1),at(p)));
+    assert.ok(p.src.some(([,url]) => url.endsWith('/woodland/investigation')));
+  }
+});
