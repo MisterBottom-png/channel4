@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кунда · архивные карты и 16 лесных ям</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#f6f5ee;color:#153333;font:17px/1.49 system-ui,sans-serif;--a:#146860}
+main,header>div{max-width:1120px;padding:24px;margin:auto}header{background:#123d3a;color:white}header>div{padding-block:26px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4.7vw,48px);letter-spacing:-.037em;line-height:1.13;margin:8px 0 11px}h2{font-size:27px;line-height:1.22;letter-spacing:-.022em;margin:4px 0 12px}
+h3{font-size:19px;margin-top:12px}a{color:#115e58;text-underline-offset:3px}p+p{margin-top:12px}p{max-width:86ch}
+small,.small,figcaption{font-size:14px;line-height:1.45;color:#455e5d}.eyebrow{letter-spacing:.14em;font-size:12px;font-weight:800;text-transform:uppercase;color:var(--a)}header .eyebrow{color:#a1dbcc}
+section{margin-bottom:28px}section+section{padding-top:22px;border-top:1px solid #bac9c1}button,select{border:1px solid #9aafa7;background:white;color:#133b38;border-radius:7px;min-height:44px;padding:8px 12px;font:inherit;font-weight:600;cursor:pointer}
+button[aria-pressed=true],button:hover{background:#135d57;color:white}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c25634;outline-offset:3px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}.controls label{min-width:0}select{width:100%;margin-top:4px;font-size:16px}
+.controls span{display:block;color:#42605d;font-size:13px;font-weight:700}#view{display:block;width:100%;aspect-ratio:1.68;background:#e4e6d9;border-radius:5px;margin:12px 0 3px;touch-action:pan-y;cursor:crosshair}
+input{accent-color:#136a60}input[type=range]{width:100%;height:28px;margin:0;cursor:ew-resize}
+.split,.wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.split{justify-content:space-between;font-size:14px}.wrap{margin:10px 0;font-size:15px;gap:6px 12px}
+.wrap label{display:flex;align-items:center;min-height:34px;gap:4px;cursor:pointer}input[type=checkbox]{width:19px;height:19px}
+#key{padding:9px 0}#info{font-size:16px;margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:16px}#info>div{border-left:3px solid #9fb6a9;padding-left:13px}
+#buttons button{font-size:16px;min-width:45px;padding:5px}#buttons{gap:6px;margin:16px 0}
+.relief{display:grid;grid-template-columns:1fr 1fr 1.18fr;gap:18px}figure{margin:0}figure img{width:100%;border-radius:4px;display:block;margin:0 0 7px}.relief b{font-size:19px}
+#metrics{font-size:16px}#metrics b{display:block;font-size:21px;color:#0c615b}ul{padding-left:22px}li{margin:7px 0}details{border:1px solid #c3cdc2;border-radius:8px;padding:14px 18px;margin-top:16px}summary{cursor:pointer;font-weight:bold}details p{margin-top:10px;font-size:16px}footer{margin-top:30px}
+@media(max-width:680px){main,header>div{padding:17px 14px}body{font-size:16px}.controls{gap:7px}select,button{padding:7px 6px}.wrap{font-size:14px;gap:4px 8px}#view{aspect-ratio:1.1}#info{grid-template-columns:1fr;gap:11px;font-size:15px}.relief{grid-template-columns:1fr 1fr;gap:10px}#metrics{grid-column:span 2;margin-top:12px}.small,figcaption{font-size:13px}.split{font-size:12px}h2{font-size:24px}#buttons button{min-width:40px}}
+</style>
+<header><div><div class="eyebrow">Оякюла · Кунда · 1944</div><h1>Две линии у лесных ям</h1>
+<p>На карте 17 мая граница района резерва проходит рядом с северной группой. На других листах в этом лесу видна похожая одиночная линия. Она уже есть на топографической основе.</p><p><a style="color:#c3efe5" href="#koverhar">Сравнение с Коверхаром 42 и проверка версии ПВО ↓</a></p></div></header>
+<main><section><div class="controls"><label><span>Слева</span><select id="left"></select></label><label><span>Справа</span><select id="right"></select></label></div>
+<canvas id="view" aria-label="Две архивные карты. Положение границы между ними меняется ползунком. Выбор ямы доступен ниже."></canvas>
+<input type="range" min="0" max="100" value="50" id="slider" aria-label="Положение разделителя между листами">
+<div class="split"><a id="urlL" target="_blank" rel="noopener">Оригинал слева ↗</a><a id="urlR" target="_blank" rel="noopener">Оригинал справа ↗</a></div>
+<div class="wrap"><button id="far">Кунда</button><button id="mid">Обе группы</button><button id="group">Группа</button><button id="near">Одна яма</button><button id="compare">17 мая ↔ LiDAR</button></div>
+<div class="wrap"><label><input id="pins" type="checkbox" checked>16 точек</label><label><input id="line" type="checkbox">Печатная линия</label><label><input id="reserve" type="checkbox">Граница 17 мая</label></div>
+<p class="small" id="key">Ползунок меняет границу сравнения. Кнопка «17 мая ↔ LiDAR» совмещает лист с рельефом той же группы. При сравнении заметь разницу в разрешении. Синим отмечена выбранная яма. Зелёная обводка повторяет печатную линию с цветной карты, оранжевая — две черты границы 17 мая. Они переносятся на оба листа. Показаны измеренные отрезки.</p>
+<div id="info"></div>
+</section>
+<section>
+<div class="eyebrow">Два лазерных сканирования</div><h2>Яма <span id="selected">N3</span></h2>
+<p class="small">Выбери точку на карте или её номер. Каждый квадрат охватывает 28 × 28 м. Север вверху, синим показаны углубления, коричневым — возвышения.</p>
+<div id="buttons" class="wrap" aria-label="Ямы"></div>
+<div class="relief"><figure><img id="im19" alt="Рельеф в 2019 году"><figcaption id="cap19"></figcaption></figure><figure><img id="im21" alt="Рельеф в 2021 году"><figcaption id="cap21"></figcaption></figure><div id="metrics" aria-live="polite"></div></div>
+<p class="small" style="margin-top:16px">Длина и ширина измерены по контуру на 20 см ниже местной поверхности. Глубина оценена по рельефу. Разница между съёмками сама по себе не доказывает изменения ямы.</p>
+</section>
+<section><div class="eyebrow">Что можно установить</div><h2>Военный район подтверждён. Назначение ям остаётся открытым.</h2>
+<p>На <a href="https://catalog.archives.gov/id/335436950?objectPage=85">листе 17 мая</a> двойная линия охватывает район резерва. Назначение района поясняет <a href="https://catalog.archives.gov/id/317603052?objectPage=175">пункт VI плана обороны</a>. Для N3 расстояние до внутренней линии составляет около 53 м. На листе нет отдельной подписи землянки или склада у N3.</p>
+<p>На цветной карте из Эстонии и на двух картах из США одиночная диагональ проходит в 270–310 м от N3. На трёх листах совпадают её изгиб, пересечение с поперечной линией и подход к дороге. Эти повторы относятся к общей основе. Считать их тремя независимыми указаниями на окоп нельзя.</p>
+<p>В донесении Arko 133 упоминается <a href="https://catalog.archives.gov/id/317603052?objectPage=198">железнодорожная батарея 7./532</a>. До условного знака возле этой подписи от N3 на двух листах около 2,8–3,0 км. Это расстояние до значка. Сам документ не локализует жильё расчёта.</p>
+<details open><summary>Где искали RH 24-43/106 и /107</summary>
+<p>Сканы именно этих двух томов не получены. В описи Bundesarchiv <a href="https://invenio.bundesarchiv.de/invenio/direktlink/a99e569b-dfbd-444d-8c30-011c37b779ab/">/106</a> охватывает май 1944 года, <a href="https://invenio.bundesarchiv.de/invenio/direktlink/3561088f-1d66-464c-b43f-de10669e3ea8/">/107</a> — 1 июня – 19 июля. У них и у /105 старый шифр 53678/9. Открытая опись не перечисляет отдельные листы.</p>
+<p><a href="https://catalog.archives.gov/id/317604157?objectPage=3">На карточке рулона T314-1019</a> за 53678/8 следует 53979/1. В <a href="https://www.maparchive.ru/nara-doc/korps/T314G.pdf#page=6">предисловии NARA</a> указано, что отдельные комплекты крупных карт обычно пропускали при микрофильмировании. Это возможное объяснение пропуска. Судьба конкретных листов не установлена.</p>
+<p>В просмотренных описаниях трофейных документов в России и в коллекции Rahvusarhiiv копия 53678/9 не установлена. Показаны другие сохранившиеся карты. Принадлежность еженедельных калек за 28 мая, 4 и 11 июня к этим томам пока не доказана.</p></details>
+<details><summary>Проверка точности и источников</summary><p>Основа — L-EST97, EPSG:3301. Для каждого листа отдельно подобрано аффинное преобразование. Для проверки исключались опорная точка и все соседи в радиусе 576 м. Среднеквадратичное расхождение составляет от 17 до 34 м. Оно не включает ошибки военных условных знаков. Увеличение фрагмента не повышает точность оригинала.</p>
+<p>На карте масштаба 1:100 000 длина N3 около 0,08 мм. При таком масштабе нельзя сопоставить форму входа и вала с отдельной постройкой. Даты служебных записей не датируют ямы.</p>
+<p>Кадры в ссылках обозначают objectPage каталога NARA. Для Arko 133 см. <a href="https://catalog.archives.gov/id/317603052?objectPage=197">текст за 9–11 мая</a> и <a href="https://catalog.archives.gov/id/317603052?objectPage=201">легенду за 9–12 мая</a>. У карты 18 мая см. <a href="https://catalog.archives.gov/id/335436950?objectPage=86">заголовок</a> и <a href="https://catalog.archives.gov/id/335436950?objectPage=88">подпись артиллерийского командования</a>.</p></details>
+</section>
+<section id="koverhar">
+<div class="eyebrow">Проверка версии из обсуждения r/LiDAR</div>
+<h2>Кунда и Коверхар 42 в одном масштабе</h2>
+<p>В <a href="https://www.reddit.com/r/LiDAR/comments/1yy227j/could_someone_please_tell_me_what_this_is_exactly/">обсуждении на Reddit</a> показан лес в Германии. Там предложили измерить расстояния между возможными орудийными позициями. К Кунда мы применили этот способ проверки. Документов о Кунда в самой ветке нет.</p>
+<figure style="max-width:920px;margin:20px auto"><img loading="lazy" src="__COMPARE__" width="1600" height="1930" style="height:auto" alt="Рельеф двух участков 320 на 320 метров. Коверхар с 22 отмеченными ямами и разветвлёнными траншеями. В Кунда 9 широких и 9 узких выемок. Измеренные стороны лучшей четвёрки от 43 до 88 метров."></figure>
+<h3>Чем полезен финский пример</h3>
+<p><a href="https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000030543">Коверхар 42</a> — советский лагерь 1940–1941 годов. В <a href="https://www.kyppi.fi/palveluikkuna/mjhanke/read/asp/hae_liite.aspx?id=116466&amp;ttyyppi=pdf&amp;kansio_id=78#page=72">описании</a> есть землянки и укрытия для автомобилей. На <a href="https://www.kyppi.fi/palveluikkuna/mjhanke/read/asp/hae_liite.aspx?id=116466&amp;ttyyppi=pdf&amp;kansio_id=78#page=103">карте 6</a> у этих 22 отметок общий знак «яма». Конкретное назначение каждой из них неизвестно. В Коверхаре хорошо видны ходы сообщения. Столь же отчётливой сети у северной группы Кунда не видно.</p>
+<p>В Кунда у восьми из девяти узких выемок пониженный край обращён примерно к современному пути. В 2021 году медианная ширина — 3 м, глубина — 0,84 м. <a href="https://hanko.fi/wp-content/uploads/2024/01/11.-Hanko_Koverhar_tuulipuiston_sotahistoriallisten_kohteiden_inven.pdf#page=15">В обследовании Ханко</a> автомобильные укрытия описаны как более широкие и глубокие. Склон дна согласуется с заездом, но размеры и способ обмера различаются.</p>
+<h3>Где центр</h3>
+<p>По <a href="https://t.lonesentry.com/manuals/german_aa/gaa15_german_antiaircraft_gun_positions.html">справочнику 1943 года</a>, четыре тяжёлых зенитных орудия часто стояли примерно квадратом со стороной 70 ярдов. В Кунда самый близкий квадрат даёт погрешность 11,5 м по вершинам. Если сохранить расстояния до N6 и случайно менять направления, в 8 696 из 60 000 опытов совпадение не хуже. Это проверка случайного сходства в одной модели. Она не даёт вероятности военного происхождения.</p>
+<p>Восемь ям вокруг N6 образуют неполную дугу. Центр окружности, подобранной по этим ямам, смещён от N6 на 20 м к северу. <a href="https://coulthart.lonesentry.com/manuals/german_aa/gaa20_german_antiaircraft_employment_guns.html">Тот же справочник</a> описывает несколько вариантов расположения шести орудий. Даже у круговой батареи место в центре могло занимать шестое орудие. Признаков командного пункта в N6 пока нет.</p>
+<p class="small">Цифровые модели рассчитаны по данным Maanmittauslaitos 2011, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, и Maa- ja Ruumiamet 2021. Обе сетки имеют шаг 1 м. Взята разность сглаженных высот на масштабах 1,15 и 5 м. Отметки Финляндии перенесены по координатной сетке карты John Lagerstedt, Hanko 2016.</p>
+</section>
+<footer class="small">NARA, RG 242 · Rahvusarhiiv, ERA.R-358.2.32 · Bundesarchiv · <a href="https://geoportaal.maaruum.ee/est/ruumiandmed/korgusandmed-p114.html">Maa- ja Ruumiamet</a>, данные 2019 и 2021 годов. Наложения и расчёты проекта Kunda. Все изображения доступны без сети, ссылки ведут в архивы.</footer></main>
+<script>
+const data=__GEO_DATA__
+</script>
+<script>
+const el=id=>document.getElementById(id)
+const titles={
+2019:['LiDAR 2019','Maa- ja Ruumiamet. По наземным отражениям из двух листов. Синий ниже местной поверхности, коричневый выше, серым показаны пропуски. За краем скана остаётся светлый фон.'],
+2021:['LiDAR 2021','Maa- ja Ruumiamet. Сетка 0,5 м, разность сглаживаний на 0,6 и 5 м. Снизу приведены более детальные измерения каждой ямы. Светлый фон за границей покрытия.'],
+32:['Цветной лист','Rahvusarhiiv, ERA.R-358.2.32, лист 2. Стык немецких листов O-35-17 и O-35-18. Синие и красные пометки нанесены отдельно. Дата пометок у Кунда не определена.'],
+71:['14 апреля','Штаб «Нарва», T312-1627, кадр 71. Оборона западного участка побережья. Дата на соседнем кадре 70.'],
+202:['9–12 мая','Arko 133, T314-1018, кадр 202. Разведка побережья и оценка дорог. Карта из комплекта 53678/4, соответствующего RH 24-43/102.'],
+85:['17 мая','T312-1627, кадр 85. Между Каликюла и Оякюла видны обозначения рот 113-го полка и двойная граница резерва.'],
+87:['18 мая','T312-1627, кадр 87. На западном подходе к Кунда видны печатные линии, у города — знак рядом с подписью 7./532.'],
+92:['3 июня · части','T312-1627, кадр 92. На карте поменялось размещение знаков подразделений. Точного плана укрытий нет.'],
+94:['3 июня · орудия','T312-1627, кадр 94. Отдельная карта артиллерии. Art. Kdr. 113 и 113-й охранный полк — разные командования.']}
+const left=el('left'),right=el('right'),canvas=el('view'),ctx=canvas.getContext('2d')
+let choice='N3',mode='mid',viewPoint=()=>[0,0]
+const images={}
+for(const n of [32,71,202,85,87,92,94,2019,2021]){
+ for(const s of [left,right])s.add(new Option(titles[n][0],n))
+ images[n]=new Image()
+ images[n].onload=()=>draw()
+ images[n].src=data.maps[n][0]
+}
+left.value=32;right.value=85
+const fmt=(n,d=0)=>Number(n).toFixed(d).replace('.',',')
+const ids=['N1','N2','N3','N4','N5','N6','N7','N8','N9','A','B','C','D','E','F','G']
+for(const id of ids){
+ const b=document.createElement('button')
+ b.textContent=id;b.onclick=()=>choose(id)
+ el('buttons').append(b)
+}
+function choose(id){
+ choice=id
+ for(const b of el('buttons').children)b.setAttribute('aria-pressed',String(b.textContent===id))
+ el('selected').textContent=id
+ const r=data.pits[id],d=r.d
+ for(const yr of [19,21]){
+  const [img,l,w,h]=r.z[2000+yr]
+  el('im'+yr).src=img
+  el('cap'+yr).innerHTML='<b>20'+yr+'</b><br>'+fmt(l,1)+' × '+fmt(w,1)+' м<br>Глубина '+fmt(h,2)+' м'
+ }
+ const a=['32_m','87_m','202_m'].map(k=>Number(d[k]))
+ el('metrics').innerHTML='<p><b>'+fmt(Math.round(Math.min(...a)/10)*10)+'–'+fmt(Math.round(Math.max(...a)/10)*10)+' м</b>до печатной линии по трём листам</p><p><b>≈ '+fmt(d.inner_m)+' м</b>до внутренней черты резерва 17 мая</p><p class="small">Расстояния до нарисованных линий, без определения стороны границы. Различия в десятки метров могут зависеть от привязки.</p>'
+ draw()
+}
+function draw(){
+ const bounds=canvas.getBoundingClientRect(),D=Math.min(3,window.devicePixelRatio||1)
+ const w=bounds.width,h=bounds.height
+ if(!w||!h)return
+ canvas.width=Math.round(w*D);canvas.height=Math.round(h*D)
+ ctx.setTransform(D,0,0,D,0,0)
+ const isNorth=choice.startsWith('N')
+ const c=mode==='group'?(isNorth?[640460,6598320]:[640884,6597770]):mode==='near'?data.pits[choice].p:mode==='far'?[641300,6598650]:[640640,6598000]
+ const m=mode==='group'?Math.max(272/w,272/h):mode==='near'?Math.max(70/w,70/h):mode==='far'?Math.min(Math.max(7490/w,4500/h),5700/h):Math.max(1450/w,1330/h)
+ const pos=([x,y])=>[w/2+(x-c[0])/m,h/2-(y-c[1])/m]
+ viewPoint=pos
+ const sep=w*el('slider').value/100
+ for(const [id,x,width] of [[left.value,0,sep],[right.value,sep,w-sep]]){
+  const img=images[id]
+  if(img.naturalWidth){
+   ctx.save();ctx.beginPath();ctx.rect(x,0,width,h);ctx.clip()
+   if(Number(id)>2000){
+    ctx.fillStyle='#f0eee3';ctx.fillRect(0,0,w,h)
+    ctx.drawImage(img,...pos([640200,6598600]),800/m,1100/m)
+   }else ctx.drawImage(img,...pos([636980,6601530]),8640/m,5760/m)
+   ctx.restore()
+  }
+ }
+ if(sep>0&&sep<w){
+  ctx.fillStyle='#153333';ctx.fillRect(sep-2,0,4,h);ctx.fillStyle='white';ctx.fillRect(sep-1,0,2,h)
+ }
+ function line(id,color){
+  ctx.beginPath();data.lines[id].forEach((p,j)=>j?ctx.lineTo(...pos(p)):ctx.moveTo(...pos(p)))
+  ctx.strokeStyle='#fffc';ctx.lineWidth=5;ctx.stroke()
+  ctx.strokeStyle=color;ctx.lineWidth=2.7;ctx.stroke()
+ }
+ if(el('line').checked)line('32','#05876c')
+ if(el('reserve').checked){line('inner','#df6012');line('outer','#df6012')}
+ if(el('pins').checked){
+  for(const id of [...ids.filter(k=>k!==choice),choice]){
+   const [x,y]=pos(data.pits[id].p),sel=id===choice
+   ctx.beginPath();ctx.arc(x,y,sel?6:mode==='far'?2.4:3.7,0,Math.PI*2)
+   ctx.fillStyle=sel?'#00559d':'#cc3524';ctx.fill()
+   ctx.strokeStyle='#fff';ctx.lineWidth=sel?2:1.2;ctx.stroke()
+   if(sel||mode==='group'||mode==='near'){
+    ctx.font='bold 15px system-ui';ctx.textAlign='right';ctx.lineWidth=4
+    ctx.strokeText(id,x-11,y-8);ctx.fillText(id,x-11,y-8)
+   }
+  }
+ }
+ const len=mode==='near'?10:mode==='group'?50:mode==='far'?1000:250
+ ctx.fillStyle='#fffffff0';ctx.fillRect(10,h-47,len/m+20,37)
+ ctx.fillStyle='#123d3a';ctx.font='bold 13px system-ui';ctx.textAlign='left'
+ ctx.fillText(len+' м',19,h-28);ctx.fillRect(20,h-22,len/m,4)
+ ctx.font='bold 15px system-ui';ctx.textAlign='right'
+ ctx.lineWidth=4;ctx.strokeStyle='white';ctx.strokeText('С ↑',w-12,24);ctx.fillText('С ↑',w-12,24)
+}
+function setMode(m){
+ mode=m
+ for(const k of ['far','mid','group','near'])el(k).setAttribute('aria-pressed',String(m===k))
+ draw()
+}
+function setSources(){
+ el('urlL').textContent=Number(left.value)>2000?'Данные LiDAR ↗':'Оригинал слева ↗'
+ el('urlR').textContent=Number(right.value)>2000?'Данные LiDAR ↗':'Оригинал справа ↗'
+ el('urlL').href=data.maps[left.value][1]
+ el('urlR').href=data.maps[right.value][1]
+ el('info').innerHTML=[left.value,right.value].map(n=>'<div><strong>'+titles[n][0]+'</strong><br>'+titles[n][1]+'</div>').join('')
+ draw()
+}
+for(const k of ['near','far','mid','group'])el(k).onclick=()=>setMode(k)
+for(const k of ['pins','line','reserve','slider'])el(k).oninput=draw
+function updateSources(){
+ setSources()
+ if([left.value,right.value].some(k=>Number(k)>2000)&&['far','mid'].includes(mode))setMode('group')
+}
+left.onchange=right.onchange=updateSources
+el('compare').onclick=()=>{
+ left.value='85';right.value='2021';el('slider').value=50;setSources();setMode('group')
+}
+canvas.onclick=e=>{
+ if(!el('pins').checked)return
+ let best=20,name
+ for(const k of ids){
+  const [x,y]=viewPoint(data.pits[k].p),dist=Math.hypot(x-e.offsetX,y-e.offsetY)
+  if(dist<best){best=dist;name=k}
+ }
+ if(name)choose(name)
+}
+window.addEventListener('resize',draw)
+setMode('mid');setSources();choose('N3')
+</script></html>

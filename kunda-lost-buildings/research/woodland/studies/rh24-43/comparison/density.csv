@@ -1,0 +1,3 @@
+name,easting,northing,crs,ground_points,per_sqm,missing_cells
+Koverhar42,287809,6644987,EPSG:3067,46103,0.4502,1
+OjakulaN,640460,6598320,EPSG:3301,1404497,13.7158,0

@@ -4,7 +4,9 @@
 
 ## [Field visit, N3 comparisons and 1944 archive findings](studies/README.md)
 
-[Все семь исследований](studies/README.md) · [Report in Russian](studies/113-690/Kunda-113-690.pdf) · [Map with 16 labelled hollows](studies/113-690/Kunda-16.jpg) · [GIS layers](studies/113-690/gis/)
+[Все восемь исследований](studies/README.md) · [Report in Russian](studies/113-690/Kunda-113-690.pdf) · [Map with 16 labelled hollows](studies/113-690/Kunda-16.jpg) · [GIS layers](studies/113-690/gis/)
+
+[Koverhar 42 and the anti-aircraft hypothesis](studies/rh24-43/comparison/README.md) · [Seven registered wartime maps and the search for RH 24-43/106 and /107](studies/rh24-43/README.md)
 
 The follow-up studies include field observations, two comparisons of N3, the signed 5 May terrain assessment with both overlays, and documents about engineer staff 690. They distinguish evidence for troops in the area from evidence for individual shelters. The date and function of the pits remain open. The field photographs do not have confirmed coordinates.
 

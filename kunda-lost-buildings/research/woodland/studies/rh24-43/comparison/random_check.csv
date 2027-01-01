@@ -1,0 +1,4 @@
+min_spacing_m,trials_kept,as_close_or_closer,fraction,median_best_error_m,real_error_m
+0,60000,8696,0.1449,15.315,11.522
+30,7049,1419,0.2013,13.686,11.522
+43.012,786,237,0.3015,12.629,11.522
