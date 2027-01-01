@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кунда · Оякюла — где заканчивался район 113-го полка?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#172e31;font:17px/1.53 system-ui,sans-serif}
+main{width:min(980px,100%);margin:auto;padding:28px 24px 64px}header{border-top:5px solid #13494a;padding-top:16px}
+.kicker,small{font-size:.77rem;letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:#38645f}
+h1,h2{font-family:Georgia,serif;line-height:1.12;letter-spacing:-.03em}h1{font-size:clamp(34px,6.1vw,56px);margin:14px 0}
+h2{font-size:clamp(25px,4vw,36px);margin:36px 0 15px}p{margin:0 0 15px}
+a{color:#006364;text-underline-offset:.18em;text-decoration-thickness:1px}a:hover{color:#8f2f25}
+.lead{max-width:840px;font-size:1.09em}.note{font-size:.9em;color:#3e5657}.card{background:white;border:1px solid #ced5cd;padding:16px;border-radius:8px;margin:18px 0}
+.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:10px}button,select{font:inherit;font-size:.86em;cursor:pointer;background:#f7f7f2;color:#234342;border:1px solid #aebeb8;border-radius:5px;padding:8px 11px;min-height:40px}
+button[aria-pressed=true]{background:#194e4c;color:white;border-color:#194e4c}
+select{max-width:100%;font-weight:600}button:focus-visible,select:focus-visible{outline:3px solid #bc6834}
+#map{display:block;width:100%;background:#dfded7;aspect-ratio:1.35/1;border:1px solid #b6b9b2}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:.84em;margin:10px 0 6px}.leg b{color:#00675e}.leg b:last-child{color:#a03928}
+#credit{flex:1;font-size:.85em}#expl{font-size:.92em;margin:10px 0 5px}
+.callout{border-left:4px solid #b86341;padding:12px 14px;background:#f1e7db}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95em}
+th{text-align:left;color:#355852;font-weight:600}th,td{border-bottom:1px solid #cbd4ce;padding:9px 8px;vertical-align:top}
+.num{text-align:right;white-space:nowrap}td:first-child{font-weight:600}
+details{border-bottom:1px solid #c4cfca;margin:8px 0 12px;padding:8px 0 12px}
+summary{cursor:pointer;font-weight:650}summary+p{margin-top:12px}
+section>p,details p{max-width:840px}footer{margin-top:36px;padding:16px 0;border-top:2px solid #768b85;font-size:.85em}
+@media(max-width:600px){main{padding:18px 14px 45px}body{font-size:16px}.card{margin-inline:-8px;padding:10px 7px}td,th{padding:7px 3px}table{font-size:.88em}button{padding:6px 9px}.note{font-size:.88em}.leg{gap:4px 10px}.row{gap:6px}#credit{min-width:100%}}
+@media print{body{background:white;font-size:12pt}.card,tr{break-inside:avoid}.row button,select{display:none}a{color:inherit}main{padding:0}details>*{display:block}}
+</style></head>
+<body><main>
+<header>
+<div class="kicker">Эстония &nbsp; / &nbsp; Кунда &nbsp; · &nbsp; Оякюла &nbsp; / &nbsp; 1941–1944</div>
+<h1>Лес у Оякюла на военных картах</h1>
+<p class="lead">На немецкой карте 6 мая 1944 года рядом с Оякюла обведён участок с надписью <strong>I./113</strong>. При совмещении с современными координатами N3 оказывается примерно в <strong>450 м к северо-востоку</strong> от ближайшей линии. Ямы F и G подходят к ней примерно на 120 м. Ни на одной из проверенных карт нет подписи, связывающей сами ямы с лагерем или складом.</p>
+</header>
+<section class="card" aria-label="Архивная карта">
+<div class="row"><select id="when" aria-label="Лист карты"></select><a id="credit" target="_blank" rel="noopener" href="https://catalog.archives.gov/id/335436950?objectPage=79">Открыть архивный лист ↗</a></div>
+<div class="row" id="zooms"><button data-z="0" aria-pressed="false">Район</button><button data-z="1" aria-pressed="true">Оякюла</button><button data-z="2" aria-pressed="false">У ям</button><button id="pins" aria-pressed="true">Скрыть точки</button><button id="guide" aria-pressed="false">Линия и замеры</button></div>
+<svg id="map" xmlns="http://www.w3.org/2000/svg" aria-label="Фрагмент немецкой карты. Положение обеих групп ям оценено по лазерной съёмке и опорным точкам." role="img" viewBox="1996 2225 1170 867"><image id="scan" width="6664" height="4960" href="scans/T312-1627-0079.jpg"/><g id="overlay"></g></svg>
+<div class="leg"><b>● Северная группа N1–N9</b><b>● Южная группа A–G</b></div>
+<p id="expl">Чёрные линии и надписи принадлежат архивному листу. Цветные точки нанесены для сравнения. Буквы N3 и G показывают по одной яме в каждой группе.</p>
+<div class="note" id="hint">Смените лист в списке над картой. Сканы читаются из папки scans.</div>
+<noscript>Для переключения масштаба и показа точек откройте файл в браузере с JavaScript.</noscript>
+</section>
+<section>
+<h2>Что именно подписано на карте</h2>
+<p>Командование XXXXIII армейского корпуса отправило в штаб группы «Нарва» отдельную карту береговой обороны западного и восточного участков в масштабе 1:100 000. На правом поле листа читаются дата 6 мая и номер 1681. Они совпадают с <a href="https://catalog.archives.gov/id/335435810?objectPage=1109">сопроводительным письмом Ia № 1681/44, пункт 1</a>. <a href="https://catalog.archives.gov/id/335436950?objectPage=78">Заголовок на первой части</a> и <a href="https://catalog.archives.gov/id/335436950?objectPage=79">вторая часть с Оякюла</a> составляют один источник.</p>
+<p>В районе Варангу западнее леса обозначен <b>Sich. 113</b>, у Оякюла читается <b>I./113</b>, у мызы Кунда обозначен другой батальон. <a href="https://catalog.archives.gov/id/335435810?objectPage=1110">Приложение 2 к письму</a> прямо называет <i>Sich.Rgt. 113</i> и 285-ю охранную дивизию. Поэтому наиболее вероятное чтение I./113 — 1-й батальон 113-го охранного полка. В пределах обведённого участка есть и другие обозначения, в том числе 1./153. На листе нет пояснения, закрепляющего весь контур за одним батальоном.</p>
+<p>На <a href="https://catalog.archives.gov/id/335436950?objectPage=75">листе от 19 апреля</a> обозначение 113 видно южнее Оякюла в районе Ару. На <a href="https://catalog.archives.gov/id/335436950?objectPage=92">листе от 3 июня</a> номера подразделений 113 снова нанесены у Кунда и южнее деревни. Очертания меняются. Переносить майский контур на другие даты нельзя. Заголовки этих двух карт находятся на кадрах <a href="https://catalog.archives.gov/id/335436950?objectPage=74">74</a> и <a href="https://catalog.archives.gov/id/335436950?objectPage=91">91</a>.</p>
+<p class="callout"><strong>Что карта позволяет утверждать.</strong> Военные подразделения действовали в окрестностях Оякюла. Обведённый участок занимает несколько километров, охватывает деревню, дороги и поля. Отдельных знаков лагеря, землянок или склада на координатах ям я не нашёл. Шестиметровая яма на таком листе заняла бы всего 0,06 мм.</p>
+</section>
+<section>
+<h2>Две группы, разное расстояние</h2>
+<p>Измерял кратчайшее расстояние до северной стороны чёрной двойной линии. На исходной карте обе её черты видны раздельно. Числа ниже показывают, как меняется результат в зависимости от выбора черты. Отсчёт ведётся до графического обозначения на карте. Физическая граница на местности неизвестна.</p>
+<table><thead><tr><th>Точка</th><th class="num">Ближняя черта</th><th class="num">Дальняя черта</th></tr></thead><tbody>
+<tr><td>N3</td><td class="num">≈ 450 м</td><td class="num">≈ 580 м</td></tr>
+<tr><td>N1–N9</td><td class="num">360–520 м</td><td class="num">490–650 м</td></tr>
+<tr><td>A–E</td><td class="num">190–290 м</td><td class="num">340–420 м</td></tr>
+<tr><td>F и G</td><td class="num">≈ 120–130 м</td><td class="num">≈ 250–260 м</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:12px">Все центры при основной привязке лежат снаружи контура. Для F и G расстояние сопоставимо с ошибкой. Для N3 разрыв больше, хотя точность самого немецкого обозначения неизвестна.</p>
+<details><summary>Посмотреть все 16 замеров и способ проверки</summary>
+<p>Координаты центров взяты из <a href="https://github.com/MisterBottom-png/channel4/blob/claude/funny-mayer-ndx5lw/kunda-lost-buildings/research/woodland/investigation/data/centres.csv">таблицы исследования рельефа</a>. Для N3 это E 640389,5 и N 6598362,5 в L-EST97. Связь между N3 и фотографиями 9–10 остаётся предположительной. Фотографии не участвовали в привязке.</p>
+<table><thead><tr><th>Яма</th><th class="num">Ближняя, м</th><th class="num">Дальняя, м</th></tr></thead><tbody><tr><td>A</td><td class="num">285</td><td class="num">423</td></tr><tr><td>B</td><td class="num">253</td><td class="num">393</td></tr><tr><td>C</td><td class="num">201</td><td class="num">351</td></tr><tr><td>D</td><td class="num">265</td><td class="num">396</td></tr><tr><td>E</td><td class="num">194</td><td class="num">338</td></tr><tr><td>F</td><td class="num">126</td><td class="num">258</td></tr><tr><td>G</td><td class="num">123</td><td class="num">250</td></tr><tr><td>N1</td><td class="num">508</td><td class="num">639</td></tr><tr><td>N2</td><td class="num">518</td><td class="num">646</td></tr><tr><td>N3</td><td class="num">447</td><td class="num">579</td></tr><tr><td>N4</td><td class="num">405</td><td class="num">539</td></tr><tr><td>N5</td><td class="num">486</td><td class="num">616</td></tr><tr><td>N6</td><td class="num">412</td><td class="num">539</td></tr><tr><td>N7</td><td class="num">452</td><td class="num">584</td></tr><tr><td>N8</td><td class="num">385</td><td class="num">517</td></tr><tr><td>N9</td><td class="num">364</td><td class="num">494</td></tr></tbody></table>
+<p style="margin-top:12px">Для проверки я выбрал десять ориентиров на <a href="https://kaart.maaamet.ee/wms/ajalooline?service=WMS&amp;version=1.1.1&amp;request=GetMap&amp;layers=ew_25T&amp;styles=&amp;srs=EPSG:3301&amp;bbox=632000,6590000,648000,6606000&amp;width=2000&amp;height=2000&amp;format=image/jpeg">эстонской топокарте 1:25 000</a> и на скане немецкой карты. Среди них развилки, переходы через реку Тоолсе, отметка высоты у Селья и мыс с развалинами замка. Пиксельные координаты связал аффинным преобразованием. На всех десяти точках среднеквадратичная невязка составила 77 м. При исключении каждой точки и прогнозе её положения по девяти остальным среднеквадратичная ошибка выросла до 123 м, наибольшая ошибка составила 264 м. Проверка характеризует привязку топографической основы. Она не учитывает точность нанесения военных знаков.</p>
+<p>Для N3 при десяти вариантах привязки расстояние до внешней линии менялось от 439 до 455 м. Этот интервал отражает чувствительность к выбору ориентиров. Его нельзя считать общей погрешностью. Обе линии обведены вручную на ближайшем участке. На исходном скане один пиксель соответствует примерно 11 м. Ширина линии и сгиб карты дополнительно ограничивают точность.</p>
+<p>В комплекте с исходными материалами есть пиксельные координаты, опорные точки, расчёт и контрольные суммы. У апрельского и июньского листов привязка перенесена по совпадающим фрагментам печатной основы с майской карты. Для обзорных карт складов использована отдельная привязка через слой <i>heereskarte</i> Земельного и пространственного департамента Эстонии.</p></details>
+</section>
+<section>
+<h2>Лагерь и склады в немецких документах</h2>
+<p><strong>7 и 9 февраля 1944.</strong> <a href="https://catalog.archives.gov/id/335433409?objectPage=356">Приказ группы Шпонхаймера № 228/44</a> включает Кунда в район тыловых подразделений дивизии «Фельдхернхалле» и предписывает в первую очередь занимать прибрежную полосу. <a href="https://catalog.archives.gov/id/335433409?objectPage=72">Запись 9 февраля</a> и <a href="https://catalog.archives.gov/id/335433409?objectPage=74">её продолжение</a> говорят о переброске тыловых подразделений к берегу. Немецкое <i>Tross</i> могло означать обоз и обслуживающий персонал. Разместить их могли в существующих зданиях, в полевых укрытиях или иначе.</p>
+<p><strong>20 февраля и 18 марта.</strong> <a href="https://catalog.archives.gov/id/335433409?objectPage=421">Новый приказ</a> требовал сообщить имена, места пребывания и телефоны комендантов тыловых районов. <a href="https://catalog.archives.gov/id/335433409?objectPage=422">В приложении</a> границы района «Фельдхернхалле» проходят через Летипеа, Аркна и Карепа. <a href="https://catalog.archives.gov/id/335433409?objectPage=561">С 20 марта</a> действовало другое распределение. В <a href="https://catalog.archives.gov/id/335433409?objectPage=563">пункте II.1</a> среди ориентиров XXXXIII корпуса названы <i>Arkna – Selja – Karepa – Kunda – Kutsala</i>. Это описание обширного района. Присутствие обоза в конкретном лесном квартале из него не следует.</p>
+<p><strong>Боеприпасы в Кунда.</strong> <a href="https://catalog.archives.gov/id/338386354?objectPage=658">Сводка на 31 января</a> перечисляет три ниши для боеприпасов, помещения для пополнения боезапаса и укрытие дежурного расчёта типа 2 у железнодорожной батареи «Блюхер». В <a href="https://catalog.archives.gov/id/338386354?objectPage=600">приказе от 17 октября 1943 года</a> названа берёзовая роща севернее цементного завода и ветка через лесопилку. Промышленный ориентир у бондарни находится примерно в 2,86 км от N3. Координаты самих ниш не установлены. По <a href="https://catalog.archives.gov/id/335435810?objectPage=1102">ведомости на 1 апреля</a> в строке <a href="https://catalog.archives.gov/id/335435810?objectPage=1103">28, 7./532 Kunda</a> числится 151 человек. Размещение их в лесу ведомость не показывает.</p>
+<p><strong>1 июня и 1 июля.</strong> На <a href="https://catalog.archives.gov/id/335433409?objectPage=914">июньской</a> и <a href="https://catalog.archives.gov/id/335433409?objectPage=1042">июльской</a> картах складов и парков группы «Нарва» отмечены крупные склады боеприпасов в Ваэкюла, Йыхви и Тапа. У Оякюла такого обозначения нет. Это ослабляет версию крупного армейского склада в указанные дни. На масштабе 1:300 000 могли пропустить небольшой запас при подразделении, флотский объект или временный лагерь.</p>
+</section>
+<section>
+<h2>Проверка по советским документам</h2>
+<p><strong>12 июля и 7 августа 1941.</strong> <a href="https://tallinskij-perehod.ru/upload_files/pdf/zubkov_proriv_kbf.pdf#page=228">Директива КБФ, документ 267</a>, поручает манёвренной военно-морской базе Кунда защиту участка Юминда — Нарва, проводку кораблей и траление. В <a href="https://tallinskij-perehod.ru/upload_files/pdf/zubkov_proriv_kbf.pdf#page=177">переговорах 7 августа, документ 176</a>, генерал Пшенников помещает советские береговые батареи «западнее Кунда». Под это описание подходит и район Тоолсе, примерно в 4 км от N3. Ни лесной квартал, ни координаты он не называет.</p>
+<p><strong>Снабжение кораблей.</strong> В <a href="https://tallinskij-perehod.ru/upload_files/pdf/zubkov_proriv_kbf.pdf#page=255">рапорте командира дивизиона сторожевых кораблей, документ 303, пункт 3</a>, упомянута удалённость баз снабжения водой и боезапасом. Это аргумент против предположения о достаточной местной базе снабжения этих кораблей. Небольшие сухопутные склады остаются возможными. Копия неподписанного экземпляра зарегистрирована 10 августа. <a href="https://tallinskij-perehod.ru/upload_files/pdf/zubkov_proriv_kbf.pdf#page=259">Документ 307, пункт 3</a>, описывает потерю базы, а <a href="https://tallinskij-perehod.ru/upload_files/pdf/zubkov_proriv_kbf.pdf#page=197">приказ № 2223 от 13 августа</a> предписывает её расформировать.</p>
+<p><strong>Бои у дороги.</strong> В журнале <a href="https://catalog.archives.gov/id/347357664?objectPage=944">254-й пехотной дивизии, 7 августа 1941 года, 14:30</a> отмечен захват целого моста в 3 км западнее Кунда. Переправа через Тоолсе на дороге из Селья примерно в 200 м от N3 подходит по направлению. Названия реки в строке нет. Даже если это тот мост, запись свидетельствует о прохождении войск. <a href="https://catalog.archives.gov/id/347516275?objectPage=963">Приказ XXVI корпуса 9 августа, пункт 3с</a>, говорит о поиске разрозненных советских групп в прибрежных лесах района Азери — Кунда. Азери находится восточнее Кунда. Исследуемый лес находится к западу от города.</p>
+<p><strong>Губа Кунда, 8 августа 1941.</strong> По <a href="https://export.militera.org/books/pdf/h/zubkov_ra01.pdf#page=161">сводке разведотдела Балтийского флота от 10 августа</a>, 1-й дивизион канонерских лодок двумя днями ранее обнаружил немецкую батарею на возвышенности у «мыса Маяла». Сопоставить это название с конкретным местом у Тоолсе мне не удалось. В сообщении нет описания лагеря или склада.</p>
+<p><strong>21 сентября 1944.</strong> <a href="https://militera.lib.ru/h/sb_vi_4/06.html">Советский сборник военно-исторических материалов, выпуск 4</a>, указывает порт Кунда как место высадки десанта. Проверенный текст не сообщает о занятии лагеря или обнаружении склада в Оякюла. Это послевоенное исследование.</p>
+<details><summary>Шифры дел и ограничения поиска</summary><p>Советские документы проверены по публикации Р. А. Зубкова. Оригиналы этих дел я не видел. Номера относятся к документам в издании. Прямой доступ к поиску документов на «Памяти народа» из этой среды был закрыт ответом HTTP 403. По этим материалам нельзя утверждать, что в ЦАМО или ЦВМА больше нет сведений.</p>
+<p>№ 267 — АО ЦВМА, ф. 9, д. 10308, л. 34. № 176 — ЦАМО, ф. 217, оп. 1221, д. 173, л. 85–86. № 303 — АО ЦВМА, ф. 45, д. 7435, л. 277–278. № 307 — АО ЦВМА, ф. 217, д. 15282, л. 58–60. № 214 — АО ЦВМА, ф. 6, д. 881, л. 49.</p>
+<p>Немецкие документы прочитаны по цифровым копиям из NARA, группа документов RG 242. В ссылках указаны порядковые номера изображений в каталоге, которые могут отличаться от цифр на плёнке. Просмотрены выбранные материалы и результаты поиска по распознанному тексту. Это не сплошной просмотр всех фондов.</p></details>
+</section>
+<section>
+<h2>Какой документ мог бы решить вопрос</h2>
+<p><a href="https://catalog.archives.gov/id/335435810?objectPage=1118">Датированный 16 мая 1944 года приказ Ia № 1143/44</a> требует учитывать прибытия и убытия, изменения мест размещения, численность и вооружение указанных в нём тыловых частей и подразделений снабжения в прибрежной полосе. Это даёт направление поиска донесений по западному участку. Приказ охватывал определённые формирования. Он не подтверждает, что 113-й полк отправил ведомость именно по этим ямам.</p>
+<p>Самый ценный следующий источник — ведомость квартир или схема дислокации с названиями <i>Ojaküla, Kaliküla, Kiviküla, Aruküla, Selja, Toolse</i>, привязкой к переправе либо лесной дороге и указанием назначения. В <a href="https://www.maparchive.ru/division/part11/285_Sicherungs-Division.pdf#page=2">описи NARA по 285-й дивизии</a> есть Кунда, но собственные дела этой дивизии в описанной серии обрываются 1 февраля 1944 года. Для мая полезнее документы вышестоящего корпуса и штаба береговой обороны.</p>
+<p>Даже найденный лагерь в лесу сам по себе не датирует каждую яму. Для прямой проверки нужна привязанная к местности схема построек или аэрофотография, на которой можно различить конкретные выемки. Новых кадров военной аэрофотосъёмки в этом исследовании не получено.</p>
+</section>
+<footer>Кунда · Оякюла &nbsp; / &nbsp; N3 · 59,49958° N, 26,479074° E<br>Архивные изображения — NARA, RG 242. Историческая топооснова и данные рельефа — Maa- ja Ruumiamet. Цветные отметки и вычисления относятся к этому исследованию.</footer>
+</main>
+<script>const maps=[{"title": "6 мая 1944   ·   Карта корпуса", "help": "Чёрный двойной контур и надпись I./113 присутствуют на исходном листе. Цветные точки нанесены для сравнения. Чтобы увидеть обозначение Sich. 113 западнее леса, выберите «Район».", "link": "T312-1627 · 79", "src": "scans/T312-1627-0079.jpg", "archive": "https://catalog.archives.gov/id/335436950?objectPage=79", "size": [6664, 4960], "p": [[2629.49, 2582.34], [2627.23, 2584.13], [2621.42, 2585.03], [2630.77, 2586.18], [2622.95, 2587.3], [2622.23, 2595.32], [2626.55, 2599.9], [2587.1, 2530.32], [2594.05, 2534.08], [2584.12, 2534.87], [2580.71, 2537.14], [2595.54, 2538.38], [2588.51, 2541.83], [2596.32, 2542.39], [2593.48, 2547.75], [2589.65, 2547.66]], "views": [[2470, 2600, 2060], [2550, 2643, 1160], [2595, 2567, 340]]}, {"title": "19 апреля 1944   ·   Оборона побережья", "help": "На юге в районе Ару видно I./113, к востоку находится Кунда. Отдельная стоянка у N3 не обозначена.", "link": "T312-1627 · 75", "src": "scans/T312-1627-0075.jpg", "archive": "https://catalog.archives.gov/id/335436950?objectPage=75", "size": [6648, 4960], "p": [[5273.222, 2756.893], [5270.984, 2758.658], [5265.211, 2759.543], [5274.497, 2760.698], [5266.731, 2761.797], [5266.016, 2769.735], [5270.3, 2774.286], [5231.122, 2705.269], [5238.024, 2709.002], [5228.158, 2709.765], [5224.772, 2712.009], [5239.498, 2713.272], [5232.514, 2716.677], [5240.278, 2717.239], [5237.451, 2722.546], [5233.649, 2722.448]], "views": [[5228, 2710, 2320], [5228, 2806, 1230], [5242, 2743, 366]]}, {"title": "3 июня 1944   ·   Дислокация", "help": "Заметны обозначения подразделений 113 у Кунда и южнее Оякюла. У N3 нет отдельного знака лагеря или склада.", "link": "T312-1627 · 92", "src": "scans/T312-1627-0092.jpg", "archive": "https://catalog.archives.gov/id/335436950?objectPage=92", "size": [6392, 4960], "p": [[4164.954, 2711.227], [4162.75, 2713.043], [4157.013, 2714.082], [4166.279, 2714.974], [4158.558, 2716.281], [4157.958, 2724.194], [4162.291, 2728.6], [4122.285, 2661.062], [4129.213, 2664.584], [4119.396, 2665.615], [4116.055, 2667.939], [4130.742, 2668.788], [4123.832, 2672.367], [4131.575, 2672.711], [4128.835, 2678.065], [4125.045, 2678.073]], "views": [[4120, 2666, 2320], [4120, 2762, 1230], [4134, 2699, 366]]}, {"title": "1 июня 1944   ·   Склады и парки", "help": "Масштаб 1:300 000. Видны крупные пункты снабжения у Раквере и восточнее. Вблизи ям нанесена обычная топография. Карта слишком мелкая для учёта отдельных строений.", "link": "T312-1624 · 914", "src": "scans/T312-1624-0914.jpg", "archive": "https://catalog.archives.gov/id/335433409?objectPage=914", "size": [4960, 4472], "p": [[2505.393, 1355.416], [2504.938, 1355.774], [2503.762, 1355.963], [2505.655, 1356.175], [2504.073, 1356.411], [2503.933, 1358.001], [2504.81, 1358.904], [2496.771, 1345.167], [2498.181, 1345.901], [2496.17, 1346.073], [2495.482, 1346.529], [2498.485, 1346.752], [2497.063, 1347.448], [2498.647, 1347.545], [2498.074, 1348.613], [2497.299, 1348.601]], "views": [[2626, 1576, 1780], [2496, 1406, 620], [2496, 1346, 243]]}, {"title": "1 июля 1944   ·   Склады и парки", "help": "Масштаб 1:300 000. Видны крупные пункты снабжения у Раквере и восточнее. Вблизи ям нанесена обычная топография. Карта слишком мелкая для учёта отдельных строений.", "link": "T312-1624 · 1042", "src": "scans/T312-1624-1042.jpg", "archive": "https://catalog.archives.gov/id/335433409?objectPage=1042", "size": [4664, 4960], "p": [[2434.339, 1438.702], [2433.844, 1439.107], [2432.561, 1439.341], [2434.627, 1439.534], [2432.901, 1439.828], [2432.75, 1441.585], [2433.707, 1442.56], [2424.929, 1427.59], [2426.467, 1428.368], [2424.274, 1428.602], [2423.524, 1429.12], [2426.799, 1429.301], [2425.249, 1430.099], [2426.976, 1430.171], [2426.353, 1431.361], [2425.507, 1431.365]], "views": [[2554, 1659, 1780], [2424, 1489, 620], [2424, 1429, 243]]}, {"title": "Топокарта   ·   Переправа через Тоолсе", "help": "На довоенной карте видна дорога из Селья. Точка пересечения с рекой — возможное место моста из журнала 254-й дивизии. Гидроним в записи отсутствует.", "link": "Maa- ja Ruumiamet", "src": "scans/bridge_ew_25T.jpg", "archive": "https://kaart.maaamet.ee/wms/ajalooline?service=WMS&version=1.1.1&request=GetMap&layers=ew_25T&styles=&srs=EPSG:3301&bbox=638400,6596300,642400,6600300&width=2000&height=2000&format=image/jpeg", "size": [2000, 2000], "p": [[1262.2, 1220.2], [1250.05, 1230.7], [1217.7, 1237.25], [1270.45, 1241.15], [1226.9, 1249.45], [1225.05, 1294.1], [1250.5, 1318.4], [1010.25, 942.75], [1050.25, 961.75], [994.75, 968.75], [976.25, 982.25], [1059.75, 985.25], [1021.25, 1006.25], [1065.25, 1007.25], [1050.75, 1037.75], [1029.25, 1038.25]], "views": [[1000, 1130, 1930], [1000, 1100, 1320], [1049, 1124, 880]]}], h=document.getElementById('map'), ref=document.getElementById('scan'), svg=document.getElementById('overlay'), choose=document.getElementById('when'),credit=document.getElementById('credit'),pinBtn=document.getElementById('pins'),guide=document.getElementById('guide')
+const primary=ref.getAttribute("href"), May=maps[0], shape={"outer": [[2430, 2590], [2455, 2571], [2470, 2564], [2490, 2559], [2510, 2557], [2520, 2557], [2530, 2557], [2540, 2559], [2550, 2563], [2560, 2567], [2570, 2574], [2580, 2580], [2590, 2586], [2600, 2591], [2610, 2599], [2620, 2609], [2630, 2615], [2640, 2620], [2650, 2627], [2660, 2634], [2670, 2647], [2680, 2659], [2690, 2668]], "inner": [[2440, 2601], [2455, 2590], [2470, 2583], [2490, 2575], [2500, 2572], [2510, 2570], [2520, 2570], [2530, 2570], [2540, 2573], [2550, 2577], [2560, 2581], [2570, 2588], [2580, 2594], [2590, 2603], [2600, 2609], [2610, 2615], [2620, 2627], [2630, 2634], [2640, 2642], [2650, 2650], [2660, 2658], [2670, 2668], [2680, 2679], [2690, 2692]], "closest": [[2611.61, 2600.61], [2611.36, 2600.36], [2610.0, 2599.0], [2614.16, 2603.16], [2610.76, 2599.76], [2614.36, 2603.36], [2618.81, 2607.81], [2561.32, 2567.92], [2567.75, 2572.43], [2561.41, 2567.99], [2560.16, 2567.11], [2573.39, 2576.03], [2567.6, 2572.32], [2575.71, 2577.42], [2575.94, 2577.56], [2573.07, 2575.84]]};
+let level=1,visible=true,active=false
+maps.forEach((s,i)=>choose.add(new Option(s.title,i)))
+function draw(){
+ const page=maps[+choose.value], [cx,cy,w]=page.views[level], x=cx-w*.5,y=cy-w/2.70
+ h.setAttribute('viewBox',[x,y,w,w/1.35].join(' '))
+ const s=w/600, fs=s*18, green='#006452', terra='#a63722'
+ const pt=(xy)=>xy.map(x=>+x.toFixed(2)).join(',')
+ let out=''
+ function line(a,b,color,sz=2){return '<path d="M'+pt(a)+'L'+pt(b)+'" stroke="'+color+'" stroke-width="'+s*sz+'" fill="none"/>'}
+ function dot(a,clr,r){return '<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+s*r+'" fill="'+clr+'" stroke="white" stroke-width="'+s*Math.min(1.5,r/2.5)+'"/>'}
+ function tag(p,str,dx,dy,clr){
+    const W=(str.length*10.6+20)*s, H=31*s
+    let a=[p[0]+dx*s,p[1]+dy*s]
+    a[0]=Math.max(x+W/2+4*s,Math.min(x+w-W/2-4*s,a[0]))
+    a[1]=Math.max(y+H/2+3*s,Math.min(y+w/1.35-H/2-3*s,a[1]))
+    return line(p,a,'white',4)+line(p,a,clr,2.1)+'<rect x="'+(a[0]-W/2)+'" y="'+(a[1]-H/2)+'" rx="'+4*s+'" width="'+W+'" height="'+H+'" fill="'+clr+'" stroke="white" stroke-width="'+1.25*s+'"/><text x="'+a[0]+'" y="'+(a[1]+fs*.33)+'" text-anchor="middle" fill="white" font-size="'+fs+'" font-family="system-ui,sans-serif" font-weight="700">'+str+'</text>'
+ }
+ const n=page.p[9],g=page.p[6]
+ if(visible){
+    if(active && page===May){
+      for(const path of [shape.outer,shape.inner]){
+        out+='<polyline points="'+path.map(pt).join(' ')+'" fill="none" stroke="#085888" stroke-width="'+s*3+'" stroke-opacity=".88" stroke-linejoin="round"/>'
+      }
+      for(const j of [9,6]){
+        let a=page.p[j],b=shape.closest[j];
+        out+=line(a,b,'white',5)+line(a,b,'#233a4d',2.5)+dot(b,'#085888',3)
+      }
+    }
+    out+=tag(n,active && page===May?'N3 · 450 м':'N3',-98,-53,green)
+    out+=tag(g,active && page===May?'G · 120 м':'G',91,52,terra)
+    if(level>0)page.p.forEach((p,j)=>{if(j!==9&&j!==6)out+=dot(p,j<7?terra:green,level===1?2.8:4.1)})
+    out+=dot(n,green,5.6)+dot(g,terra,5.6)
+ }
+ svg.innerHTML=out
+ pinBtn.setAttribute('aria-pressed',String(visible));pinBtn.textContent=visible?'Скрыть точки':'Показать точки'
+ guide.hidden=page!==May
+ guide.setAttribute('aria-pressed',String(active && visible))
+ document.querySelectorAll('[data-z]').forEach(q=>q.setAttribute('aria-pressed',String(+q.dataset.z===level)))
+ credit.href=page.archive;credit.textContent=page.link+' ↗'
+ document.getElementById('expl').textContent=page.help+(active&&visible&&page===May?' Синим обведён измеренный отрезок двойной линии. Расстояния относятся к ближайшей черте.':'')+(visible && level===0?' На общем плане показаны только N3 и G.':'')
+}
+pinBtn.onclick=()=>{visible=!visible;draw()}
+guide.onclick=()=>{active=!(active && visible);visible=true;if(active)level=2;draw()}
+document.querySelectorAll('[data-z]').forEach(el=>el.onclick=()=>{level=+el.dataset.z;draw()})
+choose.onchange=()=>{
+ const page=maps[+choose.value];ref.setAttribute('href',page.src||primary)
+ ref.setAttribute('width',page.size[0]);ref.setAttribute('height',page.size[1])
+ active=false;visible=true;level=1;draw()
+}
+draw()
+</script>
+</body></html>
