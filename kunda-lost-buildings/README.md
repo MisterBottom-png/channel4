@@ -8,7 +8,11 @@ The archive connects the building records to wartime diaries, newspapers, testim
 
 ## Woodland investigation
 
-[Read the complete research archive](research/woodland/README.md) for the two Ojaküla groups, wartime records, aerial photographs, LiDAR, international comparisons and reproducible measurements. [Open the latest field study](research/woodland/investigation/README.md) or use the [Treasure walking map](https://treasure.vitautas.eu/#ojakyla-camp).
+[Все исследования Оякюла на русском](research/woodland/studies/README.md) · [113th Regiment and engineer staff 690, PDF](research/woodland/studies/113-690/Kunda-113-690.pdf) · [Annotated map](research/woodland/studies/113-690/Kunda-16.jpg)
+
+The May 1944 records name Ojaküla and place a divisional reserve in the area. The [seven follow-up studies](research/woodland/studies/README.md) compare the historical maps with the two LiDAR surveys and document the field observations. No reviewed plan identifies the individual pits as military shelters.
+
+[Read the complete research archive](research/woodland/README.md) for the two Ojaküla groups, wartime records, aerial photographs, LiDAR, international comparisons and reproducible measurements. [Open the baseline field study](research/woodland/investigation/README.md) or use the [Treasure walking map](https://treasure.vitautas.eu/#ojakyla-camp).
 
 ## Running the map
 

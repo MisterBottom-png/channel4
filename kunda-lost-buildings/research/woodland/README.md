@@ -2,7 +2,13 @@
 
 [Live atlas](https://building.kunda.vitautas.eu/) · [Map source and offline builds](../../README.md) · [Earlier atlas research](../)
 
-## [Latest investigation and field atlas](investigation/README.md)
+## [Field visit, N3 comparisons and 1944 archive findings](studies/README.md)
+
+[Все семь исследований](studies/README.md) · [Report in Russian](studies/113-690/Kunda-113-690.pdf) · [Map with 16 labelled hollows](studies/113-690/Kunda-16.jpg) · [GIS layers](studies/113-690/gis/)
+
+The follow-up studies include field observations, two comparisons of N3, the signed 5 May terrain assessment with both overlays, and documents about engineer staff 690. They distinguish evidence for troops in the area from evidence for individual shelters. The date and function of the pits remain open. The field photographs do not have confirmed coordinates.
+
+## [Baseline investigation and field atlas](investigation/README.md)
 
 [North on Treasure](https://treasure.vitautas.eu/#ojakyla-camp) · [South on Treasure](https://treasure.vitautas.eu/#ojakyla-south) · [Archive evidence](investigation/ARCHIVES.md) · [International comparison](investigation/COMPARISONS.md) · [Data and methods](investigation/METHODS.md)
 
@@ -10,7 +16,7 @@
 
 [![The two groups in the Toolse woods](investigation/figures/Kunda-two-groups.jpg)](investigation/figures/Kunda-two-groups.jpg)
 
-The reports below record earlier stages of the work. The [updated interpretation](investigation/README.md) takes precedence where newer surveys or archives changed a conclusion. In particular, the orienteering sheets cover the northern pits. The early work focused on [the southern group](figures/Kunda-woodland.png).
+The reports below record earlier stages of the work. Use the [baseline survey](investigation/README.md) for the broad inventory and the [later studies](studies/README.md) for the field visit and revised wartime evidence. In particular, the orienteering sheets cover the northern pits. The early work focused on [the southern group](figures/Kunda-woodland.png).
 
 ## Evidence
 

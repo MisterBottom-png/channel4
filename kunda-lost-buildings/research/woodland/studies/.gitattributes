@@ -8,3 +8,4 @@
 *.tif binary
 *.html -diff
 field-visit/rights/Soil-map-terms.txt -text -diff
+kaiser/data/Soil-map-terms.txt -text -diff

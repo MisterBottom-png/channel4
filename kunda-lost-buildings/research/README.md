@@ -19,11 +19,15 @@ The [1942 map](https://treasure.vitautas.eu/#map-1942) and the [three 1944 sheet
 
 ## The Ojaküla question
 
+[Russian research index](woodland/studies/README.md) · [5 May 1944 assessment and overlays](woodland/studies/113-690/README.md) · [Field observations](woodland/studies/field-visit/README.md)
+
+The 113th Regiment assessment mentions a route via Ojaküla and lists ten local self-defence personnel. A separate map places 1./113 near the village. The overlays identify vulnerable shores. The locations of the 16 present-day depressions were added using LiDAR.
+
 The [northern](https://treasure.vitautas.eu/#ojakyla-camp) and [southern](https://treasure.vitautas.eu/#ojakyla-south) walks end on tracks. The 16 main hollows, nine narrow cuts and four additional candidates are observations from terrain surveys. The builder, construction date and use remain open. No reviewed military order identifies a camp at those coordinates.
 
 The [July 1941](https://treasure.vitautas.eu/#archive/july-flights) and [26 June 1944](https://treasure.vitautas.eu/#archive/june-flight) flight plots give possible frame numbers. No wartime frame showing these pits has been verified. See the [exposure list](woodland/investigation/Archive-priorities.txt), [coverage calculations](woodland/investigation/results/aerial-plots.csv) and [later aerial evidence](https://treasure.vitautas.eu/#archive/earliest).
 
-Start with the [latest findings and field atlas](woodland/investigation/README.md), [comparisons](woodland/investigation/COMPARISONS.md) and [reproducible methods](woodland/investigation/METHODS.md). The [earlier studies](woodland/README.md) and the original building notes preserve earlier interpretations. Later measurements and archival findings are described separately so readers can trace what changed.
+Start with the [baseline findings and field atlas](woodland/investigation/README.md), [comparisons](woodland/investigation/COMPARISONS.md) and [reproducible methods](woodland/investigation/METHODS.md). The [earlier studies](woodland/README.md) and the original building notes preserve earlier interpretations. Later measurements and archival findings are described separately so readers can trace what changed.
 
 ## Using the files
 
