@@ -2275,5 +2275,15 @@
  "code_only": {
   "train": 3000,
   "dev": 600
+ },
+ "whole_songs": {
+  "rule": "WHOLE.md",
+  "credits": "whole/credits.json",
+  "licences": {
+   "Slakh2100 redux": "CC BY 4.0",
+   "STAR Drums, MTG-Jamendo tracks used for training and choosing": "CC BY, plain only",
+   "VCSL": "CC0 1.0",
+   "STAR Drums, MUSDB18 songs": "non-commercial, scoring only"
+  }
  }
 }

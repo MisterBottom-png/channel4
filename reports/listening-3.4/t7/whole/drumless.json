@@ -1,0 +1,22 @@
+{
+ "recordings": 75,
+ "minutes": 354.09,
+ "calls": 1,
+ "kickSnareCymbal": [
+  0,
+  0,
+  1
+ ],
+ "withCalls": [
+  {
+   "group": "PS",
+   "id": "1759",
+   "seconds": 194.6645,
+   "whole": [
+    0,
+    0,
+    1
+   ]
+  }
+ ]
+}
