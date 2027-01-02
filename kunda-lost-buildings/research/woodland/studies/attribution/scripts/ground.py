@@ -111,6 +111,7 @@ def run():
             del tree,p
             print('Обработан',s,y,flush=True)
     out('ground-check.csv',main)
+    out('ground-all.csv',rows)
     fields=['depth','length','width','area','halfL','halfW','floor','flat20','below1','volume_cut','bank3','wall_deg']
     limits=[]
     for k in ids:
