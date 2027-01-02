@@ -10,7 +10,7 @@ def save(n, H, R):
     with open(A / 'tables' / n, 'w', encoding='utf-8', newline='') as f: w = csv.writer(f, lineterminator='\n'); w.writerow(H); w.writerows(R)
 def light(el, az): g.sun = lambda ut: (np.radians(el), np.radians(az)); return shade(D, 0, False)
 def hp(a): a = gf(a, .5); return a - gf(a, 5)
-def fit(I, T, R=12):
+def fit(I, T, R=24):   # до 12 м: по кронам ошибка места на V 2419 около 11 м
     t = T[GY - 12:GY + 13, GX - 24:GX + 25].astype('f4'); a = I[GY - 12 - R:GY + 13 + R, GX - 24 - R:GX + 25 + R].astype('f4'); _, v, _, l = cv2.minMaxLoc(cv2.matchTemplate(a, t, cv2.TM_CCOEFF_NORMED))
     b = a[l[1]:l[1] + 25, l[0]:l[0] + 49]; w = t - t.mean(); return float(v), float((b * w).sum() / (w ** 2).sum())
 def sheds(k):
