@@ -1,0 +1,32 @@
+код,тип,источник,дата,название,деревня,E,N,охват_м,окно_м,по,фото
+900:KEL:001,погреб,refK0,2009-09-23,Voore mõisa jääkelder,Allika küla,644255.9316,6570358.9598,3,36,"Kohalik elanik, metsatöötaja",https://pk.rmk.ee/parandkultuur/MS/MS230.jpg
+758:KEL:009,погреб,refK0,2011-06-01,Aule talu kelder,Karjasoo küla,564853.0724,6485729.9806,7,36,"Kohalik elanik, metsatöötaja",https://pk.rmk.ee/parandkultuur/RV/RV525.jpg
+282:KEL:001,погреб,refK0,2010-05-04,Kingo põlistalu kelder,Ivaste küla,652640.0333,6448482.9751,7,36,Muud kaardid,https://pk.rmk.ee/parandkultuur/BS/BS015.jpg
+353:KEL:002,погреб,refK0,2007-07-30,Viinistu küla talude kartulikeldrid,Viinistu küla,597011.0005,6612714.0997,10,36,Leitud juhuslikult välitöödel,https://pk.rmk.ee/parandkultuur/MO/MO109.jpg
+918:KEL:004,погреб,refK0,2010-08-16,Meltsa kelder,Tagaküla küla,674277.0329,6421925.0453,15,37,"Kohalik elanik, metsatöötaja",https://pk.rmk.ee/parandkultuur/MK/MK827.jpg
+865:KEL:005,погреб,refK0,2009-07-21,Skoudi kartulikoopad,Paganamaa küla,670012.8221,6388290.6611,10,36,"Kohalik elanik, metsatöötaja",https://pk.rmk.ee/parandkultuur/MK/MK260.jpg
+702:KEL:001,погреб,refK0,2009-08-11,Keldrimägi,Uljaste küla,657020.9239,6582515.0629,25,47,"Kohalik elanik, metsatöötaja",https://pk.rmk.ee/parandkultuur/KA/KA143.jpg
+292:KEL:001,погреб,refK0,2006-10-17,Kunilepa koobas,Paluküla küla,558677.8003,6533959.9999,5,36,Muu metsanduslik andmebaas,https://pk.rmk.ee/parandkultuur/AE/AE114.jpg
+314:KEL:001,погреб,refK0,2011-10-05,Kelder Merja linnamäel,Merja küla,613862.9431,6528214.0291,3,36,Leitud juhuslikult välitöödel,https://pk.rmk.ee/parandkultuur/KR/KR454.jpg
+392:KEL:002,погреб,refK0,2010-08-23,Mihkli talu kelder,Kodeste küla,420780.0227,6544184.9993,10,36,Muud kaardid,https://pk.rmk.ee/parandkultuur/OS/OS034.jpg
+192:KEL:002,погреб,refK0,2010-07-12,Mõisa moonakate kartulikeldrid,Uue-Kariste küla,577920.937,6456783.9936,15,37,"Kohalik elanik, metsatöötaja",https://pk.rmk.ee/parandkultuur/TJ/TJ182.jpg
+389:MMS:002,склад после подрыва,refK2,2010-06-25,Saksa sõjaväe laskemoonaladu,Kääpa küla,684953.0337,6419527.0579,10,80,"Kohalik elanik, metsatöötaja",https://pk.rmk.ee/parandkultuur/RU/RU163.jpg
+403:MMS:003,склад после подрыва,refK2,2010-09-13,Laskemoonaladu,Triigi küla,424722.9899,6495009.9552,20,80,"Kohalik elanik, metsatöötaja",https://pk.rmk.ee/parandkultuur/US/US614.jpg
+702:MMS:003,склад после подрыва,refK2,2009-06-17,Laskemoonalaod,Mõedaka küla,646501.9863,6580269.0081,10,80,"Kohalik elanik, metsatöötaja",https://pk.rmk.ee/parandkultuur/KA/KA034.jpg
+126:KAR:002,для дорог,rground,2010-05-10,Liivakarjäär,Alasoo küla,682623.0684,6501578.9744,30,52,Muu,https://pk.rmk.ee/parandkultuur/PR/PR048.jpg
+386:KAR:007,для дорог,rground,2011-08-26,Liivakarjäär,Saareküla,447520.0069,6477927.9567,50,72,"Kohalik elanik, metsatöötaja",https://pk.rmk.ee/parandkultuur/UI/UI837.jpg
+758:KAR:007,для дорог,rground,2011-07-13,Kibaru küla ühine kruusaauk,Kibaru küla,574232.0184,6486039.9696,15,37,"Kohalik elanik, metsatöötaja",https://pk.rmk.ee/parandkultuur/RV/RV568.jpg
+865:KAR:002,для дорог,rground,2009-07-06,Tuurimäe kruusaauk,Hintsiko küla,663278.1335,6386643.3998,20,42,"Kohalik elanik, metsatöötaja",https://pk.rmk.ee/parandkultuur/MK/MK134.jpg
+892:KAR:003,для дорог,rground,2010-05-25,Ruusamäe kruusaauk,Vasara küla,603941.9718,6470225.0697,30,52,"Kohalik elanik, metsatöötaja",https://pk.rmk.ee/parandkultuur/PU/PU028.jpg
+454:KAR:001,для дорог,rground,2010-05-11,Liivakarjäär,Meerapalu küla,696498.0127,6475609.4251,200,165,Leitud juhuslikult välitöödel,https://pk.rmk.ee/parandkultuur/RR/RR050.jpg
+707:KAR:003,для дорог,rground,2010-06-18,Jõekääru liivaauk Pindi külas (Alaruuna),Pindi küla,694749.0497,6436709.0208,65,87,Leitud juhuslikult välitöödel,https://pk.rmk.ee/parandkultuur/JE/JE119.jpg
+285:KAR:004,добыча,rground,2010-08-25,Kruusaauk,Hino küla,660900.0068,6428570.0308,50,72,"Muuseumifondid, kirjandus",https://pk.rmk.ee/parandkultuur/JU/JU380.jpg
+460:KAR:001,добыча,rground,2009-06-25,Kruusaauk,Rokina küla,701284.9678,6409995.0207,50,72,Leitud juhuslikult välitöödel,https://pk.rmk.ee/parandkultuur/AR/AR004.jpg
+887:MIL:002,оборона,rshoot,2006-05-09,Kaitsekraav laskepesadega,Altja küla,619741.9761,6607173.9998,115,137,"Kohalik elanik, metsatöötaja",https://pk.rmk.ee/parandkultuur/TN/TN187.jpg
+550:MMS:001,оборона,rshoot,2010-10-25,Akopi laskepesad,Maasi küla,443829.9298,6492773.0032,55,77,Topograafiline kaart,https://pk.rmk.ee/parandkultuur/UI/UI092.jpg
+662:MOA:001,силос,refK3,2009-06-03,Veltsi mõisa siloauk,Veltsi küla,627582.0659,6584964.0255,4,36,"Kohalik elanik, metsatöötaja",https://pk.rmk.ee/parandkultuur/UN/UN040.jpg
+634:PNL:007,силос,refK3,2011-08-05,Siloauk,Reina küla,448096.9538,6488156.9312,20,42,Leitud juhuslikult välitöödel,https://pk.rmk.ee/parandkultuur/UI/UI736.jpg
+105:PNL:001,силос,refK3,2010-05-21,Siloauk,Penuja küla,581654.0451,6436277.0554,10,36,"Kohalik elanik, metsatöötaja",https://pk.rmk.ee/parandkultuur/JR/JR094.jpg
+373:PNL:001,силос,refK3,2010-07-15,Paiküla siloauk,Paiküla,397379.0816,6469643.9852,50,72,Topograafiline kaart,https://pk.rmk.ee/parandkultuur/LJ/LJ050.jpg
+858:TAK:006,силос,refK3,2010-08-03,Pärdi talu siloauk,Siiksaare küla,435242.9204,6464857.9406,10,36,"Kohalik elanik, metsatöötaja",https://pk.rmk.ee/parandkultuur/RI/RI101.jpg
+611:OKU:002,воронки,refK5,2010-07-29,Utsali polügooni pommiaugud,Jüriküla,626365.9429,6487952.0373,25,47,Topograafiline kaart,https://pk.rmk.ee/parandkultuur/EU/EU205.jpg
