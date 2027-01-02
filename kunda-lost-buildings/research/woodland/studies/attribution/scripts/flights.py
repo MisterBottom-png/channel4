@@ -56,10 +56,10 @@ def plots():
             polys=list(alternatives(i,j))
             d=np.array([[gap(poly,pt)for pt in P]for poly in polys])
             for z,k in enumerate(names):
-                table.append([i,na,date,name,j,kind,k,*P[z],d[0,z],d[:,z].min(),d[:,z].max()])
+                table.append([i,na,date,'02 или 21.07.1941' if i==88 else 'дата по схемам',name,j,kind,k,*P[z],d[0,z],d[:,z].min(),d[:,z].max()])
             c=(d>0).sum(axis=1)
             summary.append([i,name,j,kind,c[0],c.min(),c.max(),*[(d[0,[names.index(k)for k in g]]>0).sum()for g in (N,L,S,['G'])],d[0].min(),d[0].max(),(d[0]>10).sum(),(d[0]>-10).sum()])
-    out('gx-points.csv',table,'лист naId дата серия номер контур id x_px y_px запас_px мин_вариант_px макс_вариант_px',2)
+    out('gx-points.csv',table,'лист naId дата_листа оговорка серия номер контур id x_px y_px запас_px мин_вариант_px макс_вариант_px',2)
     out('gx.csv',summary,'лист серия номер контур внутри мин макс N L A–F G мин_px макс_px внутри_с_запасом_10px в_пределах_плюс_10px',2)
 def download():
     kat.mkdir(exist_ok=True,parents=True)
@@ -129,7 +129,8 @@ def fig():
         for k,pos in zip(names,place(i)):
             ob.plot(*pos,'o',color='#0449af'if k in N+L else '#b00052',ms=2.2)
         ob.set_xlim(a-size,a+size);ob.set_ylim(b+size,b-size)
-        ob.set_title(f'GX {name}   ·   {datetime.fromisoformat(date):%d.%m.%Y}\nM1765  /  306  /  {i:05d}',fontsize=12,weight='bold')
+        day='02 или 21.07.1941' if i==88 else datetime.fromisoformat(date).strftime('%d.%m.%Y')
+        ob.set_title(f'GX {name}   ·   {day}\nM1765  /  306  /  {i:05d}',fontsize=12,weight='bold')
         ob.axis('off')
     le=ax[1,2];le.axis('off')
     for j,(c,t)in enumerate([('#0449af','Север   N и L'),('#b00052','Юг   A–F и G'),('#111111','Чёрные линии   схема NARA'),('#aa4800','Пунктир   один из расчётов')]):
