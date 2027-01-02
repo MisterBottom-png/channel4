@@ -40,7 +40,7 @@ V={
  alternatives='Добыча песка; укрытие техники на советских учениях; для 1941–1944 годов маловероятно',
  against='Дно намного уже силосных траншей из смет. На плане 1970–71 годов через яму идёт линия электропередачи. Хозяйственной записи нет',
  decisive='План или акт хозяйства с траншеей на участке Тийги A46 либо снимок самой выемки во время работ',
- docs='gdate.md; silage.md; tiigi.md; farm.md; photos.md; last-checks.md; geology.md; sand.md; satellites.md'),
+ docs='gdate.md; silage.md; tiigi.md; farm.md; photos.md; frames.md; last-checks.md; geology.md; sand.md; satellites.md'),
 }
 EX={
 'N1':'На карте 1992 года знак в 21 м, привязка слабее',
