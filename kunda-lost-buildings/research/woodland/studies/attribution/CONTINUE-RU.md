@@ -1,5 +1,7 @@
 # Передача исследования Оякюла следующему исполнителю
 
+> **Завершено 2 января 2027 года.** Итог в [README.md](README.md), таблица в [objects.csv](objects.csv), три последние проверки в [last-checks.md](last-checks.md). Ниже сохранена прежняя запись о передаче работы. Её задачи закрыты или перенесены в [next-evidence.md](next-evidence.md).
+
 Исследование остановлено по прямой просьбе пользователя. Это рабочая запись, окончательный отчёт не составлен. Последняя завершённая привязка — [майский план Кунда](strongpoint.md), коммит `13fc675c17db79b9596aeccc06141e5312585d10`. Прежняя база для отличия новых результатов — `2ae82f11d337d09e0f2b44b46ad67bc734eff92f`. Рабочий каталог в ветке `claude/funny-mayer-ndx5lw` репозитория `MisterBottom-png/channel4` — `kunda-lost-buildings/research/woodland/studies/attribution/`.
 
 ## Промпт для Claude Code
