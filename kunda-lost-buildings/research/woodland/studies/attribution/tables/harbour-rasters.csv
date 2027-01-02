@@ -1,0 +1,3 @@
+name,sha256,ncols,nrows,step_m,download
+64943_dem_1m_2017-2020.tif,f8d2f8f8ca04952efb1f7547ec1e31d5eb03521595b87bca25cb1f3983dd670b,5000,5000,1.0,https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&dl=1&f=64943_dem_1m_2017-2020.tif&page_id=614
+64943_dtm_1m.tif,d1fe381ba53e5a0015b74c902bb95ee62ff1b94dd4941328da009a7f4431045f,5000,5000,1.0,https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=64943&andmetyyp=dem_1m_geotiff&dl=1&f=64943_dtm_1m.tif&page_id=614
