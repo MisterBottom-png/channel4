@@ -12,6 +12,9 @@ def panel(ax,site):
     cm=LinearSegmentedColormap.from_list('relief',['#7e9095','#c6cecb','#f5f4ed','#d3c5a6','#a59688'])
     ax.imshow(g,extent=[*(f['e'][[0,-1]]-base[0]),*(f['n'][[0,-1]]-base[1])],origin='lower',vmin=-.8,vmax=.8,cmap=cm)
     nets=allroads(not small)
+    if small:
+        from cross31 import comb
+        nets["1931"]=comb()
     recent='#397369'
     for k,color,style,lw in [('ETAK',recent,'-',1.6),('1931',gold,'--',2.4)]:
         for _,geom in nets[k]:
@@ -42,7 +45,7 @@ def plot():
         ax=fig.add_axes([.035+.481*i,.128,.449,.659]);panel(ax,site)
         ax.set_title('Север   /   N и L'if not i else 'Юг   /   A–F',fontsize=15,loc='left',pad=10,color=dk,weight='bold')
     fig.legend(handles=[Line2D([0],[0],ls=s,lw=2.2,color=c,label=k)for k,c,s in
-                [('Пути по ETAK','#397369','-'),('Пути на плане 1931 г.',gold,'--'),('Раздел кварталов 76 и 77','#77708b','-.')]],
+                [('Пути по ETAK','#397369','-'),('Пути на плане с правками',gold,'--'),('Раздел кварталов 76 и 77','#77708b','-.')]],
                 loc='center',bbox_to_anchor=(.5,.090),ncol=3,fontsize=12,frameon=False)
     fig.text(.04,.028,'Север вверху. Рельеф и дороги по Maa- ja Ruumiamet. План лесничества, ERA.63.29.481, с правками до 1945 г.',fontsize=11.6,color=grey)
     fig.savefig(F/'aims.jpg',dpi=180,pil_kwargs=dict(quality=94,subsampling=0))
