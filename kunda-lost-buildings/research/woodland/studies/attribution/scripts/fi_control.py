@@ -52,8 +52,13 @@ def fi():
         v=int(r['номер'])
         if v in excluded:continue
         k=int(r['участок'])
+        mark,note=r['знак'],'знак на плане'
+        # Единственный центр на перекрытии участков 6 и 43. В описи дана точная пара координат.
+        if v==125:k,note=43,'попадает и в 6. С. 71–72 прямо называет 43'
+        if v in (176,177):
+            mark,note='неразборчиво','красный цвет слился с линией траншеи, исключено'
         a='Коверхар '+str(k)
-        add(f'KM{v:03d}',a,r['знак'],float(r['E']),float(r['N']),ids[k],97+int(r['карта']),'знак на плане')
+        add(f'KM{v:03d}',a,mark,float(r['E']),float(r['N']),ids[k],97+int(r['карта']),note)
         group[r['знак']].append(result[-1])
     for t,data in [('землянка',old),('машина',read(I/'data/vehicle.csv'))]:
         for idx,r in enumerate(data):
