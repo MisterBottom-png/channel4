@@ -19,28 +19,28 @@ V={
  alternatives='Погреб или склад того же размера; разные назначения у разных ям',
  against='Нет найденных брёвен, печи, подписи на плане. Такой же профиль бывает у склада и у орудийной позиции',
  decisive='Различимый снимок этого места до или после стройки либо план или акт с этим участком',
- docs='manuals.md; benchmark.md; rims.md; map9210.md; dates-laser.md; geology.md; sand.md; forest.md'),
+ docs='manuals.md; benchmark.md; rims.md; map9210.md; dates-laser.md; geology.md; sand.md; forest.md; satellites.md'),
 'L':dict(
  origin='Выкопана людьми. Узкая форма повторяется, низкий край у большинства обращён к дороге',
  function='Точное назначение неизвестно. Ведущая версия: место с въездом для повозки, машины или груза',
  alternatives='Малое хранилище; стрелковое или иное узкое укрытие',
  against='Полный уставной габарит грузовика 4,5 × 2,5 м внизу ни у одной не помещается при допуске 40 см',
  decisive='План стоянки или склада с узнаваемыми местами либо снимок с открытыми въездами',
- docs='access.md; aims.md; manuals.md; map9210.md; dates-laser.md; geology.md; sand.md; forest.md'),
+ docs='access.md; aims.md; manuals.md; map9210.md; dates-laser.md; geology.md; sand.md; forest.md; satellites.md'),
 'A–F':dict(
  origin='Вероятно выкопана людьми. Единого происхождения шести ям не доказано',
  function='Назначение неизвестно. Возможны укрытия и хранилища, у каждой ямы отдельно',
  alternatives='Погреб; картофельная яма; лесные работы; военное укрытие',
  against='Ямы разного размера. Общий план не найден',
  decisive='Датированный план или дело по лесному кварталу 79 с этими ямами либо снимок с открытой землёй',
- docs='family.md; trail.md; woods.md; dates-laser.md; geology.md; sand.md'),
+ docs='family.md; trail.md; woods.md; dates-laser.md; geology.md; sand.md; satellites.md'),
 'G':dict(
  origin='Вероятно выкопана людьми. Один торец пологий, второй крутой',
  function='Точное назначение неизвестно. Ведущая версия: хозяйственная траншея с заездом, возможно для силоса',
  alternatives='Добыча песка; укрытие крупной техники',
  against='Дно намного уже силосных траншей из смет. На плане 1970–71 годов через яму идёт линия электропередачи. Хозяйственной записи нет',
  decisive='План или акт хозяйства с траншеей на участке Тийги A46 либо снимок самой выемки во время работ',
- docs='silage.md; tiigi.md; farm.md; photos.md; last-checks.md; geology.md; sand.md'),
+ docs='silage.md; tiigi.md; farm.md; photos.md; last-checks.md; geology.md; sand.md; satellites.md'),
 }
 EX={
 'N1':'На карте 1992 года знак в 21 м, привязка слабее',
